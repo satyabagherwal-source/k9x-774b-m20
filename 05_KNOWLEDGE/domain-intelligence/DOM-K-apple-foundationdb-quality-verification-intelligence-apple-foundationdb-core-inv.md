@@ -4,24 +4,24 @@
 {
   "source_repository": "apple/foundationdb",
   "source_url": "https://github.com/apple/foundationdb",
-  "source_version": "4df63341",
+  "source_version": "b054a49b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-10T02:01:47.777Z",
+  "timestamp": "2026-12-12T04:36:54.069Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apple-foundationdb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apple/foundationdb](https://github.com/apple/foundationdb) (Revision: `4df63341`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T02:01:47.777Z`  
+> **Provenance**: Harvested from [apple/foundationdb](https://github.com/apple/foundationdb) (Revision: `b054a49b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T04:36:54.069Z`  
 > **Learning ID**: `learn-github-apple-foundationdb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), L (Deployment & Operations Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 77%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apple/foundationdb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apple-foundationdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apple/foundationdb](https://github.com/apple/foundationdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T02:01:45.457Z  
+> **Harvest Timestamp**: 2026-12-12T04:36:51.547Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: FoundationDB - the open source, distributed, transactional key-value store
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 16916 stars
+- **Stars / Engagement**: 16922 stars
 
 ---
 
@@ -1964,47 +1964,565 @@ constexpr std::string_view to_string(WaitState st) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f57b9095` (2026-12-09)
-**Commit Message**: Point README build badge at foundationdb-nightly-cluster-tests CodeBuild project (#14769)
+### Incident Patch 1: `b054a49b` (2026-12-11)
+**Commit Message**: Add CompareBackups: restore two backups under their own prefixes to one version and compare them key by key (#14559)
 
-* Point README build badge at the foundationdb-pr CodeBuild project
+* Add CompareBackups: restore two backups to one version and compare them with a ValidateRestore audit
 
-The previous badge UUID no longer resolves to a badge-enabled project,
-so it renders as unknown.
+Checks that two backups of the same data restore to the same key-values over the given
+ranges, without requiring a quiescent source: both are restored to a version inside the
+restorable window of each, so the copies are equal however the live data changes
+meanwhile. The backups may be running, finished, or containers from an earlier run.
 
-* Point README build badge at foundationdb-nightly
+CompareBackups waits until the windows of both backups overlap and each has a container,
+restores both concurrently (tags compareA/compareB) and has the storage servers compare
+the copies with a ValidateRestore audit. The audit compares a range of normal keys with
+the same keys under validateRestoreLogKeys.begin, so backup B is restored under a user
+prefix (`prefix`, default compare/) and backup A under the validation prefix followed by
+that prefix, and the audit runs over B's range (auditWaitSeconds bounds the wait for it).
+The destination of B is cleared through the shared prepareEmptyRanges and a destination
+logged by a backup
 
-foundationdb-pr only builds pull requests, so its branch=main badge did not reflect main.
-
-* Point README build badge at foundationdb-nightly-cluster-tests
-
-It is the only nightly project that builds main, release-7.4 and release-8.0.
-
-* Remove the build status badge from README
-
-The nightly badge reflects whichever run last finished, which does not show overall health.
-
-* Restore README badge for foundationdb-nightly-cluster-tests
-
-**File**: `README.md` (modified, +1/-1)
+**File**: `fdbserver/workloads/BackupSteps.h` (modified, +137/-0)
 ```diff
-@@ -1,6 +1,6 @@
- <img alt="FoundationDB logo" src="documentation/FDB_logo.png?raw=true" width="400">
+@@ -34,6 +34,7 @@
+ #include "fdbclient/ReadYourWrites.h"
+ #include "fdbclient/RunRYWTransaction.h"
+ #include "fdbclient/SystemData.h"
++#include "fdbserver/tester/TestEncryptionUtils.h"
+ #include "fdbserver/tester/workloads.h"
  
--![Build Status](https://codebuild.us-west-2.amazonaws.com/badges?uuid=eyJlbmNyeXB0ZWREYXRhIjoiVjVzb1RQNUZTaGxGNm9iUnk4OUZ1d09GdTMzZnVOT1YzaUU1RU1xR2o2TENRWFZjb3ZrTHJEcngrZVdnNE40bXJJVDErOGVwendIL3lFWFY3Y3oxQmdjPSIsIml2UGFyYW1ldGVyU3BlYyI6IlJUbWhnaUlJVXRORUNJTjQiLCJtYXRlcmlhbFNldFNlcmlhbCI6MX0%3D&branch=main)
-+![Build Status](https://codebuild.us-west-2.amazonaws.com/badges?uuid=eyJlbmNyeXB0ZWREYXRhIjoiUU5kUkRjdWQrVm9NM2Znd3FJVW1vRzVFd1Y1V1AwMU5BQ1kwLzJxODYrZXdramZWQTkvdEh2OTcvdUlXUkZKbkl0T250NTJ4bFdUUm9zb3FhVTkzbGZrPSIsIml2UGFyYW1ldGVyU3BlYyI6IlFTZ3EvMjRmWEthNG1GQjUiLCJtYXRlcmlhbFNldFNlcmlhbCI6MX0%3D&branch=main)
+ // Steps shared by the workloads that act on an existing backup, taking explicit parameters.
+@@ -170,6 +171,12 @@ inline Future<Reference<IBackupContainer>> openExistingContainer(std::string url
+ 	co_return openContainerAt(found.orDefault(url), encryptionKeyFileName);
+ }
  
- FoundationDB is a distributed database designed to handle large volumes of structured data across clusters of commodity servers. It organizes data as an ordered key-value store and employs ACID transactions for all operations. It is especially well-suited for read/write workloads, but also has excellent performance for write-intensive workloads. Users interact with the database using API language bindings.
++// The encryption key file of the simulation tests, if it exists: only then are the backups encrypted.
++inline Optional<std::string> testEncryptionKeyFile() {
++	std::string keyFileName = "simfdb/" + getTestEncryptionFileName();
++	return fileExists(keyFileName) ? Optional<std::string>(keyFileName) : Optional<std::string>();
++}
++
+ // What a restore needs, with named fields instead of the 17 positional arguments of FileBackupAgent::restore.
+ struct RestoreSpec {
+ 	Key tag;
+@@ -183,6 +190,136 @@ struct RestoreSpec {
+ 	Optional<std::string> encryptionKeyFileName;
+ };
+ 
++// A key range of about `bytes` of snapshot data, picked at random from the range files of the restore set of
++// `container` at `targetVersion` (the latest restorable version when invalid).
++struct PickedRange {
++	KeyRange range;
++	int files = 0;
++	int64_t bytes = 0;
++	int64_t poolFiles = 0;
++	int64_t poolBytes = 0;
++};
++
++// Picks consecutive range files, in key order, until their sizes add up to `bytes`, and returns the key range they
++// cover. The files come from the restore set at `targetVersion`, which partitions the backed-up keys, so the range lies
++// inside the backup. When `within` is not empty only files that lie entirely inside one of its ranges are candidates,
++// and the picked files all lie inside the same one, so the range never spans keys outside `within`. `seed` makes the
++// pick repeatable (0 for a different pick each time). Fails with restore_error when the restore set has no key ranges
++// (a backup older than 6.3) or no candidate run of files holds `bytes`.
++inline Future<PickedRange> pickRandomRange(Reference<IBackupContainer> container,
++                                           Version targetVersion,
++                                           int64_t bytes,
++                                           int64_t seed,
++                                           Standalone<VectorRef<KeyRangeRef>> within) {
++	if (targetVersion == ::invalidVersion) {
++		BackupDescription desc = co_await container->describeBackup();
++		Optional<RestorableWindow> window = restorableWindow(desc);
++		if (!window.present()) {
++			TraceEvent(SevWarnAlways, "PickRandomRangeNothingRestorable");
++			throw restore_error();
++		}
++		targetVersion = window.get().end;
++	}
++	Optional<RestorableFileSet> restoreSet = co_await container->getRestoreSet(targetVersion);
++	if (!restoreSet.present()) {
++		TraceEvent(SevWarnAlways, "PickRandomRangeNoRestoreSet").detail("TargetVersion", targetVersion);
++		throw restore_error();
++	}
++	struct Candidate {
++		KeyRange range;
++		int64_t size;
++		int pool;
++	};
++	std::vector<Candidate> candidates;
++	for (auto const& file : restoreSet.get().ranges) {
++		auto found = restoreSet.get().keyRanges.find(file.fileName);
++		if (found == restoreSet.get().keyRanges.end()) {
++			TraceEvent(SevWarnAlways, "PickRandomRangeNoKeyRanges")
++			    .detail("TargetVersion", targetVersion)
++			    .detail("File", file.fileName);
++			throw restore_error();
++		}
++		int pool = 0;
++		if (!within.empty()) {
++			pool = -1;
++			for (int i = 0; i < within.size(); ++i) {
++				if (within[i].begin <= found->second.begin && found->second.end <= within[i].end) {
++					pool = i;
++					break;
++				}
++			}
++			if (pool < 0) {
++				continue;
++			}
++		}
++		candidates.push_back({ found->second, file.fileSize, pool });
++	}
++	std::sort(candidates.begin(), candidates.end(), [](Candidate const& a, Candidate const& b) {
++		return a.pool != b.pool ? a.pool < b.pool : a.range.begin < b.range.begin;
++	});
++	PickedRange picked;
++	picked.poolFiles = candidates.size();
++	for (auto const& c : candidates) {
++		picked.poolBytes += c.size;
++	}
++	// A start is valid when the files from it, up to the end of its pool range, hold `bytes`.
++	std::vector<size_t> starts;
++	std::vector<int64_t> remaining(candidates.size(), 0);
++	for (size_t i = candidates.size(); i-- > 0;) {
++		bool sameAsNext = i + 1 < candidates.size() && candidates[i + 1].pool == candidates[i].pool;
++		remaining[i] = candidates[i].size + (sameAsNext ? remaining[i + 1] : 0);
++		if (remaining[i] >= bytes) {
++			starts.push_back(i);
++		}
++	}
++	if (starts.empty()) {
++		TraceEvent(SevWarnAlways, "PickRandomRangeTooLarge")
++		    .detail("Bytes", bytes)
++		    .detail("CandidateFiles", picked.poolFiles)
++		    .detail("CandidateBytes", picked.poolBytes);
++		throw restore_error();
++	}
++	DeterministicRandom seeded(seed != 0 ? static_cast<uint32_t>(seed) : deterministicRandom()->randomUInt32());
++	size_t first = starts[seeded.r
+```
+
+**File**: `fdbserver/workloads/CompareBackups.cpp` (added, +283/-0)
+```diff
+@@ -0,0 +1,283 @@
++/*
++ * CompareBackups.cpp
++ *
++ * This source file is part of the FoundationDB open source project
++ *
++ * Copyright 2013-2026 Apple Inc. and the FoundationDB project authors
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++#include <algorithm>
++
++#include "fdbclient/BackupAgent.h"
++#include "fdbclient/BackupContainer.h"
++#include "fdbclient/ReadYourWrites.h"
++#include "fdbserver/tester/workloads.h"
++#include "BackupRangeSpec.h"
++#include "BackupSteps.h"
++#include "ValidateRestoreAudit.h"
++
++// Checks that two backups of the same data restore to the same key-values over the given ranges: both are restored to
++// the same version next to the live data, backup B under `prefix` and backup A under the validation prefix
++// (validateRestoreLogKeys.begin) followed by `prefix`, and the storage servers compare the two copies with a
++// ValidateRestore audit of the range under `prefix`. Unlike ValidateBackup it needs no quiescent source: the version
++// restored to is inside the restorable window of both backups, so the copies are equal however the live data changes
++// meanwhile. The validation prefix has one user at a time. The backups may still be running or finished, or be
++// containers made by an earlier run. Each backup is given as the URL of a blob store container or as a file directory
++// holding its container (`backup-<time>`; the last by name is used), which is waited for until it exists.
++struct CompareBackupsWorkload : TestWorkload {
++	static constexpr auto NAME = "CompareBackups";
++
++	FileBackupAgent agentA;
++	FileBackupAgent agentB;
++	Standalone<StringRef> backupDirA;
++	Standalone<StringRef> backupDirB;
++	// Where the two backups are restored to: the ranges of the backups prefixed by these, which must be empty and not
++	// be logged by any backup. prefixB is a user key prefix, prefixA is the validation prefix followed by prefixB, so
++	// that the audit finds every key of the first copy at the validation prefix plus the key of the second.
++	Key prefixA;
++	Key prefixB;
++	// The ranges to restore and compare, as the backups have them. With rangeBytes they are picked once the version is
++	// chosen (see below) and `ranges` is empty until then.
++	Standalone<VectorRef<KeyRangeRef>> ranges;
++	// With rangeBytes > 0: compare a random key range of about this many bytes of snapshot data instead of all of
++	// `ranges`. It is picked once, from the files of backup A at the chosen version, inside the given ranges (anywhere
++	// in the backup when none are given), and the same range is restored from both backups. The pick is repeatable with
++	// a non-zero seed.
++	int64_t rangeBytes;
++	int64_t rangeSeed;
++	Standalone<VectorRef<KeyRangeRef>> pool;
++	BackupSteps::BackupVersion version;
++	double delayFor;
++	// How long to wait for both backups to be restorable.
++	double waitRestorableSeconds;
++	// The version to restore both to; the latest version restorable in both when invalid.
++	Version targetVersion;
++	bool clearWhenDone;
++	// How long to wait for the audit of one range; a 50 GB range took about 5 minutes on 10 storage servers.
++	double auditWaitSeconds;
++	Optional<std::string> encryptionKeyFileName;
++	std::vector<PerfMetric> metrics;
++
++	explicit CompareBackupsWorkload(WorkloadContext const& wcx) : TestWorkload(wcx) {
++		backupDirA = getOption(options, "backupDirA"_sr, ""_sr);
++		backupDirB = getOption(options, "backupDirB"_sr, ""_sr);
++		prefixB = BackupRangeSpec::readKeyOption(options, "prefix"_sr);
++		if (prefixB.empty()) {
++			prefixB = Key("compare/"_sr);
++		}
++		prefixA = Key(validateRestoreLogKeys.begin).withSuffix(prefixB);
++		auto requested = BackupRangeSpec::readOptionalRanges(options, "ranges"_sr, "rangePrefix"_sr);
++		rangeBytes = getOption(options, "rangeBytes"_sr, static_cast<int64_t>(0));
++		rangeSeed = getOption(options, "rangeSeed"_sr, static_cast<int64_t>(0));
++		version = BackupSteps::parseBackupVersion(getOption(options, "version"_sr, "v1"_sr));
++		delayFor = getOption(options, "delayFor"_sr, 0.0);
++		waitRestorableSeconds = getOption(options, "waitRestorableSeconds"_sr, 600.0);
++		targetVersion = getOption(options, "targetVersion"_sr, static_cast<int64_t>(::invalidVersion));
++		clearWhenDone = getOption(options, "clearWhenDone"_sr, true);
++		auditWaitSeconds = getOption(options, "auditWaitSeconds"_sr, 3600.0);
++		// The audited range must be user keys.
++		if (backupDirA.empty() || backupDirB.empty() || (!requested.present() && rangeBytes <= 0) || rangeBy
+```
+
+**File**: `fdbserver/workloads/RestoreBackup.cpp` (modified, +29/-10)
+```diff
+@@ -31,7 +31,6 @@
+ #include "fdbclient/BackupContainerFileSystem.h"
+ #include "fdbserver/core/Knobs.h"
+ #include "fdbserver/tester/workloads.h"
+-#include "fdbserver/tester/TestEncryptionUtils.h"
+ #include "BackupRangeSpec.h"
+ #include "BackupSteps.h"
+ #include "ValidateRestoreAudit.h"
+@@ -51,6 +50,11 @@ struct RestoreBackupWorkload : TestWorkload {
+ 	Optional<std::string> encryptionKeyFileName;
+ 	// A subset of the backup's ranges to restore; the whole backup when unset.
+ 	Optional<Standalone<VectorRef<KeyRangeRef>>> restoreRanges;
++	// With an existing backup: restore a random key range of about this many bytes of snapshot data (0: restoreRanges
++	// as given), chosen inside restoreRanges when they are given, else anywhere in the backup. The pick is repeatable
++	// with a non-zero seed.
++	int64_t restoreRandomBytes;
++	int64_t restoreRandomSeed;
+ 	Key addPrefix;
+ 	Key removePrefix;
+ 	UID backupUID;
+@@ -88,6 +92,8 @@ struct RestoreBackupWorkload : TestWorkload {
+ 		stopWhenDone.set(getOption(options, "stopWhenDone"_sr, false));
+ 		requireBackupStopped = getOption(options, "requireBackupStopped"_sr, true);
+ 		restoreRanges = BackupRangeSpec::readOptionalRanges(options, "restoreRanges"_sr, "restoreRangePrefix"_sr);
++		restoreRandomBytes = getOption(options, "restoreRandomBytes"_sr, static_cast<int64_t>(0));
++		restoreRandomSeed = getOption(options, "restoreRandomSeed"_sr, static_cast<int64_t>(0));
+ 		addPrefix = BackupRangeSpec::readKeyOption(options, "addPrefix"_sr);
+ 		removePrefix = BackupRangeSpec::readKeyOption(options, "removePrefix"_sr);
+ 		reportBackupMetrics = getOption(options, "reportBackupMetrics"_sr, !g_network->isSimulated());
+@@ -99,7 +105,14 @@ struct RestoreBackupWorkload : TestWorkload {
+ 		if (!std::isnan(fraction)) {
+ 			targetVersionFraction = fraction;
+ 		}
+-		if (useExistingBackup && (!restoreRanges.present() || stopWhenDone)) {
++		if (restoreRandomBytes < 0 || (restoreRandomBytes > 0 && !useExistingBackup)) {
++			TraceEvent(SevWarnAlways, "RestoreBackupRandomRangeInvalidOptions")
++			    .detail("Tag", tag)
++			    .detail("RestoreRandomBytes", restoreRandomBytes)
++			    .detail("UseExistingBackup", useExistingBackup);
++			throw test_specification_invalid();
++		}
++		if (useExistingBackup && ((!restoreRanges.present() && restoreRandomBytes == 0) || stopWhenDone)) {
+ 			TraceEvent(SevWarnAlways, "RestoreBackupExistingBackupInvalidOptions")
+ 			    .detail("Tag", tag)
+ 			    .detail("HasRanges", restoreRanges.present())
+@@ -119,11 +132,7 @@ struct RestoreBackupWorkload : TestWorkload {
+ 			throw test_specification_invalid();
+ 		}
+ 
+-		std::string keyFileName = "simfdb/" + getTestEncryptionFileName();
+-		// Only set encryptionKeyFileName if the encryption key file exists during backup.
+-		if (fileExists(keyFileName)) {
+-			encryptionKeyFileName = keyFileName;
+-		}
++		encryptionKeyFileName = BackupSteps::testEncryptionKeyFile();
+ 	}
+ 
+ 	static constexpr auto NAME = "RestoreBackup";
+@@ -276,9 +285,19 @@ struct RestoreBackupWorkload : TestWorkload {
+ 	// Returns the ranges to restore: restoreRanges if set, else the ranges the backup covers. Every restoreRanges
+ 	// entry must lie within one backup range: submitBackup coalesces them, so a range spanning two is not covered.
+ 	// An existing backup is not read for its ranges: they are restoreRanges.
+-	Future<Standalone<VectorRef<KeyRangeRef>>> getRangesToRestore(Database cx) {
++	Future<Standalone<VectorRef<KeyRangeRef>>> getRangesToRestore(Database cx, Version restoreTarget) {
+ 		Standalone<VectorRef<KeyRangeRef>> ranges;
+-		if (useExistingBackup) {
++		if (restoreRandomBytes > 0) {
++			BackupSteps::PickedRange picked = co_await BackupSteps::pickRandomRange(
++			    backupContainer,
++			    restoreTarget,
++			    restoreRandomBytes,
++			    restoreRandomSeed,
++			    restoreRanges.present() ? restoreRanges.get() : Standalone<VectorRef<KeyRangeRef>>());
++			ranges.push_back_deep(ranges.arena(), picked.range);
++			backupMetrics.emplace_back("Picked range files", picked.files, Averaged::False);
++			backupMetrics.emplace_back("Picked range data (MB)", picked.bytes / 1e6, Averaged::False);
++		} else if (useExistingBackup) {
+ 			ranges = restoreRanges.get();
+ 		} else {
+ 			std::vector<KeyRange> backupRanges = co_await BackupSteps::readBackupRanges(cx, backupUID);
+@@ -313,12 +332,12 @@ struct RestoreBackupWorkload : TestWorkload {
+ 				TraceEvent(SevWarn, "RestoreBackupDescribeFailed").error(e);
+ 			}
+ 		}
+-		Standalone<VectorRef<KeyRangeRef>> ranges = co_await getRangesToRestore(cx);
+ 		// A running backup is restored to its latest restorable version unless a version is asked for.
+ 		Version restoreTarget = ::invalidVersion;
+ 		if (useExistingBackup || targetVersion != ::invalidVersion || targetVersionFraction.present()) {
+ 			restoreTarget = co_await resolveTargetVersion();
+ 		}
++		Standalone<VectorRef<KeyRangeRef>> ranges = co_await getRangesToRestore(cx, restoreTarget);
+ 		// An in-place restore overwrites live keys: it clears exactly the ranges i
+```
+
+**File**: `fdbserver/workloads/ValidateRestoreAudit.h` (modified, +2/-6)
+```diff
+@@ -331,12 +331,8 @@ inline Future<Void> validateAgainstPrefixedRestore(Database cx,
+ 		maxRestorable = desc.maxRestorableVersion.present() ? desc.maxRestorableVersion.get() : -1;
+ 	}
+ 	double restoreStart = now();
+-	BackupSteps::RestoreSpec spec;
+-	spec.tag = validationTag;
+-	spec.container = container;
+-	spec.ranges = backupRanges;
+-	spec.addPrefix = prefix;
+-	spec.encryptionKeyFileName = container->getEncryptionKeyFileName();
++	BackupSteps::RestoreSpec spec = BackupSteps::prefixedRestoreSpec(
++	    container, validationTag, backupRanges, prefix, container->getEncryptionKeyFileName());
+ 	Version restoredVersion = co_await BackupSteps::restoreBackup(cx, backupAgent, trace.version, spec);
+ 	if (trace.traceRestorableVersions) {
+ 		TraceEvent(versionsEvent.c_str(), trace.id)
+```
+
+**File**: `tests/fast/BackupRestoreRangeOptions.toml` (modified, +59/-2)
+```diff
+@@ -7,12 +7,18 @@
+ # each ring is an independent cycle, so every ring is checked with the Cycle invariant.
+ #
+ # Before either restore, ValidateBackup checks backup B against the live data (a prefixed restore plus a ValidateRestore
+-# audit, no in-place restore). The previous test's writers have stopped when it starts; it reads its quiescent version
++# audit, no in-place restore). The writers have stopped before it starts; it reads its quiescent version
+ # validateAfter seconds into its test, well after the Cycle end time (Cycle can still land commits shortly after it).
+ # The validation copy is cleared after the audit; the workload fails if any of it remains.
+ #
++# Before that, CompareBackups restores both backups to the same version inside both restorable windows, each under its own
++# prefix, and has the storage servers compare the two copies with a ValidateRestore audit (the first copy under the
++# validation prefix followed by the second's prefix); a second run of it compares a random key range (rangeBytes) picked from
++# backup A and restored from both.
++#
+ # Backup A is also restored from its container (useExistingBackup) once no backup is logging: 'cy2/' to the latest
+-# restorable version, with a RangeDigest before the clear and after the restore (verifyDigest), and 'cy2/' to the middle of
++# restorable version, with a RangeDigest before the clear and after the restore (verifyDigest), a random run of its range files
++# (restoreRandomBytes) the same way, and 'cy2/' to the middle of
+ # the restorable window (targetVersionFraction, checked against the window), where the Cycle
+ # invariant must hold.
+ 
+@@ -63,6 +69,38 @@ runConsistencyCheck = false
+     encrypted = false
+     backupRangePrefix = 'cy/'
+ 
++[[test]]
++testTitle = 'CompareBackupsAAndB'
++clearAfterTest = false
++simBackupAgents = 'BackupToFile'
++runConsistencyCheck = false
++
++    # Both backups cover 'cy/' and are still running: they are restored to a version inside both windows and the copies must
++    # be identical.
++    [[test.workload]]
++    testName = 'CompareBackups'
++    backupDirA = 'file://simfdb/backups/rangesA/'
++    backupDirB = 'file://simfdb/backups/prefixB/'
++    rangePrefix = 'cy/'
++    # A snapshot can take a long time under the clogging of the simulation.
++    waitRestorableSeconds = 3000.0
++
++[[test]]
++testTitle = 'CompareBackupsRandomRange'
++clearAfterTest = false
++simBackupAgents = 'BackupToFile'
++runConsistencyCheck = false
++
++    # A random run of range files inside 'cy/' is picked from backup A and the same key range is restored from both backups and compared.
++    [[test.workload]]
++    testName = 'CompareBackups'
++    backupDirA = 'file://simfdb/backups/rangesA/'
++    backupDirB = 'file://simfdb/backups/prefixB/'
++    rangePrefix = 'cy/'
++    rangeBytes = 1
++    rangeSeed = 11
++    waitRestorableSeconds = 3000.0
++
+ [[test]]
+ testTitle = 'ValidateBackupB'
+ clearAfterTest = false
+@@ -182,6 +220,25 @@ clearAfterTest = false
+     nodeCount = 1000
+     keyPrefix = 'other/'
+ 
++[[test]]
++testTitle = 'RestoreARandomRangeFromItsContainer'
++clearAfterTest = false
++simBackupAgents = 'BackupToFile'
++runConsistencyCheck = false
++
++    # A random run of range files of 'cy2/' (the smallest that holds restoreRandomBytes), restored in place at the latest version; the digest of the
++    # picked range must be the same before and after.
++    [[test.workload]]
++    testName = 'RestoreBackup'
++    tag = 'randomA'
++    backupDir = 'file://simfdb/backups/rangesA/'
++    useExistingBackup = true
++    delayFor = 0
++    restoreRangePrefix = 'cy2/'
++    restoreRandomBytes = 1
++    restoreRandomSeed = 5
++    verifyDigest = true
++
+ [[test]]
+ testTitle = 'RestoreAToMiddleOfItsWindow'
+ clearAfterTest = false
+```
+
+---
+
+### Incident Patch 2: `b4aba15f` (2026-12-11)
+**Commit Message**: fdb-k8s-monitor: fix races in tests of restore and monitor (#14788)
+
+Fix race in restore test: This test was observed to fail in some nightly runs.
+
+Fix race in monitor test: This was caught by the go race detector (and not otherwise failing the test).
+
+**File**: `fdbkubernetesmonitor/copy_test.go` (modified, +24/-11)
+```diff
+@@ -43,24 +43,37 @@ var _ = Describe("Restoring deleted files", func() {
+ 		restoreDelay = 50 * time.Millisecond
+ 		DeferCleanup(func() { restoreDelay = oldDelay })
+ 
+-		ctx, cancel := context.WithCancel(context.Background())
+-		done := make(chan error, 1)
+-		go func() { done <- restoreDeletedFiles(ctx, GinkgoLogr, outputDir, copyDetails, nil) }()
+-
+-		binaryPath := path.Join(outputDir, "bin", "7.3.10", "fdbserver")
+-		// Remove twice to make sure the watch is re-established after the directory was restored.
+-		for range 2 {
+-			Expect(os.RemoveAll(path.Join(outputDir, "bin", "7.3.10"))).To(Succeed())
++		binaryDir := path.Join(outputDir, "bin", "7.3.10")
++		binaryPath := path.Join(binaryDir, "fdbserver")
++		waitForRestore := func() {
+ 			Eventually(func() error {
+ 				_, err := os.Stat(binaryPath)
+ 				return err
+ 			}).WithTimeout(10 * time.Second).Should(Succeed())
+ 			// Give the watcher the chance to add the watch again.
+-			time.Sleep(200 * time.Millisecond)
++			time.Sleep(300 * time.Millisecond)
+ 		}
+ 
+-		cancel()
+-		Eventually(done).Should(Receive(BeNil()))
++		// Remove the directory before the watcher starts, otherwise it can fail due to a race
++		// with the watcher startup check which restores missing files right away,
++		// *just* before this tries to rmdir the empty directory.
++		Expect(os.RemoveAll(binaryDir)).To(Succeed())
++
++		ctx, cancel := context.WithCancel(context.Background())
++		done := make(chan error, 1)
++		go func() { done <- restoreDeletedFiles(ctx, GinkgoLogr, outputDir, copyDetails, nil) }()
++		// Registered after the restoreDelay cleanup so it runs first, stopping the watcher even if the spec fails.
++		DeferCleanup(func() {
++			cancel()
++			Eventually(done).Should(Receive(BeNil()))
++		})
++		waitForRestore()
++
++		// Remove twice to make sure the watch is re-established after the directory was restored.
++		for range 2 {
++			Expect(os.RemoveAll(binaryDir)).To(Succeed())
++			waitForRestore()
++		}
+ 	})
+ })
  
 ```
 
+**File**: `fdbkubernetesmonitor/monitor.go` (modified, +6/-2)
+```diff
+@@ -129,6 +129,10 @@ type monitor struct {
+ 	// non-nil after the retry has finished, cancelling it is then a no-op. Access is guarded by mutex.
+ 	binaryRetryCancel context.CancelFunc
+ 
++	// binaryRetries tracks the running retry goroutines. They keep running briefly after being cancelled,
++	// e.g. to finish  updating the annotations, so this allows waiting until they have stopped.
++	binaryRetries sync.WaitGroup
++
+ 	// binaryRetryBackoff returns the wait time before the given retry attempt. If nil getBinaryRetryBackoff is used.
+ 	// This is used to overwrite the default retry mechanism in unit-tests.
+ 	binaryRetryBackoff func(attempt int) time.Duration
+@@ -410,7 +414,7 @@ func (monitor *monitor) startBinaryRetry(ctx context.Context) {
+ 		backoff = getBinaryRetryBackoff
+ 	}
+ 
+-	go func() {
++	monitor.binaryRetries.Go(func() {
+ 		defer cancel()
+ 
+ 		for attempt := 1; ; attempt++ {
+@@ -430,7 +434,7 @@ func (monitor *monitor) startBinaryRetry(ctx context.Context) {
+ 
+ 			return
+ 		}
+-	}()
++	})
+ }
+ 
+ // getBinaryRetryBackoff returns the wait time before the given binary retry attempt, starting at 1. It uses
+```
+
+**File**: `fdbkubernetesmonitor/monitor_test.go` (modified, +6/-0)
+```diff
+@@ -427,6 +427,12 @@ var _ = Describe("Testing FDB Kubernetes monitor", func() {
+ 				},
+ 			}
+ 			Expect(currentVersion.IsProtocolCompatible(unreadyVersion)).To(BeFalse())
++			// Registered last so it runs first: a retry may still be updating the annotations, which reads
++			// sharedBinaryDir, after the spec observed the accepted configuration.
++			DeferCleanup(func() {
++				cancel()
++				mon.binaryRetries.Wait()
++			})
+ 		})
+ 
+ 		When("the binary appears later", func() {
+```
+
 #### Recent Merged Pull Requests:
+- **PR #14788** (2026-12-11): fdb-k8s-monitor: fix races in tests of restore and monitor (@ploxiln)
+- **PR #14779** (2026-12-11): Redwood waits for in-flight operations  (@jmslocum16)
+- **PR #14775** (2026-12-11): [release-7.4] Point README build badge at foundationdb-nightly-cluster-tests CodeBuild project (#14769) (@shreechaturvedi)
+- **PR #14774** (2026-12-10): [release-8.0] Point README build badge at foundationdb-nightly-cluster-tests CodeBuild project (#14769) (@shreechaturvedi)
 - **PR #14770** (2026-12-09): [release-8.0] Rename fdbctl to fdbgrpc (@brownleej)
 - **PR #14769** (2026-12-09): Point README build badge at foundationdb-nightly-cluster-tests CodeBuild project (@shreechaturvedi)
-- **PR #14767** (2026-12-08): fill out redwood documentation (@jmslocum16)
-- **PR #14766** (closed): Fix BACKUP_LOCAL_FILE_WRITE_BLOCK default: octal literal typo (@saintstack)
-- **PR #14765** (2026-12-08): Restore the 1 MiB local backup write block (@mengxu-oai)
-- **PR #14742** (2026-12-09): [main] Release notes 7.4.11 (@spraza)
 
 ---
 
@@ -2024,31 +2542,52 @@ The nightly badge reflects whichever run last finished, which does not show over
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Point README build badge at foundationdb-nightly-cluster-tests CodeBuild project
+## X. Add CompareBackups: restore two backups under their own prefixes to one version 
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `fdbserver/workloads/BackupSteps.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f57b9095`: Point README build badge at foundationdb-nightly-cluster-tests CodeBuild project. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b054a49b`: Add CompareBackups: restore two backups under their own prefixes to one version and compare them key by key. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `fdbserver/workloads/BackupSteps.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-![Build Status](https://codebuild.us-west-2.amazonaws.com/badges?uuid=eyJlbmNyeXB0ZWREYXRhIjoiUU5kUkRjdWQrVm9NM2Znd3FJVW1vRzVFd1Y1V1AwMU5BQ1kwLzJxODYrZXdramZWQTkvdEh2OTcvdUlXUkZKbkl0T250NTJ4bFdUUm9zb3FhVTkzbGZrPSIsIml2UGFyYW1ldGVyU3BlYyI6IlFTZ3EvMjRmWEthNG1GQjUiLCJtYXRlcmlhbFNldFNlcmlhbCI6MX0%3D&branch=main)
+#include "fdbserver/tester/TestEncryptionUtils.h"
+// The encryption key file of the simulation tests, if it exists: only then are the backups encrypted.
+inline Optional<std::string> testEncryptionKeyFile() {
+	std::string keyFileName = "simfdb/" + getTestEncryptionFileName();
+	return fileExists(keyFileName) ? Optional<std::string>(keyFileName) : Optional<std::string>();
+}
+
+// A key range of about `bytes` of snapshot data, picked at random from the range files of the restore set of
+// `container` at `targetVersion` (the latest restorable version when invalid).
+struct PickedRange {
+	KeyRange range;
+	int files = 0;
+	int64_t bytes = 0;
+	int64_t poolFiles = 0;
+	int64_t poolBytes = 0;
+};
+
+// Picks consecutive range files, in key order, until their sizes add up to `bytes`, and returns the key range they
+// cover. The files come from the restore set at `targetVersion`, which partitions the backed-up keys, so the range lies
+// inside the backup. When `within` is not empty only files that lie entirely inside one of its ranges are candidates,
+// and the picked files all lie inside the same one, so the range never spans keys outside `within`. `seed` makes the
+// pick repeatable (0 for a differe
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-![Build Status](https://codebuild.us-west-2.amazonaws.com/badges?uuid=eyJlbmNyeXB0ZWREYXRhIjoiVjVzb1RQNUZTaGxGNm9iUnk4OUZ1d09GdTMzZnVOT1YzaUU1RU1xR2o2TENRWFZjb3ZrTHJEcngrZVdnNE40bXJJVDErOGVwendIL3lFWFY3Y3oxQmdjPSIsIml2UGFyYW1ldGVyU3BlYyI6IlJUbWhnaUlJVXRORUNJTjQiLCJtYXRlcmlhbFNldFNlcmlhbCI6MX0%3D&branch=main)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f57b9095` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b054a49b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

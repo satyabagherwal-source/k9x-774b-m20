@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T04:23:38.272Z",
+  "last_updated": "2026-12-12T04:37:47.382Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-12T03:59:56.429Z",
@@ -4128,7 +4128,7 @@
       "staged_for_review": 1
     },
     "goss-org-goss-learnings.md": {
-      "processed_at": "2026-12-07T08:44:09.695Z",
+      "processed_at": "2026-12-12T04:37:45.143Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4746,9 +4746,19 @@
       "processed_at": "2026-12-12T03:11:00.959Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "hf-ace-music-ace-music-v1-flash-learnings.md": {
+      "processed_at": "2026-12-12T04:37:40.547Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
+    },
+    "anshpay-simbox-learnings.md": {
+      "processed_at": "2026-12-12T04:37:41.731Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9984,
-  "total_canonical_promoted": 893,
-  "total_staged_for_review": 7404
+  "total_dossiers_evaluated": 9987,
+  "total_canonical_promoted": 894,
+  "total_staged_for_review": 7406
 }

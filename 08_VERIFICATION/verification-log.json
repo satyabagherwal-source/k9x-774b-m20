@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-7MBV",
-    "timestamp": "2026-12-10T05:27:06.187Z",
-    "repository": "vespa-engine/vespa",
-    "learningId": "learn-github-vespa-engine-vespa",
-    "contentHash": "1ffc1fb10efdffdd6dab92681b97e5dc443604fc4d5fa6eef6313d8455775f92",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-LEUF",
-    "timestamp": "2026-12-10T05:37:49.671Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "17fd0d652c92df18b86f521235f8d20f1fa41efdc2a7671a6c8bf62dc1ff5495",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-O853",
-    "timestamp": "2026-12-10T05:40:00.951Z",
-    "repository": "unsloth/Qwen3.8-27B-GGUF",
-    "learningId": "learn-huggingface-unsloth-qwen3-8-27b-gguf",
-    "contentHash": "67016751cf445fec1be9f7985589fdca12429bdbc07377d324a512f9f9bd2a76",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-44I8",
-    "timestamp": "2026-12-10T05:52:22.736Z",
-    "repository": "strata-engine/Qwen4-35B-A3B-Strata",
-    "learningId": "learn-huggingface-strata-engine-qwen4-35b-a3b-strata",
-    "contentHash": "8e49316372bf6da091e83ec93df2488280a336b550d5aca2861443ffaf7e4032",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-45H6",
     "timestamp": "2026-12-10T05:52:23.994Z",
     "repository": "1Password/typeshare",
@@ -7490,6 +7430,66 @@
     "repository": "rqlite/rqlite",
     "learningId": "learn-github-rqlite-rqlite",
     "contentHash": "18d04226420a1494345fb69e5d1b06b60e390982090b5cc2d99ebbb614ed9a5d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-ADDC",
+    "timestamp": "2026-12-12T04:36:35.760Z",
+    "repository": "ACE-Music/ACE-Music-V1-Flash",
+    "learningId": "learn-huggingface-ace-music-ace-music-v1-flash",
+    "contentHash": "584822c1df4d01bbb7ba2c07be8bcd8f2f382c88d5546582805af3fd97bf8909",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-AJKC",
+    "timestamp": "2026-12-12T04:36:43.789Z",
+    "repository": "anshpay/simbox",
+    "learningId": "learn-github-anshpay-simbox",
+    "contentHash": "2ed0faa03346379565e31165beed942efcd75e73b23ec1bad25ec994d6b59777",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-AN4E",
+    "timestamp": "2026-12-12T04:36:48.398Z",
+    "repository": "goss-org/goss",
+    "learningId": "learn-github-goss-org-goss",
+    "contentHash": "2a79989d6c3cd3ad4c38a86aa743baf197c4fd3173f6714e8f62f870655802b1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-AR5Q",
+    "timestamp": "2026-12-12T04:36:53.630Z",
+    "repository": "apple/foundationdb",
+    "learningId": "learn-github-apple-foundationdb",
+    "contentHash": "0a4a523c9bc08fac82752a75d4cff50b44cdf5d38f388186d00e2bfd17daccd9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

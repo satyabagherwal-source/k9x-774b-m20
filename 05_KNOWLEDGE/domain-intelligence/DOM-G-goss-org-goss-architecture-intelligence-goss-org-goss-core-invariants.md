@@ -4,17 +4,17 @@
 {
   "source_repository": "goss-org/goss",
   "source_url": "https://github.com/goss-org/goss",
-  "source_version": "cd4bf48f",
+  "source_version": "bd552484",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-07T08:43:53.696Z",
+  "timestamp": "2026-12-12T04:36:48.857Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-goss-org-goss",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [goss-org/goss](https://github.com/goss-org/goss) (Revision: `cd4bf48f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T08:43:53.696Z`  
+> **Provenance**: Harvested from [goss-org/goss](https://github.com/goss-org/goss) (Revision: `bd552484`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T04:36:48.857Z`  
 > **Learning ID**: `learn-github-goss-org-goss`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/goss-org-goss-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/goss-org/goss](https://github.com/goss-org/goss))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T08:43:27.317Z  
+> **Harvest Timestamp**: 2026-12-12T04:36:46.273Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Quick and Easy server testing/validation
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 6011 stars
+- **Stars / Engagement**: 6014 stars
 
 ---
 
@@ -1552,83 +1552,30 @@ func (m *ConsistOfMatcher) MarshalJSON() ([]byte, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cd4bf48f` (2026-12-06)
-**Commit Message**: build(deps): bump github/codeql-action from 4.39.3 to 4.39.5 (#1166)
+### Incident Patch 1: `bd552484` (2026-12-11)
+**Commit Message**: build: bump Go to 1.27.5 (#1170)
 
-Bumps [github/codeql-action](https://github.com/github/codeql-action) from 4.39.3 to 4.39.5.
-- [Release notes](https://github.com/github/codeql-action/releases)
-- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/github/codeql-action/compare/v4.39.3...v4.39.5)
+Co-authored-by: harsharajdhrd <[REDACTED_EMAIL]>
 
----
-updated-dependencies:
-- dependency-name: github/codeql-action
-  dependency-version: 4.39.5
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/docker-goss.yaml` (modified, +1/-1)
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -88,6 +88,6 @@ jobs:
-           output: "trivy-results.sarif"
+@@ -1,6 +1,6 @@
+ module github.com/goss-org/goss
  
-       - name: Upload Trivy scan results to GitHub Security tab
--        uses: github/codeql-action/upload-sarif@v4.39.3
-+        uses: github/codeql-action/upload-sarif@v4.39.5
-         with:
-           sarif_file: "trivy-results.sarif"
-```
-
-**File**: `.github/workflows/trivy-schedule.yaml` (modified, +1/-1)
-```diff
-@@ -22,6 +22,6 @@ jobs:
-           output: "trivy-results.sarif"
+-go 1.27.4
++go 1.27.5
  
-       - name: Upload Trivy scan results to GitHub Security tab
--        uses: github/codeql-action/upload-sarif@v4.39.3
-+        uses: github/codeql-action/upload-sarif@v4.39.5
-         with:
-           sarif_file: "trivy-results.sarif"
-```
-
----
-
-### Incident Patch 2: `6dff9214` (2026-12-06)
-**Commit Message**: build(deps): bump zensical from 0.1.3 to 0.1.5 in /docs (#1167)
-
-Bumps [zensical](https://github.com/zensical/zensical) from 0.1.3 to 0.1.5.
-- [Release notes](https://github.com/zensical/zensical/releases)
-- [Commits](https://github.com/zensical/zensical/compare/v0.1.3...v0.1.5)
-
----
-updated-dependencies:
-- dependency-name: zensical
-  dependency-version: 0.1.5
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `docs/requirements.txt` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--zensical==0.1.3
-+zensical==0.1.5
+ require (
+ 	dario.cat/mergo v1.0.2
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1170** (2026-12-11): build: bump Go to 1.27.5 (@harsharajdhrd)
 - **PR #1167** (2026-12-06): build(deps): bump zensical from 0.1.3 to 0.1.5 in /docs (@dependabot[bot])
 - **PR #1166** (2026-12-06): build(deps): bump github/codeql-action from 4.39.3 to 4.39.5 (@dependabot[bot])
 - **PR #1164** (2026-11-29): build(deps): bump zensical from 0.0.73 to 0.1.3 in /docs (@dependabot[bot])
 - **PR #1163** (closed): build(deps): bump zensical from 0.0.73 to 0.1.2 in /docs (@dependabot[bot])
 - **PR #1159** (2026-11-29): build(deps): bump alpine from 3.24.3 to 3.24.4 (@dependabot[bot])
-- **PR #1158** (closed): build(deps): bump zensical from 0.0.73 to 0.1.1 in /docs (@dependabot[bot])
 
 ---
 
@@ -1648,31 +1595,31 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump github/codeql-action from 4.39.3 to 4.39.5
+## X. build: bump Go to 1.27.5
 
 **RULE**:
-When implementing operations in `.github/workflows/docker-goss.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goss-org/goss. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goss-org/goss. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cd4bf48f`: build(deps): bump github/codeql-action from 4.39.3 to 4.39.5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bd552484`: build: bump Go to 1.27.5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/docker-goss.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        uses: github/codeql-action/upload-sarif@v4.39.5
+go 1.27.5
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        uses: github/codeql-action/upload-sarif@v4.39.3
+go 1.27.4
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cd4bf48f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bd552484` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

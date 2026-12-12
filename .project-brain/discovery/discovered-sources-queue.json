@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-12T04:23:36.720Z",
+  "updated_at": "2026-12-12T04:37:42.663Z",
   "stats": {
-    "total_discovered": 17312,
-    "approved_pending_harvest": 16453,
+    "total_discovered": 17318,
+    "approved_pending_harvest": 16459,
     "harvested_count": 0,
     "rejected_count": 859,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16420,
+      "COMMUNITY_AND_EXPERT": 16426,
       "OFFICIAL_DOCUMENTATION": 518,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 9,
@@ -374881,6 +374881,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
         "fileName": "rqlite-rqlite-learnings.md"
+      }
+    },
+    "SRC-225B05DDA418": {
+      "id": "SRC-225B05DDA418",
+      "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+      "title": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T04:37:40.640Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ace-music-ace-music-v1-flash-learnings.md",
+        "fileName": "hf-ace-music-ace-music-v1-flash-learnings.md"
+      }
+    },
+    "SRC-11A36E02D8C7": {
+      "id": "SRC-11A36E02D8C7",
+      "url": "https://github.com/anshpay/simbox",
+      "title": "https://github.com/anshpay/simbox",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T04:37:41.832Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/anshpay-simbox-learnings.md",
+        "fileName": "anshpay-simbox-learnings.md"
+      }
+    },
+    "SRC-EDE58D540EEE": {
+      "id": "SRC-EDE58D540EEE",
+      "url": "https://github.com/x86sim/x86sim/releases/download/v0.12.6/archive.tar.gz",
+      "title": "https://github.com/x86sim/x86sim/releases/download/v0.12.6/archive.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T04:37:42.036Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/anshpay-simbox-learnings.md",
+        "fileName": "anshpay-simbox-learnings.md"
+      }
+    },
+    "SRC-A238C1E7C1D6": {
+      "id": "SRC-A238C1E7C1D6",
+      "url": "https://api.github.com/repos/x86sim/x86sim/releases",
+      "title": "https://api.github.com/repos/x86sim/x86sim/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T04:37:42.256Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/anshpay-simbox-learnings.md",
+        "fileName": "anshpay-simbox-learnings.md"
+      }
+    },
+    "SRC-A2925FCA541C": {
+      "id": "SRC-A2925FCA541C",
+      "url": "https://github.com/steelbrain/reims-vgpu/releases/download/v1.0.0/a.tar.gz",
+      "title": "https://github.com/steelbrain/reims-vgpu/releases/download/v1.0.0/a.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T04:37:42.462Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/anshpay-simbox-learnings.md",
+        "fileName": "anshpay-simbox-learnings.md"
+      }
+    },
+    "SRC-D53122ABDD76": {
+      "id": "SRC-D53122ABDD76",
+      "url": "https://github.com/x86sim/x86sim/releases/download/v0.12.6/SHA256SUMS",
+      "title": "https://github.com/x86sim/x86sim/releases/download/v0.12.6/SHA256SUMS",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T04:37:42.663Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/anshpay-simbox-learnings.md",
+        "fileName": "anshpay-simbox-learnings.md"
       }
     }
   }

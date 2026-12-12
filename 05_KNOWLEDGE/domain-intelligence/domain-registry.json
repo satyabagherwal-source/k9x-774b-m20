@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T04:23:37.624Z",
-  "total_records": 3868,
+  "last_updated": "2026-12-12T04:37:46.526Z",
+  "total_records": 3873,
   "domains": {
     "A": {
       "total": 38,
@@ -111,7 +111,7 @@
       ]
     },
     "D": {
-      "total": 1325,
+      "total": 1328,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1437,7 +1437,10 @@
         "DOM-D-FE56655B",
         "domain_intelligence-research-knowledge-intelligence-facebook-universal-brain-base-core-invariants",
         "DOM-D-58FB3C79",
-        "domain_intelligence-research-knowledge-intelligence-hf-facebook-universal-brain-base-learnings-core-"
+        "domain_intelligence-research-knowledge-intelligence-hf-facebook-universal-brain-base-learnings-core-",
+        "domain_intelligence-research-knowledge-intelligence-ace-music-ace-music-v1-flash-core-invariants",
+        "DOM-D-474BE051",
+        "domain_intelligence-research-knowledge-intelligence-hf-ace-music-ace-music-v1-flash-learnings-core-i"
       ]
     },
     "E": {
@@ -1626,7 +1629,7 @@
       ]
     },
     "G": {
-      "total": 612,
+      "total": 614,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2239,7 +2242,9 @@
         "domain_intelligence-architecture-intelligence-droidrun-mobilerun-core-invariants",
         "domain_intelligence-architecture-intelligence-droidrun-mobilerun-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-skytable-skytable-core-invariants",
-        "domain_intelligence-architecture-intelligence-skytable-skytable-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-skytable-skytable-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-anshpay-simbox-core-invariants",
+        "domain_intelligence-architecture-intelligence-anshpay-simbox-learnings-core-invariants"
       ]
     },
     "H": {
@@ -17892,8 +17897,8 @@
       "title": "Quality & Verification Intelligence: apple/foundationdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apple-foundationdb-quality-verification-intelligence-apple-foundationdb-core-inv.md",
       "repository": "apple/foundationdb",
-      "content_hash": "828843077ec4d3c0f72f59f2e112c7842946d4d85064ff71f6be8e7d78181aa3",
-      "created_at": "2026-12-10T02:01:48.195Z"
+      "content_hash": "645953ed4acbf11e34d39ec38336401d80f472d88d2a98805f0858ca31219c54",
+      "created_at": "2026-12-12T04:36:54.488Z"
     },
     "DOM-F-0C4992D6": {
       "record_id": "DOM-F-0C4992D6",
@@ -52281,8 +52286,8 @@
       "title": "Architecture Intelligence: goss-org/goss Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-goss-org-goss-architecture-intelligence-goss-org-goss-core-invariants.md",
       "repository": "goss-org/goss",
-      "content_hash": "9b3566fd407d55722540218e870c4268dc7b923a10cf1eebb06f5f923a9bfa95",
-      "created_at": "2026-12-07T08:43:53.988Z"
+      "content_hash": "1a3513de5893f81780af6441d20fcf5610457d9c52c8ba7815638e50b5ec097b",
+      "created_at": "2026-12-12T04:36:49.378Z"
     },
     "domain_intelligence-architecture-intelligence-goss-org-goss-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-goss-org-goss-learnings-core-invariants",
@@ -52290,8 +52295,8 @@
       "title": "Architecture Intelligence: goss-org-goss-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-goss-org-goss-learnings-architecture-intelligence-goss-org-goss-learnings-core-i.md",
       "repository": "goss-org-goss-learnings",
-      "content_hash": "15e4928d7deedd46d6541879811dec57809d331f79affa1277a1fb95e20d2b68",
-      "created_at": "2026-12-07T08:44:11.015Z"
+      "content_hash": "b6d4eea21d09c8bf2ccf32615535463efe378ba9478b89e026aebc2b684f81da",
+      "created_at": "2026-12-12T04:37:46.526Z"
     },
     "DOM-L-BAA30567": {
       "record_id": "DOM-L-BAA30567",
@@ -68120,6 +68125,84 @@
       "repository": "meshery-meshery-learnings",
       "content_hash": "4984127ff9603261e22d77696cc3665e654b1f7e9454b48d293e64cc66820637",
       "created_at": "2026-12-12T03:35:56.645Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-ace-music-ace-music-v1-flash-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-ace-music-ace-music-v1-flash-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: ACE-Music/ACE-Music-V1-Flash Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ace-music-ace-music-v1-flash-research-knowledge-intelligence-ace-music-ace-mu.md",
+      "repository": "ACE-Music/ACE-Music-V1-Flash",
+      "content_hash": "f3931a973e353facfa787aee0adcdd1981f2c0446bccaaf2546b6a5af32fd7cc",
+      "created_at": "2026-12-12T04:36:36.189Z"
+    },
+    "domain_intelligence-architecture-intelligence-anshpay-simbox-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-anshpay-simbox-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: anshpay/simbox Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-anshpay-simbox-architecture-intelligence-anshpay-simbox-core-invariants.md",
+      "repository": "anshpay/simbox",
+      "content_hash": "d8e48c26398f781d6062309a65a5aeed12a5a1ec46147640761a4c94d9914313",
+      "created_at": "2026-12-12T04:36:44.720Z"
+    },
+    "DOM-D-474BE051": {
+      "record_id": "DOM-D-474BE051",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): ACE-Music/ACE-Music-V1-Flash",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ace-music-ace-music-v1-flash-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/ACE-Music/ACE-Music-V1-Flash](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash))  \n> **Source Version**: `hf-ace-music`  \n> **License**: Open-",
+      "content_hash": "cfcd49caf5449f059d4963de7aeeb4eb989bb67fa9119928a6e3083b7972d87c",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ace-music-ace-music-v1-flash-learnings.md`  \n> **Source**: huggingface ([https:// -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ace-music-ace-music-v1-flash-learnings.md`  \n> **Source**: huggingface ([https://",
+      "provenance": {
+        "source_uri": "project://hf-ace-music-ace-music-v1-flash/hf-ace-music-ace-music-v1-flash-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T04:36:58.025Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ace-music-ace-music-v1-flash)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-ace-music-ace-music-v1-flash"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-12T04:37:40.465Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-ace-music-ace-music-v1-flash-learnings-core-i": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ace-music-ace-music-v1-flash-learnings-core-i",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-ace-music-ace-music-v1-flash-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ace-music-ace-music-v1-flash-learnings-research-knowledge-intelligence-hf-ace.md",
+      "repository": "hf-ace-music-ace-music-v1-flash-learnings",
+      "content_hash": "d86e830ca173457c720e0041aa075558356b41810a2cfde72d5ae8821d4b17ee",
+      "created_at": "2026-12-12T04:37:41.235Z"
+    },
+    "domain_intelligence-architecture-intelligence-anshpay-simbox-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-anshpay-simbox-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: anshpay-simbox-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-anshpay-simbox-learnings-architecture-intelligence-anshpay-simbox-learnings-core.md",
+      "repository": "anshpay-simbox-learnings",
+      "content_hash": "f2db01db7e181e2de31a77d880abab4e1756bd7511e470552c79e3968c9b6ea8",
+      "created_at": "2026-12-12T04:37:43.888Z"
     }
   }
 }

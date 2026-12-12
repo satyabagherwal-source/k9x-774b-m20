@@ -18312,3 +18312,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-pablodawson-minimax-h3-360-orbit-lora` | `https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA` | `hf-pabloda` | Multi-dimensional audit evidence | 2026-12-12T04:23:13.632Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `51e70ec1` | Multi-dimensional audit evidence | 2026-12-12T04:23:26.825Z |
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `2c050ceb` | Multi-dimensional audit evidence | 2026-12-12T04:23:28.367Z |
+| `learn-huggingface-ace-music-ace-music-v1-flash` | `https://huggingface.co/ACE-Music/ACE-Music-V1-Flash` | `hf-ace-mus` | Multi-dimensional audit evidence | 2026-12-12T04:36:35.767Z |
+| `learn-github-anshpay-simbox` | `https://github.com/anshpay/simbox` | `deb97480` | Multi-dimensional audit evidence | 2026-12-12T04:36:43.797Z |
+| `learn-github-goss-org-goss` | `https://github.com/goss-org/goss` | `bd552484` | Multi-dimensional audit evidence | 2026-12-12T04:36:48.405Z |
+| `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `b054a49b` | Multi-dimensional audit evidence | 2026-12-12T04:36:53.638Z |
+| `learn-dom-d-474be051` | `project://hf-ace-music-ace-music-v1-flash` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ace-music-ace-music-v1-flash-learnings.md` | 2026-12-12T04:37:40.547Z |
