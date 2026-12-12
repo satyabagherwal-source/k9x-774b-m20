@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T16:54:19.791Z",
+  "last_updated": "2026-12-12T17:09:22.599Z",
   "total_records": 3932,
   "domains": {
     "A": {
@@ -9675,8 +9675,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "095ed674bad9a5be4b8d767cc7ae0a3914c1340fec9b0698d7db8f7948a5db35",
-      "created_at": "2026-12-12T10:30:40.724Z"
+      "content_hash": "851ae6b9bc647d9bf00051fa6ceb1f11e1d6494a6c93e72fcbeb044dcbbd3642",
+      "created_at": "2026-12-12T17:09:16.297Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -9693,8 +9693,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "1915a1211bbe52cfbcfe33273cb411aa36505f46ce3e8d93a29bc2474df203d8",
-      "created_at": "2026-12-12T04:23:34.480Z"
+      "content_hash": "2827d9a4d1c10c5ae9dc303f6830f20895b1d3bdf3f93ea3eb699c3a789a1615",
+      "created_at": "2026-12-12T17:09:22.599Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -19111,8 +19111,8 @@
       "title": "Technical Construction Intelligence: google/tcmalloc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-tcmalloc-technical-construction-intelligence-google-tcmalloc-core-invaria.md",
       "repository": "google/tcmalloc",
-      "content_hash": "7c1a0dfd03d7b5cd3c5656c58894a7509d9ff3a1037d76c3196e750350b5334f",
-      "created_at": "2026-12-10T09:07:17.879Z"
+      "content_hash": "ca9d357824b35099618a3818c43ca1a2d756fcc0dd9098c0350fd5db8afb1048",
+      "created_at": "2026-12-12T17:09:05.207Z"
     },
     "domain_intelligence-technical-construction-intelligence-open-ani-animeko-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-open-ani-animeko-core-invariants",
@@ -19129,8 +19129,8 @@
       "title": "Technical Construction Intelligence: google-tcmalloc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-tcmalloc-learnings-technical-construction-intelligence-google-tcmalloc-le.md",
       "repository": "google-tcmalloc-learnings",
-      "content_hash": "110c39ebc72ae7b2a7972d1aa1b7f6c0554604873280d46feb71cd5b3dc3fc43",
-      "created_at": "2026-12-10T09:07:27.576Z"
+      "content_hash": "e665b6d6441212032474496cb7054d8507fa4cf72265b49fd1b77cb541298c8c",
+      "created_at": "2026-12-12T17:09:20.688Z"
     },
     "DOM-D-301C83AD": {
       "record_id": "DOM-D-301C83AD",
@@ -35446,8 +35446,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM2.5-24B-A2B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm2-5-24b-a2b-gguf-research-knowledge-intelligence-liquidai-lfm2-5-.md",
       "repository": "LiquidAI/LFM2.5-24B-A2B-GGUF",
-      "content_hash": "df6f2b1ed39878c50f1b0394d712712ff1a65286d76c6170af27a68ec2712cd6",
-      "created_at": "2026-12-02T10:05:52.260Z"
+      "content_hash": "78e1b7f447d1aa94f0fd73cb15ddd2ddb7d0ff695d1171f7e09d590668533e75",
+      "created_at": "2026-12-12T17:09:02.084Z"
     },
     "DOM-D-B8ECD4B4": {
       "record_id": "DOM-D-B8ECD4B4",
@@ -35497,8 +35497,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm2.5-24b-a2b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm2-5-24b-a2b-gguf-learnings-research-knowledge-intelligence-hf-liq.md",
       "repository": "hf-liquidai-lfm2.5-24b-a2b-gguf-learnings",
-      "content_hash": "e60cb1e6937a684babac556315427f4ff242f6b3852848a4863dc61ad20fcd78",
-      "created_at": "2026-12-02T10:06:06.993Z"
+      "content_hash": "1f4db0682f429441ba157e8c1aa3c9a16b384c26ee9d3dfc996bd4985f52fb72",
+      "created_at": "2026-12-12T17:09:21.589Z"
     },
     "domain_intelligence-technical-construction-intelligence-pola-rs-polars-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-pola-rs-polars-core-invariants",

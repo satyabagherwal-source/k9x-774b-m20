@@ -1525,8 +1525,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF",
     "sourceVersion": "hf-liquidai-lfm2.5-24b-a2b-gguf",
     "license": "Open-Source",
-    "contentHash": "e27d5906abf359140b5e7bcd2a381b437e10eacf8f89cb1effef6ad33bd7c4e9",
-    "lastHarvestedAt": "2026-12-06T08:10:59.978Z",
+    "contentHash": "bb62d335d96cce418ab20ca34c5df6660b36442dfcac438cb5534de8fe8cf352",
+    "lastHarvestedAt": "2026-12-12T17:09:01.756Z",
     "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf"
   },
   "amplifthq-openmeld": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "13346c24",
+    "sourceVersion": "3b58f53e",
     "license": "Apache-2.0",
-    "contentHash": "f7ddf17c752d9f8060855858b63e1bdaa7b888cb01412eb06baebf1f6b059afa",
-    "lastHarvestedAt": "2026-12-12T10:30:39.966Z",
+    "contentHash": "6b152071f8b9899594b60f4c88606670c1a7f564bd3799a02f711cfc2523b01e",
+    "lastHarvestedAt": "2026-12-12T17:09:15.679Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -7683,10 +7683,10 @@
     "repository": "google/tcmalloc",
     "platform": "github",
     "sourceUrl": "https://github.com/google/tcmalloc",
-    "sourceVersion": "6708d92a",
+    "sourceVersion": "0c30c0f9",
     "license": "Apache-2.0",
-    "contentHash": "35491f57124c5e800e9c990196fb73c4645ccbc388163ef5444f23620d9caf80",
-    "lastHarvestedAt": "2026-12-10T09:07:17.126Z",
+    "contentHash": "4e448d4d1cf883f085c725ee02f07e0b8c25f43bd9d0c95741e635f5b60962c1",
+    "lastHarvestedAt": "2026-12-12T17:09:04.582Z",
     "learningId": "learn-github-google-tcmalloc"
   },
   "russhwolf-multiplatform-settings": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T16:54:19.398Z",
+  "last_updated": "2026-12-12T17:09:22.294Z",
   "directives": [
     {
       "id": "CD-001",
@@ -139685,6 +139685,46 @@
       "source_repo": "darrylmorley-whatcable",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-AB00D7-mirror-from-private-6795e28d-.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-6ELY",
+      "directive_title": "Support running under unusual floating-point modes.",
+      "source_repo": "google-tcmalloc-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6ELY-support-running-under-unusual-floating-point-modes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-6G39",
+      "directive_title": "workflows/netperf: Cover KPR with tunneling, IPsec, WireGuard",
+      "source_repo": "cilium-cilium-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6G39-workflows-netperf-cover-kpr-with-tunneling-ipsec-wireguard.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-REV-6379AC",
+      "directive_title": "Support running under unusual floating-point modes.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "google-tcmalloc",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6379AC-support-running-under-unusual-floating-p.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-REV-65A0DA",
+      "directive_title": "workflows/netperf: Cover KPR with tunneling, IPsec, WireGuard",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "cilium-cilium",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-65A0DA-workflows-netperf-cover-kpr-with-tunneli.md",
       "staged_date": "2026-12-12"
     }
   ]

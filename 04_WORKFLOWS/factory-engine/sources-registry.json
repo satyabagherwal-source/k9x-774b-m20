@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T16:54:15.867Z",
-    "lastVerified": "2026-12-12T16:54:15.867Z",
+    "lastChecked": "2026-12-12T17:09:19.349Z",
+    "lastVerified": "2026-12-12T17:09:19.349Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -194,9 +194,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-12T16:15:08.294Z",
+    "lastChecked": "2026-12-12T17:09:12.986Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-12T16:15:08.294Z"
+    "lastVerified": "2026-12-12T17:09:12.986Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1404,9 +1404,9 @@
   "seaql-sea-orm": {
     "name": "sea-orm",
     "officialUrl": "https://github.com/SeaQL/sea-orm",
-    "lastChecked": "2026-12-11T16:11:53.210Z",
+    "lastChecked": "2026-12-12T17:09:10.523Z",
     "revisionIdentifier": "568447b0",
-    "lastVerified": "2026-12-11T16:11:53.210Z"
+    "lastVerified": "2026-12-12T17:09:10.523Z"
   },
   "falkordb-falkordb": {
     "name": "FalkorDB",
@@ -1699,14 +1699,14 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-12T10:30:38.015Z",
-    "lastVerified": "2026-12-12T10:30:38.015Z",
+    "lastChecked": "2026-12-12T17:09:14.072Z",
+    "lastVerified": "2026-12-12T17:09:14.072Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
-    "contentHash": "f7ddf17c752d9f8060855858b63e1bdaa7b888cb01412eb06baebf1f6b059afa",
+    "contentHash": "6b152071f8b9899594b60f4c88606670c1a7f564bd3799a02f711cfc2523b01e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2146,9 +2146,9 @@
   "authzed-spicedb": {
     "name": "spicedb",
     "officialUrl": "https://github.com/authzed/spicedb",
-    "lastChecked": "2026-12-11T18:13:30.588Z",
+    "lastChecked": "2026-12-12T17:09:05.851Z",
     "revisionIdentifier": "6aacfc9e",
-    "lastVerified": "2026-12-11T18:13:30.588Z"
+    "lastVerified": "2026-12-12T17:09:05.851Z"
   },
   "rosenpass-rosenpass": {
     "name": "rosenpass",
@@ -8003,5 +8003,46 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "google-tcmalloc": {
+    "name": "google/tcmalloc",
+    "officialUrl": "https://github.com/google/tcmalloc",
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-12T17:09:02.947Z",
+    "lastVerified": "2026-12-12T17:09:02.947Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-google-tcmalloc",
+    "contentHash": "4e448d4d1cf883f085c725ee02f07e0b8c25f43bd9d0c95741e635f5b60962c1",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-liquidai-lfm2.5-24b-a2b-gguf": {
+    "name": "LiquidAI/LFM2.5-24B-A2B-GGUF",
+    "officialUrl": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T17:09:00.831Z",
+    "lastVerified": "2026-12-12T17:09:00.831Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
+    "contentHash": "bb62d335d96cce418ab20ca34c5df6660b36442dfcac438cb5534de8fe8cf352",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "xcodesorg-xcodesapp": {
+    "name": "XcodesApp",
+    "officialUrl": "https://github.com/XcodesOrg/XcodesApp",
+    "lastChecked": "2026-12-12T17:09:03.204Z",
+    "revisionIdentifier": "3231e33a",
+    "lastVerified": "2026-12-12T17:09:03.204Z"
   }
 }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T16:54:20.090Z",
+  "last_updated": "2026-12-12T17:09:22.871Z",
   "total_verified_learnings": 9298,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34717,
+  "total_items": 34721,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "13346c24",
-      "content_hash": "095ed674bad9a5be4b8d767cc7ae0a3914c1340fec9b0698d7db8f7948a5db35",
+      "source_version": "3b58f53e",
+      "content_hash": "851ae6b9bc647d9bf00051fa6ceb1f11e1d6494a6c93e72fcbeb044dcbbd3642",
       "domain_letter": "B",
-      "persisted_at": "2026-12-12T10:30:40.724Z"
+      "persisted_at": "2026-12-12T17:09:16.297Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112010,10 +112010,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "13346c24",
-      "content_hash": "1c0cc73c8423f6fb15b3635ccd45a862c8530650402dbef96f13e4be7d72390d",
+      "source_version": "3b58f53e",
+      "content_hash": "efc9d089eccb58fcb6f6f216ebe38dbab7a5d7e6ab5aec721902109ad92ecd33",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T10:30:41.112Z"
+      "persisted_at": "2026-12-12T17:09:16.570Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112035,9 +112035,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "1915a1211bbe52cfbcfe33273cb411aa36505f46ce3e8d93a29bc2474df203d8",
+      "content_hash": "2827d9a4d1c10c5ae9dc303f6830f20895b1d3bdf3f93ea3eb699c3a789a1615",
       "domain_letter": "B",
-      "persisted_at": "2026-12-12T04:23:34.480Z"
+      "persisted_at": "2026-12-12T17:09:22.599Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112047,9 +112047,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "c0062fe36452a34c775bf23f7ff1ad4305fee70ab2f56dc0cc85acffc7d7184f",
+      "content_hash": "81fc3103bfddbf768c905e03779696d1478f0013ff346825bc3b2292239e9e2f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T04:23:34.828Z"
+      "persisted_at": "2026-12-12T17:09:22.871Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -215148,8 +215148,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "13346c24",
-      "content_hash": "f7ddf17c752d9f8060855858b63e1bdaa7b888cb01412eb06baebf1f6b059afa",
+      "source_version": "3b58f53e",
+      "content_hash": "6b152071f8b9899594b60f4c88606670c1a7f564bd3799a02f711cfc2523b01e",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -215482,6 +215482,11 @@
           "number": 13668,
           "title": "pkg/datapath/linux/routing/reconciler: use retry blocks in script tests",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13729,
+          "title": "workflows/netperf: Cover KPR with tunneling, IPsec, WireGuard",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215489,7 +215494,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T10:30:39.477Z",
+      "verified_at": "2026-12-12T17:09:15.333Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244905,8 +244910,8 @@
       "slug": "google-tcmalloc",
       "platform": "github",
       "source_url": "https://github.com/google/tcmalloc",
-      "source_version": "6708d92a",
-      "content_hash": "35491f57124c5e800e9c990196fb73c4645ccbc388163ef5444f23620d9caf80",
+      "source_version": "0c30c0f9",
+      "content_hash": "4e448d4d1cf883f085c725ee02f07e0b8c25f43bd9d0c95741e635f5b60962c1",
       "dossier_path": "07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
       "promoted_rules": [
@@ -244994,6 +244999,11 @@
           "number": 13325,
           "title": "Add TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION experiment to set min_hot_access_hint",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13728,
+          "title": "Support running under unusual floating-point modes.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245001,7 +245011,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T09:07:16.688Z",
+      "verified_at": "2026-12-12T17:09:04.234Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245043,10 +245053,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-tcmalloc-technical-construction-intelligence-google-tcmalloc-core-invaria.md",
       "title": "Technical Construction Intelligence: google/tcmalloc Core Invariants",
       "repository": "google/tcmalloc",
-      "source_version": "6708d92a",
-      "content_hash": "7c1a0dfd03d7b5cd3c5656c58894a7509d9ff3a1037d76c3196e750350b5334f",
+      "source_version": "0c30c0f9",
+      "content_hash": "ca9d357824b35099618a3818c43ca1a2d756fcc0dd9098c0350fd5db8afb1048",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T09:07:17.879Z"
+      "persisted_at": "2026-12-12T17:09:05.207Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc",
@@ -245055,10 +245065,10 @@
       "relative_path": "08_VERIFICATION/google-tcmalloc-verification-protocol-empirical-defect-shield-for-google-tcmallo.md",
       "title": "Verification Protocol: Empirical Defect Shield for google/tcmalloc",
       "repository": "google/tcmalloc",
-      "source_version": "6708d92a",
-      "content_hash": "903548e7c515b77bd275d6bdcaf8820bda6d99192886b307979a0c17383b8030",
+      "source_version": "0c30c0f9",
+      "content_hash": "89c5b1753e656a292a0b14e054724296cf1a0d38d6ca21c3d9309864ff80f6bd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T09:07:18.166Z"
+      "persisted_at": "2026-12-12T17:09:05.498Z"
     },
     "learn-github-open-ani-animeko": {
       "learning_id": "learn-github-open-ani-animeko",
@@ -245193,9 +245203,9 @@
       "title": "Technical Construction Intelligence: google-tcmalloc-learnings Core Invariants",
       "repository": "google-tcmalloc-learnings",
       "source_version": "HEAD",
-      "content_hash": "110c39ebc72ae7b2a7972d1aa1b7f6c0554604873280d46feb71cd5b3dc3fc43",
+      "content_hash": "e665b6d6441212032474496cb7054d8507fa4cf72265b49fd1b77cb541298c8c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T09:07:27.576Z"
+      "persisted_at": "2026-12-12T17:09:20.688Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc-learnings",
@@ -245205,9 +245215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for google-tcmalloc-learnings",
       "repository": "google-tcmalloc-learnings",
       "source_version": "HEAD",
-      "content_hash": "8458e38c7f143d42aeaa7695f25c31e921cd2340bfdf8fdef72643073dd7c0ba",
+      "content_hash": "adce91913fd1d841fd2fcd88d76a473ae5e5b353f0a9df5900e82da4cc9dd798",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T09:07:27.943Z"
+      "persisted_at": "2026-12-12T17:09:20.958Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-3b-learnings-core-invariants",
@@ -253574,7 +253584,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF",
       "source_version": "hf-liquidai-lfm2.5-24b-a2b-gguf",
-      "content_hash": "e27d5906abf359140b5e7bcd2a381b437e10eacf8f89cb1effef6ad33bd7c4e9",
+      "content_hash": "bb62d335d96cce418ab20ca34c5df6660b36442dfcac438cb5534de8fe8cf352",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md",
       "promoted_rules": [
@@ -253604,7 +253614,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T08:10:59.673Z",
+      "verified_at": "2026-12-12T17:09:01.403Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -315016,9 +315026,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM2.5-24B-A2B-GGUF Core Invariants",
       "repository": "LiquidAI/LFM2.5-24B-A2B-GGUF",
       "source_version": "hf-liquidai-lfm2.5-24b-a2b-gguf",
-      "content_hash": "df6f2b1ed39878c50f1b0394d712712ff1a65286d76c6170af27a68ec2712cd6",
+      "content_hash": "78e1b7f447d1aa94f0fd73cb15ddd2ddb7d0ff695d1171f7e09d590668533e75",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T10:05:52.260Z"
+      "persisted_at": "2026-12-12T17:09:02.084Z"
     },
     "rule-9406": {
       "learning_id": "rule-9406",
@@ -315092,9 +315102,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm2.5-24b-a2b-gguf-learnings Core Invariants",
       "repository": "hf-liquidai-lfm2.5-24b-a2b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "e60cb1e6937a684babac556315427f4ff242f6b3852848a4863dc61ad20fcd78",
+      "content_hash": "1f4db0682f429441ba157e8c1aa3c9a16b384c26ee9d3dfc996bd4985f52fb72",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T10:06:06.993Z"
+      "persisted_at": "2026-12-12T17:09:21.589Z"
     },
     "rule-9408": {
       "learning_id": "rule-9408",
@@ -484784,6 +484794,58 @@
       "content_hash": "da259fc5edbb1ba9673672818ff9ba3768c09ca94796f4611e1e37dfdc4e2ffe",
       "domain_letter": "D",
       "persisted_at": "2026-12-12T16:54:19.398Z"
+    },
+    "rule-13728": {
+      "learning_id": "rule-13728",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13728,
+      "title": "Support running under unusual floating-point modes.",
+      "source_url": "https://github.com/google/tcmalloc",
+      "source_version": "0c30c0f9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T17:09:04.234Z"
+    },
+    "candidate_directive-support-running-under-unusual-floating-point-modes": {
+      "item_id": "candidate_directive-support-running-under-unusual-floating-point-modes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6ELY-support-running-under-unusual-floating-point-modes.md",
+      "title": "Support running under unusual floating-point modes.",
+      "repository": "google-tcmalloc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "02fc0c17060bf6e940ff7499f3ac4dca87f65d6ec4702d05765554ca3f550c72",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T17:09:20.375Z"
+    },
+    "rule-13729": {
+      "learning_id": "rule-13729",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13729,
+      "title": "workflows/netperf: Cover KPR with tunneling, IPsec, WireGuard",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "3b58f53e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T17:09:15.333Z"
+    },
+    "candidate_directive-workflows-netperf-cover-kpr-with-tunneling-ipsec-wireguard": {
+      "item_id": "candidate_directive-workflows-netperf-cover-kpr-with-tunneling-ipsec-wireguard",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6G39-workflows-netperf-cover-kpr-with-tunneling-ipsec-wireguard.md",
+      "title": "workflows/netperf: Cover KPR with tunneling, IPsec, WireGuard",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b158275486d5bf3a9856fabc0cb5c89feffa43bcf7ccf10d44c23e60b1ad181d",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-12T17:09:22.294Z"
     }
   },
   "ai-builder-brain": {

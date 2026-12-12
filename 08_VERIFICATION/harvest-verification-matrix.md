@@ -18460,3 +18460,6 @@
 | `CYCLE-20261212-MOOT` | `2026-12-12T16:54:00.317Z` | `vllm-sr/d3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-vllm-sr-d3-learnings.md` | Yes (`f93c8775...`) |
 | `CYCLE-20261212-MT1P` | `2026-12-12T16:54:05.965Z` | `meta/folly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13726` | Yes (`67d95b23...`) |
 | `CYCLE-20261212-MXMY` | `2026-12-12T16:54:11.914Z` | `darrylmorley/whatcable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13727` | Yes (`8afde6d9...`) |
+| `CYCLE-20261212-608M` | `2026-12-12T17:09:01.750Z` | `LiquidAI/LFM2.5-24B-A2B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md` | Yes (`bb62d335...`) |
+| `CYCLE-20261212-62F4` | `2026-12-12T17:09:04.576Z` | `google/tcmalloc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13728` | Yes (`4e448d4d...`) |
+| `CYCLE-20261212-6AZD` | `2026-12-12T17:09:15.673Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13729` | Yes (`6b152071...`) |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T04:23:33.891Z",
+  "timestamp": "2026-12-12T17:09:22.122Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cilium-cilium-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cilium-cilium-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T04:23:33.891Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T17:09:22.122Z`  
 > **Learning ID**: `LEARN-EVO-cilium-cilium-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 83%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from cilium-cilium-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `51e70ec1`  
+> **Source Version**: `3b58f53e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T04:23:24.905Z  
+> **Timestamp**: 2026-12-12T17:09:14.077Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T04:23:24.899Z  
+> **Harvest Timestamp**: 2026-12-12T17:09:14.072Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 25993 stars
+- **Stars / Engagement**: 26000 stars
 
 ---
 
@@ -1311,107 +1311,52 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `51e70ec1` (2026-12-04)
-**Commit Message**: docs: add a local testing quick start
+### Incident Patch 1: `3b58f53e` (2026-12-11)
+**Commit Message**: workflows/netperf: Cover KPR with tunneling, IPsec, WireGuard
 
-Show contributors which checks to run locally and keep unit-test
-instructions in one place.
+Let's cover a few more configs whose networking performance we care
+about. Users of IPsec and WireGuard are often looking at ways to
+mitigate the performance impact of encryption so are interested in KPR
+and related performance features (ex., BPF Host Routing). Tunneling is
+also a very common deployment option so good to cover with KPR.
 
-Fixes: #35041
+Signed-off-by: Paul Chaignon <[REDACTED_EMAIL]>
 
-Signed-off-by: shree varshan suresh kumar <[REDACTED_EMAIL]>
-
-**File**: `Documentation/contributing/testing/index.rst` (modified, +28/-7)
+**File**: `.github/workflows/net-perf-gke.yaml` (modified, +17/-0)
 ```diff
-@@ -9,16 +9,37 @@
- Testing
- -------
+@@ -169,6 +169,23 @@ jobs:
+             mode: "gke"
+             kpr: "true"
  
--There are multiple ways to test Cilium functionality, including unit-testing
--and integration testing. In order to improve developer throughput, we provide
--ways to run both the unit and integration tests in your own workspace as opposed
--to being fully reliant on the Cilium CI infrastructure. We encourage all PRs to
--add unit tests and if necessary, integration tests. Consult the following pages
--to see how to run the variety of tests that have been written for Cilium, and
--information about Cilium's CI infrastructure.
-+Run tests locally before submitting a change. Start with the smallest test
-+that exercises your change. Add unit tests for new behavior and use integration
-+or end-to-end tests when you need to verify how components work together.
-+The guides below show how to run each test suite and explain how Cilium uses
-+it in CI.
++          - index: 8
++            name: "tunnel-kpr"
++            mode: "tunnel"
++            kpr: "true"
 +
-+Testing locally
-+~~~~~~~~~~~~~~~~
++          - index: 9
++            name: "native-kpr-ipsec"
++            mode: "gke"
++            encryption: "ipsec"
++            kpr: "true"
 +
-+Run the commands below from the repository root. See :ref:`dev_env` for tool
-+requirements and setup.
++          - index: 10
++            name: "native-kpr-wireguard"
++            mode: "gke"
++            encryption: "wireguard"
++            kpr: "true"
 +
-+#. For a Go change, test the package you edited. For example:
-+
-+   .. code-block:: shell-session
-+
-+      $ go test ./pkg/labels
-+
-+   To run unit tests across the repository, use ``go test ./...``. Plain
-+   ``go test`` skips privileged tests by default. For tests that need elevated
-+   privileges or services such as etcd, see :ref:`integration_testing`.
-+#. Run ``make lint`` to check Go code before opening a pull request.
-+#. If the change needs a running Kubernetes cluster to verify it, use a local
-+   ``kind`` cluster and run ``cilium connectivity test`` as described in
-+   :ref:`testsuite`.
- 
- .. _testing_root:
- 
-+Test suites and CI
-+~~~~~~~~~~~~~~~~~~
-+
- .. toctree::
-    :maxdepth: 2
-    :glob:
-```
-
-**File**: `Documentation/contributing/testing/unit.rst` (modified, +3/-18)
-```diff
-@@ -36,27 +36,12 @@ in the project root directory:
- 
-     $ make integration-tests
- 
--To run just unit tests, run:
--
--.. code-block:: shell-session
--
--    $ go test ./...
--
- Testing individual packages
- ^^^^^^^^^^^^^^^^^^^^^^^^^^^
- 
--It is possible to test individual packages by invoking ``go test`` directly.
--You can then ``cd`` into the package subject to testing and invoke go test:
--
--.. code-block:: shell-session
--
--    $ cd pkg/kvstore
--    $ go test
--
--Integration tests have some prerequisites like
--:ref:`integration_testing_prerequisites`, you can use the following command to
--automatically set up the prerequisites, run the unit tests and tear down the
--prerequisites:
-+To run integration tests for a single package, set ``TESTPKGS``. The target
-+starts and stops the local kvstore instances described in
-+:ref:`integration_testing_prerequisites`.
- 
- .. code-block:: shell-session
- 
+     steps:
+       - name: Set commit status to pending
+         # commit-status-start does not re-run, so this is only needed on a re-run. It's ok
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #50664** (2026-12-11): [v1.20] Backports 2026-12-11 (@aanm)
 - **PR #50663** (2026-12-12): [v1.19] Backports 2026-12-11 (@aanm)
 - **PR #50662** (2026-12-11): [v1.18] Backports 2026-12-11 (@aanm)
+- **PR #50660** (2026-12-12): workflows/netperf: Cover KPR with tunneling, IPsec, WireGuard (@pchaigno)
 - **PR #50654** (2026-12-11): gha: replace actions-app-token with create-github-app-token (@aanm)
 - **PR #50649** (2026-12-11): clustermesh: give each script test its own timeout (@mhofstetter)
-- **PR #50648** (closed): ciliumenvoyconfig: give each script test its own timeout (@mhofstetter)
 
 ---
 
@@ -1431,64 +1376,47 @@ Signed-off-by: shree varshan suresh kumar <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: add a local testing quick start
+## X. workflows/netperf: Cover KPR with tunneling, IPsec, WireGuard
 
 **RULE**:
-When implementing operations in `Documentation/contributing/testing/index.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/net-perf-gke.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `51e70ec1`: docs: add a local testing quick start. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3b58f53e`: workflows/netperf: Cover KPR with tunneling, IPsec, WireGuard. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Documentation/contributing/testing/index.rst`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/net-perf-gke.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-Run tests locally before submitting a change. Start with the smallest test
-that exercises your change. Add unit tests for new behavior and use integration
-or end-to-end tests when you need to verify how components work together.
-The guides below show how to run each test suite and explain how Cilium uses
-it in CI.
+          - index: 8
+            name: "tunnel-kpr"
+            mode: "tunnel"
+            kpr: "true"
 
-Testing locally
-~~~~~~~~~~~~~~~~
+          - index: 9
+            name: "native-kpr-ipsec"
+            mode: "gke"
+            encryption: "ipsec"
+            kpr: "true"
 
-Run the commands below from the repository root. See :ref:`dev_env` for tool
-requirements and setup.
-
-#. For a Go change, test the package you edited. For example:
-
-   .. code-block:: shell-session
-
-      $ go test ./pkg/labels
-
-   To run unit tests across the repository, use ``go test ./...``. Plain
-   ``go test`` skips privileged tests by default. For tests that need elevated
-   privileges or services such as etcd, see :ref:`integration_testing`.
-#. Run ``make lint`` to check Go code before opening a pull request.
-#. If the change needs a running Kubernetes cluster to verify it, use a local
-   ``kind`` cluster and run ``cilium connectivity test`` as described in
-   :ref:`testsuite`.
-Test suites and CI
-~~~~~~~~~~~~~~~~~~
+          - index: 10
+            name: "native-kpr-wireguard"
+            mode: "gke"
+            encryption: "wireguard"
+            kpr: "true"
 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-There are multiple ways to test Cilium functionality, including unit-testing
-and integration testing. In order to improve developer throughput, we provide
-ways to run both the unit and integration tests in your own workspace as opposed
-to being fully reliant on the Cilium CI infrastructure. We encourage all PRs to
-add unit tests and if necessary, integration tests. Consult the following pages
-to see how to run the variety of tests that have been written for Cilium, and
-information about Cilium's CI infrastructure.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `51e70ec1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3b58f53e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

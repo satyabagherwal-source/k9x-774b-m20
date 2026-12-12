@@ -18493,3 +18493,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-vllm-sr-d3` | `https://huggingface.co/vllm-sr/d3` | `hf-vllm-sr` | Multi-dimensional audit evidence | 2026-12-12T16:54:00.323Z |
 | `learn-github-meta-folly` | `https://github.com/facebook/folly` | `4fb1c287` | Multi-dimensional audit evidence | 2026-12-12T16:54:05.970Z |
 | `learn-github-darrylmorley-whatcable` | `https://github.com/darrylmorley/whatcable` | `0b4ecddb` | Multi-dimensional audit evidence | 2026-12-12T16:54:11.919Z |
+| `learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf` | `https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-12T17:09:01.756Z |
+| `learn-github-google-tcmalloc` | `https://github.com/google/tcmalloc` | `0c30c0f9` | Multi-dimensional audit evidence | 2026-12-12T17:09:04.582Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `3b58f53e` | Multi-dimensional audit evidence | 2026-12-12T17:09:15.679Z |
