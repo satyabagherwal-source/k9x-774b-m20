@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T21:19:02.632Z",
+  "last_updated": "2026-12-12T21:30:29.730Z",
   "total_records": 3948,
   "domains": {
     "A": {
@@ -10681,8 +10681,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "6455edbc85fa0e0fa53569ddbf21e157bc75fde2ecb7ddb3224a055751031406",
-      "created_at": "2026-12-12T21:07:13.569Z"
+      "content_hash": "43ad0b1977e4a5969d1d2867d8563d696d1893ba4d4fdc48123520f501311d0b",
+      "created_at": "2026-12-12T21:30:26.349Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -33044,8 +33044,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "8b6115596e2b1cee221a73fe71f9930ff49b36f2b87304db05f58d5cbeb2d37e",
-      "created_at": "2026-12-12T21:07:16.127Z"
+      "content_hash": "7d485479b89f6dd1a434600ed7fc06a0759e12d8a5bef23c0d90356be44dd252",
+      "created_at": "2026-12-12T21:30:29.730Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
