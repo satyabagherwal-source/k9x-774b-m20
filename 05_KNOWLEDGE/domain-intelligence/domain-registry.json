@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T04:50:41.411Z",
+  "last_updated": "2026-12-12T05:02:18.438Z",
   "total_records": 3873,
   "domains": {
     "A": {
@@ -9760,8 +9760,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "4972252288e657669404f7d15fa838c87c3b8c5c46c391dc0b02d24d18d274fe",
-      "created_at": "2026-12-11T23:22:23.326Z"
+      "content_hash": "6c6e4e8809dd16ce433b932ced366b598d534a1651f710645cb9aa02bbced3bd",
+      "created_at": "2026-12-12T05:02:08.804Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -14787,8 +14787,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "41475d1078eeccae7ec19db0dba83e0de320d9668e917a083523488fc3a3469e",
-      "created_at": "2026-12-11T23:23:02.545Z"
+      "content_hash": "aca21d35f5dca688d68eb0cb1802a975de35fd342812d6d9cf173dfea1f7ba4d",
+      "created_at": "2026-12-12T05:02:16.977Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",
@@ -18131,8 +18131,8 @@
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "repository": "trinodb/trino",
-      "content_hash": "d2d6597494ad4cecfcb2c6a2b7a2292af2521fa06e2514e7d9bb8176cb67e513",
-      "created_at": "2026-12-10T02:23:33.115Z"
+      "content_hash": "89cd242903d8e4cad2c16b45707c57ad267402e26c8ff9637e45ab37b5f1a33b",
+      "created_at": "2026-12-12T05:02:12.284Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -24813,8 +24813,8 @@
       "title": "Architecture Intelligence: trinodb-trino-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-learnings-architecture-intelligence-trinodb-trino-learnings-core-i.md",
       "repository": "trinodb-trino-learnings",
-      "content_hash": "25d7d365be87b5ac7020c555bd1f1b222fa1c7aa8463c61cf1a2b5ff6649fe16",
-      "created_at": "2026-12-06T19:23:35.255Z"
+      "content_hash": "948ba1eb985c83e2674bfcd8cae14c46389b1c7057069f7d2c055c4c383873b8",
+      "created_at": "2026-12-12T05:02:18.438Z"
     },
     "domain_intelligence-content-information-intelligence-adobe-structured-data-validator-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-adobe-structured-data-validator-core-invariants",
@@ -34100,8 +34100,8 @@
       "title": "Research & Knowledge Intelligence: NaiveAI/Naive-N0.5-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-naiveai-naive-n0-5-flash-research-knowledge-intelligence-naiveai-naive-n0-5-f.md",
       "repository": "NaiveAI/Naive-N0.5-Flash",
-      "content_hash": "09f82dcb312863ba74351ad2b63eeaa4499573526dfab8d2c2da86e71fa0bf71",
-      "created_at": "2026-12-11T03:12:08.629Z"
+      "content_hash": "aad3965e6e13f716459ddf525615b5e240f2db21d742c02b6cbe1b449bc491f8",
+      "created_at": "2026-12-12T05:01:57.350Z"
     },
     "DOM-D-0BC48FAB": {
       "record_id": "DOM-D-0BC48FAB",
@@ -34151,8 +34151,8 @@
       "title": "Research & Knowledge Intelligence: hf-naiveai-naive-n0.5-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-naiveai-naive-n0-5-flash-learnings-research-knowledge-intelligence-hf-naiveai.md",
       "repository": "hf-naiveai-naive-n0.5-flash-learnings",
-      "content_hash": "a94b066e610c4fe926282e9618d7a49cbf82f95b64049ae59f714b4f0f869ebb",
-      "created_at": "2026-12-11T03:12:31.477Z"
+      "content_hash": "e038e294fe24ec0d1646a8d29223b854b85181e56362363b2fe30a3ce96ad3cd",
+      "created_at": "2026-12-12T05:02:15.855Z"
     },
     "DOM-H-6F9CB66B": {
       "record_id": "DOM-H-6F9CB66B",

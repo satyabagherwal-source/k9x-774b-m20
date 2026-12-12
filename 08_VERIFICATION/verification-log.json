@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-4G3E",
-    "timestamp": "2026-12-10T05:52:37.754Z",
-    "repository": "genkit-ai/genkit",
-    "learningId": "learn-github-genkit-ai-genkit",
-    "contentHash": "1889428bc381a5259b69093b9f7e187294449abe5d32b007c251ba3637cf01a5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-HXSS",
-    "timestamp": "2026-12-10T06:03:07.228Z",
-    "repository": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
-    "learningId": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
-    "contentHash": "b93b476fa6894c801bcc2e3417a62909180dd24ecfd511307646bf566b3291a8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-I6P4",
-    "timestamp": "2026-12-10T06:03:18.760Z",
-    "repository": "trufflesecurity/trufflehog",
-    "learningId": "learn-github-trufflesecurity-trufflehog",
-    "contentHash": "2af38ed203b254157abab4b5e16bb4c792be2513ce7cdf81bd5ad3c4922e7cca",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-I9PC",
     "timestamp": "2026-12-10T06:03:22.656Z",
     "repository": "RediSearch/RediSearch",
@@ -7490,6 +7445,51 @@
     "repository": "arangodb/arangodb",
     "learningId": "learn-github-arangodb-arangodb",
     "contentHash": "5cf287c37d8ae606a1422591c6436cb580be5e20ee79b1a9a32f78e1027e7b00",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-6Z6K",
+    "timestamp": "2026-12-12T05:01:57.020Z",
+    "repository": "NaiveAI/Naive-N0.5-Flash",
+    "learningId": "learn-huggingface-naiveai-naive-n0-5-flash",
+    "contentHash": "5b79f1a5c2c994719b730c3bc441055b240571b6caf0468441f2056aaaf5c1a0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-77T3",
+    "timestamp": "2026-12-12T05:02:08.199Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "9e802a3117d595635fe0ea4a9c8f37c280a7db9d452d760de1260bf59f7ba73a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-7AHO",
+    "timestamp": "2026-12-12T05:02:11.676Z",
+    "repository": "trinodb/trino",
+    "learningId": "learn-github-trinodb-trino",
+    "contentHash": "d8c85d2b6b10df3d8fa7f8076966ebf607992f048ebab2f87897bf6872c5ab4c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

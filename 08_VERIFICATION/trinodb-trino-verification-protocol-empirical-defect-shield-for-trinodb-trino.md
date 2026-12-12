@@ -4,22 +4,22 @@
 {
   "source_repository": "trinodb/trino",
   "source_url": "https://github.com/trinodb/trino",
-  "source_version": "7a14888e",
+  "source_version": "26489e2b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-10T02:23:32.873Z",
+  "timestamp": "2026-12-12T05:02:12.017Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-trinodb-trino",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [trinodb/trino](https://github.com/trinodb/trino) (Revision: `7a14888e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T02:23:32.873Z`  
+> **Provenance**: Harvested from [trinodb/trino](https://github.com/trinodb/trino) (Revision: `26489e2b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T05:02:12.017Z`  
 > **Learning ID**: `learn-github-trinodb-trino`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `trinodb/trino` (Commit: `7a14888e`)
+- **Target Repository**: `trinodb/trino` (Commit: `26489e2b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T02:23:31.148Z  
+> **Harvest Timestamp**: 2026-12-12T05:02:10.193Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Official repository of Trino, the distributed SQL query engine for big data, formerly known as PrestoSQL (https://trino.io)
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13579 stars
+- **Stars / Engagement**: 13583 stars
 
 ---
 
@@ -1865,612 +1865,658 @@ export const SqlBlock = ({ language, code }) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9a7c0e3c` (2026-12-09)
-**Commit Message**: Build dynamic filter domain without boxing values
+### Incident Patch 1: `f83a3c75` (2026-12-11)
+**Commit Message**: Avoid nanosecond overflow in VARIANT timestamp encoding
 
-Add ValueSet.copyOf(Type, Block), which creates a ValueSet from values
-already in a Block, and use it in JoinDomainBuilder instead of reading
-each value into an Object.
+Signed 64-bit epoch nanoseconds only cover timestamps from
+1677-09-21 00:12:43.145224192 to 2262-04-11 23:47:16.854775807.
+Encoding TIMESTAMP(7..12) or TIMESTAMP(7..12) WITH TIME ZONE values
+outside that range (such as 9999-12-31 23:59:59.000000000 sentinel
+values) threw ArithmeticException. Values at the Long.MIN_VALUE
+nanosecond boundary also overflowed intermediate multiplication before
+adding positive sub-unit nanoseconds. In addition,
+VariantEncoder.encodeTimestampNanosNtz(LocalDateTime) and the microsecond
+overloads lacked overflow checks, silently wrapping out-of-range values.
 
-**File**: `core/trino-main/src/main/java/io/trino/operator/JoinDomainBuilder.java` (modified, +13/-13)
+Round sub-nanosecond picoseconds half-up before the range check, encode
+in-range timestamps across the full signed 64-bit nanosecond domain as
+TIMESTAMP_NTZ_NANOS or TIMESTAMP_UTC_NANOS, and fall back to
+TIMESTAMP_NTZ_MICROS or TIMESTAMP_UTC_MICROS rounded half-up (matching
+CAST to TIMESTAMP(6)) when a value does not fit in 64-bit nanoseconds.
+Both encodings use the same 9-byte fixed size and are already handled
+interchangeably by VariantEquality, VariantHashing, and casts back to
+timestamp (while VARCHAR and JSON casts render 6 fractional digit
+
+**File**: `core/trino-main/src/main/java/io/trino/type/VariantOperators.java` (modified, +3/-17)
 ```diff
-@@ -14,10 +14,10 @@
- package io.trino.operator;
- 
- import com.google.common.base.Throwables;
--import com.google.common.collect.ImmutableList;
- import io.airlift.units.DataSize;
- import io.trino.spi.TrinoException;
- import io.trino.spi.block.Block;
-+import io.trino.spi.block.BlockBuilder;
- import io.trino.spi.block.DictionaryBlock;
- import io.trino.spi.block.RunLengthEncodedBlock;
- import io.trino.spi.block.ValueBlock;
-@@ -37,17 +37,16 @@
- import static io.trino.spi.StandardErrorCode.GENERIC_INSUFFICIENT_RESOURCES;
- import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.FLAT;
- import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.VALUE_BLOCK_POSITION_NOT_NULL;
-+import static io.trino.spi.function.InvocationConvention.InvocationReturnConvention.BLOCK_BUILDER;
- import static io.trino.spi.function.InvocationConvention.InvocationReturnConvention.FAIL_ON_NULL;
- import static io.trino.spi.function.InvocationConvention.InvocationReturnConvention.FLAT_RETURN;
--import static io.trino.spi.function.InvocationConvention.InvocationReturnConvention.NULLABLE_RETURN;
- import static io.trino.spi.function.InvocationConvention.simpleConvention;
- import static io.trino.spi.predicate.Range.range;
- import static io.trino.spi.type.DoubleType.DOUBLE;
- import static io.trino.spi.type.NumberType.NUMBER;
- import static io.trino.spi.type.RealType.REAL;
- import static io.trino.spi.type.TypeUtils.isFloatingPointNaN;
- import static io.trino.spi.type.TypeUtils.readNativeValue;
--import static io.trino.spi.type.TypeUtils.writeNativeValue;
- import static java.lang.Math.multiplyExact;
- import static java.nio.ByteOrder.LITTLE_ENDIAN;
- import static java.util.Objects.requireNonNull;
-@@ -125,9 +124,7 @@ public JoinDomainBuilder(
-         // Skipping REAL, DOUBLE and NUMBER in collectMinMaxValues to avoid dealing with NaN values
-         this.collectMinMax = minMaxEnabled && type.isOrderable() && type != REAL && type != DOUBLE && type != NUMBER;
- 
--        MethodHandle readOperator = typeOperators.getReadValueOperator(type, simpleConvention(NULLABLE_RETURN, FLAT));
--        readOperator = readOperator.asType(readOperator.type().changeReturnType(Object.class));
--        this.readFlat = readOperator;
-+        this.readFlat = typeOperators.getReadValueOperator(type, simpleConvention(BLOCK_BUILDER, FLAT));
-         this.writeFlat = typeOperators.getReadValueOperator(type, simpleConvention(FLAT_RETURN, VALUE_BLOCK_POSITION_NOT_NULL));
- 
-         this.hashFlat = typeOperators.getHashCodeOperator(type, simpleConvention(FAIL_ON_NULL, FLAT));
-@@ -295,13 +292,13 @@ public void disableMinMax()
-     public Domain build()
-     {
-         if (collectDistinctValues) {
--            ImmutableList.Builder<Object> values = ImmutableList.builder();
-+            BlockBuilder distinctValues = type.createBlockBuilder(null, distinctSize);
-             for (int i = 0; i < distinctCapacity; i++) {
-                 if (distinctControl[i] != 0) {
--                    values.add(readValueToObject(i));
-+                    writeValue(i, distinctValues);
-                 }
-             }
--            return Domain.create(ValueSet.copyOf(type, values.build()), nullAllowed);
-+            return Domain.create(ValueSet.copyOf(type, distinctValues.build()), nullAllowed);
+@@ -340,11 +340,7 @@ public static Variant castFromTimestamp(@LiteralParameter("p") long precision, @
+         @SqlType(StandardTypes.VARIANT)
+         public static Variant castFromTimestamp(@LiteralParameter("p") long precision, @SqlType("timestamp(p)") LongTimestamp timestamp)
+         {
+-            long nanosFromMicros = multiplyExact(timestamp.getEpochMicros(), 1_000L);
+-            long extraNanos = timestamp.getPicosOfMicro() / 1_000; // 1000 ps = 1 ns
+-            long nanos = Math.addExact(nanosFromMicros, extraNanos);
+-
+-            return Variant.ofTimestampNanosNtz(nanos);
++            return VariantUtil.fromLongTimestamp(timestamp);
          }
-         if (collectMinMax) {
-             if (minValue == null) {
-@@ -520,7 +517,7 @@ private int getRecordOffset(int bucket)
-         return bucket * distinctRecordSize;
      }
  
--    private Object readValueToObject(int position)
-+    private void writeValue(int position, BlockBuilder blockBuilder)
-     {
-         int recordOffset = getRecordOffset(position);
+@@ -385,19 +381,9 @@ public static Variant castFromTimestampWithTimeZone(@LiteralParameter("p") long
  
-@@ -532,11 +529,12 @@ private Object readValueToObject(int position)
-                 variableChunkOffset = getChunkOffset(distinctRecords, recordOffset);
-             }
- 
--            return (Object) readFlat.invokeExact(
-+            readFlat.invokeExact(
-                     distinctRecords,
-                     recordOffset + distinctRecordValueOffset,
-                     variableWidthChunk,
--                    variableChunkOffset);
-+                    variableChunkOffset,
-+                    blockBuilder);
+         @LiteralParameters("p")
+         @SqlType(StandardTypes.VARIANT)
+-        public static Variant castFromTimestampWithTimeZone(@LiteralParameter("p") long precision, @SqlType("timestamp(p) with time zone") LongTimestampWithTimeZone timestamp)
++        public static Variant castFromTimestampWithTimeZone(@LiteralParameter("p") int precision, @SqlType("timestamp(p) with time zone") LongTimestampWithTimeZone timestamp)
+         {
+-            if (precision <= 6) {
+-                long millisFromMillis = multiplyExact(timestamp.getEpochMillis(), 1000L);
+-                int extraMillis = timestamp.getPicosOfMilli() / 1_000_000;
+-                long epochMicros = Math.addExact(millisFromMillis, extraMillis);
+-                return Variant.ofTimestampMicrosUtc(epochMicros);
+-            }
+-
+-            long nanosFromMillis = multiplyExact(timestamp.getEpochMillis(), 1_000_000L);
+-            int extraNanos = timestamp.getPicosOfMilli() / 1_000;
+-            long nanos = Math.addExact(nanosFromMillis, extraNanos);
+-            return Variant.ofTimestampNanosUtc(nanos);
++            return VariantUtil.fromLongTimestampWithTimeZone(precision, timestamp);
          }
-         catch (Throwable throwable) {
-             Throwables.throwIfUnchecked(throwable);
-@@ -546,7 +544,9 @@ private Object readValueToObject(int position)
- 
-     private ValueBlock readValueToBlock(int position)
-     {
--        return writeNativeValue(type, readValueToObject(position));
-+        BlockBuilder blockBuilder = type.createBlockBuilder(null, 1);
-+        writeValue(position, blockBuilder);
-+        return blockBuilder.buildValueBlock();
      }
- 
-     private long valueHashCode(byte[] values, int position)
-```
-
-**File**: `core/trino-spi/src/main/java/io/trino/spi/predicate/EquatableValueSet.java` (modified, +9/-0)
-```diff
-@@ -115,6 +115,15 @@ static EquatableValueSet copyOf(Type type, Collection<?> values)
-                 .collect(toLinkedSet()), false);
-     }
- 
-+    static EquatableValueSet copyOf(Type type, Block values)
-+    {
-+        Set<ValueEntry> entries = new LinkedHashSet<>();
-+        for (int position = 0; position < values.getPositionCount(); position++) {
-+            entries.add(new ValueEntry(type, values.getSingleValueBlock(position)));
-+        }
-+        return new EquatableValueSet(type, true, entries, false);
-+    }
-+
-     @JsonProperty
-     @Override
-     public Type getType()
-```
-
-**File**: `core/trino-spi/src/main/java/io/trino/spi/predicate/FloatingPointValueSet.java` (modified, +16/-0)
-```diff
-@@ -15,6 +15,7 @@
- 
- import com.fasterxml.jackson.annotation.JsonCreator;
- import com.fasterxml.jackson.annotation.JsonProperty;
-+import io.trino.spi.block.Block;
- import io.trino.spi.type.TrinoNumber;
- import io.trino.spi.type.Type;
- 
-@@ -101,6 +102,21 @@ public static FloatingPointValueSet copyOf(Type type, Collection<?> values)
-         return new FloatingPointValueSet(SortedRangeSet.of(type, ordered), nan, true);
-     }
- 
-+    static FloatingPointValueSet copyOf(Type type, Block values)
-+    {
-+        int[] orderedPositions = new int[values.getPositionCount()];
-+        int orderedCount = 0;
-+        for (int position = 0; position < values.getPositionCount(); position++) {
-+            if (!isFloatingPointNaN(type, values, position)) {
-+                orderedPositions[orderedCount] = position;
-+                orderedCount++;
-+            }
-+        }
-+        boolean nan = orderedCount < values.getPositionCount();
-+        Block ordered = nan ? values.copyPositions(orderedPositions, 0, orderedCount) : values;
-+        return new FloatingPointValueSet(SortedRangeSet.copyOfUnorderedValues(type, ordered), nan, true);
-+    }
-+
-     @Override
-     public Type getType()
-     {
-```
-
-**File**: `core/trino-spi/src/main/java/io/trino/spi/predicate/SortedRangeSet.java` (modified, +33/-6)
-```diff
-@@ -233,7 +233,7 @@ static SortedRangeSet of(Type type, Object first, Object... rest)
-         }
-         Block block = blockBuilder.build();
- 
--        return fromUnorderedValuesBlock(type, block);
-+        return copyOfUnorderedValues(type, block);
-     }
- 
-     static SortedRangeSet of(Type type, Collection<?> values)
-@@ -269,13 +269,31 @@ static SortedRangeSet of(Type type, Collection<?> values)
-         }
-         Block block = blockBuilder.build();
- 
--        return fromUnorderedValuesBlock(type, block);
-+        return copyOfUnorderedValues(type, block);
-     }
- 
--    private static SortedRangeSet fromUnorderedValuesBlock(Type type, Block block)
-+    /// Provided non-null values, which must not be NaN, are unioned together to form the SortedRangeSet.
-+    static SortedRangeSet copyOfUnorderedValues(Type type, Block block)
-     {
--        checkArgument(!isDirectLongComparisonValidType(type), "Unexpected type in generic builder: %s", type);
--        checkArgument(!isSliceOrderedType(type), "Unexpected type in generic builder: %s", type);
-+        if (block.getPositionCount() == 0) {
-+            return none(type);
-+        }
-+        if (isDirectLongComparisonValidType(type)) {
-+            long[] values = new long[block.getPositionCount()];
-+            for (int position = 0; position < block.getPositionCount(); position++) {
-+                values[position] = type.getLong(block, position);
-+            }
-+            Arrays.sort(values);
-+            return fromOrderedLongValues(type, values);
-+        }
-+        if (isSliceOrderedType(type)) {
-+            Slice[] values = new Slice[block.getPositionCount()];
-+            for (int position = 0; position < block.getPositionCount(); position++) {
-+                values[position] = type.getSlice(block, position);
-+            }
-+            Arrays.sort(values);
-+            return fromOrderedSliceValues(type, values);
-+        }
- 
-         // choice of placing unordered values first or last does not matter for this code
-         MethodHandle comparisonOperator = TUPLE_DOMAIN_TYPE_OPERATORS.getComparisonUnorderedLastOperator(type, simpleConvention(FAIL_ON_NULL, BLOCK_POSITION, BLOCK_POSITION));
-@@ -304,10 +322,19 @@ private static SortedRangeSet fromUnorderedValuesBlock(Type type, Block block)
-             dictionaryIndex++;
-         }
- 
-+        // point the dictionary at a copy of the distinct values
-+        int distinctCount = dictionaryIndex / 2;
-+        int[] distinctPositions = new int[distinctCount];
-+        for (int i = 0; i < distinctCount; i++) {
-+            distinctPositions[i] = dictionary[2 * i];
-+            dictionary[2 * i] = i;
-+            dictionary[2 * i + 1] = i;
-+        }
-+
-         return new SortedRangeSet(
-                 type,
-                 allInclusive(dictionaryIndex),
--                DictionaryBlock.create(dictionaryIndex, block, dictionary),
-+                DictionaryBlock.create(dictionaryIndex, block.copyPositions(distinctPositions, 0, distinctCount), dictionary),
-                 DISCRETE);
-     }
- 
-```
-
-**File**: `core/trino-spi/src/main/java/io/trino/spi/predicate/ValueSet.java` (modified, +19/-0)
-```diff
-@@ -15,13 +15,15 @@
- 
- import com.fasterxml.jackson.annotation.JsonSubTypes;
- import com.fasterxml.jackson.annotation.JsonTypeInfo;
-+import io.trino.spi.block.Block;
- import io.trino.spi.type.Type;
- 
- import java.util.ArrayList;
- import java.util.Collection;
- import java.util.List;
- import java.util.Optional;
- 
-+import static io.trino.spi.predicate.Preconditions.checkArgument;
- import static io.trino.spi.type.TypeUtils.typeHasNaN;
- import static java.util.Arrays.asList;
- import static java.util.Objects.requireNonNull;
-@@ -96,6 +98,23 @@ static ValueSet copyOf(Type type, Collection<?> values)
-         throw new IllegalArgumentException("Cannot create discrete ValueSet with non-comparable type: " + type);
-     }
- 
-+    /// Same as [#copyOf(Type,Collection)] with a collection of the block's values as native values.
-+    /// The block must not contain nulls.
-+    static ValueSet copyOf(Type type, Block values)
-+    {
-+        checkArgument(!values.hasNull(), "values contain null");
-+        if (typeHasNaN(type)) {
-+            return FloatingPointValueSet.copyOf(type, values);
-+        }
-+        if (type.isOrderable()) {
-+            return SortedRangeSet.copyOfUnorderedValues(type, values);
-+        }
-+        if (type.isComparable()) {
-+            return EquatableValueSet.copyOf(type, values);
-+        }
-+        throw new IllegalArgumentException("Cannot create discrete ValueSet with non-comparable type: " + type);
-+    }
-+
-     static ValueSet ofRanges(Range first, Range... rest)
-     {
-         if (!typeHasNaN(first.getType())) {
-```
-
-**File**: `core/trino-spi/src/main/java/io/trino/spi/type/TypeUtils.java` (modified, +10/-0)
-```diff
-@@ -19,6 +19,7 @@
- import io.trino.spi.block.ValueBlock;
- import jakarta.annotation.Nullable;
- 
-+import java.util.Collection;
- import java.util.function.Predicate;
- 
- import static io.trino.spi.type.DoubleType.DOUBLE;
-@@ -74,6 +75,15 @@ public static ValueBlock writeNativeValue(Type type, @Nullable Object value)
-         return blockBuilder.buildValueBlock();
-     }
- 
-+    public static ValueBlock writeNativeValues(Type type, Collection<?> values)
-+    {
-+        BlockBuilder blockBuilder = type.createBlockBuilder(null, values.size());
-+        for (Object value : values) {
-+            writeNativeValue(type, blockBuilder, value);
-+        }
-+        return blockBuilder.buildValueBlock();
-+    }
-+
-     /**
-      * Write a native value object to the current entry of {@code blockBuilder}.
-      */
-```
-
-**File**: `core/trino-spi/src/test/java/io/trino/spi/predicate/TestValueSet.java` (modified, +66/-0)
-```diff
-@@ -13,6 +13,9 @@
-  */
- package io.trino.spi.predicate;
- 
-+import io.trino.spi.block.Block;
-+import io.trino.spi.block.DictionaryBlock;
-+import io.trino.spi.block.LongArrayBlock;
- import io.trino.spi.block.SqlMap;
- import io.trino.spi.block.SqlRow;
- import io.trino.spi.type.ArrayType;
-@@ -27,6 +30,8 @@
- import org.junit.jupiter.api.Test;
- 
- import java.util.List;
-+import java.util.Optional;
-+import java.util.stream.LongStream;
- 
- import static io.airlift.slice.Slices.utf8Slice;
- import static io.trino.spi.block.MapValueBuilder.buildMapValue;
-@@ -66,11 +71,13 @@
- import static io.trino.spi.type.TimestampWithTimeZoneType.TIMESTAMP_TZ_SECONDS;
- import static io.trino.spi.type.TinyintType.TINYINT;
- import static io.trino.spi.type.TypeUtils.writeNativeValue;
-+import static io.trino.spi.type.TypeUtils.writeNativeValues;
- import static io.trino.spi.type.UuidType.UUID;
- import static io.trino.spi.type.UuidType.javaUuidToTrinoUuid;
- import static io.trino.spi.type.VarbinaryType.VARBINARY;
- import static io.trino.spi.type.VarcharType.VARCHAR;
- import static io.trino.spi.type.VarcharType.createVarcharType;
-+import static java.lang.Double.doubleToRawLongBits;
- import static java.lang.Double.longBitsToDouble;
- import static java.lang.Float.floatToIntBits;
- import static java.lang.Float.floatToRawIntBits;
-@@ -150,6 +157,25 @@ private static void testRejectNullOnCreate(Type type, Object exampleValueA, Obje
-                 .as("ValueSet.copyOf %s with non-null values and a null value", type)
-                 .isInstanceOf(NullPointerException.class)
-                 .hasMessage("value is null");
-+
-+        assertThatThrownBy(() -> ValueSet.copyOf(type, writeNativeValues(type, asList(exampleValueA, exampleValueB, null, exampleValueC))))
-+                .as("ValueSet.copyOf %s with a block of non-null values and a null value", type)
-+                .isInstanceOf(IllegalArgumentException.class)
-+                .hasMessage("values contain null");
-+
-+        List<Object> values = List.of(exampleValueC, exampleValueA, exampleValueB, exampleValueA, exampleValueC);
-+        assertThat(ValueSet.copyOf(type, writeNativeValues(type, values)))
-+                .as("ValueSet.copyOf %s with a block", type)
-+                .isEqualTo(ValueSet.copyOf(type, values));
-+
-+        Block dictionaryBlock = DictionaryBlock.create(5, writeNativeValues(type, List.of(exampleValueA, exampleValueB, exampleValueC)), new int[] {2, 0, 1, 0, 2});
-+        assertThat(ValueSet.copyOf(type, dictionaryBlock))
-+                .as("ValueSet.copyOf %s with a dictionary block", type)
-+                .isEqualTo(ValueSet.copyOf(type, values));
-+
-+        assertThat(ValueSet.copyOf(type, writeNativeValues(type, List.of())))
-+                .as("ValueSet.copyOf %s with an empty block", type)
-+                .isEqualTo(ValueSet.none(type));
-     }
- 
-     private static SqlRow rowValue(RowType rowType, long first, String second)
-@@ -168,6 +194,24 @@ private static SqlMap mapValue(MapType mapType, long key, String value)
-         });
-     }
- 
-+    @Test
-+    public void testCopyOfBlockDoesNotRetainBlock()
-+    {
-+        testCopyOfBlockDoesNotRetainBlock(BIGINT, LongStream.range(0, 10_000).boxed().toList());
-+        testCopyOfBlockDoesNotRetainBlock(DOUBLE, LongStream.range(0, 10_000).mapToObj(value -> (double) value).toList());
-+        testCopyOfBlockDoesNotRetainBlock(VARCHAR, LongStream.range(0, 10_000).mapToObj(value -> utf8Slice("value " + value)).toList());
-+        testCopyOfBlockDoesNotRetainBlock(TIMESTAMP_PICOS, LongStream.range(0, 10_000).mapToObj(value -> new LongTimestamp(value, 0)).toList());
-+    }
-+
-+    private static void testCopyOfBlockDoesNotRetainBlock(Type type, List<?> dictionaryValues)
-+    {
-+        Block dictionary = writeNativeValues(type, dictionaryValues);
-+        Block values = DictionaryBlock.create(3, dictionary, new int[] {7, 3, 7});
-+        assertThat(ValueSet.copyOf(type, values).getRetainedSizeInBytes())
-+                .as("ValueSet.copyOf %s retained size", type)
-+                .isLessThan(dictionary.getRetainedSizeInBytes() / 10);
-+    }
-+
-     @Test
-     public void testDoubleNaNOnCreate()
-     {
-@@ -194,6 +238,10 @@ public void testDoubleNaNOnCreate()
-         // ValueSet.copyOf with NaN first, in case the method has a special treatment for first value
-         assertThat(ValueSet.copyOf(DOUBLE, List.of(Double.NaN, 42., 123., 127.)).containsValue(Double.NaN))
-                 .isTrue();
-+
-+        // ValueSet.copyOf with a block with different NaNs
-+        assertThat(ValueSet.copyOf(DOUBLE, new LongArrayBlock(4, Optional.empty(), new long[] {doubleToRawLongBits(42.), 0x7FF8123412341234L, doubleToRawLongBits(123.), doubleToRawLongBits(Double.NaN)})))
-+                .isEqualTo(ValueSet.copyOf(DOUBLE, List.of(42., 123., Double.NaN)));
-     }
- 
-     @Test
-@@ -222,6 +270,24 @@ public void testRealNaNOnCreate()
-         // ValueSet.copyOf with NaN first, in case the method has a special treatment for first value
-  
-```
-
----
-
-### Incident Patch 2: `7a14888e` (2026-12-08)
-**Commit Message**: Fix Lakehouse errors for corrupted table handles
-
-LakehouseMetadata did not route CorruptedIcebergTableHandle or
-CorruptedDeltaLakeTableHandle to their connector, so a table whose
-metadata cannot be read failed with "Unsupported table handle" and the
-original error was lost.
-
-**File**: `plugin/trino-lakehouse/src/main/java/io/trino/plugin/lakehouse/LakehouseMetadata.java` (modified, +6/-4)
-```diff
-@@ -18,6 +18,7 @@
- import com.google.common.collect.Iterators;
- import io.airlift.slice.Slice;
- import io.trino.metastore.Table;
-+import io.trino.plugin.deltalake.CorruptedDeltaLakeTableHandle;
- import io.trino.plugin.deltalake.DeltaLakeInsertTableHandle;
- import io.trino.plugin.deltalake.DeltaLakeMergeTableHandle;
- import io.trino.plugin.deltalake.DeltaLakeMetadata;
-@@ -34,6 +35,7 @@
- import io.trino.plugin.hive.TransactionalMetadata;
- import io.trino.plugin.hudi.HudiMetadata;
- import io.trino.plugin.hudi.HudiTableHandle;
-+import io.trino.plugin.iceberg.CorruptedIcebergTableHandle;
- import io.trino.plugin.iceberg.IcebergMergeTableHandle;
- import io.trino.plugin.iceberg.IcebergMetadata;
- import io.trino.plugin.iceberg.IcebergPartitioningHandle;
-@@ -1034,8 +1036,8 @@ private ConnectorMetadata forHandle(ConnectorTableHandle handle)
-     {
-         return switch (handle) {
-             case HiveTableHandle _ -> hiveMetadata;
--            case IcebergTableHandle _ -> icebergMetadata;
--            case DeltaLakeTableHandle _ -> deltaMetadata;
-+            case IcebergTableHandle _, CorruptedIcebergTableHandle _ -> icebergMetadata;
-+            case DeltaLakeTableHandle _, CorruptedDeltaLakeTableHandle _ -> deltaMetadata;
-             case HudiTableHandle _ -> hudiMetadata;
-             default -> throw new IllegalArgumentException("Unsupported table handle: " + handle.getClass().getName());
-         };
-@@ -1143,8 +1145,8 @@ private static TableType tableTypeForHandle(ConnectorTableHandle handle)
-     {
-         return switch (handle) {
-             case HiveTableHandle _ -> TableType.HIVE;
--            case IcebergTableHandle _ -> TableType.ICEBERG;
--            case DeltaLakeTableHandle _ -> TableType.DELTA;
-+            case IcebergTableHandle _, CorruptedIcebergTableHandle _ -> TableType.ICEBERG;
-+            case DeltaLakeTableHandle _, CorruptedDeltaLakeTableHandle _ -> TableType.DELTA;
-             case HudiTableHandle _ -> TableType.HUDI;
-             default -> throw new IllegalArgumentException("Unsupported table handle: " + handle.getClass().getName());
-         };
-```
-
-**File**: `plugin/trino-lakehouse/src/test/java/io/trino/plugin/lakehouse/BaseLakehouseConnectorSmokeTest.java` (modified, +2/-1)
-```diff
-@@ -37,6 +37,7 @@ public abstract class BaseLakehouseConnectorSmokeTest
- {
-     protected final String bucketName = "test-bucket-" + randomNameSuffix();
-     protected final TableType tableType;
-+    protected HiveFlociDataLake hiveFloci;
- 
-     protected BaseLakehouseConnectorSmokeTest(TableType tableType)
-     {
-@@ -47,7 +48,7 @@ protected BaseLakehouseConnectorSmokeTest(TableType tableType)
-     protected QueryRunner createQueryRunner()
-             throws Exception
-     {
--        HiveFlociDataLake hiveFloci = closeAfterClass(new Hive3FlociDataLake(bucketName));
-+        hiveFloci = closeAfterClass(new Hive3FlociDataLake(bucketName));
-         hiveFloci.start();
- 
-         return LakehouseQueryRunner.builder()
-```
-
-**File**: `plugin/trino-lakehouse/src/test/java/io/trino/plugin/lakehouse/TestLakehouseDeltaConnectorSmokeTest.java` (modified, +17/-0)
-```diff
-@@ -22,6 +22,7 @@
- import static io.trino.plugin.deltalake.DeltaLakeTableType.PROPERTIES;
- import static io.trino.plugin.deltalake.DeltaLakeTableType.TRANSACTIONS;
- import static io.trino.plugin.lakehouse.TableType.DELTA;
-+import static io.trino.testing.TestingNames.randomNameSuffix;
- import static org.assertj.core.api.Assertions.assertThat;
- import static org.assertj.core.api.Assertions.assertThatThrownBy;
- 
-@@ -88,4 +89,20 @@ void testSelectMetadataTable()
-         assertThat(query("SELECT count(*) FROM lakehouse.tpch.\"region$timeline\""))
-                 .failure().hasMessageMatching(".* Table .* does not exist");
-     }
-+
-+    @Test
-+    void testSelectCorruptedTableReportsCause()
-+    {
-+        String tableName = "test_corrupted_" + randomNameSuffix();
-+        assertUpdate("CREATE TABLE " + tableName + " AS SELECT 1 x", 1);
-+        String dataFile = (String) computeScalar("SELECT DISTINCT \"$path\" FROM " + tableName);
-+        String tablePrefix = dataFile.substring(("s3://" + bucketName + "/").length(), dataFile.lastIndexOf('/') + 1);
-+        hiveFloci.floci().deleteObjects(bucketName, tablePrefix + "_delta_log/");
-+
-+        assertThat(query("SELECT * FROM " + tableName))
-+                .failure().hasMessage("Delta table tpch.%s has no commits", tableName);
-+
-+        assertUpdate("DROP TABLE " + tableName);
-+        assertThat(query("SHOW TABLES LIKE '" + tableName + "'")).returnsEmptyResult();
-+    }
  }
 ```
 
-**File**: `plugin/trino-lakehouse/src/test/java/io/trino/plugin/lakehouse/TestLakehouseIcebergConnectorSmokeTest.java` (modified, +17/-0)
+**File**: `core/trino-main/src/main/java/io/trino/util/variant/PrimitiveVariantEncoder.java` (modified, +93/-16)
+```diff
+@@ -14,6 +14,7 @@
+ package io.trino.util.variant;
+ 
+ import io.airlift.slice.Slice;
++import io.trino.spi.TrinoException;
+ import io.trino.spi.block.Block;
+ import io.trino.spi.block.VariableWidthBlock;
+ import io.trino.spi.type.BigintType;
+@@ -40,12 +41,19 @@
+ 
+ import java.util.Optional;
+ 
++import static io.trino.spi.StandardErrorCode.NUMERIC_VALUE_OUT_OF_RANGE;
+ import static io.trino.spi.type.BigintType.BIGINT;
+ import static io.trino.spi.type.BooleanType.BOOLEAN;
+ import static io.trino.spi.type.DateTimeEncoding.unpackMillisUtc;
+ import static io.trino.spi.type.DoubleType.DOUBLE;
+ import static io.trino.spi.type.RealType.REAL;
+ import static io.trino.spi.type.SmallintType.SMALLINT;
++import static io.trino.spi.type.Timestamps.MICROSECONDS_PER_MILLISECOND;
++import static io.trino.spi.type.Timestamps.NANOSECONDS_PER_MICROSECOND;
++import static io.trino.spi.type.Timestamps.NANOSECONDS_PER_MILLISECOND;
++import static io.trino.spi.type.Timestamps.PICOSECONDS_PER_MICROSECOND;
++import static io.trino.spi.type.Timestamps.PICOSECONDS_PER_NANOSECOND;
++import static io.trino.spi.type.Timestamps.roundDiv;
+ import static io.trino.spi.type.TinyintType.TINYINT;
+ import static io.trino.spi.type.UuidType.UUID;
+ import static io.trino.spi.variant.VariantEncoder.ENCODED_BOOLEAN_SIZE;
+@@ -78,13 +86,18 @@
+ import static io.trino.spi.variant.VariantEncoder.encodeUuid;
+ import static io.trino.spi.variant.VariantEncoder.encodedBinarySize;
+ import static io.trino.spi.variant.VariantEncoder.encodedStringSize;
++import static java.lang.Math.addExact;
++import static java.lang.Math.floorDiv;
++import static java.lang.Math.floorMod;
+ import static java.lang.Math.multiplyExact;
+ 
+ /// Encodes a primitive value directly from a block into a variant Slice.
+ /// This does not extend VariantWriter to avoid the required creation of
+ /// PlannedValue objects that would be required to retain the Block and position.
+ /// Because of this efficiency advantage, this class should be used in preference
+ /// to VariantWriter wherever possible.
++/// The static long timestamp encoders are also shared with the scalar casts in
++/// VariantOperators.
+ abstract class PrimitiveVariantEncoder
+ {
+     static Optional<PrimitiveVariantEncoder> create(Type type)
+@@ -362,10 +375,7 @@ private LongTimestampVariantEncoder(TimestampType type)
+         public int writeNonNull(Block block, int position, Slice out, int offset)
+         {
+             LongTimestamp timestamp = (LongTimestamp) type.getObject(block, position);
+-            long nanosFromMicros = multiplyExact(timestamp.getEpochMicros(), 1_000L);
+-            long extraNanos = timestamp.getPicosOfMicro() / 1_000; // 1000 ps = 1 ns
+-            long nanos = Math.addExact(nanosFromMicros, extraNanos);
+-            return VariantEncoder.encodeTimestampNanosNtz(nanos, out, offset);
++            return encodeLongTimestamp(timestamp, out, offset);
+         }
+     }
+ 
+@@ -402,18 +412,7 @@ private LongTimestampWithTimezoneVariantEncoder(TimestampWithTimeZoneType type)
+         public int writeNonNull(Block block, int position, Slice out, int offset)
+         {
+             LongTimestampWithTimeZone timestamp = (LongTimestampWithTimeZone) type.getObject(block, position);
+-
+-            if (type.getPrecision() <= 6) {
+-                long millisFromMillis = multiplyExact(timestamp.getEpochMillis(), 1000L);
+-                int extraMillis = timestamp.getPicosOfMilli() / 1_000_000;
+-                long epochMicros = Math.addExact(millisFromMillis, extraMillis);
+-                return VariantEncoder.encodeTimestampMicrosUtc(epochMicros, out, offset);
+-            }
+-
+-            long nanosFromMillis = multiplyExact(timestamp.getEpochMillis(), 1_000_000L);
+-            int extraNanos = timestamp.getPicosOfMilli() / 1_000;
+-            long nanos = Math.addExact(nanosFromMillis, extraNanos);
+-            return VariantEncoder.encodeTimestampNanosUtc(nanos, out, offset);
++            return encodeLongTimestampWithTimeZone(type.getPrecision(), timestamp, out, offset);
+         }
+     }
+ 
+@@ -470,6 +469,84 @@ public int writeNonNull(Block block, int position, Slice out, int offset)
+         }
+     }
+ 
++    static int encodeLongTimestamp(LongTimestamp timestamp, Slice out, int offset)
++    {
++        long epochMicros = timestamp.getEpochMicros();
++        int nanosOfMicro = roundDiv(timestamp.getPicosOfMicro(), PICOSECONDS_PER_NANOSECOND);
++        if (nanosOfMicro == NANOSECONDS_PER_MICROSECOND) {
++            if (epochMicros == Long.MAX_VALUE) {
++                return VariantEncoder.encodeTimestampMicrosNtz(roundToEpochMicros(timestamp), out, offset);
++            }
++            epochMicros++;
++            nanosOfMicro = 0;
++        }
++        if (!fitsInEpochNanos(epochMicros, nanosOfMicro, NANOSECONDS_PER_MICROSECOND)) {
++            // Signed 64-bit epoch nanoseconds only span 1677-09-21 to 2262-04-11; fall back to
++            // microsecond precision rounded half-up (matching CAST to TIMESTAMP(6)) for values outsi
+```
+
+**File**: `core/trino-main/src/main/java/io/trino/util/variant/VariantUtil.java` (modified, +18/-0)
+```diff
+@@ -17,6 +17,7 @@
+ import io.airlift.slice.DynamicSliceOutput;
+ import io.airlift.slice.Slice;
+ import io.airlift.slice.SliceOutput;
++import io.airlift.slice.Slices;
+ import io.trino.operator.scalar.time.TimeOperators;
+ import io.trino.operator.scalar.timestamp.VarcharToTimestampCast;
+ import io.trino.operator.scalar.timestamptz.VarcharToTimestampWithTimeZoneCast;
+@@ -119,7 +120,9 @@
+ import static io.trino.spi.variant.Header.BasicType.PRIMITIVE;
+ import static io.trino.spi.variant.Header.PrimitiveType.BINARY;
+ import static io.trino.spi.variant.Header.primitiveHeader;
++import static io.trino.spi.variant.Metadata.EMPTY_METADATA;
+ import static io.trino.spi.variant.Metadata.EMPTY_METADATA_SLICE;
++import static io.trino.spi.variant.VariantEncoder.ENCODED_TIMESTAMP_SIZE;
+ import static io.trino.type.BooleanOperators.castToVarchar;
+ import static io.trino.type.DateTimes.formatTimestamp;
+ import static io.trino.type.DateTimes.formatTimestampWithTimeZone;
+@@ -232,6 +235,21 @@ public static boolean canCastFromVariant(Type type)
+         return false;
+     }
+ 
++    // utility functions for cast to VARIANT
++    public static Variant fromLongTimestamp(LongTimestamp timestamp)
++    {
++        Slice data = Slices.allocate(ENCODED_TIMESTAMP_SIZE);
++        PrimitiveVariantEncoder.encodeLongTimestamp(timestamp, data, 0);
++        return Variant.from(EMPTY_METADATA, data);
++    }
++
++    public static Variant fromLongTimestampWithTimeZone(int precision, LongTimestampWithTimeZone timestamp)
++    {
++        Slice data = Slices.allocate(ENCODED_TIMESTAMP_SIZE);
++        PrimitiveVariantEncoder.encodeLongTimestampWithTimeZone(precision, timestamp, data, 0);
++        return Variant.from(EMPTY_METADATA, data);
++    }
++
+     // utility classes and functions for cast from VARIANT
+     public static Slice asVarchar(Variant variant)
+     {
+```
+
+**File**: `core/trino-main/src/test/java/io/trino/type/TestVariantOperators.java` (modified, +212/-0)
+```diff
+@@ -23,6 +23,7 @@
+ import io.trino.spi.type.SqlTimestamp;
+ import io.trino.spi.type.SqlTimestampWithTimeZone;
+ import io.trino.spi.type.SqlVarbinary;
++import io.trino.spi.variant.Header.PrimitiveType;
+ import io.trino.spi.variant.Metadata;
+ import io.trino.spi.variant.ObjectFieldIdValue;
+ import io.trino.spi.variant.Variant;
+@@ -55,6 +56,10 @@
+ import static io.trino.spi.StandardErrorCode.INVALID_FUNCTION_ARGUMENT;
+ import static io.trino.spi.StandardErrorCode.NUMERIC_VALUE_OUT_OF_RANGE;
+ import static io.trino.spi.type.TimeZoneKey.UTC_KEY;
++import static io.trino.spi.variant.Header.PrimitiveType.TIMESTAMP_NTZ_MICROS;
++import static io.trino.spi.variant.Header.PrimitiveType.TIMESTAMP_NTZ_NANOS;
++import static io.trino.spi.variant.Header.PrimitiveType.TIMESTAMP_UTC_MICROS;
++import static io.trino.spi.variant.Header.PrimitiveType.TIMESTAMP_UTC_NANOS;
+ import static io.trino.spi.variant.VariantEncoder.encodeObject;
+ import static io.trino.spi.variant.VariantEncoder.encodedObjectSize;
+ import static io.trino.testing.assertions.TrinoExceptionAssert.assertTrinoExceptionThrownBy;
+@@ -672,6 +677,196 @@ void testCastWithTimestampAtOverflowBound()
+                 .hasMessage("Timestamp out of range");
+     }
+ 
++    @Test
++    void testCastWithTimestampNanosBoundariesAndFallback()
++    {
++        // In-range values
++        assertTimestampCastToVariant(
++                "TIMESTAMP '2024-10-24 12:34:56.123456789'",
++                TIMESTAMP_NTZ_NANOS,
++                LocalDateTime.parse("2024-10-24T12:34:56.123456789"));
++        assertTimestampCastToVariant(
++                "TIMESTAMP '1969-12-31 23:59:59.999999999'",
++                TIMESTAMP_NTZ_NANOS,
++                LocalDateTime.parse("1969-12-31T23:59:59.999999999"));
++
++        // Exact Long.MIN_VALUE and Long.MAX_VALUE nanos boundaries
++        assertTimestampCastToVariant(
++                "TIMESTAMP '1677-09-21 00:12:43.145224192'",
++                TIMESTAMP_NTZ_NANOS,
++                LocalDateTime.parse("1677-09-21T00:12:43.145224192"));
++        assertTimestampCastToVariant(
++                "TIMESTAMP '2262-04-11 23:47:16.854775807'",
++                TIMESTAMP_NTZ_NANOS,
++                LocalDateTime.parse("2262-04-11T23:47:16.854775807"));
++
++        // Picosecond rounding (TIMESTAMP(12)), including carry and boundary crossings
++        assertTimestampCastToVariant(
++                "TIMESTAMP '2024-10-24 12:34:56.123456789499'",
++                TIMESTAMP_NTZ_NANOS,
++                LocalDateTime.parse("2024-10-24T12:34:56.123456789"));
++        assertTimestampCastToVariant(
++                "TIMESTAMP '2024-10-24 12:34:56.123456789500'",
++                TIMESTAMP_NTZ_NANOS,
++                LocalDateTime.parse("2024-10-24T12:34:56.123456790"));
++        assertTimestampCastToVariant(
++                "TIMESTAMP '2024-10-24 12:34:56.123999999500'",
++                TIMESTAMP_NTZ_NANOS,
++                LocalDateTime.parse("2024-10-24T12:34:56.124"));
++        assertTimestampCastToVariant(
++                "TIMESTAMP '1677-09-21 00:12:43.145224191500'",
++                TIMESTAMP_NTZ_NANOS,
++                LocalDateTime.parse("1677-09-21T00:12:43.145224192"));
++        assertTimestampCastToVariant(
++                "TIMESTAMP '2262-04-11 23:47:16.854775807500'",
++                TIMESTAMP_NTZ_MICROS,
++                LocalDateTime.parse("2262-04-11T23:47:16.854776"));
++
++        // 1 ns beyond Long.MIN_VALUE / Long.MAX_VALUE nanos
++        assertTimestampCastToVariant(
++                "TIMESTAMP '1677-09-21 00:12:43.145224191'",
++                TIMESTAMP_NTZ_MICROS,
++                LocalDateTime.parse("1677-09-21T00:12:43.145224"));
++        assertTimestampCastToVariant(
++                "TIMESTAMP '2262-04-11 23:47:16.854775808'",
++                TIMESTAMP_NTZ_MICROS,
++                LocalDateTime.parse("2262-04-11T23:47:16.854776"));
++
++        // Far-past and far-future sentinels (half-down, half-up, rollover, whole second)
++        assertTimestampCastToVariant(
++                "TIMESTAMP '1600-01-01 00:00:00.123456789'",
++                TIMESTAMP_NTZ_MICROS,
++                LocalDateTime.parse("1600-01-01T00:00:00.123457"));
++        assertTimestampCastToVariant(
++                "TIMESTAMP '9999-12-31 23:59:59.123456499'",
++                TIMESTAMP_NTZ_MICROS,
++                LocalDateTime.parse("9999-12-31T23:59:59.123456"));
++        assertTimestampCastToVariant(
++                "TIMESTAMP '9999-12-31 23:59:59.123456500'",
++                TIMESTAMP_NTZ_MICROS,
++                LocalDateTime.parse("9999-12-31T23:59:59.123457"));
++        assertTimestampCastToVariant(
++                "TIMESTAMP '9999-12-31 23:59:59.999999999'",
++                TIMESTAMP_NTZ_MICROS,
++                LocalDateTime.of(10_000, 1, 1, 0, 0));
++        assertTimestampCastToVariant(
++                "TIMESTAMP '9999-12-31 23:59:59.000000000'",
++                TIMESTAMP_NTZ_MICROS,
++                LocalDateTime.parse("9999-12-31T23:59:59"));
++
++   
+```
+
+**File**: `core/trino-spi/src/main/java/io/trino/spi/variant/Variant.java` (modified, +6/-4)
+```diff
+@@ -89,6 +89,8 @@
+ import static io.trino.spi.variant.VariantEncoder.encodeTimestampMicrosUtc;
+ import static io.trino.spi.variant.VariantEncoder.encodeTimestampNanosNtz;
+ import static io.trino.spi.variant.VariantEncoder.encodeTimestampNanosUtc;
++import static io.trino.spi.variant.VariantEncoder.encodeTimestampNtz;
++import static io.trino.spi.variant.VariantEncoder.encodeTimestampUtc;
+ import static io.trino.spi.variant.VariantEncoder.encodeUuid;
+ import static io.trino.spi.variant.VariantEncoder.encodedArraySize;
+ import static io.trino.spi.variant.VariantEncoder.encodedBinarySize;
+@@ -896,8 +898,8 @@ public Object toObject()
+     /// | {@code BigDecimal} | PRIMITIVE | DECIMAL4 / DECIMAL8 / DECIMAL16 |
+     /// | {@code LocalDate} | PRIMITIVE | DATE |
+     /// | {@code LocalTime} | PRIMITIVE | TIME_NTZ_MICROS |
+-    /// | {@code Instant} | PRIMITIVE | TIMESTAMP_UTC_NANOS |
+-    /// | {@code LocalDateTime} | PRIMITIVE | TIMESTAMP_NTZ_NANOS |
++    /// | {@code Instant} | PRIMITIVE | TIMESTAMP_UTC_NANOS / TIMESTAMP_UTC_MICROS |
++    /// | {@code LocalDateTime} | PRIMITIVE | TIMESTAMP_NTZ_NANOS / TIMESTAMP_NTZ_MICROS |
+     /// | {@code UUID} | PRIMITIVE | UUID |
+     /// | {@code Slice} | PRIMITIVE | BINARY |
+     /// | {@code byte[]} | PRIMITIVE | BINARY |
+@@ -1034,8 +1036,8 @@ private static int writeEncoded(
+             case BigDecimal decimal -> encodeDecimal(decimal, out, offset);
+             case LocalDate date -> encodeDate(date, out, offset);
+             case LocalTime time -> encodeTimeMicrosNtz(time, out, offset);
+-            case Instant instant -> encodeTimestampNanosUtc(instant, out, offset);
+-            case LocalDateTime dateTime -> encodeTimestampNanosNtz(dateTime, out, offset);
++            case Instant instant -> encodeTimestampUtc(instant, out, offset);
++            case LocalDateTime dateTime -> encodeTimestampNtz(dateTime, out, offset);
+             case UUID uuid -> encodeUuid(uuid, out, offset);
+             case Slice slice -> encodeBinary(slice, out, offset);
+             case byte[] bytes -> encodeBinary(wrappedBuffer(bytes), out, offset);
+```
+
+**File**: `core/trino-spi/src/main/java/io/trino/spi/variant/VariantEncoder.java` (modified, +83/-20)
 ```diff
 @@ -29,6 +29,7 @@
- import static io.trino.plugin.iceberg.TableType.REFS;
- import static io.trino.plugin.iceberg.TableType.SNAPSHOTS;
- import static io.trino.plugin.lakehouse.TableType.ICEBERG;
-+import static io.trino.testing.TestingNames.randomNameSuffix;
- import static org.assertj.core.api.Assertions.assertThat;
+ import java.util.function.IntFunction;
+ import java.util.function.IntUnaryOperator;
  
- public class TestLakehouseIcebergConnectorSmokeTest
-@@ -93,4 +94,20 @@ void testSelectMetadataTable()
-         assertThat(query("SELECT count(*) FROM lakehouse.tpch.\"region$timeline\""))
-                 .failure().hasMessageMatching(".* Table .* does not exist");
++import static io.trino.spi.type.Timestamps.roundDiv;
+ import static io.trino.spi.variant.Header.PrimitiveType.BINARY;
+ import static io.trino.spi.variant.Header.PrimitiveType.BOOLEAN_FALSE;
+ import static io.trino.spi.variant.Header.PrimitiveType.BOOLEAN_TRUE;
+@@ -59,8 +60,11 @@
+ import static io.trino.spi.variant.VariantUtils.verify;
+ import static io.trino.spi.variant.VariantUtils.writeOffset;
+ import static java.lang.Math.addExact;
++import static java.lang.Math.floorDiv;
++import static java.lang.Math.floorMod;
+ import static java.lang.Math.max;
+ import static java.lang.Math.multiplyExact;
++import static java.lang.Math.toIntExact;
+ 
+ public final class VariantEncoder
+ {
+@@ -81,6 +85,11 @@ public final class VariantEncoder
+     public static final int ENCODED_UUID_SIZE = 17;
+     public static final int ENCODED_EMPTY_OBJECT_SIZE = 3;
+ 
++    private static final long MIN_NANOS_EPOCH_SECOND = floorDiv(Long.MIN_VALUE, 1_000_000_000L);
++    private static final int MIN_NANOS_OF_SECOND = toIntExact(floorMod(Long.MIN_VALUE, 1_000_000_000L));
++    private static final long MAX_NANOS_EPOCH_SECOND = floorDiv(Long.MAX_VALUE, 1_000_000_000L);
++    private static final int MAX_NANOS_OF_SECOND = toIntExact(floorMod(Long.MAX_VALUE, 1_000_000_000L));
++
+     private VariantEncoder() {}
+ 
+     public static int encodeNull(Slice variant, int offset)
+@@ -267,10 +276,7 @@ public static int encodeTimestampMicrosUtc(long value, Slice variant, int offset
+ 
+     public static int encodeTimestampMicrosUtc(Instant value, Slice variant, int offset)
+     {
+-        long epochSecond = value.getEpochSecond();
+-        int nanoOfSecond = value.getNano();
+-        long epochMicros = epochSecond * 1_000_000 + (nanoOfSecond / 1_000);
+-        return encodeTimestampMicrosUtc(epochMicros, variant, offset);
++        return encodeTimestampMicrosUtc(toEpochMicros(value.getEpochSecond(), value.getNano() / 1_000), variant, offset);
      }
-+
-+    @Test
-+    void testSelectCorruptedTableReportsCause()
+ 
+     public static int encodeTimestampNanosUtc(long value, Slice variant, int offset)
+@@ -281,19 +287,21 @@ public static int encodeTimestampNanosUtc(long value, Slice variant, int offset)
+     }
+ 
+     public static int encodeTimestampNanosUtc(Instant value, Slice variant, int offset)
 +    {
-+        String tableName = "test_corrupted_" + randomNameSuffix();
-+        assertUpdate("CREATE TABLE " + tableName + " AS SELECT 1 x", 1);
-+        String metadataFile = (String) computeScalar("SELECT file FROM \"" + tableName + "$metadata_log_entries\"");
-+        String metadataPrefix = metadataFile.substring(("s3://" + bucketName + "/").length(), metadataFile.lastIndexOf('/') + 1);
-+        hiveFloci.floci().deleteObjects(bucketName, metadataPrefix);
-+
-+        assertThat(query("SELECT * FROM " + tableName))
-+                .failure().hasMessageContaining("Metadata not found in metadata location for table");
-+
-+        assertUpdate("DROP TABLE " + tableName);
-+        assertThat(query("SHOW TABLES LIKE '" + tableName + "'")).returnsEmptyResult();
++        return encodeTimestampNanosUtc(toEpochNanos(value.getEpochSecond(), value.getNano()), variant, offset);
 +    }
- }
++
++    static int encodeTimestampUtc(Instant value, Slice variant, int offset)
+     {
+         long epochSecond = value.getEpochSecond();
+         int nanoOfSecond = value.getNano();
+-
+-        // For negative timestamps with a positive nano adjustment, shift one second into nanos first
+-        // so multiplyExact can still represent the full long nanoseconds domain (including Long.MIN_VALUE).
+-        if (epochSecond < 0 && nanoOfSecond > 0) {
+-            epochSecond = addExact(epochSecond, 1);
+-            nanoOfSecond -= 1_000_000_000;
++        if (fitsInEpochNanos(epochSecond, nanoOfSecond)) {
++            // The product can wrap at the Long.MIN_VALUE boundary, but the two's complement sum is exact because fitsInEpochNanos passed.
++            return encodeTimestampNanosUtc(epochSecond * 1_000_000_000L + nanoOfSecond, variant, offset);
+         }
+-
+-        long epochNanos = addExact(multiplyExact(epochSecond, 1_000_000_000L), nanoOfSecond);
+-        return encodeTimestampNanosUtc(epochNanos, variant, offset);
++        // Signed 64-bit epoch nanoseconds only span 1677-09-21 to 2262-04-11; fall back to
++        // microsecond precision rounded half-up for values outside that range.
++        return encodeTimestampMicrosUtc(roundToEpochMicros(epochSecond, nanoOfSecond), variant, offset);
+     }
+ 
+     public static int encodeTimestampMicrosNtz(long value, Slice variant, int offset)
+@@ -305,10 +313,7 @@ public static int encodeTimestampMicrosNtz(long value, Slice variant, int offset
+ 
+     public static int encodeTimestampMicrosNtz(LocalDateTime value, Slice variant, int offset)
+     {
+-        long seconds = value.toEpochSecond(ZoneOffset.UTC);
+-        int nanoOfSecond = value.getNano();
+-        long micros = seconds * 1_000_000 + (nanoOfSecond / 1_000);
+-        return encodeTimestampMicrosNtz(micros, variant, offset);
++        return encodeTimestampMicrosNtz(toEpochMicros(value.toEpochSecond(ZoneOffset.UTC), value.getNano() / 1_000), variant, offset);
+     }
+ 
+     public static int encodeTimestampNanosNtz(long value, Slice variant, int offset)
+@@ -320,10 +325,68 @@ public static int encodeTimestampNanosNtz(long value, Slice variant, int offset)
+ 
+     public static int encodeTimestampNanosNtz(LocalDateTime value, Slice variant, int offset)
+     {
+-        long seconds = value.toEpochSecond(ZoneOffset.UTC);
++        return encodeTimestampNanosNtz(toEpochNanos(value.toEpochSecond(ZoneOffset.UTC), value.getNano()), variant, offset);
++    }
++
++    static int encodeTimestampNtz(LocalDateTime value
+```
+
+**File**: `core/trino-spi/src/test/java/io/trino/spi/variant/TestVariant.java` (modified, +92/-0)
+```diff
+@@ -515,6 +515,15 @@ void testTimestampMicros()
+ 
+         assertThat(Variant.ofTimestampMicrosNtz(1625079045123456L)).isNotEqualTo(Variant.ofTimestampMicrosNtz(1625079045123457L));
+         assertThat(Variant.ofTimestampMicrosNtz(1625079045123456L).longHashCode()).isNotEqualTo(Variant.ofTimestampMicrosNtz(1625079045123457L).longHashCode());
++
++        assertThatThrownBy(() -> Variant.ofTimestampMicrosUtc(Instant.MAX))
++                .isInstanceOf(ArithmeticException.class);
++        assertThatThrownBy(() -> Variant.ofTimestampMicrosUtc(Instant.MIN))
++                .isInstanceOf(ArithmeticException.class);
++        assertThatThrownBy(() -> Variant.ofTimestampMicrosNtz(LocalDateTime.MAX))
++                .isInstanceOf(ArithmeticException.class);
++        assertThatThrownBy(() -> Variant.ofTimestampMicrosNtz(LocalDateTime.MIN))
++                .isInstanceOf(ArithmeticException.class);
+     }
+ 
+     @Test
+@@ -565,6 +574,14 @@ void testTimestampNanosUtc()
+                 .isInstanceOf(ArithmeticException.class);
+         assertThatThrownBy(() -> Variant.ofTimestampNanosUtc(Instant.MIN))
+                 .isInstanceOf(ArithmeticException.class);
++        assertThatThrownBy(() -> Variant.ofTimestampNanosUtc(Instant.parse("9999-12-31T23:59:59Z")))
++                .isInstanceOf(ArithmeticException.class);
++        assertThatThrownBy(() -> Variant.ofTimestampNanosNtz(LocalDateTime.MAX))
++                .isInstanceOf(ArithmeticException.class);
++        assertThatThrownBy(() -> Variant.ofTimestampNanosNtz(LocalDateTime.MIN))
++                .isInstanceOf(ArithmeticException.class);
++        assertThatThrownBy(() -> Variant.ofTimestampNanosNtz(LocalDateTime.parse("9999-12-31T23:59:59")))
++                .isInstanceOf(ArithmeticException.class);
+     }
+ 
+     @Test
+@@ -1257,6 +1274,81 @@ void testFromObjectPrimitiveRoundTrip()
+         assertThat(Variant.fromObject(binary.getBytes()).toObject()).isEqualTo(binary);
+     }
+ 
++    @Test
++    void testFromObjectTimestampNanosOverflow()
++    {
++        // Exact Long.MIN_VALUE and Long.MAX_VALUE nanos boundaries
++        Instant minInstant = Instant.parse("1677-09-21T00:12:43.145224192Z");
++        Variant minInstantVariant = Variant.fromObject(minInstant);
++        assertThat(minInstantVariant.primitiveType()).isEqualTo(Header.PrimitiveType.TIMESTAMP_UTC_NANOS);
++        assertThat(minInstantVariant.getTimestampNanos()).isEqualTo(Long.MIN_VALUE);
++        assertThat(minInstantVariant.toObject()).isEqualTo(minInstant);
++
++        Instant maxInstant = Instant.parse("2262-04-11T23:47:16.854775807Z");
++        Variant maxInstantVariant = Variant.fromObject(maxInstant);
++        assertThat(maxInstantVariant.primitiveType()).isEqualTo(Header.PrimitiveType.TIMESTAMP_UTC_NANOS);
++        assertThat(maxInstantVariant.getTimestampNanos()).isEqualTo(Long.MAX_VALUE);
++        assertThat(maxInstantVariant.toObject()).isEqualTo(maxInstant);
++
++        LocalDateTime minDateTime = LocalDateTime.parse("1677-09-21T00:12:43.145224192");
++        Variant minDateTimeVariant = Variant.fromObject(minDateTime);
++        assertThat(minDateTimeVariant.primitiveType()).isEqualTo(Header.PrimitiveType.TIMESTAMP_NTZ_NANOS);
++        assertThat(minDateTimeVariant.getTimestampNanos()).isEqualTo(Long.MIN_VALUE);
++        assertThat(minDateTimeVariant.toObject()).isEqualTo(minDateTime);
++
++        LocalDateTime maxDateTime = LocalDateTime.parse("2262-04-11T23:47:16.854775807");
++        Variant maxDateTimeVariant = Variant.fromObject(maxDateTime);
++        assertThat(maxDateTimeVariant.primitiveType()).isEqualTo(Header.PrimitiveType.TIMESTAMP_NTZ_NANOS);
++        assertThat(maxDateTimeVariant.getTimestampNanos()).isEqualTo(Long.MAX_VALUE);
++        assertThat(maxDateTimeVariant.toObject()).isEqualTo(maxDateTime);
++
++        // 1 ns beyond Long.MIN_VALUE / Long.MAX_VALUE nanos
++        Variant belowMinInstant = Variant.fromObject(Instant.parse("1677-09-21T00:12:43.145224191Z"));
++        assertThat(belowMinInstant.primitiveType()).isEqualTo(Header.PrimitiveType.TIMESTAMP_UTC_MICROS);
++        assertThat(belowMinInstant.toObject()).isEqualTo(Instant.parse("1677-09-21T00:12:43.145224Z"));
++
++        Variant aboveMaxInstant = Variant.fromObject(Instant.parse("2262-04-11T23:47:16.854775808Z"));
++        assertThat(aboveMaxInstant.primitiveType()).isEqualTo(Header.PrimitiveType.TIMESTAMP_UTC_MICROS);
++        assertThat(aboveMaxInstant.toObject()).isEqualTo(Instant.parse("2262-04-11T23:47:16.854776Z"));
++
++        Variant belowMinDateTime = Variant.fromObject(LocalDateTime.parse("1677-09-21T00:12:43.145224191"));
++        assertThat(belowMinDateTime.primitiveType()).isEqualTo(Header.PrimitiveType.TIMESTAMP_NTZ_MICROS);
++        assertThat(belowMinDateTime.toObject()).isEqualTo(LocalDateTime.parse("1677-09-21T00:12:43.145224"));
++
++        Variant aboveMaxDateTime = Variant.fromObject(LocalDateTime.parse("2262-04-11T23:47:16.854775808"));
++        assertThat(aboveMaxDateTime.primitiveType()).isEqualTo(H
+```
+
+**File**: `docs/src/main/sphinx/functions/variant.md` (modified, +6/-0)
+```diff
+@@ -108,6 +108,12 @@ The following SQL types can be cast to `VARIANT`:
+ * `JSON`
+ * `VARIANT`
+ 
++`TIMESTAMP(p)` and `TIMESTAMP(p) WITH TIME ZONE` values with precision greater
++than `6` are stored with nanosecond precision when they fall within the signed
++64-bit nanosecond range (roughly years 1677 to 2262). Values outside that range
++are stored with microsecond precision (rounded half-up), so casting them to
++`VARCHAR` or `JSON` renders 6 fractional digits instead of 9.
++
+ ### Container types
+ 
+ * `ARRAY`
 ```
 
 ---
 
-### Incident Patch 3: `99a212c5` (2026-12-01)
-**Commit Message**: Read required fields of Delta version checksum
+### Incident Patch 2: `6daaf20a` (2026-12-11)
+**Commit Message**: Remove racy dynamic filter asserts in short-circuit test
 
-Model tableSizeBytes, numFiles, numMetadata and numProtocol, which the
-Delta protocol marks as required in the version checksum file.
+The coordinator fetches each task's dynamic filter domain asynchronously
+and drops domains that arrive after the query is done. The probe in
+testProbeWithoutSplitsOverPartitionedExchange has no splits, so nothing
+waits for the filter, and the query can finish before the last task's
+domain arrives. The query stats then show the filter as not completed.
 
-**File**: `plugin/trino-delta-lake/src/main/java/io/trino/plugin/deltalake/transactionlog/DeltaLakeVersionChecksum.java` (modified, +13/-2)
+TestLocalDynamicFilterConsumer covers that an abandoned collection
+publishes a filter that matches no rows.
+
+**File**: `testing/trino-tests/src/test/java/io/trino/execution/BaseTestJoinShortCircuit.java` (modified, +0/-11)
 ```diff
-@@ -14,16 +14,27 @@
- package io.trino.plugin.deltalake.transactionlog;
+@@ -16,7 +16,6 @@
+ import io.trino.Session;
+ import io.trino.plugin.tpch.TpchPlugin;
+ import io.trino.server.DynamicFilterService.DynamicFiltersStats;
+-import io.trino.spi.predicate.Domain;
+ import io.trino.testing.AbstractTestQueryFramework;
+ import io.trino.testing.DistributedQueryRunner;
+ import io.trino.testing.QueryRunner;
+@@ -26,14 +25,12 @@
  
- import java.util.Optional;
-+import java.util.OptionalLong;
+ import java.util.Map;
  
- import static java.util.Objects.requireNonNull;
+-import static com.google.common.collect.Iterables.getOnlyElement;
+ import static io.airlift.testing.Closeables.closeAllSuppress;
+ import static io.trino.SystemSessionProperties.ENABLE_DYNAMIC_FILTERING;
+ import static io.trino.SystemSessionProperties.EXECUTION_POLICY;
+ import static io.trino.SystemSessionProperties.JOIN_DISTRIBUTION_TYPE;
+ import static io.trino.SystemSessionProperties.JOIN_REORDERING_STRATEGY;
+ import static io.trino.SystemSessionProperties.JOIN_SHORT_CIRCUIT_ENABLED;
+-import static io.trino.spi.type.BigintType.BIGINT;
+ import static io.trino.testing.TestingSession.testSessionBuilder;
+ import static org.assertj.core.api.Assertions.assertThat;
  
- // Ref. https://github.com/delta-io/delta/blob/master/PROTOCOL.md#version-checksum-file
--// Only the fields currently read by Trino are modeled. The spec marks both as required, but
-+// Only the fields required by the specification are modeled. The spec marks all of them as required, but
- // non-compliant writers may omit them; absent entries trigger fallback to the transaction log.
--public record DeltaLakeVersionChecksum(Optional<MetadataEntry> metadata, Optional<ProtocolEntry> protocol)
-+public record DeltaLakeVersionChecksum(
-+        OptionalLong tableSizeBytes,
-+        OptionalLong numFiles,
-+        OptionalLong numMetadata,
-+        OptionalLong numProtocol,
-+        Optional<MetadataEntry> metadata,
-+        Optional<ProtocolEntry> protocol)
- {
-     public DeltaLakeVersionChecksum
-     {
-+        requireNonNull(tableSizeBytes, "tableSizeBytes is null");
-+        requireNonNull(numFiles, "numFiles is null");
-+        requireNonNull(numMetadata, "numMetadata is null");
-+        requireNonNull(numProtocol, "numProtocol is null");
-         requireNonNull(metadata, "metadata is null");
-         requireNonNull(protocol, "protocol is null");
+@@ -95,14 +92,6 @@ void testProbeWithoutSplitsOverPartitionedExchange()
+             return;
+         }
+         assertThat(dynamicFiltersStats.getTotalDynamicFilters()).isEqualTo(1);
+-        assertThat(dynamicFiltersStats.getDynamicFiltersCompleted()).isEqualTo(1);
+-        String domain = getOnlyElement(dynamicFiltersStats.getDynamicFilterDomainStats()).getSimplifiedDomain();
+-        if (expectScanStoppedWithJoin()) {
+-            assertThat(domain).isEqualTo(Domain.none(BIGINT).toString());
+-        }
+-        else {
+-            assertThat(domain).matches("\\[ SortedRangeSet\\[type=bigint, ranges=\\d+, \\{\\[1,.*,200000]}] ]");
+-        }
      }
+ 
+     @Test
 ```
 
-**File**: `plugin/trino-delta-lake/src/test/java/io/trino/plugin/deltalake/transactionlog/TestTransactionLogParser.java` (modified, +4/-0)
+---
+
+### Incident Patch 3: `2ad2ff52` (2026-11-08)
+**Commit Message**: Fix passing resource estimates from the CLI
+
+The estimates were added to the URI builder twice, and the builder
+rejects duplicate keys, so every invocation with --resource-estimate
+failed with "Multiple entries with same key".
+
+**File**: `client/trino-cli/src/main/java/io/trino/cli/ClientOptions.java` (modified, +0/-3)
 ```diff
-@@ -117,6 +117,10 @@ public void testReadVersionChecksum()
-                 .containsEntry("delta.checkpointInterval", "1")
-                 .hasSize(1);
-         assertThat(checksum.protocol()).hasValue(new ProtocolEntry(1, 2, Optional.empty(), Optional.empty()));
-+        assertThat(checksum.tableSizeBytes()).hasValue(475);
-+        assertThat(checksum.numFiles()).hasValue(1);
-+        assertThat(checksum.numMetadata()).hasValue(1);
-+        assertThat(checksum.numProtocol()).hasValue(1);
+@@ -492,9 +492,6 @@ public TrinoUri getTrinoUri(Map<PropertyName, String> restrictedProperties)
+         builder.setDisableCompression(disableCompression);
+         builder.setTimeout(clientRequestTimeout);
+         networkLogging.ifPresent(builder::setHttpLoggingLevel);
+-        if (!resourceEstimates.isEmpty()) {
+-            builder.setResourceEstimates(toResourceEstimates(resourceEstimates));
+-        }
+ 
+         try {
+             return builder.build();
+```
+
+**File**: `client/trino-cli/src/test/java/io/trino/cli/TestClientOptions.java` (modified, +3/-0)
+```diff
+@@ -14,6 +14,7 @@
+ package io.trino.cli;
+ 
+ import com.google.common.collect.ImmutableList;
++import com.google.common.collect.ImmutableMap;
+ import com.google.common.net.HostAndPort;
+ import io.airlift.units.Duration;
+ import io.trino.cli.ClientOptions.ClientResourceEstimate;
+@@ -277,6 +278,8 @@ public void testResourceEstimates()
+         assertThat(options.resourceEstimates).isEqualTo(ImmutableList.of(
+                 new ClientResourceEstimate("resource1", "1B"),
+                 new ClientResourceEstimate("resource2", "2.2h")));
++        assertThat(options.toClientSession(options.getTrinoUri()).getResourceEstimates())
++                .isEqualTo(ImmutableMap.of("resource1", "1B", "resource2", "2.2h"));
      }
  
-     /**
+     @Test
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #32651** (2026-12-09): Update bytecode to 1.8 (@wendigo)
-- **PR #32645** (2026-12-09): Build dynamic filter domain without boxing values (@findepi)
-- **PR #32643** (2026-12-09): Delta Lake: Read required fields of Delta version checksum (@findinpath)
-- **PR #32642** (2026-12-09): Fix starvation of standard FTE node requests (@raunaqmorarka)
-- **PR #32638** (2026-12-09): Update project dependencies (@wendigo)
-- **PR #32637** (2026-12-09): Fix grouping set grand total on empty FTE scans (@raunaqmorarka)
+- **PR #32688** (2026-12-11): Remove racy dynamic filter asserts in short-circuit test (@findepi)
+- **PR #32679** (2026-12-11): Use offset-based Variant decoding in VariantUtil (@wendigo)
+- **PR #32677** (closed): Wait for dynamic filter in join short-circuit test (@wendigo)
+- **PR #32676** (2026-12-11): Add Parquet writer dictionary page size config (@wendigo)
+- **PR #32675** (2026-12-11): Update dependencies (@wendigo)
+- **PR #32674** (2026-12-11): Avoid nanosecond overflow in VARIANT timestamp encoding (@wendigo)
 
 ---
 
@@ -2490,55 +2536,49 @@ Delta protocol marks as required in the version checksum file.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Build dynamic filter domain without boxing values
+## X. Avoid nanosecond overflow in VARIANT timestamp encoding
 
 **RULE**:
-When implementing operations in `core/trino-main/src/main/java/io/trino/operator/JoinDomainBuilder.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/trino-main/src/main/java/io/trino/type/VariantOperators.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9a7c0e3c`: Build dynamic filter domain without boxing values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f83a3c75`: Avoid nanosecond overflow in VARIANT timestamp encoding. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-main/src/main/java/io/trino/operator/JoinDomainBuilder.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-main/src/main/java/io/trino/type/VariantOperators.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import io.trino.spi.block.BlockBuilder;
-import static io.trino.spi.function.InvocationConvention.InvocationReturnConvention.BLOCK_BUILDER;
-        this.readFlat = typeOperators.getReadValueOperator(type, simpleConvention(BLOCK_BUILDER, FLAT));
-            BlockBuilder distinctValues = type.createBlockBuilder(null, distinctSize);
-                    writeValue(i, distinctValues);
-            return Domain.create(ValueSet.copyOf(type, distinctValues.build()), nullAllowed);
-    private void writeValue(int position, BlockBuilder blockBuilder)
-            readFlat.invokeExact(
-                    variableChunkOffset,
-                    blockBuilder);
-        BlockBuilder blockBuilder = type.createBlockBuilder(null, 1);
-        writeValue(position, blockBuilder);
-        return blockBuilder.buildValueBlock();
+            return VariantUtil.fromLongTimestamp(timestamp);
+        public static Variant castFromTimestampWithTimeZone(@LiteralParameter("p") int precision, @SqlType("timestamp(p) with time zone") LongTimestampWithTimeZone timestamp)
+            return VariantUtil.fromLongTimestampWithTimeZone(precision, timestamp);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-import com.google.common.collect.ImmutableList;
-import static io.trino.spi.function.InvocationConvention.InvocationReturnConvention.NULLABLE_RETURN;
-import static io.trino.spi.type.TypeUtils.writeNativeValue;
-        MethodHandle readOperator = typeOperators.getReadValueOperator(type, simpleConvention(NULLABLE_RETURN, FLAT));
-        readOperator = readOperator.asType(readOperator.type().changeReturnType(Object.class));
-        this.readFlat = readOperator;
-            ImmutableList.Builder<Object> values = ImmutableList.builder();
-                    values.add(readValueToObject(i));
-            return Domain.create(ValueSet.copyOf(type, values.build()), nullAllowed);
-    private Object readValueToObject(int position)
-            return (Object) readFlat.invokeExact(
-                    variableChunkOffset);
-        return writeNativeValue(type, readValueToObject(position));
+            long nanosFromMicros = multiplyExact(timestamp.getEpochMicros(), 1_000L);
+            long extraNanos = timestamp.getPicosOfMicro() / 1_000; // 1000 ps = 1 ns
+            long nanos = Math.addExact(nanosFromMicros, extraNanos);
+
+            return Variant.ofTimestampNanosNtz(nanos);
+        public static Variant castFromTimestampWithTimeZone(@LiteralParameter("p") long precision, @SqlType("timestamp(p) with time zone") LongTimestampWithTimeZone timestamp)
+            if (precision <= 6) {
+                long millisFromMillis = multiplyExact(timestamp.getEpochMillis(), 1000L);
+                int extraMillis = timestamp.getPicosOfMilli() / 1_000_000;
+                long epochMicros = Math.addExact(millisFromMillis, extraMillis);
+                return Variant.ofTimestampMicrosUtc(epochMicros);
+            }
+
+            long nanosFromMillis = multiplyExact(timestamp.getEpochMillis(), 1_000_000L);
+            int extraNanos = timestamp.getPicosOfMilli() / 1_000;
+            long nanos = Math.addExact(nanosFromMillis, extraNanos);
+            return Variant.ofTimestampNanosUtc(nanos);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9a7c0e3c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f83a3c75` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

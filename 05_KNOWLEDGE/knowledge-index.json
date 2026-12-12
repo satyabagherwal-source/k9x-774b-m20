@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T04:50:41.760Z",
+  "last_updated": "2026-12-12T05:02:18.699Z",
   "total_verified_learnings": 9292,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34357,
+  "total_items": 34361,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112418,10 +112418,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "b2785e59",
-      "content_hash": "4972252288e657669404f7d15fa838c87c3b8c5c46c391dc0b02d24d18d274fe",
+      "source_version": "0e6196fc",
+      "content_hash": "6c6e4e8809dd16ce433b932ced366b598d534a1651f710645cb9aa02bbced3bd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T23:22:23.326Z"
+      "persisted_at": "2026-12-12T05:02:08.804Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale",
@@ -112430,10 +112430,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "b2785e59",
-      "content_hash": "6febf37c6746e33f8247d030978601b5fcc548de27733bfa77f61b85d7e93220",
+      "source_version": "0e6196fc",
+      "content_hash": "b33f767ff9aa4c9f6b19e26dd18fd843df20f402f4a2bc2bef960936f3c2e529",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T23:22:23.607Z"
+      "persisted_at": "2026-12-12T05:02:09.059Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -227951,8 +227951,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "b2785e59",
-      "content_hash": "ab7699a9acd681509855a95d8d692f35768a81d963f93f6062ee734d1e9a8598",
+      "source_version": "0e6196fc",
+      "content_hash": "9e802a3117d595635fe0ea4a9c8f37c280a7db9d452d760de1260bf59f7ba73a",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -228330,6 +228330,11 @@
           "number": 13569,
           "title": "cmd/tsconnect: keep tailnetlock feature in wasm build",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13607,
+          "title": "ipn/ipnlocal: close web client listeners when the web client is disabled",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228337,7 +228342,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T23:22:22.367Z",
+      "verified_at": "2026-12-12T05:02:07.877Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228428,9 +228433,9 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "41475d1078eeccae7ec19db0dba83e0de320d9668e917a083523488fc3a3469e",
+      "content_hash": "aca21d35f5dca688d68eb0cb1802a975de35fd342812d6d9cf173dfea1f7ba4d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T23:23:02.545Z"
+      "persisted_at": "2026-12-12T05:02:16.977Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings",
@@ -228440,9 +228445,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tailscale-tailscale-learnings",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "2dd251894ed9b1843125a30d5a1f67e3e9ed4d6bc0d10cffc38b77d896f24297",
+      "content_hash": "80bd5a222de2c97ec58d0539ef94eca24933166a47196e1307df0c8a0b7c8b92",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T23:23:02.850Z"
+      "persisted_at": "2026-12-12T05:02:17.222Z"
     },
     "learn-huggingface-stabilityai-stable-diffusion-3-medium": {
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
@@ -233384,7 +233389,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/NaiveAI/Naive-N0.5-Flash",
       "source_version": "hf-naiveai-naive-n0.5-flash",
-      "content_hash": "f9f42884c3f8a483366d6c04d5fc1638e91d2d986f2b77fe08ad21e63cd7c860",
+      "content_hash": "5b79f1a5c2c994719b730c3bc441055b240571b6caf0468441f2056aaaf5c1a0",
       "dossier_path": "07_PROJECT_LEARNING/hf-naiveai-naive-n0.5-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-naiveai-naive-n0.5-flash-learnings.md",
       "promoted_rules": [
@@ -233409,7 +233414,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T03:12:07.856Z",
+      "verified_at": "2026-12-12T05:01:56.702Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240745,8 +240750,8 @@
       "slug": "trinodb-trino",
       "platform": "github",
       "source_url": "https://github.com/trinodb/trino",
-      "source_version": "7a14888e",
-      "content_hash": "fd2cbbc467bec7697fca8c8fef0f0e7b4ad5fe8bd609d54efae9814808dea7a8",
+      "source_version": "26489e2b",
+      "content_hash": "d8c85d2b6b10df3d8fa7f8076966ebf607992f048ebab2f87897bf6872c5ab4c",
       "dossier_path": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "promoted_rules": [
@@ -240879,6 +240884,11 @@
           "number": 13257,
           "title": "Build dynamic filter domain without boxing values",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13608,
+          "title": "Avoid nanosecond overflow in VARIANT timestamp encoding",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240886,7 +240896,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T02:23:32.273Z",
+      "verified_at": "2026-12-12T05:02:11.362Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240928,10 +240938,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "repository": "trinodb/trino",
-      "source_version": "7a14888e",
-      "content_hash": "d2d6597494ad4cecfcb2c6a2b7a2292af2521fa06e2514e7d9bb8176cb67e513",
+      "source_version": "26489e2b",
+      "content_hash": "89cd242903d8e4cad2c16b45707c57ad267402e26c8ff9637e45ab37b5f1a33b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T02:23:33.115Z"
+      "persisted_at": "2026-12-12T05:02:12.284Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino",
@@ -240940,10 +240950,10 @@
       "relative_path": "08_VERIFICATION/trinodb-trino-verification-protocol-empirical-defect-shield-for-trinodb-trino.md",
       "title": "Verification Protocol: Empirical Defect Shield for trinodb/trino",
       "repository": "trinodb/trino",
-      "source_version": "7a14888e",
-      "content_hash": "7a2a734b90d9d181e891990206e3f8b6e969e282e7ca111fb01af3e0ed112989",
+      "source_version": "26489e2b",
+      "content_hash": "00df41175fafcb436e95995a503b52d46333246dee4d14aa648740b8f26b5a58",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T02:23:33.350Z"
+      "persisted_at": "2026-12-12T05:02:12.535Z"
     },
     "candidate_directive-semantic-preserve-catch-and-var-binding-identities": {
       "item_id": "candidate_directive-semantic-preserve-catch-and-var-binding-identities",
@@ -266522,9 +266532,9 @@
       "title": "Architecture Intelligence: trinodb-trino-learnings Core Invariants",
       "repository": "trinodb-trino-learnings",
       "source_version": "HEAD",
-      "content_hash": "25d7d365be87b5ac7020c555bd1f1b222fa1c7aa8463c61cf1a2b5ff6649fe16",
+      "content_hash": "948ba1eb985c83e2674bfcd8cae14c46389b1c7057069f7d2c055c4c383873b8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T19:23:35.255Z"
+      "persisted_at": "2026-12-12T05:02:18.438Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino-learnings",
@@ -266534,9 +266544,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for trinodb-trino-learnings",
       "repository": "trinodb-trino-learnings",
       "source_version": "HEAD",
-      "content_hash": "9a9326d2b2f5b1a2718bfe0763c67a343e44f07e01fe05f183ecb7a4da481b85",
+      "content_hash": "ba7ba8edabff3184ac6b62731fbb0218c8553a8531b3259fd23ae211211b6bab",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T19:23:35.665Z"
+      "persisted_at": "2026-12-12T05:02:18.699Z"
     },
     "learn-github-adobe-structured-data-validator": {
       "learning_id": "learn-github-adobe-structured-data-validator",
@@ -309904,9 +309914,9 @@
       "title": "Research & Knowledge Intelligence: NaiveAI/Naive-N0.5-Flash Core Invariants",
       "repository": "NaiveAI/Naive-N0.5-Flash",
       "source_version": "hf-naiveai-naive-n0.5-flash",
-      "content_hash": "09f82dcb312863ba74351ad2b63eeaa4499573526dfab8d2c2da86e71fa0bf71",
+      "content_hash": "aad3965e6e13f716459ddf525615b5e240f2db21d742c02b6cbe1b449bc491f8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T03:12:08.629Z"
+      "persisted_at": "2026-12-12T05:01:57.350Z"
     },
     "rule-9306": {
       "learning_id": "rule-9306",
@@ -309980,9 +309990,9 @@
       "title": "Research & Knowledge Intelligence: hf-naiveai-naive-n0.5-flash-learnings Core Invariants",
       "repository": "hf-naiveai-naive-n0.5-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "a94b066e610c4fe926282e9618d7a49cbf82f95b64049ae59f714b4f0f869ebb",
+      "content_hash": "e038e294fe24ec0d1646a8d29223b854b85181e56362363b2fe30a3ce96ad3cd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T03:12:31.477Z"
+      "persisted_at": "2026-12-12T05:02:15.855Z"
     },
     "candidate_directive-bump-the-web-ui-dependencies-group": {
       "item_id": "candidate_directive-bump-the-web-ui-dependencies-group",
@@ -479520,6 +479530,58 @@
       "content_hash": "3cf58cef652d4e4311e0b000cc5267ad0a1f90eabaaf6bf497ecd1c79c0dfcd8",
       "domain_letter": "H",
       "persisted_at": "2026-12-12T04:50:36.720Z"
+    },
+    "rule-13607": {
+      "learning_id": "rule-13607",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13607,
+      "title": "ipn/ipnlocal: close web client listeners when the web client is disabled",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "0e6196fc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T05:02:07.877Z"
+    },
+    "candidate_directive-ipn-ipnlocal-close-web-client-listeners-when-the-web-client-is-disabled": {
+      "item_id": "candidate_directive-ipn-ipnlocal-close-web-client-listeners-when-the-web-client-is-disabled",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7ED1-ipn-ipnlocal-close-web-client-listeners-when-the-web-client-is-disabled.md",
+      "title": "ipn/ipnlocal: close web client listeners when the web client is disabled",
+      "repository": "tailscale-tailscale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e17b621c0b2aa1aa27f4cc3e84462cfcb8c0e0bdd5e6c5db07b13a1d873d38a0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T05:02:16.701Z"
+    },
+    "rule-13608": {
+      "learning_id": "rule-13608",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13608,
+      "title": "Avoid nanosecond overflow in VARIANT timestamp encoding",
+      "source_url": "https://github.com/trinodb/trino",
+      "source_version": "26489e2b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T05:02:11.362Z"
+    },
+    "candidate_directive-avoid-nanosecond-overflow-in-variant-timestamp-encoding": {
+      "item_id": "candidate_directive-avoid-nanosecond-overflow-in-variant-timestamp-encoding",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7FI8-avoid-nanosecond-overflow-in-variant-timestamp-encoding.md",
+      "title": "Avoid nanosecond overflow in VARIANT timestamp encoding",
+      "repository": "trinodb-trino-learnings",
+      "source_version": "HEAD",
+      "content_hash": "52d275d59f62aa5728b8d5dc43fac95db75622a606acfedb386dca5039a90f1e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T05:02:18.179Z"
     }
   },
   "ai-builder-brain": {

@@ -18287,3 +18287,6 @@
 | `CYCLE-20261212-RXJO` | `2026-12-12T04:50:15.060Z` | `Venastine-Research/Xing4.0-29B-A4B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-venastine-research-xing4.0-29b-a4b-gguf-learnings.md` | Yes (`ebc2c9d2...`) |
 | `CYCLE-20261212-S4V2` | `2026-12-12T04:50:24.542Z` | `diggerhq/digger` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13605` | Yes (`7181dc14...`) |
 | `CYCLE-20261212-S9OY` | `2026-12-12T04:50:30.802Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13606` | Yes (`5cf287c3...`) |
+| `CYCLE-20261212-6Z6K` | `2026-12-12T05:01:57.020Z` | `NaiveAI/Naive-N0.5-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-naiveai-naive-n0.5-flash-learnings.md` | Yes (`5b79f1a5...`) |
+| `CYCLE-20261212-77T3` | `2026-12-12T05:02:08.199Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13607` | Yes (`9e802a31...`) |
+| `CYCLE-20261212-7AHO` | `2026-12-12T05:02:11.676Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13608` | Yes (`d8c85d2b...`) |

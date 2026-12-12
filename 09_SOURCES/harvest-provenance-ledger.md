@@ -18320,3 +18320,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf` | `https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF` | `hf-venasti` | Multi-dimensional audit evidence | 2026-12-12T04:50:15.066Z |
 | `learn-github-diggerhq-digger` | `https://github.com/diggerhq/digger` | `46af362b` | Multi-dimensional audit evidence | 2026-12-12T04:50:24.547Z |
 | `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `486e1210` | Multi-dimensional audit evidence | 2026-12-12T04:50:30.807Z |
+| `learn-huggingface-naiveai-naive-n0-5-flash` | `https://huggingface.co/NaiveAI/Naive-N0.5-Flash` | `hf-naiveai` | Multi-dimensional audit evidence | 2026-12-12T05:01:57.025Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `0e6196fc` | Multi-dimensional audit evidence | 2026-12-12T05:02:08.204Z |
+| `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `26489e2b` | Multi-dimensional audit evidence | 2026-12-12T05:02:11.680Z |

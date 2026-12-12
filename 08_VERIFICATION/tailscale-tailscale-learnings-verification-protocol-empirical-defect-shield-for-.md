@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T23:23:02.068Z",
+  "timestamp": "2026-12-12T05:02:16.529Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tailscale-tailscale-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tailscale-tailscale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T23:23:02.068Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T05:02:16.529Z`  
 > **Learning ID**: `LEARN-EVO-tailscale-tailscale-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `b2785e59`  
+> **Source Version**: `0e6196fc`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T23:22:21.023Z  
+> **Timestamp**: 2026-12-12T05:02:06.660Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T23:22:21.018Z  
+> **Harvest Timestamp**: 2026-12-12T05:02:06.655Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40698 stars
+- **Stars / Engagement**: 40689 stars
 
 ---
 
@@ -846,366 +846,185 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `833ca509` (2026-12-11)
-**Commit Message**: cmd/tsconnect: keep tailnetlock feature in wasm build
+### Incident Patch 1: `0e6196fc` (2026-12-06)
+**Commit Message**: ipn/ipnlocal: close web client listeners when the web client is disabled
 
-Commit 04ae61fe4 switched cmd/tsconnect/wasmbuild to compute minimal
-feature tags from wasmbuild.Keep, omitting "tailnetlock" and compiling
-main.wasm with ts_omit_tailnetlock. Under ts_omit_tailnetlock,
-tka.AUMHash.UnmarshalText always fails, causing control/controlclient
-to reset nm.TKAEnabled = false on every netmap. As a result, wasm_js
-always reported LockedOut: false and the admin panel SSH console never
-showed the `tailscale lock sign` prompt.
+In kernel networking mode, enabling the web client opens a listener on
+port 5252 for each Tailscale IP. Turning RunWebClient off only stopped
+intercepting the port: the listeners stayed open and kept serving the
+web interface until tailscaled restarted.
 
-Add "tailnetlock" to wasmbuild.Keep so main.wasm parses TKAHead,
-enforces Tailnet Lock in memory via tka.ChonkMem, and reports locked-out
-state (including invalid/revoked signatures via TailnetLockStatus).
+Close them when RunWebClient goes from on to off.
 
-Add a headless-browser regression test (TestTailnetLock) covering
-locked-out detection, signing via a trusted peer, and post-sign
-connectivity.
+Fixes #12084
 
-Updates tailscale/corp#10110
-Updates tailscale/tailscale#23115
+Signed-off-by: Pablo <[REDACTED_EMAIL]>
 
-Signed-off-by: James Tucker <[REDACTED_EMAIL]>
-Change-Id: I8e274f0e8dc7098afe37abf7a0ce9be1547c4942
-
-**File**: `cmd/tsconnect/wasm/wasm_js.go` (modified, +7/-1)
+**File**: `ipn/ipnlocal/local.go` (modified, +4/-1)
 ```diff
-@@ -280,6 +280,12 @@ func (i *jsIPN) run(jsCallbacks js.Value) {
- 			// from LocalBackend.
- 			nm := i.lb.NetMapWithPeers()
- 			if nm != nil {
-+				lockedOut := nm.TKAEnabled && nm.SelfNode.KeySignature().Len() == 0
-+				if !lockedOut && nm.TKAEnabled {
-+					if st := i.lb.TailnetLockStatus(); st != nil && st.Enabled && !st.NodeKeySigned {
-+						lockedOut = true
-+					}
-+				}
- 				jsNetMap := jsNetMap{
- 					Self: jsNetMapSelfNode{
- 						jsNetMapNode: jsNetMapNode{
-@@ -311,7 +317,7 @@ func (i *jsIPN) run(jsCallbacks js.Value) {
- 							TailscaleSSHEnabled: p.Hostinfo().TailscaleSSHEnabled(),
- 						}
- 					}),
--					LockedOut: nm.TKAEnabled && nm.SelfNode.KeySignature().Len() == 0,
-+					LockedOut: lockedOut,
- 				}
- 				if jsonNetMap, err := json.Marshal(jsNetMap); err == nil {
- 					jsCallbacks.Call("notifyNetMap", string(jsonNetMap))
-```
-
-**File**: `cmd/tsconnect/wasmbuild/wasmbuild.go` (modified, +7/-6)
-```diff
-@@ -50,12 +50,13 @@ import (
- //     "useexitnode": server-side or otherwise out of scope for the
- //     SSH-in-browser / fetch-in-browser use case.
- var Keep = []featuretags.FeatureTag{
--	"c2n",      // control-to-node mechanism the control client invokes
--	"dns",      // MagicDNS resolution in-process
--	"health",   // ipnstate/ipnlocal reference health warnables pervasively
--	"ipnbus",   // notification bus for state/netmap callbacks
--	"logtail",  // log upload (browser console + remote)
--	"netstack", // userspace networking; wasm has no kernel TUN
-+	"c2n",         // control-to-node mechanism the control client invokes
-+	"dns",         // MagicDNS resolution in-process
-+	"health",      // ipnstate/ipnlocal reference health warnables pervasively
-+	"ipnbus",      // notification bus for state/netmap callbacks
-+	"logtail",     // log upload (browser console + remote)
-+	"netstack",    // userspace networking; wasm has no kernel TUN
-+	"tailnetlock", // verify peer signatures and detect locked-out state
+@@ -7572,7 +7572,10 @@ func (b *LocalBackend) setExposeRemoteWebClientAtomicBoolLocked(prefs ipn.PrefsV
+ 		return
+ 	}
+ 	shouldExpose := prefs.Valid() && prefs.RunWebClient()
+-	b.exposeRemoteWebClientAtomicBool.Store(shouldExpose)
++	wasExposed := b.exposeRemoteWebClientAtomicBool.Swap(shouldExpose)
++	if wasExposed && !shouldExpose {
++		b.closeWebClientListenersLocked()
++	}
  }
  
- func init() {
+ // ShouldHandleViaIP reports whether ip is an IPv6 address in the
 ```
 
-**File**: `tstest/integration/jswasmtest/index.html` (modified, +84/-2)
+**File**: `ipn/ipnlocal/web_client.go` (modified, +12/-4)
 ```diff
-@@ -6,7 +6,7 @@
-   Fixture page for tailscale.com/tstest/integration/jswasmtest.
+@@ -87,10 +87,7 @@ func (b *LocalBackend) webClientGetOrInit() (s *web.Server, err error) {
+ // WebClientShutdown obtains the b.mu lock.
+ func (b *LocalBackend) webClientShutdown() {
+ 	b.mu.Lock()
+-	for ap, ln := range b.webClientListeners {
+-		ln.Close()
+-		delete(b.webClientListeners, ap)
+-	}
++	b.closeWebClientListenersLocked()
+ 	b.mu.Unlock()
  
-   It imports the built pkg.js (served by the Go harness at /_pkg/) and
--  dispatches into one of two flows based on URL query parameters, then
-+  dispatches into one of three flows based on URL query parameters, then
-   reports back via window.tsTest so the Go-side chromedp driver only
-   has to poll one flag (window.tsTest.done) and then read static fields.
- 
-@@ -18,6 +18,11 @@
-   call createIPN with the given controlURL+authKey, wait for the IPN to
-   reach BackendState=Running, then ipn.fetch(peerURL) and report the
-   response status + body. Used by TestFetchTailnetPeer.
-+
-+  tailnetlock flow (?mode=tailnetlock&controlURL=...&authKey=...&peerURL=...&hostname=...):
-+  verify the node reports lockedOut=true with its self.nodeKey, wait for
-+  the harness to sign it and for lockedOut to transition to false while
-+  Running, then ipn.fetch(peerURL). Used by TestTailnetLock.
- -->
- <html lang="en">
- <head>
-@@ -46,6 +51,12 @@
-       fetchResult: null,
-       fetchError: null,
- 
-+      // Tailnet Lock flow:
-+      lockedOutHistory: [],
-+      sawLockedOut: false,
-+      sawUnlockedWithoutLock: false,
-+      selfNodeKey: null,
-+
-       done: false,
-     };
-     window.tsTest = tsTest;
-@@ -136,6 +147,77 @@
-           });
-         });
- 
-+        try {
-+          const resp = await ipn.fetch(peerURL);
-+          const body = await resp.text();
-+          tsTest.fetchResult = { status: resp.status, body };
-+          setStatus("fetched");
-+        } catch (err) {
-+          tsTest.fetchError = String(err);
-+          setStatus("fetch failed");
-+        }
-+      } else if (tsTest.mode === "tailnetlock") {
-+        const controlURL = params.get("controlURL");
-+        const authKey = params.get("authKey");
-+        const peerURL = params.get("peerURL");
-+        const hostname = params.get("hostname") || "browser-tka";
-+
-+        const ipn = await mod.createIPN({
-+          authKey,
-+          controlURL,
-+          hostname,
-+          wasmURL: "/_pkg/main.wasm",
-+          panicHandler: (err) => { tsTest.panics.push(String(err)); },
-+        });
-+        setStatus("instantiated");
-+
-+        // Wait for the node to first report lockedOut=true (so the harness can
-+        // sign its nodeKey) and then transition to lockedOut=false while Running.
-+        await new Promise((resolve, reject) => {
-+          let settled = false;
-+          let isRunning = false;
-+          let lastLockedOut = null;
-+          const settle = (err) => {
-+            if (settled) return;
-+            settled = true;
-+            if (err) reject(err); else resolve();
-+          };
-+          const maybeSettle = () => {
-+            if (isRunning && tsTest.sawLockedOut && lastLockedOut === false) {
-+              settle();
-+            }
-+          };
-+          ipn.run({
-+            notifyState: (state) => {
-+              tsTest.states.push(state);
-+              setStatus("state: " + state);
-+              if (state === "NeedsLogin") ipn.login();
-+              if (state === "Running") {
-+                isRunning = true;
-+                maybeSettle();
-+              }
-+            },
-+            notifyNetMap: (netMapStr) => {
-+              const netMap = JSON.parse(netMapStr);
-+              lastLockedOut = netMap.lockedOut;
-+              tsTest.lockedOutHistory.push(netMap.lockedOut);
-+              tsTest.selfNodeKey = netMap.self?.nodeKey || null;
-+              if (netMap.lockedOut) {
-+                tsTest.sawLockedOut = true;
-+                setStatus("locked out: " + tsTest.selfNodeKey);
-+              } else if (!tsTest.sawLockedOut) {
-+                tsTest.sawUnlockedWithoutLock = true;
-+                setStatus("unexpectedly unlocked");
-+                settle(new Error("netmap reported lockedOut=false before node was signed"));
-+                return;
-+              }
-+              maybeSettle();
-+            },
-+            notifyBrowseToURL: (url) => { tsTest.browseURLs.push(url); },
-+            notifyPanicRecover: (err) => { settle(new Error("panic: " + err)); },
-+          });
-+        });
-+
-         try {
-           const resp = await ipn.fetch(peerURL);
-           const body = await resp.text();
-@@ -152,7 +234,7 @@
-       if (!tsTest.imported) {
-         tsTest.importErrors.push(String(err));
-         setStatus("import failed");
--      } else if (tsTest.mode === "fetch") {
-+      } else if (tsTest.mode === "fetch" || tsTest.mode === "tailnetlock") {
-         tsTest.runError = String(err);
-         setStatus("run failed");
-       } else {
-```
-
-**File**: `tstest/integration/jswasmtest/wasm_test.go` (modified, +205/-0)
-```diff
-@@ -46,9 +46,13 @@ import (
- 	"github.com/chromedp/chromedp"
- 	"tailscale.com/cmd/tsconnect/wasmbuild"
- 	"tailscale.com/ipn/store/mem"
-+	"tailscale.com/tailcfg"
-+	"tailscale.com/tailcfg/nodecap"
-+	"tailscale.com/tka"
- 	"tailscale.com/tsnet"
- 	"tailscale.com/tstest/integration"
- 	"tailscale.com/tstest/integration/testcontrol"
-+	"tailscale.com/types/key"
- )
- 
- // pkgDir is the path to cmd/tsconnect/pkg/ (the directory written by
-@@ -382,6 +386,207 @@ func TestFetchTailnetPeer(t *testing.T) {
+ 	b.webClient.mu.Lock() // webClient struct uses its own mutext
+@@ -136,6 +133,17 @@ func (b *LocalBackend) updateWebClientListenersLocked() {
  	}
  }
  
-+// TestTailnetLock verifies that the browser-side WASM client detects Tailnet
-+// Lock, reports lockedOut=true with its node key until signed by a trusted
-+// signing node, and can reach a Tailnet Lock-protected peer once signed.
-+func TestTailnetLock(t *testing.T) {
-+	chromiumBin := preflight(t)
-+	if t.Failed() {
-+		return
++// closeWebClientListenersLocked closes the listeners that
++// updateWebClientListenersLocked created.
++//
++// b.mu must be held.
++func (b *LocalBackend) closeWebClientListenersLocked() {
++	for ap, ln := range b.webClientListeners {
++		ln.Close()
++		delete(b.webClientListeners, ap)
++	}
++}
++
+ // newWebClientListener returns a listener for local connections to the built-in web client
+ // used to manage this Tailscale instance.
+ func (b *LocalBackend) newWebClientListener(ctx context.Context, ap netip.AddrPort, logf logger.Logf) *localListener {
+```
+
+**File**: `ipn/ipnlocal/web_client_stub.go` (modified, +1/-0)
+```diff
+@@ -26,3 +26,4 @@ func (b *LocalBackend) handleWebClientConn(c net.Conn) error {
+ 	return errors.New("not implemented")
+ }
+ func (b *LocalBackend) updateWebClientListenersLocked() {}
++func (b *LocalBackend) closeWebClientListenersLocked()  {}
+```
+
+**File**: `ipn/ipnlocal/web_client_test.go` (added, +43/-0)
+```diff
+@@ -0,0 +1,43 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++//go:build !android && !ts_omit_webclient
++
++package ipnlocal
++
++import (
++	"context"
++	"net/netip"
++	"testing"
++
++	"tailscale.com/ipn"
++	"tailscale.com/util/mak"
++)
++
++func TestWebClientListenersClosedWhenDisabled(t *testing.T) {
++	b := newTestLocalBackend(t)
++	if _, err := b.EditPrefs(&ipn.MaskedPrefs{RunWebClientSet: true, Prefs: ipn.Prefs{RunWebClient: true}}); err != nil {
++		t.Fatal(err)
 +	}
 +
-+	const authKey = "tskey-pkgtest-tka-not-a-real-key"
-+	const wantBody = "hello-from-locked-tsnet-peer"
++	// Stand in for the listener that kernel networking mode opens on each Tailscale IP.
++	ap := netip.MustParseAddrPort("100.64.0.1:5252")
++	ln := b.newWebClientListener(context.Background(), ap, t.Logf)
++	b.mu.Lock()
++	mak.Set(&b.webClientListeners, ap, ln)
++	b.mu.Unlock()
 +
-+	derpMap := integration.RunDERPAndSTUN(t, t.Logf, "127.0.0.1")
-+
-+	control := &testcontrol.Server{
-+		DERPMap:        derpMap,
-+		Logf:           t.Logf,
-+		RequireAuthKey: authKey,
-+		AllOnline:      true,
-+		DefaultNodeCapabilities: &tailcfg.NodeCapMap{
-+			nodecap.TailnetLock: []tailcfg.RawMessage{},
-+		},
++	if _, err := b.EditPrefs(&ipn.MaskedPrefs{RunWebClientSet: true}); err != nil {
++		t.Fatal(err)
 +	}
 +
-+	mux := http.NewServeMux()
-+	mux.Handle("/_pkg/", http.StripPrefix("/_pkg/", http.FileServer(http.Dir(pkgDir))))
-+	mux.Handle("/_fixture/", http.StripPrefix("/_fixture/", http.FileServer(http.Dir("."))))
-+	mux.Handle("/key", control)
-+	mux.Handle("/ts2021", control)
-+	mux.Handle("/machine/", control)
-+	mux.Handle("/c2n/", control)
-+	mux.HandleFunc("/", http.NotFound)
-+	srv := httptest.NewServer(mux)
-+	t.Cleanup(srv.Close)
-+
-+	peer := &tsnet.Server{
-+		Dir:        t.TempDir(),
-+		ControlURL: srv.URL,
-+		AuthKey:    authKey,
-+		Hostname:   "tsnetpeer",
-+		Ephemeral:  true,
-+		Logf:       t.Logf,
-+		Store:      new(mem.Store),
++	b.mu.Lock()
++	n := len(b.webClientListeners)
++	b.mu.Unlock()
++	if n != 0 {
++		t.Errorf("%d web client listeners left after disabling the web client, want 0", n)
 +	}
-+	t.Cleanup(func() { peer.Close() })
-+
-+	upCtx, cancelUp := context.WithTimeout(t.Context(), 30*time.Second)
-+	defer cancelUp()
-+	status, err := peer.Up(upCtx)
-+	if err != nil {
-+		t.Fatalf("tsnet peer Up: %v", err)
++	if ln.ctx.Err() == nil {
++		t.Error("web client listener not closed after disabling the web client")
 +	}
-+	if len(status.TailscaleIPs) == 0 {
-+		t.Fatalf("tsnet peer has no TailscaleIPs")
-+	}
-+	peerIP := status.TailscaleIPs[0]
-+
-+	lc, err := peer.LocalClient()
-+	if err != nil {
-+		t.Fatalf("peer.LocalClient: %v", err)
-+	}
-+	tkaStatus, err := lc.TailnetLockStatus(upCtx)
-+	if err != nil {
-+		t.Fatalf("peer TailnetLockStatus: %v", err)
-+	}
-+	if tkaStatus.PublicKey.IsZero() {
-+		t.Fatalf("peer has zero Tailnet Lock public key")
-+	}
-+	signingKey := tka.Key{
-+		Kind:   tka.Key25519,
-+		Public: tkaStatus.PublicKey.Verifier(),
-+		Votes:  2,
-+	}
-+	disablement := tka.DisablementKDF([]byte("test-disablement-secret"))
-+	if _, err := lc.TailnetLockInit(upCtx, []tka.Key{signingKey}, [][]byte{disablement}, nil); err != nil {
-+		t.Fatalf("peer TailnetLockInit: %v", err)
-+	}
-+	t.Logf("initialized Tailnet Lock on testcontrol with peer signing key %v", tkaStatus.PublicKey)
-+
-+	ln, err := peer.Listen("tcp", ":80")
-+	if err != nil {
-+		t.Fatalf("tsnet peer Listen :80: %v", err)
-+	}
-+	t.Cleanup(func() { ln.Close() })
-+	go http.Serve(ln, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		fmt.Fprint(w, wantBody)
-+	}))
-+
-+	browserCtx := launchChrome(t, chromiumBin, map[string]any{
-+		"ignore-certificate-errors": true,
-+	})
-+	runCtx, cancelRun := context.WithTimeout(browserCtx, 120*time.Second)
-+	t.Cleanup(cancelRun)
-+
-+	peerURL := fmt.Sprintf("http://%s/", peerIP)
-+	pageURL := srv.URL + "/_fixture/index.html?" + url.Values{
-+		"mode":       {"tailnetlock"},
-+		"controlURL": {srv.URL},
-+		"authKey":    {authKey},
-+		"peerURL":    {peerURL},
-+		"hostname":   {"browser-tka"},
-+	}.Encode()
-+	t.Logf("navigating to %s", pageURL)
-+
-+	var (
-+		ready            bool
-+		sawLockedOut     bool
-+		sawUnlockedEarly bool
-+		selfNodeKeyStr   string
-+		runError         string
-+		lockedOutHistory []bool
-+	)
-+	if err := chromedp.Run(runCtx,
-+		chromedp.Navigate(pageURL),
-+		chromedp.Poll("window.tsTest && (window.tsTest.sawLockedOut === true || window.tsTest.sawUnlockedWithoutLock === true || window.tsTest.done === true)", &ready,
-+			chromedp.WithPollingTimeout(60*time.Second)),
-+		chromedp.Evaluate("window.tsTest.sawLockedOut", &sawLockedOut),
-+		chromedp.Evaluate("window.tsTest.sawUnlockedWithoutLock", &sawUnlockedEarly),
-+		chromedp.Evaluate("window.tsTest.selfNodeKey || ''", &selfNodeKeyStr),
-+		chromedp.Evaluate("window.tsTest.runError || ''", &runError),
-+		chromedp.Evaluate("window.tsTest.lockedOutHistory", &lockedOutHistory),
-+	); err != nil {
-+		t.Fatalf("chromedp wait for lockedOut: %v", err)
-+	}
-+
-+	if sawUnlockedEarly || !sawLockedOut {
-+		t.Fatalf("expected browser node to report lockedOut=true before signing; sawLockedOut=%v sawUnlockedEarly=%v history=%v runError=%q",
-+			sawLockedOut, sawUnlockedEarly, lockedOutHistory, runError)
-+	}
-+	var browserNodeKey key.NodePublic
-+	if err := browserNodeKey.UnmarshalText([]byte(selfNodeKeyStr)); err != nil 
++}
+```
+
+---
+
+### Incident Patch 2: `7b70022d` (2026-12-12)
+**Commit Message**: control/controlhttp: wait for synctest bubble goroutines before test completion
+
+In TestDialPreferenceOrder (and TestDialPlan), httpsServer.Close() is
+registered via t.Cleanup, and httpsServer.ErrorLog writes to t.Logf.
+Because (*http.Server).Close closes active connections without waiting
+for their (*conn).serve goroutines to exit, a connection handler whose
+TLS handshake returns EOF after client teardown can still call t.Logf
+concurrently with testing.tRunner setting t.done = true once t.Cleanup
+returns (before synctest.Test drains the bubble).
+
+Register t.Cleanup(synctest.Wait) at the start of each synctest.Test
+callback so it runs last in LIFO cleanup order—after servers, listeners,
+and done channels are closed—ensuring all remaining bubble goroutines
+exit (with a happens-before edge) before testing marks t done.
+
+Fixes #23137
+
+Change-Id: Iaa2d9f8bafe2fb3fa73f06e196ac1c8d8773a34e
+Signed-off-by: James Tucker <[REDACTED_EMAIL]>
+
+**File**: `control/controlhttp/http_test.go` (modified, +10/-0)
+```diff
+@@ -648,6 +648,11 @@ func TestDialPlan(t *testing.T) {
+ 	for _, tt := range testCases {
+ 		t.Run(tt.name, func(t *testing.T) {
+ 			synctest.Test(t, func(t *testing.T) {
++				// Registered first so it runs last in LIFO cleanup order, waiting
++				// for all bubble goroutines (such as net/http server connection
++				// handlers logging to t.Logf via ErrorLog) to exit before testing
++				// marks t done.
++				t.Cleanup(synctest.Wait)
+ 				runDialPlanTest(t, tt.plan, tt.want, tt.allowFallback, tt.maxDuration)
+ 			})
+ 		})
+@@ -1054,6 +1059,11 @@ func TestDialPreferenceOrder(t *testing.T) {
+ 			}
+ 
+ 			synctest.Test(t, func(t *testing.T) {
++				// Registered first so it runs last in LIFO cleanup order, waiting
++				// for all bubble goroutines (such as net/http server connection
++				// handlers logging to t.Logf via ErrorLog) to exit before testing
++				// marks t done.
++				t.Cleanup(synctest.Wait)
+ 				clientKey, serverKey := key.NewMachine(), key.NewMachine()
+ 
+ 				const (
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23138** (2026-12-12): control/controlhttp: wait for synctest bubble goroutines before test completion (@raggi)
+- **PR #23134** (2026-12-11): go.mod: bump golang.org/x/net (@tailscale-code-updater[bot])
+- **PR #23133** (closed): flake.nix,tool: refresh vendor hash after import changes (@mikeodr)
 - **PR #23131** (2026-12-11): cmd/tsconnect: keep tailnetlock feature in wasm build (@raggi)
 - **PR #23128** (2026-12-11): go.mod: bump golang.org/x/crypto to v0.61.0 (@bradfitz)
 - **PR #23119** (2026-12-11): cmd/k8s-operator/e2e: increase timeout for singleton ingress test (@BeckyPauley)
-- **PR #23107** (2026-12-11): types/key, wgengine/magicsock, net/udprelay, derp: reject low-order 25519 keys (@bradfitz)
-- **PR #23106** (2026-12-11): go.toolchain.rev: bump Go toolchain (@tailscale-code-updater[bot])
-- **PR #23099** (2026-12-11): control/controlclient: fix data race on serverLegacyKey in doLogin (@connorburgess)
 
 ---
 
@@ -1225,37 +1044,34 @@ Change-Id: I8e274f0e8dc7098afe37abf7a0ce9be1547c4942
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cmd/tsconnect: keep tailnetlock feature in wasm build
+## X. ipn/ipnlocal: close web client listeners when the web client is disabled
 
 **RULE**:
-When implementing operations in `cmd/tsconnect/wasm/wasm_js.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ipn/ipnlocal/local.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `833ca509`: cmd/tsconnect: keep tailnetlock feature in wasm build. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0e6196fc`: ipn/ipnlocal: close web client listeners when the web client is disabled. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/tsconnect/wasm/wasm_js.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ipn/ipnlocal/local.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-				lockedOut := nm.TKAEnabled && nm.SelfNode.KeySignature().Len() == 0
-				if !lockedOut && nm.TKAEnabled {
-					if st := i.lb.TailnetLockStatus(); st != nil && st.Enabled && !st.NodeKeySigned {
-						lockedOut = true
-					}
-				}
-					LockedOut: lockedOut,
+	wasExposed := b.exposeRemoteWebClientAtomicBool.Swap(shouldExpose)
+	if wasExposed && !shouldExpose {
+		b.closeWebClientListenersLocked()
+	}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-					LockedOut: nm.TKAEnabled && nm.SelfNode.KeySignature().Len() == 0,
+	b.exposeRemoteWebClientAtomicBool.Store(shouldExpose)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `833ca509` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0e6196fc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

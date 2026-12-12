@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T04:50:34.883Z",
-    "lastVerified": "2026-12-12T04:50:34.883Z",
+    "lastChecked": "2026-12-12T05:02:15.300Z",
+    "lastVerified": "2026-12-12T05:02:15.300Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -114,9 +114,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-12T04:10:47.856Z",
+    "lastChecked": "2026-12-12T05:02:08.826Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-12T04:10:47.856Z"
+    "lastVerified": "2026-12-12T05:02:08.826Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1890,14 +1890,14 @@
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-11T23:22:21.018Z",
-    "lastVerified": "2026-12-11T23:22:21.018Z",
+    "lastChecked": "2026-12-12T05:02:06.655Z",
+    "lastVerified": "2026-12-12T05:02:06.655Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "ab7699a9acd681509855a95d8d692f35768a81d963f93f6062ee734d1e9a8598",
+    "contentHash": "9e802a3117d595635fe0ea4a9c8f37c280a7db9d452d760de1260bf59f7ba73a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5112,6 +5112,61 @@
     "contentHash": "5cf287c37d8ae606a1422591c6436cb580be5e20ee79b1a9a32f78e1027e7b00",
     "promotedRulesCount": 1,
     "recentFixesCount": 12,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "gotham-rs-gotham": {
+    "name": "gotham",
+    "officialUrl": "https://github.com/gotham-rs/gotham",
+    "lastChecked": "2026-12-12T05:01:53.660Z",
+    "revisionIdentifier": "53fe844b",
+    "lastVerified": "2026-12-12T05:01:53.660Z"
+  },
+  "hf-naiveai-naive-n0.5-flash": {
+    "name": "NaiveAI/Naive-N0.5-Flash",
+    "officialUrl": "https://huggingface.co/NaiveAI/Naive-N0.5-Flash",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T05:01:56.202Z",
+    "lastVerified": "2026-12-12T05:01:56.202Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-naiveai-naive-n0-5-flash",
+    "contentHash": "5b79f1a5c2c994719b730c3bc441055b240571b6caf0468441f2056aaaf5c1a0",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "shoutem-ui": {
+    "name": "ui",
+    "officialUrl": "https://github.com/shoutem/ui",
+    "lastChecked": "2026-12-12T05:01:58.821Z",
+    "revisionIdentifier": "101f9805",
+    "lastVerified": "2026-12-12T05:01:58.821Z"
+  },
+  "decodingai-magazine-llm-twin-course": {
+    "name": "llm-twin-course",
+    "officialUrl": "https://github.com/decodingai-magazine/llm-twin-course",
+    "lastChecked": "2026-12-12T05:02:01.183Z",
+    "revisionIdentifier": "04e12f37",
+    "lastVerified": "2026-12-12T05:02:01.183Z"
+  },
+  "trinodb-trino": {
+    "name": "trinodb/trino",
+    "officialUrl": "https://github.com/trinodb/trino",
+    "sourceType": "github",
+    "technology": "Java",
+    "lastChecked": "2026-12-12T05:02:10.193Z",
+    "lastVerified": "2026-12-12T05:02:10.193Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-trinodb-trino",
+    "contentHash": "d8c85d2b6b10df3d8fa7f8076966ebf607992f048ebab2f87897bf6872c5ab4c",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
