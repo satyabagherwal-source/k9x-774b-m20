@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T18:52:42.025Z",
+  "last_updated": "2026-12-12T19:03:02.466Z",
   "total_verified_learnings": 9300,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34764,
+  "total_items": 34771,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -58577,13 +58577,13 @@
       "rule_number": 3447,
       "title": "refresh star history",
       "source_url": "https://github.com/momenbasel/PureMac",
-      "source_version": "25fa0004",
+      "source_version": "21a1c89d",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-07T17:40:28.074Z"
+      "verified_at": "2026-12-12T19:02:40.275Z"
     },
     "rule-3448": {
       "learning_id": "rule-3448",
@@ -220471,8 +220471,8 @@
       "slug": "paradedb-paradedb",
       "platform": "github",
       "source_url": "https://github.com/paradedb/paradedb",
-      "source_version": "3925fbbb",
-      "content_hash": "2d97ed386d06bd44d0649de773f2753b5b7de97e77ce595c3ad39c01a6338e41",
+      "source_version": "59150485",
+      "content_hash": "41ee76ff4e679000b745b7ed37f668ba3dc11583f3dd99fa15303cb97afafb5d",
       "dossier_path": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "promoted_rules": [
@@ -220595,6 +220595,11 @@
           "number": 13536,
           "title": "shrink more slow fixtures and split long property tests",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13744,
+          "title": "Fix logical replication provider links",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220602,7 +220607,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T18:00:50.765Z",
+      "verified_at": "2026-12-12T19:02:48.798Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220656,10 +220661,10 @@
       "relative_path": "08_VERIFICATION/paradedb-paradedb-verification-protocol-empirical-defect-shield-for-paradedb-par.md",
       "title": "Verification Protocol: Empirical Defect Shield for paradedb/paradedb",
       "repository": "paradedb/paradedb",
-      "source_version": "3925fbbb",
-      "content_hash": "2b50798ed69f2e5e9c27539077d2ae426bbda9baeae0be0e25c19215518676a4",
+      "source_version": "59150485",
+      "content_hash": "a22b2be221b3579ec3dd071386e2c43672aca7cf7500370b7505f0054be16dd0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T18:00:52.181Z"
+      "persisted_at": "2026-12-12T19:02:50.129Z"
     },
     "learn-huggingface-amazon-chronos-2": {
       "learning_id": "learn-huggingface-amazon-chronos-2",
@@ -233823,8 +233828,8 @@
       "slug": "beclab-olares",
       "platform": "github",
       "source_url": "https://github.com/beclab/Olares",
-      "source_version": "ea8b7045",
-      "content_hash": "9162cfd6199b648f8ea296595e7cb6937bd7e98d886cd5f3c9d1d40981c6680f",
+      "source_version": "4a598bf2",
+      "content_hash": "8d8bc121429c52d748efe0631c2deaf9d3496f47a2ad6e66e08d222cfb93275c",
       "dossier_path": "07_PROJECT_LEARNING/beclab-olares-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/beclab-olares-learnings.md",
       "promoted_rules": [
@@ -233937,6 +233942,11 @@
           "number": 13547,
           "title": "update system-frontend image to v1.13.23",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13743,
+          "title": "grant backup-server read access to backup passwords",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233944,7 +233954,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T20:04:23.579Z",
+      "verified_at": "2026-12-12T19:02:42.753Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233972,10 +233982,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-technical-construction-intelligence-beclab-olares-core-invariants.md",
       "title": "Technical Construction Intelligence: beclab/Olares Core Invariants",
       "repository": "beclab/Olares",
-      "source_version": "ea8b7045",
-      "content_hash": "f95d3687dd4d6b32888450368a44396a3b038ac4db481d729379f2196a7af9b6",
+      "source_version": "4a598bf2",
+      "content_hash": "7e5f17a27775f50491f672f2b742830653e260aef56beac8d918b0d1f07dee7b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T20:04:24.578Z"
+      "persisted_at": "2026-12-12T19:02:43.701Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares",
@@ -233984,10 +233994,10 @@
       "relative_path": "08_VERIFICATION/beclab-olares-verification-protocol-empirical-defect-shield-for-beclab-olares.md",
       "title": "Verification Protocol: Empirical Defect Shield for beclab/Olares",
       "repository": "beclab/Olares",
-      "source_version": "ea8b7045",
-      "content_hash": "527b5a8caaf581ef0b84a0d1391f5f68da91dd8d32ea78abc93deaac0c782610",
+      "source_version": "4a598bf2",
+      "content_hash": "5af08811a8d71d4be29c9601262bac219dc1250f8c46fa97c332b7019f04b167",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T20:04:24.814Z"
+      "persisted_at": "2026-12-12T19:02:43.990Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openai-clip-vit-base-patch32-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openai-clip-vit-base-patch32-learnings-core-i",
@@ -256296,7 +256306,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "source_version": "hf-deepseek-ai-deepseek-v4.1-flash-1017",
-      "content_hash": "dd8512786d49215eeefff21d0123e64dc538beb72b2e97e0fa042d2d45d5c432",
+      "content_hash": "6449cff29d245f50566a34f819340a9e8122a9ebb9f1a34b2698043561cbf733",
       "dossier_path": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings.md",
       "promoted_rules": [
@@ -256321,7 +256331,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T11:28:45.613Z",
+      "verified_at": "2026-12-12T19:02:32.677Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256338,9 +256348,9 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4.1-Flash-1017 Core Invariants",
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "source_version": "hf-deepseek-ai-deepseek-v4.1-flash-1017",
-      "content_hash": "15c8abbadbba4ca758daf8bc8615e057dd97e99896fb45871ad157e8167d4d23",
+      "content_hash": "828fdd0435d6240228045a51d33e78c91cf359070e98b602404b63288b0ffb86",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T11:55:13.854Z"
+      "persisted_at": "2026-12-12T19:02:33.306Z"
     },
     "rule-8581": {
       "learning_id": "rule-8581",
@@ -256414,9 +256424,9 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings Core Invariants",
       "repository": "hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings",
       "source_version": "HEAD",
-      "content_hash": "d9450d8c4b9a15eb199e69f0efb96b527ebb092392fe7d5ee6bfa2f3b8f4b0ca",
+      "content_hash": "01f78a0cf58f6aef31a078146c49b1b4de050afbb425e56b84277c54b07f5b68",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T11:55:33.157Z"
+      "persisted_at": "2026-12-12T19:03:01.108Z"
     },
     "domain_intelligence-architecture-intelligence-temporalio-temporal-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-temporalio-temporal-learnings-core-invariants",
@@ -257540,8 +257550,8 @@
       "slug": "tuist-tuist",
       "platform": "github",
       "source_url": "https://github.com/tuist/tuist",
-      "source_version": "d4963de9",
-      "content_hash": "fe1dbccb146f3945ed941362d95c5ed954ef6a1ab73b31cba9a7674ab3d2b819",
+      "source_version": "1b3d879d",
+      "content_hash": "4746cc99969a52fdddd46c7fb875c3c899e82e01248ee155e108cdbc2c73473f",
       "dossier_path": "07_PROJECT_LEARNING/tuist-tuist-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tuist-tuist-learnings.md",
       "promoted_rules": [
@@ -257644,6 +257654,11 @@
           "number": 13336,
           "title": "bump protobufjs to 7.6.6 for CVE-2026-137194",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13742,
+          "title": "bump Erlang/OTP to 29.2 for the TLS certificate-chain DoS",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -257651,7 +257666,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T10:35:21.704Z",
+      "verified_at": "2026-12-12T19:02:36.877Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257693,10 +257708,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-architecture-intelligence-tuist-tuist-core-invariants.md",
       "title": "Architecture Intelligence: tuist/tuist Core Invariants",
       "repository": "tuist/tuist",
-      "source_version": "d4963de9",
-      "content_hash": "a742d198081bf353559638afb6e6a114f0f27e4fdf512acceb8e264975757ada",
+      "source_version": "1b3d879d",
+      "content_hash": "d2301b65ce7ce25bba1fa9851f77ee69868783fd059fddc300014f230cd91102",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T10:35:22.851Z"
+      "persisted_at": "2026-12-12T19:02:37.866Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist",
@@ -257705,10 +257720,10 @@
       "relative_path": "08_VERIFICATION/tuist-tuist-verification-protocol-empirical-defect-shield-for-tuist-tuist.md",
       "title": "Verification Protocol: Empirical Defect Shield for tuist/tuist",
       "repository": "tuist/tuist",
-      "source_version": "d4963de9",
-      "content_hash": "6afa2d6e3a6dbd46be6f1d3f06e545321efa2f361c26e16145e190727b726b1d",
+      "source_version": "1b3d879d",
+      "content_hash": "2a55e3f7ccb9e77b5c9d8be84b31cb9c6ca530be6d9ecd08dcdc13c876a923d3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T10:35:23.174Z"
+      "persisted_at": "2026-12-12T19:02:38.366Z"
     },
     "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated": {
       "learning_id": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
@@ -258026,9 +258041,9 @@
       "title": "Architecture Intelligence: tuist-tuist-learnings Core Invariants",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "120127e8bb8ff1f5a6bd5c2b663a2ed89e2657b6d4bcb21b5e1c04ef20483f6c",
+      "content_hash": "a0508a2964d8b85ae30acc18695523689d7451dd72c928c76820ea016169cbda",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T10:35:31.845Z"
+      "persisted_at": "2026-12-12T19:03:00.008Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist-learnings",
@@ -258038,9 +258053,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tuist-tuist-learnings",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "fd7218a3aea56bce83a841cb2b07be8ff5e16a6b8bc158ae796f27a8d9de3b6e",
+      "content_hash": "adb5c8a425c4cd786548f96b0d7277f9951e0a8c2c414d872582184426159a33",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T10:35:32.195Z"
+      "persisted_at": "2026-12-12T19:03:00.493Z"
     },
     "candidate_directive-orthogonal-weight-projection-invariant-for-activation-ablation": {
       "item_id": "candidate_directive-orthogonal-weight-projection-invariant-for-activation-ablation",
@@ -259679,10 +259694,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "repository": "paradedb/paradedb",
-      "source_version": "3925fbbb",
-      "content_hash": "2366106e39b597a825d6fcd8611f945eaad81b49d7e47c4b97bf033cfb1eaee6",
+      "source_version": "59150485",
+      "content_hash": "9b6e213193da836b525e7afc107e38bb11a717488a3145d7ae30f8baefde79f2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T18:00:51.885Z"
+      "persisted_at": "2026-12-12T19:02:49.875Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i",
@@ -260659,8 +260674,8 @@
       "slug": "momenbasel-puremac",
       "platform": "github",
       "source_url": "https://github.com/momenbasel/PureMac",
-      "source_version": "31e08afd",
-      "content_hash": "393b12d8341c4a2bac223c426c0d9828b78a8a98692ae87e0737d0745d6e288b",
+      "source_version": "21a1c89d",
+      "content_hash": "85ab26d7cff30459f77f3b44956bfb2d75845dad3d42561dceb2928193d8ec87",
       "dossier_path": "07_PROJECT_LEARNING/momenbasel-puremac-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/momenbasel-puremac-learnings.md",
       "promoted_rules": [
@@ -260680,7 +260695,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T03:12:13.721Z",
+      "verified_at": "2026-12-12T19:02:40.275Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -316051,10 +316066,10 @@
       "relative_path": "08_VERIFICATION/momenbasel-puremac-verification-protocol-empirical-defect-shield-for-momenbasel-.md",
       "title": "Verification Protocol: Empirical Defect Shield for momenbasel/PureMac",
       "repository": "momenbasel/PureMac",
-      "source_version": "25fa0004",
-      "content_hash": "92efe79febf83c509240c42affefd12a3c9da3aeb9a49e76622bbe77cadf8192",
+      "source_version": "21a1c89d",
+      "content_hash": "b9eaea3dfb0ae1385c0532b67b742218e7fa4794ed5c917987f400813479aaaf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T17:40:29.202Z"
+      "persisted_at": "2026-12-12T19:02:41.504Z"
     },
     "candidate_directive-release-netwatch-v1-0-0-diagnose-with-rule-maturity-and-earned-verdicts-dns": {
       "item_id": "candidate_directive-release-netwatch-v1-0-0-diagnose-with-rule-maturity-and-earned-verdicts-dns",
@@ -316088,9 +316103,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for momenbasel-puremac-learnings",
       "repository": "momenbasel-puremac-learnings",
       "source_version": "HEAD",
-      "content_hash": "1e326352e9a26f5485797095503b1f8e0b448c45747a54e4ae63cd94f0838437",
+      "content_hash": "1391c8fefe7fee261fafb829e3089e3360642c7e5f33d7b7f7b53b5ab1712b06",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T17:40:41.528Z"
+      "persisted_at": "2026-12-12T19:03:02.466Z"
     },
     "rule-9433": {
       "learning_id": "rule-9433",
@@ -316139,10 +316154,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/tuist-tuist-agent-contract-tuist-tuist-autonomous-specialist-persona.md",
       "title": "Agent Contract: tuist/tuist Autonomous Specialist Persona",
       "repository": "tuist/tuist",
-      "source_version": "8131b7b3",
-      "content_hash": "94ad5ffb5c3c9810f14666947af1d3b4c4aef1fa93c310ed249c4807591a3531",
+      "source_version": "1b3d879d",
+      "content_hash": "89c542e95538c0c654ccc034b59b268a079811906711f7f6aa1df46db079b67f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T14:40:53.779Z"
+      "persisted_at": "2026-12-12T19:02:38.119Z"
     },
     "candidate_directive-add-introspection-benchmarks": {
       "item_id": "candidate_directive-add-introspection-benchmarks",
@@ -316188,9 +316203,9 @@
       "title": "Agent Contract: tuist-tuist-learnings Autonomous Specialist Persona",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "40c934c481456c073b366419e0935df76c131b342c5a4ef5763b33399397dd6e",
+      "content_hash": "f32a31d482ee808a85ff8353d559808474b627e714e9c2e5eb60c44b271a1edc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T14:41:02.010Z"
+      "persisted_at": "2026-12-12T19:03:00.261Z"
     },
     "candidate_directive-docs-add-latest-release-badge-to-readme": {
       "item_id": "candidate_directive-docs-add-latest-release-badge-to-readme",
@@ -400025,10 +400040,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-momenbasel-puremac-technical-construction-intelligence-momenbasel-puremac-core-i.md",
       "title": "Technical Construction Intelligence: momenbasel/PureMac Core Invariants",
       "repository": "momenbasel/PureMac",
-      "source_version": "31e08afd",
-      "content_hash": "8350fb76b7c788f74fab83ce531787f8549a2ed74ede26dcdd4cc5c354468e11",
+      "source_version": "21a1c89d",
+      "content_hash": "9bc90252893f90f8c6ce280389b9e0e3b0d9a3cf97368ba46dcf589db6c06b0a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T03:12:14.489Z"
+      "persisted_at": "2026-12-12T19:02:41.228Z"
     },
     "rule-11489": {
       "learning_id": "rule-11489",
@@ -400064,9 +400079,9 @@
       "title": "Technical Construction Intelligence: momenbasel-puremac-learnings Core Invariants",
       "repository": "momenbasel-puremac-learnings",
       "source_version": "HEAD",
-      "content_hash": "ca5c7cfa8df8c9745898b116db2479157807d6fc332e173231d6ea274c00033b",
+      "content_hash": "5680603fbd66f3f35d427091e96d53632bf98a5862cf490967b4055a13bc0422",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T03:13:07.394Z"
+      "persisted_at": "2026-12-12T19:03:02.183Z"
     },
     "rule-11490": {
       "learning_id": "rule-11490",
@@ -450531,13 +450546,13 @@
       "item_id": "candidate_directive-refresh-star-history",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3GDI-refresh-star-history.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-8M3W-refresh-star-history.md",
       "title": "refresh star history",
       "repository": "momenbasel-puremac-learnings",
       "source_version": "HEAD",
-      "content_hash": "c1035fd8d7368292f72aaec85a08c64c8bea6fd4f0d8de73dde508e42a1dcd4c",
+      "content_hash": "979e803e1b44af3714298b53120883452e39ac9bc6905ec1d0fd06ed64bf687d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T17:40:41.001Z"
+      "persisted_at": "2026-12-12T19:03:01.876Z"
     },
     "rule-12813": {
       "learning_id": "rule-12813",
@@ -485482,6 +485497,96 @@
       "content_hash": "9009dcf9d548f38263753941b668e6358ae417bf58a95a0d237ed3f4b56354f5",
       "domain_letter": "H",
       "persisted_at": "2026-12-12T18:52:41.369Z"
+    },
+    "rule-13742": {
+      "learning_id": "rule-13742",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13742,
+      "title": "bump Erlang/OTP to 29.2 for the TLS certificate-chain DoS",
+      "source_url": "https://github.com/tuist/tuist",
+      "source_version": "1b3d879d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T19:02:36.877Z"
+    },
+    "candidate_directive-bump-erlang-otp-to-29-2-for-the-tls-certificate-chain-dos": {
+      "item_id": "candidate_directive-bump-erlang-otp-to-29-2-for-the-tls-certificate-chain-dos",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-83C8-bump-erlang-otp-to-29-2-for-the-tls-certificate-chain-dos.md",
+      "title": "bump Erlang/OTP to 29.2 for the TLS certificate-chain DoS",
+      "repository": "tuist/tuist",
+      "source_version": "1b3d879d",
+      "content_hash": "dac587a5a92d327361365290a0375676b8b9596f6eabf8e198083d18a0ad805e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T19:02:37.588Z"
+    },
+    "rule-13743": {
+      "learning_id": "rule-13743",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13743,
+      "title": "grant backup-server read access to backup passwords",
+      "source_url": "https://github.com/beclab/Olares",
+      "source_version": "4a598bf2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T19:02:42.753Z"
+    },
+    "candidate_directive-grant-backup-server-read-access-to-backup-passwords": {
+      "item_id": "candidate_directive-grant-backup-server-read-access-to-backup-passwords",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-87UM-grant-backup-server-read-access-to-backup-passwords.md",
+      "title": "grant backup-server read access to backup passwords",
+      "repository": "beclab/Olares",
+      "source_version": "4a598bf2",
+      "content_hash": "9c65e5ae7ab312e463f36092a8d236f0e342a39fecabca47ca495035205744bd",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-12T19:02:43.392Z"
+    },
+    "rule-13744": {
+      "learning_id": "rule-13744",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13744,
+      "title": "Fix logical replication provider links",
+      "source_url": "https://github.com/paradedb/paradedb",
+      "source_version": "59150485",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T19:02:48.798Z"
+    },
+    "candidate_directive-fix-logical-replication-provider-links": {
+      "item_id": "candidate_directive-fix-logical-replication-provider-links",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8CK9-fix-logical-replication-provider-links.md",
+      "title": "Fix logical replication provider links",
+      "repository": "paradedb/paradedb",
+      "source_version": "59150485",
+      "content_hash": "4da2454a2e424fb699d1f6aefc0660fecfef663dc259d9d01b4fbf39fc3e4454",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T19:02:49.505Z"
+    },
+    "candidate_directive-server-bump-erlang-otp-to-29-2-for-the-tls-certificate-chain-dos": {
+      "item_id": "candidate_directive-server-bump-erlang-otp-to-29-2-for-the-tls-certificate-chain-dos",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8KEQ-server-bump-erlang-otp-to-29-2-for-the-tls-certificate-chain-dos.md",
+      "title": "server): bump Erlang/OTP to 29.2 for the TLS certificate-chain DoS",
+      "repository": "tuist-tuist-learnings",
+      "source_version": "HEAD",
+      "content_hash": "18b7ac38ad6cf3229999ae5c9368659762cfd721e21bb791ab9786f1f0ced782",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T19:02:59.667Z"
     }
   },
   "ai-builder-brain": {

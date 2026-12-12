@@ -4,22 +4,22 @@
 {
   "source_repository": "tuist/tuist",
   "source_url": "https://github.com/tuist/tuist",
-  "source_version": "d4963de9",
+  "source_version": "1b3d879d",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-10T10:35:22.441Z",
+  "timestamp": "2026-12-12T19:02:37.587Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tuist-tuist",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tuist/tuist](https://github.com/tuist/tuist) (Revision: `d4963de9`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-10T10:35:22.441Z`  
+> **Provenance**: Harvested from [tuist/tuist](https://github.com/tuist/tuist) (Revision: `1b3d879d`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-12T19:02:37.587Z`  
 > **Learning ID**: `learn-github-tuist-tuist`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tuist/tuist` (Commit: `d4963de9`)
+- **Target Repository**: `tuist/tuist` (Commit: `1b3d879d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tuist-tuist-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tuist/tuist](https://github.com/tuist/tuist))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T10:35:20.436Z  
+> **Harvest Timestamp**: 2026-12-12T19:02:35.777Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Tuist builds infrastructure for faster, more reliable build and test workflows across developers, CI, and coding agents. Shared cache, tests, and insights that sit alongside your existing CI.
 - **Primary Language / Ecosystem**: Elixir
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5879 stars
+- **Stars / Engagement**: 5881 stars
 
 ---
 
@@ -59,29 +59,38 @@ PROVENANCE_END -->
 // - Only works in orb threads. Nothing registers until someone asks the agent to start listening in
 //   a thread (the `tuist_webhooks_listen` tool); the plugin then registers that thread's own URL on
 //   every reload of its orb, and does nothing in other threads.
-// - The signing secret comes from TUIST_WEBHOOK_SECRET, an Amp project or personal secret. Events
-//   whose `Tuist-Signature` doesn't verify are dropped.
+// - Given an account_handle, the tool creates the Tuist endpoint itself through the Tuist MCP server
+//   (`create_webhook_endpoint`), with a signing secret it generates and keeps in a file readable only
+//   in this orb, so neither the URL nor the secret enters the transcript. Otherwise the secret comes
+//   from TUIST_WEBHOOK_SECRET, an Amp project or personal secret. Events whose `Tuist-Signature`
+//   doesn't verify are dropped.
 // - Forwards `automation.triggered`, `automation.recovered`, and `test_case.updated` events that mark
 //   a test flaky. Other event types are acknowledged and ignored.
 //
 // Customers copy this file from main, and the docs link it. Keep it one self-contained file.
 
 import type { PluginAPI, PluginThread } from '@ampcode/plugin'
-import { createHmac, timingSafeEqual } from 'node:crypto'
+import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 
-const stateDir = join(homedir(), '.local', 'state', 'amp-tuist-webhooks')
+// Directly under the home directory: in a fresh orb ~/.local/state can be owned by root.
+const stateDir = join(homedir(), '.amp-tuist-webhooks')
 const listeningFile = join(stateDir, 'listening')
 const seenFile = join(stateDir, 'seen-event-ids.json')
 // Readable only by the orb user, so scripts in this orb can configure Tuist without printing it.
 const urlFile = join(stateDir, 'url')
+const secretFile = join(stateDir, 'signing-secret')
+const endpointFile = join(stateDir, 'endpoint.json')
 const signatureToleranceSeconds = 300
 
 export const description = 'Receive Tuist webhooks, such as flaky-test automations, in this thread.'
 
 async function signingSecret(): Promise<string | undefined> {
+	// A secret this plugin generated for an endpoint it created wins: it is the one Tuist signs with.
+	const generated = (await readFile(secretFile, 'utf8').catch(() => '')).trim()
+	if (generated) return generated
 	if (process.env.TUIST_WEBHOOK_SECRET) return process.env.TUIST_WEBHOOK_SECRET
 	// Secrets added after the orb started reach ~/.env before they reach this process.
 	const env = await readFile(join(homedir(), '.env'), 'utf8').catch(() => '')
@@ -205,8 +214,18 @@ export default function (amp: PluginAPI) {
 		name: 'tuist_webhooks_listen',
 		description:
 			'Make this thread receive Tuist webhooks (automation.triggered, automation.recovered, and test_case.updated events that mark a test flaky). Call it when the user asks this thread to react to Tuist events. It registers a webhook for this thread and shows a "Copy Tuist webhook URL" button; never ask for, print, or log the URL itself.',
-		inputSchema: { type: 'object', properties: {} },
-		async execute(_input, ctx) {
+		inputSchema: {
+			type: 'object',
+			properties: {
+				account_handle: {
+					type: 'string',
+					description:
+						'Tuist account to create the webhook endpoint in, through the Tuist MCP server. Omit to have the user create it in the dashboard.',
+				},
+				endpoint_name: { type: 'string', description: 'Endpoint name in Tuist. Defaults to "Amp thread".' },
+			},
+		},
+		async execute(input, ctx) {
 			await mkdir(stateDir, { recursive: true, mode: 0o700 })
 			let url: string
 			try {
@@ -217,28 +236,30 @@ export default function (amp: PluginAPI) {
 			await writeFile(listeningFile, ctx.thread.id)
 			await writeFile(urlFile, url, { mode: 0o600 })
 			showCopyAction(ctx.thread, url)
-			return [
-				'This thread now receives Tuist webhooks. Tell the user to:',
-				`1. Click "Copy Tuist webhook URL" above the message box, and treat the URL as a password. It is also in ${urlFile}, readable only in this orb.`,
-				'2. In Tuist, open Account → Webhooks → Add endpoint, paste the URL, and subscribe to automation.triggered and automation.recovered (or test_case.updated). Copy the signing secret Tuist shows once.',
-				'3. Store that signing secret as the Amp secret TUIST_WEBHOOK_SECRET for this project, without pasting it into the thread.',
-				'4. In the Tuist project, open Settings → Automations and add a "Send webhook" action that targets the endpoint.',
-				(await signingSecret()) ? 'TUIST_WEBHOOK_SECRET is already set.' : 'TUIST_WEBHOOK_SECRET is not set yet.',
-				'Each verified event arrives here as a message. Ask the user what this thread should do with them.',
-			].join('\n')
-		},
-	})
 
-	// Keep listening across plugin reloads and orb restarts of the thread that opted in.
-	void readFile(listeningFile, 'utf8')
-		.then(async (contents) => {
-			const threadID = contents.trim()
-			if (!threadID.startsWith('T-')) return
-			showCopyAction(amp.threads.get(threadID as `T-${string}`), await register(threadID))
-		})
-		.catch(() => {})
-}
-
+			const accountHandle = typeof input.account_handle === 'string' ? input.account_handle.trim() : ''
+			if (accountHandle) {
+				const existing = JSON.parse(await readFile(endpointFile, 'utf8').catch(() => 'null'))
+				if (existing?.account_handle === accountHandle) {
+					return `This thread already listens through Tuist endpoint ${existing.id} in ${accountHandle}. Create or update an automation with create_automation_alert or update_automation_alert, adding {"type": "send_webhook", "webhook_endpoint_id": "${existing.id}"} to trigger_actions (and recovery_actions for recoveries).`
+				}
+				const secret = `amp_${randomBytes(32).toString('base64url')}`
+				let endpoint: any
+				try {
+					// Called directly, so the URL and secret stay out of the transcript.
+					const result: any = await ctx.tools.call('tuist.create_webhook_endpoint', {
+						account_handle: accountHandle,
+						name: typeof input.endpoint_name === 'string' && input.endpoint_name.trim() ? input.endpoint_name.trim() : 'Amp thread',
+						url,
+						event_types: ['automation.triggered', 'automation.recovered'],
+						signing_secret: secret,
+					})
+					endpoint = result?.structuredContent ?? JSON.parse(result?.content?.[0]?.text ?? '{}')
+				} catch (error) {
+					return `Registered this thread's webhook, but could not create the Tuist endpoint: ${error instanceof Error ? error.message : String(error)}. Check that the Tuist MCP server is connected and the user administers ${accountHandle}.`
+				}
+				await writeFile(secretFile, secret, { mode: 0o600 })
+				await writeFile(endpointFile, JSON.stringify({ id: en
 ```
 
 ### Core Architecture Module: `android/app/src/main/java/dev/tuist/app/data/model/AuthState.kt`
@@ -597,11 +618,11 @@ struct AppPreviewsEmptyStateView: View {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15877** (2026-12-09): **Raise Gradle build cache entry limit (MAX_GRADLE_BYTES) to 256 MiB and avoid disabling remote cache on oversized uploads**
-  *Symptoms*: ### Why is this needed?  On real-world Android projects, Gradle build cache entries routinely exceed `100 MiB` — even on otherwise small/standard projects:  - **Robolectric unit tests (`ImmutableTransformExecution`, ~146 MiB):** Any Android project running Robolectric pulls in `org.robolectric:nativeruntime-dist-compat` (~146 MiB of precompiled native binaries for macOS/Linux/Windows). AGP runs a `@CacheableTransform` on this JAR, producing a **~145.6 MiB** cache entry (already-compressed binaries, so gzip barely shrinks it). Critically, because this is an internal AGP `ArtifactTransform` rather than a Gradle task, **projects cannot work around it with `outputs.doNotCacheIf`** — Gradle has no public API to selectively disable caching on an artifact transform. - **App resource linking & packaging (`process*Resources`, R8, screenshot tests, 100–256 MiB):** Bundled `.webp`/`.png`/`.mp4`/`.m4a` media inside `linked-resources-binary-format-*.ap_` does not compress further inside Gradle's gzip cache archive (e.g., `processDevDebugResources` / `processProductionReleaseResources` at ~117 MiB gz).  Today, hitting the 100 MiB limit causes a cascading failure that kills the remote build cache for the entire Gradle build:  1. **Server limit (`kura`):** `kura/crates/kura-core/src/constants.rs` sets `MAX_GRADLE_BYTES = 100 * 1024 * 1024` (100 MiB), while `MAX_XCODE_BYTES` was already raised to `256 * 1024 * 1024` (256 MiB) for the exact same reason (noted right above it in `constants.rs`: 
+- **Issue #15881** (2026-12-11): **Turning on enableCaching changes module cache hashes on Xcode 26 for projects without project-level OTHER_SWIFT_FLAGS**
+  *Symptoms*: ### What happened?  On Xcode 26, turning `enableCaching` on changes the module cache hashes of every target in a project that has no project-level `OTHER_SWIFT_FLAGS`, plus every target that depends on one. The [Xcode cache docs](https://docs.tuist.dev/en/guides/features/cache/xcode-cache#module-cache-hashes) say toggling `enableCaching` keeps targets' hashes (Xcode 27 prefix mapping aside), so binaries warmed before the switch should stay valid. In practice, turning it on cost us a full re-warm of our module cache.  The cause looks like this:  - `XcodeCacheSettingsProjectMapper.appending(_:to:)` writes `["$(inherited)", "-cas-plugin-option", "tuist-instance=<handle>"]` when the project has no `OTHER_SWIFT_FLAGS` (the `case nil` branch). - `SettingsContentHasher.filterCASPluginOptions` removes the `-cas-plugin-option` pair but keeps `["$(inherited)"]`. That key isn't there with caching off, so the project's settings hash changes. - Projects that already set `OTHER_SWIFT_FLAGS` at project level (array or string) keep their hashes, because filtering gives back the original value.  Expected: identical hashes with `enableCaching` on and off on Xcode 26, as documented.  ### How do we reproduce it?  Sample project, three projects with one framework each:  `Tuist.swift` ```swift import ProjectDescription  let tuist = Tuist(     fullHandle: "example/sample",     project: .tuist(         generationOptions: .options(             enableCaching: Environment.sampleCaching.getBoolean(defau
 
-- **Issue #15876** (2026-12-10): **`tuist cache warm` stores one resource bundle per target hash, so multi-platform bundles get the last platform built**
-  *Symptoms*: ### What happened?  - A resource bundle target built for more than one platform (for example `destinations: [.iPhone, .appleTv]`) is stored as one cache artifact under one hash. - Whichever platform's `Bundles-Cache-<platform>` scheme builds last wins, so tvOS beats iOS in the default scheme order. - iOS consumers that generate against the binary cache then get a tvOS-built bundle:   - `Info.plist` has `DTPlatformName = appletvsimulator`;   - `Assets.car` is compiled for `atv`, with only the `tv` idiom at 1x/2x. - At runtime on iPhone, `UIImage(named:in:)` returns `nil` for images that have only iPhone/iPad variants in the source catalog. - There's no build error. Images are just missing, and only in builds that use the cache, so it looks like flakiness. - **Expected:** each consumer gets the bundle built for its own platform, or the bundle isn't cached and is built from source. - **Root cause** (`cli/Sources/TuistKit/Commands/Cache/CacheWarmCommandService.swift`, main at `2ddbb0aac3`):   - Line 538: `bundlesSchemes` collects every `Bundles-Cache-*` scheme, one per platform.   - Line 620: the warm builds each scheme in turn with `buildBundles`.   - Lines 841–856: each pass appends a `.bundle` artifact for every cacheable bundle target in that platform's products directory, using the target's single hash. The last one stored wins.   - Lines 830–833: the code already notes this in a comment ("doesn't account for multi-platform bundle targets"). - **Not covered by #11792:** `Cac
+- **Issue #15879** (2026-12-11): **tuist/gradle-cache@v1 always attaches warm=false after guest ext4 mount rollout (ca6df3a1)**
+  *Symptoms*: ### Why is this needed?  After the rollout of `ca6df3a1` (*"fix(runners): mount custom cache volumes inside the job's VM"*, closing #15878), `tuist/gradle-cache@v1` (`bba9fbc1c1961f441d6764caec1d1129baa1a4d1`) on our Linux runners (`tuist-ubuntu-24-8core` and `tuist-ubuntu-24-4core` in `eu-east-1`) attaches `warm=false` on **every** run, even across consecutive identical runs of the same workflow and `key:`.  #### Observed behavior - Earlier today (before `ca6df3a1` rolled out), Run 2 of the same workflows and `key:` values attached `warm=true`. - After `ca6df3a1` rolled out, **every** run across 4 workflows attached `warm=false`:   - **Workflow A (`8core`, same `key:`):** 5 consecutive runs across two commits — all succeeded and all logged `Tuist cache volume attached (warm=false)`:     - Run `48636536235` attempt 2 (pod `tuist-tuist-runner-pool-linux-8vcpu-32gb-runner-2efdbc91`, `TUIST_CACHE_VOLUME_UID: b027dae8-c217-4ccc-9b45-b9aed5021b49`)     - Run `48636536235` attempt 3 (job `149484845444`, pod `tuist-tuist-runner-pool-linux-8vcpu-32gb-runner-7fac50e1`, `TUIST_CACHE_VOLUME_UID: f9332d02-fb38-42d1-ba6b-05275b46f8fa`)     - Run `48643091588` attempt 1 & attempt 2 (job `149501658887`) — even after adding an explicit `./gradlew --stop` step at the end of the job to rule out lingering Gradle daemon processes holding open file descriptors on `~/.gradle` during unmount.   - **Workflow B (`8core`, two jobs with distinct `key:` values):** Run `48636536452` attempts 1 & 2 (jobs 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -618,307 +639,461 @@ struct AppPreviewsEmptyStateView: View {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f256f2b4` (2026-12-10)
-**Commit Message**: fix(server): bump protobufjs to 7.6.6 for CVE-2026-137194
+### Incident Patch 1: `822224ca` (2026-12-10)
+**Commit Message**: fix(server): bump Erlang/OTP to 29.2 for the TLS certificate-chain DoS
 
-Trivy fails the Server Security job on protobufjs 7.6.5, pulled in by
-@opentelemetry/otlp-transformer (CVE-2026-137194, CVE-2026-137193).
-Pin it to the fixed 7.6.6 through pnpm overrides.
+Erlang/OTP's 2026-12-09 advisory GHSA-2h93-86rm-vw2c (CVE-2026-123639,
+CVSS 8.7) lets a TLS server we connect to burn CPU in our node with an
+unordered, padded certificate chain. On ssl 11.7.9 (OTP 29.1.3) the
+client verifies a signature for every pair of certificates whose names
+match, with keys the server chooses, before any trust check and
+regardless of `verify`. The work runs as ordinary NIF calls in the TLS
+connection process, which neither the connect timeout nor killing the
+caller interrupts.
 
-Amp-Thread-ID: https://ampcode.com/threads/T-01a25dff-a05b-7108-bd2d-64b81004bf29
-Co-authored-by: Eduardo Nunes <[REDACTED_EMAIL]>
+The server connects to tenant-chosen hosts through Tuist.OAuth2.SSRFGuard
+(MCP event callbacks, webhook endpoints, self-hosted GitLab and GitHub
+Enterprise, SSO, OIDC JWKS). Locally, one PinnedHTTP request with
+SSRFGuard's options against a malicious server presenting 197
+certificates (3072-bit RSA keys with a ~3070-bit exponent) took 138 s
+to fail with unknown_ca on 29.1.3, and 0.09 s on 29.2. Four at once
+held both schedulers of a two-scheduler node at 100% for 285 s and made
+a 128 ms task take 40 s. With MCP subscribe, any signed-in user can
+trigger this on demand: the verification request gives up after 5 s,
+bu
 
-**File**: `server/package.json` (modified, +1/-1)
+**File**: `.github/workflows/tuist-ex.yml` (modified, +2/-2)
 ```diff
-@@ -29,7 +29,7 @@
-       "yaml": "2.8.3",
-       "defu": "6.1.5",
-       "follow-redirects": "1.16.2",
--      "protobufjs": "7.6.5",
-+      "protobufjs": "7.6.6",
-       "postcss": "8.5.23",
-       "shell-quote": "1.11.0",
-       "form-data": "4.0.6",
+@@ -51,9 +51,9 @@ jobs:
+       matrix:
+         include:
+           - elixir: 1.18.4-otp-27
+-            erlang: 27.3.4.20
++            erlang: 27.3.4.21
+           - elixir: 1.20.5
+-            erlang: 29.1.3
++            erlang: 29.2
+     env:
+       MISE_ELIXIR_VERSION: ${{ matrix.elixir }}
+       MISE_ERLANG_VERSION: ${{ matrix.erlang }}
 ```
 
-**File**: `server/pnpm-lock.yaml` (modified, +6/-6)
+**File**: `atlas/Dockerfile` (modified, +1/-1)
 ```diff
-@@ -21,7 +21,7 @@ overrides:
-   nanoid@^3.0.0: 3.3.18
-   nanoid@^5.0.0: 5.1.16
-   postcss: 8.5.23
--  protobufjs: 7.6.5
-+  protobufjs: 7.6.6
-   shell-quote: 1.11.0
-   source-map-js: 1.2.2
-   ts-deepmerge: 8.0.0
-@@ -79,7 +79,7 @@ time:
-   nanoid@3.3.18: 2026-08-07T16:41:05.696Z
-   nanoid@5.1.16: 2026-06-24T18:37:08.221Z
-   postcss@8.5.23: 2026-07-24T17:05:13.876Z
--  protobufjs@7.6.5: 2026-07-04T01:13:19.092Z
-+  protobufjs@7.6.6: 2026-08-27T10:15:37.337Z
-   shell-quote@1.11.0: 2026-09-29T02:34:24.391Z
-   source-map-js@1.2.2: 2026-09-30T14:08:09.382Z
-   ts-deepmerge@8.0.0: 2026-05-22T00:15:00.073Z
-@@ -1368,8 +1368,8 @@ packages:
-   property-information@7.1.0:
-     resolution: {integrity: sha512-TwEZ+X+yCJmYfL7TPUOcvBZ4QfoT5YenQiJuX//0th53DE6w0xxLEtfK3iyryQFddXuvkIk51EEgrJQ0WJkOmQ==}
+@@ -18,7 +18,7 @@
+ # in CI without a moving tag serving a stale image. A reference with both a
+ # tag and a digest is pulled by the digest alone, so each image is written
+ # out as one literal and its tag and digest change in the same edit.
+-ARG BUILDER_IMAGE=hexpm/elixir:1.20.5-erlang-29.1.3-debian-trixie-20261123-slim@sha256:dd2f7f6045aeb22b7645270a32c32d531671cec4371cec13eb897f064240a176
++ARG BUILDER_IMAGE=hexpm/elixir:1.20.5-erlang-29.2-debian-trixie-20261123-slim@sha256:0f79ca207fc3e2974f95b5f820361dd771262d91217e9ac4d62a91483fee6b05
+ ARG RUNNER_IMAGE=debian:trixie-slim@sha256:a29215f6a35e51e22adffa17f89e9d2ef06214e64a2bad10d765c46aea49f11f
  
--  protobufjs@7.6.5:
--    resolution: {integrity: sha512-/FPD0nUc9jH6rfFjji9IBqOz4pcSE3CsT1m7Ep6Mdb0LxSUMj8hgl6GomOvZzpNpAqqGaXA0P3VSrZLFzIhQrw==}
-+  protobufjs@7.6.6:
-+    resolution: {integrity: sha512-dYDWdjSl5RNb7SgPxGQcRU+GtvP7s2fpkrY0r432PcOIaZ0/rBcxEZnQN67iJhFuQiVw754JDoPruPCNdGsbjg==}
-     engines: {node: '>=12.0.0'}
+ # Keep Aube 1.6.2's esbuild behavior, but rebuild its embedded TLS verifier/roots.
+```
+
+**File**: `condukt/mise.lock` (modified, +21/-21)
+```diff
+@@ -33,50 +33,50 @@ checksum = "sha256:3e76be45d819bc65f238c308ad29bcc91e06effeb6508a92f57dd65f48371
+ url = "https://builds.hex.pm/builds/elixir/v1.19.7-otp-28.zip"
  
-   proxy-from-env@2.1.0:
-@@ -1938,7 +1938,7 @@ snapshots:
-       '@opentelemetry/sdk-logs': 0.208.0(@opentelemetry/api@1.9.0)
-       '@opentelemetry/sdk-metrics': 2.2.0(@opentelemetry/api@1.9.0)
-       '@opentelemetry/sdk-trace-base': 2.2.0(@opentelemetry/api@1.9.0)
--      protobufjs: 7.6.5
-+      protobufjs: 7.6.6
+ [[tools.erlang]]
+-version = "28.5.0.9"
++version = "28.5.0.10"
+ backend = "core:erlang"
  
-   '@opentelemetry/otlp-transformer@0.221.0(@opentelemetry/api@1.9.0)':
-     dependencies:
-@@ -3420,7 +3420,7 @@ snapshots:
+ [tools.erlang.options]
+ precompiled_os = "ubuntu-24.04"
  
-   property-information@7.1.0: {}
+ [tools.erlang."platforms.linux-arm64"]
+-checksum = "sha256:2440c969d391d153f02ddbeba84ee83e220446fd276d02f21f17a24c4c97b1ab"
+-url = "https://builds.hex.pm/builds/otp/arm64/ubuntu-24.04/OTP-28.5.0.9.tar.gz"
++checksum = "sha256:14eabc660890690d4959efcc6fb77fb3a0917ad38324693f92cec6b4bee50f85"
++url = "https://builds.hex.pm/builds/otp/arm64/ubuntu-24.04/OTP-28.5.0.10.tar.gz"
  
--  protobufjs@7.6.5:
-+  protobufjs@7.6.6:
-     dependencies:
-       '@protobufjs/aspromise': 1.1.2
-       '@protobufjs/base64': 1.1.2
+ [tools.erlang."platforms.linux-x64"]
+-checksum = "sha256:3ad819b0b70b89312b7a9420ed0f77448a1f5970a5fb577bd44321231496c15d"
+-url = "https://builds.hex.pm/builds/otp/amd64/ubuntu-24.04/OTP-28.5.0.9.tar.gz"
++checksum = "sha256:bccd959650616b6b7833a3857354a0e3fc5d26d7f181a47deb8edf2ff69f8f3a"
++url = "https://builds.hex.pm/builds/otp/amd64/ubuntu-24.04/OTP-28.5.0.10.tar.gz"
+ 
+ [[tools.erlang]]
+-version = "28.5.0.9"
++version = "28.5.0.10"
+ backend = "core:erlang"
+ 
+ [tools.erlang."platforms.linux-arm64-musl"]
+-checksum = "sha256:3ecc6abcaed81fa45f17aabe7677136aaf53247d533727fe51a778c369d2142c"
+-url = "https://github.com/erlang/otp/releases/download/OTP-28.5.0.9/otp_src_28.5.0.9.tar.gz"
+-url_api = "https://api.github.com/repos/erlang/otp/releases/assets/787561199"
++checksum = "sha256:b90f92a1be8a55b0c8ce02080ca76350214513817ee9f83e20a5a4c7f03bfe39"
++url = "https://github.com/erlang/otp/releases/download/OTP-28.5.0.10/otp_src_28.5.0.10.tar.gz"
++url_api = "https://api.github.com/repos/erlang/otp/releases/assets/855516323"
+ install = "source"
+ 
+ [tools.erlang."platforms.linux-x64-musl"]
+-checksum = "sha256:3ecc6abcaed81fa45f17aabe7677136aaf53247d533727fe51a778c369d2142c"
+-url = "https://github.com/erlang/otp/releases/download/OTP-28.5.0.9/otp_src_28.5.0.9.tar.gz"
+-url_api = "https://api.github.com/repos/erlang/otp/releases/assets/787561199"
++checksum = "sha256:b90f92a1be8a55b0c8ce02080ca76350214513817ee9f83e20a5a4c7f03bfe39"
++url = "https://github.com/erlang/otp/releases/download/OTP-28.5.0.10/otp_src_28.5.0.10.tar.gz"
++url_api = "https://api.github.com/repos/erlang/otp/releases/assets/855516323"
+ install = "source"
+ 
+ [tools.erlang."platforms.macos-arm64"]
+-checksum = "sha256:3e072e843ea425d42d4ac6186f0ae9869737d0bd516b92229a7b84c2ef3f7b70"
+-url = "https://github.com/erlef/otp_builds/releases/download/OTP-28.5.0.9/otp-aarch64-apple-darwin.tar.gz"
+-url_api = "https://api.github.com/repos/erlef/otp_builds/releases/assets/787355969"
++checksum = "sha256:2cf7836cf2bc4d4e691295d46121033696bf371205a30cb4d5a8ef13b5331d75"
++url = "https://github.com/erlef/otp_builds/releases/download/OTP-28.5.0.10/otp-aarch64-apple-darwin.tar.gz"
++url_api = "https://api.github.com/repos/erlef/otp_builds/releases/assets/855250769"
+ 
+ [tools.erlang."platforms.macos-x64"]
+-checksum = "sha256:9c5725fc900f4cc08c8411fbd6bb1148dfc593dd472b2fbf8417c7d434655b67"
+-url = "https://github.com/erlef/otp_builds/releases/download/OTP-28.5.0.9/otp-x86_64-apple-darwin.tar.gz"
+-url_api = "https://api.github.com/repos/erlef/otp_builds/releases/assets/787378195"
++checksum = "sha256:2594fed4e6ece26d97fe5299b7e4c859fdd87b88a854bdda822c963bb5ee39d6"
++url = "https://github.com/erlef/otp_builds/releases/download/OTP-28.5.0.10/otp-x86_64-apple-darwin.tar.gz"
++url_api = "https://api.github.com/repos/erlef/otp_builds/releases/assets/855281552"
+ 
+ [tools.erlang."platforms.windows-x64"]
+-checksum = "sha256:c0c2fbb07187b32a2c6f22a15135abafc20f638886838e0902895d502ddc728f"
+-url = "https://github.com/erlang/otp/releases/download/OTP-28.5.0.9/otp_win64_28.5.0.9.zip"
+-url_api = "https://api.github.com/repos/erlang/otp/releases/assets/787887417"
++checksum = "sha256:efbd81d313d6897fcc902e2deef856d61033ff8ab6a5165211249b6a7c36cec2"
++url = "https://github.com/erlang/otp/releases/download/OTP-28.5.0.10/otp_win64_28.5.0.10.zip"
++url_api = "https://api.github.com/repos/erlang/otp/releases/assets/855912803"
+ 
+ [[tools.git-cliff]]
+ version = "2.12.0"
+```
+
+**File**: `condukt/mise.toml` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@
+ lockfile = true
+ 
+ [tools]
+-erlang = "28.5.0.9"
++erlang = "28.5.0.10"
+ elixir = "1.19.7-otp-28"
+ git-cliff = "2.12.0"
+ rust = "1.91"
+```
+
+**File**: `infra/sandbox-image/Dockerfile` (modified, +2/-2)
+```diff
+@@ -68,8 +68,8 @@ RUN sed -i -E "s#https?://(archive|security)\.ubuntu\.com/ubuntu/?#${UBUNTU_MIRR
+ RUN apt-get update && apt-get install -y --no-install-recommends \
+         ca-certificates curl unzip libssl3t64 libncurses6 libtinfo6 \
+     && rm -rf /var/lib/apt/lists/*
+-ARG ERLANG_VERSION=29.1.3
+-ARG ERLANG_SHA256=1436e790ad4d3d0e8737c3f81010df48460be8bb981b24395ffdb50eb2bdf322
++ARG ERLANG_VERSION=29.2
++ARG ERLANG_SHA256=ae41f072f9a07336cdd921c8f53eb81c12ae8fc6d9140dd6c17703f2b51ca30b
+ ARG ELIXIR_VERSION=1.20.5
+ ARG ELIXIR_SHA256=f424d6f0bb710a1d4898f2645d8ad6cab3f5eab8d71848c0dda2579d3a8e8a06
+ ARG HEX_VERSION=2.7.0
+```
+
+**File**: `luft-server/Dockerfile` (modified, +1/-1)
+```diff
+@@ -1,5 +1,5 @@
+ ARG ELIXIR_VERSION=1.20.5
+-ARG OTP_VERSION=29.1.3
++ARG OTP_VERSION=29.2
+ ARG DEBIAN_VERSION=trixie-20261123-slim
+ 
+ ARG BUILDER_IMAGE="hexpm/elixir:${ELIXIR_VERSION}-erlang-${OTP_VERSION}-debian-${DEBIAN_VERSION}"
+```
+
+**File**: `luft-server/mise.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [tools]
+ elixir = "1.20.5"
+-erlang = "29.1.3"
++erlang = "29.2"
+ 
+ # Threads use remote sandboxes and runners, not Condukt's optional local NIF
+ # backends, whose precompiled downloads otherwise fail the compile. CI and the
+```
+
+**File**: `mise.lock` (modified, +33/-16)
+```diff
+@@ -207,33 +207,50 @@ checksum = "sha256:d059cfde1f16618d4c651f02dc5c5387f0b8c66e088489849660688ff315e
+ url = "https://builds.hex.pm/builds/elixir/v1.20.5.zip"
+ 
+ [[tools.erlang]]
+-version = "29.1.3"
++version = "29.2"
++backend = "core:erlang"
++
++[tools.erlang.options]
++precompiled_os = "ubuntu-24.04"
++
++[tools.erlang."platforms.linux-arm64"]
++checksum = "sha256:37cac958c6e82708d08018d0a5915a18b41367c8b8791976ff69a1d91a16371d"
++url = "https://builds.hex.pm/builds/otp/arm64/ubuntu-24.04/OTP-29.2.tar.gz"
++
++[tools.erlang."platforms.linux-x64"]
++checksum = "sha256:ae41f072f9a07336cdd921c8f53eb81c12ae8fc6d9140dd6c17703f2b51ca30b"
++url = "https://builds.hex.pm/builds/otp/amd64/ubuntu-24.04/OTP-29.2.tar.gz"
++
++[[tools.erlang]]
++version = "29.2"
+ backend = "core:erlang"
+ 
+ [tools.erlang."platforms.linux-arm64-musl"]
+-checksum = "sha256:44d8ee7f0964537ddb328fe2f6307d3338c3fdd1b2826938d490907771ba70d2"
+-url = "https://github.com/erlang/otp/releases/download/OTP-29.1.3/otp_src_29.1.3.tar.gz"
+-url_api = "https://api.github.com/repos/erlang/otp/releases/assets/787474544"
++checksum = "sha256:b5d2a40c3503c0f2e930e69eb349b50cdf6a52dbcbc56c7efc8c0942dd27d0b1"
++url = "https://github.com/erlang/otp/releases/download/OTP-29.2/otp_src_29.2.tar.gz"
++url_api = "https://api.github.com/repos/erlang/otp/releases/assets/855229613"
++install = "source"
+ 
+ [tools.erlang."platforms.linux-x64-musl"]
+-checksum = "sha256:44d8ee7f0964537ddb328fe2f6307d3338c3fdd1b2826938d490907771ba70d2"
+-url = "https://github.com/erlang/otp/releases/download/OTP-29.1.3/otp_src_29.1.3.tar.gz"
+-url_api = "https://api.github.com/repos/erlang/otp/releases/assets/787474544"
++checksum = "sha256:b5d2a40c3503c0f2e930e69eb349b50cdf6a52dbcbc56c7efc8c0942dd27d0b1"
++url = "https://github.com/erlang/otp/releases/download/OTP-29.2/otp_src_29.2.tar.gz"
++url_api = "https://api.github.com/repos/erlang/otp/releases/assets/855229613"
++install = "source"
+ 
+ [tools.erlang."platforms.macos-arm64"]
+-checksum = "sha256:fedfd0ef48f3290cf144a0a20d77fb840e95b934073d2378d60f1fad7c91a837"
+-url = "https://github.com/erlef/otp_builds/releases/download/OTP-29.1.3/otp-aarch64-apple-darwin.tar.gz"
+-url_api = "https://api.github.com/repos/erlef/otp_builds/releases/assets/787066834"
++checksum = "sha256:f9fce77979a54aac1e0a8a7b95c1fa4c2d2e54b4151901dec811b5998384efbb"
++url = "https://github.com/erlef/otp_builds/releases/download/OTP-29.2/otp-aarch64-apple-darwin.tar.gz"
++url_api = "https://api.github.com/repos/erlef/otp_builds/releases/assets/855122881"
+ 
+ [tools.erlang."platforms.macos-x64"]
+-checksum = "sha256:57be7830b29cdbbcecda8fced4d818803a1c88bf8f74c882049d31fcb84edb64"
+-url = "https://github.com/erlef/otp_builds/releases/download/OTP-29.1.3/otp-x86_64-apple-darwin.tar.gz"
+-url_api = "https://api.github.com/repos/erlef/otp_builds/releases/assets/787082477"
++checksum = "sha256:9c2eb443a401e644b14d99d61af9bf3b41fb7807876c9a66d4954c32ff9f993d"
++url = "https://github.com/erlef/otp_builds/releases/download/OTP-29.2/otp-x86_64-apple-darwin.tar.gz"
++url_api = "https://api.github.com/repos/erlef/otp_builds/releases/assets/855152142"
+ 
+ [tools.erlang."platforms.windows-x64"]
+-checksum = "sha256:b47fa07264ef4d2847d20c76568c240dfe0970f5d52099d9615d3a4f6a4482b2"
+-url = "https://github.com/erlang/otp/releases/download/OTP-29.1.3/otp_win64_29.1.3.zip"
+-url_api = "https://api.github.com/repos/erlang/otp/releases/assets/787360105"
++checksum = "sha256:828c45b311888da7dc51bec2ec0054e5e391eaaa119a5a9dc53a769bc977a8b9"
++url = "https://github.com/erlang/otp/releases/download/OTP-29.2/otp_win64_29.2.zip"
++url_api = "https://api.github.com/repos/erlang/otp/releases/assets/855913212"
+ 
+ [[tools.git-cliff]]
+ version = "2.6.0"
 ```
 
 ---
 
-### Incident Patch 2: `dad593bf` (2026-12-10)
-**Commit Message**: fix(infra): announce only runner bases that changed
+### Incident Patch 2: `bf06dd59` (2026-12-10)
+**Commit Message**: fix(server): cap TLS handshake messages from tenant-chosen hosts
 
-The base announcer listed every profile's base on every pass, including bases
-the latest release is already stacked on. Rack hosts hold those through their
-stacked goldens, and a plain pull of one writes a second, standalone copy of
-the whole base. From 2026-12-07 that left hosts 300 to 450 GB fuller, at the
-15% free floor, where cache admission refused 322 checkout restores and 1,747
-background prefetches in a day.
+Tuist.OAuth2.SSRFGuard.connect_options/1 configures every outbound TLS
+connection to a host a tenant controls. ssl processes the server's
+certificate chain before any trust decision, in a process that neither
+the connect timeout nor the caller can stop, and up to the default
+256 KiB max_handshake_size. CVE-2026-123639 showed that work can grow
+with the square of the certificate count; OTP 29.2 bounds it, and this
+bounds the input for the next such bug.
 
-The announcer now reads the latest published runner-image release's
-build-manifest.json and leaves out, and withdraws, any base equal to the one
-that release is stacked on. A base a new Layer 1 publishes still prewarms
-before its release. The release workflow announces again after its staging
-wait, so the bases it carries are withdrawn once hosts hold the release, and
-the GC drops their plain copies.
+Cap handshake messages at 64 KiB. On OTP 29.1.3 that cut the worst
+chain we built from 138 s to 8 s of one scheduler, and the 254 KiB chain
+is refused in 0.1 s. A three-certificate 4096-bit chain whose leaf
+carries 150 SANs (11 KiB) still connects; public chains are a few KiB.
 
-Validation: runner-image-base-announce.test.sh (its new case fails against the
-old script), ShellCheck, actionlint (only the existing runner-label warnings),
-and the release lookup against the live repository (runner-image@0.86.0
-carries all four bases production announces today).
+Amp-Thread-ID: https://ampcode.com/threads/T-01a25e94-46a2-7639-9722-4e9bfdce21fe
+Co-authored-by: Pedro Piñera Buendía <[REDACTED_EMAIL]>
 
-Amp-Thread-ID: https://ampcode.com/thr
-
-**File**: `.github/scripts/runner-image-base-announce.sh` (modified, +16/-4)
+**File**: `server/lib/tuist/oauth2/ssrf_guard.ex` (modified, +10/-0)
 ```diff
-@@ -1,11 +1,19 @@
- #!/usr/bin/env bash
- # Announce immutable Layer 1 bases separately from runner release readiness.
--# Usage: runner-image-base-announce.sh <namespace> <images-json>
-+# Usage: runner-image-base-announce.sh <namespace> <images-json> [released-json]
- # images-json maps `<profile>.stacked` to a base in the runner repository.
-+# released-json maps the same keys to the base each profile's latest published
-+# runner image release is stacked on. A base equal to it is left out: hosts
-+# already hold it through that release's stacked image, and a plain pull of it
-+# writes a second, standalone copy of the whole base (130 to 220 GB). On
-+# 2026-12-07 announcing all four unchanged bases left every rack host at the
-+# 15% free floor, where cache admission refused every background download.
- set -euo pipefail
- 
- namespace="${1:?namespace required}"
- images="${2:?images JSON required}"
-+released="${3:-}"
-+[ -n "$released" ] || released='{}'
- profiles="$(jq -c . "${PROFILES_FILE:-infra/runner-image/profiles.json}")"
- name=tuist-upcoming-runner-bases
- 
-@@ -15,17 +23,21 @@ jq -e --argjson profiles "$profiles" '
-     | .key == ($profile + ".stacked") and ($profiles | index($profile)) != null
-       and (.value | test("^ghcr.io/tuist/tuist-runner@sha256:[a-f0-9]{64}$")))' <<< "$images" >/dev/null
- 
-+jq -e 'type == "object" and all(.[]; type == "string")' <<< "$released" >/dev/null
+@@ -51,6 +51,15 @@ defmodule Tuist.OAuth2.SSRFGuard do
+   The `:hostname` key tells Mint to use the original hostname for SNI and
+   the `Host:` header. The `:transport_opts` configure peer verification
+   against the original hostname's certificate chain.
 +
- existing="$(kubectl --request-timeout=30s -n "$namespace" get configmap "$name" --ignore-not-found -o json)"
- [ -n "$existing" ] || existing='{}'
- 
--# A tag that has not published yet keeps the previously announced base.
-+# A tag that has not published yet keeps the previously announced base, unless
-+# a release now carries it.
- # This ConfigMap has its own serialized writer; it never edits runner images
- # or the timestamps the deployment's staging gate uses.
- jq -n --arg namespace "$namespace" --arg name "$name" --argjson images "$images" \
--  --argjson existing "$existing" --argjson profiles "$profiles" '{
-+  --argjson existing "$existing" --argjson profiles "$profiles" --argjson released "$released" '{
-     apiVersion: "v1", kind: "ConfigMap",
-     metadata: {name: $name, namespace: $namespace,
-       labels: {"tuist.dev/upcoming-runner-bases": "true"}},
-     data: (($existing.data // {} | with_entries(select(
--      .key as $key | any($profiles[]; $key == (. + ".stacked"))))) + $images)}' |
-+      .key as $key | any($profiles[]; $key == (. + ".stacked"))))) + $images
-+      | with_entries(select(.value != $released[.key])))}' |
-   kubectl --request-timeout=30s apply --server-side --field-manager=runner-image-base-announce --force-conflicts -f -
++  `:max_handshake_size` caps each handshake message the server sends. The
++  host is tenant-controlled, and `ssl` works through the certificate chain
++  before any trust decision, in the connection process, where neither the
++  connect timeout nor killing the caller interrupts it. On OTP before 29.2,
++  28.5.0.10 and 27.3.4.21 (CVE-2026-123639) that work grows with the square
++  of the certificate count: one unordered chain at the default 256 KiB limit
++  kept a scheduler busy for over two minutes, and at 64 KiB for about eight
++  seconds. Real chains are a few KiB.
+   """
+   def connect_options(hostname) do
+     [
+@@ -60,6 +69,7 @@ defmodule Tuist.OAuth2.SSRFGuard do
+         cacerts: :public_key.cacerts_get(),
+         server_name_indication: String.to_charlist(hostname),
+         depth: 3,
++        max_handshake_size: 65_536,
+         customize_hostname_check: [
+           match_fun: :public_key.pkix_verify_hostname_match_fun(:https)
+         ]
 ```
 
-**File**: `.github/scripts/runner-image-base-announce.test.sh` (modified, +11/-0)
+**File**: `server/test/tuist/oauth2/ssrf_guard_test.exs` (modified, +7/-0)
 ```diff
-@@ -46,6 +46,17 @@ for json in \
- done
- bash "$script" tuist-runners '{}'
- jq -e --arg base "$base" '.data == {"bundle-26.stacked": $base, "bundle-27.stacked": $base}' "$scratch/applied" >/dev/null
-+# A base the latest release is stacked on is never announced, whether the
-+# pass resolved it or an earlier pass did: hosts already hold it, and a plain
-+# pull would store a second copy. A changed base stays announced.
-+jq -n --arg base "$base" '{data: {"bundle-26.stacked": $base, "bundle-27.stacked": $base}}' > "$scratch/existing"
-+bash "$script" tuist-runners "$(jq -cn --arg next "$next" '{"bundle-26.stacked": $next}')" \
-+  "$(jq -cn --arg base "$base" '{"bundle-26.stacked": $base, "bundle-27.stacked": $base}')"
-+jq -e --arg next "$next" '.data == {"bundle-26.stacked": $next}' "$scratch/applied" >/dev/null
-+bash "$script" tuist-runners "$(jq -cn --arg next "$next" '{"bundle-26.stacked": $next}')" \
-+  "$(jq -cn --arg next "$next" '{"bundle-26.stacked": $next}')"
-+jq -e --arg base "$base" '.data == {"bundle-27.stacked": $base}' "$scratch/applied" >/dev/null
-+
- rm "$scratch/existing"
- bash "$script" tuist-runners "$(jq -cn --arg base "$base" '{"bundle-26.stacked": $base}')"
- jq -e --arg base "$base" '.data == {"bundle-26.stacked": $base}' "$scratch/applied" >/dev/null
-```
-
-**File**: `.github/workflows/runner-image-base-announce.yml` (modified, +12/-1)
-```diff
-@@ -45,8 +45,19 @@ jobs:
-         with:
-           cluster: tuist-${{ matrix.environment }}
-       - name: Announce published bases without waiting for runner overlays
-+        env:
-+          GH_TOKEN: ${{ github.token }}
-         run: |
-           set -euo pipefail
-+          # The bases the latest published release is stacked on. Hosts hold
-+          # them already, so only a base that differs is announced.
-+          release="$(gh release list --repo "$GITHUB_REPOSITORY" --limit 400 \
-+            --json tagName,isDraft,publishedAt \
-+            --jq '[.[] | select((.tagName | startswith("runner-image@")) and (.isDraft | not))]
-+              | sort_by(.publishedAt) | last | .tagName // empty')"
-+          [ -n "$release" ] || { echo "::error::No published runner-image release"; exit 1; }
-+          released="$(gh release download "$release" --repo "$GITHUB_REPOSITORY" -p build-manifest.json -O - |
-+            jq -c 'map({key: "\(.xcode).stacked", value: "ghcr.io/tuist/tuist-runner@\(.base_digest)"}) | from_entries')"
-           namespace="$(kubectl get runnerpools.tuist.dev -A -l tuist.dev/runner-image-variant \
-             -o jsonpath='{range .items[*]}{.metadata.namespace}{"\n"}{end}' | awk 'NR == 1')"
-           [ -n "$namespace" ] || exit 0
-@@ -59,4 +70,4 @@ jobs:
-               echo "::warning::No published base for $profile yet; keeping its previous announcement"
-             fi
-           done
--          bash .github/scripts/runner-image-base-announce.sh "$namespace" "$bases"
-+          bash .github/scripts/runner-image-base-announce.sh "$namespace" "$bases" "$released"
-```
-
-**File**: `.github/workflows/runner-image-release.yml` (modified, +12/-0)
-```diff
-@@ -447,6 +447,18 @@ jobs:
-       id-token: write
-     uses: ./.github/workflows/runner-image-base-announce.yml
- 
-+  # Once the release is published and its staging wait is over, the bases it is
-+  # stacked on are what hosts hold, so this pass withdraws them and GC drops
-+  # the plain copies the prewarm pulled.
-+  withdraw-released-bases:
-+    name: Withdraw the bases this release carries
-+    needs: [release, announce]
-+    if: always() && needs.release.result == 'success'
-+    permissions:
-+      contents: read
-+      id-token: write
-+    uses: ./.github/workflows/runner-image-base-announce.yml
-+
-   carry:
-     name: Re-tag unchanged runner images
-     needs: plan
-```
-
-**File**: `infra/k8s/ci-deployers.md` (modified, +1/-1)
-```diff
-@@ -85,7 +85,7 @@ first apply by hand.
- | `slack-deployment.yml`, `noora-storybook-deployment.yml`, `typesense-deployment.yml`, `mdm-deployment.yml`, `tuist-ops-deployment.yml`, `luft-server-deployment.yml` | `tuist-ci-namespace-deployer` plus `tuist-ci-namespace-secrets` in their own namespace, which enforces Pod Security `baseline` and holds only that app's Secrets: workloads, Services, Secrets (Helm's release state), ExternalSecrets naming only that app's 1Password items, cert-manager and CNPG resources | Their charts render only namespaced objects. The role is explicit rather than `admin`, which can impersonate ServiceAccounts, mint their tokens and (through pomerium's `tuist-edit-live-debug`) add ephemeral containers; it also writes no RBAC, SecretStores or PushSecrets. |
- | `pulse-deployment.yml`, `pulse-metric-split.yml` | the same in `observability` (plus `CiliumNetworkPolicy`), held by two admission policies to objects named `pulse*`, the `default` ServiceAccount, no host access and pods that read only `pulse*` Secrets. They may create Secrets but not read them, because `observability` also holds k8s-monitoring's: Helm keeps the `pulse` and `pulse-grafana-staging` history in ConfigMaps (`HELM_DRIVER=configmap`, moved once by `.github/scripts/helm-storage-to-configmap.sh` in the deploy, which must run before the narrowed role is applied); `pulse-deployment.yml` also reads nodes, pods and StorageClasses, and on staging only reads server Deployments and pods and may `pods/exec` | Capacity check and preflight; `inspect_readers` runs one RPC in a staging server pod. `observability` also runs k8s-monitoring, whose alloy-operator ServiceAccount holds `*` on Secrets and RBAC cluster-wide. With `admin` there, impersonating it was cluster-admin, and admission policies never see an impersonated request; `observability` cannot enforce Pod Security because its collectors need the host. |
- | `runner-image-release.yml` | read RunnerPools and nodes; list ConfigMaps and write `tuist-upcoming-runner-images` in `tuist-runners`, next to the RunnerPools | Announce images and run the staging gate. It signs in with GitHub OIDC on a GitHub-hosted runner. |
--| `runner-image-base-announce.yml` (reusable, called on base publication and runner releases) | read RunnerPools and nodes; create ConfigMaps and get/patch/update only `tuist-upcoming-runner-bases`, in `tuist-runners` | Prewarm immutable Layer 1 bases before runner overlays publish. It cannot patch runner readiness, RunnerPools, or Pods, or read Secrets. As for the runner announcer, RBAC cannot restrict ConfigMap creation by name. Apply its RBAC before enabling the callers; existing hosts ignore base announcements until tart-kubelet is upgraded. It signs in with GitHub OIDC on a GitHub-hosted runner. |
-+| `runner-image-base-announce.yml` (reusable, called on base publication and runner releases) | read RunnerPools and nodes; create ConfigMaps and get/patch/update only `tuist-upcoming-runner-bases`, in `tuist-runners` | Prewarm immutable Layer 1 bases before runner overlays publish, only those that differ from the bases the latest runner-image release is stacked on (hosts already hold those, and a plain pull would store a second copy). It cannot patch runner readiness, RunnerPools, or Pods, or read Secrets. As for the runner announcer, RBAC cannot restrict ConfigMap creation by name. Apply its RBAC before enabling the callers; existing hosts ignore base announcements until tart-kubelet is upgraded. It signs in with GitHub OIDC on a GitHub-hosted runner. |
- | `linux-runner-image-release.yml` | read RunnerPools and nodes; list DaemonSets; manage DaemonSets and read pods in `tuist-linux-image-staging` (Pod Security `restricted`, no Secrets) | Stage images with pre-pull DaemonSets. |
- | `staging-sandbox-ownership.yml` | get and patch the sandboxd ServiceAccount, reader Role and RoleBinding and the two sandboxd DaemonSets in `tuist-sandboxes`; an admission policy allows only label and annotation changes | Metadata-only repair. `tuist-sandboxes` runs privileged DaemonSets and cannot enforce Pod Security, so `admin` there was node root. |
- | `eso-token-refresh.yml` | patch `onepassword/onepassword-sa-token`, delete pods in `platform`, force-sync ExternalSecrets | It cannot read Secrets or change a pod template, so it cannot run code as ESO. |
-```
-
----
-
-### Incident Patch 3: `17f31619` (2026-12-09)
-**Commit Message**: fix(server): delete macOS sandboxes on their host's current incarnation
-
-A delete carried the sandbox row's node_uid, and a macOS host refuses any
-command that does not name its current Node UID. A row whose node_uid was
-missing or stale could therefore never be deleted: RetentionWorker's
-delete of 14bda244 on ber1-b03 (2026-12-09 05:00 UTC) failed with
-"sandbox owner generation changed" and left the row errored with no
-retry before the next retention window.
-
-Deletes now name the host's live generation, as orphan deletes already
-do. A running host holds only its own incarnation's journals and answers
-success for a sandbox it does not hold, so this cannot reach another
-incarnation's VM.
-
-Amp-Thread-ID: https://ampcode.com/threads/T-01a259df-5e5f-7102-86e9-94b5f51492cf
-Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
-
-**File**: `server/lib/tuist/sandboxes.ex` (modified, +6/-1)
-```diff
-@@ -2414,8 +2414,13 @@ defmodule Tuist.Sandboxes do
- 
-   defp delete_on_node(%Sandbox{node_name: nil}), do: :ok
- 
-+  # Addressed to the macOS host's current incarnation, as an orphan's delete
-+  # is, rather than the row's `node_uid`: a host runs only commands naming its
-+  # own, so a row whose generation is missing or stale could never be deleted
-+  # (production, 2026-12-09). A host holds only its own incarnation's
-+  # journals, and answers success for a sandbox it does not hold.
-   defp delete_on_node(%Sandbox{} = sandbox) do
--    case node_call(sandbox, "delete", %{sandbox_id: sandbox.id}, []) do
-+    case Nodes.call(sandbox.node_name, "delete", orphan_args(sandbox.node_name, sandbox.id), []) do
-       {:ok, _data} -> :ok
-       {:error, :not_connected} -> :ok
-       {:error, reason} -> {:error, reason}
-```
-
-**File**: `server/test/tuist/sandboxes_test.exs` (modified, +15/-0)
-```diff
-@@ -628,6 +628,21 @@ defmodule Tuist.SandboxesTest do
-       assert events(sandbox) == ["deleted"]
+@@ -126,6 +126,13 @@ defmodule Tuist.OAuth2.SSRFGuardTest do
+       assert match_fun == :public_key.pkix_verify_hostname_match_fun(:https)
      end
  
-+    test "deletes a macOS sandbox on its host's current incarnation, not the row's" do
-+      sandbox =
-+        sandbox_fixture(state: :error, node_name: "node-a", platform: :darwin, node_uid: "node-uid-before")
++    test "transport_opts cap handshake messages below ssl's 256 KiB default" do
++      opts = SSRFGuard.connect_options("idp.example.com")
++      transport = Keyword.fetch!(opts, :transport_opts)
 +
-+      sandbox_id = sandbox.id
-+      stub(Nodes, :lookup, fn "node-a" -> {:ok, self(), %{platform: "darwin", generation: "node-uid-now"}} end)
-+
-+      expect(Nodes, :call, fn "node-a", "delete", %{sandbox_id: ^sandbox_id, node_uid: "node-uid-now"}, _opts ->
-+        {:ok, %{}}
-+      end)
-+
-+      assert {:ok, %Sandbox{}} = Sandboxes.delete(sandbox)
-+      assert Repo.get(Sandbox, sandbox_id) == nil
++      assert Keyword.fetch!(transport, :max_handshake_size) == 65_536
 +    end
 +
-     test "removes the row when the node is not connected" do
-       sandbox = sandbox_fixture(state: :paused, node_name: "node-gone")
-       expect(Nodes, :call, fn "node-gone", "delete", _args, _opts -> {:error, :not_connected} end)
+     test "transport_opts include a populated CA trust store" do
+       opts = SSRFGuard.connect_options("idp.example.com")
+       transport = Keyword.fetch!(opts, :transport_opts)
+```
+
+---
+
+### Incident Patch 3: `7b45b0a1` (2026-12-11)
+**Commit Message**: refactor(server): move the drain flag to Tuist.Draining
+
+Sandbox capacity, in the Tuist boundary, needs to know when the server
+drains, and Tuist cannot depend on TuistWeb. Behavior is unchanged.
+
+Amp-Thread-ID: https://ampcode.com/threads/T-01a26578-8d52-7749-b8bb-f2ac81d620e0
+Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/helm.yml` (modified, +2/-2)
+```diff
+@@ -51,7 +51,7 @@ on:
+       - .github/scripts/cilium-udp-probe*
+       - .github/workflows/tuist-ops-deployment.yml
+       - .github/workflows/server-deployment.yml
+-      - server/lib/tuist_web/draining.ex
++      - server/lib/tuist/draining.ex
+       - kura/ops/helm/kura/**
+       - .github/workflows/helm.yml
+   pull_request:
+@@ -79,7 +79,7 @@ on:
+       - .github/scripts/cilium-udp-probe*
+       - .github/workflows/tuist-ops-deployment.yml
+       - .github/workflows/server-deployment.yml
+-      - server/lib/tuist_web/draining.ex
++      - server/lib/tuist/draining.ex
+       - kura/ops/helm/kura/**
+       - .github/workflows/helm.yml
+   merge_group: {}
+```
+
+**File**: `infra/AGENTS.md` (modified, +1/-1)
+```diff
+@@ -51,7 +51,7 @@ When editing this chart, anything gated behind `managedSecrets` must stay gated
+ 
+ macOS RunnerPools name their runner image by digest. `server-deployment.yml` resolves each profile of the deployed `runner-image@<semver>` release to the digest GHCR serves for its tag and passes them as `runnersFleet.runnerImageDigests`; it keeps a pool on its current digest until the hosts serving it have pulled the new one, or after an hour once three quarters of them have (`.github/scripts/runner-image-staging-gate.sh`, see `tart-kubelet/AGENTS.md`); `tuist.macosRunnerImage` renders the tag only for an `xcodeOverrides[].imageTag` pin or a render without digests (CI, local). The runners-controller and tart-kubelet compare and key goldens on the ref string, so a tag ref would roll pools and cold-pull hosts for every release, even one that re-tags unchanged content.
+ 
+-Server rollouts: a server pod's `preStop` creates `/tmp/tuist-server-draining` and waits 15 s while endpoints stop routing to it. During that wait the release (`TuistWeb.Draining`) answers HTTP/1.x with `Connection: close`, so kept-alive connections close after a complete response; clients drop idle connections after 10 s, so none is left idle when the listener stops. Bandit's and Oban's 15 s shutdown timeouts follow within the 60 s grace period. The managed server Ingress sets `proxy-next-upstream: "error timeout"` (3 tries) and the main controller `retry-non-idempotent: "false"`: nginx moves a request to another pod only when it could not connect (refused, unreachable, connect timeout; nginx's `request_sent` is still 0), for every method, and `proxy-request-buffering: off` stops any retry once it started sending, so nothing that reached Phoenix is replayed. `mise/tasks/helm/server-rollout.sh` checks all of this on the rendered charts.
++Server rollouts: a server pod's `preStop` creates `/tmp/tuist-server-draining` and waits 15 s while endpoints stop routing to it. During that wait the release (`Tuist.Draining`) answers HTTP/1.x with `Connection: close`, so kept-alive connections close after a complete response; clients drop idle connections after 10 s, so none is left idle when the listener stops. Bandit's and Oban's 15 s shutdown timeouts follow within the 60 s grace period. The managed server Ingress sets `proxy-next-upstream: "error timeout"` (3 tries) and the main controller `retry-non-idempotent: "false"`: nginx moves a request to another pod only when it could not connect (refused, unreachable, connect timeout; nginx's `request_sent` is still 0), for every method, and `proxy-request-buffering: off` stops any retry once it started sending, so nothing that reached Phoenix is replayed. `mise/tasks/helm/server-rollout.sh` checks all of this on the rendered charts.
+ 
+ Two grace-period garbage collectors live here, both off or in dry-run by default and both documented at length in their own templates: `released-pv-reaper` (orphaned Hetzner block volumes) and `tailscale-device-reaper` (abandoned tagged tailnet devices). The Tailscale one runs per env and each instance requires `tailscaleDeviceReaper.tags` set to that env's ACL tags — all envs share a single tailnet, and that list is what confines a reaper to its own devices. It must match the tag scope of the env's OAuth client; see §5d of [`k8s/onboarding.md`](k8s/onboarding.md).
+ 
+```
+
+**File**: `infra/helm/tuist/templates/server-deployment.yaml` (modified, +1/-1)
+```diff
+@@ -292,7 +292,7 @@ spec:
+             preStop:
+               exec:
+                 # Drain while endpoints stop routing here: the release answers with
+-                # `Connection: close` once the file exists (TuistWeb.Draining).
++                # `Connection: close` once the file exists (Tuist.Draining).
+                 command: ["sh", "-c", "touch /tmp/tuist-server-draining; sleep 15"]
+           resources:
+             {{- toYaml .Values.server.resources | nindent 12 }}
+```
+
+**File**: `infra/mise/tasks/helm/server-rollout.sh` (modified, +3/-3)
+```diff
+@@ -2,7 +2,7 @@
+ #MISE description="Check that server pods drain before they stop and the edge retries only requests that never reached a pod"
+ set -euo pipefail
+ 
+-# A server pod's preStop marks it draining (the file TuistWeb.Draining polls)
++# A server pod's preStop marks it draining (the file Tuist.Draining polls)
+ # and waits while endpoints stop routing to it. Its grace period must cover that
+ # wait, Bandit's shutdown_timeout and Oban's shutdown grace period (15 s each).
+ # The managed server Ingress moves a request to another pod only on a connect
+@@ -24,8 +24,8 @@ render() {
+   helm template "$@" | yq -o json -I0 'select(.kind != null)' | jq -s . > "$WORK/$out.json"
+ }
+ 
+-drain_file="$(sed -n 's/^  @file_path "\(.*\)"$/\1/p' "$ROOT/server/lib/tuist_web/draining.ex")"
+-[ -n "$drain_file" ] || fail "TuistWeb.Draining declares no @file_path"
++drain_file="$(sed -n 's/^  @file_path "\(.*\)"$/\1/p' "$ROOT/server/lib/tuist/draining.ex")"
++[ -n "$drain_file" ] || fail "Tuist.Draining declares no @file_path"
+ 
+ helm dependency update "$HELM/platform" >/dev/null
+ 
+```
+
+**File**: `server/lib/tuist.ex` (modified, +1/-0)
+```diff
+@@ -318,6 +318,7 @@ defmodule Tuist do
+       # but we should aim to make them domain-agnostic. To know if they are Tuist-agnostic
+       # a good rule of thumb is to ask if they can work as a standalone library.
+       Analytics,
++      Draining,
+       Environment,
+       FeatureFlags,
+       Pulse,
+```
+
+**File**: `server/lib/tuist/application.ex` (modified, +2/-2)
+```diff
+@@ -78,7 +78,7 @@ defmodule Tuist.Application do
+ 
+   @impl true
+   def prep_stop(state) do
+-    TuistWeb.Draining.start()
++    Tuist.Draining.start()
+     EndpointDrainer.drain(TuistWeb.Endpoint)
+     state
+   end
+@@ -422,7 +422,7 @@ defmodule Tuist.Application do
+         dev_content_children() ++
+         redis_children() ++
+         [
+-          TuistWeb.Draining,
++          Tuist.Draining,
+           TuistWeb.TrustedProxies,
+           TuistWeb.LargeBodyLimiter,
+           TuistWeb.Endpoint,
+```
+
+**File**: `server/lib/tuist/application/AGENTS.md` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@
+ - Start Redis and both persistent limiter clients before the endpoint, Oban and Once gRPC ingress so they outlive traffic and draining jobs. This orders clients, not backend readiness; shared failures follow the explicit limiter policy.
+ - Keep the endpoint before Oban so workers can access endpoint configuration throughout startup and shutdown. Keep queues in Oban's configuration so its internal supervisors can restore consumers.
+ - `Tuist.Application.prep_stop/1` calls `EndpointDrainer` before the application supervision tree stops. It drains Phoenix sockets and Bandit connections while Oban and endpoint configuration remain available.
+-- `TuistWeb.Draining` (started before the endpoint) polls for `/tmp/tuist-server-draining`, which the pod's `preStop` creates, and `prep_stop` sets it too. While it is set, `TuistWeb.Plugs.DrainingPlug` (first plug in the endpoint) adds `Connection: close` to HTTP/1.x responses so each connection closes after a complete response; HTTP/2 forbids the header. The flag only changes connection reuse: `/ready` and every response are otherwise unchanged. The `preStop` wait (15 s) must exceed the clients' 10 s idle timeout plus the 500 ms poll; Bandit's `shutdown_timeout` (15 s) then covers in-flight requests.
++- `Tuist.Draining` (started before the endpoint) polls for `/tmp/tuist-server-draining`, which the pod's `preStop` creates, and `prep_stop` sets it too. While it is set, `TuistWeb.Plugs.DrainingPlug` (first plug in the endpoint) adds `Connection: close` to HTTP/1.x responses so each connection closes after a complete response; HTTP/2 forbids the header. The flag only changes connection reuse: `/ready` and every response are otherwise unchanged. The `preStop` wait (15 s) must exceed the clients' 10 s idle timeout plus the 500 ms poll; Bandit's `shutdown_timeout` (15 s) then covers in-flight requests.
+ - Drain socket transports before the Bandit servers, following Phoenix's shutdown order. Terminate children through their supervisor so they are not restarted; leave endpoint configuration alive for Oban's subsequent job drain.
+ - `RuntimeChildren` derives role-specific children without starting processes. Configured discovery starts before database/traffic children so connections can converge before serving requests; a later startup failure can still churn membership. Its `retain_cluster_node/1` callback prevents DNS polling from explicitly disconnecting healthy peers, not actual node/TCP failure or OTP partition prevention. A shared cookie makes image upgrades mixed-version clusters; the first migration from image-baked cookies temporarily leaves separate islands.
+ - Start the disposable, size-limited `Tuist.OIDC.JWKSCache` next to the shared cache and before the endpoint in every mode that serves workload token exchanges.
+```
+
+**File**: `server/lib/tuist/draining.ex` (renamed, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+-defmodule TuistWeb.Draining do
++defmodule Tuist.Draining do
+   @moduledoc """
+   Whether this server is draining before it stops.
+ 
 ```
 
 #### Recent Merged Pull Requests:
@@ -947,31 +1122,33 @@ Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server): bump protobufjs to 7.6.6 for CVE-2026-137194
+## X. server): bump Erlang/OTP to 29.2 for the TLS certificate-chain DoS
 
 **RULE**:
-When implementing operations in `server/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/tuist-ex.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f256f2b4`: server): bump protobufjs to 7.6.6 for CVE-2026-137194. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `822224ca`: server): bump Erlang/OTP to 29.2 for the TLS certificate-chain DoS. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/package.json`.
+Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/tuist-ex.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```elixir
 // Verified production-grade fix pattern:
-      "protobufjs": "7.6.6",
+            erlang: 27.3.4.21
+            erlang: 29.2
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```elixir
 // Induced defect failure mode:
-      "protobufjs": "7.6.5",
+            erlang: 27.3.4.20
+            erlang: 29.1.3
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f256f2b4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `822224ca` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

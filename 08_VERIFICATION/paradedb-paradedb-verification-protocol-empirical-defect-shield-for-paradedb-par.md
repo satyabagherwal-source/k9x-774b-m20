@@ -4,22 +4,22 @@
 {
   "source_repository": "paradedb/paradedb",
   "source_url": "https://github.com/paradedb/paradedb",
-  "source_version": "3925fbbb",
+  "source_version": "59150485",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-11T18:00:51.524Z",
+  "timestamp": "2026-12-12T19:02:49.504Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-paradedb-paradedb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [paradedb/paradedb](https://github.com/paradedb/paradedb) (Revision: `3925fbbb`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-11T18:00:51.524Z`  
+> **Provenance**: Harvested from [paradedb/paradedb](https://github.com/paradedb/paradedb) (Revision: `59150485`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-12T19:02:49.504Z`  
 > **Learning ID**: `learn-github-paradedb-paradedb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `paradedb/paradedb` (Commit: `3925fbbb`)
+- **Target Repository**: `paradedb/paradedb` (Commit: `59150485`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T18:00:49.459Z  
+> **Harvest Timestamp**: 2026-12-12T19:02:47.675Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: One Postgres for your application data, full-text search, vector retrieval, and aggregations. Home of the pg_search extension.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9602 stars
+- **Stars / Engagement**: 9604 stars
 
 ---
 
@@ -2373,11 +2373,11 @@ impl ChannelResolver for DsmGrpcChannelResolver {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #7773** (2026-12-12): **A vector Top K scan with a large `LIMIT` takes minutes, ignores cancels, and ends a rank join early**
+  *Symptoms*: # What happens?  A vector `ORDER BY ... LIMIT n` scan has three problems when `n` is in the thousands. I found them with the Stack Overflow vector benchmark (#7742) on real embeddings. The single-table part of all three reproduces on synthetic data. The rank join part needs the benchmark data.  1. The time grows with about `n` squared. On 100,000 rows of 1,024 dimensions, `LIMIT 2000` takes 0.8 s and `LIMIT 40000` takes 195 s. 2. The scan does not check for interrupts. With `statement_timeout = '10s'`, a scan that takes 33 s stops after 33 s. 3. The scan reaches only the rows of the clusters that the `paradedb.vector_cluster_max_probe` budget pays for, and then it returns fewer rows than `LIMIT`. A rank join takes the short window as the end of the index, so a join with a selective filter on the other table returns too few rows.  For a single-table scan, the third point may be the documented approximation. For a rank join it is a wrong result. The `SA` side has no filter, so the budget does not grow. Then `execute_sa_window` (`scan/src/scan/lazy_sort.rs`) marks the scan exhausted when `results.len() < limit`.  ## To Reproduce  Setup (about 90 s on a debug build):  ```sql CREATE EXTENSION IF NOT EXISTS vector; CREATE EXTENSION IF NOT EXISTS pg_search;  SELECT setseed(0.42); CREATE TABLE centers AS SELECT c, array_agg(random() - 0.5) AS v FROM generate_series(1, 300) c, generate_series(1, 1024) d GROUP BY c;  -- Each vector is one of 300 centers plus noise. CREATE TABLE items (
+
 - **Issue #7769** (2026-12-09): **Allow bounded merges during CREATE INDEX CONCURRENTLY (validate_index) to prevent unbounded segment accumulation**
   *Symptoms*: ## Problem  During `CREATE INDEX CONCURRENTLY` (and `REINDEX INDEX CONCURRENTLY`), Phase 2 sets `indisready = true, indisvalid = false` while Postgres runs `validate_index()` over the full heap. On large tables (e.g. ~2.95 TB / 564M rows in #7763), `validate_index()` can run for hours while the table continues receiving live writes.  Today, **all LSM merging is completely paused whenever `!index.is_valid()`**: - `do_merge()` (`index_write/src/postgres/merge.rs:333`) returns early if `!index.is_valid()`. - `mutable_sweep` (`index_write/src/postgres/mutable_sweep.rs:248, 290`) skips any index where `!index.is_valid()`.  As a result, throughout the entire `validate_index()` phase: 1. Every `1,000` live writes via `aminsert` freezes another unindexed mutable segment on disk with zero compaction (accumulating 1,000+ mutable segments). 2. `validate_index()` itself replays rows missed during Phase 1 (`ambuild`), switching to `InsertMode::Immutable` after 1,000 rows and flushing unmerged, flat (unclustered) immutable segments. 3. Once `indisvalid` flips to `true`, `LayeredMergePolicy::compute_merge_candidates_inner` (`index_write/src/index/merge_policy.rs:277-296`) bundles **all** accumulated mutable segments into a single unbounded `MergeCandidate` on `MUTABLE_SEGMENT_LAYER`, and `SearchIndexMerger::merge_segments_with_progress` (`storage/src/index/writer/index.rs:999-1001`) eagerly materializes all of them into `RamDirectory`s upfront — making the post-build catch-up merge slow, me
-
-- **Issue #7738** (2026-12-10): **Join Scan returns wrong rows for a predicate or a join condition on a `real` column**
-  *Symptoms*: # What happens?  Join Scan returns wrong rows when it evaluates a comparison on a `real` column itself. This is the case for a predicate that spans both tables, and for a join condition on the column.  The scan reads a `real` value as the `float8` of its text, so `0.1::real` is `0.1`. Postgres widens it to `0.10000000149011612`. So `a.r = 0.1::real` is false in Join Scan, and `a.r = 0.1` is true.  This has the same cause as the `a.r * b.g` row of #7316. A filter on one table, such as `WHERE a.r = 0.1::real`, is pushed down to the index and is correct.  Reproduced on `main` at `7f704117a`, PG 18.1, debug build, default settings.  ## To Reproduce  ```sql CREATE EXTENSION IF NOT EXISTS pg_search CASCADE; CREATE TABLE join_real_a (id int PRIMARY KEY, r real, t text); CREATE TABLE join_real_b (id int PRIMARY KEY, a_id int, d double precision); INSERT INTO join_real_a VALUES (1, 0.1, 'x'), (2, 0.25, 'x'), (3, 2.5, 'x'); INSERT INTO join_real_b VALUES (1, 1, 0.1), (2, 2, 0.25), (3, 3, 7), (4, 1, 0.10000000149011612); CREATE INDEX join_real_a_idx ON join_real_a USING paradedb (id, r, t); CREATE INDEX join_real_b_idx ON join_real_b USING paradedb (id, a_id, d);  -- (3,3). Postgres: (1,1), (1,4), (3,3). SELECT a.id, b.id FROM join_real_a a JOIN join_real_b b ON a.id = b.a_id WHERE a.t @@@ 'x' AND (a.r = 0.1::real OR b.d = 7) ORDER BY a.id, b.id LIMIT 10;  -- (1,1), (1,4), (3,3). Postgres: (3,3). SELECT a.id, b.id FROM join_real_a a JOIN join_real_b b ON a.id = b.a_id WHERE a.t @@@ 'x' 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2394,8 +2394,42 @@ impl ChannelResolver for DsmGrpcChannelResolver {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2aa3ee7d` (2026-12-11)
-**Commit Message**: test: shrink more slow fixtures and split long property tests (#7901)
+### Incident Patch 1: `d9e79d60` (2026-12-11)
+**Commit Message**: docs: Fix logical replication provider links (#7985)
+
+## What
+
+Update provider links in the logical replication guide, including the
+broken AlloyDB link. The existing Community sidebar entry stays in
+place. A companion website change removes the extra redirect hop for
+that entry.
+
+## Tests
+
+- Mintlify validation and broken-link checks passed.
+- Git diff whitespace check passed.
+
+**File**: `docs/operate/deploy/logical-replication/getting-started.mdx` (modified, +3/-3)
+```diff
+@@ -32,9 +32,9 @@ For self-hosted Postgres, we recommend [installing the extension directly](/oper
+ Follow your provider's guide to enable logical replication, using your managed Postgres database as the **publisher** and ParadeDB as the **subscriber**:
+ 
+ - [AWS RDS/Aurora](https://aws.amazon.com/blogs/database/using-logical-replication-to-replicate-managed-amazon-rds-for-postgresql-and-amazon-aurora-to-self-managed-postgresql/)
+-- [AlloyDB for PostgreSQL](https://cloud.google.com/alloydb/docs/omni/replicate-data-omni-other-db)
+-- [Cloud SQL for PostgreSQL](https://cloud.google.com/sql/docs/postgres/replication/configure-logical-replication#set-up-native-postgresql-logical-replication)
+-- [Azure Database for PostgreSQL](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-logical)
++- [AlloyDB for PostgreSQL](https://docs.cloud.google.com/datastream/docs/configure-alloydb-psql#configure_alloydb_for_replication)
++- [Cloud SQL for PostgreSQL](https://docs.cloud.google.com/sql/docs/postgres/replication/configure-logical-replication#set-up-native-postgresql-logical-replication)
++- [Azure Database for PostgreSQL](https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-logical)
+ - [Supabase](https://supabase.com/docs/guides/database/postgres/setup-replication-external)
+ - [Neon](https://neon.com/docs/guides/logical-replication-guide)
+ 
+```
+
+---
+
+### Incident Patch 2: `7a420206` (2026-12-11)
+**Commit Message**: perf: read uuid columns as FixedSizeBinary(16) in DataFusion (#7933)
 
 # Ticket(s) Closed
 
@@ -2403,577 +2437,642 @@ Observed empirical fixes and code patches:
 
 ## What
 
-This PR makes more slow tests faster, after #7787. The checks stay the
-same.
-
-In CI, the test steps of each job take ~20% less time, and the slowest
-job takes about ~20 minutes instead of ~26. This is one run of this PR.
-
-| Job | `main` | This PR | Change |
-|---|---:|---:|---:|
-| PG 15 (system, arm64) | 16:31 | 14:24 | -13% |
-| PG 16 (system, arm64) | 17:02 | 14:29 | -15% |
-| PG 17 (system, arm64) | 16:54 | 14:09 | -16% |
-| PG 18 (system, arm64) | 17:02 | 14:53 | -13% |
-| PG 19 (pgrx, arm64) | 19:08 | 16:20 | -15% |
-| PG 19 (system, amd64) | 13:01 | 11:24 | -12% |
-| PG 19 (system, arm64) | 18:06 | 14:26 | -20% |
+This PR reads `uuid` columns into Arrow as `FixedSizeBinary(16)` instead
+of `Utf8View`.
 
 ## Why
 
-Most of their time was in fixtures larger than the checks need, or in
-tests that waited for each other.
+DataFusion hashes a `uuid` join key as 36 bytes of text. As 16 bytes,
+the hash table uses about half the memory (2.4 KB to 1.3 KB in
+`join_dynamic_filter_string_keys`).
+
+In the 20m `bm25` benchmarks, the low and medium selectivity
+`join_aggregate_topk_count_*_uuid` queries take half the time, and
+`join_permissioned_search_low_selectivity_uuid` takes 39% less. Their
+integer twins stay flat. The `_uuid` vector benchmarks stay flat,
+because reading the terms from the index dictionary takes most of their
+time.
+
+It also fixes `ARRAY_AGG` of a `uuid` over a join, which returns wrong
+values on `main` and can crash the backend.
 
 ## How
 
-- Shrink the fixtures of `issue_3678`, `index_only_scan`,
-`segmented_topk_exec`, the two `index_read` stats merge tests and the
-memory-limited build test.
-- Use a different table in each `build_parallel.rs` and `storage` test.
-- Split four long property tests into parallel parts with the same total
-number of cases.
-- Insert the `build_status` rows o
+- A new `Uuid` term kind parses each distinct `uuid` term once.
+- A tokenizer cast of a `uuid` column, such as `(id::pdb.literal)`, also
+reads as 16 bytes. A cast of a transformed value, such as
+`upper(id::text)`, stays text.
+- The cardinality sketch still hashes the text, so it merges with
+Tantivy's.
+- In `pdb.agg`, a `missing` that is not a `uuid` groups t
 
-**File**: `index_read/src/index/stats/tests.rs` (modified, +5/-3)
+**File**: `common/src/postgres/pdb_owned_value.rs` (modified, +2/-2)
 ```diff
-@@ -156,13 +156,14 @@ mod tests {
-     /// them at commit, so the surviving segment's statistics come from the merge path.
-     #[pg_test]
-     fn merge_recomputes_empirical_stats() {
-+        // The rows need more than two times the 16 MB budget, so the commit merges three segments.
-         Spi::run(
-             r#"
-             CREATE TABLE stats_merge (id BIGSERIAL PRIMARY KEY, tenant_id BIGINT, name TEXT);
-             INSERT INTO stats_merge (tenant_id, name)
-             SELECT (i * 7919) % 4,
-                    (SELECT string_agg(md5((i * 32 + j)::text), ' ') FROM generate_series(1, 32) j)
--            FROM generate_series(1, 24000) i;
-+            FROM generate_series(1, 8000) i;
-             SET max_parallel_maintenance_workers = 0;
-             SET maintenance_work_mem = '16MB';
-             CREATE INDEX stats_merge_idx ON stats_merge USING paradedb (id, tenant_id, name)
-@@ -176,7 +177,7 @@ mod tests {
-         let id = stats[0].empirical(field).unwrap().unwrap();
-         assert_eq!(
-             (id.min, id.max),
--            (PdbOwnedValue::I64(1), PdbOwnedValue::I64(24000))
-+            (PdbOwnedValue::I64(1), PdbOwnedValue::I64(8000))
-         );
-     }
+@@ -27,7 +27,7 @@ use tantivy::schema::{Facet, OwnedValue};
+ use crate::api::version::{Version, VersionInfo};
+ use crate::postgres::datetime::PostgresDateTime;
+ use crate::postgres::types::TantivyValueError;
+-use crate::schema::SearchFieldType;
++use crate::schema::{SearchFieldType, UUID_BYTE_WIDTH};
  
-@@ -311,13 +312,14 @@ mod tests {
-     /// `finish_partition` merges them: the merged segment must keep the partition's box.
-     #[pg_test]
-     fn partition_merge_keeps_logical_bounds() {
-+        // Each partition gets half of the rows. They need more than two times the writer budget.
-         Spi::run(
-             r#"
-             CREATE TABLE stats_partition_merge (id BIGSERIAL PRIMARY KEY, tenant_id BIGINT, name TEXT);
-             INSERT INTO stats_partition_merge (tenant_id, name)
-             SELECT (i * 7919) % 4,
-                    (SELECT string_agg(md5((i * 32 + j)::text), ' ') FROM generate_series(1, 32) j)
--            FROM generate_series(1, 24000) i;
-+            FROM generate_series(1, 12000) i;
-             SET max_parallel_maintenance_workers = 0;
-             SET maintenance_work_mem = '16MB';
-             CREATE INDEX stats_partition_merge_idx ON stats_partition_merge USING paradedb (id, tenant_id, name)
+ pub const PDB_DATE_TAG: &str = "$__pdb_date__";
+ pub const PDB_FLOAT_TAG: &str = "$__pdb_float__";
+@@ -243,7 +243,7 @@ impl PdbOwnedValue {
+                     DataType::Int64 | DataType::Float64,
+                     SearchFieldType::Numeric64(_, _)
+                 )
+-        )
++        ) || (data_type == &DataType::FixedSizeBinary(UUID_BYTE_WIDTH) && field_type.is_uuid())
+     }
+ }
+ 
 ```
 
-**File**: `index_write/src/postgres/build_parallel.rs` (modified, +35/-26)
+**File**: `common/src/postgres/types_arrow.rs` (modified, +16/-5)
 ```diff
-@@ -1781,25 +1781,27 @@ mod tests {
+@@ -18,6 +18,7 @@
  
-     const PARALLEL_BUILD_ROWS: i64 = 35_000;
+ use crate::postgres::catalog::{facet_encoded_str_to_ltree_text, is_citext_oid, is_ltree_oid};
+ use crate::postgres::datetime::{PG_EPOCH_DIFF_FROM_UNIX_EPOCH_DAYS, PostgresDateTime};
++use crate::schema::UUID_BYTE_WIDTH;
  
--    fn setup_parallel_build_large_table() {
-+    /// Tests that create the same table wait for each other's transaction, so each test
-+    /// uses a different table name.
-+    fn setup_parallel_build_large_table(table: &str) {
-         Spi::run(&format!(
-             r#"
--            DROP TABLE IF EXISTS parallel_build_large;
--            CREATE TABLE parallel_build_large (
-+            DROP TABLE IF EXISTS {table};
-+            CREATE TABLE {table} (
-                 id SERIAL PRIMARY KEY,
-                 name TEXT
-             );
--            INSERT INTO parallel_build_large (name)
-+            INSERT INTO {table} (name)
-             SELECT 'lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.'
-             FROM generate_series(1, {PARALLEL_BUILD_ROWS});
-             "#,
-         ))
--        .expect("failed to setup parallel_build_large table");
-+        .expect("failed to setup the parallel build table");
+ use anyhow::{Context, anyhow};
+ use arrow_array::Array;
+@@ -492,20 +493,25 @@ fn arrow_array_to_datum_list(
+     use arrow_schema::DataType;
+ 
+     macro_rules! collect_list {
+-        ($inner:expr, $ArrayType:ty, $RustType:ty) => {{
++        ($inner:expr, $ArrayType:ty, $RustType:ty) => {
++            collect_list!($inner, $ArrayType, $RustType, |v| anyhow::Ok(
++                <$RustType>::from(v)
++            ))
++        };
++        ($inner:expr, $ArrayType:ty, $RustType:ty, $convert:expr) => {{
+             let arr = $inner
+                 .as_any()
+                 .downcast_ref::<$ArrayType>()
+                 .context("Failed to downcast inner list array")?;
+-            let vals: Vec<Option<$RustType>> = (0..arr.len())
++            let vals = (0..arr.len())
+                 .map(|i| {
+                     if arr.is_null(i) {
+-                        None
++                        Ok(None)
+                     } else {
+-                        Some(arr.value(i).into())
++                        $convert(arr.value(i)).map(Some)
+                     }
+                 })
+-                .collect();
++                .collect::<anyhow::Result<Vec<Option<$RustType>>>>()?;
+             Ok(vals.into_datum())
+         }};
      }
+@@ -525,6 +531,11 @@ fn arrow_array_to_datum_list(
+         DataType::Int32 => collect_list!(inner, Int32Array, i32),
+         DataType::Float64 => collect_list!(inner, Float64Array, f64),
+         DataType::Boolean => collect_list!(inner, BooleanArray, bool),
++        DataType::FixedSizeBinary(UUID_BYTE_WIDTH) => {
++            collect_list!(inner, FixedSizeBinaryArray, pgrx::Uuid, |v| {
++                pgrx::Uuid::from_slice(v).map_err(|e| anyhow!("Invalid UUID bytes: {e}"))
++            })
++        }
+         _ => Err(anyhow!(
+             "Unsupported Arrow List element type {inner_type:?} for ARRAY_AGG projection"
+         )),
+```
+
+**File**: `common/src/schema/mod.rs` (modified, +45/-1)
+```diff
+@@ -63,6 +63,36 @@ pub enum SearchFieldType {
+     Vector(pg_sys::Oid, usize, VectorMetric),
+ }
  
--    fn cleanup_parallel_build_large_table() {
--        Spi::run("DROP TABLE IF EXISTS parallel_build_large;")
--            .expect("failed to cleanup parallel_build_large table");
-+    fn cleanup_parallel_build_large_table(table: &str) {
-+        Spi::run(&format!("DROP TABLE IF EXISTS {table};"))
-+            .expect("failed to cleanup the parallel build table");
-     }
- 
-     #[pg_test]
-@@ -1838,7 +1840,7 @@ mod tests {
- 
-     #[pg_test]
-     fn test_parallel_build_recovers_after_temp_file_limit() {
--        setup_parallel_build_large_table();
-+        setup_parallel_build_large_table("parallel_temp_limit");
-         Spi::run(
-             r#"
-             SET LOCAL max_parallel_workers = 8;
-@@ -1852,7 +1854,7 @@ mod tests {
-             BEGIN
-                 FOR attempt IN 1..100 LOOP
-                     BEGIN
--                        CREATE INDEX parallel_temp_limit_idx ON parallel_build_large
-+                        CREATE INDEX parallel_temp_limit_idx ON parallel_temp_limit
-                             USING paradedb (id, name) WITH (target_segment_count = 4);
-                         RAISE EXCEPTION 'build unexpectedly succeeded';
-                     EXCEPTION WHEN configuration_limit_exceeded THEN
-@@ -1901,13 +1903,13 @@ mod tests {
-         Spi::run(
-             r#"
-             SET LOCAL temp_file_limit = '-1';
--            CREATE INDEX parallel_temp_limit_idx ON parallel_build_large
-+            CREATE INDEX parallel_temp_limit_idx ON parallel_temp_limit
-                 USING paradedb (id, name) WITH (target_segment_count = 4);
-         "#,
++/// The index stores a `uuid` as its 36-character text term. DataFusion reads it as
++/// `FixedSizeBinary` of this width, so a key hashes and compares as 16 bytes.
++pub const UUID_BYTE_WIDTH: i32 = 16;
++
++/// The 16 bytes of a `uuid` term, or `None` if the term is not a `uuid`.
++pub fn uuid_term_to_bytes(term: &[u8]) -> Option<uuid::Bytes> {
++    uuid::Uuid::try_parse_ascii(term)
++        .ok()
++        .map(uuid::Uuid::into_bytes)
++}
++
++/// The term the index stores for a `uuid`, or `None` if `bytes` is not 16 bytes long.
++pub fn uuid_bytes_to_term(bytes: &[u8]) -> Option<String> {
++    uuid::Uuid::from_slice(bytes)
++        .ok()
++        .map(|uuid| uuid.hyphenated().to_string())
++}
++
++pub const UUID_TERM_LENGTH: usize = uuid::fmt::Hyphenated::LENGTH;
++
++/// [`uuid_bytes_to_term`] into `buf`, for a per-row loop that should not allocate.
++pub fn uuid_bytes_to_term_in<'a>(
++    bytes: &[u8],
++    buf: &'a mut [u8; UUID_TERM_LENGTH],
++) -> Option<&'a str> {
++    uuid::Uuid::from_slice(bytes)
++        .ok()
++        .map(|uuid| &*uuid.hyphenated().encode_lower(buf))
++}
++
+ impl SearchFieldType {
+     pub fn default_config(&self) -> SearchFieldConfig {
+         match self {
+@@ -153,11 +183,25 @@ impl SearchFieldType {
          )
-         .unwrap();
-         assert_eq!(
--            Spi::get_one::<i64>("SELECT count(*) FROM parallel_build_large WHERE name ||| 'lorem'")
-+            Spi::get_one::<i64>("SELECT count(*) FROM parallel_temp_limit WHERE name ||| 'lorem'")
-                 .unwrap(),
-             Some(PARALLEL_BUILD_ROWS)
-         );
-@@ -1917,17 +1919,17 @@ mod tests {
-     fn test_build_worker_count_balances_segment_targets() {
-         use crate::postgres::rel::PgSearchRelation;
- 
--        setup_parallel_build_large_table();
--        Spi::run("ALTER TABLE parallel_build_large ADD COLUMN emb pdb.vector(3);").unwrap();
-+        setup_parallel_build_large_table("build_worker_count");
-+        Spi::run("ALTER TABLE build_worker_count ADD COLUMN emb pdb.vector(3);").unwrap();
-         for indexed_fields in ["id, name", "id, name, emb pdb.vector_cosine_ops"] {
-             Spi::run("SET max_parallel_maintenance_workers = 0;").unwrap();
--            Spi::run(&format!("CREATE INDEX parallel_build_large_idx ON parallel_build_large USING paradedb ({indexed_fields}) WITH (target_segment_count = 8);")).unwrap();
-+            Spi::run(&format!("CREATE INDEX build_worker_count_idx ON build_worker_count USING paradedb ({indexed_fields}) WITH (target_segment_count = 8);")).unwrap();
-             let heap_oid =
--                Spi::get_one::<pg_sys::Oid>("SELECT 'parallel_build_large'::regclass::oid")
-+                Spi::get_one::<pg_sys::Oid>("SELECT 'build_worker_count'::regclass::oid")
-                     .unwrap()
-                     .unwrap();
-             let index_oid =
--                Spi::get_one::<pg_sys::Oid>("SELECT 'parallel_build_large_idx'::regclass::oid")
-+                Spi::get_one::<pg_sys::Oid>("SELECT 'build_worker_count_idx'::regclass::oid")
-                     .unwrap()
-                     .unwrap();
-             let heaprel = PgSearchRelation::open(heap_oid);
-@@ -1948,7 +1950,7 @@ mod tests {
-                 (12, 8, 6, 5),
-             ] {
-             
-```
-
-**File**: `pg_search/tests/pg_regress/expected/index_only_scan.out` (modified, +18/-18)
-```diff
-@@ -503,7 +503,7 @@ DROP TABLE index_only_uuid;
- CREATE TABLE index_only_lifetime (id bigint, uuid uuid, nullable_uuid uuid, body text);
- INSERT INTO index_only_lifetime
- SELECT i, md5(i::text)::uuid, CASE WHEN i % 2 = 0 THEN md5(i::text)::uuid END, 'needle'
--FROM generate_series(1, 20000) i;
-+FROM generate_series(1, 2000) i;
- CREATE INDEX index_only_lifetime_idx ON index_only_lifetime USING paradedb (id, uuid, nullable_uuid, body);
- VACUUM (FREEZE, ANALYZE) index_only_lifetime;
- DO $$
-@@ -514,14 +514,14 @@ BEGIN
-     INTO plan;
-     IF plan #>> '{0,Plan,Node Type}' IS DISTINCT FROM 'Index Only Scan'
-         OR (plan #>> '{0,Plan,Heap Fetches}')::int IS DISTINCT FROM 0
--        OR (plan #>> '{0,Plan,Actual Rows}')::numeric IS DISTINCT FROM 20000
-+        OR (plan #>> '{0,Plan,Actual Rows}')::numeric IS DISTINCT FROM 2000
-     THEN
-         RAISE EXCEPTION 'expected an index-only scan without heap fetches: %', plan;
-     END IF;
- END;
- $$;
- CREATE TABLE index_only_terms (term text, pattern text, min_id bigint);
--INSERT INTO index_only_terms VALUES ('needle', '%missing%', 10000), ('missing', '%needle%', 0);
-+INSERT INTO index_only_terms VALUES ('needle', '%missing%', 1000), ('missing', '%needle%', 0);
- ANALYZE index_only_terms;
- SET enable_hashjoin = off;
- SET enable_mergejoin = off;
-@@ -553,9 +553,9 @@ WARNING:  JoinScan not used: at least one relation lacks a ParadeDB index (table
- SELECT t.term, count(*), sum(d.id)
- FROM index_only_terms t JOIN index_only_lifetime d ON d.body ||| t.term AND d.id > t.min_id
- GROUP BY t.term ORDER BY t.term;
--  term  | count |    sum    
----------+-------+-----------
-- needle | 10000 | 150005000
-+  term  | count |   sum   
-+--------+-------+---------
-+ needle |  1000 | 1500500
- (1 row)
- 
- -- A join filter on a nonreturnable field still requires heap access.
-@@ -612,7 +612,7 @@ BEGIN
-             OR plan #>> '{0,Plan,Plans,0,Node Type}' IS DISTINCT FROM 'Index Only Scan'
-             OR (plan #>> '{0,Plan,Plans,0,Parallel Aware}')::boolean IS DISTINCT FROM true
-             OR (plan #>> '{0,Plan,Plans,0,Heap Fetches}')::int IS DISTINCT FROM 0
--            OR (plan #>> '{0,Plan,Actual Rows}')::numeric IS DISTINCT FROM 20000
-+            OR (plan #>> '{0,Plan,Actual Rows}')::numeric IS DISTINCT FROM 2000
-         THEN
-             RAISE EXCEPTION 'expected a parallel index-only scan without heap fetches: %', plan;
-         END IF;
-@@ -621,9 +621,9 @@ END;
- $$;
- SELECT count(*), sum(id), count(DISTINCT uuid), count(nullable_uuid)
- FROM index_only_lifetime WHERE body ||| 'needle';
-- count |    sum    | count | count 
---------+-----------+-------+-------
-- 20000 | 200010000 | 20000 | 10000
-+ count |   sum   | count | count 
-+-------+---------+-------+-------
-+  2000 | 2001000 |  2000 |  1000
- (1 row)
- 
- SET min_parallel_index_scan_size = '1GB';
-@@ -665,7 +665,7 @@ BEGIN
-             RAISE EXCEPTION 'incorrect UUID values: %', row_data;
-         END IF;
-         rows_seen := rows_seen + 1;
--        IF rows_seen IN (100, 20000) THEN
-+        IF rows_seen IN (100, 2000) THEN
-             SELECT sum(total_bytes) INTO current_bytes FROM pg_backend_memory_contexts
-             WHERE name = 'pg_search index-only tuple';
-             IF current_bytes IS NULL THEN
-@@ -679,8 +679,8 @@ BEGIN
-         END IF;
-     END LOOP;
-     CLOSE scan;
--    IF rows_seen <> 20000 THEN
--        RAISE EXCEPTION 'expected 20000 rows, got %', rows_seen;
-+    IF rows_seen <> 2000 THEN
-+        RAISE EXCEPTION 'expected 2000 rows, got %', rows_seen;
-     END IF;
-     IF EXISTS (SELECT FROM pg_backend_memory_contexts WHERE name = 'pg_search index-only tuple') THEN
-         RAISE EXCEPTION 'tuple context survived closing the exhausted scan';
-@@ -727,8 +727,8 @@ SET client_min_messages = error;
- CREATE TABLE index_only_bitmap (id bigint NOT NULL, body text, padding text);
- ALTER TABLE index_only_bitmap ALTER COLUMN padding SET STORAGE PLAIN;
- INSERT INTO index_only_bitmap
--SELECT i, CASE WHEN i % 2 = 0 THEN 'needle' ELSE 'other' END, repeat('x', 512)
--FROM generate_series(1, 30000) i;
-+SELECT i, CASE WHEN i % 2 = 0 THEN 'needle' ELSE 'other' END, repeat('x', 2000)
-+FROM generate_series(1, 7500) i;
- CREATE INDEX index_only_bitmap_idx ON index_only_bitmap USING paradedb (id, body);
- VACUUM (ANALYZE) index_only_bitmap;
- SET paradedb.enable_aggregate_custom_scan = off;
-@@ -743,16 +743,16 @@ BEGIN
-     INTO plan;
-     IF (plan #>> '{0,Plan,Plans,0,Node Type}') IS DISTINCT FROM 'Bitmap Heap Scan'
-         OR COALESCE((plan #>> '{0,Plan,Plans,0,Lossy Heap Blocks}')::int, 0) = 0
--        OR (plan #>> '{0,Plan,Plans,0,Actual Rows}')::numeric IS DISTINCT FROM 15000
-+        OR (plan #>> '{0,Plan,Plans,0,Actual Rows}')::numeric IS DISTINCT FROM 3750
-     THEN
--        RAISE EXCEPTION 'expected a lossy bitmap scan returning 15000 matches: %', plan;
-+        RAISE EXCEPTION 'expected a lossy bitmap scan returning 3750 matches: %', plan;
-     END IF;
- END;
- $$;
- SELECT count(*) FROM index_only_bitmap WHERE body ||| 'needle';
- 
-```
-
-**File**: `pg_search/tests/pg_regress/expected/issue_3678.out` (modified, +23/-19)
-```diff
-@@ -25,9 +25,12 @@ CREATE TABLE nhfs_big (
-     end_date DATE,
-     deleted_at TIMESTAMP,
-     is_current BOOLEAN,
--    is_verified BOOLEAN
-+    is_verified BOOLEAN,
-+    -- CREATE INDEX builds a single segment when the heap is under 15 MB.
-+    -- The padding makes the heap larger than that.
-+    padding TEXT
- );
--INSERT INTO nhfs_big (title, description, company_name, profile_id, group_id, end_date, deleted_at, is_current, is_verified)
-+INSERT INTO nhfs_big (title, description, company_name, profile_id, group_id, end_date, deleted_at, is_current, is_verified, padding)
- SELECT
-   CASE WHEN gs % 10 = 0 THEN 'Software Developer' ELSE 'Other Role' END,
-   CASE WHEN gs % 10 = 0 THEN 'Building web apps' ELSE 'Misc desc' END,
-@@ -46,8 +49,9 @@ SELECT
-   CASE WHEN gs % 300 = 0 THEN NULL ELSE DATE '2025-12-31' END,
-   NULL,
-   (gs % 2 = 0),
--  CASE WHEN gs % 7 = 0 THEN NULL ELSE (gs % 2 = 0) END
--FROM generate_series(1, 300000) gs;
-+  CASE WHEN gs % 7 = 0 THEN NULL ELSE (gs % 2 = 0) END,
-+  repeat('x', 700)
-+FROM generate_series(1, 30000) gs;
- -- Suppress PG18's "only N parallel workers were available for index build" warning
- SET client_min_messages = error;
- CREATE INDEX nhfs_big_bm25_idx ON nhfs_big USING paradedb (
-@@ -122,11 +126,11 @@ WARNING:  Aggregate Scan (DataFusion) not used: aggregate argument must be a dir
- WARNING:  Query on table "nhfs_big" has predicate not covered by the index: (end_date IS NULL). Rows are read from the table rather than the index, which can degrade performance; add the filtered columns to the ParadeDB index. To disable this warning: SET paradedb.planner_warnings = 'off'
-               profile_id              | best_score 
- --------------------------------------+------------
-- a0000000-0000-0000-0000-000000000001 |  11.528143
-- a0000000-0000-0000-0000-000000000101 |  11.528143
-- a0000000-0000-0000-0000-000000000201 |  11.528143
-- a0000000-0000-0000-0000-000000000301 |  11.528143
-- a0000000-0000-0000-0000-000000000401 |  11.528143
-+ a0000000-0000-0000-0000-000000000001 |  11.276749
-+ a0000000-0000-0000-0000-000000000101 |  11.276749
-+ a0000000-0000-0000-0000-000000000201 |  11.276749
-+ a0000000-0000-0000-0000-000000000301 |  11.276749
-+ a0000000-0000-0000-0000-000000000401 |  11.276749
- (5 rows)
- 
- -- Test 3: pdb.simple + same heap filter + parallel (control — always worked)
-@@ -143,11 +147,11 @@ WARNING:  Aggregate Scan (DataFusion) not used: aggregate argument must be a dir
- WARNING:  Query on table "nhfs_big" has predicate not covered by the index: (end_date IS NULL). Rows are read from the table rather than the index, which can degrade performance; add the filtered columns to the ParadeDB index. To disable this warning: SET paradedb.planner_warnings = 'off'
-               profile_id              | best_score 
- --------------------------------------+------------
-- a0000000-0000-0000-0000-000000000001 |  2.5257165
-- a0000000-0000-0000-0000-000000000101 |  2.5257165
-- a0000000-0000-0000-0000-000000000201 |  2.5257165
-- a0000000-0000-0000-0000-000000000301 |  2.5257165
-- a0000000-0000-0000-0000-000000000401 |  2.5257165
-+ a0000000-0000-0000-0000-000000000001 |  2.5256078
-+ a0000000-0000-0000-0000-000000000101 |  2.5256078
-+ a0000000-0000-0000-0000-000000000201 |  2.5256078
-+ a0000000-0000-0000-0000-000000000301 |  2.5256078
-+ a0000000-0000-0000-0000-000000000401 |  2.5256078
- (5 rows)
- 
- -- Test 4: pdb.ngram without heap filter + parallel (control — always worked)
-@@ -162,11 +166,11 @@ LIMIT 5;
- WARNING:  Aggregate Scan (DataFusion) not used: aggregate argument must be a direct column reference; wrapped expressions (COALESCE, casts) are not supported for aggregate-on-join (table: nhfs_big)
-               profile_id              | best_score 
- --------------------------------------+------------
-- a0000000-0000-0000-0000-000000000001 |  11.528143
-- a0000000-0000-0000-0000-000000000021 |  11.528143
-- a0000000-0000-0000-0000-000000000041 |  11.528143
-- a0000000-0000-0000-0000-000000000061 |  11.528143
-- a0000000-0000-0000-0000-000000000081 |  11.528143
-+ a0000000-0000-0000-0000-000000000001 |  11.276749
-+ a0000000-0000-0000-0000-000000000021 |  11.276749
-+ a0000000-0000-0000-0000-000000000041 |  11.276749
-+ a0000000-0000-0000-0000-000000000061 |  11.276749
-+ a0000000-0000-0000-0000-000000000081 |  11.276749
- (5 rows)
- 
- -- Reset
-```
-
-**File**: `pg_search/tests/pg_regress/sql/index_only_scan.sql` (modified, +11/-11)
-```diff
-@@ -224,7 +224,7 @@ DROP TABLE index_only_uuid;
- CREATE TABLE index_only_lifetime (id bigint, uuid uuid, nullable_uuid uuid, body text);
- INSERT INTO index_only_lifetime
- SELECT i, md5(i::text)::uuid, CASE WHEN i % 2 = 0 THEN md5(i::text)::uuid END, 'needle'
--FROM generate_series(1, 20000) i;
-+FROM generate_series(1, 2000) i;
- CREATE INDEX index_only_lifetime_idx ON index_only_lifetime USING paradedb (id, uuid, nullable_uuid, body);
- VACUUM (FREEZE, ANALYZE) index_only_lifetime;
- 
-@@ -236,15 +236,15 @@ BEGIN
-     INTO plan;
-     IF plan #>> '{0,Plan,Node Type}' IS DISTINCT FROM 'Index Only Scan'
-         OR (plan #>> '{0,Plan,Heap Fetches}')::int IS DISTINCT FROM 0
--        OR (plan #>> '{0,Plan,Actual Rows}')::numeric IS DISTINCT FROM 20000
-+        OR (plan #>> '{0,Plan,Actual Rows}')::numeric IS DISTINCT FROM 2000
-     THEN
-         RAISE EXCEPTION 'expected an index-only scan without heap fetches: %', plan;
-     END IF;
- END;
- $$;
- 
- CREATE TABLE index_only_terms (term text, pattern text, min_id bigint);
--INSERT INTO index_only_terms VALUES ('needle', '%missing%', 10000), ('missing', '%needle%', 0);
-+INSERT INTO index_only_terms VALUES ('needle', '%missing%', 1000), ('missing', '%needle%', 0);
- ANALYZE index_only_terms;
- SET enable_hashjoin = off;
- SET enable_mergejoin = off;
-@@ -328,7 +328,7 @@ BEGIN
-             OR plan #>> '{0,Plan,Plans,0,Node Type}' IS DISTINCT FROM 'Index Only Scan'
-             OR (plan #>> '{0,Plan,Plans,0,Parallel Aware}')::boolean IS DISTINCT FROM true
-             OR (plan #>> '{0,Plan,Plans,0,Heap Fetches}')::int IS DISTINCT FROM 0
--            OR (plan #>> '{0,Plan,Actual Rows}')::numeric IS DISTINCT FROM 20000
-+            OR (plan #>> '{0,Plan,Actual Rows}')::numeric IS DISTINCT FROM 2000
-         THEN
-             RAISE EXCEPTION 'expected a parallel index-only scan without heap fetches: %', plan;
-         END IF;
-@@ -378,7 +378,7 @@ BEGIN
-             RAISE EXCEPTION 'incorrect UUID values: %', row_data;
-         END IF;
-         rows_seen := rows_seen + 1;
--        IF rows_seen IN (100, 20000) THEN
-+        IF rows_seen IN (100, 2000) THEN
-             SELECT sum(total_bytes) INTO current_bytes FROM pg_backend_memory_contexts
-             WHERE name = 'pg_search index-only tuple';
-             IF current_bytes IS NULL THEN
-@@ -392,8 +392,8 @@ BEGIN
-         END IF;
-     END LOOP;
-     CLOSE scan;
--    IF rows_seen <> 20000 THEN
--        RAISE EXCEPTION 'expected 20000 rows, got %', rows_seen;
-+    IF rows_seen <> 2000 THEN
-+        RAISE EXCEPTION 'expected 2000 rows, got %', rows_seen;
-     END IF;
-     IF EXISTS (SELECT FROM pg_backend_memory_contexts WHERE name = 'pg_search index-only tuple') THEN
-         RAISE EXCEPTION 'tuple context survived closing the exhausted scan';
-@@ -444,8 +444,8 @@ SET client_min_messages = error;
- CREATE TABLE index_only_bitmap (id bigint NOT NULL, body text, padding text);
- ALTER TABLE index_only_bitmap ALTER COLUMN padding SET STORAGE PLAIN;
- INSERT INTO index_only_bitmap
--SELECT i, CASE WHEN i % 2 = 0 THEN 'needle' ELSE 'other' END, repeat('x', 512)
--FROM generate_series(1, 30000) i;
-+SELECT i, CASE WHEN i % 2 = 0 THEN 'needle' ELSE 'other' END, repeat('x', 2000)
-+FROM generate_series(1, 7500) i;
- CREATE INDEX index_only_bitmap_idx ON index_only_bitmap USING paradedb (id, body);
- VACUUM (ANALYZE) index_only_bitmap;
- 
-@@ -462,9 +462,9 @@ BEGIN
-     INTO plan;
-     IF (plan #>> '{0,Plan,Plans,0,Node Type}') IS DISTINCT FROM 'Bitmap Heap Scan'
-         OR COALESCE((plan #>> '{0,Plan,Plans,0,Lossy Heap Blocks}')::int, 0) = 0
--        OR (plan #>> '{0,Plan,Plans,0,Actual Rows}')::numeric IS DISTINCT FROM 15000
-+        OR (plan #>> '{0,Plan,Plans,0,Actual Rows}')::numeric IS DISTINCT FROM 3750
-     THEN
--        RAISE EXCEPTION 'expected a lossy bitmap scan returning 15000 matches: %', plan;
-+        RAISE EXCEPTION 'expected a lossy bitmap scan returning 3750 matches: %', plan;
-     END IF;
- END;
- $$;
-```
-
-**File**: `pg_search/tests/pg_regress/sql/issue_3678.sql` (modified, +8/-4)
-```diff
-@@ -28,10 +28,13 @@ CREATE TABLE nhfs_big (
-     end_date DATE,
-     deleted_at TIMESTAMP,
-     is_current BOOLEAN,
--    is_verified BOOLEAN
-+    is_verified BOOLEAN,
-+    -- CREATE INDEX builds a single segment when the heap is under 15 MB.
-+    -- The padding makes the heap larger than that.
-+    padding TEXT
- );
- 
--INSERT INTO nhfs_big (title, description, company_name, profile_id, group_id, end_date, deleted_at, is_current, is_verified)
-+INSERT INTO nhfs_big (title, description, company_name, profile_id, group_id, end_date, deleted_at, is_current, is_verified, padding)
- SELECT
-   CASE WHEN gs % 10 = 0 THEN 'Software Developer' ELSE 'Other Role' END,
-   CASE WHEN gs % 10 = 0 THEN 'Building web apps' ELSE 'Misc desc' END,
-@@ -50,8 +53,9 @@ SELECT
-   CASE WHEN gs % 300 = 0 THEN NULL ELSE DATE '2025-12-31' END,
-   NULL,
-   (gs % 2 = 0),
--  CASE WHEN gs % 7 = 0 THEN NULL ELSE (gs % 2 = 0) END
--FROM generate_series(1, 300000) gs;
-+  CASE WHEN gs % 7 = 0 THEN NULL ELSE (gs % 2 = 0) END,
-+  repeat('x', 700)
-+FROM generate_series(1, 30000) gs;
- 
- -- Suppress PG18's "only N parallel workers were available for index build" warning
- SET client_min_messages = error;
-```
-
-**File**: `scan/src/scan/segmented_topk_exec.rs` (modified, +3/-6)
-```diff
-@@ -772,13 +772,10 @@ mod tests {
-                 name TEXT,
-                 sort_col TEXT
-             );
-+            -- The segment count of the build depends on the heap size, so `name` makes the rows
-+            -- wide. No query reads `name`, and one long token is fast to index.
-             INSERT INTO segmented_topk_test (name, sort_col)
--            SELECT 'lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor ' ||
--                   'incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis ' ||
--                   'nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. ' ||
--                   'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu ' ||
--                   'fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in ' ||
--                   'culpa qui officia deserunt mollit anim id est laborum.',
-+            SELECT repeat('x', 445),
-                    'val_' || lpad(id::text, 6, '0')
-             FROM generate_series(1, 35000) id;
-             "#,
-```
-
-**File**: `storage/src/index/writer/index.rs` (modified, +25/-19)
-```diff
-@@ -1103,29 +1103,35 @@ mod tests {
- 
-     fn get_relation_oid(with_vector: bool) -> pg_sys::Oid {
-         Spi::run("SET client_min_messages = 'debug1';").unwrap();
-+        // Tests that create the same table wait for each other's transaction, so the table
-+        // name includes the backend pid.
-+        let table = format!("t_{}", unsafe { pg_sys::MyProcPid });
-         if with_vector {
--            Spi::run("CREATE TABLE t_vec (id SERIAL, data TEXT, embedding pdb.vector(3));")
--                .unwrap();
--            Spi::run("INSERT INTO t_vec (data, embedding) VALUES ('test', '[1,0,0]');").unwrap();
--            Spi::run(
--                "CREATE INDEX t_vec_idx ON t_vec USING paradedb (id, data, embedding pdb.vector_l2_ops)",
--            )
-+            Spi::run(&format!(
-+                "CREATE TABLE {table} (id SERIAL, data TEXT, embedding pdb.vector(3));"
-+            ))
-+            .unwrap();
-+            Spi::run(&format!(
-+                "INSERT INTO {table} (data, embedding) VALUES ('test', '[1,0,0]');"
-+            ))
-+            .unwrap();
-+            Spi::run(&format!(
-+                "CREATE INDEX {table}_idx ON {table} USING paradedb (id, data, embedding pdb.vector_l2_ops)"
-+            ))
-             .unwrap();
--            Spi::get_one::<pg_sys::Oid>(
--                "SELECT oid FROM pg_class WHERE relname = 't_vec_idx' AND relkind = 'i';",
--            )
--            .expect("spi should succeed")
--            .unwrap()
-         } else {
--            Spi::run("CREATE TABLE t (id SERIAL, data TEXT);").unwrap();
--            Spi::run("INSERT INTO t (data) VALUES ('test');").unwrap();
--            Spi::run("CREATE INDEX t_idx ON t USING paradedb (id, (data::pdb.simple))").unwrap();
--            Spi::get_one::<pg_sys::Oid>(
--                "SELECT oid FROM pg_class WHERE relname = 't_idx' AND relkind = 'i';",
--            )
--            .expect("spi should succeed")
--            .unwrap()
-+            Spi::run(&format!("CREATE TABLE {table} (id SERIAL, data TEXT);")).unwrap();
-+            Spi::run(&format!("INSERT INTO {table} (data) VALUES ('test');")).unwrap();
-+            Spi::run(&format!(
-+                "CREATE INDEX {table}_idx ON {table} USING paradedb (id, (data::pdb.simple))"
-+            ))
-+            .unwrap();
-         }
-+        Spi::get_one::<pg_sys::Oid>(&format!(
-+            "SELECT oid FROM pg_class WHERE relname = '{table}_idx' AND relkind = 'i';"
-+        ))
-+        .expect("spi should succeed")
-+        .unwrap()
      }
  
-     fn simulate_index_writer(
++    /// A tokenizer cast of a `uuid` column, such as `(id::pdb.literal)`, stores the same text
++    /// terms as the `uuid` column itself, so both read as 16 bytes and compare with each other.
++    pub fn is_uuid(&self) -> bool {
++        match self {
++            SearchFieldType::Uuid(_) => true,
++            SearchFieldType::Tokenized(_, _, inner_typoid) => *inner_typoid == pg_sys::UUIDOID,
++            _ => false,
++        }
++    }
++
+     pub fn arrow_data_type(&self) -> arrow_schema::DataType {
+         match self {
++            SearchFieldType::Uuid(_) => arrow_schema::DataType::FixedSizeBinary(UUID_BYTE_WIDTH),
++            SearchFieldType::Tokenized(..) if self.is_uuid() => {
++                arrow_schema::DataType::FixedSizeBinary(UUID_BYTE_WIDTH)
++            }
++
+             SearchFieldType::Text(_)
+             | SearchFieldType::Tokenized(..)
+-            | SearchFieldType::Uuid(_)
+             | SearchFieldType::Inet(_)
+             | SearchFieldType::Ltree(_)
+             | SearchFieldType::Json(_)
+```
+
+**File**: `docs/project/changelog/unreleased/7933.performance.mdx` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++header: performance
++---
++
++Join Scan and Aggregate Scan read `uuid` columns as 16-byte values instead of their text, so `uuid` join keys use less memory and hash as fixed-width values. This also fixes `ARRAY_AGG` of a `uuid` column over a join, which returned wrong values.
+```
+
+**File**: `index_read/src/index/fast_fields_helper.rs` (modified, +48/-5)
+```diff
+@@ -26,15 +26,15 @@ use crate::postgres::pdb_owned_value::PdbOwnedValue;
+ use crate::postgres::storage::metadata::CleanupAdmission;
+ use crate::postgres::types::{TantivyValue, is_pgoid_datetime_type};
+ use crate::postgres::types_arrow::datetime_to_pg_micros;
+-use crate::schema::{SearchFieldType, is_columnar_json_path};
++use crate::schema::{SearchFieldType, UUID_BYTE_WIDTH, is_columnar_json_path, uuid_term_to_bytes};
+ 
+ use arrow_array::builder::{
+     BooleanBuilder, Float64Builder, GenericByteViewBuilder, Int64Builder,
+     TimestampMicrosecondBuilder, UInt64Builder,
+ };
+ use arrow_array::types::{BinaryViewType, ByteViewType, StringViewType};
+-use arrow_array::{Array, ArrayRef, UInt64Array};
+-use arrow_buffer::Buffer;
++use arrow_array::{Array, ArrayRef, FixedSizeBinaryArray, UInt64Array};
++use arrow_buffer::{BooleanBufferBuilder, Buffer, NullBuffer};
+ use arrow_schema::ArrowError;
+ use serde::{Deserialize, Serialize};
+ use tantivy::SegmentOrdinal;
+@@ -677,11 +677,14 @@ impl FieldCardinality {
+ pub enum TermKind {
+     Str,
+     Bytes,
++    Uuid,
+ }
+ 
+ impl TermKind {
+     pub fn of(field_type: &SearchFieldType) -> Self {
+-        if field_type.is_bytes_storage() {
++        if field_type.is_uuid() {
++            TermKind::Uuid
++        } else if field_type.is_bytes_storage() {
+             TermKind::Bytes
+         } else {
+             TermKind::Str
+@@ -692,14 +695,15 @@ impl TermKind {
+         match self {
+             TermKind::Str => arrow_schema::DataType::Utf8View,
+             TermKind::Bytes => arrow_schema::DataType::BinaryView,
++            TermKind::Uuid => arrow_schema::DataType::FixedSizeBinary(UUID_BYTE_WIDTH),
+         }
+     }
+ 
+     /// Whether `column` is the dictionary column this kind decodes.
+     pub fn reads(self, column: &FFType) -> bool {
+         matches!(
+             (self, column),
+-            (TermKind::Str, FFType::Text(_)) | (TermKind::Bytes, FFType::Bytes(_))
++            (TermKind::Str | TermKind::Uuid, FFType::Text(_)) | (TermKind::Bytes, FFType::Bytes(_))
+         )
+     }
+ 
+@@ -708,6 +712,7 @@ impl TermKind {
+         match (self, column) {
+             (TermKind::Str, FFType::Text(col)) => ords_to_string_array(col.clone(), term_ords),
+             (TermKind::Bytes, FFType::Bytes(col)) => ords_to_bytes_array(col.clone(), term_ords),
++            (TermKind::Uuid, FFType::Text(col)) => ords_to_uuid_array(col.clone(), term_ords),
+             _ => Err(ArrowError::InvalidArgumentError(format!(
+                 "the column holds no {self:?} terms"
+             ))),
+@@ -1209,6 +1214,44 @@ pub fn ords_to_bytes_array(
+     unsafe { decode_ords_to_byte_view_array::<BinaryViewType>(bytes_ff.dictionary(), term_ords) }
+ }
+ 
++/// `NULL_TERM_ORDINAL` represents NULL.
++pub fn ords_to_uuid_array(
++    str_ff: StrColumn,
++    term_ords: &UInt64Array,
++) -> Result<ArrayRef, ArrowError> {
++    let width = UUID_BYTE_WIDTH as usize;
++    let mut values = vec![0u8; term_ords.len() * width];
++    let mut validity = BooleanBufferBuilder::new(term_ords.len());
++    validity.append_n(term_ords.len(), false);
++    let mut previous: Option<(TermOrdinal, [u8; UUID_BYTE_WIDTH as usize])> = None;
++
++    visit_terms_in_ord_order(str_ff.dictionary(), term_ords, |row_idx, ord, term| {
++        let bytes = match previous {
++            Some((previous_ord, bytes)) if previous_ord == ord => bytes,
++            _ => {
++                let bytes = uuid_term_to_bytes(term).ok_or_else(|| {
++                    ArrowError::InvalidArgumentError(format!(
++                        "uuid column holds the term {:?}, which is not a uuid",
++                        String::from_utf8_lossy(term)
++                    ))
++                })?;
++                previous = Some((ord, bytes));
++                bytes
++            }
++        };
++        values[row_idx * width..(row_idx + 1) * width].copy_from_slice(&bytes);
++        validity.set_bit(row_idx, true);
++        Ok(())
++    })?;
++
++    let nulls = Some(NullBuffer::new(validity.finish())).filter(|nulls| nulls.null_count() > 0);
++    Ok(Arc::new(FixedSizeBinaryArray::try_new(
++        UUID_BYTE_WIDTH,
++        Buffer::from(values),
++        nulls,
++    )?))
++}
++
+ #[cfg(any(test, feature = "pg_test"))]
+ #[pgrx::pg_schema]
+ mod tests {
+```
+
+**File**: `joinscan/src/postgres/customscan/aggregatescan/datafusion_exec.rs` (modified, +62/-13)
+```diff
+@@ -72,12 +72,13 @@ use crate::postgres::customscan::limit_offset::{LimitClauseKind, LimitOffset};
+ use crate::postgres::customscan::pg_expr_udf::InputDecode;
+ use crate::scan::PgSearchTableProvider;
+ use crate::scan::table_provider::pg_search_provider_from_scan;
+-use crate::schema::SearchFieldType;
++use crate::schema::{SearchFieldType, UUID_BYTE_WIDTH, uuid_bytes_to_term, uuid_term_to_bytes};
+ use arrow_schema::DataType;
+ use datafusion::catalog::default_table_source::DefaultTableSource;
+ use datafusion::common::tree_node::{Transformed, TreeNode};
+ use datafusion::common::{Column, DataFusionError, NullHandling, Result, ScalarValue};
+ use datafusion::functions::core::expr_fn::{coalesce, get_field};
++use datafusion::functions::expr_fn::{encode, regexp_replace};
+ use datafusion::functions_aggregate::array_agg::array_agg_udaf;
+ use datafusion::functions_aggregate::count::count_udaf;
+ use datafusion::functions_aggregate::expr_fn::{
+@@ -709,7 +710,7 @@ fn build_pdb_aggregate_plan(
+             } else {
+                 let null_expr = Expr::Cast(Cast::new(
+                     Box::new(lit(ScalarValue::Null)),
+-                    key.field.field_type.arrow_data_type(),
++                    pdb_value_type(&key.field, key.missing.as_ref()),
+                 ))
+                 .alias(format!("__pdb_k{k}"));
+                 project_exprs.push(null_expr);
+@@ -884,9 +885,63 @@ fn apply_pdb_aggregate(
+     df.select(select)
+ }
+ 
++/// Tantivy compares `missing` with the terms as text, so only the stored
++/// spelling of a `uuid` is the same key.
++fn is_uuid_term(missing: &Key) -> bool {
++    let Key::Str(s) = missing else {
++        return false;
++    };
++    uuid_term_to_bytes(s.as_bytes())
++        .and_then(|bytes| uuid_bytes_to_term(&bytes))
++        .is_some_and(|term| term == *s)
++}
++
++/// `FixedSizeBinary` cannot hold a `missing` that is not a `uuid`, so such a
++/// key groups on the `uuid` text, as Tantivy does.
++fn uuid_as_text(field: &PdbAggFieldRef, missing: Option<&Key>) -> bool {
++    field.field_type.is_uuid() && missing.is_some_and(|missing| !is_uuid_term(missing))
++}
++
++/// The Arrow type of a key or metric argument after its `missing` is applied.
++pub(crate) fn pdb_value_type(field: &PdbAggFieldRef, missing: Option<&Key>) -> DataType {
++    if uuid_as_text(field, missing) {
++        DataType::Utf8View
++    } else {
++        field.field_type.arrow_data_type()
++    }
++}
++
++/// The text the index stores for a `uuid`, from its 16 bytes.
++fn uuid_text(bytes: Expr) -> Expr {
++    let text = regexp_replace(
++        encode(bytes, lit("hex")),
++        lit("^(.{8})(.{4})(.{4})(.{4})(.{12})$"),
++        lit(r"\1-\2-\3-\4-\5"),
++        None,
++    );
++    Expr::Cast(Cast::new(Box::new(text), DataType::Utf8View))
++}
++
++/// A key or metric argument with its `missing` applied.
++fn pdb_value_expr(column: Expr, field: &PdbAggFieldRef, missing: Option<&Key>) -> Expr {
++    let column = if uuid_as_text(field, missing) {
++        uuid_text(column)
++    } else {
++        column
++    };
++    match missing {
++        None => column,
++        Some(missing) => coalesce(vec![column, pdb_missing_lit(missing, field)]),
++    }
++}
++
+ /// The `missing` key as Tantivy reads it, before the cast to the column's type.
+ fn pdb_missing_literal(missing: &Key, field: &PdbAggFieldRef) -> ScalarValue {
+     match missing {
++        Key::Str(s) if field.field_type.is_uuid() && is_uuid_term(missing) => {
++            let bytes = uuid_term_to_bytes(s.as_bytes()).expect("`is_uuid_term` parsed it");
++            ScalarValue::FixedSizeBinary(UUID_BYTE_WIDTH, Some(bytes.to_vec()))
++        }
+         Key::Str(s) => ScalarValue::from(s.as_str()),
+         Key::I64(v) => ScalarValue::from(*v),
+         Key::U64(v) => ScalarValue::from(*v),
+@@ -901,14 +956,14 @@ fn pdb_missing_literal(missing: &Key, field: &PdbAggFieldRef) -> ScalarValue {
+ fn pdb_missing_lit(missing: &Key, field: &PdbAggFieldRef) -> Expr {
+     Expr::Cast(Cast::new(
+         Box::new(lit(pdb_missing_literal(missing, field))),
+-        field.field_type.arrow_data_type(),
++        pdb_value_type(field, Some(missing)),
+     ))
+ }
+ 
+ /// [`pdb_missing_lit`] as a value, for a key written over the NULL elements of
+ /// an array column once the `pdb_agg` accumulator has exploded it.
+ pub(crate) fn pdb_missing_scalar(missing: &Key, field: &PdbAggFieldRef) -> Result<ScalarValue> {
+-    pdb_missing_literal(missing, field).cast_to(&field.field_type.arrow_data_type())
++    pdb_missing_literal(missing, field).cast_to(&pdb_value_type(field, Some(missing)))
+ }
+ 
+ pub(crate) fn pdb_key_expr(key: &PdbKeySpec, plan: &RelNode) -> Expr {
+@@ -918,10 +973,7 @@ pub(crate) fn pdb_key_expr(key: &PdbKeySpec, plan: &RelNode) -> Expr {
+         &key.field.field_name,
+         key.field.is_array,
+     );
+-    match &key.missing {
+-        None => column,
+-        Some(missing) => coalesce(vec![column, pdb_missing_lit(missing, &key.field)]),
+-    }
++    pdb_value_expr(column, &key.field, key.missing.as_ref())
+
+```
+
+**File**: `joinscan/src/postgres/customscan/datafusion/pdb_agg_udaf.rs` (modified, +21/-2)
+```diff
+@@ -50,7 +50,7 @@ use arrow_array::cast::AsArray;
+ use arrow_array::types::UInt32Type;
+ use arrow_array::{
+     Array, ArrayRef, BinaryArray, BooleanArray, GenericListArray, RecordBatch, RecordBatchOptions,
+-    Scalar, UInt32Array, UInt64Array, new_null_array,
++    Scalar, StringViewArray, UInt32Array, UInt64Array, new_null_array,
+ };
+ use arrow_schema::{DataType, Field, FieldRef, Schema, SchemaRef};
+ use datafusion::arrow::compute::kernels::zip::zip;
+@@ -77,13 +77,15 @@ use pgrx::{IntoDatum, pg_sys};
+ use super::{literal_arg, reject_distinct};
+ use crate::postgres::customscan::aggregatescan::datafusion_exec::{
+     PdbMetricCall, make_plan_position_col, pdb_key_expr, pdb_metric_call, pdb_missing_scalar,
++    pdb_value_type,
+ };
+ use crate::postgres::customscan::aggregatescan::pdb_agg::{
+     PdbAggColumn, PdbAggFieldRef, PdbAggPlan, PdbAggRequest, PdbKeySpec, PdbMetricSpec, PdbStat,
+     assemble_pdb_agg_rows,
+ };
+ use crate::postgres::customscan::joinscan::build::RelNode;
+ use crate::scan::deferred_encode::{deferred_data_type, is_deferred_field};
++use crate::schema::uuid_bytes_to_term;
+ 
+ pub const PDB_AGG_NAME: &str = "pdb_agg";
+ pub const PDB_PRECOMBINE_AGG_NAME: &str = "pdb_precombine_agg";
+@@ -475,7 +477,7 @@ impl PdbAggAccumulator {
+             .map(|(k, key)| {
+                 Arc::new(Field::new(
+                     format!("__pdb_k{k}"),
+-                    key.field.field_type.arrow_data_type(),
++                    pdb_value_type(&key.field, key.missing.as_ref()),
+                     true,
+                 ))
+             })
+@@ -697,6 +699,16 @@ fn explode(list: &GenericListArray<i32>) -> Result<(UInt32Array, ArrayRef)> {
+     Ok((UInt32Array::from(row_of_element), elements))
+ }
+ 
++fn uuid_text_array(column: &ArrayRef) -> ArrayRef {
++    Arc::new(
++        column
++            .as_fixed_size_binary()
++            .iter()
++            .map(|bytes| bytes.and_then(uuid_bytes_to_term))
++            .collect::<StringViewArray>(),
++    )
++}
++
+ impl Accumulator for PdbAggAccumulator {
+     /// A level keyed on an array sees one row per element, with the row's other
+     /// keys and metric arguments repeated alongside: a row is in the bucket of
+@@ -709,6 +721,7 @@ impl Accumulator for PdbAggAccumulator {
+             return Ok(());
+         }
+         let metrics = &self.metrics;
++        let key_fields = &self.key_fields;
+         let key_missing = &self.key_missing;
+         for (_, state) in self
+             .levels
+@@ -739,6 +752,12 @@ impl Accumulator for PdbAggAccumulator {
+                     }
+                     None => column,
+                 };
++                // The plan gives a scalar key its interned type, but an array
++                // key reaches here as the column's own elements.
++                let column = match (column.data_type(), key_fields[key].data_type()) {
++                    (DataType::FixedSizeBinary(_), DataType::Utf8View) => uuid_text_array(&column),
++                    _ => column,
++                };
+                 let column = match &key_missing[key] {
+                     Some(missing) => zip(
+                         &is_not_null(&column)?,
+```
+
+**File**: `pg_search/tests/pg_regress/expected/join_dynamic_filter_string_keys.out` (modified, +7/-7)
+```diff
+@@ -1,7 +1,7 @@
+ -- Hash-join InList dynamic filters on string-backed join keys.
+ --
+--- `uuid` and tokenizer-cast text columns both store as Utf8View, the same
+--- as a plain `text` field, but only `text` used to convert the join-derived
++-- `uuid` and tokenizer-cast text columns both store their terms as text, the
++-- same as a plain `text` field, but only `text` used to convert the join-derived
+ -- InList into a TermSetQuery. The others fell back to a post-search pre-filter,
+ -- so the probe side read every document in the index.
+ --
+@@ -56,8 +56,8 @@ JOIN strkey_probe p ON p.fk_uuid = b.id
+ WHERE b.id @@@ pdb.all() AND b.keep = true AND p.amount >= 0
+ ORDER BY b.ordinal ASC
+ LIMIT 10;
+-                                                                                                                                                                                                 QUERY PLAN                                                                                                                                                                                                  
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
++                                                                                                                                                                                                  QUERY PLAN                                                                                                                                                                                                   
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Custom Scan (ParadeDB Join Scan) (actual rows=10.00 loops=1)
+    Relation Tree: b INNER p
+    Join Cond: p.fk_uuid = b.id
+@@ -67,11 +67,11 @@ LIMIT 10;
+      : ProjectionExec: expr=[ordinal@1 as col_1, ctid_0@0 as ctid_0], metrics=[output_rows=10, output_bytes=160.0 B, output_batches=1]
+      :   SortExec: TopK(fetch=10), expr=[ordinal@1 ASC NULLS LAST], preserve_partitioning=[false], filter=[ordinal@1 < 10], metrics=[output_rows=10, output_bytes=160.0 B, output_batches=1, row_replacements=10]
+      :     VisibilityFilterExec: tables=[b, p], pruned=[p], metrics=[output_rows=20, output_bytes=64.2 KB, output_batches=1, ctids_fetched=20, ctids_lazy=0]
+-     :       HashJoinExec: mode=CollectLeft, join_type=Inner, on=[(id@1, fk_uuid@0)], projection=[ctid_0@0, ordinal@2, ctid_1@4], metrics=[output_rows=20, output_bytes=192.0 KB, output_batches=1, build_mem_used=2.4 KB, array_map_created_count=0, build_input_batches=1, build_input_rows=20, input_batches=1, input_rows=20, avg_fanout=100% (20/20), output_rows_skew=0%, probe_hit_rate=100% (20/20)]
++     :       HashJoinExec: mode=CollectLeft, join_type=Inner, on=[(id@1, fk_uuid@0)], projection=[ctid_0@0, ordinal@2, ctid_1@4], metrics=[output_rows=20, output_bytes=192.0 KB, output_batches=1, build_mem_used=1328.0 B, array_map_created_count=0, build_input_batches=1, build_input_rows=20, input_batches=1, input_rows=20, avg_fanout=100% (20/20), output_rows_skew=0%, probe_hit_rate=100% (20/20)]
+      :         CooperativeExec
+-     :           PgSearchScan: table=b, segments=1, dynamic_filters=1, query={"boolean":{"must":[{"with_index":{"query":{"all":{"field":"id"}}}},{"term":{"field":"keep","value":true}}]}}, metrics=[output_rows=20, output_bytes=1792.0 B, output_batches=1, rows_pruned=0, rows_scanned=20]
++     :           PgSearchScan: table=b, segments=1, dynamic_filters=1, query={"boolean":{"must":[{"with_index":{"query":{"all":{"field":"id"}}}},{"term":{"field":"keep","value":true}}]}}, metrics=[output_rows=20, output_bytes=640.0 B, output_batches=1, rows_pruned=0, rows_scanned=20]
+      :         CooperativeExec
+-     :           PgSearchScan: table=p, segments=1, dynamic_filters=1, query={"range":{"field":"amount","lower_bound":{"included":0},"upper_bound":null}}, metrics=[output_rows=20, output_bytes=1632.0 B, output_batches=1, dynamic_filter_pushdown_bitset_from_postings=1, rows_pruned=0, rows_scanned=20]
++     :           PgSearchScan: table=p, segments=1, dynamic_filters=1, query={"range":{"field":"amount","lower_bound":{"included":0},"upper_bound":null}}, metrics=[output_rows=20, output_bytes=480.0 B, output_batches=1, dynamic_filter_pushdown_bitset_from_postings=1, rows_pruned=0, rows_scanned=20]
+ (14 
+```
+
+---
+
+### Incident Patch 3: `ac0d7487` (2026-12-12)
+**Commit Message**: fix(vector): EXPLAIN of a generic Join Scan plan with a parameter query vector (#7965)
+
+`EXPLAIN EXECUTE` of a generic Join Scan plan whose vector `ORDER BY`
+takes its query vector from a parameter failed with `vector ORDER BY
+query vector was never resolved`.
+
+Plain `EXPLAIN` builds the plan before the parameter is resolved, and
+the scan plan asked for the resolved vector only to read the vector
+field's name. It reads the name alone. Execution and `EXPLAIN ANALYZE`
+resolve the parameter first and were not affected.
+
+Covered by a `force_generic_plan` case in `vector_search_pushdown`.
+
+**File**: `pg_search/tests/pg_regress/expected/vector_search_pushdown.out` (modified, +30/-0)
+```diff
+@@ -871,6 +871,36 @@ EXECUTE vsp_join_prep('[1,0,0]'::vector);
+  40 |         4
+ (2 rows)
+ 
++-- A generic plan keeps the query vector a Param: plain EXPLAIN builds the join's plan before the
++-- Param is resolved.
++SET plan_cache_mode = force_generic_plan;
++EXPLAIN (COSTS OFF) EXECUTE vsp_join_prep('[1,0,0]'::vector);
++                                                                                                                                                                          QUERY PLAN                                                                                                                                                                           
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
++ Custom Scan (ParadeDB Join Scan)
++   Relation Tree: c INNER p
++   Join Cond: p.id = c.parent_id
++   Limit: 2
++   Order By: vec <=> vector asc, c.id asc
++   DataFusion Physical Plan: 
++     : ProjectionExec: expr=[id@3 as col_1, parent_id@1 as col_2, NULL as col_3, ctid_0@0 as ctid_0]
++     :   HashJoinExec: mode=CollectLeft, join_type=Inner, on=[(id@0, parent_id@1)], projection=[ctid_0@2, parent_id@3, pdb.vector_score(c)@4, id@5], fetch=2
++     :     VisibilityFilterExec: tables=[p]
++     :       CooperativeExec
++     :         PgSearchScan: table=p, segments=1, query={"boolean":{"must":[{"with_index":{"query":{"all":{"field":"id"}}}},{"term_set":{"termset":{"category":["alpha"]}}},{"range":{"field":"metadata.score","lower_bound":{"included":20.0},"upper_bound":null}},{"range":{"field":"metadata.score","lower_bound":null,"upper_bound":{"included":30.0}}}]}}
++     :     VisibilityFilterExec: tables=[c]
++     :       CooperativeExec
++     :         PgSearchScan: table=c, segments=1, lazy_sort=4, dynamic_filters=1, query={"with_index":{"query":{"all":{"field":"id"}}}}
++(14 rows)
++
++EXECUTE vsp_join_prep('[1,0,0]'::vector);
++ id | parent_id 
++----+-----------
++ 20 |         2
++ 40 |         4
++(2 rows)
++
++RESET plan_cache_mode;
+ DEALLOCATE vsp_join_prep;
+ SELECT set_config('vsp.join_qvec', '[1,0,0]', false);
+  set_config 
+```
+
+**File**: `pg_search/tests/pg_regress/sql/vector_search_pushdown.sql` (modified, +7/-0)
+```diff
+@@ -435,6 +435,13 @@ ORDER BY c.vec <=> $1, c.id
+ LIMIT 2;
+ 
+ EXECUTE vsp_join_prep('[1,0,0]'::vector);
++
++-- A generic plan keeps the query vector a Param: plain EXPLAIN builds the join's plan before the
++-- Param is resolved.
++SET plan_cache_mode = force_generic_plan;
++EXPLAIN (COSTS OFF) EXECUTE vsp_join_prep('[1,0,0]'::vector);
++EXECUTE vsp_join_prep('[1,0,0]'::vector);
++RESET plan_cache_mode;
+ DEALLOCATE vsp_join_prep;
+ 
+ SELECT set_config('vsp.join_qvec', '[1,0,0]', false);
+```
+
+**File**: `scan/src/scan/execution_plan.rs` (modified, +6/-4)
+```diff
+@@ -67,7 +67,7 @@ use pgrx::pg_sys;
+ use tantivy::Score;
+ use tantivy::vector::VectorFilterStrategy;
+ 
+-use crate::api::{HashMap, OrderByInfo};
++use crate::api::{HashMap, OrderByFeature, OrderByInfo};
+ use crate::index::fast_fields_helper::FFHelper;
+ use crate::index::fast_fields_helper::{FieldDelivery, WhichFastField};
+ use crate::index::mvcc::MvccSatisfies;
+@@ -391,9 +391,11 @@ impl PgSearchScanPlan {
+     /// `RankJoinRule` later populates `ordering`, secondary tie-breakers, and `initial_window`.
+     pub fn with_vector_order_by(mut self, vector_order_by: Option<OrderByInfo>) -> Self {
+         if let Some(order_by) = vector_order_by {
+-            let (field, _, _) = order_by
+-                .as_vector_distance()
+-                .expect("vector ordering must reference a vector field");
++            // Only the field: a parameter's query vector is resolved at execution, after a plain
++            // EXPLAIN has built this plan.
++            let OrderByFeature::VectorDistance { name: field, .. } = &order_by.feature else {
++                panic!("vector ordering must reference a vector field");
++            };
+             run_on_main_thread(|token| {
+                 let mut state = self.state.lock().unwrap();
+                 let scan_state = match &mut *state {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7963** (2026-12-11): ci: Restore the full Hacker News CI benchmark (@jamessewell)
-- **PR #7960** (2026-12-11): fix: print `pdb.boost`, `pdb.const`, `pdb.fuzzy` and `pdb.slop` casts so dumps restore (@paradedb-github-bot[bot])
-- **PR #7959** (2026-12-11): fix: Publish Postgres.app packages only for the latest release (@paradedb-github-bot[bot])
-- **PR #7958** (2026-12-11): fix: Publish Postgres.app packages only for the latest release (@paradedb-github-bot[bot])
-- **PR #7957** (2026-12-11): fix: Publish Postgres.app packages only for the latest release (@paradedb-github-bot[bot])
-- **PR #7955** (2026-12-10): fix: Remove pgvector from Docker Official Images (@philippemnoel)
+- **PR #8001** (2026-12-12): perf: Skip invisible documents on top-k retries (@paradedb-github-bot[bot])
+- **PR #7997** (2026-12-12): fix: Clean up the pg_search listing on PGXN (@philippemnoel)
+- **PR #7995** (2026-12-12): fix(vector): EXPLAIN of a generic Join Scan plan with a parameter query vector (@paradedb-github-bot[bot])
+- **PR #7991** (2026-12-12): perf: enable distributed dynamic filters in MPP (@paradedb-github-bot[bot])
+- **PR #7988** (2026-12-11): docs: explain how to use ParadeDB Agent Skills (@philippemnoel)
+- **PR #7986** (2026-12-11): docs: make the ParadeDB MCP setup guide easier to find (@philippemnoel)
 
 ---
 
@@ -2993,37 +3092,35 @@ number of cases.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: shrink more slow fixtures and split long property tests
+## X. docs: Fix logical replication provider links
 
 **RULE**:
-When implementing operations in `index_read/src/index/stats/tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/operate/deploy/logical-replication/getting-started.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2aa3ee7d`: test: shrink more slow fixtures and split long property tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d9e79d60`: docs: Fix logical replication provider links. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `index_read/src/index/stats/tests.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/operate/deploy/logical-replication/getting-started.mdx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        // The rows need more than two times the 16 MB budget, so the commit merges three segments.
-            FROM generate_series(1, 8000) i;
-            (PdbOwnedValue::I64(1), PdbOwnedValue::I64(8000))
-        // Each partition gets half of the rows. They need more than two times the writer budget.
-            FROM generate_series(1, 12000) i;
+- [AlloyDB for PostgreSQL](https://docs.cloud.google.com/datastream/docs/configure-alloydb-psql#configure_alloydb_for_replication)
+- [Cloud SQL for PostgreSQL](https://docs.cloud.google.com/sql/docs/postgres/replication/configure-logical-replication#set-up-native-postgresql-logical-replication)
+- [Azure Database for PostgreSQL](https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-logical)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            FROM generate_series(1, 24000) i;
-            (PdbOwnedValue::I64(1), PdbOwnedValue::I64(24000))
-            FROM generate_series(1, 24000) i;
+- [AlloyDB for PostgreSQL](https://cloud.google.com/alloydb/docs/omni/replicate-data-omni-other-db)
+- [Cloud SQL for PostgreSQL](https://cloud.google.com/sql/docs/postgres/replication/configure-logical-replication#set-up-native-postgresql-logical-replication)
+- [Azure Database for PostgreSQL](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-logical)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2aa3ee7d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d9e79d60` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

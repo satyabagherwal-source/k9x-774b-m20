@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T18:52:41.726Z",
+  "last_updated": "2026-12-12T19:03:02.183Z",
   "total_records": 3937,
   "domains": {
     "A": {
@@ -16321,8 +16321,8 @@
       "title": "Technical Construction Intelligence: beclab/Olares Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-technical-construction-intelligence-beclab-olares-core-invariants.md",
       "repository": "beclab/Olares",
-      "content_hash": "f95d3687dd4d6b32888450368a44396a3b038ac4db481d729379f2196a7af9b6",
-      "created_at": "2026-12-11T20:04:24.578Z"
+      "content_hash": "7e5f17a27775f50491f672f2b742830653e260aef56beac8d918b0d1f07dee7b",
+      "created_at": "2026-12-12T19:02:43.701Z"
     },
     "DOM-D-01385688": {
       "record_id": "DOM-D-01385688",
@@ -21757,8 +21757,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4.1-Flash-1017 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-1017-research-knowledge-intelligence-deepseek.md",
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "content_hash": "15c8abbadbba4ca758daf8bc8615e057dd97e99896fb45871ad157e8167d4d23",
-      "created_at": "2026-12-02T11:55:13.854Z"
+      "content_hash": "828fdd0435d6240228045a51d33e78c91cf359070e98b602404b63288b0ffb86",
+      "created_at": "2026-12-12T19:02:33.306Z"
     },
     "domain_intelligence-architecture-intelligence-temporalio-temporal-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-temporalio-temporal-core-invariants",
@@ -21817,8 +21817,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-1017-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings",
-      "content_hash": "d9450d8c4b9a15eb199e69f0efb96b527ebb092392fe7d5ee6bfa2f3b8f4b0ca",
-      "created_at": "2026-12-02T11:55:33.157Z"
+      "content_hash": "01f78a0cf58f6aef31a078146c49b1b4de050afbb425e56b84277c54b07f5b68",
+      "created_at": "2026-12-12T19:03:01.108Z"
     },
     "domain_intelligence-architecture-intelligence-temporalio-temporal-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-temporalio-temporal-learnings-core-invariants",
@@ -22273,8 +22273,8 @@
       "title": "Architecture Intelligence: tuist/tuist Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-architecture-intelligence-tuist-tuist-core-invariants.md",
       "repository": "tuist/tuist",
-      "content_hash": "a742d198081bf353559638afb6e6a114f0f27e4fdf512acceb8e264975757ada",
-      "created_at": "2026-12-10T10:35:22.851Z"
+      "content_hash": "d2301b65ce7ce25bba1fa9851f77ee69868783fd059fddc300014f230cd91102",
+      "created_at": "2026-12-12T19:02:37.866Z"
     },
     "domain_intelligence-quality-verification-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterat": {
       "record_id": "domain_intelligence-quality-verification-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterat",
@@ -22300,8 +22300,8 @@
       "title": "Architecture Intelligence: tuist-tuist-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-learnings-architecture-intelligence-tuist-tuist-learnings-core-invar.md",
       "repository": "tuist-tuist-learnings",
-      "content_hash": "120127e8bb8ff1f5a6bd5c2b663a2ed89e2657b6d4bcb21b5e1c04ef20483f6c",
-      "created_at": "2026-12-10T10:35:31.845Z"
+      "content_hash": "a0508a2964d8b85ae30acc18695523689d7451dd72c928c76820ea016169cbda",
+      "created_at": "2026-12-12T19:03:00.008Z"
     },
     "domain_intelligence-quality-verification-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblite": {
       "record_id": "domain_intelligence-quality-verification-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblite",
@@ -22753,8 +22753,8 @@
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "repository": "paradedb/paradedb",
-      "content_hash": "2366106e39b597a825d6fcd8611f945eaad81b49d7e47c4b97bf033cfb1eaee6",
-      "created_at": "2026-12-11T18:00:51.885Z"
+      "content_hash": "9b6e213193da836b525e7afc107e38bb11a717488a3145d7ae30f8baefde79f2",
+      "created_at": "2026-12-12T19:02:49.875Z"
     },
     "DOM-D-53AB726C": {
       "record_id": "DOM-D-53AB726C",
@@ -53104,8 +53104,8 @@
       "title": "Technical Construction Intelligence: momenbasel/PureMac Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-momenbasel-puremac-technical-construction-intelligence-momenbasel-puremac-core-i.md",
       "repository": "momenbasel/PureMac",
-      "content_hash": "8350fb76b7c788f74fab83ce531787f8549a2ed74ede26dcdd4cc5c354468e11",
-      "created_at": "2026-12-11T03:12:14.489Z"
+      "content_hash": "9bc90252893f90f8c6ce280389b9e0e3b0d9a3cf97368ba46dcf589db6c06b0a",
+      "created_at": "2026-12-12T19:02:41.228Z"
     },
     "DOM-D-C3063963": {
       "record_id": "DOM-D-C3063963",
@@ -53155,8 +53155,8 @@
       "title": "Technical Construction Intelligence: momenbasel-puremac-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-momenbasel-puremac-learnings-technical-construction-intelligence-momenbasel-pure.md",
       "repository": "momenbasel-puremac-learnings",
-      "content_hash": "ca5c7cfa8df8c9745898b116db2479157807d6fc332e173231d6ea274c00033b",
-      "created_at": "2026-12-11T03:13:07.394Z"
+      "content_hash": "5680603fbd66f3f35d427091e96d53632bf98a5862cf490967b4055a13bc0422",
+      "created_at": "2026-12-12T19:03:02.183Z"
     },
     "domain_intelligence-quality-verification-intelligence-crate-crate-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-crate-crate-learnings-core-invariants",

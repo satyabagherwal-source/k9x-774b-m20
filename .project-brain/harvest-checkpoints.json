@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T18:52:33.738Z",
+  "last_updated": "2026-12-12T19:02:49.168Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2676,14 +2676,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017",
-      "content_hash": "dd8512786d49215eeefff21d0123e64dc538beb72b2e97e0fa042d2d45d5c432",
-      "verified_at": "2026-12-06T11:28:46.033Z",
+      "content_hash": "6449cff29d245f50566a34f819340a9e8122a9ebb9f1a34b2698043561cbf733",
+      "verified_at": "2026-12-12T19:02:32.986Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T11:28:46.033Z"
+      "last_updated": "2026-12-12T19:02:32.986Z"
     },
     "tw93/Pake": {
       "repository": "tw93/Pake",
@@ -4581,14 +4581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-beclab-olares",
-      "content_hash": "9162cfd6199b648f8ea296595e7cb6937bd7e98d886cd5f3c9d1d40981c6680f",
-      "verified_at": "2026-12-11T20:04:23.929Z",
+      "content_hash": "8d8bc121429c52d748efe0631c2deaf9d3496f47a2ad6e66e08d222cfb93275c",
+      "verified_at": "2026-12-12T19:02:43.081Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T20:04:23.929Z"
+      "last_updated": "2026-12-12T19:02:43.081Z"
     },
     "cryfs/cryfs": {
       "repository": "cryfs/cryfs",
@@ -11361,14 +11361,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-paradedb-paradedb",
-      "content_hash": "2d97ed386d06bd44d0649de773f2753b5b7de97e77ce595c3ad39c01a6338e41",
-      "verified_at": "2026-12-11T18:00:51.149Z",
+      "content_hash": "41ee76ff4e679000b745b7ed37f668ba3dc11583f3dd99fa15303cb97afafb5d",
+      "verified_at": "2026-12-12T19:02:49.167Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T18:00:51.149Z"
+      "last_updated": "2026-12-12T19:02:49.168Z"
     },
     "imsnif/diskonaut": {
       "repository": "imsnif/diskonaut",
@@ -12036,14 +12036,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-momenbasel-puremac",
-      "content_hash": "393b12d8341c4a2bac223c426c0d9828b78a8a98692ae87e0737d0745d6e288b",
-      "verified_at": "2026-12-11T03:12:14.108Z",
+      "content_hash": "85ab26d7cff30459f77f3b44956bfb2d75845dad3d42561dceb2928193d8ec87",
+      "verified_at": "2026-12-12T19:02:40.604Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T03:12:14.108Z"
+      "last_updated": "2026-12-12T19:02:40.604Z"
     },
     "nalexn/clean-architecture-swiftui": {
       "repository": "nalexn/clean-architecture-swiftui",
@@ -18741,14 +18741,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tuist-tuist",
-      "content_hash": "fe1dbccb146f3945ed941362d95c5ed954ef6a1ab73b31cba9a7674ab3d2b819",
-      "verified_at": "2026-12-10T10:35:22.068Z",
+      "content_hash": "4746cc99969a52fdddd46c7fb875c3c899e82e01248ee155e108cdbc2c73473f",
+      "verified_at": "2026-12-12T19:02:37.213Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T10:35:22.068Z"
+      "last_updated": "2026-12-12T19:02:37.213Z"
     },
     "mixelpixx/KiCAD-MCP-Server": {
       "repository": "mixelpixx/KiCAD-MCP-Server",

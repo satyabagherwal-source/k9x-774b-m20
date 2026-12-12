@@ -18487,3 +18487,8 @@
 | `CYCLE-20261212-UTBT` | `2026-12-12T18:52:18.041Z` | `OpenMOSS-Team/MOSS-Image-SFT` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openmoss-team-moss-image-sft-learnings.md` | Yes (`8922b9cc...`) |
 | `CYCLE-20261212-UVDK` | `2026-12-12T18:52:20.696Z` | `yyjeqhc/webcodex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13740` | Yes (`ce738fd1...`) |
 | `CYCLE-20261212-V5FE` | `2026-12-12T18:52:33.722Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13741` | Yes (`9715aae7...`) |
+| `CYCLE-20261212-7ZT9` | `2026-12-12T19:02:32.973Z` | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings.md` | Yes (`6449cff2...`) |
+| `CYCLE-20261212-832N` | `2026-12-12T19:02:37.199Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13742` | Yes (`4746cc99...`) |
+| `CYCLE-20261212-85OU` | `2026-12-12T19:02:40.590Z` | `momenbasel/PureMac` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3447` | Yes (`85ab26d7...`) |
+| `CYCLE-20261212-87LO` | `2026-12-12T19:02:43.068Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13743` | Yes (`8d8bc121...`) |
+| `CYCLE-20261212-8CAL` | `2026-12-12T19:02:49.149Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13744` | Yes (`41ee76ff...`) |

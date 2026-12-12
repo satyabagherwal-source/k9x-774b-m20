@@ -18520,3 +18520,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openmoss-team-moss-image-sft` | `https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT` | `hf-openmos` | Multi-dimensional audit evidence | 2026-12-12T18:52:18.047Z |
 | `learn-github-yyjeqhc-webcodex` | `https://github.com/yyjeqhc/webcodex` | `0474f790` | Multi-dimensional audit evidence | 2026-12-12T18:52:20.701Z |
 | `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `42439f41` | Multi-dimensional audit evidence | 2026-12-12T18:52:33.727Z |
+| `learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-12T19:02:32.978Z |
+| `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `1b3d879d` | Multi-dimensional audit evidence | 2026-12-12T19:02:37.204Z |
+| `learn-github-momenbasel-puremac` | `https://github.com/momenbasel/PureMac` | `21a1c89d` | Multi-dimensional audit evidence | 2026-12-12T19:02:40.595Z |
+| `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `4a598bf2` | Multi-dimensional audit evidence | 2026-12-12T19:02:43.072Z |
+| `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `59150485` | Multi-dimensional audit evidence | 2026-12-12T19:02:49.154Z |
