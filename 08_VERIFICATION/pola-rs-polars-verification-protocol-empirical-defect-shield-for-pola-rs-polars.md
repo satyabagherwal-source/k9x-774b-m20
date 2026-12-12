@@ -4,22 +4,22 @@
 {
   "source_repository": "pola-rs/polars",
   "source_url": "https://github.com/pola-rs/polars",
-  "source_version": "1958c2b5",
+  "source_version": "7622d31a",
   "license": "MIT",
-  "timestamp": "2026-12-10T08:06:32.613Z",
+  "timestamp": "2026-12-12T16:31:17.582Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pola-rs-polars",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pola-rs/polars](https://github.com/pola-rs/polars) (Revision: `1958c2b5`).  
-> **License**: MIT | **Timestamp**: `2026-12-10T08:06:32.613Z`  
+> **Provenance**: Harvested from [pola-rs/polars](https://github.com/pola-rs/polars) (Revision: `7622d31a`).  
+> **License**: MIT | **Timestamp**: `2026-12-12T16:31:17.582Z`  
 > **Learning ID**: `learn-github-pola-rs-polars`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `pola-rs/polars` (Commit: `1958c2b5`)
+- **Target Repository**: `pola-rs/polars` (Commit: `7622d31a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pola-rs-polars-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pola-rs/polars](https://github.com/pola-rs/polars))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T08:06:29.086Z  
+> **Harvest Timestamp**: 2026-12-12T16:31:15.718Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Extremely fast Query Engine for DataFrames, written in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 40813 stars
+- **Stars / Engagement**: 40823 stars
 
 ---
 
@@ -1708,13 +1708,11 @@ pub fn check_same_len(lhs: &dyn Array, rhs: &dyn Array) -> PolarsResult<()> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #31495** (2026-12-09): **Iceberg plugin planning keeps the boundary partition for strict bounds**
-  *Symptoms*: ### Description  With `day(ts)` partitions, a strict bound on `ts` keeps the boundary partition in the plan. `ts < 2025-01-03` plans the 2025-01-03 partition too. The same happens for `>`, and for `truncate` on integers.  The rows are right, but the scan reads a partition it does not need. If that partition's files are gone, the scan fails. With `POLARS_ICEBERG_PLANNER=pyiceberg` the partition is skipped.  ### Reproducible example  With `polars[iceberg]` 2.2.0 (plugin 0.1.1), `pyarrow` and `pyiceberg[sql-sqlite,pyiceberg-core]`:  ```python import tempfile from datetime import datetime  import polars as pl from pyiceberg.catalog.sql import SqlCatalog from pyiceberg.partitioning import PartitionField, PartitionSpec from pyiceberg.schema import Schema from pyiceberg.transforms import DayTransform from pyiceberg.types import NestedField, TimestampType  d = tempfile.mkdtemp() catalog = SqlCatalog("c", uri=f"sqlite:///{d}/c.db", warehouse=f"file://{d}") catalog.create_namespace("n") tbl = catalog.create_table(     "n.t",     Schema(NestedField(1, "ts", TimestampType())),     partition_spec=PartitionSpec(PartitionField(1, 1000, DayTransform(), "ts_day")),     # Without column statistics, only partition values can skip files.     properties={"write.metadata.metrics.default": "none"}, ) df = pl.DataFrame({"ts": [datetime(2025, 1, 1, 10), datetime(2025, 1, 3, 10)]}) tbl.append(df.to_arrow())  lf = pl.scan_iceberg(tbl).filter(pl.col("ts") < datetime(2025, 1, 3)) print(lf.explain())  # P
-  **Post-Mortem & Fix Analysis**:
-  > Fixed by #31496.
+- **Issue #31552** (2026-12-11): **`search_sorted` returns wrong indices for nested dtypes containing a `Categorical`**
+  *Symptoms*: ### Checks  - [x] I have checked that this issue has not already been reported. - [x] I have confirmed this bug exists on the [latest version](https://pypi.org/project/polars/) of Polars.  ### Reproducible example  ```python import polars as pl  # Register "c" and "b" before "a", so the physical codes don't follow the string order. # The series has to stay alive to keep the codes assigned. codes = pl.Series(["c", "b", "a"], dtype=pl.Categorical)  s = pl.Series([["a"], ["b"], ["b"], ["c"]], dtype=pl.List(pl.Categorical)) assert s.is_sorted() print(s.search_sorted(s).to_list())  s = pl.Series([{"x": v} for v in ["a", "b", "b", "c"]], dtype=pl.Struct({"x": pl.Categorical})) assert s.is_sorted() print(s.search_sorted(s).to_list()) ```  ### Log output  ```shell [4, 4, 4, 4] [4, 4, 4, 4] ```  ### Issue description  `search_sorted` returns wrong indices when the dtype is a `List`, `Array` or `Struct` that contains a `Categorical`. A plain `Categorical` series is fine, because it is cast to `String` first.  For nested dtypes, `search_sorted` row-encodes the sorted series and the search values and binary-searches the encoded rows. The sorted series is converted to its physical representation first, so its categoricals are encoded as their physical codes, while `sort` orders them by their strings.  On 2.2.0 the search values are encoded from the logical dtype, so the two encodings don't match and the result is wrong regardless of how the codes were assigned. With #31526 both sides are 
 
-- **Issue #31405** (2026-12-09): **Using the streaming engine inside `map_batches` along mulitthreading can cause deadlocks.**
-  *Symptoms*: ### Checks  - [x] I have checked that this issue has not already been reported. - [x] I have confirmed this bug exists on the [latest version](https://pypi.org/project/polars/) of Polars.  ### Reproducible example  ```python import faulthandler import os import tempfile import threading  POLARS_THREAD_POOL = 2  os.environ["POLARS_MAX_THREADS"] = f"{POLARS_THREAD_POOL}"  import polars as pl  NUM_THREADS = 128 NUM_ITERATIONS = 300  def udf_using_streaming_engine(df: pl.DataFrame) -> pl.DataFrame:     # Not reproducible if you use the in-memory engine here.     df.lazy().filter(pl.col("v") < 0).collect()     return df  def job(path: str) -> None:     (pl.LazyFrame({"v": [1.0]})       .map_batches(udf_using_streaming_engine, streamable=True)       .sink_parquet(path))  print("polars", pl.__version__) print("thread_pool_size", pl.thread_pool_size())  for i in range(NUM_ITERATIONS):     faulthandler.dump_traceback_later(30, exit=True)     folder = tempfile.mkdtemp()     threads = [         threading.Thread(target=job, args=(f"{folder}/{i}.parquet",))         for i in range(NUM_THREADS)     ]     for t in threads:         t.start()     for t in threads:         t.join()     faulthandler.cancel_dump_traceback_later()  assert False, "deadlock not triggered" ```   ### Log output  ```shell  ```  ### Issue description  When a Polars async thread runs a `map_batches` operation, it blocks waiting for its result. This could cause a deadlock situation if the UDF wants to use the streaming en
+- **Issue #31530** (2026-12-10): **SQL: `CASE`/`IF` turns a date/time branch into text when another branch is a string literal**
+  *Symptoms*: ### Checks  - [x] I have checked that this issue has not already been reported. - [x] I have confirmed this bug exists on the latest version of Polars.  ### Reproducible example  ```python import datetime as dt import polars as pl  ctx = pl.SQLContext(t=pl.DataFrame({     "i": [0, 1, 2],     "ts": [dt.datetime(2020, 1, 1, 12), dt.datetime(2020, 1, 2), None], }))  ctx.execute("SELECT CASE WHEN ts IS NULL THEN '2021-01-01' ELSE ts END AS x FROM t", eager=True) # observed: String ['2020-01-01 12:00:00.000000', '2020-01-02 00:00:00.000000', '2021-01-01'] # expected: Datetime [2020-01-01 12:00:00, 2020-01-02 00:00:00, 2021-01-01 00:00:00]  ctx.execute("SELECT i FROM t WHERE CASE WHEN ts IS NULL THEN '2021-01-01' ELSE ts END = '2020-01-02'", eager=True) # observed: no rows # expected: [1] ```  ### Issue description  A `CASE` or `IF` whose branches mix a date, datetime or time value with a string literal returns a String column: the temporal values are cast to text instead of the literal being read as a date/time. Comparisons on the result then compare text and miss rows. `COALESCE`, `IFNULL`, `NULLIF`, `GREATEST` and `LEAST` read the literal as a date/time already (#30464).  The simple form `CASE ts WHEN '2020-01-02' THEN ...` raises "cannot compare 'date/datetime/time' to a string value".  ### Expected behavior  As PostgreSQL and DuckDB: the literal takes the type of the temporal branches.  ### Installed versions  2.2.0 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1731,365 +1729,415 @@ pub fn check_same_len(lhs: &dyn Array, rhs: &dyn Array) -> PolarsResult<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0fa920a5` (2026-12-09)
-**Commit Message**: fix: Check float to decimal overflow after scaling (#31494)
+### Incident Patch 1: `d306c3a2` (2026-12-11)
+**Commit Message**: fix: Don't panic in streaming `top_k` when its input finishes before a computed `k` (#31559)
 
-**File**: `crates/polars-compute/src/decimal.rs` (modified, +3/-2)
+**File**: `crates/polars-stream/src/nodes/top_k.rs` (modified, +58/-59)
 ```diff
-@@ -599,12 +599,13 @@ where
- #[inline]
- pub fn f64_to_dec128(x: f64, p: usize, s: usize) -> Option<i128> {
-     // TODO: correctly rounded result. This rounds multiple times.
-+    let r = (x * POW10_F64[s]).round_ties_even();
-     #[allow(clippy::neg_cmp_op_on_partial_ord)]
--    if !(x.abs() < POW10_F64[p]) {
-+    if !(r.abs() < POW10_F64[p]) {
-         // Comparison will fail for NaN, making us return None.
-         return None;
-     }
--    unsafe { Some((x * POW10_F64[s]).round_ties_even().to_int_unchecked()) }
-+    unsafe { Some(r.to_int_unchecked()) }
- }
+@@ -849,66 +849,65 @@ impl ComputeNode for TopKNode {
+     ) -> PolarsResult<()> {
+         assert!(recv.len() == 2 && send.len() == 1);
  
- /// Converts between two Decimal128s, with a new precision and scale, returning
+-        // State transitions.
+-        match &mut self.state {
+-            // If the output doesn't want any more data, transition to being done.
+-            _ if send[0] == PortState::Done => {
+-                self.state = TopKState::Done;
+-            },
+-            // We've received k, transition to being a sink.
+-            TopKState::WaitingForK(inner) if recv[1] == PortState::Done => {
+-                let k_frame = inner.get_output()?.unwrap();
+-                polars_ensure!(k_frame.height() == 1, ComputeError: "got more than one value for 'k' in top_k");
+-                let k_item = k_frame.columns()[0].get(0)?;
+-                let k = k_item.extract::<usize>().ok_or_else(
+-                    || polars_err!(ComputeError: "invalid value of 'k' in top_k: {:?}", k_item),
+-                )?;
+-
+-                if k > 0 {
+-                    let reducer = new_top_k_reducer(
+-                        k,
+-                        state.num_pipelines,
+-                        &self.reverse,
+-                        &self.nulls_last,
+-                        &self.key_schema,
+-                    );
+-                    if let Some(dyn_pred) = &self.dyn_pred {
+-                        dyn_pred.set(reducer.new_pred());
+-                    }
+-                    let reducers = (0..state.num_pipelines)
+-                        .map(|_| reducer.new_empty())
+-                        .collect();
+-                    self.state = TopKState::Sink {
+-                        key_selectors: core::mem::take(&mut self.key_selectors),
+-                        reducers,
+-                    };
+-                } else {
+-                    self.state = TopKState::Done;
+-                }
+-            },
+-            // Input is done, transition to being a source.
+-            TopKState::Sink { reducers, .. } if recv[0] == PortState::Done => {
+-                let reducer = RAYON.install(|| {
+-                    core::mem::take(reducers)
+-                        .into_par_iter()
+-                        .with_max_len(1)
+-                        .reduce_with(|mut l, r| {
+-                            l.combine(&*r);
+-                            l
+-                        })
+-                        .unwrap()
+-                });
+-                if let Some(df) = reducer.finalize() {
+-                    self.state = TopKState::Source(InMemorySourceNode::new(
+-                        Arc::new(df),
+-                        MorselSeq::default(),
+-                    ));
+-                } else {
+-                    self.state = TopKState::Done;
++        // If the output doesn't want any more data, transition to being done.
++        if send[0] == PortState::Done {
++            self.state = TopKState::Done;
++        }
++
++        // We've received k, transition to being a sink.
++        if let TopKState::WaitingForK(inner) = &mut self.state
++            && recv[1] == PortState::Done
++        {
++            let k_frame = inner.get_output()?.unwrap();
++            polars_ensure!(k_frame.height() == 1, ComputeError: "got more than one value for 'k' in top_k");
++            let k_item = k_frame.columns()[0].get(0)?;
++            let k = k_item.extract::<usize>().ok_or_else(
++                || polars_err!(ComputeError: "invalid value of 'k' in top_k: {:?}", k_item),
++            )?;
++
++            if k > 0 {
++                let reducer = new_top_k_reducer(
++                    k,
++                    state.num_pipelines,
++                    &self.reverse,
++                    &self.nulls_last,
++                    &self.key_schema,
++                );
++                if let Some(dyn_pred) = &self.dyn_pred {
++                    dyn_pred.set(reducer.new_pred());
+                 }
+-            },
+-            // Nothing to change.
+-            _ => {},
++                let reducers = (0..state.num_pipelines)
++                    .map(|_| reducer.new_empty())
++                    .collect();
++                self.state = TopKState::Sink {
++                    key_selectors: core::mem::take(&mut self.key_selectors),
++                    reducers,
++                };
++            } else {
++                self.state = TopKState::Done;
++            }
++        }
++
++        // Input is done, transition to being a source.
++        if let TopKState::Sink { reducers, .. } = &mut self.state
++            && recv[0] == PortState::Done
++        {
++            let reducer = RAYON.install(|| {
++                core::mem::take(reducers)
++                    .into_par_iter()
++                    .with_max_len(1)
++                    .reduce_with(|mut l, r| {
++                        l.combine(&*r);
++                        l
++                    })
++                    .unwrap()
++            });
++            if let Some(df) = reducer.finalize() {
++                self.state =
++                    Top
 ```
 
-**File**: `py-polars/tests/unit/operations/test_cast.py` (modified, +1/-1)
+**File**: `py-polars/tests/unit/operations/test_top_k.py` (modified, +7/-0)
 ```diff
-@@ -536,7 +536,7 @@ def test_cast_decimal_to_decimal_high_precision() -> None:
-     assert result.to_list() == values
+@@ -649,6 +649,13 @@ def test_top_k_union_null() -> None:
+     )
  
  
--@pytest.mark.parametrize("value", [float("inf"), float("nan")])
-+@pytest.mark.parametrize("value", [float("inf"), float("nan"), 1e9, -1e9])
- def test_invalid_cast_float_to_decimal(value: float) -> None:
-     s = pl.Series([value], dtype=pl.Float64)
-     with pytest.raises(
++def test_top_k_dynamic_k_input_done_first() -> None:
++    lf = pl.LazyFrame({"x": [1, 2, 3]})
++    empty = pl.LazyFrame({"x": []}, schema={"x": pl.Int64})
++    out = lf.join(empty, on="x").select(pl.col.x.top_k(pl.len() + 1)).collect()
++    assert_frame_equal(out, pl.DataFrame({"x": []}, schema={"x": pl.Int64}))
++
++
+ def test_top_k_dyn_pred_pushdown() -> None:
+     df = pl.DataFrame({"x": [1], "y": [1]})
+     plan = df.lazy().with_columns(pl.col.x * pl.col.x).sort("y").head(3).explain()
 ```
 
 ---
 
-### Incident Patch 2: `bace552e` (2026-12-09)
-**Commit Message**: fix: Deadlock in `map_batches` (#31473)
+### Incident Patch 2: `bda5f801` (2026-12-11)
+**Commit Message**: perf: Build the SQL `MERGE` rewrite's anti join on the changed rows (#31391)
 
-**File**: `crates/polars-plan/src/callback.rs` (modified, +5/-3)
+**File**: `py-polars/src/polars/sql/context.py` (modified, +3/-1)
 ```diff
-@@ -283,9 +283,11 @@ impl<Args: PlanCallbackArgs, Out: PlanCallbackOut> PlanCallback<Args, Out> {
-     pub fn call(&self, args: Args) -> PolarsResult<Out> {
-         match self {
-             #[cfg(feature = "python")]
--            Self::Python(pyfn) => pyo3::Python::attach(|py| {
--                let out = Out::from_pyany(pyfn.call1(py, (args.into_pyany(py)?,))?, py)?;
--                Ok(out)
-+            Self::Python(pyfn) => polars_core::runtime::ASYNC.block_in_place(|| {
-+                pyo3::Python::attach(|py| {
-+                    let out = Out::from_pyany(pyfn.call1(py, (args.into_pyany(py)?,))?, py)?;
-+                    Ok(out)
-+                })
-             }),
-             Self::Rust(f) => f(args),
-         }
+@@ -2564,7 +2564,9 @@ def _merge_rewritten_rows(
+     position = [_MERGE_FILE, _MERGE_POS]
+     modifying = [k for k, (kind, _, _) in enumerate(matched) if kind != "nothing"]
+     changed = pairs.filter(col(_MERGE_ACTION).is_in(modifying)).select(position)
+-    parts = [files.join(changed, on=position, how="anti").drop(position)]
++    # Build on the changed rows, a subset of the target.
++    kept = files.join(changed, on=position, how="anti", build_side="force_right")
++    parts = [kept.drop(position)]
+     parts.extend(_merge_updated_rows(pairs, matched, table, target, name))
+     return concat(parts)
+ 
 ```
 
-**File**: `crates/polars-python/src/on_startup.rs` (modified, +52/-47)
+---
+
+### Incident Patch 3: `fd7347ed` (2026-12-11)
+**Commit Message**: fix: Order categoricals in nested and extension dtypes by their strings in `search_sorted` and `is_sorted` (#31576)
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `crates/polars-ops/src/series/ops/search_sorted.rs` (modified, +22/-18)
 ```diff
-@@ -9,6 +9,7 @@ use polars_arrow::array::Array;
- use polars_core::chunked_array::object::builder::ObjectChunkedBuilder;
- use polars_core::chunked_array::object::registry::AnonymousObjectBuilder;
- use polars_core::chunked_array::object::{registry, set_polars_allow_extension};
-+use polars_core::runtime::ASYNC;
- use polars_error::PolarsWarning;
- use polars_error::abort::register_polars_abort_mechanism;
- use polars_ffi::version_0::SeriesExport;
-@@ -36,59 +37,63 @@ fn python_function_caller_series(
-     output_dtype: Option<DataType>,
-     lambda: &Py<PyAny>,
- ) -> PolarsResult<Column> {
--    Python::attach(|py| call_lambda_with_series(py, s, output_dtype, lambda))
-+    ASYNC.block_in_place(|| {
-+        Python::attach(|py| call_lambda_with_series(py, s, output_dtype, lambda))
-+    })
+@@ -19,6 +19,9 @@ pub fn search_sorted(
+         search_values.dtype()
+     );
+ 
++    let s = s.to_storage();
++    let search_values = search_values.to_storage();
++
+     if s.dtype().is_categorical() {
+         return search_sorted(
+             &s.cast(&DataType::String).unwrap(),
+@@ -28,6 +31,25 @@ pub fn search_sorted(
+         );
+     }
+ 
++    if original_dtype.is_nested() {
++        let ca = _get_rows_encoded_ca(
++            "".into(),
++            &[s.clone().into_column()],
++            &[descending],
++            &[false],
++            true,
++        )?;
++        let search_values = _get_rows_encoded_ca(
++            "".into(),
++            &[search_values.clone().into_column()],
++            &[descending],
++            &[false],
++            true,
++        )?;
++        let idx = binary_search_ca(&ca, search_values.iter(), side, false);
++        return Ok(IdxCa::new_vec(s.name().clone(), idx));
++    }
++
+     let s = s.to_physical_repr();
+     let search_values = search_values.to_physical_repr();
+     let phys_dtype = s.dtype();
+@@ -94,24 +116,6 @@ pub fn search_sorted(
+             });
+             Ok(IdxCa::new_vec(s.name().clone(), idx))
+         },
+-        dt if dt.is_nested() => {
+-            let ca = _get_rows_encoded_ca(
+-                "".into(),
+-                &[s.as_ref().clone().into_column()],
+-                &[descending],
+-                &[false],
+-                true,
+-            )?;
+-            let search_values = _get_rows_encoded_ca(
+-                "".into(),
+-                &[search_values.as_ref().clone().into_column()],
+-                &[descending],
+-                &[false],
+-                true,
+-            )?;
+-            let idx = binary_search_ca(&ca, search_values.iter(), side, false);
+-            Ok(IdxCa::new_vec(s.name().clone(), idx))
+-        },
+         _ => polars_bail!(opq = search_sorted, original_dtype),
+     }
+ }
+```
+
+**File**: `crates/polars-ops/src/series/ops/various.rs` (modified, +9/-5)
+```diff
+@@ -138,6 +138,14 @@ fn is_sorted_impl(s: &Series, options: SortOptions) -> PolarsResult<bool> {
+         return Ok(true);
+     }
+ 
++    let s_len = s.len();
++    if null_count == s_len {
++        // All nulls are equal.
++        return Ok(true);
++    }
++
++    let s = s.to_storage();
++
+     if let Some(encoded) = row_encode_nested(s, options.descending, options.nulls_last)? {
+         let options = SortOptions {
+             descending: false,
+@@ -147,11 +155,6 @@ fn is_sorted_impl(s: &Series, options: SortOptions) -> PolarsResult<bool> {
+         return is_sorted_impl(&encoded, options);
+     }
+ 
+-    let s_len = s.len();
+-    if null_count == s_len {
+-        // All nulls are equal.
+-        return Ok(true);
+-    }
+     // Check if nulls are in the right location.
+     if null_count > 0 {
+         if options.nulls_last {
+@@ -384,6 +387,7 @@ fn infer_nulls_last(s: &Series) -> Option<bool> {
  }
  
- fn python_function_caller_df(df: DataFrame, lambda: &Py<PyAny>) -> PolarsResult<DataFrame> {
--    Python::attach(|py| {
--        let pypolars = polars(py).bind(py);
--
--        // create a PySeries struct/object for Python
--        let pydf = PyDataFrame::new(df);
--        // Wrap this PySeries object in the python side Series wrapper
--        let mut python_df_wrapper = pypolars
--            .getattr("wrap_df")
--            .unwrap()
--            .call1((pydf.clone(),))
--            .unwrap();
-+    ASYNC.block_in_place(|| {
-+        Python::attach(|py| {
-+            let pypolars = polars(py).bind(py);
- 
--        if !python_df_wrapper
--            .getattr("_df")
--            .unwrap()
--            .is_instance(polars_rs(py).getattr(py, "PyDataFrame").unwrap().bind(py))
--            .unwrap()
--        {
--            let pldf = pl_df(py).bind(py);
--            let width = pydf.width();
--            // Don't resize the Vec to avoid calling SeriesExport's Drop impl
--            // The import takes ownership and is responsible for dropping
--            let mut columns: Vec<SeriesExport> = Vec::with_capacity(width);
--            unsafe {
--                pydf._export_columns(columns.as_mut_ptr() as usize);
--            }
--            // Wrap this PyDataFrame object in the python side DataFrame wrapper
--            python_df_wrapper = pldf
--                .getattr("_import_columns")
-+            // create a PySeries struct/object for Python
-+            let pydf = PyDataFrame::new(df);
-+            // Wrap this PySeries object in the python side Series wrapper
-+            let mut python_df_wrapper = pypolars
-+                .getattr("wrap_df")
-                 .unwrap()
--                .call1((columns.as_mut_ptr() as usize, width))
-+                .call1((pydf.clone(),))
-                 .unwrap();
--        }
--        // call the lambda and get a python side df wrapper
--        let result_df_wrapper = lambda.call1(py, (python_df_wrapper,))?;
--
--        // unpack the wrapper in a PyDataFrame
--        let py_pydf = result_df_wrapper.getattr(py, "_df").map_err(|_| {
--            let pytype = result_df_wrapper.bind(py).get_type();
--            PolarsError::ComputeError(
--                format!("Expected 'LazyFrame.map' to return a 'DataFrame', got a '{pytype}'",)
--                    .into(),
--            )
--        })?;
--        // Downcast to Rust
--        match py_pydf.extract::<PyDataFrame>(py) {
--            Ok(pydf) => Ok(pydf.df.into_inner()),
--            Err(_) => python_df_to_rust(py, result_df_wrapper.into_bound(py)),
--        }
-+
-+            if !python_df_wrapper
-+                .getattr("_df")
-+                .unwrap()
-+                .is_instance(polars_rs(py).getattr(py, "PyDataFrame").unwrap().bind(py))
-+                .unwrap()
-+            {
-+                let pldf = pl_df(py).bind(py);
-+                let width = pydf.width();
-+                // Don't resize the Vec to avoid calling SeriesExport's Drop impl
-+                // The import takes ownership and is responsible for dropping
-+                let mut columns: Vec<SeriesExport> = Vec::with_capacity(width);
-+                unsafe {
-+                    pydf._export_columns(columns.as_mut_ptr() as usize);
-+                }
-+                // Wrap this PyDataFrame object in the python side DataFrame wrapper
-+                python_df_wrapper = pldf
-+                    .getattr("_import_columns")
-+                    .unwrap()
-+                    .call1((columns.as_mut_ptr() as usize, width))
-+                    .unwrap();
-+            }
-+            // call the lambda and get a python side df wrapper
-+            let result_df_wrapper = lambda.call1(py, (python_df_wrapper,))?;
-+
-+            // unpack the wrapper in a PyDataFrame
-+            let py_pydf = result_df_wrapper.getattr(py, "_df").map_err(|_| {
-+                let pytype = result_df_wrapper.bind(py).get_type();
-+                PolarsError::ComputeError(
-+                    format!("Expected 'LazyFrame.map' to return a 'DataFrame', got a '{pytype}'",)
-+                        .into(),
-+                )
-+            })?;
-+            // Downcast to Rust
-+            match py_py
+ fn infer_descending(s: &Series, nulls_last: bool) -> PolarsResult<Option<bool>> {
++    let s = s.to_storage();
+     let null_count = s.null_count();
+     let non_null_len = s.len() - null_count;
+     if non_null_len < 2 {
 ```
 
-**File**: `py-polars/tests/unit/streaming/test_streaming.py` (modified, +62/-0)
+**File**: `py-polars/tests/unit/operations/test_is_sorted.py` (modified, +38/-1)
 ```diff
 @@ -1,6 +1,8 @@
- from __future__ import annotations
- 
- import os
-+import subprocess
-+import sys
- import time
++from __future__ import annotations
++
+ import math
  from datetime import date
- from typing import TYPE_CHECKING, Any
-@@ -574,3 +576,63 @@ def test_streaming_literal_repeat_lowers_to_repeat_node() -> None:
-     plan = q.show_graph(raw_output=True, plan_stage="physical", engine="streaming")
-     assert '[label="repeat"' in plan
-     assert_frame_equal(q.collect(), pl.select(pl.repeat(1, 10, eager=True)))
-+
-+
-+@pytest.mark.slow
-+def test_streaming_collect_in_map_batches_threads_31405() -> None:
-+    script = """
-+import threading
-+from concurrent.futures import ThreadPoolExecutor
-+
-+import polars as pl
-+from polars.testing import assert_frame_equal
-+
-+a_between = threading.Event()
-+b_entered = threading.Event()
-+results = []
-+
-+
-+def nested(df):
-+    results.append(df.lazy().filter(pl.col("v") < 0).collect(engine="streaming"))
-+
-+
-+def udf_a(df):
-+    nested(df)
-+    a_between.set()
-+    b_entered.wait()
-+    nested(df)
-+    return df
-+
-+
-+def udf_b(df):
-+    b_entered.set()
-+    nested(df)
-+    return df
-+
-+
-+def run(udf):
-+    return (
-+        pl.LazyFrame({"v": [1.0]})
-+        .map_batches(udf, streamable=True)
-+        .collect(engine="streaming")
-+    )
-+
-+
-+with ThreadPoolExecutor(2) as pool:
-+    fut_a = pool.submit(run, udf_a)
-+    if not a_between.wait(timeout=10):
-+        fut_a.result(timeout=0)
-+    fut_b = pool.submit(run, udf_b)
-+    for fut in (fut_a, fut_b):
-+        assert_frame_equal(fut.result(), pl.DataFrame({"v": [1.0]}))
-+assert len(results) == 3
-+for r in results:
-+    assert_frame_equal(r, pl.DataFrame(schema={"v": pl.Float64}))
-+print("OK", end="")
-+"""
-+    out = subprocess.check_output(
-+        [sys.executable, "-c", script],
-+        env={**os.environ, "POLARS_MAX_THREADS": "1"},
-+        timeout=30,
-+    )
-+    assert out == b"OK"
-```
-
----
-
-### Incident Patch 3: `019fd93f` (2026-12-09)
-**Commit Message**: fix: Skip the boundary partition for strict bounds in Iceberg plugin planning (#31496)
-
-**File**: `crates/polars-iceberg/src/iceberg/prune.rs` (modified, +8/-3)
-```diff
-@@ -281,11 +281,17 @@ fn project_predicate(p: &Predicate, idx: usize, transform: &Transform) -> Bound
+-from typing import Any
++from typing import TYPE_CHECKING, Any
  
-     let apply_all =
-         |f: &dyn Fn(&Lit) -> Option<Lit>| p.lits.iter().map(f).collect::<Option<Vec<_>>>();
-+    // Strict integer bounds move one unit inward first, as in Java's `ProjectionUtil`.
-+    let inward = |l: &Lit| match (p.op, l) {
-+        (Op::Lt, Lit::Int(v)) => v.checked_sub(1).map(Lit::Int),
-+        (Op::Gt, Lit::Int(v)) => v.checked_add(1).map(Lit::Int),
-+        _ => Some(l.clone()),
-+    };
+ import hypothesis.strategies as st
+ import numpy as np
+@@ -12,6 +14,9 @@
+ from polars.testing import assert_series_equal
+ from polars.testing.parametric.strategies import dataframes, series
  
-     match transform {
-         Transform::Identity => with(p.op, p.lits.clone(), p.ty.clone()),
-         Transform::Year | Transform::Month | Transform::Day | Transform::Hour => {
--            let t = |l: &Lit| temporal(transform, &p.ty, l);
-+            let t = |l: &Lit| inward(l).and_then(|l| temporal(transform, &p.ty, &l));
-             let Some(lits) = apply_all(&t) else {
-                 return Bound::True;
-             };
-@@ -301,7 +307,6 @@ fn project_predicate(p: &Predicate, idx: usize, transform: &Transform) -> Bound
-                 Lit::Int(v) if fix_negative && *v < 0 => Some(Lit::Int(v + 1)),
-                 _ => None,
-             };
--            // Transforms are monotonic (floor), so `x < v` implies `t(x) <= t(v)`.
-             match p.op {
-                 Op::Lt | Op::LtEq => {
-                     let lits = lits.iter().map(|l| bumped(l).unwrap_or_else(|| l.clone()));
-@@ -325,7 +330,7 @@ fn project_predicate(p: &Predicate, idx: usize, transform: &Transform) -> Bound
-             }
-         },
-         Transform::Truncate(width) => {
--            let t = |l: &Lit| truncate(*width, l);
-+            let t = |l: &Lit| inward(l).and_then(|l| truncate(*width, &l));
-             let (op, lits) = match p.op {
-                 Op::Lt | Op::LtEq => (Op::LtEq, apply_all(&t)),
-                 Op::Gt | Op::GtEq => (Op::GtEq, apply_all(&t)),
-```
-
-**File**: `py-polars/tests/unit/io/test_iceberg_plugin.py` (modified, +43/-0)
-```diff
-@@ -1121,6 +1121,49 @@ def check(predicate: pl.Expr, n_files: int) -> None:
-     check((pl.col("b") == "x") & (pl.col("ts") < pl.datetime(2025, 1, 2)), 1)
++if TYPE_CHECKING:
++    from collections.abc import Callable
++
+ 
+ def is_sorted_any(s: pl.Series) -> bool:
+     return s.flags["SORTED_ASC"] or s.flags["SORTED_DESC"]
+@@ -596,6 +601,38 @@ def test_is_sorted_nested_streaming_across_chunks(
+         assert q.collect(engine="streaming").item() is expected
  
  
-+def test_iceberg_plugin_prunes_strict_bounds_through_transforms_31495(
-+    tmp_path: Path,
++pl.register_extension_type("testing.is_sorted", pl.Extension)
++
++
++@pytest.mark.parametrize(
++    ("wrap", "row"),
++    [
++        (lambda dt: pl.Extension("testing.is_sorted", dt), lambda v: v),
++        (lambda dt: pl.Extension("testing.is_sorted", pl.List(dt)), lambda v: [v]),
++        (
++            lambda dt: pl.Extension("testing.is_sorted", pl.Struct({"x": dt})),
++            lambda v: {"x": v},
++        ),
++        (lambda dt: pl.List(pl.Extension("testing.is_sorted", dt)), lambda v: [v]),
++    ],
++    ids=["ext", "ext_list", "ext_struct", "list_ext"],
++)
++def test_is_sorted_extension_categorical(
++    wrap: Callable[[pl.DataType], pl.DataType], row: Callable[[str], Any]
 +) -> None:
-+    from pyiceberg.partitioning import PartitionField, PartitionSpec
-+    from pyiceberg.transforms import DayTransform, TruncateTransform
-+    from pyiceberg.types import TimestampType
++    cat = pl.Categorical(pl.Categories.random())
++    # Assign the physical codes in reverse string order.
++    codes = pl.Series(["c", "b", "a"], dtype=cat)
++    assert codes.to_physical().to_list() == [0, 1, 2]
 +
-+    tbl, _ = new_iceberg_table(
-+        tmp_path,
-+        schema=IcebergSchema(
-+            NestedField(1, "a", LongType()),
-+            NestedField(2, "ts", TimestampType()),
++    s = pl.Series([row(v) for v in ["a", "b", "b", "c"]], dtype=wrap(cat))
++    for values, descending in [(s, False), (s.reverse(), True)]:
++        assert values.is_sorted(descending=descending)
++        assert not values.is_sorted(descending=not descending)
++        q = pl.LazyFrame({"a": values}).select(pl.col("a").is_sorted(descending=None))
++        assert q.collect().item()
++
++
+ @pytest.mark.parametrize("dtype", [pl.Float32, pl.Float64])
+ @pytest.mark.parametrize(
+     ("values", "descending"),
+```
+
+**File**: `py-polars/tests/unit/operations/test_search_sorted.py` (modified, +49/-0)
+```diff
+@@ -9,6 +9,8 @@
+ from polars.testing import assert_frame_equal, assert_series_equal
+ 
+ if TYPE_CHECKING:
++    from collections.abc import Callable
++
+     from polars._typing import SearchSortedSide
+ 
+ 
+@@ -246,3 +248,50 @@ def test_search_sorted_extension(storage: pl.DataType, values: list[Any]) -> Non
+     q = pl.LazyFrame({"a": s, "b": [0, 1, 2, 3]}).set_sorted("a")
+     out = q.group_by("a", maintain_order=True).agg(pl.col.b.last()).collect()
+     assert_frame_equal(out, pl.DataFrame({"a": s.gather([1, 3]), "b": [1, 3]}))
++
++
++@pytest.mark.parametrize(
++    ("wrap", "row"),
++    [
++        (pl.List, lambda v: [v]),
++        (lambda dt: pl.Array(dt, 1), lambda v: [v]),
++        (lambda dt: pl.Struct({"x": dt}), lambda v: {"x": v}),
++        (lambda dt: pl.List(pl.List(dt)), lambda v: [[v]]),
++        (lambda dt: pl.List(pl.Struct({"x": dt})), lambda v: [{"x": v}]),
++        (lambda dt: pl.Extension("testing.search_sorted", dt), lambda v: v),
++        (
++            lambda dt: pl.Extension("testing.search_sorted", pl.List(dt)),
++            lambda v: [v],
 +        ),
-+        partition_spec=PartitionSpec(
-+            PartitionField(1, 1000, TruncateTransform(10), "a_trunc"),
-+            PartitionField(2, 1001, DayTransform(), "ts_day"),
++        (
++            lambda dt: pl.List(pl.Extension("testing.search_sorted", dt)),
++            lambda v: [v],
 +        ),
-+        # Without column statistics, only partition values can prune.
-+        properties={"write.metadata.metrics.default": "none"},
-+    )
-+    df = pl.DataFrame(
-+        {
-+            "a": [5, 15, 25],
-+            "ts": pl.Series(
-+                ["2025-01-01 10:00", "2025-01-02 10:00", "2025-01-03 10:00"]
-+            ).str.to_datetime(time_unit="us"),
-+        }
-+    )
-+    tbl.append(df.to_arrow())
-+    assert len(_data_file_paths(tbl)) == 3
++    ],
++    ids=[
++        "list",
++        "array",
++        "struct",
++        "list_list",
++        "list_struct",
++        "ext",
++        "ext_list",
++        "list_ext",
++    ],
++)
++@pytest.mark.parametrize("descending", [False, True])
++def test_search_sorted_wrapped_categorical_31552(
++    wrap: Callable[[pl.DataType], pl.DataType],
++    row: Callable[[str], Any],
++    descending: bool,
++) -> None:
++    cat = pl.Categorical(pl.Categories.random())
++    # Assign the physical codes in reverse string order.
++    codes = pl.Series(["c", "b", "a"], dtype=cat)
++    assert codes.to_physical().to_list() == [0, 1, 2]
 +
-+    def check(predicate: pl.Expr, n_files: int) -> None:
-+        lf = pl.scan_iceberg(tbl).filter(predicate)
-+        assert_frame_equal(lf.collect(), df.filter(predicate), check_row_order=False)
-+        assert _num_sources(lf) == n_files
-+
-+    # A strict bound on a partition boundary excludes the partition it starts.
-+    check(pl.col("ts") < pl.datetime(2025, 1, 2), 1)
-+    check(pl.col("ts") > pl.datetime(2025, 1, 2, 23, 59, 59, 999999), 1)
-+    check(pl.col("a") < 20, 2)
-+    check(pl.col("a") > 9, 2)
-+
-+
- def test_iceberg_plugin_negated_predicates_keep_nulls(tmp_path: Path) -> None:
-     from pyiceberg.partitioning import PartitionField, PartitionSpec
-     from pyiceberg.transforms import IdentityTransform
++    values = sorted(["a", "b", "b", "c"], reverse=descending)
++    s = pl.Series([row(v) for v in values], dtype=wrap(cat))
++    assert s.is_sorted(descending=descending)
++    out = s.search_sorted(s.reverse(), side="left", descending=descending)
++    assert out.to_list() == [3, 1, 1, 0]
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #31522** (2026-12-09): chore: Allow the yanked serde 1.0.229 in cargo-deny (@dsprenkels)
-- **PR #31521** (2026-12-09): chore: Fix the return type of `_map_key_dtypes` in parametric dtype strategies (@dsprenkels)
-- **PR #31519** (closed): chore(python): Fix mypy error in _map_key_dtypes return type (@Kevin-Patyk)
-- **PR #31516** (closed): permtest2 (@Eruditi)
-- **PR #31515** (closed): permtest (@Eruditi)
-- **PR #31504** (2026-12-08): ci: Remove unnecessary flaky test (@orlp)
+- **PR #31595** (closed): fix(python): Allow re-entering a Config context manager (@wangentong50-cmyk)
+- **PR #31578** (2026-12-11): feat: Better OOC disk space limits (@orlp)
+- **PR #31576** (2026-12-11): fix: Order categoricals in nested and extension dtypes by their strings in `search_sorted` and `is_sorted` (@dancsi)
+- **PR #31571** (2026-12-11): perf: Fuse simple projections into InMemorySource nodes (@orlp)
+- **PR #31568** (2026-12-11): feat: Implement `merge_sorted()` for `BinaryOffset` (@dsprenkels)
+- **PR #31567** (closed): fix(python): handle NumPy scalars in DataFrame.fill_null instead of filling every column (@mia03ther)
 
 ---
 
@@ -2109,34 +2157,82 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Check float to decimal overflow after scaling
+## X. Don't panic in streaming `top_k` when its input finishes before a computed `k`
 
 **RULE**:
-When implementing operations in `crates/polars-compute/src/decimal.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/polars-stream/src/nodes/top_k.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0fa920a5`: Check float to decimal overflow after scaling. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d306c3a2`: Don't panic in streaming `top_k` when its input finishes before a computed `k`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-compute/src/decimal.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-stream/src/nodes/top_k.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    let r = (x * POW10_F64[s]).round_ties_even();
-    if !(r.abs() < POW10_F64[p]) {
-    unsafe { Some(r.to_int_unchecked()) }
+        // If the output doesn't want any more data, transition to being done.
+        if send[0] == PortState::Done {
+            self.state = TopKState::Done;
+        }
+
+        // We've received k, transition to being a sink.
+        if let TopKState::WaitingForK(inner) = &mut self.state
+            && recv[1] == PortState::Done
+        {
+            let k_frame = inner.get_output()?.unwrap();
+            polars_ensure!(k_frame.height() == 1, ComputeError: "got more than one value for 'k' in top_k");
+            let k_item = k_frame.columns()[0].get(0)?;
+            let k = k_item.extract::<usize>().ok_or_else(
+                || polars_err!(ComputeError: "invalid value of 'k' in top_k: {:?}", k_item),
+            )?;
+
+            if k > 0 {
+                let reducer = new_top_k_reducer(
+                    k,
+                    state.num_pipelines,
+                    &self.reverse,
+                    &self.nulls_last,
+                    &self.key_schema,
+                );
+                if let Some(dyn_pred) = &self.dyn_pred {
+                    dyn_pred.set(reducer.new_pred());
+                let reducers = (0..state.num_pipelines)
+                    .map(|_| reduce
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    if !(x.abs() < POW10_F64[p]) {
-    unsafe { Some((x * POW10_F64[s]).round_ties_even().to_int_unchecked()) }
+        // State transitions.
+        match &mut self.state {
+            // If the output doesn't want any more data, transition to being done.
+            _ if send[0] == PortState::Done => {
+                self.state = TopKState::Done;
+            },
+            // We've received k, transition to being a sink.
+            TopKState::WaitingForK(inner) if recv[1] == PortState::Done => {
+                let k_frame = inner.get_output()?.unwrap();
+                polars_ensure!(k_frame.height() == 1, ComputeError: "got more than one value for 'k' in top_k");
+                let k_item = k_frame.columns()[0].get(0)?;
+                let k = k_item.extract::<usize>().ok_or_else(
+                    || polars_err!(ComputeError: "invalid value of 'k' in top_k: {:?}", k_item),
+                )?;
+
+                if k > 0 {
+                    let reducer = new_top_k_reducer(
+                        k,
+                        state.num_pipelines,
+                        &self.reverse,
+                        &self.nulls_last,
+                        &self.key_schema,
+                    );
+                    if let Some(dyn_pred) = &self.dyn_pred {
+                        dyn_pred.set
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0fa920a5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d306c3a2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

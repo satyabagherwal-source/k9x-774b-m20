@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T16:15:22.533Z",
+  "last_updated": "2026-12-12T16:31:38.102Z",
   "total_records": 3930,
   "domains": {
     "A": {
@@ -17009,8 +17009,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "7ca304aec522191e25af821cf964a7777f4810873aac21b1e249aec912334b37",
-      "created_at": "2026-12-12T09:42:51.958Z"
+      "content_hash": "849d2680f13dfc0a1497aaadb31925af05087b297fd310db7eea27c21bc43a25",
+      "created_at": "2026-12-12T16:31:31.737Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -17459,8 +17459,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "7d52cf7ebdc76a73cb5dd08a20e394366943bb29c769c2b398b90718775adfe5",
-      "created_at": "2026-12-12T01:22:58.662Z"
+      "content_hash": "63e4d5a0e8ee9d299608409f5109e6dba55a508b54c4e074086e1faa699fd43c",
+      "created_at": "2026-12-12T16:31:38.102Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -18812,8 +18812,8 @@
       "title": "Architecture Intelligence: pola-rs/polars Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pola-rs-polars-architecture-intelligence-pola-rs-polars-core-invariants.md",
       "repository": "pola-rs/polars",
-      "content_hash": "9ba5f3c6195859c97b0d3e42579b6d5915971beb5da63b34c33a9e558671d693",
-      "created_at": "2026-12-10T08:06:32.915Z"
+      "content_hash": "ca01b9afd55f5455f170b861083669d61b18c31e66931ad24906842c593b1d89",
+      "created_at": "2026-12-12T16:31:17.852Z"
     },
     "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -18830,8 +18830,8 @@
       "title": "Architecture Intelligence: pola-rs-polars-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pola-rs-polars-learnings-architecture-intelligence-pola-rs-polars-learnings-core.md",
       "repository": "pola-rs-polars-learnings",
-      "content_hash": "ab7416146334bdb447c69d8061c53a1730fd3aa1e6a505af2d4e36d5e1cda303",
-      "created_at": "2026-12-10T08:07:45.962Z"
+      "content_hash": "77f9e90374cc4807228622f30b771955776363ece0f16285b06602b6b08c34ac",
+      "created_at": "2026-12-12T16:31:35.745Z"
     },
     "DOM-D-A6170DB1": {
       "record_id": "DOM-D-A6170DB1",
@@ -20841,8 +20841,8 @@
       "title": "Research & Knowledge Intelligence: fishaudio/drama-3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fishaudio-drama-3-research-knowledge-intelligence-fishaudio-drama-3-core-inva.md",
       "repository": "fishaudio/drama-3",
-      "content_hash": "ffe5e187efb2ef500578ad4c6347f3dabd06adaa34a63aa94f4ba4df82ff7b8b",
-      "created_at": "2026-12-06T07:38:36.155Z"
+      "content_hash": "af4a98ad8491b6d313d07a477e8170abade0829954babb88f96d265e78779cdc",
+      "created_at": "2026-12-12T16:31:14.788Z"
     },
     "domain_intelligence-content-information-intelligence-kcl-lang-kcl-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kcl-lang-kcl-core-invariants",
@@ -20901,8 +20901,8 @@
       "title": "Research & Knowledge Intelligence: hf-fishaudio-drama-3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fishaudio-drama-3-learnings-research-knowledge-intelligence-hf-fishaudio-dram.md",
       "repository": "hf-fishaudio-drama-3-learnings",
-      "content_hash": "87113a3dff5c27586dd0d28f9d44cc6110dee505d046e32101350dcc91a7a9fc",
-      "created_at": "2026-12-06T07:38:48.318Z"
+      "content_hash": "f56f63dea358bc8806e03fbaaf0123f889edda9fe34240074492be05b620bd7e",
+      "created_at": "2026-12-12T16:31:36.609Z"
     },
     "domain_intelligence-content-information-intelligence-kcl-lang-kcl-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kcl-lang-kcl-learnings-core-invariants",

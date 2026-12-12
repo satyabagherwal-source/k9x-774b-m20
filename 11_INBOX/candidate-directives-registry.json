@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T16:15:22.168Z",
+  "last_updated": "2026-12-12T16:31:37.837Z",
   "directives": [
     {
       "id": "CD-001",
@@ -66519,14 +66519,14 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-TH71",
-      "directive_title": "index): save through a temp file of the save's own",
-      "source_repo": "projectdiscovery-nuclei-learnings",
+      "id": "CD-TV04",
+      "directive_title": "Don't panic in streaming `top_k` when its input finishes before a computed `k`",
+      "source_repo": "pola-rs-polars-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-TH71-index-save-through-a-temp-file-of-the-save-s-own.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-TV04-don-t-panic-in-streaming-top_k-when-its-input-finishes-before-a-computed-k.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-26",
+      "date_staged": "2026-12-12",
       "domain_letter": "G"
     },
     {
@@ -139573,6 +139573,35 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-12",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-TWTL",
+      "directive_title": "NUC 201 Property Picks",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TWTL-nuc-201-property-picks.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-68913E",
+      "directive_title": "Don't panic in streaming `top_k` when its input finishes before a computed `k`",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pola-rs-polars",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-68913E-don-t-panic-in-streaming-top-k-when-its-.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-REV-3A2281",
+      "directive_title": "NUC 201 Property Picks",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3A2281-nuc-201-property-picks.md",
+      "staged_date": "2026-12-12"
     }
   ]
 }

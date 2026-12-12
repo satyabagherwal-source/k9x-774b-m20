@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-EXEE",
-    "timestamp": "2026-12-11T03:00:29.462Z",
-    "repository": "dosco/deeporg",
-    "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "18a237e43b39cb98f6d90c4e9e1a0616d0aa3aab12e6b02a8f8a11cb85a02918",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-F18U",
-    "timestamp": "2026-12-11T03:00:34.446Z",
-    "repository": "paradedb/paradedb",
-    "learningId": "learn-github-paradedb-paradedb",
-    "contentHash": "3a3e3b239f7cf4b42bd67740dec5db7ecba2a237161efd18bb5f9402118c9830",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-TWLG",
-    "timestamp": "2026-12-11T03:12:08.260Z",
-    "repository": "NaiveAI/Naive-N0.5-Flash",
-    "learningId": "learn-huggingface-naiveai-naive-n0-5-flash",
-    "contentHash": "f9f42884c3f8a483366d6c04d5fc1638e91d2d986f2b77fe08ad21e63cd7c860",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-TZ4T",
     "timestamp": "2026-12-11T03:12:11.549Z",
     "repository": "codewhale-hq/Codewhale",
@@ -7492,6 +7447,51 @@
     "contentHash": "c8e16b9074b521afc4698796edd10e0a096c2c040ab1f851387e2f0d33cc5a4b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-TESS",
+    "timestamp": "2026-12-12T16:31:14.476Z",
+    "repository": "fishaudio/drama-3",
+    "learningId": "learn-huggingface-fishaudio-drama-3",
+    "contentHash": "d963b771193586ac4b65fddb3c15718a2b207f4dc84723f358517cc98f5a7bcd",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-TGXH",
+    "timestamp": "2026-12-12T16:31:17.237Z",
+    "repository": "pola-rs/polars",
+    "learningId": "learn-github-pola-rs-polars",
+    "contentHash": "bb6e4f0eaa2802b46960d5b486e346f6385471a937f4e45fb50332652209e669",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-TRL0",
+    "timestamp": "2026-12-12T16:31:31.044Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "675b13df50193cd16710086600a076f7ba91a2aa2dc2bf7629356c9de0a1c5c5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -18484,3 +18484,6 @@ Every entry in this ledger must capture:
 | `learn-github-astral-sh-uv` | `https://github.com/astral-sh/uv` | `4beab086` | Multi-dimensional audit evidence | 2026-12-12T16:14:59.505Z |
 | `learn-github-thaw-app-thaw` | `https://github.com/thaw-app/Thaw` | `2be654f2` | Multi-dimensional audit evidence | 2026-12-12T16:15:05.232Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `e8d1c14a` | Multi-dimensional audit evidence | 2026-12-12T16:15:12.340Z |
+| `learn-huggingface-fishaudio-drama-3` | `https://huggingface.co/fishaudio/drama-3` | `hf-fishaud` | Multi-dimensional audit evidence | 2026-12-12T16:31:14.481Z |
+| `learn-github-pola-rs-polars` | `https://github.com/pola-rs/polars` | `7622d31a` | Multi-dimensional audit evidence | 2026-12-12T16:31:17.242Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `436dfe74` | Multi-dimensional audit evidence | 2026-12-12T16:31:31.049Z |

@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T16:15:16.417Z",
-    "lastVerified": "2026-12-12T16:15:16.417Z",
+    "lastChecked": "2026-12-12T16:31:34.724Z",
+    "lastVerified": "2026-12-12T16:31:34.724Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -272,22 +272,21 @@
     "lastVerified": "2026-12-12T13:32:35.144Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T15:31:59.650Z",
-    "lastVerified": "2026-12-12T15:31:59.650Z",
+    "lastChecked": "2026-12-12T16:31:30.311Z",
+    "lastVerified": "2026-12-12T16:31:30.311Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "a1a59d4f30ed9a5f6f9a4da85eeba3f286dbe880854dc453cd17c69d4a50acf3",
-    "promotedRulesCount": 1,
+    "contentHash": "675b13df50193cd16710086600a076f7ba91a2aa2dc2bf7629356c9de0a1c5c5",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "234e26b3"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce",
@@ -1187,9 +1186,9 @@
   "neondatabase-neon": {
     "name": "neon",
     "officialUrl": "https://github.com/neondatabase/neon",
-    "lastChecked": "2026-12-11T15:37:41.899Z",
+    "lastChecked": "2026-12-12T16:31:23.330Z",
     "revisionIdentifier": "fa504217",
-    "lastVerified": "2026-12-11T15:37:41.899Z"
+    "lastVerified": "2026-12-12T16:31:23.330Z"
   },
   "googleworkspace-cli": {
     "name": "cli",
@@ -1460,9 +1459,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-12T09:42:40.106Z",
+    "lastChecked": "2026-12-12T16:31:20.816Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-12T09:42:40.106Z"
+    "lastVerified": "2026-12-12T16:31:20.816Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -1907,12 +1906,12 @@
     "lastVerified": "2026-12-11T17:37:31.484Z"
   },
   "chaos-mesh-chaos-mesh": {
-    "name": "chaos-mesh/chaos-mesh",
+    "name": "chaos-mesh",
     "officialUrl": "https://github.com/chaos-mesh/chaos-mesh",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-11T17:37:38.424Z",
-    "lastVerified": "2026-12-11T17:37:38.424Z",
+    "lastChecked": "2026-12-12T16:31:18.657Z",
+    "lastVerified": "2026-12-12T16:31:18.657Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-chaos-mesh-chaos-mesh",
@@ -1921,7 +1920,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "f30e5570"
   },
   "tailscale-tailscale": {
     "name": "tailscale/tailscale",
@@ -7870,5 +7870,46 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "pola-rs-polars": {
+    "name": "pola-rs/polars",
+    "officialUrl": "https://github.com/pola-rs/polars",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-12T16:31:15.718Z",
+    "lastVerified": "2026-12-12T16:31:15.718Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-pola-rs-polars",
+    "contentHash": "bb6e4f0eaa2802b46960d5b486e346f6385471a937f4e45fb50332652209e669",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 21,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-fishaudio-drama-3": {
+    "name": "fishaudio/drama-3",
+    "officialUrl": "https://huggingface.co/fishaudio/drama-3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T16:31:13.574Z",
+    "lastVerified": "2026-12-12T16:31:13.574Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-fishaudio-drama-3",
+    "contentHash": "d963b771193586ac4b65fddb3c15718a2b207f4dc84723f358517cc98f5a7bcd",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "gao-sun-eul": {
+    "name": "eul",
+    "officialUrl": "https://github.com/gao-sun/eul",
+    "lastChecked": "2026-12-12T16:31:15.917Z",
+    "revisionIdentifier": "b5c3bd0a",
+    "lastVerified": "2026-12-12T16:31:15.917Z"
   }
 }

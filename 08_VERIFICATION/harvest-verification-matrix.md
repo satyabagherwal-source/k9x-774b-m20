@@ -18451,3 +18451,6 @@
 | `CYCLE-20261212-8II3` | `2026-12-12T16:14:59.499Z` | `astral-sh/uv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13720` | Yes (`797bc400...`) |
 | `CYCLE-20261212-8MX5` | `2026-12-12T16:15:05.225Z` | `thaw-app/Thaw` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13721` | Yes (`3d8e1ff9...`) |
 | `CYCLE-20261212-8SEN` | `2026-12-12T16:15:12.335Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13722` | Yes (`c8e16b90...`) |
+| `CYCLE-20261212-TESS` | `2026-12-12T16:31:14.476Z` | `fishaudio/drama-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fishaudio-drama-3-learnings.md` | Yes (`d963b771...`) |
+| `CYCLE-20261212-TGXH` | `2026-12-12T16:31:17.237Z` | `pola-rs/polars` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13723` | Yes (`bb6e4f0e...`) |
+| `CYCLE-20261212-TRL0` | `2026-12-12T16:31:31.044Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`675b13df...`) |

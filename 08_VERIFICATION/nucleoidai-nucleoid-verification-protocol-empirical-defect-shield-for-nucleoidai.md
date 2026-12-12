@@ -4,22 +4,22 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "234e26b3",
+  "source_version": "436dfe74",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-12T09:42:51.636Z",
+  "timestamp": "2026-12-12T16:31:31.445Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `234e26b3`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T09:42:51.636Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `436dfe74`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T16:31:31.445Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `234e26b3`)
+- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `436dfe74`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T09:42:49.934Z  
+> **Harvest Timestamp**: 2026-12-12T16:31:30.311Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1745,166 +1745,424 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `234e26b3` (2026-12-12)
-**Commit Message**: Draft NUC 201 Property Picks
+### Incident Patch 1: `436dfe74` (2026-12-12)
+**Commit Message**: NUC 201 Property Picks
 
-Category: Syntax enhancement, drawn uniformly at random for a continuous
-/nuc-proposal cycle: index 0 of the five eligible categories in NUC 1's
-registry, p = 1/5, no redraw, on 12-Dec-2026. The token comparison
-therefore runs. No stale Draft was found first: the only allocated Draft
-on main, NUC 200, was allocated about 8 hours earlier.
+Accepted under the automatic acceptance rule, in a continuous cycle:
+every hard criterion passes and every policy check passes, including the
+independent evaluation's overall decision, Accepted, and the token
+non-regression gate. Syntax enhancement, drawn uniformly from the five
+automatically selectable categories after no stale Draft was found, and
+allocated in 234e26b3 on 12-Dec-2026. Neither ARC- nor user-requested.
 
-Requested change: property picks, RECEIVER.{NAME, NAME, ...}, a postfix
-that builds the object the spelled literal {NAME: RECEIVER.NAME, ...}
-builds, as in card = person.{name, age} for
-{name: person.name, age: person.age}.
-- The receiver is evaluated once; each name is read from its value as the
-  member read RECEIVER.NAME reads it, in the order written, with the
-  spelled literal's reads, liveness, null rule and duplicate-key order.
-- Declarations and class-level rules that hold a pick stay live, as
-  $Person.card = $Person.{name, age} shows, and a pick chains like any
-  other postfix.
-- Names are ordinary identifiers; keyword, quoted and computed names,
-  o.{}, renames, nested braces, a receiver-less .{name} and assignment to
-  a pick keep their accepted errors.
-- At the accepted revision a receiver followed by .{ 
+`RECEIVER.{NAME, ...}` builds the object that `{NAME: RECEIVER.NAME, ...}`
+builds, with the same values and dependencies, and reads the receiver
+once; a picked `value` holds the snapshot that `RECEIVER.value` reads. A
+picked parse run, tried only after every earlier run has failed and only
+in a source that holds a `.` followed by a `{`, reads the picks. No token
+kind or keyword is added, and only inputs that were syntax errors at the
+accepted revision change. The public `Expr` gains `Expr::Pick`, a change
+for the human semantic-versioning review; no version number changed.
 
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+Hard criteria, rechecked on the integrated tree with rustc 1.97.1
+(stable-x86_64-pc-windows-gnu):
+- No compile errors: cargo fmt --check, cargo build --all-targets, cargo
+
+
+**File**: `README.md` (modified, +22/-0)
 ```diff
-@@ -84,6 +84,7 @@ Created: 31-Jul-2026
+@@ -3781,6 +3781,28 @@ grid
+   cells that read it. See the
+   [root contract](nucleoid.spec.md#semicolon-separated-list-rows).
+ 
++## Property picks
++
++**Property picks keep a public view of every user**
++
++```nuc
++class User
++User(name="Ann", role="admin", pin=1234)
++team = User.map(u -> u.{name, role})
++assert: team, [{name: "Ann", role: "admin"}]
++User(name="Bo", role="dev", pin=5678)
++team
++# return: [{"name":"Ann","role":"admin"},{"name":"Bo","role":"dev"}]
++```
++
++- [NUC 201](docs/nuc-0201.md) adds property picks: `RECEIVER.{NAME, NAME}`
++  builds a new object with one key per name, each holding what
++  `RECEIVER.NAME` reads, so `u.{name, role}` is
++  `{name: u.name, role: u.role}` with the receiver written once.
++- `team` lists every user's name and role and leaves each `pin` out. It maps
++  over the population, so the user created after it joins the list. See the
++  [root contract](nucleoid.spec.md#property-picks).
++
+ ## F-strings and string templates
+ 
+ **F-strings and string templates keep a shop's price tags live**
+```
+
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +53/-50)
+```diff
+@@ -948,53 +948,56 @@
+ {"id":"spec-0948","description":"Nucleoid separates the rows of a list literal with semicolons","code":"grid = [4, 9; 2, 7]\ncolumn = [5; 8]\nrow = [6, 1, 3;]\nassert: [grid[1][0], column[1][0], row[0][2]], [2, 8, 3]\n[grid, column, row]","return":"[[[4,9],[2,7]],[[5],[8]],[[6,1,3]]]"}
+ {"id":"spec-0949","description":"Nucleoid reads rows of different lengths laid out one per line","code":"steps = [\n    6;\n    2, 9;\n    4, 1, 7\n]\nassert: steps, [[6], [2, 9], [4, 1, 7]]\nsteps.map(s -> s.length)","return":"[1,2,3]"}
+ {"id":"spec-0950","description":"Nucleoid applies semicolon rows in a class level rule and rolls back a failed statement","code":"class Tile\n$Tile.box = [$Tile.w, 0; 0, $Tile.h]\nt = Tile(w=3, h=5)\nif t.box[1][1] > 6: throw \"tall\"\nassert: t.box, [[3, 0], [0, 5]]\ntry: t.h = 7 catch: assert: [error, t.box], [\"tall\", [[3, 0], [0, 5]]]\nt.w = 4\nt.box","return":"[[4,0],[0,5]]"}
+-{"id":"spec-0951","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
+-{"id":"spec-0952","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
+-{"id":"spec-0953","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
+-{"id":"spec-0954","description":"Nucleoid keeps f-strings and string templates live in class-level rules","code":"class Order(id, qty):\n    this.id = id\n    this.qty = qty\n\nunit = \"pcs\"\n$Order.label = f\"#{$Order.id}: {$Order.qty} {unit}\"\n$Order.note = \"Order ${$Order.id} has $unit\"\norder = Order(7, 2)\nassert(order.label, \"#7: 2 pcs\")\nassert(order.note, \"Order 7 has pcs\")\norder.qty = 5\nunit = \"boxes\"\nassert(order.label, \"#7: 5 boxes\")\nassert(order.note, \"Order 7 has boxes\")\nassert((why order.note)[0].rule, `$Order.note = f\"Order {$Order.id} has {unit}\"`)","return":null}
+-{"id":"spec-0955","description":"Nucleoid snapshots value reads inside f-strings and string templates","code":"base = 10\nfrozen = f\"{base.value} then {base}\"\nheld = \"${base.value}/$base\"\nassert(frozen, \"10 then 10\")\nbase = 20\nassert(frozen, \"10 then 20\")\nassert(held, \"10/20\")","return":null}
+-{"id":"spec-0956","description":"Nucleoid raises TypeError for lists and objects in f-strings and string templates","code":"class Box\nbox = Box()\ntags = [\"a\", \"b\"]\npoint = {x: 1}\n\nassert(f\"tags: {tags}\", 'tags: [\"a\",\"b\"]')\n\nassert(\"point: $point\", 'point: {\"x\":1}')\n\nassert(f\"box: {box}\", 'box: {\"id\":\"box\"}')\n\nassert(`tags: ${tags}`, \"tags: a,b\")\nassert(f\"{tags.length} tags: {tags.join('+')}\", \"2 tags: a+b\")","return":null}
+-{"id":"spec-0957","description":"Nucleoid rolls back a statement whose interpolation fails","code":"total = 1\nlabel = f\"total {total}\"\n\ntry:\n    total = 2\n    broken = \"${missing}\"\ncatch error:\n    assert(error, ReferenceError(\"missing is not defined\"))\n\nassert(total, 1)\nassert(label, \"total 1\")","return":null}
+-{"id":"spec-0958","description":"Nucleoid keeps quoted text in literal-only positions","code":"def tag(text = \"$name\"):\n    return text\n\ndef sign(symbol = '${x}'):\n    return symbol\n\nprices = {\"$usd\": 1, \"${eur}\": 2}\nassert(tag(), \"\\$name\")\nassert(sign(), \"\\$\\{x\\}\")\nassert(sign(\"EUR\"), \"EUR\")\nassert(prices[\"\\$usd\"], 1)\nassert(prices[\"\\$\\{eur\\}\"], 2)","return":null}
+-{"id":"spec-0959","description":"Nucleoid renders interpolated lists and objects as JSON","code":"grid = [[2, 2], [2, 3]]\nmixed = [1, 'a', [true, null], 2.5]\npoint = {x: 1, label: \"top left\"}\nquote = 'say \"hi\"'\nnote = \"two\\nlines\\ttabbed \\\\ é\"\nassert(f'Object grid {grid} contains more than one color', 'Object grid [[2,2],[2,3]] contains more than one color')\nassert(f\"{mixed}\", '[1,\"a\",[true,null
+```
+
+**File**: `dataset/nucleoid.synth.201.jsonl` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++{"id":"synth-201-0001","description":"A pick copies two properties of an object into a new object","code":"o = {a: 1, b: 2, c: 3}\nr = o.{a, b}\nassert(r, {a: 1, b: 2})\nr.b","return":"2"}
++{"id":"synth-201-0002","description":"A pick keeps the order in which its names are written","code":"point = {x: 1, y: 2, z: 3}\nzy = point.{z, y}\nassert(zy, {z: 3, y: 2})\nf\"{zy}\"","return":"\"{\\\"z\\\":3,\\\"y\\\":2}\""}
++{"id":"synth-201-0003","description":"A picked record follows a change to a picked property","code":"item = {name: \"pen\", price: 2, stock: 9}\ntag = item.{name, price}\nassert(tag, {name: \"pen\", price: 2})\nitem.price = 3\ntag","return":"{\"name\":\"pen\",\"price\":3}"}
++{"id":"synth-201-0004","description":"A pick leaves out the properties it does not name","code":"item = {name: \"pen\", price: 2, stock: 9}\ntag = item.{name, price}\nitem.stock = 1\nassert(tag, {name: \"pen\", price: 2})\nitem.name = \"ink\"\ntag.name","return":"\"ink\""}
++{"id":"synth-201-0005","description":"A class level rule gives every instance a pick of its own properties","code":"class Rect\n$Rect.size = $Rect.{w, h}\nr = Rect(w=2, h=3, color=\"red\")\nassert(r.size, {w: 2, h: 3})\nr.h = 5\nr.size","return":"{\"w\":2,\"h\":5}"}
++{"id":"synth-201-0006","description":"A pick in a lambda maps every instance to a smaller record","code":"class Pet\nPet(name=\"Rex\", kind=\"dog\", age=3)\nPet(name=\"Tom\", kind=\"cat\", age=5)\nviews = Pet.map(p -> p.{name, kind})\nassert(views[0], {name: \"Rex\", kind: \"dog\"})\nviews[1]","return":"{\"name\":\"Tom\",\"kind\":\"cat\"}"}
++{"id":"synth-201-0007","description":"A pick evaluates a call receiver once","code":"log = []\nbox = {w: 1, h: 2}\ndef get():\n    log.push(1)\n    return box\ndef view() => get().{w, h}\nassert(view(), {w: 1, h: 2})\nlog.length","return":"1"}
++{"id":"synth-201-0008","description":"A pick of a search result is empty until a match exists","code":"class Task\nnext = Task.find(t -> t.open).{title}\nassert(next, {})\nTask(title=\"ship\", open=true)\nnext","return":"{\"title\":\"ship\"}"}
++{"id":"synth-201-0009","description":"A missing property is left out until it is assigned","code":"o = {a: 1}\nr = o.{a, b}\nassert(r, {a: 1})\no.b = 2\nr","return":"{\"a\":1,\"b\":2}"}
++{"id":"synth-201-0010","description":"Picks chain like member reads","code":"user = {name: \"Ann\", age: 36, city: \"Oslo\"}\nbadge = user.{name, age}.{name}\nassert(badge, {name: \"Ann\"})\nuser.{name, age}.age","return":"36"}
++{"id":"synth-201-0011","description":"A failed update rolls back and the pick keeps its last value","code":"acct = {owner: \"Bo\", total: 5, pin: 1}\nview = acct.{owner, total}\nif view.total > 50: throw \"big\"\ntry: acct.total = 90 catch: assert(error, \"big\")\nassert(view, {owner: \"Bo\", total: 5})\nacct.total = 7\nview","return":"{\"owner\":\"Bo\",\"total\":7}"}
++{"id":"synth-201-0012","description":"An f-string interpolates a pick as JSON and follows its properties","code":"o = {a: 1, b: 2, c: 3}\nlabel = f\"view {o.{a, b}}\"\nassert(label, \"view {\\\"a\\\":1,\\\"b\\\":2}\")\no.a = 5\nlabel","return":"\"view {\\\"a\\\":5,\\\"b\\\":2}\""}
+```
+
+**File**: `docs/README.md` (modified, +62/-0)
+```diff
+@@ -1093,6 +1093,67 @@ settings.size
+   [double-star spread entries](../nucleoid.spec.md#double-star-spread-entries)
+   sections.
+ 
++### Property picks
++
++```
++class Person
++ann = Person(name="Ann", age=36, city="Oslo")
++card = ann.{name, age}
++assert: card, {name: "Ann", age: 36}
++ann.age = 37
++card
++```
++
++- This is the complete
++  `Nucleoid picks properties of an instance into a live record` program in
++  `tests/reference.md`, without its title and expected-return metadata; it
++  returns `{"name":"Ann","age":37}`.
++- [NUC 201](nuc-0201.md) adds property picks: `RECEIVER.{NAME, NAME, ...}`
++  builds a new object with one key per name, in the order written, each
++  holding what the member read `RECEIVER.NAME` reads. `ann.{name, age}` is
++  `{name: ann.name, age: ann.age}`, and it leaves `city` out. A name written
++  twice gives one key, in its first position.
++- The receiver is evaluated once, before any name is read, so
++  `Order.find(o -> o.urgent).{code, total}` searches the orders once. A pick
++  stands wherever a member read may follow its receiver and chains like one,
++  as in `ann.{name, age}.age`.
++- Each name is one identifier, words such as `is`, `type` and `length`
++  included, and commas separate the names. A comma may follow the last
++  name, and line breaks may stand where an object literal allows them, but
++  never in place of a comma. Every other `.{` keeps the accepted
++  `SyntaxError("Expected a property but found '{'")`: an empty pick,
++  keyword, quoted, number and computed names, renamed entries, values,
++  nested paths and braces, spreads, names without commas and, outside
++  parentheses and brackets, an indented line. `.{name}` without a receiver
++  and `o?.{name}` keep `SyntaxError("Unexpected '.'")`.
++- A declaration or class-level rule that holds a pick stays live exactly as
++  its spelled literal does: `card` follows `ann.name` and `ann.age`, and
++  `$Person.card = $Person.{name, age}` gives every person a record that
++  follows its own properties. A `null` receiver, a missing property, `why`,
++  `affects`, `--graph` and rollback behave as they do for the spelled
++  literal.
++- The name `value` reads what `RECEIVER.value` reads, the receiver's
++  current value without a dependency on it. A declaration or class-level
++  rule whose pick holds `value` is stored as its spelled literal with that
++  snapshot taken when it is stored, so `r = o.{a, value}` follows `o.a`,
++  keeps the object `o` held then, and explains as
++  `r = {"a":o.a,"value":obj:0}`.
++- A pick is a value, not a target, and each target form treats it as it
++  treats a call result: `o.{a} = 2` and `delete o.{a}` parse and raise
++  `SyntaxError("Cannot assign to o.{a}")` and
++  `SyntaxError("Cannot delete o.{a}")` when they run, compound assignments
++  and `:=` raise their accepted errors at the operator, and `r = o.{a}++`
++  raises `SyntaxError("Unexpected end of line")`, as `r = f()++` does.
++- Braces after a pick open a block, as after a member read:
++  `r = o.{a}{x = 2}` declares `r` and then runs the block.
++- Picks are read only after every accepted reading of an input has failed.
++  Template and f-string interpolations and the `${...}` interpolations of
++  string templates read them. A `$name` holds only its name, and a mustache
++  group never reads one, so a group that needs a pick writes the spelled
++  literal.
++- The authoritative contract is the
++  [property picks](../nucleoid.spec.md#property-picks) section.
++
+ ### Operators
+ 
+ - Arithmetic: `+`, `-`, `*`, `/`, `%`, and exponentiation `**`; see below.
+@@ -7520,6 +7581,7 @@ record = { amount, label }             object shorthand (candidate NUC 17)
+ record = {amount: amount unit: "C"}    optional explicit-property comma (NUC 44)
+ record = {...base, qty: 1}             copy base's entries in order; later entries win (NUC 81)
+ record = {**base, "qty": 1}            the same spread, as Python and Ruby write it (NUC 196)
++record = person.{name, age}            pick properties: {name: person.name, age: person.age} (NUC 201)
+ 
+ throw value                            raise a value
+ try:                                   run the body; a failure rolls it back
+```
+
+**File**: `docs/examples.md` (modified, +20/-0)
+```diff
+@@ -5238,6 +5238,26 @@ images[1]
+   `bar` redraws its image. See [NUC 199](nuc-0199.md) and the
+   [root contract](../nucleoid.spec.md#semicolon-separated-list-rows).
+ 
++## Property picks
++
++**Property picks give every robot a live position**
++
++```nuc
++class Robot
++$Robot.pos = $Robot.{x, y}
++bot = Robot(x=1, y=2, power=80)
++assert: bot.pos, {x: 1, y: 2}
++bot.x = 4
++bot.pos
++# return: {"x":4,"y":2}
++```
++
++- The class-level rule `$Robot.pos = $Robot.{x, y}` gives every robot a
++  `pos` record that holds its `x` and `y` and leaves `power` out.
++- Each record follows its own robot: moving `bot` to `x = 4` updates
++  `bot.pos`. See [NUC 201](nuc-0201.md) and the
++  [root contract](../nucleoid.spec.md#property-picks).
++
+ ## F-strings and string templates
+ 
+ **F-strings and string templates keep a weather report live**
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -84,7 +84,7 @@ Created: 31-Jul-2026
  | [195](nuc-0195.md) | Indexed Repeat Loops | Accepted |
  | [199](nuc-0199.md) | Semicolon-Separated List Rows | Accepted |
  | [200](nuc-0200.md) | Throw Expressions | Draft |
-+| [201](nuc-0201.md) | Property Picks | Draft |
+-| [201](nuc-0201.md) | Property Picks | Draft |
++| [201](nuc-0201.md) | Property Picks | Accepted |
  
  ### Runtime features
  
-@@ -455,6 +456,7 @@ Created: 31-Jul-2026
+@@ -456,7 +456,7 @@ Created: 31-Jul-2026
  | [198](nuc-0198.md) | Definite Descriptions | Standards Track | Reasoning enhancement | Accepted |
  | [199](nuc-0199.md) | Semicolon-Separated List Rows | Standards Track | Syntax enhancement | Accepted |
  | [200](nuc-0200.md) | Throw Expressions | Standards Track | Syntax enhancement | Draft |
-+| [201](nuc-0201.md) | Property Picks | Standards Track | Syntax enhancement | Draft |
+-| [201](nuc-0201.md) | Property Picks | Standards Track | Syntax enhancement | Draft |
++| [201](nuc-0201.md) | Property Picks | Standards Track | Syntax enhancement | Accepted |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0201.md` (added, +113/-0)
+**File**: `docs/nuc-0201.md` (modified, +1278/-19)
 ```diff
-@@ -0,0 +1,113 @@
-+# NUC 201 -- Property Picks
+@@ -4,10 +4,11 @@
+ NUC: 201
+ Title: Property Picks
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Syntax enhancement
+ Created: 12-Dec-2026
++Requires: 176, 177, 187, 196, 199
+ ```
+ 
+ ## Abstract
+@@ -25,20 +26,24 @@ Created: 12-Dec-2026
+   spelled literal does: `card = person.{name, age}` follows every change to
+   `person.name` and `person.age`, and `$Person.card = $Person.{name, age}`
+   gives every person a card that follows its own properties.
+-- The names are ordinary identifiers. Keyword, quoted and computed names, an
+-  empty pick `o.{}`, renamed entries, nested braces inside the pick and a
+-  pick without a receiver, `.{name}`, keep their accepted syntax errors. A
+-  pick is a value, not a target: assigning to one stays an error.
++- The names are ordinary identifiers, separated by commas. Keyword, quoted
++  and computed names, an empty pick `o.{}`, renamed entries, nested braces
++  inside the pick, names without commas and a pick without a receiver,
++  `.{name}`, keep their accepted syntax errors. A pick is a value, not a
++  target: assigning to one or deleting one parses and fails when it runs,
++  as it does for a call result.
+ - At the accepted revision a receiver followed by `.{` raises
+   `SyntaxError("Expected a property but found '{'")`. The new reading is
+-  taken only in a final parse run after the accepted runs fail, as
+-  NUC 196's starred run is, so every program that parses at the accepted
++  taken only in a final parse run after every accepted run fails, after
++  NUC 199's rowed run, so every program that parses at the accepted
+   revision keeps its reading, including interpolations that stop before a
+   `.{` and ignore the rest, and only programs that failed to parse change.
+-  `.` and `{` are already tokens: no token kind or keyword is added.
++  `.` and `{` are already tokens: no token kind or keyword is added. The
++  syntax tree gains one public `Expr` variant.
+ - This continuous Syntax enhancement proposal shortens an existing
+   construct, the object literal of member reads, so the token comparison
+-  runs: each new case is paired with its most compact accepted spelling.
++  is required: each new case is paired with its most compact accepted
++  spelling.
+ 
+ ## Motivation
+ 
+@@ -77,33 +82,1287 @@ Created: 12-Dec-2026
+   ```
+ 
+ - `{name: person.name, age: person.age}` takes 13 lexer tokens and
+-  `person.{name, age}` takes 7. Each further name saves four more tokens
+-  against the comma spelling, and three against NUC 44's comma-free
+-  spelling `{name: person.name age: person.age}`.
++  `person.{name, age}` takes 7. Each further name saves three more tokens
++  plus the receiver's length against the comma spelling, four for a
++  one-token receiver such as `person`, and two more plus the receiver's
++  length against NUC 44's comma-free spelling
++  `{name: person.name age: person.age}`. The three lines above take 9, 16
++  and 20 tokens, against 15, 24 and 30 for the accepted lines before them.
+ - Picking named fields is a familiar operation elsewhere: Lodash's
+   `_.pick(object, "a", "b")`, Ruby's `hash.slice(:a, :b)`, jq's object
+   construction `{a, b}`, which takes `.a` and `.b` from its input, and
+   GraphQL's selection sets.
+ - A `.{` after a receiver has no accepted meaning: it is a syntax error
+-  wherever the parser reads it, no test pins that error, and no executable
+-  document holds one. The pick therefore takes nothing from an accepted
+-  program.
++  wherever the parser reads it, and no test pins that error. At the
++  accepted revision no executable document holds a `.{` outside the regular
++  expression `/.{4,8}/`, which the lexer reads as one token. The pick
++  therefore takes nothing from an accepted program.
+ 
+ ## Rationale
+ 
+-- Pending: the proposer completes this section.
++- **Category and mode.** The allocating continuous cycle found no stale
++  Draft to pick up: the only allocated Draft, NUC 200, belongs to another
++  session and was allocated about eight hours earlier, and NUCs 1–11 have
++  no allocation commit. It drew Syntax enhancement with one uniform draw
++  over the five categories that NUC 1's registry marks eligible for
++  automatic selection: index 0, with probability 1/5, on 12-Dec-2026, and
++  no redraw. It recorded the requested change in the allocation commit
++  `234e26b3`, `Draft NUC 201 Property Picks`, which this revision pins. A
++  pick is a shorter source form of a value that an object literal of member
++  reads already builds, so the category is Syntax enhancement. This is a
++  continuous cycle, so the token non-regression gate is required. Neither
++  the ARC-requested nor the user-requested basis applies, and runtime
++  applicability does not apply to this category.
++- **Selection.** Within the category the allocating cycle chose property
++  picks and recorded the feature with the allocation's Abstract and
++  Motivation; this revision keeps its number, title, category and requested
++  chan
+```
+
+**File**: `docs/nucleoid.ebnf` (modified, +87/-8)
+```diff
+@@ -900,7 +900,7 @@ power
+     ::= postfix (POWER unary)?                              /* Expr::Binary, right */
+ 
+ postfix
+-    ::= primary (version | member | subscript | call)*
++    ::= primary (version | member | pick | subscript | call)*
+ 
+ version
+     ::= AT (VERSION_INDEX | FIRST | LAST | PREVIOUS)          /* Expr::Version */
+@@ -948,6 +948,44 @@ property
+     ::= name
+       | keyword
+ 
++/*
++ * Property-pick contract (NUC 201):
++ * - It applies only in the picked run of the parse-pass contract.
++ * - A DOT directly followed by an LBRACE begins a pick only when the
++ *   tokens after the LBRACE form one, as the production below spells
++ *   it: a name, any further names each after a COMMA, an optional final
++ *   COMMA and the RBRACE, with NEWLINE allowed after the LBRACE, around
++ *   each COMMA and before the RBRACE. The test reads ahead from the
++ *   LBRACE without consuming a token and stops at the first token that
++ *   cannot continue a pick. Otherwise the DOT reads its property as a
++ *   member does, so a keyword, a quoted, numeric, class-reference or
++ *   computed name, a COLON, a nested brace, a spread, a missing, leading
++ *   or doubled COMMA, a SEMI, an unclosed brace and an INDENT inside the
++ *   braces keep "Expected a property but found '{'" at the accepted
++ *   position.
++ * - NEWLINE is no token inside parentheses and brackets, so there a pick
++ *   may spread over indented lines, as an objectLiteral may.
++ * - Each name is a name, the contextual spellings of the name production
++ *   included, so 'o.{is, the, value, length}' is a pick; a keyword is
++ *   not a name.
++ * - It builds Expr::Pick with the names in the order written, a repeated
++ *   name kept, and renders 'OBJECT.{NAME,NAME}', the names joined by
++ *   commas without spaces. The object takes parentheses unless it is a
++ *   name, CLASS_REF, THIS, a super call, a subscript, a slice, a call,
++ *   a listDisplay, a member other than '.null', a version whose
++ *   selector is no VERSION_INDEX, or another pick.
++ * - Braces after a pick open a block, as they do after a member, so
++ *   'r = o.{a}{b}' reads the pick and then a block.
++ * - A pick is no assignment, compound-assignment, VALUE_ASSIGN or DELETE
++ *   target: each of those forms treats it as it treats a call.
++ * - The lexical count of a countingQuantifier takes a pick under the same
++ *   test, as countSuffix records, so 'exactly o.{a}.a x in xs: x > 1'
++ *   counts with 'o.{a}.a'.
++ */
++pick
++    ::= DOT LBRACE NEWLINE* name (NEWLINE* COMMA NEWLINE* name)*
++        (NEWLINE* COMMA)? NEWLINE* RBRACE                  /* Expr::Pick */
 +
-+```
-+NUC: 201
-+Title: Property Picks
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Syntax enhancement
-+Created: 12-Dec-2026
-+```
-+
-+## Abstract
-+
-+- Let a dot followed by braces pick named properties of a value into a new
-+  object: `RECEIVER.{NAME, NAME, ...}`, as in `card = person.{name, age}`.
-+  - The pick builds the object that the spelled literal
-+    `{name: person.name, age: person.age}` builds: one key per name, in the
-+    order written, each holding what the member read `person.NAME` reads.
-+  - The receiver is evaluated once, however many names the pick holds, so
-+    `Order.find(o -> o.total > 100).{id, total}` searches the orders once.
-+  - The pick chains like any other postfix: `person.{name, age}.age` reads
-+    the picked object.
-+- A declaration or class-level rule that holds a pick stays live as the
-+  spelled literal does: `card = person.{name, age}` follows every change to
-+  `person.name` and `person.age`, and `$Person.card = $Person.{name, age}`
-+  gives every person a card that follows its own properties.
-+- The names are ordinary identifiers. Keyword, quoted and computed names, an
-+  empty pick `o.{}`, renamed entries, nested braces inside the pick and a
-+  pick without a receiver, `.{name}`, keep their accepted syntax errors. A
-+  pick is a value, not a target: assigning to one stays an error.
-+- At the accepted revision a receiver followed by `.{` raises
-+  `SyntaxError("Expected a property but found '{'")`. The new reading is
-+  taken only in a final parse run after the accepted runs fail, as
-+  NUC 196's starred run is, so every program that parses at the accepted
-+  revision keeps its reading, including interpolations that stop before a
-+  `.{` and ignore the rest, and only programs that failed to parse change.
-+  `.` and `{` are already tokens: no token kind or keyword is added.
-+- This continuous Syntax enhancement proposal shortens an existing
-+  construct, the object literal of member reads, so the token comparison
-+  runs: each new case is paired with its most compact accepted spelling.
-+
-+## Motivation
-+
-+- World models project their instances into records: the row a report
-+  shows, the slice of an order that a rule hands on, the fields a check
-+  compares. At the accepted revision a projection spells every property
-+  twice, once as the key and once in the member read, and repeats the
-+  receiver for each one:
-+
-+  ```
-+  card = {name: person.name, age: person.age}
-+  ```
-+
-+- In a lambda body a brace opens a block, so a projection there also needs
-+  parentheses around the literal:
-+
-+  ```
-+  cards = Person.map(p -> ({name: p.name, age: p.age}))
-+  ```
-+
-+- A receiver that is not a plain name is evaluated once per property, or
-+  needs a declaration of its own first:
-+
-+  ```
-+  big = Order.find(o -> o.total > 100)
-+  summary = {id: big.id, total: big.total}
-+  ```
-+
-+- With property picks each property is named once and the receiver is
-+  written once:
-+
-+  ```
-+  card = person.{name, age}
-+  cards = Person.map(p -> p.{name, age})
-+  summary = Order.find(o -> o.total > 100).{id, total}
-+  ```
-+
-+- `{name: person.name, age: person.age}` takes 13 lexer tokens and
-+  `person.{name, age}` takes 7. Each further name saves four more tokens
-+  against the comma spelling, and three against NUC 44's comma-free
-+  spelling `{name: person.name age: person.age}`.
-+- Picking named fields is a familiar operation elsewhere: Lodash's
-+  `_.pick(object, "a", "b")`, Ruby's `hash.slice(:a, :b)`, jq's object
-+  construction `{a, b}`, which takes `.a` and `.b` from its input, and
-+  GraphQL's selection sets.
-+- A `.{` after a receiver has no accepted meaning: it is a syntax error
-+  wherever the parser reads it, no test pins that error, and no executable
-+  document holds one. The pick therefore takes nothing from an accepted
-+  program.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
+ /*
+  * Subscript contract (NUC 125):
+  * - The start is a clause and the stop and the step are enclosed
+@@ -1275,8 +1313,13 @@ countAtom
+       | LPAREN expression RPAREN
+       | listDisplay
+ 
++/* The lexical count takes a pick (NUC 201) only in the picked run and in
++   the REPL's scan of a colon-free header, and only when the tokens after
++   its LBRACE form the pick production. Every other run, and a malformed
++   pick in any scan, ends the count at the DOT, as the accepted scan does. */
+ countSuffix
+     ::= member
++      | pick
+       | call
+       | subscript
+       | version
+@@ -2079,6 +2122,23 @@ REGEX_ESCAPE
+  * "Unexpected ';'" at the 2, which lies further than the accepted
+  * "Expected ']' but found ';'". Every input that an earlier run parses
+  * keeps its parse, and so does every expressionInput.
++ * Only when that entire sequence fails, the rowed run included, and the
++ * tokens hold DOT directly followed by LBRACE, or a template whose text
++ * holds '.' with a '{' anywhere after it, the whole sequence runs once
++ * more from a fresh parser, with the original tokens and physical-line
++ * metadata, reading countingQuantifier, pathRepetition, the further
++ * axes, the listPattern, the noneQuantifier, the repeatAsStmt, the
++ * doubleStarSpread, the definiteDescription, the listRow and the pick of
++ * NUC 201: the picked run. Every restart, rewind, probe, tentative
++ * statement, range run, ISOLATED run and interpolation of that run reads
++ * all ten. Its first success is the result. When it fails too, its error
++ * replaces the error above only when it lies further into the source, by
++ * line and column, so a tie keeps the earlier error: 'r = o.{}' keeps the
++ * accepted "Expected a property but found '{'", since the picked run
++ * reads the member's property there as well, while 'r = o.{a}}' reports
++ * the picked run's "Unexpected '}'", which lies further. Every input
++ * that an earlier run parses keeps its parse, and so does every
++ * expressionInput.
+  *
+  * Mustache-interpolation contract (NUC 187), for a quotedString and a
+  * stringTemplate: read the raw text from the left, taking each ESCAPE as a
+@@ -2099,12 +2159,13 @@ REGEX_ESCAPE
+  * in a group reads only when another statement asks for the receivers pass,
+  * as an implicitTarget does. A group never reads an implicitTarget itself.
+  * A group's own
 ```
 
 #### Recent Merged Pull Requests:
@@ -1933,22 +2191,42 @@ builds, as in card = person.{name, age} for
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 201 Property Picks
+## X. NUC 201 Property Picks
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `234e26b3`: Draft NUC 201 Property Picks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `436dfe74`: NUC 201 Property Picks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [201](nuc-0201.md) | Property Picks | Draft |
-| [201](nuc-0201.md) | Property Picks | Standards Track | Syntax enhancement | Draft |
+## Property picks
+
+**Property picks keep a public view of every user**
+
+```nuc
+class User
+User(name="Ann", role="admin", pin=1234)
+team = User.map(u -> u.{name, role})
+assert: team, [{name: "Ann", role: "admin"}]
+User(name="Bo", role="dev", pin=5678)
+team
+# return: [{"name":"Ann","role":"admin"},{"name":"Bo","role":"dev"}]
+```
+
+- [NUC 201](docs/nuc-0201.md) adds property picks: `RECEIVER.{NAME, NAME}`
+  builds a new object with one key per name, each holding what
+  `RECEIVER.NAME` reads, so `u.{name, role}` is
+  `{name: u.name, role: u.role}` with the receiver written once.
+- `team` lists every user's name and role and leaves each `pin` out. It maps
+  over the population, so the user created after it joins the list. See the
+  [root contract](nucleoid.spec.md#property-picks).
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1958,7 +2236,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `234e26b3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `436dfe74` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

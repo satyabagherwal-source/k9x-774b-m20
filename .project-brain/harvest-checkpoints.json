@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T16:15:12.352Z",
+  "last_updated": "2026-12-12T16:31:31.130Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2257,14 +2257,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-fishaudio-drama-3",
-      "content_hash": "3f160ce5bfb7c916ddd4104c2735d1993bf9af105d0f3df25189a54d0fb6e2c3",
-      "verified_at": "2026-12-06T07:38:35.828Z",
+      "content_hash": "d963b771193586ac4b65fddb3c15718a2b207f4dc84723f358517cc98f5a7bcd",
+      "verified_at": "2026-12-12T16:31:14.489Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T07:38:35.828Z"
+      "last_updated": "2026-12-12T16:31:14.489Z"
     },
     "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8": {
       "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "a1a59d4f30ed9a5f6f9a4da85eeba3f286dbe880854dc453cd17c69d4a50acf3",
-      "verified_at": "2026-12-12T09:42:51.333Z",
+      "content_hash": "675b13df50193cd16710086600a076f7ba91a2aa2dc2bf7629356c9de0a1c5c5",
+      "verified_at": "2026-12-12T16:31:31.129Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T09:42:51.333Z"
+      "last_updated": "2026-12-12T16:31:31.129Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -11661,14 +11661,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pola-rs-polars",
-      "content_hash": "d6776e16a13959f191a60f399f37d821148d7081473792beb109314aec0109ce",
-      "verified_at": "2026-12-10T08:06:32.301Z",
+      "content_hash": "bb6e4f0eaa2802b46960d5b486e346f6385471a937f4e45fb50332652209e669",
+      "verified_at": "2026-12-12T16:31:17.251Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T08:06:32.301Z"
+      "last_updated": "2026-12-12T16:31:17.251Z"
     },
     "mrkai77/Loop": {
       "repository": "mrkai77/Loop",
