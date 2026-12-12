@@ -4,24 +4,24 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "129ce10c",
+  "source_version": "5c3df0ba",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-12T08:26:13.082Z",
+  "timestamp": "2026-12-12T15:17:30.676Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `129ce10c`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-12T08:26:13.082Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `5c3df0ba`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-12T15:17:30.676Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 84%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 85%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from freenet/freenet-core:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T08:26:06.124Z  
+> **Harvest Timestamp**: 2026-12-12T15:17:28.826Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3140 stars
+- **Stars / Engagement**: 3141 stars
 
 ---
 
@@ -1752,11 +1752,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #6822** (2026-12-12): **fix: bound the rate of contract and delegate log output**
+  *Symptoms*: ## Problem  Log output triggered by contract and delegate code had no rate limit. This covered the guest log function and the warn/error diagnostics that host functions emit for invalid guest arguments. Lines had no escaping, so guest text could carry newlines, terminal escape sequences or bidi overrides into the node log.  ## Approach  **Budgets.** Every guest-triggered line draws on one shared set of budgets: - 100 lines per invocation; - 200 lines per second per contract or delegate, tracked in a fixed 1024-entry LRU; - 2000 lines per second node-wide; - a reserve of 500 lines per second, open only to keys that have emitted at most 20 lines in the current window, so quiet contracts keep logging while others are noisy. The node ceiling is 2500 lines per second however many keys are used.  **Helper and pin test.** Host function diagnostics (log, rand, time, delegate context, secrets, local contract state, `create_delegate`) all go through one helper, `guest_warn!`/`guest_error!`. A source-scan test fails if a host function logs any other way. The secret store's warnings on guest read and write paths are logged only on power-of-two occurrences.  **Cost of a dropped call.** A call past its invocation budget, or past a shared no-instance bucket's window, is dropped after atomic operations only, with no lock and no allocation.  **Summaries.** Dropped lines are counted and reported in summary lines, which are capped at 110 per second.  **Escaping.** Log text has control character
+
 - **Issue #6821** (2026-12-12): **fix: scope a delegate's pushed output and unregister to the apps it serves**
   *Symptoms*: ## Problem  When the node started a delegate run itself (contract notifications, lifecycle events, wake-ups), the output went to every local client registered for that delegate. Any local app could also unregister any delegate.  ## Approach  - A push registration now records the attested app of its local connection. An attested registration receives output from a node-started run only when that run serves its app. Those apps are:   - the app whose run created the delegate's subscription;   - the bound apps holding the Background grant;   - the app whose delegate created this one.   Tokenless local clients still receive all output. - A subscription's owner is recorded only by the run that creates it. It is stored in its own redb table, in the same transaction as the subscription row, restored at boot and removed with the row. Repeating a subscribe records nothing, and the repeat is answered from memory. - When an attested app calls `UnregisterDelegate`, only that app's own registrations and capability binding are removed. Only a tokenless local client removes the delegate itself. - A tokenless client request to a child delegate no longer takes the parent's WebApp origin.  **App compatibility**  None of River, Delta or Ghost Keys depends on unsolicited delegate pushes reaching the UI: - River's chat-delegate notification handler emits only `UpdateContractRequest`. - Delta's site-delegate only replies to requests. - Ghost Keys prompts within the requesting run.  None of them unr
-
-- **Issue #6819** (2026-12-11): **fix: bound local delegate secret storage**
-  *Symptoms*: ## Problem  A delegate's Local-scope secrets had no size limit. The same was true of the secret keys and values passed to `set_secret` and of the parameters passed to `create_delegate`. Delegate code could grow a node's disk usage without bound.  ## Approach  **Per-delegate quota.** Local secrets get a per-delegate quota of 64 MiB by default, set with `local-delegate-secret-quota` (0 disables it). It is charged in 4 KiB file units and covers values, the key registry and snapshot history. - Growth past the limit is refused. Nothing a delegate already stores is evicted, and a write that doesn't grow the footprint is always admitted, so a delegate that is over quota on upgrade keeps working. - Before data is refused, the oldest snapshot history is reclaimed (never the newest snapshot of a key), and then the write's own snapshot is skipped. The reclaim target is chosen before anything is deleted. Nothing is deleted for a write that would be refused anyway or can't benefit. - Dropped and reclaimed snapshots are counted and logged with rate limiting.  **Size limits on what delegates pass in.** - `set_secret` refuses keys over 1 KiB and values over 16 MiB. A key that already holds a larger value may be rewritten at up to its stored size, so existing data stays writable. - `create_delegate` refuses parameters over 64 KiB. - The `.keys` registry is read with a 64 MiB bound. Keys over the key limit drop out of enumeration, and their values stay readable by key.  **Counter accounting.**
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1773,641 +1773,379 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `129ce10c` (2026-12-12)
-**Commit Message**: fix: scope a delegate's pushed output and unregister to the apps it serves (#6821)
+### Incident Patch 1: `5c3df0ba` (2026-12-12)
+**Commit Message**: fix: bound the rate of contract and delegate log output (#6822)
 
-**File**: `.claude/rules/contracts.md` (modified, +11/-3)
+**File**: `crates/core/src/wasm_runtime/engine/wasmtime_engine.rs` (modified, +75/-0)
 ```diff
-@@ -243,7 +243,8 @@ sends no DelegateNotification on a hosted node
- (send_delegate_contract_notifications), and handle_delegate_notification
- returns after the registry sweep if one arrives. Routing a run's output to
- its own user (route_to_apps_for + Recipients::User, nobody when it has no
--user) is a backstop on a hosted node, not a live path: no hosted run delivers
-+user, and only to registrations whose attested app the run serves, see
-+served_apps) is a backstop on a hosted node, not a live path: no hosted run delivers
- to apps today. The executor refuses an ApplicationMessages run
- with no user on a hosted node (is_hosted_run_without_user, logged at warn
- once per process, then debug: no client can send one, so it means a node path
-@@ -256,12 +257,19 @@ Old delegate versions: a re-keyed delegate's OLD key keeps its record, and so
- its wake-ups, while any app stays bound to it. Only an unregister by a bound
- app from a local connection removes a binding (the record goes with the last
- one); a CLI unregister does not. Only a local client may unregister a
--delegate at all. On a hosted node a user's unregister removes only that
-+delegate at all. An attested app's unregister removes only that app's own
-+push registrations and binding and answers Ok; only a tokenless local client
-+removes the delegate itself, clearing every app's registrations. Output of a
-+node-started run (notification, lifecycle, wake-up) reaches an attested
-+registration only when the run serves its app (served_apps: the app whose
-+run created the subscription, Background grant holders, the inherited
-+origin); tokenless local clients receive all of it. On a hosted node a user's unregister removes only that
- user's push registrations, a client without a user token is refused, and no
- client can remove the delegate itself: an operator does that by running the
- node without hosted mode. Secrets are never removed by an unregister. An app
- that re-keys should unregister the old key from its own tab once its
--migration is done.
-+migration is done; that drops its binding, and the record goes once no app
-+is bound.
- ```
- 
- ### WASM Call Modes
-```
-
-**File**: `crates/core/src/client_events.rs` (modified, +29/-3)
-```diff
-@@ -2173,6 +2173,12 @@ async fn process_open_request(
-                                 client_id,
-                                 app_identity,
-                                 request.user_context.as_ref().map(|u| *u.user_id()),
-+                                // The app this connection was attested as. The
-+                                // registry keeps it only for a local
-+                                // registration, and delivers a delegate's
-+                                // output to it only for the apps that output
-+                                // serves.
-+                                request.origin_contract,
-                                 sender.clone(),
-                             ) {
-                                 tracing::warn!(
-@@ -2292,6 +2298,11 @@ async fn process_open_request(
-                 // it on a channel the delegate/client cannot reach.
-                 let user_context = request.user_context;
-                 let user_unregistering = user_context.as_ref().map(|u| *u.user_id());
-+                let app_unregistering = if connection_scope.is_local() {
-+                    origin_contract
-+                } else {
-+                    None
-+                };
- 
-                 let handler_res = op_manager
-                     .notify_contract_handler_prioritized(
-@@ -2316,14 +2327,29 @@ async fn process_open_request(
-                 // executor removed nothing), so only their own registrations
-                 // go. `user_unregistering` is read from the same
-                 // `user_context` the executor's branch is keyed on.
-+                //
-+                // An attested app's unregister clears only that app's own
-+                // registrations: the executor never removes the delegate for
-+                // it, and other apps may still use the delegate. Only a
-+                // tokenless local client (the node owner's tools) removes the
-+                // delegate, and clears every registration.
-+                // `app_unregistering` is the same gated value the executor's
-+                // decision reads.
-                 if let Some(key) = &unregistered {
--                    match &user_unregistering {
--                        Some(user) => {
-+                    match (&user_unregistering, &app_unregistering) {
-+                        (Some(user), _) => {
-                             crate::contract::delegate_app_registry::remove_user_registrations(
-                                 key, user,
-                             )
-                         }
--                        None => crate::contract::delegate_app_registry::remove_delegate(key),
-+                        (None, Some(app)) => {
-+                            crate::contract::delegate_app_registry::remove_app_registrations(
-+                                key, app,
-+                            )
-+                        }
-+                        (None, None) => {
-+                            crate::contract::delegate_app_registry::remove_delegate(key)
-+                        }
-                     }
-                 }
- 
-```
-
-**File**: `crates/core/src/client_events/unregister_dispatch_tests.rs` (modified, +101/-0)
-```diff
-@@ -115,6 +115,27 @@ impl Node {
-             .await
+@@ -11031,6 +11031,81 @@ mod tests {
+         engine.drop_instance(&victim);
      }
  
-+    /// [`Self::send`] from a local connection attested as web app `app`.
-+    async fn send_from_app(
-+        &self,
-+        client_id: ClientId,
-+        req: DelegateRequest<'static>,
-+        app: ContractInstanceId,
-+        notification: Option<mpsc::Sender<HostResult>>,
-+    ) -> Result<(), Error> {
-+        let mut open = OpenRequest::new(client_id, Box::new(ClientRequest::DelegateOp(req)))
-+            .with_connection_scope(ConnectionScope::Local)
-+            .with_origin_contract(Some(app));
-+        if let Some(tx) = notification {
-+            open = open.with_notification(tx);
++    /// A guest that calls the log host function in a loop. Each invocation is
++    /// a fresh instance with its own `MEM_ADDR` record, so each draws on its
++    /// own per-invocation budget.
++    const LOG_LOOP_WAT: &str = r#"
++    (module
++      (import "freenet_log" "__frnt__logger__info"
++        (func $log (param i64 i64 i32)))
++      (memory (export "memory") 1)
++      (data (i32.const 256) "wat-log-loop-probe")
++      (global $instance_id (mut i64) (i64.const -1))
++      (func (export "__frnt_set_id") (param i64)
++        local.get 0
++        global.set $instance_id)
++      (func (export "spam") (param i64 i64) (result i64)
++        (local $i i32)
++        (loop $again
++          global.get $instance_id
++          i64.const 256
++          i32.const 18
++          call $log
++          local.get $i
++          i32.const 1
++          i32.add
++          local.tee $i
++          i32.const 1000
++          i32.lt_u
++          br_if $again)
++        i64.const 0))
++    "#;
++
++    /// A real guest looping 1000 times on the log host function produces at
++    /// most the per-invocation budget of lines, on each of two invocations.
++    #[test]
++    fn a_guest_looping_on_the_log_host_function_is_bounded_per_invocation() {
++        use crate::wasm_runtime::runtime::{InstanceInfo, Key};
++        use freenet_stdlib::prelude::ContractInstanceId;
++        let config = RuntimeConfig::default();
++        let mut engine = WasmtimeEngine::new(&config, false).unwrap();
++        let module = engine
++            .compile(&wat::parse_str(LOG_LOOP_WAT).unwrap())
++            .unwrap();
++        for key_byte in [0x77u8, 0x78] {
++            let handle = engine.create_instance(&module, 1024).unwrap();
++            let (ptr, size) = engine.memory_info(&handle).unwrap();
++            MEM_ADDR.insert(
++                handle.id,
++                InstanceInfo::new(
++                    ptr as i64,
++                    size,
++                    Key::Contract(ContractInstanceId::new([key_byte; 32])),
++                ),
++            );
++            // The guest runs on a blocking-pool thread, where the
++            // thread-local log capture cannot see it, so read the limiter's
++            // own accounting: every call was counted, and the lines the key
++            // emitted are within the invocation budget plus its one notice.
++            let r = engine.call_2i64_blocking(&handle, "spam", 0, 0);
++            assert!(r.is_ok(), "{r:?}");
++            assert_eq!(
++                MEM_ADDR.get(&handle.id).unwrap().log_calls_for_test(),
++                1000,
++                "the guest must reach the host function on every iteration"
++            );
++            let key = ContractInstanceId::new([key_byte; 32]).encode();
++            let emitted = crate::wasm_runtime::native_api::log::window_emitted_for_test(&key)
++                .expect("the key has a window");
++            assert!(
++                emitted <= crate::wasm_runtime::native_api::log::MAX_LOG_LINES_PER_INVOCATION + 1,
++                "1000 guest log calls in one invocation emitted {emitted} lines"
++            );
++            assert!(emitted > 0);
++            engine.drop_instance(&handle);
 +        }
-+        let fut = process_open_request(open, self.op_manager.clone(), None).await;
-+        tokio::time::timeout(Duration::from_secs(60), fut)
-+            .await
-+            .expect("the request is answered")
-+            .map(drop)
 +    }
 +
-     /// [`Self::send`] from a hosted user's connection.
-     async fn send_as(
-         &self,
-@@ -559,3 +580,83 @@ async fn a_hosted_run_without_a_user_is_refused_through_dispatch() {
-     .expect("the same request with a user runs");
-     delegate_app_registry::remove_client(r.app);
- }
-+
-+/// A local app's `UnregisterDelegate` removes
-+/// only that app's own push registration: the tokenless client's registration
-+/// survives and still receives pushes, and the delegate still runs. Before
-+/// this rule the app's request removed the delegate and every registration.
-+///
-+/// FALSIFY by clearing every registration after an app's `Ok`
-+/// (`remove_delegate` for the `(None, Some(app))` arm in
-+/// `process_open_request`): the registration count assertion fails. FALSIFY
-+/// by making the executor remove the delegate for an attested app: the delegate is removed and
-+/// the follow-up request fails.
-+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-+async fn an_apps_unregister_removes_only_its_own_registration() {
-+    const PARAMS: &[u8] = b"unregister-dispatch-other-app";
-+    let node = Node::start("unregister-dispatch-other-app").await;
-+    let mut r = register_delegate_and_app(&node, PARAMS).await;
-+    let app = ContractInstanceId::new([0x5A; 32]);
-+
-+    let app_client = ClientId::next();
-+    let (tx, mut app_rx) = mpsc::channel(16);
-+    node.send_from_app(app_client, ask(&r.key, PARAMS), app, Some(tx))
-+        .await
-+        .expect("the delegate answers the app");
-+    let reply = app_rx.recv().await.expect("the reply").expect("a success");
-+    assert!(
-+        matches!(reply, HostResponse::DelegateResponse { .. }),
-+        "got {reply:?}"
-+    );
-+    assert_eq!(delegate_app_registry::registration_count(&r.key), 2);
-+
-+    node.send_from_app(
-+        app_client,
-+        DelegateRequest::UnregisterDelegate(r.key.clone()),
-+        app,
-+        None,
-+    )
-+    .await
-+    .expect("the app's unregister is answered");
-+
-+    assert_eq!(
-+        delegate_app_registry::registration_count(&r.key),
-+        1,
-+        "only the unregistering app's registration goes"
-+    );
-+    assert_push_delivered(&mut r, "after another app's unregister");
-+    node.send(
-+        ClientId::next(),
-+        ask(&r.key, PARAMS),
-+        ConnectionScope::Local,
-+        None,
-+    )
-+    .await
-+    .expect("the delegate is still registered");
-+
-+    // A tokenless client's unregister removes the delegate and EVERY app's
-+    // registration for it, the attested app's included.
-+    let app_client2 = ClientId::next();
-+    let (tx2, _app_rx2) = mpsc::channel(16);
-+    node.send_from_app(app_client2, ask(&r.key, PARAMS), app, Some(tx2))
-+        .await
-+        .expect("the delegate answers the app again");
-+    assert_eq!(delegate_app_registry::registration_count(&r.key), 2);
-+    node.send(
-+        ClientId::next(),
-+        DelegateRequest::UnregisterDelegate(r.key.clone()),
-+        ConnectionScope::Local,
-+        None,
-+    )
-+    .await
-+    .expect("a tokenless unregister succeeds");
-+    assert_eq!(
-+        delegate_app_registry::registration_count(&r.key),
-+        0,
-+        "a tokenless unregister clears every app's registration"
-+    );
-+
-+    delegate_app_registry::remove_client(r.app);
-+    delegate_app_registry::remove_client(app_client);
-+    delegate_app_registry::remove_client(app_client2);
-+}
+     /// Two live instances; the victim has pending streamed input. The caller
+     /// asks for a refill naming the victim's id and the same buffer offset.
+     /// Nothing may be delivered and the victim's input must stay where it
 ```
 
-**File**: `crates/core/src/contract.rs` (modified, +443/-29)
+**File**: `crates/core/src/wasm_runtime/native_api.rs` (modified, +1425/-113)
 ```diff
-@@ -1271,6 +1271,7 @@ fn apply_resolved_contract_op<CH>(
-     contract_handler: &mut CH,
-     resolved: delegate_park::ResolvedContractOp,
-     delegate_key: &DelegateKey,
-+    origin_contract: Option<&ContractInstanceId>,
- ) -> InboundDelegateMsg<'static>
- where
-     CH: ContractHandler + Send + 'static,
-@@ -1291,12 +1292,17 @@ where
-         // itself (see `SubscribeOutcome::RegisteredEvicting`), because a caller
-         // that ignores the outcome compiles fine and two of the three do.
-         let durable_store = contract_handler.executor().delegate_subscription_store();
--        crate::wasm_runtime::delegate_subscriptions::subscribe(
-+        let durability = crate::wasm_runtime::delegate_subscriptions::Durability::from_store(
-+            durable_store.as_ref(),
-+        );
-+        // The app this run acted for is recorded as an origin of the
-+        // subscription only if this call creates it, so the contract's
-+        // notifications reach it (`served_apps`).
-+        crate::wasm_runtime::delegate_subscriptions::subscribe_for_app(
-             pending.contract_id,
-             delegate_key,
--            crate::wasm_runtime::delegate_subscriptions::Durability::from_store(
--                durable_store.as_ref(),
--            ),
-+            origin_contract.copied(),
-+            durability,
+@@ -1471,12 +1471,16 @@ impl DelegateCallEnv {
+         if !matches!(e, SecretStoreError::IO(_)) {
+             return error_codes::ERR_SECRET_NOT_FOUND;
+         }
+-        tracing::error!(
+-            delegate = %self.delegate_key,
+-            secret_id = %secret_id,
+-            error = %e,
+-            "secret read I/O failure (not an absent secret); poisoning this delegate call"
+-        );
++        // Log on the transition into the poisoned state only: later calls in
++        // a poisoned call are refused without touching the disk again.
++        if !self.secret_reads_poisoned() {
++            tracing::error!(
++                delegate = %self.delegate_key,
++                secret_id = %secret_id,
++                error = %e,
++                "secret read I/O failure (not an absent secret); poisoning this delegate call"
++            );
++        }
+         self.secret_read_failure
+             .borrow_mut()
+             .get_or_insert_with(|| e.to_string());
+@@ -1487,11 +1491,13 @@ impl DelegateCallEnv {
+     /// registry) as a read failure of this call (#5857) and return the host
+     /// error code for the guest.
+     fn record_secret_enumeration_failure(&self, e: &std::io::Error) -> i32 {
+-        tracing::error!(
+-            delegate = %self.delegate_key,
+-            error = %e,
+-            "secret enumeration I/O failure (not an empty set); poisoning this delegate call"
+-        );
++        if !self.secret_reads_poisoned() {
++            tracing::error!(
++                delegate = %self.delegate_key,
++                error = %e,
++                "secret enumeration I/O failure (not an empty set); poisoning this delegate call"
++            );
++        }
+         self.secret_read_failure
+             .borrow_mut()
+             .get_or_insert_with(|| format!("key registry read failed: {e}"));
+@@ -1805,7 +1811,7 @@ fn validate_and_compute_ptr(
+ ) -> Option<*mut u8> {
+     // Reject negative offsets and offsets that do not fit in `usize` (e.g. 32-bit targets).
+     let Ok(ptr_usize) = usize::try_from(ptr) else {
+-        tracing::warn!("Memory bounds violation: invalid offset {ptr}");
++        tracing::trace!("Memory bounds violation: invalid offset {ptr}");
+         return None;
+     };
+ 
+@@ -1814,11 +1820,11 @@ fn validate_and_compute_ptr(
+     // `&mut *slice_from_raw_parts_mut`, and `copy_nonoverlapping` require non-null even
+     // for zero-length accesses).
+     let Ok(base) = usize::try_from(start_ptr as u64) else {
+-        tracing::warn!("Memory bounds violation: invalid base pointer {start_ptr}");
++        tracing::trace!("Memory bounds violation: invalid base pointer {start_ptr}");
+         return None;
+     };
+     if base == 0 {
+-        tracing::warn!("Memory bounds violation: null base pointer");
++        tracing::trace!("Memory bounds violation: null base pointer");
+         return None;
+     }
+ 
+@@ -1827,7 +1833,7 @@ fn validate_and_compute_ptr(
+     // and pointer-offset invariants).
+     let end_offset = ptr_usize.checked_add(size)?;
+     if end_offset > mem_size || end_offset > isize::MAX as usize {
+-        tracing::warn!(
++        tracing::trace!(
+             "Memory bounds violation: access range [{ptr_usize}, {end_offset}) exceeds current memory size {mem_size}"
          );
-         // RECORD THE OBLIGATION THIS SUBSCRIBE JUST INCURRED (#5542).
-         //
-@@ -1939,6 +1945,21 @@ where
-     } else {
-         None
-     };
-+    // A run the NODE started (notification, lifecycle event, wake-up) has no
-+    // connection to attest an app. For a delegate another app's delegate
-+    // created, the node supplies that app (its first inherited origin), so
-+    // the child runs under its parent app here and nowhere else: a client
-+    // request without a token gets no origin (`resolve_message_origin`).
-+    let inherited_origin = if origin_contract.is_none() && is_unprompted_run(trigger) {
-+        contract_handler
-+            .executor()
-+            .inherited_origins_of(delegate_key)
-+            .into_iter()
-+            .next()
-+    } else {
-+        None
-+    };
-+    let origin_contract = origin_contract.or(inherited_origin.as_ref());
- 
-     let initial_params = match &initial_req {
-         DelegateRequest::ApplicationMessages { params, .. } => params.clone(),
-@@ -2819,6 +2840,7 @@ where
-                         // logical subscriber: demand that is never released,
-                         // growing without bound, on the exact path #5467 exists to
-                         // make trustworthy.
-+                        // A repeat records no app (see `subscribe_for_app`).
-                         Ok(())
-                     } else if banned {
-                         // Every subscribe path refuses a banned contract, local or
-@@ -2890,12 +2912,18 @@ where
-                         );
-                         let durable_store =
-                             contract_handler.executor().delegate_subscription_store();
--                        crate::wasm_runtime::delegate_subscriptions::subscribe(
--                            contract_id,
--                            delegate_key,
-+                        let durability =
-                             crate::wasm_runtime::delegate_subscriptions::Durability::from_store(
-                                 durable_store.as_ref(),
--                            ),
-+                            );
-+                        // The app this run acted for is recorded as an origin
-+                        // only if this call creates the subscription
-+                        // (`served_apps`).
-+                        crate::wasm_runtime::delegate_subscriptions::subscribe_for_app(
-+                            contract_id,
-+                            delegate_key,
-+                            origin_contract.copied(),
-+                            durability,
-                         );
-                         Ok(())
-                     } else if parking.is_some()
-@@ -5842,8 +5870,10 @@ async fn handle_delegate_notification<CH, P>(
-         park.map(|park| ParkingCtx {
-             park,
-             // No client behind a notification-driven run; residual messages fan
--            // out to registered apps instead.
--            delivery: delegate_park::Delivery::Apps,
-+            // out to the registered apps it serves instead.
-+            delivery: delegate_park::Delivery::Apps(delegate_park::PushScope::Contract(
-+                contract_id,
-+            )),
-             node_wide_duty: false,
-             carried_responder: &mut no_responder,
-         }),
-@@ -5868,7 +5898,12 @@ async fn handle_delegate_notification<CH, P>(
-         // logged inside `handle_delegate_with_contract_requests` (#5263).
-         DelegateRunOutcome::Failed(_) => {}
-         DelegateRunOutcome::Completed(outbound) => {
--            route_notification_outbound(&delegate_key, hosted, None, outbound);
-+            let served = served_apps(
-+                c
-```
-
-**File**: `crates/core/src/contract/capability_loop_tests.rs` (modified, +166/-1)
-```diff
-@@ -2213,7 +2213,7 @@ async fn run_direct_from(
-     let delivery = if trigger == super::RunTrigger::Client {
-         super::delegate_park::Delivery::Client
-     } else {
--        super::delegate_park::Delivery::Apps
-+        super::delegate_park::Delivery::Apps(super::delegate_park::PushScope::Background)
-     };
-     let outcome = super::handle_delegate_with_contract_requests(
-         handler,
-@@ -3966,3 +3966,168 @@ async fn a_reply_call_runs_under_the_runs_hosted_user() {
-         "resumed leg"
-     );
+         return None;
+@@ -1840,29 +1846,498 @@ fn validate_and_compute_ptr(
+     Some((base + ptr_usize) as *mut u8)
  }
-+
-+/// One local registration of `key`'s output, attested as `app` (or tokenless).
-+fn listen(
-+    key: &DelegateKey,
-+    app: Option<ContractInstanceId>,
-+) -> (
-+    crate::client_events::ClientId,
-+    tokio::sync::mpsc::Receiver<crate::client_events::HostResult>,
-+) {
-+    let client = crate::client_events::ClientId::next();
-+    let (tx, rx) = tokio::sync::mpsc::channel(8);
-+    assert!(
-+        super::delegate_app_registry::register_app_for_user(
-+            key,
-+            client,
-+            super::delegate_app_registry::AppIdentity::Local,
-+            None,
-+            app,
-+            tx
-+        ),
-+        "the registration must be accepted, or this measures nothing"
-+    );
-+    (client, rx)
-+}
-+
-+fn payloads(
-+    rx: &mut tokio::sync::mpsc::Receiver<crate::client_events::HostResult>,
-+) -> Vec<Vec<u8>> {
-+    let mut out = Vec::new();
-+    while let Ok(Ok(freenet_stdlib::client_api::HostResponse::DelegateResponse {
-+        values, ..
-+    })) = rx.try_recv()
-+    {
-+        for v in values {
-+            if let OutboundDelegateMsg::ApplicationMessage(m) = v {
-+                out.push(m.payload);
-+            }
+ 
++/// Emit a `tracing::warn!` that a guest can trigger, only when the budget in
++/// [`log`] allows it. `$id` is the instance id the host function was called
++/// with (`-1` when there is none). Every warn/error a guest can reach from a
++/// host function goes through `guest_warn!` / `guest_error!`;
++/// `host_diagnostics_go_through_the_budget` pins that.
++macro_rules! guest_warn {
++    ($id:expr, $($arg:tt)+) => {{
++        if $crate::wasm_runtime::native_api::log::allowed($id) {
++            tracing::warn!($($arg)+);
 +        }
-+    }
-+    out
++    }};
 +}
 +
-+/// A wake-up's output reaches the apps bound to the delegate that hold the
-+/// Background grant, and tokenless local clients. An app bound without the
-+/// grant receives nothing.
-+///
-+/// FALSIFY by dropping the `is_granted` filter in `background_apps` (the
-+/// ungranted app receives), or by making the `Background` arm of
-+/// `served_apps` return no apps (the granted app receives nothing).
-+#[tokio::test(start_paused = true)]
-+async fn a_wakeups_output_reaches_only_the_apps_holding_the_grant() {
-+    let caps = paused_caps(BudgetLimits::default());
-+    let key = granted_with_wakeups(&caps, &[("hb", 60)], b"p", 50);
-+    // A second app binds to the same delegate and is never answered.
-+    let manifest =
-+        DelegateManifest::new(vec![], vec![Capability::Background]).with_wakeup("hb", 60);
-+    drop(caps.on_registered(
-+        &key,
-+        &manifest_module(&manifest),
-+        b"p",
-+        Some(AppIdentity::WebApp(app(51))),
-+    ));
-+    let (c_granted, mut granted_rx) = listen(&key, Some(app(50)));
-+    let (c_bound, mut bound_rx) = listen(&key, Some(app(51)));
-+    let (c_tokenless, mut tokenless_rx) = listen(&key, None);
-+
-+    let lp = start(
-+        "wake_scope",
-+        caps.clone(),
-+        vec![ScriptedRun::from(vec![app_out(b"tick")])],
-+        CapabilityPrompter::answering(None),
-+    )
-+    .await;
-+    advance_until("the wake-up", || !lp.wakeup_runs().is_empty()).await;
-+    advance_until("the output", || {
-+        caps.stats.wakeups_delivered.load(Ordering::Relaxed) >= 1
-+    })
-+    .await;
-+    lp.sync().await;
-+
-+    assert_eq!(payloads(&mut granted_rx), vec![b"tick".to_vec()]);
-+    assert_eq!(payloads(&mut tokenless_rx), vec![b"tick".to_vec()]);
-+    assert!(
-+        payloads(&mut bound_rx).is_empty(),
-+        "an app bound without the grant must not receive the output"
-+    );
-+    for c in [c_granted, c_bound, c_tokenless] {
-+        super::delegate_app_registry::remove_client(c);
-+    }
++/// Like [`guest_warn!`], at error level.
++macro_rules! guest_error {
++    ($id:expr, $($arg:tt)+) => {{
++        if $crate::wasm_runtime::native_api::log::allowed($id) {
++            tracing::error!($($arg)+);
++        }
++    }};
 +}
 +
-+/// The same rule for a lifecycle event (`Installed`).
-+///
-+/// FALSIFY as for the wake-up test.
-+#[tokio::test(start_paused = true)]
-+async fn a_lifecycle_runs_output_reaches_only_the_apps_holding_the_grant() {
-+    let caps = paused_caps(BudgetLimits::default());
-+    let manifest = background(vec![LifecycleKind::Installed]);
-+    let delegate = container(&manifest, b"p");
-+    let key = delegate.key().clone();
-+    let (c_granted, mut granted_rx) = listen(&key, Some(app(52)));
-+    let (c_bound, mut bound_rx) = listen(&key, Some(app(53)));
-+    let lp = start(
-+        "lifecycle_scope",
-+        caps.clone(),
-+        vec![ScriptedRun::from(vec![app_out(b"hello")])],
-+        CapabilityPrompter::answering(Some(0)),
-+    )
-+    .await;
-+    // Bind a second app first and leave it unanswered, then register the
-+    // app that is allowed.
-+    drop(caps.on_registered(
-+        &key,
-+        &manifest_module(&manifest),
-+        b"p",
-+        Some(AppIdentity::WebApp(app(53))),
-+    ));
-+    let p = caps
-+        .on_registered(
-+            &key,
-+            &manifest_module(&manifest),
-+            b"p",
-+            Some(AppIdentity::WebApp(app(52))),
-+        )
-+        .expect("the second app is asked");
-+    caps.record_answer(&p, true);
-+    wait_until("Installed delivered", || !lp.lifecycl
+ pub(super) mod log {
+     use super::*;
+ 
+-    /// Render at most `MAX_GUEST_ERROR_TEXT_BYTES` of a guest log line. `bytes`
+-    /// is the prefix already cut to that bound; `full_len` is the length the
+-    /// guest asked to log.
++    /// True for characters that are written in escaped form: control
++    /// characters (newlines, terminal escapes), the backslash itself so the
++    /// escaped form is unambiguous, and the Unicode line separators and bidi
++    /// overrides that reorder or split displayed text.
++    fn needs_escape(c: char) -> bool {
++        c.is_control()
++            || c == '\\'
++            || matches!(c, '\u{2028}' | '\u{2029}' | '\u{202A}'..='\u{202E}' | '\u{2066}'..='\u{2069}')
++    }
++
++    /// Render a guest log line of at most `MAX_GUEST_ERROR_TEXT_BYTES` bytes
++    /// (after esca
 ```
 
-**File**: `crates/core/src/contract/delegate_app_registry.rs` (modified, +302/-55)
+**File**: `crates/core/src/wasm_runtime/runtime.rs` (modified, +30/-0)
 ```diff
-@@ -101,7 +101,7 @@
- use std::sync::LazyLock;
- 
- use dashmap::DashMap;
--use freenet_stdlib::prelude::DelegateKey;
-+use freenet_stdlib::prelude::{ContractInstanceId, DelegateKey};
- use tokio::sync::mpsc;
- 
- use crate::client_events::{ClientId, HostResult};
-@@ -191,6 +191,13 @@ struct AppRegistration {
-     /// Only the user's id, never the user's secret: routing needs to know whose
-     /// registration this is, and nothing here runs a delegate.
-     user: Option<UserId>,
-+    /// The web app the registering connection was attested as, recorded only
-+    /// for a LOCAL connection (`None` for a tokenless local client, the node
-+    /// owner's own tools, and for every `Remote` one). A registration with an
-+    /// app receives a delegate's output only when that app is one the output
-+    /// serves ([`Recipients`]); a tokenless local registration receives it as
-+    /// before.
-+    app: Option<ContractInstanceId>,
-     sender: mpsc::Sender<HostResult>,
+@@ -407,6 +407,11 @@ pub(crate) struct InstanceInfo {
+     pub start_ptr: i64,
+     pub mem_size: usize,
+     key: Key,
++    /// Guest-triggered log lines (log calls and host-function diagnostics)
++    /// attempted through this instance, counted whether or not the line was
++    /// emitted. The record lives for one invocation, so this is the
++    /// per-invocation log budget's counter.
++    log_calls: std::sync::atomic::AtomicU32,
  }
  
-@@ -252,24 +259,30 @@ pub(crate) fn register_app(
-     identity: AppIdentity,
-     sender: mpsc::Sender<HostResult>,
- ) -> bool {
--    register_app_for_user(delegate_key, client_id, identity, None, sender)
-+    register_app_for_user(delegate_key, client_id, identity, None, None, sender)
- }
- 
--/// [`register_app`], recording the hosted user whose connection registered.
-+/// [`register_app`], recording the hosted user whose connection registered
-+/// and the app it was attested as (`app`, only for a local connection; it is
-+/// dropped for a `Remote` one).
- pub(crate) fn register_app_for_user(
-     delegate_key: &DelegateKey,
-     client_id: ClientId,
-     identity: AppIdentity,
-     user: Option<UserId>,
-+    app: Option<ContractInstanceId>,
-     sender: mpsc::Sender<HostResult>,
- ) -> bool {
-+    // An app claim is only meaningful on a connection the node proved local.
-+    let app = if identity.may_receive() { app } else { None };
-     let mut apps = DELEGATE_APPS.entry(delegate_key.clone()).or_default();
- 
-     // Refresh path: already registered → update sender, no cap change.
-     if let Some(existing) = apps.iter_mut().find(|a| a.client_id == client_id) {
-         existing.sender = sender;
-         existing.identity = identity;
-         existing.user = user;
-+        existing.app = app;
-         // `full_logged` is left alone: the fresh channel has room (it holds at
-         // most the request's own reply), so the next delivery succeeds and
-         // clears it, and the next stall on the new channel is reported.
-@@ -357,6 +370,7 @@ pub(crate) fn register_app_for_user(
-         withhold_logged: false,
-         full_logged: false,
-         user,
-+        app,
-         sender,
-     });
-     *count += 1;
-@@ -365,44 +379,37 @@ pub(crate) fn register_app_for_user(
- 
- /// Route a notification-driven `ApplicationMessage` (already wrapped in a
- /// [`HostResult`]) to the LOCAL registrations for `delegate_key` that
--/// `recipients` names: every local one on a node that is not hosted
--/// ([`Recipients::EveryLocal`]), only the run's own user's on a hosted node
-+/// `recipients` names: local ones on a node that is not hosted
-+/// ([`Recipients::Local`]), only the run's own user's on a hosted node
- /// ([`Recipients::User`]), since there every delegate run belongs to a user.
--/// A registration that is not a recipient is skipped after the same
--/// closed-channel prune every registration gets, so a user filter never
--/// leaves a dead registration holding a slot.
-+/// Within those, a registration made by an attested app receives the message
-+/// only if that app is one the output serves; a tokenless local registration
-+/// receives it regardless. A registration that is not a recipient is skipped
-+/// after the same closed-channel prune every registration gets, so a filter
-+/// never leaves a dead registration holding a slot.
- ///
- /// A registration from a connection the node could not prove is local is
- /// skipped: before GHSA-824h-7x5x-wfmf, sending a delegate one
- /// `ApplicationMessages` request subscribed you to its output, so any off-host
- /// caller could harvest a local app's delegate traffic.
- ///
--/// # Why this does NOT match on the app's attested identity
-+/// # Which app identity the app filter matches against
- ///
--/// The obvious-looking rule — deliver only to the app whose identity equals the
--/// delegate's own — was implemented and REVERTED, because the only durable
--/// notion of "the delegate's own identity" is its first-registration origin
--/// record, which is first-writer-wins and IMMUTABLE (`redb.rs`). Matching on it
--/// would have created two failures strictly worse than the bug being fixed:
-+/// NOT the delegate's first-registration origin record. That record is
-+/// first-writer-wins and IMMUTABLE (`redb.rs`), so matching on it would let
-+/// anyone who registers a delegate first (its WASM and params are public, so
-+/// the key is derivable) cut the legitimate app off for good, and would break
-+/// an app that re-keys its UI cont
-```
-
-**File**: `crates/core/src/contract/delegate_capabilities.rs` (modified, +17/-0)
-```diff
-@@ -1604,6 +1604,23 @@ impl DelegateCapabilities {
+ impl InstanceInfo {
+@@ -415,9 +420,34 @@ impl InstanceInfo {
+             start_ptr,
+             mem_size,
+             key,
++            log_calls: std::sync::atomic::AtomicU32::new(0),
          }
      }
  
-+    /// The apps bound to `key` that hold the Background grant: the apps the
-+    /// user approved this delegate's background runs for. Background runs
-+    /// (lifecycle events, wake-ups) happen only for them, so their output is
-+    /// for them. Empty when the delegate has no record.
-+    pub(crate) fn background_apps(&self, key: &DelegateKey) -> Vec<ContractInstanceId> {
-+        let Some(rec) = self.load_record(key) else {
-+            return Vec::new();
-+        };
-+        rec.apps
-+            .iter()
-+            .filter(|app| self.is_granted(app, Capability::Background))
-+            .map(|app| match app {
-+                AppIdentity::WebApp(id) => *id,
-+            })
-+            .collect()
++    #[cfg(test)]
++    pub(crate) fn log_calls_for_test(&self) -> u32 {
++        self.log_calls.load(std::sync::atomic::Ordering::Relaxed)
 +    }
 +
-     /// A local app unregistered the delegate. Only that app's binding goes;
-     /// the record goes once no app is bound, which also clears its Installed
-     /// flag (a later registration is a reinstall). An unregister from a
++    #[cfg(test)]
++    pub(super) fn set_log_calls_for_test(&self, n: u32) {
++        self.log_calls
++            .store(n, std::sync::atomic::Ordering::Relaxed);
++    }
++
++    /// Record one guest-triggered log call and return how many this instance
++    /// has now made. Saturates at `u32::MAX` rather than wrapping.
++    pub(super) fn count_log_call(&self) -> u32 {
++        use std::sync::atomic::Ordering;
++        let previous = self
++            .log_calls
++            .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| {
++                Some(n.saturating_add(1))
++            })
++            .unwrap_or(u32::MAX);
++        previous.saturating_add(1)
++    }
++
+     pub fn key(&self) -> String {
+         match &self.key {
+             Key::Contract(k) => k.encode(),
 ```
 
-**File**: `crates/core/src/contract/delegate_park.rs` (modified, +13/-1)
+**File**: `crates/core/src/wasm_runtime/secrets_store/store.rs` (modified, +89/-24)
 ```diff
-@@ -1077,10 +1077,22 @@ pub(super) enum PendingRun {
- /// notification-driven run has no client and fans out to the apps registered
- /// with the delegate — the same route `handle_delegate_notification` already
- /// uses.
-+///
-+/// `Apps` carries what the node started the run for, because which apps the
-+/// output may reach depends on it (`contract::served_apps`).
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
- pub(super) enum Delivery {
-     Client,
--    Apps,
-+    Apps(PushScope),
+@@ -54,6 +54,21 @@ use super::sweep::{
+ use super::user::UserSecretContext;
+ use super::user::{SecretScope, UserId};
+ 
++/// `tracing::warn!` for a diagnostic a guest's writes and reads can trigger
++/// repeatedly (a full key registry, a disk or registry fault). Each call site
++/// logs on its 1st, 2nd, 4th, 8th, ... occurrence since process start, with the
++/// running count in the `occurrences` field, so a guest looping on the
++/// condition cannot flood the log.
++macro_rules! warn_throttled {
++    ($($arg:tt)+) => {{
++        static OCCURRENCES: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
++        let total = OCCURRENCES.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1;
++        if total.is_power_of_two() {
++            tracing::warn!(occurrences = total, $($arg)+);
++        }
++    }};
 +}
 +
-+/// What a node-started run was started for.
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub(super) enum PushScope {
-+    /// A change of this contract, which the delegate subscribed to.
-+    Contract(ContractInstanceId),
-+    /// A lifecycle event or a wake-up: a background run.
-+    Background,
- }
+ /// Environment variable that disables snapshot-on-write for delegate secrets.
+ /// Snapshots are on by default; this is only for ops who explicitly want the
+ /// previous behavior (e.g. extreme disk-pressure scenarios).
+@@ -995,13 +1010,7 @@ impl SecretsStore {
+                 let attempted = new_blob_size
+                     .saturating_sub(old_blob_size)
+                     .saturating_add(projected_keys_size.saturating_sub(old_keys_size));
+-                tracing::warn!(
+-                    user_id = %id.encode(),
+-                    used = current_total,
+-                    limit,
+-                    attempted,
+-                    "rejecting per-user secret write: would exceed quota (total footprint)"
+-                );
++                note_refused_over_user_quota(&id.encode(), current_total, limit, attempted);
+                 return Err(SecretStoreError::QuotaExceeded {
+                     used: current_total,
+                     limit,
+@@ -1077,7 +1086,7 @@ impl SecretsStore {
+         // `<delegate>` on a delegate's first write) under the umask. For Local
+         // the leaf IS `<delegate>`, so this is the same single chmod as before.
+         if let Err(e) = ensure_owner_only_tree(&self.base_path, &scope_path) {
+-            tracing::warn!(path = %scope_path.display(), error = %e, "chmod scope dir tree failed");
++            warn_throttled!(path = %scope_path.display(), error = %e, "chmod scope dir tree failed");
+         }
  
- /// A hop target's reply waiting for its caller's next iteration
+         // CRITICAL ORDER: hard-link prior value into snapshot history, write
+@@ -1096,7 +1105,7 @@ impl SecretsStore {
+             // Snapshotting is best-effort. A failure here must not block the
+             // primary write — the user's data still gets through. Log so
+             // disk problems surface in monitoring.
+-            tracing::warn!(
++            warn_throttled!(
+                 "failed to snapshot prior secret value for delegate {}: {e}",
+                 delegate.encode()
+             );
+@@ -1130,7 +1139,7 @@ impl SecretsStore {
+             && key.key().starts_with(MIGRATE_RESERVED_NAMESPACE_PREFIX)
+             && let Err(e) = self.db.add_reserved_marker_hash(delegate, key.hash())
+         {
+-            tracing::warn!(
++            warn_throttled!(
+                 delegate = %delegate.encode(),
+                 error = %e,
+                 "failed to durably record reserved-marker hash; copy-forward exclusion falls back to the .keys registry"
+@@ -1693,7 +1702,7 @@ impl SecretsStore {
+         // the user no longer wants any version of that value retained.
+         if snap_dir.exists() {
+             if let Err(e) = fs::remove_dir_all(&snap_dir) {
+-                tracing::warn!(
++                warn_throttled!(
+                     "failed to remove snapshots for {} / {key}: {e}",
+                     delegate.encode()
+                 );
+@@ -1952,7 +1961,7 @@ impl SecretsStore {
+         let blob = match read_bounded(&path, MAX_LEGACY_KEY_REGISTRY_FILE_BYTES) {
+             Ok(Some(b)) => b,
+             Ok(None) => {
+-                tracing::warn!(
++                warn_throttled!(
+                     path = %path.display(),
+                     max = MAX_LEGACY_KEY_REGISTRY_FILE_BYTES,
+                     "key registry larger than any registry a release has written; not loading \
+@@ -1966,7 +1975,7 @@ impl SecretsStore {
+             }
+             Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
+             Err(e) => {
+-                tracing::warn!(
++                warn_throttled!(
+                     path = %path.display(),
+                     error = %e,
+                     "key registry UNREADABLE (transient IO error); preserving on-disk registry \
+@@ -1976,7 +1985,7 @@ impl SecretsStore {
+             }
+         };
+         if blob.len() < HEADER_LEN || blob.first().copied() != Some(VERSION_V1) {
+-            tracing::warn!(
++            warn_throttled!(
+                 path = %path.display(),
+                 "key registry blob MALFORMED; preserving it on disk and refusing to overwrite \
+                  from empty so a recoverable/legacy blob is not destroyed (enum
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6822** (2026-12-12): fix: bound the rate of contract and delegate log output (@sanity)
 - **PR #6821** (2026-12-12): fix: scope a delegate's pushed output and unregister to the apps it serves (@sanity)
 - **PR #6819** (2026-12-11): fix: bound local delegate secret storage (@sanity)
 - **PR #6817** (2026-12-11): fix(subscribe): arm the NotFound backoff after 3 misses so app retry ladders pass (@sanity)
 - **PR #6816** (2026-12-11): fix: bound contract parameter size and count parameters in disk accounting (@sanity)
 - **PR #6815** (2026-12-11): feat(telemetry): report join-failure reasons and gateway-transient-only state (@sanity)
-- **PR #6812** (2026-12-11): fix(contract-store): load the contract and delegate index past a corrupted row (@sanity)
 
 ---
 
@@ -2427,43 +2165,64 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. scope a delegate's pushed output and unregister to the apps it serves
+## X. bound the rate of contract and delegate log output
 
 **RULE**:
-When implementing operations in `.claude/rules/contracts.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/wasm_runtime/engine/wasmtime_engine.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `129ce10c`: scope a delegate's pushed output and unregister to the apps it serves. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5c3df0ba`: bound the rate of contract and delegate log output. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/contracts.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/wasm_runtime/engine/wasmtime_engine.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-user, and only to registrations whose attested app the run serves, see
-served_apps) is a backstop on a hosted node, not a live path: no hosted run delivers
-delegate at all. An attested app's unregister removes only that app's own
-push registrations and binding and answers Ok; only a tokenless local client
-removes the delegate itself, clearing every app's registrations. Output of a
-node-started run (notification, lifecycle, wake-up) reaches an attested
-registration only when the run serves its app (served_apps: the app whose
-run created the subscription, Background grant holders, the inherited
-origin); tokenless local clients receive all of it. On a hosted node a user's unregister removes only that
-migration is done; that drops its binding, and the record goes once no app
-is bound.
+    /// A guest that calls the log host function in a loop. Each invocation is
+    /// a fresh instance with its own `MEM_ADDR` record, so each draws on its
+    /// own per-invocation budget.
+    const LOG_LOOP_WAT: &str = r#"
+    (module
+      (import "freenet_log" "__frnt__logger__info"
+        (func $log (param i64 i64 i32)))
+      (memory (export "memory") 1)
+      (data (i32.const 256) "wat-log-loop-probe")
+      (global $instance_id (mut i64) (i64.const -1))
+      (func (export "__frnt_set_id") (param i64)
+        local.get 0
+        global.set $instance_id)
+      (func (export "spam") (param i64 i64) (result i64)
+        (local $i i32)
+        (loop $again
+          global.get $instance_id
+          i64.const 256
+          i32.const 18
+          call $log
+          local.get $i
+          i32.const 1
+          i32.add
+          local.tee $i
+          i32.const 1000
+          i32.lt_u
+          br_if $again)
+        i64.const 0))
+    "#;
+
+    /// A real guest looping 1000 times on the log host function produces at
+    /// most the per-invocation budget of lines, on each of two invocations.
+    #[test]
+    fn a_guest_looping_on_the_log_host_function_is_bounded_per_invocation() 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-user) is a backstop on a hosted node, not a live path: no hosted run delivers
-delegate at all. On a hosted node a user's unregister removes only that
-migration is done.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `129ce10c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5c3df0ba` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

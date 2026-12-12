@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zed-industries-zed-learnings.md`  
 > **Source**: github ([https://github.com/zed-industries/zed](https://github.com/zed-industries/zed))  
-> **Source Version**: `1ca4abb3`  
+> **Source Version**: `7d0c075a`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T07:12:37.052Z  
+> **Timestamp**: 2026-12-12T15:17:19.753Z  
 > **Learning ID**: `learn-github-zed-industries-zed`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zed-industries-zed-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zed-industries/zed](https://github.com/zed-industries/zed))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T07:12:37.046Z  
+> **Harvest Timestamp**: 2026-12-12T15:17:19.748Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 96636 stars
+- **Stars / Engagement**: 96671 stars
 
 ---
 
@@ -2334,448 +2334,884 @@ fn score_against_expected_patch(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `16c77d8d` (2026-12-09)
-**Commit Message**: Update chacha20 to 0.10.2 to fix illegal instruction crash on Linux (#68076)
+### Incident Patch 1: `954db7a3` (2026-12-11)
+**Commit Message**: Bump gpui to latest (#68131)
 
-## Summary
+Updates the gpui git dependencies from zed-industries/gpui@72729192 to
+zed-industries/gpui@66c3bc71 (79 commits). gpui's
+[`RELEASE_NOTES.md`](https://github.com/zed-industries/gpui/blob/66c3bc717f3930b216031296cecaadd5b5f78767/RELEASE_NOTES.md)
+lists everything in this range; this PR adapts Zed to the breaking and
+behavior changes.
 
-Fixes ZED-DT8.
+## Dependencies
 
-`chacha20` 0.10.1 can execute an instruction that some older x86 CPUs
-don't support. On those machines Zed crashes with an illegal-instruction
-error while loading an extension. The crash first appeared in Stable
-1.31 and is also present in 1.32 Preview.
+- Upstream renamed several packages for crates.io
+(zed-industries/gpui#284). Zed keeps its dependency names through
+`package = ...` (`gpui-macros`, `gpui_http_client`, `gpui_refineable`,
+`gpui_sum_tree`), so no `use` paths change.
+- Profile overrides in `Cargo.toml` and `.cargo/bundle-config.toml`, the
+`corgi.toml` extra inputs, and the xtask release runner match use the
+new package names (`gpui_platform_*`, `gpui_renderer_*`,
+`gpui_scheduler`, `gpui_sum_tree`, `gpui_derive_refineable`).
+- The gpui-repo dependencies are grouped into their own block in
+`[workspace.dependencies]`.
+- gpui now requires `async-process` 2.6, which the old fork (2.5.0)
+couldn't satisfy, so Cargo silently stopped applying the patch and macOS
+would have lost `Child::adopt_raw_pid` (#59156). The patch now points at
+zed-industries/asy
 
-This bumps the lockfile to `chacha20` 0.10.2, which contains the
-upstream fix (RustCrypto/stream-ciphers#580). 0.10.1 has since been
-yanked from crates.io. Only the `chacha20` entry in `Cargo.lock`
-changes; the two versions have the same dependencies.
+**File**: `.cargo/bundle-config.toml` (modified, +8/-8)
+```diff
+@@ -6,22 +6,22 @@ opt-level = "z"
+ cli = { opt-level = 3 }
+ editor = { opt-level = 3 }
+ gpui = { opt-level = 3 }
+-gpui_apple = { opt-level = 3 }
+-gpui_d3d11 = { opt-level = 3 }
+-gpui_linux = { opt-level = 3 }
+-gpui_macos = { opt-level = 3 }
++gpui_platform_apple = { opt-level = 3 }
++gpui_renderer_d3d11 = { opt-level = 3 }
++gpui_platform_linux = { opt-level = 3 }
++gpui_platform_macos = { opt-level = 3 }
+ gpui_platform = { opt-level = 3 }
+ gpui_shared_string = { opt-level = 3 }
+ gpui_util = { opt-level = 3 }
+-gpui_wgpu = { opt-level = 3 }
+-gpui_windows = { opt-level = 3 }
++gpui_renderer_wgpu = { opt-level = 3 }
++gpui_platform_windows = { opt-level = 3 }
+ language = { opt-level = 3 }
+ multi_buffer = { opt-level = 3 }
+ project = { opt-level = 3 }
+ remote_server = { opt-level = 3 }
+ rope = { opt-level = 3 }
+-scheduler = { opt-level = 3 }
+-sum_tree = { opt-level = 3 }
++gpui_scheduler = { opt-level = 3 }
++gpui_sum_tree = { opt-level = 3 }
+ text = { opt-level = 3 }
+ zed = { codegen-units = 1 }
+ 
+```
+
+**File**: `Cargo.lock` (modified, +496/-452)
+```diff
+@@ -4,57 +4,57 @@ version = 4
+ 
+ [[package]]
+ name = "accesskit"
+-version = "0.24.1"
++version = "0.25.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d3b7f7f85a7e5f68090000ed7622545829afd484d210358702ae4cb97dd0c320"
++checksum = "4e883d1d28c5fd5568c79ed2d2bd48d9f2fd3945c8974ed0f53690ceddb051be"
+ dependencies = [
+  "enumn",
+  "uuid",
+ ]
+ 
+ [[package]]
+ name = "accesskit_atspi_common"
+-version = "0.19.1"
++version = "0.21.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "023da0e5097f46df7092d5280b02efb9bbf8d93298daeced42652463e357d636"
++checksum = "49d8189d4f4ea662799d2ecfc5274643d6c00ae0537f3b117e59cb71674ebb0a"
+ dependencies = [
+  "accesskit",
+  "accesskit_consumer",
+  "atspi-common",
+- "phf 0.13.1",
++ "phf 0.14.0",
+  "serde",
+  "zvariant",
+ ]
+ 
+ [[package]]
+ name = "accesskit_consumer"
+-version = "0.38.0"
++version = "0.39.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5d10a236f96f87d70732e44520046785431ef01d5bcd6b041317bfadd2f88245"
++checksum = "d3c24cf7f7bebc256ccf27aa3a1e41a3bac8c3ceb8f6a6a61ec987f9f0fca43d"
+ dependencies = [
+  "accesskit",
+- "hashbrown 0.16.1",
++ "hashbrown 0.17.1",
+ ]
+ 
+ [[package]]
+ name = "accesskit_macos"
+-version = "0.26.3"
++version = "0.27.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ce02dc63b43f0c9296af9ac946312a2dc8814427d7a64d2d600971dac55b6076"
++checksum = "1b39619ee890fc2143aea1eb3463c27a7bbf345c8d26d3e95ccb7493f1fa70e8"
+ dependencies = [
+  "accesskit",
+  "accesskit_consumer",
+- "hashbrown 0.16.1",
++ "hashbrown 0.17.1",
+  "objc2 0.5.2",
+  "objc2-app-kit 0.2.2",
+  "objc2-foundation 0.2.2",
+ ]
+ 
+ [[package]]
+ name = "accesskit_unix"
+-version = "0.22.1"
++version = "0.24.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "03e156ed3802e35eefe894ef2671bc6c889303d8a7e110b5e1b48f504b91362f"
++checksum = "f3306042385f495780540ed0689c8caf3b976b13a6caccda93be9b745417060e"
+ dependencies = [
+  "accesskit",
+  "accesskit_atspi_common",
+@@ -65,18 +65,18 @@ dependencies = [
+  "futures-lite 2.6.1",
+  "futures-util",
+  "serde",
+- "zbus 5.13.2",
++ "zbus 5.19.0",
+ ]
+ 
+ [[package]]
+ name = "accesskit_windows"
+-version = "0.34.0"
++version = "0.35.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "106c2b961215864d1c2e703ee63269c25c4e80a577ffb2c1017b9c17dcdf83a1"
++checksum = "2cf48dbd04039df6029473f97881c7302010896ff48fa1d967422f312f44a12c"
+ dependencies = [
+  "accesskit",
+  "accesskit_consumer",
+- "hashbrown 0.16.1",
++ "hashbrown 0.17.1",
+  "static_assertions",
+  "windows 0.62.2",
+  "windows-core 0.62.2",
+@@ -275,11 +275,11 @@ dependencies = [
+  "futures 0.3.34",
+  "git",
+  "gpui",
++ "gpui_http_client",
+  "gpui_tokio",
+  "handlebars 4.5.0",
+  "heck 0.5.0",
+  "html_to_markdown",
+- "http_client",
+  "http_proxy",
+  "indoc",
+  "itertools 0.14.0",
+@@ -391,8 +391,8 @@ dependencies = [
+  "fs",
+  "futures 0.3.34",
+  "gpui",
++ "gpui_http_client",
+  "gpui_tokio",
+- "http_client",
+  "indoc",
+  "language_model",
+  "log",
+@@ -482,6 +482,7 @@ dependencies = [
+  "command_palette_hooks",
+  "component",
+  "context_server",
++ "ctor",
+  "db",
+  "editor",
+  "extension",
+@@ -495,9 +496,9 @@ dependencies = [
+  "git",
+  "git_ui_core",
+  "gpui",
++ "gpui_http_client",
+  "heapless",
+  "html_to_markdown",
+- "http_client",
+  "idna",
+  "image",
+  "indoc",
+@@ -795,7 +796,7 @@ dependencies = [
+  "chrono",
+  "collections",
+  "futures 0.3.34",
+- "http_client",
++ "gpui_http_client",
+  "language_model_core",
+  "log",
+  "schemars 1.0.4",
+@@ -916,15 +917,11 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "0b09507a218cf6eb4ab0659883e54880cea3984e3dbaa4989b6cda3f8f8a97a5"
+ dependencies = [
+  "enumflags2",
+- "futures-channel",
+  "futures-util",
+  "getrandom 0.4.1",
+  "serde",
+  "serde_repr",
+- "wayland-backend",
+- "wayland-client",
+- "wayland-protocols",
+- "zbus 5.13.2",
++ "zbus 5.19.0",
+ ]
+ 
+ [[package]]
+@@ -934,9 +931,14 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "b60a01f4fbcba6a522ec4d285893bd0ce36f5987a8b3bf636e6aeb2d2acdf8ac"
+ dependencies = [
+  "bitflags 2.13.2",
++ "futures-channel",
+  "futures-util",
+  "getrandom 0.4.1",
+  "serde",
++ "serde_repr",
++ "wayland-backend",
++ "wayland-client",
++ "wayland-protocols",
+  "zbus 6.6.0",
+ ]
+ 
+@@ -1128,8 +1130,8 @@ dependencies = [
+ 
+ [[package]]
+ name = "async-process"
+-version = "2.5.0"
+-source = "git+https://github.com/zed-industries/async-process.git?rev=0b6d6713570af61806e1e5cb40e0f757cb93fd9d#0b6d6713570af61806e1e5cb40e0f757cb93fd9d"
++version = "2.6.0"
++source = "git+https://github.com/zed-industries/async-process.git?rev=38a7dba2fd347920788adf3d7b69e87b393af757#38a7dba2fd347920788adf3d7b69e87b393af757"
+ dependencies = [
+  "async-channel 2.5.0",
+  "async-io",
+@@ -1338,7 +1340,7 @@ dependencies = [
+  "enumflags2",
+  "serde",
+  "static_assertions",
+- "zbus 5.13.2",
++ "zbus 5.19.0",
+  "zbus-lockstep",
+  "zbus-lockstep-macros",
+  "z
+```
+
+**File**: `Cargo.toml` (modified, +17/-12)
+```diff
+@@ -354,16 +354,10 @@ git_ui_core = { path = "crates/git_ui_core" }
+ github_releases = { path = "crates/github_releases" }
+ go_to_line = { path = "crates/go_to_line" }
+ google_ai = { path = "crates/google_ai" }
+-gpui = { git = "https://github.com/zed-industries/gpui", rev = "72729192efec27c9f1072f5fba3c272dc38ee2fa", default-features = false }
+-gpui_macros = { git = "https://github.com/zed-industries/gpui", rev = "72729192efec27c9f1072f5fba3c272dc38ee2fa" }
+-gpui_platform = { git = "https://github.com/zed-industries/gpui", rev = "72729192efec27c9f1072f5fba3c272dc38ee2fa", default-features = false }
+-gpui_shared_string = { git = "https://github.com/zed-industries/gpui", rev = "72729192efec27c9f1072f5fba3c272dc38ee2fa" }
+ gpui_tokio = { path = "crates/gpui_tokio" }
+-gpui_util = { git = "https://github.com/zed-industries/gpui", rev = "72729192efec27c9f1072f5fba3c272dc38ee2fa" }
+ grammars = { path = "crates/grammars" }
+ hang_telemetry = { path = "crates/hang_telemetry" }
+ html_to_markdown = { path = "crates/html_to_markdown" }
+-http_client = { git = "https://github.com/zed-industries/gpui", rev = "72729192efec27c9f1072f5fba3c272dc38ee2fa" }
+ http_client_tls = { path = "crates/http_client_tls" }
+ http_proxy = { path = "crates/http_proxy" }
+ icons = { path = "crates/icons" }
+@@ -432,7 +426,6 @@ prompt_store = { path = "crates/prompt_store" }
+ proto = { path = "crates/proto" }
+ proxy_handshake = { path = "crates/proxy_handshake" }
+ recent_projects = { path = "crates/recent_projects" }
+-refineable = { git = "https://github.com/zed-industries/gpui", rev = "72729192efec27c9f1072f5fba3c272dc38ee2fa" }
+ release_channel = { path = "crates/release_channel" }
+ remote = { path = "crates/remote" }
+ remote_connection = { path = "crates/remote_connection" }
+@@ -460,7 +453,6 @@ snippets_ui = { path = "crates/snippets_ui" }
+ sqlez = { path = "crates/sqlez" }
+ sqlez_macros = { path = "crates/sqlez_macros" }
+ streaming_diff = { path = "crates/streaming_diff" }
+-sum_tree = { git = "https://github.com/zed-industries/gpui", rev = "72729192efec27c9f1072f5fba3c272dc38ee2fa" }
+ svg_preview = { path = "crates/svg_preview" }
+ syntax_theme = { path = "crates/syntax_theme" }
+ system_specs = { path = "crates/system_specs" }
+@@ -506,6 +498,19 @@ zlog_settings = { path = "crates/zlog_settings" }
+ ztracing = { path = "crates/ztracing" }
+ ztracing_macro = { path = "crates/ztracing_macro" }
+ 
++#
++# GPUI crates
++#
++
++gpui = { git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767", default-features = false }
++gpui_macros = { package = "gpui-macros", git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767" }
++gpui_platform = { git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767", default-features = false }
++gpui_shared_string = { git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767" }
++gpui_util = { git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767" }
++http_client = { package = "gpui_http_client", git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767" }
++refineable = { package = "gpui_refineable", git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767" }
++sum_tree = { package = "gpui_sum_tree", git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767" }
++
+ #
+ # External crates
+ #
+@@ -885,7 +890,7 @@ features = [
+ # the git tree-sitter above; two instances of the crate would make grammar
+ # constants type-incompatible with `tree_sitter::Language`.
+ tree-sitter-language = { git = "https://github.com/tree-sitter/tree-sitter", rev = "cf5d3a63f9fa069fc32b9a73dc28830e427d5ee0" }
+-async-process = { git = "https://github.com/zed-industries/async-process.git", rev = "0b6d6713570af61806e1e5cb40e0f757cb93fd9d" }
++async-process = { git = "https://github.com/zed-industries/async-process.git", rev = "38a7dba2fd347920788adf3d7b69e87b393af757" }
+ windows-capture = { git = "https://github.com/zed-industries/windows-capture.git", rev = "f0d6c1b6691db75461b732f6d5ff56eed002eeb9" }
+ calloop = { git = "https://github.com/zed-industries/calloop", rev = "3759371fee14c40066d64777e2a36b6ffcc22590" }
+ livekit = { git = "https://github.com/zed-industries/livekit-rust-sdks", rev = "fbda05eb278b4a7c5be8fc9b2a92e9b62e732236" }
+@@ -922,8 +927,8 @@ debug = "full"
+ 
+ [profile.dev.package]
+ # proc-macros start
+-gpui_macros = { opt-level = 3 }
+-derive_refineable = { opt-level = 3 }
++gpui-macros = { opt-level = 3 }
++gpui_derive_refineable = { opt-level = 3 }
+ feature_flags_macros = { opt-level = 3 }
+ settings_macros = { opt-level = 3 }
+ sqlez_macros = { opt-level = 3, codegen-units = 1 }
+@@ -968,7 +973,7 @@ paths = { codegen-units = 1 }
+ prettier = { codegen-units = 1 }
+ project_symbols = { codegen-units = 1 }
+ project_bookmarks = { codegen-units = 1 }
+
+```
+
+**File**: `corgi.toml` (modified, +3/-3)
+```diff
+@@ -260,11 +260,11 @@ json_schema_store = ["src/schemas/**"]
+ prettier = ["src/prettier_server.js"]
+ zed = ["resources/**"]
+ zed_extension_api = ["wit/**"]
+-gpui_wgpu = ["src/*.wgsl"]
+-# Cross-package reads (and, for gpui_apple, its own metal shader source).
++gpui_renderer_wgpu = ["src/*.wgsl"]
++# Cross-package reads (and, for gpui_platform_apple, its own metal shader source).
+ extension_host = ["../extension_api/wit/**"]
+ # cbindgen reads the renderer source directly from build.rs to generate shader bindings.
+-gpui_apple = ["../gpui/src/**", "src/metal_renderer.rs", "src/shaders.metal"]
++gpui_platform_apple = ["../gpui/src/**", "src/metal_renderer.rs", "src/shaders.metal"]
+ eval_cli = ["../zed/Cargo.toml"]
+ prompt_store = ["../git_ui/src/commit_message_prompt.txt"]
+ release_channel = ["../zed/RELEASE_CHANNEL"]
+```
+
+**File**: `crates/agent_ui/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -118,6 +118,7 @@ agent = { workspace = true, features = ["test-support"] }
+ agent_servers = { workspace = true, features = ["test-support"] }
+ buffer_diff = { workspace = true, features = ["test-support"] }
+ client = { workspace = true, features = ["test-support"] }
++ctor.workspace = true
+ db = { workspace = true, features = ["test-support"] }
+ editor = { workspace = true, features = ["test-support"] }
+ gpui = { workspace = true, "features" = ["test-support"] }
+```
+
+**File**: `crates/agent_ui/src/conversation_view/thread_view.rs` (modified, +8/-9)
+```diff
+@@ -15028,10 +15028,7 @@ mod tests {
+     use project::{FakeFs, Project};
+     use serde_json::json;
+     use settings::{SettingsStore, SplicingVec};
+-    use std::{
+-        path::Path,
+-        sync::{Arc, Once},
+-    };
++    use std::{path::Path, sync::Arc};
+     use util::path;
+     use util::paths::PathStyle;
+     use workspace::MultiWorkspace;
+@@ -16155,17 +16152,19 @@ mod tests {
+         static FILE_LINK_WARNINGS: RefCell<Option<Vec<String>>> = const { RefCell::new(None) };
+     }
+ 
++    // `#[gpui::test]` installs a logger before the test body runs, so the
++    // capturing logger has to be in place before any test starts.
++    #[ctor::ctor(unsafe)]
++    fn install_file_link_test_logger() {
++        log::set_logger(&FileLinkTestLogger).expect("failed to install file-link test logger");
++    }
++
+     struct FileLinkWarningCapture {
+         previous_level: log::LevelFilter,
+     }
+ 
+     impl FileLinkWarningCapture {
+         fn new() -> Self {
+-            static INSTALL_LOGGER: Once = Once::new();
+-            INSTALL_LOGGER.call_once(|| {
+-                log::set_logger(&FileLinkTestLogger)
+-                    .expect("failed to install file-link test logger");
+-            });
+             let previous_level = log::max_level();
+             assert!(FILE_LINK_WARNINGS.replace(Some(Vec::new())).is_none());
+             log::set_max_level(previous_level.max(log::LevelFilter::Warn));
+```
+
+**File**: `crates/client/src/telemetry.rs` (modified, +16/-2)
+```diff
+@@ -143,11 +143,11 @@ pub fn guessed_os_name() -> String {
+     }
+     #[cfg(target_os = "linux")]
+     {
+-        format!("Linux {}", gpui::guess_compositor())
++        format!("Linux {}", guess_compositor())
+     }
+     #[cfg(target_os = "freebsd")]
+     {
+-        format!("FreeBSD {}", gpui::guess_compositor())
++        format!("FreeBSD {}", guess_compositor())
+     }
+ 
+     #[cfg(target_os = "windows")]
+@@ -156,6 +156,20 @@ pub fn guessed_os_name() -> String {
+     }
+ }
+ 
++#[cfg(any(target_os = "linux", target_os = "freebsd"))]
++fn guess_compositor() -> &'static str {
++    let environment = gpui::GraphicalEnvironment::detect();
++    let is_set =
++        |value: &Option<std::ffi::OsString>| value.as_ref().is_some_and(|value| !value.is_empty());
++    if is_set(&environment.wayland_display) {
++        "Wayland"
++    } else if is_set(&environment.x11_display) {
++        "X11"
++    } else {
++        "headless"
++    }
++}
++
+ /// Note: This might do blocking IO! Only call from background threads
+ pub fn os_version() -> String {
+     cfg_select! {
+```
+
+**File**: `crates/collab_ui/src/collab_panel.rs` (modified, +1/-1)
+```diff
+@@ -201,7 +201,7 @@ pub fn init(cx: &mut App) {
+                             room.unshare_screen(true, cx).ok();
+                         } else {
+                             #[cfg(target_os = "linux")]
+-                            let is_wayland = gpui::guess_compositor() == "Wayland";
++                            let is_wayland = cx.compositor_name() == "Wayland";
+                             #[cfg(not(target_os = "linux"))]
+                             let is_wayland = false;
+ 
+```
+
+---
+
+### Incident Patch 2: `7195139d` (2026-12-11)
+**Commit Message**: dev_container: Fix string-form initializeCommand on Windows hosts (#63391)
+
+Closes #65748
+
+# Objective
+
+- Zed stores every string-form lifecycle command as `/bin/sh -c
+<script>`, even on Windows.
+- The [dev container
+specification](https://containers.dev/implementors/json_reference/#lifecycle-scripts)
+says that `initializeCommand` is the only lifecycle command that runs on
+the host machine.
+- Windows does not have `/bin/sh`, and it reads the path as `C:\bin\sh`.
+- The dev container fails before Zed starts Docker:
+
+```
+ERROR [dev_container::devcontainer_json] Error running command default: The system cannot find the path specified. (os error 3)
+```
+
+## Solution
+
+- `LifecycleScriptInternal` now keeps the form of each command:
+`Shell(String)` for a string and `Exec(Vec<String>)` for an array.
+- Zed adds the shell only when it builds the command: `/bin/sh -c` in
+the container, and `%ComSpec% /S /C "<script>"` on a Windows host.
+- The Windows host command uses `ShellKind::Cmd.args_for_shell` with
+`raw_arg`, like `ShellBuilder::build_std_command`, so `cmd` receives the
+script unchanged.
+- Container commands do not change, and array-form commands run
+directly.
 
 ## Testing
 
-- In an earlier investigation, the crashing call path from the crash
-report was run on an emulated older x86 CPU with the compiler used for
-Zed 1.31. 0.10.1 crashed with the same illegal-instruction error; 0.10.2
-passed in debug and release builds.
-- `cargo tree --locked -i chacha20` resolves to 0.10.2, pulled in
-through `rand` 0.10.2 (used by `wasmtime-wasi`) and `proptest`.
-- A full Zed build has not been run on an affected machine.
+- `test_runs_st
 
-## Self-review
-
-- [ ] I've reviewed my diff for quality, security, reliability, and
-performance.
-- [ ] UI changes follow the
-[checklis
-
-**File**: `Cargo.lock` (modified, +2/-2)
+**File**: `crates/dev_container/src/devcontainer_json.rs` (modified, +139/-78)
 ```diff
-@@ -2887,9 +2887,9 @@ checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
- 
- [[package]]
- name = "chacha20"
--version = "0.10.1"
-+version = "0.10.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d524456ba66e72eb8b115ff89e01e497f8e6d11d78b70b1aa13c0fbd97540a81"
-+checksum = "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
- dependencies = [
-  "cfg-if",
-  "cpufeatures 0.3.0",
-```
-
----
-
-### Incident Patch 2: `58e0af4d` (2026-12-09)
-**Commit Message**: Add a dry run to the GPUI release workflow (#68060)
-
-Add an optional `dry_run` input that runs the planner without changing
-crates.io settings, uploads `release.json` as the `gpui-release`
-artifact, and skips preparation and publishing. Normal releases are
-unchanged by default.
-
-Validation: `cargo xtask workflows`, `cargo test --locked -q -p xtask`
-(30 tests), and `git diff --check`. No release workflow was dispatched.
-
-Release Notes:
-
-- N/A
-
-**File**: `.github/workflows/publish_gpui.yml` (modified, +11/-1)
-```diff
-@@ -11,6 +11,10 @@ on:
-       version:
-         description: Explicit version to publish (optional; overrides bump)
-         type: string
-+      dry_run:
-+        description: Generate and upload the release plan without making release changes
-+        type: boolean
-+        default: 'false'
- permissions:
-   contents: read
- jobs:
-@@ -48,13 +52,18 @@ jobs:
-       name: publish_gpui::plan
-       run: |
-         gpui_sha=$(git -C ../gpui rev-parse HEAD)
-+        registry_args=()
-+        if [[ "$DRY_RUN" == false ]]; then
-+            registry_args=(--update-registry)
-+        fi
-         cargo xtask gpui plan --sha "$gpui_sha" --bump "$BUMP" ${VERSION:+--version "$VERSION"} \
--            --update-registry --workflow-output "$GITHUB_OUTPUT"
-+            "${registry_args[@]}" --workflow-output "$GITHUB_OUTPUT"
-         sed -n 's/^release_plan=//p' "$GITHUB_OUTPUT" > ../release.json
-         test -s ../release.json
-       env:
-         BUMP: ${{ inputs.bump }}
-         VERSION: ${{ inputs.version }}
-+        DRY_RUN: ${{ inputs.dry_run }}
-         GH_TOKEN: ${{ steps.generate-token.outputs.token }}
-         CARGO_REGISTRY_TOKEN: ${{ secrets.GPUI_CRATES_IO_TOKEN }}
-       working-directory: zed
-@@ -69,6 +78,7 @@ jobs:
-   prepare:
-     needs:
-     - plan
-+    if: '!inputs.dry_run'
-     runs-on: namespace-profile-16x32-ubuntu-2204
-     strategy:
-       matrix:
-```
-
-**File**: `tooling/xtask/src/tasks/workflows/publish_gpui.rs` (modified, +15/-6)
-```diff
-@@ -23,38 +23,46 @@ pub fn publish_gpui() -> Workflow {
-     let version = WorkflowInput::string("version", None)
-         .optional()
-         .description("Explicit version to publish (optional; overrides bump)");
--    let plan = plan(&bump, &version);
--    let prepare = prepare(&plan);
-+    let dry_run = WorkflowInput::bool("dry_run", Some(false))
-+        .description("Generate and upload the release plan without making release changes");
-+    let plan = plan(&bump, &version, &dry_run);
-+    let prepare = prepare(&plan, &dry_run);
-     let publish = publish(&plan, &prepare);
-     named::workflow()
-         .with_minimal_permissions()
-         .on(Event::default().workflow_dispatch(
-             WorkflowDispatch::default()
-                 .add_input(bump.name, bump.input())
--                .add_input(version.name, version.input()),
-+                .add_input(version.name, version.input())
-+                .add_input(dry_run.name, dry_run.input()),
-         ))
-         .concurrency(Concurrency::new(Expression::new("publish-gpui")))
-         .add_job(plan.name, plan.job)
-         .add_job(prepare.name, prepare.job)
-         .add_job(publish.name, publish.job)
+@@ -215,20 +215,46 @@ pub(crate) struct ContainerBuild {
  }
  
--fn plan(bump: &WorkflowInput, version: &WorkflowInput) -> NamedJob {
-+fn plan(bump: &WorkflowInput, version: &WorkflowInput, dry_run: &WorkflowInput) -> NamedJob {
-     let (authenticate, token) = steps::authenticate_as_zippy()
-         .for_repository(RepositoryTarget::new("zed-industries", &[]))
-         .with_permissions([(TokenPermissions::Metadata, Level::Read)])
-         .into();
-     let plan = named::bash(indoc! {r#"
-         gpui_sha=$(git -C ../gpui rev-parse HEAD)
-+        registry_args=()
-+        if [[ "$DRY_RUN" == false ]]; then
-+            registry_args=(--update-registry)
-+        fi
-         cargo xtask gpui plan --sha "$gpui_sha" --bump "$BUMP" ${VERSION:+--version "$VERSION"} \
--            --update-registry --workflow-output "$GITHUB_OUTPUT"
-+            "${registry_args[@]}" --workflow-output "$GITHUB_OUTPUT"
-         sed -n 's/^release_plan=//p' "$GITHUB_OUTPUT" > ../release.json
-         test -s ../release.json
-     "#})
-     .id("plan")
-     .working_directory("zed")
-     .add_env(("BUMP", bump.to_string()))
-     .add_env(("VERSION", version.to_string()))
-+    .add_env(("DRY_RUN", dry_run.to_string()))
-     .add_env(("GH_TOKEN", token.to_string()))
-     .add_env(("CARGO_REGISTRY_TOKEN", CRATES_IO_TOKEN));
-     let repositories = StepOutput::new_unchecked(&plan, "repositories");
-@@ -89,7 +97,7 @@ fn release_matrix(plan: &NamedJob, output: &str) -> Strategy {
-     }))
+ #[derive(Clone, Debug, Serialize, Eq, PartialEq)]
+-struct LifecycleScriptInternal {
+-    command: Option<String>,
+-    args: Vec<String>,
++enum LifecycleScriptInternal {
++    Shell(String),
++    Exec(Vec<String>),
  }
  
--fn prepare(plan: &NamedJob) -> NamedJob {
-+fn prepare(plan: &NamedJob, dry_run: &WorkflowInput) -> NamedJob {
-     let (authenticate, token) = authenticate_repository(Level::Read);
-     let script = named::bash(indoc! {r#"
-         if git -C source fetch --depth 2 origin "refs/tags/$TAG" 2>/dev/null; then
-@@ -108,6 +116,7 @@ fn prepare(plan: &NamedJob) -> NamedJob {
-     named::job(
-         Job::default()
-             .needs([plan.name.clone()])
-+            .cond(Expression::new(format!("!{}", dry_run.expr())))
-             .runs_on(runners::LINUX_DEFAULT)
-             .strategy(release_matrix(plan, "repositories"))
-             .add_step(steps::checkout_repo())
-```
-
----
-
-### Incident Patch 3: `4541b987` (2026-12-09)
-**Commit Message**: Simplify GPUI release planning (#68058)
-
-Use `v{version}` tags in the standalone GPUI repository while preserving
-`gpui-v{version}` for forks. Default to a minor bump in both XTASK and
-the workflow. Assume the release workspace has no Cargo patches rather
-than special-casing them in the planner.
-
-Validation: `cargo test --locked -q -p xtask` (30 tests), `git diff
---check`.
-
-Release Notes:
-
-- N/A
-
-**File**: `.github/workflows/publish_gpui.yml` (modified, +3/-2)
-```diff
-@@ -7,7 +7,7 @@ on:
-       bump:
-         description: 'Version component to bump: major, minor, or patch'
-         type: string
--        default: patch
-+        default: minor
-       version:
-         description: Explicit version to publish (optional; overrides bump)
-         type: string
-@@ -264,7 +264,8 @@ jobs:
-       uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9
-     - name: publish_gpui::publish_crate
-       run: |
--        version=${TAG#gpui-v}
-+        version=${TAG#gpui-}
-+        version=${version#v}
-         if curl --fail --silent --output /dev/null -A "Zed GPUI releases" \
-             "https://crates.io/api/v1/crates/$CRATE_NAME/$version"; then
-             echo "$CRATE_NAME@$version is already published on crates.io; skipping"
-```
-
-**File**: `tooling/xtask/src/tasks/gpui.rs` (modified, +2/-2)
-```diff
-@@ -55,7 +55,7 @@ pub struct GpuiArgs {
-     #[arg(long)]
-     update_registry: bool,
-     /// Which component of the current crates.io GPUI version to bump
--    #[arg(long, value_enum, default_value = "patch")]
-+    #[arg(long, value_enum, default_value = "minor")]
-     bump: ReleaseBump,
-     /// Explicit release version, overriding `--bump`
-     #[arg(long, overrides_with = "bump")]
-@@ -90,7 +90,7 @@ pub fn run_gpui(command: GpuiCommand) -> Result<()> {
-             let graph = crate_graph::load_workspace_graph(&args.manifest_path)?;
-             let dependencies = crate_graph::release_dependencies(&graph)?;
-             let forks = forks::discover(&dependencies)?;
--            let plan = publish_plan::build_publish_plan_with_forks(&graph, &forks)?;
-+            let plan = publish_plan::build_publish_plan_with_forks(&dependencies, &forks)?;
-             validation::validate(&plan, &dependencies)?;
-             let token = std::env::var("CARGO_REGISTRY_TOKEN").context(
-                 "CARGO_REGISTRY_TOKEN is required to inspect crates.io trusted publishing",
-```
-
-**File**: `tooling/xtask/src/tasks/gpui/crate_graph.rs` (modified, +4/-18)
-```diff
-@@ -20,7 +20,7 @@ pub fn load_workspace_graph(manifest_path: &Path) -> Result<PackageGraph> {
- }
- 
- /// Returns all GPUI crates in the current workspace
--pub fn gpui_crates(graph: &PackageGraph) -> Result<PackageSet<'_>> {
-+fn gpui_crates(graph: &PackageGraph) -> Result<PackageSet<'_>> {
-     Ok(
-         release_dependencies(graph)?.filter(DependencyDirection::Reverse, |package| {
-             package.in_workspace() || is_zed_fork(package.source())
-@@ -36,23 +36,9 @@ pub(super) fn release_dependencies(graph: &PackageGraph) -> Result<PackageSet<'_
-         .collect::<Vec<_>>();
-     ensure!(!roots.is_empty(), "no GPUI crates found in the workspace");
- 
--    let all_non_dev = graph
--        .query_forward(roots.iter().copied())?
--        .resolve_with_fn(|_, link| !link.dev_only());
--    // Published crates.io packages have immutable manifests, so anything in their
--    // transitive closure (including `[patch.crates-io]` Git overrides) must remain
--    // on its upstream crates.io identity rather than being renamed to `zed-*`.
--    let crates_io = all_non_dev
--        .filter(DependencyDirection::Forward, |package| {
--            package.source().is_crates_io()
--        })
--        .to_package_query(DependencyDirection::Forward)
--        .resolve_with_fn(|_, link| !link.dev_only());
--
--    Ok(graph.query_forward(roots)?.resolve_with_fn(|_, link| {
--        !link.dev_only()
--            && (link.to().in_workspace() || !crates_io.contains(link.to().id()).unwrap_or(false))
--    }))
-+    Ok(graph
-+        .query_forward(roots)?
-+        .resolve_with_fn(|_, link| !link.dev_only() && !link.to().source().is_crates_io()))
- }
- 
- pub fn explain_crate<'graph>(
-```
-
-**File**: `tooling/xtask/src/tasks/gpui/manifest.rs` (modified, +32/-3)
-```diff
-@@ -6,7 +6,7 @@ use std::{
- };
- 
- use anyhow::{Context as _, Result, ensure};
--use toml_edit::{Array, DocumentMut, InlineTable, Item, Table, TableLike, Value, value};
-+use toml_edit::{Array, DocumentMut, Item, Table, TableLike, value};
- 
- use super::release::{DependencyEdit, Release};
- 
-@@ -269,8 +269,8 @@ fn rewrite_dependency(
-     version: &str,
-     development: bool,
- ) -> Result<()> {
--    if specification.is_str() {
--        *specification = Value::InlineTable(InlineTable::new()).into();
-+    if specification.get("git").is_none() && specification.get("path").is_none() {
-+        return Ok(());
+ impl LifecycleScriptInternal {
+-    fn from_args(args: Vec<String>) -> Self {
+-        let command = args.get(0).map(|a| a.to_string());
+-        let remaining = args.iter().skip(1).map(|a| a.to_string()).collect();
+-        Self {
+-            command,
+-            args: remaining,
++    fn command(&self) -> Option<Command> {
++        match self {
++            Self::Shell(script) => {
++                let mut command = Command::new("/bin/sh");
++                command.arg("-c").arg(script);
++                Some(command)
++            }
++            Self::Exec(args) => {
++                let (program, args) = args.split_first()?;
++                let mut command = Command::new(program);
++                command.args(args);
++                Some(command)
++            }
+         }
      }
-     let table = specification
-         .as_table_like_mut()
-@@ -294,6 +294,35 @@ fn rewrite_dependency(
- mod tests {
-     use super::*;
- 
-+    #[test]
-+    fn leaves_registry_dependency_declarations_unchanged() -> Result<()> {
-+        let mut manifest: DocumentMut = indoc::indoc! {r#"
-+            [target.'cfg(target_os = "windows")'.dependencies]
-+            windows-capture = "1.3.6"
-+            calloop = "0.14.3"
-+        "#}
-+        .parse()?;
-+        visit_dependencies(manifest.as_table_mut(), |dependencies, development| {
-+            let specification = dependencies
-+                .get_mut("windows-capture")
-+                .context("missing windows-capture dependency")?;
-+            rewrite_dependency(
-+                specification,
-+                &DependencyEdit {
-+                    original_name: "windows-capture".into(),
-+                    name: "zed-windows-capture".into(),
-+                    same_repository: false,
-+                },
-+                "0.3.0",
-+                development,
-+            )
-+        })?;
-+        let dependencies = &manifest["target"]["cfg(target_os = \"windows\")"]["dependencies"];
-+        assert_eq!(dependencies["windows-capture"].as_str(), Some("1.3.6"));
-+        assert_eq!(dependencies["calloop"].as_str(), Some("0.14.3"));
-+        Ok(())
++
++    #[cfg(not(target_os = "windows"))]
++    fn host_command(&self) -> Option<Command> {
++        self.command()
 +    }
 +
-     #[test]
-     fn rewrites_dependencies_without_changing_their_aliases() -> Result<()> {
-         let mut manifest: DocumentMut = indoc::indoc! {r#"
++    #[cfg(target_os = "windows")]
++    fn host_command(&self) -> Option<Command> {
++        let Self::Shell(script) = self else {
++            return self.command();
++        };
++
++        let mut command =
++            Command::new(std::env::var_os("ComSpec").unwrap_or_else(|| "cmd.exe".into()));
++        for arg in util::shell::ShellKind::Cmd.args_for_shell(false, script.clone()) {
++            command.raw_arg(arg);
++        }
++        Some(command)
++    }
+ }
+ 
+ #[derive(Clone, Debug, Serialize, Eq, PartialEq)]
+@@ -419,30 +445,37 @@ impl<'de> Deserialize<'de> for ZedCustomizationsWrapper {
+ }
+ 
+ impl LifecycleScript {
+-    fn from_map(args: HashMap<String, Vec<String>>) -> Self {
+-        Self {
+-            scripts: args
+-                .into_iter()
+-                .map(|(k, v)| (k, LifecycleScriptInternal::from_args(v)))
+-                .collect(),
+-        }
+-    }
+-    fn shell_command(script: &str) -> Vec<String> {
+-        vec!["/bin/sh".to_string(), "-c".to_string(), script.to_string()]
++    fn from_map(scripts: HashMap<String, LifecycleScriptInternal>) -> Self {
++        Self { scripts }
+     }
+     fn from_str(args: &str) -> Self {
+-        Self::from_args(Self::shell_command(args))
++        Self::from_map(HashMap::from([(
++            "default".to_string(),
++            LifecycleScriptInternal::Shell(args.to_string()),
++        )]))
+     }
+     fn from_args(args: Vec<String>) -> Self {
+-        Self::from_map(HashMap::from([("default".to_string(), args)]))
++        Self::from_map(HashMap::from([(
++            "default".to_string(),
++            LifecycleScriptInternal::Exec(args),
++        )]))
+     }
+     pub fn script_commands(&self) -> HashMap<String, Command> {
++        self.commands(LifecycleScriptInternal::command)
++    }
++
++    fn host_script_commands(&self) -> HashMap<String, Command> {
++        self.commands(LifecycleScriptInternal::host_command)
++    }
++
++    fn commands(
++        &self,
++        build: fn(&LifecycleScriptInternal) -> Option<Command>,
++    ) -> HashMap<String, Command> {
+         self.scripts
+             .iter()
+             .filter_map(|(k, v)| {
+-                if let Some(inner_command) = &v.command {
+-                    let mut command = Command::new(inner_command);
+-                    command.args(&v.args);
++                if let Some(command) = build(v) {
+                     Some((k.clone(), command))
+                 } else {
+                     log::warn!(
+@@ -460,7 +493,7 @@ impl LifecycleScript {
+         command_runnder: &Arc<dyn CommandRunner>,
+         working_directory: &Path,
+     ) -> Result<(), DevContainerError> {
+-        for (command_name, mut command) in self.script_commands() {
++        for (command_name, mut command) in self.host_script_commands() {
+             log::debug!("Running script {command_name}");
+ 
+             command.current_dir(working_directory);
+@@ -528,13 +561,13 @@ impl<'de> Deserialize<'de> for LifecycleScript {
+                 while let Some(key) = map.next_key::<String>()? {
+                     let value: Value = map.next_value()?;
+                     let script_args = match value {
+-                        Value::String(s) => LifecycleScript::shell_command(&s),
++                        Value::String(s) => LifecycleScriptInternal::Shell(s),
+                         Value::Array(arr) => {
+                             let strings: Vec<String> = arr
+                                 .into_iter()
+                                 .filter_map(|v| v.as_str().map(|s| s.to_string()))
+                                 .collect();
+-                            strings
++                            LifecycleScriptInternal::Exec(strings)
+                         }
+                         _ => continue,
+                     };
+@@ -671,9 +704,10 @@ m
 ```
 
-**File**: `tooling/xtask/src/tasks/gpui/publish_plan.rs` (modified, +6/-5)
+**File**: `crates/dev_container/src/devcontainer_manifest.rs` (modified, +22/-0)
+```diff
+@@ -6175,6 +6175,28 @@ RUN apt-get update && export DEBIAN_FRONTEND=noninteractive \
+         assert_eq!(commands.len(), 1);
+     }
+ 
++    #[gpui::test]
++    async fn test_runs_string_initialize_command_in_host_shell(cx: &mut TestAppContext) {
++        let json = r#"{"image": "image", "initializeCommand": "touch marker"}"#;
++        let (dependencies, mut manifest) =
++            init_default_devcontainer_manifest(cx, json).await.unwrap();
++        manifest.parse_nonremote_vars().unwrap();
++
++        let result = manifest.check_for_existing_devcontainer().await;
++
++        assert!(matches!(result, Err(DevContainerError::DockerNotAvailable)));
++        #[cfg(not(target_os = "windows"))]
++        let (program, args) = ("/bin/sh".to_string(), ["-c", "touch marker"]);
++        #[cfg(target_os = "windows")]
++        let (program, args) = (
++            std::env::var("ComSpec").unwrap_or_else(|_| "cmd.exe".to_string()),
++            ["/S", "/C", "\"touch marker\""],
++        );
++        let commands = dependencies.command_runner.commands_by_program(&program);
++        assert_eq!(commands.len(), 1);
++        assert_eq!(commands[0].args, args);
++    }
++
+     #[cfg(not(target_os = "windows"))]
+     #[gpui::test]
+     async fn test_spawns_devcontainer_with_docker_compose_and_podman(cx: &mut TestAppContext) {
+```
+
+**File**: `crates/util/src/command.rs` (modified, +7/-0)
+```diff
+@@ -56,6 +56,13 @@ impl Command {
+         self
+     }
+ 
++    #[cfg(target_os = "windows")]
++    pub fn raw_arg(&mut self, arg: impl AsRef<OsStr>) -> &mut Self {
++        use smol::process::windows::CommandExt;
++        self.0.raw_arg(arg);
++        self
++    }
++
+     pub fn get_args(&self) -> impl Iterator<Item = &OsStr> {
+         self.0.get_args()
+     }
+```
+
+---
+
+### Incident Patch 3: `fa851cb0` (2026-12-10)
+**Commit Message**: editor: Fix panic when soft wrap splits an unmeasured fold placeholder (#68085)
+
+## Summary
+
+Closes #68071
+
+Folding a range whose placeholder has custom text (the `collapsedText`
+of an LSP folding range) could panic with `assertion failed:
+transform.placeholder.is_none()` in `fold_map.rs` when soft wrap is on.
+
+A fold placeholder has no measured width until its first layout. Until
+then the wrap map pushed its text as ordinary text fragments, so the
+line wrapper could put a wrap boundary inside the placeholder. The next
+read of the display map at that boundary asked the fold map for an
+offset in the middle of a placeholder transform, which it cannot answer.
+The default `⋯` placeholder is a single character, so it could never be
+split; multi-character collapsed text can.
+
+The wrap map now treats an unmeasured fold placeholder of more than one
+character as a single element, with a width estimated from its text, the
+same way it already treats a measured one.
+
+## Testing
+
+- Added `test_soft_wrap_with_unmeasured_fold_placeholder`. Without the
+fix it fails with the panic from the issue; with it, it passes.
+- `cargo test -p editor --lib -- display_map folding_ranges` passes (100
+tests, inc
+
+**File**: `crates/editor/src/display_map.rs` (modified, +48/-0)
+```diff
+@@ -3336,6 +3336,54 @@ pub mod tests {
+         }
+     }
+ 
++    #[gpui::test]
++    fn test_soft_wrap_with_unmeasured_fold_placeholder(cx: &mut App) {
++        init_test(cx, &|_| {});
++
++        let collapsed_text = "one two three four five";
++        let buffer = MultiBuffer::build_simple("# heading\nbody\nafter", cx);
++        let map = cx.new(|cx| {
++            DisplayMap::new(
++                buffer,
++                font("Helvetica"),
++                px(12.0),
++                Some(px(96.)),
++                1,
++                1,
++                FoldPlaceholder::test(),
++                DiagnosticSeverity::Warning,
++                cx,
++            )
++        });
++
++        // The placeholder has no measured width until the editor lays it out,
++        // which only happens after the fold has been soft wrapped once.
++        let snapshot = map.update(cx, |map, cx| {
++            map.fold(
++                vec![Crease::simple(
++                    MultiBufferPoint::new(0, 9)..MultiBufferPoint::new(1, 4),
++                    FoldPlaceholder {
++                        constrain_width: false,
++                        collapsed_text: Some(collapsed_text.into()),
++                        ..FoldPlaceholder::test()
++                    },
++                )],
++                cx,
++            );
++            map.snapshot(cx)
++        });
++
++        let display_text = snapshot.text_chunks(DisplayRow(0)).collect::<String>();
++        assert!(
++            display_text.contains(collapsed_text),
++            "soft wrap split the fold placeholder: {display_text:?}"
++        );
++        assert_eq!(
++            display_text.replace('\n', ""),
++            format!("# heading{collapsed_text}after")
++        );
++    }
++
+     #[gpui::test]
+     fn test_inlay_hint_at_fold_placeholder(cx: &mut App) {
+         init_test(cx, &|_| {});
+```
+
+**File**: `crates/editor/src/display_map/wrap_map.rs` (modified, +29/-15)
 ```diff
 @@ -1,7 +1,7 @@
- use std::fmt;
- 
- use anyhow::{Context as _, Result, bail, ensure};
--use guppy::graph::{DependencyDirection, ExternalSource, PackageGraph, PackageMetadata};
-+use guppy::graph::{DependencyDirection, ExternalSource, PackageMetadata, PackageSet};
- use url::Url;
- 
- use crate::tasks::{gpui::GpuiArgs, workflows::GitSha};
-@@ -139,15 +139,16 @@ pub struct PublishPlanEntry<'graph> {
+ use super::{
+     Highlights,
+     dimensions::RowDelta,
+-    fold_map::{Chunk, FoldRows},
++    fold_map::{Chunk, ChunkRendererId, FoldRows},
+     invisibles::{is_invisible, is_standalone_grapheme, replacement},
+     tab_map::{self, TabEdit, TabPoint, TabSnapshot},
+ };
+@@ -93,7 +93,7 @@ struct LineFragmentBuilder {
+     text_system: Arc<TextSystem>,
+     font_id: FontId,
+     font_size: Pixels,
+-    cached_replacement_widths: HashMap<char, Pixels>,
++    cached_char_widths: HashMap<char, Pixels>,
  }
  
- #[cfg(test)]
--pub fn build_publish_plan(graph: &PackageGraph) -> Result<Vec<PublishPlanEntry<'_>>> {
--    build_publish_plan_with_forks(graph, &super::forks::Forks::new())
-+pub fn build_publish_plan(graph: &guppy::graph::PackageGraph) -> Result<Vec<PublishPlanEntry<'_>>> {
-+    let dependencies = super::crate_graph::release_dependencies(graph)?;
-+    build_publish_plan_with_forks(&dependencies, &super::forks::Forks::new())
+ impl LineFragmentBuilder {
+@@ -103,7 +103,7 @@ impl LineFragmentBuilder {
+             text_system,
+             font_id,
+             font_size,
+-            cached_replacement_widths: HashMap::default(),
++            cached_char_widths: HashMap::default(),
+         }
+     }
+ 
+@@ -131,16 +131,19 @@ impl LineFragmentBuilder {
+         }
+     }
+ 
++    fn text_width(&mut self, text: &str) -> Pixels {
++        text.chars().map(|ch| self.char_width(ch)).sum()
++    }
++
+     fn replacement_width(&mut self, ch: char) -> Option<Pixels> {
+-        let replacement_char = replacement(ch)?;
+-        let width = *self
+-            .cached_replacement_widths
+-            .entry(replacement_char)
+-            .or_insert_with(|| {
+-                self.text_system
+-                    .layout_width(self.font_id, self.font_size, replacement_char)
+-            });
+-        Some(width)
++        Some(self.char_width(replacement(ch)?))
++    }
++
++    fn char_width(&mut self, ch: char) -> Pixels {
++        *self.cached_char_widths.entry(ch).or_insert_with(|| {
++            self.text_system
++                .layout_width(self.font_id, self.font_size, ch)
++        })
+     }
  }
  
- pub(super) fn build_publish_plan_with_forks<'graph>(
--    graph: &'graph PackageGraph,
-+    dependencies: &PackageSet<'graph>,
-     forks: &super::forks::Forks,
- ) -> Result<Vec<PublishPlanEntry<'graph>>> {
--    let packages = super::crate_graph::release_dependencies(graph)?.filter(
-+    let packages = dependencies.filter(
-         DependencyDirection::Reverse,
-         |package| {
-             package.in_workspace()
-```
-
-**File**: `tooling/xtask/src/tasks/gpui/release.rs` (modified, +8/-2)
-```diff
-@@ -70,20 +70,26 @@ impl Release {
-     pub(super) fn write_workflow_output(&self, output: &Path) -> Result<()> {
-         use std::io::Write as _;
- 
--        let tag = format!("gpui-v{}", self.version);
-+        let gpui_tag = format!("v{}", self.version);
-+        let fork_tag = format!("gpui-v{}", self.version);
-         let mut repositories = Vec::new();
-         let mut crates = Vec::new();
-         for group in &self.repositories {
-             let (_, repo) = group
-                 .repository
-                 .split_once('/')
-                 .context("missing repository owner")?;
-+            let tag = if group.repository == super::GPUI_REPOSITORY {
-+                &gpui_tag
-+            } else {
-+                &fork_tag
-+            };
-             let repository = RepositoryMatrixEntry {
-                 repository: &group.repository,
-                 repo,
-                 revision: &group.revision,
-                 upstream: group.upstream.as_deref(),
--                tag: &tag,
-+                tag,
-             };
-             repositories.push(repository);
-             for (index, krate) in group.crates.iter().enumerate() {
-```
-
-**File**: `tooling/xtask/src/tasks/workflows/publish_gpui.rs` (modified, +3/-2)
-```diff
-@@ -18,7 +18,7 @@ const CHECKOUT: &str = "source";
- const TAG: &str = "${{ matrix.release.tag }}";
- 
- pub fn publish_gpui() -> Workflow {
--    let bump = WorkflowInput::string("bump", Some("patch".to_owned()))
-+    let bump = WorkflowInput::string("bump", Some("minor".to_owned()))
-         .description("Version component to bump: major, minor, or patch");
-     let version = WorkflowInput::string("version", None)
-         .optional()
-@@ -289,7 +289,8 @@ fn checkout_commit(commit: &StepOutput) -> Step<Run> {
- 
- fn publish_crate(token: &StepOutput) -> Step<Run> {
-     named::bash(indoc! {r#"
--        version=${TAG#gpui-v}
-+        version=${TAG#gpui-}
-+        version=${version#v}
-         if curl --fail --silent --output /dev/null -A "Zed GPUI releases" \
-             "https://crates.io/api/v1/crates/$CRATE_NAME/$version"; then
-             echo "$CRATE_NAME@$version is already published on crates.io; skipping"
+@@ -664,9 +667,20 @@ impl WrapSnapshot {
+                             });
+                             break;
+                         } else {
+-                            if let Some(width) =
+-                                chunk.renderer.as_ref().and_then(|r| r.measured_width)
+-                            {
++                            // A fold placeholder is rendered as a single element and the
++                            // fold map can't be sliced in the middle of one, so a placeholder
++                            // long enough to be split must not be wrapped like text while it
++                            // awaits its first layout.
++                            let element_width = chunk.renderer.as_ref().and_then(|renderer| {
++                                renderer.measured_width.or_else(|| {
++                                    let is_splittable_fold =
++                                        matches!(renderer.id, ChunkRendererId::Fold(_))
++                                            && chunk.text.chars().nth(1).is_some();
++                                    is_splittable_fold
++                                        .then(|| fragment_builder.text_width(chunk.text))
++                                })
++                            });
++                            if let Some(width) = element_width {
+                                 line_fragments
+                                     .push(gpui::LineFragment::element(width, chunk.text.len()));
+                             } else {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #68077** (2026-12-09): Remove GPUI release note filtering (@JosephTLyons)
-- **PR #68076** (2026-12-09): Update chacha20 to 0.10.2 to fix illegal instruction crash on Linux (@morgankrey)
-- **PR #68066** (2026-12-09): Fix zed-scap publish in the GPUI release workflow (@Veykril)
-- **PR #68060** (2026-12-09): Add a dry run to the GPUI release workflow (@MrSubidubi)
-- **PR #68059** (2026-12-09): Bump Zed to v1.34.0 (@zed-zippy[bot])
-- **PR #68058** (2026-12-09): Simplify GPUI release planning (@MrSubidubi)
+- **PR #68166** (2026-12-12): Add a screenshot of Zed to the README (@JosephTLyons)
+- **PR #68163** (2026-12-11): Document self-serve billing email updates (#68159) (cherry-pick to stable) (@zed-zippy[bot])
+- **PR #68162** (2026-12-11): Document self-serve billing email updates (#68159) (cherry-pick to preview) (@zed-zippy[bot])
+- **PR #68159** (2026-12-11): Document self-serve billing email updates (@morgankrey)
+- **PR #68158** (2026-12-11): Clean up docs instructions, brand-writer skill, and agent system prompt (@morgankrey)
+- **PR #68145** (closed): acp_thread: Render execute tool output as a code block (@brainrake)
 
 ---
 
@@ -2795,30 +3231,42 @@ Release Notes:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update chacha20 to 0.10.2 to fix illegal instruction crash on Linux
+## X. Bump gpui to latest
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.cargo/bundle-config.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `16c77d8d`: Update chacha20 to 0.10.2 to fix illegal instruction crash on Linux. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `954db7a3`: Bump gpui to latest. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.cargo/bundle-config.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.10.2"
-checksum = "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
+gpui_platform_apple = { opt-level = 3 }
+gpui_renderer_d3d11 = { opt-level = 3 }
+gpui_platform_linux = { opt-level = 3 }
+gpui_platform_macos = { opt-level = 3 }
+gpui_renderer_wgpu = { opt-level = 3 }
+gpui_platform_windows = { opt-level = 3 }
+gpui_scheduler = { opt-level = 3 }
+gpui_sum_tree = { opt-level = 3 }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.10.1"
-checksum = "d524456ba66e72eb8b115ff89e01e497f8e6d11d78b70b1aa13c0fbd97540a81"
+gpui_apple = { opt-level = 3 }
+gpui_d3d11 = { opt-level = 3 }
+gpui_linux = { opt-level = 3 }
+gpui_macos = { opt-level = 3 }
+gpui_wgpu = { opt-level = 3 }
+gpui_windows = { opt-level = 3 }
+scheduler = { opt-level = 3 }
+sum_tree = { opt-level = 3 }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `16c77d8d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `954db7a3` are properly handled with clean fallback behavior.

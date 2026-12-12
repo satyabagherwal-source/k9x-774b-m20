@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T15:07:16.200Z",
+  "last_updated": "2026-12-12T15:17:32.635Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "9a67a27e171ae4aa9fb45831aa6db4dd859e858736e5079663722e9b395a17e1",
-      "verified_at": "2026-12-12T08:26:12.694Z",
+      "content_hash": "36dd930754f6733fab5a63e448d2c379966b59fe6fc1540a39632629c5baa557",
+      "verified_at": "2026-12-12T15:17:30.352Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T08:26:12.694Z"
+      "last_updated": "2026-12-12T15:17:30.352Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -10341,14 +10341,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-weaviate-weaviate",
-      "content_hash": "8878825722d749f6f84dfdcdfbc2682d1e390c6bef12d56bc4d58dd495d5ddd4",
-      "verified_at": "2026-12-11T14:37:29.959Z",
+      "content_hash": "6f9db28731a4024c7c39920434cd243e98588d965cbc6ef5cb331499a5369d3b",
+      "verified_at": "2026-12-12T15:17:32.634Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T14:37:29.959Z"
+      "last_updated": "2026-12-12T15:17:32.634Z"
     },
     "topgrade-rs/topgrade": {
       "repository": "topgrade-rs/topgrade",
@@ -11046,14 +11046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-loft-sh-vcluster",
-      "content_hash": "8b2bf43a449b63bbe8737302e2824019a1600abc84125ef575899256a2af7944",
-      "verified_at": "2026-12-11T07:03:44.839Z",
+      "content_hash": "6f0690089d3bdb3442eb04ab348176e5d709a30a5d4634e18bce5b58044b0c8e",
+      "verified_at": "2026-12-12T15:17:28.334Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T07:03:44.839Z"
+      "last_updated": "2026-12-12T15:17:28.334Z"
     },
     "arkivanov/Decompose": {
       "repository": "arkivanov/Decompose",
@@ -11721,14 +11721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zed-industries-zed",
-      "content_hash": "1eaa3b53455c41800ad9a53d73014ff094d3f69b4338a0e37d2cc6e60c83fe07",
-      "verified_at": "2026-12-10T07:12:38.658Z",
+      "content_hash": "b6502b75dcd996d577740d7caab70d21ea922f30533fa30d629833da06e0886f",
+      "verified_at": "2026-12-12T15:17:21.209Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T07:12:38.658Z"
+      "last_updated": "2026-12-12T15:17:21.209Z"
     },
     "MohamedRejeb/compose-rich-editor": {
       "repository": "MohamedRejeb/compose-rich-editor",
@@ -18966,14 +18966,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-jev-35b",
-      "content_hash": "e4a0562505c974ae5c787ac40db0ee39ac8a609f73a5ac1a2b454dc3b55c8dfd",
-      "verified_at": "2026-12-06T06:42:43.445Z",
+      "content_hash": "8f264e8aee1bce8be6917905aa9ecf788a1a979250c587c6ff90fc9623695e0f",
+      "verified_at": "2026-12-12T15:17:18.175Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T06:42:43.445Z"
+      "last_updated": "2026-12-12T15:17:18.175Z"
     },
     "ConceptCountry/qwen-concept-27b": {
       "repository": "ConceptCountry/qwen-concept-27b",

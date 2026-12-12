@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-QU3X",
-    "timestamp": "2026-12-11T01:45:46.221Z",
-    "repository": "nolabs-ai/nono",
-    "learningId": "learn-github-nolabs-ai-nono",
-    "contentHash": "8a420ec4238bba28e561ecc1829af627adeb16ad9ecd95a2c46845629a60b761",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-QVTE",
-    "timestamp": "2026-12-11T01:45:48.434Z",
-    "repository": "langchain4j/langchain4j",
-    "learningId": "learn-github-langchain4j-langchain4j",
-    "contentHash": "e2b83bfb2016ed2f9043929e8b81d2e4b97389ef9afc81c207075e8ed03865c9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-7MWH",
-    "timestamp": "2026-12-11T01:58:50.033Z",
-    "repository": "ideogram-ai/Ideogram-4.6-dev-Comfy",
-    "learningId": "learn-huggingface-ideogram-ai-ideogram-4-6-dev-comfy",
-    "contentHash": "6bf78b4520342d74b14c951ec6a833379105fdf26552705b686a95401c6a09b9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-7OV8",
-    "timestamp": "2026-12-11T01:58:52.580Z",
-    "repository": "google/magenta-realtime-3",
-    "learningId": "learn-huggingface-google-magenta-realtime-3",
-    "contentHash": "799ea5475b53e99e189f027b267c402479c72ab3471657c94bd2a32109b95b09",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-7WBY",
-    "timestamp": "2026-12-11T01:59:02.254Z",
-    "repository": "envoyproxy/envoy",
-    "learningId": "learn-github-envoyproxy-envoy",
-    "contentHash": "5e9378fbfe60e4b696a2be7ccc664787389036b18b5172f7171d1665d60b6866",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-OD8A",
     "timestamp": "2026-12-11T02:11:50.651Z",
     "repository": "FermionResearch/Phonon-2",
@@ -7490,6 +7415,81 @@
     "repository": "oxc-project/oxc",
     "learningId": "learn-github-oxc-project-oxc",
     "contentHash": "8a545c9029bead1cefb7017d892981ba4106bd194b17cbe35f172bc7bf0a28b8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-6BPT",
+    "timestamp": "2026-12-12T15:17:18.161Z",
+    "repository": "autotrust/AutoTrust-Decider-Pro-35B",
+    "learningId": "learn-huggingface-autotrust-jev-35b",
+    "contentHash": "8f264e8aee1bce8be6917905aa9ecf788a1a979250c587c6ff90fc9623695e0f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-6E23",
+    "timestamp": "2026-12-12T15:17:21.195Z",
+    "repository": "zed-industries/zed",
+    "learningId": "learn-github-zed-industries-zed",
+    "contentHash": "b6502b75dcd996d577740d7caab70d21ea922f30533fa30d629833da06e0886f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-6JK0",
+    "timestamp": "2026-12-12T15:17:28.320Z",
+    "repository": "loft-sh/vcluster",
+    "learningId": "learn-github-loft-sh-vcluster",
+    "contentHash": "6f0690089d3bdb3442eb04ab348176e5d709a30a5d4634e18bce5b58044b0c8e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-6L43",
+    "timestamp": "2026-12-12T15:17:30.339Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "36dd930754f6733fab5a63e448d2c379966b59fe6fc1540a39632629c5baa557",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-6MVH",
+    "timestamp": "2026-12-12T15:17:32.621Z",
+    "repository": "weaviate/weaviate",
+    "learningId": "learn-github-weaviate-weaviate",
+    "contentHash": "6f9db28731a4024c7c39920434cd243e98588d965cbc6ef5cb331499a5369d3b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

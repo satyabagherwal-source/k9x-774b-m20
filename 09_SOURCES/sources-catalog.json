@@ -1355,8 +1355,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/JEV-35B",
     "sourceVersion": "hf-autotrust-jev-35b",
     "license": "Open-Source",
-    "contentHash": "e4a0562505c974ae5c787ac40db0ee39ac8a609f73a5ac1a2b454dc3b55c8dfd",
-    "lastHarvestedAt": "2026-12-06T06:42:43.434Z",
+    "contentHash": "8f264e8aee1bce8be6917905aa9ecf788a1a979250c587c6ff90fc9623695e0f",
+    "lastHarvestedAt": "2026-12-12T15:17:18.166Z",
     "learningId": "learn-huggingface-autotrust-jev-35b"
   },
   "hf-openbmb-minicpm-v-4.7-35b-a3b": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "129ce10c",
+    "sourceVersion": "5c3df0ba",
     "license": "NOASSERTION",
-    "contentHash": "9a67a27e171ae4aa9fb45831aa6db4dd859e858736e5079663722e9b395a17e1",
-    "lastHarvestedAt": "2026-12-12T08:26:12.683Z",
+    "contentHash": "36dd930754f6733fab5a63e448d2c379966b59fe6fc1540a39632629c5baa557",
+    "lastHarvestedAt": "2026-12-12T15:17:30.344Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -6853,10 +6853,10 @@
     "repository": "weaviate/weaviate",
     "platform": "github",
     "sourceUrl": "https://github.com/weaviate/weaviate",
-    "sourceVersion": "fabca5b1",
+    "sourceVersion": "c80d251d",
     "license": "NOASSERTION",
-    "contentHash": "8878825722d749f6f84dfdcdfbc2682d1e390c6bef12d56bc4d58dd495d5ddd4",
-    "lastHarvestedAt": "2026-12-11T14:37:29.951Z",
+    "contentHash": "6f9db28731a4024c7c39920434cd243e98588d965cbc6ef5cb331499a5369d3b",
+    "lastHarvestedAt": "2026-12-12T15:17:32.625Z",
     "learningId": "learn-github-weaviate-weaviate"
   },
   "topgrade-rs-topgrade": {
@@ -7333,10 +7333,10 @@
     "repository": "loft-sh/vcluster",
     "platform": "github",
     "sourceUrl": "https://github.com/loft-sh/vcluster",
-    "sourceVersion": "2f2b1add",
+    "sourceVersion": "8c7471de",
     "license": "Apache-2.0",
-    "contentHash": "8b2bf43a449b63bbe8737302e2824019a1600abc84125ef575899256a2af7944",
-    "lastHarvestedAt": "2026-12-11T07:03:44.830Z",
+    "contentHash": "6f0690089d3bdb3442eb04ab348176e5d709a30a5d4634e18bce5b58044b0c8e",
+    "lastHarvestedAt": "2026-12-12T15:17:28.325Z",
     "learningId": "learn-github-loft-sh-vcluster"
   },
   "arkivanov-decompose": {
@@ -7783,10 +7783,10 @@
     "repository": "zed-industries/zed",
     "platform": "github",
     "sourceUrl": "https://github.com/zed-industries/zed",
-    "sourceVersion": "1ca4abb3",
+    "sourceVersion": "7d0c075a",
     "license": "NOASSERTION",
-    "contentHash": "1eaa3b53455c41800ad9a53d73014ff094d3f69b4338a0e37d2cc6e60c83fe07",
-    "lastHarvestedAt": "2026-12-10T07:12:38.648Z",
+    "contentHash": "b6502b75dcd996d577740d7caab70d21ea922f30533fa30d629833da06e0886f",
+    "lastHarvestedAt": "2026-12-12T15:17:21.200Z",
     "learningId": "learn-github-zed-industries-zed"
   },
   "mohamedrejeb-compose-rich-editor": {

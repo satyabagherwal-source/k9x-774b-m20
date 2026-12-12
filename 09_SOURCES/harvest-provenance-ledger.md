@@ -18465,3 +18465,8 @@ Every entry in this ledger must capture:
 | `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `522d2c6b` | Multi-dimensional audit evidence | 2026-12-12T14:51:32.138Z |
 | `learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-Quantized` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-12-12T15:07:12.352Z |
 | `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `4b6cfbe6` | Multi-dimensional audit evidence | 2026-12-12T15:07:16.187Z |
+| `learn-huggingface-autotrust-jev-35b` | `https://huggingface.co/autotrust/JEV-35B` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-12T15:17:18.166Z |
+| `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `7d0c075a` | Multi-dimensional audit evidence | 2026-12-12T15:17:21.200Z |
+| `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `8c7471de` | Multi-dimensional audit evidence | 2026-12-12T15:17:28.325Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `5c3df0ba` | Multi-dimensional audit evidence | 2026-12-12T15:17:30.344Z |
+| `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `c80d251d` | Multi-dimensional audit evidence | 2026-12-12T15:17:32.625Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T15:07:30.589Z",
+  "last_updated": "2026-12-12T15:17:41.062Z",
   "total_records": 3930,
   "domains": {
     "A": {
@@ -11296,8 +11296,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "ba6c93fe4500e87624ab263a2dd5ef75af8a6958d7b20eda6f79a632374672cb",
-      "created_at": "2026-12-12T08:26:13.536Z"
+      "content_hash": "7b0573b97475a0c1aa7286d5a4ef7dfd5d5edd22e8ca053922fe113ac3fcda83",
+      "created_at": "2026-12-12T15:17:30.990Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -11464,8 +11464,8 @@
       "title": "Architecture Intelligence: weaviate/weaviate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-architecture-intelligence-weaviate-weaviate-core-invariants.md",
       "repository": "weaviate/weaviate",
-      "content_hash": "89e5daa5a45c895d662af5c1a6564abdb2b2b6558ab68b2d431d5975e7651ba5",
-      "created_at": "2026-12-11T14:37:30.503Z"
+      "content_hash": "afcfcb9020a8f65f88e29d3c62461555841df56785b1ae71b1c641bb5cb7f3c6",
+      "created_at": "2026-12-12T15:17:33.221Z"
     },
     "DOM-K-199063A7": {
       "record_id": "DOM-K-199063A7",
@@ -14539,8 +14539,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh/vcluster Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-deployment-operations-intelligence-loft-sh-vcluster-core-invari.md",
       "repository": "loft-sh/vcluster",
-      "content_hash": "7e155165cd979d0ea407a51ba80cbb63c527433337eaa1c0cc6f4c2f5b7e1384",
-      "created_at": "2026-12-11T07:03:45.473Z"
+      "content_hash": "bd3f96a5700922accbf21e88247e7cda6a7506415ac429c637178c40f058796d",
+      "created_at": "2026-12-12T15:17:28.985Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants",
@@ -14608,8 +14608,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh-vcluster-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-learnings-deployment-operations-intelligence-loft-sh-vcluster-l.md",
       "repository": "loft-sh-vcluster-learnings",
-      "content_hash": "cc50ee3ee39a3f1916b04893e29f9653183f5f7e662bd5f0b1d6014608f1f4aa",
-      "created_at": "2026-12-11T07:03:56.569Z"
+      "content_hash": "8f3224f8f0d54a3687db18307bf0766281d15faa94063bd25366e8da43698451",
+      "created_at": "2026-12-12T15:17:41.062Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria",
@@ -18275,8 +18275,8 @@
       "title": "Content & Information Intelligence: zed-industries/zed Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-content-information-intelligence-zed-industries-zed-core-inva.md",
       "repository": "zed-industries/zed",
-      "content_hash": "b23b9272fe82e37b7d4b2c409cb10f35635147c398afd70016348193ac0de838",
-      "created_at": "2026-12-10T07:12:39.268Z"
+      "content_hash": "49ffbf8ead29fe7b9fb5fddc790b1707b1d9933cf9a7081e1a76997bbb398c50",
+      "created_at": "2026-12-12T15:17:21.890Z"
     },
     "domain_intelligence-content-information-intelligence-zed-industries-zed-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-zed-industries-zed-learnings-core-invariants",
@@ -18284,8 +18284,8 @@
       "title": "Content & Information Intelligence: zed-industries-zed-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-learnings-content-information-intelligence-zed-industries-zed.md",
       "repository": "zed-industries-zed-learnings",
-      "content_hash": "bd730703eb1d9a9fae3b1395641f55f4f85f75f766804fc783ef1391e3cca3de",
-      "created_at": "2026-12-10T07:12:53.730Z"
+      "content_hash": "a7e6391005780d53d88ab86d170a2833394dc9c3917e8ea3f2d48bf037c1217e",
+      "created_at": "2026-12-12T15:17:38.901Z"
     },
     "DOM-D-C9202D2F": {
       "record_id": "DOM-D-C9202D2F",
@@ -20367,8 +20367,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-35B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-35b-research-knowledge-intelligence-autotrust-autotrust-decider.md",
       "repository": "autotrust/AutoTrust-Decider-Pro-35B",
-      "content_hash": "3b217a9a940e6508bb40046082d45f0674d225c5544253b33d31680525d8843b",
-      "created_at": "2026-12-06T06:42:43.845Z"
+      "content_hash": "31d2ceb1736fc0fb6787eb8f76e9e0b9ef14bb7b350f1f4fa335ba1e1ecf1155",
+      "created_at": "2026-12-12T15:17:18.486Z"
     },
     "domain_intelligence-research-knowledge-intelligence-conceptcountry-qwen-concept-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-conceptcountry-qwen-concept-27b-core-invariants",
@@ -20484,8 +20484,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-35b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-35b-learnings-research-knowledge-intelligence-hf-autotrust-jev-.md",
       "repository": "hf-autotrust-jev-35b-learnings",
-      "content_hash": "612ae9e04aac89c1ca128d617c736624cd628999b51086f06456526acebd4270",
-      "created_at": "2026-12-06T06:42:54.852Z"
+      "content_hash": "e894afea8b6a1f554f833cd90057770b2c80950707898bae50590b9225645468",
+      "created_at": "2026-12-12T15:17:39.816Z"
     },
     "domain_intelligence-architecture-intelligence-shifthackz-sdai-kmp-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-shifthackz-sdai-kmp-core-invariants",

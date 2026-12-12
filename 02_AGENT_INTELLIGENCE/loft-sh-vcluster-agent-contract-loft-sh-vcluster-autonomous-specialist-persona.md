@@ -4,17 +4,17 @@
 {
   "source_repository": "loft-sh/vcluster",
   "source_url": "https://github.com/loft-sh/vcluster",
-  "source_version": "2f2b1add",
+  "source_version": "8c7471de",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T07:03:45.179Z",
+  "timestamp": "2026-12-12T15:17:28.675Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-loft-sh-vcluster",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [loft-sh/vcluster](https://github.com/loft-sh/vcluster) (Revision: `2f2b1add`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T07:03:45.179Z`  
+> **Provenance**: Harvested from [loft-sh/vcluster](https://github.com/loft-sh/vcluster) (Revision: `8c7471de`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T15:17:28.675Z`  
 > **Learning ID**: `learn-github-loft-sh-vcluster`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/loft-sh/vcluster](https://github.com/loft-sh/vcluster))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T07:03:43.202Z  
+> **Harvest Timestamp**: 2026-12-12T15:17:26.831Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: vCluster creates tenant clusters: fully isolated environments delivered as managed Kubernetes, or as the foundation for Slurm, Ray, Run:ai and inference clusters. Each gets its own API server, CRDs and RBAC, and runs on an existing cluster or standalone on bare metal. CNCF Certified Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11439 stars
+- **Stars / Engagement**: 11440 stars
 
 ---
 
@@ -1379,636 +1379,265 @@ func toTLSConfig(certificates *Certificates) (*tls.Config, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `af4f1286` (2026-10-21)
-**Commit Message**: fix(k8s): do not disable the cloud-node-lifecycle controller removed in 1.37
+### Incident Patch 1: `8c7471de` (2026-12-11)
+**Commit Message**: fix(node): node authorization uses URL name (#2910)
 
-The default control plane started the controller manager with
---controllers=...,-cloud-node-lifecycle. Kubernetes 1.37 removed that
-controller (a no-op placeholder in 1.36) and the controller manager rejects
-unknown controller names, even with a "-" prefix, so the v1.37.1 distro exited
-at startup:
+Monorepo-Commit: 34d14609ce209c758d924a2c16ce2f99c3f481c5
 
-  "cloud-node-lifecycle" is not in the list of known controllers
-
-and the syncer crash-looped. Drop the entry from both lists that carried it.
-Disabling a placeholder that does nothing changes no behavior on 1.30 to 1.36.
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-Monorepo-Commit: 1ec20878035e3b5a466a3205a9c19ac9a81d95d9
-
-**File**: `pkg/k8s/k8s.go` (modified, +5/-2)
+**File**: `pkg/server/filters/nodechanges.go` (modified, +16/-11)
 ```diff
-@@ -184,7 +184,10 @@ func StartK8S(ctx context.Context, serviceCIDR string, vConfig *config.VirtualCl
- 					// such as AWS or GCP or we fallback to our in-built cloud controller manager.
- 					args = append(args, "--cloud-provider=external")
- 				} else if vConfig.IsVirtualSchedulerEnabled() {
--					controllers := "--controllers=*,-nodeipam,-persistentvolume-binder,-attachdetach,-persistentvolume-expander,-cloud-node-lifecycle,-ttl"
-+					// Do not disable cloud-node-lifecycle: Kubernetes 1.37 removed that controller, a no-op
-+					// placeholder in 1.36, and the controller manager rejects unknown names, even with a
-+					// "-" prefix.
-+					controllers := "--controllers=*,-nodeipam,-persistentvolume-binder,-attachdetach,-persistentvolume-expander,-ttl"
- 					if vConfig.Sync.ToHost.ResourceClaimTemplates.Enabled {
- 						// if resource claim templates are synced, we need to disable resourceclaim controller in the virtual cluster
- 						controllers += ",-resourceclaim-controller"
-@@ -195,7 +198,7 @@ func StartK8S(ctx context.Context, serviceCIDR string, vConfig *config.VirtualCl
- 					args = append(args, "--pvclaimbinder-sync-period=60s")
- 					args = append(args, "--horizontal-pod-autoscaler-sync-period=60s")
- 				} else {
--					controllers := "--controllers=*,-nodeipam,-nodelifecycle,-persistentvolume-binder,-attachdetach,-persistentvolume-expander,-cloud-node-lifecycle,-ttl"
-+					controllers := "--controllers=*,-nodeipam,-nodelifecycle,-persistentvolume-binder,-attachdetach,-persistentvolume-expander,-ttl"
- 					if vConfig.Sync.ToHost.ResourceClaimTemplates.Enabled {
- 						// if resource claim templates are synced, we need to disable resourceclaim controller in the virtual cluster
- 						controllers += ",-resourceclaim-controller"
-```
-
----
-
-### Incident Patch 2: `52423239` (2026-12-10)
-**Commit Message**: chore(deps): update module go.opentelemetry.io/otel/trace to v1.47.0 [security] (#2821)
-
-Co-authored-by: ops-dependency-updater[bot] <362065877+ops-dependency-updater[bot]@users.noreply.github.com>
-Monorepo-Commit: e65193b7f0e0c2f82e497e9573f6e9ae2579031b
-
-**File**: `go.mod` (modified, +4/-3)
-```diff
-@@ -193,6 +193,7 @@ require (
- 	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
- 	go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.45.0 // indirect
- 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.45.0 // indirect
-+	go.opentelemetry.io/otel/log v1.47.0 // indirect
- 	go.yaml.in/yaml/v2 v2.4.4 // indirect
- 	go.yaml.in/yaml/v3 v3.0.5 // indirect
- 	go.yaml.in/yaml/v4 v4.0.0-rc.2 // indirect
-@@ -275,10 +276,10 @@ require (
- 	go.etcd.io/etcd/client/v3 v3.6.16
- 	go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.68.0 // indirect
- 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.67.0 // indirect
--	go.opentelemetry.io/otel v1.45.0 // indirect
--	go.opentelemetry.io/otel/metric v1.45.0 // indirect
-+	go.opentelemetry.io/otel v1.47.0 // indirect
-+	go.opentelemetry.io/otel/metric v1.47.0 // indirect
- 	go.opentelemetry.io/otel/sdk v1.45.0 // indirect
--	go.opentelemetry.io/otel/trace v1.45.0 // indirect
-+	go.opentelemetry.io/otel/trace v1.47.0 // indirect
- 	go.opentelemetry.io/proto/otlp v1.11.0 // indirect
- 	go.uber.org/multierr v1.11.0 // indirect
- 	go.uber.org/zap v1.27.1
-```
-
-**File**: `go.sum` (modified, +10/-8)
-```diff
-@@ -508,8 +508,8 @@ github.com/stretchr/testify v1.3.0/go.mod h1:M5WIy9Dh21IEIfnGCwXGc5bZfKNJtfHm1UV
- github.com/stretchr/testify v1.6.1/go.mod h1:6Fq8oRcR53rry900zMqJjRRixrwX3KX962/h/Wwjteg=
- github.com/stretchr/testify v1.7.0/go.mod h1:6Fq8oRcR53rry900zMqJjRRixrwX3KX962/h/Wwjteg=
- github.com/stretchr/testify v1.7.2/go.mod h1:R6va5+xMeoiuVRoj+gSkQ7d3FALtqAAGI1FQKckRals=
--github.com/stretchr/testify v1.11.1 h1:7s2iGBzp5EwR7/aIZr8ao5+dra3wiQyKjjFuvgVKu7U=
--github.com/stretchr/testify v1.11.1/go.mod h1:wZwfW3scLgRK+23gO65QZefKpKQRnfz6sD981Nm4B6U=
-+github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
-+github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
- github.com/tcnksm/go-gitconfig v0.1.2 h1:iiDhRitByXAEyjgBqsKi9QU4o2TNtv9kPP3RgPgXBPw=
- github.com/tcnksm/go-gitconfig v0.1.2/go.mod h1:/8EhP4H7oJZdIPyT+/UIsG87kTzrzM4UsLGSItWYCpE=
- github.com/tidwall/gjson v1.18.0 h1:FIDeeyB800efLX89e5a8Y0BNH+LOngJyGrIWxG2FKQY=
-@@ -562,20 +562,22 @@ go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.6
- go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.68.0/go.mod h1:Sje3i3MjSPKTSPvVWCaL8ugBzJwik3u4smCjUeuupqg=
- go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.67.0 h1:OyrsyzuttWTSur2qN/Lm0m2a8yqyIjUVBZcxFPuXq2o=
- go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.67.0/go.mod h1:C2NGBr+kAB4bk3xtMXfZ94gqFDtg/GkI7e9zqGh5Beg=
--go.opentelemetry.io/otel v1.45.0 h1:pdrWmLHofpubmArBv1LgFSv1Z0Ie/ppdZzu+kUN5EeU=
--go.opentelemetry.io/otel v1.45.0/go.mod h1:XZxIqPapzEYnhNSScF5DIqXhm/rYi0FzCe2XddAwZfQ=
-+go.opentelemetry.io/otel v1.47.0 h1:j7ALJ/zgkS7Z6aeJW09p8VC9804bC+PpeTfCD4XPnOM=
-+go.opentelemetry.io/otel v1.47.0/go.mod h1:8wS9O2qfXrYrzp6hIF/HOYJJf/wIhFPhR2xLuP+iXQU=
- go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.45.0 h1:QRefszxJmfPdjXUUm3j6iDzY03mTPXMjqErFqQ67vUg=
- go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.45.0/go.mod h1:Tiz03lTBVBrm7eWZBOidzEaYaJa8tjwGUGv6d8mlTyk=
- go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.45.0 h1:fG5MCxGz8+2VtrN/WgqSpJFctVz24gpxj8CxkKmc8Ww=
- go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.45.0/go.mod h1:BmAYTn+3ysbRe+IU2msxmf5Rx3g6DHvex+tWI3LdhYI=
--go.opentelemetry.io/otel/metric v1.45.0 h1:7Eg1uH7CJ5cXv9is6tnBe1FI6rj1nwUdbFypRm3br/M=
--go.opentelemetry.io/otel/metric v1.45.0/go.mod h1:HAPbm1nd3p1PmFH7v2dR+6BjXxw+Lq4a2+pndMAm08s=
-+go.opentelemetry.io/otel/log v1.47.0 h1:cOTS1CcLbSQeZKanGJ+0JpF/+t4PELi3O3bbl2lqCcI=
-+go.opentelemetry.io/otel/log v1.47.0/go.mod h1:9byitSQ5pLC6PpqwGXjqdMKya6ZTswHRZh2vvXT33nw=
-+go.opentelemetry.io/otel/metric v1.47.0 h1:4PptaldXx3Eat1XjMZ68pPJEs5wrhlemctZE9a3UdWY=
-+go.opentelemetry.io/otel/metric v1.47.0/go.mod h1:ADGSXxRrXM6bjbvLo535EstVFlPpPYZm4LBKixjDHwU=
- go.opentelemetry.io/otel/sdk v1.45.0 h1:4VVSMgQ83dUgW2aoX5f6JgLvHwIvzcuLnF9lUdCSpCw=
- go.opentelemetry.io/otel/sdk v1.45.0/go.mod h1:Sr40LgXV7DsKMMJMKOhUWOgMWTfAaqvm2kF0g7ilwuA=
- go.opentelemetry.io/otel/sdk/metric v1.45.0 h1:oVFszMfyj1Am6s24Vtc7wBb8BKLcwepJjNEYILuiE3o=
- go.opentelemetry.io/otel/sdk/metric v1.45.0/go.mod h1:vUWUxDZvu1WVRj8JA8S0AdhsPrZoDpA2DdZauIh4mDA=
--go.opentelemetry.io/otel/trace v1.45.0 h1:l/mP6Uv7oNO7/TblbhpbgMidxhq1uO/rPsikOyVhxag=
--go.opentelemetry.io/otel/trace v1.45.0/go.mod h1:qoJJA2xNMnxRrdISU/kLtfUH2wNeQbiv+jhs/CxI8bc=
-+go.opentelemetry.io/otel/trace v1.47.0 h1:JOjX/Oci8K94QHddo+bbfya/Ai/nf6/dt9ZfrFNWSrM=
-+go.opentelemetry.io/otel/trace v1.47.0/go.mod h1:jNaSLa2PZEYFG6fRjJABAu+bw4FS08uDmPg28lTghu0=
- go.opentelemetry.io/proto/otlp v1.11.0 h1:5rrYs0Ykyj50sdU/JU0x8etU+LubXWb+gED6TbEdMIk=
- go.opentelemetry.io/proto/otlp v1.11.0/go.mod h1:SmVizdCOAm3XBtG1g1NnOdhW6jtddT72hLMhv8VwA8E=
- go.uber.org/atomic v1.4.0/go.mod h1:gD2HeocX3+yG+ygLZcrzQJaqmWj9AIm7n08wl/qW/PE=
-```
-
-**File**: `vendor/go.opentelemetry.io/otel/.golangci.yml` (modified, +5/-10)
-```diff
-@@ -143,8 +143,7 @@ linters:
-         - name: constant-logical-expr
-         - name: context-as-argument
-           arguments:
--            - allow-types-before: '*testing.T'
--          disabled: true
-+            - allow-types-before: '*testing.T,*testing.B'
-         - name: context-keys-type
-         - name: deep-exit
-         - name: defer
-@@ -231,13 +230,6 @@ linters:
-           - revive
-         path: schema/v.*/types/.*
-         text: avoid meaningless package names
--      # TODO: Having appropriate comments for exported objects helps development,
--      # even for objects in internal packages. Appropriate comments for all
--      # exported objects should be added and this exclusion removed.
--      - linters:
--          - revive
--        path: .*internal/.*
--        text: exported (method|function|type|const) (.+) should have comment or be unexported
-       # Yes, they are, but it's okay in a test.
-       - linters:
-           - revive
-@@ -273,7 +265,10 @@ formatters:
-     - golines
-   settings:
-     gofumpt:
--      extra-rules: true
-+      extra:
-+        group-params: true
-+        clothe-returns: true
-+        balance-calls: true
-     goimports:
-       local-prefixes:
-         - go.opentelemetry.io/otel
-```
-
-**File**: `vendor/go.opentelemetry.io/otel/CHANGELOG.md` (modified, +120/-1)
-```diff
-@@ -11,6 +11,121 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
- <!-- Released section -->
- <!-- Don't change this section unless doing release -->
+@@ -34,7 +34,7 @@ func WithNodeChanges(ctx context.Context, h http.Handler, uncachedLocalClient, u
+ 			return
+ 		}
  
-+## [1.47.0/0.69.0/0.23.0/0.1.0] - 2026-10-02
-+
-+This release contains the first stable release of the OpenTelemetry Go Logs API and SDK.
-+Our project stability guarantees now apply to the following modules:
-+
-+- `go.opentelemetry.io/otel/log`
-+- `go.opentelemetry.io/otel/sdk/log`
-+
-+See our [versioning policy](VERSIONING.md) for more information about these stability guarantees.
-+
-+### Added
-+
-+- Add `String` method for `KeyValue` type in `go.opentelemetry.io/otel/attribute`. (#8205)
-+- Add `String` method for `Set` type in `go.opentelemetry.io/otel/attribute`. (#8347)
-+- Add `WithMaxExportBatchSize` to `go.opentelemetry.io/otel/sdk/metric` to configure the maximum export batch size for `PeriodicReader`. (#8960)
-+- Add `WithAttributeValueDepthLimit`, `DefaultAttributeValueDepthLimit`, and `SpanLimits.AttributeValueDepthLimit` in `go.opentelemetry.io/otel/sdk/trace` to configure the maximum depth of span, event, link, and instrumentation scope attribute values. (#8938)
-+- Add `WithAttributeValueDepthLimit` in `go.opentelemetry.io/otel/sdk/log` to configure the maximum depth of log record and instrumentation scope attribute values. (#8938)
-+- Add `WithMaxResponseSize` to `go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp`,
-+  `go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp`, and
-+  `go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp`. (#8941)
-+- Add experimental `ProbabilitySampler` in `go.opentelemetry.io/otel/sdk/trace/x` that conforms to the [OpenTelemetry specification's threshold-based sampling algorithm](https://opentelemetry.io/docs/specs/otel/trace/sdk/#probabilitysampler). (#8123)
-+- Add experimental `*Binder` extension interfaces in `go.opentelemetry.io/otel/metric/x` for instruments that support binding attributes ahead of time. (#8760)
-+- Add the experimental `Finisher` synchronous metric instrument extension interface to `go.opentelemetry.io/otel/metric/x`. (#8906)
-+
-+### Changed
-+
-+- Use the [OpenTelemetry Attribute Collection representation for non-OTLP protocols](https://opentelemetry.io/docs/specs/otel/common/#attribute-collection-representation-for-non-otlp) for metric data diffs in `go.opentelemetry.io/otel/sdk/metric/metricdata/metricdatatest`. (#8993)
-+- Apply a maximum depth of 64 by default to span, event, link, log record, and instrumentation scope attribute values in `go.opentelemetry.io/otel/sdk/trace` and `go.opentelemetry.io/otel/sdk/log`. (#8938)
-+- Reduce allocations when applying attribute value length limits in `go.opentelemetry.io/otel/sdk/trace` and `go.opentelemetry.io/otel/sdk/log` by rebuilding composite values only when truncation is needed. (#8912)
-+- Decode `traceparent` using a hex lookup table in `go.opentelemetry.io/otel/propagation`, which rejects the specification-disallowed upper-case characters without a separate scan of the header. (#8739)
-+- Decode all characters at constant indices in `TraceIDFromHex` and `SpanIDFromHex` in `go.opentelemetry.io/otel/trace` to eliminate bounds checks. (#8740)
-+
-+### Fixed
-+
-+- Count valid U+FFFD replacement characters toward attribute value length limits in `go.opentelemetry.io/otel/trace`, `go.opentelemetry.io/otel/sdk/trace`, and `go.opentelemetry.io/otel/sdk/log`.
-+- Truncate string attribute values to empty strings when the configured length limit is zero, including malformed UTF-8, in `go.opentelemetry.io/otel/trace`, `go.opentelemetry.io/otel/sdk/trace`, and `go.opentelemetry.io/otel/sdk/log`. (#9054)
-+- Fix a data race in `NewPeriodicReader` where `r.inst` was assigned after the background goroutine was launched in `go.opentelemetry.io/otel/sdk/metric`. (#9028)
-+- Prevent precision loss for large `int64` values in `Sum`, `Histogram`, and `ExponentialHistogram` aggregations in `go.opentelemetry.io/otel/sdk/metric`. (#8981)
-+- Ensure `grpc.DialOption` values passed via `WithDialOption` take precedence over conflicting internally-computed defaults in
-+  `go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc`,
-+  `go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc`, and
-+  `go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc`. (#8805, #8834, #8836)
-+- Treat overflowing `OTEL_METRIC_EXPORT_INTERVAL` and `OTEL_METRIC_EXPORT_TIMEOUT` values as invalid in `go.opentelemetry.io/otel/sdk/metric`. (#8800)
-+- Prevent a panic in `NewFixedSizeReservoir` and `FixedSizeReservoirProvider` when given a negative size in `go.opentelemetry.io/otel/sdk/metric/exemplar`; negative sizes are now clamped to zero, consistent with a size of zero. (#8832)
-+- Preserve exponential histogram `ZeroThreshold` during OTLP metric export in `go.opentelemetry.io/otel/exporters/otlp/otlpmetric`. (#8801)
-+- Ensure metric helpers in `go.opentelemetry.io/otel/semconv/v1.32.0`, `go.opentelemetry.io/otel/se
-```
-
-**File**: `vendor/go.opentelemetry.io/otel/CLAUDE.md` (removed, +0/-3)
-```diff
-@@ -1,3 +0,0 @@
--# Instructions for Claude Code
--
--@AGENTS.md
-```
-
-**File**: `vendor/go.opentelemetry.io/otel/CODEOWNERS` (modified, +1/-1)
-```diff
-@@ -12,6 +12,6 @@
- #  https://help.github.com/en/articles/about-code-owners
- #
+-		if info.APIVersion == corev1.SchemeGroupVersion.Version && info.APIGroup == corev1.SchemeGroupVersion.Group && info.Resource == "nodes" {
++		if info.APIVersion == corev1.SchemeGroupVersion.Version && info.APIGroup == corev1.SchemeGroupVersion.Group && info.Resource == "nodes" && (info.Subresource == "" || info.Subresource == "status") {
+ 			if info.Verb == "update" {
+ 				options := &metav1.UpdateOptions{}
+ 				if err := metainternalversionscheme.ParameterCodec.DecodeParameters(req.URL.Query(), metav1.SchemeGroupVersion, options); err != nil {
+@@ -50,7 +50,7 @@ func WithNodeChanges(ctx context.Context, h http.Handler, uncachedLocalClient, u
+ 						return
+ 					}
  
--* @MrAlias @XSAM @dashpole @pellared @dmathieu @flc1125
-+* @MrAlias @XSAM @dashpole @pellared @dmathieu @flc1125 @ps-mir
+-					updatedNode, err := updateNode(ctx, decoder, uncachedLocalClient, uncachedVirtualClient, rawObj, info.Subresource == "status")
++					updatedNode, err := updateNode(ctx, decoder, uncachedLocalClient, uncachedVirtualClient, rawObj, info.Name, info.Subresource == "status")
+ 					if err != nil {
+ 						responsewriters.ErrorNegotiated(err, s, corev1.SchemeGroupVersion, w, req)
+ 						return
+@@ -67,7 +67,7 @@ func WithNodeChanges(ctx context.Context, h http.Handler, uncachedLocalClient, u
+ 				}
  
- CODEOWNERS @MrAlias @pellared @dashpole @XSAM @dmathieu
-```
-
-**File**: `vendor/go.opentelemetry.io/otel/CONTRIBUTING.md` (modified, +11/-9)
-```diff
-@@ -779,7 +779,7 @@ func newInstrumentation() (*instrumentation, error) {
-     if !x.Observability.Enabled() {
-         return nil, nil
-     }
-- 
-+
-     meter := otel.GetMeterProvider().Meter(
-         "<component-package-name>",
-         metric.WithInstrumentationVersion(sdk.Version()),
-@@ -949,7 +949,7 @@ func BenchmarkExportSpans(b *testing.B) {
-         {"ObsDisabled", false},
-         {"ObsEnabled", true},
-     }
-- 
-+
-     for _, scenario := range scenarios {
-         b.Run(scenario.name, func(b *testing.B) {
-             b.Setenv(
-@@ -980,7 +980,7 @@ func newInstrumentation() (*instrumentation, error) {
-     if !x.Observability.Enabled() {
-         return nil, nil
-     }
-- 
-+
-     m := otel.GetMeterProvider().Meter(/* initialize meter */)
-     counter, err := otelconv.NewSDKComponentCounter(m)
- 	// Use the partially initialized counter if available.
-@@ -996,7 +996,7 @@ func newInstrumentation() *instrumentation {
-     if !x.Observability.Enabled() {
-         return nil, nil
-     }
-- 
-+
-     m := otel.GetMeterProvider().Meter(/* initialize meter */)
-     counter, err := otelconv.NewSDKComponentCounter(m)
+ 				if len(options.DryRun) == 0 {
+-					patchNode(ctx, w, req, s, decoder, uncachedLocalClient, uncachedVirtualClient, virtualConfig, info.Subresource == "status")
++					patchNode(ctx, w, req, s, decoder, uncachedLocalClient, uncachedVirtualClient, virtualConfig, info.Name, info.Subresource == "status")
+ 					return
+ 				}
+ 			}
+@@ -77,7 +77,7 @@ func WithNodeChanges(ctx context.Context, h http.Handler, uncachedLocalClient, u
+ 	})
+ }
+ 
+-func patchNode(ctx context.Context, w http.ResponseWriter, req *http.Request, s runtime.NegotiatedSerializer, decoder encoding.Decoder, localClient client.Client, virtualClient client.Client, virtualConfig *rest.Config, status bool) {
++func patchNode(ctx context.Context, w http.ResponseWriter, req *http.Request, s runtime.NegotiatedSerializer, decoder encoding.Decoder, localClient client.Client, virtualClient client.Client, virtualConfig *rest.Config, name string, status bool) {
+ 	h, err := handler.Handler("", virtualConfig, nil)
  	if err != nil {
-@@ -1023,7 +1023,7 @@ func (e *Exporter) ExportSpans(ctx context.Context, spans []trace.ReadOnlySpan)
-     if e.inst.Enabled(ctx) {
-         e.inst.recordSpanExportStarted(ctx, len(spans))
-     }
-- 
-+
-     err := e.doExport(ctx, spans)
+ 		responsewriters.ErrorNegotiated(err, s, corev1.SchemeGroupVersion, w, req)
+@@ -97,7 +97,7 @@ func patchNode(ctx context.Context, w http.ResponseWriter, req *http.Request, s
+ 		return
+ 	}
  
-     if e.inst.Enabled(ctx) {
-@@ -1043,11 +1043,11 @@ func (e *Exporter) ExportSpans(ctx context.Context, spans []trace.ReadOnlySpan)
- func (e *Exporter) ExportSpans(ctx context.Context, spans []trace.ReadOnlySpan) error {
-     // ❌ Do not break the context propagation.
-     e.inst.recordSpanExportStarted(context.Background(), len(spans))
-- 
-+
-     err := e.doExport(ctx, spans)
- 
- 	/* ... */
-- 
-+
-     return err
+-	vObj, err := updateNode(ctx, decoder, localClient, virtualClient, data, status)
++	vObj, err := updateNode(ctx, decoder, localClient, virtualClient, data, name, status)
+ 	if err != nil {
+ 		responsewriters.ErrorNegotiated(err, s, corev1.SchemeGroupVersion, w, req)
+ 		return
+@@ -106,7 +106,7 @@ func patchNode(ctx context.Context, w http.ResponseWriter, req *http.Request, s
+ 	responsewriters.WriteObjectNegotiated(s, negotiation.DefaultEndpointRestrictions, corev1.SchemeGroupVersion, w, req, http.StatusOK, vObj, false)
  }
- ```
-@@ -1118,7 +1118,7 @@ func TestObservability(t *testing.T) {
  
- 	// Reset component ID counter to ensure deterministic component names.
- 	componentIDCounter.Store(0)
-- 
+-func updateNode(ctx context.Context, decoder encoding.Decoder, localClient client.Client, virtualClient client.Client, rawObj []byte, status bool) (runtime.Object, error) {
++func updateNode(ctx context.Context, decoder encoding.Decoder, localClient client.Client, virtualClient client.Client, rawObj []byte, name string, status bool) (runtime.Object, error) {
+ 	nodeGVK := corev1.SchemeGroupVersion.WithKind("Node")
+ 	vObj, err := decoder.Decode(rawObj, &nodeGVK)
+ 	if err != nil {
+@@ -118,21 +118,26 @@ func updateNode(ctx context.Context, decoder encoding.Decoder, localClient clien
+ 		return nil, fmt.Errorf("expected node object")
+ 	}
+ 
++	// the request was authorized for the node in the URL, so the body must name the same node
++	if vNode.Name != name {
++		return nil, kerrors.NewBadRequest(fmt.Sprintf("the name of the object (%s) does not match the name on the URL (%s)", vNode.Name, name))
++	}
 +
- 	/* ... test code ... */
- }
- ```
-@@ -1203,18 +1203,20 @@ For more information about the maintainer role, see the [community repository](h
- ### Approvers
+ 	// get the current virtual node
+ 	curVNode := &corev1.Node{}
+-	err = virtualClient.Get(ctx, client.ObjectKey{Name: vNode.Name}, curVNode)
++	err = virtualClient.Get(ctx, client.ObjectKey{Name: name}, curVNode)
+ 	if err != nil {
+ 		return nil, err
+ 	} else if curVNode.ResourceVersion != vNode.ResourceVersion {
+-		return nil, kerrors.NewConflict(corev1.Resource("nodes"), vNode.Name, fmt.Errorf("the object has been modified; please apply your changes to the latest version and try again"))
++		return nil, kerrors.NewConflict(corev1.Resource("nodes"), name, fmt.Errorf("the object has been modified; please apply your changes to the latest version and try again"))
+ 	}
  
- - [Flc](https://github.com/flc1125), Independent
-+- [Puneet Singh](https://github.com/ps-mir), Independent
+ 	// get the corresponding physical node
+ 	pNode := &corev1.Node{}
+-	err = localClient.Get(ctx, client.ObjectKey{Name: vNode.Name}, pNode)
++	err = localClient.Get(ctx, client.ObjectKey{Name: name}, pNode)
+ 	if err != nil {
+ 		if kerrors.IsNotFound(err) {
+-			return nil, kerrors.NewNotFound(corev1.Resource("nodes"), vNode.Name)
++			return nil, kerrors.NewNotFound(corev1.Resource("nodes"), name)
+ 		}
  
- For more information about the approver role, see the [community repository](https://github.com/open-telemetry/community/blob/main/guides/contributor/membership.md#approver).
- 
- ### Triagers
- 
--- [Alex Kats](https://github.com/akats7), Capital One
-+- [Marc Schäfer](https://github.com/marcschaeferger), T&A SYSTEME GmbH
- 
- For more information about the triager role, see the [community repository](https://github.com/open-telemetry/community/blob/main/guides/contributor/membership.md#triager).
- 
- ### Emeritus
- 
- - [Aaron Clawson](https://github.com/MadVikingGod)
-+- [Alex Kats](https://github.com/akats7)
- - [Anthony Mirabella](https://github.com/Aneurysm9)
- - [Cheng-Zhen Yang](https://github.com/scorpionknifes)
- - [Chester Cheung](https://github.com/hanyuancheung)
+ 		ret
 ```
 
-**File**: `vendor/go.opentelemetry.io/otel/Makefile` (modified, +24/-6)
+**File**: `pkg/server/filters/nodechanges_test.go` (added, +180/-0)
 ```diff
-@@ -69,8 +69,13 @@ $(GORELEASE): PACKAGE=golang.org/x/exp/cmd/gorelease
- GOVULNCHECK = $(TOOLS)/govulncheck
- $(TOOLS)/govulncheck: PACKAGE=golang.org/x/vuln/cmd/govulncheck
- 
-+AFFECTEDMODS = $(TOOLS)/affectedmods
-+AFFECTEDMODS_FILES := $(sort $(shell find $(TOOLS_MOD_DIR)/affectedmods -type f))
-+$(TOOLS)/affectedmods: PACKAGE=go.opentelemetry.io/otel/$(TOOLS_MOD_DIR)/affectedmods
-+$(TOOLS)/affectedmods: $(AFFECTEDMODS_FILES)
-+
- .PHONY: tools
--tools: $(CROSSLINK) $(GOLANGCI_LINT) $(MISSPELL) $(GOCOVMERGE) $(STRINGER) $(VERIFYREADMES) $(MULTIMOD) $(SEMCONVKIT) $(GOTMPL) $(GORELEASE)
-+tools: $(CROSSLINK) $(GOLANGCI_LINT) $(MISSPELL) $(GOCOVMERGE) $(STRINGER) $(VERIFYREADMES) $(MULTIMOD) $(SEMCONVKIT) $(GOTMPL) $(GORELEASE) $(AFFECTEDMODS)
- 
- # Virtualized python tools via docker
- 
-@@ -125,9 +130,11 @@ go-work: $(CROSSLINK)
- 
- # Build
- 
--.PHONY: build
-+.PHONY: build cross-build
- 
- build: $(OTEL_GO_MOD_DIRS:%=build/%) $(OTEL_GO_MOD_DIRS:%=build-tests/%)
-+# Cross-platform builds cannot execute the binaries produced by build-tests (go test), so use a compile-only target.
-+cross-build: $(OTEL_GO_MOD_DIRS:%=build/%)
- build/%: DIR=$*
- build/%:
- 	@echo "$(GO) build $(DIR)/..." \
-@@ -163,6 +170,9 @@ test/%:
- 		| grep -v third_party \
- 		| xargs $(GO) test -timeout $(TIMEOUT)s $(ARGS)
- 
-+.PHONY: test-tools
-+test-tools: test/$(TOOLS_MOD_DIR)
-+
- COVERAGE_MODE    = atomic
- COVERAGE_PROFILE = coverage.out
- .PHONY: test-coverage
-@@ -187,15 +197,23 @@ benchmark/%:
- 
- # sdk/metric is split into two shards to work around CodSpeed limitations.
- # See https://github.com/CodSpeedHQ/codspeed-go/issues/56
--BENCHMARK_SHARDS := $(filter-out ./sdk/metric,$(OTEL_GO_MOD_DIRS)) ./sdk/metric/root ./sdk/metric/internal
--benchmark/./sdk/metric/root:
-+BENCHMARK_SHARDS := $(filter-out ./sdk/metric,$(OTEL_GO_MOD_DIRS)) ./sdk/metric/. ./sdk/metric/internal
-+benchmark/./sdk/metric/.:
- 	cd ./sdk/metric && $(GO) test -run='^$$' -bench=. $(ARGS) . ./exemplar/...
--benchmark/./sdk/metric/internal:
--	cd ./sdk/metric && $(GO) test -run='^$$' -bench=. $(ARGS) ./internal/...
- 
- print-sharded-benchmarks:
- 	@echo $(BENCHMARK_SHARDS) | jq -cR 'split(" ")'
- 
-+# Print the JSON list of benchmark shards whose code changed since
-+# BASE_REF (default: main). Filters print-sharded-benchmarks
-+# down to shards whose underlying module contains a changed *.go file.
-+# Non-Go changes (docs, workflows, Makefile, go.mod/go.sum, tooling) emit [].
-+# Override the diff base via BASE_REF, or pass ARGS=-all to emit the full list.
-+BASE_REF ?= main
-+.PHONY: print-affected-benchmarks
-+print-affected-benchmarks:
-+	@$(MAKE) -s print-sharded-benchmarks | $(GO) -C $(TOOLS_MOD_DIR) run ./affectedmods $(if $(strip $(BASE_REF)),-base=$(BASE_REF),) $(ARGS)
-+
- .PHONY: golangci-lint golangci-lint-fix
- golangci-lint-fix: ARGS=--fix
- golangci-lint-fix: golangci-lint
-```
-
----
-
-### Incident Patch 3: `2f2b1add` (2026-12-10)
-**Commit Message**: fix(etcd): use revision-checked deletes for Kine
-
-Monorepo-Commit: 4c8158c9068f4a9ec51d5c8ae7e36433d2b5ae4d
-
-**File**: `pkg/etcd/client.go` (modified, +31/-6)
-```diff
-@@ -319,13 +319,38 @@ func (c *client) Update(ctx context.Context, key string, revision int64, value [
- }
- 
- func (c *client) Delete(ctx context.Context, key string) error {
--	_, err := c.c.Txn(ctx).
--		Then(
--			clientv3.OpGet(key),
--			clientv3.OpDelete(key),
--		).
-+	// Kine requires the current modification revision to delete an existing key.
-+	// Its unconditional Get+Delete transaction can return Succeeded:false without
-+	// an RPC error, so checking only the error would silently leave the key intact.
-+	current, err := c.c.Get(ctx, key, clientv3.WithKeysOnly())
-+	if err != nil {
-+		return err
-+	}
-+	if len(current.Kvs) == 0 {
-+		return nil
-+	}
-+
-+	resp, err := c.c.Txn(ctx).
-+		If(clientv3.Compare(clientv3.ModRevision(key), "=", current.Kvs[0].ModRevision)).
-+		Then(clientv3.OpDelete(key)).
-+		Else(clientv3.OpGet(key)).
- 		Commit()
--	return err
-+	if err != nil {
-+		return err
-+	}
-+	if resp.Succeeded {
-+		return nil
-+	}
-+
-+	// A concurrent delete is also a success, but only if the failure branch
-+	// confirms that the key no longer exists.
-+	if len(resp.Responses) == 1 {
-+		current := resp.Responses[0].GetResponseRange()
-+		if current != nil && len(current.Kvs) == 0 && current.Count == 0 {
-+			return nil
-+		}
-+	}
-+	return fmt.Errorf("%w: key %s changed before deletion", ErrConflict, key)
- }
- 
- func (c *client) DeletePrefix(ctx context.Context, prefix string) error {
-```
-
-**File**: `pkg/etcd/client_delete_test.go` (added, +195/-0)
-```diff
-@@ -0,0 +1,195 @@
-+package etcd
+@@ -0,0 +1,180 @@
++package filters
 +
 +import (
++	"bytes"
 +	"context"
-+	"errors"
-+	"net"
-+	"sync"
++	"encoding/json"
++	"net/http"
++	"net/http/httptest"
 +	"testing"
 +	"time"
 +
-+	"go.etcd.io/etcd/api/v3/etcdserverpb"
-+	"go.etcd.io/etcd/api/v3/mvccpb"
-+	clientv3 "go.etcd.io/etcd/client/v3"
-+	"google.golang.org/grpc"
-+	"google.golang.org/grpc/codes"
-+	"google.golang.org/grpc/status"
 +	"gotest.tools/v3/assert"
++	corev1 "k8s.io/api/core/v1"
++	"k8s.io/apimachinery/pkg/api/resource"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/runtime"
++	"k8s.io/apimachinery/pkg/util/wait"
++	"k8s.io/apiserver/pkg/endpoints/request"
++	"k8s.io/client-go/rest"
++	"sigs.k8s.io/controller-runtime/pkg/client"
++
++	syncertesting "github.com/loft-sh/vcluster/pkg/syncer/testing"
 +)
 +
-+func TestDeleteKine(t *testing.T) {
-+	t.Parallel()
++// The request is authorized for the node named in the URL, so only that node may change on the host.
++func TestWithNodeChangesUsesTheNodeNameFromTheURL(t *testing.T) {
++	const urlNode, otherNode = "node-a", "node-b"
++	const changedLabel = "changed"
 +
-+	tests := []struct {
-+		name         string
-+		revision     int64
-+		afterRead    func(*kineDeleteServer)
-+		readErr      error
-+		txnErr       error
-+		wantRevision int64
-+		wantConflict bool
-+		wantCode     codes.Code
++	newNode := func(name string) *corev1.Node {
++		return &corev1.Node{
++			ObjectMeta: metav1.ObjectMeta{Name: name, Labels: map[string]string{"kubernetes.io/hostname": name}},
++			Status:     corev1.NodeStatus{Capacity: corev1.ResourceList{corev1.ResourceCPU: resource.MustParse("4")}},
++		}
++	}
++
++	testCases := []struct {
++		name        string
++		patch       bool
++		subresource string
++		bodyNode    string
++		bodyName    string
++		wantStatus  int
++		wantPassed  bool
++		wantChanged string
 +	}{
-+		{name: "existing key is removed", revision: 42},
-+		{name: "missing key is already deleted"},
 +		{
-+			name: "concurrent update returns conflict", revision: 42,
-+			afterRead:    func(s *kineDeleteServer) { s.revision = 43 },
-+			wantRevision: 43, wantConflict: true,
++			name:       "update with another node in the body",
++			bodyNode:   otherNode,
++			bodyName:   otherNode,
++			wantStatus: http.StatusBadRequest,
 +		},
 +		{
-+			name: "concurrent removal is already deleted", revision: 42,
-+			afterRead: func(s *kineDeleteServer) { s.revision = 0 },
++			name:        "status update with another node in the body",
++			subresource: "status",
++			bodyNode:    otherNode,
++			bodyName:    otherNode,
++			wantStatus:  http.StatusBadRequest,
 +		},
 +		{
-+			name: "read error is returned", revision: 42,
-+			readErr:      status.Error(codes.PermissionDenied, "read denied"),
-+			wantRevision: 42, wantCode: codes.PermissionDenied,
++			name:       "update with no name in the body",
++			bodyNode:   urlNode,
++			bodyName:   "",
++			wantStatus: http.StatusBadRequest,
 +		},
 +		{
-+			name: "transaction error is returned", revision: 42,
-+			txnErr:       status.Error(codes.PermissionDenied, "delete denied"),
-+			wantRevision: 42, wantCode: codes.PermissionDenied,
++			name:        "proxy update is passed on",
++			subresource: "proxy",
++			bodyNode:    otherNode,
++			bodyName:    otherNode,
++			wantStatus:  http.StatusOK,
++			wantPassed:  true,
++		},
++		{
++			name:        "update with the node from the URL in the body",
++			bodyNode:    urlNode,
++			bodyName:    urlNode,
++			wantStatus:  http.StatusOK,
++			wantChanged: urlNode,
++		},
++		{
++			// the dry run of the patch returns the body, as the virtual API server would
++			name:        "patch of the node from the URL",
++			patch:       true,
++			bodyNode:    urlNode,
++			bodyName:    urlNode,
++			wantStatus:  http.StatusOK,
++			wantChanged: urlNode,
 +		},
 +	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			t.Parallel()
-+			server := &kineDeleteServer{
-+				revision: tt.revision, afterRead: tt.afterRead,
-+				readErr: tt.readErr, txnErr: tt.txnErr,
++
++	for _, tc := range testCases {
++		t.Run(tc.name, func(t *testing.T) {
++			test := syncertesting.SyncTest{
++				InitialVirtualState:  []runtime.Object{newNode(urlNode), newNode(otherNode)},
++				InitialPhysicalState: []runtime.Object{newNode(urlNode), newNode(otherNode)},
 +			}
-+			c := newKineDeleteClient(t, server)
-+			ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-+			defer cancel()
++			pClient, vClient, _ := test.Setup()
 +
-+			err := c.Delete(ctx, "/registry/test")
-+			switch {
-+			case tt.wantConflict:
-+				assert.Assert(t, errors.Is(err, ErrConflict), "expected conflict, got %v", err)
-+			case tt.wantCode != codes.OK:
-+				assert.Equal(t, status.Code(err), tt.wantCode)
-+			default:
-+				assert.NilError(t, err)
++			body := &corev1.Node{}
++			assert.NilError(t, vClient.Get(t.Context(), client.ObjectKey{Name: tc.bodyNode}, body))
++			body.Name = tc.bodyName
++			body.Labels[changedLabel] = "true"
++			body.Status.Capacity[corev1.ResourceCPU] = resource.MustParse("999")
++			rawBody, err := json.Marshal(body)
++			assert.NilError(t, err)
++
++			path := "/api/v1/nodes/" + urlNode
++			if tc.subresource != "" {
++				path += "/" + tc.subresource
 +			}
-+			assert.Equal(t, server.currentRevision(), tt.wantRevision, "delete must change the backing store, not merely return nil")
-+
-+			if err == nil {
-+				assert.NilError(t, c.Delete(ctx, "/registry/test"), "deleting again must be idempotent")
-+				assert.Equal(t, server.currentRevision(), int64(0))
++			method, verb, contentType := http.MethodPut, "update", "application/json"
++			if tc.patch {
++				// a whole object is also a valid merge patch
++				method, verb, contentType = http.MethodPatch, "patch", "application/merge-patch+json"
 +			}
-+		})
-+	}
-+}
++			req := httptest.NewRequest(method, path, bytes.NewReader(rawBody))
++			req.Header.Set("Content-Type", contentType)
++			req = req.WithContext(request.WithRequestInfo(req.Context(), &request.RequestInfo{
++				IsResourceRequest: true,
++				Verb:              verb,
++				APIVersion:        "v1",
++				Resource:          "nodes",
++				Subresource:       tc.subresource,
++				Name:              urlNode,
++			}))
 +
-+func newKineDeleteClient(t *testing.T, server *kineDeleteServer) *client {
-+	t.Helper()
-+	listener, err := net.Listen("tcp", "127.0.0.1:0")
-+	assert.NilError(t, err)
-+	grpcServer := grpc.NewServer()
-+	etcdserverpb.RegisterKVServer(grpcServer, server)
-+	go func() { _ = grpcServer.Serve(listener) }()
-+	t.Cleanup(func() {
-+		grpcServer.Stop()
-+		_ = listener.Close()
-+	})
++			// stands in for the syncer, which copies the host change back to the virtual node
++			if tc.wantChanged != "" {
++				go syncLabelsBack(t.Context(), pClient, vClient, tc.wantChanged, changedLabel)
++			}
 +
-+	etcdClient, err := clientv3.New(clientv3.Config{
-+		Endpoints:   []string{listener.Addr().String()},
-+		DialTimeout: 5 * time.Second,
-+	})
-+	assert.NilError(t, err)
-+	t.Cleanup(func() { _ = etcdClient.Close() })
-+	return &client{c: etcdClient}
-+}
++			passed := false
++			next := http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
++				passed = true
++				w.WriteHeader(http.StatusOK)
++			})
++			// stands in for the virtual API server, which the filter asks for a dry run of a patch
++			dryRunServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
++				w.Header().Set("Content-Type", "application/json")
++				_, _ = w.Write(rawBody)
++			}))
++			defer dryRunServer.Close()
 +
-+// kineDeleteServer models the two transaction shapes Kine accepts. Since
-+// v0.17.6.vcluster.0, its SQL delete requires the current modification revision:
-+// an unconditional Get+Delete transaction supplies zero and returns
-+// Succeeded:false without an RPC error for a live key. Exercise the real client
-+// over gRPC so an injected delete callback cannot hide that response.
-+type kineDeleteServer struct {
-+	etcdserverpb.UnimplementedKVServer
-+	mu        sync.Mutex
-+	revision  int64
-+	afterRead func(*kineDeleteServer)
-+	readErr   error
-+	txnErr    error
-+}
++			recorder := httptest.NewRecorder()
++			WithNodeChanges(t.Context(), next, pClient, vClient, &rest.Config{Host: dryRunServer.URL}).ServeHTTP(recorder, req)
 +
-+func (s *kineDeleteServer) currentRevision() int64 {
-+	s.mu.Lock()
-+	defer s.mu.Unlock()
-+	return s.revision
-+}
++			assert.Equal(t, recorder.Code, tc.wantStatus, "response: %s", recorder.Body.String())
++			assert.Equal(t, passed, tc.wantPassed)
 +
-+func (s *kineDeleteServer) rangeResponse(key []byte) *etcdserverpb.RangeResponse {
-+	response := &etcdserverpb.RangeResponse{Header: &etcdserverpb.ResponseHeader{Revision: 100}}
-+	if s.revision != 0 {
-+		response.Kvs = []*mvccpb.KeyValue{{Key: key, ModRevision: s.revision}}
-+		response.Count = 1
-+	}
-+	return response
-+}
-+
-+func (s *kineDeleteServer) Range(_ context.Context, request *etcdserverpb.RangeRequest) (*etcdserverpb.RangeResponse, error) {
-+	s.mu.Lock()
-+	defer s.mu.Unlock()
-+	if s.readErr != nil {
-+		return nil, s.readErr
-+	}
-+	response := s.rangeResponse(request.Key)
-+	if s.afterRead != nil {
-+		s.afterRead(s)
-+		s.afterRead = nil
-+	}
-+	return response, nil
-+}
-+
-+func (s *kineDeleteServer) Txn(_ context.Context, request *etcdserverpb.TxnRequest) (*etcdserverpb.TxnResponse, error) {
-+	s.mu.Lock()
-+	defer s.mu.Unlock()
-+	if s.txnErr != nil {
-+		return nil, s.txnErr
-+	}
-+
-+	var key []byte
-+	var revision int64
-+	switch {
-+	case len(request.Compare) == 0 && len(request.Failure) == 0 &&
-+		len(request.Success) == 2 && request.Success[0].GetRequestRange() != nil &&
-+		request.Success[1].GetRequestDeleteRange() != nil:
-+		key = request.Success[1].GetRequestDeleteRange().Key
-+	case len(request.Compare) == 1 &&
-+		request.Compare[0].Target == etcdserverpb.Compa
++			for _, name := range []string{urlNode, otherNode} {
++				hostNode := &corev1.Node{}
++				assert.NilError(t, pClient.Get(t.Contex
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4320** (2026-12-11): fix(syncer): stop tenant labels from forging helm releases or retargeting endpointslices on the host (backport v0.35 oss) (@loft-bot)
 - **PR #4319** (2026-12-10): fix(syncer): stop tenant labels from forging helm releases or retargeting endpointslices on the host (backport v0.36 oss) (@loft-bot)
 - **PR #4318** (2026-12-10): fix(syncer): skip host objects that belong to another virtual object (backport v0.35 oss) (@loft-bot)
 - **PR #4317** (2026-12-10): fix(syncer): skip host objects that belong to another virtual object (backport v0.36 oss) (@loft-bot)
 - **PR #4316** (2026-12-10): fix(syncer): apply the node selector to pods that set nodeName (backport v0.35 oss) (@loft-bot)
 - **PR #4315** (2026-12-10): fix(syncer): apply the node selector to pods that set nodeName (backport v0.36 oss) (@loft-bot)
-- **PR #4314** (2026-12-10): fix(auth): increase auth intercept coverage (backport v0.35 oss) (@loft-bot)
 
 ---
 
@@ -2028,36 +1657,47 @@ Monorepo-Commit: 4c8158c9068f4a9ec51d5c8ae7e36433d2b5ae4d
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. k8s): do not disable the cloud-node-lifecycle controller removed in 1.37
+## X. node): node authorization uses URL name
 
 **RULE**:
-When implementing operations in `pkg/k8s/k8s.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in loft-sh/vcluster. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/server/filters/nodechanges.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in loft-sh/vcluster. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `af4f1286`: k8s): do not disable the cloud-node-lifecycle controller removed in 1.37. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8c7471de`: node): node authorization uses URL name. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/k8s/k8s.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/server/filters/nodechanges.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-					// Do not disable cloud-node-lifecycle: Kubernetes 1.37 removed that controller, a no-op
-					// placeholder in 1.36, and the controller manager rejects unknown names, even with a
-					// "-" prefix.
-					controllers := "--controllers=*,-nodeipam,-persistentvolume-binder,-attachdetach,-persistentvolume-expander,-ttl"
-					controllers := "--controllers=*,-nodeipam,-nodelifecycle,-persistentvolume-binder,-attachdetach,-persistentvolume-expander,-ttl"
+		if info.APIVersion == corev1.SchemeGroupVersion.Version && info.APIGroup == corev1.SchemeGroupVersion.Group && info.Resource == "nodes" && (info.Subresource == "" || info.Subresource == "status") {
+					updatedNode, err := updateNode(ctx, decoder, uncachedLocalClient, uncachedVirtualClient, rawObj, info.Name, info.Subresource == "status")
+					patchNode(ctx, w, req, s, decoder, uncachedLocalClient, uncachedVirtualClient, virtualConfig, info.Name, info.Subresource == "status")
+func patchNode(ctx context.Context, w http.ResponseWriter, req *http.Request, s runtime.NegotiatedSerializer, decoder encoding.Decoder, localClient client.Client, virtualClient client.Client, virtualConfig *rest.Config, name string, status bool) {
+	vObj, err := updateNode(ctx, decoder, localClient, virtualClient, data, name, status)
+func updateNode(ctx context.Context, decoder encoding.Decoder, localClient client.Client, virtualClient client.Client, rawObj []byte, name string, status bool) (runtime.Object, error) {
+	// the request was authorized for the node in the URL, so the body must name the same node
+	if vNode.Name != name {
+		return nil, kerrors.NewBadRequest(fmt.Sprintf("the name of the object (%s) do
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-					controllers := "--controllers=*,-nodeipam,-persistentvolume-binder,-attachdetach,-persistentvolume-expander,-cloud-node-lifecycle,-ttl"
-					controllers := "--controllers=*,-nodeipam,-nodelifecycle,-persistentvolume-binder,-attachdetach,-persistentvolume-expander,-cloud-node-lifecycle,-ttl"
+		if info.APIVersion == corev1.SchemeGroupVersion.Version && info.APIGroup == corev1.SchemeGroupVersion.Group && info.Resource == "nodes" {
+					updatedNode, err := updateNode(ctx, decoder, uncachedLocalClient, uncachedVirtualClient, rawObj, info.Subresource == "status")
+					patchNode(ctx, w, req, s, decoder, uncachedLocalClient, uncachedVirtualClient, virtualConfig, info.Subresource == "status")
+func patchNode(ctx context.Context, w http.ResponseWriter, req *http.Request, s runtime.NegotiatedSerializer, decoder encoding.Decoder, localClient client.Client, virtualClient client.Client, virtualConfig *rest.Config, status bool) {
+	vObj, err := updateNode(ctx, decoder, localClient, virtualClient, data, status)
+func updateNode(ctx context.Context, decoder encoding.Decoder, localClient client.Client, virtualClient client.Client, rawObj []byte, status bool) (runtime.Object, error) {
+	err = virtualClient.Get(ctx, client.ObjectKey{Name: vNode.Name}, curVNode)
+		return nil, kerrors.NewConflict(corev1.Resource("nodes"), vNode.Name, fmt.Errorf("the object has been modified; please apply your changes to the latest version and try again"))
+	err = localClient.Get(ctx, client.ObjectKey{Name: vNod
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `af4f1286` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8c7471de` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions
