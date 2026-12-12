@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T12:50:47.554Z",
-    "lastVerified": "2026-12-12T12:50:47.554Z",
+    "lastChecked": "2026-12-12T13:03:27.712Z",
+    "lastVerified": "2026-12-12T13:03:27.712Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -99,14 +99,14 @@
     "officialUrl": "https://github.com/Mintplex-Labs/anything-llm",
     "sourceType": "github",
     "technology": "JavaScript",
-    "lastChecked": "2026-12-11T12:31:57.803Z",
-    "lastVerified": "2026-12-11T12:31:57.803Z",
+    "lastChecked": "2026-12-12T13:03:22.769Z",
+    "lastVerified": "2026-12-12T13:03:22.769Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mintplex-labs-anything-llm",
-    "contentHash": "b219e46d7e855860920d54d36bcd27e4e3c053ff5031da10412ff430f1d47ddc",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 3,
+    "contentHash": "dcd4b20e9099bfcf7b6367fef0d6e60e7a65d491f896377d2328b5dfb5370b99",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -114,9 +114,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-12T12:03:43.575Z",
+    "lastChecked": "2026-12-12T13:03:20.993Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-12T12:03:43.575Z"
+    "lastVerified": "2026-12-12T13:03:20.993Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -331,8 +331,8 @@
     "officialUrl": "https://github.com/openziti/zrok",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-12T06:20:07.755Z",
-    "lastVerified": "2026-12-12T06:20:07.755Z",
+    "lastChecked": "2026-12-12T13:03:16.006Z",
+    "lastVerified": "2026-12-12T13:03:16.006Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-openziti-zrok",
@@ -787,9 +787,9 @@
   "devspace-sh-devspace": {
     "name": "devspace",
     "officialUrl": "https://github.com/devspace-sh/devspace",
-    "lastChecked": "2026-12-11T14:37:18.775Z",
+    "lastChecked": "2026-12-12T13:03:13.562Z",
     "revisionIdentifier": "8ff62607",
-    "lastVerified": "2026-12-11T14:37:18.775Z"
+    "lastVerified": "2026-12-12T13:03:13.562Z"
   },
   "bee-san-ciphey": {
     "name": "Ciphey",
@@ -7238,5 +7238,36 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "killercup-cargo-edit": {
+    "name": "cargo-edit",
+    "officialUrl": "https://github.com/killercup/cargo-edit",
+    "lastChecked": "2026-12-12T13:03:05.995Z",
+    "revisionIdentifier": "5cf6c0ba",
+    "lastVerified": "2026-12-12T13:03:05.995Z"
+  },
+  "hf-conwayresearch-underdog-saluki-27b-1.0": {
+    "name": "LoyalAI/Underdog-Saluki-27B-1.0",
+    "officialUrl": "https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T13:03:08.989Z",
+    "lastVerified": "2026-12-12T13:03:08.989Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
+    "contentHash": "fe05cd6ae58e6449b0683437a7579caef51b7eba7e273b9311b769f721eaef2d",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "oblador-react-native-vector-icons": {
+    "name": "react-native-vector-icons",
+    "officialUrl": "https://github.com/oblador/react-native-vector-icons",
+    "lastChecked": "2026-12-12T13:03:11.199Z",
+    "revisionIdentifier": "666a7437",
+    "lastVerified": "2026-12-12T13:03:11.199Z"
   }
 }

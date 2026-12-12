@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T12:50:43.450Z",
+  "last_updated": "2026-12-12T13:03:24.153Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9801,14 +9801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mintplex-labs-anything-llm",
-      "content_hash": "b219e46d7e855860920d54d36bcd27e4e3c053ff5031da10412ff430f1d47ddc",
-      "verified_at": "2026-12-11T12:31:58.665Z",
+      "content_hash": "dcd4b20e9099bfcf7b6367fef0d6e60e7a65d491f896377d2328b5dfb5370b99",
+      "verified_at": "2026-12-12T13:03:24.153Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T12:31:58.665Z"
+      "last_updated": "2026-12-12T13:03:24.153Z"
     },
     "shadcn-ui/taxonomy": {
       "repository": "shadcn-ui/taxonomy",
@@ -20541,14 +20541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
-      "content_hash": "b9f736f47c6632985ee04306e577fa477b67603cb31a30be65a03b3b64ce326e",
-      "verified_at": "2026-12-11T10:45:46.705Z",
+      "content_hash": "fe05cd6ae58e6449b0683437a7579caef51b7eba7e273b9311b769f721eaef2d",
+      "verified_at": "2026-12-12T13:03:09.863Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T10:45:46.705Z"
+      "last_updated": "2026-12-12T13:03:09.863Z"
     },
     "oracle-devrel/oracle-ai-developer-hub": {
       "repository": "oracle-devrel/oracle-ai-developer-hub",

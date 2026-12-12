@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T12:50:52.893Z",
+  "last_updated": "2026-12-12T13:03:32.004Z",
   "total_records": 3926,
   "domains": {
     "A": {
@@ -10590,8 +10590,8 @@
       "title": "Technical Construction Intelligence: Mintplex-Labs/anything-llm Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mintplex-labs-anything-llm-technical-construction-intelligence-mintplex-labs-any.md",
       "repository": "Mintplex-Labs/anything-llm",
-      "content_hash": "7e21e09b830b4b27644d1fc27cc1591d2f27183b9f2506beded2b17b7f3d0b49",
-      "created_at": "2026-12-11T12:31:59.250Z"
+      "content_hash": "930ca3a21fd28af4415b34a4e7bee7260bbfcc7edbe6ba985173ab83e3581cb9",
+      "created_at": "2026-12-12T13:03:24.698Z"
     },
     "DOM-D-AFA4F352": {
       "record_id": "DOM-D-AFA4F352",
@@ -10650,8 +10650,8 @@
       "title": "Technical Construction Intelligence: mintplex-labs-anything-llm-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mintplex-labs-anything-llm-learnings-technical-construction-intelligence-mintple.md",
       "repository": "mintplex-labs-anything-llm-learnings",
-      "content_hash": "04d1f5587d52f261b6a17b5b17411764f50fc28ef9bcb728feb4464f890ee79b",
-      "created_at": "2026-12-10T09:20:50.525Z"
+      "content_hash": "f4eb71d8d0149dffc174c7a1db58604fa904a9872ff196d8064c2ad83d49b09a",
+      "created_at": "2026-12-12T13:03:29.596Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-openpencil-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zseven-w-openpencil-learnings-core-invariant",
@@ -19567,8 +19567,8 @@
       "title": "Research & Knowledge Intelligence: hf-conwayresearch-underdog-saluki-27b-1.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conwayresearch-underdog-saluki-27b-1-0-learnings-research-knowledge-intellige.md",
       "repository": "hf-conwayresearch-underdog-saluki-27b-1.0-learnings",
-      "content_hash": "8159c6912a5214365e8f3a936af02025475c507b66b1e3fbacc79562d6533dce",
-      "created_at": "2026-12-11T10:46:02.629Z"
+      "content_hash": "9ceedc1a586ca0817a57b7edc27926522b7ca726a53dcf0366e7b944411e79b1",
+      "created_at": "2026-12-12T13:03:28.272Z"
     },
     "domain_intelligence-technical-construction-intelligence-zleap-ai-sag-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zleap-ai-sag-learnings-core-invariants",
@@ -33022,8 +33022,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "c7ccdf0341bc37a0ea9a816fd7e13c53a8f8358db70b7c7b9b7d5097b3960678",
-      "created_at": "2026-12-12T12:19:04.701Z"
+      "content_hash": "6a873fce4d444f6742649341b0f31ee0498ddaff9e53bcd51df0e6bea559d2d3",
+      "created_at": "2026-12-12T13:03:32.004Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -48464,8 +48464,8 @@
       "title": "Research & Knowledge Intelligence: LoyalAI/Underdog-Saluki-27B-1.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conwayresearch-underdog-saluki-27b-1-0-research-knowledge-intelligence-loyala.md",
       "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
-      "content_hash": "6b533b9c8d3ab0a79e429529375721bd6fdbac3d6d1a5c39c938aa10f95d8baf",
-      "created_at": "2026-12-11T10:45:47.019Z"
+      "content_hash": "4dd9b2fca2e900cc7183b187e2cfaa13e836f95ba43c45dfcaf7386e555845a3",
+      "created_at": "2026-12-12T13:03:10.155Z"
     },
     "domain_intelligence-quality-verification-intelligence-kividbio-kividb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-kividbio-kividb-core-invariants",

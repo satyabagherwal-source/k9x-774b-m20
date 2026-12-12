@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T09:20:49.877Z",
+  "timestamp": "2026-12-12T13:03:29.132Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mintplex-labs-anything-llm-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mintplex-labs-anything-llm-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T09:20:49.877Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T13:03:29.132Z`  
 > **Learning ID**: `LEARN-EVO-mintplex-labs-anything-llm-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 80%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mintplex-labs-anything-llm-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source**: github ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
-> **Source Version**: `aa8fc8dd`  
+> **Source Version**: `53ac2230`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T09:20:38.941Z  
+> **Timestamp**: 2026-12-12T13:03:22.772Z  
 > **Learning ID**: `learn-github-mintplex-labs-anything-llm`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T09:20:38.934Z  
+> **Harvest Timestamp**: 2026-12-12T13:03:22.769Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience 
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 69061 stars
+- **Stars / Engagement**: 69138 stars
 
 ---
 
@@ -1325,472 +1325,410 @@ module.exports = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `71a7d73f` (2026-12-09)
-**Commit Message**: fix: preserve heading case in HTML-only mbox emails (#7564)
+### Incident Patch 1: `fcf9f550` (2026-12-11)
+**Commit Message**: feat: make the collector's page load timeout configurable (#7606)
 
-* fix: preserve heading case in HTML-only mbox emails
+* feat: make the collector's page load timeout configurable
 
-Uploaded HTML-only messages used an HTML-to-text formatter that
-uppercased headings. For single-part HTML mail, mailparser generated
-that text before the collector could convert the body itself.
+COLLECTOR_PAGE_LOAD_TIMEOUT_MS sets how long the collector waits for a web
+page to load (default stays 180000ms). It is passed to the collector as a
+runtime setting like ANYTHINGLLM_CHROMIUM_ARGS, and PuppeteerLoader reads
+it, so it applies to link scraping and website depth crawls.
 
-Use the collector converter for a single root HTML part and for
-messages without usable text. Preserve heading case and image alt
-text, omit image sources, and retain noscript text in single-part
-mail. Raise the depth cap to 512 so nested newsletter layouts
-survive with headroom below the measured stack limit. Verify that
-duplicate Content-Type headers leave a real plain-text body intact.
+* fix: ignore page load timeouts too large for a timer
 
-Rejected: Removing the depth cap would let deeply nested HTML
-overflow the converter's call stack.
+Node turns a timer of 2^31 ms or more into 1 ms, which would fail every page load at once; such values now keep the 180000ms default. The docs now say the timeout applies to each page. Note: /ext/* requests (website depth, resync) are forwarded without the server's runtime settings, so they use the last value the collector received, like ANYTHINGLLM_CHROMIUM_ARGS.
 
-* chore: drop asMbox test, describe current messageText behavior
+**File**: `collector/utils/puppeteer/index.js` (modified, +2/-1)
+```diff
+@@ -1,4 +1,5 @@
+ const { PuppeteerWebBaseLoader } = require("./PuppeteerWebBaseLoader");
++const RuntimeSettings = require("../runtimeSettings");
+ 
+ /**
+  * Puppeteer page loader for the collector. Always closes the browser, whether the
+@@ -22,7 +23,7 @@ class PuppeteerLoader extends PuppeteerWebBaseLoader {
+       if (this.options?.headers)
+         await page.setExtraHTTPHeaders(this.options.headers);
+       await page.goto(this.webPath, {
+-        timeout: 180000,
++        timeout: new RuntimeSettings().get("pageLoadTimeout"),
+         waitUntil: "domcontentloaded",
+         ...this.options?.gotoOptions,
+       });
+```
 
-* refactor: simplify asMbox messageText
+**File**: `collector/utils/runtimeSettings/index.js` (modified, +8/-0)
+```diff
+@@ -41,6 +41,14 @@ class RuntimeSettings {
+         return args;
+       },
+     },
++    pageLoadTimeout: {
++      default: 180_000,
++      // Value must be a positive number of milliseconds that fits a timer
++      validate: (value) => {
++        const ms = Number(value);
++        return ms > 0 && ms < 2 ** 31 ? ms : 180_000;
++      },
++    },
+   };
+ 
+   constructor() {
+```
+
+**File**: `docker/.env.example` (modified, +4/-0)
+```diff
+@@ -540,6 +540,10 @@ GID='1000'
+ # and do not want to use the --cap-add=SYS_ADMIN docker argument
+ # ANYTHINGLLM_CHROMIUM_ARGS="--no-sandbox,--disable-setuid-sandbox"
+ 
++# How long (in milliseconds) the collector waits for each web page to load when
++# scraping it. Default is 3 minutes (180000ms).
++# COLLECTOR_PAGE_LOAD_TIMEOUT_MS=60000
++
+ # Disable Swagger API documentation endpoint.
+ # Set to "true" to disable the /api/docs endpoint (recommended for production deployments).
+ # DISABLE_SWAGGER_DOCS="true"
+```
+
+**File**: `server/.env.example` (modified, +4/-0)
+```diff
+@@ -538,6 +538,10 @@ STT_PROVIDER="native"
+ # and do not want to use the --cap-add=SYS_ADMIN docker argument
+ # ANYTHINGLLM_CHROMIUM_ARGS="--no-sandbox,--disable-setuid-sandbox"
+ 
++# How long (in milliseconds) the collector waits for each web page to load when
++# scraping it. Default is 3 minutes (180000ms).
++# COLLECTOR_PAGE_LOAD_TIMEOUT_MS=60000
++
+ # This enables HTTP request/response logging in development. Set value to a truthy string to enable, leave empty value or comment out to disable.
+ # ENABLE_HTTP_LOGGER=""
+ # This enables timestamps for the HTTP Logger. Set value to a truthy string to enable, leave empty value or comment out to disable.
+```
+
+**File**: `server/utils/collectorApi/index.js` (modified, +1/-0)
+```diff
+@@ -79,6 +79,7 @@ class CollectorApi {
+       runtimeSettings: {
+         allowAnyIp: process.env.COLLECTOR_ALLOW_ANY_IP ?? "false",
+         browserLaunchArgs: process.env.ANYTHINGLLM_CHROMIUM_ARGS ?? [],
++        pageLoadTimeout: process.env.COLLECTOR_PAGE_LOAD_TIMEOUT_MS ?? null,
+       },
+     };
+   }
+```
+
+**File**: `server/utils/helpers/updateENV.js` (modified, +2/-0)
+```diff
+@@ -1705,6 +1705,8 @@ function dumpENV() {
+ 
+     // Specify Chromium args for collector
+     "ANYTHINGLLM_CHROMIUM_ARGS",
++    // Specify the page load timeout for collector
++    "COLLECTOR_PAGE_LOAD_TIMEOUT_MS",
+ 
+     // Allow setting a custom response timeout for Ollama
+     "OLLAMA_RESPONSE_TIMEOUT",
+```
+
+---
+
+### Incident Patch 2: `a9be0c44` (2026-12-11)
+**Commit Message**: fix: keep freshly uploaded chat attachments during orphan cleanup (#7614)
+
+* fix: keep freshly uploaded chat attachments during orphan cleanup
+
+* test: remove cleanup-orphan-documents tests
+
+---------
+
+Co-authored-by: Bensonbenyi <[REDACTED_EMAIL]>
+Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
+
+**File**: `server/jobs/cleanup-orphan-documents.js` (modified, +8/-1)
+```diff
+@@ -7,6 +7,10 @@ const prisma = require("../utils/prisma");
+ const { directUploadsPath } = require("../utils/files");
+ const { safeJsonParse } = require("../utils/http/index.js");
+ 
++// Ignore files younger than this so a freshly uploaded file isn't deleted in
++// the window between writing it to disk and persisting its attachment record.
++const MIN_AGE_MS = 60 * 60 * 1000;
++
+ async function batchDeleteFiles(filesToDelete, batchSize = 500) {
+   let deletedCount = 0;
+   let failedCount = 0;
+@@ -66,10 +70,13 @@ async function batchDeleteFiles(filesToDelete, batchSize = 500) {
+     const filesInDirectUploadsPath = fs.readdirSync(directUploadsPath);
+     if (filesInDirectUploadsPath.length === 0) return;
+ 
++    const now = Date.now();
+     for (let i = 0; i < filesInDirectUploadsPath.length; i++) {
+       const file = filesInDirectUploadsPath[i];
+       if (knownFiles.has(file)) continue;
+-      filesToDelete.push(path.resolve(directUploadsPath, file));
++      const filePath = path.resolve(directUploadsPath, file);
++      if (now - fs.statSync(filePath).mtimeMs < MIN_AGE_MS) continue;
++      filesToDelete.push(filePath);
+     }
+ 
+     if (filesToDelete.length === 0) return; // No orphaned files to delete
+```
+
+---
+
+### Incident Patch 3: `bcc3601d` (2026-12-11)
+**Commit Message**: fix: limit the scraper's fetch fallback by content type, size and time (#7604)
+
+* fix: limit the scraper's fetch fallback by content type, size and time
+
+When Puppeteer fails, the fallback fetch read any response in full with no
+deadline. It now gives up after 30 seconds, only reads HTML or plain text,
+and stops at 10 MB, so a binary file, a huge response or a page that never
+finishes can no longer hold the scrape or fill memory.
+
+* fix: let the fetch fallback read every text-like type, not only html and plain text
+
+Markdown, XML, RSS/Atom, JSON and XHTML links were read by the fallback before and are again; binary types are still refused. Also renames the byte cap to MAX_PAGE_BYTES and drops the mock's unused text().
+
+* fix: refuse text/javascript in the fetch fallback and cover its limits with tests
 
 ---------
 
 Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
 
-**File**: `collector/processSingleFile/convert/asMbox.js` (modified, +31/-19)
+**File**: `collector/__tests__/processLink/convert/generic.test.js` (modified, +156/-1)
 ```diff
-@@ -85,29 +85,41 @@ async function asMbox({
-   return { success: true, reason: null, documents };
+@@ -42,7 +42,7 @@ function mockFetch({ contentType = "text/html", body = PAGE, finalUrl } = {}) {
+     statusText: "OK",
+     url: finalUrl ?? url,
+     headers: { get: () => contentType },
+-    text: async () => body,
++    body: new Response(body).body,
+   }));
  }
  
-+const HTML_TO_TEXT_OPTIONS = {
-+  wordwrap: false,
-+  preserveNewlines: true,
-+  // Deeply nested markup overflows the call stack without a depth cap.
-+  limits: { maxDepth: 512 },
-+  formatters: {
-+    imageAlt(elem, _walk, builder) {
-+      if (elem.attribs?.alt?.trim()) builder.addInline(elem.attribs.alt);
-+    },
-+  },
-+  selectors: [
-+    ...["h1", "h2", "h3", "h4", "h5", "h6"].map((selector) => ({
-+      selector,
-+      options: { uppercase: false },
-+    })),
-+    // Image sources are tracking pixels or inline base64 data, so only the
-+    // alt text is kept.
-+    { selector: "img", format: "imageAlt" },
-+    { selector: "script", format: "skip" },
-+    { selector: "style", format: "skip" },
-+  ],
-+};
+@@ -161,6 +161,161 @@ describe("getPageContent captureAs", () => {
+       expect(init.headers).not.toHaveProperty("   ");
+       expect(init.headers["User-Agent"]).toMatch(/Mozilla/);
+     });
++
++    describe("limits on what the fallback reads", () => {
++      const MAX_PAGE_BYTES = 10 * 1024 * 1024;
++
++      // HEAD fails so the link is scraped as a web page whatever the GET returns.
++      function mockGet({
++        contentType = "text/html",
++        contentLength,
++        body = PAGE,
++      }) {
++        const stream =
++          body instanceof ReadableStream ? body : new Response(body).body;
++        const headers = {
++          "content-type": contentType,
++          "content-length": contentLength,
++        };
++        return jest
++          .spyOn(global, "fetch")
++          .mockImplementation(async (url, init) => {
++            if (init?.method === "HEAD") throw new Error("HEAD not allowed");
++            return {
++              ok: true,
++              status: 200,
++              url,
++              headers: { get: (name) => headers[name.toLowerCase()] ?? null },
++              body: stream,
++            };
++          });
++      }
++
++      const FAILED = { success: false, content: null };
++
++      it.each([
++        "text/html",
++        "text/plain",
++        "text/plain; charset=utf-8",
++        "TEXT/HTML",
++        "text/markdown",
++        "text/csv",
++        "application/json",
++        "application/xml",
++        "application/rss+xml",
++        "application/xhtml+xml",
++        "application/ld+json",
++        null,
++      ])("reads a %p response", async (contentType) => {
++        mockGet({ contentType });
++        expect((await scrape("html")).content).toBe(PAGE);
++      });
++
++      it.each([
++        "image/png",
++        "application/pdf",
++        "application/zip",
++        "application/octet-stream",
++        "application/javascript",
++        "application/x-javascript",
++        "application/ecmascript",
++        "text/javascript",
++        "text/javascript; charset=utf-8",
++        "TEXT/JAVASCRIPT",
++        "text/x-javascript",
++        "text/ecmascript",
++      ])("refuses a %p response", async (contentType) => {
++        mockGet({ contentType });
++        expect(await scrape("html")).toEqual(FAILED);
++      });
++
++      it("still reads text types whose names only start like a script type", async () => {
++        mockGet({ contentType: "text/javascript-notes" });
++        expect((await scrape("html")).content).toBe(PAGE);
++      });
++
++      it("refuses a declared Content-Length over the cap without reading the body", async () => {
++        let pulled = false;
++        const body = new ReadableStream(
++          {
++            pull() {
++              pulled = true;
++            },
++          },
++          { highWaterMark: 0 }
++        );
++        mockGet({ contentLength: String(MAX_PAGE_BYTES + 1), body });
++        expect(await scrape("html")).toEqual(FAILED);
++        expect(pulled).toBe(false);
++      });
++
++      it("reads a page of exactly the cap", async () => {
++        const body = "a".repeat(MAX_PAGE_BYTES);
++        mockGet({ contentType: "text/plain", body });
++        expect((await scrape("html")).content).toBe(body);
++      });
++
++      it("stops an undeclared body one byte over the cap", async () => {
++        mockGet({
++          contentType: "text/plain",
++          body: "a".repeat(MAX_PAGE_BYTES + 1),
++        });
++        expect(await scrape("html")).toEqual(FAILED);
++      });
++
++      it("stops reading a body that never ends once it passes the cap", async () => {
++        const chunk = new Uint8Array(1024 * 1024).fill(97);
++        let sent = 0;
++        let cancelled = false;
++        const body = new ReadableStream({
++          pull(controller) {
++            sent += chunk.length;
++            controller.enqueue(chunk);
++          },
++          cancel() {
++            cancelled = true;
++          },
++        });
++        mockGet({ body });
++        expect(await scrape("html")).toEqual(FAILED);
++        expect(sent).toBeLessThanOrEqual(MAX_PAGE_BYTES + 2 * chunk.length);
++        expect(cancelled).toBe(true);
++      });
++
++      it("fails when the body errors partway, as a timeout abort does", async () => {
++        const body = new ReadableStream({
++          start(controller) {
++            controller.enqueue(new TextEncoder().encode("<html>"));
++            controller.error(new DOMException("timed out", "TimeoutError"));
++          },
++        });
++        mockGet({ body });
++        expect(await scrape("html")).toEqual(FAILED);
++      });
++
++      it("gives the GET a deadline", async () => {
++        const fetchMock = mockGet({});
++        await scrape("html");
++        const [, init]
+```
+
+**File**: `collector/processLink/convert/generic.js` (modified, +37/-1)
+```diff
+@@ -7,6 +7,7 @@ const {
+   returnResult,
+   determineContentType,
+   processAsFile,
++  parseContentType,
+ } = require("../helpers");
+ const {
+   loadYouTubeTranscript,
+@@ -15,6 +16,9 @@ const RuntimeSettings = require("../../utils/runtimeSettings");
+ const { htmlToMarkdown } = require("../helpers/htmlToMarkdown");
+ const { decodePathname } = require("../../utils/url");
+ 
++const FETCH_TIMEOUT_MS = 30_000;
++const MAX_PAGE_BYTES = 10 * 1024 * 1024;
 +
  /**
-- * The readable text of a parsed message. mailparser derives `text` from the
-- * HTML part only when that part is the whole message, so an HTML-only message
-- * that carries an attachment (`multipart/mixed` with an HTML body and a file)
-- * has `html` and no `text`. Its text is taken from the HTML then.
-+ * The readable text of a parsed message. A real text/plain part is used as is.
-+ * HTML-only messages are converted here instead: mailparser's text for a
-+ * single-part HTML message has uppercased headings, and an HTML message with
-+ * an attachment has no text at all.
-  */
- function messageText(mail) {
--  if (mail.text?.trim()) return mail.text;
-+  const contentType = mail.headers?.get("content-type")?.value;
-+  const singlePartHtml = contentType?.toLowerCase() === "text/html";
-+  if (mail.text?.trim() && !singlePartHtml) return mail.text;
-   if (!mail.html) return "";
--  return htmlToText(mail.html, {
--    wordwrap: false,
--    preserveNewlines: true,
--    // Deeply nested markup overflows the call stack without a depth cap.
--    limits: { maxDepth: 100 },
--    // Link targets are kept so they can be cited in responses. Images are
--    // dropped since their sources are tracking pixels or inline base64 data.
--    selectors: [
--      { selector: "img", format: "skip" },
--      { selector: "script", format: "skip" },
--      { selector: "style", format: "skip" },
--      { selector: "noscript", format: "skip" },
--    ],
--  });
-+  return htmlToText(mail.html, HTML_TO_TEXT_OPTIONS);
+  * Scrape a generic URL and return the content in the specified format
+  * @param {Object} config - The configuration object
+@@ -203,8 +207,9 @@ async function getPageContent({ link, captureAs = "text", headers = {} }) {
+           "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_4) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/85.0.4183.83 Safari/537.36,gzip(gfe)",
+         ...validatedHeaders(headers),
+       },
++      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+     });
+-    const pageText = await response.text();
++    const pageText = await readPageText(response);
+     if (captureAs === "html") return pageText;
+     return htmlToMarkdown(pageText, response.url);
+   } catch (error) {
+@@ -214,6 +219,37 @@ async function getPageContent({ link, captureAs = "text", headers = {} }) {
+   return null;
  }
  
- module.exports = asMbox;
-```
-
----
-
-### Incident Patch 2: `34221fc5` (2026-12-09)
-**Commit Message**: fix: keep workspace members when replacing them with an invalid user ID (#7543)
-
-Workspace.updateUsers deleted the current members and then inserted the new list as two separate queries, and the insert swallowed its own error. One unknown user ID left the workspace with no members while the endpoint reported success. Both writes now run in one transaction, so a failed insert rolls the delete back and the error reaches the caller.
-
-**File**: `server/models/workspace.js` (modified, +12/-2)
-```diff
-@@ -497,8 +497,18 @@ const Workspace = {
-    */
-   updateUsers: async function (workspaceId, userIds = []) {
-     try {
--      await WorkspaceUser.delete({ workspace_id: Number(workspaceId) });
--      await WorkspaceUser.createManyUsers(userIds, workspaceId);
-+      // One transaction, so an invalid user ID leaves the current members in place.
-+      await prisma.$transaction([
-+        prisma.workspace_users.deleteMany({
-+          where: { workspace_id: Number(workspaceId) },
-+        }),
-+        prisma.workspace_users.createMany({
-+          data: userIds.map((userId) => ({
-+            user_id: Number(userId),
-+            workspace_id: Number(workspaceId),
-+          })),
-+        }),
-+      ]);
-       return { success: true, error: null };
-     } catch (error) {
-       console.error(error.message);
-```
-
----
-
-### Incident Patch 3: `aa8fc8dd` (2026-12-10)
-**Commit Message**: perf: use createMany for memory and parsed file inserts (#7575)
-
-* perf: use createMany for memory and parsed file inserts
-
-Closes #7573
-
-* remove unused Memory.replaceWorkspaceMemories
-
-**File**: `server/__tests__/models/memory.test.js` (modified, +11/-56)
-```diff
-@@ -397,58 +397,6 @@ describe("Memory.countForScope", () => {
-   });
- });
- 
--// ---------------------------------------------------------------------------
--// replaceWorkspaceMemories
--// ---------------------------------------------------------------------------
--describe("Memory.replaceWorkspaceMemories", () => {
--  let tx;
--  beforeEach(() => {
--    tx = {
--      memories: {
--        deleteMany: jest.fn().mockResolvedValue({}),
--        create: jest.fn().mockResolvedValue({}),
--      },
--    };
--    prisma.$transaction.mockImplementation((cb) => cb(tx));
--  });
--
--  it("deletes old memories and creates new ones in a transaction", async () => {
--    const result = await Memory.replaceWorkspaceMemories(1, 2, [
--      "fact one",
--      "fact two",
--    ]);
--    expect(result).toBe(true);
--    expect(tx.memories.deleteMany).toHaveBeenCalledWith({
--      where: { userId: 1, workspaceId: 2, scope: "workspace" },
--    });
--    expect(tx.memories.create).toHaveBeenCalledTimes(2);
--  });
--
--  it("caps at WORKSPACE_LIMIT", async () => {
--    const tooMany = Array.from({ length: 30 }, (_, i) => `fact ${i}`);
--    await Memory.replaceWorkspaceMemories(1, 2, tooMany);
--    expect(tx.memories.create).toHaveBeenCalledTimes(Memory.WORKSPACE_LIMIT);
--  });
--
--  it("filters out non-string and empty entries", async () => {
--    await Memory.replaceWorkspaceMemories(1, 2, [
--      "valid",
--      "",
--      "   ",
--      123,
--      null,
--      "also valid",
--    ]);
--    expect(tx.memories.create).toHaveBeenCalledTimes(2);
--  });
--
--  it("returns false on transaction error", async () => {
--    prisma.$transaction.mockRejectedValue(new Error("tx failed"));
--    const result = await Memory.replaceWorkspaceMemories(1, 2, ["fact"]);
--    expect(result).toBe(false);
--  });
--});
--
- // ---------------------------------------------------------------------------
- // applyExtractedMemories
- // ---------------------------------------------------------------------------
-@@ -457,7 +405,7 @@ describe("Memory.applyExtractedMemories", () => {
-   beforeEach(() => {
-     tx = {
-       memories: {
--        create: jest.fn().mockResolvedValue({}),
-+        createMany: jest.fn().mockResolvedValue({ count: 0 }),
-         updateMany: jest.fn().mockResolvedValue({ count: 1 }),
-       },
-     };
-@@ -477,7 +425,13 @@ describe("Memory.applyExtractedMemories", () => {
-       globalCount: 1,
-       updatedCount: 0,
-     });
--    expect(tx.memories.create).toHaveBeenCalledTimes(2);
-+    expect(tx.memories.createMany).toHaveBeenCalledTimes(1);
-+    expect(tx.memories.createMany).toHaveBeenCalledWith({
-+      data: [
-+        { userId: 1, workspaceId: 2, scope: "workspace", content: "ws fact" },
-+        { userId: 1, workspaceId: null, scope: "global", content: "global fact" },
-+      ],
-+    });
-   });
- 
-   it("scopes updates to the current user's workspace or global memories", async () => {
-@@ -548,7 +502,7 @@ describe("Memory.applyExtractedMemories", () => {
-       { content: "Third fact", scope: "WORKSPACE", action: "create" },
-     ], Memory.GLOBAL_LIMIT);
- 
--    expect(tx.memories.create).toHaveBeenCalledTimes(1);
-+    expect(tx.memories.createMany.mock.calls[0][0].data).toHaveLength(1);
-     expect(result.workspaceCount).toBe(1);
-   });
- 
-@@ -560,6 +514,7 @@ describe("Memory.applyExtractedMemories", () => {
-     ], Memory.GLOBAL_LIMIT);
- 
-     expect(result.workspaceCount).toBe(0);
-+    expect(tx.memories.createMany).not.toHaveBeenCalled();
-   });
- 
-   it("respects globalSlots parameter", async () => {
-@@ -587,7 +542,7 @@ describe("Memory.applyExtractedMemories", () => {
-     ], Memory.GLOBAL_LIMIT);
- 
-     expect(result.workspaceCount).toBe(1);
--    expect(tx.memories.create).toHaveBeenCalledTimes(1);
-+    expect(tx.memories.createMany.mock.calls[0][0].data).toHaveLength(1);
-   });
- 
-   it("handles non-array input gracefully", async () => {
-```
-
-**File**: `server/endpoints/workspacesParsedFiles.js` (modified, +6/-9)
-```diff
-@@ -195,25 +195,22 @@ function workspaceParsedFilesEndpoints(app) {
-               user_id: user?.id || null,
-             })
-           : null;
--        const files = await Promise.all(
--          documents.map(async (doc) => {
-+        const { files, error: dbError } = await WorkspaceParsedFiles.createMany(
-+          documents.map((doc) => {
-             const metadata = { ...doc };
-             // Strip out pageContent
-             delete metadata.pageContent;
--            const filename = `${originalname}-${doc.id}.json`;
--            const { file, error: dbError } = await WorkspaceParsedFiles.create({
--              filename,
-+            return {
-+              filename: `${originalname}-${doc.id}.json`,
-               workspaceId: workspace.id,
-               userId: user?.id || null,
-               threadId: thread?.id || null,
-               metadata: JSON.stringify(metadata),
-               tokenCountEstimate: doc.token_count_estimate || 0,
--            });
--
--            if (dbError) throw new Error(dbError);
--            return file;
-+            };
-           })
-         );
-+        if (dbError) throw new Error(dbError);
- 
-         Collector.log(`Document ${originalname} parsed successfully.`);
-         await EventLogs.logEvent(
-```
-
-**File**: `server/models/memory.js` (modified, +16/-63)
-```diff
-@@ -288,48 +288,6 @@ const Memory = {
-     }
-   },
- 
--  /**
--   * Replace all of a user's workspace-scoped memories for a workspace with the given set.
--   * Runs in a transaction so a failure mid-write does not leave a partial state.
--   * Caps the input at this.WORKSPACE_LIMIT.
--   * @param {number|null} userId
--   * @param {number} workspaceId
--   * @param {string[]} memories - memory contents to insert
--   * @returns {Promise<boolean>}
--   */
--  replaceWorkspaceMemories: async function (userId, workspaceId, memories) {
--    try {
--      const safeMemories = Array.isArray(memories)
--        ? memories.filter((m) => typeof m === "string" && m.trim().length > 0)
--        : [];
--
--      await prisma.$transaction(async (tx) => {
--        await tx.memories.deleteMany({
--          where: {
--            userId: this.validations.userId(userId),
--            workspaceId: this.validations.id(workspaceId),
--            scope: "workspace",
--          },
--        });
--
--        for (const content of safeMemories.slice(0, this.WORKSPACE_LIMIT)) {
--          await tx.memories.create({
--            data: {
--              userId: this.validations.userId(userId),
--              workspaceId: this.validations.id(workspaceId),
--              scope: "workspace",
--              content,
--            },
--          });
--        }
--      });
--      return true;
--    } catch (error) {
--      console.error(error.message);
--      return false;
--    }
--  },
--
-   /**
-    * Apply extracted memories from the two-phase Observer/Reflector pipeline.
-    * Each memory has an `action` field:
-@@ -385,28 +343,23 @@ const Memory = {
-         .slice(0, Math.max(0, globalSlots));
- 
-       let appliedUpdates = 0;
--      await prisma.$transaction(async (tx) => {
--        for (const { content } of newWorkspace) {
--          await tx.memories.create({
--            data: {
--              userId: this.validations.userId(userId),
--              workspaceId: this.validations.id(workspaceId),
--              scope: "workspace",
--              content,
--            },
--          });
--        }
-+      const newRows = [
-+        ...newWorkspace.map(({ content }) => ({
-+          userId: this.validations.userId(userId),
-+          workspaceId: this.validations.id(workspaceId),
-+          scope: "workspace",
-+          content,
-+        })),
-+        ...newGlobal.map(({ content }) => ({
-+          userId: this.validations.userId(userId),
-+          workspaceId: null,
-+          scope: "global",
-+          content,
-+        })),
-+      ];
- 
--        for (const { content } of newGlobal) {
--          await tx.memories.create({
--            data: {
--              userId: this.validations.userId(userId),
--              workspaceId: null,
--              scope: "global",
--              content,
--            },
--          });
--        }
-+      await prisma.$transaction(async (tx) => {
-+        if (newRows.length > 0) await tx.memories.createMany({ data: newRows });
- 
-         // The updateId comes from the LLM and is untrusted, so the update is
-         // scoped to memories this user owns: workspace memories in the current
-```
-
-**File**: `server/models/workspaceParsedFiles.js` (modified, +33/-28)
-```diff
-@@ -7,39 +7,44 @@ const fs = require("fs");
- const path = require("path");
- 
- const WorkspaceParsedFiles = {
--  create: async function ({
--    filename,
--    workspaceId,
--    userId = null,
--    threadId = null,
--    metadata = null,
--    tokenCountEstimate = 0,
--  }) {
-+  /**
-+   * Creates several parsed file records in one insert. Nothing is created if any record fails.
-+   * @param {{filename: string, workspaceId: number, userId?: number|null, threadId?: number|null, metadata?: string|null, tokenCountEstimate?: number}[]} records
-+   * @returns {Promise<{files: import("@prisma/client").workspace_parsed_files[]|null, error: string|null}>}
-+   */
-+  createMany: async function (records = []) {
-     try {
--      const file = await prisma.workspace_parsed_files.create({
--        data: {
--          filename,
--          workspaceId: parseInt(workspaceId),
--          userId: userId ? parseInt(userId) : null,
--          threadId: threadId ? parseInt(threadId) : null,
--          metadata,
--          tokenCountEstimate,
--        },
-+      const files = await prisma.workspace_parsed_files.createManyAndReturn({
-+        data: records.map(
-+          ({
-+            filename,
-+            workspaceId,
-+            userId = null,
-+            threadId = null,
-+            metadata = null,
-+            tokenCountEstimate = 0,
-+          }) => ({
-+            filename,
-+            workspaceId: parseInt(workspaceId),
-+            userId: userId ? parseInt(userId) : null,
-+            threadId: threadId ? parseInt(threadId) : null,
-+            metadata,
-+            tokenCountEstimate,
-+          })
-+        ),
-       });
- 
--      await EventLogs.logEvent(
--        "workspace_file_uploaded",
--        {
--          filename,
--          workspaceId,
--        },
--        userId
--      );
-+      for (const { filename, workspaceId, userId } of files)
-+        await EventLogs.logEvent(
-+          "workspace_file_uploaded",
-+          { filename, workspaceId },
-+          userId
-+        );
- 
--      return { file, error: null };
-+      return { files, error: null };
-     } catch (error) {
--      console.error("FAILED TO CREATE PARSED FILE RECORD.", error.message);
--      return { file: null, error: error.message };
-+      console.error("FAILED TO CREATE PARSED FILE RECORDS.", error.message);
-+      return { files: null, error: error.message };
-     }
-   },
- 
++// Text-like types the fetch fallback reads. Script types are text too, but are
++// refused so a page cannot put raw code into the agent's context.
++const READABLE_CONTENT_TYPE =
++  /^text\/(?!(x-)?(java|ecma)script$)|[+/](xml|json)$/;
++
++/**
++ * Read a fetched page as text, only if it is a text type and no larger than MAX_PAGE_BYTES.
++ * @param {Response} response
++ * @returns {Promise<string>}
++ */
++async function readPageText(response) {
++  try {
++    const contentType = parseContentType(response.headers.get("Content-Type"));
++    if (contentType && !READABLE_CONTENT_TYPE.test(contentType))
++      throw new Error(`Unsupported content type ${contentType}`);
++    if (Number(response.headers.get("Content-Length")) > MAX_PAGE_BYTES)
++      throw new Error("Page is too large");
++
++    const chunks = [];
++    let size = 0;
++    for await (const chunk of response.body) {
++      size += chunk.length;
++      if (size > MAX_PAGE_BYTES) throw new Error("Page is too large");
++      chunks.push(chunk);
++    }
++    return new TextDecoder().decode(Buffer.concat(chunks));
++  } finally {
++    await response.body?.cancel().catch(() => {});
++  }
++}
++
+ module.exports = {
+   scrapeGenericUrl,
+ };
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7577** (closed): fix(collector): decode Korean CP949 text uploads that use syllables outside EUC-KR (@RionHwang0)
-- **PR #7575** (2026-12-10): perf: use createMany for memory and parsed file inserts (@timothycarambat)
-- **PR #7571** (2026-12-10): Replace LangChain PuppeteerWebBaseLoader with an internal class (@shatfield4)
-- **PR #7570** (closed): fix: log unanswered embed questions in the embed chat history (@xinxuxin)
-- **PR #7568** (closed): fix: keep website articles in link imports (@xinxuxin)
-- **PR #7566** (closed): fix: use the Settings default prompt after clearing a workspace prompt (@xinxuxin)
+- **PR #7624** (2026-12-11): feat: /compact command to summarize a chat and free up its context window (@timothycarambat)
+- **PR #7622** (2026-12-11): feat: context window usage indicator in the prompt input (@timothycarambat)
+- **PR #7621** (2026-12-11): fix: use the loaded context length for LM Studio models (@timothycarambat)
+- **PR #7616** (2026-12-11): Return 401 for failed multi-user logins (@timothycarambat)
+- **PR #7614** (2026-12-11): fix: keep freshly uploaded chat attachments during orphan cleanup (@Bensonbenyi)
+- **PR #7612** (closed): feat(llm): add Lazu as an OpenAI-compatible LLM provider (@molly-lazu)
 
 ---
 
@@ -1810,79 +1748,32 @@ Closes #7573
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. preserve heading case in HTML-only mbox emails
+## X. make the collector's page load timeout configurable
 
 **RULE**:
-When implementing operations in `collector/processSingleFile/convert/asMbox.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `collector/utils/puppeteer/index.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `71a7d73f`: preserve heading case in HTML-only mbox emails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fcf9f550`: make the collector's page load timeout configurable. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `collector/processSingleFile/convert/asMbox.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `collector/utils/puppeteer/index.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-const HTML_TO_TEXT_OPTIONS = {
-  wordwrap: false,
-  preserveNewlines: true,
-  // Deeply nested markup overflows the call stack without a depth cap.
-  limits: { maxDepth: 512 },
-  formatters: {
-    imageAlt(elem, _walk, builder) {
-      if (elem.attribs?.alt?.trim()) builder.addInline(elem.attribs.alt);
-    },
-  },
-  selectors: [
-    ...["h1", "h2", "h3", "h4", "h5", "h6"].map((selector) => ({
-      selector,
-      options: { uppercase: false },
-    })),
-    // Image sources are tracking pixels or inline base64 data, so only the
-    // alt text is kept.
-    { selector: "img", format: "imageAlt" },
-    { selector: "script", format: "skip" },
-    { selector: "style", format: "skip" },
-  ],
-};
-
- * The readable text of a parsed message. A real text/plain part is used as is.
- * HTML-only messages are converted here instead: mailparser's text for a
- * single-part HTML message has uppercased headings, and an HTML message with
- * an attachment has no text at all.
-  const contentType = mail.headers?.get("content-type")?.value;
-  const singlePartHtml = contentType?.toLowerCase() === "text/html";
-  if (mail.text?.trim() && !singlePartHtml) return mail.text;
-  return htmlToText(mail.html, HTML_
+const RuntimeSettings = require("../runtimeSettings");
+        timeout: new RuntimeSettings().get("pageLoadTimeout"),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
- * The readable text of a parsed message. mailparser derives `text` from the
- * HTML part only when that part is the whole message, so an HTML-only message
- * that carries an attachment (`multipart/mixed` with an HTML body and a file)
- * has `html` and no `text`. Its text is taken from the HTML then.
-  if (mail.text?.trim()) return mail.text;
-  return htmlToText(mail.html, {
-    wordwrap: false,
-    preserveNewlines: true,
-    // Deeply nested markup overflows the call stack without a depth cap.
-    limits: { maxDepth: 100 },
-    // Link targets are kept so they can be cited in responses. Images are
-    // dropped since their sources are tracking pixels or inline base64 data.
-    selectors: [
-      { selector: "img", format: "skip" },
-      { selector: "script", format: "skip" },
-      { selector: "style", format: "skip" },
-      { selector: "noscript", format: "skip" },
-    ],
-  });
+        timeout: 180000,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `71a7d73f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fcf9f550` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

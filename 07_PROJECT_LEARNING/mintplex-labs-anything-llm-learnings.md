@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source**: github ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
-> **Source Version**: `05e3446c`  
+> **Source Version**: `53ac2230`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T12:31:57.808Z  
+> **Timestamp**: 2026-12-12T13:03:22.772Z  
 > **Learning ID**: `learn-github-mintplex-labs-anything-llm`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T12:31:57.803Z  
+> **Harvest Timestamp**: 2026-12-12T13:03:22.769Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience 
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 69097 stars
+- **Stars / Engagement**: 69138 stars
 
 ---
 
@@ -1297,280 +1297,410 @@ module.exports = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5fc2b0a0` (2026-12-10)
-**Commit Message**: fix(api): tighten role checks for scoped api keys (#7589)
+### Incident Patch 1: `fcf9f550` (2026-12-11)
+**Commit Message**: feat: make the collector's page load timeout configurable (#7606)
 
-* fix(api): tighten role checks for scoped api keys
+* feat: make the collector's page load timeout configurable
 
-A users-scoped key could send a non-string role such as ["admin"]. The
-scope check compared it strictly and let it through, then User.update
-stringified it to "admin". Role is no longer coerced, and the scope
-check rejects non-string roles.
+COLLECTOR_PAGE_LOAD_TIMEOUT_MS sets how long the collector waits for a web
+page to load (default stays 180000ms). It is passed to the collector as a
+runtime setting like ANYTHINGLLM_CHROMIUM_ARGS, and PuppeteerLoader reads
+it, so it applies to link scraping and website depth crawls.
 
-Scoped keys also now treat custom roles that hold admin-tier permissions
-like admin: they cannot assign them or edit users who have them.
+* fix: ignore page load timeouts too large for a timer
 
-* docs(security): cover scoped api keys in the api key section
+Node turns a timer of 2^31 ms or more into 1 ms, which would fail every page load at once; such values now keep the 180000ms default. The docs now say the timeout applies to each page. Note: /ext/* requests (website depth, resync) are forwarded without the server's runtime settings, so they use the last value the collector received, like ANYTHINGLLM_CHROMIUM_ARGS.
 
-**File**: `SECURITY.md` (modified, +8/-2)
+**File**: `collector/utils/puppeteer/index.js` (modified, +2/-1)
 ```diff
-@@ -46,9 +46,15 @@ If your report depends on an attacker knowing or guessing a UUID (e.g., a sessio
+@@ -1,4 +1,5 @@
+ const { PuppeteerWebBaseLoader } = require("./PuppeteerWebBaseLoader");
++const RuntimeSettings = require("../runtimeSettings");
  
- ### Reports based on Developer API Key access
- 
--Developer API keys are **system-level credentials**. They are only creatable by administrators and intentionally grant full, unrestricted access to the entire `/v1/*` API surface — equivalent to admin access. If your report's attack chain starts with "attacker has a developer API key," you are describing an attacker who already has admin-equivalent access. There is no privilege escalation possible from a developer API key because it is already the highest privilege level.
-+Developer API keys are **system-level credentials**. They are only creatable by administrators. A full access key grants unrestricted access to the entire `/v1/*` API surface — equivalent to admin access. If your report's attack chain starts with "attacker has a developer API key," you are describing an attacker who already has admin-equivalent access, or to whom an administrator gave or leaked a key. There is no privilege escalation possible from a developer API key because it is already the highest privilege level.
- 
--This includes reports about API keys being able to mint auth tokens, access admin endpoints, or perform actions on behalf of other users. All of these are intended capabilities of the API key system. If you believe a developer API key should have scoped or limited permissions, that is a feature request, not a vulnerability.
-+This includes reports about API keys being able to mint auth tokens, access admin endpoints, or perform actions on behalf of other users. All of these are intended capabilities of the API key system.
-+
-+#### Scoped API keys
-+
-+Administrators can limit a key to certain scopes (e.g., `users`, `workspaces`) or to specific workspaces. Scoped keys are a hardening measure that lets an administrator give an integration only the access it needs. They are **not** a user-level credential, and there is no such thing as a "user key". A scoped key is still a powerful, admin-issued system credential and is not intended to be handed to untrusted people.
-+
-+Because of this, a scoped key being able to do something outside its scope — including assigning roles or reaching admin-level actions — is not a privilege escalation vulnerability. The attack still starts with an administrator having given or leaked a key. We will not issue a CVE for these. If you find a way for a scoped key to step outside its scope, please open a public issue or PR and we will fix it as a hardening bug.
- 
- ### Reports about admin-enabled agent tools doing "too much"
- 
+ /**
+  * Puppeteer page loader for the collector. Always closes the browser, whether the
+@@ -22,7 +23,7 @@ class PuppeteerLoader extends PuppeteerWebBaseLoader {
+       if (this.options?.headers)
+         await page.setExtraHTTPHeaders(this.options.headers);
+       await page.goto(this.webPath, {
+-        timeout: 180000,
++        timeout: new RuntimeSettings().get("pageLoadTimeout"),
+         waitUntil: "domcontentloaded",
+         ...this.options?.gotoOptions,
+       });
 ```
 
-**File**: `server/__tests__/models/user.test.js` (modified, +7/-0)
+**File**: `collector/utils/runtimeSettings/index.js` (modified, +8/-0)
 ```diff
-@@ -56,3 +56,10 @@ describe("username validation restrictions", () => {
-     expect(() => User.validations.username(false)).not.toThrow();
-   });
- });
-+
-+describe("role casting", () => {
-+  it("rejects a role that is not a string instead of coercing it", () => {
-+    const role = User.castColumnValue("role", ["admin"]);
-+    expect(() => User.validations.role(role)).toThrow(/Invalid role/);
-+  });
-+});
-```
-
-**File**: `server/__tests__/utils/middleware/validApiKey.test.js` (modified, +30/-1)
-```diff
-@@ -76,9 +76,24 @@ jest.mock("../../../models/user", () => ({
-     get: finder([
-       { id: 3, username: "target", role: "default" },
-       { id: 4, username: "boss", role: "admin" },
-+      { id: 5, username: "ops", role: "ops" },
-     ]),
-   },
- }));
-+// "ops" holds an admin permission, "reader" does not.
-+jest.mock("../../../models/role", () => {
-+  const { BUILT_IN_ROLE_PERMISSIONS } = jest.requireActual(
-+    "../../../utils/permissions"
-+  );
-+  const custom = { ops: ["apiKeys.manage"], reader: ["workspaces.chat"] };
-+  return {
-+    Role: {
-+      permissionsOf: jest.fn(
-+        async (name) => BUILT_IN_ROLE_PERMISSIONS[name] ?? custom[name] ?? null
-+      ),
+@@ -41,6 +41,14 @@ class RuntimeSettings {
+         return args;
+       },
+     },
++    pageLoadTimeout: {
++      default: 180_000,
++      // Value must be a positive number of milliseconds that fits a timer
++      validate: (value) => {
++        const ms = Number(value);
++        return ms > 0 && ms < 2 ** 31 ? ms : 180_000;
++      },
 +    },
-+  };
-+});
+   };
  
- // Workspace 1 holds a.json, workspace 2 holds b.json.
- const HELD_DOCUMENTS = { 1: ["docs/a.json"], 2: ["docs/b.json"] };
-@@ -615,6 +630,10 @@ describe("validApiKey", () => {
-       ["users", "DELETE", "/v1/admin/users/4", undefined],
-       ["users", "POST", "/v1/admin/users/new", { role: "admin" }],
-       ["users", "POST", "/v1/admin/users/3", { role: "admin" }],
-+      ["users", "POST", "/v1/admin/users/new", { role: "ops" }],
-+      ["users", "POST", "/v1/admin/users/3", { role: "ops" }],
-+      ["users", "POST", "/v1/admin/users/5", {}],
-+      ["users", "DELETE", "/v1/admin/users/5", undefined],
-     ])(
-       "only lets a full access key reach admins: %s key %s %s %p",
-       async (scope, method, path, body) => {
-@@ -635,12 +654,22 @@ describe("validApiKey", () => {
-     });
- 
-     it("lets a users key give a user any role below admin", async () => {
--      for (const role of ["default", "manager"])
-+      for (const role of ["default", "manager", "reader"])
-         expect(
-           (await call(usersKey, "POST", "/v1/admin/users/3", { role })).status
-         ).toBe(200);
-     });
- 
-+    it.each([["admin"], 1])(
-+      "rejects a role that is not a string: %p",
-+      async (role) => {
-+        for (const path of ["/v1/admin/users/new", "/v1/admin/users/3"]) {
-+          const { status } = await call(usersKey, "POST", path, { role });
-+          expect(status).toBe(400);
-+        }
-+      }
-+    );
-+
-     it.each(["99", "abc"])(
-       "returns a 404 when user %s does not exist",
-       async (id) => {
+   constructor() {
 ```
 
-**File**: `server/models/user.js` (modified, +3/-0)
+**File**: `docker/.env.example` (modified, +4/-0)
 ```diff
-@@ -85,6 +85,9 @@ const User = {
-         return Number(Boolean(value));
-       case "dailyMessageLimit":
-         return value === null ? null : Number(value);
-+      // Left as sent so the role validation rejects anything but a string.
-+      case "role":
-+        return value;
-       default:
-         return String(value);
-     }
+@@ -540,6 +540,10 @@ GID='1000'
+ # and do not want to use the --cap-add=SYS_ADMIN docker argument
+ # ANYTHINGLLM_CHROMIUM_ARGS="--no-sandbox,--disable-setuid-sandbox"
+ 
++# How long (in milliseconds) the collector waits for each web page to load when
++# scraping it. Default is 3 minutes (180000ms).
++# COLLECTOR_PAGE_LOAD_TIMEOUT_MS=60000
++
+ # Disable Swagger API documentation endpoint.
+ # Set to "true" to disable the /api/docs endpoint (recommended for production deployments).
+ # DISABLE_SWAGGER_DOCS="true"
 ```
 
-**File**: `server/utils/middleware/apiKeyScopes.js` (modified, +22/-4)
+**File**: `server/.env.example` (modified, +4/-0)
 ```diff
-@@ -11,7 +11,9 @@ const { WorkspaceThread } = require("../../models/workspaceThread");
- const { EmbedConfig } = require("../../models/embedConfig");
- const { User } = require("../../models/user");
- const { Document } = require("../../models/documents");
-+const { Role } = require("../../models/role");
- const { safeJsonParse } = require("../http");
-+const { ADMIN_TIER_PERMISSIONS } = require("../permissions");
- const { ROLES } = require("./multiUserProtected");
- const SCOPES = ApiKey.scopes;
+@@ -538,6 +538,10 @@ STT_PROVIDER="native"
+ # and do not want to use the --cap-add=SYS_ADMIN docker argument
+ # ANYTHINGLLM_CHROMIUM_ARGS="--no-sandbox,--disable-setuid-sandbox"
  
-@@ -77,9 +79,14 @@ const CHECKS = {
-         ),
- 
-   // An admin can sign in and create a full access key, so a scoped key cannot
--  // make one.
--  noAdminRole: (request) =>
--    bodyField(request, "role") === ROLES.admin ? adminDenial() : null,
-+  // make one, or give a custom role with admin permissions.
-+  noAdminRole: async (request) => {
-+    const role = bodyField(request, "role");
-+    if (role === undefined) return null;
-+    if (typeof role !== "string")
-+      return deny(400, "Invalid role.", { success: false });
-+    return (await isAdminTierRole(role)) ? adminDenial() : null;
-+  },
- 
-   // An invite adds the new user to workspaces.
-   inviteWithinWorkspaces: (request, apiKey) => {
-@@ -124,6 +131,17 @@ const CHECKS = {
-   },
- };
- 
-+/**
-+ * Whether a role is admin or a custom role holding any admin permission.
-+ * @param {string} role
-+ * @returns {Promise<boolean>}
-+ */
-+async function isAdminTierRole(role) {
-+  if (role === ROLES.admin) return true;
-+  const permissions = (await Role.permissionsOf(role)) ?? [];
-+  return permissions.some((item) => ADMIN_TIER_PERMISSIONS.includes(item));
-+}
++# How long (in milliseconds) the collector waits for each web page to load when
++# scraping it. Default is 3 minutes (180000ms).
++# COLLECTOR_PAGE_LOAD_TIMEOUT_MS=60000
 +
- function adminDenial() {
-   return deny(
-     403,
-@@ -375,7 +393,7 @@ async function loadTargetUser(request, response, rule) {
-   if (!user) return deny(404, "User not found.", { success: false });
+ # This enables HTTP request/response logging in development. Set value to a truthy string to enable, leave empty value or comment out to disable.
+ # ENABLE_HTTP_LOGGER=""
+ # This enables timestamps for the HTTP Logger. Set value to a truthy string to enable, leave empty value or comment out to disable.
+```
+
+**File**: `server/utils/collectorApi/index.js` (modified, +1/-0)
+```diff
+@@ -79,6 +79,7 @@ class CollectorApi {
+       runtimeSettings: {
+         allowAnyIp: process.env.COLLECTOR_ALLOW_ANY_IP ?? "false",
+         browserLaunchArgs: process.env.ANYTHINGLLM_CHROMIUM_ARGS ?? [],
++        pageLoadTimeout: process.env.COLLECTOR_PAGE_LOAD_TIMEOUT_MS ?? null,
+       },
+     };
+   }
+```
+
+**File**: `server/utils/helpers/updateENV.js` (modified, +2/-0)
+```diff
+@@ -1705,6 +1705,8 @@ function dumpENV() {
  
-   const scopedKey = !ApiKey.isFullAccess(response.locals.apiKey);
--  if (scopedKey && user.role === ROLES.admin && !rule.adminTarget)
-+  if (scopedKey && !rule.adminTarget && (await isAdminTierRole(user.role)))
-     return adminDenial();
+     // Specify Chromium args for collector
+     "ANYTHINGLLM_CHROMIUM_ARGS",
++    // Specify the page load timeout for collector
++    "COLLECTOR_PAGE_LOAD_TIMEOUT_MS",
  
-   response.locals.targetUser = user;
+     // Allow setting a custom response timeout for Ollama
+     "OLLAMA_RESPONSE_TIMEOUT",
 ```
 
 ---
 
-### Incident Patch 2: `0cdf1b4f` (2026-12-10)
-**Commit Message**: fix: return null when a GitHub single file fetch fails (#7580)
+### Incident Patch 2: `a9be0c44` (2026-12-11)
+**Commit Message**: fix: keep freshly uploaded chat attachments during orphan cleanup (#7614)
 
-* fix: await the github single file fetch so failures return null
+* fix: keep freshly uploaded chat attachments during orphan cleanup
 
-Signed-off-by: dhananjay6561 <[REDACTED_EMAIL]>
-
-* test: cover a missing file in the github single file fetch
-
-Signed-off-by: dhananjay6561 <[REDACTED_EMAIL]>
+* test: remove cleanup-orphan-documents tests
 
 ---------
 
-Signed-off-by: dhananjay6561 <[REDACTED_EMAIL]>
+Co-authored-by: Bensonbenyi <[REDACTED_EMAIL]>
+Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
 
-**File**: `collector/__tests__/utils/extensions/RepoLoader/GithubRepo.test.js` (modified, +11/-0)
+**File**: `server/jobs/cleanup-orphan-documents.js` (modified, +8/-1)
 ```diff
-@@ -797,4 +797,15 @@ describe("GitHubRepoLoader single file decoding", () => {
-       "console.log('hi');"
-     );
-   });
+@@ -7,6 +7,10 @@ const prisma = require("../utils/prisma");
+ const { directUploadsPath } = require("../utils/files");
+ const { safeJsonParse } = require("../utils/http/index.js");
+ 
++// Ignore files younger than this so a freshly uploaded file isn't deleted in
++// the window between writing it to disk and persisting its attachment record.
++const MIN_AGE_MS = 60 * 60 * 1000;
 +
-+  test("resolves to null when the file is gone from the repo", async () => {
-+    fetchMock = mockGithubApi({ files: {} });
-+    const loader = new GitHubRepoLoader({
-+      repo: "https://github.com/acme/demo",
-+      branch: "main",
-+    });
-+    await loader.init();
-+
-+    await expect(loader.fetchSingleFile("README.md")).resolves.toBeNull();
-+  });
- });
-```
-
-**File**: `collector/utils/extensions/RepoLoader/GithubRepo/RepoLoader/index.js` (modified, +1/-1)
-```diff
-@@ -303,7 +303,7 @@ class GitHubRepoLoader {
-         .split("/")
-         .map((segment) => encodeURIComponent(segment))
-         .join("/");
--      return fetch(
-+      return await fetch(
-         `${this.apiBase}/repos/${this.author}/${
-           this.project
-         }/contents/${encodedFilePath}?ref=${encodeURIComponent(this.branch)}`,
+ async function batchDeleteFiles(filesToDelete, batchSize = 500) {
+   let deletedCount = 0;
+   let failedCount = 0;
+@@ -66,10 +70,13 @@ async function batchDeleteFiles(filesToDelete, batchSize = 500) {
+     const filesInDirectUploadsPath = fs.readdirSync(directUploadsPath);
+     if (filesInDirectUploadsPath.length === 0) return;
+ 
++    const now = Date.now();
+     for (let i = 0; i < filesInDirectUploadsPath.length; i++) {
+       const file = filesInDirectUploadsPath[i];
+       if (knownFiles.has(file)) continue;
+-      filesToDelete.push(path.resolve(directUploadsPath, file));
++      const filePath = path.resolve(directUploadsPath, file);
++      if (now - fs.statSync(filePath).mtimeMs < MIN_AGE_MS) continue;
++      filesToDelete.push(filePath);
+     }
+ 
+     if (filesToDelete.length === 0) return; // No orphaned files to delete
 ```
 
 ---
 
-### Incident Patch 3: `30089a64` (2026-12-10)
-**Commit Message**: fix: ignore the IME-confirm Enter in clarifying question answers (#7582)
+### Incident Patch 3: `bcc3601d` (2026-12-11)
+**Commit Message**: fix: limit the scraper's fetch fallback by content type, size and time (#7604)
 
-The text input for an agent's clarifying question submitted on any Enter.
-With a Japanese, Chinese or Korean IME, Enter also confirms the composed
-text, so picking a conversion submitted the answer halfway through typing
-it, or jumped to the next question.
+* fix: limit the scraper's fetch fallback by content type, size and time
 
-Return early while the native event reports isComposing, and on keyCode
-229, which is how Safari reports the same keydown.
+When Puppeteer fails, the fallback fetch read any response in full with no
+deadline. It now gives up after 30 seconds, only reads HTML or plain text,
+and stops at 10 MB, so a binary file, a huge response or a page that never
+finishes can no longer hold the scrape or fill memory.
 
-**File**: `frontend/src/components/WorkspaceChat/ChatContainer/ChatHistory/ClarifyingQuestion/InputForm.jsx` (modified, +4/-0)
+* fix: let the fetch fallback read every text-like type, not only html and plain text
+
+Markdown, XML, RSS/Atom, JSON and XHTML links were read by the fallback before and are again; binary types are still refused. Also renames the byte cap to MAX_PAGE_BYTES and drops the mock's unused text().
+
+* fix: refuse text/javascript in the fetch fallback and cover its limits with tests
+
+---------
+
+Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
+
+**File**: `collector/__tests__/processLink/convert/generic.test.js` (modified, +156/-1)
 ```diff
-@@ -15,6 +15,10 @@ function TextareaInput({ value, placeholder, onChange }) {
+@@ -42,7 +42,7 @@ function mockFetch({ contentType = "text/html", body = PAGE, finalUrl } = {}) {
+     statusText: "OK",
+     url: finalUrl ?? url,
+     headers: { get: () => contentType },
+-    text: async () => body,
++    body: new Response(body).body,
+   }));
+ }
  
- function TextInput({ type, value, placeholder, onChange, onSubmit }) {
-   function handleKeyDown(e) {
-+    // With a Japanese, Chinese or Korean IME, Enter confirms the text being
-+    // composed and must not submit. Safari reports that keydown with keyCode
-+    // 229 instead of setting isComposing.
-+    if (e.nativeEvent.isComposing || e.keyCode === 229) return;
-     if (e.key === "Enter") {
-       e.preventDefault();
-       onSubmit?.();
+@@ -161,6 +161,161 @@ describe("getPageContent captureAs", () => {
+       expect(init.headers).not.toHaveProperty("   ");
+       expect(init.headers["User-Agent"]).toMatch(/Mozilla/);
+     });
++
++    describe("limits on what the fallback reads", () => {
++      const MAX_PAGE_BYTES = 10 * 1024 * 1024;
++
++      // HEAD fails so the link is scraped as a web page whatever the GET returns.
++      function mockGet({
++        contentType = "text/html",
++        contentLength,
++        body = PAGE,
++      }) {
++        const stream =
++          body instanceof ReadableStream ? body : new Response(body).body;
++        const headers = {
++          "content-type": contentType,
++          "content-length": contentLength,
++        };
++        return jest
++          .spyOn(global, "fetch")
++          .mockImplementation(async (url, init) => {
++            if (init?.method === "HEAD") throw new Error("HEAD not allowed");
++            return {
++              ok: true,
++              status: 200,
++              url,
++              headers: { get: (name) => headers[name.toLowerCase()] ?? null },
++              body: stream,
++            };
++          });
++      }
++
++      const FAILED = { success: false, content: null };
++
++      it.each([
++        "text/html",
++        "text/plain",
++        "text/plain; charset=utf-8",
++        "TEXT/HTML",
++        "text/markdown",
++        "text/csv",
++        "application/json",
++        "application/xml",
++        "application/rss+xml",
++        "application/xhtml+xml",
++        "application/ld+json",
++        null,
++      ])("reads a %p response", async (contentType) => {
++        mockGet({ contentType });
++        expect((await scrape("html")).content).toBe(PAGE);
++      });
++
++      it.each([
++        "image/png",
++        "application/pdf",
++        "application/zip",
++        "application/octet-stream",
++        "application/javascript",
++        "application/x-javascript",
++        "application/ecmascript",
++        "text/javascript",
++        "text/javascript; charset=utf-8",
++        "TEXT/JAVASCRIPT",
++        "text/x-javascript",
++        "text/ecmascript",
++      ])("refuses a %p response", async (contentType) => {
++        mockGet({ contentType });
++        expect(await scrape("html")).toEqual(FAILED);
++      });
++
++      it("still reads text types whose names only start like a script type", async () => {
++        mockGet({ contentType: "text/javascript-notes" });
++        expect((await scrape("html")).content).toBe(PAGE);
++      });
++
++      it("refuses a declared Content-Length over the cap without reading the body", async () => {
++        let pulled = false;
++        const body = new ReadableStream(
++          {
++            pull() {
++              pulled = true;
++            },
++          },
++          { highWaterMark: 0 }
++        );
++        mockGet({ contentLength: String(MAX_PAGE_BYTES + 1), body });
++        expect(await scrape("html")).toEqual(FAILED);
++        expect(pulled).toBe(false);
++      });
++
++      it("reads a page of exactly the cap", async () => {
++        const body = "a".repeat(MAX_PAGE_BYTES);
++        mockGet({ contentType: "text/plain", body });
++        expect((await scrape("html")).content).toBe(body);
++      });
++
++      it("stops an undeclared body one byte over the cap", async () => {
++        mockGet({
++          contentType: "text/plain",
++          body: "a".repeat(MAX_PAGE_BYTES + 1),
++        });
++        expect(await scrape("html")).toEqual(FAILED);
++      });
++
++      it("stops reading a body that never ends once it passes the cap", async () => {
++        const chunk = new Uint8Array(1024 * 1024).fill(97);
++        let sent = 0;
++        let cancelled = false;
++        const body = new ReadableStream({
++          pull(controller) {
++            sent += chunk.length;
++            controller.enqueue(chunk);
++          },
++          cancel() {
++            cancelled = true;
++          },
++        });
++        mockGet({ body });
++        expect(await scrape("html")).toEqual(FAILED);
++        expect(sent).toBeLessThanOrEqual(MAX_PAGE_BYTES + 2 * chunk.length);
++        expect(cancelled).toBe(true);
++      });
++
++      it("fails when the body errors partway, as a timeout abort does", async () => {
++        const body = new ReadableStream({
++          start(controller) {
++            controller.enqueue(new TextEncoder().encode("<html>"));
++            controller.error(new DOMException("timed out", "TimeoutError"));
++          },
++        });
++        mockGet({ body });
++        expect(await scrape("html")).toEqual(FAILED);
++      });
++
++      it("gives the GET a deadline", async () => {
++        const fetchMock = mockGet({});
++        await scrape("html");
++        const [, init]
+```
+
+**File**: `collector/processLink/convert/generic.js` (modified, +37/-1)
+```diff
+@@ -7,6 +7,7 @@ const {
+   returnResult,
+   determineContentType,
+   processAsFile,
++  parseContentType,
+ } = require("../helpers");
+ const {
+   loadYouTubeTranscript,
+@@ -15,6 +16,9 @@ const RuntimeSettings = require("../../utils/runtimeSettings");
+ const { htmlToMarkdown } = require("../helpers/htmlToMarkdown");
+ const { decodePathname } = require("../../utils/url");
+ 
++const FETCH_TIMEOUT_MS = 30_000;
++const MAX_PAGE_BYTES = 10 * 1024 * 1024;
++
+ /**
+  * Scrape a generic URL and return the content in the specified format
+  * @param {Object} config - The configuration object
+@@ -203,8 +207,9 @@ async function getPageContent({ link, captureAs = "text", headers = {} }) {
+           "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_4) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/85.0.4183.83 Safari/537.36,gzip(gfe)",
+         ...validatedHeaders(headers),
+       },
++      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+     });
+-    const pageText = await response.text();
++    const pageText = await readPageText(response);
+     if (captureAs === "html") return pageText;
+     return htmlToMarkdown(pageText, response.url);
+   } catch (error) {
+@@ -214,6 +219,37 @@ async function getPageContent({ link, captureAs = "text", headers = {} }) {
+   return null;
+ }
+ 
++// Text-like types the fetch fallback reads. Script types are text too, but are
++// refused so a page cannot put raw code into the agent's context.
++const READABLE_CONTENT_TYPE =
++  /^text\/(?!(x-)?(java|ecma)script$)|[+/](xml|json)$/;
++
++/**
++ * Read a fetched page as text, only if it is a text type and no larger than MAX_PAGE_BYTES.
++ * @param {Response} response
++ * @returns {Promise<string>}
++ */
++async function readPageText(response) {
++  try {
++    const contentType = parseContentType(response.headers.get("Content-Type"));
++    if (contentType && !READABLE_CONTENT_TYPE.test(contentType))
++      throw new Error(`Unsupported content type ${contentType}`);
++    if (Number(response.headers.get("Content-Length")) > MAX_PAGE_BYTES)
++      throw new Error("Page is too large");
++
++    const chunks = [];
++    let size = 0;
++    for await (const chunk of response.body) {
++      size += chunk.length;
++      if (size > MAX_PAGE_BYTES) throw new Error("Page is too large");
++      chunks.push(chunk);
++    }
++    return new TextDecoder().decode(Buffer.concat(chunks));
++  } finally {
++    await response.body?.cancel().catch(() => {});
++  }
++}
++
+ module.exports = {
+   scrapeGenericUrl,
+ };
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7594** (2026-12-11): chore: bump render to 1.21.0 (@timothycarambat)
-- **PR #7591** (2026-12-11): pg-1.21.0: PG image release for 1.21.0 (@timothycarambat)
-- **PR #7590** (2026-12-10): 1.21.0 release (@timothycarambat)
-- **PR #7589** (2026-12-10): fix(api): tighten role checks for scoped api keys (@timothycarambat)
-- **PR #7586** (closed): docs: add NodeRings deploy badge to the self-hosting table (@shaygun)
-- **PR #7585** (2026-12-10): perf: remove documents from a workspace with batched LanceDB deletes instead of one per document (@jankreimeier)
+- **PR #7624** (2026-12-11): feat: /compact command to summarize a chat and free up its context window (@timothycarambat)
+- **PR #7622** (2026-12-11): feat: context window usage indicator in the prompt input (@timothycarambat)
+- **PR #7621** (2026-12-11): fix: use the loaded context length for LM Studio models (@timothycarambat)
+- **PR #7616** (2026-12-11): Return 401 for failed multi-user logins (@timothycarambat)
+- **PR #7614** (2026-12-11): fix: keep freshly uploaded chat attachments during orphan cleanup (@Bensonbenyi)
+- **PR #7612** (closed): feat(llm): add Lazu as an OpenAI-compatible LLM provider (@molly-lazu)
 
 ---
 
@@ -1590,36 +1720,29 @@ Return early while the native event reports isComposing, and on keyCode
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. api): tighten role checks for scoped api keys
+## X. make the collector's page load timeout configurable
 
 **RULE**:
-When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `collector/utils/puppeteer/index.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5fc2b0a0`: api): tighten role checks for scoped api keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fcf9f550`: make the collector's page load timeout configurable. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `collector/utils/puppeteer/index.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-Developer API keys are **system-level credentials**. They are only creatable by administrators. A full access key grants unrestricted access to the entire `/v1/*` API surface — equivalent to admin access. If your report's attack chain starts with "attacker has a developer API key," you are describing an attacker who already has admin-equivalent access, or to whom an administrator gave or leaked a key. There is no privilege escalation possible from a developer API key because it is already the highest privilege level.
-This includes reports about API keys being able to mint auth tokens, access admin endpoints, or perform actions on behalf of other users. All of these are intended capabilities of the API key system.
-
-#### Scoped API keys
-
-Administrators can limit a key to certain scopes (e.g., `users`, `workspaces`) or to specific workspaces. Scoped keys are a hardening measure that lets an administrator give an integration only the access it needs. They are **not** a user-level credential, and there is no such thing as a "user key". A scoped key is still a powerful, admin-issued system credential and is not intended to be handed to untrusted people.
-
-Because of this, a scoped key bei
+const RuntimeSettings = require("../runtimeSettings");
+        timeout: new RuntimeSettings().get("pageLoadTimeout"),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-Developer API keys are **system-level credentials**. They are only creatable by administrators and intentionally grant full, unrestricted access to the entire `/v1/*` API surface — equivalent to admin access. If your report's attack chain starts with "attacker has a developer API key," you are describing an attacker who already has admin-equivalent access. There is no privilege escalation possible from a developer API key because it is already the highest privilege level.
-This includes reports about API keys being able to mint auth tokens, access admin endpoints, or perform actions on behalf of other users. All of these are intended capabilities of the API key system. If you believe a developer API key should have scoped or limited permissions, that is a feature request, not a vulnerability.
+        timeout: 180000,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5fc2b0a0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fcf9f550` are properly handled with clean fallback behavior.

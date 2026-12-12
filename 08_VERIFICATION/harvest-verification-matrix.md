@@ -18409,3 +18409,5 @@
 | `CYCLE-20261212-XIF5` | `2026-12-12T12:50:28.865Z` | `zenbu-labs/terminal-browser` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`c7a8d0ee...`) |
 | `CYCLE-20261212-XQ2F` | `2026-12-12T12:50:38.775Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13693` | Yes (`aeb6d172...`) |
 | `CYCLE-20261212-XTNR` | `2026-12-12T12:50:43.431Z` | `rerun-io/rerun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13694` | Yes (`825e51a0...`) |
+| `CYCLE-20261212-DTLO` | `2026-12-12T13:03:09.852Z` | `LoyalAI/Underdog-Saluki-27B-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conwayresearch-underdog-saluki-27b-1.0-learnings.md` | Yes (`fe05cd6a...`) |
+| `CYCLE-20261212-E4ML` | `2026-12-12T13:03:24.141Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13695` | Yes (`dcd4b20e...`) |

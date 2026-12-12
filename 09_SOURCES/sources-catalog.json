@@ -1175,8 +1175,8 @@
     "sourceUrl": "https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0",
     "sourceVersion": "hf-conwayresearch-underdog-saluki-27b-1.0",
     "license": "Open-Source",
-    "contentHash": "b9f736f47c6632985ee04306e577fa477b67603cb31a30be65a03b3b64ce326e",
-    "lastHarvestedAt": "2026-12-11T10:45:46.697Z",
+    "contentHash": "fe05cd6ae58e6449b0683437a7579caef51b7eba7e273b9311b769f721eaef2d",
+    "lastHarvestedAt": "2026-12-12T13:03:09.856Z",
     "learningId": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0"
   },
   "hf-google-gemma-4-26b-a4b-it": {
@@ -6473,10 +6473,10 @@
     "repository": "Mintplex-Labs/anything-llm",
     "platform": "github",
     "sourceUrl": "https://github.com/Mintplex-Labs/anything-llm",
-    "sourceVersion": "05e3446c",
+    "sourceVersion": "53ac2230",
     "license": "MIT",
-    "contentHash": "b219e46d7e855860920d54d36bcd27e4e3c053ff5031da10412ff430f1d47ddc",
-    "lastHarvestedAt": "2026-12-11T12:31:58.600Z",
+    "contentHash": "dcd4b20e9099bfcf7b6367fef0d6e60e7a65d491f896377d2328b5dfb5370b99",
+    "lastHarvestedAt": "2026-12-12T13:03:24.145Z",
     "learningId": "learn-github-mintplex-labs-anything-llm"
   },
   "shadcn-ui-taxonomy": {

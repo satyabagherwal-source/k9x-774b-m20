@@ -18442,3 +18442,5 @@ Every entry in this ledger must capture:
 | `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `098231d1` | Multi-dimensional audit evidence | 2026-12-12T12:50:28.871Z |
 | `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `7e2d8880` | Multi-dimensional audit evidence | 2026-12-12T12:50:38.783Z |
 | `learn-github-rerun-io-rerun` | `https://github.com/rerun-io/rerun` | `e1c90c94` | Multi-dimensional audit evidence | 2026-12-12T12:50:43.437Z |
+| `learn-huggingface-conwayresearch-underdog-saluki-27b-1-0` | `https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0` | `hf-conwayr` | Multi-dimensional audit evidence | 2026-12-12T13:03:09.856Z |
+| `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `53ac2230` | Multi-dimensional audit evidence | 2026-12-12T13:03:24.145Z |
