@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-RCS6",
-    "timestamp": "2026-12-10T12:42:21.174Z",
-    "repository": "rook/rook",
-    "learningId": "learn-github-rook-rook",
-    "contentHash": "4680f0ed53d15a3e9333cc6784cb54cf473a8ff11827100777b0ce7ffc2046a7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-9GMA",
-    "timestamp": "2026-12-10T12:56:25.954Z",
-    "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
-    "learningId": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
-    "contentHash": "b946a4a8f4f288333a244b23bb3b58304a2e445eb38e4ada0af083cfb5c5ebff",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-9TMO",
-    "timestamp": "2026-12-10T12:56:42.816Z",
-    "repository": "t8y2/dbx",
-    "learningId": "learn-github-t8y2-dbx",
-    "contentHash": "88ec8c62b5f4e838ac4afc33f3869a9da75dc2ef48c566e55dcadb98d04516a5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-MA7G",
     "timestamp": "2026-12-10T13:06:24.172Z",
     "repository": "meta-llama/Llama-2-7b",
@@ -7490,6 +7445,51 @@
     "repository": "Mintplex-Labs/anything-llm",
     "learningId": "learn-github-mintplex-labs-anything-llm",
     "contentHash": "dcd4b20e9099bfcf7b6367fef0d6e60e7a65d491f896377d2328b5dfb5370b99",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-XEQ2",
+    "timestamp": "2026-12-12T13:18:23.690Z",
+    "repository": "Qwen/Qwen-Image-2.1-Turbo",
+    "learningId": "learn-huggingface-qwen-qwen-image-2-1-turbo",
+    "contentHash": "60a09ed4595efbd443ae7d695419c76b394669ab065009009fdd09a8522ca453",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-XKMC",
+    "timestamp": "2026-12-12T13:18:31.332Z",
+    "repository": "microsoft/react-native-windows",
+    "learningId": "learn-github-microsoft-react-native-windows",
+    "contentHash": "9ae1f680a338acfa248937d895aa6a6929062cc38a255f9da3f84216bb1dba35",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-XRZ9",
+    "timestamp": "2026-12-12T13:18:40.869Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "85bd24f767da5a5487b54308f492bebe6a103e21ba062570baee7c4510621789",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

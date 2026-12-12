@@ -18444,3 +18444,6 @@ Every entry in this ledger must capture:
 | `learn-github-rerun-io-rerun` | `https://github.com/rerun-io/rerun` | `e1c90c94` | Multi-dimensional audit evidence | 2026-12-12T12:50:43.437Z |
 | `learn-huggingface-conwayresearch-underdog-saluki-27b-1-0` | `https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0` | `hf-conwayr` | Multi-dimensional audit evidence | 2026-12-12T13:03:09.856Z |
 | `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `53ac2230` | Multi-dimensional audit evidence | 2026-12-12T13:03:24.145Z |
+| `learn-huggingface-qwen-qwen-image-2-1-turbo` | `https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-12T13:18:23.695Z |
+| `learn-github-microsoft-react-native-windows` | `https://github.com/microsoft/react-native-windows` | `ddc7c72e` | Multi-dimensional audit evidence | 2026-12-12T13:18:31.338Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `36fce0e9` | Multi-dimensional audit evidence | 2026-12-12T13:18:40.875Z |

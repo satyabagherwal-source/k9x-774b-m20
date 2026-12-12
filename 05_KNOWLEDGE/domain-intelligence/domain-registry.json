@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T13:03:32.004Z",
+  "last_updated": "2026-12-12T13:18:48.441Z",
   "total_records": 3926,
   "domains": {
     "A": {
@@ -13983,8 +13983,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "818ca0d7261ee2b1eeaa80c19dd813a9d47511b49252e8507e69fb77d3b12199",
-      "created_at": "2026-12-11T21:28:56.174Z"
+      "content_hash": "64ef483810667ec3dc49a7e26d7e3784ff47eccbc7989a054e92b175ab2aaa0e",
+      "created_at": "2026-12-12T13:18:41.475Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -14052,8 +14052,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "8c24568ba2fee6c975eeafe0f782cf2c07c238a31745181e8be4786848702095",
-      "created_at": "2026-12-11T20:38:15.120Z"
+      "content_hash": "69c3e3223d4badda52a4083afff57e26b9d4636642f941acca495805b1fde8f9",
+      "created_at": "2026-12-12T13:18:48.441Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -21479,8 +21479,8 @@
       "title": "Technical Construction Intelligence: microsoft/react-native-windows Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-react-native-windows-technical-construction-intelligence-microsoft-rea.md",
       "repository": "microsoft/react-native-windows",
-      "content_hash": "c6398c2161fcfa6d1ed2146d190822442ef714e4a8e8f6931bfb65d889958e5e",
-      "created_at": "2026-12-10T09:31:55.935Z"
+      "content_hash": "df1697d192d3b000da4a22bb34444e08bc240f3bfd8b86248a7813681394a9ab",
+      "created_at": "2026-12-12T13:18:31.936Z"
     },
     "DOM-D-31A60A1E": {
       "record_id": "DOM-D-31A60A1E",
@@ -21581,8 +21581,8 @@
       "title": "Technical Construction Intelligence: microsoft-react-native-windows-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-react-native-windows-learnings-technical-construction-intelligence-mic.md",
       "repository": "microsoft-react-native-windows-learnings",
-      "content_hash": "a131f2ec031c9e516da3e2133e0c46c4445b9c990ae2f721a773bc03eb3b7974",
-      "created_at": "2026-12-10T09:32:07.174Z"
+      "content_hash": "a7329d79a871d0605ebdd8e5f77ef5ce7ea39ab497c88f7b61be8f4080135a6c",
+      "created_at": "2026-12-12T13:18:46.476Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openmoss-team-moss-image-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openmoss-team-moss-image-base-core-invariants",
@@ -35083,8 +35083,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen-Image-2.1-Turbo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen-image-2-1-turbo-research-knowledge-intelligence-qwen-qwen-image-2-1.md",
       "repository": "Qwen/Qwen-Image-2.1-Turbo",
-      "content_hash": "45be29a9b22569a5dcd298e3e60bf56e90388c9748172570dc5ca0e918255734",
-      "created_at": "2026-12-11T10:58:14.928Z"
+      "content_hash": "e070d74a503b9aa2eb5ce8cb00f62c83256ff000791ff69b8a020ceda6f2f11c",
+      "created_at": "2026-12-12T13:18:24.022Z"
     },
     "DOM-D-8C81E436": {
       "record_id": "DOM-D-8C81E436",
@@ -35134,8 +35134,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen-image-2.1-turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen-image-2-1-turbo-learnings-research-knowledge-intelligence-hf-qwen-q.md",
       "repository": "hf-qwen-qwen-image-2.1-turbo-learnings",
-      "content_hash": "8061fa38a108a863098650d3988662321e65a3cb595946ed1251bb8617965073",
-      "created_at": "2026-12-11T10:58:26.604Z"
+      "content_hash": "f1c578bad7b8ebdbb6b814127248105e863c58b9106e69c568fb124f9a95413c",
+      "created_at": "2026-12-12T13:18:45.100Z"
     },
     "domain_intelligence-technical-construction-intelligence-vectifyai-pageindex-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-vectifyai-pageindex-learnings-core-invariant",

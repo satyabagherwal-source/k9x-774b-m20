@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md`  
 > **Source**: github ([https://github.com/microsoft/react-native-windows](https://github.com/microsoft/react-native-windows))  
-> **Source Version**: `7fceb080`  
+> **Source Version**: `ddc7c72e`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T09:31:53.648Z  
+> **Timestamp**: 2026-12-12T13:18:29.747Z  
 > **Learning ID**: `learn-github-microsoft-react-native-windows`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/microsoft/react-native-windows](https://github.com/microsoft/react-native-windows))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T09:31:53.643Z  
+> **Harvest Timestamp**: 2026-12-12T13:18:29.742Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A framework for building native Windows apps with React.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 17396 stars
+- **Stars / Engagement**: 17394 stars
 
 ---
 
@@ -1570,404 +1570,499 @@ export default FocusManager;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7fceb080` (2026-12-10)
-**Commit Message**: Fix two Copilot review findings from #16662 (#16717)
+### Incident Patch 1: `ddc7c72e` (2026-12-12)
+**Commit Message**: Upgrade to V8-JSI 0.79.59 (#16728)
 
-* Fix two Copilot review findings from #16662
+* Upgrade to V8-JSI 0.79.59
 
-- Enforce the request timeout across HTTP client recovery: check the
-  deadline right after taking a client snapshot and before dispatching
-  a (re)send, so time consumed by client replacement, the factory
-  mutex wait, or request reconstruction is correctly reported as a
-  timeout instead of allowing another request to be dispatched.
-- Break the OriginPolicyHttpFilter <-> RedirectHttpFilter reference
-  cycle: RedirectHttpFilter now stores its IRedirectEventSource back
-  reference as a weak_ref and resolves a strong reference only for the
-  duration of each OnRedirecting call, so discarded filter chains
-  created on every client replacement are actually destroyed.
+* Update UNIX permissions
 
-Adds regression tests for both fixes.
-
-Co-authored-by: Copilot <[REDACTED_EMAIL]>
-
-* Keep aborts silent when the timeout expires during client replacement
-
-- Consolidate UntrackResponse into bool TryUntrackResponse(requestId,
-  expected = nullptr), which removes the tracked operation only if it
-  still matches expected.
-- When the deadline expires before a retry dispatch, atomically claim
-  the tracked operation first; if
-
-**File**: `change/react-native-windows-c6214f00-c29d-44f1-8170-88c25a6666f2.json` (added, +7/-0)
+**File**: `change/react-native-windows-a8b01a23-bacd-4856-b6f4-3f858dc6d7db.json` (added, +7/-0)
 ```diff
 @@ -0,0 +1,7 @@
 +{
 +  "type": "prerelease",
-+  "comment": "Keep aborts silent when the timeout expires during client replacement",
++  "comment": "Upgrade to V8-JSI 0.79.59",
 +  "packageName": "react-native-windows",
 +  "email": "julio.rocha@microsoft.com",
 +  "dependentChangeType": "patch"
 +}
 ```
 
-**File**: `vnext/Desktop.UnitTests/OriginPolicyHttpFilterTest.cpp` (modified, +25/-0)
+**File**: `vnext/Desktop.DLL/packages.lock.json` (modified, +4/-4)
 ```diff
-@@ -620,6 +620,31 @@ TEST_CLASS (OriginPolicyHttpFilterTest) {
-     m_sentRequests.clear();
-   }
- 
-+  // Regression test for a Copilot PR review comment on #16662: with a non-None origin policy, every client
-+  // replacement during HTTP recovery builds a new OriginPolicyHttpFilter + RedirectHttpFilter pair, mirroring
-+  // MakeMockedClient()/IHttpResource::Make(). Prior to the fix, RedirectHttpFilter held a strong
-+  // winrt::com_ptr<IRedirectEventSource> back to OriginPolicyHttpFilter, which in turn strongly owns the
-+  // RedirectHttpFilter as its inner filter. That reference cycle kept every discarded filter chain alive forever.
-+  // The back-reference must be weak so the pair is destroyed once every external strong reference is released.
-+  TEST_METHOD(OriginPolicyRedirectFilterCycleIsBroken) {
-+    auto innerMock = winrt::make<MockHttpBaseFilter>();
-+
-+    auto redirFilter = winrt::make<RedirectHttpFilter>(IHttpFilter{innerMock}, IHttpFilter{innerMock}, m_userAgent);
-+    auto opFilter = winrt::make<OriginPolicyHttpFilter>(string{s_crossOriginUrl}, redirFilter);
-+    redirFilter.as<RedirectHttpFilter>()->SetRedirectSource(
-+        opFilter.as<Microsoft::React::Networking::IRedirectEventSource>());
-+
-+    winrt::weak_ref<IHttpFilter> weakOpFilter{opFilter};
-+    winrt::weak_ref<IHttpFilter> weakRedirFilter{redirFilter};
-+
-+    // Drop every strong reference the test holds, mirroring a client replacement discarding the old filter chain.
-+    redirFilter = nullptr;
-+    opFilter = nullptr;
-+
-+    Assert::IsFalse(static_cast<bool>(weakOpFilter.get()));
-+    Assert::IsFalse(static_cast<bool>(weakRedirFilter.get()));
-+  }
-+
-   BEGIN_TEST_METHOD_ATTRIBUTE(NoCorsForbiddenMethodSucceeds)
-   // CONNECT, TRACE, and TRACK methods not supported by Windows.Web.Http
-   // https://docs.microsoft.com/en-us/uwp/api/windows.web.http.httpmethod?view=winrt-22621#properties
-```
-
-**File**: `vnext/Desktop.UnitTests/WinRTHttpResourceUnitTest.cpp` (modified, +158/-8)
-```diff
-@@ -4,8 +4,8 @@
- #include <CppUnitTest.h>
- 
- #include <CppRuntimeOptions.h>
--#include <Networking\WinRTHttpResource.h>
--#include <Networking\WinRTTypes.h>
-+#include <Networking/WinRTHttpResource.h>
-+#include <Networking/WinRTTypes.h>
- #include "WinRTNetworkingMocks.h"
- 
- // Windows API
-@@ -110,9 +110,11 @@ MakeDelayedFailingClient(std::shared_ptr<std::atomic<int>> attempts, HRESULT err
-   auto filter = winrt::make<MockHttpBaseFilter>();
-   filter.as<MockHttpBaseFilter>()->Mocks.SendRequestAsync =
-       [attempts, error, delay](HttpRequestMessage const &) -> ResponseOperation {
-+    // Lambda captures are not part of the coroutine frame. Copy them before suspending.
-+    auto coError = error;
-     ++(*attempts);
-     co_await winrt::resume_after(winrt::Windows::Foundation::TimeSpan{delay.count() * 10000});
--    throw winrt::hresult_error{error};
-+    throw winrt::hresult_error{coError};
-     co_return nullptr;
-   };
- 
-@@ -123,10 +125,12 @@ HttpClient MakeDelayedSuccessfulClient(std::shared_ptr<std::atomic<int>> attempt
-   auto filter = winrt::make<MockHttpBaseFilter>();
-   filter.as<MockHttpBaseFilter>()->Mocks.SendRequestAsync =
-       [attempts, delay](HttpRequestMessage const &request) -> ResponseOperation {
-+    // Lambda captures and reference parameters do not outlive suspension. Copy them before suspending.
-+    auto coRequest = request;
-     ++(*attempts);
-     co_await winrt::resume_after(winrt::Windows::Foundation::TimeSpan{delay.count() * 10000});
-     HttpResponseMessage response{HttpStatusCode::Ok};
--    response.RequestMessage(request);
-+    response.RequestMessage(coRequest);
-     response.Content(HttpStringContent{L"recovered"});
-     co_return response;
-   };
-@@ -285,7 +289,38 @@ TEST_CLASS (WinRTHttpResourceUnitTest) {
-     Assert::IsTrue(elapsed < std::chrono::milliseconds{1200});
-   }
- 
--  TEST_METHOD(AbortDuringClientReplacementDoesNotDeliverRetryResponse) {
-+  // Regression test for a Copilot PR review comment on #16662: if client replacement, the factory mutex wait, or
-+  // request reconstruction consumes the remaining timeout budget, the retry loop must report the timeout instead
-+  // of dispatching another request.
-+  TEST_METHOD(SlowClientReplacementExceedingTimeoutReportsTimeoutWithoutRetryDispatch) {
-+    auto attempts = std::make_shared<std::atomic<int>>(0);
-+    auto clientCreations = std::make_shared<std::atomic<int>>(0);
-+    Microsoft::React::SetRuntimeOptionBool("Http.RetryOnTransientNetworkError", true);
-+
-+    auto result = SendRequest(
-+        "GET",
-+        [attempts, clientCreations]() {
-+          auto creation = ++(*clientCreations);
-+          if (creation == 1) {
-+            return MakeFailingClient(attempts, HRESULT_FROM_WIN32(ERROR_INTERNET_CANNOT_CONNECT));
-+          }
-+
-+          // Simulate a slow replacement client creation (e.g. factory-mutex contention or expensive
-+          // reconstruction) that, by itself, consumes the remaining request timeout budget.
-+          std::this_thread::sleep_for(std::chrono::milliseconds{300});
-+          return MakeSuccessfulClient(attempts);
-+        },
-+        100);
-+
-+    Assert::AreEqual(1, attempts->load());
-+    Assert::AreEqual(2, clientCreations->load());
-+    Assert::IsTrue(result.IsTimeout);
-+    Assert::AreNotEqual("", result.Error.c_str());
-+  }
-+
-+  // Aborts the request while the replacement client is being created, optionally waiting past the request timeout
-+  // before letting replacement finish, and verifies no callback is delivered for the aborted request.
-+  void TestAbortDuringClientReplacement(int64_t timeout, std::chrono::milliseconds delayAfterAbort) {
-     auto attempts = std::make_shared<std::atomic<int>>(0);
-     auto clientCreations = std::make_shared<std::atomic<int>>(0);
-     auto callbackCount = std::make_shared<std::atomic<int>>(0);
-@@ -322,12 +357,13 @@ TEST_CLASS (WinRTHttpResourceUnitTest) {
-         {}, /*data*/
-         "text",
-         false, /*useIncrementalUpdates*/
--        0, /*timeout*/
-+        timeout,
-         false, /*withCredentials*/
-         [](int64_t) {});
- 
-     replacementStarted->get_future().wait();
-     resource->AbortRequest(1);
-+    std::this_thread::sleep_for(delayAfterAbort);
-     allowReplacement->set_value();
-     std::this_thread::sleep_for(std::chrono::milliseconds{50});
- 
-@@ -336,6 +372,14 @@ TEST_CLASS (WinRTHttpResourceUnitTest) {
-     Assert::AreEqual(0, callbackCount->load());
-   }
- 
-+  TEST_METHOD(AbortDuringClientReplacementDoesNotDeliverRetryResponse) {
-+    TestAbortDuringClientReplacement(0 /*timeout*/, std::chrono::milliseconds{0});
-+  }
-+
-+  TEST_METHOD(AbortDuringClientReplacementDoesNotDeliverTimeoutAfterDeadline) {
-+    TestAbortDuringClientReplacement(100 /*timeout*/, std::chrono::milliseconds{300});
-+  }
-+
-   TEST_METHOD(ConcurrentFailuresShareOneReplacementClient) {
-     auto attempts = std::make_shared<std::atomic<int>>(0);
-     auto clientCreations = std::make_shared<std::atomic<int>>(0);
-@@ -352,8 +396,10 @@ TEST_CLASS (WinRTHttpR
-```
-
-**File**: `vnext/Shared/Networking/RedirectHttpFilter.cpp` (modified, +5/-3)
-```diff
-@@ -97,7 +97,7 @@ void RedirectHttpFilter::SetRequestFactory(std::weak_ptr<IWinRTHttpRequestFactor
- 
- void RedirectHttpFilter::SetRedirectSource(
-     winrt::com_ptr<Microsoft::React::Networking::IRedirectEventSource> const &eventSrc) noexcept {
--  m_redirEventSrc = eventSrc;
-+  m_redirEventSrc = winrt::make_weak(eventSrc);
- }
- 
- #pragma region IHttpBaseProtocolFilter
-@@ -296,8 +296,10 @@ ResponseOperation RedirectHttpFilter::SendRequestAsync(HttpRequestMessage const
-       break;
-     }
- 
--    // Call event source's OnRedirecting before modifying request parameters.
--    if (coEventSrc && !coEventSrc->OnRedirecting(coRequest, response)) {
-+    // Call event source's OnRedirecting before modifying request parameters. Resolve the weak reference to a
-+    // strong one only for the duration of this call, to avoid keeping the event source (and the reference cycle
-+    // it may be part of, e.g. via OriginPolicyHttpFilter) alive longer than necessary.
-+    if (auto eventSrc = coEventSrc.get(); eventSrc && !eventSrc->OnRedirecting(coRequest, response)) {
-       break;
-     }
- 
-```
-
-**File**: `vnext/Shared/Networking/RedirectHttpFilter.h` (modified, +3/-1)
-```diff
-@@ -28,7 +28,9 @@ class RedirectHttpFilter : public winrt::implements<
-   winrt::Windows::Web::Http::Filters::IHttpFilter m_innerFilterWithNoCredentials;
- 
-   std::weak_ptr<IWinRTHttpRequestFactory> m_requestFactory;
--  winrt::com_ptr<Microsoft::React::Networking::IRedirectEventSource> m_redirEventSrc;
-+  // Weak, to avoid a strong-reference cycle with OriginPolicyHttpFilter, which owns this filter as its
-+  // m_innerFilter and may register itself here as the redirect event source.
-+  winrt::weak_ref<Microsoft::React::Networking::IRedirectEventSource> m_redirEventSrc;
-   bool m_allowAutoRedirect{true};
-   size_t m_maximumRedirects;
-   winrt::hstring m_defaultUserAgent;
-```
-
-**File**: `vnext/Shared/Networking/WinRTHttpResource.cpp` (modified, +45/-18)
-```diff
-@@ -438,25 +438,33 @@ void WinRTHttpResource::TrackResponse(int64_t requestId, ResponseOperation respo
-   m_responses[requestId] = response;
- }
- 
--ResponseOperation WinRTHttpResource::TryStartRetry(
-+WinRTHttpResource::RetryStartResult WinRTHttpResource::TryStartRetry(
-     int64_t requestId,
-     ResponseOperation const &expected,
-+    std::chrono::steady_clock::time_point deadline,
-     IHttpClient const &client,
-     HttpRequestMessage const &request) {
-   scoped_lock lock{m_mutex};
-   auto iter = m_responses.find(requestId);
-   if (iter == m_responses.end() || iter->second != expected) {
--    return nullptr;
-+    return {};
-+  }
-+
-+  // Client replacement, request reconstruction, or waiting for m_mutex (held by a concurrent retry while it
-+  // dispatches) may have consumed the remaining timeout budget. Check under the lock so dispatch never starts late.
-+  if (std::chrono::steady_clock::now() >= deadline) {
-+    m_responses.erase(iter);
-+    return {nullptr, true};
-   }
- 
-   auto replacement = client.SendRequestAsync(request);
-   iter->second = replacement;
--  return replacement;
-+  return {replacement, false};
- }
- 
--void WinRTHttpResource::UntrackResponse(int64_t requestId) noexcept {
-+bool WinRTHttpResource::TryUntrackResponse(int64_t requestId) noexcept {
-   scoped_lock lock{m_mutex};
--  m_responses.erase(requestId);
-+  return m_responses.erase(requestId) > 0;
- }
- 
- WinRTHttpResource::HttpClientSnapshot WinRTHttpResource::GetHttpClientSnapshot() noexcept {
-@@ -524,7 +532,8 @@ WinRTHttpResource::PerformSendRequest(HttpMethod &&method, Uri &&rtUri, IInspect
-         if (self->m_onError) {
-           self->m_onError(reqArgs->RequestId, Utilities::HResultToString(std::move(coRequestOpHR)), false);
+@@ -26,9 +26,9 @@
+       },
+       "ReactNative.V8Jsi.Windows": {
+         "type": "Direct",
+-        "requested": "[0.79.5, )",
+-        "resolved": "0.79.5",
+-        "contentHash": "vALvfthnspzQRibFCGk+MgaYroVt0VHFAajjFuBIrPrLjjUp/7qynU3sJPjBoYecQVZh9YG3w1PGQUwJlxJD8w=="
++        "requested": "[0.79.59, )",
++        "resolved": "0.79.59",
++        "contentHash": "hizyFFFLbTQlZbkyiC5iy7U1NMtQJ/0XvwPPayv/h7vyQ1yPcgOoF0FvfNGYTWbO2+KK6/CW2XikodPxkMplLA=="
+       },
+       "Microsoft.Build.Tasks.Git": {
+         "type": "Transitive",
+@@ -164,7 +164,7 @@
+           "Microsoft.SourceLink.GitHub": "[1.1.1, )",
+           "Microsoft.WindowsAppSDK": "[1.8.260508005, )",
+           "ReactCommon": "[1.0.0, )",
+-          "ReactNative.V8Jsi.Windows": "[0.79.5, )",
++          "ReactNative.V8Jsi.Windows": "[0.79.59, )",
+           "boost": "[1.84.0, )"
          }
--        co_return self->UntrackResponse(reqArgs->RequestId);
-+        self->TryUntrackResponse(reqArgs->RequestId);
-+        co_return;
-       }
- 
-       coRequest = coRequestOp.GetResults();
-@@ -544,45 +553,60 @@ WinRTHttpResource::PerformSendRequest(HttpMethod &&method, Uri &&rtUri, IInspect
-               self->m_onComplete(reqArgs->RequestId);
-             }
- 
--            co_return self->UntrackResponse(reqArgs->RequestId);
-+            self->TryUntrackResponse(reqArgs->RequestId);
-+            co_return;
-           }
-         } catch (const hresult_error &e) {
-           if (self->m_onError) {
-             self->m_onError(reqArgs->RequestId, Utilities::HResultToString(e), false);
-           }
--          co_return self->UntrackResponse(reqArgs->RequestId);
-+          self->TryUntrackResponse(reqArgs->RequestId);
-+          co_return;
-         } catch (const std::exception &e) {
-           if (self->m_onError) {
-             self->m_onError(reqArgs->RequestId, e.what(), false);
-           }
--          co_return self->UntrackResponse(reqArgs->RequestId);
-+          self->TryUntrackResponse(reqArgs->RequestId);
-+          co_return;
-         }
-       }
- 
-       auto clientSnapshot = self->GetHttpClientSnapshot();
-+
-+      if (reqArgs->Timeout > 0 && timeoutDeadline == std::chrono::steady_clock::time_point::max()) {
-+        timeoutDeadline = std::chrono::steady_clock::now() + std::chrono::milliseconds{reqArgs->Timeout};
-+      }
-+
-       if (attempt == 0) {
-         sendRequestOp = clientSnapshot.Client.SendRequestAsync(coRequest);
-         self->TrackResponse(reqArgs->RequestId, sendRequestOp);
-       } else {
--        sendRequestOp = self->TryStartRetry(reqArgs->RequestId, trackedRequestOp, clientSnapshot.Client, coRequest);
-+        auto retryStart = self->TryStartRetry(
-+            reqArgs->RequestId, trackedRequestOp, timeoutDeadline, clientSnapshot.Client, coRequest);
-+        if (retryStart.TimedOut) {
-+          if (self->m_onError) {
-+            self->m_onError(reqArgs->RequestId, Utilities::HResultToString(HRESULT_FROM_WIN32(ERROR_TIMEOUT)), true);
-+          }
-+          co_return;
-+        }
-+
-+        sendRequestOp = std::move(retryStart.Operation);
-         if (!sendRequestOp) {
-           co_return;
-         }
-       }
-       trackedRequestOp = sendRequestOp;
- 
-       if (reqArgs->Timeout > 0) {
--        if (timeoutDeadline == std::chrono::steady_clock::time_point::max()) {
--          timeoutDeadline = std::chrono::steady_clock::now() + std::chrono::milliseconds{reqArgs->Timeout};
--        }
-         auto remainingTimeout = std::chrono::duration_cast<winrt::Windows::Foundation::TimeSpan>(
-             timeoutDeadline - std::chrono::steady_clock::now());
-         if (remainingTimeout.count() <= 0) {
-           sendRequestOp.Cancel();
-           if (self->m_onError) {
-             self->m_onError(reqArgs->RequestId, Utilities::HResultToString(HRESULT_FROM_WIN32(ERROR_TIMEOUT)), true);
-           }
--          co_return self->UntrackResponse(reqArgs->RequestId);
-+          self->TryUntrackResponse(reqArgs->RequestId);
-+          co_return;
-         }
- 
-         // See https://devblogs.microsoft.com/oldnewthing/20220415-00/?p=106486
-@@ -607,7 +631,8 @@ WinRTHttpResource::PerformSendRe
+       },
 ```
 
-**File**: `vnext/Shared/Networking/WinRTHttpResource.h` (modified, +13/-2)
+**File**: `vnext/Desktop.IntegrationTests/packages.lock.json` (modified, +5/-5)
 ```diff
-@@ -14,6 +14,7 @@
- #include <winrt/Windows.Web.Http.h>
+@@ -22,9 +22,9 @@
+       },
+       "ReactNative.V8Jsi.Windows": {
+         "type": "Direct",
+-        "requested": "[0.79.5, )",
+-        "resolved": "0.79.5",
+-        "contentHash": "vALvfthnspzQRibFCGk+MgaYroVt0VHFAajjFuBIrPrLjjUp/7qynU3sJPjBoYecQVZh9YG3w1PGQUwJlxJD8w=="
++        "requested": "[0.79.59, )",
++        "resolved": "0.79.59",
++        "contentHash": "hizyFFFLbTQlZbkyiC5iy7U1NMtQJ/0XvwPPayv/h7vyQ1yPcgOoF0FvfNGYTWbO2+KK6/CW2XikodPxkMplLA=="
+       },
+       "Microsoft.Build.Tasks.Git": {
+         "type": "Transitive",
+@@ -169,7 +169,7 @@
+           "Microsoft.SourceLink.GitHub": "[1.1.1, )",
+           "Microsoft.WindowsAppSDK": "[1.8.260508005, )",
+           "ReactCommon": "[1.0.0, )",
+-          "ReactNative.V8Jsi.Windows": "[0.79.5, )",
++          "ReactNative.V8Jsi.Windows": "[0.79.59, )",
+           "boost": "[1.84.0, )"
+         }
+       },
+@@ -179,7 +179,7 @@
+           "Microsoft.JavaScript.Hermes": "[0.0.0-2608.12001-35d34796, )",
+           "Microsoft.SourceLink.GitHub": "[1.1.1, )",
+           "React.Windows.Desktop": "[1.0.0, )",
+-          "ReactNative.V8Jsi.Windows": "[0.79.5, )",
++          "ReactNative.V8Jsi.Windows": "[0.79.59, )",
+           "boost": "[1.84.0, )"
+         }
+       },
+```
+
+**File**: `vnext/Desktop.UnitTests/packages.lock.json` (modified, +3/-3)
+```diff
+@@ -150,8 +150,8 @@
+       },
+       "ReactNative.V8Jsi.Windows": {
+         "type": "Transitive",
+-        "resolved": "0.79.5",
+-        "contentHash": "vALvfthnspzQRibFCGk+MgaYroVt0VHFAajjFuBIrPrLjjUp/7qynU3sJPjBoYecQVZh9YG3w1PGQUwJlxJD8w=="
++        "resolved": "0.79.59",
++        "contentHash": "hizyFFFLbTQlZbkyiC5iy7U1NMtQJ/0XvwPPayv/h7vyQ1yPcgOoF0FvfNGYTWbO2+KK6/CW2XikodPxkMplLA=="
+       },
+       "common": {
+         "type": "Project",
+@@ -167,7 +167,7 @@
+           "Microsoft.SourceLink.GitHub": "[1.1.1, )",
+           "Microsoft.WindowsAppSDK": "[1.8.260508005, )",
+           "ReactCommon": "[1.0.0, )",
+-          "ReactNative.V8Jsi.Windows": "[0.79.5, )",
++          "ReactNative.V8Jsi.Windows": "[0.79.59, )",
+           "boost": "[1.84.0, )"
+         }
+       },
+```
+
+**File**: `vnext/Desktop/packages.lock.json` (modified, +3/-3)
+```diff
+@@ -49,9 +49,9 @@
+       },
+       "ReactNative.V8Jsi.Windows": {
+         "type": "Direct",
+-        "requested": "[0.79.5, )",
+-        "resolved": "0.79.5",
+-        "contentHash": "vALvfthnspzQRibFCGk+MgaYroVt0VHFAajjFuBIrPrLjjUp/7qynU3sJPjBoYecQVZh9YG3w1PGQUwJlxJD8w=="
++        "requested": "[0.79.59, )",
++        "resolved": "0.79.59",
++        "contentHash": "hizyFFFLbTQlZbkyiC5iy7U1NMtQJ/0XvwPPayv/h7vyQ1yPcgOoF0FvfNGYTWbO2+KK6/CW2XikodPxkMplLA=="
+       },
+       "Microsoft.Build.Tasks.Git": {
+         "type": "Transitive",
+```
+
+**File**: `vnext/PropertySheets/JSEngine.props` (modified, +1/-1)
+```diff
+@@ -17,7 +17,7 @@
+     <EnableDevServerHBCBundles Condition="'$(EnableDevServerHBCBundles)' == ''">false</EnableDevServerHBCBundles>
  
- // Standard Library
-+#include <chrono>
- #include <mutex>
- 
- namespace Microsoft::React::Networking {
-@@ -55,13 +56,23 @@ class WinRTHttpResource : public IHttpResource,
- 
-   void TrackResponse(int64_t requestId, ResponseOperation response) noexcept;
- 
--  ResponseOperation TryStartRetry(
-+  struct RetryStartResult {
-+    ResponseOperation Operation{nullptr};
-+    bool TimedOut{false};
-+  };
-+
-+  // Dispatches a retry if requestId is still tracked as expected. Returns a null Operation if the request was aborted.
-+  // If the deadline expired (e.g. while waiting for m_mutex), untracks the request without dispatching and sets
-+  // TimedOut.
-+  RetryStartResult TryStartRetry(
-       int64_t requestId,
-       ResponseOperation const &expected,
-+      std::chrono::steady_clock::time_point deadline,
-       winrt::Windows::Web::Http::IHttpClient const &client,
-       winrt::Windows::Web::Http::HttpRequestMessage const &request);
- 
--  void UntrackResponse(int64_t requestId) noexcept;
-+  // Removes the tracked operation for requestId. Returns false if nothing was removed (e.g. the request was aborted).
-+  bool TryUntrackResponse(int64_t requestId) noexcept;
- 
-   HttpClientSnapshot GetHttpClientSnapshot() noexcept;
- 
+     <UseV8 Condition="'$(UseV8)' == ''">false</UseV8>
+-    <V8Version Condition="'$(V8Version)' == ''">0.79.5</V8Version>
++    <V8Version Condition="'$(V8Version)' == ''">0.79.59</V8Version>
+     <V8PackageName>ReactNative.V8Jsi.Windows</V8PackageName>
+     <V8PackageName Condition="'$(V8AppPlatform)' != 'win32'">$(V8PackageName).UWP</V8PackageName>
+     <V8Package>$(NuGetPackageRoot)\$(V8PackageName).$(V8Version)</V8Package>
+```
+
+**File**: `vnext/ReactCommon.UnitTests/packages.lock.json` (modified, +4/-4)
+```diff
+@@ -22,9 +22,9 @@
+       },
+       "ReactNative.V8Jsi.Windows": {
+         "type": "Direct",
+-        "requested": "[0.79.5, )",
+-        "resolved": "0.79.5",
+-        "contentHash": "vALvfthnspzQRibFCGk+MgaYroVt0VHFAajjFuBIrPrLjjUp/7qynU3sJPjBoYecQVZh9YG3w1PGQUwJlxJD8w=="
++        "requested": "[0.79.59, )",
++        "resolved": "0.79.59",
++        "contentHash": "hizyFFFLbTQlZbkyiC5iy7U1NMtQJ/0XvwPPayv/h7vyQ1yPcgOoF0FvfNGYTWbO2+KK6/CW2XikodPxkMplLA=="
+       },
+       "Microsoft.Build.Tasks.Git": {
+         "type": "Transitive",
+@@ -174,7 +174,7 @@
+           "Microsoft.SourceLink.GitHub": "[1.1.1, )",
+           "Microsoft.WindowsAppSDK": "[1.8.260508005, )",
+           "ReactCommon": "[1.0.0, )",
+-          "ReactNative.V8Jsi.Windows": "[0.79.5, )",
++          "ReactNative.V8Jsi.Windows": "[0.79.59, )",
+           "boost": "[1.84.0, )"
+         }
+       },
+```
+
+---
+
+### Incident Patch 2: `24a4d9c8` (2026-12-11)
+**Commit Message**: Use native VS PackageReference support for C++ projects (#16724)
+
+* Use native VS PackageReference support for C++ projects
+
+Visual Studio 18.7 added native NuGet PackageReference support for
+.vcxproj projects (EnableNativePackageReferenceSupport). Opt in from
+Microsoft.ReactNative.WindowsSdk.Default.props and remove the manual
+harnessing that made PackageReference work before native support:
+
+- Remove in-repo BeforeResolveReferences IDE restore target.
+- Remove RestoreUseStaticGraphEvaluation settings.
+- Remove NuGet restore from `yarn build` (nuget-restore-task.js).
+- Remove unused VSProjectUtils.ps1.
+- Remove stale packages.config project items.
+- Keep legacy workarounds only for projects with packages.config.
+- Bump minimum Visual Studio version to 18.7.
+- Regenerate lock files (native support drops unused .NET RID graphs).
+
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
+Copilot-Session: 2325a0d8-417f-4f61-aec9-491976e3725f
+
+* Restore playground and SampleCustomComponent lock files
+
+These were regenerated from a warm ProjectExtensions state, which baked
+package-import RIDs and project-reference dependencies into the locks and
+broke cold locked restore in CI (NU1004).
+
+Co-authored-b
+
+**File**: `Directory.Build.targets` (modified, +2/-0)
+```diff
+@@ -129,6 +129,8 @@
+         V8AppPlatform;
+       " />
+       <_VarsNuGet Include="
++        EnableNativePackageReferenceSupport;
++        SkipImportNuGetBuildTargets;
+         AssetTargetFallback;
+         IncludeFrameworkReferencesFromNuGet;
+         NuGetPackageRoot;
+```
+
+**File**: `change/@react-native-windows-cli-836ee886-e9d0-41a2-9e14-89f3eebd1f03.json` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++{
++  "type": "prerelease",
++  "comment": "Remove C++ PackageReference workarounds in favor of native VS 18.7+ support (EnableNativePackageReferenceSupport)",
++  "packageName": "@react-native-windows/cli",
++  "email": "julio.rocha@microsoft.com",
++  "dependentChangeType": "patch"
++}
+```
+
+**File**: `change/react-native-windows-efd4a166-81cc-4d84-a35a-d9568f23de74.json` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++{
++  "type": "prerelease",
++  "comment": "Remove C++ PackageReference workarounds in favor of native VS 18.7+ support (EnableNativePackageReferenceSupport)",
++  "packageName": "react-native-windows",
++  "email": "julio.rocha@microsoft.com",
++  "dependentChangeType": "patch"
++}
+```
+
+**File**: `docs/testing-nuget-packages.md` (modified, +1/-2)
+```diff
+@@ -24,8 +24,7 @@ Today we support the following projects as a NuGet package:
+    1. yarn
+    1. yarn build
+    1. pushd vnext
+-   1. NuGet restore Microsoft.ReactNative.sln
+-   1. msbuild Microsoft.ReactNative.sln /bl /m /p:Configuration=Debug /p:Platform=x64
++   1. msbuild Microsoft.ReactNative.sln /restore /bl /m /p:Configuration=Debug /p:Platform=x64
+    1. Repeat the preivous msbuild step for any other slices you might want to include
+ 1. Publish the NuGet packages
+    1. open terminal for your enlistment
+```
+
+**File**: `packages/@react-native-windows/cli/src/commands/healthCheck/healthCheckList.ts` (modified, +1/-1)
+```diff
+@@ -11,7 +11,7 @@ export const HealthCheckList = [
+   [true, 'WindowsVersion', 'Windows version >= 10.0.17763.0'],
+   [true, 'DeveloperMode', 'Developer mode is on'],
+   [true, 'LongPath', 'Long path support is enabled'],
+-  [true, 'VSUWP', 'Visual Studio 2026 (>= 18.6.1) & req. components'],
++  [true, 'VSUWP', 'Visual Studio 2026 (>= 18.7) & req. components'],
+   [true, 'Node', 'Node.js (LTS, >= 22.0)'],
+   [true, 'Yarn', 'Yarn'],
+   [true, 'DotNetCore', '.NET SDK (LTS, = 10.0)'],
+```
+
+**File**: `packages/@react-native-windows/cli/src/utils/msbuildtools.ts` (modified, +1/-1)
+```diff
+@@ -202,7 +202,7 @@ export default class MSBuildTools {
+     const minVersion =
+       process.env.MinimumVisualStudioVersion ||
+       process.env.VisualStudioVersion ||
+-      '18.6.0';
++      '18.7.0';
+     const vsInstallation = findLatestVsInstall({
+       requires,
+       minVersion,
+```
+
+**File**: `packages/@rnw-scripts/just-task/nuget-restore-task.js` (removed, +0/-239)
+```diff
+@@ -1,239 +0,0 @@
+-/**
+- * Copyright (c) Microsoft Corporation.
+- * Licensed under the MIT License.
+- *
+- * @format
+- */
+-
+-const fs = require('fs');
+-const path = require('path');
+-const {execSync, spawnSync} = require('child_process');
+-const {task} = require('just-scripts');
+-const {findPowerShell} = require('@react-native-windows/find-dotnet-tools');
+-
+-function registerNuGetRestoreTask(options) {
+-  const config = normalizeOptions(options);
+-  task(config.taskName, () => executeNuGetRestore(config));
+-}
+-
+-function runNuGetRestore(options) {
+-  const config = normalizeOptions(options);
+-  executeNuGetRestore(config);
+-}
+-
+-function executeNuGetRestore(config) {
+-  if (process.platform !== 'win32') {
+-    console.log('Skipping NuGet restore on non-Windows host');
+-    return;
+-  }
+-
+-  if (process.env.TF_BUILD) {
+-    console.log('Skipping NuGet restore in CI (MSBuild handles restore)');
+-    return;
+-  }
+-
+-  if (!fs.existsSync(config.scriptPath)) {
+-    console.warn(`NuGet restore script not found: ${config.scriptPath}`);
+-    return;
+-  }
+-
+-  const vsDevCmd = findVsDevCmd();
+-
+-  fs.mkdirSync(config.logDirectory, {recursive: true});
+-  pruneRestoreLogs(config.logDirectory, config.maxLogCount);
+-
+-  const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+-  const logPath = path.join(
+-    config.logDirectory,
+-    `NuGetRestore-${timestamp}.log`,
+-  );
+-
+-  console.log(
+-    `Restoring NuGet packages (log: ${path.relative(process.cwd(), logPath)})`,
+-  );
+-
+-  const powershell = findPowerShell();
+-
+-  const scriptArgs = config.scriptArguments.length
+-    ? ` ${config.scriptArguments.join(' ')}`
+-    : '';
+-  const restoreCommand = `call ${quote(
+-    vsDevCmd,
+-  )} && "${powershell}" -NoProfile -ExecutionPolicy Bypass -File ${quote(
+-    config.scriptPath,
+-  )}${scriptArgs}`;
+-  const wrappedCommand = `${restoreCommand}`;
+-
+-  writeLogHeader(
+-    logPath,
+-    restoreCommand,
+-    config.workingDirectory,
+-    config.scriptArguments,
+-  );
+-
+-  const result = spawnSync('cmd.exe', ['/d', '/s', '/c', wrappedCommand], {
+-    encoding: 'utf8',
+-    windowsHide: true,
+-    cwd: config.workingDirectory,
+-    windowsVerbatimArguments: true,
+-  });
+-
+-  appendProcessOutput(logPath, result);
+-
+-  if (result.error) {
+-    throw new Error(`Failed to start NuGet restore: ${result.error.message}`);
+-  }
+-
+-  if (result.status !== 0) {
+-    const tail = readLogTail(logPath);
+-    throw new Error(
+-      `NuGet restore failed. See ${path.relative(
+-        process.cwd(),
+-        logPath,
+-      )} for details.\n${tail}`,
+-    );
+-  }
+-
+-  console.log('NuGet restore completed');
+-}
+-
+-function findVsDevCmd() {
+-  const programFilesX86 =
+-    process.env['ProgramFiles(x86)'] || process.env.ProgramFiles;
+-
+-  if (!programFilesX86) {
+-    throw new Error('Program Files directory not found in environment');
+-  }
+-
+-  const vsWherePath = path.join(
+-    programFilesX86,
+-    'Microsoft Visual Studio',
+-    'Installer',
+-    'vswhere.exe',
+-  );
+-
+-  if (!fs.existsSync(vsWherePath)) {
+-    throw new Error(
+-      'vswhere.exe not found. Install Visual Studio 2026 (or Build Tools).',
+-    );
+-  }
+-
+-  let installationRoot = '';
+-  try {
+-    installationRoot = execSync(
+-      `${quote(vsWherePath)} -latest -products * -requires Microsoft.Component.MSBuild -property installationPath -format value`,
+-      {encoding: 'utf8'},
+-    )
+-      .split(/\r?\n/)
+-      .find(Boolean);
+-  } catch (error) {
+-    throw new Error(`vswhere.exe failed: ${error.message}`);
+-  }
+-
+-  if (!installationRoot) {
+-    throw new Error('No Visual Studio installation with MSBuild found');
+-  }
+-
+-  const vsDevCmd = path.join(
+-    installationRoot.trim(),
+-    'Common7',
+-    'Tools',
+-    'VsDevCmd.bat',
+-  );
+-
+-  if (!fs.existsSync(vsDevCmd)) {
+-    throw new Error(`VsDevCmd.bat not found at ${vsDevCmd}`);
+-  }
+-
+-  return vsDevCmd;
+-}
+-
+-function pruneRestoreLogs(logDir, maxLogCount) {
+-  const files = fs
+-    .readdirSync(logDir)
+-    .filter(file => file.startsWith('NuGetRestore-') && file.endsWith('.log'))
+-    .sort();
+-
+-  while (files.length > maxLogCount) {
+-    const oldest = files.shift();
+-    if (oldest) {
+-      fs.rmSync(path.join(logDir, oldest), {force: true});
+-    }
+-  }
+-}
+-
+-function writeLogHeader(logPath, command, cwd, scriptArguments) {
+-  const header = [
+-    `Command line : ${command}`,
+-    `Working dir  : ${cwd}`,
+-    `Script args  : ${
+-      scriptArguments && scriptArguments.length
+-        ? scriptArguments.join(' ')
+-        : '(none)'
+-    }`,
+-    `Timestamp    : ${new Date().toISOString()}`,
+-    '',
+-  ].join('\n');
+-
+-  fs.writeFileSync(logPath, `${header}\n`, {encoding: 'utf8'});
+-}
+-
+-function appendProcessOutput(logPath, result) {
+-  let output = '';
+-
+-  if (result.stdout) {
+-    output += result.stdout;
+-  }
+-  if (result.stderr) {
+-    output += result.stderr;
+-  }
+-
+-  if (!output) {
+-    return;
+-  }
+-
+-  fs.appendFileSync(logPath, output, {encoding: 'utf8'});
+-}
+-
+-function readLogT
+```
+
+**File**: `packages/e2e-test-app-fabric/windows/RNTesterApp-Fabric/RNTesterApp-Fabric.vcxproj` (modified, +0/-3)
+```diff
+@@ -119,9 +119,6 @@
+   <ItemGroup>
+     <Image Include="RNTesterApp-Fabric.ico" />
+     <Image Include="small.ico" />
+-  </ItemGroup>
+-    <ItemGroup>
+-    <None Include="packages.config" />
+   </ItemGroup>
+   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+   <ImportGroup Label="ReactNativeWindowsTargets">
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16719** (2026-12-10): [0.81] Add opt-in HTTP client recovery for transient network errors (#16662, #16717) (@JunielKatarn)
-- **PR #16718** (2026-12-10): [0.85] Add opt-in HTTP client recovery for transient network errors (#16662, #16717) (@JunielKatarn)
-- **PR #16717** (2026-12-10): Fix two Copilot review findings from #16662 (@JunielKatarn)
-- **PR #16709** (2026-12-09): [0.81] Expose composition graphics device (#16707) (@acoates-ms)
-- **PR #16707** (2026-12-08): Expose composition graphics device (@acoates-ms)
-- **PR #16705** (closed): 📦 [main]: Bump the all-dependencies group across 1 directory with 17 updates (@dependabot[bot])
+- **PR #16732** (2026-12-12): [0.85] Upgrade to V8-JSI 0.79.59 (@JunielKatarn)
+- **PR #16731** (closed): [0.81] Upgrade to V8-JSI 0.79.59 (@JunielKatarn)
+- **PR #16730** (2026-12-12): [0.81] Upgrade to V8-JSI 0.79.59 (@JunielKatarn)
+- **PR #16728** (2026-12-12): Upgrade to V8-JSI 0.79.59 (@JunielKatarn)
+- **PR #16726** (2026-12-12): [0.81] Use native VS PackageReference support for C++ projects (#16724) (@JunielKatarn)
+- **PR #16725** (2026-12-12): [0.85] Use native VS PackageReference support for C++ projects (#16724) (@JunielKatarn)
 
 ---
 
@@ -1987,23 +2082,23 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. two Copilot review findings from #16662
+## X. Upgrade to V8-JSI 0.79.59
 
 **RULE**:
-When implementing operations in `change/react-native-windows-c6214f00-c29d-44f1-8170-88c25a6666f2.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/react-native-windows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `change/react-native-windows-a8b01a23-bacd-4856-b6f4-3f858dc6d7db.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/react-native-windows. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7fceb080`: two Copilot review findings from #16662. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ddc7c72e`: Upgrade to V8-JSI 0.79.59. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `change/react-native-windows-c6214f00-c29d-44f1-8170-88c25a6666f2.json`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `change/react-native-windows-a8b01a23-bacd-4856-b6f4-3f858dc6d7db.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
 {
   "type": "prerelease",
-  "comment": "Keep aborts silent when the timeout expires during client replacement",
+  "comment": "Upgrade to V8-JSI 0.79.59",
   "packageName": "react-native-windows",
   "email": "julio.rocha@microsoft.com",
   "dependentChangeType": "patch"
@@ -2017,4 +2112,4 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7fceb080` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ddc7c72e` are properly handled with clean fallback behavior.

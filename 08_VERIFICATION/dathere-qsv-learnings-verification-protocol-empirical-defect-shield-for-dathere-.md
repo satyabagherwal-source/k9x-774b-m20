@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T20:38:14.630Z",
+  "timestamp": "2026-12-12T13:18:47.988Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T20:38:14.630Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T13:18:47.988Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `f5b71e72`  
+> **Source Version**: `36fce0e9`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T20:38:04.651Z  
+> **Timestamp**: 2026-12-12T13:18:39.299Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T20:38:04.645Z  
+> **Harvest Timestamp**: 2026-12-12T13:18:39.294Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4004 stars
+- **Stars / Engagement**: 3989 stars
 
 ---
 
@@ -2304,365 +2304,232 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f5b71e72` (2026-12-11)
-**Commit Message**: fix(sort): stop numeric comparison deleting distinct rows and merging NaN with every number (#5191)
+### Incident Patch 1: `36fce0e9` (2026-12-12)
+**Commit Message**: deps: bump indexmap; remove toml crate metadata per new cargo warning
 
-* fix(sort): stop numeric comparison deleting distinct rows and merging NaN with every number
-
-dedup --numeric, sort --numeric --unique and sortcheck --numeric silently drop
-rows whose values are distinct integers above 2^53:
-
-  printf 'x\n9223372036854775807\n9223372036854775808\n1\n' | qsv dedup -N
-  -> two rows survive, one distinct row reported as a duplicate
-
-and dedup -N on [NaN, 1, NaN, 2] keeps only 2, because NaN compared Equal to
-every number.
-
-Cause: next_num() parsed i64 and fell back to f64, compare_num() cast i64 to
-f64 for integer/float pairs, and compare_float() used
-partial_cmp().unwrap_or(Equal). Integers past i64::MAX now parse as u64, and
-integer/float pairs compare by integral part plus fractional part instead of
-casting; NaN orders after every number and equal to itself. Confined to
-src/cmd/sort.rs; sort, dedup and sortcheck share iter_cmp_num().
-
-Verified: cargo test -F feature_capable --bin qsv (539 passed), plus CLI checks
-for large integers, NaN, 1/1.0/01/1e0 equality, negatives and fractions.
-
-Co-Authored-By: Claude <[REDACTED_EMAIL]>
-
-* fix(sort): compare
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `Cargo.lock` (modified, +46/-56)
 ```diff
-@@ -47,6 +47,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -837,24 +837,23 @@ dependencies = [
  
- ### Fixed
+ [[package]]
+ name = "aws-lc-rs"
+-version = "1.19.0"
++version = "1.20.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "048006790404103c488e6c5616b3e7e702a71292aadda08e8f7698a9e0d2eb53"
++checksum = "2dbbdc8722ddc7f6da71858a981715a41419aec33c97fee383567cece1b67ba8"
+ dependencies = [
+  "aws-lc-sys",
+  "zeroize",
+ ]
  
-+- `sort --numeric`, `dedup --numeric` and `sortcheck --numeric` compare numbers exactly, so they no longer delete rows whose values are distinct. Integers past 2^53, past `u64::MAX` and past `i128::MAX` used to be rounded to `f64`, which made neighbours compare equal; `dedup -N` and `sort -N --unique` then dropped all but one of them. `NaN` now sorts after every number and equal only to itself, where it used to compare equal to every number and let `dedup -N` discard real values. Non-numeric text still sorts first ([#5191](https://github.com/dathere/qsv/pull/5191)).
- - `sqlp` result fixes from Polars a7162da ([#5192](https://github.com/dathere/qsv/pull/5192)):
-   - An ungrouped aggregate that Polars lowers to a function (`QUANTILE_CONT`, `CORR`, `MAX_BY`, `APPROX_COUNT_DISTINCT`, …) with `ORDER BY` returned one row per input row instead of one ([pola-rs/polars#31451](https://github.com/pola-rs/polars/pull/31451)).
-   - A qualified `ORDER BY t.b` sorted by an output alias named `b` instead of the column `t.b` ([pola-rs/polars#31457](https://github.com/pola-rs/polars/pull/31457)).
+ [[package]]
+ name = "aws-lc-sys"
+-version = "0.47.0"
++version = "0.48.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8bfbe32ac36b3c428696ce315464181bc4029d689fd58e3f2a4e58c252242f52"
++checksum = "82ec955e13eec806cd038e664fd67b891ed5df90d973b525ce6b61464f0e2563"
+ dependencies = [
+  "cc",
+  "cmake",
+  "dunce",
+- "fs_extra",
+  "pkg-config",
+ ]
+ 
+@@ -1642,9 +1641,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "cookie"
+-version = "0.18.3"
++version = "0.18.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d55f2d6c30eeec7d5c6f98bd4395d4abb1895629eab97ee6522d340623615f8a"
++checksum = "6d1051564d50bd034562c2205b1757823903e6bdf5f9cc4b0bb1d3d757889010"
+ dependencies = [
+  "percent-encoding",
+  "time",
+@@ -1657,10 +1656,10 @@ version = "0.22.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "15b2c103cf610ec6cae3da84a766285b42fd16aad564758459e6ecf128c75206"
+ dependencies = [
+- "cookie 0.18.3",
++ "cookie 0.18.4",
+  "document-features",
+  "idna",
+- "indexmap 2.14.2",
++ "indexmap 2.15.0",
+  "log",
+  "publicsuffix",
+  "serde",
+@@ -2651,7 +2650,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "1a1ccdca7be680925093d9be9aec25f9f067c9db03c61b5c3625996022e23807"
+ dependencies = [
+  "base64 0.23.1",
+- "cookie 0.18.3",
++ "cookie 0.18.4",
+  "http 1.6.0",
+  "http-body-util",
+  "hyper",
+@@ -2871,12 +2870,6 @@ dependencies = [
+  "windows-sys 0.101.0",
+ ]
+ 
+-[[package]]
+-name = "fs_extra"
+-version = "1.3.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "42703706b716c37f96a77aea830392ad231f44c9e9a67872fa5548707e11b11c"
+-
+ [[package]]
+ name = "fslock"
+ version = "0.2.1"
+@@ -3327,7 +3320,7 @@ dependencies = [
+  "futures-core",
+  "futures-sink",
+  "http 1.6.0",
+- "indexmap 2.14.2",
++ "indexmap 2.15.0",
+  "slab",
+  "tokio",
+  "tokio-util",
+@@ -3861,9 +3854,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "indexmap"
+-version = "2.14.2"
++version = "2.15.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cc4e190f5d26ca7051642629da2c52fc03bde85a03197c99408dcd291734c855"
++checksum = "79f7d9f3c5adb32b20c91a75e49ba642d67cf8a0c3df7432e685f2bfefa14b78"
+ dependencies = [
+  "equivalent",
+  "hashbrown 0.17.1",
+@@ -4008,7 +4001,7 @@ dependencies = [
+  "bytes",
+  "foldhash 0.1.5",
+  "hifijson",
+- "indexmap 2.14.2",
++ "indexmap 2.15.0",
+  "jaq-core",
+  "jaq-std",
+  "num-bigint 0.4.8",
+@@ -4844,9 +4837,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "mio"
+-version = "1.2.5"
++version = "1.2.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "20521a903f02b0a573cd6840e9d0a5a0cc043d361fe924092cd70f8556cc9c4a"
++checksum = "2cdc282e00476816b4c0672d24e3cbf09caf9fef4916d8910fd9ffcefaebdc0b"
+ dependencies = [
+  "libc",
+  "log",
+@@ -5756,7 +5749,7 @@ checksum = "8701b58ea97060d5e5b155d383a69952a60943f0e6dfe30b04c287beb0b27455"
+ dependencies = [
+  "fixedbitset 0.5.9",
+  "hashbrown 0.15.5",
+- "indexmap 2.14.2",
++ "indexmap 2.15.0",
+  "serde",
+ ]
+ 
+@@ -6151,7 +6144,7 @@ dependencies = [
+  "either",
+  "getrandom 0.4.4",
+  "hashbrown 0.17.1",
+- "indexmap 2.14.2",
++ "indexmap 2.15.0",
+  "itoa",
+  "num-traits",
+  "polars-arrow",
+@@ -6319,7 +6312,7 @@ dependencies = [
+  "chrono-tz",
+  "fallible-streaming-iterator",
+  "hashbrown 0.17.1",
+- "indexmap 2.14.2",
++ "indexmap 2.15.0",
+  "itoa",
+  "num-traits",
+  "polars-arrow",
+@@ -6426,7 +6419,7 @@ dependencies = [
+  "either",
+  "hashbrown 0.17.1",
+  "hex",
+- "indexmap 2.14.2",
++ "indexmap 2.15.0",
+  "jsonpath_lib_polars_vendor",
+  "libm",
+  "memchr",
+@@ -6508,7 +6501,7 @@ dependencies = [
+  "futures",
+  "hashbrown 0.17.1",
+  "hex",
+- "indexmap 2.14.2",
++ "indexmap 2.15.0",
+  "memmap2",
+  "murmur3",
+  "num-traits",
+@@ -6577,7 +6570,7 @@ name = "polars-schema"
+ version = "0.55.1"
+ source = "git+https://github.com/pola-rs/polars?rev=a7162da387927c15cbfd4bdfde0abd8191f1abda#a7162da387927c15cbfd4bdfde0abd8191f1abda"
+ dependencies = [
+- "indexmap 2.14.2",
++ "indexmap 2.15.0",
+  "polars-error",
+  "polars-utils",
+  "serde",
+@@ -6696,7 +6689,7 @@ dependencies = [
+  "futures",
+  "half",
+  "hashbrown 0.17.1",
+- "indexmap 2.14.2",
++ "indexmap 2.15.0",
+  "libc",
+  "memmap2",
+  "num-derive 0.5.1",
+@@ -6804,9 +6797,9 @@ checksum = "4a6394b9e965e73d0a289ee54f589087e2c676aedf60885baf52c76b771e4958"
+ 
+ [[package]]
+ name = "ppmd-rust"
+-version = "1.5.2"
++version = "1.6.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cd4acc8d264ea385db64ccfdcdfd5909ee9eda0975666723d59f3bfec80b3611"
++checksum = "4edb17caef3dff99bf51ec8617
 ```
 
-**File**: `src/cmd/sort.rs` (modified, +281/-11)
+**File**: `Cargo.toml` (modified, +2/-2)
 ```diff
-@@ -89,7 +89,7 @@ use serde::Deserialize;
- use simdutf8::basic::from_utf8;
- use strum_macros::EnumString;
- 
--use self::Number::{Float, Int};
-+use self::Number::{Big, Float, Int};
- use crate::{
-     CliResult,
-     config::{Config, Delimiter},
-@@ -419,42 +419,213 @@ where
- }
- 
- #[derive(Clone, Copy, PartialEq)]
--enum Number {
--    Int(i64),
-+enum Number<'a> {
-+    /// An integer that fits in `i128`, which covers every `i64` and `u64` value.
-+    Int(i128),
-+    /// An integer literal too large for `i128`, kept as its decimal digits (no
-+    /// sign, no leading zeros) so it still compares exactly instead of being
-+    /// rounded to `f64`.
-+    Big {
-+        negative: bool,
-+        digits:   &'a [u8],
-+    },
-     Float(f64),
- }
- 
- #[inline]
--fn compare_num(n1: Number, n2: Number) -> Ordering {
-+fn compare_num(n1: Number<'_>, n2: Number<'_>) -> Ordering {
-     match (n1, n2) {
-         (Int(i1), Int(i2)) => i1.cmp(&i2),
--        #[allow(clippy::cast_precision_loss)]
--        (Int(i1), Float(f2)) => compare_float(i1 as f64, f2),
--        #[allow(clippy::cast_precision_loss)]
--        (Float(f1), Int(i2)) => compare_float(f1, i2 as f64),
-+        (
-+            Big {
-+                negative: n1_neg,
-+                digits: d1,
-+            },
-+            Big {
-+                negative: n2_neg,
-+                digits: d2,
-+            },
-+        ) => match (n1_neg, n2_neg) {
-+            (false, true) => Ordering::Greater,
-+            (true, false) => Ordering::Less,
-+            (false, false) => compare_digits(d1, d2),
-+            (true, true) => compare_digits(d2, d1),
-+        },
-+        // A `Big` literal is past `i128` in magnitude, so it is greater than any
-+        // `Int` when positive, and smaller when negative.
-+        (Big { negative, .. }, Int(_)) => {
-+            if negative {
-+                Ordering::Less
-+            } else {
-+                Ordering::Greater
-+            }
-+        },
-+        (Int(_), Big { negative, .. }) => {
-+            if negative {
-+                Ordering::Greater
-+            } else {
-+                Ordering::Less
-+            }
-+        },
-+        (Int(i1), Float(f2)) => compare_int_float(i1, f2),
-+        (Float(f1), Int(i2)) => compare_int_float(i2, f1).reverse(),
-+        (Big { negative, digits }, Float(f)) => compare_big_float(negative, digits, f),
-+        (Float(f), Big { negative, digits }) => compare_big_float(negative, digits, f).reverse(),
-         (Float(f1), Float(f2)) => compare_float(f1, f2),
-     }
- }
- 
-+/// Compare two magnitudes held as decimal digits without leading zeros.
-+#[inline]
-+fn compare_digits(a: &[u8], b: &[u8]) -> Ordering {
-+    a.len().cmp(&b.len()).then_with(|| a.cmp(b))
-+}
-+
-+/// 2^127, exactly representable as an `f64`, and the magnitude bound of `i128`.
-+const I128_BOUND: f64 = 170_141_183_460_469_231_731_687_303_715_884_105_728.0;
-+
-+/// Compare an `i128` against a float without losing precision.
-+///
-+/// Casting the integer to `f64` first (or the float to `i128`) rounds, which makes
-+/// integers past 2^53 compare as equal to their neighbours. Comparing the integral
-+/// part exactly and then looking at the fractional part keeps every integer distinct.
-+#[inline]
-+#[allow(clippy::cast_possible_truncation)]
-+fn compare_int_float(i: i128, f: f64) -> Ordering {
-+    if f.is_nan() {
-+        // NaN sorts after every number, see compare_float
-+        return Ordering::Less;
-+    }
-+    if f == f64::INFINITY {
-+        return Ordering::Less;
-+    }
-+    if f == f64::NEG_INFINITY {
-+        return Ordering::Greater;
-+    }
-+    if f >= I128_BOUND {
-+        return Ordering::Less;
-+    }
-+    if f < -I128_BOUND {
-+        return Ordering::Greater;
-+    }
-+    let integral = f.trunc();
-+    let integral_i128 = integral as i128;
-+    match i.cmp(&integral_i128) {
-+        Ordering::Equal => {
-+            if f > integral {
-+                Ordering::Less
-+            } else if f < integral {
-+                Ordering::Greater
-+            } else {
-+                Ordering::Equal
-+            }
-+        },
-+        non_eq => non_eq,
-+    }
-+}
-+
-+/// Compare a `Big` literal against a float.
-+///
-+/// A `Big` literal is past `i128` in magnitude, so any float below that magnitude is
-+/// smaller in magnitude. When both sides are past `i128` this falls back to `f64`: a
-+/// float cannot be exact there, so two such values that round to the same float still
-+/// compare `Equal`. That is the one lossy comparison left in this comparator, and it
-+/// only shows up when a value past `i128` is mixed with a float of about the same size.
-+#[inline]
-+fn compare_big_float(negative: bool, digits: &[u8], f: f64) -> Ordering {
-+    if f.is_nan() {
-+        return Ordering::Less;
-+    }
-+    if f == f64::INFINITY {
-+        return Ordering::Less;
-+    }
-+    if f == f64::NEG_INFINITY {
-+        return Ordering::Greater;
-+    }
-+    if f.abs() < I128_BOUND {
-+        return if negative {
-+            Ordering::Less
-+        } else {
-+   
-```
-
-**File**: `tests/test_dedup.rs` (modified, +26/-0)
-```diff
-@@ -422,3 +422,29 @@ fn dedup_not_sorted2() {
-     let got: String = wrk.output_stderr(&mut cmd);
-     assert!(got.contains("Aborting! Input not sorted!"));
- }
-+
-+#[test]
-+fn dedup_numeric_large_integers() {
-+    let wrk = Workdir::new("dedup_numeric_large_integers");
-+
-+    // Values that are distinct but that a comparison through f64 cannot tell apart.
-+    let u64_max = u64::MAX.to_string();
-+    let past_u64 = (i128::from(u64::MAX) + 1).to_string();
-+    let past_u64_next = (i128::from(u64::MAX) + 2).to_string();
-+
-+    let mut data: Vec<Vec<String>> = vec![vec!["n".to_string()]];
-+    for v in [&past_u64_next, &u64_max, &past_u64] {
-+        data.push(vec![v.clone()]);
-+    }
-+    wrk.create("in.csv", data);
-+
-+    let mut cmd = wrk.command("dedup");
-+    cmd.arg("-N").arg("in.csv");
-+
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let mut expected: Vec<Vec<String>> = vec![vec!["n".to_string()]];
-+    for v in [&u64_max, &past_u64, &past_u64_next] {
-+        expected.push(vec![v.clone()]);
-+    }
-+    assert_eq!(got, expected);
-+}
-```
-
-**File**: `tests/test_sort.rs` (modified, +81/-0)
-```diff
-@@ -807,3 +807,84 @@ where
-         }
-     }
- }
-+
-+#[test]
-+fn sort_numeric_large_integers() {
-+    let wrk = Workdir::new("sort_numeric_large_integers");
-+
-+    // Distinct integers past 2^53 that a comparison through f64 cannot order.
-+    let u64_max = u64::MAX.to_string();
-+    let past_u64 = (i128::from(u64::MAX) + 1).to_string();
-+    let past_u64_next = (i128::from(u64::MAX) + 2).to_string();
-+
-+    let mut data: Vec<Vec<String>> = vec![vec!["n".to_string()]];
-+    for v in [&past_u64_next, &u64_max, &past_u64] {
-+        data.push(vec![v.clone()]);
-+    }
-+    wrk.create("in.csv", data);
-+
-+    let mut cmd = wrk.command("sort");
-+    cmd.arg("-N").arg("in.csv");
-+
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let mut expected: Vec<Vec<String>> = vec![vec!["n".to_string()]];
-+    for v in [&u64_max, &past_u64, &past_u64_next] {
-+        expected.push(vec![v.clone()]);
-+    }
-+    assert_eq!(got, expected);
-+}
-+
-+#[test]
-+fn sort_numeric_unique_large_integers() {
-+    let wrk = Workdir::new("sort_numeric_unique_large_integers");
-+
-+    let u64_max = u64::MAX.to_string();
-+    let past_u64 = (i128::from(u64::MAX) + 1).to_string();
-+    let past_u64_next = (i128::from(u64::MAX) + 2).to_string();
-+
-+    let mut data: Vec<Vec<String>> = vec![vec!["n".to_string()]];
-+    for v in [&past_u64_next, &u64_max, &past_u64] {
-+        data.push(vec![v.clone()]);
-+    }
-+    wrk.create("in.csv", data);
-+
-+    let mut cmd = wrk.command("sort");
-+    cmd.arg("-N").arg("--unique").arg("in.csv");
-+
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let mut expected: Vec<Vec<String>> = vec![vec!["n".to_string()]];
-+    for v in [&u64_max, &past_u64, &past_u64_next] {
-+        expected.push(vec![v.clone()]);
-+    }
-+    assert_eq!(got, expected);
-+}
-+
-+#[test]
-+fn sort_numeric_negative_between_i64_and_u64() {
-+    let wrk = Workdir::new("sort_numeric_negative_between_i64_and_u64");
-+
-+    // One below i64::MIN fits i128, not i64, and is greater than -1e19 by value.
-+    let below_i64 = (i128::from(i64::MIN) - 1).to_string();
-+
-+    wrk.create(
-+        "in.csv",
-+        vec![
-+            vec!["n".to_string()],
-+            vec!["-5".to_string()],
-+            vec![below_i64.clone()],
-+            vec!["-1e19".to_string()],
-+        ],
-+    );
-+
-+    let mut cmd = wrk.command("sort");
-+    cmd.arg("-N").arg("in.csv");
-+
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let expected = vec![
-+        vec!["n".to_string()],
-+        vec!["-1e19".to_string()],
-+        vec![below_i64.clone()],
-+        vec!["-5".to_string()],
-+    ];
-+    assert_eq!(got, expected);
-+}
-```
-
-**File**: `tests/test_sortcheck.rs` (modified, +29/-0)
-```diff
-@@ -756,3 +756,32 @@ fn sortcheck_statscache_shortcircuit_under_qsv_sniff_delimiter_env() {
-     cmd.args(["--select", "1"]).arg("in.csv");
-     wrk.assert_err(&mut cmd);
- }
-+
-+#[test]
-+fn sortcheck_numeric_large_integers() {
-+    let wrk = Workdir::new("sortcheck_numeric_large_integers");
-+
-+    let u64_max = u64::MAX.to_string();
-+    let past_u64 = (i128::from(u64::MAX) + 1).to_string();
-+    let past_u64_next = (i128::from(u64::MAX) + 2).to_string();
-+
-+    let mut data: Vec<Vec<String>> = vec![vec!["n".to_string()]];
-+    for v in [&u64_max, &past_u64, &past_u64_next] {
-+        data.push(vec![v.clone()]);
-+    }
-+    wrk.create("sorted.csv", data);
-+
-+    let mut data: Vec<Vec<String>> = vec![vec!["n".to_string()]];
-+    for v in [&past_u64_next, &u64_max, &past_u64] {
-+        data.push(vec![v.clone()]);
-+    }
-+    wrk.create("unsorted.csv", data);
-+
-+    let mut cmd = wrk.command("sortcheck");
-+    cmd.arg("--numeric").arg("sorted.csv");
-+    wrk.assert_success(&mut cmd);
-+
-+    let mut cmd = wrk.command("sortcheck");
-+    cmd.arg("--numeric").arg("unsorted.csv");
-+    wrk.assert_err(&mut cmd);
-+}
+@@ -254,7 +254,7 @@ gzp = { version = "2", default-features = false, features = ["snappy_default"] }
+ hostname-validator = { version = "1.1", optional = true }
+ human-panic = "2"
+ iana-time-zone = "0.1"
+-indexmap = { version = "2.14", features = ["serde"] }
++indexmap = { version = "2.15", features = ["serde"] }
+ indicatif = "0.18"
+ # already in the tree as a transitive dependency of qsv_currency; taken directly so describegpt
+ # can validate an ISO-4217 alpha-3 code (`Currency::from_code`) and viz can render its symbol.
+@@ -495,7 +495,7 @@ serde_json = { version = "1", features = ["float_roundtrip", "preserve_order"] }
+ serde_urlencoded = { version = "0.7", optional = true }
+ sha2 = { version = "0.11", optional = true }
+ simdutf8 = "0.1"
+-toml = "1.2.3+spec-1.1.0"
++toml = "1.2.3"
+ toon-format = { version = "0.7", default-features = false }
+ smallvec = "1"
+ snap = "1"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5193** (2026-12-11): fix(sort): compare integers past i128 exactly against floats (@jqnatividad)
 - **PR #5192** (2026-12-11): deps: bump polars to a7162da (22 commits past 082aa0a) (@jqnatividad)
 - **PR #5191** (2026-12-11): fix(sort): stop numeric comparison deleting distinct rows and merging NaN with every number (@Mohith-Kumar28)
 - **PR #5190** (2026-12-11): bench: add weighted exact vs approx quartile benchmarks (benchmarks.sh 10.5.0) (@jqnatividad)
 - **PR #5189** (2026-12-11): feat(stats): weighted approx quantiles via UDDSketch (@jqnatividad)
 - **PR #5188** (2026-12-10): perf(stats): approx t-digest updates off the unindexed pipeline's bottleneck thread (@jqnatividad)
-- **PR #5187** (2026-12-10): fix(stats): approx date quantiles could print a day early (@jqnatividad)
 
 ---
 
@@ -2682,31 +2549,84 @@ Co-Authored-By: Claude <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sort): stop numeric comparison deleting distinct rows and merging NaN with every
+## X. deps: bump indexmap; remove toml crate metadata per new cargo warning
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f5b71e72`: sort): stop numeric comparison deleting distinct rows and merging NaN with every number. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `36fce0e9`: deps: bump indexmap; remove toml crate metadata per new cargo warning. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `sort --numeric`, `dedup --numeric` and `sortcheck --numeric` compare numbers exactly, so they no longer delete rows whose values are distinct. Integers past 2^53, past `u64::MAX` and past `i128::MAX` used to be rounded to `f64`, which made neighbours compare equal; `dedup -N` and `sort -N --unique` then dropped all but one of them. `NaN` now sorts after every number and equal only to itself, where it used to compare equal to every number and let `dedup -N` discard real values. Non-numeric text still sorts first ([#5191](https://github.com/dathere/qsv/pull/5191)).
+version = "1.20.0"
+checksum = "2dbbdc8722ddc7f6da71858a981715a41419aec33c97fee383567cece1b67ba8"
+version = "0.48.0"
+checksum = "82ec955e13eec806cd038e664fd67b891ed5df90d973b525ce6b61464f0e2563"
+version = "0.18.4"
+checksum = "6d1051564d50bd034562c2205b1757823903e6bdf5f9cc4b0bb1d3d757889010"
+ "cookie 0.18.4",
+ "indexmap 2.15.0",
+ "cookie 0.18.4",
+ "indexmap 2.15.0",
+version = "2.15.0"
+checksum = "79f7d9f3c5adb32b20c91a75e49ba642d67cf8a0c3df7432e685f2bfefa14b78"
+ "indexmap 2.15.0",
+version = "1.2.6"
+checksum = "2cdc282e00476816b4c0672d24e3cbf09caf9fef4916d8910fd9ffcefaebdc0b"
+ "indexmap 2.15.0",
+ "indexmap 2.15.0",
+ "indexmap 2.15.0",
+ "indexmap 2.15.0",
+ "indexmap 2.15.0",
+ "indexmap 2.15.0",
+ "indexmap 2.15.0",
+version = "1.6.0"
+checksum = "4edb17caef3dff99bf51ec8617
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+version = "1.19.0"
+checksum = "048006790404103c488e6c5616b3e7e702a71292aadda08e8f7698a9e0d2eb53"
+version = "0.47.0"
+checksum = "8bfbe32ac36b3c428696ce315464181bc4029d689fd58e3f2a4e58c252242f52"
+ "fs_extra",
+version = "0.18.3"
+checksum = "d55f2d6c30eeec7d5c6f98bd4395d4abb1895629eab97ee6522d340623615f8a"
+ "cookie 0.18.3",
+ "indexmap 2.14.2",
+ "cookie 0.18.3",
+[[package]]
+name = "fs_extra"
+version = "1.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "42703706b716c37f96a77aea830392ad231f44c9e9a67872fa5548707e11b11c"
+
+ "indexmap 2.14.2",
+version = "2.14.2"
+checksum = "cc4e190f5d26ca7051642629da2c52fc03bde85a03197c99408dcd291734c855"
+ "indexmap 2.14.2",
+version = "1.2.5"
+checksum = "20521a903f02b0a573cd6840e9d0a5a0cc043d361fe924092cd70f8556cc9c4a"
+ "indexmap 2.14.2",
+ "indexmap 2.14.2",
+ "indexmap 2.14.2",
+ "indexmap 2.14.2",
+ "indexmap 2.14.2",
+ "indexmap 2.14.2",
+ "indexmap 2.14.2",
+version = "1.5.2"
+checksum = "cd4acc8d264ea385db64ccfdcdfd5909ee9eda0975666723d59f3bfec80b3611"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f5b71e72` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `36fce0e9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

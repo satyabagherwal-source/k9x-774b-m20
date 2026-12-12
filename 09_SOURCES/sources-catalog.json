@@ -375,8 +375,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
     "sourceVersion": "hf-qwen-qwen-image-2.1-turbo",
     "license": "Open-Source",
-    "contentHash": "ea1fee152fef515b955deb15298c72cf98a8a99f0b38230e711d9b4879b64481",
-    "lastHarvestedAt": "2026-12-11T10:58:14.500Z",
+    "contentHash": "60a09ed4595efbd443ae7d695419c76b394669ab065009009fdd09a8522ca453",
+    "lastHarvestedAt": "2026-12-12T13:18:23.695Z",
     "learningId": "learn-huggingface-qwen-qwen-image-2-1-turbo"
   },
   "hf-xingchen-agi-xing4.0-29b-a4b": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "d8e5fbbd",
+    "sourceVersion": "36fce0e9",
     "license": "NOASSERTION",
-    "contentHash": "c3abf31becf4e6591dcb2e36c575694161a046c15c253b3000cf97d29f85de6a",
-    "lastHarvestedAt": "2026-12-11T21:28:55.334Z",
+    "contentHash": "85bd24f767da5a5487b54308f492bebe6a103e21ba062570baee7c4510621789",
+    "lastHarvestedAt": "2026-12-12T13:18:40.875Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -7533,10 +7533,10 @@
     "repository": "microsoft/react-native-windows",
     "platform": "github",
     "sourceUrl": "https://github.com/microsoft/react-native-windows",
-    "sourceVersion": "7fceb080",
+    "sourceVersion": "ddc7c72e",
     "license": "NOASSERTION",
-    "contentHash": "f4609228a348f7a35560c55c2cac89692d5b528f41a6cc06a07ef9a94b82d3d7",
-    "lastHarvestedAt": "2026-12-10T09:31:55.277Z",
+    "contentHash": "9ae1f680a338acfa248937d895aa6a6929062cc38a255f9da3f84216bb1dba35",
+    "lastHarvestedAt": "2026-12-12T13:18:31.338Z",
     "learningId": "learn-github-microsoft-react-native-windows"
   },
   "paradedb-paradedb": {

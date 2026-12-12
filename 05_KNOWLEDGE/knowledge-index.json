@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T13:03:32.431Z",
+  "last_updated": "2026-12-12T13:18:48.727Z",
   "total_verified_learnings": 9298,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34632,
+  "total_items": 34637,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "d8e5fbbd",
-      "content_hash": "aab18f848c2a2850a723aa5c2afa64b0125a2fc45bbceb8e70b75c4dcb103570",
+      "source_version": "36fce0e9",
+      "content_hash": "35487910f53ae2c8ac627446002bac1b1349b2cf2bdd8edc3f72cd62c8498e93",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T21:28:56.528Z"
+      "persisted_at": "2026-12-12T13:18:41.737Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112179,9 +112179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "d3a5d7c6d8a6841c6e595deb7e4c3d6c4d675381e00e69a4f934d8ef06380015",
+      "content_hash": "ddc7f82ecd71d50a913718a22c030e7d25052241eca9e156267ba5d2288af0a2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T20:38:15.421Z"
+      "persisted_at": "2026-12-12T13:18:48.727Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -223030,8 +223030,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "d8e5fbbd",
-      "content_hash": "c3abf31becf4e6591dcb2e36c575694161a046c15c253b3000cf97d29f85de6a",
+      "source_version": "36fce0e9",
+      "content_hash": "85bd24f767da5a5487b54308f492bebe6a103e21ba062570baee7c4510621789",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -223509,6 +223509,11 @@
           "number": 13557,
           "title": "compare integers past i128 exactly against floats",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13697,
+          "title": "bump indexmap; remove toml crate metadata per new cargo warning",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223516,7 +223521,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T21:28:54.917Z",
+      "verified_at": "2026-12-12T13:18:40.539Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225068,10 +225073,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "d8e5fbbd",
-      "content_hash": "818ca0d7261ee2b1eeaa80c19dd813a9d47511b49252e8507e69fb77d3b12199",
+      "source_version": "36fce0e9",
+      "content_hash": "64ef483810667ec3dc49a7e26d7e3784ff47eccbc7989a054e92b175ab2aaa0e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T21:28:56.174Z"
+      "persisted_at": "2026-12-12T13:18:41.475Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -225141,9 +225146,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "8c24568ba2fee6c975eeafe0f782cf2c07c238a31745181e8be4786848702095",
+      "content_hash": "69c3e3223d4badda52a4083afff57e26b9d4636642f941acca495805b1fde8f9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T20:38:15.120Z"
+      "persisted_at": "2026-12-12T13:18:48.441Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -247152,7 +247157,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
       "source_version": "hf-qwen-qwen-image-2.1-turbo",
-      "content_hash": "ea1fee152fef515b955deb15298c72cf98a8a99f0b38230e711d9b4879b64481",
+      "content_hash": "60a09ed4595efbd443ae7d695419c76b394669ab065009009fdd09a8522ca453",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-turbo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-turbo-learnings.md",
       "promoted_rules": [
@@ -247187,7 +247192,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T10:58:14.086Z",
+      "verified_at": "2026-12-12T13:18:23.361Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255412,8 +255417,8 @@
       "slug": "microsoft-react-native-windows",
       "platform": "github",
       "source_url": "https://github.com/microsoft/react-native-windows",
-      "source_version": "7fceb080",
-      "content_hash": "f4609228a348f7a35560c55c2cac89692d5b528f41a6cc06a07ef9a94b82d3d7",
+      "source_version": "ddc7c72e",
+      "content_hash": "9ae1f680a338acfa248937d895aa6a6929062cc38a255f9da3f84216bb1dba35",
       "dossier_path": "07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md",
       "promoted_rules": [
@@ -255461,6 +255466,11 @@
           "number": 13327,
           "title": "two Copilot review findings from #16662",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13696,
+          "title": "Upgrade to V8-JSI 0.79.59",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -255468,7 +255478,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T09:31:54.935Z",
+      "verified_at": "2026-12-12T13:18:31.005Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255510,10 +255520,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-react-native-windows-technical-construction-intelligence-microsoft-rea.md",
       "title": "Technical Construction Intelligence: microsoft/react-native-windows Core Invariants",
       "repository": "microsoft/react-native-windows",
-      "source_version": "7fceb080",
-      "content_hash": "c6398c2161fcfa6d1ed2146d190822442ef714e4a8e8f6931bfb65d889958e5e",
+      "source_version": "ddc7c72e",
+      "content_hash": "df1697d192d3b000da4a22bb34444e08bc240f3bfd8b86248a7813681394a9ab",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T09:31:55.935Z"
+      "persisted_at": "2026-12-12T13:18:31.936Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-react-native-windows": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-react-native-windows",
@@ -255523,9 +255533,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for microsoft-react-native-windows-learnings",
       "repository": "microsoft-react-native-windows-learnings",
       "source_version": "HEAD",
-      "content_hash": "4fb86c57fa25022c3a48dceed8a0e817e0b1482ebe1103aadec3b10de0f6349d",
+      "content_hash": "914ae92dd4458e52f2ae3c38c85815bc8acb78bff87f4bb7e1cd5353e82b4cb6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T09:32:07.442Z"
+      "persisted_at": "2026-12-12T13:18:46.759Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-qwen3-8-flash-next-fp4-local-learnings": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-qwen3-8-flash-next-fp4-local-learnings",
@@ -255547,9 +255557,9 @@
       "title": "Technical Construction Intelligence: microsoft-react-native-windows-learnings Core Invariants",
       "repository": "microsoft-react-native-windows-learnings",
       "source_version": "HEAD",
-      "content_hash": "a131f2ec031c9e516da3e2133e0c46c4445b9c990ae2f721a773bc03eb3b7974",
+      "content_hash": "a7329d79a871d0605ebdd8e5f77ef5ce7ea39ab497c88f7b61be8f4080135a6c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T09:32:07.174Z"
+      "persisted_at": "2026-12-12T13:18:46.476Z"
     },
     "learn-huggingface-openmoss-team-moss-image-base": {
       "learning_id": "learn-huggingface-openmoss-team-moss-image-base",
@@ -313457,9 +313467,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen-Image-2.1-Turbo Core Invariants",
       "repository": "Qwen/Qwen-Image-2.1-Turbo",
       "source_version": "hf-qwen-qwen-image-2.1-turbo",
-      "content_hash": "45be29a9b22569a5dcd298e3e60bf56e90388c9748172570dc5ca0e918255734",
+      "content_hash": "e070d74a503b9aa2eb5ce8cb00f62c83256ff000791ff69b8a020ceda6f2f11c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T10:58:14.928Z"
+      "persisted_at": "2026-12-12T13:18:24.022Z"
     },
     "rule-9373": {
       "learning_id": "rule-9373",
@@ -313521,9 +313531,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen-image-2.1-turbo-learnings Core Invariants",
       "repository": "hf-qwen-qwen-image-2.1-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "8061fa38a108a863098650d3988662321e65a3cb595946ed1251bb8617965073",
+      "content_hash": "f1c578bad7b8ebdbb6b814127248105e863c58b9106e69c568fb124f9a95413c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T10:58:26.604Z"
+      "persisted_at": "2026-12-12T13:18:45.100Z"
     },
     "domain_intelligence-technical-construction-intelligence-vectifyai-pageindex-learnings-core-invariant": {
       "item_id": "domain_intelligence-technical-construction-intelligence-vectifyai-pageindex-learnings-core-invariant",
@@ -483539,6 +483549,70 @@
       "content_hash": "84a3b7e262028000faaf33a4dfeab25fc4fa6f2423d2338dea0454db9e7f9517",
       "domain_letter": "H",
       "persisted_at": "2026-12-12T13:03:29.263Z"
+    },
+    "rule-13696": {
+      "learning_id": "rule-13696",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13696,
+      "title": "Upgrade to V8-JSI 0.79.59",
+      "source_url": "https://github.com/microsoft/react-native-windows",
+      "source_version": "ddc7c72e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T13:18:31.005Z"
+    },
+    "candidate_directive-upgrade-to-v8-jsi-0-79-59": {
+      "item_id": "candidate_directive-upgrade-to-v8-jsi-0-79-59",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XW39-upgrade-to-v8-jsi-0-79-59.md",
+      "title": "Upgrade to V8-JSI 0.79.59",
+      "repository": "microsoft-react-native-windows-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0921b0e7d65589625c61e7554a08624bebd1eaaf7470e14a3332d5d97f7ae55e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T13:18:46.201Z"
+    },
+    "rule-13697": {
+      "learning_id": "rule-13697",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13697,
+      "title": "bump indexmap; remove toml crate metadata per new cargo warning",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "36fce0e9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T13:18:40.539Z"
+    },
+    "candidate_directive-bump-indexmap-remove-toml-crate-metadata-per-new-cargo-warning": {
+      "item_id": "candidate_directive-bump-indexmap-remove-toml-crate-metadata-per-new-cargo-warning",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XS8A-bump-indexmap-remove-toml-crate-metadata-per-new-cargo-warning.md",
+      "title": "bump indexmap; remove toml crate metadata per new cargo warning",
+      "repository": "dathere/qsv",
+      "source_version": "36fce0e9",
+      "content_hash": "3147d4d17e8ff28a6ed0da619018b57d7b34b7236c5633e0b610a213a2441a9b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T13:18:41.199Z"
+    },
+    "candidate_directive-deps-bump-indexmap-remove-toml-crate-metadata-per-new-cargo-warning": {
+      "item_id": "candidate_directive-deps-bump-indexmap-remove-toml-crate-metadata-per-new-cargo-warning",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XXLS-deps-bump-indexmap-remove-toml-crate-metadata-per-new-cargo-warning.md",
+      "title": "deps: bump indexmap; remove toml crate metadata per new cargo warning",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "091bc46e6192608bc4d8cee73005909336fdae23a7effc693eea0d8b5127fd80",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T13:18:48.164Z"
     }
   },
   "ai-builder-brain": {
