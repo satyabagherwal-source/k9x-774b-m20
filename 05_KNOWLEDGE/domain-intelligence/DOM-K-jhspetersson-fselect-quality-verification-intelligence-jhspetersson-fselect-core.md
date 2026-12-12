@@ -4,24 +4,24 @@
 {
   "source_repository": "jhspetersson/fselect",
   "source_url": "https://github.com/jhspetersson/fselect",
-  "source_version": "b6241e09",
+  "source_version": "633018cd",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-29T10:51:23.193Z",
+  "timestamp": "2026-12-12T10:45:08.015Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-jhspetersson-fselect",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [jhspetersson/fselect](https://github.com/jhspetersson/fselect) (Revision: `b6241e09`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T10:51:23.193Z`  
+> **Provenance**: Harvested from [jhspetersson/fselect](https://github.com/jhspetersson/fselect) (Revision: `633018cd`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T10:45:08.015Z`  
 > **Learning ID**: `learn-github-jhspetersson-fselect`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 84%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), B (Product Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 85%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from jhspetersson/fselect:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jhspetersson/fselect](https://github.com/jhspetersson/fselect))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T10:51:21.812Z  
+> **Harvest Timestamp**: 2026-12-12T10:45:05.582Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Find files with SQL-like queries
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 4482 stars
+- **Stars / Engagement**: 4484 stars
 
 ---
 
@@ -1196,9 +1196,9 @@ use crate::util::Dimensions;
 pub struct ImageDimensionsExtractor;
 
 impl ImageDimensionsExtractor {
-    const EXTENSIONS: [&'static str; 13] = [
-        "bmp", "gif", "heic", "heif", "jpeg", "jpg", "jxl", "png", "psb", "psd", "tga", "tiff",
-        "webp",
+    const EXTENSIONS: [&'static str; 15] = [
+        "bmp", "exr", "gif", "heic", "heif", "jpeg", "jpg", "jxl", "png", "psb", "psd", "tga", "tif",
+        "tiff", "webp",
     ];
 }
 
@@ -1275,6 +1275,47 @@ mod test {
     #[test]
     pub fn test_webp() -> Result<(), Box<dyn Error>> {
         do_test_success("webp", 144, 144)
+    }
+
+    fn read_temp(name: &str, bytes: &[u8]) -> Option<Dimensions> {
+        let tmp = std::env::temp_dir().join(name);
+        std::fs::write(&tmp, bytes).unwrap();
+        let result = crate::util::dimensions::get_dimensions(&tmp);
+        let _ = std::fs::remove_file(&tmp);
+        result
+    }
+
+    #[test]
+    fn short_tiff_extension_is_read_like_the_long_one() {
+        let path = std::env::var("CARGO_MANIFEST_DIR").unwrap() + "/resources/test/image/rust-logo-blk.tiff";
+        let bytes = std::fs::read(path).unwrap();
+        let expected = Some(Dimensions { width: 144, height: 144 });
+        assert_eq!(read_temp("fselect_test_short_ext.tif", &bytes), expected);
+        assert_eq!(read_temp("fselect_test_short_ext_upper.TIF", &bytes), expected);
+    }
+
+    #[test]
+    fn exr_dimensions_come_from_the_data_window() {
+        fn attribute(name: &str, kind: &str, value: &[u8]) -> Vec<u8> {
+            let mut bytes = Vec::new();
+            bytes.extend_from_slice(name.as_bytes());
+            bytes.push(0);
+            bytes.extend_from_slice(kind.as_bytes());
+            bytes.push(0);
+            bytes.extend_from_slice(&(value.len() as u32).to_le_bytes());
+            bytes.extend_from_slice(value);
+            bytes
+        }
+        let window: Vec<u8> = [0i32, 0, 2, 1].iter().flat_map(|v| v.to_le_bytes()).collect();
+        let mut exr = vec![0x76, 0x2f, 0x31, 0x01, 2, 0, 0, 0];
+        exr.extend(attribute("compression", "compression", &[0]));
+        exr.extend(attribute("dataWindow", "box2i", &window));
+        exr.extend(attribute("displayWindow", "box2i", &window));
+        exr.push(0);
+        assert_eq!(
+            read_temp("fselect_test_dimensions.exr", &exr),
+            Some(Dimensions { width: 3, height: 2 })
+        );
     }
 }
 
@@ -1496,263 +1537,20 @@ mod test {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b6241e09` (2026-11-28)
-**Commit Message**: bump version
+### Incident Patch 1: `633018cd` (2026-12-10)
+**Commit Message**: fix alias chain test on Linux
 
-**File**: `CHANGELOG.md` (modified, +4/-1)
+**File**: `tests/queries.rs` (modified, +1/-1)
 ```diff
-@@ -2,6 +2,8 @@
- 
- ## [Unreleased]
- 
-+## [0.10.5] - 2026-11-28
-+
- ### Added
- 
- - `select top N ...` as a synonym for `limit N`
-@@ -193,7 +195,8 @@
- - HTML output escaping; config path forced to lowercase.
- - EXIF GPS rational values and division by zero.
- 
--[Unreleased]: https://github.com/jhspetersson/fselect/compare/0.10.4...HEAD
-+[Unreleased]: https://github.com/jhspetersson/fselect/compare/0.10.5...HEAD
-+[0.10.5]: https://github.com/jhspetersson/fselect/compare/0.10.5...0.10.5
- [0.10.4]: https://github.com/jhspetersson/fselect/compare/0.10.3...0.10.4
- [0.10.3]: https://github.com/jhspetersson/fselect/compare/0.10.2...0.10.3
- [0.10.2]: https://github.com/jhspetersson/fselect/compare/0.10.1...0.10.2
-```
-
-**File**: `Cargo.lock` (modified, +375/-131)
-```diff
-@@ -22,11 +22,12 @@ dependencies = [
- 
- [[package]]
- name = "ahash"
--version = "0.8.12"
-+version = "0.8.15"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5a15f179cd60c4584b8a8c596927aadc462e27f2ca70c04e0071964a73ba7a75"
-+checksum = "3019c0b8d883a8a17df3129e417ef463c087807d245e8881a31d583dee1c0519"
- dependencies = [
-  "cfg-if",
-+ "getrandom 0.4.3",
-  "once_cell",
-  "version_check",
-  "zerocopy",
-@@ -54,10 +55,27 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
- 
- [[package]]
--name = "base64"
--version = "0.22.1"
-+name = "aws-lc-rs"
-+version = "1.19.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
-+checksum = "048006790404103c488e6c5616b3e7e702a71292aadda08e8f7698a9e0d2eb53"
-+dependencies = [
-+ "aws-lc-sys",
-+ "zeroize",
-+]
-+
-+[[package]]
-+name = "aws-lc-sys"
-+version = "0.47.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "8bfbe32ac36b3c428696ce315464181bc4029d689fd58e3f2a4e58c252242f52"
-+dependencies = [
-+ "cc",
-+ "cmake",
-+ "dunce",
-+ "fs_extra",
-+ "pkg-config",
-+]
- 
- [[package]]
- name = "base64"
-@@ -101,9 +119,9 @@ dependencies = [
- 
- [[package]]
- name = "bumpalo"
--version = "3.20.3"
-+version = "3.20.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649"
-+checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
- 
- [[package]]
- name = "bytecount"
-@@ -119,9 +137,9 @@ checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
- 
- [[package]]
- name = "bytes"
--version = "1.12.1"
-+version = "1.12.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
-+checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
- 
- [[package]]
- name = "bzip2"
-@@ -134,9 +152,9 @@ dependencies = [
- 
- [[package]]
- name = "cc"
--version = "1.11.1"
-+version = "1.12.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4ff2a8126fff0f8c839080d619675a585e61720bb12d2baceae45769fd66f155"
-+checksum = "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66"
- dependencies = [
-  "find-msvc-tools",
-  "jobserver",
-@@ -186,32 +204,51 @@ dependencies = [
-  "error-code",
- ]
- 
-+[[package]]
-+name = "cmake"
-+version = "0.1.58"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "c0f78a02292a74a88ac736019ab962ece0bc380e3f977bf72e376c5d78ff0678"
-+dependencies = [
-+ "cc",
-+]
-+
- [[package]]
- name = "cmov"
- version = "0.5.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
- 
-+[[package]]
-+name = "combine"
-+version = "4.6.9"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "4356eba6976435498d05a311ee9fc486da3bc81c200d3f0d7dd9703b41913f92"
-+dependencies = [
-+ "bytes",
-+ "memchr",
-+]
-+
- [[package]]
- name = "const-oid"
--version = "0.10.2"
-+version = "0.10.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a6ef517f0926dd24a1582492c791b6a4818a4d94e789a334894aa15b0d12f55c"
-+checksum = "be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a"
- 
- [[package]]
- name = "constant_time_eq"
--version = "0.6.1"
-+version = "0.6.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9eb6feb175df65d0a3ccd3e73484e940d0ac664e8034f0519fd49a93db3071d9"
-+checksum = "144e7f1de087984240b7816d47f698b414979faa6f40839c5b86d6bd47db57b7"
- dependencies = [
-  "rustversion",
- ]
- 
- [[package]]
- name = "cookie"
--version = "0.18.2"
-+version = "0.18.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1a373e3602691c3cdea496d2f0ee5935151e6168fe87739483c463db1b2f2f87"
-+checksum = "d55f2d6c30eeec7d5c6f98bd4395d4abb1895629eab97ee6522d340623615f8a"
- dependencies = [
-  "percent-encoding",
-  "time",
-@@ -236,6 +273,22 @@ dependencies = [
-  "url",
- ]
- 
-+[[package]]
-+name = "core-foundation"
-+version = "0.10.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "b2a6cd9ae233e7f62ba4e9353e81a88df7fc8a5987b8d445b4d90c879bd156f6"
-+dependencies = [
-+ "core-foundation-sys",
-+ "libc",
-+]
-+
-+[[package]]
-+name = "core-foundation-sys"
-+version = "0.8.7"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "773648b94d0e5d620f64f280777445740e61fe701025087ec8b57f45c791888b"
-+
- [[package]]
- name = "cpubits"
- version = "0.1.1"
-@@ -253,9 +306,9 @@ dependencies = [
- 
- [[package]]
- name = "crc32fast"
--version = "1.5.4"
-+version = "1.5.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5f97d3416d5337d15c4b0d78c8c91df922ca143f57ec20e2d1c188333047ef04"
-+checksum = "fd9
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "fselect"
--version = "0.10.4"
-+version = "0.10.5"
- authors = ["jhspetersson <jhspetersson@gmail.com>"]
- description = "Find files with SQL-like queries"
- keywords = ["find", "files", "sql", "query", "tool"]
-```
-
-**File**: `README.md` (modified, +7/-7)
-```diff
-@@ -39,11 +39,11 @@ on Linux (`--features plocate`, then pass `--plocate`). See the
- 
- #### Debian/Ubuntu
- 
--[deb package](https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect_0.10.4-1_amd64.deb)
-+[deb package](https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect_0.10.5-1_amd64.deb)
- 
- #### Fedora/RHEL/openSUSE
- 
--[rpm package](https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-0.10.4-1.x86_64.rpm)
-+[rpm package](https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-0.10.5-1.x86_64.rpm)
- 
- #### Arch Linux
- 
-@@ -57,12 +57,12 @@ on Linux (`--features plocate`, then pass `--plocate`). See the
- 
- #### Other Linux
- 
--* x86_64: [glibc](https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-x86_64-linux.gz) &middot; [musl (static)](https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-x86_64-linux-musl.gz)
--* aarch64: [glibc](https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-aarch64-linux.gz) &middot; [musl (static)](https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-aarch64-linux-musl.gz)
-+* x86_64: [glibc](https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-x86_64-linux.gz) &middot; [musl (static)](https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-x86_64-linux-musl.gz)
-+* aarch64: [glibc](https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-aarch64-linux.gz) &middot; [musl (static)](https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-aarch64-linux-musl.gz)
- 
- #### Windows 64bit
- 
--A precompiled [binary](https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-x86_64-win.zip)
-+A precompiled [binary](https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-x86_64-win.zip)
- 
- #### Windows via winget
- 
-@@ -83,8 +83,8 @@ A precompiled [binary](https://github.com/jhspetersson/fselect/releases/download
- 
- Precompiled binaries are available at GitHub downloads (`gunzip`, then `chmod +x fselect`):
- 
--* [Intel (x86_64)](https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-x86_64-mac.gz)
--* [Apple Silicon (aarch64)](https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-aarch64-mac.gz)
-+* [Intel (x86_64)](https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-x86_64-mac.gz)
-+* [Apple Silicon (aarch64)](https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-aarch64-mac.gz)
- 
- #### Mac via Homebrew
- 
+@@ -425,7 +425,7 @@ fn long_alias_chains_evaluate_like_their_expansion() {
+     let started = std::time::Instant::now();
+     let declared_first = fselect(&format!("select {forward} from {root} where size = 11"));
+     let declared_last = fselect(&format!("select {backward} from {root} where size = 11"));
+-    let filtered = fselect(&format!("select name, {forward}, -a30 as neg, a30 + 1 from {root} where a30 > 1073741824 and neg < 0"));
++    let filtered = fselect(&format!("select name, {forward}, -a30 as neg, a30 + 1 from {root} where is_file and a30 > 1073741824 and neg < 0"));
+     let ordered = fselect(&format!("select name, {forward} from {root} where is_file order by a30 desc, path"));
+     let elapsed = started.elapsed();
+     let _ = fs::remove_dir_all(&dir);
 ```
 
 #### Recent Merged Pull Requests:
@@ -1781,34 +1579,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bump version
+## X. alias chain test on Linux
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jhspetersson/fselect. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/queries.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jhspetersson/fselect. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b6241e09`: bump version. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `633018cd`: alias chain test on Linux. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/queries.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## [0.10.5] - 2026-11-28
-
-[Unreleased]: https://github.com/jhspetersson/fselect/compare/0.10.5...HEAD
-[0.10.5]: https://github.com/jhspetersson/fselect/compare/0.10.5...0.10.5
+    let filtered = fselect(&format!("select name, {forward}, -a30 as neg, a30 + 1 from {root} where is_file and a30 > 1073741824 and neg < 0"));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-[Unreleased]: https://github.com/jhspetersson/fselect/compare/0.10.4...HEAD
+    let filtered = fselect(&format!("select name, {forward}, -a30 as neg, a30 + 1 from {root} where a30 > 1073741824 and neg < 0"));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b6241e09` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `633018cd` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

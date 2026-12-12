@@ -4,22 +4,22 @@
 {
   "source_repository": "Tencent-TDS/KuiklyUI",
   "source_url": "https://github.com/Tencent-TDS/KuiklyUI",
-  "source_version": "f6e33cae",
+  "source_version": "96724449",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-10T07:23:30.880Z",
+  "timestamp": "2026-12-12T10:45:15.090Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tencent-tds-kuiklyui",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Tencent-TDS/KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI) (Revision: `f6e33cae`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-10T07:23:30.880Z`  
+> **Provenance**: Harvested from [Tencent-TDS/KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI) (Revision: `96724449`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-12T10:45:15.090Z`  
 > **Learning ID**: `learn-github-tencent-tds-kuiklyui`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Tencent-TDS/KuiklyUI` (Commit: `f6e33cae`)
+- **Target Repository**: `Tencent-TDS/KuiklyUI` (Commit: `96724449`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Tencent-TDS/KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T07:23:29.104Z  
+> **Harvest Timestamp**: 2026-12-12T10:45:12.712Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A Kotlin Multiplatform UI framework from Tencent TDS — high-performance, one codebase for six platforms, with dynamic delivery.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3666 stars
+- **Stars / Engagement**: 3670 stars
 
 ---
 
@@ -767,11 +767,13 @@ class Animatable<T, V : AnimationVector>(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1947** (2026-12-08): **fix(android): run render layer onDestroy after pending UIschedulertasks**
-  *Symptoms*: DestroyInstance can enqueue async addNotify; posting onDestroy on the main Handler let it run first and leak KRNotifyModule's BroadcastReceiver.
+- **Issue #1955** (2026-12-11): **fix(compose): avoid mutex unlock crash when a tap gesture page is destroyed**
+  *Symptoms*: Press scopes reused one mutex across gesture rounds, so a cancelled continuation could unlock it twice during page teardown.
 
-- **Issue #1946** (2026-12-07): **fix(compose): align Path add shape state**
-  *Symptoms*: 
+- **Issue #1954** (2026-12-11): **fix(ohos): avoid redundant TypographyLayout re-layout crash on OHOS 6.0**
+  *Symptoms*: fix(ohos): avoid redundant TypographyLayout re-layout crash on OHOS 6.0
+  **Post-Mortem & Fix Analysis**:
+  > [![CLA assistant check](https://cla.opensource.tencent.com/pull/badge/signed)](https://cla.opensource.tencent.com/Tencent-TDS/KuiklyUI?pullRequest=1954) <br/>All committers have signed the CLA.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -788,335 +790,589 @@ class Animatable<T, V : AnimationVector>(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f6e33cae` (2026-12-08)
-**Commit Message**: fix(android): run render layer onDestroy after pending UIschedulertasks (#1947)
+### Incident Patch 1: `5f3fcc4c` (2026-12-11)
+**Commit Message**: fix(ohos): avoid redundant TypographyLayout re-layout crash on OHOS 6.0 (#1954)
 
-* fix(android): run render layer onDestroy after pending UI scheduler tasks
+* fix(ohos): avoid redundant TypographyLayout re-layout crash on OHOS 6.0
 
-DestroyInstance can enqueue async addNotify; posting onDestroy on the main Handler let it run first and leak KRNotifyModule's BroadcastReceiver.
+- On HarmonyOS 6.0.0, calling OH_Drawing_TypographyLayout a second time on the same OH_Drawing_Typography* instance triggers a native SIGTRAP in librosen_text.z.so (skia::textlayout::Run::copyTo) during OH_Drawing_TypographyPaint
+- Track the layout maxWidth (in px) passed to OH_Drawing_TypographyLayout in KRRichTextShadow and sync it to the main thread via TaskToMainQueueWhenWillSetShadowToView, keeping KRRichTextShadow Measure width unchanged
+- In KRRichTextView::OnForegroundDraw, skip redundant re-layout when frameWidth >= measuredWidth - 1px for LEFT/CENTER/RIGHT text and compensate horizontal offset via drawOffsetX (applied to TypographyPaint, TextLinePaint, and inline image dst rects)
+- Allow re-layout only when layout width genuinely mismatches and cannot be solved by drawOffsetX (frameWidthChanged, TEXT_ALIGN_JUSTIFY, or container narrower than measured text), updating main_thread_layout_max_width_px_ and preserving textAlign instead of calling ResetTextAlign
+- Verified on HarmonyOS 6.0.0 device: zero crash across wrap_co
 
-* fix(android): add trailing-lambda comment for older Kotlin parsers
-
----------
-
-Co-authored-by: elixxli <[REDACTED_EMAIL]>
-
-**File**: `core-render-android/src/main/java/com/tencent/kuikly/core/render/android/core/KuiklyRenderCore.kt` (modified, +5/-6)
+**File**: `core-render-ohos/src/main/cpp/libohos_render/expand/components/richtext/KRRichTextShadow.cpp` (modified, +5/-1)
 ```diff
-@@ -16,8 +16,6 @@
- package com.tencent.kuikly.core.render.android.core
+@@ -198,13 +198,15 @@ KRSchedulerTask KRRichTextShadow::TaskToMainQueueWhenWillSetShadowToView() {
+     auto offsetX = context_thread_drawOffsetX_;
+     auto measure_size = context_measure_size_;
+     auto text_align = context_thread_text_align_;
+-    return [self, typography, offsetY, offsetX, measure_size, text_align] {
++    auto layout_max_width_px = context_thread_layout_max_width_px_;
++    return [self, typography, offsetY, offsetX, measure_size, text_align, layout_max_width_px] {
+         KRRichTextShadow *shadow = reinterpret_cast<KRRichTextShadow *>(self.get());
+         shadow->SetMainThreadTypography(typography);
+         shadow->main_thread_drawOffsetY_ = offsetY;
+         shadow->main_thread_drawOffsetX_ = offsetX;
+         shadow->main_thread_text_align_ = text_align;
+         shadow->main_measure_size_ = measure_size;
++        shadow->main_thread_layout_max_width_px_ = layout_max_width_px;
+     };
+ }
  
- import android.graphics.RectF
--import android.os.Handler
--import android.os.Looper
- import android.util.SizeF
- import android.util.SparseArray
- import android.view.View
-@@ -191,12 +189,13 @@ class KuiklyRenderCore(
-             )
-             contextHandler?.destroy()
-             destroyCallKotlinTracer.end()
--            Handler(Looper.getMainLooper()).post {
-+            // 插入到队尾，等待UI线程任务执行完成
-+            uiScheduler?.scheduleTask {
-                 renderLayerHandler?.onDestroy()
--            }
-+                uiScheduler?.destroy()
-+                destroyTracer.end()
-+            } // end task
+@@ -745,6 +747,7 @@ OH_Drawing_Typography *KRRichTextShadow::BuildTextTypography(double constraint_w
+     }
+     double maxWidth = constraint_width * dpi;
+     OH_Drawing_TypographyLayout(typography_raw, maxWidth);
++    context_thread_layout_max_width_px_ = maxWidth;
+     did_exceed_max_lines_ = OH_Drawing_TypographyDidExceedMaxLines(typography_raw);
+     // 获取文本布局结果的宽高
+     auto height = std::ceil(OH_Drawing_TypographyGetHeight(typography_raw));
+@@ -786,6 +789,7 @@ void KRRichTextShadow::ReleaseLastTypography() {
+     context_thread_drawOffsetY_ = 0;
+     context_thread_drawOffsetX_ = 0;
+     context_thread_text_align_ = TEXT_ALIGN_LEFT;
++    context_thread_layout_max_width_px_ = 0.0;
+     context_measure_size_ = KRSize(0, 0);
+ }
+ 
+```
+
+**File**: `core-render-ohos/src/main/cpp/libohos_render/expand/components/richtext/KRRichTextShadow.h` (modified, +9/-0)
+```diff
+@@ -188,6 +188,13 @@ class KRRichTextShadow : public IKRRenderShadowExport {
+     KRSize MainMeasureSize() {
+         return main_measure_size_;
+     }
++    double MainThreadLayoutMaxWidthPx() const {
++        return main_thread_layout_max_width_px_;
++    }
++    // 绘制期按实际 frameWidth 重排后同步更新已排版宽度，避免后续重绘重复触发 relayout。
++    void UpdateMainThreadLayoutMaxWidthPx(double width_px) {
++        main_thread_layout_max_width_px_ = width_px;
++    }
+     
+     bool DidExceedMaxLines(){
+         return did_exceed_max_lines_;
+@@ -290,6 +297,8 @@ class KRRichTextShadow : public IKRRenderShadowExport {
+     float main_thread_drawOffsetY_ = 0;
+     OH_Drawing_TextAlign context_thread_text_align_ = TEXT_ALIGN_LEFT;
+     OH_Drawing_TextAlign main_thread_text_align_ = TEXT_ALIGN_LEFT;
++    double context_thread_layout_max_width_px_ = 0.0;
++    double main_thread_layout_max_width_px_ = 0.0;
+ 
+     KRSize context_measure_size_;
+     KRSize main_measure_size_;
+```
+
+**File**: `core-render-ohos/src/main/cpp/libohos_render/expand/components/richtext/KRRichTextView.cpp` (modified, +41/-14)
+```diff
+@@ -192,19 +192,46 @@ void KRRichTextView::OnForegroundDraw(ArkUI_NodeCustomEvent *event) {
+     auto *drawContext = OH_ArkUI_NodeCustomEvent_GetDrawContextInDraw(event);
+     auto *drawingHandle = reinterpret_cast<OH_Drawing_Canvas *>(OH_ArkUI_DrawContext_GetCanvas(drawContext));
+     auto frameWidth = GetFrame().width;
++    double dpi = KRConfig::GetDpi();
++    double frameWidthPx = static_cast<double>(frameWidth) * dpi;
++    double layoutMaxWidthPx = richTextShadow->MainThreadLayoutMaxWidthPx();
++
++    /*
++     * 有固定宽度 => viewwid = shadowwid => textwid <= viewwid = shadowwid => 无论是左对齐、居中、右对齐还是两端对齐 => 第一次布局就是正确的结果 => 不管 textwid 是多少什么都不用做，拦截多余的二次 relayout
++     * 无固定宽度 => textwid = viewwid <= shadowwid && 第一次布局的 wid 就是 shadowwid => 对于双端对齐需要 relayout => 此时的第一次布局字距是按 shadowwid 拉伸的，需按 viewwid 重排
++     * 无固定宽度 => textwid = viewwid <= shadowwid && 第一次布局的 wid 就是 shadowwid => 对于左对齐、右对齐、居中对齐 => 用偏移调整（LEFT 偏移为 0，CENTER/RIGHT 用 drawOffsetX 平移）
++     * 容器 width 动态变化 => 若变窄或为 JUSTIFY 则走 relayout；若仍放得下且为 LEFT/CENTER/RIGHT，则直接走偏移补偿
++     */
++    // 判断容器 width 相对上次 relayout 是否变化
++    bool frameWidthChanged = (last_draw_frame_width_ > 0 && fabs(last_draw_frame_width_ - frameWidth) > 0.01);
++    // 判断 typography 当前排版宽是否与最终 frameWidthPx 不一致（固定宽时两者相等为 false；也用于保证同一宽度只 relayout 一次）
++    bool layoutWidthMismatch = (layoutMaxWidthPx <= 0.0) || (fabs(layoutMaxWidthPx - frameWidthPx) > 0.5);
++    // 能否仅靠水平偏移解决（免 relayout）：容器宽度 >= 测量内容宽（无需重折行/省略）且对齐为 LEFT/CENTER/RIGHT
++    bool canSolveByOffsetX = (frameWidth >= textTypoSize.width - 1.0) &&
++                             (textAlign == TEXT_ALIGN_LEFT || textAlign == TEXT_ALIGN_CENTER || textAlign == TEXT_ALIGN_RIGHT);
++
+     bool needReLayout = false;
+-    if (last_draw_frame_width_ > 0 && fabs(last_draw_frame_width_ - frameWidth) > 0.01) {
+-        needReLayout = true;
+-    }
+-    if (fabs(textTypoSize.width - frameWidth) > 1 || textAlign != TEXT_ALIGN_LEFT) {
+-        needReLayout = true;
++    // 只有以下场景才进入 relayout（且同一 frameWidthPx 只排一次）：
++    // 1) 无固定宽的 JUSTIFY（layoutWidthMismatch 为真，如 1056 != 1008；固定宽 JUSTIFY 两者相等不会进入）
++    // 2) 容器比文本窄（frameWidth < textTypoSize.width - 1.0）或容器宽度动态变化且无法靠平移解决
++    if (!canSolveByOffsetX && layoutWidthMismatch) {
++        if (frameWidthChanged || textAlign == TEXT_ALIGN_JUSTIFY ||
++            frameWidth < textTypoSize.width - 1.0) {
++            needReLayout = true;
++        }
+     }
++    double drawOffsetX = 0.0;
+     if (needReLayout) {
+-        auto dpi = KRConfig::GetDpi();
+-        OH_Drawing_TypographyLayout(textTypo, frameWidth * dpi);
++        OH_Drawing_TypographyLayout(textTypo, frameWidthPx);
+         last_draw_frame_width_ = frameWidth;
+-        if (textAlign != TEXT_ALIGN_LEFT) {
+-            richTextShadow->ResetTextAlign();
++        // 同步更新已排版宽度，使后续同宽度重绘自然收敛跳过 relayout；
++        // 不再调用 ResetTextAlign() 抹掉真实对齐方式，以保证容器后续变宽时偏移补偿或 JUSTIFY 仍能生效。
++        richTextShadow->UpdateMainThreadLayoutMaxWidthPx(frameWidthPx);
++    } else if (layoutMaxWidthPx > 0.0 && fabs(layoutMaxWidthPx - frameWidthPx) > 0.5) {
++        if (textAlign == TEXT_ALIGN_CENTER) {
++            drawOffsetX = (frameWidthPx - layoutMaxWidthPx) * 0.5;
++        } else if (textAlign == TEXT_ALIGN_RIGHT) {
++            drawOffsetX = frameWidthPx - layoutMaxWidthPx;
          }
--        uiScheduler?.destroy()
--        destroyTracer.end()
      }
  
-     override fun syncFlushAllRenderTasks() {
+@@ -237,18 +264,18 @@ void KRRichTextView::OnForegroundDraw(ArkUI_NodeCustomEvent *event) {
+ 
+             if(i + 1 == line_count && richTextShadow->DidExceedMaxLines()){
+                 OH_Drawing_TextLine *truncated_text_line = OH_Drawing_TextLineCreateTruncatedLine(line, (frameWidth - line_break_margin_) * KRConfig::GetDpi(), ELLIPSIS_MODAL_TAIL, "...");
+-                OH_Drawing_TextLinePaint( truncated_text_line, drawingHandle, 0, -drawOffsetY);
++                OH_Drawing_TextLinePaint( truncated_text_line, drawingHandle, drawOffsetX, -drawOffsetY);
+                 OH_Drawing_DestroyTextLine(truncated_text_line);
+             }else{
+-                OH_Drawing_TextLinePaint( line, drawingHandle, 0, -drawOffsetY);
++                OH_Drawing_TextLinePaint( line, drawingHandle, drawOffsetX, -drawOffsetY);
+             }
+         }
+         if(line_count > 0){
+             return;
+         }
+     }
+     // fallback
+-    OH_Drawing_TypographyPaint(textTypo, drawingHandle, 0, -drawOffsetY);
++    OH_Drawing_TypographyPaint(textTypo, drawingHandle, drawOffsetX, -drawOffsetY);
+ 
+     // ===== Phase 4: 绘制由 PostProcessor("richtext") 产生的 image span =====
+     // 时机：紧跟 OH_Drawing_TypographyPaint 之后；图片画在文字上层是预期效果——表情
+@@ -307,8 +334,8 @@ void KRRichTextView::OnForegroundDraw(ArkUI_NodeCustomEvent *event) {
+                 }
+                 OH_Drawing_Rect *src = OH_Drawing_RectCreate(0, 0, static_cast<float>(img_w),
+                                                               static_cast<float>(img_h));
+-                OH_Drawing_Rect *dst = OH_Drawing_RectCreate(left, top - drawOffsetY,
+-                                                              right, bottom - drawOffsetY);
++         
+```
+
+**File**: `demo/src/commonMain/kotlin/com/tencent/kuikly/demo/pages/debug/MinimalTextCrashPage.kt` (added, +318/-0)
+```diff
+@@ -0,0 +1,318 @@
++package com.tencent.kuikly.demo.pages.debug
++
++import com.tencent.kuikly.core.annotations.Page
++import com.tencent.kuikly.core.base.Color
++import com.tencent.kuikly.core.base.ViewBuilder
++import com.tencent.kuikly.core.base.ViewContainer
++import com.tencent.kuikly.core.directives.vif
++import com.tencent.kuikly.core.log.KLog
++import com.tencent.kuikly.core.pager.Pager
++import com.tencent.kuikly.core.reactive.handler.observable
++import com.tencent.kuikly.core.views.RichText
++import com.tencent.kuikly.core.views.Scroller
++import com.tencent.kuikly.core.views.Span
++import com.tencent.kuikly.core.views.Text
++import com.tencent.kuikly.core.views.TextAttr
++import com.tencent.kuikly.core.views.View
++
++/**
++ * 6.0.0 Text relayout 崩溃复现与全场景矩阵回归页：
++ * 0. 原始 6.0.0 崩溃复现（固定宽 117.34615f / 117f，LEFT 免 relayout）
++ * 1. 无固定宽度 + 左 / 居中 / 右 / 两端对齐（单行）
++ * 2. 无固定宽度 + 左 / 居中 / 右 / 两端对齐（多行）
++ * 3. 有固定宽度 + 左 / 居中 / 右 / 两端对齐（单行）
++ * 4. 有固定宽度 + 左 / 居中 / 右 / 两端对齐（多行）
++ * 5. 宽度变化（动态宽切换 + stretch + flex + 单行截断）
++ */
++@Page("MinimalTextCrashPage")
++class MinimalTextCrashPage : Pager() {
++    private var variant by observable(0)
++    private var dynamicWidth by observable(260f)
++    private var dynamicAlign by observable(0) // 0=LEFT, 1=CENTER, 2=RIGHT, 3=JUSTIFY
++
++    override fun body(): ViewBuilder {
++        val page = this
++        return {
++            attr {
++                backgroundColor(Color.WHITE)
++                paddingTop(page.pageData.statusBarHeight + 12f)
++            }
++            Scroller {
++                attr {
++                    flex(1f)
++                    paddingLeft(16f)
++                    paddingRight(16f)
++                    paddingBottom(36f)
++                }
++
++                sectionHeader("0. 原始 6.0.0 崩溃复现（LEFT + 固定宽）")
++                for (choice in 1..4) {
++                    View {
++                        attr {
++                            height(42f)
++                            marginBottom(6f)
++                            backgroundColor(Color(0xFFDCE8F8))
++                            allCenter()
++                        }
++                        Text {
++                            attr {
++                                text(
++                                    when (choice) {
++                                        1 -> "复现：117.34615 / 行高16"
++                                        2 -> "对照：整数宽度117 / 行高16"
++                                        3 -> "对照：117.34615 / 默认行高"
++                                        else -> "删减：宽117 / 仅字号12"
++                                    }
++                                )
++                                fontSize(13f)
++                                color(Color.BLACK)
++                            }
++                        }
++                        event {
++                            click {
++                                KLog.i("FPS_DEMO", "minimal_text clicked variant=$choice")
++                                page.variant = choice
++                            }
++                        }
++                    }
++                }
++                for (choice in 1..4) {
++                    vif({ page.variant == choice }) {
++                        Text {
++                            attr {
++                                text("多层网布 + 热熔补强，柔软透气")
++                                width(if (choice == 2 || choice == 4) 117f else 117.34615f)
++                                if (choice != 4) useDpFontSizeDim(true)
++                                fontSize(12f)
++                                if (choice <= 2) lineHeight(16f)
++                                backgroundColor(Color(0xFFFFF3E0))
++                                color(Color.BLACK)
++                            }
++                        }
++                    }
++                }
++
++                sectionHeader("1. 无固定宽度 + 左/中/右/双端（单行）")
++                alignMatrix(fixedWidth = null, multiLine = false)
++
++                sectionHeader("2. 无固定宽度 + 左/中/右/双端（多行）")
++                alignMatrix(fixedWidth = null, multiLine = true)
++
++                sectionHeader("3. 有固定宽度(260) + 左/中/右/双端（单行）")
++                alignMatrix(fixedWidth = 260f, multiLine = false)
++
++                sectionHeader("4. 有固定宽度(260) + 左/中/右/双端（多行）")
++                alignMatrix(fixedWidth = 260f, multiLine = true)
++
++                sectionHeader("5. 宽度变化（动态切换 + stretch/flex + 截断）")
++                View {
++                    attr {
++                        flexDirectionRow()
++                        marginBottom(8f)
++                    }
++                    reactiveBtn(
++                        label = {
++                            val nextW = nextWidth(page.dynamicWidth)
++                            "宽:${formatW(page.dynamicWidth)} -> 点切${formatW(nextW)}"
++                        }
++                    ) {
++                        page.dynamicWidth = nextWidth(page.dynamicWidth)
++                    }
++                    reactiveBtn(
++                        label = {
++            
 ```
 
 ---
 
-### Incident Patch 2: `6ab7b0d8` (2026-12-07)
-**Commit Message**: fix(compose): align Path add shape state (#1946)
+### Incident Patch 2: `96724449` (2026-12-11)
+**Commit Message**: fix(compose): avoid mutex unlock crash when a tap gesture page is destroyed (#1955)
 
-**File**: `compose/src/commonMain/kotlin/com/tencent/kuikly/compose/ui/KuiklyPath.kt` (modified, +32/-23)
+Press scopes reused one mutex across gesture rounds, so a cancelled continuation could unlock it twice during page teardown.
+
+**File**: `compose/src/commonMain/kotlin/com/tencent/kuikly/compose/foundation/gestures/TapGestureDetector.kt` (modified, +17/-69)
 ```diff
-@@ -517,19 +517,21 @@ class KuiklyPath : Path {
+@@ -36,10 +36,9 @@ import com.tencent.kuikly.compose.ui.util.fastAny
+ import com.tencent.kuikly.compose.ui.util.fastForEach
+ import com.tencent.kuikly.compose.platform.GlobalTapManager
+ import com.tencent.kuikly.compose.platform.TapEventType
+-import kotlinx.coroutines.CoroutineStart
++import kotlinx.coroutines.CompletableDeferred
+ import kotlinx.coroutines.coroutineScope
+ import kotlinx.coroutines.launch
+-import kotlinx.coroutines.sync.Mutex
+ 
+ /**
+  * Receiver scope for [detectTapGestures]'s `onPress` lambda. This offers
+@@ -102,16 +101,10 @@ suspend fun PointerInputScope.detectTapGestures(
+         GlobalTapManager.collectTap(it, this@detectTapGestures.layoutNode, TapEventType.TAP)
      }
  
-     override fun addRect(rect: Rect) {
--        val originalX = currentX
--        val originalY = currentY
-+        val startX = (rect.left + rect.right) * 0.5f // 从顶边中点开始画，避免strokeJoin问题
-+        val startY = rect.top
-+        this.startX = startX
-+        this.startY = startY
-+        currentX = startX
-+        currentY = startY
-         bounds.expandRect(rect)
-         ops += {
--            val startX = (rect.left + rect.right) * 0.5f // 从顶边中点开始画，避免strokeJoin问题
--            moveTo((offsetX + startX) / densityValue, (offsetY + rect.top) / densityValue)
-+            moveTo((offsetX + startX) / densityValue, (offsetY + startY) / densityValue)
-             lineTo((offsetX + rect.right) / densityValue, (offsetY + rect.top) / densityValue)
-             lineTo((offsetX + rect.right) / densityValue, (offsetY + rect.bottom) / densityValue)
-             lineTo((offsetX + rect.left) / densityValue, (offsetY + rect.bottom) / densityValue)
-             lineTo((offsetX + rect.left) / densityValue, (offsetY + rect.top) / densityValue)
--            lineTo((offsetX + startX) / densityValue, (offsetY + rect.top) / densityValue)
--            // move back to the original position
--            moveTo((offsetX + originalX) / densityValue, (offsetY + originalY) / densityValue)
-+            lineTo((offsetX + startX) / densityValue, (offsetY + startY) / densityValue)
-+            closePath()
+-    // special signal to indicate to the sending side that it shouldn't intercept and consume
+-    // cancel/up events as we're only require down events
+-    val pressScope = PressGestureScopeImpl(this@detectTapGestures)
+-
+     awaitEachGesture {
+         val down = awaitFirstDown()
+         down.consume()
+-        launch(start = CoroutineStart.UNDISPATCHED) {
+-            pressScope.reset()
+-        }
++        val pressScope = PressGestureScopeImpl(this@detectTapGestures)
+         if (onPress !== NoPressGesture) launch {
+             pressScope.onPress(down.position)
          }
-     }
- 
-@@ -542,14 +544,17 @@ class KuiklyPath : Path {
-     )
- 
-     override fun addArc(oval: Rect, startAngleDegrees: Float, sweepAngleDegrees: Float) {
--        val originalX = currentX
--        val originalY = currentY
-         val radiusX = oval.width * 0.5f
-         val radiusY = oval.height * 0.5f
-         val center = oval.center
-+        val startPoint = center + pointOfArc(radiusX, radiusY, startAngleDegrees)
-+        val endPoint = center + pointOfArc(radiusX, radiusY, startAngleDegrees + sweepAngleDegrees)
-+        startX = startPoint.x
-+        startY = startPoint.y
-+        currentX = endPoint.x
-+        currentY = endPoint.y
-         bounds.expandArc(oval, startAngleDegrees, sweepAngleDegrees)
-         if ((radiusX - radiusY).isZero()) {
--            val startPoint = center + pointOfArc(radiusX, radiusY, startAngleDegrees)
-             ops += {
-                 moveTo(
-                     (offsetX + startPoint.x) / densityValue,
-@@ -562,7 +567,6 @@ class KuiklyPath : Path {
-                     startAngleDegrees,
-                     sweepAngleDegrees
-                 )
--                moveTo((offsetX + originalX) / densityValue, (offsetY + originalY) / densityValue)
+@@ -125,21 +118,15 @@ suspend fun PointerInputScope.detectTapGestures(
+                 waitForUpOrCancellation(down = down)
              }
-         } else {
-             ops += {
-@@ -575,23 +579,26 @@ class KuiklyPath : Path {
-                     sweepAngleDegrees,
-                     true
-                 )
--                moveTo((offsetX + originalX) / densityValue, (offsetY + originalY) / densityValue)
+             if (upOrCancel == null) {
+-                launch {
+-                    pressScope.cancel() // tap-up was canceled
+-                }
++                pressScope.cancel() // tap-up was canceled
+             } else {
+                 upOrCancel.consume()
+-                launch {
+-                    pressScope.release()
+-                }
++                pressScope.release()
              }
+         } catch (_: PointerEventTimeoutCancellationException) {
+             onLongPress?.invoke(down.position)
+             consumeUntilUp()
+-            launch {
+-                pressScope.release()
+-            }
++            pressScope.release()
          }
+ 
+         if (upOrCancel != null) {
+@@ -154,11 +141,9 @@ suspend fun PointerInputScope.detectTapGestures(
+                     proxyOnTap?.invoke(upOrCancel.position) // no valid second tap started
+                 } else {
+                     // Second tap down detected
+-                    launch(start = CoroutineStart.UNDISPATCHED) {
+-                        pressScope.reset()
+-                    }
++                    val secondPressScope = PressGestureScopeImpl(this@detectTapGestures)
+                     if (onPress !== NoPressGesture) {
+-                        launch { pressScope.onPress(secondDown.position) }
++                        launch { secondPressScope.onPress(secondDown.position) }
+                     }
+ 
+                     try {
+@@ -167,14 +152,10 @@ suspend fun PointerInputScope.detectTapGestures(
+                             val secondUp = waitForUpOrCancellation(down = secondDown)
+                             if (secondUp != null) {
+                                 secondUp.consume()
+-                                launch {
+-                                    pressScope.release()
+-                                }
++                                secondPressScope.release()
+                                 onDoubleTap(secondUp.position)
+                             } else {
+-                                launch {
+-                                    pressScope.cancel()
+-                                }
++                                secondPressScope.cancel()
+                                 proxyOnTap?.invoke(upOrCancel.position)
+                             }
+                         }
+@@ -186,9 +167,7 @@ suspend fun PointerInputScope.detectTapGestures(
+                         // notify for the long press
+                         onLongPress?.invoke(secondDown.position)
+                         consumeUntilUp()
+-                        launch {
+-                            pressScope.release()
+-                        }
++                        secondPressScope.release()
+                     }
+                 }
+             }
+@@ -242,14 +221,10 @@ internal suspend fun PointerInputScope.detectTapAndPress(
+         GlobalTapManager.collectTap(it, this@detectTapAndPress.layoutNode, TapEventType.TAP)
      }
  
-     override fun addRoundRect(roundRect: RoundRect) {
--        val originalX = currentX
--        val originalY = currentY
-         val topLeftRadius = roundRect.topLeftCornerRadius.radius
-         val topRightRadius = roundRect.topRightCornerRadius.radius
-         val bottomRightRadius = roundRect.bottomRightCornerRadius.radius
-         val bottomLeftRadius = roundRect.bottomLeftCornerRadius.radius
-+        val startX = roundRect.left
-+        val startY = roundRect.top + topLeftRadius
-+        this.startX = startX
-+        this.startY = startY
-+        currentX = startX
-+        currentY = startY
-         bounds.expandRect(roundRect.boundingRect)
-         ops += {
-             moveTo(
--                (offsetX + roundRect.left) / densityValue,
--                (offsetY + roundRect.top + topLeftRadius) / densityValue
-+                (offsetX + startX) / densityValue,
-+                (offsetY + startY) / densityValue
-             )
-             arc(
-                 (offsetX + roundRect.left + topLeftRadius) / densityValue,
-@@ -638,19 +645,22 @@ class KuiklyPath : Path {
-                 false
-             )
-             lineTo(
--                (offsetX + roundRect.left) / densityValue,
--                (offsetY + roundRect.top + topLeftRadius) / densityValue
-+                (offsetX + startX) / densityValue,
-+                (offsetY + startY) / densityValue
-             )
--            moveTo((offsetX + originalX) / densityValue, (offsetY + originalY) / densityValue)
-+            closePath()
-         }
-     }
+-    val pressScope = PressGestureScopeImpl(this)
+     coroutineScope {
+         awaitEachGesture {
+-            launch(start = CoroutineStart.UNDISPATCHED) {
+-                pressScope.reset()
+-            }
+-
+             val down = awaitFirstDown().also { it.consume() }
++            val pressScope = PressGestureScopeImpl(this@detectTapAndPress)
  
-     override fun addPath(path: Path, offset: Offset) {
-         if (path !is KuiklyPath) {
-             throw IllegalArgumentException("require KuiklyPath, but got ${path::class.simpleName}")
-         }
--        val originalX = currentX
--        val originalY = currentY
-+        if (path.isEmpty) return
-+        startX = path.startX + offset.x
-+        startY = path.startY + offset.y
-+        currentX = path.currentX + offset.x
-+        currentY = path.currentY +
+             if (onPress !== NoPressGesture) {
+                 launch {
+@@ -259,14 +234,10 @@ internal suspend fun PointerInputScope.detectTapAndPress(
+ 
+             val up = waitForUpOrCancellation(down = down)
+             if (up == null) {
+-                launc
 ```
 
-**File**: `compose/src/commonTest/kotlin/com/tencent/kuikly/compose/ui/KuiklyPathBoundsTest.kt` (modified, +116/-0)
+**File**: `compose/src/commonTest/kotlin/com/tencent/kuikly/compose/foundation/gestures/TapGestureDetectorTest.kt` (added, +372/-0)
 ```diff
-@@ -15,7 +15,11 @@
- 
- package com.tencent.kuikly.compose.ui
- 
-+import com.tencent.kuikly.compose.ui.geometry.CornerRadius
- import com.tencent.kuikly.compose.ui.geometry.Offset
-+import com.tencent.kuikly.compose.ui.geometry.Rect
-+import com.tencent.kuikly.compose.ui.geometry.RoundRect
-+import com.tencent.kuikly.core.views.PathApi
- import kotlin.test.Test
- import kotlin.test.assertEquals
- import kotlin.test.assertTrue
-@@ -196,6 +200,118 @@ class KuiklyPathBoundsTest {
-         assertEquals(100f, bounds.bottom)
-     }
- 
-+    @Test
-+    fun addRectLeavesPenAtTopCenterAndClosesSubpath() {
-+        val path = KuiklyPath()
-+        path.moveTo(0f, 0f)
-+        path.addRect(Rect(10f, 100f, 30f, 120f))
-+        // addRect 停在顶边中点 (20, 100)，后续曲线以此为 p0，峰值 150
-+        path.quadraticBezierTo(60f, 200f, 100f, 100f)
+@@ -0,0 +1,372 @@
++/*
++ * Tencent is pleased to support the open source community by making KuiklyUI
++ * available.
++ * Copyright (C) 2026 Tencent. All rights reserved.
++ * Licensed under the License of KuiklyUI;
++ * you may not use this file except in compliance with the License.
++ */
 +
-+        assertEquals(150f, path.getBounds().bottom, 0.01f)
++package com.tencent.kuikly.compose.foundation.gestures
 +
-+        val recorder = RecordingPathApi()
-+        path.draw(recorder, 1f)
-+        assertTrue("closePath" in recorder.calls, "addRect should close its subpath: ${recorder.calls}")
-+        assertTrue(
-+            "moveTo(0.0,0.0)" !in recorder.calls.drop(1),
-+            "addRect must not move back to original position: ${recorder.calls}"
-+        )
-+    }
++import androidx.compose.runtime.BroadcastFrameClock
++import com.tencent.kuikly.compose.ui.geometry.Offset
++import com.tencent.kuikly.compose.ui.input.pointer.AwaitPointerEventScope
++import com.tencent.kuikly.compose.ui.input.pointer.PointerEvent
++import com.tencent.kuikly.compose.ui.input.pointer.PointerEventPass
++import com.tencent.kuikly.compose.ui.input.pointer.PointerId
++import com.tencent.kuikly.compose.ui.input.pointer.PointerInputChange
++import com.tencent.kuikly.compose.ui.input.pointer.PointerInputScope
++import com.tencent.kuikly.compose.ui.input.pointer.PointerType
++import com.tencent.kuikly.compose.ui.node.LayoutNode
++import com.tencent.kuikly.compose.ui.platform.ViewConfiguration
++import com.tencent.kuikly.compose.ui.scene.ComposeSceneRecomposer
++import com.tencent.kuikly.compose.ui.unit.IntSize
++import kotlin.coroutines.Continuation
++import kotlin.coroutines.CoroutineContext
++import kotlin.coroutines.EmptyCoroutineContext
++import kotlin.coroutines.createCoroutine
++import kotlin.coroutines.resume
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertFalse
++import kotlin.test.assertIs
++import kotlin.test.assertNull
++import kotlin.test.assertTrue
++import kotlinx.coroutines.CancellableContinuation
++import kotlinx.coroutines.CoroutineDispatcher
++import kotlinx.coroutines.CoroutineExceptionHandler
++import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.CoroutineStart
++import kotlinx.coroutines.Runnable
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.suspendCancellableCoroutine
 +
-+    @Test
-+    fun addArcLeavesPenAtArcEndAndStartAtArcBeginning() {
-+        val path = KuiklyPath()
-+        path.moveTo(0f, 0f)
-+        // 圆心 (20, 100)、半径 10：0° -> 90° 起点 (30, 100)，终点 (20, 110)
-+        path.addArc(Rect(10f, 90f, 30f, 110f), 0f, 90f)
-+        path.close()
-+        // close 回到圆弧起点 (30, 100)，后续曲线峰值 150
-+        path.quadraticBezierTo(65f, 200f, 100f, 100f)
++class TapGestureDetectorTest {
 +
-+        assertEquals(150f, path.getBounds().bottom, 0.01f)
-+    }
++    private class ManualFifoDispatcher : CoroutineDispatcher() {
++        val queue = ArrayDeque<Runnable>()
 +
-+    @Test
-+    fun addRoundRectLeavesPenAtStartCornerAndClosesSubpath() {
-+        val path = KuiklyPath()
-+        path.moveTo(0f, 0f)
-+        // 起笔点为 (left, top + topLeftRadius) = (10, 104)
-+        path.addRoundRect(RoundRect(Rect(10f, 100f, 30f, 120f), CornerRadius(4f)))
-+        path.quadraticBezierTo(55f, 204f, 100f, 104f)
-+
-+        assertEquals(154f, path.getBounds().bottom, 0.01f)
-+    }
-+
-+    @Test
-+    fun addPathPropagatesTranslatedPenAndRestoresChildOffset() {
-+        val child = KuiklyPath().apply {
-+            moveTo(5f, 10f)
-+            lineTo(15f, 20f)
++        override fun dispatch(context: CoroutineContext, block: Runnable) {
++            queue.addLast(block)
 +        }
-+        val parent = KuiklyPath()
-+        parent.moveTo(0f, 0f)
-+        // 子路径终点 (15, 20) 加上偏移 (10, 80) -> 当前点 (25, 100)
-+        parent.addPath(child, Offset(10f, 80f))
-+        parent.quadraticBezierTo(62.5f, 200f, 100f, 100f)
 +
-+        assertEquals(150f, parent.getBounds().bottom, 0.01f)
++        fun runNext(): Boolean {
++            val next = queue.removeFirstOrNull() ?: return false
++            next.run()
++            return true
++        }
 +
-+        // 先画一次带自身 offset 的 parent，验证 child.offsetY 被正确恢复（旧实现写成了 -= offsetX + offset.y）
-+        parent.translate(Offset(7f, 13f))
-+        parent.draw(RecordingPathApi(), 1f)
-+
-+        val childRecorder = RecordingPathApi()
-+        child.draw(childRecorder, 1f)
-+        assertEquals(listOf("moveTo(5.0,10.0)", "lineTo(15.0,20.0)"), childRecorder.calls)
++        fun drainAll() {
++            while (runNext()) {
++                // drain fifo
++            }
++        }
 +    }
 +
-+    @Test
-+    fun addEmptyPathDoesNotPolluteBoundsOrPen() {
-+        val parent = KuiklyPath()
-+        parent.moveTo(100f, 100f)
-+        parent.lineTo(200f, 100f)
-+        // 空路径 getBounds() 为 Rect.Zero；不应把 (0 + 50, 0 + 50) 扩进 parent.bounds，也不应改画笔位置
-+        parent.addPath(KuiklyPath(), Offset(50f, 50f))
-+        parent.quadraticBezierTo(150f, 200f, 100f, 100f)
++    private class TestPointerScope(
++        override val layoutNode: LayoutNode = LayoutNode(),
++    ) : PointerInputScope {
++        override val density: Float = 2f
++        override val fontScale: Float = 1f
++        override val size: IntSize = IntSize(200, 200)
++        override val viewConfiguration: ViewConfiguration = object : ViewConfiguration {
++            override val longPressTimeoutMillis: Long = 500L
++            override val doubleTapTimeoutMillis: Long = 300L
++            override val doubleTapMinTimeMillis: Long = 40L
++            override val touchSlop: Float = 16f
++        }
 +
-+        val bounds = parent.getBounds()
-+        assertEquals(100f, bounds.left, 0.01f)
-+        assertEquals(100f, bounds.top, 0.01f)
-+        assertEquals(200f, bounds.right, 0.01f)
-+        assertEquals(150f, bounds.bottom, 0.01f)
-+    }
++        private var awaiter: CancellableContinuation<PointerEvent>? = null
++        private var awaitPass: PointerEventPass = PointerEventPass.Main
++        private var currentEventImpl: PointerEvent = PointerEvent(emptyList())
 +
-+    private class RecordingPathApi : PathApi {
-+        val calls = mutableListOf<String>()
-+        override fun beginPath() { calls += "beginPath" }
-+        override fun moveTo(x: Float, y: Float) { calls += "moveTo($x,$y)" }
-+        override fun lineTo(x: Float, y: Float) { calls += "lineTo($x,$y)" }
-+        override fun arc(
-+            centerX: Float,
-+            centerY: Float,
-+            radius: Float,
-+            startAngle: Float,
-+            endAngle: Float,
-+            counterclockwise: Boolean
-+        ) { calls += "arc($centerX,$centerY,$radius)" }
-+        override fun closePath() { calls += "closePath" }
-+        override fun quadraticCurveTo(
-+            controlPointX: Float,
-+            controlPointY: Float,
-+            pointX: Float,
-+            pointY: Float
-+        ) { calls += "quadTo($pointX,$pointY)" }
-+        override fun bezierCurveTo(
-+            controlPoint1X: Float,
-+            controlPoint1Y: Float,
-+            controlPoint2X: Float,
-+            controlPoint2Y: Float,
-+            pointX: Float,
-+            pointY: Float
-+        ) { calls += "cubicTo($pointX,$pointY)" }
-+    }
++        private inner class HandlerScope<R>(
++            private val completion: Continuation<R>,
++        ) : AwaitPointerEventScope,
++            com.tencent.kuikly.compose.ui.unit.Density by this@TestPointerScope,
++            Continuation<R> {
++            override val context: CoroutineContext = EmptyCoroutineContext
++            override val currentEvent: PointerEvent get() = currentEventImpl
++            override val size: IntSize get() = this@TestPointerScope.size
++            override val viewConfiguration: ViewConfiguration get() = this@TestPointerScope.viewConfiguration
++            override val layoutNode: LayoutNode get() = this@TestPointerScope.layoutNode
 +
-     private fun quadraticAt(p0: Float, p1: Float, p2: Float, t: Float): Float {
-         val mt = 1f - t
-         return mt * mt * p0 + 2f * mt * t * p1 + t * t * p2
++            override suspend fun awaitPointerEvent(pass: PointerEventPass): PointerEvent =
++                suspendCancellableCoroutine { cont ->
++                    awaitPass = pass
++                    awaiter = cont
++                }
++
++            override suspend fun <T> withTimeoutOrNull(
++                timeMillis: Long,
++                block: suspend AwaitPointerEventScope.() -> T,
++            ): T? = block()
++
++            override suspend fun <T> withTimeout(
++                timeMillis: Long,
++                block: suspend AwaitPointerEventScope.() -> T,
++            ): T = block()
++
++            override fun resumeWith(result: Result<R>) {
++                completion.resumeWith(result)
++            }
++        }
++
++        override suspend fun <R> awaitPointerEventScope(
++            block: suspend AwaitPointerEventScope.() -> R,
++        ): R = suspendCancellableCoroutine { cont ->
++            val handler = HandlerScope(cont)
++            block.createCoroutine(handler, handl
 ```
 
-**File**: `docs/Compose/canvas-drawing.md` (modified, +5/-4)
+---
+
+### Incident Patch 3: `d9bd3a1e` (2026-12-10)
+**Commit Message**: fix: call setContentOffset without animation appears a blank frame (#1951)
+
+**File**: `core/src/commonMain/kotlin/com/tencent/kuikly/core/views/ListView.kt` (modified, +15/-0)
 ```diff
-@@ -163,9 +163,10 @@ Canvas(Modifier.fillMaxWidth().height(2.dp)) {
- ::::
+@@ -114,6 +114,21 @@ open class ListView<A : ListAttr, E : ListEvent> : ScrollerView<A, E>() {
+         return ListEvent() as E
+     }
  
- :::: warning Path 行为变更（2.34.0 及以上）
--2.34.0 之前，`Path` 在含贝塞尔曲线、平移或多段路径时存在以下计算偏差，升级后行为会变化：
-+升级到 2.34.0 后，以下与 `Path` 相关的页面表现会发生变化：
- 
--- **曲线包围盒偏大**：此前 `Path.getBounds()` 直接把贝塞尔曲线的**控制点**算进包围盒，而控制点通常在曲线外侧，导致结果比实际图形大一圈。2.34.0 起按曲线真实轮廓计算，返回值会变小；用曲线实现的自定义 `Shape`，其可点击区域也会相应收紧到图形本身。
--- **`translate()` 后相对绘制位置不对**：此前 `Path.translate()` 只平移已画好的部分，**当前画笔还留在平移前的位置**，继续调用 `relativeLineTo` 等相对坐标方法会画偏。2.34.0 起画笔随路径一起平移，后续相对绘制的位置会变化。
--- **多段路径 `close()` 后起点回错**：一条 `Path` 里多次 `moveTo` 画多段独立图形时，此前 `close()` 会把画笔拉回**第一段**的起点，导致紧接着画的下一段从错误位置出发。2.34.0 起回到**当前这一段**的起点。
-+- **带曲线的自定义 `Shape` 点击区域收紧，`Path.getBounds()` 变小**：此前含贝塞尔曲线的路径，算出的边界比实际画出来的图形大一圈，空白边缘也能点中；升级后边界贴合曲线轮廓，点击区域收紧到图形本身。
-+- **`Path.translate()` 之后用 `relative*` 继续画，位置会变**：此前平移路径后接着画相对线段/曲线，新画的部分仍出现在平移前的位置；升级后会跟着一起平移。
-+- **一条 `Path` 画多段独立图形时，`close()` 之后继续画的起点会变**：此前第二段、第三段闭合后接着画，会从第一段的起点连出来；升级后从当前这一段的起点连出来。
-+- **`addRect` / `addRoundRect` / `addOval` / `addArc` / `addPath` 之后直接连线，起点会变**：此前添加完这些图形后不调 `moveTo` 直接继续画，会从添加前的老位置连出来；升级后不再跳回老位置，而是从刚添加的图形上连出来（这类方法只用于添加独立图形，Compose 未规定其后的起笔点，继续画其它线段前请显式调 `moveTo`）。
- ::::
++    override fun callContentOffset(
++        offsetX: Float,
++        offsetY: Float,
++        animated: Boolean,
++        springAnimation: SpringAnimation?
++    ) {
++        if (!animated && springAnimation == null) {
++            val listContentView = contentView as? ListContentView
++            if (listContentView != null && !listContentView.flexNode.isDirty) {
++                updateContentRenderViewsOnVisibleRectIfNeed()
++            }
++        }
++        super.callContentOffset(offsetX, offsetY, animated, springAnimation)
++    }
++
+     private fun updateContentRenderViewsOnVisibleRectIfNeed() {
+         if (contentView?.flexNode?.layoutFrame?.isDefaultValue() == false) {
+             (contentView as? ListContentView)?.createRenderViewsOnVisibleRect()
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1955** (2026-12-11): fix(compose): avoid mutex unlock crash when a tap gesture page is destroyed (@iPel)
+- **PR #1954** (2026-12-11): fix(ohos): avoid redundant TypographyLayout re-layout crash on OHOS 6.0 (@RoeKun)
+- **PR #1951** (2026-12-10): fix: call setContentOffset without animation appears a blank frame (@iPel)
 - **PR #1947** (2026-12-08): fix(android): run render layer onDestroy after pending UIschedulertasks (@elixxli)
 - **PR #1946** (2026-12-07): fix(compose): align Path add shape state (@iPel)
 - **PR #1945** (2026-12-07): fix(ios): follow system timezone in CalendarModule instead of hardcoded Asia/Shanghai (@RoeKun)
-- **PR #1944** (2026-12-04): fix(android): long duration setTimeout memory leak (@iPel)
-- **PR #1943** (2026-12-04): fix(ohos): keep dialog column layout size aligned with the dialog (@ruifanyuan)
-- **PR #1938** (2026-12-03): feat: compose canvas text (@iPel)
 
 ---
 
@@ -1136,40 +1392,35 @@ Co-authored-by: elixxli <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. android): run render layer onDestroy after pending UIschedulertasks
+## X. ohos): avoid redundant TypographyLayout re-layout crash on OHOS 6.0
 
 **RULE**:
-When implementing operations in `core-render-android/src/main/java/com/tencent/kuikly/core/render/android/core/KuiklyRenderCore.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Tencent-TDS/KuiklyUI. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core-render-ohos/src/main/cpp/libohos_render/expand/components/richtext/KRRichTextShadow.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Tencent-TDS/KuiklyUI. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f6e33cae`: android): run render layer onDestroy after pending UIschedulertasks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5f3fcc4c`: ohos): avoid redundant TypographyLayout re-layout crash on OHOS 6.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `core-render-android/src/main/java/com/tencent/kuikly/core/render/android/core/KuiklyRenderCore.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `core-render-ohos/src/main/cpp/libohos_render/expand/components/richtext/KRRichTextShadow.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-            // 插入到队尾，等待UI线程任务执行完成
-            uiScheduler?.scheduleTask {
-                uiScheduler?.destroy()
-                destroyTracer.end()
-            } // end task
+    auto layout_max_width_px = context_thread_layout_max_width_px_;
+    return [self, typography, offsetY, offsetX, measure_size, text_align, layout_max_width_px] {
+        shadow->main_thread_layout_max_width_px_ = layout_max_width_px;
+    context_thread_layout_max_width_px_ = maxWidth;
+    context_thread_layout_max_width_px_ = 0.0;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-import android.os.Handler
-import android.os.Looper
-            Handler(Looper.getMainLooper()).post {
-            }
-        uiScheduler?.destroy()
-        destroyTracer.end()
+    return [self, typography, offsetY, offsetX, measure_size, text_align] {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f6e33cae` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5f3fcc4c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

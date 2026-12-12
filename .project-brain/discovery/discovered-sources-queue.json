@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-12T10:30:44.847Z",
+  "updated_at": "2026-12-12T10:45:27.388Z",
   "stats": {
-    "total_discovered": 17452,
-    "approved_pending_harvest": 16590,
+    "total_discovered": 17454,
+    "approved_pending_harvest": 16592,
     "harvested_count": 0,
     "rejected_count": 862,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16544,
+      "COMMUNITY_AND_EXPERT": 16546,
       "OFFICIAL_DOCUMENTATION": 521,
       "STANDARDS_AND_SPECIFICATIONS": 217,
       "ENGINEERING_BLOGS": 9,
@@ -377940,6 +377940,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/restatedev-restate-learnings.md",
         "fileName": "restatedev-restate-learnings.md"
+      }
+    },
+    "SRC-F8D83A0AACCD": {
+      "id": "SRC-F8D83A0AACCD",
+      "url": "https://cla.opensource.tencent.com/pull/badge/signed",
+      "title": "https://cla.opensource.tencent.com/pull/badge/signed",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T10:45:27.216Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
+        "fileName": "tencent-tds-kuiklyui-learnings.md"
+      }
+    },
+    "SRC-F7EEB5F84EC2": {
+      "id": "SRC-F7EEB5F84EC2",
+      "url": "https://cla.opensource.tencent.com/Tencent-TDS/KuiklyUI?pullRequest=1954",
+      "title": "https://cla.opensource.tencent.com/Tencent-TDS/KuiklyUI?pullRequest=1954",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T10:45:27.388Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
+        "fileName": "tencent-tds-kuiklyui-learnings.md"
       }
     }
   }

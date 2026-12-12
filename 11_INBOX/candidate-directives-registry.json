@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T10:30:47.696Z",
+  "last_updated": "2026-12-12T10:45:27.908Z",
   "directives": [
     {
       "id": "CD-001",
@@ -1885,14 +1885,14 @@
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop"
     },
     {
-      "id": "CD-3GKF",
+      "id": "CD-GKST",
       "directive_title": "Empirical Invariant Guard in README.md",
-      "source_repo": "bilalgursen-liquid-glass-learnings",
-      "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-3GKF-empirical-invariant-guard-in-readme-md.md",
-      "status": "QUARANTINED_REJECT",
-      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-09",
+      "source_repo": "tickernelz/opencode-mem",
+      "source_commit": "56ae92a4",
+      "staged_file": "11_INBOX/candidate-directives/CD-GKST-empirical-invariant-guard-in-readme-md.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
       "domain_letter": "D"
     },
     {
@@ -138444,6 +138444,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-3B6593-catalog-config-recipes-tell-an-agent-to-.md",
       "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-GOCK",
+      "directive_title": "alias chain test on Linux",
+      "source_repo": "jhspetersson-fselect-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GOCK-alias-chain-test-on-linux.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-GGR5",
+      "directive_title": "avoid redundant TypographyLayout re-layout crash on OHOS 6.0",
+      "source_repo": "Tencent-TDS/KuiklyUI",
+      "source_commit": "96724449",
+      "staged_file": "11_INBOX/candidate-directives/CD-GGR5-avoid-redundant-typographylayout-re-layout-crash-on-ohos-6-0.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-A4D52C",
+      "directive_title": "alias chain test on Linux",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "jhspetersson-fselect",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A4D52C-alias-chain-test-on-linux.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-GQN7",
+      "directive_title": "ohos): avoid redundant TypographyLayout re-layout crash on OHOS 6.0",
+      "source_repo": "tencent-tds-kuiklyui-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GQN7-ohos-avoid-redundant-typographylayout-re-layout-crash-on-ohos-6-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "G"
     }
   ]
 }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T10:30:48.349Z",
+  "last_updated": "2026-12-12T10:45:28.621Z",
   "total_verified_learnings": 9297,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34547,
+  "total_items": 34552,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -243184,7 +243184,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/canberkkkkkk/ema-lightning",
       "source_version": "hf-canberkkkkkk-ema-lightning",
-      "content_hash": "cff0a88617e27f010c8d3947eea4d459de557215fd7a92ce269cf72549ab97ad",
+      "content_hash": "03015ccce70b94d3feacd0e9ce6b0691237bc08dcb88d7ddf970afb52c82d27b",
       "dossier_path": "07_PROJECT_LEARNING/hf-canberkkkkkk-ema-lightning-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-canberkkkkkk-ema-lightning-learnings.md",
       "promoted_rules": [
@@ -243204,7 +243204,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T08:59:27.320Z",
+      "verified_at": "2026-12-12T10:45:04.328Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243221,9 +243221,9 @@
       "title": "Research & Knowledge Intelligence: canberkkkkkk/ema-lightning Core Invariants",
       "repository": "canberkkkkkk/ema-lightning",
       "source_version": "hf-canberkkkkkk-ema-lightning",
-      "content_hash": "d462b979601df469a2cb5e8ded1fa1a859a79fcf8cbde4c9ab0b58203f1eeb2e",
+      "content_hash": "a85bc666192601a0cd64186e10e9cb638799bb049fff5c34c093596eee7904ef",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T03:15:26.787Z"
+      "persisted_at": "2026-12-12T10:45:05.189Z"
     },
     "learn-github-pola-rs-polars": {
       "learning_id": "learn-github-pola-rs-polars",
@@ -243635,9 +243635,9 @@
       "title": "Research & Knowledge Intelligence: hf-canberkkkkkk-ema-lightning-learnings Core Invariants",
       "repository": "hf-canberkkkkkk-ema-lightning-learnings",
       "source_version": "HEAD",
-      "content_hash": "eef8cb801ba4ece1695a0660a8917044caea09f5407fc8421a118e9a2255bfd0",
+      "content_hash": "d767c096ce5339653e3ef3d0e77f5437285f819165a6410ab13a8647b01051ab",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T03:15:40.932Z"
+      "persisted_at": "2026-12-12T10:45:26.497Z"
     },
     "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-learnings-core-invariants",
@@ -252211,8 +252211,8 @@
       "slug": "tencent-tds-kuiklyui",
       "platform": "github",
       "source_url": "https://github.com/Tencent-TDS/KuiklyUI",
-      "source_version": "f6e33cae",
-      "content_hash": "3c45143eddf9fb4e89aa225be968a6a6d8c8f314d20e761c811d6f75c980db72",
+      "source_version": "96724449",
+      "content_hash": "1abadd8562b352acf51d7b6041acbcdb425d975a788ffcca661f3a47e37ddd66",
       "dossier_path": "07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
       "promoted_rules": [
@@ -252260,6 +252260,11 @@
           "number": 13304,
           "title": "run render layer onDestroy after pending UIschedulertasks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13670,
+          "title": "avoid redundant TypographyLayout re-layout crash on OHOS 6.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -252267,7 +252272,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T07:23:30.260Z",
+      "verified_at": "2026-12-12T10:45:14.233Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252307,10 +252312,10 @@
       "relative_path": "08_VERIFICATION/tencent-tds-kuiklyui-verification-protocol-empirical-defect-shield-for-tencent-t.md",
       "title": "Verification Protocol: Empirical Defect Shield for Tencent-TDS/KuiklyUI",
       "repository": "Tencent-TDS/KuiklyUI",
-      "source_version": "f6e33cae",
-      "content_hash": "943fa86095a80ad8f23bb611f0b24c631b9982cb0388c798b6e446e0356f6c4c",
+      "source_version": "96724449",
+      "content_hash": "18cc8664c4683502890788e201f2eae62f37bef0a1f4921b74a1209866a28e45",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T07:23:31.411Z"
+      "persisted_at": "2026-12-12T10:45:15.823Z"
     },
     "candidate_directive-docker-build-the-valkey-images-on-ubuntu-26-04-lts": {
       "item_id": "candidate_directive-docker-build-the-valkey-images-on-ubuntu-26-04-lts",
@@ -252392,9 +252397,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tencent-tds-kuiklyui-learnings",
       "repository": "tencent-tds-kuiklyui-learnings",
       "source_version": "HEAD",
-      "content_hash": "22979325a305f5e3ed00054a98be37426c6e9190db7dd53b19f2190b13938232",
+      "content_hash": "56937b4c4c7e2c0d5bcb21f13ff626ae74500cb2061399c4c45655d5a33648d4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T07:23:41.179Z"
+      "persisted_at": "2026-12-12T10:45:28.621Z"
     },
     "learn-huggingface-fishaudio-drama-3": {
       "learning_id": "learn-huggingface-fishaudio-drama-3",
@@ -256100,26 +256105,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 7277,
       "title": "Empirical Invariant Guard in README.md",
-      "source_url": "https://github.com/bilalgursen/liquid-glass",
-      "source_version": "54339a38",
+      "source_url": "https://github.com/tickernelz/opencode-mem",
+      "source_version": "56ae92a4",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-09T13:59:51.310Z"
+      "verified_at": "2026-12-12T10:45:19.459Z"
     },
     "candidate_directive-empirical-invariant-guard-in-readme-md": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-readme-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3GKF-empirical-invariant-guard-in-readme-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-GKST-empirical-invariant-guard-in-readme-md.md",
       "title": "Empirical Invariant Guard in README.md",
-      "repository": "bilalgursen-liquid-glass-learnings",
-      "source_version": "HEAD",
-      "content_hash": "2ea4081e0b74883d4907b1af339f5c08e1331f75c018a48111f339f8dc7be170",
+      "repository": "tickernelz/opencode-mem",
+      "source_version": "56ae92a4",
+      "content_hash": "4baaf76eb2c4e1d29447c9a4a86f144a061220edd59540b1df887be29f450060",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T14:00:04.774Z"
+      "persisted_at": "2026-12-12T10:45:20.341Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1017-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1017-learning",
@@ -291694,11 +291699,16 @@
       "slug": "tickernelz-opencode-mem",
       "platform": "github",
       "source_url": "https://github.com/tickernelz/opencode-mem",
-      "source_version": "9679605c",
-      "content_hash": "23cccea9c93fc14ddd6cf0ec9021aee60cfc18072ba4cd4d237cef1861ffbe61",
+      "source_version": "56ae92a4",
+      "content_hash": "26d0111ac3b13039e06e389eacf00de59e296bc1ff6a7e5b387a3b4c088ca26a",
       "dossier_path": "07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
       "promoted_rules": [
+        {
+          "number": 7277,
+          "title": "Empirical Invariant Guard in README.md",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
         {
           "number": 8987,
           "title": "bump the minor-and-patch group across 2 directories with 10 updates",
@@ -291735,7 +291745,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T05:12:07.801Z",
+      "verified_at": "2026-12-12T10:45:19.459Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -291777,10 +291787,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tickernelz-opencode-mem-technical-construction-intelligence-tickernelz-opencode-.md",
       "title": "Technical Construction Intelligence: tickernelz/opencode-mem Core Invariants",
       "repository": "tickernelz/opencode-mem",
-      "source_version": "9679605c",
-      "content_hash": "494856fa9cfa68eb4213c091901ed59035688d33324b93c43919c69a5fcd8cfb",
+      "source_version": "56ae92a4",
+      "content_hash": "ad9fef1d00e3491178ed12964c5f5cb31b7dcc92bac9f00c356de89aeb4f95d2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T05:12:08.993Z"
+      "persisted_at": "2026-12-12T10:45:20.701Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tickernelz-opencode-mem": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tickernelz-opencode-mem",
@@ -291789,10 +291799,10 @@
       "relative_path": "08_VERIFICATION/tickernelz-opencode-mem-verification-protocol-empirical-defect-shield-for-ticker.md",
       "title": "Verification Protocol: Empirical Defect Shield for tickernelz/opencode-mem",
       "repository": "tickernelz/opencode-mem",
-      "source_version": "9679605c",
-      "content_hash": "dd13e8bddd9e15353d11e06ade029d4b77b58c9cd5011cbe4e6338784cf0deb4",
+      "source_version": "56ae92a4",
+      "content_hash": "fee308ac97e56422b9b1ea8db794436c6a1bb49d11244cb66e4ca5d2aead6e5b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T05:12:09.323Z"
+      "persisted_at": "2026-12-12T10:45:21.047Z"
     },
     "candidate_directive-add-min-count-privacy-threshold-default-5": {
       "item_id": "candidate_directive-add-min-count-privacy-threshold-default-5",
@@ -302176,10 +302186,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tencent-tds-kuiklyui-architecture-intelligence-tencent-tds-kuiklyui-core-invaria.md",
       "title": "Architecture Intelligence: Tencent-TDS/KuiklyUI Core Invariants",
       "repository": "Tencent-TDS/KuiklyUI",
-      "source_version": "f6e33cae",
-      "content_hash": "a5739457e4782d8259d60bb8fea7b626c3b7341768e510cea913032101ff8ee8",
+      "source_version": "96724449",
+      "content_hash": "74cb44a1cab3ea1e52fc7c4a04b0b72ee8581ac4afe7bd2a21f157c77c6e7b3b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T07:23:31.162Z"
+      "persisted_at": "2026-12-12T10:45:15.454Z"
     },
     "rule-9140": {
       "learning_id": "rule-9140",
@@ -302239,9 +302249,9 @@
       "title": "Architecture Intelligence: tencent-tds-kuiklyui-learnings Core Invariants",
       "repository": "tencent-tds-kuiklyui-learnings",
       "source_version": "HEAD",
-      "content_hash": "a084e612bd4aa7f6c32c7ed7e62a4c7217b0fda3921edfee5c3fb11e1e69f476",
+      "content_hash": "c0fc80bec040e4aaa8bbcaa76aa45c939d4a561961882c7288ef69235a1fa3d2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T07:23:40.936Z"
+      "persisted_at": "2026-12-12T10:45:28.280Z"
     },
     "rule-9141": {
       "learning_id": "rule-9141",
@@ -326203,8 +326213,8 @@
       "slug": "jhspetersson-fselect",
       "platform": "github",
       "source_url": "https://github.com/jhspetersson/fselect",
-      "source_version": "b6241e09",
-      "content_hash": "b26e712216d25bba5c855694f7b682650c556160074d7e54d6654c19fe959a3c",
+      "source_version": "633018cd",
+      "content_hash": "abf9c205cb5b714c293f4c52e6e1cfa9efec879f1a199dc53399853ddfdf5f81",
       "dossier_path": "07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md",
       "promoted_rules": [
@@ -326217,6 +326227,11 @@
           "number": 10109,
           "title": "stale absolute paths after cd and skip unused fallback hashes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13669,
+          "title": "alias chain test on Linux",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -326224,7 +326239,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T10:51:22.453Z",
+      "verified_at": "2026-12-12T10:45:07.152Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -326266,10 +326281,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-jhspetersson-fselect-quality-verification-intelligence-jhspetersson-fselect-core.md",
       "title": "Quality & Verification Intelligence: jhspetersson/fselect Core Invariants",
       "repository": "jhspetersson/fselect",
-      "source_version": "b6241e09",
-      "content_hash": "d4001447fdf27d6526324a8cf8198aeb2208a12767798fbec711d228aa373a34",
+      "source_version": "633018cd",
+      "content_hash": "fee710132bcdbb7131798bfdb692b1d47ebb86cee6c643dce6509a9ff727d534",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T10:51:23.484Z"
+      "persisted_at": "2026-12-12T10:45:08.415Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jhspetersson-fselect": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jhspetersson-fselect",
@@ -326278,10 +326293,10 @@
       "relative_path": "08_VERIFICATION/jhspetersson-fselect-verification-protocol-empirical-defect-shield-for-jhspeters.md",
       "title": "Verification Protocol: Empirical Defect Shield for jhspetersson/fselect",
       "repository": "jhspetersson/fselect",
-      "source_version": "b6241e09",
-      "content_hash": "b448ba6157c0fd354653b0b772a6b07a99e53cc55752f6cf246d72b257983c1f",
+      "source_version": "633018cd",
+      "content_hash": "1e5fb4179640b65510c70308c89db1afac71f26f9caa9eb501713c9e715b1c98",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T10:51:23.796Z"
+      "persisted_at": "2026-12-12T10:45:08.764Z"
     },
     "rule-9652": {
       "learning_id": "rule-9652",
@@ -326343,9 +326358,9 @@
       "title": "Quality & Verification Intelligence: jhspetersson-fselect-learnings Core Invariants",
       "repository": "jhspetersson-fselect-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f325807061bc4c6a0c8bedf8512e0955fd05748d0a8d35a47640b48d9f83b2c",
+      "content_hash": "c21eb9b88d465c3bff00c496e67f6bc06cd42a1b1da730d8816e4e871eb3fdc1",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T10:56:28.718Z"
+      "persisted_at": "2026-12-12T10:45:25.328Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jhspetersson-fselect-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jhspetersson-fselect-learnings",
@@ -326355,9 +326370,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for jhspetersson-fselect-learnings",
       "repository": "jhspetersson-fselect-learnings",
       "source_version": "HEAD",
-      "content_hash": "f7093d83ee2b3c59399db5badad580619bbf78f88a8b90b0c44e2e65c0e23703",
+      "content_hash": "4a283044bb4d87348faa5beb0d072e4d12271f6599729ce0c704494750fbf264",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T10:56:28.994Z"
+      "persisted_at": "2026-12-12T10:45:25.673Z"
     },
     "rule-9654": {
       "learning_id": "rule-9654",
@@ -482321,6 +482336,70 @@
       "content_hash": "9292d9feabd0470bc93d733419a31901c7b199adf4b93a90f5fb9d73d53d51cc",
       "domain_letter": "B",
       "persisted_at": "2026-12-12T10:30:40.370Z"
+    },
+    "rule-13669": {
+      "learning_id": "rule-13669",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13669,
+      "title": "alias chain test on Linux",
+      "source_url": "https://github.com/jhspetersson/fselect",
+      "source_version": "633018cd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T10:45:07.152Z"
+    },
+    "candidate_directive-alias-chain-test-on-linux": {
+      "item_id": "candidate_directive-alias-chain-test-on-linux",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GOCK-alias-chain-test-on-linux.md",
+      "title": "alias chain test on Linux",
+      "repository": "jhspetersson-fselect-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b55f9d383e78fa445ca8c5edcfabbc7d2250e789d6a8652b783b0724bc2c901d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T10:45:24.934Z"
+    },
+    "rule-13670": {
+      "learning_id": "rule-13670",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13670,
+      "title": "avoid redundant TypographyLayout re-layout crash on OHOS 6.0",
+      "source_url": "https://github.com/Tencent-TDS/KuiklyUI",
+      "source_version": "96724449",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T10:45:14.233Z"
+    },
+    "candidate_directive-avoid-redundant-typographylayout-re-layout-crash-on-ohos-6-0": {
+      "item_id": "candidate_directive-avoid-redundant-typographylayout-re-layout-crash-on-ohos-6-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GGR5-avoid-redundant-typographylayout-re-layout-crash-on-ohos-6-0.md",
+      "title": "avoid redundant TypographyLayout re-layout crash on OHOS 6.0",
+      "repository": "Tencent-TDS/KuiklyUI",
+      "source_version": "96724449",
+      "content_hash": "1a9f885426664f6c3d97602a8f3f60e17b465f32374e8f4e17eaa086e6197f1b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T10:45:15.090Z"
+    },
+    "candidate_directive-ohos-avoid-redundant-typographylayout-re-layout-crash-on-ohos-6-0": {
+      "item_id": "candidate_directive-ohos-avoid-redundant-typographylayout-re-layout-crash-on-ohos-6-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GQN7-ohos-avoid-redundant-typographylayout-re-layout-crash-on-ohos-6-0.md",
+      "title": "ohos): avoid redundant TypographyLayout re-layout crash on OHOS 6.0",
+      "repository": "tencent-tds-kuiklyui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3369d46bcaae113017d5bad1506a631da5d65e5a909c0c4954d55737b8f0ea11",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T10:45:27.908Z"
     }
   },
   "ai-builder-brain": {

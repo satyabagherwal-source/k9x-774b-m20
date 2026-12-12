@@ -4,22 +4,22 @@
 {
   "source_repository": "tickernelz/opencode-mem",
   "source_url": "https://github.com/tickernelz/opencode-mem",
-  "source_version": "9679605c",
+  "source_version": "56ae92a4",
   "license": "MIT",
-  "timestamp": "2026-12-08T05:12:08.642Z",
+  "timestamp": "2026-12-12T10:45:20.340Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tickernelz-opencode-mem",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem) (Revision: `9679605c`).  
-> **License**: MIT | **Timestamp**: `2026-12-08T05:12:08.642Z`  
+> **Provenance**: Harvested from [tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem) (Revision: `56ae92a4`).  
+> **License**: MIT | **Timestamp**: `2026-12-12T10:45:20.340Z`  
 > **Learning ID**: `learn-github-tickernelz-opencode-mem`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tickernelz/opencode-mem` (Commit: `9679605c`)
+- **Target Repository**: `tickernelz/opencode-mem` (Commit: `56ae92a4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T05:12:06.338Z  
+> **Harvest Timestamp**: 2026-12-12T10:45:18.514Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: OpenCode plugin that gives coding agents persistent memory using local vector database
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 1925 stars
+- **Stars / Engagement**: 1936 stars
 
 ---
 
@@ -1128,739 +1128,487 @@ console.log("wrote", out, `${resvg.width}x${resvg.height}`);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `25728209` (2026-12-07)
-**Commit Message**: fix: harden hot-reload handoff and GUI after major updates
+### Incident Patch 1: `1796558a` (2026-12-11)
+**Commit Message**: Merge pull request #561 from iyuzhang/fix/keep-pins-in-exact-dedup
 
-Serialize package-copy Turso access during OpenCode reloads, skip engine rewrites under live locks, and treat API 404s as JSON so the GUI survives mid-session @latest bumps.
-
-**File**: `.github/i18n/README.ar.md` (modified, +15/-3)
-```diff
-@@ -80,7 +80,7 @@ opencode-mem **لا** يتطلب وحدة معالجة رسومات (GPU). تع
- 
- ```jsonc
- {
--  "plugins": ["opencode-mem@latest"],
-+  "plugins": ["opencode-mem@3"],
- }
- ```
- 
-@@ -91,7 +91,19 @@ opencode-mem **لا** يتطلب وحدة معالجة رسومات (GPU). تع
- سجّل `opencode-mem/tui` في قائمة مكونات ذلك CLI (مثلًا
- `cli.json`) حتى يتمكن الرفيق من الاشتراك في أحداث toast عبر RPC.
- 
--مع `@latest` (أو نطاق semver) و`autoUpdate: true` في `opencode-mem.jsonc` (الافتراضي)، يمسح المكون الإضافي تثبيت OpenCode المخزَّن مؤقتًا عندما يتوفر إصدار npm أحدث **لنفس الإصدار الرئيسي** ويطلب منك إعادة التشغيل. الإصدارات الرئيسية (مثل `2.x` → `3.0`) تُعلن دون تطبيق تلقائي — اقرأ [docs/MIGRATION-3.0.md](docs/MIGRATION-3.0.md) وشغِّل أحدث الإصدار الرئيسي السابق مرة واحدة قبل الترقية يدويًا. الإصدارات المثبتة مثل `opencode-mem@2.26.0` لا تُحدَّث تلقائيًا أبدًا.
-+استخدم `opencode-mem@3` ليبقى OpenCode على خط 3.x بدل `@latest`: يثبّت OpenCode
-+نفسه المكونات المكتوبة `name@latest` (ونطاقات semver) ويعيد تحميلها ساخنًا عند
-+البدء وكل نحو 24 ساعة، بما في ذلك عبر الإصدارات الرئيسية (`2.x` → `3.0`). مسار
-+المضيف هذا **لا يقرأ** `autoUpdate` في `opencode-mem.jsonc`. للبقاء على 2.x
-+استخدم `opencode-mem@2` أو `opencode-mem@latest-2`. إصدار دقيق مثل
-+`opencode-mem@3.0.4` لا يسحبه OpenCode تلقائيًا.
-+
-+وبشكل منفصل، مع `autoUpdate: true` (الافتراضي) تحت غلاف OpenCode `@latest` /
-+نطاق، يمسح المكون الإضافي ذلك المخزن المؤقت عند إصدار npm أحدث **لنفس الإصدار
-+الرئيسي** ويطلب إعادة التشغيل. هذا الخيار لا يُبقي `@latest` على إصدار رئيسي
-+أقدم. الأغلفة الدقيقة مثل `opencode-mem@3.0.4` لا يمسحها المكون أيضًا. تُهاجر
-+المتاجر القديمة عند أول إقلاع 3.0.1+ — انظر
-+[docs/MIGRATION-3.0.md](docs/MIGRATION-3.0.md).
- 
- ### سياق الذاكرة التلقائي على OpenCode v2
- 
-@@ -241,7 +253,7 @@ memory({ mode: "import", inputPath: "./memories.json" });
- | `deduplicationEnabled` / `deduplicationSimilarityThreshold`           | `true` / `0.9`                  | اكتشاف الذكريات المكررة وإزالتها.                                                                                    |
- | `autoCleanupEnabled` / `autoCleanupRetentionDays`                     | `true` / `30`                   | مرة واحدة يوميًا على الأكثر، حذف المطالبات الأقدم من فترة الاحتفاظ والذكريات التي لم تُحدَّث خلالها. الذكريات المثبّتة تُحفظ.               |
- | `showAutoCaptureToasts` / `showUserProfileToasts` / `showErrorToasts` | `true`                          | إشعارات منبثقة لـ auto-capture وتحديثات الملف الشخصي والأخطاء.                                                        |
--| `autoUpdate`                                                          | `true`                          | مسح التثبيت المخزّن مؤقتًا لـ OpenCode عند توفر إصدار npm أحدث لنفس الإصدار الرئيسي (الترقية الرئيسية يدوية).                                                       |
-+| `autoUpdate`                                                          | `true`                          | مسح مخزن OpenCode المؤقت لإصدار npm أحدث لنفس الإصدار الرئيسي (لا يمنع المضيف من اتباع `@latest` عبر الإصدارات الرئيسية).                                         |
- 
- ### خلفية Markdown vault (`memoryBackend`)
- 
-```
-
-**File**: `.github/i18n/README.de.md` (modified, +16/-3)
-```diff
-@@ -80,7 +80,7 @@ Für OpenCode v2 das Paket zur nativen `plugins`-Liste hinzufügen:
- 
- ```jsonc
- {
--  "plugins": ["opencode-mem@latest"],
-+  "plugins": ["opencode-mem@3"],
- }
- ```
- 
-@@ -91,7 +91,20 @@ können `ui.toast` nicht direkt aufrufen). Du brauchst keinen zweiten Eintrag in
- betreibst, registriere `opencode-mem/tui` in der Plugin-Liste dieser CLI (z. B.
- `cli.json`), damit der Companion Toast-RPC-Events abonnieren kann.
- 
--Mit `@latest` (oder einem Semver-Bereich) und `autoUpdate: true` in `opencode-mem.jsonc` (Standard) löscht das Plugin den von OpenCode zwischengespeicherten Install, sobald eine neuere **same-major**-npm-Version verfügbar ist, und bittet dich um einen Neustart. Majors (z. B. `2.x` → `3.0`) werden angekündigt, aber nicht automatisch angewendet — nach [docs/MIGRATION-3.0.md](docs/MIGRATION-3.0.md) und einmaligem Lauf der letzten vorherigen Major bewusst upgraden. Gepinnte Versionen wie `opencode-mem@2.26.0` werden nie automatisch aktualisiert.
-+Nutze `opencode-mem@3`, damit OpenCode auf der 3.x-Linie bleibt. Bevorzuge das
-+gegenüber `@latest`: OpenCode selbst installiert und hot-reloadet Plugins mit
-+`name@latest` (und Semver-Ranges) beim Start und etwa alle 24 Stunden — auch über
-+Majors hinweg (`2.x` → `3.0`). Dieser Host-Pfad liest **`autoUpdate` in
-+`opencode-mem.jsonc` nicht**. Auf 2.x bleiben mit `opencode-mem@2` oder
-+`opencode-mem@latest-2`. Eine exakte Version (z. B. `opencode-mem@3.0.4`) lässt
-+OpenCode die Installation in Ruhe.
-+
-+Unabhängig davon löscht das Plugin bei `autoUpdate: true` (Standard) unter einem
-+OpenCode-`@latest`-/Range-Wrapper den Cache bei einem neueren **same-major**-Release
-+und bittet um einen Neustart. Dieser Schalter hält einen `@latest`-Eintrag nicht
-+auf einer älteren Major. Gepinnte Wrapper wie `opencode-mem@3.0.4` werden vom
-+Plugin ebenfalls nicht geleert. Legacy-Stores migrieren beim ersten 3.0.1+-Boot —
-+siehe [docs/MIGRATION-3.0.md](docs/MIGRATION-3.0.md).
- 
- ### Automatischer Speicher-Kontext unter OpenCode v2
- 
-@@ -241,7 +254,7 @@ Häufig angepasste Top-Level-Optionen:
- | `deduplicationEnabled` / `deduplicationSimilarityThreshold`           | `true` / `0.9`                  | Erkennt und entfernt doppelte Memories.                                                                                                    |
- | `autoCleanupEnabled` / `autoCleanupRetentionDays`                     | `true` / `30`                   | Löscht höchstens einmal täglich Prompts, die älter als der Aufbewahrungszeitraum sind, und Memories, die innerhalb dieses Zeitraums nicht aktualisiert wurden. Angepinnte Memories bleiben erhalten. |
- | `showAutoCaptureToasts` / `showUserProfileToasts` / `showErrorToasts` | `true`                          | Toasts für auto-capture, Profil-Updates und Fehler.                                                                                        |
--| `autoUpdate`                                                          | `true`                          | Leert die zwischengespeicherte Installation von OpenCode bei neuerem same-major-Release (Majors erfordern manuelles Upgrade).               |
-+| `autoUpdate`                                                          | `true`                          | Leert den OpenCode-Cache bei neuerem same-major-Release (hält `@latest` nicht auf einer älteren Major).                                      |
- 
- ### Markdown-Vault-Backend (`memoryBackend`)
- 
-```
-
-**File**: `.github/i18n/README.fr.md` (modified, +5/-3)
-```diff
-@@ -88,13 +88,15 @@ Pour OpenCode v2, ajoutez le paquet à la liste native `plugins` :
- 
- ```jsonc
- {
--  "plugins": ["opencode-mem@latest"],
-+  "plugins": ["opencode-mem@3"],
- }
- ```
- 
- OpenCode charge aussi automatiquement le compagnon `./tui` du paquet pour que les toasts d'auto-capture / de profil / d'erreur s'affichent dans le TUI (les plugins serveur ne peuvent pas appeler `ui.toast` directement). Pas besoin d'une deuxième entrée dans `plugins`. Si vous utilisez un TUI CLI seul face à un serveur OpenCode distant, enregistrez `opencode-mem/tui` dans la liste de plugins de ce CLI (par exemple `cli.json`) pour que le compagnon puisse s'abonner aux événements RPC de toast.
- 
--Avec `@latest` (ou une plage semver) et `autoUpdate: true` dans `opencode-mem.jsonc` (par défaut), le plugin vide l'installation en cache d'OpenCode quand une nouvelle release npm **du même major** est disponible et vous demande de redémarrer. Les majors (p. ex. `2.x` → `3.0`) sont annoncées mais pas appliquées automatiquement — lisez [docs/MIGRATION-3.0.md](docs/MIGRATION-3.0.md) et lancez d'abord le dernier major précédent avant de migrer. Les versions épinglées comme `opencode-mem@2.26.0` ne sont jamais mises à jour automatiquement.
-+Préférez `opencode-mem@3` pour rester sur la ligne 3.x plutôt que `@latest` : OpenCode installe et recharge à chaud les plugins écrits `name@latest` (et les plages semver) au démarrage et environ toutes les 24 h, y compris d'un major à l'autre (`2.x` → `3.0`). Ce chemin hôte **ne lit pas** `autoUpdate` dans `opencode-mem.jsonc`. Restez en 2.x avec `opencode-mem@2` ou `opencode-mem@latest-2`. Une version exacte (p. ex. `opencode-mem@3.0.4`) n'est pas installée automatiquement par OpenCode.
-+
-+À part, avec `autoUpdate: true` (défaut) sous un wrapper OpenCode `@latest` / plage, le plugin vide ce cache pour une release npm **du même major** et demande un redémarrage. Ce réglage ne maintient pas `@latest` sur un ancien major. Les pins exacts comme `opencode-mem@3.0.4` ne sont pas non plus vidés par le plugin. Les stores legacy migrent au premier démarrage 3.0.1+ — voir [docs/MIGRATION-3.0.md](docs/MIGRATION-3.0.md).
- 
- ### Contexte mémoire automatique sur OpenCode v2
- 
-@@ -244,7 +246,7 @@ Options de premier niveau couramment ajustées :
- | `deduplicationEnabled` / `deduplicationSimilarityThreshold` | `true` / `0.9` | Détecte et retire les mémoires en double. |
- | `autoCleanupEnabled` / `autoCleanupRetentionDays` | `true` / `30` | Au plus une fois par jour, supprime les prompts plus vieux que la fenêtre de rétention et les mémoires non mises à jour dans cette fenêtre. Les mémoires épinglées sont conservées. |
- | `showAutoCaptureToasts` / `showUserProfileToasts` / `showErrorToasts` | `true` | Toasts pour l'auto-capture, les mises à jour du profil et les erreurs. |
--| `autoUpdate` | `true` | Vide l'installation en cache d'OpenCode pour une release npm same-major (les majors exigent une mise à niveau manuelle). |
-+| `autoUpdate` | `true` | Vide le cache OpenCode pour une release npm same-major (n'empêche pas l'hôte de suivre `@latest` d'un major à l'autre). |
- 
- Les limites de contexte du profil sont définies par `userProfileInjectPreferences` (défaut `5`), `userProfileInjectPatterns` (`5`) et `userProfileInjectWorkflows` (`3`). Elles contrôlent le nombre d'éléments injectés dans la conversation LLM, pas le nombre affiché dans l'interface web. Les clés `maxProfileItems` / `userProfileDisplay*` ont été retirées en 3.0 ; utilisez `userProfileInjectPreferences`, `userProfileInjectPatterns` et `userProfileInjectWorkflows`.
- 
-```
-
-**File**: `.github/i18n/README.nl.md` (modified, +15/-3)
-```diff
-@@ -80,7 +80,7 @@ Voor OpenCode v2 voeg je het pakket toe aan de native `plugins`-lijst:
- 
- ```jsonc
- {
--  "plugins": ["opencode-mem@latest"],
-+  "plugins": ["opencode-mem@3"],
- }
- ```
- 
-@@ -91,7 +91,19 @@ kunnen `ui.toast` niet rechtstreeks aanroepen). Je hebt geen tweede entry in
- draait, registreer `opencode-mem/tui` in de pluginlijst van die CLI (bijvoorbeeld
- `cli.json`) zodat de companion kan inschrijven op toast-RPC-events.
- 
--Met `@latest` (of een semver-bereik) en `autoUpdate: true` in `opencode-mem.jsonc` (standaard) wist de plugin de gecachte OpenCode-installatie wanneer een nieuwere **same-major**-npm-release beschikbaar is en vraagt je om te herstarten. Majors (bijv. `2.x` → `3.0`) worden aangekondigd maar niet automatisch toegepast — lees [docs/MIGRATION-3.0.md](docs/MIGRATION-3.0.md) en draai eerst de laatste vorige major vóór je migreert. Vastgezette versies zoals `opencode-mem@2.26.0` worden nooit automatisch bijgewerkt.
-+Gebruik `opencode-mem@3` zodat OpenCode op de 3.x-lijn blijft. Verkies dat boven
-+`@latest`: OpenCode zelf installeert en hot-reloadt plugins als `name@latest`
-+(en semver-ranges) bij start en ongeveer elke 24 uur, ook over majors heen
-+(`2.x` → `3.0`). Dat hostpad leest **`autoUpdate` in `opencode-mem.jsonc` niet**.
-+Blijf op 2.x met `opencode-mem@2` of `opencode-mem@latest-2`. Een exacte versie
-+(bijv. `opencode-mem@3.0.4`) laat OpenCode met rust.
-+
-+Apart wist de plugin bij `autoUpdate: true` (standaard) onder een OpenCode-
-+`@latest`-/range-wrapper de cache bij een nieuwere **same-major**-release en
-+vraagt om herstart. Die schakelaar houdt `@latest` niet op een oudere major.
-+Exacte wrappers zoals `opencode-mem@3.0.4` wist de plugin ook niet. Legacy-
-+stores migreren bij de eerste 3.0.1+-boot — zie
-+[docs/MIGRATION-3.0.md](docs/MIGRATION-3.0.md).
- 
- ### Automatische geheugencontext op OpenCode v2
- 
-@@ -241,7 +253,7 @@ Vaak aangepaste opties op het hoogste niveau:
- | `deduplicationEnabled` / `deduplicationSimilarityThreshold`           | `true` / `0.9`                  | Detecteert en verwijdert dubbele herinneringen.                                                                                       |
- | `autoCleanupEnabled` / `autoCleanupRetentionDays`                     | `true` / `30`                   | Verwijdert maximaal één keer per dag prompts die ouder zijn dan de bewaartermijn en herinneringen die niet binnen die termijn zijn bijgewerkt. Vastgezette herinneringen blijven behouden. |
- | `showAutoCaptureToasts` / `showUserProfileToasts` / `showErrorToasts` | `true`                          | Toasts voor auto-capture, profielupdates en fouten.                                                                                   |
--| `autoUpdate`                                                          | `true`                          | Wist de gecachte installatie van OpenCode bij een nieuwere same-major-release (majors vereisen een handmatige upgrade).                 |
-+| `autoUpdate`                                                          | `true`                          | Wist de OpenCode-cache bij een nieuwere same-major-release (stopt de host niet bij `@latest` over majors).                               |
- 
- ### Markdown-vault-backend (`memoryBackend`)
- 
-```
-
-**File**: `.github/i18n/README.tr.md` (modified, +16/-3)
-```diff
-@@ -80,7 +80,7 @@ OpenCode v2 için paketi yerel `plugins` listesine ekleyin:
- 
- ```jsonc
- {
--  "plugins": ["opencode-mem@latest"],
-+  "plugins": ["opencode-mem@3"],
- }
- ```
- 
-@@ -91,7 +91,20 @@ ihtiyacınız yoktur. Uzak bir OpenCode sunucusuna karşı yalnızca CLI TUI
- çalıştırıyorsanız, eşlikçinin toast RPC olaylarına abone olabilmesi için
- o CLI’nin eklenti listesine (örneğin `cli.json`) `opencode-mem/tui` kaydedin.
- 
--`@latest` (veya bir semver aralığı) ve `opencode-mem.jsonc` içinde `autoUpdate: true` (varsayılan) ile eklenti, daha yeni bir **same-major** npm sürümü mevcut olduğunda OpenCode’un önbelleğe alınmış kurulumunu temizler ve yeniden başlatmanızı ister. Majörler (örn. `2.x` → `3.0`) duyurulur ama otomatik uygulanmaz — [docs/MIGRATION-3.0.md](docs/MIGRATION-3.0.md) okuyun ve önceki majörün son sürümünü bir kez çalıştırdıktan sonra bilinçli yükseltin. `opencode-mem@2.26.0` gibi sabitlenmiş sürümler asla otomatik güncellenmez.
-+OpenCode’un 3.x satırında kalması için `opencode-mem@3` kullanın; `@latest`
-+yerine bunu tercih edin. OpenCode kendisi `name@latest` (ve semver aralıkları)
-+eklentilerini başlangıçta ve yaklaşık her 24 saatte kurar ve hot-reload eder —
-+majörler dahil (`2.x` → `3.0`). Bu host yolu `opencode-mem.jsonc` içindeki
-+`autoUpdate`’i **okumaz**. 2.x’te kalmak için `opencode-mem@2` veya
-+`opencode-mem@latest-2`. Tam sürüm (örn. `opencode-mem@3.0.4`) OpenCode
-+tarafından otomatik çekilmez.
-+
-+Ayrıca `autoUpdate: true` (varsayılan) ile OpenCode `@latest` / aralık
-+sarmalayıcısı altındayken eklenti, daha yeni bir **same-major** npm sürümünde
-+önbelleği temizler ve yeniden başlatmanızı ister. Bu anahtar `@latest`’i eski
-+bir majörde tutmaz. `opencode-mem@3.0.4` gibi sabit sarmalayıcıları eklenti de
-+temizlemez. Eski depolar ilk 3.0.1+ açılışında taşınır —
-+[docs/MIGRATION-3.0.md](docs/MIGRATION-3.0.md).
- 
- ### OpenCode v2’de otomatik bellek bağlamı
- 
-@@ -243,7 +256,7 @@ Sık ayarlanan üst düzey seçenekler:
- | `deduplicationEnabled` / `deduplicationSimilarityThreshold`           | `true` / `0.9`                  | Yinelenen bellekleri tespit eder ve kaldırır.                                                                                                   |
- | `autoCleanupEnabled` / `autoCleanupRetentionDays`                     | `true` / `30`                   | Günde en fazla bir kez, saklama süresinden eski istemleri ve bu süre içinde güncellenmemiş bellekleri siler. Sabitlenmiş bellekler korunur.                                   |
- | `showAutoCaptureToasts` / `showUserProfileToasts` / `showErrorToasts` | `true`                          | auto-capture, profil güncellemeleri ve hatalar için bildirimler.                                                                                |
--| `autoUpdate`                                                          | `true`                          | Daha yeni same-major npm sürümünde OpenCode önbelleğini temizler (majörler manuel yükseltme ister).                                                    |
-+| `autoUpdate`                                                          | `true`                          | Daha yeni same-major npm sürümünde OpenCode önbelleğini temizler (`@latest` majör atlamasını host’ta durdurmaz).                                      |
- 
- ### Markdown vault backend (`memoryBackend`)
- 
-```
-
-**File**: `.github/i18n/README.zh.md` (modified, +14/-3)
-```diff
-@@ -80,7 +80,7 @@ opencode-mem **不**需要 GPU。本地嵌入通过 `@huggingface/transformers`
- 
- ```jsonc
- {
--  "plugins": ["opencode-mem@latest"],
-+  "plugins": ["opencode-mem@3"],
- }
- ```
- 
-@@ -91,7 +91,18 @@ OpenCode 也会自动加载该包的 `./tui` 配套组件，以便
- 请在该 CLI 的插件列表中注册 `opencode-mem/tui`（例如
- `cli.json`），以便配套组件可以订阅 toast RPC 事件。
- 
--使用 `@latest`（或 semver 范围）且 `opencode-mem.jsonc` 中 `autoUpdate: true`（默认）时，当有更新的**同主版本** npm 发布可用时，插件会清除 OpenCode 的缓存安装并提示你重启。主版本升级（例如 `2.x` → `3.0`）仅会提示，不会自动应用——请阅读 [docs/MIGRATION-3.0.md](docs/MIGRATION-3.0.md) 并在先前主版本上运行一次后再手动升级。像 `opencode-mem@2.26.0` 这样的固定版本永远不会自动更新。
-+使用 `opencode-mem@3` 让 OpenCode 留在 3.x 线。优先于 `@latest`：OpenCode
-+自身会在启动时以及大约每 24 小时安装并热重载写作 `name@latest`（以及 semver
-+范围）的插件，包括跨主版本（`2.x` → `3.0`）。该主机路径**不读取**
-+`opencode-mem.jsonc` 中的 `autoUpdate`。要用 2.x 请写 `opencode-mem@2` 或
-+`opencode-mem@latest-2`。精确版本（例如 `opencode-mem@3.0.4`）则不会被
-+OpenCode 自动拉取。
-+
-+另外，当插件装在 OpenCode 的 `@latest` / 范围包装下且 `autoUpdate: true`
-+（默认）时，插件会在有更新的**同主版本** npm 发布时清除该缓存并提示重启。
-+该开关不会把 `@latest` 钉在旧主版本上。精确包装如 `opencode-mem@3.0.4`
-+也不会被插件清除。旧存储会在首次 3.0.1+ 启动时迁移——见
-+[docs/MIGRATION-3.0.md](docs/MIGRATION-3.0.md)。
- 
- ### OpenCode v2 上的自动记忆上下文
- 
-@@ -240,7 +251,7 @@ memory({ mode: "import", inputPath: "./memories.json" });
- | `deduplicationEnabled` / `deduplicationSimilarityThreshold`           | `true` / `0.9`                  | 检测并移除重复记忆。                                                                                   |
- | `autoCleanupEnabled` / `autoCleanupRetentionDays`                     | `true` / `30`                   | 每天最多一次，删除早于保留期的提示词，以及在保留期内未更新的记忆。已置顶的记忆会被保留。                                       |
- | `showAutoCaptureToasts` / `showUserProfileToasts` / `showErrorToasts` | `true`                          | auto-capture、画像更新与错误的提示通知。                                                               |
--| `autoUpdate`                                                          | `true`                          | 当有更新的同主版本 npm 发布可用时清除缓存安装（主版本需手动升级）。                                                  |
-+| `autoUpdate`                                                          | `true`                          | 同主版本更新时清除 OpenCode 缓存安装（不会阻止主机跟随 `@latest` 跨主版本）。                                          |
- 
- ### Markdown vault 后端（`memoryBackend`）
- 
-```
-
-**File**: `README.md` (modified, +27/-14)
-```diff
-@@ -113,7 +113,7 @@ For OpenCode v2, add the package to the native `plugins` list:
- 
- ```jsonc
- {
--  "plugins": ["opencode-mem@latest"],
-+  "plugins": ["opencode-mem@3"],
- }
- ```
- 
-@@ -124,7 +124,20 @@ cannot call `ui.toast` directly). You do not need a second entry in
- register `opencode-mem/tui` in that CLI's plugin list (for example
- `cli.json`) so the companion can subscribe to toast RPC events.
- 
--With `@latest` (or a semver range) and `autoUpdate: true` in `opencode-mem.jsonc` (default), the plugin clears OpenCode's cached install when a newer **same-major** npm release is available and asks you to restart. Majors (for example `2.x` → `3.0`) are announced but not applied automatically — upgrade deliberately after reading [docs/MIGRATION-3.0.md](docs/MIGRATION-3.0.md) and running the latest previous major once against your `storagePath`. Pinned versions like `opencode-mem@2.26.0` are never auto-updated.
-+Use `opencode-mem@3` so OpenCode stays on the 3.x line. Prefer that over
-+`@latest`: OpenCode itself installs and hot-reloads plugins written as
-+`name@latest` (and semver ranges) on startup and about every 24 hours, including
-+across majors (`2.x` → `3.0`). That host path does **not** read
-+`autoUpdate` in `opencode-mem.jsonc`. Stay on 2.x with `opencode-mem@2` or
-+`opencode-mem@latest-2`. Pin an exact version (for example `opencode-mem@3.0.4`)
-+if you want OpenCode to leave the install alone.
-+
-+Separately, when the plugin is installed under an OpenCode `@latest` / range
-+wrapper and `autoUpdate: true` in `opencode-mem.jsonc` (default), the plugin
-+clears that cached install for a newer **same-major** npm release and asks you
-+to restart. That switch does not hold an `@latest` entry on an older major.
-+Pinned wrappers like `opencode-mem@3.0.4` are never cleared by the plugin either.
-+Legacy stores migrate on first 3.0.1+ boot — see [docs/MIGRATION-3.0.md](docs/MIGRATION-3.0.md).
- 
- ### Automatic memory context on OpenCode v2
- 
-@@ -298,18 +311,18 @@ The plugin creates a full commented template at this path on first startup. For
- 
- Commonly tuned top-level options:
- 
--| Option                                                                | Default                         | What it does                                                                                                                    |
--| --------------------------------------------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
--| `storagePath`                                                         | `"~/.opencode-mem/data"`        | Where the memory databases live.                                                                                                |
--| `webServerEnabled` / `webServerPort` / `webServerHost`                | `true` / `4747` / `"127.0.0.1"` | Web UI server switch, port and bind address.                                                                                    |
--| `autoCaptureEnabled`                                                  | `true`                          | Summarize idle sessions into memories (needs a provider, see [Auto-Capture AI Provider](#auto-capture-ai-provider)).            |
--| `autoCaptureIdleDelayMs` / `autoCaptureIdleResetOnPrompt`             | `10000` / `false`               | Idle wait before that summary runs, and whether returning to the session drops a pending run.                                   |
--| `similarityThreshold` / `maxMemories`                                 | `0.6` / `10`                    | Minimum similarity score and maximum number of results for memory search.                                                       |
--| `injectProfile`                                                       | `true`                          | Inject the user profile (preferences, patterns, workflows) into the AI context.                                                 |
--| `deduplicationEnabled` / `deduplicationSimilarityThreshold`           | `true` / `0.9`                  | Detect and remove duplicate memories.                                                                                           |
--| `autoCleanupEnabled` / `autoCleanupRetentionDays`                     | `true` / `30`                   | At most once a day, delete prompts older than, and memories not updated within, the retention window. Pinned memories are kept. |
--| `showAutoCaptureToasts` / `showUserProfileToasts` / `showErrorToasts` | `true`                          | Toasts for auto-capture, profile updates and errors.                                                                            |
--| `autoUpdate`                                                          | `true`                          | Clear OpenCode's cached install when a newer same-major npm release is available (majors require a manual upgrade).             |
-+| Option              
-```
-
-**File**: `docs/MIGRATION-3.0.md` (modified, +7/-4)
-```diff
-@@ -5,15 +5,18 @@ Breaking changes for the 3.0 cut. Read this before upgrading from 2.x.
- ## Prerequisites
- 
- 1. OpenCode **v2** is required (`@opencode/plugin`). The V1 plugin API is gone.
--2. Prefer **`opencode-mem@3.0.1+`** (or `@latest` once it points at 3.x). From **3.0.1**, startup runs the same libSQL/DiskANN → Turso conversion that 2.x used, so a direct jump from 2.x is supported. Pin `opencode-mem@latest-2` (`2.45.0`) only if you intentionally stay on the 2.x line.
-+2. Prefer **`opencode-mem@3`** (or `opencode-mem@3.0.1+`). From **3.0.1**, startup runs the same libSQL/DiskANN → Turso conversion that 2.x used, so a direct jump from 2.x is supported — there is no “run the latest 2.x once first” step. Pin `opencode-mem@2` / `opencode-mem@latest-2` only if you intentionally stay on the 2.x line.
- 
- ## Auto-update and majors
- 
--`autoUpdate` (default `true`) only pulls **same-major** releases (`2.x→2.y`, `3.x→3.y`). When a new major is on npm, installs that already include the major gate (2.45+) log/toast and **do not** clear the install. Older 2.x builds may still follow `@latest` across the major — that is fine with **3.0.1+**, which migrates legacy stores on startup.
-+Two separate updaters:
-+
-+- **OpenCode host:** a plugin entry `opencode-mem@latest` (or a semver range) is checked on startup and about every 24 hours, then installed and hot-reloaded — including across majors. That path ignores `autoUpdate` in `opencode-mem.jsonc`. Prefer `opencode-mem@3` so the host stays on 3.x; use an exact pin (for example `opencode-mem@3.0.4`) to disable host auto-install.
-+- **Plugin `autoUpdate` (default `true`):** only clears OpenCode’s cached install for a newer **same-major** npm release (`3.x→3.y`) and asks for a restart. It does not keep `@latest` on an older major.
- 
- Deliberate upgrade:
- 
--1. Point the host at `opencode-mem@3` / `@3` / `@latest` (3.x) and restart.
-+1. Point the host at `opencode-mem@3` / `@3` (or a pinned 3.x version) and restart.
- 2. Clean OpenCode's cached package if needed, e.g. remove `~/.cache/opencode/**/opencode-mem@*` wrappers after switching the plugin spec.
- 
- ## Config removals / renames
-@@ -73,7 +76,7 @@ Built-in vendor presets remain selectable via `memoryProvider`, but new vendors
- 
- ## After upgrade checklist
- 
--- [ ] OpenCode plugins list uses `opencode-mem@3` / `@3` / `@latest` (3.0.1+)
-+- [ ] OpenCode plugins list uses `opencode-mem@3` / `@3` (3.0.1+), not a bare `@latest` unless you want host major jumps
- - [ ] First boot after upgrade completed (legacy stores convert automatically)
- - [ ] Remove `injectOn`, profile display keys, `uberllm` / `google-gemini`
- - [ ] Point any external HTTP clients at `/api/v2/…`
-```
-
----
-
-### Incident Patch 2: `dc56cb8f` (2026-12-07)
-**Commit Message**: fix(embedding): treat HF mirror model ids as the same fingerprint (#557)
-
-* fix(embedding): treat HF mirror model ids as the same fingerprint
-
-Legacy shards that stored baai/bge-m3 while config uses Xenova/bge-m3
-were hard-blocked on every write after the 3.0.2 fingerprint gate.
-Normalize known mirror orgs to the model basename during comparison so
-identical vector spaces stay writable without a forced re-embed.
-
-* fix(embedding): harden mirror fingerprint matching and heal metadata
-
-Require both model ids to be known HF mirror orgs before aliasing, so a
-local Xenova id cannot match a bare API model that shares a basename.
-On a successful write-gate match, rewrite stale shard model/fingerprint
-metadata to the live config so legacy aliases do not linger.
-
-**File**: `.github/i18n/README.ar.md` (modified, +1/-1)
-```diff
-@@ -390,7 +390,7 @@ memory({ mode: "import", inputPath: "./memories.json" });
- }
- ```
- 
--تغيير `embeddingModel` أو الأبعاد أو التجميع أو بادئات المهام قد يتطلب إعادة تضمين الذكريات المخزّنة حتى تبقى متجهات التخزين والاستعلام متوافقة. فضّل اختيار نموذج (وإعدادات التجميع/البادئة) مرة واحدة والالتزام بها لمجلد بيانات معيّن.
-+تغيير `embeddingModel` أو الأبعاد أو التجميع أو بادئات المهام قد يتطلب إعادة تضمين الذكريات المخزّنة حتى تبقى متجهات التخزين والاستعلام متوافقة. فضّل اختيار نموذج (وإعدادات التجميع/البادئة) مرة واحدة والالتزام بها لمجلد بيانات معيّن. مرايا Hugging Face المعروفة لنفس الأوزان (مثل بيانات التعريف القديمة `baai/bge-m3` مقابل الإعداد `Xenova/bge-m3`) تُعامل كنفس فضاء المتجهات ولا تفرض إعادة تضمين.
- 
- **غير مدعوم — Intel Mac (`darwin/x64`):** يتطلب الاستمرار المحلي `@tursodatabase/database`، الذي لا ينشر ربطًا أصليًا لـ Intel Mac. إصدارات `onnxruntime-node` الثابتة (`1.24.1+`، بما في ذلك المثبّت `1.31.1`) تفتقر أيضًا إلى darwin/x64. استخدم Mac بـ Apple Silicon أو Linux أو Windows، أو نقطة نهاية بعيدة عبر `embeddingApiUrl` + `embeddingApiKey` (المثال أعلاه). على المنصات المدعومة، يثبّت `opencode-mem` `onnxruntime-node@1.31.1` (إصلاح تفكيك Ort::Env من `1.24.1` / #225) ويحمّل transformers عبر جسر حل CJS حتى تحافظ تثبيتات OpenCode المتداخلة على ذلك الربط. يُحل Transformers إلى مسار مطلق قبل تثبيت ذلك الجسر حتى لا يفشل مضيف OpenCode Bun `--compile` بـ `Cannot find module '@huggingface/transformers' from ''`. بعد الترقية، امسح ذاكرة التخزين المؤقت المتداخلة للمكون الإضافي في OpenCode (`~/.cache/opencode/packages/opencode-mem@*`) وأعد التثبيت.
- 
-```
-
-**File**: `.github/i18n/README.de.md` (modified, +1/-1)
-```diff
-@@ -392,7 +392,7 @@ Beispiel — lokal bge-m3 (Pooling defaultet über Preset auf CLS; bei Bedarf ü
- }
- ```
- 
--Änderungen an `embeddingModel`, Dimensionen, Pooling oder Task-Präfixen können erfordern, gespeicherte Memories neu zu embedden, damit Store- und Query-Vektoren ausgerichtet bleiben. Besser einmal ein Modell (und Pooling-/Präfix-Einstellungen) wählen und für ein gegebenes Datenverzeichnis dabei bleiben.
-+Änderungen an `embeddingModel`, Dimensionen, Pooling oder Task-Präfixen können erfordern, gespeicherte Memories neu zu embedden, damit Store- und Query-Vektoren ausgerichtet bleiben. Besser einmal ein Modell (und Pooling-/Präfix-Einstellungen) wählen und für ein gegebenes Datenverzeichnis dabei bleiben. Bekannte Hugging-Face-Spiegel derselben Gewichte (z. B. Legacy-Metadaten `baai/bge-m3` vs. Config `Xenova/bge-m3`) gelten als derselbe Vektorraum und erzwingen kein Re-Embed.
- 
- **Nicht unterstützt — Intel Mac (`darwin/x64`):** Lokale Persistenz erfordert `@tursodatabase/database`, das kein natives Intel-Mac-Binding veröffentlicht. Feste `onnxruntime-node`-Releases (`1.24.1+`, einschließlich des gepinnten `1.31.1`) fehlen ebenfalls unter darwin/x64. Apple-Silicon-Mac, Linux oder Windows nutzen, oder einen Remote-Endpoint über `embeddingApiUrl` + `embeddingApiKey` (Beispiel oben). Auf unterstützten Plattformen pinnt `opencode-mem` `onnxruntime-node@1.31.1` (Ort::Env-Teardown-Fix aus `1.24.1` / #225) und lädt Transformers über einen CJS-Resolve-Shim, damit verschachtelte OpenCode-Installs dieses Binding behalten. Transformers wird vor Installation dieses Shims auf einen absoluten Pfad aufgelöst, damit OpenCodes Bun-`--compile`-Host nicht mit `Cannot find module '@huggingface/transformers' from ''` scheitert. Nach dem Upgrade den verschachtelten Plugin-Cache von OpenCode löschen (`~/.cache/opencode/packages/opencode-mem@*`) und neu installieren.
- 
-```
-
-**File**: `.github/i18n/README.fr.md` (modified, +1/-1)
-```diff
-@@ -367,7 +367,7 @@ Exemple — bge-m3 local (le pooling vaut CLS par défaut via le préréglage ;
- }
- ```
- 
--Changer `embeddingModel`, les dimensions, le pooling ou les préfixes de tâche peut exiger de ré-embedder les mémoires stockées pour que les vecteurs de stockage et de requête restent alignés. Choisissez de préférence un modèle (et des réglages de pooling/préfixes) une fois pour toutes et gardez-les pour un répertoire de données donné.
-+Changer `embeddingModel`, les dimensions, le pooling ou les préfixes de tâche peut exiger de ré-embedder les mémoires stockées pour que les vecteurs de stockage et de requête restent alignés. Choisissez de préférence un modèle (et des réglages de pooling/préfixes) une fois pour toutes et gardez-les pour un répertoire de données donné. Les miroirs Hugging Face connus des mêmes poids (par ex. métadonnées héritées `baai/bge-m3` vs config `Xenova/bge-m3`) sont traités comme le même espace vectoriel et n’imposent pas de ré-embedding.
- 
- **Non pris en charge — Mac Intel (`darwin/x64`) :** la persistance locale exige `@tursodatabase/database`, qui ne publie pas de binding natif Mac Intel. Les releases figées d'`onnxruntime-node` (`1.24.1+`, y compris la `1.31.1` épinglée) manquent aussi de darwin/x64. Utilisez un Mac Apple Silicon, Linux ou Windows, ou un endpoint distant via `embeddingApiUrl` + `embeddingApiKey` (exemple ci-dessus). Sur les plateformes prises en charge, `opencode-mem` épingle `onnxruntime-node@1.31.1` (correctif de démontage Ort::Env depuis `1.24.1` / #225) et charge transformers via un shim de résolution CJS pour que les installations imbriquées d'OpenCode gardent ce binding. Transformers est résolu en chemin absolu avant l'installation de ce shim pour que l'hôte Bun `--compile` d'OpenCode n'échoue pas avec `Cannot find module '@huggingface/transformers' from ''`. Après une mise à niveau, videz le cache de plugins imbriqué d'OpenCode (`~/.cache/opencode/packages/opencode-mem@*`) et réinstallez.
- 
-```
-
-**File**: `.github/i18n/README.nl.md` (modified, +1/-1)
-```diff
-@@ -395,7 +395,7 @@ Voorbeeld — lokaal bge-m3 (pooling standaard CLS via preset; override indien n
- }
- ```
- 
--Wijzigen van `embeddingModel`, dimensies, pooling of task-prefixes kan opnieuw embedden van opgeslagen herinneringen vereisen zodat store- en queryvectoren uitgelijnd blijven. Kies liever één keer een model (en pooling-/prefixinstellingen) en blijf daarbij voor een gegeven datadirectory.
-+Wijzigen van `embeddingModel`, dimensies, pooling of task-prefixes kan opnieuw embedden van opgeslagen herinneringen vereisen zodat store- en queryvectoren uitgelijnd blijven. Kies liever één keer een model (en pooling-/prefixinstellingen) en blijf daarbij voor een gegeven datadirectory. Bekende Hugging Face-spiegels van dezelfde gewichten (bijvoorbeeld legacy-metadata `baai/bge-m3` vs. config `Xenova/bge-m3`) worden als dezelfde vectorruimte behandeld en forceren geen re-embed.
- 
- **Niet ondersteund — Intel Mac (`darwin/x64`):** Lokale persistentie vereist `@tursodatabase/database`, dat geen Intel Mac native binding publiceert. Vaste `onnxruntime-node`-releases (`1.24.1+`, inclusief de vastgezette `1.31.1`) missen ook darwin/x64. Gebruik een Apple Silicon Mac, Linux of Windows, of een remote endpoint via `embeddingApiUrl` + `embeddingApiKey` (voorbeeld hierboven). Op ondersteunde platforms pinnet `opencode-mem` `onnxruntime-node@1.31.1` (Ort::Env teardown-fix uit `1.24.1` / #225) en laadt transformers via een CJS resolve-shim zodat geneste OpenCode-installaties die binding behouden. Transformers wordt naar een absoluut pad opgelost voordat die shim wordt geïnstalleerd, zodat OpenCode’s Bun `--compile`-host niet faalt met `Cannot find module '@huggingface/transformers' from ''`. Wis na een upgrade de geneste plugincache van OpenCode (`~/.cache/opencode/packages/opencode-mem@*`) en herinstalleer.
- 
-```
-
-**File**: `.github/i18n/README.tr.md` (modified, +1/-1)
-```diff
-@@ -394,7 +394,7 @@ Embedding’ler bellekler ve kullanıcı profili için benzerlik aramasını gü
- }
- ```
- 
--`embeddingModel`, boyutlar, pooling veya görev öneklerini değiştirmek, depo ve sorgu vektörlerinin hizalı kalması için saklanan belleklerin yeniden embedding’ini gerektirebilir. Belirli bir veri dizini için bir modeli (ve pooling/önek ayarlarını) bir kez seçip bunlara bağlı kalmayı tercih edin.
-+`embeddingModel`, boyutlar, pooling veya görev öneklerini değiştirmek, depo ve sorgu vektörlerinin hizalı kalması için saklanan belleklerin yeniden embedding’ini gerektirebilir. Belirli bir veri dizini için bir modeli (ve pooling/önek ayarlarını) bir kez seçip bunlara bağlı kalmayı tercih edin. Aynı ağırlıkların bilinen Hugging Face aynaları (örneğin eski meta veri `baai/bge-m3` ile yapılandırma `Xenova/bge-m3`) aynı vektör uzayı sayılır ve yeniden embedding zorlamaz.
- 
- **Desteklenmez — Intel Mac (`darwin/x64`):** Yerel kalıcılık, Intel Mac yerel bağlayıcısı yayınlamayan `@tursodatabase/database` gerektirir. Sabit `onnxruntime-node` sürümleri (`1.24.1+`, sabitlenmiş `1.31.1` dahil) de darwin/x64 içermez. Apple Silicon Mac, Linux veya Windows kullanın; ya da `embeddingApiUrl` + `embeddingApiKey` ile uzak bir uç nokta (yukarıdaki örnek). Desteklenen platformlarda `opencode-mem`, `onnxruntime-node@1.31.1`’ı sabitler (`1.24.1` / #225’ten Ort::Env teardown düzeltmesi) ve OpenCode iç içe kurulumlarının o bağlayıcıyı koruması için transformers’ı bir CJS çözüm shim’i üzerinden yükler. Transformers, o shim kurulmadan önce mutlak bir yola çözülür; böylece OpenCode’un Bun `--compile` ana bilgisayarı `Cannot find module '@huggingface/transformers' from ''` ile başarısız olmaz. Yükseltmeden sonra OpenCode’un iç içe eklenti önbelleğini temizleyin (`~/.cache/opencode/packages/opencode-mem@*`) ve yeniden kurun.
- 
-```
-
-**File**: `.github/i18n/README.zh.md` (modified, +1/-1)
-```diff
-@@ -367,7 +367,7 @@ memory({ mode: "import", inputPath: "./memories.json" });
- }
- ```
- 
--更改 `embeddingModel`、维度、池化或任务前缀可能需要对已存储的记忆重新嵌入，以使存储与查询向量保持对齐。建议为给定数据目录选定一次模型（以及池化/前缀设置）并坚持使用。
-+更改 `embeddingModel`、维度、池化或任务前缀可能需要对已存储的记忆重新嵌入，以使存储与查询向量保持对齐。建议为给定数据目录选定一次模型（以及池化/前缀设置）并坚持使用。同一权重的已知 Hugging Face 镜像（例如旧元数据 `baai/bge-m3` 与配置 `Xenova/bge-m3`）视为同一向量空间，不会强制重新嵌入。
- 
- **不支持 — Intel Mac（`darwin/x64`）：** 本地持久化需要 `@tursodatabase/database`，其不发布 Intel Mac 原生绑定。固定版本的 `onnxruntime-node` 发行版（`1.24.1+`，包括固定的 `1.31.1`）也缺少 darwin/x64。请使用 Apple Silicon Mac、Linux 或 Windows，或通过 `embeddingApiUrl` + `embeddingApiKey` 使用远程端点（见上方示例）。在受支持平台上，`opencode-mem` 固定 `onnxruntime-node@1.31.1`（来自 `1.24.1` / #225 的 Ort::Env 拆卸修复），并通过 CJS 解析 shim 加载 transformers，以便 OpenCode 嵌套安装保留该绑定。在安装该 shim 之前，transformers 会解析为绝对路径，以免 OpenCode 的 Bun `--compile` 主机因 `Cannot find module '@huggingface/transformers' from ''` 而失败。升级后，请清除 OpenCode 的嵌套插件缓存（`~/.cache/opencode/packages/opencode-mem@*`）并重新安装。
- 
-```
+fix(memory): preserve pinned memories during deduplication
 
 **File**: `README.md` (modified, +1/-1)
 ```diff
-@@ -473,7 +473,7 @@ Example — local bge-m3 (pooling defaults to CLS via preset; override if needed
- }
- ```
- 
--Changing `embeddingModel`, dimensions, pooling, or task prefixes can require re-embedding stored memories so store and query vectors stay aligned. Prefer picking a model (and pooling/prefix settings) once and sticking with them for a given data directory.
-+Changing `embeddingModel`, dimensions, pooling, or task prefixes can require re-embedding stored memories so store and query vectors stay aligned. Prefer picking a model (and pooling/prefix settings) once and sticking with them for a given data directory. Known Hugging Face mirrors of the same weights (for example legacy `baai/bge-m3` metadata vs config `Xenova/bge-m3`) are treated as the same vector space and do not force a re-embed.
- 
- Remote embeddings bypass the local ONNX runtime on supported hosts. The plugin still needs the local database binding listed under [Prerequisites](#prerequisites). Pair remote config with the post-install prune above when you want a smaller image.
- 
+@@ -319,7 +319,7 @@ Commonly tuned top-level options:
+ | `autoCaptureIdleDelayMs` / `autoCaptureIdleResetOnPrompt`             | `10000` / `false`               | Idle wait before that summary runs, and whether returning to the session drops a pending run.                                       |
+ | `similarityThreshold` / `maxMemories`                                 | `0.6` / `10`                    | Minimum similarity score and maximum number of results for memory search.                                                           |
+ | `injectProfile`                                                       | `true`                          | Inject the user profile (preferences, patterns, workflows) into the AI context.                                                     |
+-| `deduplicationEnabled` / `deduplicationSimilarityThreshold`           | `true` / `0.9`                  | Detect and remove duplicate memories.                                                                                               |
++| `deduplicationEnabled` / `deduplicationSimilarityThreshold`           | `true` / `0.9`                  | Detect and remove duplicate memories. Pinned memories are kept.                                                                     |
+ | `autoCleanupEnabled` / `autoCleanupRetentionDays`                     | `true` / `30`                   | At most once a day, delete prompts older than, and memories not updated within, the retention window. Pinned memories are kept.     |
+ | `showAutoCaptureToasts` / `showUserProfileToasts` / `showErrorToasts` | `true`                          | Toasts for auto-capture, profile updates and errors.                                                                                |
+ | `autoUpdate`                                                          | `true`                          | Clear OpenCode's cached install for a newer same-major npm release (does not stop OpenCode from following `@latest` across majors). |
 ```
 
-**File**: `src/config.ts` (modified, +60/-46)
+**File**: `src/memory/deduplication-service.ts` (modified, +8/-2)
 ```diff
-@@ -1222,53 +1222,67 @@ export function normalizeEmbeddingIdleTimeoutMs(value: number): number {
-   return value;
- }
+@@ -160,12 +160,18 @@ export class DeduplicationService {
  
-+/** Known embedding model ids keyed for dimension lookup (HF id or API name). */
-+const EMBEDDING_MODEL_DIMENSIONS: Readonly<Record<string, number>> = {
-+  // Local Xenova models
-+  "Xenova/nomic-embed-text-v1": 768,
-+  "Xenova/nomic-embed-text-v1-unsupervised": 768,
-+  "Xenova/nomic-embed-text-v1-ablated": 768,
-+  "Xenova/jina-embeddings-v2-base-en": 768,
-+  "Xenova/jina-embeddings-v2-base-zh": 768,
-+  "Xenova/jina-embeddings-v2-base-de": 768,
-+  "Xenova/jina-embeddings-v2-small-en": 512,
-+  "Xenova/all-MiniLM-L6-v2": 384,
-+  "Xenova/all-MiniLM-L12-v2": 384,
-+  "Xenova/all-mpnet-base-v2": 768,
-+  "Xenova/bge-base-en-v1.5": 768,
-+  "Xenova/bge-small-en-v1.5": 384,
-+  "Xenova/bge-m3": 1024,
-+  "Xenova/gte-small": 384,
-+  "Xenova/GIST-small-Embedding-v0": 384,
-+  "Xenova/text-embedding-ada-002": 1536,
-+
-+  // Other local / ONNX community models
-+  "intfloat/multilingual-e5-large": 1024,
-+  "intfloat/multilingual-e5-base": 768,
-+  "intfloat/e5-large-v2": 1024,
-+  "onnx-community/Qwen3-Embedding-0.6B-ONNX": 1024,
-+
-+  // OpenAI API models
-+  "text-embedding-3-small": 1536,
-+  "text-embedding-3-large": 3072,
-+  "text-embedding-ada-002": 1536,
-+
-+  // Cohere API models
-+  "embed-english-v3.0": 1024,
-+  "embed-multilingual-v3.0": 1024,
-+  "embed-english-light-v3.0": 384,
-+  "embed-multilingual-light-v3.0": 384,
-+
-+  // Google API models
-+  "text-embedding-004": 768,
-+  "text-multilingual-embedding-002": 768,
-+
-+  // Voyage AI models
-+  "voyage-3": 1024,
-+  "voyage-3-lite": 512,
-+  "voyage-code-3": 1024,
-+};
-+
-+/**
-+ * Lowercased basenames of known Hugging Face (`org/name`) embedding models.
-+ * API-only names without `/` are excluded so local Xenova ids are not treated
-+ * as the same vector space as remote API models that share a basename.
-+ */
-+export const KNOWN_EMBEDDING_MODEL_BASENAMES: ReadonlySet<string> = new Set(
-+  Object.keys(EMBEDDING_MODEL_DIMENSIONS)
-+    .filter((id) => id.includes("/"))
-+    .map((id) => id.slice(id.lastIndexOf("/") + 1).toLowerCase())
-+    .filter(Boolean)
-+);
-+
- function getEmbeddingDimensions(model: string): number {
--  const dimensionMap: Record<string, number> = {
--    // Local Xenova models
--    "Xenova/nomic-embed-text-v1": 768,
--    "Xenova/nomic-embed-text-v1-unsupervised": 768,
--    "Xenova/nomic-embed-text-v1-ablated": 768,
--    "Xenova/jina-embeddings-v2-base-en": 768,
--    "Xenova/jina-embeddings-v2-base-zh": 768,
--    "Xenova/jina-embeddings-v2-base-de": 768,
--    "Xenova/jina-embeddings-v2-small-en": 512,
--    "Xenova/all-MiniLM-L6-v2": 384,
--    "Xenova/all-MiniLM-L12-v2": 384,
--    "Xenova/all-mpnet-base-v2": 768,
--    "Xenova/bge-base-en-v1.5": 768,
--    "Xenova/bge-small-en-v1.5": 384,
--    "Xenova/bge-m3": 1024,
--    "Xenova/gte-small": 384,
--    "Xenova/GIST-small-Embedding-v0": 384,
--    "Xenova/text-embedding-ada-002": 1536,
--
--    // Other local / ONNX community models
--    "intfloat/multilingual-e5-large": 1024,
--    "intfloat/multilingual-e5-base": 768,
--    "intfloat/e5-large-v2": 1024,
--    "onnx-community/Qwen3-Embedding-0.6B-ONNX": 1024,
--
--    // OpenAI API models
--    "text-embedding-3-small": 1536,
--    "text-embedding-3-large": 3072,
--    "text-embedding-ada-002": 1536,
--
--    // Cohere API models
--    "embed-english-v3.0": 1024,
--    "embed-multilingual-v3.0": 1024,
--    "embed-english-light-v3.0": 384,
--    "embed-multilingual-light-v3.0": 384,
--
--    // Google API models
--    "text-embedding-004": 768,
--    "text-multilingual-embedding-002": 768,
--
--    // Voyage AI models
--    "voyage-3": 1024,
--    "voyage-3-lite": 512,
--    "voyage-code-3": 1024,
--  };
--  return dimensionMap[model] || 768;
-+  return EMBEDDING_MODEL_DIMENSIONS[model] || 768;
- }
+         for (const [, duplicates] of contentMap) {
+           if (duplicates.length > 1) {
+-            duplicates.sort((a, b) => Number(b.created_at) - Number(a.created_at));
++            duplicates.sort(
++              (a, b) =>
++                Number(b.is_pinned ?? 0) - Number(a.is_pinned ?? 0) ||
++                Number(b.created_at) - Number(a.created_at)
++            );
+             const toDelete = duplicates.slice(1);
  
- export function normalizeAutoCaptureMaxContextBytes(value: number): number {
+             for (const dup of toDelete) {
+               try {
+-                const hardDeleted = await tursoVectorSearch.deleteVector(db, String(dup.id));
++                const hardDeleted = await tursoVectorSearch.deleteVector(db, String(dup.id), {
++                  preservePinned: true,
++                });
+                 if (!hardDeleted) continue;
+                 await tursoShardManager.decrementVectorCount(shard.id);
+                 exactDeleted++;
+```
+
+**File**: `src/storage/turso/vector-search.ts` (modified, +22/-11)
+```diff
+@@ -416,31 +416,42 @@ export class TursoVectorSearch {
+    * already missing). Returns false when IdxDelete leaves the row in place —
+    * callers must not decrement vector counts. Active stuck rows are soft-deleted
+    * once so age cleanup stops retrying the same broken index key.
++   * With preservePinned, only an unpinned row deleted by this call returns true.
+    */
+-  async deleteVector(db: TursoDb, memoryId: string): Promise<boolean> {
++  async deleteVector(
++    db: TursoDb,
++    memoryId: string,
++    { preservePinned = false }: { preservePinned?: boolean } = {}
++  ): Promise<boolean> {
+     try {
+-      await db.run(`DELETE FROM memories WHERE id = ?`, [memoryId]);
+-      return true;
++      const deleted = await db.run(
++        `DELETE FROM memories WHERE id = ? AND (? = 0 OR COALESCE(is_pinned, 0) = 0)`,
++        [memoryId, Number(preservePinned)]
++      );
++      return !preservePinned || deleted > 0;
+     } catch (error) {
+       if (!isIdxDeleteMismatchError(error)) throw error;
+       // IdxDelete with the row still present means the DELETE rolled back.
+       const remaining = await db.get(`SELECT id, deleted_at FROM memories WHERE id = ?`, [
+         memoryId,
+       ]);
+-      if (!remaining) return true;
++      if (!remaining) return !preservePinned;
+ 
+       // Quarantine active rows so age-based cleanup stops re-hitting the same key.
+       if (remaining.deleted_at == null) {
+         const now = Date.now();
+         try {
+-          await db.run(
+-            `UPDATE memories SET deleted_at = ?, updated_at = ? WHERE id = ? AND deleted_at IS NULL`,
+-            [now, now, memoryId]
++          const quarantined = await db.run(
++            `UPDATE memories SET deleted_at = ?, updated_at = ?
++             WHERE id = ? AND deleted_at IS NULL AND (? = 0 OR COALESCE(is_pinned, 0) = 0)`,
++            [now, now, memoryId, Number(preservePinned)]
+           );
+-          log("deleteVector: IdxDelete quarantined active row via soft-delete", {
+-            memoryId,
+-            error: String(error),
+-          });
++          if (quarantined > 0) {
++            log("deleteVector: IdxDelete quarantined active row via soft-delete", {
++              memoryId,
++              error: String(error),
++            });
++          }
+         } catch (quarantineError) {
+           log("deleteVector: IdxDelete quarantine failed", {
+             memoryId,
+```
+
+**File**: `tests/storage/turso-dedup-extract.test.ts` (modified, +72/-2)
+```diff
+@@ -1,14 +1,30 @@
+-import { describe, expect, it, afterEach } from "bun:test";
++import { describe, expect, it, afterEach, beforeEach } from "bun:test";
+ import { mkdtempSync } from "node:fs";
+ import { join } from "node:path";
+ import { tmpdir } from "node:os";
+ import { cleanupTursoTestDirectory } from "./turso-test-utils.js";
+ 
+ describe("turso dedup vector_extract", () => {
+   let baseDir: string;
++  let resetConfig: () => void;
++
++  beforeEach(async () => {
++    const { CONFIG } = await import("../../src/config.js");
++    const previous = {
++      storagePath: CONFIG.storagePath,
++      embeddingDimensions: CONFIG.embeddingDimensions,
++      deduplicationEnabled: CONFIG.deduplicationEnabled,
++      deduplicationSimilarityThreshold: CONFIG.deduplicationSimilarityThreshold,
++    };
++    resetConfig = () => Object.assign(CONFIG, previous);
++  });
+ 
+   afterEach(async () => {
+-    await cleanupTursoTestDirectory(baseDir);
++    try {
++      await cleanupTursoTestDirectory(baseDir);
++    } finally {
++      resetConfig();
++    }
+   });
+ 
+   it("detects near-duplicates using vector_extract JSON", async () => {
+@@ -66,4 +82,58 @@ describe("turso dedup vector_extract", () => {
+     // Near-dup group should be detected when vectors are highly similar
+     expect(result.nearDuplicateGroups.length).toBeGreaterThanOrEqual(1);
+   });
++
++  it("keeps pinned exact duplicates when a newer unpinned copy exists", async () => {
++    baseDir = mkdtempSync(join(tmpdir(), "turso-dedup-pinned-"));
++
++    const { CONFIG } = await import("../../src/config.js");
++    CONFIG.storagePath = baseDir;
++    CONFIG.embeddingDimensions = 8;
++    CONFIG.deduplicationEnabled = true;
++
++    const { tursoConnectionManager } =
++      await import("../../src/storage/turso/connection-manager.js");
++    const { tursoShardManager } = await import("../../src/storage/turso/shard-manager.js");
++    const { tursoVectorSearch } = await import("../../src/storage/turso/vector-search.js");
++    const { handleRunDeduplication } = await import("../../src/server/api-handlers.js");
++
++    const scopeHash = "f1f2f3f4f5f67890";
++    const containerTag = `opencode_project_${scopeHash}`;
++    const shard = await tursoShardManager.createShard("project", scopeHash, 0);
++    const db = await tursoConnectionManager.getConnection(shard.dbPath);
++    const vector = new Float32Array([1, 0, 0, 0, 0, 0, 0, 0]);
++    const now = Date.now();
++    const records = [
++      ["pinned-old", "Keep this fact", true],
++      ["pinned", "Keep this fact", true],
++      ["unpinned", "Keep this fact", false],
++      ["previous", "Another fact", false],
++      ["latest", "Another fact", false],
++    ] as const;
++    for (const [offset, [id, content, pinned]] of records.entries()) {
++      await tursoVectorSearch.insertVector(db, {
++        id,
++        content,
++        vector,
++        containerTag,
++        createdAt: now + offset,
++        updatedAt: now + offset,
++      });
++      await tursoShardManager.incrementVectorCount(shard.id);
++      if (pinned) await tursoVectorSearch.pinMemory(db, id);
++    }
++
++    const result = await handleRunDeduplication();
++    const remaining = await tursoVectorSearch.getAllMemories(db);
++
++    expect(remaining.map((row) => [row.id, row.is_pinned])).toEqual([
++      ["latest", 0],
++      ["pinned", 1],
++      ["pinned-old", 1],
++    ]);
++    expect(result).toMatchObject({
++      success: true,
++      data: { exactDuplicatesDeleted: 2, nearDuplicateGroups: [] },
++    });
++  });
+ });
 ```
 
 ---
 
-### Incident Patch 3: `937467b8` (2026-12-07)
-**Commit Message**: fix(test): stop CI pollution from shard rotation and mocked CONFIG
+### Incident Patch 2: `5c9ee9d9` (2026-12-11)
+**Commit Message**: Merge pull request #567 from tickernelz/fix/editor-test-types
 
-Restore maxVectorsPerShard after rotation tests, keep known embedding basenames off the mocked config module, and no-op exclusive storage wait when storagePath is unset.
+fix(test): resolve provider test type errors
 
-**File**: `src/config.ts` (modified, +0/-12)
+**File**: `docs/MIGRATION-3.0.md` (removed, +0/-84)
 ```diff
-@@ -1270,18 +1270,6 @@ const EMBEDDING_MODEL_DIMENSIONS: Readonly<Record<string, number>> = {
-   "voyage-code-3": 1024,
- };
- 
--/**
-- * Lowercased basenames of known Hugging Face (`org/name`) embedding models.
-- * API-only names without `/` are excluded so local Xenova ids are not treated
-- * as the same vector space as remote API models that share a basename.
-- */
--export const KNOWN_EMBEDDING_MODEL_BASENAMES: ReadonlySet<string> = new Set(
--  Object.keys(EMBEDDING_MODEL_DIMENSIONS)
--    .filter((id) => id.includes("/"))
--    .map((id) => id.slice(id.lastIndexOf("/") + 1).toLowerCase())
--    .filter(Boolean)
--);
+@@ -1,84 +0,0 @@
+-# Migrating to opencode-mem 3.0
 -
- function getEmbeddingDimensions(model: string): number {
-   return EMBEDDING_MODEL_DIMENSIONS[model] || 768;
- }
+-Breaking changes for the 3.0 cut. Read this before upgrading from 2.x.
+-
+-## Prerequisites
+-
+-1. OpenCode **v2** is required (`@opencode/plugin`). The V1 plugin API is gone.
+-2. Prefer **`opencode-mem@3`** (or `opencode-mem@3.0.1+`). From **3.0.1**, startup runs the same libSQL/DiskANN → Turso conversion that 2.x used, so a direct jump from 2.x is supported — there is no “run the latest 2.x once first” step. Pin `opencode-mem@2` / `opencode-mem@latest-2` only if you intentionally stay on the 2.x line.
+-
+-## Auto-update and majors
+-
+-Two separate updaters:
+-
+-- **OpenCode host:** a plugin entry `opencode-mem@latest` (or a semver range) is checked on startup and about every 24 hours, then installed and hot-reloaded — including across majors. That path ignores `autoUpdate` in `opencode-mem.jsonc`. Prefer `opencode-mem@3` so the host stays on 3.x; use an exact pin (for example `opencode-mem@3.0.4`) to disable host auto-install.
+-- **Plugin `autoUpdate` (default `true`):** only clears OpenCode’s cached install for a newer **same-major** npm release (`3.x→3.y`) and asks for a restart. It does not keep `@latest` on an older major.
+-
+-Deliberate upgrade:
+-
+-1. Point the host at `opencode-mem@3` / `@3` (or a pinned 3.x version) and restart.
+-2. Clean OpenCode's cached package if needed, e.g. remove `~/.cache/opencode/**/opencode-mem@*` wrappers after switching the plugin spec.
+-
+-## Config removals / renames
+-
+-| Before (2.x)                                                                  | After (3.0)                                                                                                                                                     |
+-| ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+-| `chatMessage.injectOn`                                                        | Removed — context refreshes on every authored turn                                                                                                              |
+-| `chatMessage.recall: "recent"`                                                | Use `"relevant"` or `"both"` (warns, then falls back to `"relevant"`)                                                                                           |
+-| `maxProfileItems`, `userProfileDisplayPreferences` / `Patterns` / `Workflows` | Removed (ignored with a warning)                                                                                                                                |
+-| `memoryProvider: "uberllm"`                                                   | Removed — use `"openai-chat"` with your endpoint, model, and API key, or a `memoryProviders` entry                                                              |
+-| `memoryProvider: "google-gemini"`                                             | Removed — use a supported `memoryProvider` mode or a `memoryProviders` entry                                                                                    |
+-| Embedding key via bare `OPENAI_API_KEY`                                       | Set `embeddingApiKey` explicitly (`env://…` / literal / `file://…`)                                                                                             |
+-| `embeddingIdleTimeoutMs` default `0`                                          | Default `600000` (10 minutes)                                                                                                                                   |
+-| `embeddingUseTaskPrefixes` default `false`                                    | Default `true` (Nomic). Web UI detects the prefix/config fingerprint mismatch and offers re-embed; set `false` to keep old unprefixed vectors without migrating |
+-
+-`databaseEncryptionEnabled` remains **opt-in** (`false` by default). If you enable encryption on an already-modern Turso store, 3.0 preserves `session_id`, soft-deleted trash (`deleted_at`), and the schema `user_version` watermark. Interrupted encrypt swaps are recovered from a `.encrypt-swap.json` journal on the next startup (same idea as re-embed).
+-
+-Shard **open** failures (locks, wrong encryption key, corrupt files) still surface as startup errors. Pending migration sidecars / non-Turso vector shapes are converted by the restored legacy migrator on first 3.0.1+ boot.
+-
+-## Package exports
+-
+-| Export     | 3.0                                      |
+-| ---------- | ---------------------------------------- |
+-| `.`        | Native plugin entry (only plugin export) |
+-| `./v2`     | **Removed** — use `opencode-mem` / `.`   |
+-| `./server` | Already removed                          |
+-| `./tags`   | Unchanged → `dist/memory/tags.js`        |
+-| `./tui`    | Unchanged                                |
+-
+-## Web API
+-
+-All REST routes are under **`/api/v2
 ```
 
-**File**: `src/embedding/embedding-config-fingerprint.ts` (modified, +30/-1)
+**File**: `tests/ai/ai-provider-config.test.ts` (modified, +4/-4)
 ```diff
-@@ -1,4 +1,4 @@
--import { CONFIG, KNOWN_EMBEDDING_MODEL_BASENAMES } from "../config.js";
-+import { CONFIG } from "../config.js";
+@@ -142,7 +142,7 @@ describe("AI provider config", () => {
  
- /** Fields that define the embedding vector space (persisted + cache key). */
- export type EmbeddingConfigFingerprintParts = {
-@@ -31,6 +31,35 @@ const EMBEDDING_MODEL_MIRROR_ORGS = new Set([
-   "onnx-community",
- ]);
+   it.each([undefined, "   "])("omits Authorization for a loopback key of %j", async (key) => {
+     let headers: Headers | undefined;
+-    globalThis.fetch = (async (_input: RequestInfo | URL, init?: RequestInit) => {
++    globalThis.fetch = (async (_input: Parameters<typeof fetch>[0], init?: RequestInit) => {
+       headers = new Headers(init?.headers);
+       return new Response("Bad request", { status: 400 });
+     }) as typeof fetch;
+@@ -183,7 +183,7 @@ describe("AI provider config", () => {
  
-+/**
-+ * Lowercased basenames of known Hugging Face (`org/name`) embedding models.
-+ * Kept here (not on `config.js`) so test `mock.module` stubs for CONFIG do not
-+ * break fingerprint imports. API-only names without `/` are excluded.
-+ */
-+const KNOWN_EMBEDDING_MODEL_BASENAMES: ReadonlySet<string> = new Set(
-+  [
-+    "nomic-embed-text-v1",
-+    "nomic-embed-text-v1-unsupervised",
-+    "nomic-embed-text-v1-ablated",
-+    "jina-embeddings-v2-base-en",
-+    "jina-embeddings-v2-base-zh",
-+    "jina-embeddings-v2-base-de",
-+    "jina-embeddings-v2-small-en",
-+    "all-minilm-l6-v2",
-+    "all-minilm-l12-v2",
-+    "all-mpnet-base-v2",
-+    "bge-base-en-v1.5",
-+    "bge-small-en-v1.5",
-+    "bge-m3",
-+    "gte-small",
-+    "gist-small-embedding-v0",
-+    "text-embedding-ada-002",
-+    "multilingual-e5-large",
-+    "multilingual-e5-base",
-+    "e5-large-v2",
-+    "qwen3-embedding-0.6b-onnx",
-+  ].map((id) => id.toLowerCase())
-+);
- /**
-  * Stable fingerprint for embedding config. Changing any field that alters the
-  * vector space (model, dims, pooling, prefixes, dtype) invalidates caches and
+   it("omits temperature for openai-chat when memoryTemperature is false", async () => {
+     let capturedBody: Record<string, unknown> | undefined;
+-    globalThis.fetch = (async (_input: RequestInfo | URL, init?: RequestInit) => {
++    globalThis.fetch = (async (_input: Parameters<typeof fetch>[0], init?: RequestInit) => {
+       capturedBody = JSON.parse(String(init?.body ?? "{}"));
+       return {
+         ok: false,
+@@ -211,7 +211,7 @@ describe("AI provider config", () => {
+ 
+   it("uses provided temperature for openai-chat when explicitly configured", async () => {
+     let capturedBody: Record<string, unknown> | undefined;
+-    globalThis.fetch = (async (_input: RequestInfo | URL, init?: RequestInit) => {
++    globalThis.fetch = (async (_input: Parameters<typeof fetch>[0], init?: RequestInit) => {
+       capturedBody = JSON.parse(String(init?.body ?? "{}"));
+       return {
+         ok: false,
+@@ -298,7 +298,7 @@ describe("AI provider config", () => {
+ 
+   it("never sends temperature for openai-responses", async () => {
+     let capturedBody: Record<string, unknown> | undefined;
+-    globalThis.fetch = (async (_input: RequestInfo | URL, init?: RequestInit) => {
++    globalThis.fetch = (async (_input: Parameters<typeof fetch>[0], init?: RequestInit) => {
+       capturedBody = JSON.parse(String(init?.body ?? "{}"));
+       return {
+         ok: false,
 ```
 
-**File**: `src/storage/turso/storage-handoff.ts` (modified, +4/-1)
+**File**: `tests/ai/memory-provider-registry.test.ts` (modified, +3/-1)
 ```diff
-@@ -49,7 +49,10 @@ export async function waitForExclusiveStorageAccess(
+@@ -73,7 +73,9 @@ describe("memoryProviders user registry", () => {
+     expect(providerConfig.apiKey).toBe("sk-custom");
  
-   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
-   const intervalMs = options.intervalMs ?? DEFAULT_INTERVAL_MS;
--  const probe = pickProbeDb(CONFIG.storagePath);
-+  // Tests often mock CONFIG with isConfigured() true but no storagePath.
-+  const storagePath = CONFIG.storagePath;
-+  if (typeof storagePath !== "string" || !storagePath) return;
-+  const probe = pickProbeDb(storagePath);
-   if (!probe) return;
- 
-   const encryption = resolveDatabaseEncryption();
+     const provider = AIProviderFactory.createProvider("my-gateway", providerConfig);
+-    expect(provider).toBeInstanceOf(PresetOpenAIChatProvider);
++    if (!(provider instanceof PresetOpenAIChatProvider)) {
++      throw new Error("Expected the registered OpenAI Chat provider");
++    }
+     expect(provider.getProviderName()).toBe("my-gateway");
+     expect(provider.resolveEndpoint()).toBe("https://llm.example.com/v1");
+     expect(provider.resolveModel()).toBe("vendor/fast");
 ```
 
-**File**: `tests/storage/storage-handoff.test.ts` (modified, +9/-0)
+**File**: `tests/shared/config-resolution.test.ts` (modified, +18/-19)
 ```diff
-@@ -42,6 +42,15 @@ describe("waitForExclusiveStorageAccess", () => {
-     expect(Date.now() - started).toBeLessThan(500);
+@@ -74,7 +74,7 @@ describe("project-scoped config resolution", () => {
    });
  
-+  it("no-ops when storagePath is missing (mocked CONFIG)", async () => {
-+    await withStorage();
-+    const { CONFIG } = await import("../../src/config.js");
-+    CONFIG.storagePath = undefined as unknown as string;
-+    const { waitForExclusiveStorageAccess } =
-+      await import("../../src/storage/turso/storage-handoff.js");
-+    await waitForExclusiveStorageAccess({ timeoutMs: 2000, yieldTurns: 0 });
-+  });
-+
-   it("yields event-loop turns before probing", async () => {
-     await withStorage();
-     const { waitForExclusiveStorageAccess } =
-```
-
-**File**: `tests/storage/turso-shard-rotation.test.ts` (modified, +21/-0)
-```diff
-@@ -6,14 +6,27 @@ import { cleanupTursoTestDirectory } from "./turso-test-utils.js";
+   it("uses global config when no project config exists", () => {
+-    existsSpy = spyOn(fs, "existsSync").mockImplementation((p) => {
++    existsSpy = spyOn(fs, "existsSync").mockImplementation((p: unknown) => {
+       const path = normalizePath(p);
+       return path.includes(".config/opencode/opencode-mem");
+     });
+@@ -87,7 +87,7 @@ describe("project-scoped config resolution", () => {
  
- describe("turso shard rotation", () => {
-   let baseDir: string;
-+  let restoreConfig: (() => void) | undefined;
+   it("project config overrides global config", () => {
+     existsSpy = spyOn(fs, "existsSync").mockReturnValue(true);
+-    readSpy = spyOn(fs, "readFileSync").mockImplementation((p) => {
++    readSpy = spyOn(fs, "readFileSync").mockImplementation((p: unknown) => {
+       const path = normalizePath(p);
+       if (path.includes(".opencode/opencode-mem")) {
+         return JSON.stringify({
+@@ -129,7 +129,7 @@ describe("project-scoped config resolution", () => {
  
-   afterEach(async () => {
-+    restoreConfig?.();
-+    restoreConfig = undefined;
-     await cleanupTursoTestDirectory(baseDir);
+   it("keeps automatic cleanup policy under global configuration", () => {
+     existsSpy = spyOn(fs, "existsSync").mockReturnValue(true);
+-    readSpy = spyOn(fs, "readFileSync").mockImplementation((p) => {
++    readSpy = spyOn(fs, "readFileSync").mockImplementation((p: unknown) => {
+       const path = normalizePath(p);
+       if (path.includes(".opencode/opencode-mem")) {
+         return JSON.stringify({
+@@ -153,7 +153,7 @@ describe("project-scoped config resolution", () => {
    });
  
-   it("marks a full shard read-only and creates the next shard", async () => {
-     baseDir = mkdtempSync(join(tmpdir(), "turso-rotation-"));
-     const { CONFIG } = await import("../../src/config.js");
-+    const previous = {
-+      storagePath: CONFIG.storagePath,
-+      embeddingDimensions: CONFIG.embeddingDimensions,
-+      maxVectorsPerShard: CONFIG.maxVectorsPerShard,
-+    };
-+    restoreConfig = () => {
-+      CONFIG.storagePath = previous.storagePath;
-+      CONFIG.embeddingDimensions = previous.embeddingDimensions;
-+      CONFIG.maxVectorsPerShard = previous.maxVectorsPerShard;
-+    };
-     CONFIG.storagePath = baseDir;
-     CONFIG.embeddingDimensions = 4;
-     CONFIG.maxVectorsPerShard = 1;
-@@ -49,6 +62,14 @@ describe("turso shard rotation", () => {
-   it("blocks writes while a migration operation owns the storage lock", async () => {
-     baseDir = mkdtempSync(join(tmpdir(), "turso-operation-lock-"));
-     const { CONFIG } = await import("../../src/config.js");
-+    const previous = {
-+      storagePath: CONFIG.storagePath,
-+      embeddingDimensions: CONFIG.embeddingDimensions,
-+    };
-+    restoreConfig = () => {
-+      CONFIG.storagePath = previous.storagePath;
-+      CONFIG.embeddingDimensions = previous.embeddingDimensions;
-+    };
-     CONFIG.storagePath = baseDir;
-     CONFIG.embeddingDimensions = 4;
-     const { acquireTursoOperationLock } = await import("../../src/storage/turso/operation-lock.js");
+   it("uses safe cleanup defaults when only project cleanup settings exist", () => {
+-    existsSpy = spyOn(fs, "existsSync").mockImplementation((p) =>
++    existsSpy = spyOn(fs, "existsSync").mockImplementation((p: unknown) =>
+       normalizePath(p).includes("/my/project/.opencode/opencode-mem")
+     );
+     readSpy = spyOn(fs, "readFileSync").mockReturnValue(
+@@ -171,7 +171,7 @@ describe("project-scoped config resolution", () => {
+ 
+   it("rejects project embedding transport settings before they can inherit secrets", () => {
+     existsSpy = spyOn(fs, "existsSync").mockReturnValue(true);
+-    readSpy = spyOn(fs, "readFileSync").mockImplementation((p) => {
++    readSpy = spyOn(fs, "readFileSync").mockImplementation((p: unknown) => {
+       const path = normalizePath(p);
+       if (path.includes(".opencode/opencode-mem")) {
+         return JSON.stringify({
+@@ -188,7 +188,7 @@ describe("project-scoped config resolution", () => {
+ 
+   it("rejects project memory provider settings before they can reuse a global key", () => {
+     existsSpy = spyOn(fs, "existsSync").mockReturnValue(true);
+-    readSpy = spyOn(fs, "readFileSync").mockImplementation((p) => {
++    readSpy = spyOn(fs, "readFileSync").mockImplementation((p: unknown) => {
+       const path = normalizePath(p);
+       if (path.includes(".opencode/opencode-mem")) {
+         return JSON.stringify({
+@@ -210,7 +210,7 @@ describe("project-scoped config resolution", () => {
+     process.env.TEST_EMBEDDING_KEY = "global-embedding-secret";
+     process.env.TEST_MEMORY_KEY = "global-memory-secret";
+     existsSpy = spyOn(fs, "existsSync").mockReturnValue(true);
+-    readSpy = spyOn(fs, "readFileSync").mockImplementation((p) => {
++    readSpy = spyOn(fs, "readFileSync").mockImplementation((p: unknown) => {
+       const path = normalizePath(p);
+       if (path.includes(".opencode/opencode-mem")) {
+         return JSON.stringify({ opencodeModel: "project-model" }) as any;
+@@ -242,7 +242,7 @@ describe("project-scoped config resolution", () => {
+ 
+   it("shallow merge: project adds fields, global fields preserved when not overridden", () => {
+     existsSpy = spyOn(fs, "existsSync").mockReturnValue(true);
+-    readSpy = spyOn(fs, "readFileSync").mockImplementation((p) => {
++    readSpy = spyOn(fs, "readFileSync").mockImplementation((p: unknown) => {
+       const path = normalizePath(p);
+       if (path.includes(".opencode/opencode-mem")) {
+         return JSON.stringify({ opencodeProvider: "anthropic" }) as any;
+@@ -257,7 +257,7 @@ describe("project-scoped config resolution", () => {
+ 
+   it("deep-merges nested chatMessage, memory, compaction, and dreaming sections across global and project configs", () => {
+     existsSpy = spyOn(fs, "existsSync").mockReturnValue(true);
+-    readSpy = spyOn(fs, "readFileSync").mockImplementation((p) => {
++    readSpy = spyOn(fs, "readFileSync").mockImplementation((p: unknown) => {
+       const path = normalizePath(p);
+       if (path.includes(".opencode/opencode-mem")) {
+         return JSON.stringify({
+@@ -294,7 +294,7 @@ describe("project-scoped config resolution", () => {
+   });
+ 
+   it("parses opencodeVariant when set and treats blank values as unset", () => {
+-    existsSpy = spyOn(fs, "existsSync").mockImplementation((p) =>
++    existsSpy = spyOn(fs, "existsSync").mockImplementation((p: unknown) =>
+       normalizePath(p).includes(".config/opencode/opencode-mem")
+     );
+     readSpy = spyOn(fs, "readFileSync");
+@@ -330,7 +330,7 @@ describe("project-scoped config resolution", () => {
+   });
+ 
+   it("parses opencodeTime
+```
+
+---
+
+### Incident Patch 3: `4725c83d` (2026-12-11)
+**Commit Message**: docs: remove obsolete 3.0 migration guide
+
+**File**: `docs/MIGRATION-3.0.md` (removed, +0/-84)
+```diff
+@@ -1,84 +0,0 @@
+-# Migrating to opencode-mem 3.0
+-
+-Breaking changes for the 3.0 cut. Read this before upgrading from 2.x.
+-
+-## Prerequisites
+-
+-1. OpenCode **v2** is required (`@opencode/plugin`). The V1 plugin API is gone.
+-2. Prefer **`opencode-mem@3`** (or `opencode-mem@3.0.1+`). From **3.0.1**, startup runs the same libSQL/DiskANN → Turso conversion that 2.x used, so a direct jump from 2.x is supported — there is no “run the latest 2.x once first” step. Pin `opencode-mem@2` / `opencode-mem@latest-2` only if you intentionally stay on the 2.x line.
+-
+-## Auto-update and majors
+-
+-Two separate updaters:
+-
+-- **OpenCode host:** a plugin entry `opencode-mem@latest` (or a semver range) is checked on startup and about every 24 hours, then installed and hot-reloaded — including across majors. That path ignores `autoUpdate` in `opencode-mem.jsonc`. Prefer `opencode-mem@3` so the host stays on 3.x; use an exact pin (for example `opencode-mem@3.0.4`) to disable host auto-install.
+-- **Plugin `autoUpdate` (default `true`):** only clears OpenCode’s cached install for a newer **same-major** npm release (`3.x→3.y`) and asks for a restart. It does not keep `@latest` on an older major.
+-
+-Deliberate upgrade:
+-
+-1. Point the host at `opencode-mem@3` / `@3` (or a pinned 3.x version) and restart.
+-2. Clean OpenCode's cached package if needed, e.g. remove `~/.cache/opencode/**/opencode-mem@*` wrappers after switching the plugin spec.
+-
+-## Config removals / renames
+-
+-| Before (2.x)                                                                  | After (3.0)                                                                                                                                                     |
+-| ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+-| `chatMessage.injectOn`                                                        | Removed — context refreshes on every authored turn                                                                                                              |
+-| `chatMessage.recall: "recent"`                                                | Use `"relevant"` or `"both"` (warns, then falls back to `"relevant"`)                                                                                           |
+-| `maxProfileItems`, `userProfileDisplayPreferences` / `Patterns` / `Workflows` | Removed (ignored with a warning)                                                                                                                                |
+-| `memoryProvider: "uberllm"`                                                   | Removed — use `"openai-chat"` with your endpoint, model, and API key, or a `memoryProviders` entry                                                              |
+-| `memoryProvider: "google-gemini"`                                             | Removed — use a supported `memoryProvider` mode or a `memoryProviders` entry                                                                                    |
+-| Embedding key via bare `OPENAI_API_KEY`                                       | Set `embeddingApiKey` explicitly (`env://…` / literal / `file://…`)                                                                                             |
+-| `embeddingIdleTimeoutMs` default `0`                                          | Default `600000` (10 minutes)                                                                                                                                   |
+-| `embeddingUseTaskPrefixes` default `false`                                    | Default `true` (Nomic). Web UI detects the prefix/config fingerprint mismatch and offers re-embed; set `false` to keep old unprefixed vectors without migrating |
+-
+-`databaseEncryptionEnabled` remains **opt-in** (`false` by default). If you enable encryption on an already-modern Turso store, 3.0 preserves `session_id`, soft-deleted trash (`deleted_at`), and the schema `user_version` watermark. Interrupted encrypt swaps are recovered from a `.encrypt-swap.json` journal on the next startup (same idea as re-embed).
+-
+-Shard **open** failures (locks, wrong encryption key, corrupt files) still surface as startup errors. Pending migration sidecars / non-Turso vector shapes are converted by the restored legacy migrator on first 3.0.1+ boot.
+-
+-## Package exports
+-
+-| Export     | 3.0                                      |
+-| ---------- | ---------------------------------------- |
+-| `.`        | Native plugin entry (only plugin export) |
+-| `./v2`     | **Removed** — use `opencode-mem` / `.`   |
+-| `./server` | Already removed                          |
+-| `./tags`   | Unchanged → `dist/memory/tags.js`        |
+-| `./tui`    | Unchanged                                |
+-
+-## Web API
+-
+-All REST routes are under **`/api/v2
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #559** (2026-12-07): chore(release): 3.0.5 (@EyJunge1)
-- **PR #558** (2026-12-07): fix: harden hot-reload handoff and GUI after major updates (@EyJunge1)
-- **PR #557** (2026-12-07): fix(embedding): treat HF mirror model ids as the same fingerprint (@EyJunge1)
-- **PR #556** (2026-12-07): chore(deps): bump the minor-and-patch group across 2 directories with 11 updates (@dependabot[bot])
-- **PR #551** (2026-12-05): chore(release): 3.0.4 (@EyJunge1)
-- **PR #550** (2026-12-05): feat(ai): add Requesty memory provider preset (@EyJunge1)
+- **PR #568** (2026-12-11): chore(release): 3.1.0 (@EyJunge1)
+- **PR #567** (2026-12-11): fix(test): resolve provider test type errors (@EyJunge1)
+- **PR #566** (2026-12-11): refactor: retire OpenAI vendor presets and sort the skill library (@EyJunge1)
+- **PR #565** (closed): feat(ai): add Atlara memory provider preset (@sachinkrgarg)
+- **PR #564** (closed): feat(ai): add Nodecode memory provider preset (@ThomShark)
+- **PR #563** (closed): feat(ai): add Straitly memory provider preset (@HashimSyedUBC)
 
 ---
 
@@ -1880,47 +1628,31 @@ Restore maxVectorsPerShard after rotation tests, keep known embedding basenames 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. harden hot-reload handoff and GUI after major updates
+## X. Empirical Invariant Guard in README.md
 
 **RULE**:
-When implementing operations in `.github/i18n/README.ar.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tickernelz/opencode-mem. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tickernelz/opencode-mem. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `25728209`: harden hot-reload handoff and GUI after major updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1796558a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/i18n/README.ar.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  "plugins": ["opencode-mem@3"],
-استخدم `opencode-mem@3` ليبقى OpenCode على خط 3.x بدل `@latest`: يثبّت OpenCode
-نفسه المكونات المكتوبة `name@latest` (ونطاقات semver) ويعيد تحميلها ساخنًا عند
-البدء وكل نحو 24 ساعة، بما في ذلك عبر الإصدارات الرئيسية (`2.x` → `3.0`). مسار
-المضيف هذا **لا يقرأ** `autoUpdate` في `opencode-mem.jsonc`. للبقاء على 2.x
-استخدم `opencode-mem@2` أو `opencode-mem@latest-2`. إصدار دقيق مثل
-`opencode-mem@3.0.4` لا يسحبه OpenCode تلقائيًا.
-
-وبشكل منفصل، مع `autoUpdate: true` (الافتراضي) تحت غلاف OpenCode `@latest` /
-نطاق، يمسح المكون الإضافي ذلك المخزن المؤقت عند إصدار npm أحدث **لنفس الإصدار
-الرئيسي** ويطلب إعادة التشغيل. هذا الخيار لا يُبقي `@latest` على إصدار رئيسي
-أقدم. الأغلفة الدقيقة مثل `opencode-mem@3.0.4` لا يمسحها المكون أيضًا. تُهاجر
-المتاجر القديمة عند أول إقلاع 3.0.1+ — انظر
-[docs/MIGRATION-3.0.md](docs/MIGRATION-3.0.md).
-| `autoUpdate`                                                          | `true`                          | مسح مخزن OpenCode المؤقت لإصدار npm أحدث لنفس الإصدار الرئيسي (لا يمنع المضيف من اتباع `@latest` عبر الإصدارات الرئيسية).                                         |
+| `deduplicationEnabled` / `deduplicationSimilarityThreshold`           | `true` / `0.9`                  | Detect and remove duplicate memories. Pinned memories are kept.                                                                     |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  "plugins": ["opencode-mem@latest"],
-مع `@latest` (أو نطاق semver) و`autoUpdate: true` في `opencode-mem.jsonc` (الافتراضي)، يمسح المكون الإضافي تثبيت OpenCode المخزَّن مؤقتًا عندما يتوفر إصدار npm أحدث **لنفس الإصدار الرئيسي** ويطلب منك إعادة التشغيل. الإصدارات الرئيسية (مثل `2.x` → `3.0`) تُعلن دون تطبيق تلقائي — اقرأ [docs/MIGRATION-3.0.md](docs/MIGRATION-3.0.md) وشغِّل أحدث الإصدار الرئيسي السابق مرة واحدة قبل الترقية يدويًا. الإصدارات المثبتة مثل `opencode-mem@2.26.0` لا تُحدَّث تلقائيًا أبدًا.
-| `autoUpdate`                                                          | `true`                          | مسح التثبيت المخزّن مؤقتًا لـ OpenCode عند توفر إصدار npm أحدث لنفس الإصدار الرئيسي (الترقية الرئيسية يدوية).                                                       |
+| `deduplicationEnabled` / `deduplicationSimilarityThreshold`           | `true` / `0.9`                  | Detect and remove duplicate memories.                                                                                               |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `25728209` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1796558a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

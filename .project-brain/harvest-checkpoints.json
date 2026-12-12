@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T10:30:39.976Z",
+  "last_updated": "2026-12-12T10:45:19.885Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -815,14 +815,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-canberkkkkkk-ema-lightning",
-      "content_hash": "cff0a88617e27f010c8d3947eea4d459de557215fd7a92ce269cf72549ab97ad",
-      "verified_at": "2026-12-11T08:59:27.741Z",
+      "content_hash": "03015ccce70b94d3feacd0e9ce6b0691237bc08dcb88d7ddf970afb52c82d27b",
+      "verified_at": "2026-12-12T10:45:04.750Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T08:59:27.741Z"
+      "last_updated": "2026-12-12T10:45:04.750Z"
     },
     "google/embeddinggemma-2": {
       "repository": "google/embeddinggemma-2",
@@ -2198,14 +2198,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tickernelz-opencode-mem",
-      "content_hash": "23cccea9c93fc14ddd6cf0ec9021aee60cfc18072ba4cd4d237cef1861ffbe61",
-      "verified_at": "2026-12-08T05:12:08.216Z",
+      "content_hash": "26d0111ac3b13039e06e389eacf00de59e296bc1ff6a7e5b387a3b4c088ca26a",
+      "verified_at": "2026-12-12T10:45:19.884Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T05:12:08.216Z"
+      "last_updated": "2026-12-12T10:45:19.884Z"
     },
     "autotrust/JEV-35B-NVFP4": {
       "repository": "autotrust/JEV-35B-NVFP4",
@@ -10581,14 +10581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jhspetersson-fselect",
-      "content_hash": "b26e712216d25bba5c855694f7b682650c556160074d7e54d6654c19fe959a3c",
-      "verified_at": "2026-11-29T10:51:22.855Z",
+      "content_hash": "abf9c205cb5b714c293f4c52e6e1cfa9efec879f1a199dc53399853ddfdf5f81",
+      "verified_at": "2026-12-12T10:45:07.586Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T10:51:22.855Z"
+      "last_updated": "2026-12-12T10:45:07.586Z"
     },
     "mikepenz/AboutLibraries": {
       "repository": "mikepenz/AboutLibraries",
@@ -10896,14 +10896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tencent-tds-kuiklyui",
-      "content_hash": "3c45143eddf9fb4e89aa225be968a6a6d8c8f314d20e761c811d6f75c980db72",
-      "verified_at": "2026-12-10T07:23:30.569Z",
+      "content_hash": "1abadd8562b352acf51d7b6041acbcdb425d975a788ffcca661f3a47e37ddd66",
+      "verified_at": "2026-12-12T10:45:14.666Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T07:23:30.569Z"
+      "last_updated": "2026-12-12T10:45:14.666Z"
     },
     "SeaQL/sea-orm": {
       "repository": "SeaQL/sea-orm",

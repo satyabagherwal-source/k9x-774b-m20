@@ -18376,3 +18376,7 @@
 | `CYCLE-20261212-XLGX` | `2026-12-12T10:30:34.737Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13564` | Yes (`d093b7f2...`) |
 | `CYCLE-20261212-XPF1` | `2026-12-12T10:30:39.853Z` | `Open-Source-Legal/OpenContracts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13668` | Yes (`e94b6130...`) |
 | `CYCLE-20261212-XPI0` | `2026-12-12T10:30:39.960Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13668` | Yes (`f7ddf17c...`) |
+| `CYCLE-20261212-G8RH` | `2026-12-12T10:45:04.733Z` | `canberkkkkkk/ema-lightning` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-canberkkkkkk-ema-lightning-learnings.md` | Yes (`03015ccc...`) |
+| `CYCLE-20261212-GAY8` | `2026-12-12T10:45:07.568Z` | `jhspetersson/fselect` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13669` | Yes (`abf9c205...`) |
+| `CYCLE-20261212-GGEX` | `2026-12-12T10:45:14.649Z` | `Tencent-TDS/KuiklyUI` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13670` | Yes (`1abadd85...`) |
+| `CYCLE-20261212-GKFU` | `2026-12-12T10:45:19.866Z` | `tickernelz/opencode-mem` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7277` | Yes (`26d0111a...`) |

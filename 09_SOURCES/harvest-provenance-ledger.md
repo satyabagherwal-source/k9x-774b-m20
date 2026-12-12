@@ -18409,3 +18409,7 @@ Every entry in this ledger must capture:
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `03665261` | Multi-dimensional audit evidence | 2026-12-12T10:30:34.744Z |
 | `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `5ae9e6d9` | Multi-dimensional audit evidence | 2026-12-12T10:30:39.859Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `13346c24` | Multi-dimensional audit evidence | 2026-12-12T10:30:39.966Z |
+| `learn-huggingface-canberkkkkkk-ema-lightning` | `https://huggingface.co/canberkkkkkk/ema-lightning` | `hf-canberk` | Multi-dimensional audit evidence | 2026-12-12T10:45:04.738Z |
+| `learn-github-jhspetersson-fselect` | `https://github.com/jhspetersson/fselect` | `633018cd` | Multi-dimensional audit evidence | 2026-12-12T10:45:07.574Z |
+| `learn-github-tencent-tds-kuiklyui` | `https://github.com/Tencent-TDS/KuiklyUI` | `96724449` | Multi-dimensional audit evidence | 2026-12-12T10:45:14.654Z |
+| `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `56ae92a4` | Multi-dimensional audit evidence | 2026-12-12T10:45:19.872Z |

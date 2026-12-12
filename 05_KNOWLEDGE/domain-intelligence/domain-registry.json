@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T10:30:48.041Z",
+  "last_updated": "2026-12-12T10:45:28.280Z",
   "total_records": 3908,
   "domains": {
     "A": {
@@ -18781,8 +18781,8 @@
       "title": "Research & Knowledge Intelligence: canberkkkkkk/ema-lightning Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-canberkkkkkk-ema-lightning-research-knowledge-intelligence-canberkkkkkk-ema-l.md",
       "repository": "canberkkkkkk/ema-lightning",
-      "content_hash": "d462b979601df469a2cb5e8ded1fa1a859a79fcf8cbde4c9ab0b58203f1eeb2e",
-      "created_at": "2026-12-06T03:15:26.787Z"
+      "content_hash": "a85bc666192601a0cd64186e10e9cb638799bb049fff5c34c093596eee7904ef",
+      "created_at": "2026-12-12T10:45:05.189Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-core-invariants",
@@ -18859,8 +18859,8 @@
       "title": "Research & Knowledge Intelligence: hf-canberkkkkkk-ema-lightning-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-canberkkkkkk-ema-lightning-learnings-research-knowledge-intelligence-hf-canbe.md",
       "repository": "hf-canberkkkkkk-ema-lightning-learnings",
-      "content_hash": "eef8cb801ba4ece1695a0660a8917044caea09f5407fc8421a118e9a2255bfd0",
-      "created_at": "2026-12-06T03:15:40.932Z"
+      "content_hash": "d767c096ce5339653e3ef3d0e77f5437285f819165a6410ab13a8647b01051ab",
+      "created_at": "2026-12-12T10:45:26.497Z"
     },
     "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-learnings-core-invariants",
@@ -29681,8 +29681,8 @@
       "title": "Technical Construction Intelligence: tickernelz/opencode-mem Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tickernelz-opencode-mem-technical-construction-intelligence-tickernelz-opencode-.md",
       "repository": "tickernelz/opencode-mem",
-      "content_hash": "494856fa9cfa68eb4213c091901ed59035688d33324b93c43919c69a5fcd8cfb",
-      "created_at": "2026-12-08T05:12:08.993Z"
+      "content_hash": "ad9fef1d00e3491178ed12964c5f5cb31b7dcc92bac9f00c356de89aeb4f95d2",
+      "created_at": "2026-12-12T10:45:20.701Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-l": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-l",
@@ -31795,8 +31795,8 @@
       "title": "Architecture Intelligence: Tencent-TDS/KuiklyUI Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tencent-tds-kuiklyui-architecture-intelligence-tencent-tds-kuiklyui-core-invaria.md",
       "repository": "Tencent-TDS/KuiklyUI",
-      "content_hash": "a5739457e4782d8259d60bb8fea7b626c3b7341768e510cea913032101ff8ee8",
-      "created_at": "2026-12-10T07:23:31.162Z"
+      "content_hash": "74cb44a1cab3ea1e52fc7c4a04b0b72ee8581ac4afe7bd2a21f157c77c6e7b3b",
+      "created_at": "2026-12-12T10:45:15.454Z"
     },
     "domain_intelligence-architecture-intelligence-tencent-tds-kuiklyui-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tencent-tds-kuiklyui-learnings-core-invariants",
@@ -31804,8 +31804,8 @@
       "title": "Architecture Intelligence: tencent-tds-kuiklyui-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tencent-tds-kuiklyui-learnings-architecture-intelligence-tencent-tds-kuiklyui-le.md",
       "repository": "tencent-tds-kuiklyui-learnings",
-      "content_hash": "a084e612bd4aa7f6c32c7ed7e62a4c7217b0fda3921edfee5c3fb11e1e69f476",
-      "created_at": "2026-12-10T07:23:40.936Z"
+      "content_hash": "c0fc80bec040e4aaa8bbcaa76aa45c939d4a561961882c7288ef69235a1fa3d2",
+      "created_at": "2026-12-12T10:45:28.280Z"
     },
     "domain_intelligence-architecture-intelligence-1jehuang-jcode-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-1jehuang-jcode-core-invariants",
@@ -38523,8 +38523,8 @@
       "title": "Quality & Verification Intelligence: jhspetersson/fselect Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-jhspetersson-fselect-quality-verification-intelligence-jhspetersson-fselect-core.md",
       "repository": "jhspetersson/fselect",
-      "content_hash": "d4001447fdf27d6526324a8cf8198aeb2208a12767798fbec711d228aa373a34",
-      "created_at": "2026-11-29T10:51:23.484Z"
+      "content_hash": "fee710132bcdbb7131798bfdb692b1d47ebb86cee6c643dce6509a9ff727d534",
+      "created_at": "2026-12-12T10:45:08.415Z"
     },
     "domain_intelligence-quality-verification-intelligence-jhspetersson-fselect-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-jhspetersson-fselect-learnings-core-invariants",
@@ -38532,8 +38532,8 @@
       "title": "Quality & Verification Intelligence: jhspetersson-fselect-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-jhspetersson-fselect-learnings-quality-verification-intelligence-jhspetersson-fs.md",
       "repository": "jhspetersson-fselect-learnings",
-      "content_hash": "9f325807061bc4c6a0c8bedf8512e0955fd05748d0a8d35a47640b48d9f83b2c",
-      "created_at": "2026-11-29T10:56:28.718Z"
+      "content_hash": "c21eb9b88d465c3bff00c496e67f6bc06cd42a1b1da730d8816e4e871eb3fdc1",
+      "created_at": "2026-12-12T10:45:25.328Z"
     },
     "domain_intelligence-quality-verification-intelligence-solidjs-solid-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-solidjs-solid-core-invariants",
