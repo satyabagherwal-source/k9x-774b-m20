@@ -1135,8 +1135,8 @@
     "sourceUrl": "https://huggingface.co/FacebookAI/xlm-roberta-base",
     "sourceVersion": "hf-facebookai-xlm-roberta-base",
     "license": "Open-Source",
-    "contentHash": "068338727881689ea2c399ac3183b1a113c030eaf6caa4c6db0f755f03c3ee21",
-    "lastHarvestedAt": "2026-12-11T04:29:32.450Z",
+    "contentHash": "1b80c8212a61db685a2fe037ababae1801a4c1b6057c9120765d346c91cd2698",
+    "lastHarvestedAt": "2026-12-12T05:57:25.510Z",
     "learningId": "learn-huggingface-facebookai-xlm-roberta-base"
   },
   "hf-openai-community-gpt2": {
@@ -5323,10 +5323,10 @@
     "repository": "yugabyte/yugabyte-db",
     "platform": "github",
     "sourceUrl": "https://github.com/yugabyte/yugabyte-db",
-    "sourceVersion": "6bd64a90",
+    "sourceVersion": "c6680ca7",
     "license": "NOASSERTION",
-    "contentHash": "108a83f665efed2d27ecb9159a94292c3f69e902cb8d1e23c791c593c7605526",
-    "lastHarvestedAt": "2026-12-10T03:22:40.723Z",
+    "contentHash": "0a0bfcd1b1c0de10e201afd2a08c8035274b95ba6956c559d5923b25785a0067",
+    "lastHarvestedAt": "2026-12-12T05:57:41.300Z",
     "learningId": "learn-github-yugabyte-yugabyte-db"
   },
   "react95-react95": {
@@ -6303,10 +6303,10 @@
     "repository": "open-ani/animeko",
     "platform": "github",
     "sourceUrl": "https://github.com/open-ani/animeko",
-    "sourceVersion": "3271c71e",
+    "sourceVersion": "61d79bcb",
     "license": "AGPL-3.0",
-    "contentHash": "01988ed27bbceb264f91e5c38d93f618c1c46b44d4e9e0ca7036c64c34345f5d",
-    "lastHarvestedAt": "2026-12-10T03:22:31.105Z",
+    "contentHash": "64cf96978143f9cc1d9f21b762a052fc0209efe8464765fe3ff6d0ca30c90dfe",
+    "lastHarvestedAt": "2026-12-12T05:57:33.824Z",
     "learningId": "learn-github-open-ani-animeko"
   },
   "k3s-io-k3s": {

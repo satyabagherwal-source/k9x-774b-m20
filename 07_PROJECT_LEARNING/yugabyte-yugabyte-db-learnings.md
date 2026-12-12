@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source**: github ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
-> **Source Version**: `6bd64a90`  
+> **Source Version**: `c6680ca7`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T03:22:39.044Z  
+> **Timestamp**: 2026-12-12T05:57:40.658Z  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T03:22:39.038Z  
+> **Harvest Timestamp**: 2026-12-12T05:57:40.654Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10689 stars
+- **Stars / Engagement**: 10692 stars
 
 ---
 
@@ -2243,13 +2243,13 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40755** (2026-12-09): **[BACKPORT 2026.2.0][PLAT-24453] YBA: Universe create fails on providers with a custom software home**
-  *Symptoms*: Original commit: 879696c6 / #40739  ## Summary **Disabling the earlyoom feature by default, it could still be turned on manually**  Every universe create on a provider whose software home (ybHomeDir) is not /home/yugabyte fails at node provisioning (YNPProvisioning). The earlyoom config is written under /home/yugabyte instead of the provider's home, and the YNP precheck then cannot find it. The installer runs the config script as the yugabyte user without passing the home (managed/node-agent/resources/earlyoom-installer.sh): ``` su - yugabyte -c "DBUS_SESSION_BUS_ADDRESS=... $BIN_DIR/configure_earlyoom_service.sh -a $ACTION -c \"$EARLYOOM_ARGS\"" ``` YB_HOME_DIR is not exported, and su - resets the environment anyway.  ## Changes When `YB_HOME_DIR` isn't set, the script now works out the home dir from its own location. It is always installed in `<home dir>/bin`. A `YB_HOME_DIR` that is set still wins.   ## Test plan: Create a universe with custom home dir Verify that earlyoom installation is successful
+- **Issue #40871** (2026-12-11): **[YSQL] Derive key access conditions from simple integer CASE filters**
+  *Symptoms*: Jira Link: [DB-27644](https://yugabyte.atlassian.net/browse/DB-27644) ### Description  ## Version  Tested on YugabyteDB 2026.1.3.2-b0, using the official `yugabytedb/yugabyte:2026.1.3.2-b1` image, on a three-node RF3 cluster. The table has four tablets. This is an optimization enhancement; results are correct.  ## Reproduction  ```sql CREATE TABLE yh_a (     id INT NOT NULL,     k SMALLINT NOT NULL CHECK (k BETWEEN 0 AND 255),     j INT,     v INT,     PRIMARY KEY (k HASH, id ASC) ) SPLIT INTO 4 TABLETS;  INSERT INTO yh_a SELECT k + 1,        k::smallint,        CASE WHEN k % 7 = 0 THEN NULL ELSE k % 3 END,        k % 5 FROM generate_series(0, 255) AS g(k);  ANALYZE yh_a;  EXPLAIN (ANALYZE, DIST, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT id, k FROM yh_a WHERE CASE WHEN k = 10 THEN 1 ELSE 0 END = 1;  EXPLAIN (ANALYZE, DIST, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT id, k FROM yh_a WHERE CASE k WHEN 10 THEN 1 ELSE 0 END = 1;  EXPLAIN (ANALYZE, DIST, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT id, k FROM yh_a WHERE CASE WHEN k = 10 THEN 1 END = 1;  -- Retain the original expression and add its necessary key condition. EXPLAIN (ANALYZE, DIST, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT id, k FROM yh_a WHERE CASE WHEN k = 10 THEN 1 ELSE 0 END = 1   AND k = 10; ```  Each query returns `(11, 10)`. The first three scan all four tablets. For the first query:  ```text Seq Scan on yh_a (actual rows=1 loops=1)   Storage Filter: (CASE WHEN (k = 10) THEN 1 ELSE 0 END = 1)   Storage Table 
   **Post-Mortem & Fix Analysis**:
-  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/40755) <!-- Reviewable:end --> 
+  > ai-spam, see https://github.com/yugabyte/yugabyte-db/issues/40870#issuecomment-7615364815
 
-- **Issue #40743** (2026-12-09): **[#35387] YSQL: Scale connect rate to build type in org.yb.pgsql.TestRelcacheUpdate#testPreloadConnectionStress**
-  *Symptoms*: ## Summary  The default `YB_STRESS_CONNECT_RATE` of 4 connections/s was calibrated on release builds. On gcc15-fastdebug each full-catalog preload takes about a second, and catalog reads slow further under DDL churn, so the cluster sets up only 1-2 connections/s. Live backends therefore reached the `8 * connectRate` ceiling of 32 even though the master prefetch admission bound never engaged (0 rejections), so the ceiling measured build speed rather than the leader. The default rate is now 4/s only when `BuildTypeUtil.isRelease()` and 1/s on every other build, as sanitizer builds already used; the 8x ceiling check is unchanged, and the separate mac release startup timeouts in `waitForAllTServerPgWebservers` that CSI also recorded are not addressed.  --- _Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._  ## Test plan  ./yb_build.sh fastdebug --gcc15 --java-test 'org.yb.pgsql.TestRelcacheUpdate#testPreloadConnectionStress' -n 100 YB_TEST_YB_CONTROLLER=0 YB_ENABLE_YSQL_CONN_MGR_IN_JAVA_TESTS=true --stop-at-failure -- -p 6 Ran the above locally with no failures. Before the fix, this test reproduced locally (same test command and -p / env as above, without --stop-at-failure) -- with the CSI dashboard rate for reference: - gcc15-fastdebug: 6/8 iterations failed locally; CSI 1/49 Machine: GCP n2-standard-16, AlmaLinux 8.10 (Cerulean Leopard) x86_64, 16 vCPU, 63 GiB RAM, Intel(R) Xeon(R) CPU @ 2.80GHz 
+- **Issue #40870** (2026-12-11): **[YSQL] Derive hash-key equality from identical inclusive bounds**
+  *Symptoms*: Jira Link: [DB-27643](https://yugabyte.atlassian.net/browse/DB-27643) ### Description  ## Version  Tested on YugabyteDB 2026.1.3.2-b0, using the official `yugabytedb/yugabyte:2026.1.3.2-b1` image, on a three-node RF3 cluster. The table has four tablets. This is an optimization enhancement; results are correct.  ## Reproduction  ```sql CREATE TABLE yh_a (     id INT NOT NULL,     k SMALLINT NOT NULL CHECK (k BETWEEN 0 AND 255),     j INT,     v INT,     PRIMARY KEY (k HASH, id ASC) ) SPLIT INTO 4 TABLETS;  INSERT INTO yh_a SELECT k + 1,        k::smallint,        CASE WHEN k % 7 = 0 THEN NULL ELSE k % 3 END,        k % 5 FROM generate_series(0, 255) AS g(k);  ANALYZE yh_a;  EXPLAIN (ANALYZE, DIST, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT id, k FROM yh_a WHERE k BETWEEN 10 AND 10;  EXPLAIN (ANALYZE, DIST, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT id, k FROM yh_a WHERE k >= 10   AND k <= 10;  -- Equivalent control. EXPLAIN (ANALYZE, DIST, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT id, k FROM yh_a WHERE k = 10; ```  All three return `(11, 10)`. The BETWEEN plan is:  ```text Seq Scan on yh_a (actual rows=1 loops=1)   Storage Filter: ((k >= 10) AND (k <= 10))   Storage Table Read Requests: 1   Storage Table Read Ops: 4   Storage Table Rows Scanned: 256 ```  The equality control is:  ```text Index Scan using yh_a_pkey on yh_a (actual rows=1 loops=1)   Index Cond: (k = 10)   Storage Table Read Requests: 1   Storage Table Read Ops: 1   Storage Table Rows Scanned: 1 ```  The explic
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2266,689 +2266,521 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7b006d5d` (2026-12-09)
-**Commit Message**: [PLAT-23968] YBA: Keep the output of slow query commands in memory instead of in files (#38453)
+### Incident Patch 1: `eb19b59d` (2026-12-11)
+**Commit Message**: [#37096,#39376] Docs: Revert AES-256 encryption at rest docs not yet in a release (#40824)
 
 ## Summary
 
-`ShellProcessHandler` writes every command's stdout and stderr to
-`shell_process_out*tmp` and `shell_process_err*tmp` files. By default
-YBA keeps them for an hour (`yb.logs.shell.output_retention_hours = 1`).
-With `yb.query_stats.slow_queries.disable_command_logging` on, the
-output of the slow query commands is not logged; this change also keeps
-it out of these files, by reading it into memory instead.
+Reverts the documentation part of eaa2d75f7bd ([#37096,#39376]). The
+code is unchanged.
 
-- `ShellProcessContext` has a new `sensitiveOutput` field.
-`NodeUniverseManager.buildYsqlShellContext` sets it when the caller runs
-a YSQL command with `logCmdOutput` false, which only the slow query code
-(`QueryHelper` and `SlowQueriesAggregator`) does.
-- For commands with `sensitiveOutput`, `ShellProcessHandler`:
-- logs none of the output, `[app]` lines included, even if
-`logCmdOutput` is set;
-- reads stdout and stderr from pipes into memory, in the loop that waits
-for the process. No output file is created, whatever
-`yb.logs.cmdOutputDelete` and the retention settings are. The new global
-key `yb.logs.shell.keep_sensitive_output_in_memory` (internal, default
-true) turns thi
+The stable docs describe the latest release, but AES-256 data keys,
+`yb-admin set_encryption_algorithm`, and the
+`/api/v1/encryption-key-report` endpoint are not in any current release.
+So the stable encryption at rest page currently describes behavior users
+don't have.
 
-**File**: `managed/src/main/java/com/yugabyte/yw/common/NodeUniverseManager.java` (modified, +1/-0)
+- `secure/encryption-at-rest.md`: removes the AES-256 introduction and
+the "Migrate an existing cluster to AES-256" section, and puts the
+universe key instructions back to the 32/40/48-byte wording.
+- `admin/yb-admin.md`: removes `set_encryption_algorithm`.
+
+The docs can be restored in a separate PR, by reapplying the docs part
+of eaa2d75f7bd, when the feature is in a release (ie, 2027.1)
+
+## Test plan
+
+- [x] Docs-only. The reverse patch applied cleanly, and no other docs
+page links to the removed section or command (checked with grep).
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `docs/content/stable/admin/yb-admin.md` (modified, +0/-16)
 ```diff
-@@ -841,6 +841,7 @@ private ShellProcessContext buildYsqlShellContext(
-     }
-     return ShellProcessContext.builder()
-         .logCmdOutput(logCmdOutput && valsToRedact.isEmpty())
-+        .sensitiveOutput(!logCmdOutput)
-         .timeoutSecs(timeoutSec)
-         .redactedVals(valsToRedact)
-         .build();
+@@ -2097,22 +2097,6 @@ yb-admin \
+ * *master-addresses*: Comma-separated list of YB-Master hosts and ports. Default is `localhost:7100`.
+ * *key-id*: Universe-unique identifier (can be any string, such as a string of a UUID) that will be associated to the universe key contained in the contents of *key-path* as a byte[].
+ 
+-#### set_encryption_algorithm
+-
+-Sets the encryption algorithm for newly written data files. With `AES_256_CTR`, new data files use 256-bit (AES-256) data keys. Existing files keep their keys until compaction rewrites them. Encryption at rest must be enabled, and any upgrade of the cluster must be finalized.
+-
+-Clusters that enable encryption at rest for the first time already use `AES_256_CTR`. Use this command to [migrate a cluster](../../secure/encryption-at-rest/#migrate-an-existing-cluster-to-aes-256) that enabled encryption at rest earlier.
+-
+-**Syntax**
+-
+-```sh
+-yb-admin \
+-    --master_addresses <master-addresses> set_encryption_algorithm <algorithm>
+-```
+-
+-* *master-addresses*: Comma-separated list of YB-Master hosts and ports. Default is `localhost:7100`.
+-* *algorithm*: `AES_256_CTR` or `AES_128_CTR`.
+-
+ #### disable_encryption_in_memory
+ 
+ Disables the in-memory encryption at rest for newly-written data files.
 ```
 
-**File**: `managed/src/main/java/com/yugabyte/yw/common/ShellProcessContext.java` (modified, +5/-0)
+**File**: `docs/content/stable/secure/encryption-at-rest.md` (modified, +5/-49)
 ```diff
-@@ -31,6 +31,11 @@ public class ShellProcessContext {
-   @Builder.Default boolean useDefaultUser = true;
-   // Whether to log stdout&stderr to application.log or not.
-   boolean logCmdOutput;
-+  // The output holds data such as users' query text. ShellProcessHandler logs none of it, whatever
-+  // logCmdOutput is, and keeps it in memory instead of in output files unless
-+  // yb.logs.shell.keep_sensitive_output_in_memory is off. When the command fails, the response's
-+  // message still holds the output, so a caller that logs a failed response logs it.
-+  boolean sensitiveOutput;
-   // Executed command is logged with trace level, in case it's set to true. Otherwise info.
-   boolean traceLogging;
-   // Use SSH connection only ignoring other connection types.
+@@ -22,10 +22,6 @@ type: docs
+ 
+ You can enable and disable encryption at rest in a YugabyteDB cluster with a self-generated key.
+ 
+-YugabyteDB uses two layers of keys. Each data file (SST file or WAL segment) is encrypted with its own randomly generated data key, using AES in CTR mode. The data key is stored in the file header, encrypted with the cluster-wide _universe key_ that you supply. The strength of the universe key depends on the length of the key file you generate, as described in the following section.
+-
+-The data key size is recorded when encryption at rest is enabled for the first time. Clusters that enable encryption at rest for the first time use 256-bit (AES-256) data keys. Clusters that enabled it earlier keep 128-bit (AES-128) data keys, including after an upgrade, until you [migrate them to AES-256](#migrate-an-existing-cluster-to-aes-256).
+-
+ Note that encryption can be applied at the following levels:
+ 
+ - At the database layer, in which case the encryption process and its associated capabilities, such as key rotation, are cluster-wide.
+@@ -39,13 +35,13 @@ Note that encryption can be applied at the following levels:
+ 
+ You enable encryption as follows:
+ 
+-1. Generate a 48-byte universe key by executing the following command on your local file system:
++1. Generate the universe key data of length 32, 40, or 48 by executing the following command on your local file system:
+ 
+     ```sh
+-    openssl rand -out /path/to/universe_key 48
++    openssl rand -out /path/to/universe_key [ 32 | 40 | 48 ]
+     ```
+ 
+-    The first 16 bytes of the key file are used as the nonce and counter, and the rest is the AES key. A 48-byte file is therefore an AES-256 key. Key files of 32 and 40 bytes are also accepted, and give AES-128 and AES-192 respectively.
++    Note that larger keys are more secure with slightly worse performance.
+ 
+ 1. Copy the key to master nodes. In the following example, assume a 3-node RF=3 cluster with `MASTER_ADDRESSES=ip1:7100,ip2:7100,ip3:7100`. Choose any string `<key_id>` for this key and use yb-admin to copy the key to each of the masters:
+ 
+@@ -88,7 +84,7 @@ You can rotate the new key as follows:
+ 1. Create the key to be rotated by executing the following command:
+ 
+     ```sh
+-    openssl rand -out /path_to_universe_key_2 48
++    openssl rand -out /path_to_universe_key_2 [ 32 | 40 | 48 ]
+     ```
+ 
+     Make sure to use a different key path to avoid overwriting the previous key file.
+@@ -108,7 +104,7 @@ You can rotate the new key as follows:
+     yb-admin --master_addresses $MASTER_ADDRESSES rotate_universe_key_in_memory <key_id_2>
+     ```
+ 
+-    The new universe key encrypts new data. Existing files stay under the previous universe key until compaction rewrites them. The [encryption key report](#migrate-an-existing-cluster-to-aes-256) on each YB-TServer shows how many files are still under each universe key. Keep every rotated universe key; the cluster needs it to read that data.
++    The new universe key encrypts new data. Existing files stay under the previous universe key until compaction rewrites them. There is no indicator of how much data is still under an earlier universe key. Keep every rotated universe key; the cluster needs it to read that data.
+ 
+ 1. Verify the new key. To do this, check that the new key is encrypting the cluster, as follows:
+ 
+@@ -124,46 +120,6 @@ You can rotate the new key as follows:
+ 
+     `<key_id_2>` must be different from the previous `<key_id>`.
+ 
+-## Migrate an existing cluster to AES-256
+-
+-Clusters that enabled encryption at rest before AES-256 became the default, or with a 32-byte universe key, have data protected by 128-bit keys. They remain supported. You can move such a cluster to AES-256 in place, without downtime, as follows. If you are upgrading the cluster, finalize the upgrade first.
+-
+-1. Rotate to a 48-byte universe key by following the steps in [Rotate new key](#rotate-new-key).
+-
+-1. Switch new data files to 256-bit data keys:
+-
+-    ```sh
+-    yb-admin --master_addresses $MASTER_ADDRESSES set_encryption_algorithm AES_256_CTR
+-    ```
+-
+-    YB-TServers pick up the change on their next heartbeat to the YB-Master leader.
+-
+-1. Perform a rolling restart of the YB-TServers, one node at a time.
+-
+-    The restart is not needed for the new key size: after the previous step, new data files, including those written by compaction, already use 256-bit keys. It is needed for each tablet's RocksDB `MANIFEST` file, which records the key range of every data file. A tablet keeps appending to the same `MANIFEST`, under the key it was created with, until the tablet is reopened, so without a restart the `MANIFEST` stays on its 128-bit key after every data file has been rewritten.
+-
+-1. Rewrite existing data by running a full compaction of every table, including indexes. For example:
+-
+-    ```sh
+-    yb-admin --master_addresses $MASTER_ADDRESSES compact_table ysql.yugabyte table_name 3600
+-    ```
+-
+-    Compaction rewrites every data file u
 ```
 
-**File**: `managed/src/main/java/com/yugabyte/yw/common/ShellProcessHandler.java` (modified, +196/-24)
-```diff
-@@ -24,12 +24,19 @@
- import com.yugabyte.yw.common.config.RuntimeConfGetter;
- import com.yugabyte.yw.common.logging.LogUtil;
- import java.io.BufferedReader;
-+import java.io.ByteArrayInputStream;
- import java.io.File;
- import java.io.FileInputStream;
- import java.io.FileNotFoundException;
- import java.io.IOException;
-+import java.io.InputStream;
- import java.io.InputStreamReader;
-+import java.io.SequenceInputStream;
- import java.time.Duration;
-+import java.util.ArrayDeque;
-+import java.util.Arrays;
-+import java.util.Deque;
-+import java.util.Enumeration;
- import java.util.HashMap;
- import java.util.List;
- import java.util.Map;
-@@ -53,6 +60,11 @@
- public class ShellProcessHandler {
- 
-   private static final Duration DESTROY_GRACE_TIMEOUT = Duration.ofMinutes(5);
-+  // How long to wait before reading output kept in memory again when a pass found none. A process
-+  // that fills a pipe (64 KB) waits until it is read, and one writing fast fills it in well under
-+  // a millisecond, so the wait starts short after output was read and doubles while none comes.
-+  private static final long MIN_OUTPUT_POLL_MS = 1;
-+  private static final long MAX_OUTPUT_POLL_MS = 20;
- 
-   private final Config appConfig;
-   private final RuntimeConfGetter confGetter;
-@@ -173,17 +185,26 @@ public ShellResponse run(List<String> command, ShellProcessContext context) {
-             : context.getDescription();
-     response.description = description;
- 
-+    // Sensitive output is kept in memory, so that no shell_process file holds it, unless that is
-+    // turned off. Either way this handler logs none of it: a line of it, such as query text, can
-+    // contain "[app]".
-+    boolean sensitiveOutput = context.isSensitiveOutput();
-+    boolean outputInMemory =
-+        sensitiveOutput
-+            && confGetter.getGlobalConf(GlobalConfKeys.keepSensitiveShellOutputInMemory);
-     File tempOutputFile = null;
-     File tempErrorFile = null;
-     long startMs = 0;
-     Process process = null;
-     UUID processUUID = context.getUuid() != null ? context.getUuid() : UUID.randomUUID();
-     try {
--      Pair<File, File> logFiles = shellLogsManager.createFilesForProcess(processUUID);
--      tempOutputFile = logFiles.getLeft();
--      tempErrorFile = logFiles.getRight();
--      pb.redirectOutput(tempOutputFile);
--      pb.redirectError(tempErrorFile);
-+      if (!outputInMemory) {
-+        Pair<File, File> logFiles = shellLogsManager.createFilesForProcess(processUUID);
-+        tempOutputFile = logFiles.getLeft();
-+        tempErrorFile = logFiles.getRight();
-+        pb.redirectOutput(tempOutputFile);
-+        pb.redirectError(tempErrorFile);
-+      }
-       startMs = System.currentTimeMillis();
-       String logMsg = String.format("Starting proc (abbrev cmd) - %s", response.description);
-       if (context.isTraceLogging()) {
-@@ -198,9 +219,11 @@ public ShellResponse run(List<String> command, ShellProcessContext context) {
-                 + fullCommand;
-       }
-       logMsg =
--          String.format(
--              "Starting proc (full cmd) - %s - logging stdout=%s, stderr=%s",
--              fullCommand, tempOutputFile.getAbsolutePath(), tempErrorFile.getAbsolutePath());
-+          outputInMemory
-+              ? String.format("Starting proc (full cmd) - %s - output kept in memory", fullCommand)
-+              : String.format(
-+                  "Starting proc (full cmd) - %s - logging stdout=%s, stderr=%s",
-+                  fullCommand, tempOutputFile.getAbsolutePath(), tempErrorFile.getAbsolutePath());
-       if (context.isTraceLogging()) {
-         log.trace(logMsg);
-       } else {
-@@ -215,13 +238,30 @@ public ShellResponse run(List<String> command, ShellProcessContext context) {
-       if (context.getUuid() != null) {
-         Util.setPID(context.getUuid(), process);
-       }
--      boolean timedOut =
--          waitForProcessExit(process, description, tempOutputFile, tempErrorFile, endTimeMs);
--      // We will only read last 20MB of process stderr file.
-+      // We only read the last yb.logs.max_msg_size of stderr.
-       // stdout has `data` so we wont limit that.
--      boolean logCmdOutput = context.isLogCmdOutput();
--      try (BufferedReader outputStream = getLastNReader(tempOutputFile, Long.MAX_VALUE);
--          BufferedReader errorStream = getLastNReader(tempErrorFile, getMaxLogMsgSize())) {
-+      OutputCollector outputCollector = null;
-+      OutputCollector errorCollector = null;
-+      boolean timedOut;
-+      if (outputInMemory) {
-+        outputCollector = new OutputCollector(process.getInputStream(), Long.MAX_VALUE);
-+        errorCollector = new OutputCollector(process.getErrorStream(), getMaxLogMsgSize());
-+        timedOut =
-+            waitForProcessExit(process, description, outputCollector, errorCollector, endTimeMs);
-+      } else {
-+        timedOut =
-+            waitForProcessExit(
-+                process, description, tempOutputFile, tempErrorFile, !sensitiveOutput, endTimeMs);
-+      }
-+      boolean logCm
-```
+---
 
-**File**: `managed/src/main/java/com/yugabyte/yw/common/config/GlobalConfKeys.java` (modified, +11/-0)
+### Incident Patch 2: `88f9b4f2` (2026-12-10)
+**Commit Message**: [PLAT-24438] YBA: Gate the multi-provider create-universe UI behind a runtime config (#40712)
+
+The multi-provider create-universe UI was gated by a source constant,
+`ENABLE_MULTI_PROVIDER_CREATE = false`, so enabling it meant editing
+code and rebuilding. This moves the gate to a runtime config, so it can
+be turned on per YBA while the feature is in development.
+
+## What changed
+
+- New runtime config `yb.ui.feature_flags.enable_multi_provider_ui`:
+GLOBAL scope, `INTERNAL` tag (so it is not listed in
+`RUNTIME-FLAGS.md`), default `false` in `reference.conf`. It gates
+display only; the universe API is unaffected.
+- `useRuntimeConfigValues` returns a new `enableMultiProviderUi`. The
+customer-scope fetch it already does uses `includeInherited=true`, which
+also returns GLOBAL keys, so no new request is added.
+- The nine components and hooks that read `ENABLE_MULTI_PROVIDER_CREATE`
+now read that value, and the constant is deleted rather than kept as a
+second gate.
+- `isMultiProviderPlacement` (and its deprecated alias
+`isMultiProviderGuided`) is a plain function, so it takes the flag as an
+explicit first argument. Its two callers, `ResilienceAndRegions` and
+`RegionSelection`, pass the hook
+
+**File**: `managed/src/main/java/com/yugabyte/yw/common/config/GlobalConfKeys.java` (modified, +9/-0)
 ```diff
-@@ -609,6 +609,17 @@ public class GlobalConfKeys extends RuntimeConfigKeysModule {
-               + "getting truncated in application log then increase this limit",
-           ConfDataType.BytesType,
+@@ -2247,6 +2247,15 @@ public class GlobalConfKeys extends RuntimeConfigKeysModule {
+               + " or storage config that already has it set keeps working regardless.",
+           ConfDataType.BooleanType,
            ImmutableList.of(ConfKeyTags.PUBLIC));
-+  public static final ConfKeyInfo<Boolean> keepSensitiveShellOutputInMemory =
++  public static final ConfKeyInfo<Boolean> enableMultiProviderUi =
 +      new ConfKeyInfo<>(
-+          "yb.logs.shell.keep_sensitive_output_in_memory",
++          "yb.ui.feature_flags.enable_multi_provider_ui",
 +          ScopeType.GLOBAL,
-+          "Keep Sensitive Shell Output In Memory",
-+          "Read the output of the slow query YSQL commands, run while"
-+              + " yb.query_stats.slow_queries.disable_command_logging is on, into memory instead"
-+              + " of writing it to output files in the tmp folder. When off, it is written to"
-+              + " those files, as the output of other commands is.",
++          "Enable Multi-Provider Universe Creation UI",
++          "Shows the multi-provider selection and per-provider placement and hardware steps in the"
++              + " create universe wizard. Display only; the universe API is unaffected.",
 +          ConfDataType.BooleanType,
 +          ImmutableList.of(ConfKeyTags.INTERNAL));
-   public static final ConfKeyInfo<Duration> kmsRefreshInterval =
+   public static final ConfKeyInfo<Boolean> enableS3BackupProxy =
        new ConfKeyInfo<>(
-           "yb.kms.refresh_interval",
+           "yb.ui.feature_flags.enable_s3_backup_proxy",
 ```
 
-**File**: `managed/src/main/resources/reference.conf` (modified, +1/-0)
+**File**: `managed/src/main/resources/reference.conf` (modified, +2/-0)
 ```diff
-@@ -1450,6 +1450,7 @@ yb {
-     max_msg_size = 2M
-     shell.output_retention_hours = 1
-     shell.output_dir_max_size = 10K
-+    shell.keep_sensitive_output_in_memory = true
-   }
- 
-   audit {
+@@ -295,6 +295,8 @@ yb {
+       enable_signing_region=false
+       # Cross-cloud federated IAM is in preview; hide its fields until explicitly enabled.
+       enable_cross_cloud_federated_iam=false
++      # Multi-provider create-universe UI is in development; hidden until explicitly enabled.
++      enable_multi_provider_ui=false
+       enable_s3_backup_proxy=false
+       enable_new_perf_advisor_ui=true
+       enable_new_universe_experience=true
 ```
 
-**File**: `managed/src/test/java/com/yugabyte/yw/common/NodeUniverseManagerTest.java` (modified, +20/-0)
+**File**: `managed/ui/src/redesign/features-v2/universe/create-universe/CreateUniverse.tsx` (modified, +3/-2)
 ```diff
-@@ -95,6 +95,7 @@ public void testRunYsqlBatchCommandsDisablesCommandLogging() {
-     verify(shellProcessHandler).run(commandCaptor.capture(), shellProcessContextCaptor.capture());
-     ShellProcessContext context = shellProcessContextCaptor.getValue();
-     assertFalse(context.isLogCmdOutput());
-+    assertTrue(context.isSensitiveOutput());
-     assertTrue(context.getRedactedVals().containsValue(Util.REDACTED_YSQL_QUERY));
-     assertTrue(
-         context.getRedactedVals().keySet().stream()
-@@ -117,9 +118,28 @@ public void testRunYsqlBatchCommandsLogsCommandByDefault() {
-     verify(shellProcessHandler).run(commandCaptor.capture(), shellProcessContextCaptor.capture());
-     ShellProcessContext context = shellProcessContextCaptor.getValue();
-     assertTrue(context.isLogCmdOutput());
-+    assertFalse(context.isSensitiveOutput());
-     assertTrue(context.getRedactedVals().isEmpty());
-   }
+@@ -7,6 +7,7 @@
+  * http://github.com/YugaByte/yugabyte-db/blob/master/licenses/POLYFORM-FREE-TRIAL-LICENSE-1.0.0.txt
+  */
  
-+  @Test
-+  public void testRunYsqlBatchCommandsWithPasswordIsNotSensitiveOutput() {
-+    Universe universe =
-+        ModelFactory.createFromConfig(defaultProvider, "slow-query-test-3", "r1-az1-1-1");
-+    NodeDetails node = universe.getUniverseDetails().nodeDetailsSet.iterator().next();
-+
-+    when(shellProcessHandler.run(anyList(), any(ShellProcessContext.class)))
-+        .thenReturn(ShellResponse.create(0, "ok"));
-+
-+    nodeUniverseManager.runYsqlBatchCommands(
-+        node, universe, "postgres", List.of("ALTER USER u PASSWORD 'p'"), 180L, false, false, true);
-+
-+    verify(shellProcessHandler).run(commandCaptor.capture(), shellProcessContextCaptor.capture());
-+    ShellProcessContext context = shellProcessContextCaptor.getValue();
-+    assertFalse(context.isLogCmdOutput());
-+    assertFalse(context.isSensitiveOutput());
-+  }
-+
-   @Test
-   public void testDownloadRootFilesToleratesFileChangedDuringRead() {
-     Universe universe =
++import { useRuntimeConfigValues } from './helpers/utils';
+ import { useEffect, useMemo, useRef, useState } from 'react';
+ import { useSelector } from 'react-redux';
+ import { useMethods } from 'react-use';
+@@ -42,7 +43,6 @@ import YBLogo from '../../../assets/yb_logo.svg';
+ import Close from '../../../assets/close rounded.svg';
+ import { CircularProgress } from '@material-ui/core';
+ import {
+-  ENABLE_MULTI_PROVIDER_CREATE,
+   getPrimaryProvider,
+   isMultiProvider
+ } from './helpers/providerConfigurations';
+@@ -111,9 +111,10 @@ export function CreateUniverse() {
+   const isK8s =
+     generalSettings?.cloud === CloudType.kubernetes ||
+     getPrimaryProvider(generalSettings)?.code === CloudType.kubernetes;
++  const { enableMultiProviderUi } = useRuntimeConfigValues();
+   const multiHardwareIncomplete =
+     activeStep === CreateUniverseSteps.INSTANCE &&
+-    ENABLE_MULTI_PROVIDER_CREATE &&
++    enableMultiProviderUi &&
+     isMultiProvider(generalSettings) &&
+     !areAllProvidersInstanceConfigured(
+       generalSettings?.providerConfigurations ?? [],
 ```
 
-**File**: `managed/src/test/java/com/yugabyte/yw/common/ShellProcessHandlerTest.java` (modified, +224/-3)
+**File**: `managed/ui/src/redesign/features-v2/universe/create-universe/helpers/placementsByProvider.test.ts` (modified, +9/-9)
 ```diff
-@@ -9,6 +9,7 @@
- import static org.hamcrest.CoreMatchers.notNullValue;
- import static org.junit.Assert.assertNotEquals;
- import static org.junit.Assert.assertThat;
-+import static org.junit.Assert.assertThrows;
- import static org.mockito.ArgumentMatchers.eq;
- import static org.mockito.Mockito.when;
+@@ -13,7 +13,6 @@ import {
+   stampRegionProviderUuid
+ } from './placementsByProvider';
+ import { ResilienceFormMode } from '../steps/resilence-regions/dtos';
+-import { ENABLE_MULTI_PROVIDER_CREATE } from './providerConfigurations';
  
-@@ -22,11 +23,13 @@
- import com.yugabyte.yw.common.config.RuntimeConfigFactory;
- import java.io.File;
- import java.io.IOException;
-+import java.io.InputStream;
- import java.nio.file.Files;
- import java.nio.file.Path;
- import java.nio.file.Paths;
- import java.time.Duration;
- import java.util.ArrayList;
-+import java.util.Arrays;
- import java.util.Collections;
- import java.util.HashMap;
- import java.util.List;
-@@ -75,6 +78,8 @@ public void beforeTest() {
-         .thenReturn(Duration.ofSeconds(2));
-     when(runtimeConfGetter.getGlobalConf(eq(GlobalConfKeys.nodeAgentServerRequestLogLevel)))
-         .thenReturn(-1);
-+    when(runtimeConfGetter.getGlobalConf(eq(GlobalConfKeys.keepSensitiveShellOutputInMemory)))
-+        .thenReturn(true);
-     ShellLogsManager shellLogsManager =
-         new ShellLogsManager(mockPlatformScheduler, mockRuntimeConfigFactory, runtimeConfGetter);
-     shellProcessHandler = new ShellProcessHandler(mockConfig, runtimeConfGetter, shellLogsManager);
-@@ -164,6 +169,18 @@ public void testLongCommand() throws IOException {
+ function provider(uuid: string, code: CloudType = CloudType.aws): ProviderType {
+   return { uuid, code } as ProviderType;
+@@ -80,16 +79,17 @@ describe('placementsByProvider helpers', () => {
+     expect(stampRegionProviderUuid(region('r1'), 'p1').providerUuid).toBe('p1');
+   });
  
-   @Test
-   public void testTimeoutKillsForkedChildren() throws IOException, InterruptedException {
-+    assertTimeoutKillsForkedChildren(ShellProcessContext.builder().logCmdOutput(true));
-+  }
-+
-+  @Test
-+  public void testTimeoutOfSensitiveOutputKillsForkedChildren()
-+      throws IOException, InterruptedException {
-+    assertTimeoutKillsForkedChildren(ShellProcessContext.builder().sensitiveOutput(true));
-+  }
-+
-+  private void assertTimeoutKillsForkedChildren(
-+      ShellProcessContext.ShellProcessContextBuilder context)
-+      throws IOException, InterruptedException {
-     // The timeout path relies on destroyForcibly() reaping the whole tree: a child that outlives
-     // the aborted parent keeps holding its resources - for YNP provisioning that is an ssh client
-     // keeping the remote session open. Pin that, since nothing covered it before.
-@@ -172,9 +189,7 @@ public void testTimeoutKillsForkedChildren() throws IOException, InterruptedExce
-     List<String> command = new ArrayList<>();
-     command.add(createTestShellScript(testCmd));
- 
--    ShellResponse response =
--        shellProcessHandler.run(
--            command, ShellProcessContext.builder().logCmdOutput(true).timeoutSecs(2).build());
-+    ShellResponse response = shellProcessHandler.run(command, context.timeoutSecs(2).build());
-     assertNotEquals(0, response.code);
- 
-     long childPid = Long.parseLong(new String(Files.readAllBytes(pidFile)).trim());
-@@ -235,6 +250,212 @@ public void testLoggedOutputRedactsYamlValuesBelowTheirKey() throws IOException
-     }
-   }
- 
-+  @Test
-+  public void testSensitiveOutputLeavesNoOutputFiles() throws IOException {
-+    File logsDir = new File(TMP_STORAGE_PATH, "shell_logs");
-+    when(runtimeConfGetter.getGlobalConf(eq(GlobalConfKeys.ybTmpDirectoryPath)))
-+        .thenReturn(logsDir.getAbsolutePath());
-+    when(mockConfig.hasPath(ShellLogsManager.YB_LOGS_SHELL_OUTPUT_RETENTION_HOURS_KEY))
-+        .thenReturn(true);
-+    when(mockConfig.getInt(ShellLogsManager.YB_LOGS_SHELL_OUTPUT_RETENTION_HOURS_KEY))
-+        .thenReturn(1);
-+
-+    shellProcessHandler.run(
-+        List.of("echo", "logged"), ShellProcessContext.builder().logCmdOutput(true).build());
-+    assertEquals(2, logsDir.list().length);
-+
-+    shellProcessHandler.run(
-+        List.of("echo", "not logged"), ShellProcessContext.builder().logCmdOutput(false).build());
-+    assertEquals(4, logsDir.list().length);
-+
-+    // The command counts the files while it runs: none is created for it.
-+    ShellResponse response =
-+        shellProcessHandler.run(
-+            List.of(createTestShellScript("ls -A " + logsDir + " | wc -l")),
-+            ShellProcessContext.builder().sensitiveOutput(true).build());
-+    assertEquals(0, response.code);
-+    assertEquals("4", response.message);
-+    assertEquals(4, logsDir.list().length);
-+  }
-+
-+  @Test
-+  public void testSensitiveOutputKeepsOnlyTheEndOfLongStderr() throws IOException {
-+    // 3000 lines of 5 bytes on each stream; max_msg_size is 2000 bytes, and applies to stderr only.
-+    String testCmd = "for i in $(seq 1000 3999); do echo $i; >&2 echo $i; done";
-+    ShellProcessContext sensitive = ShellProcessContext.builder().sensitiveOutput(true).build();
-+
-+    ShellResponse response =
-+        shellProcessHandler.run(List.of(createTestShellScript(testCmd + "; exit 0")), sensitive);
-+    assertEquals(0, response.code);
-+    assertEquals(3000, response.message.lines().count());
-+
-+    response =
-+        shellProcessHandler.run(List.of(createTestShellScript(testCmd + "; exit 1")), sensitive);
-+    assertEquals(1, response.code);
-+    assertTrue(response.message.l
+-  it('isMultiProviderPlacement includes Guided and Expert when flag on and count >= 2', () => {
++  it('isMultiProviderPlacement includes Guided and Expert only when enabled and count >= 2', () => {
+     const multi = { providerConfigurations: [provider('a'), provider('b')] };
+-    expect(isMultiProviderPlacement(multi, ResilienceFormMode.GUIDED)).toBe(
+-      ENABLE_MULTI_PROVIDER_CREATE
+-    );
+-    expect(isMultiProviderPlacement(multi, ResilienceFormMode.EXPERT_MODE)).toBe(
+-      ENABLE_MULTI_PROVIDER_CREATE
+-    );
++    expect(isMultiProviderPlacement(true, multi, ResilienceFormMode.GUIDED)).toBe(true);
++    expect(isMultiProviderPlacement(true, multi, ResilienceFormMode.EXPERT_MODE)).toBe(true);
++    expect(isMultiProviderPlacement(false, multi, ResilienceFormMode.GUIDED)).toBe(false);
+     expect(
+-      isMultiProviderPlacement({ providerConfigurations: [provider('a')] }, ResilienceFormMode.EXPERT_MODE)
++      isMultiProviderPlacement(
++        true,
++        { providerConfigurations: [provider('a')] },
++        ResilienceFormMode.EXPERT_MODE
++      )
+     ).toBe(false);
+   });
+ });
 ```
 
----
-
-### Incident Patch 2: `879696c6` (2026-12-09)
-**Commit Message**: [PLAT-24446] YBA: Fix earlyoom installation for custom yb home directory (#40739)
-
-## Summary
-Every universe create on a provider whose software home (ybHomeDir) is
-not /home/yugabyte fails at node provisioning (YNPProvisioning). The
-earlyoom config is written under /home/yugabyte instead of the
-provider's home, and the YNP precheck then cannot find it.
-The installer runs the config script as the yugabyte user without
-passing the home (managed/node-agent/resources/earlyoom-installer.sh):
-```
-su - yugabyte -c "DBUS_SESSION_BUS_ADDRESS=... $BIN_DIR/configure_earlyoom_service.sh -a $ACTION -c \"$EARLYOOM_ARGS\""
-```
-YB_HOME_DIR is not exported, and su - resets the environment anyway.
-
-## Changes
-When `YB_HOME_DIR` isn't set, the script now works out the home dir from
-its own location. It is always installed in `<home dir>/bin`. A
-`YB_HOME_DIR` that is set still wins.
-
-## Test plan:
-Create a universe with custom home dir
-Verify that earlyoom installation is successful
-
-**File**: `managed/node-agent/resources/configure_earlyoom_service.sh` (modified, +3/-2)
+**File**: `managed/ui/src/redesign/features-v2/universe/create-universe/helpers/placementsByProvider.ts` (modified, +5/-3)
 ```diff
-@@ -57,8 +57,9 @@ while [[ $# -gt 0 ]]; do
-   shift
- done
+@@ -14,7 +14,7 @@ import {
+   RESILIENCE_FORM_MODE,
+   RESILIENCE_TYPE
+ } from '../fields/FieldNames';
+-import { ENABLE_MULTI_PROVIDER_CREATE, isMultiProvider } from './providerConfigurations';
++import { isMultiProvider } from './providerConfigurations';
  
--if [ -z ${YB_HOME_DIR+x} ]; then
--  YB_HOME_DIR="/home/yugabyte"
-+if [ -z "${YB_HOME_DIR:-}" ]; then
-+  # The script is installed in $YB_HOME_DIR/bin, which can differ from /home/yugabyte.
-+  YB_HOME_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
- fi
+ /** Form/context map: provider uuid → selected regions (stamped with providerUuid). */
+ export type RegionsByProvider = Record<string, Region[]>;
+@@ -33,11 +33,12 @@ const emptyPlacementSlice = (): ResilienceAndRegionsProps => ({
+  * Guided: PLAT-22500. Expert: PLAT-22501.
+  */
+ export function isMultiProviderPlacement(
++  enabled: boolean,
+   generalSettings?: Pick<GeneralSettingsProps, 'providerConfigurations'> | null,
+   formMode?: ResilienceFormMode | null
+ ): boolean {
+   return (
+-    ENABLE_MULTI_PROVIDER_CREATE &&
++    enabled &&
+     isMultiProvider(generalSettings) &&
+     (formMode == null ||
+       formMode === ResilienceFormMode.GUIDED ||
+@@ -47,10 +48,11 @@ export function isMultiProviderPlacement(
  
- systemctl --user status earlyoom && systemctl --user disable earlyoom --now
-```
-
----
-
-### Incident Patch 3: `9c7c2733` (2026-12-09)
-**Commit Message**: [#35459] YSQL: Keep built-in yb role attributes across major upgrade (#39038)
-
-## Summary
-
-A YSQL major upgrade moves roles from the old cluster to the new one.
-`pg_dumpall --binary-upgrade` dumps global objects, and the restore
-applies them with `ON_ERROR_STOP`.
-
-The problem shows up in that move. `dumpRoles()` did not write these
-properties of the built-in roles `yb_db_admin`, `yb_extension`, and `yb_fdw`: `SUPERUSER`, `INHERIT`, `CREATEROLE`, `CREATEDB`, `LOGIN`,
-`REPLICATION`, `BYPASSRLS`, `CONNECTION LIMIT`, `PASSWORD`,
-`VALID UNTIL`, `COMMENT ON ROLE`, and security labels.
-On the new cluster those roles therefore came out as `initdb` creates them.
-
-**[1] `yb_*` roles** (`yb_db_admin`, `yb_extension`, `yb_fdw`,
-`yb_any_other_user_role`).
-Before the fix, the role entry was skipped entirely.
-A separate pass still wrote `ALTER ROLE ... SET` and `GRANT`.
-
-After the fix, the dump writes `ALTER ROLE`, `COMMENT ON ROLE`, and
-security labels.
-Still written: `ALTER ROLE ... SET` and `GRANT`.
-Still not written: `binary_upgrade_set_next_pg_authid_oid` and `CREATE
-ROLE`.
-
-**[2] `postgres` and `yugabyte` roles.**
-Before the fix, the dump wrote `binary_upgrade_set_next_pg_authid_oid`,
-`ALTE
-
-**File**: `java/yb-pgsql/src/test/java/org/yb/pgsql/TestYsqlDump.java` (modified, +161/-0)
-```diff
-@@ -27,6 +27,7 @@
- import java.util.ArrayList;
- import java.util.Arrays;
- import java.util.Collections;
-+import java.util.HashMap;
- import java.util.List;
- import java.util.Map;
- import java.util.Set;
-@@ -448,6 +449,166 @@ public void ysqlDumpAllSkipsYbSystem() throws Exception {
-     assertTrue("missing CREATE of " + userDb, dump.contains("CREATE DATABASE " + userDb + " "));
-   }
- 
-+  private static String roleStmt(String dump, String verb, String role) {
-+    String prefix = verb + " \"" + role + "\"";
-+    for (String line : dump.split("\n", -1)) {
-+      String trimmed = line.trim();
-+      if (trimmed.startsWith(prefix))
-+        return trimmed;
-+    }
-+    return null;
-+  }
-+
-+  @Test
-+  public void ysqlDumpAllBinaryUpgradeBuiltinYbRoles() throws Exception {
-+    // Binary upgrade restores globals with ON_ERROR_STOP. Built-in yb_* roles
-+    // already exist, so the dump must alter them in place. yb_superuser is
-+    // created outside initdb and is dumped in full.
-+    restartCluster();
-+    try (Statement stmt = connection.createStatement()) {
-+      stmt.execute("ALTER ROLE yb_db_admin INHERIT CONNECTION LIMIT 5 VALID UNTIL '2030-01-01'");
-+      stmt.execute("COMMENT ON ROLE yb_db_admin IS 'hardened by DBA'");
-+      stmt.execute("ALTER ROLE yb_extension NOINHERIT");
-+      stmt.execute("ALTER ROLE yb_fdw LOGIN PASSWORD 'dummy_password'");
-+      stmt.execute("CREATE ROLE yb_superuser INHERIT CREATEROLE CREATEDB BYPASSRLS");
-+      stmt.execute("CREATE ROLE yb_superuser_extra NOINHERIT CONNECTION LIMIT 7");
-+      stmt.execute("CREATE ROLE app_admin NOINHERIT CONNECTION LIMIT 5");
-+    }
-+
-+    File ysqlDumpAllExec = new File(PgRegressBuilder.getPgBinDir(), "ysql_dumpall");
-+    File dumpFile = new File(TestUtils.getClassResourceDir(getClass()),
-+        "results/yb.orig.ysql_dumpall_binary_upgrade_roles.out");
-+    dumpFile.getParentFile().mkdirs();
-+    ProcessUtil.executeSimple(Arrays.asList(
-+        ysqlDumpAllExec.toString(),
-+        "-h", getPgHost(0),
-+        "-p", Integer.toString(getPgPort(0)),
-+        "-U", DEFAULT_PG_USER,
-+        "--globals-only",
-+        "--quote-all-identifiers",
-+        "--binary-upgrade",
-+        "-f", dumpFile.toString()
-+    ), "ysql_dumpall");
-+
-+    String dump = FileUtils.readFileToString(dumpFile, StandardCharsets.UTF_8);
-+    Map<String, String> roleOids = new HashMap<>();
-+    try (Statement stmt = connection.createStatement()) {
-+      for (Row row : getRowList(stmt,
-+          "SELECT rolname, oid::text FROM pg_authid WHERE rolname LIKE 'yb\\_%' "
-+              + "OR rolname IN ('app_admin', 'yugabyte', 'postgres')")) {
-+        roleOids.put(row.getString(0), row.getString(1));
-+      }
-+    }
-+
-+    assertTrue(roleOids.containsKey("yb_superuser"));
-+    assertTrue(roleOids.containsKey("yb_superuser_extra"));
-+    assertTrue(roleOids.containsKey("yb_db_admin"));
-+    assertTrue(roleOids.containsKey("yb_extension"));
-+    assertTrue(roleOids.containsKey("yb_fdw"));
-+    assertTrue(roleOids.containsKey("yugabyte"));
-+    assertTrue(roleOids.containsKey("postgres"));
-+    assertTrue(roleOids.containsKey("app_admin"));
-+
-+    // FIRST_NORMAL_OID = 16384 (FirstNormalObjectId in PG).
-+    // `initdb` assigns built-in roles an OID < FIRST_NORMAL_OID.
-+    // User roles, including `yb_superuser`, have an OID >= FIRST_NORMAL_OID.
-+    for (Map.Entry<String, String> role : roleOids.entrySet()) {
-+      String name = role.getKey();
-+      long oid = Long.parseLong(role.getValue());
-+      boolean userRole = name.equals("yb_superuser") || name.equals("yb_superuser_extra")
-+          || name.equals("app_admin");
-+      if (userRole) {
-+        assertTrue(name + " oid " + oid, oid >= FIRST_NORMAL_OID);
-+      } else {
-+        assertTrue(name + " oid " + oid, oid < FIRST_NORMAL_OID);
-+      }
-+    }
-+
-+    for (Map.Entry<String, String> role : roleOids.entrySet()) {
-+      String name = role.getKey();
-+      String oid = role.getValue();
-+      String setNextOid = "binary_upgrade_set_next_pg_authid_oid('" + oid + "'::pg_catalog.oid)";
-+      if (name.equals("yugabyte") || name.equals("postgres") ||
-+          (name.startsWith("yb_") && !name.equals("yb_superuser"))) {
-+        assertNull("pre-created role must not be created: " + name,
-+            roleStmt(dump, "CREATE ROLE", name));
-+        assertNotNull("pre-created role must be altered: " + name,
-+            roleStmt(dump, "ALTER ROLE", name));
-+        assertFalse("pre-created role must not reserve an OID: " + name, dump.contains(setNextOid));
-+      }
-+    }
-+
-+    assertTrue(dump.contains("COMMENT ON ROLE \"yb_db_admin\" IS 'hardened by DBA';"));
-+    String alterDbAdmin = roleStmt(dump, "ALTER ROLE", "yb_db_admin");
-+    assertFalse(alterDbAdmin.contains(" NOINHERIT"));
-+    assertTrue(alterDbAdmin.contains(" INHERIT"));
-+    assertTrue(alterDbAdmin.contains(" CONNECTION LIMIT 5"));
-+    assertTrue(alterDbAdmin.contains(" VALID UNTIL "));
-+
-+    String alterExtension = roleStmt(dump, "ALTER ROLE", "
-```
-
-**File**: `src/postgres/src/bin/pg_dump/pg_dumpall.c` (modified, +26/-17)
-```diff
-@@ -1015,6 +1015,7 @@ dumpRoles(PGconn *conn)
- 		const char *yb_indent = "";
- 		bool		yb_skip_create_role = false;
- 		bool		yb_need_endif = false;
-+		bool		yb_builtin_role = false;
- 
- 		auth_oid = atooid(PQgetvalue(res, i, i_oid));
- 		rolename = PQgetvalue(res, i, i_rolname);
-@@ -1027,25 +1028,33 @@ dumpRoles(PGconn *conn)
- 		}
- 
- 		/*
--		 * In Yugabyte major upgrade, there are additional roles already created
--		 * by initdb.
--		 * yb_superuser is created outside of initdb, so it needs to be included.
--		 * Note: If additional special roles with "yb_" prefix are added in the
--		 * future, they must also be excluded in the preflight check function
--		 * yb_check_yb_role_prefix() in check.c
-+		 * postgres, yugabyte, and built-in yb_* roles already exist on the new
-+		 * cluster. initdb creates postgres and yugabyte, and loads the yb_*
-+		 * roles from pg_authid.dat. Migrations only add those roles to clusters
-+		 * created before they existed. Emit ALTER ROLE, COMMENT, and security
-+		 * labels so changes made on the old cluster are kept. Do not emit
-+		 * CREATE ROLE (the role exists, and binary upgrade stops on the first
-+		 * error) or binary_upgrade_set_next_pg_authid_oid
-+		 * (the next CREATE ROLE would consume that OID).
-+		 *
-+		 * yb_superuser is created outside initdb and is excluded from
-+		 * yb_check_yb_role_prefix(), so it is dumped in full. Any other role
-+		 * excluded from that precheck must be dumped in full the same way.
-+		 * Every other yb_* name is treated as already existing, so the dump
-+		 * emits ALTER ROLE without CREATE ROLE and the ON_ERROR_STOP restore
-+		 * fails if the role is absent. Built-in yb_* roles have fixed OIDs
-+		 * less than 16384 and need no precheck exclusion.
- 		 */
- 		if (IsYugabyteEnabled && binary_upgrade &&
--			strncmp(rolename, "yb_", 3) == 0 &&
--			strncmp(rolename, YB_SUPERUSER, strlen(YB_SUPERUSER)) != 0)
--		{
--			pg_log_warning("role name starting with \"yb_\" skipped (%s)",
--						   rolename);
--			continue;
--		}
-+			(strcmp(rolename, "postgres") == 0 ||
-+			 strcmp(rolename, "yugabyte") == 0 ||
-+			 (strncmp(rolename, "yb_", 3) == 0 && strcmp(rolename, YB_SUPERUSER) != 0)))
-+			yb_builtin_role = true;
- 
- 		resetPQExpBuffer(buf);
- 
--		if (binary_upgrade)
-+		/* YB: role already exists; do not leave its OID for the next CREATE. */
-+		if (binary_upgrade && !yb_builtin_role)
- 		{
- 			appendPQExpBufferStr(buf, "\n-- For binary upgrade, must preserve pg_authid.oid\n");
- 			appendPQExpBuffer(buf,
-@@ -1064,7 +1073,8 @@ dumpRoles(PGconn *conn)
- 		 *
- 		 * General algorithm for YB:
- 		 * [1] Dump for Binary Upgrade (binary_upgrade == true)
--		 *     yugabyte / postgres roles (created by default): ALTER ROLE...
-+		 *     postgres, yugabyte, built-in yb_* except yb_superuser:
-+		 *                                                   ALTER ROLE...
- 		 *     Any other roles                               : CREATE ROLE... ALTER ROLE...
- 		 * [2] Dump for Backup (include_yb_metadata == true, binary_upgrade == false)
- 		 *     Current user (i_is_current_user == "t")       : ALTER ROLE...
-@@ -1077,8 +1087,7 @@ dumpRoles(PGconn *conn)
- 		 * and postgres users.
- 		 */
- 		if (IsYugabyteEnabled && binary_upgrade)
--			yb_skip_create_role =
--				(strcmp(rolename, "yugabyte") == 0 || strcmp(rolename, "postgres") == 0);
-+			yb_skip_create_role = yb_builtin_role;
- 		else
- 			yb_skip_create_role = ((binary_upgrade || include_yb_metadata) &&
- 								   (strcmp(PQgetvalue(res, i, i_is_current_user), "t") == 0));
-```
-
-**File**: `src/yb/integration-tests/upgrade-tests/ysql_major_upgrade-test.cc` (modified, +48/-0)
-```diff
-@@ -2335,7 +2335,55 @@ TEST_F(YsqlMajorUpgradeTest, YbSuperuserRole) {
-   ASSERT_OK(ExecuteStatements(
-       {"CREATE ROLE \"yb_superuser\" INHERIT CREATEROLE CREATEDB BYPASSRLS",
-        "GRANT \"pg_read_all_stats\" TO \"yb_superuser\""}));
-+  // Built-in yb_* roles already exist, so the upgrade must replay ALTER rather than CREATE.
-+  ASSERT_OK(ExecuteStatement(
-+      "ALTER ROLE yb_db_admin INHERIT CONNECTION LIMIT 5 VALID UNTIL '2030-01-01'"));
-+  ASSERT_OK(ExecuteStatement("COMMENT ON ROLE yb_db_admin IS 'hardened by DBA'"));
-+  ASSERT_OK(ExecuteStatement("ALTER ROLE yb_extension NOINHERIT"));
-+  ASSERT_OK(ExecuteStatement("ALTER ROLE yb_fdw LOGIN PASSWORD 'dummy_password'"));
-   ASSERT_OK(UpgradeClusterToCurrentVersion(kNoDelayBetweenNodes));
-+
-+  auto conn = ASSERT_RESULT(cluster_->ConnectToDB());
-+  auto roles = ASSERT_RESULT(conn.FetchRows<std::string>(
-+      "SELECT format("
-+      "'%s super=%s inherit=%s createrole=%s createdb=%s login=%s replication=%s "
-+      "bypassrls=%s connlimit=%s validuntil=%s password=%s comment=%s', "
-+      "rolname, rolsuper, rolinherit, rolcreaterole, rolcreatedb, rolcanlogin, "
-+      "rolreplication, rolbypassrls, rolconnlimit, rolvaliduntil IS NOT NULL, "
-+      "rolpassword IS NOT NULL, "
-+      "COALESCE(pg_catalog.shobj_description(oid, 'pg_authid'), '')) "
-+      "FROM pg_authid "
-+      "WHERE rolname IN ('yb_db_admin', 'yb_extension', 'yb_fdw', 'yb_superuser') "
-+      "ORDER BY rolname"));
-+  const std::vector<std::string> kExpectedRoles = {
-+      "yb_db_admin super=f inherit=t createrole=f createdb=f login=f replication=f "
-+      "bypassrls=f connlimit=5 validuntil=t password=f comment=hardened by DBA",
-+      "yb_extension super=f inherit=f createrole=f createdb=f login=f replication=f "
-+      "bypassrls=f connlimit=-1 validuntil=f password=f comment=",
-+      "yb_fdw super=f inherit=t createrole=f createdb=f login=t replication=f "
-+      "bypassrls=f connlimit=-1 validuntil=f password=t comment=",
-+      "yb_superuser super=f inherit=t createrole=t createdb=t login=f replication=f "
-+      "bypassrls=t connlimit=-1 validuntil=f password=f comment="};
-+  ASSERT_VECTORS_EQ(kExpectedRoles, roles);
-+
-+  auto granted = ASSERT_RESULT(conn.FetchRow<std::string>(
-+      "SELECT r.rolname FROM pg_auth_members m "
-+      "JOIN pg_authid r ON r.oid = m.roleid "
-+      "JOIN pg_authid u ON u.oid = m.member "
-+      "WHERE u.rolname = 'yb_superuser'"));
-+  ASSERT_EQ(granted, "pg_read_all_stats");
-+}
-+
-+TEST_F(YsqlMajorUpgradeTest, YbSuperuserExtraRole) {
-+  // User roles. yb_role is a plain yb_ name. yb_superuser_extra starts with
-+  // yb_superuser but is not that role. The upgrade precheck rejects both.
-+  ASSERT_OK(ExecuteStatement("CREATE ROLE \"yb_role\" NOINHERIT"));
-+  ASSERT_OK(ExecuteStatement(
-+      "CREATE ROLE \"yb_superuser_extra\" NOINHERIT CREATEROLE CONNECTION LIMIT 9"));
-+  ASSERT_OK(ValidateUpgradeCompatibilityFailure(std::vector<std::string>{
-+      "yb_role",
-+      "yb_superuser_extra",
-+      "Your installation contains roles starting with \"yb_\"."}));
+ /** @deprecated Prefer {@link isMultiProviderPlacement} (includes Expert multi). */
+ export function isMultiProviderGuided(
++  enabled: boolean,
+   generalSettings?: Pick<GeneralSettingsProps, 'providerConfigurations'> | null,
+   formMode?: ResilienceFormMode | null
+ ): boolean {
+-  return isMultiProviderPlacement(generalSettings, formMode);
++  return isMultiProviderPlacement(enabled, generalSettings, formMode);
  }
  
- TEST_F(YsqlMajorUpgradeTest, Analyze) {
+ export function stampRegionProviderUuid(region: Region, providerUuid: string): Region {
+```
+
+**File**: `managed/ui/src/redesign/features-v2/universe/create-universe/helpers/providerConfigurations.ts` (modified, +0/-6)
+```diff
+@@ -4,12 +4,6 @@ import { GeneralSettingsProps, ProviderType } from '../steps/general-settings/dt
+ /** Max selected provider configs in create-universe (multi-provider). */
+ export const MAX_PROVIDER_CONFIGURATIONS = 3;
+ 
+-/**
+- * Code-only gate for General Settings multi-provider UI (PLAT-22499).
+- * Flip to true in source to enable; not an ops runtime config.
+- */
+-export const ENABLE_MULTI_PROVIDER_CREATE = false;
+-
+ /**
+  * Code-only gate for Add / Edit / Remove Infrastructure Provider on the Edit Universe
+  * Placement tab. Stays false until the backend can (a) add provider_specs to a legacy
+```
+
+**File**: `managed/ui/src/redesign/features-v2/universe/create-universe/helpers/utils.ts` (modified, +4/-0)
+```diff
+@@ -40,6 +40,9 @@ export const useRuntimeConfigValues = (providerUUID?: string) => {
+ 
+   const enableAzOverridesK8s = getConfigValue(RuntimeConfigKey.ENABLE_AZ_OVERRIDES_K8S) === 'true';
+ 
++  const enableMultiProviderUi =
++    getConfigValue(RuntimeConfigKey.ENABLE_MULTI_PROVIDER_UI) === 'true';
++
+   const enablePrimaryRf9 = getConfigValue(RuntimeConfigKey.ENABLE_PRIMARY_RF_9) === 'true';
+ 
+   // Memoized so effects depending on it run only when the config changes.
+@@ -64,6 +67,7 @@ export const useRuntimeConfigValues = (providerUUID?: string) => {
+     ebsVolumeEnabled,
+     enableAzOverridesK8s,
+     enablePrimaryRf9,
++    enableMultiProviderUi,
+     devUserTags
+   };
+ };
+```
+
+**File**: `managed/ui/src/redesign/features-v2/universe/create-universe/steps/general-settings/GeneralSettings.tsx` (modified, +4/-3)
+```diff
+@@ -8,6 +8,7 @@
+  * http://github.com/YugaByte/yugabyte-db/blob/master/licenses/POLYFORM-FREE-TRIAL-LICENSE-1.0.0.txt
+  */
+ 
++import { useRuntimeConfigValues } from '../../helpers/utils';
+ import { forwardRef, useContext, useEffect, useImperativeHandle, useMemo, useRef } from 'react';
+ import { FormProvider, useForm } from 'react-hook-form';
+ import { useQuery } from 'react-query';
+@@ -53,7 +54,6 @@ import { Box } from '@material-ui/core';
+ import {
+   cloudCodes,
+   crossedProviderCountBoundary,
+-  ENABLE_MULTI_PROVIDER_CREATE,
+   includesKubernetesCloud
+ } from '../../helpers/providerConfigurations';
+ import { providerUuidSetKey } from '../../helpers/instanceByProvider';
+@@ -118,7 +118,8 @@ export const GeneralSettings = forwardRef<StepsRef>((_, forwardRef) => {
+   const { errors } = methods.formState;
+   const cloud = methods.watch(CLOUD);
+   // Library toggle stores multi mode as a cloud array.
+-  const multiUi = ENABLE_MULTI_PROVIDER_CREATE && Array.isArray(cloud);
++  const { enableMultiProviderUi } = useRuntimeConfigValues();
++  const multiUi = enableMultiProviderUi && Array.isArray(cloud);
+   const selectedClouds = cloudCodes(cloud);
+   const providerConfigurations = methods.watch(PROVIDER_CONFIGURATIONS);
+   const primaryProviderUuid = providerConfigurations?.[0]?.uuid;
+@@ -205,7 +206,7 @@ export const GeneralSettings = forwardRef<StepsRef>((_, forwardRef) => {
+             <CloudField<GeneralSettingsProps>
+               name={CLOUD}
+               label={t('cloudProvider')}
+-              showMultiToggle={ENABLE_MULTI_PROVIDER_CREATE}
++              showMultiToggle={enableMultiProviderUi}
+               multiToggleLabel={t('spanAcrossProviders')}
+               disableKubernetes={multiUi}
+             />
+```
+
+---
+
+### Incident Patch 3: `986f0fb2` (2026-12-11)
+**Commit Message**: [docs] GUI Client: Draxlr (#39484)
+
+[docs] GUI Client: Draxlr
+
+Adds a page for Draxlr to the GUI clients tools index, plus the matching
+pill entry and the row in the GUI clients compatibility table.
+
+Draxlr is a hosted business intelligence tool for building queries and
+dashboards, asking questions about data with AI, setting up automations,
+and embedding dashboards in other applications. It has a built-in
+YugabyteDB connector for YSQL: users pick YugabyteDB from its data
+source
+list rather than PostgreSQL. I work on Draxlr.
+
+The page follows libredb-studio.md as its template (before you begin,
+connection steps, what's next), with a sign-up line in place of an
+install
+section since Draxlr is hosted. Two things differ from the desktop
+clients:
+
+- Draxlr connects from its own servers, so the page says the cluster
+must
+accept connections from Draxlr's IP (54.205.255.226), through the Aeon
+IP
+allow list or a firewall rule or SSH tunnel for self-managed clusters.
+It
+also says a local cluster that listens only on localhost is not
+reachable.
+- Draxlr only runs read queries, so the page recommends a read-only
+  database user.
+
+The connection steps and field names match Draxlr's YugabyteDB 
+
+**File**: `docs/content/stable/integrations/_index.md` (modified, +1/-0)
+```diff
+@@ -82,6 +82,7 @@ Version refers to the latest tested version of the integration.
+ | DBeaver         | 23.2.2  | Full    | [DBeaver](tools/dbeaver-ysql/) |
+ | DBine           |         | Community | [DBine](tools/dbine/) |
+ | DbSchema        |         | Full    | [DbSchema](tools/dbschema/) |
++| Draxlr          |         | Community | [Draxlr](tools/draxlr/) |
+ | LibreDB Studio  |         | Community | [LibreDB Studio](tools/libredb-studio/) |
+ | Metabase        |         | Full    | [Metabase](tools/metabase/) |
+ | pgAdmin         |         | Full    | [pgAdmin](tools/pgadmin/) |
+```
+
+**File**: `docs/content/stable/integrations/tools/_index.md` (modified, +7/-0)
+```diff
+@@ -93,6 +93,13 @@ The following integration guides were contributed by members of the YugabyteDB c
+     </a>
+   </li>
+ 
++  <li>
++    <a href="draxlr/">
++      <img src="/images/develop/tools/draxlr/draxlr-icon.png">
++      Draxlr
++    </a>
++  </li>
++
+   <li>
+     <a href="libredb-studio/">
+       <img src="/images/develop/tools/libredb-studio/libredb-studio-icon.png">
+```
+
+**File**: `docs/content/stable/integrations/tools/draxlr.md` (added, +54/-0)
+```diff
+@@ -0,0 +1,54 @@
++---
++title: Use Draxlr with YugabyteDB YSQL
++headerTitle: Draxlr
++linkTitle: Draxlr
++description: Use Draxlr to explore YugabyteDB YSQL data and build dashboards.
++menu:
++  stable_integrations:
++    identifier: draxlr
++    parent: tools
++    weight: 62
++tags:
++  feature: community
++type: docs
++---
++
++{{< readfile "/stable/integrations/tools/include-community-note.md" >}}
++
++[Draxlr](https://www.draxlr.com/databases/yugabytedb/) is a hosted business intelligence tool. You can browse and filter tables, build queries and dashboards, ask questions about your data with AI, set up automations, and embed dashboards in your own application. Draxlr has a built-in YugabyteDB connector that uses the YSQL API.
++
++![Draxlr dashboard with charts, a pivot table, and filters](/images/develop/tools/draxlr/draxlr-dashboard.png)
++
++## Before you begin
++
++Your YugabyteDB cluster should be up and running. Refer to [YugabyteDB prerequisites](../#yugabytedb-prerequisites).
++
++Draxlr runs in the cloud, so your cluster must accept connections from Draxlr's IP address. For the current address, refer to [Allow Draxlr's IP Address](https://docs.draxlr.com/docs/database-credentials/yugabyte#allow-draxlrs-ip-address) in the Draxlr documentation.
++
++- For YugabyteDB Aeon clusters, add the address to the [cluster IP allow list](/stable/yugabyte-cloud/cloud-secure-clusters/add-connections/).
++- For self-managed clusters, allow the address on port 5433 in your firewall, or connect through an SSH tunnel.
++
++A cluster that listens only on `localhost` is not reachable from Draxlr.
++
++Draxlr needs only read access, so connect with a read-only database user rather than an administrator.
++
++## Create a connection
++
++Sign up at [app.draxlr.com](https://app.draxlr.com). There is nothing to install.
++
++To connect Draxlr to a YugabyteDB cluster:
++
++1. On the **Add Database** page, click **Connect Database**.
++1. Under **Select Data Source**, select **YugabyteDB**.
++1. Under **Database Credentials**, enter a **Connection Name**, and fill in **Host**, **Port**, **User**, **Password**, and **Database** using the [connection parameters](../#connection-parameters). Use port 5433 for YSQL, not the PostgreSQL default of 5432. Draxlr connects over TLS automatically and doesn't need the cluster CA certificate, so there is no SSL mode or certificate to set.
++1. To connect through a bastion host, turn on **Connect with SSH** and enter the SSH host, port, user, and key file.
++1. Click **Next**. Draxlr tests the connection.
++1. Under **Select Schemas**, choose the schemas to use and click **Next**.
++
++Draxlr syncs the tables and columns of the selected schemas. You can then browse tables, build queries and dashboards, and ask questions with AI.
++
++## What's next
++
++For details on using Draxlr, refer to the [Draxlr documentation](https://docs.draxlr.com/docs/database-credentials/yugabyte).
++
++YugabyteDB includes sample databases for you to explore. Refer to [Sample datasets](/stable/develop/sample-data/).
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40755** (2026-12-09): [BACKPORT 2026.2.0][PLAT-24453] YBA: Universe create fails on providers with a custom software home (@yorq)
-- **PR #40743** (closed): [#35387] YSQL: Scale connect rate to build type in org.yb.pgsql.TestRelcacheUpdate#testPreloadConnectionStress (@csi-fix)
-- **PR #40739** (2026-12-09): [PLAT-24446] YBA: Fix earlyoom installation for custom yb home directory (@yorq)
-- **PR #40736** (2026-12-09): [2025.2][PLAT-24425] YBA: Read the node agent auth token from the env in the Ansible connection plugin (@nkhogen)
-- **PR #40701** (2026-12-09): [#40542] DocDB: Flush the intents DB when it retains too much WAL (@spolitov)
-- **PR #40698** (2026-12-09): [BACKPORT 2025.2][PLAT-24156] YBA: Remove sigkillOnly from the 2025.2 swagger spec (@Deepti-yb)
+- **PR #40864** (closed): [#30737] YSQL: Estimate the rows that a ybgin index scan fetches for a text search prefix (@mtakahar)
+- **PR #40837** (2026-12-10): [DOC-1612] Docs: Correct yb_parallel_range_size default to 16MB in stable docs (@ddhodge)
+- **PR #40824** (2026-12-11): [#37096,#39376] Docs: Revert AES-256 encryption at rest docs not yet in a release (@ddhodge)
+- **PR #40817** (2026-12-11): [BACKPORT 2026.2][PLAT-24356] YBA: Persist per-process disk size on Kubernetes disk-only resize (#40790) (@kv83821-yb)
+- **PR #40790** (2026-12-10): [PLAT-24356] YBA: Persist per-process disk size on Kubernetes disk-only resize (@kv83821-yb)
+- **PR #40784** (2026-12-10): [BACKPORT 2024.2.12][PLAT-17963] YBA: Identify whether to use use_sudo to run ansible runbooks from a more deterministic way (@ankit-yb)
 
 ---
 
@@ -2962,34 +2794,3 @@ Before the fix, the dump wrote `binary_upgrade_set_next_pg_authid_oid`,
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. [PLAT-23968] YBA: Keep the output of slow query commands in memory instead of in
-
-**RULE**:
-When implementing operations in `managed/src/main/java/com/yugabyte/yw/common/NodeUniverseManager.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `7b006d5d`: [PLAT-23968] YBA: Keep the output of slow query commands in memory instead of in files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `managed/src/main/java/com/yugabyte/yw/common/NodeUniverseManager.java`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```c
-// Verified production-grade fix pattern:
-        .sensitiveOutput(!logCmdOutput)
-```
-
-**NEGATIVE CONSTRAINT**:
-```c
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7b006d5d` are properly handled with clean fallback behavior.

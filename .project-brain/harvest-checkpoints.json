@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T05:47:56.092Z",
+  "last_updated": "2026-12-12T05:57:41.307Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1505,14 +1505,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-facebookai-xlm-roberta-base",
-      "content_hash": "068338727881689ea2c399ac3183b1a113c030eaf6caa4c6db0f755f03c3ee21",
-      "verified_at": "2026-12-11T04:29:32.462Z",
+      "content_hash": "1b80c8212a61db685a2fe037ababae1801a4c1b6057c9120765d346c91cd2698",
+      "verified_at": "2026-12-12T05:57:25.519Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T04:29:32.462Z"
+      "last_updated": "2026-12-12T05:57:25.519Z"
     },
     "openai-community/gpt2": {
       "repository": "openai-community/gpt2",
@@ -8106,14 +8106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yugabyte-yugabyte-db",
-      "content_hash": "108a83f665efed2d27ecb9159a94292c3f69e902cb8d1e23c791c593c7605526",
-      "verified_at": "2026-12-10T03:22:40.733Z",
+      "content_hash": "0a0bfcd1b1c0de10e201afd2a08c8035274b95ba6956c559d5923b25785a0067",
+      "verified_at": "2026-12-12T05:57:41.307Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T03:22:40.733Z"
+      "last_updated": "2026-12-12T05:57:41.307Z"
     },
     "React95/React95": {
       "repository": "React95/React95",
@@ -9576,14 +9576,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-ani-animeko",
-      "content_hash": "01988ed27bbceb264f91e5c38d93f618c1c46b44d4e9e0ca7036c64c34345f5d",
-      "verified_at": "2026-12-10T03:22:31.115Z",
+      "content_hash": "64cf96978143f9cc1d9f21b762a052fc0209efe8464765fe3ff6d0ca30c90dfe",
+      "verified_at": "2026-12-12T05:57:33.831Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T03:22:31.115Z"
+      "last_updated": "2026-12-12T05:57:33.831Z"
     },
     "k3s-io/k3s": {
       "repository": "k3s-io/k3s",

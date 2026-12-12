@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T03:22:45.923Z",
+  "timestamp": "2026-12-12T05:57:45.612Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-open-ani-animeko-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [open-ani-animeko-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T03:22:45.923Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T05:57:45.612Z`  
 > **Learning ID**: `LEARN-EVO-open-ani-animeko-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/open-ani-animeko-learnings.md`  
 > **Source**: github ([https://github.com/open-ani/animeko](https://github.com/open-ani/animeko))  
-> **Source Version**: `3271c71e`  
+> **Source Version**: `61d79bcb`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T03:22:29.454Z  
+> **Timestamp**: 2026-12-12T05:57:32.468Z  
 > **Learning ID**: `learn-github-open-ani-animeko`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-ani-animeko-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/open-ani/animeko](https://github.com/open-ani/animeko))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T03:22:29.448Z  
+> **Harvest Timestamp**: 2026-12-12T05:57:32.464Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 集找番、追番、看番的一站式弹幕追番平台，云收藏同步 (Bangumi)，离线缓存，BitTorrent，弹幕云过滤。100% Kotlin/Compose Multiplatform
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 22460 stars
+- **Stars / Engagement**: 22515 stars
 
 ---
 
@@ -1056,11 +1056,11 @@ class EpisodeFetchSelectPlayState(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3759** (2026-12-09): **fix(ci): 修复 Ubuntu runner 失联、Maven Central 限流与 issue 分类器失败**
-  *Symptoms*: 近期 Build 和 Codex Agent 的失败大多与代码无关, 有三个互相独立的原因. 这个 PR 分三个 commit 分别处理.  ## 1. Ubuntu runner 失联  `Build (Ubuntu 24.04 x86_64 (GitHub))` 和 `Android Instrumented Test (api=30 & 36, arch=x86_64)` 会卡在 Android 打包步骤 (`Build Android Debug APKs` / `Build Android Instrumented Tests`), 步骤开始约 50 分钟后以 `The hosted runner lost communication with the server` 失败, 日志也拿不到.  10-20 以来约 140 个 Build run 里这几个 job 每次 attempt 的失联次数:  | | 11-13 之前 | 11-13 之后 | |-|-|-| | Android Instrumented Test (api=30 & 36) | 1 / 77 | 14 / 41 | | Build (Ubuntu) | 0 / 77 | 14 / 41 | | Android Instrumented Test (android-tv) | 0 / 77 | 3 / 41 |  ### 原因  构建放不进机器的 16 GB 内存, 一直靠 workflow 自己创建的 10 GB swap 文件周转, 而现在的 runner 一换页就可能失联.  - 堆上限是 Gradle 8g + Kotlin 6g, 实际占用约 20 GB: Gradle daemon 的常驻内存比堆上限多 3 到 4 GB; Kotlin daemon 空闲时也占着自己的堆; build-logic 用的 Kotlin 编译器版本与工程不同, 会另起一个约 2 GB 的 Kotlin daemon 并一直留着. - 11-09 到 11-14 之间 main 没有提交, 构建的内存占用在 11-13 前后也没有变化 (成功的 job 都是内存用满再加约 5 GB swap). 变的是 runner: 现在的 `ubuntu-24.04` 一部分跑在 AWS 上 (Xeon 6975P-C, EBS 磁盘, 内核 `7.0.0-1018-aws`), 一部分是 Azure 的几种机型. 没有 11-13 之前的硬件记录, 这一条是推断.  用临时 workflow 在同样的机器上重复执行失联的两段构建, 每个 job 每分钟把内存、swap 和 PSI 写进一个 check run, runner 失联后仍能读到. 下表是 `Build Android Instrumented Tests` 这一段的结果 (撞上 Maven Central 429 的 job 不计):  | 配置 | 成功 | 失联 | 失败 | 成功 job 的最低可用内存 | |-|-|-|-|-| | Gradle 8g + Kotlin 6g, 10 GB swap (原配置) | 4 | 4 | 0 | 0.7–0.8 GB | | Gradle 6g + Kotlin 4g, 10 GB swap | 3 | 1 | 0 | 1.1–2.0 GB | | Gradle 4g + Kotlin 4g, 10 GB swap | 3 | 0 | 1 (D8 堆溢出) | 1.9–
+- **Issue #3764** (2026-12-11): **fix(desktop): macOS 异常退出后不再残留阻止显示器休眠的 caffeinate 子进程**
+  *Symptoms*: ## 背景  macOS 桌面端播放时, 靠启动一个 `caffeinate -d` 子进程来阻止显示器休眠和屏保, 暂停时再结束它。  - 应用崩溃或被强杀时没有人去结束这个子进程。它会留在系统里继续阻止显示器休眠, 直到用户手动杀掉。 - 子进程用了 `inheritIO()`, 开发时应用异常退出后 `./gradlew :app:desktop:run` 也会因此不返回。 - `ScreenOnEffect` 在每次恢复播放时都会重新启动子进程, 在 UI 线程上占 1.6–5.6 ms。  ## 改动  - 新增 `MacosDisplaySleepAssertion`: 通过 JNA 调用 IOKit 的 `IOPMAssertionCreateWithName` / `IOPMAssertionRelease`, 由应用自己登记 `PreventUserIdleDisplaySleep` 电源断言。这与 `caffeinate -d` 登记的是同一种断言。 - `MacosWindowUtils.setPreventScreenSaver` 改为持有和释放这个断言, 不再启动子进程。 - 断言登记在应用进程名下, 进程无论怎么结束 (正常退出、崩溃、被强杀) 系统都会回收, 所以不需要子进程, 也不需要退出钩子。 - 断言的名称是 `Playing video`, 用户可以在 `pmset -g assertions` 里看到。 - 创建或释放失败 (包括 IOKit 加载失败) 只记日志, 不影响播放。  Windows 和 Linux 的实现没有改。  ## 验证  - 新增 `MacosDisplaySleepAssertionTest` (2 个用例, 仅 macOS): 用系统的 `pmset -g assertions` 核对断言在持有期间登记在本进程名下、释放后消失, 以及 `setPreventScreenSaver(true)` 重复调用只持有一个断言。非 macOS 或 `pmset` 不可用时跳过。 - `:app:shared:ui-foundation:desktopTest` 在当前 `main` (Kotlin 2.5, JBR 25) 上本地全部通过: 174 个用例, 0 失败, 3 个跳过。 - 进程被强杀: 一个持有断言的 JVM 在 `pmset -g assertions` 里显示为 `pid N(java): ... PreventUserIdleDisplaySleep named: "Playing video"`, 没有子进程; `kill -9` 之后这条断言消失。 - 真实应用 (macOS, 完整应用 + mpv + 本地视频, 每轮 9 次 "暂停 10 秒, 播放 5 秒", 最后强制退出), 改前改后各 2 轮:    | | 改前 | 改后 |   |---|---|---|   | 播放时 | 有一个 `caffeinate -d` 子进程 | 应用自己持有 `Playing video` 断言, 没有子进程 |   | 暂停时 | 子进程已结束 | 断言已释放 |   | 强制退出后 | 两轮都留下孤儿 `caffeinate -d` | 两轮都没有残留 |  - 耗时: JNA 已加载的情况下, 第一次创建断言 5.7 ms (只发生一次), 之后创建 0.09–0.25 ms, 释放 0.04–0.1 ms。 - 没有覆盖:   - 没有打经过 ProGuard
 
-- **Issue #3758** (2026-12-09): **fix(danmaku): 弹幕保持匀速, 掉帧和恢复播放后不再忽快忽慢**
-  *Symptoms*: ## 背景  弹幕的位置是弹幕时钟的线性函数, 时钟每帧的步长由 `FrameTimeSmoother` 给出, 步长一变屏幕上的速度就变。原实现 (#3290) 有两个让弹幕忽快忽慢的来源:  - **掉帧后追赶**: 锁相环把掉帧欠下的时间按每帧 10% (封顶 20%) 补回。丢一个 vsync 后, 那一帧弹幕只走约 55% 的速度, 随后约 0.2 秒偏快; 连丢几个周期时加速到 +20% ~ +30%。 - **帧循环重启**: `DanmakuHost` 在每次恢复播放时重启帧循环, 平滑器随之重建, 并用头一个间隔初始化周期。这个间隔经常不是一个刷新周期, 周期估计偏离后要几秒才收敛, 期间弹幕明显变慢或变快。  ## 改动  - `FrameTimeSmoother` 的步长恒等于帧间隔的低通估计, 与当前这一帧的原始间隔无关, 不做相位修正:   - 平时是慢速 EMA (1/64), 原始间隔钳制在估计值的 1/2 到 2 倍之间。一次掉帧最多让步长变化约 1.6%; 一帧卡了多个周期时, 多出来的时间不补。   - 连续的长帧 (一阵卡顿) 权重按 1/n 递减。   - 连续多帧朝同一方向偏离才判定帧率变化 (偏短 4 帧, 偏长 24 帧), 之后快速跟到新的帧间隔。刷新率切换或渲染持续跟不上时约 1 秒内跟上。   - 250 ms 以上的间隔仍然原样透传。 - 平滑器挂在 `DanmakuHostState` 上, 估计值跨帧循环重启保留。  取舍: 弹幕时钟不严格跟随真实时间, 卡顿期间少走的时间大部分不补。新弹幕何时出现由播放进度决定 (`DanmakuSessionAlgorithm` 按播放进度发出 `Add`, `PlayerDanmakuHost` 收到即放置), 不依赖弹幕时钟。  ## 验证  - `FrameTimeSmootherTest` 重写为 12 个用例 (抖动、单次掉帧、一帧卡多个周期、一阵卡顿、刷新率升降、持续低帧率、交替帧长、首帧间隔异常等)。放回原实现有 8 个失败。 - 新增 `DanmakuFrameLoopTest`: 用可以指定时间戳的帧时钟驱动 `interpolateFrameLoop`, 帧循环重启后头一个间隔为 3 个周期时步长保持不变。原实现下失败 (这一帧走了 50 ms)。 - `:danmaku:danmaku-ui:desktopTest` 全部通过。 - 真机 (macOS, 60 Hz, 完整应用 + mpv + 本地视频, 240 秒, 每 7 秒暂停 2 秒并穿插跳转, 后台负载很重): 同一段真实帧间隔同时喂给新旧实现, 原实现的副本在进程内按原来的方式随帧循环重建。窗口内 11112 帧, 173 个长帧, 25 次帧循环重启。    | 每帧步长偏离刷新周期 | 原实现 | 新实现 |   |---|---|---|   | 超过 2% 的帧 | 2644 (23.8%) | 124 (1.1%) |   | 超过 5% 的帧 | 1214 (10.9%) | 0 |   | 超过 20% 的帧 | 301 | 0 |   | 最小 / 最大 | 0.09 倍 / 1.50 倍 | 0.97 倍 / 1.04 倍 |    - 25 次重启里有 13 次, 原实现偏离超过 5% 的状态持续 0.8 秒以上, 最差从 0.09 倍速起步; 新实现在所有重启后都在 0.97 ~ 1.03 倍之间。   - 远离重启的 93 个长帧, 之后一秒内
+- **Issue #3761** (2026-12-10): **build: 升级 Kotlin 2.5、Compose 1.13、mediamp 0.6、AGP 9.5 与 JDK 25**
+  *Symptoms*: ## 版本  | 组件 | 之前 | 现在 | |---|---|---| | Kotlin / KSP | 2.4.10 / 2.3.10 | 2.5.0 / 2.3.15 | | Compose Multiplatform | 1.12.1 | 1.13.0（Material3 1.13.0、navigation 2.10.0、navigation3 1.2.0、adaptive 1.4.0-alpha01） | | mediamp | 0.5.3 | 0.6.0 | | AGP | 9.1.1 | 9.5.3（自带 R8 9.5.29） | | Gradle | 9.3.1 | 9.8.2 | | JDK | JBR 21.0.11（JCEF 137） | JBR 25.0.5.1（JCEF 150） | | compileSdk | 37 | 37.1（Compose 1.13 的 AAR 要求） | | kotlinx-io | 0.8.2 | 0.9.1 |  Gradle 选 9.8.2：AGP 9.5 要求 ≥ 9.6.0，Kotlin 2.5.0 文档里支持到 9.8.x。Kotlin 文档列出的 AGP 上限是 9.4.1，9.5.3 超出这个范围，实际构建没有出现兼容性警告。  ## 随升级的适配  **Compose 1.13** - 1.13 会派发位置不变的 `Move` 事件（布局变化后、`Enter` 之后）。鼠标停在画面上时，播放器控制器刚隐藏就被重新唤出，输入方式也会从触摸翻回鼠标。新增 `PointerMovementTracker` / `Modifier.onPointerMove`，`PlayerGestureHost` 和 `trackActiveInputSource` 只把位置真的变了的事件当作鼠标移动；回归测试 `PointerMovementTest`。 - Compose Gradle 插件 1.13 给 release 单独加了 `createReleaseRuntimeImage`，jpackage 任务变成 `create*DistributableImpl`。Windows 的 JCEF 文件拷贝改为对所有 jlink 任务生效（否则 release 包里没有 `jcef_helper.exe`、`icudtl.dat`、locales），macOS 的 Frameworks 拷贝和 release 后处理挂到 `*Impl` 任务上。 - Slider 改用 `SliderState` / `RangeSliderState` API；`maxItemWidth` → `preferredItemWidth`；`ExposedDropdownMenu` 的 import。 - 测试：`WorkflowRenderTest` 经 `renderComposeScene` 绘制（图形后端在创建场景时注册）；进度条预览的测试把进度条放到窗口底部，与播放器里的位置一致。  **Kotlin 2.5** - 去掉 `@BuilderInference` 和 `-Xannotation-*` 编译参数。 - ProGuard（截至 7.10.0 / proguard-core 9.4.1）不认识 Kotlin 2.5 的 `returnsResultOf` 契约，读 kotlin-stdlib 2.5.0 时直接失败。桌面端加了 `-dontprocesskotlinmetadata`，met
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1077,736 +1077,460 @@ class EpisodeFetchSelectPlayState(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3271c71e` (2026-12-09)
-**Commit Message**: fix(ci): 修复 Ubuntu runner 失联、Maven Central 限流与 issue 分类器失败 (#3759)
+### Incident Patch 1: `2c55b1cc` (2026-12-10)
+**Commit Message**: fix(subject): 收藏统计在窄屏下缩写为 k, 避免被收藏按钮切掉 (#3649)
 
-近期 Build 和 Codex Agent 的失败有三个互相独立的原因, 分析与实验数据见 PR.
+* fix(subject): 收藏统计在窄屏下缩写为 k, 避免被收藏按钮切掉
 
-Ubuntu runner 失联 ("The hosted runner lost communication with the server"):
-Gradle daemon (-Xmx8g) 加 Kotlin daemon (-Xmx6g) 实际要占约 20 GB, 超出机器的 16 GB,
-一直靠 workflow 创建的 10 GB swap 文件周转. 现在的 runner 一旦开始换页就可能失联,
-不用 swap 而内存耗尽时同样可能失联. 只对 GitHub 托管的 Ubuntu runner:
-- 不再创建 swap 文件.
-- Kotlin 编译器在 Gradle 进程内运行, 与 Gradle 共用一个 8g 的堆.
-- 桌面打包前停掉 Gradle daemon, 给 ProGuard 进程腾出内存.
-- 安装 earlyoom: 内存耗尽时让步骤立即失败并留下日志, 而不是整个 job 失联.
+详情页窄屏头部里收藏统计与收藏按钮同排, 统计文本只有 weight(1f) 给出的剩余宽度,
+且 Text 原先只有 maxLines = 1 而没有 overflow 策略, 宽度不足时文字直接被按钮边界
+切掉, 表现为「...收藏 / ...在看 / ...抛弃」被遮住。
 
-Maven Central 限流 (HTTP 429):
-Gradle Plugin Portal 会把自己没有的构件 303 到 Maven Central, build-logic 的插件只能走
-Plugin Portal, Google Maven 上的构件也会先去 Maven Central 查一次.
-RUNNER_ENVIRONMENT=github-hosted 时, 在各仓库列表最前加上 google() 和 Maven Central 的
-Google 镜像. 本地开发与自托管 runner 的仓库顺序不变.
+CollectionData 现在用 TextMeasurer 量出完整文本宽度, 与父 Row 给出的可用宽度比较,
+只有确实放不下时才缩写数字:
+- 1000 及以下不变;
+- 1000 到 10000 之间保留一位小数并省略末尾的 .0 (1555 显示 1.5k, 9000 显示 9k);
+- 10000 及以上只取整数部分 (10000 显示 10k, 35555 显示 35k)。
 
-issue 分类器:
-自托管 runner 上的 codex-cli 0.156.1 不支持 gpt-6.1-sol, classify job 自 10-21 起每次都失败.
-模型换回 gpt-6-sol, 并在失败时输出 Codex CLI 的 ERROR 行.
+缩写不做四舍五入, 结果不会大于实际值; 宽屏仍显示精确数字。同时补上 Ellipsis,
+极端宽度下不再直接裁切。
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+新增 SubjectCollectionCountFormatTest 覆盖缩写规则, SubjectCollectionDataLayoutTest
+覆盖窄宽度缩写、宽宽度保留原值、千以内不缩写。
 
-**File**: `.github/workflows/build.yml` (modified, +62/-57)
+* test(subject): 收藏统计测试的断言消息改用英语
+
+测试失败时打印的断言消息原先为中文, 在英文的 CI 日志里不便阅读。
+改为英语描述, 断言内容与覆盖范围不变。
+
+---------
+
+Co-authored-by: Him188 <[REDACTED_EMAIL]>
+
+**File**: `app/shared/ui-subject/src/commonMain/kotlin/ui/subject/details/components/SubjectDetailsCollectionData.kt` (modified, +121/-18)
 ```diff
-@@ -657,12 +657,12 @@ jobs:
-         large-packages: 'false'
-         tool-cache: 'false'
-     - id: 'step-2'
--      name: 'Enable Swap'
-+      name: 'Install earlyoom'
-+      continue-on-error: true
-       run: |-
--        sudo fallocate -l 10G /swapfile
--        sudo chmod 600 /swapfile
--        sudo mkswap /swapfile
--        sudo swapon /swapfile
-+        sudo apt-get install -y earlyoom
-+        echo 'EARLYOOM_ARGS="-m 4 -r 0"' | sudo tee /etc/default/earlyoom
-+        sudo systemctl restart earlyoom
-     - id: 'step-3'
-       continue-on-error: true
-       run: 'rm local.properties'
-@@ -712,23 +712,23 @@ jobs:
-       name: 'Clean and download dependencies (Attempt #1)'
-       continue-on-error: true
-       timeout-minutes: 180
--      run: './gradlew --scan "--stacktrace" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g -Dkotlin.daemon.jvm.options=-Xmx6g" "-Dkotlin.daemon.jvm.options=-Xmx6g"'
-+      run: './gradlew --scan "--stacktrace" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
-     - id: 'step-12'
-       name: 'Clean and download dependencies (Attempt #2)'
-       continue-on-error: false
-       timeout-minutes: 180
--      run: './gradlew --scan "--stacktrace" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g -Dkotlin.daemon.jvm.options=-Xmx6g" "-Dkotlin.daemon.jvm.options=-Xmx6g"'
-+      run: './gradlew --scan "--stacktrace" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
-       if: '${{ steps.step-11.outcome == ''failure'' }}'
-     - id: 'step-13'
-       name: 'Update dev version name (Attempt #1)'
-       continue-on-error: true
-       timeout-minutes: 180
--      run: './gradlew updateDevVersionNameFromGit "--no-configuration-cache" "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g -Dkotlin.daemon.jvm.options=-Xmx6g" "-Dkotlin.daemon.jvm.options=-Xmx6g"'
-+      run: './gradlew updateDevVersionNameFromGit "--no-configuration-cache" "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
-     - id: 'step-14'
-       name: 'Update dev version name (Attempt #2)'
-       continue-on-error: false
-       timeout-minutes: 180
--      run: './gradlew updateDevVersionNameFromGit "--no-configuration-cache" "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g -Dkotlin.daemon.jvm.options=-Xmx6g" "-Dkotlin.daemon.jvm.options=-Xmx6g"'
-+      run: './gradlew updateDevVersionNameFromGit "--no-configuration-cache" "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
-       if: '${{ steps.step-13.outcome == ''failure'' }}'
-     - id: 'step-15'
-       name: 'Prepare signing key'
-@@ -778,45 +778,45 @@ jobs:
-       name: 'Compile Kotlin (Attempt #1)'
-       continue-on-error: true
-       timeout-minutes: 180
--      run: './gradlew compileKotlin compileCommonMainKotlinMetadata compileJvmMainKotlinMetadata compileKotlinDesktop compileKotlinMetadata "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g -Dkotlin.daemon.jvm.options=-Xmx6g" "-Dkotlin.daemon.jvm.options=-Xmx6g"'
-+      run: './gradlew compileKotlin compileCommonMainKotlinMetadata compileJvmMainKotlinMetadata compileKotlinDesktop compileKotlinMetadata "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
-     - id: 'step-18'
-       name: 'Compile Kotlin (Attempt #2)'
-       continue-on-error: false
-       timeout-minutes: 180
--      run: './gradlew compileKotlin compileCommonMainKotlinMetadata compileJvmMainKotlinMetadata compileKotlinDesktop compileKotlinMetadata "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g -Dkotlin.daemon.jvm.options=-Xmx6g" "-Dkotlin.daemon.jvm.options=-Xmx6g"'
-+      run: './gradlew compileKotlin compileCommonMainKotlinMetadata compileJvmMainKotlinMetadata compileKotlinDesktop compileKotlinMetadata "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
-       if: '${{ steps.step-17.outcome == ''failure'' }}'
-     - id: 'step-19'
-       name: 'Compile Kotlin Android (Attempt #1)'
-       continue-on-error: true
-       timeout-minutes: 180
--      run: './gradlew compileDefaultDebugKotlin compileDefaultReleaseKotlin "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g -Dkotlin.daemon.jvm.options=-Xmx6g" "-Dkotlin.daemon.jvm.opti
-```
-
-**File**: `.github/workflows/codex-agent.yml` (modified, +8/-3)
-```diff
-@@ -269,12 +269,17 @@ jobs:
-             --cd "$CLASSIFIER_DIR"
-             --output-schema "$CLASSIFIER_DIR/schema.json"
-             --output-last-message "$CLASSIFIER_DIR/classification.json"
--            --model gpt-6.1-sol
-+            --model gpt-6-sol
-             -c 'model_reasoning_effort="high"'
-           )
--          codex --ask-for-approval never exec "${CODEX_ARGS[@]}" - \
-+          # 完整日志含模型输出, 不进公开日志. 失败时只输出 Codex CLI 报告的错误行,
-+          # 并去掉 `::`, 避免日志内容被 runner 当作 workflow command 执行.
-+          if ! codex --ask-for-approval never exec "${CODEX_ARGS[@]}" - \
-             < "$CLASSIFIER_DIR/prompt.txt" \
--            > "$CLASSIFIER_DIR/codex.log" 2>&1
-+            > "$CLASSIFIER_DIR/codex.log" 2>&1; then
-+            grep -m 3 -E '^ERROR: ' "$CLASSIFIER_DIR/codex.log" | cut -c1-400 | sed 's/::/:/g' >&2 || true
-+            exit 1
-+          fi
+@@ -11,42 +11,145 @@
  
-       - name: Validate and apply classification
-         env:
-```
-
-**File**: `.github/workflows/release.yml` (modified, +50/-45)
-```diff
-@@ -1613,12 +1613,12 @@ jobs:
-         large-packages: 'false'
-         tool-cache: 'false'
-     - id: 'step-4'
--      name: 'Enable Swap'
-+      name: 'Install earlyoom'
-+      continue-on-error: true
-       run: |-
--        sudo fallocate -l 10G /swapfile
--        sudo chmod 600 /swapfile
--        sudo mkswap /swapfile
--        sudo swapon /swapfile
-+        sudo apt-get install -y earlyoom
-+        echo 'EARLYOOM_ARGS="-m 4 -r 0"' | sudo tee /etc/default/earlyoom
-+        sudo systemctl restart earlyoom
-     - id: 'step-5'
-       continue-on-error: true
-       run: 'rm local.properties'
-@@ -1668,12 +1668,12 @@ jobs:
-       name: 'Clean and download dependencies (Attempt #1)'
-       continue-on-error: true
-       timeout-minutes: 180
--      run: './gradlew --scan "--stacktrace" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g -Dkotlin.daemon.jvm.options=-Xmx6g" "-Dkotlin.daemon.jvm.options=-Xmx6g"'
-+      run: './gradlew --scan "--stacktrace" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
-     - id: 'step-14'
-       name: 'Clean and download dependencies (Attempt #2)'
-       continue-on-error: false
-       timeout-minutes: 180
--      run: './gradlew --scan "--stacktrace" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g -Dkotlin.daemon.jvm.options=-Xmx6g" "-Dkotlin.daemon.jvm.options=-Xmx6g"'
-+      run: './gradlew --scan "--stacktrace" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
-       if: '${{ steps.step-13.outcome == ''failure'' }}'
-     - id: 'step-15'
-       name: 'Update Release Version Name (Attempt #1)'
-@@ -1684,7 +1684,7 @@ jobs:
-         CI_TAG: '${{ steps.step-1.outputs.tag }}'
-       continue-on-error: true
-       timeout-minutes: 180
--      run: './gradlew updateReleaseVersionNameFromGit "--no-configuration-cache" "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g -Dkotlin.daemon.jvm.options=-Xmx6g" "-Dkotlin.daemon.jvm.options=-Xmx6g"'
-+      run: './gradlew updateReleaseVersionNameFromGit "--no-configuration-cache" "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
-     - id: 'step-16'
-       name: 'Update Release Version Name (Attempt #2)'
-       env:
-@@ -1694,7 +1694,7 @@ jobs:
-         CI_TAG: '${{ steps.step-1.outputs.tag }}'
-       continue-on-error: false
-       timeout-minutes: 180
--      run: './gradlew updateReleaseVersionNameFromGit "--no-configuration-cache" "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g -Dkotlin.daemon.jvm.options=-Xmx6g" "-Dkotlin.daemon.jvm.options=-Xmx6g"'
-+      run: './gradlew updateReleaseVersionNameFromGit "--no-configuration-cache" "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
-       if: '${{ steps.step-15.outcome == ''failure'' }}'
-     - id: 'step-17'
-       name: 'Prepare signing key'
-@@ -1744,45 +1744,45 @@ jobs:
-       name: 'Compile Kotlin (Attempt #1)'
-       continue-on-error: true
-       timeout-minutes: 180
--      run: './gradlew compileKotlin compileCommonMainKotlinMetadata compileJvmMainKotlinMetadata compileKotlinDesktop compileKotlinMetadata "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g -Dkotlin.daemon.jvm.options=-Xmx6g" "-Dkotlin.daemon.jvm.options=-Xmx6g"'
-+      run: './gradlew compileKotlin compileCommonMainKotlinMetadata compileJvmMainKotlinMetadata compileKotlinDesktop compileKotlinMetadata "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
-     - id: 'step-20'
-       name: 'Compile Kotlin (Attempt #2)'
-       continue-on-error: false
-       timeout-minutes: 180
--      run: './gradlew compileKotlin compileCommonMainKotlinMetadata compileJvmMainKotlinMetadata compileKotlinDesktop compileKotlinMetadata "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g -Dkotlin.daemon.jvm.options=-Xmx6g" "-Dkotlin.daemon.jvm.options=-Xmx6g"'
-+      run: './gradlew compileKotlin compileCommonMainKotlinMetadata compileJvmMainKotlinMetadata compileKotlinDesktop compileKotlinMetadata "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
-       if: '${{ steps.step-19.outcome == ''failure'' }}'
-     - id: 'step-21'
-       name: 'Compile Kotlin Android (Attempt #1)'
-       continue-on-error: true
-       timeout-minutes: 180
--      run: './gradlew compileDefaultDeb
-```
-
-**File**: `.github/workflows/src.main.kts` (modified, +53/-22)
-```diff
-@@ -198,6 +198,11 @@ data class MatrixInstance(
-     // Gradle command line args
-     val gradleHeap: String = "4g",
-     val kotlinCompilerHeap: String = "4g",
-+    /**
-+     * 在 Gradle daemon 进程内运行 Kotlin 编译器, 不另起 Kotlin daemon. 编译器与 Gradle 共用 [gradleHeap],
-+     * [kotlinCompilerHeap] 不起作用.
-+     */
-+    val kotlinCompilerInProcess: Boolean = false,
-     /**
-      * 只能在内存比较大的时候用.
-      */
-@@ -245,8 +250,13 @@ data class MatrixInstance(
-             add(quote("-DBoost_INCLUDE_DIR=C:/vcpkg/installed/x64-windows/include"))
-         }
+ package me.him188.ani.app.ui.subject.details.components
  
--        add(quote("-Dorg.gradle.jvmargs=-Xmx${gradleHeap} -Dkotlin.daemon.jvm.options=-Xmx${kotlinCompilerHeap}"))
--        add(quote("-Dkotlin.daemon.jvm.options=-Xmx${kotlinCompilerHeap}"))
-+        if (kotlinCompilerInProcess) {
-+            add(quote("-Dorg.gradle.jvmargs=-Xmx${gradleHeap}"))
-+            add(quote("-Pkotlin.compiler.execution.strategy=in-process"))
-+        } else {
-+            add(quote("-Dorg.gradle.jvmargs=-Xmx${gradleHeap} -Dkotlin.daemon.jvm.options=-Xmx${kotlinCompilerHeap}"))
-+            add(quote("-Dkotlin.daemon.jvm.options=-Xmx${kotlinCompilerHeap}"))
-+        }
++import androidx.compose.foundation.layout.Box
++import androidx.compose.foundation.layout.BoxWithConstraints
+ import androidx.compose.foundation.layout.Row
++import androidx.compose.foundation.layout.width
+ import androidx.compose.material3.LocalContentColor
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Text
+ import androidx.compose.runtime.Composable
++import androidx.compose.runtime.remember
++import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
++import androidx.compose.ui.platform.testTag
++import androidx.compose.ui.text.TextMeasurer
++import androidx.compose.ui.text.TextStyle
++import androidx.compose.ui.text.rememberTextMeasurer
++import androidx.compose.ui.text.style.TextOverflow
++import androidx.compose.ui.tooling.preview.Preview
++import androidx.compose.ui.unit.Constraints
++import androidx.compose.ui.unit.dp
+ import me.him188.ani.app.data.models.subject.SubjectCollectionStats
++import me.him188.ani.app.ui.foundation.ProvideCompositionLocalsForPreview
+ import me.him188.ani.app.ui.foundation.theme.slightlyWeaken
+ import me.him188.ani.app.ui.lang.Lang
+ import me.him188.ani.app.ui.lang.subject_details_collection_dropped
+ import me.him188.ani.app.ui.lang.subject_details_collection_summary
+ import org.jetbrains.compose.resources.stringResource
  
-         if (gradleParallel) {
-             add(quote("--parallel"))
-@@ -473,8 +483,12 @@ run {
-         extraGradleArgs = listOf(
-         ),
-         buildAllAndroidAbis = true,
-+        // 机器只有 16 GB 内存, 构建用到的内存必须全部放得进去: 内存耗尽或者开始换页时 runner 会失联,
-+        // job 以 "The hosted runner lost communication with the server" 失败, 连日志都没有.
-+        // Gradle daemon 的常驻内存比堆上限多 3 到 4 GB. 单独的 Kotlin daemon 即使空闲也占着自己的堆,
-+        // build-logic 的编译器版本不同还会再起一个, 所以让编译器在 Gradle 进程内运行, 共用一个堆.
-         gradleHeap = "8g",
--        kotlinCompilerHeap = "6g",
-+        kotlinCompilerInProcess = true,
-     )
-     val ghMac15Intel = MatrixInstance(
-         runner = Runner.GithubMacOS15Intel,
-@@ -566,7 +580,7 @@ fun getBuildJobBody(matrix: MatrixInstance): JobBuilder<BuildJobOutputs>.() -> U
- 
-     with(WithMatrix(matrix)) {
-         freeSpace()
--        enableSwap()
-+        installEarlyOom()
-         deleteLocalProperties()
-         writeLocalProperties()
-         setupAndroidSdkForWindowsArm64()
-@@ -716,7 +730,7 @@ fun WorkflowBuilder.addAndroidInstrumentedTestJobs(matrix: MatrixInstance) {
-             uses(action = Checkout(submodules_Untyped = "recursive"))
-             with(WithMatrix(matrix)) {
-                 freeSpace()
--                enableSwap()
-+                installEarlyOom()
-                 deleteLocalProperties()
-                 writeLocalProperties()
-                 installJbr21()
-@@ -1297,7 +1311,7 @@ workflow(
-             val gitTag = getGitTag()
- 
-             freeSpace()
--            enableSwap()
-+            installEarlyOom()
-             deleteLocalProperties()
-             writeLocalProperties()
-             updateJvmArgsInGradleProperties()
-@@ -1464,11 +1478,33 @@ class WithMatrix(
-                     android_Untyped = "false",
-                     largePackages_Untyped = "false",
-                     // others are true
-+                    // swap-storage 也保持开启: 它会关掉镜像自带的 swap 文件. 这些机器一旦开始换页就可能失联,
-+                    // 所以不使用 swap, 内存预算见 ghUbuntu2404.
-                 ),
-             )
-         }
-     }
- 
-+    /**
-+     * GitHub 托管的 Ubuntu 机器内存耗尽时, runner 进程会一起失联: job 卡到超时, 没有日志, 步骤也无从重试.
-+     * earlyoom 在可用内存见底前结束占用内存最多的进程 (Gradle daemon), 让当前步骤立即失败并留下日志.
-+     *
-+     * 装不上时不影响构建, 只是少了这层保护.
-+     */
-+    fun JobBuilder<*>.installEarlyOom() {
-+        if (matrix.isUbuntu && !matrix.selfHosted) {
-+            run(
-+                name = "Install earlyoom",
-+                command = """
-+                    sudo apt-get install -y earlyoom
-+                    echo 'EARLYOOM_ARGS="-m 4 -r 0"' | sudo tee /etc/default/earlyoom
-+                    sudo systemctl restart earlyoom
-+                """.trimIndent(),
-+                continueOnError = true,
-+            )
-+        }
-+    }
++/** 收藏统计一行的 test tag, 供 UI 测试定位. */
++const val SUBJECT_COLLECTION_DATA_TEST_TAG = "SubjectCollectionData"
 +
-     fun JobBuilder<*>.deleteLocalProperties() {
-         run(
-             command = shell($$"""rm local.properties"""),
-@@ -1836,22 +1872,6 @@ class WithMatrix(
-         )
-     }
- 
--    fun JobBuilder<*>.enableSwap() {
--        if (matrix.selfHosted) return
--
--        if (matrix.isUbuntu) {
--            run(
--                name = "Enable Swap",
--                command = """
--                sudo fallocate -l 10G /swapfile
--                sudo chmod 600 /swapfile
--                sudo mkswap /swapfile
--                sudo swapon /swapfile
--            """.trimIndent(),
--            )
--        }
--    }
--
-     fun JobBuilder<*>.compileAndAssemble() {
-         runGradle(
-             name = "Compile Kotlin",
-@@ -2192,6 +2212,17 @@ class WithMatrix(
-                 name = "Install patchelf",
-                 command = "sudo apt-get install -y patchelf",
-             )
-+            if (!matrix.selfHosted) {
-+                // 打完 Android 包的 Gradle daemon 占着十多 GB, 桌面打包还要另起 ProGuard 进程.
-+                // 先停掉 daemon 腾出内存, 并记录内存余量便于排查.
-+                run(
-+                    name = "
-```
-
-**File**: `build-logic/settings.gradle.kts` (modified, +17/-0)
-```diff
-@@ -8,10 +8,27 @@
-  */
- 
- // included build 不共享主构建的 repositories / 版本目录, 都要自己声明一遍.
-+pluginManagement {
-+    repositories {
-+        // build-logic 自身的插件 (kotlin-dsl) 及其依赖从这里解析, 不声明时只有 Gradle Plugin Portal.
-+        // GitHub 托管 runner 上先查 Google Maven 和 Maven Central 的 Google 镜像, 原因见根项目 settings.gradle.kts.
-+        if (System.getenv("RUNNER_ENVIRONMENT") == "github-hosted") {
-+            google()
-+            maven("https://maven-central.storage-download.googleapis.com/maven2/")
-+        }
-+        gradlePluginPortal()
++/**
++ * 收藏统计里的一个数字.
++ *
++ * [abbreviate] 为 `false` 时原样输出; 为 `true` 时按千位缩写:
++ * - `count <= 1000`: 原样输出 (`1000` 仍显示 `1000`)
++ * - `1000 < count < 10000`: 千位加一位小数, 末尾的 `.0` 省略 (`1555` -> `1.5k`, `9000` -> `9k`)
++ * - `count >= 10000`: 千位只取整数部分 (`10000` -> `10k`, `35555` -> `35k`)
++ *
++ * 缩写只用于空间不足时, 因此不引入四舍五入: 结果不会比实际值大.
++ */
++internal fun formatCollectionCount(count: Int, abbreviate: Boolean): String {
++    if (!abbreviate || count <= 1000) return count.toString()
++    if (count < 10_000) {
++        val tenths = count / 100
++        val whole = tenths / 10
++        val fraction = tenths % 10
++        return if (fraction == 0) "${whole}k" else "$whole.${fraction}k"
 +    }
++    return "${count / 1000}k"
 +}
 +
- rootProject.name = "build-logic"
- 
- dependencyResolutionManagement {
-     repositories {
-+        // GitHub 托管 runner 上先查 Google Maven 和 Maven Central 的 Google 镜像, 原因见根项目 settings.gradle.kts.
-+        if (System.getenv("RUNNER_ENVIRONMENT") == "github-hosted") {
-+            google()
-+            maven("https://maven-central.storage-download.googleapis.com/maven2/")
-+        }
-         gradlePluginPortal()
-         mavenCentral()
-         google()
+ // 详情页内容 (不包含背景)
+ @Composable
+ fun SubjectDetailsDefaults.CollectionData(
+     collectionStats: SubjectCollectionStats,
+     modifier: Modifier = Modifier,
+ ) {
+-    // 数据
+-    Row(modifier) {
+-        val collection = collectionStats
+-        Text(
+-            stringResource(
+-                Lang.subject_details_collection_summary,
+-                collection.collect.toString(),
+-                collection.doing.toString(),
+-            ),
+-            maxLines = 1,
+-            style = MaterialTheme.typography.labelLarge,
+-        )
+-        Text(
+-            stringResource(Lang.subject_details_collection_dropped, collection.dropped.toString()),
+-            style = MaterialTheme.typography.labelLarge,
+-            maxLines = 1,
+-            color = LocalContentColor.current.slightlyWeaken(),
+-        )
++    val style = MaterialTheme.typography.labelLarge
++    val textMeasurer = rememberTextMeasurer()
++
++    val fullSummary = stringResource(
++        Lang.subject_details_collection_summary,
++        formatCollectionCount(collectionStats.collect, abbreviate = false),
++        formatCollectionCount(collectionStats.doing, abbreviate = false),
++    )
++    val fullDropped = stringResource(
++        Lang.subject_details_collection_dropped,
++        formatCollectionCount(collectionStats.dropped, abbreviate = false),
++    )
++    val abbreviatedSummary = stringResource(
++        Lang.subject_details_collection_summary,
++        formatCollectionCount(collectionStats.collect, abbreviate = true),
++        formatCollectionCount(collectionStats.doing, abbreviate = true),
++    )
++    val abbreviatedDropped = stringResource(
++        Lang.subject_details_collection_dropped,
++        formatCollectionCount(collectionStats.dropped, abbreviate = true),
++    )
++
++    // 完整文本的宽度只取决于文案与字体, 与约束无关, 因此缓存起来.
++    val fullWidth = remember(fullSummary, fullDropped, style, textMeasurer) {
++        measureWidth(textMeasurer, fullSummary, style) + measureWidth(textMeasurer, fullDropped, style)
++    }
++
++    BoxWithConstraints(modifier.testTag(SUBJECT_COLLECTION_DATA_TEST_TAG)) {
++        // 可用宽度由父 Row 决定: 收藏按钮是非加权兄弟, 先测量, 这里拿到的是剩余宽度.
++        // 只有完整文本真的放不下时才缩写, 避免在宽屏上无谓地丢掉精度.
++        val isCramped = constraints.maxWidth != Constraints.Infinity && fullWidth > constraints.maxWidth
++
++        Row(verticalAlignment = Alignment.Bottom) {
++            Text(
++                if (isCramped) abbreviatedSummary else fullSummary,
++                maxLines = 1,
++                softWrap = false,
++                overflow = TextOverflow.Ellipsis,
++                style = style,
++            )
++            Text(
++                if (isCramped) abbreviatedDropped else fullDropped,
++                maxLines = 1,
++                softWrap = false,
++               
 ```
 
-**File**: `settings.gradle.kts` (modified, +12/-0)
+**File**: `app/shared/ui-subject/src/commonTest/kotlin/ui/subject/details/components/SubjectCollectionCountFormatTest.kt` (added, +60/-0)
 ```diff
-@@ -16,6 +16,13 @@ pluginManagement {
-     includeBuild("build-logic")
- 
-     repositories {
-+        // GitHub 托管 runner 与大量项目共用出口 IP, Maven Central 会对它们限流 (HTTP 429), Gradle 把 429 视为解析失败.
-+        // Gradle Plugin Portal 也会把自己没有的构件重定向到 Maven Central. 在这些机器上先查 Google Maven 和
-+        // Maven Central 的 Google 镜像, 两者都没有的构件才按下面的顺序继续查找.
-+        if (System.getenv("RUNNER_ENVIRONMENT") == "github-hosted") {
-+            google()
-+            maven("https://maven-central.storage-download.googleapis.com/maven2/")
+@@ -0,0 +1,60 @@
++/*
++ * Copyright (C) 2024 OpenAni and contributors.
++ *
++ * 此源代码的使用受 GNU AFFERO GENERAL PUBLIC LICENSE version 3 许可证的约束, 可以在以下链接找到该许可证.
++ * Use of this source code is governed by the GNU AGPLv3 license, which can be found at the following link.
++ *
++ * https://github.com/open-ani/ani/blob/main/LICENSE
++ */
++
++package me.him188.ani.app.ui.subject.details.components
++
++import kotlin.test.Test
++import kotlin.test.assertEquals
++
++/**
++ * 覆盖 [formatCollectionCount] 的千位缩写规则.
++ *
++ * 缩写只在统计一行放不下时才启用 (见 [SubjectDetailsDefaults.CollectionData]), 因此这里独立校验规则本身.
++ */
++class SubjectCollectionCountFormatTest {
++    @Test
++    fun `counts up to one thousand stay unchanged`() {
++        assertEquals("0", formatCollectionCount(0, abbreviate = true))
++        assertEquals("1", formatCollectionCount(1, abbreviate = true))
++        assertEquals("999", formatCollectionCount(999, abbreviate = true))
++        assertEquals("1000", formatCollectionCount(1000, abbreviate = true))
++    }
++
++    @Test
++    fun `counts between one and ten thousand keep one decimal`() {
++        assertEquals("1.5k", formatCollectionCount(1555, abbreviate = true))
++        assertEquals("1.2k", formatCollectionCount(1234, abbreviate = true))
++        assertEquals("9.9k", formatCollectionCount(9999, abbreviate = true))
++    }
++
++    /** 小数位为 0 时省略 `.0`, 例如 9000 显示 `9k` 而不是 `9.0k`. */
++    @Test
++    fun `trailing zero fraction is omitted`() {
++        assertEquals("4k", formatCollectionCount(4000, abbreviate = true))
++        assertEquals("9k", formatCollectionCount(9000, abbreviate = true))
++        assertEquals("1k", formatCollectionCount(1001, abbreviate = true))
++    }
++
++    /** 万以上只取整数部分, 不四舍五入, 结果不比实际值大. */
++    @Test
++    fun `counts from ten thousand use integer thousands`() {
++        assertEquals("10k", formatCollectionCount(10000, abbreviate = true))
++        assertEquals("35k", formatCollectionCount(35555, abbreviate = true))
++        assertEquals("19k", formatCollectionCount(19999, abbreviate = true))
++        assertEquals("99k", formatCollectionCount(99999, abbreviate = true))
++    }
++
++    /** 未启用缩写时必须原样输出, 宽屏上不能丢精度. */
++    @Test
++    fun `without abbreviation the exact count is kept`() {
++        assertEquals("1555", formatCollectionCount(1555, abbreviate = false))
++        assertEquals("35555", formatCollectionCount(35555, abbreviate = false))
++        assertEquals("10000", formatCollectionCount(10000, abbreviate = false))
++    }
++}
+```
+
+**File**: `app/shared/ui-subject/src/desktopTest/kotlin/ui/subject/details/components/SubjectCollectionDataLayoutTest.kt` (added, +86/-0)
+```diff
+@@ -0,0 +1,86 @@
++/*
++ * Copyright (C) 2024 OpenAni and contributors.
++ *
++ * 此源代码的使用受 GNU AFFERO GENERAL PUBLIC LICENSE version 3 许可证的约束, 可以在以下链接找到该许可证.
++ * Use of this source code is governed by the GNU AGPLv3 license, which can be found at the following link.
++ *
++ * https://github.com/open-ani/ani/blob/main/LICENSE
++ */
++
++package me.him188.ani.app.ui.subject.details.components
++
++import androidx.compose.foundation.layout.Box
++import androidx.compose.foundation.layout.width
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.test.ComposeUiTest
++import androidx.compose.ui.test.onAllNodesWithText
++import androidx.compose.ui.unit.dp
++import me.him188.ani.app.data.models.subject.SubjectCollectionStats
++import me.him188.ani.app.ui.foundation.ProvideCompositionLocalsForPreview
++import me.him188.ani.app.ui.framework.runAniComposeUiTest
++import kotlin.test.Test
++import kotlin.test.assertTrue
++
++/**
++ * 覆盖收藏统计一行在窄宽度下的显示: 完整文本放不下时缩写为 k, 放得下时保留原数字.
++ *
++ * 这一行在条目详情页的窄屏头部里与收藏按钮同排, 宽度不足时原先会被按钮边界切掉,
++ * 因此缩写的触发条件必须是"真的放不下", 而不是固定宽度阈值.
++ */
++class SubjectCollectionDataLayoutTest {
++    private val stats = SubjectCollectionStats(
++        wish = 0,
++        doing = 0,
++        done = 0,
++        onHold = 0,
++        dropped = 1555,
++    )
++
++    private fun ComposeUiTest.hasText(text: String): Boolean =
++        onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
++
++    @Test
++    fun `narrow width abbreviates the counts`() = runAniComposeUiTest {
++        setContent {
++            ProvideCompositionLocalsForPreview {
++                Box(Modifier.width(120.dp)) {
++                    SubjectDetailsDefaults.CollectionData(stats)
++                }
++            }
 +        }
-         gradlePluginPortal()
-         mavenCentral()
-         google()
-@@ -28,6 +35,11 @@ dependencyResolutionManagement {
-     repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
-     @Suppress("UnstableApiUsage")
-     repositories {
-+        // GitHub 托管 runner 上先查 Google Maven 和 Maven Central 的 Google 镜像, 原因见 pluginManagement.
-+        if (System.getenv("RUNNER_ENVIRONMENT") == "github-hosted") {
-+            google()
-+            maven("https://maven-central.storage-download.googleapis.com/maven2/")
++
++        assertTrue(hasText("1.5k"), "1555 should be abbreviated to 1.5k when the row is narrow")
++        assertTrue(!hasText("1555"), "the exact count should not be shown when the row is narrow")
++    }
++
++    @Test
++    fun `wide width keeps the exact counts`() = runAniComposeUiTest {
++        setContent {
++            ProvideCompositionLocalsForPreview {
++                Box(Modifier.width(640.dp)) {
++                    SubjectDetailsDefaults.CollectionData(stats)
++                }
++            }
 +        }
-         // mavenLocal 的位置不能动: 本地 mediamp / anitorrent 调试构建依赖它排在这里.
-         mavenCentral()
-         google()
++
++        assertTrue(hasText("1555"), "the exact count should be kept when the row is wide")
++        assertTrue(!hasText("1.5k"), "counts should not be abbreviated when the row is wide")
++    }
++
++    /** 千以内的数字任何宽度都不缩写. */
++    @Test
++    fun `small counts are never abbreviated`() = runAniComposeUiTest {
++        setContent {
++            ProvideCompositionLocalsForPreview {
++                Box(Modifier.width(120.dp)) {
++                    SubjectDetailsDefaults.CollectionData(
++                        SubjectCollectionStats(wish = 0, doing = 42, done = 0, onHold = 0, dropped = 7),
++                    )
++                }
++            }
++        }
++
++        assertTrue(hasText("42"), "42 should be shown as is")
++        assertTrue(hasText("7"), "7 should be shown as is")
++    }
++}
 ```
 
 ---
 
-### Incident Patch 2: `b526aa4c` (2026-12-09)
-**Commit Message**: fix(danmaku): 弹幕保持匀速, 掉帧和恢复播放后不再忽快忽慢 (#3758)
+### Incident Patch 2: `8d64d2c7` (2026-12-10)
+**Commit Message**: fix(datasource-test-mcp): 用专属 dispatcher 运行无窗口 probe_video, 修复远程 HLS 的主线程校验误报 (#3628)
 
-弹幕时钟每帧的步长由 FrameTimeSmoother 给出, 步长一变屏幕上的速度就变. 原实现有两个
-变速来源: 一是用锁相环把掉帧欠下的时间在随后几帧里补回来, 每次掉帧后弹幕都会加速
-10%~30%; 二是平滑器随帧循环在每次恢复播放时重建, 重启后头一个间隔不是一个刷新周期时,
-周期估计要几秒才收敛, 期间弹幕明显变慢或变快 (实测最低 0.09 倍速).
+fix(datasource-test-mcp): 无窗口 probe_video 用专属 dispatcher, 修复远程 HLS 误报主线程校验
 
-现在步长恒等于帧间隔的低通估计, 不做相位修正, 掉帧少走的时间不追赶; 估计值挂在
-DanmakuHostState 上, 跨帧循环重启保留; 只有连续多帧朝同一方向偏离才判定帧率变化并
-快速跟随. 新弹幕何时出现由播放进度决定, 不依赖弹幕时钟.
+无窗口播放远程 HLS 时 mediamp 报 "MediampPlayer.play must be called on the
+player's main-dispatcher thread": 构造播放器后, 无窗口路径的 skiko/Compose 初始化会替换
+AWT 的 EventQueue/EDT, 机器线程随之变化; 而 mediamp 的校验比较的是捕获到的 Thread 对象
+身份 (旧 EDT 已死), 于是误报. 本地 mp4 因打开极快、赶在校验前完成而看不出问题.
+
+改为用专属单线程 dispatcher 运行 analyzer 并把它作为播放器的 mainDispatcher
+(MpvMediampPlayer 第三个参数), 机器与命令永远同线程; 窗口创建/销毁改回 AWT EDT
+(SwingUtilities).
+
+Co-authored-by: Him188 <[REDACTED_EMAIL]>
+
+**File**: `tools/datasource-test-mcp/src/main/kotlin/me/him188/ani/tools/datasourcetestmcp/video/MpvVideoAnalyzer.kt` (modified, +44/-14)
+```diff
+@@ -26,7 +26,8 @@ import androidx.compose.ui.text.style.TextOverflow
+ import androidx.compose.ui.unit.dp
+ import androidx.compose.ui.unit.sp
+ import kotlinx.coroutines.CancellationException
+-import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.CoroutineDispatcher
++import kotlinx.coroutines.asCoroutineDispatcher
+ import kotlinx.coroutines.coroutineScope
+ import kotlinx.coroutines.delay
+ import kotlinx.coroutines.flow.first
+@@ -42,6 +43,8 @@ import org.openani.mediamp.source.MediaExtraFiles
+ import org.openani.mediamp.source.UriMediaData
+ import java.awt.Dimension
+ import java.io.File
++import java.util.concurrent.Executors
++import javax.swing.SwingUtilities
+ import kotlin.coroutines.coroutineContext
+ 
+ /**
+@@ -83,17 +86,38 @@ class MpvVideoAnalyzer {
+                 emptyList(),
+             )
+         }
+-        // 播放器命令必须在它的 mainDispatcher (默认 Dispatchers.Main, 即 Swing EDT) 上调用
+-        return withContext(Dispatchers.Main) {
+-            analyzeWithPlayer(input)
++        // 播放器命令必须始终在同一个线程上调用. 不能直接用 `Dispatchers.Main` (Swing EDT):
++        // 无窗口路径里 skiko/Compose 初始化可能会替换掉 AWT 的 EventQueue, 机器线程随之变化;
++        // mediamp 的 machine-thread 校验比较的是 Thread 身份, 于是对远程 HLS (打开较慢,
++        // 校验发生在替换之后) 会误报 "must be called on the player's main-dispatcher thread".
++        // 专属单线程 dispatcher 既满足"播放器单线程调用", 又作为播放器的 mainDispatcher,
++        // 保证机器与命令永远在同一个线程上.
++        val executor = Executors.newSingleThreadExecutor { runnable ->
++            Thread(runnable, "mpv-video-analyzer").apply { isDaemon = true }
++        }
++        val dispatcher = executor.asCoroutineDispatcher()
++        return try {
++            withContext(dispatcher) {
++                analyzeWithPlayer(input, dispatcher)
++            }
++        } finally {
++            dispatcher.close()
+         }
+     }
+ 
+-    private suspend fun analyzeWithPlayer(input: ProbeVideoInput): Output {
++    private suspend fun analyzeWithPlayer(
++        input: ProbeVideoInput,
++        mainDispatcher: CoroutineDispatcher,
++    ): Output {
+         val errors = mutableListOf<String>()
+         val frames = mutableListOf<CapturedFrame>()
+         // 测试只关心画面与播放时钟. 无头环境的音频设备可能接收数据却从不消费, 让播放卡在首帧, 所以不输出音频.
+-        val player = MpvMediampPlayer(Any(), coroutineContext, configureOptions = { it.option("ao", "null") })
++        val player = MpvMediampPlayer(
++            Any(),
++            coroutineContext,
++            mainDispatcher,
++            configureOptions = { it.option("ao", "null") },
++        )
+         val handle = player.impl as MPVHandle
+         val window = if (input.showWindow) createWindow(player, input.videoUrl) else null
+         if (window == null && !createHeadlessRenderContext(player)) {
+@@ -162,7 +186,7 @@ class MpvVideoAnalyzer {
+             )
+         } finally {
+             runCatching { player.close() }
+-            window?.dispose()
++            window?.let { w -> SwingUtilities.invokeLater { w.dispose() } }
+         }
+     }
+ 
+@@ -379,14 +403,20 @@ class MpvVideoAnalyzer {
+         return runCatching { method.invoke(player) as Boolean }.getOrDefault(false)
+     }
+ 
+-    private fun createWindow(player: MpvMediampPlayer, videoUrl: String): ComposeWindow =
+-        ComposeWindow().apply {
+-            title = "Animeko 数据源测试 - probe_video (mpv)"
+-            size = Dimension(960, 600)
+-            setLocationRelativeTo(null)
+-            setContent { ProbeWindowContent(player, videoUrl) }
+-            isVisible = true
++    private fun createWindow(player: MpvMediampPlayer, videoUrl: String): ComposeWindow {
++        // Compose 窗口必须在 AWT 事件线程上创建; analyzeWithPlayer 现在跑在专属线程上.
++        lateinit var window: ComposeWindow
++        SwingUtilities.invokeAndWait {
++            window = ComposeWindow().apply {
++                title = "Animeko 数据源测试 - probe_video (mpv)"
++                size = Dimension(960, 600)
++                setLocationRelativeTo(null)
++                setContent { ProbeWindowContent(player, videoUrl) }
++                isVisible = true
++            }
+         }
++        return window
++    }
+ }
+ 
+ @Composable
+```
+
+---
+
+### Incident Patch 3: `61d79bcb` (2026-12-11)
+**Commit Message**: fix(desktop): macOS 异常退出后不再残留阻止显示器休眠的 caffeinate 子进程 (#3764)
+
+fix(desktop): macOS 播放时用进程内电源断言阻止显示器休眠, 修复异常退出后残留 caffeinate 子进程
+
+播放时原来启动一个 `caffeinate -d` 子进程来阻止显示器休眠和屏保. 应用崩溃或被强杀时没有人去结束它,
+它会留在系统里继续阻止显示器休眠, 直到用户手动杀掉. 每次恢复播放还要在 UI 线程上启动一次进程.
+
+现在由应用自己通过 IOKit 登记 `PreventUserIdleDisplaySleep` 断言 (与 `caffeinate -d` 相同的类型).
+断言登记在应用进程名下, 进程无论怎么结束系统都会回收, 不需要子进程和退出钩子.
 
 Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-**File**: `danmaku/ui/src/commonMain/kotlin/DanmakuHostState.kt` (modified, +7/-3)
+**File**: `app/shared/ui-foundation/src/desktopMain/kotlin/platform/window/MacosDisplaySleepAssertion.kt` (added, +81/-0)
 ```diff
-@@ -128,6 +128,11 @@ class DanmakuHostState(
-      */
-     internal var elapsedFrameTimeNanos by elapsedFrameTimeNanoState
- 
-+    /**
-+     * 帧间隔的估计跨帧循环的重启保留, 见 [FrameTimeSmoother].
-+     */
-+    private val frameTimeSmoother = FrameTimeSmoother()
-+
-     /**
-      * 当前的帧生成时间 (经 [FrameTimeSmoother] 平滑后)
-      */
-@@ -438,15 +443,14 @@ class DanmakuHostState(
-      * remains active (e.g., from a LaunchedEffect).
-      *
-      * This method will:
--     * - Update [elapsedFrameTimeNanos] every frame, using [FrameTimeSmoother] to filter out
--     *   frame callback timestamp jitter (which is significant on desktop, see [FrameTimeSmoother]).
-+     * - Advance [elapsedFrameTimeNanos] every frame by the step from [FrameTimeSmoother], which stays
-+     *   constant across frame callback timestamp jitter and dropped frames.
-      * - Call [calculateDanmakuInFrame] to finalize fixed danmaku positions.
-      *
-      * If [paused] is true, danmakus remain in place, but the loop keeps running.
-      */
-     internal suspend fun interpolateFrameLoop() {
-         uiContext.await()
--        val frameTimeSmoother = FrameTimeSmoother()
-         var currentFrameTimeNanos = withFrameNanos {
-             // 使用了这一帧来获取时间, 需要补偿平均帧时间
-             // elapsedFrameTimeNanos += avgFrameTimeNanos.avg()
-```
-
-**File**: `danmaku/ui/src/commonMain/kotlin/FrameTimeSmoother.kt` (modified, +74/-33)
-```diff
-@@ -9,89 +9,130 @@
- 
- package me.him188.ani.danmaku.ui
- 
-+import kotlin.math.max
-+
- /**
-- * 把 `withFrameNanos` 回调时间戳之间的间隔平滑成接近真实显示节拍的间隔.
-+ * 把 `withFrameNanos` 回调时间戳之间的间隔转换成每帧推进弹幕时钟的步长, 使弹幕在屏幕上匀速运动.
-  *
-  * ## 为什么需要
-  *
-- * 在桌面端 (Skiko), 帧回调的时间戳是渲染 tick 在 EDT 上开始执行时采样的 `System.nanoTime()`,
-- * 而不是这一帧实际上屏 (vsync) 的时间. 回调时刻受线程调度影响抖动很大 (例如 12ms, 21ms, 14ms, ...),
-- * 但画面上屏间隔是均匀的. 如果直接用原始间隔积分弹幕位置, 弹幕的速度会随测量噪声振荡,
-- * 在匀速滚动中表现为肉眼可见的左右顿挫. (Android 的 Choreographer 提供 vsync 对齐时间戳, 无此问题.)
-+ * 弹幕的位置是弹幕时钟的线性函数, 步长一变, 屏幕上的速度就跟着变. 原始间隔不能直接当步长:
-+ *
-+ * - 在桌面端 (Skiko), 帧回调的时间戳是渲染 tick 在 EDT 上开始执行时采样的 `System.nanoTime()`,
-+ *   而不是这一帧实际上屏 (vsync) 的时间. 回调时刻受线程调度影响抖动很大 (例如 12ms, 21ms, 14ms, ...),
-+ *   但画面上屏间隔是均匀的. (Android 的 Choreographer 提供 vsync 对齐时间戳, 无此问题.)
-+ * - 掉帧时原始间隔是两个或更多刷新周期. 掉帧那一下的停顿无法避免; 如果再把丢掉的时间补回来,
-+ *   无论是一帧补齐还是在随后几帧里追赶, 停顿之后都跟着一段加速, 看起来忽快忽慢.
-  *
-  * ## 算法
-  *
-- * 一个简化的锁相环 (PLL):
-- * 1. 用受钳制的 EMA 估计显示刷新周期 [periodNanos];
-- * 2. 每帧默认推进一个周期, 并维护相位误差 [errorNanos] (真实累计时间与平滑后累计时间之差);
-- * 3. 误差以小增益 [correctionGain] 回授, 且单帧修正量不超过周期的 [maxCorrectionRatio],
-- *    因此掉帧造成的时间亏欠会在随后若干帧内平滑补齐, 而不是瞬间前跳;
-- * 4. 超过 [snapThresholdNanos] 的间隔视为真实长间隔 (暂停恢复/窗口遮挡/严重卡顿), 不平滑, 直接跟上真实时间.
-+ * 步长恒等于帧间隔的估计值 [periodNanos], 与当前这一帧的原始间隔无关. 估计值是原始间隔的低通:
-+ *
-+ * 1. 平时用很小的系数 [smoothingFactor] 做 EMA, 原始间隔先钳制在估计值的 1/2 到 2 倍之间.
-+ *    抖动被平均掉; 一次掉帧最多让步长变化 [smoothingFactor], 欠下的一个周期在随后约 `1 / smoothingFactor` 帧里以这个幅度补回.
-+ *    超出钳制范围的时间 (一帧卡了多个周期) 不补.
-+ * 2. 连续的长帧是同一阵卡顿, 权重按 1/n 递减, 对步长的影响只比单次掉帧略大.
-+ * 3. 帧率变化 (刷新率切换, 或渲染持续跟不上) 的判据是连续多帧朝同一方向偏离超过 [rateChangeTolerance]:
-+ *    偏短只需 [shorterRunLength] 帧, 因为掉帧和卡顿只会让间隔变长; 偏长需要 [longerRunLength] 帧, 以便和一阵卡顿区分.
-+ *    判定后用 [trackingFactor] 快速跟到新的帧间隔.
-+ * 4. 超过 [snapThresholdNanos] 的间隔是真实的长间隔 (窗口遮挡/严重卡顿), 原样输出, 不参与估计.
-  *
-- * 因此输出的间隔几乎恒定, 同时长期累计与真实时间保持同步 (误差有界).
-+ * 弹幕时钟因此不严格跟随真实时间: 卡顿期间少走的时间大部分不补. 弹幕何时出现由播放进度决定, 不依赖这个时钟.
-+ *
-+ * 帧循环每次恢复播放都会重启, 而重启后的头几帧往往不稳定. 估计值要跨重启保留, 所以实例的生命周期跟随
-+ * [DanmakuHostState], 不跟随帧循环.
-  *
-  * 此类不是线程安全的, 应仅在 UI 帧循环中使用.
-  */
- internal class FrameTimeSmoother(
-     /**
--     * 刷新周期 EMA 的平滑系数.
-+     * 平时估计帧间隔的 EMA 系数, 也是一次掉帧能让步长变化的最大比例.
-      */
--    private val periodSmoothingFactor: Float = 1f / 32f,
-+    private val smoothingFactor: Float = 1f / 64f,
-     /**
--     * 相位误差的回授增益.
-+     * 判定帧率变化后, 跟随新帧间隔的 EMA 系数.
-      */
--    private val correctionGain: Float = 0.1f,
-+    private val trackingFactor: Float = 1f / 4f,
-     /**
--     * 单帧最大修正量, 相对于刷新周期的比例.
-+     * 原始间隔偏离估计值超过此比例, 才计入帧率变化的判定.
-      */
--    private val maxCorrectionRatio: Float = 0.2f,
-+    private val rateChangeTolerance: Float = 0.125f,
-+    /**
-+     * 跟随新帧间隔期间, 偏离不超过此比例即视为已经跟上.
-+     */
-+    private val trackingTolerance: Float = 0.03f,
-+    /**
-+     * 连续偏短多少帧判定为帧率升高.
-+     */
-+    private val shorterRunLength: Int = 4,
-+    /**
-+     * 连续偏长多少帧判定为帧率降低.
-+     */
-+    private val longerRunLength: Int = 24,
-     /**
-      * 超过此间隔的帧视为真实长间隔, 直接透传.
-      */
-     private val snapThresholdNanos: Long = 250_000_000L,
- ) {
-     /**
--     * 显示刷新周期的估计值. `0` 表示还未初始化.
-+     * 帧间隔的估计值. `0` 表示还未初始化.
-      */
-     private var periodNanos: Float = 0f
- 
-     /**
--     * 相位误差: 真实累计时间 - 平滑后累计时间. 有界.
-+     * 已参与估计的帧数. 估计值在最初的若干帧里按累计平均收敛, 之后才是系数固定的 EMA.
-+     */
-+    private var sampleCount: Int = 0
-+
-+    /**
-+     * 连续朝同一方向偏离的帧数. 正数表示偏长, 负数表示偏短.
-      */
--    private var errorNanos: Float = 0f
-+    private var deviationRun: Int = 0
-+
-+    private val isTrackingRateChange: Boolean
-+        get() = deviationRun >= longerRunLength || deviationRun <= -shorterRunLength
- 
-     /**
--     * 输入原始帧间隔, 返回应当用于推进动画时钟的平滑间隔. 单位均为纳秒.
-+     * 输入原始帧间隔, 返回应当用于推进动画时钟的步长. 单位均为纳秒.
-      */
-     fun smooth(rawDeltaNanos: Long): Long {
-         if (rawDeltaNanos <= 0) return 0
- 
-         if (rawDeltaNanos >= snapThresholdNanos) {
--            errorNanos = 0f
-+            deviationRun = 0
-             return rawDeltaNanos
-         }
- 
-         if (periodNanos == 0f) {
-             periodNanos = rawDeltaNanos.toFloat().coerceIn(MIN_PERIOD_NANOS, MAX_PERIOD_NANOS)
-+            sampleCount = 1
-             return rawDeltaNanos
-         }
- 
--        // 钳制到当前估计值附近再做 EMA, 防止个别掉帧的极端值把周期估计带偏.
--        val clampedDelta = rawDeltaNanos.toFloat()
-+        val deviation = rawDeltaNanos.toFloat()
-             .coerceIn(periodNanos / 2f, periodNanos * 2f)
--            .coerceIn(MIN_PERIOD_NANOS, MAX_PERIOD_NANOS)
--        periodNanos += (clampedDelta - periodNanos) * periodSmoothingFactor
-+            .coerceIn(MIN_PERIOD_NANOS, MAX_PERIOD_NANOS) - periodNanos
-+
-+        val tolerance = periodNanos * if (isTrackingRateChange) trackingTolerance else rateChangeTolerance
-+        deviationRun = when {
-+            deviation > tolerance -> if (deviationRun > 0) deviationRun + 1 else 1
-+            deviation < -tolerance -> if (deviationRun < 0) deviationRun - 1 else -1
-+            else -> 0
-+        }
-+        if (sampleCount < Int.MAX_VALUE) sampleCount++
- 
--        errorNanos += rawDeltaNanos - periodNanos
--        val maxCorrection = periodNanos * maxCorrectionRatio
--       
-```
-
-**File**: `danmaku/ui/src/commonTest/kotlin/FrameTimeSmootherTest.kt` (modified, +97/-59)
-```diff
-@@ -17,17 +17,27 @@ import kotlin.test.assertTrue
- class FrameTimeSmootherTest {
-     private companion object {
-         const val PERIOD_60HZ = 16_666_667L
-+        const val PERIOD_120HZ = 8_333_333L
-+    }
-+
-+    /**
-+     * 已经在 [period] 上稳定运行了一段时间的平滑器.
-+     */
-+    private fun steadySmoother(period: Long = PERIOD_60HZ): FrameTimeSmoother =
-+        FrameTimeSmoother().apply { repeat(300) { smooth(period) } }
-+
-+    private fun assertStep(expected: Long, actual: Long, tolerance: Double, message: String) {
-+        assertTrue(
-+            (actual - expected).absoluteValue <= expected * tolerance,
-+            "$message: step ${actual / 1e6}ms deviates from ${expected / 1e6}ms by more than ${tolerance * 100}%",
-+        )
-     }
- 
-     @Test
-     fun `constant deltas pass through unchanged`() {
-         val smoother = FrameTimeSmoother()
-         repeat(1000) {
--            val out = smoother.smooth(PERIOD_60HZ)
--            assertTrue(
--                (out - PERIOD_60HZ).absoluteValue <= PERIOD_60HZ / 100,
--                "output $out deviates from steady input $PERIOD_60HZ",
--            )
-+            assertStep(PERIOD_60HZ, smoother.smooth(PERIOD_60HZ), 0.01, "frame $it")
-         }
-     }
- 
-@@ -39,83 +49,111 @@ class FrameTimeSmootherTest {
-     }
- 
-     @Test
--    fun `jittered deltas are smoothed while preserving total time`() {
-+    fun `jittered deltas produce a constant step`() {
-         val smoother = FrameTimeSmoother()
-         // 模拟桌面端 EDT 调度抖动: 真实上屏是稳定 60Hz, 但回调时间戳在 12ms 和 21.3ms 之间交替
--        val inputs = LongArray(2000) { if (it % 2 == 0) 12_000_000L else 21_333_334L }
--
--        var totalIn = 0L
--        var totalOut = 0L
--        val outputsAfterWarmup = mutableListOf<Long>()
--        inputs.forEachIndexed { i, input ->
--            val out = smoother.smooth(input)
--            totalIn += input
--            totalOut += out
--            if (i >= 100) outputsAfterWarmup += out
-+        repeat(2000) {
-+            val out = smoother.smooth(if (it % 2 == 0) 12_000_000L else 21_333_334L)
-+            if (it >= 100) assertStep(PERIOD_60HZ, out, 0.01, "frame $it")
-         }
-+    }
- 
--        // 输出的帧间隔应当稳定在平均周期附近, 波动远小于输入的 ±4.6ms
--        val mean = outputsAfterWarmup.average()
--        val maxDeviation = outputsAfterWarmup.maxOf { (it - mean).absoluteValue }
--        assertTrue(
--            maxDeviation < 2_000_000f,
--            "max deviation ${maxDeviation / 1e6}ms should be far smaller than input jitter (4.6ms)",
--        )
-+    @Test
-+    fun `dropped frame does not change the step`() {
-+        val smoother = steadySmoother()
- 
--        // 长期累计时间不能漂移
--        assertTrue(
--            (totalOut - totalIn).absoluteValue < 100_000_000L,
--            "accumulated drift ${(totalOut - totalIn) / 1e6}ms too large",
--        )
-+        // 丢一帧: 间隔翻倍. 这一帧和之后的每一帧都按原来的步长走, 既不前跳也不追赶
-+        assertStep(PERIOD_60HZ, smoother.smooth(PERIOD_60HZ * 2), 0.02, "the dropped frame")
-+        var repaid = 0L
-+        repeat(300) {
-+            val out = smoother.smooth(PERIOD_60HZ)
-+            assertStep(PERIOD_60HZ, out, 0.02, "frame $it after the drop")
-+            repaid += out - PERIOD_60HZ
-+        }
-+        assertTrue(repaid <= PERIOD_60HZ, "repaid ${repaid / 1e6}ms, more than the one period that was lost")
-     }
- 
-     @Test
--    fun `dropped frame is amortized instead of lurching`() {
--        val smoother = FrameTimeSmoother()
--        repeat(100) { smoother.smooth(PERIOD_60HZ) }
-+    fun `multi-period stall does not change the step`() {
-+        val smoother = steadySmoother()
- 
--        // 丢一帧: 间隔翻倍. 弹幕不能瞬间前跳一整帧, 而应在随后的帧内平滑追上
--        val out = smoother.smooth(PERIOD_60HZ * 2)
--        assertTrue(
--            out < PERIOD_60HZ * 1.3,
--            "single-frame advance ${out / 1e6}ms must be amortized, not a lurch",
--        )
-+        // 一帧卡了 7 个周期 (117ms), 还没到直接透传的长间隔
-+        assertStep(PERIOD_60HZ, smoother.smooth(PERIOD_60HZ * 7), 0.02, "the stalled frame")
-+        repeat(300) {
-+            assertStep(PERIOD_60HZ, smoother.smooth(PERIOD_60HZ), 0.02, "frame $it after the stall")
-+        }
-+    }
- 
--        // 随后的稳定帧内把亏欠的时间补齐
--        var deficit = PERIOD_60HZ * 2 - out
--        repeat(100) {
--            deficit += PERIOD_60HZ - smoother.smooth(PERIOD_60HZ)
-+    @Test
-+    fun `stutter burst barely changes the step`() {
-+        val smoother = steadySmoother()
-+
-+        // 连续 8 帧都只有一半帧率, 然后恢复
-+        repeat(8) {
-+            assertStep(PERIOD_60HZ, smoother.smooth(PERIOD_60HZ * 2), 0.05, "burst frame $it")
-+        }
-+        repeat(300) {
-+            assertStep(PERIOD_60HZ, smoother.smooth(PERIOD_60HZ), 0.05, "frame $it after the burst")
-         }
--        assertTrue(
--            deficit.absoluteValue < 2_000_000L,
--            "deficit ${deficit / 1e6}ms should be repaid within following frames",
--        )
-     }
- 
-     @Test
-     fun `long gaps snap through unchanged`() {
--        val smoother = FrameTimeSmoother()
--        repeat(100) { smoother.smooth(PERIOD_60HZ) }
-+  
-```
-
-**File**: `danmaku/ui/src/desktopTest/kotlin/DanmakuFrameLoopTest.kt` (added, +80/-0)
-```diff
-@@ -0,0 +1,80 @@
+@@ -0,0 +1,81 @@
 +/*
 + * Copyright (C) 2024-2026 OpenAni and contributors.
 + *
@@ -1816,215 +1540,229 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 + * https://github.com/open-ani/ani/blob/main/LICENSE
 + */
 +
-+package me.him188.ani.danmaku.ui
++package me.him188.ani.app.platform.window
 +
-+import androidx.compose.runtime.BroadcastFrameClock
-+import androidx.compose.runtime.SideEffect
-+import androidx.compose.ui.platform.LocalDensity
-+import androidx.compose.ui.text.TextStyle
-+import androidx.compose.ui.text.rememberTextMeasurer
-+import kotlinx.coroutines.CoroutineScope
-+import kotlinx.coroutines.Dispatchers
-+import kotlinx.coroutines.Job
-+import kotlinx.coroutines.cancel
-+import kotlinx.coroutines.launch
-+import me.him188.ani.app.ui.framework.runAniComposeUiTest
-+import kotlin.math.absoluteValue
-+import kotlin.test.Test
-+import kotlin.test.assertTrue
++import com.sun.jna.Library
++import com.sun.jna.Native
++import com.sun.jna.platform.mac.CoreFoundation.CFStringRef
++import com.sun.jna.ptr.IntByReference
++import me.him188.ani.utils.logging.logger
++import me.him188.ani.utils.logging.warn
 +
 +/**
-+ * 用可以任意指定帧时间戳的帧时钟驱动 [DanmakuHostState.interpolateFrameLoop], 验证弹幕时钟每帧的步长.
++ * macOS 的 `PreventUserIdleDisplaySleep` 电源断言: 持有期间显示器不会因用户空闲而休眠, 屏保也不会启动.
++ *
++ * 断言登记在本进程名下. 进程无论以何种方式结束 (正常退出、崩溃、被强杀), 系统都会回收它,
++ * 所以应用退出后不会继续阻止显示器休眠, 也不需要退出钩子.
 + */
-+class DanmakuFrameLoopTest {
-+    private companion object {
-+        const val PERIOD_60HZ = 16_666_667L
++internal class MacosDisplaySleepAssertion private constructor(
++    private val id: Int,
++) {
++    fun release() {
++        val result = IOKit.INSTANCE.IOPMAssertionRelease(id)
++        if (result != IO_RETURN_SUCCESS) {
++            logger.warn { "IOPMAssertionRelease failed: 0x${result.toUInt().toString(16)}" }
++        }
 +    }
 +
-+    private fun assertStep(actual: Long, message: String) {
-+        assertTrue(
-+            (actual - PERIOD_60HZ).absoluteValue <= PERIOD_60HZ * 0.02,
-+            "$message: step ${actual / 1e6}ms deviates from ${PERIOD_60HZ / 1e6}ms by more than 2%",
-+        )
++    @Suppress("FunctionName")
++    private interface IOKit : Library {
++        fun IOPMAssertionCreateWithName(
++            assertionType: CFStringRef,
++            assertionLevel: Int,
++            assertionName: CFStringRef,
++            assertionId: IntByReference,
++        ): Int
++
++        fun IOPMAssertionRelease(assertionId: Int): Int
++
++        companion object {
++            val INSTANCE: IOKit by lazy { Native.load("IOKit", IOKit::class.java) }
++        }
 +    }
 +
-+    @Test
-+    fun `step stays constant when the first interval after a restart is long`() = runAniComposeUiTest {
-+        val state = DanmakuHostState()
-+        setContent {
-+            val measurer = rememberTextMeasurer()
-+            val density = LocalDensity.current
-+            SideEffect { state.setUIContext(TextStyle(), measurer, density) }
-+        }
-+        waitForIdle()
++    companion object {
++        private val logger = logger<MacosDisplaySleepAssertion>()
 +
-+        val frameClock = BroadcastFrameClock()
-+        // Unconfined: 帧循环在 sendFrame 返回前就处理完这一帧
-+        val scope = CoroutineScope(Dispatchers.Unconfined + frameClock + Job())
-+        var now = 0L
++        private const val IO_RETURN_SUCCESS = 0
++        private const val ASSERTION_TYPE = "PreventUserIdleDisplaySleep" // kIOPMAssertionTypePreventUserIdleDisplaySleep
++        private const val ASSERTION_LEVEL_ON = 255 // kIOPMAssertionLevelOn
 +
-+        /** 送出一帧, 返回弹幕时钟在这一帧走过的步长. */
-+        fun frame(rawDeltaNanos: Long): Long {
-+            val before = state.elapsedFrameTimeNanos
-+            now += rawDeltaNanos
-+            frameClock.sendFrame(now)
-+            return state.elapsedFrameTimeNanos - before
-+        }
-+
-+        try {
-+            var loop = scope.launch { state.interpolateFrameLoop() }
-+            frame(PERIOD_60HZ) // 帧循环的第一帧只用来取时间基准
-+            repeat(120) { assertStep(frame(PERIOD_60HZ), "frame $it") }
-+
-+            // 暂停后恢复播放时帧循环会重启. 重启后的头一个间隔跨了三个刷新周期
-+            loop.cancel()
-+            loop = scope.launch { state.interpolateFrameLoop() }
-+            frame(PERIOD_60HZ)
-+            assertStep(frame(PERIOD_60HZ * 3), "first frame after the restart")
-+            repeat(120) { assertStep(frame(PERIOD_60HZ), "frame $it after the restart") }
-+        } finally {
-+            scope.cancel()
++        /**
++         * 创建断言. 只能在 macOS 上调用.
++         *
++         * @param reason 持有断言的原因. 系统会把它展示给用户, 例如 `pmset -g assertions`.
++         * @return 创建失败时返回 `null`
++         */
++        fun acquire(reason: String): MacosDisplaySleepAssertion? {
++            val type = CFStringRef.createCFString(ASSERTION_TYPE)
++            val name = CFStringRef.createCFString(reason)
++            try {
++                val id = IntByReference()
++                val result = IOKit.INSTANCE.IOPMAssertionCreateWithName(type, ASSERTION_LEVEL_ON, name, id)
++                if (result != IO_RETURN_SUCCESS) {
++                    logger.warn { "IOPMAssertionCreateWithName failed: 0x${result.toUInt().toString(16)}" }
++                    return null
++                }
++                return MacosDisplaySleepAssertion(id.value)
++            } finally {
++                name.release()
++                type.release()
++            }
 +        }
 +    }
 +}
 ```
 
----
-
-### Incident Patch 3: `32d15acd` (2026-12-09)
-**Commit Message**: perf(player): 播放信息只在面板显示时采集, 桌面端不占用 UI 线程 (#3757)
-
-播放信息面板关着时, 播放页也每秒采集一次播放器状态. 桌面端的采集是在 UI 线程上
-同步读取十余个 mpv 属性, 单次最长测到 8.9 ms. 现在采集随面板进出组合而启停,
-桌面端的读取放到 IO 线程.
-
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `app/shared/src/commonMain/kotlin/ui/subject/episode/EpisodeVideo.kt` (modified, +1/-1)
+**File**: `app/shared/ui-foundation/src/desktopMain/kotlin/platform/window/MacosWindowUtils.kt` (modified, +19/-22)
 ```diff
-@@ -266,7 +266,6 @@ internal fun EpisodeVideoImpl(
-     // 锁定按钮只在 expanded 时显示, 离开 expanded 时必须解锁, 否则无法再解除
-     var isLocked by remember(expanded) { mutableStateOf(false) }
-     var showPlayerStats by remember { mutableStateOf(false) }
--    val playerStats by rememberPlayerStatsState(playerState)
-     val sheetsController = rememberVideoSideSheetsController<EpisodeVideoSideSheetPage>()
-     val anySideSheetVisible by sheetsController.hasPageAsState()
-     val previewModeText = stringResource(Lang.subject_episode_preview_mode)
-@@ -436,6 +435,7 @@ internal fun EpisodeVideoImpl(
-             },
-             playerStatsOverlay = {
-                 if (showPlayerStats) {
-+                    val playerStats by rememberPlayerStatsState(playerState)
-                     PlayerStatsOverlay(playerStats)
-                 }
-             },
-```
-
-**File**: `app/shared/src/desktopTest/kotlin/ui/subject/episode/EpisodeVideoControllerTest.kt` (modified, +25/-0)
-```diff
-@@ -596,6 +596,31 @@ class EpisodeVideoControllerTest {
-         watchTogetherItem.doesNotExist()
+@@ -76,34 +76,31 @@ internal class MacosWindowUtils : AwtWindowUtils() {
+ 
+     private val preventScreenSaverLock = ReentrantLock()
+ 
+-    @Volatile
+-    private var screenSaverProcess: Process? = null
+-    override fun setPreventScreenSaver(prevent: Boolean) = preventScreenSaverLock.withLock {
+-        if (prevent) {
+-            if (screenSaverProcess == null) {
+-                logger.info("Launching caffeinate to prevent screen saver")
+-                try {
+-                    screenSaverProcess = ProcessBuilder("caffeinate", "-d")
+-                        .inheritIO()
+-                        .start() // Note: this is blocking. We actually should not block here as it's called from the ui thread. But it's fine for now.
+-                } catch (e: Exception) {
+-                    logger.error("Failed to launch caffeinate, see cause", e)
+-                }
+-            } else {
+-                return@withLock
+-            }
+-        } else {
+-            logger.info("Stopping caffeinate")
++    // guarded by preventScreenSaverLock
++    private var displaySleepAssertion: MacosDisplaySleepAssertion? = null
++
++    override fun setPreventScreenSaver(prevent: Boolean) {
++        preventScreenSaverLock.withLock {
+             try {
+-                screenSaverProcess?.destroy()
+-            } catch (e: Exception) {
+-                logger.error("Failed to stop caffeinate, see cause", e)
++                if (prevent) {
++                    if (displaySleepAssertion == null) {
++                        displaySleepAssertion = MacosDisplaySleepAssertion.acquire(DISPLAY_SLEEP_ASSERTION_REASON)
++                    }
++                } else {
++                    val assertion = displaySleepAssertion
++                    displaySleepAssertion = null
++                    assertion?.release()
++                }
++            } catch (e: Throwable) {
++                // Throwable: 包括 IOKit 加载失败 (UnsatisfiedLinkError). 阻止不了休眠不应影响播放.
++                logger.error("Failed to ${if (prevent) "create" else "release"} display sleep assertion, see cause", e)
+             }
+-            screenSaverProcess = null
+         }
      }
  
-+    @Test
-+    fun `player stats overlay toggles with I key and shows current playback info`() = runAniComposeUiTest {
-+        lateinit var playerState: TestMediampPlayer
-+        setContent {
-+            Player(GestureFamily.MOUSE, onPlayerStateCreated = { playerState = it })
-+        }
-+        waitForIdle()
-+        runOnIdle {
-+            assertEquals(MediaStatus.Ready, playerState.state.value.mediaStatus)
-+            playerState.injectPosition(20_000L)
-+        }
-+        waitForIdle() // let the state machine process the injected position
+     private companion object {
+         private val logger = logger<MacosWindowUtils>()
 +
-+        // 这个格式的进度文本只出现在播放信息面板里
-+        val statsProgress = onNodeWithText("0:20 / 1:40")
-+        statsProgress.assertDoesNotExist()
-+
-+        // 播放信息在 UI 线程之外采集, 面板内容异步到达
-+        videoGestureHost.performKeyInput { pressKey(Key.I) }
-+        waitUntil(timeoutMillis = WAIT_TIMEOUT) { statsProgress.exists() }
-+
-+        videoGestureHost.performKeyInput { pressKey(Key.I) }
-+        waitUntil(timeoutMillis = WAIT_TIMEOUT) { statsProgress.doesNotExist() }
-+    }
-+
-     @Test
-     fun `watch together popup follows controller while video fills page`() = runAniComposeUiTest {
-         val visibleControllerState = PlayerControllerState(NORMAL_VISIBLE)
-```
-
-**File**: `app/shared/video-player/src/commonMain/kotlin/ui/PlayerStatsOverlay.kt` (modified, +5/-0)
-```diff
-@@ -56,6 +56,11 @@ data class PlayerStatsSnapshot(
-     val droppedAudioBuffers: Long?,
- )
- 
-+/**
-+ * 在组合期间每秒采集一次 [player] 的播放信息, 离开组合即停止.
-+ *
-+ * 采集有开销 (桌面端每次同步读取十余个 mpv 属性), 只在信息面板可见时组合.
-+ */
- @Composable
- expect fun rememberPlayerStatsState(player: MediampPlayer): State<PlayerStatsSnapshot?>
- 
-```
-
-**File**: `app/shared/video-player/src/desktopMain/kotlin/ui/PlayerStatsOverlay.desktop.kt` (modified, +19/-5)
-```diff
-@@ -12,7 +12,12 @@ package me.him188.ani.app.videoplayer.ui
- import androidx.compose.runtime.Composable
- import androidx.compose.runtime.State
- import androidx.compose.runtime.produceState
-+import kotlinx.coroutines.Dispatchers
- import kotlinx.coroutines.delay
-+import kotlinx.coroutines.flow.Flow
-+import kotlinx.coroutines.flow.flow
-+import kotlinx.coroutines.flow.flowOn
-+import me.him188.ani.utils.coroutines.IO_
- import org.openani.mediamp.MediampPlayer
- import org.openani.mediamp.features.PlaybackSpeed
- import org.openani.mediamp.mpv.MPVHandle
-@@ -21,14 +26,23 @@ import kotlin.time.Duration.Companion.seconds
- @Composable
- actual fun rememberPlayerStatsState(player: MediampPlayer): State<PlayerStatsSnapshot?> {
-     return produceState<PlayerStatsSnapshot?>(initialValue = null, player) {
--        while (true) {
--            value = runCatching { player.readDesktopPlayerStats() }
--                .getOrElse { player.readFallbackPlayerStats("Desktop") }
--            delay(1.seconds)
--        }
-+        desktopPlayerStatsFlow(player).collect { value = it }
++        private const val DISPLAY_SLEEP_ASSERTION_REASON = "Playing video"
      }
  }
- 
-+/**
-+ * mpv 的属性读取是同步调用, 要等 mpv 核心线程应答, 一次采集可达数毫秒, 所以不占用 UI 线程.
+\ No newline at end of file
+```
+
+**File**: `app/shared/ui-foundation/src/desktopTest/kotlin/platform/window/MacosDisplaySleepAssertionTest.kt` (added, +78/-0)
+```diff
+@@ -0,0 +1,78 @@
++/*
++ * Copyright (C) 2024-2026 OpenAni and contributors.
++ *
++ * 此源代码的使用受 GNU AFFERO GENERAL PUBLIC LICENSE version 3 许可证的约束, 可以在以下链接找到该许可证.
++ * Use of this source code is governed by the GNU AGPLv3 license, which can be found at the following link.
++ *
++ * https://github.com/open-ani/ani/blob/main/LICENSE
 + */
-+private fun desktopPlayerStatsFlow(player: MediampPlayer): Flow<PlayerStatsSnapshot> = flow {
-+    while (true) {
-+        emit(
-+            runCatching { player.readDesktopPlayerStats() }
-+                .getOrElse { player.readFallbackPlayerStats("Desktop") },
-+        )
-+        delay(1.seconds)
-+    }
-+}.flowOn(Dispatchers.IO_)
 +
- private fun MediampPlayer.readDesktopPlayerStats(): PlayerStatsSnapshot {
-     return when (val impl = impl) {
-         is MPVHandle -> readMpvPlayerStats(impl)
++package me.him188.ani.app.platform.window
++
++import org.junit.jupiter.api.Assumptions.assumeTrue
++import java.util.concurrent.TimeUnit
++import kotlin.test.Test
++import kotlin.test.assertContains
++import kotlin.test.assertEquals
++import kotlin.test.assertNotNull
++
++/**
++ * 用系统的 `pmset -g assertions` 核对断言确实登记和撤销了. 只在 macOS 上运行.
++ */
++class MacosDisplaySleepAssertionTest {
++    @Test
++    fun `assertion is listed for this process while held and gone after release`() {
++        assumeTrue(System.getProperty("os.name").startsWith("Mac"), "macOS only")
++        val reason = "MacosDisplaySleepAssertionTest ${System.nanoTime()}"
++        assertEquals(emptyList(), systemAssertionsNamed(reason))
++
++        val assertion = assertNotNull(MacosDisplaySleepAssertion.acquire(reason))
++        try {
++            val line = systemAssertionsNamed(reason).single()
++            assertContains(line, "pid ${ProcessHandle.current().pid()}(")
++            assertContains(line, "PreventUserIdleDisplaySleep")
++        } finally {
++            assertion.release()
++        }
++
++        assertEquals(emptyList(), systemAssertionsNamed(reason))
++    }
++
++    @Test
++    fun `setPreventScreenSaver holds a single assertion until it is turned off`() {
++        assumeTrue(System.getProperty("os.name").startsWith("Mac"), "macOS only")
++        val utils = MacosWindowUtils()
++        val before = displaySleepAssertionsOfThisProcess()
++
++        utils.setPreventScreenSaver(true)
++        try {
++            utils.setPreventScreenSaver(true)
++            assertEquals(before + 1, displaySleepAssertionsOfThisProcess())
++        } finally {
++            utils.setPreventScreenSaver(false)
++        }
++        assertEquals(before, displaySleepAssertionsOfThisProcess())
++
++        utils.setPreventScreenSaver(false)
++        assertEquals(before, displaySleepAssertionsOfThisProcess())
++    }
++
++    private fun systemAssertionsNamed(reason: String): List<String> =
++        systemAssertions().filter { "named: \"$reason\"" in it }
++
++    private fun displaySleepAssertionsOfThisProcess(): Int =
++        systemAssertions().count {
++            "pid ${ProcessHandle.current().pid()}(" in it && "PreventUserIdleDisplaySleep" in it
++        }
++
++    /**
++     * 每个断言一行, 形如
++     * `pid 123(java): [0x0001] 00:00:05 PreventUserIdleDisplaySleep named: "reason"`.
++     */
++    private fun systemAssertions(): List<String> {
++        val process = ProcessBuilder("pmset", "-g", "assertions").redirectErrorStream(true).start()
++        val output = process.inputStream.bufferedReader().readText()
++        assumeTrue(process.waitFor(10, TimeUnit.SECONDS) && process.exitValue() == 0, "pmset is unavailable")
++        return output.lines().filter { it.trimStart().startsWith("pid ") }
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3764** (2026-12-11): fix(desktop): macOS 异常退出后不再残留阻止显示器休眠的 caffeinate 子进程 (@Him188)
+- **PR #3761** (2026-12-10): build: 升级 Kotlin 2.5、Compose 1.13、mediamp 0.6、AGP 9.5 与 JDK 25 (@StageGuard)
 - **PR #3759** (2026-12-09): fix(ci): 修复 Ubuntu runner 失联、Maven Central 限流与 issue 分类器失败 (@Him188)
 - **PR #3758** (2026-12-09): fix(danmaku): 弹幕保持匀速, 掉帧和恢复播放后不再忽快忽慢 (@Him188)
 - **PR #3757** (2026-12-09): perf(player): 播放信息只在面板显示时采集, 桌面端不占用 UI 线程 (@Him188)
-- **PR #3749** (2026-12-09): fix(ui): improve CJK font fallback on non-Chinese systems (@NihilDigit)
-- **PR #3733** (2026-11-29): fix(theme): use surface instead of surfaceContainerLowest for page backgrounds (@NihilDigit)
-- **PR #3721** (2026-11-23): perf(tv): avoid unused home backdrop capture (@myot233)
+- **PR #3754** (2026-12-10): feat(danmaku): 接入服务端过滤池并按来源加载弹幕 (@GeneralK1ng)
 
 ---
 
@@ -2044,49 +1782,76 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci): 修复 Ubuntu runner 失联、Maven Central 限流与 issue 分类器失败
+## X. subject): 收藏统计在窄屏下缩写为 k, 避免被收藏按钮切掉
 
 **RULE**:
-When implementing operations in `.github/workflows/build.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-ani/animeko. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `app/shared/ui-subject/src/commonMain/kotlin/ui/subject/details/components/SubjectDetailsCollectionData.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-ani/animeko. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3271c71e`: ci): 修复 Ubuntu runner 失联、Maven Central 限流与 issue 分类器失败. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2c55b1cc`: subject): 收藏统计在窄屏下缩写为 k, 避免被收藏按钮切掉. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build.yml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/shared/ui-subject/src/commonMain/kotlin/ui/subject/details/components/SubjectDetailsCollectionData.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-      name: 'Install earlyoom'
-      continue-on-error: true
-        sudo apt-get install -y earlyoom
-        echo 'EARLYOOM_ARGS="-m 4 -r 0"' | sudo tee /etc/default/earlyoom
-        sudo systemctl restart earlyoom
-      run: './gradlew --scan "--stacktrace" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
-      run: './gradlew --scan "--stacktrace" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
-      run: './gradlew updateDevVersionNameFromGit "--no-configuration-cache" "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
-      run: './gradlew updateDevVersionNameFromGit "--no-configuration-cache" "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
-      run: './gradlew compileKotlin compileCommonMainKotlinMetadata compileJvmMainKotlinMetadata compileKotlinDesktop compileKotlinMetadata "--s
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.TextMeasurer
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.dp
+import me.him188.ani.app.ui.foundation.ProvideCompositionLocalsForPreview
+/** 收藏统计一行的 test tag, 供 UI 测试定位. */
+const val SUBJECT_COLLECTION_DATA_TEST_TAG = "SubjectCollectionData"
+
+/**
+ * 收藏统计里的一个数字.
+ *
+ * [abbreviate] 为 `false` 时原样输出; 为 `true` 时按千位缩写:
+ * - `count <= 1000`: 原样输出 (`1000` 仍显示 `1000`)
+ * - `1000 < count < 10000`: 千位加一位小数, 末尾的 `.0` 省略 (`1555` -> `1.5k`, `9000` -> `9k`)
+ * - `count >= 10000`: 千位只取整数部分 (`10000` -> `10k`, `35555` -> `35k`)
+ *
+ * 缩写只用于空间不足时, 因此不引入四舍五入: 结果不会比实际值大.
+ */
+internal fun formatCollectionCount(count: Int, abbreviate: Boolean): String {
+    if (!abbreviate || coun
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-      name: 'Enable Swap'
-        sudo fallocate -l 10G /swapfile
-        sudo chmod 600 /swapfile
-        sudo mkswap /swapfile
-        sudo swapon /swapfile
-      run: './gradlew --scan "--stacktrace" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g -Dkotlin.daemon.jvm.options=-Xmx6g" "-Dkotlin.daemon.jvm.options=-Xmx6g"'
-      run: './gradlew --scan "--stacktrace" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g -Dkotlin.daemon.jvm.options=-Xmx6g" "-Dkotlin.daemon.jvm.options=-Xmx6g"'
-      run: './gradlew updateDevVersionNameFromGit "--no-configuration-cache" "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g -Dkotlin.daemon.jvm.options=-Xmx6g" "-Dkotlin.daemon.jvm.options=-Xmx6g"'
-      run: './gradlew updateDevVersionNameFromGit "--no-configuration-cache" "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g -Dkotlin.daemon.jvm.options=-Xmx6g" "-Dkotlin.daemon.jvm.options=-Xmx6g"'
-      run: './gradlew compileKotlin compileCommonMainKotlinMetadata compileJvmMainKotlinMetadata compileKotlinDes
+    // 数据
+    Row(modifier) {
+        val collection = collectionStats
+        Text(
+            stringResource(
+                Lang.subject_details_collection_summary,
+                collection.collect.toString(),
+                collection.doing.toString(),
+            ),
+            maxLines = 1,
+            style = MaterialTheme.typography.labelLarge,
+        )
+        Text(
+            stringResource(Lang.subject_details_collection_dropped, collection.dropped.toString()),
+            style = MaterialTheme.typography.labelLarge,
+            maxLines = 1,
+            color = LocalContentColor.current.slightlyWeaken(),
+        )
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3271c71e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2c55b1cc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -18336,3 +18336,6 @@ Every entry in this ledger must capture:
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `d1ec07c9` | Multi-dimensional audit evidence | 2026-12-12T05:37:05.982Z |
 | `learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese` | `https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese` | `hf-jonatas` | Multi-dimensional audit evidence | 2026-12-12T05:47:54.401Z |
 | `learn-github-dicklesworthstone-destructive_command_guard` | `https://github.com/Dicklesworthstone/destructive_command_guard` | `4d962a93` | Multi-dimensional audit evidence | 2026-12-12T05:47:56.081Z |
+| `learn-huggingface-facebookai-xlm-roberta-base` | `https://huggingface.co/FacebookAI/xlm-roberta-base` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-12T05:57:25.510Z |
+| `learn-github-open-ani-animeko` | `https://github.com/open-ani/animeko` | `61d79bcb` | Multi-dimensional audit evidence | 2026-12-12T05:57:33.824Z |
+| `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `c6680ca7` | Multi-dimensional audit evidence | 2026-12-12T05:57:41.300Z |

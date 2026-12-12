@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T05:48:09.634Z",
-  "total_records": 3878,
+  "last_updated": "2026-12-12T05:57:47.984Z",
+  "total_records": 3880,
   "domains": {
     "A": {
       "total": 40,
@@ -3566,7 +3566,7 @@
       ]
     },
     "K": {
-      "total": 304,
+      "total": 306,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3871,7 +3871,9 @@
         "DOM-K-0435AC3B",
         "DOM-K-54F1385A",
         "domain_intelligence-quality-verification-intelligence-openai-clip-vit-base-patch32-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-hf-openai-clip-vit-base-patch32-learnings-core"
+        "domain_intelligence-quality-verification-intelligence-hf-openai-clip-vit-base-patch32-learnings-core",
+        "domain_intelligence-quality-verification-intelligence-open-ani-animeko-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-open-ani-animeko-learnings-core-invariants"
       ]
     },
     "L": {
@@ -16609,8 +16611,8 @@
       "title": "Research & Knowledge Intelligence: FacebookAI/xlm-roberta-base Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebookai-xlm-roberta-base-research-knowledge-intelligence-facebookai-xlm-ro.md",
       "repository": "FacebookAI/xlm-roberta-base",
-      "content_hash": "83a7f72dd424cf0bcb5f82ba906014b64a6f945fd6c2985e111b029262bd9ae0",
-      "created_at": "2026-12-11T04:29:32.849Z"
+      "content_hash": "fb50f23e1a561975fea5522793824d677ebbc28979a51a5f8c83f514417f96f9",
+      "created_at": "2026-12-12T05:57:25.812Z"
     },
     "DOM-D-F08B07B4": {
       "record_id": "DOM-D-F08B07B4",
@@ -16660,8 +16662,8 @@
       "title": "Research & Knowledge Intelligence: hf-facebookai-xlm-roberta-base-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebookai-xlm-roberta-base-learnings-research-knowledge-intelligence-hf-face.md",
       "repository": "hf-facebookai-xlm-roberta-base-learnings",
-      "content_hash": "9b2c7e6d1a0008595fe1bdafe8c2f31f31702d899aeaa70b03683ff5a0399595",
-      "created_at": "2026-12-11T04:29:47.559Z"
+      "content_hash": "ef8b3032485b27d7a5e825a1f22840f48cd70536bd11ba1dbbdfc24a3df3de5c",
+      "created_at": "2026-12-12T05:57:44.983Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-bootsplash-learnings-co": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-bootsplash-learnings-co",
@@ -18769,8 +18771,8 @@
       "title": "Content & Information Intelligence: yugabyte/yugabyte-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-yugabyte-yugabyte-db-content-information-intelligence-yugabyte-yugabyte-db-core-.md",
       "repository": "yugabyte/yugabyte-db",
-      "content_hash": "93fe7ca97611261206044bf1d98efee0d871af91d4d46debf6f1bc4266016f68",
-      "created_at": "2026-12-05T18:39:48.747Z"
+      "content_hash": "ebf076c23d2bcc17403f2bb85612bcb750daf88cfcb4fe2183d49413649db44e",
+      "created_at": "2026-12-12T05:57:41.601Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants",
@@ -18838,8 +18840,8 @@
       "title": "Content & Information Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-yugabyte-yugabyte-db-learnings-content-information-intelligence-yugabyte-yugabyt.md",
       "repository": "yugabyte-yugabyte-db-learnings",
-      "content_hash": "d07bd85b2ef1d0e26a570deb0abb12aa62e3043f86546a36a530f7c4ce80e614",
-      "created_at": "2026-12-05T18:39:53.988Z"
+      "content_hash": "dbca0ea9cace7d47b77ed29b10c68509c18e12e74c5a68b591624070e74aa385",
+      "created_at": "2026-12-12T05:57:47.984Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-embeddinggemma-2-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-embeddinggemma-2-gguf-core-invariants",
@@ -68278,6 +68280,24 @@
       "repository": "dnscontrol-dnscontrol-learnings",
       "content_hash": "95154c854dad0bb4ea18b2846c8cc75a49bed3ffd93ae87cfc3138b73df2e471",
       "created_at": "2026-12-12T05:15:12.072Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-open-ani-animeko-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-open-ani-animeko-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: open-ani/animeko Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-open-ani-animeko-quality-verification-intelligence-open-ani-animeko-core-invaria.md",
+      "repository": "open-ani/animeko",
+      "content_hash": "8d5cb11cb16ca0f9512091eabe22b4e615a8e5af6555b7b81be6a0908195e03d",
+      "created_at": "2026-12-12T05:57:34.406Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-open-ani-animeko-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-open-ani-animeko-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: open-ani-animeko-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-open-ani-animeko-learnings-quality-verification-intelligence-open-ani-animeko-le.md",
+      "repository": "open-ani-animeko-learnings",
+      "content_hash": "388ff12cee1d93790a118aec46c07fbc7a09793011fc511d1ffc7ad8bc9cd2fd",
+      "created_at": "2026-12-12T05:57:46.025Z"
     }
   }
 }

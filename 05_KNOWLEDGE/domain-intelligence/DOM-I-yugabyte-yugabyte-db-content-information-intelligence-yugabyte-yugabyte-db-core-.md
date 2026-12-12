@@ -4,24 +4,24 @@
 {
   "source_repository": "yugabyte/yugabyte-db",
   "source_url": "https://github.com/yugabyte/yugabyte-db",
-  "source_version": "0cb46741",
+  "source_version": "c6680ca7",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-05T18:39:48.489Z",
+  "timestamp": "2026-12-12T05:57:41.594Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yugabyte-yugabyte-db",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `0cb46741`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-05T18:39:48.489Z`  
+> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `c6680ca7`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-12T05:57:41.594Z`  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from yugabyte/yugabyte-db:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T18:39:46.827Z  
+> **Harvest Timestamp**: 2026-12-12T05:57:40.654Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10685 stars
+- **Stars / Engagement**: 10692 stars
 
 ---
 
@@ -2257,15 +2257,13 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40401** (2026-12-05): **[BACKPORT 2025][PLAT-23020] YBA: Provider edit fails with "Destination VPC ID cannot be modified for in-use providers**
-  *Symptoms*: Fix tests
+- **Issue #40871** (2026-12-11): **[YSQL] Derive key access conditions from simple integer CASE filters**
+  *Symptoms*: Jira Link: [DB-27644](https://yugabyte.atlassian.net/browse/DB-27644) ### Description  ## Version  Tested on YugabyteDB 2026.1.3.2-b0, using the official `yugabytedb/yugabyte:2026.1.3.2-b1` image, on a three-node RF3 cluster. The table has four tablets. This is an optimization enhancement; results are correct.  ## Reproduction  ```sql CREATE TABLE yh_a (     id INT NOT NULL,     k SMALLINT NOT NULL CHECK (k BETWEEN 0 AND 255),     j INT,     v INT,     PRIMARY KEY (k HASH, id ASC) ) SPLIT INTO 4 TABLETS;  INSERT INTO yh_a SELECT k + 1,        k::smallint,        CASE WHEN k % 7 = 0 THEN NULL ELSE k % 3 END,        k % 5 FROM generate_series(0, 255) AS g(k);  ANALYZE yh_a;  EXPLAIN (ANALYZE, DIST, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT id, k FROM yh_a WHERE CASE WHEN k = 10 THEN 1 ELSE 0 END = 1;  EXPLAIN (ANALYZE, DIST, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT id, k FROM yh_a WHERE CASE k WHEN 10 THEN 1 ELSE 0 END = 1;  EXPLAIN (ANALYZE, DIST, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT id, k FROM yh_a WHERE CASE WHEN k = 10 THEN 1 END = 1;  -- Retain the original expression and add its necessary key condition. EXPLAIN (ANALYZE, DIST, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT id, k FROM yh_a WHERE CASE WHEN k = 10 THEN 1 ELSE 0 END = 1   AND k = 10; ```  Each query returns `(11, 10)`. The first three scan all four tablets. For the first query:  ```text Seq Scan on yh_a (actual rows=1 loops=1)   Storage Filter: (CASE WHEN (k = 10) THEN 1 ELSE 0 END = 1)   Storage Table 
   **Post-Mortem & Fix Analysis**:
-  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/40401) <!-- Reviewable:end --> 
+  > ai-spam, see https://github.com/yugabyte/yugabyte-db/issues/40870#issuecomment-7615364815
 
-- **Issue #40400** (2026-12-05): **[BACKPORT 2026.1][PLAT-23021] YBA: Provider edit fails with "Destination VPC ID cannot be modified for in-use providers**
-  *Symptoms*: Fix tests and formatting
-  **Post-Mortem & Fix Analysis**:
-  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/40400) <!-- Reviewable:end --> 
+- **Issue #40870** (2026-12-11): **[YSQL] Derive hash-key equality from identical inclusive bounds**
+  *Symptoms*: Jira Link: [DB-27643](https://yugabyte.atlassian.net/browse/DB-27643) ### Description  ## Version  Tested on YugabyteDB 2026.1.3.2-b0, using the official `yugabytedb/yugabyte:2026.1.3.2-b1` image, on a three-node RF3 cluster. The table has four tablets. This is an optimization enhancement; results are correct.  ## Reproduction  ```sql CREATE TABLE yh_a (     id INT NOT NULL,     k SMALLINT NOT NULL CHECK (k BETWEEN 0 AND 255),     j INT,     v INT,     PRIMARY KEY (k HASH, id ASC) ) SPLIT INTO 4 TABLETS;  INSERT INTO yh_a SELECT k + 1,        k::smallint,        CASE WHEN k % 7 = 0 THEN NULL ELSE k % 3 END,        k % 5 FROM generate_series(0, 255) AS g(k);  ANALYZE yh_a;  EXPLAIN (ANALYZE, DIST, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT id, k FROM yh_a WHERE k BETWEEN 10 AND 10;  EXPLAIN (ANALYZE, DIST, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT id, k FROM yh_a WHERE k >= 10   AND k <= 10;  -- Equivalent control. EXPLAIN (ANALYZE, DIST, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT id, k FROM yh_a WHERE k = 10; ```  All three return `(11, 10)`. The BETWEEN plan is:  ```text Seq Scan on yh_a (actual rows=1 loops=1)   Storage Filter: ((k >= 10) AND (k <= 10))   Storage Table Read Requests: 1   Storage Table Read Ops: 4   Storage Table Rows Scanned: 256 ```  The equality control is:  ```text Index Scan using yh_a_pkey on yh_a (actual rows=1 loops=1)   Index Cond: (k = 10)   Storage Table Read Requests: 1   Storage Table Read Ops: 1   Storage Table Rows Scanned: 1 ```  The explic
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2282,299 +2280,521 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `618da404` (2026-12-05)
-**Commit Message**: [#40126] YSQL: Fix crash when yb_xcluster_consistency_level is reset (#40322)
-
-## Problem
-
-On pg19, changing `yb_xcluster_consistency_level` a second time in a
-session (RESET, another SET, `DISCARD ALL`, `RESET ALL`) fails with
-`ERROR: pfree called with invalid pointer`, and the backend then crashes
-with SIGSEGV. With Connection Manager, the next client on that backend
-loses its connection. Reported in
-[#40126](https://github.com/yugabyte/yugabyte-db/issues/40126).
-
-```sql
-SET yb_xcluster_consistency_level = 'database';
-RESET yb_xcluster_consistency_level;  -- ERROR, then the backend crashes
-```
-
-## Cause
-
-The check hook `check_yb_xcluster_consistency_level` allocates its GUC
-extra with `malloc()`
-([pg_yb_utils.c#L7656](https://github.com/yugabyte/yugabyte-db/blob/bddc7df1f8db4540a0b09cfd7db0bf63e537b87f/src/postgres/src/backend/utils/misc/pg_yb_utils.c#L7656)).
-Since PG 16
-([407b50f2d421](https://github.com/postgres/postgres/commit/407b50f2d421bca5b134a0033176ea8f8c68dc6b)),
-GUC code frees the extra with `pfree()`, which fails on memory that did
-not come from a Postgres memory context.
-
-## Fix
-
-Allocate the extra with `guc_malloc(LOG, sizeof(int))` instead of
-`malloc()`, the way u
-
-**File**: `src/postgres/src/backend/utils/misc/pg_yb_utils.c` (modified, +1/-1)
-```diff
-@@ -7681,7 +7681,7 @@ check_yb_xcluster_consistency_level(char **newval, void **extra, GucSource sourc
- 	else
- 		return false;
- 
--	*extra = malloc(sizeof(int));
-+	*extra = guc_malloc(LOG, sizeof(int));
- 	if (!*extra)
- 		return false;
- 	*((int *) *extra) = newConsistency;
-```
-
-**File**: `src/postgres/src/test/regress/expected/yb.orig.guc.out` (modified, +32/-0)
-```diff
-@@ -511,6 +511,38 @@ ERROR:  invalid value for parameter "yb_extra_commands_to_retry": "COPY FROM, AL
- DETAIL:  "COPY FROM" cannot be retried (COPY may double-apply rows; ANALYZE errors out on retry).
- RESET yb_extra_commands_to_retry;
- RESET yb_extra_commands_to_retry_in_proc;
-+-- Test replacing and resetting yb_xcluster_consistency_level, which frees the
-+-- extra data allocated by its check hook.
-+SET yb_xcluster_consistency_level = 'database';
-+SET yb_xcluster_consistency_level = 'tablet';
-+SHOW yb_xcluster_consistency_level;
-+ yb_xcluster_consistency_level 
-+-------------------------------
-+ tablet
-+(1 row)
-+
-+RESET yb_xcluster_consistency_level;
-+SHOW yb_xcluster_consistency_level;
-+ yb_xcluster_consistency_level 
-+-------------------------------
-+ database
-+(1 row)
-+
-+BEGIN;
-+SET LOCAL yb_xcluster_consistency_level = 'tablet';
-+SHOW yb_xcluster_consistency_level;
-+ yb_xcluster_consistency_level 
-+-------------------------------
-+ tablet
-+(1 row)
-+
-+COMMIT;
-+SHOW yb_xcluster_consistency_level;
-+ yb_xcluster_consistency_level 
-+-------------------------------
-+ database
-+(1 row)
-+
- -- cleanup
- RESET foo;
- ERROR:  unrecognized configuration parameter "foo"
-```
-
-**File**: `src/postgres/src/test/regress/sql/yb.orig.guc.sql` (modified, +13/-0)
-```diff
-@@ -257,6 +257,19 @@ SET yb_extra_commands_to_retry = 'COPY FROM, ALTER TABLE';      -- ERROR
- RESET yb_extra_commands_to_retry;
- RESET yb_extra_commands_to_retry_in_proc;
- 
-+-- Test replacing and resetting yb_xcluster_consistency_level, which frees the
-+-- extra data allocated by its check hook.
-+SET yb_xcluster_consistency_level = 'database';
-+SET yb_xcluster_consistency_level = 'tablet';
-+SHOW yb_xcluster_consistency_level;
-+RESET yb_xcluster_consistency_level;
-+SHOW yb_xcluster_consistency_level;
-+BEGIN;
-+SET LOCAL yb_xcluster_consistency_level = 'tablet';
-+SHOW yb_xcluster_consistency_level;
-+COMMIT;
-+SHOW yb_xcluster_consistency_level;
-+
- -- cleanup
- RESET foo;
- RESET yb_enable_bitmapscan;
-```
-
----
-
-### Incident Patch 2: `0cb46741` (2026-12-05)
-**Commit Message**: [#39727] YSQL: Fix RaftConsensusITest.TestAddRemoveObserver by waiting for paused daemons to fully stop (#39728)
+### Incident Patch 1: `eb19b59d` (2026-12-11)
+**Commit Message**: [#37096,#39376] Docs: Revert AES-256 encryption at rest docs not yet in a release (#40824)
 
 ## Summary
 
-`ExternalDaemon::Pause()` sent `SIGSTOP` and returned right away, but the kernel stops a process's threads asynchronously, so a "paused" follower could still ack the leader's Raft update and the 100ms write at `raft_consensus-itest.cc:2342` returned `OK` instead of timing out (same failure locally and in CI).
-`Pause()` now waits, bounded by `WaitFor` with `10s * kTimeMultiplier`, until `waitid(P_PID, pid, WSTOPPED | WNOHANG | WNOWAIT)` reports the process stopped; `WNOWAIT` leaves the wait status for `Subprocess` to reap, and a daemon that died returns `TimedOut`.
-This replaces the duplicate `PgThinClientExternalFailoverTest::Freeze` helper in `yb_thin_client-itest.cc` with direct `Pause()` calls.
+Reverts the documentation part of eaa2d75f7bd ([#37096,#39376]). The
+code is unchanged.
 
----
-_Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._
+The stable docs describe the latest release, but AES-256 data keys,
+`yb-admin set_encryption_algorithm`, and the
+`/api/v1/encryption-key-report` endpoint are not in any current release.
+So the stable encryption at rest page currently describes behavior users
+don't have.
+
+- `secure/encryption-at-rest.md`: removes the AES-256 introduction and
+the "Migrate an existing cluster to AES-256" section, and puts the
+universe key instructions back to the 32/40/48-byte wording.
+- `admin/yb-admin.md`: removes `set_encryption_algorithm`.
+
+The docs can be restored in a separate PR, by reapplying the docs part
+of eaa2d75f7bd, when the feature is in a release (ie, 2027.1)
 
 ## Test plan
 
-./yb_build.sh release --clang21 --cxx-test raft_consensus-itest --gtest-filter RaftConsensusITest.TestAddRemoveObserver -n 180 --stop-at-failure -- -p 6
-Ran the above locally with no failures.
-Before the fix, this
+- [x] Docs-only. The reverse patch applied cleanly, and no other docs
+page links to the removed section or command (checked with grep).
 
-**File**: `src/yb/integration-tests/external_daemon.cc` (modified, +14/-1)
-```diff
-@@ -13,6 +13,8 @@
- 
- #include "yb/integration-tests/external_daemon.h"
- 
-+#include <sys/wait.h>
-+
- #include <chrono>
- #include <memory>
- #include <mutex>
-@@ -44,6 +46,7 @@
- 
- #include "yb/util/backoff_waiter.h"
- #include "yb/util/env.h"
-+#include "yb/util/errno.h"
- #include "yb/util/format.h"
- #include "yb/util/logging.h"
- #include "yb/util/json_document.h"
-@@ -407,7 +410,17 @@ Status ExternalDaemon::Pause() {
-   VLOG(1) << "Pausing " << ProcessNameAndPidStr();
-   RETURN_NOT_OK(process_->Kill(SIGSTOP));
-   is_paused_ = true;
--  return Status::OK();
-+  // kill() returns before the group stop completes, so threads may keep running and e.g. ack
-+  // Raft updates. WNOWAIT leaves the child's wait status for Subprocess.
-+  return WaitFor(
-+      [pid = process_->pid()]() -> Result<bool> {
-+        siginfo_t info = {};
-+        if (waitid(P_PID, pid, &info, WSTOPPED | WNOHANG | WNOWAIT) != 0) {
-+          return STATUS_FROM_ERRNO("waitid", errno);
-+        }
-+        return info.si_pid != 0;
-+      },
-+      10s * kTimeMultiplier, Format("$0 stops", ProcessNameAndPidStr()));
- }
- 
- Status ExternalDaemon::Resume() {
-```
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `src/yb/thin_client/yb_thin_client-itest.cc` (modified, +3/-19)
+**File**: `docs/content/stable/admin/yb-admin.md` (modified, +0/-16)
 ```diff
-@@ -3243,22 +3243,6 @@ TEST_F(PgThinClientExternalTlsTest, UpsertAndReadOverTls) {
- class PgThinClientExternalFailoverTest : public PgThinClientExternalTest {
-  protected:
-   PgThinClientExternalFailoverTest() : PgThinClientExternalTest(/* encrypted= */ false) {}
+@@ -2097,22 +2097,6 @@ yb-admin \
+ * *master-addresses*: Comma-separated list of YB-Master hosts and ports. Default is `localhost:7100`.
+ * *key-id*: Universe-unique identifier (can be any string, such as a string of a UUID) that will be associated to the universe key contained in the contents of *key-path* as a byte[].
+ 
+-#### set_encryption_algorithm
 -
--  // SIGSTOP lands asynchronously, so a tserver just paused may still answer the next RPC. Waits
--  // until all its threads have stopped.
--  static Status Freeze(ExternalDaemon* daemon) {
--    RETURN_NOT_OK(daemon->Pause());
--    return WaitFor(
--        [daemon]() -> Result<bool> {
--          siginfo_t info = {};
--          // WNOWAIT leaves the stop unreaped.
--          if (waitid(P_PID, daemon->pid(), &info, WSTOPPED | WNOHANG | WNOWAIT) != 0) {
--            return STATUS_FROM_ERRNO("waitid", errno);
--          }
--          return info.si_pid != 0;
--        },
--        10s * kTimeMultiplier, "tserver stops");
--  }
- };
+-Sets the encryption algorithm for newly written data files. With `AES_256_CTR`, new data files use 256-bit (AES-256) data keys. Existing files keep their keys until compaction rewrites them. Encryption at rest must be enabled, and any upgrade of the cluster must be finalized.
+-
+-Clusters that enable encryption at rest for the first time already use `AES_256_CTR`. Use this command to [migrate a cluster](../../secure/encryption-at-rest/#migrate-an-existing-cluster-to-aes-256) that enabled encryption at rest earlier.
+-
+-**Syntax**
+-
+-```sh
+-yb-admin \
+-    --master_addresses <master-addresses> set_encryption_algorithm <algorithm>
+-```
+-
+-* *master-addresses*: Comma-separated list of YB-Master hosts and ports. Default is `localhost:7100`.
+-* *algorithm*: `AES_256_CTR` or `AES_128_CTR`.
+-
+ #### disable_encryption_in_memory
  
- // A frozen tserver, like a partitioned pod, accepts connections but never answers, so every RPC to
-@@ -3285,7 +3269,7 @@ TEST_F(PgThinClientExternalFailoverTest, WritesMoveOffAFrozenTserver) {
-   }
+ Disables the in-memory encryption at rest for newly-written data files.
+```
+
+**File**: `docs/content/stable/secure/encryption-at-rest.md` (modified, +5/-49)
+```diff
+@@ -22,10 +22,6 @@ type: docs
  
-   ScopedResumeExternalDaemon resume_frozen_ts(frozen_ts);
--  ASSERT_OK(Freeze(frozen_ts));
-+  ASSERT_OK(frozen_ts->Pause());
-   const auto frozen_at = CoarseMonoClock::Now();
+ You can enable and disable encryption at rest in a YugabyteDB cluster with a self-generated key.
  
-   ASSERT_OK(UpsertKeysWithRetries(
-@@ -3329,7 +3313,7 @@ TEST_F(PgThinClientExternalFailoverTest, PagedScanAcrossAFrozenTserver) {
-   ASSERT_FALSE(first_page.paging_state.empty());
+-YugabyteDB uses two layers of keys. Each data file (SST file or WAL segment) is encrypted with its own randomly generated data key, using AES in CTR mode. The data key is stored in the file header, encrypted with the cluster-wide _universe key_ that you supply. The strength of the universe key depends on the length of the key file you generate, as described in the following section.
+-
+-The data key size is recorded when encryption at rest is enabled for the first time. Clusters that enable encryption at rest for the first time use 256-bit (AES-256) data keys. Clusters that enabled it earlier keep 128-bit (AES-128) data keys, including after an upgrade, until you [migrate them to AES-256](#migrate-an-existing-cluster-to-aes-256).
+-
+ Note that encryption can be applied at the following levels:
  
-   ScopedResumeExternalDaemon resume_frozen_ts(frozen_ts);
--  ASSERT_OK(Freeze(frozen_ts));
-+  ASSERT_OK(frozen_ts->Pause());
+ - At the database layer, in which case the encryption process and its associated capabilities, such as key rotation, are cluster-wide.
+@@ -39,13 +35,13 @@ Note that encryption can be applied at the following levels:
  
-   {
-     auto out = ReadKeys(
-@@ -3380,7 +3364,7 @@ TEST_F(PgThinClientExternalFailoverTest, PageInFlightWhenItsTserverDies) {
-   // Frozen, the tserver holds the page unanswered until it is killed. The guard resumes it if the
-   // test fails first, so teardown can stop it.
-   ScopedResumeExternalDaemon resume_dying_ts(dying_ts);
--  ASSERT_OK(Freeze(dying_ts));
-+  ASSERT_OK(dying_ts->Pause());
-   auto in_flight = StartReadKeys(
-       client.get(), table.get(), kHashKey, v_id, kPageLimit, first_page.paging_state,
-       /* options= */ nullptr);
+ You enable encryption as follows:
+ 
+-1. Generate a 48-byte universe key by executing the following command on your local file system:
++1. Generate the universe key data of length 32, 40, or 48 by executing the following command on your local file system:
+ 
+     ```sh
+-    openssl rand -out /path/to/universe_key 48
++    openssl rand -out /path/to/universe_key [ 32 | 40 | 48 ]
+     ```
+ 
+-    The first 16 bytes of the key file are used as the nonce and counter, and the rest is the AES key. A 48-byte file is therefore an AES-256 key. Key files of 32 and 40 bytes are also accepted, and give AES-128 and AES-192 respectively.
++    Note that larger keys are more secure with slightly worse performance.
+ 
+ 1. Copy the key to master nodes. In the following example, assume a 3-node RF=3 cluster with `MASTER_ADDRESSES=ip1:7100,ip2:7100,ip3:7100`. Choose any string `<key_id>` for this key and use yb-admin to copy the key to each of the masters:
+ 
+@@ -88,7 +84,7 @@ You can rotate the new key as follows:
+ 1. Create the key to be rotated by executing the following command:
+ 
+     ```sh
+-    openssl rand -out /path_to_universe_key_2 48
++    openssl rand -out /path_to_universe_key_2 [ 32 | 40 | 48 ]
+     ```
+ 
+     Make sure to use a different key path to avoid overwriting the previous key file.
+@@ -108,7 +104,7 @@ You can rotate the new key as follows:
+     yb-admin --master_addresses $MASTER_ADDRESSES rotate_universe_key_in_memory <key_id_2>
+     ```
+ 
+-    The new universe key encrypts new data. Existing files stay under the previous universe key until compaction rewrites them. The [encryption key report](#migrate-an-existing-cluster-to-aes-256) on each YB-TServer shows how many files are still under each universe key. Keep every rotated universe key; the cluster needs it to read that data.
++    The new universe key encrypts new data. Existing files stay under the previous universe key until compaction rewrites them. There is no indicator of how much data is still under an earlier universe key. Keep every rotated universe key; the cluster needs it to read that data.
+ 
+ 1. Verify the new key. To do this, check that the new key is encrypting the cluster, as follows:
+ 
+@@ -124,46 +120,6 @@ You can rotate the new key as follows:
+ 
+     `<key_id_2>` must be different from the previous `<key_id>`.
+ 
+-## Migrate an existing cluster to AES-256
+-
+-Clusters that enabled encryption at rest before AES-256 became the default, or with a 32-byte universe key, have data protected by 128-bit keys. They remain supported. You can move such a cluster to AES-256 in place, without downtime, as follows. If you are upgrading the cluster, finalize the upgrade first.
+-
+-1. Rotate to a 48-byte universe key by following the steps in [Rotate new key](#rotate-new-key).
+-
+-1. Switch new data files to 256-bit data keys:
+-
+-    ```sh
+-    yb-admin --master_addresses $MASTER_ADDRESSES set_encryption_algorithm AES_256_CTR
+-    ```
+-
+-    YB-TServers pick up the change on their next heartbeat to the YB-Master leader.
+-
+-1. Perform a rolling restart of the YB-TServers, one node at a time.
+-
+-    The restart is not needed for the new key size: after the previous step, new data files, including those written by compaction, already use 256-bit keys. It is needed for each tablet's RocksDB `MANIFEST` file, which records the key range of every data file. A tablet keeps appending to the same `MANIFEST`, under the key it was created with, until the tablet is reopened, so without a restart the `MANIFEST` stays on its 128-bit key after every data file has been rewritten.
+-
+-1. Rewrite existing data by running a full compaction of every table, including indexes. For example:
+-
+-    ```sh
+-    yb-admin --master_addresses $MASTER_ADDRESSES compact_table ysql.yugabyte table_name 3600
+-    ```
+-
+-    Compaction rewrites every data file u
 ```
 
 ---
 
-### Incident Patch 3: `39435ea2` (2026-12-04)
-**Commit Message**: [#39204] YSQL: Run OnlineSchemaChangeTriggerFlushPlpgsqlLoop with the object lock fast path (#39205)
+### Incident Patch 2: `88f9b4f2` (2026-12-10)
+**Commit Message**: [PLAT-24438] YBA: Gate the multi-provider create-universe UI behind a runtime config (#40712)
 
-## Summary
+The multi-provider create-universe UI was gated by a source constant,
+`ENABLE_MULTI_PROVIDER_CREATE = false`, so enabling it meant editing
+code and rebuilding. This moves the gate to a runtime config, so it can
+be turned on per YBA while the feature is in development.
 
-The test expects a PL/pgSQL loop of INSERTs with a trigger to batch into
-a few flushes. The object lock fast path is off by default on macOS.
-Without it each trigger firing takes the target table's object lock by
-RPC, which flushes the write buffer, so the test saw one flush per
-iteration.
+## What changed
 
-The test now runs in a fixture that turns on
-`pg_client_use_shared_memory` and `enable_object_lock_fastpath`, so its
-full name is now
-`PgMiniTestSingleNodeObjectLockFastpath.OnlineSchemaChangeTriggerFlushPlpgsqlLoop`.
+- New runtime config `yb.ui.feature_flags.enable_multi_provider_ui`:
+GLOBAL scope, `INTERNAL` tag (so it is not listed in
+`RUNTIME-FLAGS.md`), default `false` in `reference.conf`. It gates
+display only; the universe API is unaffected.
+- `useRuntimeConfigValues` returns a new `enableMultiProviderUi`. The
+customer-scope fetch it already does uses `includeInherited=true`, which
+also returns GLOBAL keys, so no new request is added.
+- The nine components and hooks that read `ENABLE_MULTI_PROVIDER_CREATE`
+now read that value, and the constant is deleted rather than kept as a
+second gate.
+- `isMultiProviderPlacement` (and its deprecated alias
+`isMultiProviderGuided`) is a plain function, so it takes the flag as an
+explicit first argument. Its two callers, `ResilienceAndRegions` and
+`RegionSelection`, pass the hook
 
-## Test plan
-
-Platform: macOS (arm64), release build.
-
-- `./yb_build.sh release --cxx-test pg_mini-test --gtest_filter
-PgMiniTestSingleNodeObjectLockFastpath.OnlineSchemaChangeTriggerFlushPlpgsqlLoop`:
-passes. The test under its old name failed without the fix.
-
-**File**: `src/yb/yql/pgwrapper/pg_mini-test.cc` (modified, +13/-1)
+**File**: `managed/src/main/java/com/yugabyte/yw/common/config/GlobalConfKeys.java` (modified, +9/-0)
 ```diff
-@@ -113,6 +113,7 @@ DECLARE_bool(TEST_tablet_pause_apply_write_ops);
- DECLARE_bool(delete_intents_sst_files);
- DECLARE_bool(enable_automatic_tablet_splitting);
- DECLARE_bool(enable_colocated_table_tombstone_cache);
-+DECLARE_bool(enable_object_lock_fastpath);
- DECLARE_bool(enable_schema_packing_gc);
- DECLARE_bool(enable_tracing);
- DECLARE_bool(enable_wait_queues);
-@@ -6270,9 +6271,20 @@ TEST_F(PgMiniTestSingleNode, OnlineSchemaChangeTriggerFlushSecondaryIndexes) {
-   ASSERT_LE(three_idx, 30) << "secondary indexes add writes, not O(rows) flushes";
+@@ -2247,6 +2247,15 @@ public class GlobalConfKeys extends RuntimeConfigKeysModule {
+               + " or storage config that already has it set keeps working regardless.",
+           ConfDataType.BooleanType,
+           ImmutableList.of(ConfKeyTags.PUBLIC));
++  public static final ConfKeyInfo<Boolean> enableMultiProviderUi =
++      new ConfKeyInfo<>(
++          "yb.ui.feature_flags.enable_multi_provider_ui",
++          ScopeType.GLOBAL,
++          "Enable Multi-Provider Universe Creation UI",
++          "Shows the multi-provider selection and per-provider placement and hardware steps in the"
++              + " create universe wizard. Display only; the universe API is unaffected.",
++          ConfDataType.BooleanType,
++          ImmutableList.of(ConfKeyTags.INTERNAL));
+   public static final ConfKeyInfo<Boolean> enableS3BackupProxy =
+       new ConfKeyInfo<>(
+           "yb.ui.feature_flags.enable_s3_backup_proxy",
+```
+
+**File**: `managed/src/main/resources/reference.conf` (modified, +2/-0)
+```diff
+@@ -295,6 +295,8 @@ yb {
+       enable_signing_region=false
+       # Cross-cloud federated IAM is in preview; hide its fields until explicitly enabled.
+       enable_cross_cloud_federated_iam=false
++      # Multi-provider create-universe UI is in development; hidden until explicitly enabled.
++      enable_multi_provider_ui=false
+       enable_s3_backup_proxy=false
+       enable_new_perf_advisor_ui=true
+       enable_new_universe_experience=true
+```
+
+**File**: `managed/ui/src/redesign/features-v2/universe/create-universe/CreateUniverse.tsx` (modified, +3/-2)
+```diff
+@@ -7,6 +7,7 @@
+  * http://github.com/YugaByte/yugabyte-db/blob/master/licenses/POLYFORM-FREE-TRIAL-LICENSE-1.0.0.txt
+  */
+ 
++import { useRuntimeConfigValues } from './helpers/utils';
+ import { useEffect, useMemo, useRef, useState } from 'react';
+ import { useSelector } from 'react-redux';
+ import { useMethods } from 'react-use';
+@@ -42,7 +43,6 @@ import YBLogo from '../../../assets/yb_logo.svg';
+ import Close from '../../../assets/close rounded.svg';
+ import { CircularProgress } from '@material-ui/core';
+ import {
+-  ENABLE_MULTI_PROVIDER_CREATE,
+   getPrimaryProvider,
+   isMultiProvider
+ } from './helpers/providerConfigurations';
+@@ -111,9 +111,10 @@ export function CreateUniverse() {
+   const isK8s =
+     generalSettings?.cloud === CloudType.kubernetes ||
+     getPrimaryProvider(generalSettings)?.code === CloudType.kubernetes;
++  const { enableMultiProviderUi } = useRuntimeConfigValues();
+   const multiHardwareIncomplete =
+     activeStep === CreateUniverseSteps.INSTANCE &&
+-    ENABLE_MULTI_PROVIDER_CREATE &&
++    enableMultiProviderUi &&
+     isMultiProvider(generalSettings) &&
+     !areAllProvidersInstanceConfigured(
+       generalSettings?.providerConfigurations ?? [],
+```
+
+**File**: `managed/ui/src/redesign/features-v2/universe/create-universe/helpers/placementsByProvider.test.ts` (modified, +9/-9)
+```diff
+@@ -13,7 +13,6 @@ import {
+   stampRegionProviderUuid
+ } from './placementsByProvider';
+ import { ResilienceFormMode } from '../steps/resilence-regions/dtos';
+-import { ENABLE_MULTI_PROVIDER_CREATE } from './providerConfigurations';
+ 
+ function provider(uuid: string, code: CloudType = CloudType.aws): ProviderType {
+   return { uuid, code } as ProviderType;
+@@ -80,16 +79,17 @@ describe('placementsByProvider helpers', () => {
+     expect(stampRegionProviderUuid(region('r1'), 'p1').providerUuid).toBe('p1');
+   });
+ 
+-  it('isMultiProviderPlacement includes Guided and Expert when flag on and count >= 2', () => {
++  it('isMultiProviderPlacement includes Guided and Expert only when enabled and count >= 2', () => {
+     const multi = { providerConfigurations: [provider('a'), provider('b')] };
+-    expect(isMultiProviderPlacement(multi, ResilienceFormMode.GUIDED)).toBe(
+-      ENABLE_MULTI_PROVIDER_CREATE
+-    );
+-    expect(isMultiProviderPlacement(multi, ResilienceFormMode.EXPERT_MODE)).toBe(
+-      ENABLE_MULTI_PROVIDER_CREATE
+-    );
++    expect(isMultiProviderPlacement(true, multi, ResilienceFormMode.GUIDED)).toBe(true);
++    expect(isMultiProviderPlacement(true, multi, ResilienceFormMode.EXPERT_MODE)).toBe(true);
++    expect(isMultiProviderPlacement(false, multi, ResilienceFormMode.GUIDED)).toBe(false);
+     expect(
+-      isMultiProviderPlacement({ providerConfigurations: [provider('a')] }, ResilienceFormMode.EXPERT_MODE)
++      isMultiProviderPlacement(
++        true,
++        { providerConfigurations: [provider('a')] },
++        ResilienceFormMode.EXPERT_MODE
++      )
+     ).toBe(false);
+   });
+ });
+```
+
+**File**: `managed/ui/src/redesign/features-v2/universe/create-universe/helpers/placementsByProvider.ts` (modified, +5/-3)
+```diff
+@@ -14,7 +14,7 @@ import {
+   RESILIENCE_FORM_MODE,
+   RESILIENCE_TYPE
+ } from '../fields/FieldNames';
+-import { ENABLE_MULTI_PROVIDER_CREATE, isMultiProvider } from './providerConfigurations';
++import { isMultiProvider } from './providerConfigurations';
+ 
+ /** Form/context map: provider uuid → selected regions (stamped with providerUuid). */
+ export type RegionsByProvider = Record<string, Region[]>;
+@@ -33,11 +33,12 @@ const emptyPlacementSlice = (): ResilienceAndRegionsProps => ({
+  * Guided: PLAT-22500. Expert: PLAT-22501.
+  */
+ export function isMultiProviderPlacement(
++  enabled: boolean,
+   generalSettings?: Pick<GeneralSettingsProps, 'providerConfigurations'> | null,
+   formMode?: ResilienceFormMode | null
+ ): boolean {
+   return (
+-    ENABLE_MULTI_PROVIDER_CREATE &&
++    enabled &&
+     isMultiProvider(generalSettings) &&
+     (formMode == null ||
+       formMode === ResilienceFormMode.GUIDED ||
+@@ -47,10 +48,11 @@ export function isMultiProviderPlacement(
+ 
+ /** @deprecated Prefer {@link isMultiProviderPlacement} (includes Expert multi). */
+ export function isMultiProviderGuided(
++  enabled: boolean,
+   generalSettings?: Pick<GeneralSettingsProps, 'providerConfigurations'> | null,
+   formMode?: ResilienceFormMode | null
+ ): boolean {
+-  return isMultiProviderPlacement(generalSettings, formMode);
++  return isMultiProviderPlacement(enabled, generalSettings, formMode);
  }
  
-+// Without the lock fast path (off by default on macOS) each trigger firing takes the target's
-+// object lock by RPC, which flushes the write buffer.
-+class PgMiniTestSingleNodeObjectLockFastpath : public PgMiniTestSingleNode {
-+ protected:
-+  void SetUp() override {
-+    ANNOTATE_UNPROTECTED_WRITE(FLAGS_pg_client_use_shared_memory) = true;
-+    ANNOTATE_UNPROTECTED_WRITE(FLAGS_enable_object_lock_fastpath) = true;
-+    PgMiniTestSingleNode::SetUp();
-+  }
-+};
-+
- // With yb_speculatively_execute_pl_statements on, a PL/pgSQL loop of INSERTs batches into one
- // flush, and the trigger must not turn that back into a flush per iteration.
--TEST_F(PgMiniTestSingleNode, OnlineSchemaChangeTriggerFlushPlpgsqlLoop) {
-+TEST_F(PgMiniTestSingleNodeObjectLockFastpath, OnlineSchemaChangeTriggerFlushPlpgsqlLoop) {
-   constexpr int kIters = 50;
-   auto conn = ASSERT_RESULT(Connect());
+ export function stampRegionProviderUuid(region: Region, providerUuid: string): Region {
+```
+
+**File**: `managed/ui/src/redesign/features-v2/universe/create-universe/helpers/providerConfigurations.ts` (modified, +0/-6)
+```diff
+@@ -4,12 +4,6 @@ import { GeneralSettingsProps, ProviderType } from '../steps/general-settings/dt
+ /** Max selected provider configs in create-universe (multi-provider). */
+ export const MAX_PROVIDER_CONFIGURATIONS = 3;
  
+-/**
+- * Code-only gate for General Settings multi-provider UI (PLAT-22499).
+- * Flip to true in source to enable; not an ops runtime config.
+- */
+-export const ENABLE_MULTI_PROVIDER_CREATE = false;
+-
+ /**
+  * Code-only gate for Add / Edit / Remove Infrastructure Provider on the Edit Universe
+  * Placement tab. Stays false until the backend can (a) add provider_specs to a legacy
+```
+
+**File**: `managed/ui/src/redesign/features-v2/universe/create-universe/helpers/utils.ts` (modified, +4/-0)
+```diff
+@@ -40,6 +40,9 @@ export const useRuntimeConfigValues = (providerUUID?: string) => {
+ 
+   const enableAzOverridesK8s = getConfigValue(RuntimeConfigKey.ENABLE_AZ_OVERRIDES_K8S) === 'true';
+ 
++  const enableMultiProviderUi =
++    getConfigValue(RuntimeConfigKey.ENABLE_MULTI_PROVIDER_UI) === 'true';
++
+   const enablePrimaryRf9 = getConfigValue(RuntimeConfigKey.ENABLE_PRIMARY_RF_9) === 'true';
+ 
+   // Memoized so effects depending on it run only when the config changes.
+@@ -64,6 +67,7 @@ export const useRuntimeConfigValues = (providerUUID?: string) => {
+     ebsVolumeEnabled,
+     enableAzOverridesK8s,
+     enablePrimaryRf9,
++    enableMultiProviderUi,
+     devUserTags
+   };
+ };
+```
+
+**File**: `managed/ui/src/redesign/features-v2/universe/create-universe/steps/general-settings/GeneralSettings.tsx` (modified, +4/-3)
+```diff
+@@ -8,6 +8,7 @@
+  * http://github.com/YugaByte/yugabyte-db/blob/master/licenses/POLYFORM-FREE-TRIAL-LICENSE-1.0.0.txt
+  */
+ 
++import { useRuntimeConfigValues } from '../../helpers/utils';
+ import { forwardRef, useContext, useEffect, useImperativeHandle, useMemo, useRef } from 'react';
+ import { FormProvider, useForm } from 'react-hook-form';
+ import { useQuery } from 'react-query';
+@@ -53,7 +54,6 @@ import { Box } from '@material-ui/core';
+ import {
+   cloudCodes,
+   crossedProviderCountBoundary,
+-  ENABLE_MULTI_PROVIDER_CREATE,
+   includesKubernetesCloud
+ } from '../../helpers/providerConfigurations';
+ import { providerUuidSetKey } from '../../helpers/instanceByProvider';
+@@ -118,7 +118,8 @@ export const GeneralSettings = forwardRef<StepsRef>((_, forwardRef) => {
+   const { errors } = methods.formState;
+   const cloud = methods.watch(CLOUD);
+   // Library toggle stores multi mode as a cloud array.
+-  const multiUi = ENABLE_MULTI_PROVIDER_CREATE && Array.isArray(cloud);
++  const { enableMultiProviderUi } = useRuntimeConfigValues();
++  const multiUi = enableMultiProviderUi && Array.isArray(cloud);
+   const selectedClouds = cloudCodes(cloud);
+   const providerConfigurations = methods.watch(PROVIDER_CONFIGURATIONS);
+   const primaryProviderUuid = providerConfigurations?.[0]?.uuid;
+@@ -205,7 +206,7 @@ export const GeneralSettings = forwardRef<StepsRef>((_, forwardRef) => {
+             <CloudField<GeneralSettingsProps>
+               name={CLOUD}
+               label={t('cloudProvider')}
+-              showMultiToggle={ENABLE_MULTI_PROVIDER_CREATE}
++              showMultiToggle={enableMultiProviderUi}
+               multiToggleLabel={t('spanAcrossProviders')}
+               disableKubernetes={multiUi}
+             />
+```
+
+---
+
+### Incident Patch 3: `986f0fb2` (2026-12-11)
+**Commit Message**: [docs] GUI Client: Draxlr (#39484)
+
+[docs] GUI Client: Draxlr
+
+Adds a page for Draxlr to the GUI clients tools index, plus the matching
+pill entry and the row in the GUI clients compatibility table.
+
+Draxlr is a hosted business intelligence tool for building queries and
+dashboards, asking questions about data with AI, setting up automations,
+and embedding dashboards in other applications. It has a built-in
+YugabyteDB connector for YSQL: users pick YugabyteDB from its data
+source
+list rather than PostgreSQL. I work on Draxlr.
+
+The page follows libredb-studio.md as its template (before you begin,
+connection steps, what's next), with a sign-up line in place of an
+install
+section since Draxlr is hosted. Two things differ from the desktop
+clients:
+
+- Draxlr connects from its own servers, so the page says the cluster
+must
+accept connections from Draxlr's IP (54.205.255.226), through the Aeon
+IP
+allow list or a firewall rule or SSH tunnel for self-managed clusters.
+It
+also says a local cluster that listens only on localhost is not
+reachable.
+- Draxlr only runs read queries, so the page recommends a read-only
+  database user.
+
+The connection steps and field names match Draxlr's YugabyteDB 
+
+**File**: `docs/content/stable/integrations/_index.md` (modified, +1/-0)
+```diff
+@@ -82,6 +82,7 @@ Version refers to the latest tested version of the integration.
+ | DBeaver         | 23.2.2  | Full    | [DBeaver](tools/dbeaver-ysql/) |
+ | DBine           |         | Community | [DBine](tools/dbine/) |
+ | DbSchema        |         | Full    | [DbSchema](tools/dbschema/) |
++| Draxlr          |         | Community | [Draxlr](tools/draxlr/) |
+ | LibreDB Studio  |         | Community | [LibreDB Studio](tools/libredb-studio/) |
+ | Metabase        |         | Full    | [Metabase](tools/metabase/) |
+ | pgAdmin         |         | Full    | [pgAdmin](tools/pgadmin/) |
+```
+
+**File**: `docs/content/stable/integrations/tools/_index.md` (modified, +7/-0)
+```diff
+@@ -93,6 +93,13 @@ The following integration guides were contributed by members of the YugabyteDB c
+     </a>
+   </li>
+ 
++  <li>
++    <a href="draxlr/">
++      <img src="/images/develop/tools/draxlr/draxlr-icon.png">
++      Draxlr
++    </a>
++  </li>
++
+   <li>
+     <a href="libredb-studio/">
+       <img src="/images/develop/tools/libredb-studio/libredb-studio-icon.png">
+```
+
+**File**: `docs/content/stable/integrations/tools/draxlr.md` (added, +54/-0)
+```diff
+@@ -0,0 +1,54 @@
++---
++title: Use Draxlr with YugabyteDB YSQL
++headerTitle: Draxlr
++linkTitle: Draxlr
++description: Use Draxlr to explore YugabyteDB YSQL data and build dashboards.
++menu:
++  stable_integrations:
++    identifier: draxlr
++    parent: tools
++    weight: 62
++tags:
++  feature: community
++type: docs
++---
++
++{{< readfile "/stable/integrations/tools/include-community-note.md" >}}
++
++[Draxlr](https://www.draxlr.com/databases/yugabytedb/) is a hosted business intelligence tool. You can browse and filter tables, build queries and dashboards, ask questions about your data with AI, set up automations, and embed dashboards in your own application. Draxlr has a built-in YugabyteDB connector that uses the YSQL API.
++
++![Draxlr dashboard with charts, a pivot table, and filters](/images/develop/tools/draxlr/draxlr-dashboard.png)
++
++## Before you begin
++
++Your YugabyteDB cluster should be up and running. Refer to [YugabyteDB prerequisites](../#yugabytedb-prerequisites).
++
++Draxlr runs in the cloud, so your cluster must accept connections from Draxlr's IP address. For the current address, refer to [Allow Draxlr's IP Address](https://docs.draxlr.com/docs/database-credentials/yugabyte#allow-draxlrs-ip-address) in the Draxlr documentation.
++
++- For YugabyteDB Aeon clusters, add the address to the [cluster IP allow list](/stable/yugabyte-cloud/cloud-secure-clusters/add-connections/).
++- For self-managed clusters, allow the address on port 5433 in your firewall, or connect through an SSH tunnel.
++
++A cluster that listens only on `localhost` is not reachable from Draxlr.
++
++Draxlr needs only read access, so connect with a read-only database user rather than an administrator.
++
++## Create a connection
++
++Sign up at [app.draxlr.com](https://app.draxlr.com). There is nothing to install.
++
++To connect Draxlr to a YugabyteDB cluster:
++
++1. On the **Add Database** page, click **Connect Database**.
++1. Under **Select Data Source**, select **YugabyteDB**.
++1. Under **Database Credentials**, enter a **Connection Name**, and fill in **Host**, **Port**, **User**, **Password**, and **Database** using the [connection parameters](../#connection-parameters). Use port 5433 for YSQL, not the PostgreSQL default of 5432. Draxlr connects over TLS automatically and doesn't need the cluster CA certificate, so there is no SSL mode or certificate to set.
++1. To connect through a bastion host, turn on **Connect with SSH** and enter the SSH host, port, user, and key file.
++1. Click **Next**. Draxlr tests the connection.
++1. Under **Select Schemas**, choose the schemas to use and click **Next**.
++
++Draxlr syncs the tables and columns of the selected schemas. You can then browse tables, build queries and dashboards, and ask questions with AI.
++
++## What's next
++
++For details on using Draxlr, refer to the [Draxlr documentation](https://docs.draxlr.com/docs/database-credentials/yugabyte).
++
++YugabyteDB includes sample databases for you to explore. Refer to [Sample datasets](/stable/develop/sample-data/).
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40401** (2026-12-05): [BACKPORT 2025][PLAT-23020] YBA: Provider edit fails with "Destination VPC ID cannot be modified for in-use providers (@yorq)
-- **PR #40400** (2026-12-05): [BACKPORT 2026.1][PLAT-23021] YBA: Provider edit fails with "Destination VPC ID cannot be modified for in-use providers (@yorq)
-- **PR #40399** (closed): [BACKPORT 2026.1][PLAT-23021] YBA: Provider edit fails with "Destination VPC ID cannot be modified for in-use providers (@yorq)
-- **PR #40390** (2026-12-05): [BACKPORT 2026.2.0][PLAT-24318] YBA: Don't make an AZ added in Edit Placement a preferred leader zone (#40263) (@haikarthikssk)
-- **PR #40389** (2026-12-05): [BACKPORT 2026.2.0][PLAT-23745] YBA: Keep leader affinity and default region when editing placement in the UI (#39389) (@haikarthikssk)
-- **PR #40383** (2026-12-05): [BACKPORT 2026.2.0][PLAT-24268] YBA: YBA returns 500 "Error retrieving HA config" on all APIs when the database is slow (#40156) (@nkhogen)
+- **PR #40864** (closed): [#30737] YSQL: Estimate the rows that a ybgin index scan fetches for a text search prefix (@mtakahar)
+- **PR #40837** (2026-12-10): [DOC-1612] Docs: Correct yb_parallel_range_size default to 16MB in stable docs (@ddhodge)
+- **PR #40824** (2026-12-11): [#37096,#39376] Docs: Revert AES-256 encryption at rest docs not yet in a release (@ddhodge)
+- **PR #40817** (2026-12-11): [BACKPORT 2026.2][PLAT-24356] YBA: Persist per-process disk size on Kubernetes disk-only resize (#40790) (@kv83821-yb)
+- **PR #40790** (2026-12-10): [PLAT-24356] YBA: Persist per-process disk size on Kubernetes disk-only resize (@kv83821-yb)
+- **PR #40784** (2026-12-10): [BACKPORT 2024.2.12][PLAT-17963] YBA: Identify whether to use use_sudo to run ansible runbooks from a more deterministic way (@ankit-yb)
 
 ---
 
@@ -2588,37 +2808,6 @@ passes. The test under its old name failed without the fix.
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. [#40126] YSQL: Fix crash when yb_xcluster_consistency_level is reset
-
-**RULE**:
-When implementing operations in `src/postgres/src/backend/utils/misc/pg_yb_utils.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `618da404`: [#40126] YSQL: Fix crash when yb_xcluster_consistency_level is reset. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/postgres/src/backend/utils/misc/pg_yb_utils.c`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```c
-// Verified production-grade fix pattern:
-	*extra = guc_malloc(LOG, sizeof(int));
-```
-
-**NEGATIVE CONSTRAINT**:
-```c
-// Induced defect failure mode:
-	*extra = malloc(sizeof(int));
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `618da404` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

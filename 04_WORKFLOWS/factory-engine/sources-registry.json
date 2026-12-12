@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T05:48:06.049Z",
-    "lastVerified": "2026-12-12T05:48:06.049Z",
+    "lastChecked": "2026-12-12T05:57:44.463Z",
+    "lastVerified": "2026-12-12T05:57:44.463Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -169,9 +169,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-12T00:24:53.985Z",
+    "lastChecked": "2026-12-12T05:57:32.087Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-12T00:24:53.985Z"
+    "lastVerified": "2026-12-12T05:57:32.087Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch/meilisearch",
@@ -193,9 +193,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-12T05:13:23.335Z",
+    "lastChecked": "2026-12-12T05:57:37.201Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-12T05:13:23.335Z"
+    "lastVerified": "2026-12-12T05:57:37.201Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -5430,5 +5430,70 @@
     "lastChecked": "2026-12-12T05:48:03.548Z",
     "revisionIdentifier": "8e91311a",
     "lastVerified": "2026-12-12T05:48:03.548Z"
+  },
+  "golutra-golutra": {
+    "name": "golutra",
+    "officialUrl": "https://github.com/golutra/golutra",
+    "lastChecked": "2026-12-12T05:57:22.085Z",
+    "revisionIdentifier": "52dbff2b",
+    "lastVerified": "2026-12-12T05:57:22.085Z"
+  },
+  "hf-facebookai-xlm-roberta-base": {
+    "name": "FacebookAI/xlm-roberta-base",
+    "officialUrl": "https://huggingface.co/FacebookAI/xlm-roberta-base",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T05:57:24.720Z",
+    "lastVerified": "2026-12-12T05:57:24.720Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-facebookai-xlm-roberta-base",
+    "contentHash": "1b80c8212a61db685a2fe037ababae1801a4c1b6057c9120765d346c91cd2698",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "open-ani-animeko": {
+    "name": "open-ani/animeko",
+    "officialUrl": "https://github.com/open-ani/animeko",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-12T05:57:32.464Z",
+    "lastVerified": "2026-12-12T05:57:32.464Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-open-ani-animeko",
+    "contentHash": "64cf96978143f9cc1d9f21b762a052fc0209efe8464765fe3ff6d0ca30c90dfe",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "architect-architect": {
+    "name": "architect",
+    "officialUrl": "https://github.com/architect/architect",
+    "lastChecked": "2026-12-12T05:57:29.676Z",
+    "revisionIdentifier": "9924cd0a",
+    "lastVerified": "2026-12-12T05:57:29.676Z"
+  },
+  "yugabyte-yugabyte-db": {
+    "name": "yugabyte/yugabyte-db",
+    "officialUrl": "https://github.com/yugabyte/yugabyte-db",
+    "sourceType": "github",
+    "technology": "C",
+    "lastChecked": "2026-12-12T05:57:40.654Z",
+    "lastVerified": "2026-12-12T05:57:40.654Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-yugabyte-yugabyte-db",
+    "contentHash": "0a0bfcd1b1c0de10e201afd2a08c8035274b95ba6956c559d5923b25785a0067",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

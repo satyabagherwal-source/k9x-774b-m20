@@ -18303,3 +18303,6 @@
 | `CYCLE-20261212-G6GO` | `2026-12-12T05:37:05.976Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13617` | Yes (`f3af7a72...`) |
 | `CYCLE-20261212-U2SB` | `2026-12-12T05:47:54.395Z` | `jonatasgrosman/wav2vec2-large-xlsr-53-japanese` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings.md` | Yes (`4645c877...`) |
 | `CYCLE-20261212-U42Z` | `2026-12-12T05:47:56.075Z` | `Dicklesworthstone/destructive_command_guard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13618` | Yes (`9569b936...`) |
+| `CYCLE-20261212-6BGI` | `2026-12-12T05:57:25.506Z` | `FacebookAI/xlm-roberta-base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebookai-xlm-roberta-base-learnings.md` | Yes (`1b80c821...`) |
+| `CYCLE-20261212-6HVG` | `2026-12-12T05:57:33.820Z` | `open-ani/animeko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13619` | Yes (`64cf9697...`) |
+| `CYCLE-20261212-6NN4` | `2026-12-12T05:57:41.296Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md` | Yes (`0a0bfcd1...`) |
