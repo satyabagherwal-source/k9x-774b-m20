@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-12T04:37:40.541Z",
+  "updated_at": "2026-12-12T05:15:06.456Z",
   "statistics": {
-    "total_nodes": 903,
+    "total_nodes": 904,
     "total_edges": 332,
     "domain_distribution": {
-      "D": 478,
+      "D": 479,
       "M": 1,
       "H": 212,
       "J": 27,
@@ -20135,6 +20135,28 @@
       ],
       "created_at": "2026-12-12T04:37:40.541Z",
       "updated_at": "2026-12-12T04:37:40.541Z"
+    },
+    "DOM-D-46D20388": {
+      "id": "DOM-D-46D20388",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "QuickGELU Numerical Divergence Between Frameworks (BUG-CLIP-02)",
+      "summary": "The approximation $1.702 \\cdot x$ deviates from standard GeLU by up to $0.014$ in critical transition zones ($x \\in [-2, 0]$). Cumulated acr -> Checkpoint conversions must strictly replicate the custom activation formulas of original research implementations rather than mapping them ",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-openai-clip-vit-base-patch32/hf-openai-clip-vit-base-patch32-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T05:14:32.500Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-openai-clip-vit-base-patch32)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-12T05:15:06.456Z",
+      "updated_at": "2026-12-12T05:15:06.456Z"
     }
   },
   "edges": [

@@ -18290,3 +18290,7 @@
 | `CYCLE-20261212-6Z6K` | `2026-12-12T05:01:57.020Z` | `NaiveAI/Naive-N0.5-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-naiveai-naive-n0.5-flash-learnings.md` | Yes (`5b79f1a5...`) |
 | `CYCLE-20261212-77T3` | `2026-12-12T05:02:08.199Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13607` | Yes (`9e802a31...`) |
 | `CYCLE-20261212-7AHO` | `2026-12-12T05:02:11.676Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13608` | Yes (`d8c85d2b...`) |
+| `CYCLE-20261212-LL72` | `2026-12-12T05:13:18.734Z` | `callstack/agent-device` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13609` | Yes (`a746b24f...`) |
+| `CYCLE-20261212-LNCM` | `2026-12-12T05:13:21.526Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13610` | Yes (`ebcc4fa7...`) |
+| `CYCLE-20261212-N2RL` | `2026-12-12T05:14:28.161Z` | `openai/clip-vit-base-patch32` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13611, Rule 13612` | Yes (`a0911917...`) |
+| `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T05:15:06.460Z` | `hf-openai-clip-vit-base-patch32` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-46D20388` [Domain D] | Yes (`46145a6a...`) |

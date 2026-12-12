@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-I9PC",
-    "timestamp": "2026-12-10T06:03:22.656Z",
-    "repository": "RediSearch/RediSearch",
-    "learningId": "learn-github-redisearch-redisearch",
-    "contentHash": "1670a78e05219e538cade906dd7599487b169d708e13cb802bab910bbb5679fc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-WCSG",
-    "timestamp": "2026-12-10T06:14:19.840Z",
-    "repository": "ibm-granite/granite-docling-v2-500m",
-    "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-500m",
-    "contentHash": "98a91ad42a33336aae0a9b258b261c71c300fe5e3266134643536cc9b75e2cfd",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-WING",
-    "timestamp": "2026-12-10T06:14:27.436Z",
-    "repository": "mikepenz/AboutLibraries",
-    "learningId": "learn-github-mikepenz-aboutlibraries",
-    "contentHash": "b121e1b912515f43483d224687dd1dd8a815abab2af1a5077e18939425b2fda7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-WMJ3",
     "timestamp": "2026-12-10T06:14:32.463Z",
     "repository": "tailscale/tailscale",
@@ -7492,6 +7447,51 @@
     "contentHash": "d8c85d2b6b10df3d8fa7f8076966ebf607992f048ebab2f87897bf6872c5ab4c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-LL72",
+    "timestamp": "2026-12-12T05:13:18.734Z",
+    "repository": "callstack/agent-device",
+    "learningId": "learn-github-callstack-agent-device",
+    "contentHash": "a746b24f329129b07b8b37e3ecbb5c3093c3264c1b95b5508b86fb4e46f071a5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-LNCM",
+    "timestamp": "2026-12-12T05:13:21.526Z",
+    "repository": "DNSControl/dnscontrol",
+    "learningId": "learn-github-dnscontrol-dnscontrol",
+    "contentHash": "ebcc4fa7e6b8a3e77d5bfbdf8053c5e5310bbee2ee8b9b6086b6b9dcc2bfc761",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-N2RL",
+    "timestamp": "2026-12-12T05:14:28.161Z",
+    "repository": "openai/clip-vit-base-patch32",
+    "learningId": "learn-huggingface-openai-clip-vit-base-patch32",
+    "contentHash": "a0911917116bf38722c4ab868882c4c666edad7f0769b0be135a79be73f3c3a2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

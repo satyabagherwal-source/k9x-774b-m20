@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T05:02:15.300Z",
-    "lastVerified": "2026-12-12T05:02:15.300Z",
+    "lastChecked": "2026-12-12T05:14:32.312Z",
+    "lastVerified": "2026-12-12T05:14:32.312Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -193,9 +193,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-12T04:23:24.970Z",
+    "lastChecked": "2026-12-12T05:13:23.335Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-12T04:23:24.970Z"
+    "lastVerified": "2026-12-12T05:13:23.335Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1950,9 +1950,9 @@
   "mitmproxy-mitmproxy": {
     "name": "mitmproxy",
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
-    "lastChecked": "2026-12-11T23:34:04.329Z",
+    "lastChecked": "2026-12-12T05:13:18.218Z",
     "revisionIdentifier": "ea511942",
-    "lastVerified": "2026-12-11T23:34:04.329Z"
+    "lastVerified": "2026-12-12T05:13:18.218Z"
   },
   "databendlabs-databend": {
     "name": "databendlabs/databend",
@@ -5170,5 +5170,70 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "nezhahq-nezha": {
+    "name": "nezha",
+    "officialUrl": "https://github.com/nezhahq/nezha",
+    "lastChecked": "2026-12-12T05:13:08.188Z",
+    "revisionIdentifier": "f96a2c2b",
+    "lastVerified": "2026-12-12T05:13:08.188Z"
+  },
+  "hf-openai-clip-vit-base-patch32": {
+    "name": "openai/clip-vit-base-patch32",
+    "officialUrl": "https://huggingface.co/openai/clip-vit-base-patch32",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T05:13:10.756Z",
+    "lastVerified": "2026-12-12T05:13:10.756Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openai-clip-vit-base-patch32",
+    "contentHash": "a0911917116bf38722c4ab868882c4c666edad7f0769b0be135a79be73f3c3a2",
+    "promotedRulesCount": 2,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "callstack-agent-device": {
+    "name": "callstack/agent-device",
+    "officialUrl": "https://github.com/callstack/agent-device",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-12T05:13:16.883Z",
+    "lastVerified": "2026-12-12T05:13:16.883Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-callstack-agent-device",
+    "contentHash": "a746b24f329129b07b8b37e3ecbb5c3093c3264c1b95b5508b86fb4e46f071a5",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 12,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "dnscontrol-dnscontrol": {
+    "name": "DNSControl/dnscontrol",
+    "officialUrl": "https://github.com/DNSControl/dnscontrol",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-12T05:13:19.832Z",
+    "lastVerified": "2026-12-12T05:13:19.832Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-dnscontrol-dnscontrol",
+    "contentHash": "ebcc4fa7e6b8a3e77d5bfbdf8053c5e5310bbee2ee8b9b6086b6b9dcc2bfc761",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "apache-zookeeper": {
+    "name": "zookeeper",
+    "officialUrl": "https://github.com/apache/zookeeper",
+    "lastChecked": "2026-12-12T05:13:21.075Z",
+    "revisionIdentifier": "2b86687b",
+    "lastVerified": "2026-12-12T05:13:21.075Z"
   }
 }

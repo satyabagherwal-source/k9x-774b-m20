@@ -1095,8 +1095,8 @@
     "sourceUrl": "https://huggingface.co/openai/clip-vit-base-patch32",
     "sourceVersion": "hf-openai-clip-vit-base-patch32",
     "license": "Open-Source",
-    "contentHash": "07d843e95806e8ee05405f0840c4c6af50d39f107d17d8010481736a02805bf6",
-    "lastHarvestedAt": "2026-12-11T03:25:35.987Z",
+    "contentHash": "a0911917116bf38722c4ab868882c4c666edad7f0769b0be135a79be73f3c3a2",
+    "lastHarvestedAt": "2026-12-12T05:14:28.166Z",
     "learningId": "learn-huggingface-openai-clip-vit-base-patch32"
   },
   "hf-sentence-transformers-all-mpnet-base-v2": {
@@ -5413,10 +5413,10 @@
     "repository": "DNSControl/dnscontrol",
     "platform": "github",
     "sourceUrl": "https://github.com/DNSControl/dnscontrol",
-    "sourceVersion": "800ad6ac",
+    "sourceVersion": "0dffafa7",
     "license": "MIT",
-    "contentHash": "b0ee127130bb82294b644e60448133212d948e4411685895fc520db7d0d30995",
-    "lastHarvestedAt": "2026-12-10T09:54:52.995Z",
+    "contentHash": "ebcc4fa7e6b8a3e77d5bfbdf8053c5e5310bbee2ee8b9b6086b6b9dcc2bfc761",
+    "lastHarvestedAt": "2026-12-12T05:13:21.531Z",
     "learningId": "learn-github-dnscontrol-dnscontrol"
   },
   "ydb-platform-ydb": {
@@ -6103,10 +6103,10 @@
     "repository": "callstack/agent-device",
     "platform": "github",
     "sourceUrl": "https://github.com/callstack/agent-device",
-    "sourceVersion": "bdad2b2b",
+    "sourceVersion": "1a22820a",
     "license": "MIT",
-    "contentHash": "f5e570eb2a120b32a26ada159fde0c7a2785868b46a3db2c6e0d7c399fe56871",
-    "lastHarvestedAt": "2026-12-10T02:34:23.438Z",
+    "contentHash": "a746b24f329129b07b8b37e3ecbb5c3093c3264c1b95b5508b86fb4e46f071a5",
+    "lastHarvestedAt": "2026-12-12T05:13:18.739Z",
     "learningId": "learn-github-callstack-agent-device"
   },
   "open-policy-agent-opa": {

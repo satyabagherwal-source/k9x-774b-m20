@@ -18323,3 +18323,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-naiveai-naive-n0-5-flash` | `https://huggingface.co/NaiveAI/Naive-N0.5-Flash` | `hf-naiveai` | Multi-dimensional audit evidence | 2026-12-12T05:01:57.025Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `0e6196fc` | Multi-dimensional audit evidence | 2026-12-12T05:02:08.204Z |
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `26489e2b` | Multi-dimensional audit evidence | 2026-12-12T05:02:11.680Z |
+| `learn-github-callstack-agent-device` | `https://github.com/callstack/agent-device` | `1a22820a` | Multi-dimensional audit evidence | 2026-12-12T05:13:18.739Z |
+| `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `0dffafa7` | Multi-dimensional audit evidence | 2026-12-12T05:13:21.531Z |
+| `learn-huggingface-openai-clip-vit-base-patch32` | `https://huggingface.co/openai/clip-vit-base-patch32` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-12T05:14:28.166Z |
+| `learn-dom-d-46d20388` | `project://hf-openai-clip-vit-base-patch32` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-openai-clip-vit-base-patch32-learnings.md` | 2026-12-12T05:15:06.460Z |

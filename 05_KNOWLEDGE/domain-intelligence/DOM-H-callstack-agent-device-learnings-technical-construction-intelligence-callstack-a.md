@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T02:34:29.111Z",
+  "timestamp": "2026-12-12T05:15:09.459Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-callstack-agent-device-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [callstack-agent-device-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T02:34:29.111Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T05:15:09.459Z`  
 > **Learning ID**: `LEARN-EVO-callstack-agent-device-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), B (Product Intelligence), A (Human & Need Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), F (Design Intelligence), B (Product Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from callstack-agent-device-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/callstack-agent-device-learnings.md`  
 > **Source**: github ([https://github.com/callstack/agent-device](https://github.com/callstack/agent-device))  
-> **Source Version**: `bdad2b2b`  
+> **Source Version**: `1a22820a`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T02:34:21.779Z  
+> **Timestamp**: 2026-12-12T05:13:16.991Z  
 > **Learning ID**: `learn-github-callstack-agent-device`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/callstack-agent-device-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/callstack/agent-device](https://github.com/callstack/agent-device))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T02:34:21.773Z  
+> **Harvest Timestamp**: 2026-12-12T05:13:16.883Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, and desktop apps on devices and simulators, locally or in the cloud.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5681 stars
+- **Stars / Engagement**: 5705 stars
 
 ---
 
@@ -80,7 +80,7 @@ import type {
   AdReplayRunOutcome,
   AdReplayRunRequest,
   AdReplayStepRuntime,
-} from './runtime-port-types.ts';
+} from '@agent-device/contracts/ad-replay-execution';
 
 /**
  * #1478 P5 stage C2b: the `.ad` step-loop ENGINE policy, split out of
@@ -88,7 +88,7 @@ import type {
  * `resolveReplayStepResponse` / `buildReplayActionFailure`. Everything that
  * touches a real device, a snapshot, `SessionStore`, or the P4b repair
  * coordinator is daemon authority and stays behind the narrow
- * `AdReplayStepRuntime` capabilities (`./runtime-port-types.ts`) — this
+ * `AdReplayStepRuntime` capabilities (`@agent-device/contracts/ad-replay-execution`) — this
  * module only decides which action to run next, when to skip one, and when
  * to stop.
  *
@@ -97,7 +97,7 @@ import type {
  * vocabulary and the verify-then-dispatch orchestrator — both extracted out,
  * following `packages/maestro`'s own three-way split
  * (`runtime-port-types.ts` for the vocabulary, its engine files for the
- * orchestration logic). `./runtime-port-types.ts` now owns every
+ * orchestration logic). `@agent-device/contracts/ad-replay-execution` now owns every
  * `AdReplayStepRuntime`-adjacent type; `./verify-dispatch.ts` owns
  * `verifyAndDispatchStep` and its two dispatch helpers. This file is left
  * with exactly the loop (`runAdReplay`) and the terminal-close/executable-
@@ -240,8 +240,7 @@ export async function runAdReplay(
       artifactPaths,
     );
     snapshotDiagnosticSamples.push(...runtime.diagnosticsSince(sampleStart));
-    if (stepOutcome.status === 'ok') {
-      artifactPaths = stepOutcome.arti
+    if (stepOutco
 ```
 
 ### Core Architecture Module: `packages/ad-script/src/internal/script-utils.ts`
@@ -1773,11 +1772,11 @@ function representativesAreValid(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5474** (2026-12-09): **iOS simulator: press --count drops one press since 0.21.47**
-  *Symptoms*: > [!NOTE] > This text was drafted with AI and posted after human approval. > > - Harnesses: T3 Code, Claude Code > - AI agent: Claude Opus 5.5 (claude-opus-5-5)  ## Summary  On an iOS simulator, `press --count N` with no `--interval-ms` drops one press in 0.21.47. The command reports `completedSteps: N`, but the app gets N − 1 presses. In 0.21.46 the app gets all N. The change is probably #5350, which sends simulator taps as touchscreen HID contacts.  ## Steps to reproduce  1. Use a React Native `Pressable` whose `onPress` counts calls and records the time between them. 2. Run `agent-device press id=<target> --count 3 --platform ios --udid <udid>`. 3. Read the counter.  Each trial below started from a freshly relaunched app (`open --relaunch`).  ## Expected  3 presses. 0.21.46 delivers 3.  ## Actual  The response reports all 3 steps:  ```json "completedSteps": 3, "timingMode": "runner-sequence", "count": 3 ```  The app gets 2 presses, about 115 ms apart.  ## Results  We used the agent-device CLI on one iPhone 17 Pro simulator (iOS 26.5). Each version had its own daemon, and we stopped one daemon before we started the other.  | Command | 0.21.46 | 0.21.47 | | --- | --- | --- | | `press --count 3` | 3 presses, 283 ms apart (3 of 3 trials) | 2 presses, 114–124 ms apart (5 of 5 trials) | | `press --count 2` | 2 presses, 284 ms apart (2 of 2 trials) | 1 press (2 of 2 trials) | | `press --count 3 --interval-ms 50` | not run | 3 presses, 112 ms apart | | `press --count 3 --interval-
+- **Issue #5514** (2026-12-11): **iOS simulator: fill intermittently refuses a focused React Native input after the HID focus tap**
+  *Symptoms*: ## Summary  On an iOS simulator, `fill` on a React Native text input sometimes fails with `No focused text input was available for typing.` At that moment the field is visibly focused: the caret is shown and the keyboard is up. In a partner replay on 0.22.0 it failed in 1 of 2 runs. The same replay passed on a 0.22 nightly built before #5491.  ## Likely cause  #5491 focuses an unfocused, bound fill target with one simulator HID tap. It then polls the re-resolved input for `hasKeyboardFocus` until a readiness timeout. When focus is never confirmed, it throws `TextEntryFocusNotConfirmed`. The #5491 review already noted the risk: a field that becomes first responder but does not report `hasKeyboardFocus` in time would now time out where the earlier route succeeded.  ## Steps to reproduce  On a local iOS 27 simulator (iPhone 17 Pro), with the Expo Explore Wallet example app:  1. `agent-device open com.expo-explore.example.wallet explore-example-wallet://auth/sign-up` 2. `agent-device snapshot -i` 3. `agent-device fill @<Full name ref> "Review User"` 4. Relaunch the app and repeat. It fails intermittently: 1 failure in 2 runs.  ## Expected  `fill` types into the focused field, or falls back to the previous focus route, when the field shows focus but the readback lags.  ## Actual  `fill` fails with `TEXT_INPUT_NOT_FOCUSED` / "No focused text input was available for typing."  ## Notes  - Affects 0.21.48 and 0.22.0, which both include #5491. - No daemon log of the failing run exists.
 
-- **Issue #5449** (2026-12-08): **wait stable silently drops malformed durations and extra arguments**
-  *Symptoms*: ## Reproduction  On main at `29d50af` (Linux, Node 24.22.3), the CLI accepts malformed `wait stable [quietMs] [timeoutMs]` arguments. The normal CLI argument reader and daemon command writer produce these requests:  | CLI input | Positionals sent to the daemon | | --- | --- | | `wait stable 5s` | `["stable"]` | | `wait stable 500 2s` | `["stable", "500"]` | | `wait stable 500 2000 999` | `["stable", "500", "2000"]` |  In the first two cases the caller gets the default timing for the discarded argument. A flow can advance before the quiet window the caller intended or spend longer than the intended timeout.  ## Expected behavior  Refuse an explicitly supplied nonnumeric duration or a third positional after `stable` with `INVALID_ARGS` before dispatch. Keep the existing millisecond forms, including `wait stable`, `wait stable 500`, and `wait stable 500 2000`. These alternatives can be exercised at the CLI without an attached device. 
+- **Issue #5500** (2026-12-11): **A device-claim record that cannot be decoded is a permanent dead end: status cannot attribute it, release --stale refuses it, and no supported repair exists**
+  *Symptoms*: ## Summary  A device-claim record that cannot be decoded is classified `inconsistent`. `device status` can name the file but offers no next step; `device release --stale` refuses the claim by design (`claim-record-inconsistent`); and `device` does not accept `--state-dir`. The only route left is manual inspection and file removal, which is unsafe and undocumented as a supported recovery.  ## Observed  - Session `0cad5da6-093c-4da4-a8f4-d06f00226a5b` (2026-11-06, global agent-device 0.20.0 + raven 0.42.11, schema-3 claims):   `raven device devices --platform harmonyos --json` →   `Error (COMMAND_FAILED): Daemon registration ownership could not be verified.` and, from `device status`, `unknown claim: inconsistent`;   `Flag --state-dir is not supported for command device.` - Session `23e22c8a-521a-4b58-84cc-3ccf7eb989a7` (2026-11-24) shows the same registration refusal and a `daemon.lock` that is a regular JSON file.  The 0.20.0 client expects schema 1 and cannot decode the schema-3 claim; that is version skew. This issue is about the *undecodable-record state*, not about claiming the record is corrupt.  ## Current HEAD  Verified at `c2b61964cfee007d35edfcec4ef2873baaeea07a`:  - `packages/daemon-contracts/src/device-claim-inspection.ts` classifies a decode failure as `inconsistent`; `deviceClaimOwnerCannotRelease('inconsistent')` returns `false`. - `device status` reports `<fileName>: inconsistent`; the JSON does not carry a supported repair action. - `matchesClaimSelectors` ret
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1794,1135 +1793,1142 @@ function representativesAreValid(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cda6967f` (2026-12-09)
-**Commit Message**: fix(network): scope iOS simulator network history by app install path (#5466)
+### Incident Patch 1: `3c483457` (2026-12-11)
+**Commit Message**: fix(cli): clear human errors for cloud account blockers (#5517)
 
-* fix(network): scope iOS simulator history by app install path
+* fix(cloud): report account blockers as ACCOUNT_ACTION_REQUIRED with their links
 
-`network dump` recovers simulator traffic from `simctl log show` when the live
-log is empty. It filtered by bundle id only, while Unified Logging names an
-app's process after its executable, so a React Native app's requests never
-matched. History now also matches `processImagePath BEGINSWITH "<install
-path>/"`. The executable name selects no process because another installed app
-can share it, and a sender image is not matched because identical embedded
-frameworks resolve to the first install that holds them.
+A refused session start for an unfinished setup, a low balance or a
+spending limit is not an argument error, so it no longer reads as
+INVALID_ARGS or COMMAND_FAILED, and no usage line follows it. The Next
+step names each link on its own line. A team member gets the owner step
+without a link. A setup refusal that also carries the shortfall names
+both blockers in one error.
 
-A lookup failure other than cancellation keeps the bundle id scope. History is
-redacted with the live log's segmentation, after the header and blank lines are
-dropped, and an invalid pattern skips history with a note. History entries take
-status and duration from the CFNetwork task summary through an option that only
-recovery sets.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+* fix(cli): print a terminal failure once, as separate lines
 
-* fix(network): split the CFNetwork outcome index and fix test lint
+In a terminal, a failed command prints a blank line, then Error, Code,
+the dispatch fact and Next with each link on its own line, and the Log
+line last. With colors allowed, links are OSC 8 hyperlinks and the Log
+line is dim. Non-terminal stderr keeps the summary line first and last
+for agents that keep only one line (ADR 0010 decision 7, amended).
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* fix(network): require the i
+* fix(cli): break the cloud refusal type cycle and keep terminal errors on one message line
 
-**File**: `packages/capture-kit/src/capture-admission/app-log-files.ts` (modified, +70/-1)
+Move the balance and Next-step helpers into cloud-account-blocker
+
+**File**: `docs/adr/0010-error-system.md` (modified, +15/-2)
 ```diff
-@@ -1,6 +1,6 @@
- import fs from 'node:fs';
- import path from 'node:path';
--import { AppError } from '@agent-device/kernel/errors';
-+import { AppError, type ReasonTable } from '@agent-device/kernel/errors';
- import { lstatIfPresent, NOT_REGULAR_FILE_HINT } from '@agent-device/host-kit/file';
+@@ -16,7 +16,7 @@
+ - If the per-code default hint would mislead, supply a hint. If the default suffices, omit the hint.
+ - When you wrap an error, preserve an existing hint and the cause chain.
+ - Every consumer surface must carry at least code, message, and hint. Rehydration helpers copy all fields.
+-- A failed CLI command prints one summary line (code, message, dispatch fact, Next step) first and, when anything follows it, last. The diagnostic id is not printed.
++- When stderr is not a terminal, a failed CLI command prints one summary line (code, message, dispatch fact, Next step) first and, when anything follows it, last. In a terminal, it prints the error once as separate lines with the `Log:` line last. The diagnostic id is not printed.
+ - The router's thrown-error finalizer attempts a diagnostics flush. `diagnosticId` requires an active request diagnostics scope, and `logPath` appears only when that flush produces a file. Returned or pre-scope failures may omit both fields. Messages must not embed raw stderr dumps or secrets.
  
- const DEFAULT_MAX_APP_LOG_BYTES = 5 * 1024 * 1024;
-@@ -57,3 +57,72 @@ function positiveIntEnv(raw: string | undefined, fallback: number): number {
-   const parsed = Number.parseInt(raw ?? '', 10);
-   return Number.isInteger(parsed) && parsed > 0 ? parsed : fallback;
- }
-+
-+// Why app-log text cannot be redacted.
-+export const APP_LOG_REDACTION_REASONS = {
-+  // A redaction pattern in `AGENT_DEVICE_APP_LOG_REDACT_PATTERNS` does not compile; `details.patternIndex` names the field and the pattern text is not echoed.
-+  redactPatternInvalid: { reason: 'app_log_redact_pattern_invalid' },
-+} as const satisfies ReasonTable<'logs'>;
-+
-+/**
-+ * Splits `AGENT_DEVICE_APP_LOG_REDACT_PATTERNS` on commas outside groups, character classes, and
-+ * `{m,n}` quantifiers. Write `\,` for any other literal comma.
-+ */
-+export function resolveAppLogRedactionPatterns(env: NodeJS.ProcessEnv): RegExp[] {
-+  // `patternIndex` is the field's position in the variable, empty fields included.
-+  return splitTopLevelPatternList(env.AGENT_DEVICE_APP_LOG_REDACT_PATTERNS ?? '')
-+    .map((part, patternIndex) => ({ pattern: part.trim(), patternIndex }))
-+    .filter(({ pattern }) => pattern.length > 0)
-+    .map(({ pattern, patternIndex }) => {
-+      try {
-+        return new RegExp(pattern, 'gi');
-+      } catch {
-+        // The pattern text and the engine's message can quote the secret the rule protects.
-+        throw new AppError(
-+          'INVALID_ARGS',
-+          `AGENT_DEVICE_APP_LOG_REDACT_PATTERNS entry ${patternIndex + 1} is not a valid regular expression`,
-+          { reason: APP_LOG_REDACTION_REASONS.redactPatternInvalid.reason, patternIndex },
-+        );
-+      }
-+    });
-+}
-+
-+/**
-+ * One regex token: an escape, a whole character class, a `{m}`/`{m,}`/`{m,n}` quantifier, or one
-+ * other character. Only parentheses nest; a brace that is not a quantifier is a literal.
-+ */
-+const PATTERN_TOKEN_RE = /\\[\s\S]?|\[(?:\\[\s\S]|[^\]\\])*\]?|\{\d+(?:,\d*)?\}|[\s\S]/g;
-+
-+function splitTopLevelPatternList(value: string): string[] {
-+  const parts: string[] = [''];
-+  let depth = 0;
-+  for (const [token] of value.matchAll(PATTERN_TOKEN_RE)) {
-+    if (token === ',' && depth === 0) {
-+      parts.push('');
-+      continue;
-+    }
-+    if (token === '(') depth += 1;
-+    else if (token === ')') depth = Math.max(0, depth - 1);
-+    parts[parts.length - 1] += token;
-+  }
-+  return parts;
-+}
-+
-+/** Redacts one line segment as the app-log sink does: a complete line includes its newline. */
-+export function redactAppLogText(chunk: string, patterns: readonly RegExp[]): string {
-+  return patterns.reduce((output, pattern) => output.replace(pattern, '[REDACTED]'), chunk);
-+}
-+
-+/**
-+ * Redacts text that was never written through the sink, with the sink's segmentation: each complete
-+ * line with its newline, then the final fragment. A pattern that consumes a line terminator matches
-+ * here as it matches in the live log.
-+ */
-+export function redactCompleteAppLogText(text: string, patterns: readonly RegExp[]): string {
-+  const lines = text.split('\n');
-+  const fragment = lines.pop() ?? '';
-+  return [
-+    ...lines.map((line) => redactAppLogText(`${line}\n`, patterns)),
-+    redactAppLogText(fragment, patterns),
-+  ].join('');
-+}
+ ## Context
+@@ -93,7 +93,7 @@ Nothing documented the conventions, so each new site decided them again.
+    Messages must not embed raw stderr dumps or secrets.
+    Structured context belongs in `details`, which is redacted at normalize/write time.
+ 
+-7. **CLI human failure output.** stderr opens with one summary line and, when anything follows it,
++7. **CLI human failure output.** When stderr is not a terminal, stderr opens with one summary line and, when anything follows it,
+    closes with the same line: `Error (CODE): <message>. <dispatch fact> Next: <step>`.
+    The dispatch fact is `Not dispatched.` or `May have reached the device.` from `details.dispatched`;
+    an unclassified failure states none. `Next` is the hint; an ambiguous match with two or three
+@@ -112,6 +112,19 @@ Nothing documented the conventions, so each new site decided them again.
+    Rejected: footer last (npm style), which loses the error under `tail`; error last only, which breaks
+    `head -1` readers; hiding the log path behind `--debug`, which forces a rerun to find evidence the
+    failure already wrote.
++   In a terminal, a person reads the failure, so it prints once as separate lines: a blank line,
++   `Error: <message>`, `Code: <CODE> (<reason>)`, the dispatch fact, `Next:` with each hint line
++   (such as a link) on its own indented line, the body, and the `Log:` line last. When colors are
++   allowed, the `Log:` line is dim. Only the recovery step that the terminal phrases from typed
++   details can carry an underlined OSC 8 hyperlink, and only to a URL its throw site validated; server
++   text, including the hint, stays plain.
++   The JSON fields and the summary line keep the hint; the terminal may phrase the step from typed
++   details. `NO_COLOR` turns the styling off even when `FORCE_COLOR` is set.
++   Reason: in a terminal the repeated summary reads as a duplicate, and a long one-line summary
++   hides the links; agents run the CLI without a terminal, so the measured layout still reaches them.
++   This amendment narrows the scope of the summary-first-and-last layout to non-terminal stderr.
++   Rejected: one layout for both readers, which either repeats the error to a person or loses it
++   under `tail -1` for an agent.
+    Open gap: live output starts before the outcome is known: command progress lines (for example
+    from `doctor`) and the `--debug` daemon log stream. When a command streams either, only the last
+    line is guaranteed to be the summary. Buffering live output was rejected because it hides
 ```
 
-**File**: `packages/capture-kit/src/network-traffic.test.ts` (modified, +46/-0)
+**File**: `packages/command-output/src/index.ts` (modified, +6/-1)
 ```diff
-@@ -224,6 +224,52 @@ test('a request that reused a keep-alive connection is reported against its orig
-   assert.equal(reused?.timestamp, '2026-09-09 18:22:28.167');
+@@ -14,7 +14,12 @@ export {
+ } from './output-common.ts';
+ export { colorize, supportsColor } from './output/color.ts';
+ export type { ColorStream } from './output/color.ts';
+-export { formatHumanError } from './output/error.ts';
++export {
++  formatHumanError,
++  formatTerminalError,
++  isRecoveryLink,
++  registerRecoveryLink,
++} from './output/error.ts';
+ export { formatDeliveredArtifactLines, serializeDevice } from './output/result-serialization.ts';
+ 
+ /** Renders a command's result through the family formatters; the formatter tables load on first call. */
+```
+
+**File**: `packages/command-output/src/output/error.test.ts` (modified, +92/-1)
+```diff
+@@ -2,7 +2,13 @@ import assert from 'node:assert/strict';
+ import { test } from 'vitest';
+ import { AppError } from '@agent-device/kernel/errors';
+ import { formatPinnedRef, REF_PIN_SEPARATOR } from '@agent-device/kernel/snapshot';
+-import { CANDIDATE_REF_PREFIX, formatHumanError, type HumanErrorOptions } from './error.ts';
++import {
++  CANDIDATE_REF_PREFIX,
++  formatHumanError,
++  formatTerminalError,
++  registerRecoveryLink,
++  type HumanErrorOptions,
++} from './error.ts';
+ 
+ // `CANDIDATE_REF_PREFIX` reads the printed ref at the head of an ambiguity candidate
+ // line. It spells the kernel's pin grammar instead of importing it, because this module
+@@ -395,3 +401,88 @@ test('formatHumanError adds the command synopsis to an INVALID_ARGS Next step',
+   const notArgs = formatHumanError(new AppError('COMMAND_FAILED', 'boom'), { synopsis });
+   assert.equal(notArgs.summary.includes('Usage:'), false);
  });
- 
-+function iosRecoveryDump(lines: readonly string[]) {
-+  return readRecentNetworkTrafficFromText(`${lines.join('\n')}\n`, {
-+    path: 'app.log',
-+    exists: true,
-+    backend: 'ios-simulator',
-+    joinCfNetworkOutcomes: true,
-+  }).dump;
-+}
 +
-+test('history recovery takes an opening entry status and duration from its task summary', () => {
-+  const [entry] = iosRecoveryDump([CONNECTION_START, OPENING_SUMMARY]).entries;
++const ACCOUNT_REFUSAL = new AppError(
++  'ACCOUNT_ACTION_REQUIRED',
++  'Finish billing account setup before you can start a session.',
++  {
++    reason: 'setup_required',
++    hint: 'Open https://cloud.example/app/settings to finish setup, then try again.',
++    logPath: '/tmp/req.ndjson',
++  },
++);
++const TERMINAL_NEXT =
++  'Finish setup, then run the command again:\nhttps://cloud.example/app/settings';
 +
-+  assert.equal(entry?.url, 'http://localhost:3040/v4/messages/en_US');
-+  assert.equal(entry?.status, 200);
-+  assert.equal(entry?.durationMs, 11);
++test('formatTerminalError puts the code, the Next step and each link on separate plain lines', () => {
++  const { lines, log } = formatTerminalError(ACCOUNT_REFUSAL, { next: TERMINAL_NEXT });
++
++  assert.deepEqual(lines, [
++    'Error: Finish billing account setup before you can start a session.',
++    'Code: ACCOUNT_ACTION_REQUIRED (setup_required)',
++    'Next: Finish setup, then run the command again:',
++    '  https://cloud.example/app/settings',
++  ]);
++  assert.equal(log, 'Log: /tmp/req.ndjson');
++  assert.equal(`${lines.join('\n')}${log}`.includes('\u001b'), false);
 +});
 +
-+test('a live window keeps the opening line alone unless the caller asks for the join', () => {
-+  const [entry] = iosDump([CONNECTION_START, OPENING_SUMMARY]).entries;
++test('formatTerminalError makes a registered recovery link an OSC 8 link and dims the log line', () => {
++  const url = registerRecoveryLink('https://cloud.example/app/settings');
++  const { lines, log } = formatTerminalError(ACCOUNT_REFUSAL, {
++    styled: true,
++    next: TERMINAL_NEXT,
++  });
 +
-+  assert.equal(entry?.url, 'http://localhost:3040/v4/messages/en_US');
-+  assert.equal(entry?.status, undefined);
-+  assert.equal(entry?.durationMs, undefined);
++  assert.ok(lines[0]!.includes('\u001b[31m'), 'the Error label is red');
++  assert.equal(lines[3], `  \u001b]8;;${url}\u001b\\\u001b[4m${url}\u001b[24m\u001b]8;;\u001b\\`);
++  assert.equal(log, '\u001b[2mLog: /tmp/req.ndjson\u001b[22m');
 +});
 +
-+test('a recycled connection number does not lend its summary to the earlier opening', () => {
-+  const reopened = CONNECTION_START.replace('/v4/messages/en_US', '/v4/other').replace(
-+    '18:22:27.805',
-+    '18:22:27.810',
++test('formatTerminalError links only the recovery step, never server text, even with the same URL', () => {
++  const linked = registerRecoveryLink('https://cloud.example/app/billing#top-up');
++  const { lines } = formatTerminalError(
++    new AppError('ACCOUNT_ACTION_REQUIRED', `Top up at ${linked} to continue.`, {
++      hint: `Read https://docs.example/a_(b) and top up at ${linked}.`,
++    }),
++    { styled: true, next: `Top up the balance, then run the command again:\n${linked}` },
 +  );
-+  const entries = iosRecoveryDump([CONNECTION_START, reopened, OPENING_SUMMARY]).entries;
-+  const byUrl = new Map(entries.map((entry) => [entry.url, entry]));
++  const link = `\u001b]8;;${linked}\u001b\\`;
 +
-+  assert.equal(entries.length, 2);
-+  assert.equal(byUrl.get('http://localhost:3040/v4/messages/en_US')?.status, undefined);
-+  assert.equal(byUrl.get('http://localhost:3040/v4/other')?.status, 200);
++  assert.equal(lines[0]!.includes(link), false, 'the server message stays plain');
++  assert.equal(lines.join('\n').includes('\u001b]8;;https://docs.example'), false);
++  assert.ok(lines.at(-1)!.includes(link), 'the recovery step links the whole registered URL');
 +});
 +
-+test('a summary outcome replaces a status-like query value on its opening', () => {
-+  const opening = CONNECTION_START.replace('/v4/messages/en_US', '/v4/items?status=404');
-+  const [entry] = iosRecoveryDump([opening, OPENING_SUMMARY]).entries;
++test('formatTerminalError leaves a registered URL plain in a hint it did not phrase', () => {
++  const linked = registerRecoveryLink('https://cloud.example/app/settings');
++  const { lines } = formatTerminalError(
++    new AppError('ACCOUNT_ACTION_REQUIRED', 'Finish setup.', {
++      hint: `Open ${linked} to finish setup, then try again.`,
++    }),
++    { styled: true },
++  );
 +
-+  assert.equal(entry?.status, 200);
-+  assert.equal(entry?.durationMs, 11);
++  assert.equal(lines.join('\n').includes('\u001b]8;;'), false);
 +});
 +
- test('a task that opened its own connection is read from its URL-bearing line only', () => {
-   const dump = iosDump([CONNECTION_START, OPENING_SUMMARY]);
- 
++test('formatTerminalError escapes control characters before it adds its own styling', () => {
++  const { lines } = formatTerminalError(
++    new AppError('COMMAND_FAILED', 'bad\u001b[2Jtext', { hint: 'Open https://x.example/\u0007a' }),
++    { styled: true },
++  );
++
++  assert.equal(lines[0]!.includes('\u001b[2J'), false);
++  assert.equal(lines.join('\n').includes('\u0007'), false);
++});
++
++test('formatTerminalError adds a usage line only to an argument error', () => {
++  const synopsis = 'agent-device connect cloud';
++  const balance = formatTerminalError(
++    new AppError('ACCOUNT_ACTION_REQUIRED', 'The cloud balance is too low.'),
++    { synopsis },
++  );
++  assert.equal(balance.lines.join('\n').includes('Usage:'), false);
++  const args = formatTerminalError(new AppError('INVALID_ARGS', 'Missing target.'), { synopsis });
++  assert.equal(args.lines.at(-1), `  Usage: ${synopsis}`);
++});
 ```
 
-**File**: `packages/capture-kit/src/network-traffic.ts` (modified, +62/-1)
+**File**: `packages/command-output/src/output/error.ts` (modified, +128/-17)
 ```diff
-@@ -123,6 +123,10 @@ export function readRecentNetworkTrafficFromText(
-   const cfNetworkConnections = isAppleBackend(options.backend)
-     ? indexCfNetworkConnections(lines)
-     : undefined;
-+  const openingOutcomes =
-+    cfNetworkConnections && options.joinCfNetworkOutcomes
-+      ? indexCfNetworkOpeningOutcomes(lines)
-+      : undefined;
-   const unnamedRequestIds = cfNetworkConnections
-     ? collectUnnamedCfNetworkTasks(lines, cfNetworkConnections)
-     : [];
-@@ -136,6 +140,7 @@ export function readRecentNetworkTrafficFromText(
-       include,
-       maxPayloadChars,
-       cfNetworkConnections,
-+      openingOutcomes,
-     );
-     if (parsed) entries.push(parsed);
-   }
-@@ -174,12 +179,15 @@ function parseNetworkLine(
-   include: NetworkDump['include'],
-   maxPayloadChars: number,
-   cfNetworkConnections: CfNetworkConnectionIndex | undefined,
-+  openingOutcomes: ReadonlyMap<number, CfNetworkOutcome> | undefined,
- ): NetworkEntry | null {
-   const line = lines[lineIndex]?.trim();
-   if (!line) return null;
-   const maybeJson = parseEmbeddedNetworkJson(line);
-+  const opened = parseNetworkIdentity(line, maybeJson);
-+  const outcome = opened ? openingOutcomes?.get(lineIndex) : undefined;
-   const identity =
--    parseNetworkIdentity(line, maybeJson) ??
-+    (opened && outcome ? { ...opened, ...outcome } : opened) ??
-     (cfNetworkConnections
-       ? parseCfNetworkReusedTaskIdentity(line, cfNetworkConnections, lineIndex)
-       : null);
-@@ -354,6 +362,59 @@ function cfNetworkConnectionKey(line: string, connection: string): string | unde
-   return `${process[1]}[${process[2]}]#${connection}`;
+@@ -7,16 +7,19 @@ import {
+   type ErrorCandidateView,
+   type NormalizedError,
+ } from '@agent-device/kernel/errors';
++import { escapeTerminalText } from '@agent-device/kernel/redaction';
+ import { readResponseWarnings } from '@agent-device/kernel/success-text';
+ import type { OutputReader } from '../output-common.ts';
+ import { formatReplayDivergenceReport } from '@agent-device/contracts/replay-divergence-data';
+ import { collapseWarningText, pinnedRefText } from '../output-common.ts';
++import { colorize } from './color.ts';
+ 
+ /**
+- * A failure as the CLI prints it on stderr. `summary` is one line that carries the code, the
+- * message, the typed dispatch fact and the Next step, so it stays complete when a caller keeps
+- * only the first or the last line. The writer prints it first and, when any `body` line or
+- * other output follows, prints it again last.
++ * A failure as the CLI prints it on stderr when stderr is not a terminal. `summary` is one line
++ * that carries the code, the message, the typed dispatch fact and the Next step, so it stays
++ * complete when a caller keeps only the first or the last line. The writer prints it first and,
++ * when any `body` line or other output follows, prints it again last. A terminal gets
++ * `formatTerminalError` instead.
+  */
+ export type HumanErrorView = {
+   summary: string;
+@@ -72,6 +75,124 @@ export function formatHumanError(
+   };
  }
  
-+type CfNetworkOutcome = Readonly<{ status?: number; durationMs?: number }>;
++type TerminalErrorOptions = {
++  showDetails?: boolean;
++  synopsis?: string;
++  /**
++   * Style the text with escape codes: a red label, a dim log line, and each registered recovery
++   * link (see `registerRecoveryLink`) in `next` as an underlined OSC 8 link.
++   */
++  styled?: boolean;
++  /**
++   * The Next step a person reads in place of the hint, one step or link per line, phrased by the
++   * caller from typed details. It is the only text that can carry a link. The hint stays the
++   * machine-readable step in `--json` and in the summary line.
++   */
++  next?: string;
++};
 +
-+/** A task summary that opened its own connection, keyed by the connection it names. */
-+function readCfNetworkOpeningSummary(
-+  line: string,
-+): Readonly<{ key: string; outcome: CfNetworkOutcome }> | undefined {
-+  const summary = CFNETWORK_TASK_SUMMARY.exec(line);
-+  if (!summary) return undefined;
-+  const fields = readCfNetworkSummaryFields(summary[1] as string);
-+  const connection = fields.get('connection');
-+  if (fields.get('reused') === '1' || connection === undefined) return undefined;
-+  const key = cfNetworkConnectionKey(line, connection);
-+  if (key === undefined) return undefined;
++// The links a throw site validated, by exact text. Only these become clickable: a URL in server
++// prose is shown as plain text, so a link never skips the checks its own field passed.
++const RECOVERY_LINKS = new Set<string>();
++
++/** Marks a validated recovery link, such as a setup or top-up page, as safe to make clickable. */
++export function registerRecoveryLink(url: string): string {
++  RECOVERY_LINKS.add(url);
++  return url;
++}
++
++export function isRecoveryLink(text: unknown): text is string {
++  return typeof text === 'string' && RECOVERY_LINKS.has(text);
++}
++
++/**
++ * A failure as a person reads it in a terminal: printed once, as separate lines. `lines` opens
++ * with `Error:`, then the code, the dispatch fact and `Next:` with each extra hint line (such as a
++ * link) on its own indented line, then the body. `log` is the `Log:` line, which the writer puts
++ * last. With `styled`, every line is already escaped for the raw writer.
++ */
++export function formatTerminalError(
++  err: AppError | NormalizedError,
++  options: TerminalErrorOptions = {},
++): { lines: string[]; log?: string } {
++  const normalized = err instanceof AppError ? normalizeError(err) : err;
++  const candidateViews = readErrorCandidateViews(normalized.details);
++  const inlineCandidates =
++    normalized.code === 'AMBIGUOUS_MATCH' ? readInlineCandidates(candidateViews) : undefined;
++  const dispatched = readDispatchDisclosure(normalized.details);
++  const reason = readReason(normalized);
++  const next = nextStepLines(
++    options.next === undefined ? normalized : { ...normalized, hint: options.next },
++    dispatched,
++    inlineCandidates,
++    options.synopsis,
++  );
++  // Server text stays plain: only the recovery step a caller passes in `next` can carry a link.
++  const style = options.styled ? escapeTerminalText : (line: string) => line;
++  const stepStyle = options.styled && options.next !== undefined ? styleTerminalLine : style;
++  const label = options.styled
++    ? colorize('Error:', ['bold', 'red'], { validateStream: false })
++    : 'Error:';
++  const lines = [
++    `${label} ${style(withFullStop(oneLine(normalized.message)))}`,
++    style(`Code: ${normalized.code}${reason ? ` (${reason})` : ''}`),
++    ...(dispatched ? [style(DISPATCH_SENTENCE[dispatched])] : []),
++    ...next.map((line, index) => stepStyle(index === 0 ? `Next: ${line}` : `  ${line}`)),
++    ...formatBody(normalized, {
++      fullMessage: false,
++      candidateViews: inlineCandidates ? [] : candidateViews,
++      showDetails: options.showDetails,
++      withLog: false,
++    }).map(style),
++  ];
++  const log = formatLogLine(normalized);
++  if (!log) return { lines };
 +  return {
-+    key,
-+    outcome: {
-+      status: readCfNetworkStatus(fields.get('response_status')),
-+      durationMs: readCfNetworkCount(fields.get('transaction_duration_ms')),
-+    },
++    lines,
++    log: options.styled ? colorize(log, 'dim', { validateStream: false }) : log,
 +  };
 +}
 +
-+function readCfNetworkOpeningKey(line: string): string | undefined {
-+  const opening = CFNETWORK_CONNECTION_URL.exec(line);
-+  return opening ? cfNetworkConnectionKey(line, opening[1] as string) : undefined;
-+}
-+
 +/**
-+ * An opening line names the URL; the summary of the task that opened the connection names the
-+ * outcome. A summary without `reused` belongs to that task, and it follows the most recent opening
-+ * of its connection, so a recycled connection number does not lend its summary to an earlier opening.
-+ * Keys are opening line indexes.
-+ */
-+function indexCfNetworkOpeningOutcomes(
-+  lines: readonly string[],
-+): ReadonlyMap<number, CfNetworkOutcome> {
-+  const latestOpening = new Map<string, number>();
-+  const outcomes = new Map<number, CfNetworkOutcome>();
-+  for (const [lineIndex, line] of lines.entries()) {
-+    const openingKey = readCfNetworkOpeningKey(line);
-+    if (openingKey !== undefined) {
-+      latestOpening.set(openingKey, lineIndex);
-+      continue;
-+    }
-+    const summary = readCfNetworkOpeningSummary(line);
-+    const opened = summary && latestOpening.get(summary.key);
-+    if (summary && opened !== undefined && !outcomes.has(opened)) {
-+      outcomes.set(opened, summary.outcome);
-+    }
-+  }
-+  return outcomes;
-+}
-+
- function parseCfNetworkReusedTaskIdentity(
-   line: string,
-   index: CfNetworkConnectionIndex,
++ * Escapes a line and turns each registered recovery link in it into an underlined OSC 8 link whose
++ * target is the whole registered URL. A link is a whole whitespace-separated word, optionally
++ * followed by 
 ```
 
-**File**: `packages/contracts/src/network-traffic.ts` (modified, +5/-0)
+**File**: `packages/kernel/src/errors-code-policy.test.ts` (modified, +1/-0)
 ```diff
-@@ -12,6 +12,11 @@ export type NetworkDumpParserOptions = Readonly<{
-   maxScanLines?: number;
-   /** Absolute source-line offset for host-selected text windows. */
-   lineNumberOffset?: number;
-+  /**
-+   * Gives an Apple connection-opening entry the status and duration of the task summary that
-+   * follows it. History recovery sets it; a live log window keeps the opening line alone.
-+   */
-+  joinCfNetworkOutcomes?: boolean;
- }>;
- 
- export type NetworkDump = Readonly<{
+@@ -172,6 +172,7 @@ const EXPECTED_HINT_BY_CODE: Record<KnownAppErrorCode, string> = {
+   COMMAND_FAILED: 'Read the diagnostics log for the failing step.',
+   SESSION_NOT_FOUND: 'Run open <app> first, or pass an explicit device selector.',
+   UNAUTHORIZED: 'Refresh daemon metadata and retry the command.',
++  ACCOUNT_ACTION_REQUIRED: 'Finish the step the cloud account needs, then run the command again.',
+   AMBIGUOUS_MATCH: 'Multiple candidates matched. Narrow the query or pass an exact identifier.',
+   REPLAY_DIVERGENCE:
+     'Repair the step from the divergence report: its screen and selector suggestions.',
 ```
 
-**File**: `packages/contracts/src/platform-runtime-host.ts` (modified, +9/-1)
+**File**: `packages/kernel/src/errors.ts` (modified, +3/-0)
 ```diff
-@@ -68,7 +68,15 @@ export type ScopedSimctlCommand = readonly ['simctl', ...string[]] & {
-   readonly [scopedSimctlCommand]: true;
- };
- 
--export type AppleToolRequest = Readonly<{ timeoutMs?: number; allowFailure?: boolean }> &
-+/**
-+ * `maxStdoutChars` keeps only the newest whole lines of stdout within that many characters and
-+ * discards stderr. The local simctl runner honors it; a request-scoped provider may ignore it.
-+ */
-+export type AppleToolRequest = Readonly<{
-+  timeoutMs?: number;
-+  allowFailure?: boolean;
-+  maxStdoutChars?: number;
-+}> &
-   (
-     | Readonly<{ tool: 'simctl'; args: ScopedSimctlArgs }>
-     | Readonly<{ tool: Exclude<AppleXcrunTool, 'simctl'>; args: readonly string[] }>
+@@ -20,6 +20,7 @@ export const KNOWN_APP_ERROR_CODES = [
+   'COMMAND_FAILED',
+   'SESSION_NOT_FOUND',
+   'UNAUTHORIZED',
++  'ACCOUNT_ACTION_REQUIRED',
+   'AMBIGUOUS_MATCH',
+   'REPLAY_DIVERGENCE',
+   'REPAIR_SESSION_EXPIRED',
+@@ -873,6 +874,8 @@ function codeRecoveryHint(code: string): string | undefined {
+       return 'This command is part of the planned API but is not implemented yet.';
+     case 'UNAUTHORIZED':
+       return 'Refresh daemon metadata and retry the command.';
++    case 'ACCOUNT_ACTION_REQUIRED':
++      return 'Finish the step the cloud account needs, then run the command again.';
+     case 'UNKNOWN':
+       return 'Unexpected internal error. Read the diagnostics log, and report it if the error persists.';
+     default:
 ```
 
-**File**: `packages/platform-apple/src/core/__tests__/tool-provider.test.ts` (modified, +46/-0)
+**File**: `src/__tests__/cli-cloud-account-cleanup.test.ts` (added, +66/-0)
 ```diff
-@@ -1,5 +1,9 @@
- import assert from 'node:assert/strict';
-+import fs from 'node:fs';
-+import path from 'node:path';
- import { test } from 'vitest';
-+import { withCommandHost } from '@agent-device/host-kit/command';
-+import { mkdtempForTestSync } from '@agent-device/test-kit';
- import {
-   createLocalAppleToolProvider,
-   readApplePlistJson,
-@@ -227,3 +231,45 @@ test('local Apple tool provider exposes macOS host operations as semantic method
-     ],
-   ]);
- });
+@@ -0,0 +1,66 @@
++import { afterEach, expect, test, vi } from 'vitest';
++import { runCliCapture } from './cli-capture.ts';
++import { cloudEnv, connectArgs, stubCloudApi } from './cli-cloud-session.fixtures.ts';
 +
-+async function runFakeSimctl(script: string, maxStdoutChars: number) {
-+  const bin = mkdtempForTestSync('agent-device-fake-xcrun-');
-+  try {
-+    fs.writeFileSync(path.join(bin, 'xcrun'), `#!/bin/sh\n${script}\n`, { mode: 0o755 });
-+    const host = { env: { PATH: `${bin}:${process.env.PATH ?? ''}` }, cwd: bin };
-+    return await withCommandHost({ host, requestEnv: undefined }, async () => {
-+      const options = { allowFailure: true, maxStdoutChars };
-+      return await createLocalAppleToolProvider().simctl.run(
-+        scopeSimctlArgsForDevice(IOS_SIMULATOR, ['launch', 'sim-1']),
-+        options,
-+      );
-+    });
-+  } finally {
-+    fs.rmSync(bin, { recursive: true, force: true });
-+  }
-+}
-+
-+// 200 lines of 10 characters each: "line-0001\n" ... "line-0200\n".
-+const TEN_CHAR_LINES = String.raw`for n in $(seq 1 200); do printf 'line-%04d\n' $n; done`;
-+
-+test('local simctl returns only whole lines when the cap cuts inside a line', async () => {
-+  const result = await runFakeSimctl(`${TEN_CHAR_LINES}\necho warned >&2\nexit 3`, 35);
-+
-+  assert.equal(result.stdout, 'line-0198\nline-0199\nline-0200\n');
-+  assert.equal(result.stderr, '');
-+  assert.equal(result.exitCode, 3);
++afterEach(() => {
++  vi.unstubAllGlobals();
++  vi.restoreAllMocks();
 +});
 +
-+test('local simctl keeps the first line when the cap cuts exactly on a line boundary', async () => {
-+  const result = await runFakeSimctl(TEN_CHAR_LINES, 30);
-+
-+  assert.equal(result.stdout, 'line-0198\nline-0199\nline-0200\n');
-+});
-+
-+test('local simctl returns nothing when one line outgrows the cap, and all when it fits', async () => {
-+  assert.equal(
-+    (await runFakeSimctl("printf 'a-very-long-single-line-without-newline'", 10)).stdout,
-+    '',
-+  );
-+  assert.equal((await runFakeSimctl(String.raw`printf 'short\n'`, 10)).stdout, 'short\n');
-+});
-```
-
-**File**: `packages/platform-apple/src/core/tool-provider-types.ts` (modified, +4/-0)
-```diff
-@@ -6,6 +6,10 @@ import type { IosAppInfo } from './app-info.ts';
- 
- /** Cleanup ignores scoped request cancellation but keeps explicit signals and its own deadline. */
- export type AppleToolExecOptions = ExecOptions &
-+  Readonly<{
-+    /** Keeps the newest whole lines of stdout within this many characters and discards stderr; the local simctl runner honors it. */
-+    maxStdoutChars?: number;
-+  }> &
-   ({ requestCancellation?: undefined } | { requestCancellation: 'ignore'; timeoutMs: number });
- 
- export type AppleToolCommandExecutor = (
-```
-
-**File**: `packages/platform-apple/src/core/tool-provider.ts` (modified, +35/-1)
-```diff
-@@ -3,6 +3,7 @@ import {
-   coerceExecResult,
-   requireExecSuccess,
-   runCmd,
-+  runCmdStreaming,
-   whichCmd,
-   type ExecOptions,
-   type ExecResult,
-@@ -77,14 +78,47 @@ function isSimctlScreenshotArgs(args: ScopedSimctlArgs): boolean {
-   return unscoped[0] === 'io' && unscoped[2] === 'screenshot';
- }
- 
-+/**
-+ * Streams stdout through a tail, so a long history read never holds more than `maxChars` of it,
-+ * and returns the newest whole lines within that budget. Stderr is discarded: a caller that caps
-+ * stdout reads the exit code alone.
-+ */
-+async function runCmdKeepingStdoutTail(
-+  commandArgs: readonly string[],
-+  options: AppleToolExecOptions,
-+  maxChars: number,
-+): Promise<ExecResult> {
-+  // One extra character shows whether the cut fell on a line boundary.
-+  let tail = '';
-+  const result = await runCmdStreaming('xcrun', commandArgs, {
-+    ...options,
-+    captureOutput: false,
-+    onStdoutChunk: (chunk) => {
-+      tail = (tail + chunk).slice(-(maxChars + 1));
++test.each([
++  {
++    kind: 'setup',
++    status: 403,
++    body: {
++      error: 'setup_required',
++      message: 'Finish setup before you can start a session.',
++      setupUrl: 'https://cloud.example/app/settings',
 +    },
-+  });
-+  return { ...result, stdout: keepWholeLines(tail, maxChars), stderr: '' };
-+}
++  },
++  {
++    kind: 'balance',
++    status: 402,
++    body: {
++      error: 'insufficient_balance',
++      shortfallUsdMicros: '500000',
++      topUpUrl: 'https://cloud.example/app/billing#top-up',
++    },
++  },
++  { kind: 'key limit', status: 402, body: { error: 'key_budget_exceeded' } },
++  { kind: 'account cap', status: 422, body: { error: 'account_cap_exceeded' } },
++])(
++  'a $kind refusal with an unconfirmed cleanup keeps only the cleanup hint in --json',
++  async ({ status, body }) => {
++    const env = cloudEnv();
++    const fetchMock = stubCloudApi();
++    fetchMock.mockResolvedValueOnce(Response.json(body, { status }));
++    fetchMock.mockResolvedValue(new Response(null, { status: 503 }));
++    const refused = await runCliCapture(connectArgs, { env });
++    const { error } = JSON.parse(refused.stdout);
++    expect(error.code).toBe('ACCOUNT_ACTION_REQUIRED');
++    expect(error.details).toMatchObject({ reason: body.error, cleanup: 'unconfirmed' });
++    expect(error.hint).toBe(
++      'Run agent-device disconnect --session <name> to end what this connect left. If the hosted broker is still allocating, retry it after a minute; the lease and session also expire on their own.',
++    );
++  },
++);
 +
-+/** A tail longer than `maxChars` was cut; its first line is partial unless the cut ended a line. */
-+function keepWholeLines(tail: string, maxChars: number): string {
-+  if (tail.length <= maxChars) return tail;
-+  const kept = tail.slice(1);
-+  if (tail.startsWith('\n')) return kept;
-+  const firstNewline = kept.indexOf('\n');
-+  return firstNewline === -1 ? '' : kept.slice(firstNewline + 1);
-+}
-+
- /** Stamp `simulator-screenshot-timeout`, preserving exec's own timeout evidence. */
- async function runLocalSimctlCommand(
-   args: ScopedSimctlArgs,
-   options?: AppleToolExecOptions,
- ): Promise<ExecResult> {
-   const commandArgs = [...simctlCommand(args)];
-   if (options?.allowFailure || !isSimctlScreenshotArgs(args)) {
--    return await runCmd('xcrun', commandArgs, options);
-+    return options?.maxStdoutChars === undefined
-+      ? await runCmd('xcrun', commandArgs, options)
-+      : await runCmdKeepingStdoutTail(commandArgs, options, options.maxStdoutChars);
-   }
-   const result = await runCmd('xcrun', commandArgs, { ...options, allowFailure: true });
-   const header = SIMCTL_ERROR_HEADER.exec(result.stderr);
++test('a setup refusal without an accepted link keeps the diagnostics hint in --json', async () => {
++  const env = cloudEnv();
++  const fetchMock = stubCloudApi();
++  fetchMock.mockResolvedValueOnce(
++    Response.json(
++      {
++        error: 'setup_required',
++        message: 'Your team owner needs to finish setup before you can start a session.',
++      },
++      { status: 403 },
++    ),
++  );
++  fetchMock.mockResolvedValueOnce(Response.json({ error: 'not_found' }, { status: 404 }));
++  const refused = await runCliCapture(connectArgs, { env });
++  const { error } = JSON.parse(refused.stdout);
++  expect(error.code).toBe('ACCOUNT_ACTION_REQUIRED');
++  expect(error.hint).toBe('Read the diagnostics log for the failing step.');
++  expect(error.details).toEqual({ status: 403, reason: 'setup_required', cleanup: 'released' });
++});
+```
+
+**File**: `src/__tests__/cli-cloud-session-budget.test.ts` (modified, +1/-1)
+```diff
+@@ -118,7 +118,7 @@ test.each([
+   fetchMock.mockResolvedValueOnce(Response.json({ error: 'not_found' }, { status: 404 }));
+   const refused = await runCliCapture(cappedArgs, { env });
+   const { error } = JSON.parse(refused.stdout);
+-  expect(error.code).toBe('INVALID_ARGS');
++  expect(error.code).toBe(rejection.status === 422 ? 'INVALID_ARGS' : 'ACCOUNT_ACTION_REQUIRED');
+   expect(error.hint).toEqual(expect.stringMatching(/^(Top up|Raise --max-usd)/));
+   expect(error.details).toEqual({
+     status: rejection.status,
 ```
 
 ---
 
-### Incident Patch 2: `c2b61964` (2026-12-08)
-**Commit Message**: fix(snapshot): print the open command pinned to the target iOS device (#5459)
+### Incident Patch 2: `8bb8a669` (2026-12-11)
+**Commit Message**: fix(device): surface inconsistent claim diagnostics and scope undecoded selectors (#5527)
 
-* fix(snapshot): print the open command pinned to the target iOS device
+* fix(device): surface inconsistent claim diagnostics and scope undecoded selectors
 
-The SESSION_NOT_FOUND refusal for an iOS snapshot without an app session
-printed a placeholder example with an invented session name, and the
-exact-command hint only appeared when one simulator was booted. Probe the
-running app on the target simulator instead, and put the device-pinned open
-command in the message.
+Fixes #5500
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Keep the ADR 0040 fail-closed policy for undecodable device-claim records
+while making diagnostics exhaustive and filtering unrelated undecoded files
+out of scoped selector queries:
 
-* fix(snapshot): print the session address in the open-first command
+- Return concrete decode errors from `decodeStoredDeviceClaimResult` (such as
+  unsupported schemaVersion, invalid claimOwnerKind, or deviceKey mismatch)
+  instead of dropping the reason on non-JSON decode failures.
+- Attach `filePath` and the shared manual recovery note to inspected claims,
+  `device status` (text and `--json`), `device release --stale` refusals, and
+  `DEVICE_IN_USE` conflict errors/hints.
+- Filter undecoded claim records out of scoped selector queries unless their
+  canonical SHA-256 filename matches the requested device id (or its host)
+  under the selected platform; route non-canonical undecodable conflicts to
+  unscoped `agent-device device status`.
 
-An implicit cwd-scoped session is named default but addressed as
-cwd:<hash>:default, so --session default reached another session. Thread the
-SessionRef address through admitAndBindSnapshotCapture, bound the message to the
-wire limit, and replace the generic Next line when no app was detected.
+* fix(claims): address review diagnostics, host selector parity, and test coverage
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+- Keep undecodable claim files visible for host-level selector
 
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `packages/contracts/src/apple-session-observation.ts` (modified, +4/-3)
+**File**: `packages/daemon-contracts/src/device-claim-inspection.ts` (modified, +66/-12)
 ```diff
-@@ -6,11 +6,12 @@ export type AppleSessionObservation = Readonly<{
-     deviceId: string,
-   ): Promise<Readonly<{ alive: boolean; sessionId: string }> | undefined>;
-   /**
--   * Exactly one booted iOS simulator with one running app in its device set, or undefined.
--   * Ambiguous or failed probes are inconclusive; cancellation and missing context propagate.
-+   * The booted iOS simulator `deviceId` in its device set, when it runs exactly one app, or
-+   * undefined. Ambiguous or failed probes are inconclusive; cancellation and missing context
-+   * propagate.
-    */
-   resolveSoleForegroundApp(
--    options?: Readonly<{ simulatorSetPath?: string }>,
-+    options: Readonly<{ deviceId: string; simulatorSetPath?: string }>,
-   ): Promise<Readonly<{ device: DeviceInfo; app: Readonly<{ bundleId: string }> }> | undefined>;
- }>;
+@@ -2,7 +2,9 @@ import fs from 'node:fs';
+ import path from 'node:path';
+ import type { EnvMap } from '@agent-device/kernel/source-value';
+ import {
++  canonicalDeviceId,
+   devicesOverlap,
++  hostDeviceIdOf,
+   matchesPlatformSelector,
+   type PlatformSelector,
+ } from '@agent-device/kernel/device';
+@@ -16,13 +18,18 @@ import {
  
-```
-
-**File**: `packages/daemon/src/__tests__/support/platform-services-fixture.ts` (modified, +1/-1)
-```diff
-@@ -41,7 +41,7 @@ const observeRunnerSessionFixture = vi.fn(async (_deviceId: string) => undefined
- const observeLocalAndroidAdbSerialsFixture = vi.fn(async () => undefined);
- /** The canned foreground answer: nothing observable to name a sole foreground app. */
- const resolveSoleForegroundAppFixture = vi.fn(
--  async (_params: Readonly<{ simulatorSetPath?: string }>) => undefined,
-+  async (_params: Readonly<{ deviceId: string; simulatorSetPath?: string }>) => undefined,
- );
- 
- /**
-```
-
-**File**: `packages/daemon/src/core/__tests__/snapshot-runtime-binding.test.ts` (modified, +2/-2)
-```diff
-@@ -94,7 +94,7 @@ test('sessionless capture readiness follows runtime binding', async () => {
-     platformServices: daemonPlatformServicesFixture(),
-     command: 'snapshot',
-     device: IOS_SIMULATOR,
--    session: undefined,
-+    sessionAddress: undefined,
-     plan: resolveSnapshotRuntimePlan({ customActions: false, hasActiveApp: true }),
-     inspectFacts: fixture.inspectFacts,
-     bindDevice: recordingBind,
-@@ -277,7 +277,7 @@ test('the capture carries each keyboard route fact only when the owner facts ser
-       platformServices: daemonPlatformServicesFixture(),
-       command: 'snapshot',
-       device: IOS_SIMULATOR,
--      session: undefined,
-+      sessionAddress: undefined,
-       plan: resolveSnapshotRuntimePlan({ customActions: false, hasActiveApp: true }),
-       inspectFacts,
-       bindDevice,
-```
-
-**File**: `packages/daemon/src/core/ios-app-session-hint.test.ts` (modified, +40/-12)
-```diff
-@@ -17,20 +17,42 @@ beforeEach(() => {
-   resolveSoleForegroundApp.mockReset();
- });
- 
--test('an unambiguous environment gets the exact runnable open command', async () => {
--  const soleBootedDevice = { ...IOS_SIMULATOR, id: 'booted-1', name: 'iPhone 16' };
-+test('the sole running app on the target simulator gets the exact runnable open command', async () => {
-+  const target = { ...IOS_SIMULATOR, id: 'booted-1', name: 'iPhone 16' };
-   resolveSoleForegroundApp.mockResolvedValue({
--    device: soleBootedDevice,
-+    device: target,
-     app: { bundleId: 'xyz.blueskyweb.app' },
-   });
- 
--  const hint = await buildIosOpenCommandHint(IOS_SIMULATOR, platformServices);
-+  const hint = await buildIosOpenCommandHint(target, platformServices, undefined);
- 
-   expect(hint).toBe(
--    'One booted device found ("iPhone 16", udid booted-1) with xyz.blueskyweb.app running. ' +
-+    'xyz.blueskyweb.app is the only app running on "iPhone 16". ' +
-       'Run: agent-device open xyz.blueskyweb.app --platform ios --udid booted-1',
-   );
--  expect(resolveSoleForegroundApp).toHaveBeenCalledWith({ simulatorSetPath: undefined });
-+  expect(resolveSoleForegroundApp).toHaveBeenCalledWith({
-+    deviceId: 'booted-1',
-+    simulatorSetPath: undefined,
-+  });
-+});
+ import { isSupersededDaemonOwner } from './daemon-registration.ts';
+ import { resolveDeviceClaimRoot } from '@agent-device/host-kit/path-resolution';
+-import { decodeStoredDeviceClaim, type DeviceClaim } from './device-claim-record.ts';
++import { claimFileNameMatchesDeviceSelector } from './device-claim-paths.ts';
++import { decodeStoredDeviceClaimResult, type DeviceClaim } from './device-claim-record.ts';
 +
-+test('the session address is carried into the printed open command', async () => {
-+  resolveSoleForegroundApp.mockResolvedValue({
-+    device: IOS_SIMULATOR,
-+    app: { bundleId: 'xyz.blueskyweb.app' },
-+  });
-+
-+  const hint = await buildIosOpenCommandHint(
-+    IOS_SIMULATOR,
-+    platformServices,
-+    'cwd:e2e3a40da9fc92e9:default',
-+  );
-+
-+  expect(hint).toBe(
-+    `xyz.blueskyweb.app is the only app running on "${IOS_SIMULATOR.name}". ` +
-+      `Run: agent-device open xyz.blueskyweb.app --platform ios --udid ${IOS_SIMULATOR.id} ` +
-+      '--session cwd:e2e3a40da9fc92e9:default',
-+  );
- });
++export const INCONSISTENT_DEVICE_CLAIM_RECOVERY_NOTE =
++  'No supported automatic repair; inspect or move this file only after all users stopped.';
  
- test('a custom simulator set is echoed back so the printed command is the one that was run', async () => {
-@@ -45,10 +67,10 @@ test('a custom simulator set is echoed back so the printed command is the one th
-     app: { bundleId: 'xyz.blueskyweb.app' },
-   });
+ export type DeviceClaimClassification = OwnerLiveness | 'inconsistent' | 'owner-daemon-superseded';
  
--  const hint = await buildIosOpenCommandHint(soleBootedDevice, platformServices);
-+  const hint = await buildIosOpenCommandHint(soleBootedDevice, platformServices, undefined);
- 
-   expect(hint).toBe(
--    'One booted device found ("iPhone 16", udid booted-1) with xyz.blueskyweb.app running. ' +
-+    'xyz.blueskyweb.app is the only app running on "iPhone 16". ' +
-       'Run: agent-device open xyz.blueskyweb.app --platform ios --udid booted-1 ' +
-       "--ios-simulator-device-set '/tmp/agent-device sim set'",
-   );
-@@ -71,22 +93,28 @@ test('a hint that would exceed the wire-redaction truncation length falls back t
-   });
- 
-   await expect(
--    buildIosOpenCommandHint(soleBootedDevice, platformServices),
-+    buildIosOpenCommandHint(soleBootedDevice, platformServices, undefined),
-   ).resolves.toBeUndefined();
- });
- 
- test('an inconclusive observation keeps the generic hint', async () => {
-   resolveSoleForegroundApp.mockResolvedValue(undefined);
--  await expect(buildIosOpenCommandHint(IOS_SIMULATOR, platformServices)).resolves.toBeUndefined();
-+  await expect(
-+    buildIosOpenCommandHint(IOS_SIMULATOR, platformServices, undefined),
-+  ).resolves.toBeUndefined();
- });
- 
- test('control-flow failures from the observation port propagate', async () => {
-   const canceled = new DOMException('This operation was aborted', 'AbortError');
-   resolveSoleForegroundApp.mockRejectedValue(canceled);
--  await expect(buildIosOpenCommandHint(IOS_SIMULATOR, platformServices)).rejects.toBe(canceled);
-+  await expect(buildIosOpenCommandHint(IOS_SIMULATOR, platformServices, undefined)).rejects.toBe(
-+    canceled,
-+  );
- });
- 
- test('a physical iOS device never probes for a hint', async () => {
--  await expect(buildIosOpenCommandHint(IOS_DEVICE, platformServices)).resolves.toBeUndefined();
-+  await expect(
-+    buildIosOpenCommandHint(IOS_DEVICE, platformServices, undefined),
-+  ).resolves.toBeUndefined();
-   expect(resolveSoleForegroundApp).not.toHaveBeenCalled();
- });
-```
-
-**File**: `packages/daemon/src/core/ios-app-session-hint.ts` (modified, +33/-14)
-```diff
-@@ -3,8 +3,8 @@ import { shellQuoteIfNeeded } from '@agent-device/kernel/device-shell';
- import type { DaemonPlatformServices } from './platform-services.ts';
- 
- /**
-- * Enriches the generic "Run open first" SESSION_NOT_FOUND hint with the exact
-- * runnable command when the observation port reports an unambiguous environment.
-+ * Enriches the "Run open first" SESSION_NOT_FOUND hint with the exact runnable
-+ * command when the target simulator runs exactly one app.
-  */
- // Wire-level details are redacted before send (packages/kernel/src/redaction.ts),
- // which silently truncates any string field over 400 chars — a truncated
-@@ -17,31 +17,50 @@ const MAX_HINT_LENGTH = 350;
- export async function buildIosOpenCommandHint(
-   device: DeviceInfo,
-   platformServices: DaemonPlatformServices,
-+  sessionAddress: string | undefined,
- ): Promise<string | undefined> {
-   if (!isIosFamily(device) || device.kind !== 'simulator') return undefined;
- 
-   const resolved = await platformServices.appleSessionObservation.resolveSoleForegroundApp({
-+    deviceId: device.id,
-     simulatorSetPath: device.simulatorSetPath,
-   });
-   if (!resolved) return undefined;
- 
--  const command = buildOpenCommand(resolved.device, resolved.app.bundleId);
-+  const command = buildIosOpenCommand(resolved.device, resolved.app.bundleId, sessionAddress);
-   const hint =
--    `One booted device found ("${resolved.device.name}", udid ${resolved.device.id}) with ` +
--    `${resolved.app.bundleId} running. Run: ${command}`;
-+    `${resolved.app.bundleId} is the only app running on "${resolved.device.name}". ` +
-+    `Run: ${command}`;
-   return hint.length <= MAX_HINT_LENGTH ? hint : undefined;
+ /** One inspected claim file. */
+ export type InspectedDeviceClaim = {
+   fileName: string;
++  filePath?: string;
+   deviceKey?: string;
+   claim?: DeviceClaim;
+   classification: DeviceClaimClassification;
+@@ -76,7 +83,7 @@ export function readDeviceClaimEntries(
+     .filter((entry) => entry.isFile() && entry.name.endsWith('.json'))
+     .map((entry) => readDeviceClaimEntry(path.join(root, entry.name)))
+     .filter((entry): entry is InspectedDeviceClaim => entry !== null)
+-    .filter((entry) => matchesClaimSelectors(entry.claim, selectors));
++    .filter((entry) => matchesClaimSelectors(entry, selectors));
  }
  
--// Always pins --udid: the sole-booted-device check only proves there is one
--// booted simulator within `device`'s own simulator set, not that a fresh CLI
--// invocation (no --ios-simulator-device-set) would land on it too — a custom
--// device set (the bench-clone case) is otherwise invisible to the default
--// set. --ios-simulator-device-set is echoed back whenever the detected
--// device carries one, so the printed command is the actual command that was
--// live-validated, not a shorter one that happens to work by coincidence.
--function buildOpenCommand(device: DeviceInfo, bundleId: string): string {
+ function claimOwnerPids(entries: readonly InspectedDeviceClaim[]): number[] {
+@@ -104,23 +111,62 @@ function readClaimDirectory(
+     const code = (error as NodeJS.ErrnoException).code;
+     if (code === 'ENOENT' || code === 'ENOTDIR') return { claims: [] };
+     return {
+-      claims: [{ fileName: path.basename(root), classification: 'unknown', error: String(error) }],
++      claims: [
++        {
++          fileName: path.basename(root),
++          filePath: root,
++          classification: 'unknown',
++          error: String(error),
++        },
++      ],
+     };
+   }
+ }
+ 
+ function matchesClaimSelectors(
+-  claim: DeviceClaim | undefined,
++  entry: InspectedDeviceClaim,
+   selectors: DeviceClaimSelectors,
+ ): boolean {
+-  if (!claim) return true;
++  const claim = entry.claim;
++  if (!claim) return matchesUndecodedClaimSelectors(entry.fileName, selectors);
+   return [
+     matchesClaimId(claim, selectors.udid ?? selectors.serial),
+     matchesClaimDevice(claim, selectors.device),
+     matchesClaimPlatform(claim, selectors.platform),
+   ].every(Boolean);
+ }
+ 
 +/**
-+ * The refusal message for an iOS capture without an app session: it carries the open command for
-+ * the target device, or names only the step when that command would pass the wire bound.
++ * Unscoped queries keep every undecodable/unreadable claim visible. Scoped queries match an
++ * undecoded record when its canonical SHA-256 filename proves it belongs to the selected device
++ * (or, for an app/web-session selector, its host) under the requested platform. Host-level
++ * selectors on platforms that host scoped devices (`macos`, `apple`, `web`) also keep undecodable
++ * files visible because SHA-256 filenames cannot rule out an undecodable `:app:` / `:session:`
++ * claim on that host, matching `devicesOverlap` and fail-closed host acquisition.
 + */
-+export function formatIosOpenFirstMessage(
-+  command: string,
-+  device: DeviceInfo,
-+  sessionAddress: string | undefined,
-+): string {
-+  const message = `iOS ${command} requires an active app session on the target device. Run open first`;
-+  const withCommand = `${message}: ${buildIosOpenCommand(device, '<app>', sessionAddress)}`;
-+  return withCommand.length <= MAX_HINT_LENGTH ? withCommand : `${message}.`;
++function matchesUndecodedClaimSelectors(
++  fileName: string,
++  selectors: DeviceClaimSelectors,
++): boolean {
++  const hasSelector = Boolean(
++    selectors.platform || selectors.device || selectors.udid || selectors.serial,
++  );
++  if (!hasSelector) return true;
++  const expectedId = selectors.udid ?? selectors.serial ?? selectors.device;
++  if (!expectedId) return false;
++  if (selectors.device && selectors.device !== expectedId) return false;
++  if (claimFileNameMatchesDeviceSelector(fileName, expectedId, selectors.platform)) return true;
++  const canonicalId = canonicalDeviceId(expectedId);
++  return (
++    platformSelectorCanHostScopedDevices(selectors.platform) &&
++    hostDeviceIdOf(canonicalId) === canonicalId
++  );
 +}
 +
-+// Always pins --udid, so the printed command reaches the capture's target device even when
-+// several simulators are booted. --ios-simulator-device-set is echoed back whenever the device
-+// carries one: a custom device set (the bench-clone case) is otherwise invisible to a fresh CLI
-+// invocation. `sessionAddress` is the SessionRef address, never SessionState.name: an implicit
-+// cwd-scoped session is named `default` but addressed as `cwd:<hash>:default`.
-+function buildIosOpenCommand(
-+  device: DeviceInfo,
-+  app: string,
-+  sessionAddress: string | undefined,
-+): string {
-   const deviceSetFlag = device.simulatorSetPath
-     ? ` --ios-simulator-device-set ${shellQuoteIfNeeded(device.simulatorSetPath)}`
-     : '';
--  return `agent-device open ${bundleId} --platform ios --udid ${device.id}${deviceSetFlag}`;
-+  const sessionFlag = sessionAddress ? ` --session ${shellQuoteIfNeeded(sessionAddress)}` : '';
-+  return `agent-device open ${app} --platform ios --udid ${device.id}${deviceSetFlag}${sessionFlag}`;
- }
-```
-
-**File**: `packages/daemon/src/core/snapshot-runtime-binding.ts` (modified, +14/-9)
-```diff
-@@ -14,7 +14,7 @@ import type {
-   SnapshotResult,
-   SnapshotRuntimeOperations,
- } from '@agent-device/contracts/snapshot-runtime';
--import { buildIosOpenCommandHint } from './ios-app-session-hint.ts';
-+import { buildIosOpenCommandHint, formatIosOpenFirstMessage } from './ios-app-session-hint.ts';
- import { buildRuntimeCaptureInput } from './snapshot-runtime-capture-input.ts';
- import {
-   ensureBoundDeviceReady,
-@@ -128,23 +128,24 @@ export async function admitAndBindSnapshotCapture(
-   params: Readonly<{
-     command: string;
-     device: SessionState['device'];
--    session: SessionState | undefined;
-+    /** The SessionRef address of the request's session, used in printed recovery commands. */
-+    sessionAddress: string | undefined;
-     plan: SnapshotRuntimePlan | SelectorCaptureRuntimePlan;
-     inspectFacts?: InspectDeviceRuntimeFacts;
-     platformServices: DaemonPlatformServices;
-     bindDevice?: BindDeviceRuntime;
-     readinessScope?: PlatformRequestScope;
-   }>,
- ): Promise<AdmittedSnapshotCapture> {
--  const { command, device, session, plan } = params;
-+  const { command, device, sessionAddress, plan } = params;
-   const admission = await admitRuntimePlan({ device, plan, inspectFacts: params.inspectFacts });
-   if (!admission.admitted) {
++function platformSelectorCanHostScopedDevices(platform: PlatformSelector | undefined): boolean {
++  return platform === 'macos' || platform === 'apple' || platform === 'web';
++}
++
+ /** A host selector also matches its app devices' claims, and an app device selector its host's. */
+ function matchesClaimId(claim: DeviceClaim, expectedId: string | undefined): boolean {
+   return !expectedId || devicesOverlap(claim.device.id, expectedId);
+@@ -175,31 +221,39 @@ export async function classifyDeviceClaimEntries(
+ export function readDeviceClaimEntry(filePath: string): InspectedDeviceClaim | null {
+   const fileName = path.basename(filePath);
+   try {
+-    return inspectClaimContents(fileName, fs.readFileSync(filePath, 'utf8'));
++    return inspectClaimContents(fileName, filePath, fs.readFileSync(filePath, 'utf8'));
+   } catch (error) {
+     const code = (error as NodeJS.ErrnoException).code;
+     if (code === 'ENOENT' || code === 'ENOTDIR') return null;
      return {
-       ok: false,
-       response: await snapshotPlanUnavailableResponse({
-         operation: admission.operation,
-         fact: admission.fact,
--        session,
-+        sessionAddress,
-         device,
-         command,
-         platformServices: params.platformServices,
-@@ -211,7 +212,7 @@ export async function resolveBoundSnapshotCaptureRuntime(
-   const bound = await admitAndBindSnapshotCapture({
-     command,
-     device,
--    session,
-+    sessionAddress: ref?.address,
-     plan: resolveSnapshotRuntimePlan({
-       customActions: req.flags?.snapshotCustomActions === true,
-       audit: command === 'audit',
-@@ -496,7 +497,7 @@ function selectKeyboardRoutesServed(
- type SnapshotPlanUnavailableParams = {
-   operation: (SnapshotRuntimePlan | SelectorCaptureRuntimePlan)['use']['required'][number];
-   fact: RuntimeOperationFact;
--  session: SessionState | undefined;
-+  sessionAddress: string | undefined;
-   device: SessionState['device'];
-   command: string;
-   platformServices: DaemonPlatformServices;
-@@ -517,13 +518,17 @@ async function snapshotPlanUnavailableResponse(
-   if (params.operation === 'captureSnapshotWithCustomActions') {
-     return snapshotCustomActionsUnavailableResponse(params);
+    
+```
+
+**File**: `packages/daemon-contracts/src/device-claim-paths.test.ts` (modified, +35/-1)
+```diff
+@@ -1,7 +1,11 @@
+ import path from 'node:path';
+ import { expect, test, vi } from 'vitest';
+ import { deviceClaimFilePath } from '@agent-device/test-kit';
+-import { resolveDeviceClaimPath } from './device-claim-paths.ts';
++import {
++  claimFileNameMatchesDeviceSelector,
++  deviceClaimFileName,
++  resolveDeviceClaimPath,
++} from './device-claim-paths.ts';
+ 
+ const DEVICE_KEYS = ['local:android:none:emulator-5554', 'local:ios:ios:ABCD-1234'];
+ 
+@@ -19,3 +23,33 @@ test('the restated path follows the claims directory override like the resolver'
+     expect(path.isAbsolute(deviceClaimFilePath(key))).toBe(true);
    }
--  const openCommandHint = await buildIosOpenCommandHint(params.device, params.platformServices);
-+  const openCommandHint = await buildIosOpenCommandHint(
-+    params.device,
-+    params.platformServices,
-+    params.sessionAddress,
+ });
++
++test('claimFileNameMatchesDeviceSelector matches canonical hashes and excludes unrelated files', () => {
++  const androidFile = deviceClaimFileName('local:android:none:emulator-5554');
++  const macHostFile = deviceClaimFileName('local:apple:macos:host-mac');
++  const webHostFile = deviceClaimFileName('local:web:none:chrome');
++  const iosFile = deviceClaimFileName('local:apple:ios:SIM-1');
++
++  expect(claimFileNameMatchesDeviceSelector(androidFile, 'emulator-5554', undefined)).toBe(true);
++  expect(claimFileNameMatchesDeviceSelector(androidFile, 'emulator-5554', 'android')).toBe(true);
++  expect(claimFileNameMatchesDeviceSelector(androidFile, 'emulator-5554', 'ios')).toBe(false);
++  expect(claimFileNameMatchesDeviceSelector(androidFile, 'emulator-9999', 'android')).toBe(false);
++  expect(claimFileNameMatchesDeviceSelector('corrupt.json', 'emulator-5554', 'android')).toBe(
++    false,
 +  );
-   return errorResponse(
-     'SESSION_NOT_FOUND',
--    `iOS ${params.command} requires an active app session on the target device. Run open first (for example: open --session ${params.session?.name ?? 'sim'} --platform ios --device "<name>" <app>).`,
-+    formatIosOpenFirstMessage(params.command, params.device, params.sessionAddress),
-     {
-       reason: SNAPSHOT_SESSION_REASONS.iosAppSessionRequired.reason,
--      ...(openCommandHint ? { hint: openCommandHint } : {}),
-+      hint: openCommandHint ?? 'Replace <app> with the bundle id or name of the app under test.',
-     },
-   );
++
++  expect(claimFileNameMatchesDeviceSelector(iosFile, 'SIM-1', 'ios')).toBe(true);
++  expect(claimFileNameMatchesDeviceSelector(iosFile, 'SIM-1', 'apple')).toBe(true);
++  expect(claimFileNameMatchesDeviceSelector(iosFile, 'SIM-1', 'macos')).toBe(false);
++
++  // An undecodable host claim also blocks an app or web-session device on that host.
++  expect(
++    claimFileNameMatchesDeviceSelector(macHostFile, 'host-mac:app:com.Example.App', 'macos'),
++  ).toBe(true);
++  expect(claimFileNameMatchesDeviceSelector(webHostFile, 'chrome:session:p_checkout', 'web')).toBe(
++    true,
++  );
++  expect(
++    claimFileNameMatchesDeviceSelector(webHostFile, 'chrome:session:p_checkout', 'macos'),
++  ).toBe(false);
++});
+```
+
+**File**: `packages/daemon-contracts/src/device-claim-paths.ts` (modified, +55/-2)
+```diff
+@@ -3,12 +3,38 @@ import crypto from 'node:crypto';
+ import path from 'node:path';
+ import type { EnvMap } from '@agent-device/kernel/source-value';
+ import {
++  canonicalDeviceId,
++  hostDeviceIdOf,
++  matchesPlatformSelector,
++  PLATFORMS,
+   type AppleOS,
+   type DeviceIdentity,
+   type DeviceInfo,
+   type Platform,
++  type PlatformSelector,
+ } from '@agent-device/kernel/device';
+ 
++const ALL_APPLE_OS: Readonly<Record<AppleOS, true>> = {
++  ios: true,
++  ipados: true,
++  tvos: true,
++  watchos: true,
++  visionos: true,
++  macos: true,
++};
++
++const LOCAL_CLAIM_PLATFORM_COMBINATIONS: readonly Readonly<{
++  platform: Platform;
++  appleOs?: AppleOS;
++}>[] = [
++  ...PLATFORMS.filter((platform) => platform !== 'apple').map((platform) => ({ platform })),
++  { platform: 'apple' },
++  ...(Object.keys(ALL_APPLE_OS) as AppleOS[]).map((appleOs) => ({
++    platform: 'apple' as const,
++    appleOs,
++  })),
++];
++
+ export function canonicalLocalDeviceKey(device: DeviceInfo | DeviceIdentity): string {
+   return formatLocalDeviceKey(
+     'family' in device ? device.family : device.platform,
+@@ -25,7 +51,34 @@ function formatLocalDeviceKey(
+   return `local:${platform}:${appleOs ?? 'none'}:${id}`;
+ }
+ 
+-export function resolveDeviceClaimPath(deviceKey: string, env: EnvMap): string {
++export function deviceClaimFileName(deviceKey: string): string {
+   const hash = crypto.createHash('sha256').update(deviceKey).digest('hex');
+-  return path.join(resolveDeviceClaimRoot(env), `${hash}.json`);
++  return `${hash}.json`;
++}
++
++export function resolveDeviceClaimPath(deviceKey: string, env: EnvMap): string {
++  return path.join(resolveDeviceClaimRoot(env), deviceClaimFileName(deviceKey));
++}
++
++/**
++ * Whether `fileName` is the canonical SHA-256 claim filename of `deviceId` (or, for a host-scoped
++ * app/web device, its host) under any platform matching `platformSelector`.
++ */
++export function claimFileNameMatchesDeviceSelector(
++  fileName: string,
++  deviceId: string,
++  platformSelector: PlatformSelector | undefined,
++): boolean {
++  const canonicalId = canonicalDeviceId(deviceId);
++  const hostId = hostDeviceIdOf(canonicalId);
++  const candidateIds = hostId === canonicalId ? [canonicalId] : [canonicalId, hostId];
++  return LOCAL_CLAIM_PLATFORM_COMBINATIONS.some(
++    (entry) =>
++      matchesPlatformSelector(entry, platformSelector) &&
++      candidateIds.some(
++        (candidateId) =>
++          deviceClaimFileName(formatLocalDeviceKey(entry.platform, entry.appleOs, candidateId)) ===
++          fileName,
++      ),
++  );
  }
 ```
 
-**File**: `packages/daemon/src/execution/__tests__/selector-capture-binding.test.ts` (modified, +7/-0)
+**File**: `packages/daemon-contracts/src/device-claim-record.test.ts` (modified, +150/-34)
 ```diff
-@@ -22,6 +22,7 @@ test('an available plan inspects once and binds once, on the admitted device', a
-     command: 'find',
-     device: ANDROID_EMULATOR,
-     session: makeAndroidSession('selector'),
-+    sessionAddress: undefined,
-     inspectFacts: fixture.inspectFacts,
-     bindDevice: fixture.bindDevice,
-   });
-@@ -39,6 +40,7 @@ test('repeated captures reuse the one binding the plan was admitted for', async
-     command: 'wait',
-     device: ANDROID_EMULATOR,
-     session: makeAndroidSession('selector'),
-+    sessionAddress: undefined,
-     inspectFacts: fixture.inspectFacts,
-     bindDevice: fixture.bindDevice,
-   });
-@@ -62,6 +64,7 @@ test('an unavailable required operation refuses before any bind', async () => {
-     command: 'is',
-     device: ANDROID_EMULATOR,
-     session: makeAndroidSession('selector'),
-+    sessionAddress: undefined,
-     inspectFacts: fixture.inspectFacts,
-     bindDevice: fixture.bindDevice,
-   });
-@@ -81,6 +84,7 @@ test.each(['find', 'get', 'is'] as const)(
-       command,
-       device: ANDROID_EMULATOR,
-       session: makeAndroidSession('selector'),
-+      sessionAddress: undefined,
-       inspectFacts: fixture.inspectFacts,
-       bindDevice: fixture.bindDevice,
-     });
-@@ -100,6 +104,7 @@ test('wait rejects an advertised observation with no implementation', async () =
-       command: 'wait',
-       device: ANDROID_EMULATOR,
-       session: makeAndroidSession('selector'),
-+      sessionAddress: undefined,
-       inspectFacts: fixture.inspectFacts,
-       bindDevice: fixture.bindDevice,
-     }),
-@@ -119,6 +124,7 @@ test('a session without a tracked app selects the without-active-app plan', asyn
-     command: 'get',
-     device: IOS_SIMULATOR,
-     session: makeIosSession('with-app', { appBundleId: 'com.example.app' }),
-+    sessionAddress: undefined,
-     inspectFacts: fixture.inspectFacts,
-     bindDevice: fixture.bindDevice,
-   });
-@@ -132,6 +138,7 @@ test('a session without a tracked app selects the without-active-app plan', asyn
-         command: 'get',
-         device: IOS_SIMULATOR,
-         session: makeIosSession('no-app'),
-+        sessionAddress: undefined,
-         inspectFacts: fixture.inspectFacts,
-         bindDevice: fixture.bindDevice,
-       }),
+@@ -1,5 +1,5 @@
+ import { expect, test } from 'vitest';
+-import { decodeStoredDeviceClaim } from './device-claim-record.ts';
++import { decodeStoredDeviceClaimResult } from './device-claim-record.ts';
+ 
+ const DEVICE_KEY = 'local:android:none:emulator-5554';
+ 
+@@ -40,14 +40,14 @@ function currentClaim(overrides: Record<string, unknown> = {}): Record<string, u
+ 
+ test('v1, v2, and v3 records decode to the process-owned claim with its process principal intact', () => {
+   for (const raw of [legacyClaim(), v2Claim(), currentClaim()]) {
+-    const record = decodeStoredDeviceClaim(raw);
+-    expect(record).not.toBeNull();
+-    if (!record) throw new Error('expected process-owned');
+-    expect(record.schemaVersion).toBe(3);
+-    expect(record.session).toBe('work');
+-    expect(record.ownerPid).toBe(4242);
+-    expect(record.ownerToken).toBe('token');
+-    expect(record.transientCommand).toBeUndefined();
++    const decoded = decodeStoredDeviceClaimResult(raw);
++    expect(decoded.ok).toBe(true);
++    if (!decoded.ok) throw new Error(`expected process-owned: ${decoded.error}`);
++    expect(decoded.claim.schemaVersion).toBe(3);
++    expect(decoded.claim.session).toBe('work');
++    expect(decoded.claim.ownerPid).toBe(4242);
++    expect(decoded.claim.ownerToken).toBe('token');
++    expect(decoded.claim.transientCommand).toBeUndefined();
+   }
+ });
+ 
+@@ -60,47 +60,163 @@ test('a migrated record normalizes to the current schema and states no claim kin
+     legacyClaim({ session: 'transient:install' }),
+     v2Claim({ session: 'transient:install' }),
+   ]) {
+-    const record = decodeStoredDeviceClaim(raw);
+-    expect(record).not.toBeNull();
+-    if (!record) throw new Error('expected a decoded claim');
+-    expect(record.schemaVersion).toBe(3);
+-    expect(record.session).toBe('transient:install');
+-    expect(record.claimOwnerKind).toBe('unstated');
+-    expect(record.transientCommand).toBeUndefined();
++    const decoded = decodeStoredDeviceClaimResult(raw);
++    expect(decoded.ok).toBe(true);
++    if (!decoded.ok) throw new Error(`expected a decoded claim: ${decoded.error}`);
++    expect(decoded.claim.schemaVersion).toBe(3);
++    expect(decoded.claim.session).toBe('transient:install');
++    expect(decoded.claim.claimOwnerKind).toBe('unstated');
++    expect(decoded.claim.transientCommand).toBeUndefined();
+   }
+ });
+ 
+ // A current record states its kind, and the kind fields have to agree. An open session may
+ // legitimately be named after a command; a malformed kind fails the record closed.
+ test('a current-version claim kind comes only from its stored fields', () => {
+-  const named = decodeStoredDeviceClaim(currentClaim({ session: 'transient:install' }));
+-  expect(named).not.toBeNull();
+-  if (!named) throw new Error('expected a decoded claim');
+-  expect(named.claimOwnerKind).toBe('open-session');
+-  expect(named.transientCommand).toBeUndefined();
++  const named = decodeStoredDeviceClaimResult(currentClaim({ session: 'transient:install' }));
++  expect(named.ok).toBe(true);
++  if (!named.ok) throw new Error(`expected a decoded claim: ${named.error}`);
++  expect(named.claim.claimOwnerKind).toBe('open-session');
++  expect(named.claim.transientCommand).toBeUndefined();
+ 
+-  const scoped = decodeStoredDeviceClaim(
++  const scoped = decodeStoredDeviceClaimResult(
+     currentClaim({ claimOwnerKind: 'transient-command', transientCommand: 'install' }),
+   );
+-  expect(scoped).not.toBeNull();
+-  if (!scoped) throw new Error('expected a decoded claim');
+-  expect(scoped.claimOwnerKind).toBe('transient-command');
+-  expect(scoped.transientCommand).toBe('install');
++  expect(scoped.ok).toBe(true);
++  if (!scoped.ok) throw new Error(`expected a decoded claim: ${scoped.error}`);
++  expect(scoped.claim.claimOwnerKind).toBe('transient-command');
++  expect(scoped.claim.transientCommand).toBe('install');
+ 
+-  expect(decodeStoredDeviceClaim(currentClaim({ transientCommand: 'install' }))).toBeNull();
++  expect(decodeStoredDeviceClaimResult(currentClaim({ transientCommand: 'install' }))).toEqual({
++    ok: false,
++    error: 'non-transient claim must not specify transientCommand',
++  });
+   expect(
+-    decodeStoredDeviceClaim(
++    decodeStoredDeviceClaimResult(
+       currentClaim({ claimOwnerKind: 'transient-command', transientCommand: '' }),
+     ),
+-  ).toBeNull();
+-  expect(decodeStoredDeviceClaim(currentClaim({ claimOwnerKind: 'bogus' }))).toBeNull();
++  ).toEqual({
++    ok: false,
++    error: 'transient-command claim is missing transientCommand',
++  });
++  expect(decodeStoredDeviceClaimResult(currentClaim({ claimOwnerKind: 'bogus' }))).toEqual({
++    ok: false,
++    error: 'unsupported claimOwnerKind "bogus"',
++  });
+ });
+ 
+-test('a record of an unknown schema version is unreadable', () => {
++test('a record of an unknown schema version or mismatched key reports a concrete decode error', () => {
+   // A future-schema record carrying a whole process principal is still not migrated into a claim.
+   for (const schemaVersion of [0,
 ```
 
-**File**: `packages/daemon/src/execution/handlers/__tests__/snapshot-settings-handler.test.ts` (modified, +2/-1)
+**File**: `packages/daemon-contracts/src/device-claim-record.ts` (modified, +124/-41)
 ```diff
-@@ -41,7 +41,8 @@ vi.mock('@agent-device/platform-apple/runner/operations', async (importOriginal)
- // unambiguous environment; that live-probe logic is covered by
- // ios-app-session-hint.test.ts. Stubbed here so this suite stays hermetic and
- // fast — defaults to "no enrichment", matching the current-behavior fallback.
--vi.mock('../../../core/ios-app-session-hint.ts', () => ({
-+vi.mock('../../../core/ios-app-session-hint.ts', async (importOriginal) => ({
-+  ...(await importOriginal<typeof import('../../../core/ios-app-session-hint.ts')>()),
-   buildIosOpenCommandHint: vi.fn(async () => undefined),
- }));
+@@ -78,40 +78,58 @@ export function ownershipFromClaim(claim: DeviceClaim): DeviceClaimSessionOwners
+   };
+ }
  
++export type StoredDeviceClaimDecodeResult =
++  | { ok: true; claim: DeviceClaim }
++  | { ok: false; error: string };
++
+ /**
+  * Every stored record normalizes to the current schema so that a renewal or an abandon can write a
+  * decoded claim back without changing its shape. A v1/v2 record has no kind field, and the session
+  * label cannot supply one, so it decodes as `unstated`: it keeps its full principal for clearing,
+  * reconciliation, and stale settlement, and states no ownership kind.
+  */
+-export function decodeStoredDeviceClaim(value: unknown): DeviceClaim | null {
+-  if (!isRecord(value)) return null;
++export function decodeStoredDeviceClaimResult(value: unknown): StoredDeviceClaimDecodeResult {
++  if (!isRecord(value)) return { ok: false, error: 'claim record must be a JSON object' };
+   if (value.schemaVersion === DEVICE_CLAIM_SCHEMA_VERSION) return decodeCurrentClaim(value);
+   if (value.schemaVersion === 2) return decodeClaimBody(value, 'unstated');
+   if (value.schemaVersion === 1) return migrateLegacyClaim(value);
+-  return null;
++  return {
++    ok: false,
++    error: `unsupported claim schemaVersion ${JSON.stringify(value.schemaVersion)} (supported: 1, 2, ${DEVICE_CLAIM_SCHEMA_VERSION})`,
++  };
+ }
+ 
+ /**
+  * A current record states its kind, and the two kind fields have to agree: a command claim names
+  * its command, any other kind names none. Anything else fails the record closed rather than
+  * guessing which owner a session label suggests.
+  */
+-function decodeCurrentClaim(raw: Record<string, unknown>): DeviceClaim | null {
++function decodeCurrentClaim(raw: Record<string, unknown>): StoredDeviceClaimDecodeResult {
+   const { claimOwnerKind, transientCommand } = raw;
+-  if (!isKnownOwnerKind(claimOwnerKind)) return null;
++  if (!isKnownOwnerKind(claimOwnerKind)) {
++    return {
++      ok: false,
++      error: `unsupported claimOwnerKind ${JSON.stringify(claimOwnerKind)}`,
++    };
++  }
+   const unleasedLocal =
+     claimOwnerKind !== 'unstated' && raw.unleasedLocal === true
+       ? { unleasedLocal: true as const }
+       : {};
+   if (claimOwnerKind === 'transient-command') {
+-    if (!isNonEmptyString(transientCommand)) return null;
+-    const claim = decodeClaimBody(raw, claimOwnerKind);
+-    return claim ? { ...claim, ...unleasedLocal, transientCommand } : null;
++    if (!isNonEmptyString(transientCommand)) {
++      return { ok: false, error: 'transient-command claim is missing transientCommand' };
++    }
++    const decoded = decodeClaimBody(raw, claimOwnerKind);
++    return decoded.ok
++      ? { ok: true, claim: { ...decoded.claim, ...unleasedLocal, transientCommand } }
++      : decoded;
+   }
+-  if (transientCommand !== undefined) return null;
+-  const claim = decodeClaimBody(raw, claimOwnerKind);
+-  return claim ? { ...claim, ...unleasedLocal } : null;
++  if (transientCommand !== undefined) {
++    return { ok: false, error: 'non-transient claim must not specify transientCommand' };
++  }
++  const decoded = decodeClaimBody(raw, claimOwnerKind);
++  return decoded.ok ? { ok: true, claim: { ...decoded.claim, ...unleasedLocal } } : decoded;
+ }
+ 
+ function isKnownOwnerKind(value: unknown): value is DeviceClaimOwnerKind {
+@@ -123,19 +141,32 @@ function isKnownOwnerKind(value: unknown): value is DeviceClaimOwnerKind {
+ function decodeClaimBody(
+   raw: Record<string, unknown>,
+   claimOwnerKind: DeviceClaimOwnerKind,
+-): DeviceClaim | null {
+-  if (!isRecord(raw.device) || !isNonEmptyString(raw.device.name)) return null;
++): StoredDeviceClaimDecodeResult {
++  if (!isRecord(raw.device) || !isNonEmptyString(raw.device.name)) {
++    return { ok: false, error: 'claim record is missing a valid device object or device name' };
++  }
+   const identity = decodeDeviceIdentity(raw.device);
+-  return identity ? decodeClaimFields(raw, identity, raw.device.name, claimOwnerKind) : null;
++  return identity
++    ? decodeClaimFields(raw, identity, raw.device.name, claimOwnerKind)
++    : { ok: false, error: 'claim record has an invalid device identity' };
+ }
+ 
+ /** Released schema-v1 claims differ only in device shape; they state no claim kind. */
+-function migrateLegacyClaim(raw: Record<string, unknown>): DeviceClaim | null {
+-  if (!isRecord(raw.device)) return null;
++function migrateLegacyClaim(raw: Record<string, unknown>): StoredDeviceClaimDecodeResult {
++  if (!isRecord(raw.device)) {
++    return { ok: false, error: 'claim record is missing a valid device object' };
++  }
+   const legacy = raw.device;
+   const name = legacy.name;
+-  if (!isNonEmptyString(name)) return null;
+-  if (!isPublicPlatform(legacy.platform)) return null;
++  if (!isNonEmptyString(name)) {
++    return { ok: false, error: 'claim record is missing a valid device name' };
++  }
++  if (!isPublicPlatform(legacy.platform)) {
++    return {
++      ok: false,
++      error: `unsupported legacy device platform ${JSON.stringify(legac
+```
+
+**File**: `packages/daemon-contracts/src/device-claims-host-scan.test.ts` (modified, +1/-0)
+```diff
+@@ -105,6 +105,7 @@ async function seedForeignClaim(
+   fs.writeFileSync(file, JSON.stringify({ ...stored, ...owner }));
+   return {
+     fileName: path.basename(file),
++    filePath: file,
+     deviceKey,
+     claim: { ...stored, ...owner },
+     classification,
+```
+
+**File**: `packages/daemon-contracts/src/device-claims.ts` (modified, +9/-1)
+```diff
+@@ -52,9 +52,13 @@ import {
+ } from './device-claim-settlement.ts';
+ import { withDeviceClaimLock, writeDeviceClaim } from './device-claim-store.ts';
+ 
+-export { canonicalLocalDeviceKey } from './device-claim-paths.ts';
++export {
++  canonicalLocalDeviceKey,
++  claimFileNameMatchesDeviceSelector,
++} from './device-claim-paths.ts';
+ export { withDeviceClaimLockHeld } from './device-claim-store.ts';
+ export {
++  INCONSISTENT_DEVICE_CLAIM_RECOVERY_NOTE,
+   deviceClaimOwnerCannotRelease,
+   deviceClaimRefusalReason,
+   deviceClaimRequiresStaleInspection,
+@@ -574,9 +578,11 @@ export function deviceClaimIdentity(device: DeviceInfo): DeviceIdentity {
+  */
+ export type DeviceClaimStaleReleaseOutcome = {
+   fileName: string;
++  filePath?: string;
+   classification: DeviceClaimClassification;
+   status: 'released' | 'retained' | 'refused' | 'changed';
+   reason?: string;
++  error?: string;
+   deviceKey?: string;
+   device?: DeviceClaim['device'];
+   session?: string;
+@@ -610,7 +616,9 @@ async function releaseInspectedStaleClaim(
+   const claim = entry.claim;
+   const base = {
+     fileName: entry.fileName,
++    ...(entry.filePath ? { filePath: entry.filePath } : {}),
+     classification: entry.classification,
++    ...(entry.error ? { error: entry.error } : {}),
+     ...(entry.deviceKey ? { deviceKey: entry.deviceKey } : {}),
+     ...(claim
+       ? {
+```
+
+**File**: `packages/daemon/src/resources/device/__tests__/device-claim-admission.test.ts` (modified, +6/-0)
+```diff
+@@ -712,6 +712,12 @@ test('an ordinary owner is refused for an unknown-schema claim record, not waved
+   expect(error.code).toBe('DEVICE_IN_USE');
+   expect(error.details?.reason).toBe('DEVICE_CLAIM_OWNER_UNCERTAIN');
+   expect(error.details?.classification).toBe('inconsistent');
++  expect(error.details?.filePath).toBe(claimPath);
++  expect(error.details?.decodeError).toBe('unsupported claim schemaVersion 4 (supported: 1, 2, 3)');
++  expect(error.details?.manualRecovery).toContain('No supported automatic repair');
++  expect(String(error.details?.hint)).toContain(claimPath);
++  expect(String(error.details?.hint)).toContain('unsupported claim schemaVersion 4');
++  expect(String(error.details?.hint)).toContain('No supported automatic repair');
+   await admission[Symbol.asyncDispose]();
+   expect(fs.readFileSync(claimPath, 'utf8')).toBe(record);
+ });
 ```
 
 ---
 
-### Incident Patch 3: `ec6d71e3` (2026-12-08)
-**Commit Message**: fix(android): keep the helper session after one silent reused capture (#5448)
+### Incident Patch 3: `4b3dad32` (2026-12-10)
+**Commit Message**: fix(daemon-client): name the legacy daemon.lock in the registration hint (#5497)
 
-* fix(android): keep the helper session after an adb transport reset
+* fix(daemon-client): name the legacy daemon.lock in the registration hint
 
-A reused snapshot helper session that missed its deadline disabled the
-persistent path for the daemon's lifetime, which is meant for helpers
-frozen while idle (#3929). A reset of the adb transport looks the same,
-but it also drops the session's adb forward. Check the forward before the
-teardown and give a vanished one the ordinary timed backoff.
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
 
-Fixes #5445
+* fix(daemon-client): keep the legacy lock hint module-private
 
-* fix(android): unregister failed helper session before forward probe
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
 
-* fix(android): disable the helper session only after a second silent reuse
+* fix(daemon-client): inspect a legacy lock on the startup path
 
-The forward-list check does not match how adb behaves: a reset closes the
-forwarded socket, which already takes the timed backoff, and a silent link
-keeps its forward listed. Replace it with a strike: the first timeout of a
-reused session earns the timed backoff, and another one before any reused
-capture answers keeps the build one-shot until reset (#3929).
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
 
 ---------
 
-Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: 赵桂雄 <[REDACTED_EMAIL]>
+Co-authored-by: Claude Code <[REDACTED_EMAIL]>
 
-**File**: `packages/platform-android/src/__tests__/snapshot-helper-session-lifecycle.test.ts` (modified, +66/-6)
+**File**: `packages/daemon-client/src/__tests__/daemon-client-metadata.test.ts` (modified, +40/-4)
 ```diff
-@@ -260,15 +260,16 @@ test('a session whose capture timed out is not restarted by the next command', a
-   );
- });
+@@ -12,6 +12,7 @@ import {
+   readRegisteredDaemon,
+   type DaemonInfo,
+ } from '../daemon-client-metadata.ts';
++import { daemonRegistrationUnprovenError } from '../daemon-lifecycle-errors.ts';
+ import { resolveDaemonPaths } from '@agent-device/daemon-contracts/daemon-resolution';
  
--test('a reused session whose capture times out keeps the helper build one-shot until reset', async () => {
-+test('a reused session whose restart also times out keeps the helper build one-shot until reset', async () => {
-   const spawnArgs: (readonly string[])[] = [];
--  // The helper answers once and then goes silent: the idle freeze of #3929. Force-stop kills the
-+  // Each helper answers once and then goes silent: the idle freeze of #3929. Force-stop kills the
-   // frozen process cleanly, so the retirement proves release and only the timeout tells.
-   const provider = createSessionProvider({
-     calls: [],
-     spawnArgs,
-     answeredSnapshotsBeforeStall: 1,
-     stalledSnapshots: 1,
-+    stallingHelpers: 2,
-   });
-   const capture = (deviceKey: string) =>
-     captureAndroidSnapshotWithHelperSession({
-@@ -286,12 +287,15 @@ test('a reused session whose capture times out keeps the helper build one-shot u
-     assert.equal((await capture('android:coloros-16'))?.metadata.transport, 'persistent-session');
-     assert.equal(await capture('android:coloros-16'), undefined, 'the frozen session falls back');
-     skewClockPastSessionBackoff();
-+    assert.equal((await capture('android:coloros-16'))?.metadata.transport, 'persistent-session');
-+    assert.equal(await capture('android:coloros-16'), undefined, 'the restarted one freezes too');
-+    skewClockPastSessionBackoff();
-     assert.equal(
-       await capture('android:coloros-16'),
-       undefined,
-       'the next command answers one-shot after any ordinary backoff has run out',
-     );
--    assert.equal(spawnArgs.length, 1, 'the frozen helper build is not spawned again');
-+    assert.equal(spawnArgs.length, 2, 'the frozen helper build is not spawned again');
-     const otherDevice = await capture('android:other-device');
-     assert.equal(otherDevice?.metadata.transport, 'persistent-session');
-   });
-@@ -302,10 +306,63 @@ test('a reused session whose capture times out keeps the helper build one-shot u
- 
-   await resetAndroidSnapshotHelperSessions();
-   const fresh = await capture('android:coloros-16');
--  assert.equal(spawnArgs.length, 3, 'reset allows a fresh persistent attempt');
-+  assert.equal(spawnArgs.length, 4, 'reset allows a fresh persistent attempt');
-   assert.equal(fresh?.metadata.transport, 'persistent-session');
- });
- 
-+test('a reused session that times out once is restarted after the backoff', async () => {
-+  const spawnArgs: (readonly string[])[] = [];
-+  const provider = createSessionProvider({
-+    calls: [],
-+    spawnArgs,
-+    answeredSnapshotsBeforeStall: 1,
-+    stalledSnapshots: 1,
-+  });
-+  const capture = () =>
-+    captureAndroidSnapshotWithHelperSession({
-+      adb: provider.exec,
-+      adbProvider: provider,
-+      deviceKey: 'android:emulator-5554',
-+      commandTimeoutMs: 400,
-+    });
-+
-+  assert.equal((await capture())?.metadata.transport, 'persistent-session');
-+  assert.equal(await capture(), undefined, 'the silent session falls back');
-+  assert.equal(await capture(), undefined, 'the ordinary backoff still applies');
-+  skewClockPastSessionBackoff();
-+  assert.equal((await capture())?.metadata.transport, 'persistent-session');
-+  assert.equal((await capture())?.metadata.sessionReused, true);
-+  assert.equal(spawnArgs.length, 2);
+ const processTools = vi.hoisted(() => [] as string[]);
+@@ -119,12 +120,47 @@ test('unproven ownership is refused before nullable or required record lookup',
+   const [stateDir] = scratchStateDir();
+   const paths = resolveDaemonPaths(stateDir);
+   fs.writeFileSync(paths.lockPath, 'not a lock directory');
+-  const unproven = (error: unknown) =>
+-    error instanceof AppError &&
+-    error.details?.reason === 'daemon_registration_unproven' &&
+-    error.details?.stateDir === stateDir;
++  const unproven = (error: unknown) => {
++    if (!(error instanceof AppError)) return false;
++    assert.equal(error.details?.reason, 'daemon_registration_unproven');
++    assert.equal(error.details?.stateDir, stateDir);
++    const inspection = error.details?.inspection as { reason?: string } | undefined;
++    assert.equal(inspection?.reason, 'non-directory');
++    const hint = String(error.details?.hint ?? '');
++    assert.match(hint, /legacy lock file/);
++    assert.ok(hint.includes(path.basename(paths.lockPath)));
++    assert.ok(hint.includes('daemon.reclaim.lock'));
++    return true;
++  };
+   await assert.rejects(readRegisteredDaemon(paths), unproven);
+   await assert.rejects(readRegisteredDaemon(paths, { required: true }), unproven);
++  assert.equal(fs.readFileSync(paths.lockPath, 'utf8'), 'not a lock directory');
 +});
 +
-+test('a reused capture that answers clears the earlier timeout of its helper build', async () => {
-+  const spawnArgs: (readonly string[])[] = [];
-+  // Two helpers in a row answer a first and a reused capture before going silent.
-+  const provider = createSessionProvider({
-+    calls: [],
-+    spawnArgs,
-+    answeredSnapshotsBeforeStall: 2,
-+    stalledSnapshots: 1,
-+    stallingHelpers: 2,
++test('an unproven lock directory without an owner keeps the generic startup hint', async () => {
++  const [stateDir] = scratchStateDir();
++  const paths = resolveDaemonPaths(stateDir);
++  fs.mkdirSync(paths.lockPath);
++  await assert.rejects(readRegisteredDaemon(paths), (error: unknown) => {
++    if (!(error instanceof AppError)) return false;
++    assert.equal(error.details?.reason, 'daemon_registration_unproven');
++    const hint = String(error.details?.hint ?? '');
++    assert.match(hint, /Daemon startup did not establish a reachable owner/);
++    assert.doesNotMatch(hint, /legacy lock file/);
++    return true;
 +  });
-+  const capture = () =>
-+    captureAndroidSnapshotWithHelperSession({
-+      adb: provider.exec,
-+      adbProvider: provider,
-+      deviceKey: 'android:emulator-5554',
-+      commandTimeoutMs: 400,
-+    });
-+
-+  for (let helper = 1; helper <= 2; helper += 1) {
-+    assert.equal((await capture())?.metadata.transport, 'persistent-session');
-+    assert.equal((await capture())?.metadata.sessionReused, true);
-+    assert.equal(await capture(), undefined, 'the silent session falls back');
-+    skewClockPastSessionBackoff();
-+  }
-+  assert.equal((await capture())?.metadata.transport, 'persistent-session');
-+  assert.equal(spawnArgs.length, 3);
 +});
 +
- test('a first capture that times out on a fresh session only earns the ordinary backoff', async () => {
-   const spawnArgs: (readonly string[])[] = [];
-   const provider = createSessionProvider({ calls: [], spawnArgs, stalledSnapshots: 1 });
-@@ -368,9 +425,12 @@ test('a retirement whose forward removal stalls still falls back to one-shot', a
++test('the startup path inspects a legacy lock when no inspection is supplied', () => {
++  const [stateDir] = scratchStateDir();
++  const paths = resolveDaemonPaths(stateDir);
++  fs.writeFileSync(paths.lockPath, 'not a lock directory');
++
++  const error = daemonRegistrationUnprovenError(paths);
++
++  assert.match(String(error.details?.hint ?? ''), /legacy lock file/);
++  const inspection = error.details?.inspection as { reason?: string } | undefined;
++  assert.equal(inspection?.reason, 'non-directory');
  });
  
- /** Moves the module clock past the longest backoff a failed capture can earn on its own. */
-+const realNow = Date.now.bind(Date);
-+let clockSkewMs = 0;
-+
- function skewClockPastSe
+ test('present invalid or unreadable metadata never admits a new daemon', async () => {
 ```
 
-**File**: `packages/platform-android/src/__tests__/snapshot-helper-session.fixtures.ts` (modified, +5/-2)
+**File**: `packages/daemon-client/src/daemon-lifecycle-errors.ts` (modified, +22/-3)
 ```diff
-@@ -196,7 +196,9 @@ export type SessionProviderOptions = {
-    * helper that hung, so a helper started after it answers.
-    */
-   stalledSnapshots?: number;
--  /** How many snapshot requests the first helper answers before `stalledSnapshots` applies. */
-+  /** How many helpers, from the first spawned, apply `stalledSnapshots`. Defaults to one. */
-+  stallingHelpers?: number;
-+  /** How many snapshot requests a stalling helper answers before `stalledSnapshots` applies. */
-   answeredSnapshotsBeforeStall?: number;
-   /** Called when the helper receives a request it leaves unanswered. */
-   onStalledSnapshot?: () => void;
-@@ -237,7 +239,8 @@ export function createSessionProvider(options: SessionProviderOptions): AndroidA
-       const process = new FakeAndroidProcess();
-       options.processes?.push(process);
-       spawnedHelpers += 1;
--      let stalledSnapshots = spawnedHelpers === 1 ? (options.stalledSnapshots ?? 0) : 0;
-+      let stalledSnapshots =
-+        spawnedHelpers <= (options.stallingHelpers ?? 1) ? (options.stalledSnapshots ?? 0) : 0;
-       let snapshotCount = 0;
-       const sockets = new Set<net.Socket>();
-       const server = net.createServer((socket) => {
-```
-
-**File**: `packages/platform-android/src/snapshot-helper-session-lifecycle.ts` (modified, +20/-7)
-```diff
-@@ -111,12 +111,16 @@ const sessions = (): Map<string, AndroidSnapshotHelperSession> =>
-   runtimeSlot(sessionsSlot, () => new Map<string, AndroidSnapshotHelperSession>());
- /**
-  * Capture identity → when this process may start that helper again after a failed start or a failed
-- * session capture. Every entry here is timed, except a build whose live session went silent, which
-- * stays one-shot until reset.
-+ * session capture. Every entry here is timed, except a build whose reused session went silent twice,
-+ * which stays one-shot until reset.
-  */
- const failedSessionsSlot = Symbol('androidSnapshotHelperFailedSessions');
- const failedSessions = (): Map<string, number> =>
-   runtimeSlot(failedSessionsSlot, () => new Map<string, number>());
-+/** Capture identities whose reused session went silent and has not answered a reused capture since. */
-+const silentReusedSessionsSlot = Symbol('androidSnapshotHelperSilentReusedSessions');
-+const silentReusedSessions = (): Set<string> =>
-+  runtimeSlot(silentReusedSessionsSlot, () => new Set<string>());
- 
- /**
-  * Device key → the operations holding the device and the session generation that was live when the
-@@ -326,7 +330,8 @@ function androidSnapshotHelperSessionRetryAfterMs(failureDurationMs: number): nu
-  * had its whole budget. A session that timed out once times out again on the same screen, so
-  * restarting it on the next attempt or command only spends its budget again before the one-shot
-  * transport answers. A cancellation is the caller's deadline, not evidence about the helper, so it
-- * earns no backoff.
-+ * earns no backoff. A reused session that went silent is noted, and one that goes silent again
-+ * before any reused capture answered keeps the build one-shot until reset.
-  */
- export async function retireFailedAndroidSnapshotHelperSession(params: {
-   deviceKey: string;
-@@ -346,10 +351,11 @@ export async function retireFailedAndroidSnapshotHelperSession(params: {
-     cause: params.cause,
-   });
-   if (params.signal?.aborted) return;
--  // A helper that answered and then went silent was frozen while idle (#3929: ColorOS freezes the
--  // idle helper, force-stop kills it cleanly, and every restarted helper is frozen again), so this
--  // build stays one-shot until reset.
--  if (params.reusedSessionTimedOut) {
-+  // A helper that answered and then went silent may have been frozen while idle (#3929: ColorOS
-+  // freezes the idle helper, force-stop kills it cleanly, and every restarted helper is frozen
-+  // again). One silence can also be a hiccup of the adb transport, so only a second one keeps this
-+  // build one-shot until reset.
-+  if (params.reusedSessionTimedOut && silentReusedSessions().has(params.identity)) {
-     failedSessions().set(params.identity, Number.POSITIVE_INFINITY);
-     emitDiagnostic({
-       level: 'warn',
-@@ -358,6 +364,7 @@ export async function retireFailedAndroidSnapshotHelperSession(params: {
-     });
-     return;
-   }
-+  if (params.reusedSessionTimedOut) silentReusedSessions().add(params.identity);
-   failedSessions().set(
-     params.identity,
-     Date.now() +
-@@ -366,6 +373,11 @@ export async function retireFailedAndroidSnapshotHelperSession(params: {
-   );
+@@ -1,7 +1,7 @@
+ import fs from 'node:fs';
+ import path from 'node:path';
+ import type { EnvMap } from '@agent-device/kernel/source-value';
+-import type { ProcessLockReading } from '@agent-device/host-kit/file';
++import { readProcessLock, type ProcessLockReading } from '@agent-device/host-kit/file';
+ import type { DaemonIdentity } from '@agent-device/contracts/client';
+ import {
+   DAEMON_LIFECYCLE_REASONS,
+@@ -378,15 +378,34 @@ export function resolveDaemonStartupHint(
+   return `Daemon startup did not establish a reachable owner. ${artifacts ? `State was retained at ${artifacts}. ` : ''}Read daemon.log in the state directory. Before upgrading, stop all older clients and daemons with their original CLI and prevent them from returning to this state directory. Unverified lock state requires confirming every user stopped before manual recovery; deleting metadata alone is not a safe reset.`;
  }
  
-+/** A reused session that answers shows its helper is not frozen, so an earlier silence is dropped. */
-+export function recordAndroidSnapshotHelperReusedCapture(identity: string): void {
-+  silentReusedSessions().delete(identity);
++/**
++ * A legacy agent-device release wrote `daemon.lock` as a regular JSON file, not as this build's
++ * lock directory. The refusal is correct: this build cannot prove ownership of a file lock it
++ * did not write. The generic startup hint is not actionable for that state, so name the file and
++ * the recovery ADR 0030 defines: stop every user first, then remove the lock and reclaim guard.
++ */
++function legacyDaemonLockHint(
++  paths: Pick<DaemonPaths, 'baseDir' | 'lockPath'>,
++  inspection?: ProcessLockReading,
++): string | undefined {
++  if (inspection?.state !== 'unproven' || inspection.reason !== 'non-directory') return undefined;
++  const stateDir = shellQuoteIfNeeded(paths.baseDir);
++  const lockPath = shellQuoteIfNeeded(paths.lockPath);
++  return `${lockPath} is a legacy lock file, not a lock directory. This build will not reclaim it. Stop every older client and daemon that uses ${stateDir} with its original CLI, confirm they exited, then remove ${lockPath} and any daemon.reclaim.lock beside it. Do not run an older build against this state directory again. Keep daemon.json, logs, and repair evidence, then retry.`;
 +}
 +
- /**
-  * A cached session is worth writing to only while it belongs to this helper build and its
-  * instrumentation process is still running. The helper binds its session socket inside that
-@@ -712,6 +724,7 @@ export async function resetAndroidSnapshotHelperSessions(): Promise<void> {
-     // retirement, or a failed start is still standing.
-     sessions().clear();
-     failedSessions().clear();
-+    silentReusedSessions().clear();
-     operationHolds().clear();
-     resetAndroidSnapshotHelperRetirements();
-     resetAndroidAdbShellProtocolProbes();
-```
-
-**File**: `packages/platform-android/src/snapshot-helper-session.ts` (modified, +2/-0)
-```diff
-@@ -22,6 +22,7 @@ import {
- import {
-   acquireAndroidSnapshotHelperSession,
-   getLiveAndroidSnapshotHelperSession,
-+  recordAndroidSnapshotHelperReusedCapture,
-   retireFailedAndroidSnapshotHelperSession,
-   stopAndroidSnapshotHelperSession,
-   type AndroidSnapshotHelperSessionAcquisition,
-@@ -52,6 +53,7 @@ export async function captureFromAndroidSnapshotHelperSession(
-       commands: session.commands,
-     });
-     session.capturedCount += 1;
-+    if (reused) recordAndroidSnapshotHelperReusedCapture(session.identity);
-     return {
-       xml: output.xml,
-       metadata: {
+ export function daemonRegistrationUnprovenError(
+   paths: DaemonPaths,
+   inspection?: ProcessLockReading,
+ ): AppError {
++  const reading = inspection ?? readProcessLock(paths.lockPath);
+   return new AppError('COMMAND_FAILED', 'Daemon registration ownership could not be verified.', {
+     reason: DAEMON_UNAVAILABLE_REASONS.registrationUnproven.reason,
+-    inspection,
++    inspection: reading,
+     stateDir: paths.baseDir,
+-    hint: resolveDaemonStartupHint(getDaemonMetadataState(paths), paths),
++    hint:
++      legacyDaemonLockHint(paths, reading) ??
++      resolveDaemonStartupHint(getDaemonMetadataState(paths), paths),
+   });
+ }
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5491** (2026-12-09): perf(ios-runner): use simulator HID to focus a bound fill target (@thymikee)
-- **PR #5490** (2026-12-09): perf(android): reuse the fresh selector traversal for motion admission (@thymikee)
-- **PR #5489** (2026-12-09): perf(android): read the default keyboard only before helper installation (@thymikee)
-- **PR #5486** (2026-12-09): ci(release): publish the stable snapshot helper that the release signer signed (@thymikee)
-- **PR #5485** (2026-12-09): fix(config): reject blank strings for numeric options (@PLASMA-FR)
-- **PR #5482** (2026-12-09): docs(ios): clarify snapshot touch reachability under full-screen covers (@thymikee)
+- **PR #5534** (2026-12-11): fix(cli): keep connection-hosted.ts under the file length limit (@thymikee)
+- **PR #5531** (2026-12-11): docs: refresh DeviceRouter vendor capabilities (@thymikee)
+- **PR #5530** (closed): feat(plugins): keep installed first-party plugins on the core release (@thymikee)
+- **PR #5529** (2026-12-11): feat(router): add @agent-device/router for every DeviceRouter vendor plugin (@thymikee)
+- **PR #5527** (2026-12-11): fix(device): surface inconsistent claim diagnostics and scope undecoded selectors (@pingshengyanyuren-a11y)
+- **PR #5526** (2026-12-11): feat(cloud): send accepts to the readiness check and handle create's blocker codes (@thymikee)
 
 ---
 
@@ -2942,53 +2948,42 @@ Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. network): scope iOS simulator network history by app install path
+## X. cli): clear human errors for cloud account blockers
 
 **RULE**:
-When implementing operations in `packages/capture-kit/src/capture-admission/app-log-files.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/adr/0010-error-system.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cda6967f`: network): scope iOS simulator network history by app install path. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3c483457`: cli): clear human errors for cloud account blockers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/capture-kit/src/capture-admission/app-log-files.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/adr/0010-error-system.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import { AppError, type ReasonTable } from '@agent-device/kernel/errors';
-
-// Why app-log text cannot be redacted.
-export const APP_LOG_REDACTION_REASONS = {
-  // A redaction pattern in `AGENT_DEVICE_APP_LOG_REDACT_PATTERNS` does not compile; `details.patternIndex` names the field and the pattern text is not echoed.
-  redactPatternInvalid: { reason: 'app_log_redact_pattern_invalid' },
-} as const satisfies ReasonTable<'logs'>;
-
-/**
- * Splits `AGENT_DEVICE_APP_LOG_REDACT_PATTERNS` on commas outside groups, character classes, and
- * `{m,n}` quantifiers. Write `\,` for any other literal comma.
- */
-export function resolveAppLogRedactionPatterns(env: NodeJS.ProcessEnv): RegExp[] {
-  // `patternIndex` is the field's position in the variable, empty fields included.
-  return splitTopLevelPatternList(env.AGENT_DEVICE_APP_LOG_REDACT_PATTERNS ?? '')
-    .map((part, patternIndex) => ({ pattern: part.trim(), patternIndex }))
-    .filter(({ pattern }) => pattern.length > 0)
-    .map(({ pattern, patternIndex }) => {
-      try {
-        return new RegExp(pattern, 'gi');
-      } catch {
-        // The pattern text and the engine's message can quote the secret the rule protects.
-        throw new App
+- When stderr is not a terminal, a failed CLI command prints one summary line (code, message, dispatch fact, Next step) first and, when anything follows it, last. In a terminal, it prints the error once as separate lines with the `Log:` line last. The diagnostic id is not printed.
+7. **CLI human failure output.** When stderr is not a terminal, stderr opens with one summary line and, when anything follows it,
+   In a terminal, a person reads the failure, so it prints once as separate lines: a blank line,
+   `Error: <message>`, `Code: <CODE> (<reason>)`, the dispatch fact, `Next:` with each hint line
+   (such as a link) on its own indented line, the body, and the `Log:` line last. When colors are
+   allowed, the `Log:` line is dim. Only the recovery step that the terminal phrases from typed
+   details can carry an underlined OSC 8 hyperlink, and only to a URL its throw site validated; server
+   text, including the hint, stays plain.
+   The JSON fields and the summary line keep the hint; the terminal may phrase the step from typed
+   details. `NO_COLOR` turns the styling off even when `FORCE_COLOR` is set.
+   Reason: in a terminal the repeated summary reads as a duplicate, and a long 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-import { AppError } from '@agent-device/kernel/errors';
+- A failed CLI command prints one summary line (code, message, dispatch fact, Next step) first and, when anything follows it, last. The diagnostic id is not printed.
+7. **CLI human failure output.** stderr opens with one summary line and, when anything follows it,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cda6967f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3c483457` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

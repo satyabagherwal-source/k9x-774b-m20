@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T05:02:11.686Z",
-  "total_cycles_completed": 17266,
-  "total_learnings_persisted": 17266,
-  "total_rules_promoted": 14733,
+  "last_updated": "2026-12-12T05:14:28.173Z",
+  "total_cycles_completed": 17269,
+  "total_learnings_persisted": 17269,
+  "total_rules_promoted": 14737,
   "history": [
-    {
-      "timestamp": "2026-12-11T14:10:11.153Z",
-      "repository": "topoteretes/cognee",
-      "learningId": "learn-github-topoteretes-cognee",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T14:24:03.999Z",
-      "repository": "deepseek-ai/DeepSeek-R1",
-      "learningId": "learn-huggingface-deepseek-ai-deepseek-r1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T14:24:07.021Z",
-      "repository": "max-sixty/worktrunk",
-      "learningId": "learn-github-max-sixty-worktrunk",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T14:24:11.786Z",
       "repository": "react-hook-form/react-hook-form",
@@ -1403,6 +1382,27 @@
       "repository": "trinodb/trino",
       "learningId": "learn-github-trinodb-trino",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T05:13:18.746Z",
+      "repository": "callstack/agent-device",
+      "learningId": "learn-github-callstack-agent-device",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T05:13:21.537Z",
+      "repository": "DNSControl/dnscontrol",
+      "learningId": "learn-github-dnscontrol-dnscontrol",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T05:14:28.173Z",
+      "repository": "openai/clip-vit-base-patch32",
+      "learningId": "learn-huggingface-openai-clip-vit-base-patch32",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

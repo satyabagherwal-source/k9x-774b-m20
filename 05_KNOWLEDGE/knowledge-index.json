@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T05:02:18.699Z",
+  "last_updated": "2026-12-12T05:15:12.384Z",
   "total_verified_learnings": 9292,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34361,
+  "total_items": 34377,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -233594,16 +233594,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openai/clip-vit-base-patch32",
       "source_version": "hf-openai-clip-vit-base-patch32",
-      "content_hash": "07d843e95806e8ee05405f0840c4c6af50d39f107d17d8010481736a02805bf6",
+      "content_hash": "a0911917116bf38722c4ab868882c4c666edad7f0769b0be135a79be73f3c3a2",
       "dossier_path": "07_PROJECT_LEARNING/hf-openai-clip-vit-base-patch32-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openai-clip-vit-base-patch32-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 13611,
+          "title": "Clamped Logit Scale Invariant in Contrastive Multimodal Systems",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13612,
+          "title": "Strict Causal Index Slicing for Target Token Pooling",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T03:25:35.660Z",
+      "verified_at": "2026-12-12T05:14:27.722Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242601,8 +242612,8 @@
       "slug": "callstack-agent-device",
       "platform": "github",
       "source_url": "https://github.com/callstack/agent-device",
-      "source_version": "bdad2b2b",
-      "content_hash": "f5e570eb2a120b32a26ada159fde0c7a2785868b46a3db2c6e0d7c399fe56871",
+      "source_version": "1a22820a",
+      "content_hash": "a746b24f329129b07b8b37e3ecbb5c3093c3264c1b95b5508b86fb4e46f071a5",
       "dossier_path": "07_PROJECT_LEARNING/callstack-agent-device-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/callstack-agent-device-learnings.md",
       "promoted_rules": [
@@ -242665,6 +242676,11 @@
           "number": 13258,
           "title": "scope iOS simulator network history by app install path",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13609,
+          "title": "clear human errors for cloud account blockers",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242672,7 +242688,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T02:34:23.026Z",
+      "verified_at": "2026-12-12T05:13:18.280Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242714,10 +242730,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-callstack-agent-device-technical-construction-intelligence-callstack-agent-devic.md",
       "title": "Technical Construction Intelligence: callstack/agent-device Core Invariants",
       "repository": "callstack/agent-device",
-      "source_version": "bdad2b2b",
-      "content_hash": "e81707a4a80516a963502221d5ad555332921e68013b48756653894ea5252139",
+      "source_version": "1a22820a",
+      "content_hash": "b9b3b49e22e8dc3d2865bc1e874cc378e05851719fdb4b8b253b2cef367c3b9f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T02:34:24.177Z"
+      "persisted_at": "2026-12-12T05:13:19.516Z"
     },
     "agent_contract-agent-contract-callstack-agent-device-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-callstack-agent-device-autonomous-specialist-persona",
@@ -242726,10 +242742,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/callstack-agent-device-agent-contract-callstack-agent-device-autonomous-speciali.md",
       "title": "Agent Contract: callstack/agent-device Autonomous Specialist Persona",
       "repository": "callstack/agent-device",
-      "source_version": "bdad2b2b",
-      "content_hash": "66769090d21c35fb396e2da2a1df79d1e13659bf51011651aa59866badb24ab3",
+      "source_version": "1a22820a",
+      "content_hash": "7721fafa3883bd64baa1d270048f33efef7f25e2724fa3567e64de0b4ab980eb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T02:34:24.510Z"
+      "persisted_at": "2026-12-12T05:13:19.851Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device",
@@ -242738,10 +242754,10 @@
       "relative_path": "08_VERIFICATION/callstack-agent-device-verification-protocol-empirical-defect-shield-for-callsta.md",
       "title": "Verification Protocol: Empirical Defect Shield for callstack/agent-device",
       "repository": "callstack/agent-device",
-      "source_version": "bdad2b2b",
-      "content_hash": "60e4b03fc00faa24d3bc35e608e4dd5ef33efb41aa667ed3166ed760fdf9205e",
+      "source_version": "1a22820a",
+      "content_hash": "1349278acdd445254b02e20d6eb1bf021041606ad0bcfc9e9b87cce5c1f554ab",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T02:34:24.766Z"
+      "persisted_at": "2026-12-12T05:13:20.127Z"
     },
     "learn-github-apache-pinot": {
       "learning_id": "learn-github-apache-pinot",
@@ -242982,9 +242998,9 @@
       "title": "Technical Construction Intelligence: callstack-agent-device-learnings Core Invariants",
       "repository": "callstack-agent-device-learnings",
       "source_version": "HEAD",
-      "content_hash": "1531bd1b4a352826132947fc678d5dfe3828dcfdf5ce9ccf6084dddac5f87dde",
+      "content_hash": "08f178dc506978b20caa7e717398b9f94977bac1be0962fb9a14787a1ba9385c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T02:34:29.602Z"
+      "persisted_at": "2026-12-12T05:15:10.048Z"
     },
     "agent_contract-agent-contract-callstack-agent-device-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-callstack-agent-device-learnings-autonomous-specialist-persona",
@@ -242994,9 +243010,9 @@
       "title": "Agent Contract: callstack-agent-device-learnings Autonomous Specialist Persona",
       "repository": "callstack-agent-device-learnings",
       "source_version": "HEAD",
-      "content_hash": "64e1ae700df75d19eb8ee7983b7f66a2fcf465589203019029de7e925ee800a0",
+      "content_hash": "9afc4b8a7cea12b458fb004cceba9f28e61181584f4bdc824172972b5d43b038",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T02:34:29.966Z"
+      "persisted_at": "2026-12-12T05:15:10.375Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device-learnin",
@@ -243006,9 +243022,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for callstack-agent-device-learnings",
       "repository": "callstack-agent-device-learnings",
       "source_version": "HEAD",
-      "content_hash": "fa6341447f8d475a71a700ad8abab858e460dd10409776a23ac136134f492433",
+      "content_hash": "b48ee496c00edf99a88f6f83402d31cb8444aa5864d31f92afffe7d9c1b80894",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T02:34:30.221Z"
+      "persisted_at": "2026-12-12T05:15:10.702Z"
     },
     "learn-huggingface-canberkkkkkk-ema-lightning": {
       "learning_id": "learn-huggingface-canberkkkkkk-ema-lightning",
@@ -250247,8 +250263,8 @@
       "slug": "dnscontrol-dnscontrol",
       "platform": "github",
       "source_url": "https://github.com/DNSControl/dnscontrol",
-      "source_version": "800ad6ac",
-      "content_hash": "b0ee127130bb82294b644e60448133212d948e4411685895fc520db7d0d30995",
+      "source_version": "0dffafa7",
+      "content_hash": "ebcc4fa7e6b8a3e77d5bfbdf8053c5e5310bbee2ee8b9b6086b6b9dcc2bfc761",
       "dossier_path": "07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md",
       "promoted_rules": [
@@ -250321,6 +250337,11 @@
           "number": 13333,
           "title": "update which providers need the pager* tests",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13610,
+          "title": "report a recovered panic as a bug unless the input is invalid",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250328,7 +250349,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T09:54:52.589Z",
+      "verified_at": "2026-12-12T05:13:21.177Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250382,10 +250403,10 @@
       "relative_path": "08_VERIFICATION/dnscontrol-dnscontrol-verification-protocol-empirical-defect-shield-for-dnscontr.md",
       "title": "Verification Protocol: Empirical Defect Shield for DNSControl/dnscontrol",
       "repository": "DNSControl/dnscontrol",
-      "source_version": "800ad6ac",
-      "content_hash": "6627ee0fa6b19f157f8b4f1f4431d32cc627cc3e8580ff69952c3cb251240139",
+      "source_version": "0dffafa7",
+      "content_hash": "48d36c0c18c631d7329a6c1109f837da2da6aa7f52b752915b30fd5ea4816214",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T09:54:53.957Z"
+      "persisted_at": "2026-12-12T05:13:22.583Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-quantized": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-quantized",
@@ -250431,9 +250452,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dnscontrol-dnscontrol-learnings",
       "repository": "dnscontrol-dnscontrol-learnings",
       "source_version": "HEAD",
-      "content_hash": "8d2212f2069ae42808975ba2f859d124addc398550e5067a792cb509e99445aa",
+      "content_hash": "ff38b693b4443b8a4f25ac3e662ceddfd24a1cdc7903d75d7d22e18c0e6c4537",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T09:51:11.141Z"
+      "persisted_at": "2026-12-12T05:15:12.384Z"
     },
     "learn-huggingface-autotrust-jev-35b": {
       "learning_id": "learn-huggingface-autotrust-jev-35b",
@@ -479582,6 +479603,206 @@
       "content_hash": "52d275d59f62aa5728b8d5dc43fac95db75622a606acfedb386dca5039a90f1e",
       "domain_letter": "G",
       "persisted_at": "2026-12-12T05:02:18.179Z"
+    },
+    "rule-13609": {
+      "learning_id": "rule-13609",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13609,
+      "title": "clear human errors for cloud account blockers",
+      "source_url": "https://github.com/callstack/agent-device",
+      "source_version": "1a22820a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T05:13:18.280Z"
+    },
+    "candidate_directive-clear-human-errors-for-cloud-account-blockers": {
+      "item_id": "candidate_directive-clear-human-errors-for-cloud-account-blockers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LLI4-clear-human-errors-for-cloud-account-blockers.md",
+      "title": "clear human errors for cloud account blockers",
+      "repository": "callstack/agent-device",
+      "source_version": "1a22820a",
+      "content_hash": "31438566930294288c782a95aaa92c9fa6d336d4f9a00a4279cfab6b1afcbf21",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T05:13:19.140Z"
+    },
+    "rule-13610": {
+      "learning_id": "rule-13610",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13610,
+      "title": "report a recovered panic as a bug unless the input is invalid",
+      "source_url": "https://github.com/DNSControl/dnscontrol",
+      "source_version": "0dffafa7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T05:13:21.177Z"
+    },
+    "candidate_directive-report-a-recovered-panic-as-a-bug-unless-the-input-is-invalid": {
+      "item_id": "candidate_directive-report-a-recovered-panic-as-a-bug-unless-the-input-is-invalid",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LNN3-report-a-recovered-panic-as-a-bug-unless-the-input-is-invalid.md",
+      "title": "report a recovered panic as a bug unless the input is invalid",
+      "repository": "DNSControl/dnscontrol",
+      "source_version": "0dffafa7",
+      "content_hash": "665637397d09f4a1521addded80e74a174d306fdb38e2f30414704fdd3362c17",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-12T05:13:21.904Z"
+    },
+    "domain_intelligence-human-need-intelligence-dnscontrol-dnscontrol-core-invariants": {
+      "item_id": "domain_intelligence-human-need-intelligence-dnscontrol-dnscontrol-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-dnscontrol-dnscontrol-human-need-intelligence-dnscontrol-dnscontrol-core-invaria.md",
+      "title": "Human & Need Intelligence: DNSControl/dnscontrol Core Invariants",
+      "repository": "DNSControl/dnscontrol",
+      "source_version": "0dffafa7",
+      "content_hash": "2b339364dddaad47acbc13434efca51b27ad488af278ed2824e5afdef03555b5",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-12T05:13:22.293Z"
+    },
+    "rule-13611": {
+      "learning_id": "rule-13611",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13611,
+      "title": "Clamped Logit Scale Invariant in Contrastive Multimodal Systems",
+      "source_url": "https://huggingface.co/openai/clip-vit-base-patch32",
+      "source_version": "hf-openai-clip-vit-base-patch32",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T05:14:27.722Z"
+    },
+    "rule-13612": {
+      "learning_id": "rule-13612",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13612,
+      "title": "Strict Causal Index Slicing for Target Token Pooling",
+      "source_url": "https://huggingface.co/openai/clip-vit-base-patch32",
+      "source_version": "hf-openai-clip-vit-base-patch32",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T05:14:27.722Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-openai-clip-vit-base-patch32-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-openai-clip-vit-base-patch32-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-openai-clip-vit-base-patch32-quality-verification-intelligence-openai-clip-vi.md",
+      "title": "Quality & Verification Intelligence: openai/clip-vit-base-patch32 Core Invariants",
+      "repository": "openai/clip-vit-base-patch32",
+      "source_version": "hf-openai-clip-vit-base-patch32",
+      "content_hash": "261679a0540826898de664d8319e807f9b833020f6f2c141e57459d5103a4ab0",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T05:14:28.822Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-openai-clip-vit-base-patch32": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-openai-clip-vit-base-patch32",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-openai-clip-vit-base-patch32-verification-protocol-empirical-defect-shield-fo.md",
+      "title": "Verification Protocol: Empirical Defect Shield for openai/clip-vit-base-patch32",
+      "repository": "openai/clip-vit-base-patch32",
+      "source_version": "hf-openai-clip-vit-base-patch32",
+      "content_hash": "f991eba49f280e638ce0368fe30674bd7e2345285d98a2d39c3085036d6517de",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T05:14:29.184Z"
+    },
+    "candidate_directive-clamped-logit-scale-invariant-in-contrastive-multimodal-systems": {
+      "item_id": "candidate_directive-clamped-logit-scale-invariant-in-contrastive-multimodal-systems",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NWPP-clamped-logit-scale-invariant-in-contrastive-multimodal-systems.md",
+      "title": "Clamped Logit Scale Invariant in Contrastive Multimodal Systems",
+      "repository": "hf-openai-clip-vit-base-patch32-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5002b154746127914c71a6bf30ca3e8082663adb406cd9d6fa46eb44fec5e207",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T05:15:06.974Z"
+    },
+    "candidate_directive-strict-causal-index-slicing-for-target-token-pooling": {
+      "item_id": "candidate_directive-strict-causal-index-slicing-for-target-token-pooling",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NWPP-strict-causal-index-slicing-for-target-token-pooling.md",
+      "title": "Strict Causal Index Slicing for Target Token Pooling",
+      "repository": "hf-openai-clip-vit-base-patch32-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f889f6652a29f130f5ee8bf9975c4c5e7a0d7cc427891b0109d5208ada0d270f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T05:15:07.323Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-hf-openai-clip-vit-base-patch32-learnings-core": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-hf-openai-clip-vit-base-patch32-learnings-core",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-openai-clip-vit-base-patch32-learnings-quality-verification-intelligence-hf-o.md",
+      "title": "Quality & Verification Intelligence: hf-openai-clip-vit-base-patch32-learnings Core Invariants",
+      "repository": "hf-openai-clip-vit-base-patch32-learnings",
+      "source_version": "HEAD",
+      "content_hash": "65acf6acab4f8d30c82a7c8d4a1296ea630b25ecfd80cdcb99d5a311f76bfffe",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T05:15:07.666Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-openai-clip-vit-base-patch3": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-openai-clip-vit-base-patch3",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-openai-clip-vit-base-patch32-learnings-verification-protocol-empirical-defect.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-openai-clip-vit-base-patch32-learnings",
+      "repository": "hf-openai-clip-vit-base-patch32-learnings",
+      "source_version": "HEAD",
+      "content_hash": "00c84f2eca7dd03fa4af660475eaaabc5bfe9846774a0957f189f4538f371fc1",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T05:15:07.995Z"
+    },
+    "candidate_directive-cli-clear-human-errors-for-cloud-account-blockers": {
+      "item_id": "candidate_directive-cli-clear-human-errors-for-cloud-account-blockers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NYRE-cli-clear-human-errors-for-cloud-account-blockers.md",
+      "title": "cli): clear human errors for cloud account blockers",
+      "repository": "callstack-agent-device-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c1e5d62aa8df173b769872404cce9b40b9591b74131a0bc095d28155f0297f01",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T05:15:09.641Z"
+    },
+    "candidate_directive-models-report-a-recovered-panic-as-a-bug-unless-the-input-is-invalid": {
+      "item_id": "candidate_directive-models-report-a-recovered-panic-as-a-bug-unless-the-input-is-invalid",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O0CD-models-report-a-recovered-panic-as-a-bug-unless-the-input-is-invalid.md",
+      "title": "models): report a recovered panic as a bug unless the input is invalid",
+      "repository": "dnscontrol-dnscontrol-learnings",
+      "source_version": "HEAD",
+      "content_hash": "153e7e5da027485560db1183644f542bbf4e48a7d02da9fb80fe6d1fdf717d83",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-12T05:15:11.678Z"
+    },
+    "domain_intelligence-human-need-intelligence-dnscontrol-dnscontrol-learnings-core-invariants": {
+      "item_id": "domain_intelligence-human-need-intelligence-dnscontrol-dnscontrol-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-dnscontrol-dnscontrol-learnings-human-need-intelligence-dnscontrol-dnscontrol-le.md",
+      "title": "Human & Need Intelligence: dnscontrol-dnscontrol-learnings Core Invariants",
+      "repository": "dnscontrol-dnscontrol-learnings",
+      "source_version": "HEAD",
+      "content_hash": "95154c854dad0bb4ea18b2846c8cc75a49bed3ffd93ae87cfc3138b73df2e471",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-12T05:15:12.072Z"
     }
   },
   "ai-builder-brain": {
