@@ -2,17 +2,17 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-12T08:30:12.254Z",
+  "updated_at": "2026-12-12T08:49:30.451Z",
   "statistics": {
-    "total_nodes": 910,
-    "total_edges": 333,
+    "total_nodes": 911,
+    "total_edges": 334,
     "domain_distribution": {
       "D": 481,
       "M": 1,
       "H": 213,
       "J": 27,
       "K": 77,
-      "L": 20,
+      "L": 21,
       "G": 1,
       "F": 55,
       "B": 11,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 322,
+      "CONSTRAINED_BY_ARCHITECTURE": 323,
       "VERIFIED_BY_TEST": 7,
       "STYLED_BY_DESIGN": 4
     }
@@ -20290,6 +20290,29 @@
       ],
       "created_at": "2026-12-12T08:30:12.254Z",
       "updated_at": "2026-12-12T08:30:12.254Z"
+    },
+    "DOM-L-B0E7892B": {
+      "id": "DOM-L-B0E7892B",
+      "domain": "L",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "storage): write vault files atomically to avoid truncation on failure",
+      "summary": "Prevents defects observed in production commit `1b687637`: storage): write vault files atomically to avoid truncation on failure. Unvalidate -> When implementing operations in `src/main/api/mcp/provider.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transit",
+      "confidence": 0.83,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://masscodeio-masscode/masscodeio-masscode-learnings.md",
+        "source_version": "75f55965",
+        "observed_at": "2026-12-12T08:48:18.013Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (masscodeio-masscode)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "L",
+        "Deployment & Operations Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-12T08:49:30.450Z",
+      "updated_at": "2026-12-12T08:49:30.450Z"
     }
   },
   "edges": [
@@ -23622,6 +23645,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-75E28667 [H] with Domain K",
       "created_at": "2026-12-12T08:29:15.824Z"
+    },
+    {
+      "id": "EDGE-402071B1E240",
+      "sourceId": "DOM-L-B0E7892B",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-L-B0E7892B [L] with Domain G",
+      "created_at": "2026-12-12T08:49:30.450Z"
     }
   ]
 }

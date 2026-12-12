@@ -45,8 +45,8 @@
     "sourceUrl": "https://huggingface.co/lilylilith/QI_2.1_AnyAngle",
     "sourceVersion": "hf-lilylilith-qi_2.1_anyangle",
     "license": "Open-Source",
-    "contentHash": "d3b807d873924b933af40bdb41bff2e6eca80ef75d14e3b7eeba5dc437ccae6c",
-    "lastHarvestedAt": "2026-12-11T07:03:34.916Z",
+    "contentHash": "b55582ec3195b626c135c63b2afbe334d93e83c38ca6a89eacea2331624f0fb8",
+    "lastHarvestedAt": "2026-12-12T08:46:50.365Z",
     "learningId": "learn-huggingface-lilylilith-qi_2-1_anyangle"
   },
   "hf-baai-bge-large-en-v1.5": {
@@ -5973,10 +5973,10 @@
     "repository": "genkit-ai/genkit",
     "platform": "github",
     "sourceUrl": "https://github.com/genkit-ai/genkit",
-    "sourceVersion": "872e7c26",
+    "sourceVersion": "3526e33f",
     "license": "Apache-2.0",
-    "contentHash": "1889428bc381a5259b69093b9f7e187294449abe5d32b007c251ba3637cf01a5",
-    "lastHarvestedAt": "2026-12-10T05:52:37.760Z",
+    "contentHash": "b947ede3fcc771709eea5afccf228c0b211b750547c833d56329333d6025f3e9",
+    "lastHarvestedAt": "2026-12-12T08:48:45.470Z",
     "learningId": "learn-github-genkit-ai-genkit"
   },
   "guokaigdg-animal-island-ui": {
@@ -6363,10 +6363,10 @@
     "repository": "opentofu/opentofu",
     "platform": "github",
     "sourceUrl": "https://github.com/opentofu/opentofu",
-    "sourceVersion": "eaf1c034",
+    "sourceVersion": "7b2d2de4",
     "license": "MPL-2.0",
-    "contentHash": "3ca18641c7a71621773931e561c016ee6b5de32c22a7c1764138f0d304735181",
-    "lastHarvestedAt": "2026-12-10T13:39:18.637Z",
+    "contentHash": "4a670d6d47072b73fec5a49a9d0fb3bee6f6f7a827b1c8548cdace5990e76883",
+    "lastHarvestedAt": "2026-12-12T08:46:54.339Z",
     "learningId": "learn-github-opentofu-opentofu"
   },
   "surrealdb-surrealdb": {
@@ -6923,10 +6923,10 @@
     "repository": "onejs/one",
     "platform": "github",
     "sourceUrl": "https://github.com/onejs/one",
-    "sourceVersion": "ab8fb99e",
+    "sourceVersion": "24f6d7fd",
     "license": "MIT",
-    "contentHash": "0a724cc29da7599bcc195c97eb809a0c85c253e91f1821a6a0ca00edc5460308",
-    "lastHarvestedAt": "2026-12-10T05:52:31.355Z",
+    "contentHash": "d206eea79578e50a108e95ce6ccf25eebbb3377bfecf3ecbdd577a78bc1fc1a4",
+    "lastHarvestedAt": "2026-12-12T08:45:31.946Z",
     "learningId": "learn-github-onejs-one"
   },
   "influxdata-influxdb": {
@@ -14738,5 +14738,15 @@
     "contentHash": "bde1995e6b4ee2478d0776cadc11fadb52915690e12f03f57f7292394100df0a",
     "lastHarvestedAt": "2026-12-12T07:53:45.532Z",
     "learningId": "learn-github-kuratlielia-uiarc"
+  },
+  "masscodeio-masscode": {
+    "repository": "massCodeIO/massCode",
+    "platform": "github",
+    "sourceUrl": "https://github.com/massCodeIO/massCode",
+    "sourceVersion": "75f55965",
+    "license": "AGPL-3.0",
+    "contentHash": "0b84f53861f73c02a2128f2ba5dd5827788d9b85a1921709dded8f83856191b2",
+    "lastHarvestedAt": "2026-12-12T08:48:19.901Z",
+    "learningId": "learn-github-masscodeio-masscode"
   }
 }

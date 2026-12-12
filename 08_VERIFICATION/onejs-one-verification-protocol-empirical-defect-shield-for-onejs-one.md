@@ -4,22 +4,22 @@
 {
   "source_repository": "onejs/one",
   "source_url": "https://github.com/onejs/one",
-  "source_version": "ab8fb99e",
+  "source_version": "24f6d7fd",
   "license": "MIT",
-  "timestamp": "2026-12-10T05:52:31.810Z",
+  "timestamp": "2026-12-12T08:45:32.484Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-onejs-one",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [onejs/one](https://github.com/onejs/one) (Revision: `ab8fb99e`).  
-> **License**: MIT | **Timestamp**: `2026-12-10T05:52:31.810Z`  
+> **Provenance**: Harvested from [onejs/one](https://github.com/onejs/one) (Revision: `24f6d7fd`).  
+> **License**: MIT | **Timestamp**: `2026-12-12T08:45:32.484Z`  
 > **Learning ID**: `learn-github-onejs-one`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `onejs/one` (Commit: `ab8fb99e`)
+- **Target Repository**: `onejs/one` (Commit: `24f6d7fd`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/onejs-one-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/onejs/one](https://github.com/onejs/one))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T05:52:30.265Z  
+> **Harvest Timestamp**: 2026-12-12T08:45:28.960Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The fastest cross-platform framework: native apps and the web from one binary.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4723 stars
+- **Stars / Engagement**: 4741 stars
 
 ---
 
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 ```
 import { type CompilerPlugin } from "../../one-bundler/src/types.js";
 import type { NativeBundle, NativePlatform, NativeAotModule, NativeUpdate, Revision } from "./types.js";
-import type { BunPlugin } from 'bun';
+import type { BunPlugin } from "../../one-bundler/src/userBunPlugins.js";
 export interface NativeEngineOptions {
     root: string;
     entry: string;
@@ -72,6 +72,7 @@ export interface NativeEngineOptions {
     bunPlugins?: readonly BunPlugin[];
     assetUrl?: (file: string) => string;
     onUpdate?: (update: NativeUpdate) => void;
+    rebuildSwiftHost?: () => Promise<void>;
 }
 export type WebEngineOptions = Omit<NativeEngineOptions, 'platform'> & {
     platform: 'web';
@@ -97,7 +98,7 @@ export declare function createNativeDevEngine(options: NativeEngineOptions): Pro
         sequence: number;
     }>;
     moduleIds: () => Promise<string[]>;
-    getBundle: () => Promise<NativeBundle>;
+    getBundle(): Promise<NativeBundle>;
     getModuleSource: (embeddedModule: (id: string) => string | undefined) => Promise<{
         code: string;
         map: string;
@@ -128,7 +129,7 @@ export declare function createWebDevEngine(options: WebEngineOptions): Promise<{
         sequence: number;
     }>;
     moduleIds: () => Promise<string[]>;
-    getBundle: () => Promise<NativeBundle>;
+    getBundle(): Promise<NativeBundle>;
     getModuleSource: (embeddedModule: (id: string) => string | undefined) => Promise<{
         code: string;
         map: string;
@@ -217,7 +218,7 @@ export declare function createNativeDevRoutes(options: NativeEngineOptions & {
             sequence: number;
         }>;
         moduleIds: () => Promise<string[]>;
-        getBundle: () => Promise<import("./types.js").NativeBundle>;
+        getBundle(): Promise<import("./types.js").NativeBundle>;
         getModuleSource: (embeddedModule: (id: string) => string | undefined) => Promise<{
             code: string;
             map: string;
@@ -265,7 +266,7 @@ export declare function createNativeDevServer(options: Omit<Parameters<typeof cr
             sequence: number;
         }>;
         moduleIds: () => Promise<string[]>;
-        getBundle: () => Promise<import("./types.js").NativeBundle>;
+        getBundle(): Promise<import("./types.js").NativeBundle>;
         getModuleSource: (embeddedModule: (id: string) => string | undefined) => Promise<{
             code: string;
             map: string;
@@ -340,6 +341,7 @@ export interface NativeDevHost {
     nativeRevision?: string;
     reload: () => void;
     error: (message: string) => void;
+    status?: (text?: string) => void;
     evaluateChunk?: (code: string) => Promise<void>;
     connectConsole?: (socket: WebSocket) => void;
     onConnect?: (disconnect: () => void) => void;
@@ -375,6 +377,8 @@ export type NativeUpdate = {
 } | {
     type: 'error';
     message: string;
+} | {
+    type: 'building';
 };
 
 
@@ -405,7 +409,7 @@ export declare function createWebDevServer(options: {
     request?: (request: Request) => Response | undefined | Promise<Response | undefined>;
     documentHeaders?: HeadersInit;
     native?: {
-        platform: 'ios' | 'macos';
+        platform: 'ios' | 'macos' | 'android';
         start(serverUrl: string): Promise<NativeDevRoutes>;
     };
 }): Promise<{
@@ -1546,254 +1550,722 @@ export declare class AudioClassDescription extends SDKHandle {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3092ad83` (2026-12-09)
-**Commit Message**: Merge pull request #1345 from onejs/oss-fixer/one-site-dark-flash
+### Incident Patch 1: `84609c7d` (2026-12-11)
+**Commit Message**: Merge pull request #1369 from onejs/tm/camera-guide-p350717
 
-fix(site): prevent dark-mode white flash during Safari load and hydration
+docs(site): combine camera shaders and background frame processing
 
-**File**: `site/app/_layout.tsx` (modified, +10/-1)
+**File**: `site/data/docs/guides-camera-effects.mdx` (added, +126/-0)
 ```diff
-@@ -5,7 +5,11 @@ import { type ErrorBoundaryProps, Slot, usePathname } from 'one'
- import { CONSOLE_SQUARE_INLINE_CSS } from '~/features/brand/displayFont'
- import { CopyEdit } from '~/features/copyEdit/CopyEdit'
- import { SITE_CONFIG } from '~/features/siteConfig'
--import { MetaTheme, SchemeProvider } from '~/features/theme/scheme'
-+import {
-+  MetaTheme,
-+  SCHEME_BOOTSTRAP_SCRIPT,
-+  SchemeProvider,
-+} from '~/features/theme/scheme'
- import { ContainerSm } from '../features/site/Containers'
- import { Footer } from '../features/site/Footer'
- 
-@@ -33,6 +37,11 @@ export default function Layout() {
-     <html lang="en-US" data-hero-top={heroTop ? '' : undefined} suppressHydrationWarning>
-       <head>
-         <meta charSet="utf-8" />
-+        <meta name="color-scheme" content="light dark" />
-+        <script
-+          suppressHydrationWarning
-+          dangerouslySetInnerHTML={{ __html: SCHEME_BOOTSTRAP_SCRIPT }}
-+        />
-         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-         <meta property="twitter:card" content="summary_large_image" />
-         <meta
-```
-
-**File**: `site/app/app.css` (modified, +5/-0)
-```diff
-@@ -317,6 +317,10 @@ body {
-   color: var(--color11);
- }
- 
-+html {
-+  background: var(--bodyBg);
-+}
+@@ -0,0 +1,126 @@
++---
++title: Camera effects and background frame processing
++description: Build a live highlight warning on iOS and Android with a camera shader and a JavaScript worker that counts bright pixels.
++---
 +
- body {
-   margin: 0;
-   position: relative;
-@@ -2300,6 +2304,7 @@ dialog.one-sheet-viewport::backdrop {
- /* safari 26 tints its toolbars from the body background and ignores
-    theme-color, so the body carries the hero field on the homepage;
-    the page itself paints its own background over it */
-+:root[data-hero-top],
- :root[data-hero-top] body {
-   background: var(--hero-field) !important;
- }
++Point the camera at a sunny window. Diagonal stripes show you **where** the picture is close to white. A meter below the preview tells you **how much** of the frame is bright. Move away from the window and watch both change.
++
++Use a [camera preview](/native/camera) inside `UI.ShaderEffect` for the stripes. The GPU can color every pixel as the preview moves. Use a [background function](/native/background-computation) for the meter. It reads a small copy of the camera image and sends one number back to React.
++
++## Ask for camera access
++
++Add a usage description under `native.app` in your One config, then rebuild the native app. One uses it for the iOS permission prompt and adds the camera permission on Android.
++
++```ts fileName=one.config.ts
++import type { OneProjectOptions } from 'one'
++
++export default {
++  app: { name: 'LightMeter' },
++  native: {
++    app: {
++      imagePicker: { camera: 'Show bright areas in the camera preview.' },
++    },
++  },
++} satisfies OneProjectOptions
++```
++
++## Measure the frame in a worker
++
++Create `lib/highlights.ts`. The first statement tells One to run this exported function in a worker. Each pixel has red, green, blue and alpha bytes. Start each row at `y * bytesPerRow` so any padding at the end of a row stays out of the count.
++
++```ts fileName=lib/highlights.ts
++import type { CameraFrame } from 'one'
++
++export async function brightPercent(frame: CameraFrame): Promise<number> {
++  'use background'
++  const { data, width, height, bytesPerRow } = frame
++  let bright = 0
++  for (let y = 0; y < height; y++) {
++    for (let x = 0; x < width; x++) {
++      const i = y * bytesPerRow + x * 4
++      const light = 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]
++      if (light >= 0.95 * 255) bright++
++    }
++  }
++  return Math.round(100 * bright / (width * height))
++}
++```
++
++The weighted sum estimates perceived brightness. A cutoff of 95% flags pixels close to white. This is a visual aid. It can't tell you whether the camera sensor clipped a color channel.
++
++## Draw stripes on the preview
++
++In `routes/index.tsx`, ask for permission when the user taps the button. Once they grant access, mount the camera and pass the exported function directly to `frameProcessor`.
++
++The shader reads the camera at each preview position with `sample_content(uv)`. Its color channels range from 0 to 1, so the same cutoff here is `0.95`. Adding the two coordinates makes diagonal lines. The fractional part repeats the pattern across the view.
++
++```tsx fileName=routes/index.tsx
++import { useState } from 'react'
++import { One } from 'one'
++import * as UI from 'one/ui'
++import { brightPercent } from '../lib/highlights'
++
++const stripes = `
++  fn shade(uv: vec2f) -> vec4f {
++    let pixel = sample_content(uv);
++    let light = dot(pixel.rgb, vec3f(0.2126, 0.7152, 0.0722));
++    let stripe = fract((uv.x + uv.y) * 30.0);
++    if (light >= 0.95 && stripe < 0.5) {
++      return vec4f(1.0, 0.35, 0.0, 1.0);
++    }
++    return pixel;
++  }
++`
++
++export default function LightMeter() {
++  const [active, setActive] = useState(false)
++  const [denied, setDenied] = useState(false)
++  const [state, setState] = useState('inactive')
++  const [percent, setPercent] = useState<number>()
++
++  async function start() {
++    const permission = await One.ImagePicker.requestCameraPermissions()
++    setDenied(!permission.granted)
++    setActive(permission.granted)
++  }
++
++  if (!active) {
++    return (
++      <div>
++        <button type="button" onClick={start}>Start camera</button>
++        {denied && <p>Allow camera access in Settings, then try again.</p>}
++      </div>
++    )
++  }
++
++  return (
++    <div>
++      <UI.ShaderEffect source={stripes} style={{ width: '100%', height: 360 }}>
++        <UI.Camera
++          style={{ width: '100%', height: '100%' }}
++          codeTypes={[]}
++          frameProcessor={brightPercent}
++          frameWidth={160}
++          onFrameResult={setPercent}
++          onStateChange={setState}
++        />
++      </UI.ShaderEffect>
++      <p>{state !== 'ready' ? `Camera: ${state}` :
++        percent === undefined ? 'Measuring…' : `${percent}% near white`}</p>
++      <button type="button" onClick={() => {
++        setActive(false)
++        setPercent(undefined)
++      }}>Stop camera</button>
++    </div>
++  )
++}
++```
++
++Run this on an iPhone, iPad or Android device. Cover the lens and the meter should drop toward zero. Aim at a bright white surface and the orange stripes should appear. Tap **Stop camera** to unmount the preview and release the camera.
++
++## What the meter sees
++
++- **Original pixels.** The worker reads the camera image before the shader adds stripes. Photos and recordings also keep the original image. To include stripes in a saved image, you would
 ```
 
-**File**: `site/features/theme/scheme.tsx` (modified, +5/-12)
+**File**: `site/data/docs/guides.mdx` (modified, +1/-0)
 ```diff
-@@ -95,26 +95,19 @@ export function useSystemScheme(): Scheme {
-   return snap.value
- }
+@@ -16,6 +16,7 @@ description: "Step-by-step guides for One's runtime architecture, CSS, deploymen
+   <Card href="/docs/guides-dark-mode" title="Light and dark mode" category="Styling" />
+   <Card href="/docs/guides-ios-ui-liquid-glass" title="Native iOS UI and Liquid Glass" category="UI" />
+   <Card href="/docs/guides-graphics-and-3d" title="Graphics, 2D Canvas, and 3D" category="Graphics" />
++  <Card href="/docs/guides-camera-effects" title="Camera effects and background frame processing" category="Media" />
+   <Card href="/docs/guides-images" title="Images and ?imagedata" category="Media" />
+   <Card href="/docs/guides-open-graph" title="Dynamic OpenGraph images" category="SEO" />
+   <Card href="/docs/guides-local-first-data" title="Local-first data, SQLite, and sync" category="Data" />
+```
+
+**File**: `site/data/native/camera.mdx` (modified, +2/-0)
+```diff
+@@ -142,6 +142,8 @@ media services reset, it restarts; any other runtime error reports `failed`.
  
--const BOOTSTRAP_SCRIPT = `(()=>{let e=null;try{e=localStorage.getItem(${JSON.stringify(SCHEME_KEY)})}catch{}const t=e==='dark'||e==='light'?e:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const c=document.documentElement.classList;c.remove('t_light','t_dark');c.add(t==='dark'?'t_dark':'t_light')})()`
-+export const SCHEME_BOOTSTRAP_SCRIPT = `(()=>{let e=null;try{e=localStorage.getItem(${JSON.stringify(SCHEME_KEY)})}catch{}const t=e==='dark'||e==='light'?e:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const c=document.documentElement.classList;c.remove('t_light','t_dark');c.add(t==='dark'?'t_dark':'t_light')})()`
+ ## Shade the live preview
  
- export function SchemeProvider({ children }: { children?: ReactNode }) {
-   const { value } = useUserScheme()
- 
-   useLayoutEffect(() => {
-+    const live = getSnapshot().value
-     const classes = document.documentElement.classList
--    classes.remove(value === 'dark' ? 't_light' : 't_dark')
--    classes.add(value === 'dark' ? 't_dark' : 't_light')
-+    classes.remove(live === 'dark' ? 't_light' : 't_dark')
-+    classes.add(live === 'dark' ? 't_dark' : 't_light')
-   }, [value])
- 
--  return (
--    <>
--      <script
--        suppressHydrationWarning
--        dangerouslySetInnerHTML={{ __html: BOOTSTRAP_SCRIPT }}
--      />
--      {children}
--    </>
--  )
-+  return <>{children}</>
- }
- 
- const HERO_COLORS = { light: '#eeece6', dark: '#0a0a0a' } satisfies Record<Scheme, string>
++Build a [live highlight warning](/docs/guides-camera-effects) that marks bright areas with a shader and measures them in a JavaScript worker.
++
+ Place the camera inside `UI.ShaderEffect` and sample it with
+ `sample_content(uv)`. iOS and Android can sample the live camera on the GPU.
+ The shader changes the preview. Photos still come from the camera session.
+```
+
+**File**: `site/features/docs/sections.ts` (modified, +1/-0)
+```diff
+@@ -365,6 +365,7 @@ export const DOC_SECTIONS: readonly DocSection[] = [
+           { title: 'Light and Dark mode', route: '/docs/guides-dark-mode' },
+           { title: 'Native iOS UI and Liquid Glass', route: '/docs/guides-ios-ui-liquid-glass' },
+           { title: 'Graphics, 2D Canvas, and 3D', route: '/docs/guides-graphics-and-3d' },
++          { title: 'Camera effects', route: '/docs/guides-camera-effects' },
+           { title: 'Images and ?imagedata', route: '/docs/guides-images' },
+           { title: 'Dynamic OpenGraph images', route: '/docs/guides-open-graph' },
+         ],
 ```
 
 ---
 
-### Incident Patch 2: `cc21b65a` (2026-12-09)
-**Commit Message**: fix(site): prevent dark-mode white flash during Safari load and hydration
+### Incident Patch 2: `0f821d0c` (2026-12-11)
+**Commit Message**: docs(site): add a guide to live camera effects
 
-Read the live client scheme (getSnapshot().value) inside SchemeProvider's useLayoutEffect so React hydration never temporarily replaces t_dark with t_light from the server snapshot. Add <meta name="color-scheme" content="light dark">, run the scheme bootstrap script in <head> before styles, and set html background to match body.
+Team-Machine-Session: p350717
+Team-Machine-Model: gpt-6.3-astra
 
-Team-Machine-Session: r400936
-Team-Machine-Model: gemini-4-neon
-
-**File**: `site/app/_layout.tsx` (modified, +10/-1)
+**File**: `site/data/docs/guides-camera-effects.mdx` (added, +126/-0)
 ```diff
-@@ -5,7 +5,11 @@ import { type ErrorBoundaryProps, Slot, usePathname } from 'one'
- import { CONSOLE_SQUARE_INLINE_CSS } from '~/features/brand/displayFont'
- import { CopyEdit } from '~/features/copyEdit/CopyEdit'
- import { SITE_CONFIG } from '~/features/siteConfig'
--import { MetaTheme, SchemeProvider } from '~/features/theme/scheme'
-+import {
-+  MetaTheme,
-+  SCHEME_BOOTSTRAP_SCRIPT,
-+  SchemeProvider,
-+} from '~/features/theme/scheme'
- import { ContainerSm } from '../features/site/Containers'
- import { Footer } from '../features/site/Footer'
- 
-@@ -33,6 +37,11 @@ export default function Layout() {
-     <html lang="en-US" data-hero-top={heroTop ? '' : undefined} suppressHydrationWarning>
-       <head>
-         <meta charSet="utf-8" />
-+        <meta name="color-scheme" content="light dark" />
-+        <script
-+          suppressHydrationWarning
-+          dangerouslySetInnerHTML={{ __html: SCHEME_BOOTSTRAP_SCRIPT }}
-+        />
-         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-         <meta property="twitter:card" content="summary_large_image" />
-         <meta
-```
-
-**File**: `site/app/app.css` (modified, +5/-0)
-```diff
-@@ -317,6 +317,10 @@ body {
-   color: var(--color11);
- }
- 
-+html {
-+  background: var(--bodyBg);
-+}
+@@ -0,0 +1,126 @@
++---
++title: Camera effects and background frame processing
++description: Build a live highlight warning on iOS and Android with a camera shader and a JavaScript worker that counts bright pixels.
++---
 +
- body {
-   margin: 0;
-   position: relative;
-@@ -2300,6 +2304,7 @@ dialog.one-sheet-viewport::backdrop {
- /* safari 26 tints its toolbars from the body background and ignores
-    theme-color, so the body carries the hero field on the homepage;
-    the page itself paints its own background over it */
-+:root[data-hero-top],
- :root[data-hero-top] body {
-   background: var(--hero-field) !important;
- }
++Point the camera at a sunny window. Diagonal stripes show you **where** the picture is close to white. A meter below the preview tells you **how much** of the frame is bright. Move away from the window and watch both change.
++
++Use a [camera preview](/native/camera) inside `UI.ShaderEffect` for the stripes. The GPU can color every pixel as the preview moves. Use a [background function](/native/background-computation) for the meter. It reads a small copy of the camera image and sends one number back to React.
++
++## Ask for camera access
++
++Add a usage description under `native.app` in your One config, then rebuild the native app. One uses it for the iOS permission prompt and adds the camera permission on Android.
++
++```ts fileName=one.config.ts
++import type { OneProjectOptions } from 'one'
++
++export default {
++  app: { name: 'LightMeter' },
++  native: {
++    app: {
++      imagePicker: { camera: 'Show bright areas in the camera preview.' },
++    },
++  },
++} satisfies OneProjectOptions
++```
++
++## Measure the frame in a worker
++
++Create `lib/highlights.ts`. The first statement tells One to run this exported function in a worker. Each pixel has red, green, blue and alpha bytes. Start each row at `y * bytesPerRow` so any padding at the end of a row stays out of the count.
++
++```ts fileName=lib/highlights.ts
++import type { CameraFrame } from 'one'
++
++export async function brightPercent(frame: CameraFrame): Promise<number> {
++  'use background'
++  const { data, width, height, bytesPerRow } = frame
++  let bright = 0
++  for (let y = 0; y < height; y++) {
++    for (let x = 0; x < width; x++) {
++      const i = y * bytesPerRow + x * 4
++      const light = 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]
++      if (light >= 0.95 * 255) bright++
++    }
++  }
++  return Math.round(100 * bright / (width * height))
++}
++```
++
++The weighted sum estimates perceived brightness. A cutoff of 95% flags pixels close to white. This is a visual aid. It can't tell you whether the camera sensor clipped a color channel.
++
++## Draw stripes on the preview
++
++In `routes/index.tsx`, ask for permission when the user taps the button. Once they grant access, mount the camera and pass the exported function directly to `frameProcessor`.
++
++The shader reads the camera at each preview position with `sample_content(uv)`. Its color channels range from 0 to 1, so the same cutoff here is `0.95`. Adding the two coordinates makes diagonal lines. The fractional part repeats the pattern across the view.
++
++```tsx fileName=routes/index.tsx
++import { useState } from 'react'
++import { One } from 'one'
++import * as UI from 'one/ui'
++import { brightPercent } from '../lib/highlights'
++
++const stripes = `
++  fn shade(uv: vec2f) -> vec4f {
++    let pixel = sample_content(uv);
++    let light = dot(pixel.rgb, vec3f(0.2126, 0.7152, 0.0722));
++    let stripe = fract((uv.x + uv.y) * 30.0);
++    if (light >= 0.95 && stripe < 0.5) {
++      return vec4f(1.0, 0.35, 0.0, 1.0);
++    }
++    return pixel;
++  }
++`
++
++export default function LightMeter() {
++  const [active, setActive] = useState(false)
++  const [denied, setDenied] = useState(false)
++  const [state, setState] = useState('inactive')
++  const [percent, setPercent] = useState<number>()
++
++  async function start() {
++    const permission = await One.ImagePicker.requestCameraPermissions()
++    setDenied(!permission.granted)
++    setActive(permission.granted)
++  }
++
++  if (!active) {
++    return (
++      <div>
++        <button type="button" onClick={start}>Start camera</button>
++        {denied && <p>Allow camera access in Settings, then try again.</p>}
++      </div>
++    )
++  }
++
++  return (
++    <div>
++      <UI.ShaderEffect source={stripes} style={{ width: '100%', height: 360 }}>
++        <UI.Camera
++          style={{ width: '100%', height: '100%' }}
++          codeTypes={[]}
++          frameProcessor={brightPercent}
++          frameWidth={160}
++          onFrameResult={setPercent}
++          onStateChange={setState}
++        />
++      </UI.ShaderEffect>
++      <p>{state !== 'ready' ? `Camera: ${state}` :
++        percent === undefined ? 'Measuring…' : `${percent}% near white`}</p>
++      <button type="button" onClick={() => {
++        setActive(false)
++        setPercent(undefined)
++      }}>Stop camera</button>
++    </div>
++  )
++}
++```
++
++Run this on an iPhone, iPad or Android device. Cover the lens and the meter should drop toward zero. Aim at a bright white surface and the orange stripes should appear. Tap **Stop camera** to unmount the preview and release the camera.
++
++## What the meter sees
++
++- **Original pixels.** The worker reads the camera image before the shader adds stripes. Photos and recordings also keep the original image. To include stripes in a saved image, you would
 ```
 
-**File**: `site/features/theme/scheme.tsx` (modified, +5/-12)
+**File**: `site/data/docs/guides.mdx` (modified, +1/-0)
 ```diff
-@@ -95,26 +95,19 @@ export function useSystemScheme(): Scheme {
-   return snap.value
- }
+@@ -16,6 +16,7 @@ description: "Step-by-step guides for One's runtime architecture, CSS, deploymen
+   <Card href="/docs/guides-dark-mode" title="Light and dark mode" category="Styling" />
+   <Card href="/docs/guides-ios-ui-liquid-glass" title="Native iOS UI and Liquid Glass" category="UI" />
+   <Card href="/docs/guides-graphics-and-3d" title="Graphics, 2D Canvas, and 3D" category="Graphics" />
++  <Card href="/docs/guides-camera-effects" title="Camera effects and background frame processing" category="Media" />
+   <Card href="/docs/guides-images" title="Images and ?imagedata" category="Media" />
+   <Card href="/docs/guides-open-graph" title="Dynamic OpenGraph images" category="SEO" />
+   <Card href="/docs/guides-local-first-data" title="Local-first data, SQLite, and sync" category="Data" />
+```
+
+**File**: `site/data/native/camera.mdx` (modified, +2/-0)
+```diff
+@@ -142,6 +142,8 @@ media services reset, it restarts; any other runtime error reports `failed`.
  
--const BOOTSTRAP_SCRIPT = `(()=>{let e=null;try{e=localStorage.getItem(${JSON.stringify(SCHEME_KEY)})}catch{}const t=e==='dark'||e==='light'?e:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const c=document.documentElement.classList;c.remove('t_light','t_dark');c.add(t==='dark'?'t_dark':'t_light')})()`
-+export const SCHEME_BOOTSTRAP_SCRIPT = `(()=>{let e=null;try{e=localStorage.getItem(${JSON.stringify(SCHEME_KEY)})}catch{}const t=e==='dark'||e==='light'?e:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const c=document.documentElement.classList;c.remove('t_light','t_dark');c.add(t==='dark'?'t_dark':'t_light')})()`
+ ## Shade the live preview
  
- export function SchemeProvider({ children }: { children?: ReactNode }) {
-   const { value } = useUserScheme()
- 
-   useLayoutEffect(() => {
-+    const live = getSnapshot().value
-     const classes = document.documentElement.classList
--    classes.remove(value === 'dark' ? 't_light' : 't_dark')
--    classes.add(value === 'dark' ? 't_dark' : 't_light')
-+    classes.remove(live === 'dark' ? 't_light' : 't_dark')
-+    classes.add(live === 'dark' ? 't_dark' : 't_light')
-   }, [value])
- 
--  return (
--    <>
--      <script
--        suppressHydrationWarning
--        dangerouslySetInnerHTML={{ __html: BOOTSTRAP_SCRIPT }}
--      />
--      {children}
--    </>
--  )
-+  return <>{children}</>
- }
- 
- const HERO_COLORS = { light: '#eeece6', dark: '#0a0a0a' } satisfies Record<Scheme, string>
++Build a [live highlight warning](/docs/guides-camera-effects) that marks bright areas with a shader and measures them in a JavaScript worker.
++
+ Place the camera inside `UI.ShaderEffect` and sample it with
+ `sample_content(uv)`. iOS and Android can sample the live camera on the GPU.
+ The shader changes the preview. Photos still come from the camera session.
+```
+
+**File**: `site/features/docs/sections.ts` (modified, +1/-0)
+```diff
+@@ -365,6 +365,7 @@ export const DOC_SECTIONS: readonly DocSection[] = [
+           { title: 'Light and Dark mode', route: '/docs/guides-dark-mode' },
+           { title: 'Native iOS UI and Liquid Glass', route: '/docs/guides-ios-ui-liquid-glass' },
+           { title: 'Graphics, 2D Canvas, and 3D', route: '/docs/guides-graphics-and-3d' },
++          { title: 'Camera effects', route: '/docs/guides-camera-effects' },
+           { title: 'Images and ?imagedata', route: '/docs/guides-images' },
+           { title: 'Dynamic OpenGraph images', route: '/docs/guides-open-graph' },
+         ],
 ```
 
 ---
 
-### Incident Patch 3: `e592f357` (2026-12-08)
-**Commit Message**: fix(release): inspect packed tarball via tar in check.ts
+### Incident Patch 3: `04cb617d` (2026-12-10)
+**Commit Message**: Merge pull request #1365 from onejs/oss-fixer/one-2026-12-10
 
-**File**: `scripts/check.ts` (modified, +19/-6)
+Publish Tidekeep as a runnable One example
+
+**File**: `site/app/(content)/examples/index.tsx` (modified, +11/-3)
 ```diff
-@@ -1,5 +1,7 @@
- import { execFileSync } from 'node:child_process'
- import { existsSync } from 'node:fs'
-+import { mkdtemp, readdir, rm } from 'node:fs/promises'
-+import { tmpdir } from 'node:os'
- import { join, resolve } from 'node:path'
- import { readManifest } from './release'
- 
-@@ -35,15 +37,26 @@ for (const path of targets(pkg.bin))
- for (const path of [...targets(pkg.exports), ...targets(pkg.bin), ...pkg.files])
-   if (!path.includes('*') && !existsSync(join(root, path)))
-     failures.push(`packages/one is missing ${path}`)
--const packResult = JSON.parse(
--  execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], {
-+const packDir = await mkdtemp(join(tmpdir(), 'one-check-pack-'))
-+let files: string[]
-+try {
-+  execFileSync('npm', ['pack', '--ignore-scripts', '--pack-destination', packDir], {
-     cwd: root,
-     encoding: 'utf8',
-     maxBuffer: 64 * 1024 * 1024,
--  }),
--)
--const packed = Array.isArray(packResult) ? packResult[0] : packResult
--const files: string[] = packed.files.map((file: { path: string }) => file.path)
-+  })
-+  const tarball = (await readdir(packDir)).find((entry) => entry.endsWith('.tgz'))
-+  if (!tarball) throw new Error('npm pack produced no tarball')
-+  files = execFileSync('tar', ['-tzf', join(packDir, tarball)], {
-+    encoding: 'utf8',
-+    maxBuffer: 64 * 1024 * 1024,
-+  })
-+    .trim()
-+    .split('\n')
-+    .map((entry) => entry.replace(/^package\//, ''))
-+} finally {
-+  await rm(packDir, { recursive: true, force: true })
+@@ -94,9 +94,17 @@ export default function ExamplesPage() {
+             <section className="examples-span-6 examples-card-shell">
+               <div {...cardHeader}>
+                 <h2 {...h2Style}>Tidekeep 3D</h2>
+-                <Link href="/docs/game" {...docLink}>
+-                  3D &amp; games docs →
+-                </Link>
++                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
++                  <Link href="/docs/game" {...docLink}>
++                    3D &amp; games docs →
++                  </Link>
++                  <a
++                    href="https://github.com/onejs/one/tree/main/site/examples/tidekeep"
++                    {...docLink}
++                  >
++                    View source →
++                  </a>
++                </div>
+               </div>
+               <p {...descStyle}>
+                 Playable 3D WebGPU tower-defense game built on one/game with World ECS, dynamic
+```
+
+**File**: `site/examples/tidekeep/.gitignore` (added, +2/-0)
+```diff
+@@ -0,0 +1,2 @@
++/.one/
++/dist/
+```
+
+**File**: `site/examples/tidekeep/README.md` (added, +19/-0)
+```diff
+@@ -0,0 +1,19 @@
++# Tidekeep
++
++A 3D tower-defense game built with `one/game`. Place towers on the island and protect the lighthouse through each wave.
++
++## Run locally
++
++From the One repository, `cd site/examples/tidekeep`. Install [Bun](https://bun.sh/) and use a browser with WebGPU enabled. The example pins One 3.2.5.
++
++```sh
++curl -fsSL https://onestack.dev/install.sh | ONE_VERSION=3.2.5 sh
++bun install --frozen-lockfile
++bun run dev
++```
++
++Open the address printed by One. Pick a tide, choose **Light the lamp**, then select a tower and click a tile to place it. Use **Send the first wave** to start.
++
++Run `bun run check` to check the source, `bun run build` to build the production server, or `bun run export` to write a static site to `dist/static/`.
++
++The routes and HUD are in `app/` and `components/`. The world, tower and wave rules, and water shaders are in `game/`. You can also play from the [One examples page](https://onestack.dev/examples).
+```
+
+**File**: `site/examples/tidekeep/app/_layout.tsx` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++import { Stack } from 'one'
++
++export default function Layout() {
++  return <Stack screenOptions={{ headerShown: false }} />
 +}
- for (const file of files) if (file.endsWith('.map')) failures.push(`packs ${file}`)
- for (const peer of ['react', 'react-dom', 'scheduler'])
-   if (!files.includes(`dist-lib/node_modules/${peer}/package.json`))
+```
+
+**File**: `site/examples/tidekeep/app/index.tsx` (added, +71/-0)
+```diff
+@@ -0,0 +1,71 @@
++import { useRouter } from 'one'
++import { useState } from 'react'
++import keyArt from '../assets/key-art.webp'
++import { VoyageControls } from '../components/VoyageControls'
++import { levels } from '../game/levels'
++
++export default function Title() {
++  const router = useRouter()
++  const [level, setLevel] = useState<(typeof levels)[number]>(levels[0])
++  return (
++    <main
++      style={{
++        position: 'absolute',
++        inset: 0,
++        backgroundColor: '#1c2350',
++        fontFamily: 'system-ui',
++      }}
++    >
++      <img
++        src={keyArt}
++        alt=""
++        style={{
++          position: 'absolute',
++          inset: 0,
++          width: '100%',
++          height: '100%',
++          objectFit: 'cover',
++        }}
++      />
++      <header
++        style={{
++          position: 'absolute',
++          top: 96,
++          left: 0,
++          right: 0,
++          display: 'flex',
++          flexDirection: 'column',
++          alignItems: 'center',
++          color: '#fff8e8',
++          textShadow: '0 2px 12px rgba(20, 20, 60, 0.6)',
++        }}
++      >
++        <h1 style={{ margin: 0, fontSize: 56, fontWeight: '800', letterSpacing: -1 }}>
++          Tidekeep
++        </h1>
++        <p style={{ margin: 0, fontSize: 17, fontWeight: '600', opacity: 0.9 }}>
++          Keep the light. Outlast the tide.
++        </p>
++      </header>
++      <footer
++        style={{
++          position: 'absolute',
++          bottom: 64,
++          left: 0,
++          right: 0,
++          display: 'flex',
++          flexDirection: 'column',
++          alignItems: 'center',
++          gap: 14,
++        }}
++      >
++        <VoyageControls
++          levels={levels}
++          level={level}
++          onSelect={(id) => setLevel(levels.find((item) => item.id === id) ?? levels[0])}
++          onStart={() => router.push(`/play/${level.id}`)}
++        />
++      </footer>
++    </main>
++  )
++}
+```
+
+**File**: `site/examples/tidekeep/app/play/[level].tsx` (added, +414/-0)
+```diff
+@@ -0,0 +1,414 @@
++import { One, useParams, useRouter } from 'one'
++import { Scene, useResource, useWorldEvent, World } from 'one/game'
++import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
++import bellArt from '../../assets/tower-bell.png'
++import coralArt from '../../assets/tower-coral.png'
++import harpoonArt from '../../assets/tower-harpoon.png'
++import lanternArt from '../../assets/tower-lantern.png'
++import { WaveGlass } from '../../components/WaveGlass'
++import { BoulderReady, DropBoulder } from '../../game/boulder'
++import * as C from '../../game/components'
++import { levels } from '../../game/levels'
++import { towers, upgradeCost, waves } from '../../game/rules'
++import { createTidekeep, towerSpec } from '../../game/tidekeep'
++import type { CSSProperties } from 'one/jsx'
++
++const portraits = [lanternArt, harpoonArt, coralArt, bellArt]
++
++export function generateStaticParams() {
++  return levels.map(({ id }) => ({ level: id }))
++}
++
++const glass: CSSProperties = {
++  backgroundColor: 'rgba(255, 252, 240, 0.22)',
++  backdropFilter: 'blur(18px) saturate(1.6)',
++  border: '1px solid rgba(255, 255, 255, 0.35)',
++  borderRadius: 22,
++  color: '#fffaf0',
++  boxShadow: '0 6px 24px rgba(10, 20, 40, 0.25)',
++  textShadow: '0 1px 3px rgba(20, 30, 50, 0.45)',
++}
++
++function GameButton({
++  label,
++  accessibilityLabel,
++  style,
++  onPress,
++}: {
++  label: string
++  accessibilityLabel?: string
++  style: CSSProperties
++  onPress: () => void
++}) {
++  return (
++    <button
++      type="button"
++      aria-label={accessibilityLabel}
++      onClick={onPress}
++      style={{
++        ...glass,
++        height: 44,
++        padding: 0,
++        display: 'flex',
++        alignItems: 'center',
++        justifyContent: 'center',
++        fontFamily: 'system-ui',
++        fontSize: 16,
++        fontWeight: '700',
++        ...style,
++      }}
++    >
++      {label}
++    </button>
++  )
++}
++
++type GameWorld = ReturnType<typeof World.create>
++
++function Status({ world }: { world: GameWorld }) {
++  const lives = useResource(world, C.Lives)
++  const coins = useResource(world, C.Coins)
++  const wave = useResource(world, C.Wave)
++  const tide = useResource(world, C.Tide)
++  const active = Boolean(useResource(world, C.Running))
++  return (
++    <section
++      style={{
++        ...glass,
++        backgroundColor: 'rgba(25, 30, 56, 0.22)',
++        position: 'absolute',
++        top: 62,
++        left: 12,
++        right: 124,
++        height: 44,
++        padding: '0 11px',
++        display: 'flex',
++        alignItems: 'center',
++        justifyContent: 'space-between',
++        gap: 8,
++        whiteSpace: 'nowrap',
++        fontSize: 14,
++        fontWeight: '700',
++        fontVariantNumeric: 'tabular-nums',
++      }}
++    >
++      <WaveGlass wave={wave} total={waves.length} tide={tide} active={active} />
++      <span style={statusLabel}>♥ {lives}</span>
++      <span style={statusLabel}>◉ {coins}</span>
++      <span style={statusLabel}>
++        Wave {Math.max(0, wave + 1)}/{waves.length}
++      </span>
++      <span style={statusLabel}>Tide {tide}</span>
++    </section>
++  )
++}
++
++const statusLabel: CSSProperties = { position: 'relative', zIndex: 1 }
++
++function TowerTray({
++  world,
++  build,
++  onSelect,
++}: {
++  world: GameWorld
++  build: number
++  onSelect: (kind: number) => void
++}) {
++  const getAffordability = () => {
++    const coins = world.get(C.Coins)
++    return C.towerKinds.reduce(
++      (mask, kind, index) => (coins >= towers[kind].cost ? mask | (1 << index) : mask),
++      0,
++    )
++  }
++  const affordability = useSyncExternalStore(
++    useCallback((change: () => void) => world.watch(C.Coins, change), [world]),
++    getAffordability,
++    getAffordability,
++  )
++  return (
++    <footer
++      style={{
++        position: 'absolute',
++        left: 12,
++        right: 12,
++        bottom: 92,
++        display: 'flex',
++        justifyContent: 'space-between',
++      }}
++    >
++      {C.towerKinds.map((name, kind) => {
++        const active = build === kind
++        const spec = towers[name]
++        return (
++          <button
++            key={name}
++            aria-label={`${spec.name}, ${spec.cost} coins`}
++            onClick={() => {
++              onSelect(active ? -1 : kind)
++              One.Haptics.selection()
++            }}
++            style={{
++              ...glass,
++              width: 88,
++              height: 92,
++              padding: 0,
++              display: 'flex',
++              flexDirection: 'column',
++              alignItems: 'center',
++              justifyContent: 'center',
++              borderRadius: 18,
++              borderWidth: active ? 2 : 1,
++              borderColor: active ? '#ffd27a' : 'rgba(255,255,255,0.35)',
++              backgroundColor: active
++                ? 'rgba(255, 210, 122, 0.32)'
++                : glass.backgroundColor,
++              opacity: affordability & (1 << kind) ? 1 : 0.55,
++            }}
++          >
++           
+```
+
+**File**: `site/examples/tidekeep/app/routes.d.ts` (added, +23/-0)
+```diff
+@@ -0,0 +1,23 @@
++// deno-lint-ignore-file
++/* eslint-disable */
++// biome-ignore: needed import
++import type { OneRouter } from 'one'
++
++declare module 'one' {
++  export namespace OneRouter {
++    export interface __routes<T extends string = string> extends Record<string, unknown> {
++      StaticRoutes: `/`
++      DynamicRoutes: `/play/${OneRouter.SingleRoutePart<T>}`
++      DynamicRouteTemplate: `/play/[level]`
++      IsTyped: true
++      RouteTypes: {
++        "/play/[level]": RouteInfo<{ "level": string }, "/play/[level]">
++      }
++    }
++  }
++}
++
++type RouteInfo<Params extends object, Path extends string> = {
++  Params: Params
++  LoaderProps: import('one').LoaderProps<Params, OneRouter.LoaderSearchParams<Path>>
++}
+\ No newline at end of file
+```
+
+**File**: `site/examples/tidekeep/asset-types.d.ts` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++declare module '*.png' {
++  const source: string
++  export default source
++}
++
++declare module '*.webp' {
++  const source: string
++  export default source
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1369** (2026-12-11): docs(site): combine camera shaders and background frame processing (@natew)
+- **PR #1368** (2026-12-11): feat(site): link Tidekeep from its release-exported examples/ folder (@natew)
+- **PR #1367** (2026-12-11): feat(site): label One as alpha and rank platforms on the status page (@natew)
+- **PR #1365** (2026-12-10): Publish Tidekeep as a runnable One example (@natew)
 - **PR #1345** (2026-12-09): fix(site): prevent dark-mode white flash during Safari load and hydration (@natew)
 - **PR #1331** (2026-12-07): fix(ci): retry hung axe describe-ui calls in warm-shortcuts (@natew)
-- **PR #1330** (2026-12-06): Remove One’s native Zero implementation (@natew)
-- **PR #1329** (2026-12-05): fix(deps): pin cross-spawn 7.1.1 and ws 8.23.0 for new audit advisories (@natew)
-- **PR #1328** (2026-12-05): fix(one-ios): lay out presented sheet content at its size before the first frame (@natew)
-- **PR #1317** (2026-11-27): Use precompiled One libraries in iOS native tests (@natew)
 
 ---
 
@@ -1813,40 +2285,57 @@ Team-Machine-Model: gemini-4-neon
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in _layout.tsx
+## X. Empirical Invariant Guard in guides-camera-effects.mdx
 
 **RULE**:
-When implementing operations in `site/app/_layout.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in onejs/one. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `site/data/docs/guides-camera-effects.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in onejs/one. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3092ad83`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `84609c7d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `site/app/_layout.tsx`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `site/data/docs/guides-camera-effects.mdx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-import {
-  MetaTheme,
-  SCHEME_BOOTSTRAP_SCRIPT,
-  SchemeProvider,
-} from '~/features/theme/scheme'
-        <meta name="color-scheme" content="light dark" />
-        <script
-          suppressHydrationWarning
-          dangerouslySetInnerHTML={{ __html: SCHEME_BOOTSTRAP_SCRIPT }}
-        />
+---
+title: Camera effects and background frame processing
+description: Build a live highlight warning on iOS and Android with a camera shader and a JavaScript worker that counts bright pixels.
+---
+
+Point the camera at a sunny window. Diagonal stripes show you **where** the picture is close to white. A meter below the preview tells you **how much** of the frame is bright. Move away from the window and watch both change.
+
+Use a [camera preview](/native/camera) inside `UI.ShaderEffect` for the stripes. The GPU can color every pixel as the preview moves. Use a [background function](/native/background-computation) for the meter. It reads a small copy of the camera image and sends one number back to React.
+
+## Ask for camera access
+
+Add a usage description under `native.app` in your One config, then rebuild the native app. One uses it for the iOS permission prompt and adds the camera permission on Android.
+
+```ts fileName=one.config.ts
+import type { OneProjectOptions } from 'one'
+
+export default {
+  app: { name: 'LightMeter' },
+  native: {
+    app: {
+      imagePicker: { camera: 'Show bright areas in the camera preview.' },
+    },
+  },
+} satisfies OneProjectOptions
+```
+
+## Measure the fr
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-import { MetaTheme, SchemeProvider } from '~/features/theme/scheme'
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3092ad83` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `84609c7d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

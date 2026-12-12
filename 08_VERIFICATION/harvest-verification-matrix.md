@@ -18342,3 +18342,9 @@
 | `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T08:28:26.568Z` | `hf-bingsu-adetailer` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-C7FC4F49` [Domain F] | Yes (`8a7403c1...`) |
 | `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T08:29:15.843Z` | `linkerd-linkerd2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-75E28667` [Domain H] | Yes (`0e761c8f...`) |
 | `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T08:30:12.261Z` | `linkerd-linkerd2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-2FD2CE74` [Domain K] | Yes (`d52b66e8...`) |
+| `CYCLE-20261212-6I78` | `2026-12-12T08:45:31.940Z` | `onejs/one` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/onejs-one-learnings.md` | Yes (`d206eea7...`) |
+| `CYCLE-20261212-86PK` | `2026-12-12T08:46:50.360Z` | `lilylilith/QI_2.1_AnyAngle` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13642, Rule 13643` | Yes (`b55582ec...`) |
+| `CYCLE-20261212-89RX` | `2026-12-12T08:46:54.333Z` | `opentofu/opentofu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13644, Rule 13645, Rule 13646` | Yes (`4a670d6d...`) |
+| `CYCLE-20261212-A3SN` | `2026-12-12T08:48:19.895Z` | `massCodeIO/massCode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13647` | Yes (`0b84f538...`) |
+| `CYCLE-20261212-ANIX` | `2026-12-12T08:48:45.465Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13648, Rule 13649, Rule 13650` | Yes (`b947ede3...`) |
+| `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T08:49:30.455Z` | `masscodeio-masscode` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-B0E7892B` [Domain L] | Yes (`4c5a4987...`) |

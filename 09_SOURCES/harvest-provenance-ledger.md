@@ -18375,3 +18375,9 @@ Every entry in this ledger must capture:
 | `learn-dom-f-c7fc4f49` | `project://hf-bingsu-adetailer` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md` | 2026-12-12T08:28:26.568Z |
 | `learn-dom-h-75e28667` | `project://linkerd-linkerd2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md` | 2026-12-12T08:29:15.843Z |
 | `learn-dom-k-2fd2ce74` | `project://linkerd-linkerd2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md` | 2026-12-12T08:30:12.261Z |
+| `learn-github-onejs-one` | `https://github.com/onejs/one` | `24f6d7fd` | Multi-dimensional audit evidence | 2026-12-12T08:45:31.946Z |
+| `learn-huggingface-lilylilith-qi_2-1_anyangle` | `https://huggingface.co/lilylilith/QI_2.1_AnyAngle` | `hf-lilylil` | Multi-dimensional audit evidence | 2026-12-12T08:46:50.365Z |
+| `learn-github-opentofu-opentofu` | `https://github.com/opentofu/opentofu` | `7b2d2de4` | Multi-dimensional audit evidence | 2026-12-12T08:46:54.339Z |
+| `learn-github-masscodeio-masscode` | `https://github.com/massCodeIO/massCode` | `75f55965` | Multi-dimensional audit evidence | 2026-12-12T08:48:19.901Z |
+| `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `3526e33f` | Multi-dimensional audit evidence | 2026-12-12T08:48:45.470Z |
+| `learn-dom-l-b0e7892b` | `project://masscodeio-masscode` | `75f55965` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/masscodeio-masscode-learnings.md` | 2026-12-12T08:49:30.455Z |

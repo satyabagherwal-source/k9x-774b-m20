@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T08:30:21.568Z",
-  "total_verified_learnings": 9295,
+  "last_updated": "2026-12-12T08:49:38.932Z",
+  "total_verified_learnings": 9296,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34472,
+  "total_items": 34502,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216562,8 +216562,8 @@
       "slug": "opentofu-opentofu",
       "platform": "github",
       "source_url": "https://github.com/opentofu/opentofu",
-      "source_version": "eaf1c034",
-      "content_hash": "3ca18641c7a71621773931e561c016ee6b5de32c22a7c1764138f0d304735181",
+      "source_version": "7b2d2de4",
+      "content_hash": "4a670d6d47072b73fec5a49a9d0fb3bee6f6f7a827b1c8548cdace5990e76883",
       "dossier_path": "07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
       "promoted_rules": [
@@ -216651,6 +216651,21 @@
           "number": 13362,
           "title": "tofu test now fails and exits non-zero when resource cleanup fails.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13644,
+          "title": "File-Or-Literal Ambiguity Consolidation Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13645,
+          "title": "Mutating Callback In-Memory State Isolation Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13646,
+          "title": "Dynamic Token Renewal Boundary Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216658,7 +216673,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T13:39:18.292Z",
+      "verified_at": "2026-12-12T08:46:53.903Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216700,10 +216715,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-architecture-intelligence-opentofu-opentofu-core-invariants.md",
       "title": "Architecture Intelligence: opentofu/opentofu Core Invariants",
       "repository": "opentofu/opentofu",
-      "source_version": "eaf1c034",
-      "content_hash": "e3e73a4b14ce5b1d429c7efe710f94cba3511fa575f624480731d04c29d63e79",
+      "source_version": "7b2d2de4",
+      "content_hash": "a34c54191ccedbcdfe10b296dd8b8e3e803f93efcacec8aec1b7434d9364b59f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T13:39:19.270Z"
+      "persisted_at": "2026-12-12T08:46:55.840Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu",
@@ -216712,10 +216727,10 @@
       "relative_path": "08_VERIFICATION/opentofu-opentofu-verification-protocol-empirical-defect-shield-for-opentofu-ope.md",
       "title": "Verification Protocol: Empirical Defect Shield for opentofu/opentofu",
       "repository": "opentofu/opentofu",
-      "source_version": "eaf1c034",
-      "content_hash": "80fc8822847005489712e9b99b29f50b9d5d3d069c146c0dc1fc97d938b38f07",
+      "source_version": "7b2d2de4",
+      "content_hash": "13e000e9addc8f406883a0baf1f710ad522f9f4a966800aaac1cbd0d937650e3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T13:39:19.538Z"
+      "persisted_at": "2026-12-12T08:46:56.566Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants",
@@ -239556,16 +239571,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/lilylilith/QI_2.1_AnyAngle",
       "source_version": "hf-lilylilith-qi_2.1_anyangle",
-      "content_hash": "d3b807d873924b933af40bdb41bff2e6eca80ef75d14e3b7eeba5dc437ccae6c",
+      "content_hash": "b55582ec3195b626c135c63b2afbe334d93e83c38ca6a89eacea2331624f0fb8",
       "dossier_path": "07_PROJECT_LEARNING/hf-lilylilith-qi_2.1_anyangle-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-lilylilith-qi_2.1_anyangle-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 13642,
+          "title": "Dual-Stream Image Token Slot Disambiguation Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13643,
+          "title": "Extrinsic Coordinate Normalization Invariant for 3D Proxy Pipelines",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T07:03:34.566Z",
+      "verified_at": "2026-12-12T08:46:49.872Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248112,8 +248138,8 @@
       "slug": "genkit-ai-genkit",
       "platform": "github",
       "source_url": "https://github.com/genkit-ai/genkit",
-      "source_version": "872e7c26",
-      "content_hash": "1889428bc381a5259b69093b9f7e187294449abe5d32b007c251ba3637cf01a5",
+      "source_version": "3526e33f",
+      "content_hash": "b947ede3fcc771709eea5afccf228c0b211b750547c833d56329333d6025f3e9",
       "dossier_path": "07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md",
       "promoted_rules": [
@@ -248201,6 +248227,21 @@
           "number": 13284,
           "title": "js/plugins/mcp): convert all MCP content blocks in prompts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13648,
+          "title": "Zero-Byte Stream Write Drain Sentinel Before Process Termination",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13649,
+          "title": "Dual-Condition Types Nesting in CommonJS-Declared Hybrid Manifests",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13650,
+          "title": "Strict Numeric String Boundary Validation for Subprocess CLI Arguments",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248208,7 +248249,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T05:52:37.413Z",
+      "verified_at": "2026-12-12T08:48:44.979Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248250,10 +248291,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-genkit-ai-genkit-technical-construction-intelligence-genkit-ai-genkit-core-invar.md",
       "title": "Technical Construction Intelligence: genkit-ai/genkit Core Invariants",
       "repository": "genkit-ai/genkit",
-      "source_version": "c99ffed8",
-      "content_hash": "49ea3c9fcd4f6daca73d829294a49a6521d5ee71d162f8c40dec2096e67e2ba3",
+      "source_version": "3526e33f",
+      "content_hash": "a9201e2bc579afd212731c1cac029af6f53bc2f3f298d7a982cb11feca9b6747",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T05:19:08.988Z"
+      "persisted_at": "2026-12-12T08:48:46.977Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-genkit-ai-genkit": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-genkit-ai-genkit",
@@ -248262,10 +248303,10 @@
       "relative_path": "08_VERIFICATION/genkit-ai-genkit-verification-protocol-empirical-defect-shield-for-genkit-ai-gen.md",
       "title": "Verification Protocol: Empirical Defect Shield for genkit-ai/genkit",
       "repository": "genkit-ai/genkit",
-      "source_version": "872e7c26",
-      "content_hash": "95afa04ba6407b7769d6ac7292848b6172b70f64e095c413369ffe01f310f4d8",
+      "source_version": "3526e33f",
+      "content_hash": "aaa41e2f4d399ce6ba31073cdebc189d35cd889ee6a1b7c7a7fbe6b389dd9249",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T05:52:38.645Z"
+      "persisted_at": "2026-12-12T08:48:47.717Z"
     },
     "candidate_directive-theytothem-avoid-flagging-coordinating-conjunction-for-they": {
       "item_id": "candidate_directive-theytothem-avoid-flagging-coordinating-conjunction-for-they",
@@ -249115,8 +249156,8 @@
       "slug": "onejs-one",
       "platform": "github",
       "source_url": "https://github.com/onejs/one",
-      "source_version": "ab8fb99e",
-      "content_hash": "0a724cc29da7599bcc195c97eb809a0c85c253e91f1821a6a0ca00edc5460308",
+      "source_version": "24f6d7fd",
+      "content_hash": "d206eea79578e50a108e95ce6ccf25eebbb3377bfecf3ecbdd577a78bc1fc1a4",
       "dossier_path": "07_PROJECT_LEARNING/onejs-one-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/onejs-one-learnings.md",
       "promoted_rules": [
@@ -249161,7 +249202,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T05:52:31.007Z",
+      "verified_at": "2026-12-12T08:45:31.519Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249215,10 +249256,10 @@
       "relative_path": "08_VERIFICATION/onejs-one-verification-protocol-empirical-defect-shield-for-onejs-one.md",
       "title": "Verification Protocol: Empirical Defect Shield for onejs/one",
       "repository": "onejs/one",
-      "source_version": "ab8fb99e",
-      "content_hash": "4752b7b3b41b2e98eba8f3f3c5bc31d2a6943cd91cd97de70e9c1b41486817f0",
+      "source_version": "24f6d7fd",
+      "content_hash": "2faaacd4f1f543aacb4f51259f8437b5d24041b7f8690f9867d07686488656d2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T05:52:32.393Z"
+      "persisted_at": "2026-12-12T08:45:33.747Z"
     },
     "learn-github-duckdb-duckdb": {
       "learning_id": "learn-github-duckdb-duckdb",
@@ -249428,9 +249469,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for onejs-one-learnings",
       "repository": "onejs-one-learnings",
       "source_version": "HEAD",
-      "content_hash": "1f00465467f6b7df2a83b1b0538b7dab27e8972020f757f8f9dfa4b104fdedf9",
+      "content_hash": "55f049e423e964972d5d754e6062c039d8a9feeb8d3cabf4f3e2fdf93bdfbca9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T05:53:20.297Z"
+      "persisted_at": "2026-12-12T08:49:35.974Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-learnings-core-invariants",
@@ -292363,9 +292404,9 @@
       "title": "Architecture Intelligence: opentofu-opentofu-learnings Core Invariants",
       "repository": "opentofu-opentofu-learnings",
       "source_version": "HEAD",
-      "content_hash": "9c18990dc50cd67c087c547a012e35d73d187441eb0db329e33eb2110d3328fa",
+      "content_hash": "f94c7627f540fb42cad2029b4734058476fe66896418c8894ea10896011ed9ea",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T13:39:32.958Z"
+      "persisted_at": "2026-12-12T08:49:38.144Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu-learnings",
@@ -292375,9 +292416,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for opentofu-opentofu-learnings",
       "repository": "opentofu-opentofu-learnings",
       "source_version": "HEAD",
-      "content_hash": "1fa921d07abc9b5a7c697d79c5609afe657d45dd4ac62914f6b2bba4bc839bcc",
+      "content_hash": "34e903bf3bc76ac3945f7375720990408a9d131d831c04f83f7244a5a00fe58f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T13:39:33.212Z"
+      "persisted_at": "2026-12-12T08:49:38.932Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16",
@@ -311569,10 +311610,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-onejs-one-technical-construction-intelligence-onejs-one-core-invariants.md",
       "title": "Technical Construction Intelligence: onejs/one Core Invariants",
       "repository": "onejs/one",
-      "source_version": "78627c14",
-      "content_hash": "a8eb759756aa3f24a511a65846444fef88c99fcc46a4695c536eb1d4ef8f9a7b",
+      "source_version": "24f6d7fd",
+      "content_hash": "890b015d8a5be618a61488d118a5e186eec4fdc25a5e52782b0d79afc112cc20",
       "domain_letter": "H",
-      "persisted_at": "2026-11-19T05:24:29.694Z"
+      "persisted_at": "2026-12-12T08:45:32.950Z"
     },
     "rule-9335": {
       "learning_id": "rule-9335",
@@ -311646,9 +311687,9 @@
       "title": "Technical Construction Intelligence: onejs-one-learnings Core Invariants",
       "repository": "onejs-one-learnings",
       "source_version": "HEAD",
-      "content_hash": "e9436a05457d5e39c585d6fe4baf266ce5c226768ca3940c714f8ff8f21e8110",
+      "content_hash": "7a124c0a1cd7dac938508e174180362edf6a078af93036f58545f33fa0af404f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-19T05:24:39.205Z"
+      "persisted_at": "2026-12-12T08:49:35.240Z"
     },
     "rule-9337": {
       "learning_id": "rule-9337",
@@ -481194,6 +481235,405 @@
       "content_hash": "da16b65c3b8e61e8b4f3321990129bc069c335e7eda6bfe6788d8f6fa907b88d",
       "domain_letter": "K",
       "persisted_at": "2026-12-12T08:28:30.177Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-guides-camera-effects-mdx": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-guides-camera-effects-mdx",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BPL5-empirical-invariant-guard-in-guides-camera-effects-mdx.md",
+      "title": "Empirical Invariant Guard in guides-camera-effects.mdx",
+      "repository": "onejs-one-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ffbb728c178e52ee89d9c95b71f4a301f3ee321663e34f9b87396290e5ac1521",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-12T08:49:34.811Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-onejs-one": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-onejs-one",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/onejs-one-skill-operational-integration-playbook-for-onejs-one.md",
+      "title": "Skill: Operational & Integration Playbook for onejs/one",
+      "repository": "onejs/one",
+      "source_version": "24f6d7fd",
+      "content_hash": "a6a077362a917f422b4622c7772f192214bff689b21198316e25b8ad1a067a55",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T08:45:33.322Z"
+    },
+    "rule-13642": {
+      "learning_id": "rule-13642",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13642,
+      "title": "Dual-Stream Image Token Slot Disambiguation Invariant",
+      "source_url": "https://huggingface.co/lilylilith/QI_2.1_AnyAngle",
+      "source_version": "hf-lilylilith-qi_2.1_anyangle",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T08:46:49.872Z"
+    },
+    "rule-13643": {
+      "learning_id": "rule-13643",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13643,
+      "title": "Extrinsic Coordinate Normalization Invariant for 3D Proxy Pipelines",
+      "source_url": "https://huggingface.co/lilylilith/QI_2.1_AnyAngle",
+      "source_version": "hf-lilylilith-qi_2.1_anyangle",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T08:46:49.872Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-lilylilith-qi_2-1_anyangle-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-lilylilith-qi_2-1_anyangle-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-lilylilith-qi_2-1_anyangle-technical-construction-intelligence-lilylilith-qi_.md",
+      "title": "Technical Construction Intelligence: lilylilith/QI_2.1_AnyAngle Core Invariants",
+      "repository": "lilylilith/QI_2.1_AnyAngle",
+      "source_version": "hf-lilylilith-qi_2.1_anyangle",
+      "content_hash": "ba25ee704c07c4dbb83ae04742f24359ce0b73f95515d7a86aa74ab5500ce72e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T08:46:51.118Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-lilylilith-qi_2-1_anyangle": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lilylilith-qi_2-1_anyangle",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-lilylilith-qi_2-1_anyangle-verification-protocol-empirical-defect-shield-for-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for lilylilith/QI_2.1_AnyAngle",
+      "repository": "lilylilith/QI_2.1_AnyAngle",
+      "source_version": "hf-lilylilith-qi_2.1_anyangle",
+      "content_hash": "651b9581bdde90a0bf09d7d92a56da931a7e2eabe1505dab87c85f85231e0657",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T08:46:51.456Z"
+    },
+    "rule-13644": {
+      "learning_id": "rule-13644",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13644,
+      "title": "File-Or-Literal Ambiguity Consolidation Invariant",
+      "source_url": "https://github.com/opentofu/opentofu",
+      "source_version": "7b2d2de4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T08:46:53.903Z"
+    },
+    "rule-13645": {
+      "learning_id": "rule-13645",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13645,
+      "title": "Mutating Callback In-Memory State Isolation Invariant",
+      "source_url": "https://github.com/opentofu/opentofu",
+      "source_version": "7b2d2de4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T08:46:53.903Z"
+    },
+    "rule-13646": {
+      "learning_id": "rule-13646",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13646,
+      "title": "Dynamic Token Renewal Boundary Invariant",
+      "source_url": "https://github.com/opentofu/opentofu",
+      "source_version": "7b2d2de4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T08:46:53.903Z"
+    },
+    "candidate_directive-file-or-literal-ambiguity-consolidation-invariant": {
+      "item_id": "candidate_directive-file-or-literal-ambiguity-consolidation-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BR89-file-or-literal-ambiguity-consolidation-invariant.md",
+      "title": "File-Or-Literal Ambiguity Consolidation Invariant",
+      "repository": "opentofu-opentofu-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8873b74a5d00b98b89cf081ed4866f712522df7b16958e137efb8ab7bc308000",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T08:49:36.923Z"
+    },
+    "candidate_directive-mutating-callback-in-memory-state-isolation-invariant": {
+      "item_id": "candidate_directive-mutating-callback-in-memory-state-isolation-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BR8A-mutating-callback-in-memory-state-isolation-invariant.md",
+      "title": "Mutating Callback In-Memory State Isolation Invariant",
+      "repository": "opentofu-opentofu-learnings",
+      "source_version": "HEAD",
+      "content_hash": "277ac3d7303e0917f5c5a67dc7dcd7fb4b58c8291f57df6fbedf89ffc0d1ad3b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T08:49:37.348Z"
+    },
+    "candidate_directive-dynamic-token-renewal-boundary-invariant": {
+      "item_id": "candidate_directive-dynamic-token-renewal-boundary-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BR8A-dynamic-token-renewal-boundary-invariant.md",
+      "title": "Dynamic Token Renewal Boundary Invariant",
+      "repository": "opentofu-opentofu-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f66b46cfc06834134b6cc6796af62daf9fee486e8014a6107361b8b732c548d1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T08:49:37.776Z"
+    },
+    "agent_contract-agent-contract-opentofu-opentofu-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-opentofu-opentofu-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/opentofu-opentofu-agent-contract-opentofu-opentofu-autonomous-specialist-persona.md",
+      "title": "Agent Contract: opentofu/opentofu Autonomous Specialist Persona",
+      "repository": "opentofu/opentofu",
+      "source_version": "7b2d2de4",
+      "content_hash": "ac02da6c9f86dbe02a3986a67291f02ba384989896f8767f12d069dd4bb2079f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T08:46:56.182Z"
+    },
+    "learn-github-masscodeio-masscode": {
+      "learning_id": "learn-github-masscodeio-masscode",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "massCodeIO/massCode",
+      "repository": "massCodeIO/massCode",
+      "slug": "masscodeio-masscode",
+      "platform": "github",
+      "source_url": "https://github.com/massCodeIO/massCode",
+      "source_version": "75f55965",
+      "content_hash": "0b84f53861f73c02a2128f2ba5dd5827788d9b85a1921709dded8f83856191b2",
+      "dossier_path": "07_PROJECT_LEARNING/masscodeio-masscode-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/masscodeio-masscode-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 13647,
+          "title": "write vault files atomically to avoid truncation on failure",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-12T08:48:19.403Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-13647": {
+      "learning_id": "rule-13647",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13647,
+      "title": "write vault files atomically to avoid truncation on failure",
+      "source_url": "https://github.com/massCodeIO/massCode",
+      "source_version": "75f55965",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T08:48:19.403Z"
+    },
+    "candidate_directive-write-vault-files-atomically-to-avoid-truncation-on-failure": {
+      "item_id": "candidate_directive-write-vault-files-atomically-to-avoid-truncation-on-failure",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A44D-write-vault-files-atomically-to-avoid-truncation-on-failure.md",
+      "title": "write vault files atomically to avoid truncation on failure",
+      "repository": "massCodeIO/massCode",
+      "source_version": "75f55965",
+      "content_hash": "2d083bb071099436c86ea29c0344c4955afaf3a97e4b5c4cd5942b1dd36ed3c6",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-12T08:48:20.325Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-masscodeio-masscode-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-masscodeio-masscode-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-masscodeio-masscode-technical-construction-intelligence-masscodeio-masscode-core.md",
+      "title": "Technical Construction Intelligence: massCodeIO/massCode Core Invariants",
+      "repository": "massCodeIO/massCode",
+      "source_version": "75f55965",
+      "content_hash": "ba6691c0f106b56a5e4fcc17b458edf8253fdabda7922b526e968eab539736bf",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T08:48:20.757Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-masscodeio-masscode": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-masscodeio-masscode",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/masscodeio-masscode-verification-protocol-empirical-defect-shield-for-masscodeio.md",
+      "title": "Verification Protocol: Empirical Defect Shield for massCodeIO/massCode",
+      "repository": "massCodeIO/massCode",
+      "source_version": "75f55965",
+      "content_hash": "87de6ec3137dff7053b5c4d874c398f0ff156204e621bcc247e6af2b94b15c0f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T08:48:21.148Z"
+    },
+    "rule-13648": {
+      "learning_id": "rule-13648",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13648,
+      "title": "Zero-Byte Stream Write Drain Sentinel Before Process Termination",
+      "source_url": "https://github.com/genkit-ai/genkit",
+      "source_version": "3526e33f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T08:48:44.979Z"
+    },
+    "rule-13649": {
+      "learning_id": "rule-13649",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13649,
+      "title": "Dual-Condition Types Nesting in CommonJS-Declared Hybrid Manifests",
+      "source_url": "https://github.com/genkit-ai/genkit",
+      "source_version": "3526e33f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T08:48:44.979Z"
+    },
+    "rule-13650": {
+      "learning_id": "rule-13650",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13650,
+      "title": "Strict Numeric String Boundary Validation for Subprocess CLI Arguments",
+      "source_url": "https://github.com/genkit-ai/genkit",
+      "source_version": "3526e33f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T08:48:44.979Z"
+    },
+    "candidate_directive-zero-byte-stream-write-drain-sentinel-before-process-termination": {
+      "item_id": "candidate_directive-zero-byte-stream-write-drain-sentinel-before-process-termination",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ANU7-zero-byte-stream-write-drain-sentinel-before-process-termination.md",
+      "title": "Zero-Byte Stream Write Drain Sentinel Before Process Termination",
+      "repository": "genkit-ai/genkit",
+      "source_version": "3526e33f",
+      "content_hash": "e533879afced90255de251ac9c52c0523a14c0bdd51ca0918a7dafdaefc8adfd",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T08:48:45.874Z"
+    },
+    "candidate_directive-dual-condition-types-nesting-in-commonjs-declared-hybrid-manifests": {
+      "item_id": "candidate_directive-dual-condition-types-nesting-in-commonjs-declared-hybrid-manifests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ANU8-dual-condition-types-nesting-in-commonjs-declared-hybrid-manifests.md",
+      "title": "Dual-Condition Types Nesting in CommonJS-Declared Hybrid Manifests",
+      "repository": "genkit-ai/genkit",
+      "source_version": "3526e33f",
+      "content_hash": "121b4cb880997f56f1058d8f606d64362a99bb42b2eb73a81f0d895a583128b6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T08:48:46.292Z"
+    },
+    "candidate_directive-strict-numeric-string-boundary-validation-for-subprocess-cli-arguments": {
+      "item_id": "candidate_directive-strict-numeric-string-boundary-validation-for-subprocess-cli-arguments",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ANU8-strict-numeric-string-boundary-validation-for-subprocess-cli-arguments.md",
+      "title": "Strict Numeric String Boundary Validation for Subprocess CLI Arguments",
+      "repository": "genkit-ai/genkit",
+      "source_version": "3526e33f",
+      "content_hash": "184832261b390b96ca03839071248c21835e87565155e11cd7475f30be91b74f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T08:48:46.632Z"
+    },
+    "agent_contract-agent-contract-genkit-ai-genkit-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-genkit-ai-genkit-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/genkit-ai-genkit-agent-contract-genkit-ai-genkit-autonomous-specialist-persona.md",
+      "title": "Agent Contract: genkit-ai/genkit Autonomous Specialist Persona",
+      "repository": "genkit-ai/genkit",
+      "source_version": "3526e33f",
+      "content_hash": "e8aea83d9d68ea24aec7b07f81a911e757c2475f4dea116490d4e02af1520f73",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T08:48:47.303Z"
+    },
+    "candidate_directive-storage-write-vault-files-atomically-to-avoid-truncation-on-failure": {
+      "item_id": "candidate_directive-storage-write-vault-files-atomically-to-avoid-truncation-on-failure",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BNP8-storage-write-vault-files-atomically-to-avoid-truncation-on-failure.md",
+      "title": "storage): write vault files atomically to avoid truncation on failure",
+      "repository": "masscodeio-masscode-learnings",
+      "source_version": "HEAD",
+      "content_hash": "064f3bc2b63cafdc7130adc089c43c98504c9eafb17627154d8df999423c82e3",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-12T08:49:32.369Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-masscodeio-masscode-learnings-core-invariant": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-masscodeio-masscode-learnings-core-invariant",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-masscodeio-masscode-learnings-technical-construction-intelligence-masscodeio-mas.md",
+      "title": "Technical Construction Intelligence: masscodeio-masscode-learnings Core Invariants",
+      "repository": "masscodeio-masscode-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5d194e818f649f85409972439139b96b81761143de279967c9eac7deb6555883",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T08:49:32.780Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-masscodeio-masscode-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-masscodeio-masscode-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/masscodeio-masscode-learnings-verification-protocol-empirical-defect-shield-for-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for masscodeio-masscode-learnings",
+      "repository": "masscodeio-masscode-learnings",
+      "source_version": "HEAD",
+      "content_hash": "554d0cc5073b4c92e852c07e7f7b0f8d245d1fd6ad0389303c7f0c194736a571",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T08:49:33.138Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-onejs-one-learnings": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-onejs-one-learnings",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/onejs-one-learnings-skill-operational-integration-playbook-for-onejs-one-learnin.md",
+      "title": "Skill: Operational & Integration Playbook for onejs-one-learnings",
+      "repository": "onejs-one-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4a82cd9fa8daeff1b37ebadf7bd4be86f406805ff7d01feebfd271f0fe481d8f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T08:49:35.648Z"
+    },
+    "agent_contract-agent-contract-opentofu-opentofu-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-opentofu-opentofu-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/opentofu-opentofu-learnings-agent-contract-opentofu-opentofu-learnings-autonomou.md",
+      "title": "Agent Contract: opentofu-opentofu-learnings Autonomous Specialist Persona",
+      "repository": "opentofu-opentofu-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ee07179823186b8471c2466ec2fb280bbc554dfb50690a6bca432fede63c5ea8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T08:49:38.560Z"
     }
   },
   "ai-builder-brain": {

@@ -5908,3 +5908,7 @@ https://github.com/pierridotite/mobile-agent-testers
 # --- Automatically Discovered by AI Scout Engine [2026-12-12T07:53:37.295Z] ---
 # [FULLSTACK-UI] kuratlielia/uiarc (965 score) - Arc Library: free, open source React components with calm motion. Copy the code 
 https://github.com/kuratlielia/uiarc
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-12T08:45:12.215Z] ---
+# [AI-AGENTS] massCodeIO/massCode (3913 score) - Local-first Markdown developer workspace: code snippets, linked notes, HTTP/Grap
+https://github.com/massCodeIO/massCode

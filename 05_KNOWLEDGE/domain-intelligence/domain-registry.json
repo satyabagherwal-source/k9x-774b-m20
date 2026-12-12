@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T08:30:21.118Z",
-  "total_records": 3896,
+  "last_updated": "2026-12-12T08:49:38.144Z",
+  "total_records": 3900,
   "domains": {
     "A": {
       "total": 40,
@@ -2258,7 +2258,7 @@
       ]
     },
     "H": {
-      "total": 999,
+      "total": 1002,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3258,7 +3258,10 @@
         "domain_intelligence-technical-construction-intelligence-hf-sentence-transformers-paraphrase-multilin",
         "domain_intelligence-technical-construction-intelligence-bingsu-adetailer-core-invariants",
         "domain_intelligence-technical-construction-intelligence-hf-bingsu-adetailer-learnings-core-invariant",
-        "DOM-H-75E28667"
+        "DOM-H-75E28667",
+        "domain_intelligence-technical-construction-intelligence-lilylilith-qi_2-1_anyangle-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-masscodeio-masscode-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-masscodeio-masscode-learnings-core-invariant"
       ]
     },
     "I": {
@@ -3893,7 +3896,7 @@
       ]
     },
     "L": {
-      "total": 62,
+      "total": 63,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -3956,7 +3959,8 @@
         "DOM-L-B2C84E37",
         "domain_intelligence-deployment-operations-intelligence-kuddev-pebrel-core-invariants",
         "DOM-L-5EA58618",
-        "domain_intelligence-deployment-operations-intelligence-kuddev-pebrel-learnings-core-invariants"
+        "domain_intelligence-deployment-operations-intelligence-kuddev-pebrel-learnings-core-invariants",
+        "DOM-L-B0E7892B"
       ]
     },
     "M": {
@@ -12207,8 +12211,8 @@
       "title": "Architecture Intelligence: opentofu/opentofu Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-architecture-intelligence-opentofu-opentofu-core-invariants.md",
       "repository": "opentofu/opentofu",
-      "content_hash": "e3e73a4b14ce5b1d429c7efe710f94cba3511fa575f624480731d04c29d63e79",
-      "created_at": "2026-12-10T13:39:19.270Z"
+      "content_hash": "a34c54191ccedbcdfe10b296dd8b8e3e803f93efcacec8aec1b7434d9364b59f",
+      "created_at": "2026-12-12T08:46:55.840Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants",
@@ -19766,8 +19770,8 @@
       "title": "Technical Construction Intelligence: genkit-ai/genkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-genkit-ai-genkit-technical-construction-intelligence-genkit-ai-genkit-core-invar.md",
       "repository": "genkit-ai/genkit",
-      "content_hash": "49ea3c9fcd4f6daca73d829294a49a6521d5ee71d162f8c40dec2096e67e2ba3",
-      "created_at": "2026-12-09T05:19:08.988Z"
+      "content_hash": "a9201e2bc579afd212731c1cac029af6f53bc2f3f298d7a982cb11feca9b6747",
+      "created_at": "2026-12-12T08:48:46.977Z"
     },
     "domain_intelligence-quality-verification-intelligence-automattic-harper-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-automattic-harper-learnings-core-invariants",
@@ -29813,8 +29817,8 @@
       "title": "Architecture Intelligence: opentofu-opentofu-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-learnings-architecture-intelligence-opentofu-opentofu-learning.md",
       "repository": "opentofu-opentofu-learnings",
-      "content_hash": "9c18990dc50cd67c087c547a012e35d73d187441eb0db329e33eb2110d3328fa",
-      "created_at": "2026-12-10T13:39:32.958Z"
+      "content_hash": "f94c7627f540fb42cad2029b4734058476fe66896418c8894ea10896011ed9ea",
+      "created_at": "2026-12-12T08:49:38.144Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-core",
@@ -34585,8 +34589,8 @@
       "title": "Technical Construction Intelligence: onejs/one Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-onejs-one-technical-construction-intelligence-onejs-one-core-invariants.md",
       "repository": "onejs/one",
-      "content_hash": "a8eb759756aa3f24a511a65846444fef88c99fcc46a4695c536eb1d4ef8f9a7b",
-      "created_at": "2026-11-19T05:24:29.694Z"
+      "content_hash": "890b015d8a5be618a61488d118a5e186eec4fdc25a5e52782b0d79afc112cc20",
+      "created_at": "2026-12-12T08:45:32.950Z"
     },
     "domain_intelligence-technical-construction-intelligence-onejs-one-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onejs-one-learnings-core-invariants",
@@ -34594,8 +34598,8 @@
       "title": "Technical Construction Intelligence: onejs-one-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-onejs-one-learnings-technical-construction-intelligence-onejs-one-learnings-core.md",
       "repository": "onejs-one-learnings",
-      "content_hash": "e9436a05457d5e39c585d6fe4baf266ce5c226768ca3940c714f8ff8f21e8110",
-      "created_at": "2026-11-19T05:24:39.205Z"
+      "content_hash": "7a124c0a1cd7dac938508e174180362edf6a078af93036f58545f33fa0af404f",
+      "created_at": "2026-12-12T08:49:35.240Z"
     },
     "domain_intelligence-quality-verification-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-duckdb-duckdb-core-invariants",
@@ -68632,6 +68636,75 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-12T08:30:12.175Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-lilylilith-qi_2-1_anyangle-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-lilylilith-qi_2-1_anyangle-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: lilylilith/QI_2.1_AnyAngle Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-lilylilith-qi_2-1_anyangle-technical-construction-intelligence-lilylilith-qi_.md",
+      "repository": "lilylilith/QI_2.1_AnyAngle",
+      "content_hash": "ba25ee704c07c4dbb83ae04742f24359ce0b73f95515d7a86aa74ab5500ce72e",
+      "created_at": "2026-12-12T08:46:51.118Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-masscodeio-masscode-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-masscodeio-masscode-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: massCodeIO/massCode Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-masscodeio-masscode-technical-construction-intelligence-masscodeio-masscode-core.md",
+      "repository": "massCodeIO/massCode",
+      "content_hash": "ba6691c0f106b56a5e4fcc17b458edf8253fdabda7922b526e968eab539736bf",
+      "created_at": "2026-12-12T08:48:20.757Z"
+    },
+    "DOM-L-B0E7892B": {
+      "record_id": "DOM-L-B0E7892B",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "storage): write vault files atomically to avoid truncation on failure",
+      "content": "When implementing operations in `src/main/api/mcp/provider.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in massCodeIO/massCode. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "4c5a49879c0348bfe4d64af8ea7c986a6e7676fc2d8ecab6a3ffb160142072d1",
+      "summary": "Prevents defects observed in production commit `1b687637`: storage): write vault files atomically to avoid truncation on failure. Unvalidate -> When implementing operations in `src/main/api/mcp/provider.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transit",
+      "provenance": {
+        "source_uri": "project://masscodeio-masscode/masscodeio-masscode-learnings.md",
+        "source_version": "75f55965",
+        "observed_at": "2026-12-12T08:48:18.013Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (masscodeio-masscode)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of masscodeio-masscode"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.83,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-12T08:49:30.381Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-masscodeio-masscode-learnings-core-invariant": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-masscodeio-masscode-learnings-core-invariant",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: masscodeio-masscode-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-masscodeio-masscode-learnings-technical-construction-intelligence-masscodeio-mas.md",
+      "repository": "masscodeio-masscode-learnings",
+      "content_hash": "5d194e818f649f85409972439139b96b81761143de279967c9eac7deb6555883",
+      "created_at": "2026-12-12T08:49:32.780Z"
     }
   }
 }

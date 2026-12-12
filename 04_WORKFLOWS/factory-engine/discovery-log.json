@@ -24010,5 +24010,20 @@
     "qualityScore": 965,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-12T07:50:53.263Z"
+  },
+  {
+    "name": "massCode",
+    "fullName": "massCodeIO/massCode",
+    "url": "https://github.com/massCodeIO/massCode",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Local-first Markdown developer workspace: code snippets, linked notes, HTTP/GraphQL/WS client, Excalidraw drawings, math notebook, dev tools, BYOK/local AI, and a local MCP server for Claude Code & Cursor.",
+    "stars": 7128,
+    "forks": 289,
+    "openIssues": 6,
+    "language": "TypeScript",
+    "qualityScore": 3913,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-12T08:41:44.604Z"
   }
 ]

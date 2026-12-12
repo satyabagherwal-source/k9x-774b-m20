@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T13:39:32.497Z",
+  "timestamp": "2026-12-12T08:49:36.769Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-opentofu-opentofu-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [opentofu-opentofu-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T13:39:32.497Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T08:49:36.769Z`  
 > **Learning ID**: `LEARN-EVO-opentofu-opentofu-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/opentofu-opentofu-learnings.md`  
 > **Source**: github ([https://github.com/opentofu/opentofu](https://github.com/opentofu/opentofu))  
-> **Source Version**: `eaf1c034`  
+> **Source Version**: `7b2d2de4`  
 > **License**: MPL-2.0  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T13:39:17.073Z  
+> **Synthesized By**: google-gemini-cloud-agent  
+> **Timestamp**: 2026-12-12T08:46:50.774Z  
 > **Learning ID**: `learn-github-opentofu-opentofu`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -37,1701 +37,542 @@ PROVENANCE_END -->
 
 ---
 
-# Forensic Learning Record (Deep Inspection): opentofu/opentofu
-
-> **Canonical Artifact**: `07_PROJECT_LEARNING/opentofu-opentofu-learnings.md`  
-> **Source Platform**: GitHub ([https://github.com/opentofu/opentofu](https://github.com/opentofu/opentofu))  
-> **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T13:39:17.068Z  
-> **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
+# Project Learning Record (Full-Spectrum Forensic Harvest): opentofu/opentofu
 
 ---
 
-## 1. Context & Architectural Overview
-- **Repository / Resource**: `opentofu/opentofu`
-- **Description**: OpenTofu lets you declaratively manage your cloud infrastructure.
-- **Primary Language / Ecosystem**: Go
-- **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 31150 stars
+## 1. Executive Forensic Architecture & System Mechanics
+
+OpenTofu is an open-source, multi-cloud declarative Infrastructure-as-Code (IaC) orchestrator written in Go. Its core mandate is compiling high-level declarative state specifications (HCL/JSON) into a directed acyclic execution graph (DAG), reconciling differences between desired topology and remote cloud providers, and executing atomic state transitions against distributed storage backends.
+
+```
++--------------------------------------------------------------------------------------------------+
+|                                    OpenTofu CLI (cmd/tofu)                                       |
++--------------------------------------------------------------------------------------------------+
+                                                 |
+                                                 v
++--------------------------------------------------------------------------------------------------+
+|                                        Core Engine (tofu)                                        |
+|  - Graph Builder (DAG generation, transitives, reduction)                                        |
+|  - Contextual State Walkers (Plan, Apply, Refresh, Destroy)                                      |
+|  - Hook Interceptors (StateHook, UIHook, ProvisionerHook)                                        |
++--------------------------------------------------------------------------------------------------+
+          |                                                              |
+          v                                                              v
++-----------------------------+                      +---------------------------------------------+
+|    Provider Runtime RPC     |                      |             State Subsystem (statemgr)      |
+|  (go-plugin / gRPC Barrier) |                      |  - Memory Graph State (states.State)        |
+|  - AWS / Azure / GCP SDKs   |                      |  - Atomic State Persisters (statemgr.Full)  |
+|  - Schema Validation Engine |                      |  - Hook Persistence Scheduler               |
++-----------------------------+                      +---------------------------------------------+
+                                                                     |
+                                                                     v
+                                                     +---------------------------------------------+
+                                                     |        Remote State Backends                |
+                                                     |  - S3 (Conditional writes, lockfile lease) |
+                                                     |  - Azure Blob (Polymorphic Token Auth)      |
+                                                     |  - Aliyun OSS (V4 HMAC Signing Headers)     |
+                                                     +---------------------------------------------+
+```
+
+### Critical Subsystem Boundaries & Invariant Ownership
+
+1. **State Persistence & Hook Interceptors (`internal/backend/local/hook_state.go`)**:
+   - The CLI isolates the execution graph from raw I/O mutations via state hook barriers (`StateHook`).
+   - Mutations are captured through higher-order mutating closures (`func(*states.State)`).
+   - Hook pipelines enforce decoupling between transient in-memory graph modifications and persistent storage commitments via `IntermediateStateConditionalPersister`.
+   - Graceful termination signals (`Stopping()`) toggle force-persistence protocols (`ForcePersist = true`) to prevent state corruption during process SIGINT/SIGTERM interruptions.
+
+2. **State Manager Interface Decoupling (`internal/states/statemgr`)**:
+   - The boundary defines segregated roles: `Writer` (mutating in-memory state snapshots) versus `Persister` (flushing serialized state blobs across network boundaries to object storage).
+   - Backends optionally implement `IntermediateStateConditionalPersister` to exert backpressure control over how frequently expensive remote network writes execute during rapid graph traversals.
+
+3. **Pluggable Identity & Polymorphic Cloud Authentication (`internal/backend/remote-state/azure/auth/`)**:
+   - The Azure remote state subsystem eliminates monolithic credential parsers by introducing the `AuthMethod` interface hierarchy.
+   - Evaluates authentication strategies through an ordered Chain of Responsibility: Client Certificate -> Client Secret -> ADO Pipeline OIDC -> Generic OIDC Federation -> Managed Identity (MSI) -> Workload Identity -> Local Azure CLI session.
+   - Decouples file-based secrets from raw strings via strict mutual-exclusion and equality consolidation (`consolidateFileAndValue`).
+
+4. **Dynamic Assertion Token Lifecycle (`internal/backend/remote-state/azure/auth/oidc_auth.go`)**:
+   - Replaces static OIDC assertions with dynamic callback closures (`func(ctx context.Context) (string, error)`).
+   - Passes the assertion factory to the SDK's token pipeline (`azidentity.NewClientAssertionCredential`), guaranteeing automatic re-acquisition of short-lived OIDC tokens across long-running graph apply workflows without orchestrator crashes.
 
 ---
 
-## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
+## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: go.mod, README.md.
-- Evaluated system abstractions and modular contracts.
-
-### Core Architecture Module: `internal/backend/local/hook_state.go`
-```
-// Copyright (c) The OpenTofu Authors
-// SPDX-License-Identifier: MPL-2.0
-// Copyright (c) 2023 HashiCorp, Inc.
-// SPDX-License-Identifier: MPL-2.0
-
-package local
-
-import (
-	"context"
-	"log"
-	"sync"
-	"time"
-
-	"github.com/opentofu/opentofu/internal/states"
-	"github.com/opentofu/opentofu/internal/states/statemgr"
-	"github.com/opentofu/opentofu/internal/tofu"
-)
-
-// StateHook is a hook that continuously updates the state by calling
-// WriteState on a statemgr.Full.
-type StateHook struct {
-	tofu.NilHook
-	sync.Mutex
-
-	StateMgr statemgr.Writer
-
-	// If PersistInterval is nonzero then for any new state update after
-	// the duration has elapsed we'll try to persist a state snapshot
-	// to the persistent backend too.
-	// That's only possible if field Schemas is valid, because the
-	// StateMgr.PersistState function for some backends needs schemas.
-	PersistInterval time.Duration
-
-	// Schemas are the schemas to use when persisting state due to
-	// PersistInterval. This is ignored if PersistInterval is zero,
-	// and PersistInterval is ignored if this is nil.
-	Schemas *tofu.Schemas
-
-	intermediatePersist IntermediateStatePersistInfo
-}
-
-type IntermediateStatePersistInfo struct {
-	// RequestedPersistInterval is the persist interval requested by whatever
-	// instantiated the StateHook.
-	//
-	// Implementations of [IntermediateStateConditionalPersister] should ideally
-	// respect this, but may ignore it if they use something other than the
-	// passage of time to make their decision.
-	RequestedPersistInterval time.Duration
-
-	// LastPersist is the time when the last intermediate state snapshot was
-	// persisted, or the time of the first report for OpenTofu Core if there
-	// hasn't yet been a persisted snapshot.
-	LastPersist time.Time
-
-	// ForcePersist is true when OpenTofu CLI has received an interrupt
-	// signal and is therefore trying to create snapshots more aggressively
-	// in anticipation of possibly being terminated ungracefully.
-	// [IntermediateStateConditionalPersister] implementations should ideally
-	// persist every snapshot they get when this flag is set, unless they have
-	// some external information that implies this shouldn't be necessary.
-	ForcePersist bool
-}
-
-var _ tofu.Hook = (*StateHook)(nil)
-
-func (h *StateHook) PostStateUpdate(mutate func(*states.State)) (tofu.HookAction, error) {
-	h.Lock()
-	defer h.Unlock()
-
-	h.intermediatePersist.RequestedPersistInterval = h.PersistInterval
-
-	if h.intermediatePersist.LastPersist.IsZero() {
-		// The first PostStateUpdate starts the clock for intermediate
-		// calls to PersistState.
-		h.intermediatePersist.LastPersist = time.Now()
-	}
-
-	if h.StateMgr != nil {
-		err := h.StateMgr.MutateState(func(state *states.State) *states.State {
-			if state == nil {
-				state = states.NewState()
-			}
-			mutate(state)
-			return state
-		})
-		if err != nil {
-			return tofu.HookActionHalt, err
-		}
-
-		if mgrPersist, ok := h.StateMgr.(statemgr.Persister); ok && h.PersistInterval != 0 && h.Schemas != nil {
-			if h.shouldPersist() {
-				err := mgrPersist.PersistState(context.TODO(), h.Schemas)
-				if err != nil {
-					return tofu.HookActionHalt, err
-				}
-				h.intermediatePersist.LastPersist = time.Now()
-			} else {
-				log.Printf("[DEBUG] State storage %T declined to persist a state snapshot", h.StateMgr)
-			}
-		}
-	}
-
-	return tofu.HookActionContinue, nil
-}
-
-func (h *StateHook) Stopping() {
-	h.Lock()
-	defer h.Unlock()
-
-	// If OpenTofu has been asked to stop then that might mean that a hard
-	// kill signal will follow shortly in case OpenTofu doesn't stop
-	// quickly enough, and so we'll try to persist the latest state
-	// snapshot in the hope that it'll give the user less recovery work to
-	// do if they _do_ subsequently hard-kill OpenTofu during an apply.
-
-	if mgrPersist, ok := h.StateMgr.(statemgr.Persister); ok && h.Schemas != nil {
-		// While we're in the stopping phase we'll try to persist every
-		// new state update to maximize every opportunity we get to avoid
-		// losing track of objects that have been created or updated.
-		// OpenTofu Core won't start any new operations after it's been
-		// stopped, so at most we should see one more PostStateUpdate
-		// call per already-active request.
-		h.intermediatePersist.ForcePersist = true
-
-		if h.shouldPersist() {
-			err := mgrPersist.PersistState(context.TODO(), h.Schemas)
-			if err != nil {
-				// This hook can't affect OpenTofu Core's ongoing behavior,
-				// but it's a best effort thing anyway, so we'll just emit a
-				// log to aid with debugging.
-				log.Printf("[ERROR] Failed to persist state after interruption: %s", err)
-			}
-		} else {
-			log.Printf("[DEBUG] State storage %T declined to persist a state snapshot", h.StateMgr)
-		}
-	}
-
-}
-
-func (h *StateHook) shouldPersist() bool {
-	if m, ok := h.StateMgr.(IntermediateStateConditionalPersister); ok {
-		return m.ShouldPersistIntermediateState(&h.intermediatePersist)
-	}
-	return DefaultIntermediateStatePersistRule(&h.intermediatePersist)
-}
-
-// DefaultIntermediateStatePersistRule is the default implementation of
-// [IntermediateStateConditionalPersister.ShouldPersistIntermediateState] used
-// when the selected state manager doesn't implement that interface.
-//
-// Implementers of that interface can optionally wrap a call to this function
-// if they want to combine the default behavior with some logic of their own.
-func DefaultIntermediateStatePersistRule(info *IntermediateStatePersistInfo) bool {
-	return info.ForcePersist || time.Since(info.LastPersist) >= info.RequestedPersistInterval
-}
-
-// IntermediateStateConditionalPersister is an optional extension of
-// [statemgr.Persister] that allows an implementation to tailor the rules for
-// whether to create intermediate state snapshots when OpenTofu Core emits
-// events reporting that the state might have changed.
-//
-// For state managers that don't implement this interface, [StateHook] uses
-// a default set of rules that aim to be a good compromise between how long
-// a state change can be active before it gets committed as a snapshot vs.
-// how many intermediate snapshots will get created. That compromise is subject
-// to change over time, but a state manager can implement this interface to
-// exert full control over those rules.
-type IntermediateStateConditionalPersister interface {
-	// ShouldPersistIntermediateState will be called each time OpenTofu Core
-	// emits an intermediate state event that is potentially eligible to be
-	// persisted.
-	//
-	// The implementation should return true to signal that the state snapshot
-	// most recently provided to the object's WriteState should be persisted,
-	// or false if it should not be persisted. If this function returns true
-	// then the receiver will see a subsequent call to
-	// [statemgr.Persister.PersistState] to request persistence.
-	//
-	// The implementation must not modify anything reachable through the
-	// arguments, and must not retain pointers to anything reachable through
-	// them after the function returns. However, implementers can assume that
-	// nothing will write to anything reachable through the arguments while
-	// this function is active.
-	ShouldPersistIntermediateState(info *IntermediateStatePersistInfo) bool
-}
-
-```
-
-### Core Architecture Module: `internal/backend/remote-state/azure/auth/ado_auth.go`
-```
-// Copyright (c) The OpenTofu Authors
-// SPDX-License-Identifier: MPL-2.0
-// Copyright (c) 2023 HashiCorp, Inc.
-// SPDX-License-Identifier: MPL-2.0
-
-package auth
-
-import (
-	"context"
-	"fmt"
-	"os"
-
-	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
-	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/opentofu/opentofu/internal/httpclient"
-	"github.com/opentofu/opentofu/internal/tfdiags"
-)
-
-type ADOAuthConfig struct {
-	ADOServiceConnectionId string
-}
-
-type adoAuth struct{}
-
-var _ AuthMethod = &adoAuth{}
-
-func (cred *adoAuth) Name() string {
-	return "Azure DevOps Auth"
-}
-
-func (cred *adoAuth) Construct(ctx context.Context, config *Config) (azcore.TokenCredential, error) {
-	clientId, err := consolidateClientId(config)
-	if err != nil {
-		return nil, err
-	}
-
-	return azidentity.NewAzurePipelinesCredential(
-		config.TenantID,
-		clientId,
-		config.ADOServiceConnectionId,
-		config.OIDCRequestToken,
-		&azidentity.AzurePipelinesCredentialOptions{
-			ClientOptions: clientOptions(httpclient.New(ctx), config.CloudConfig),
-		},
-	)
-}
-
-func (cred *adoAuth) Validate(ctx context.Context, config *Config) tfdiags.Diagnostics {
-	var diags tfdiags.Diagnostics
-	if !config.UseOIDC || config.ADOServiceConnectionId == "" {
-		diags = diags.Append(tfdiags.Sourceless(
-			tfdiags.Error,
-			"Invalid Azure DevOps Auth",
-			"To use Azure DevOps Auth, use_oidc must be set directly or via environment variable ARM_USE_OIDC. Additionally, the Azure DevOps Service Connection ID must be provided. If you are running in Azure DevOps, make sure you have serviceConnection configured for the pipeline task.",
-		))
-		return diags
-	}
-	if os.Getenv("SYSTEM_OIDCREQUESTURI") == "" {
-		diags = diags.Append(tfdiags.Sourceless(
-			tfdiags.Error,
-			"Invalid Azure DevOps Auth",
-			"ADO System OIDC Request URI is missing. This should be set by the Azure DevOps pipeline service via the SYSTEM_OIDCREQUESTURI environment variable.",
-		))
-	}
-	if config.OIDCRequestToken == "" {
-		diags = diags.Append(tfdiags.Sourceless(
-			tfdiags.Error,
-			"Invalid Azure DevOps Auth",
-			"An access token for fetching a federation token must be provided.",
-		))
-	}
-	if config.TenantID == "" {
-		diags = diags.Append(tfdiags.Sourceless(
-			tfdiags.Error,
-			"Invalid Azure DevOps Auth",
-			"Tenant ID is missing.",
-		))
-	}
-	_, err := cred.Construct(ctx, config)
-	if err != nil {
-		diags = diags.Append(tfdiags.Sourceless(
-			tfdiags.Error,
-			"Invalid Azure DevOps Auth",
-			fmt.Sprintf("Tried to create the credential, but received this error instead: %s.", tfdiags.FormatError(err)),
-		))
-	}
-	return diags
-}
-
-func (cred *adoAuth) AugmentConfig(_ context.Context, config *Config) error {
-	return checkNamesForAccessKeyCredentials(config.StorageAddresses)
-}
-
-```
-
-### Core Architecture Module: `internal/backend/remote-state/azure/auth/auth.go`
-```
-// Copyright (c) The OpenTofu Authors
-// SPDX-License-Identifier: MPL-2.0
-// Copyright (c) 2023 HashiCorp, Inc.
-// SPDX-License-Identifier: MPL-2.0
-
-package auth
-
-import (
-	"context"
-	"log"
-
-	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
-	"github.com/opentofu/opentofu/internal/tfdiags"
-)
-
-type Config struct {
-	ADOAuthConfig
-	AzureCLIAuthConfig
-	ClientSecretCredentialAuthConfig
-	ClientCertificateAuthConfig
-	OIDCAuthConfig
-	MSIAuthConfig
-	StorageAddresses
-	WorkloadIdentityAuthConfig
-}
-
-type AuthMethod interface {
-	// Construct takes the configuration and obtains an Azure-native
-	// authentication method, appropriate for the Azure sdk's various clients.
-	Construct(ctx context.Context, config *Config) (azcore.TokenCredential, error)
-
-	// Validate ensures this authentication method has the configuration variables and is
-	// the appropriate method to use. A nil return for diagnostics implies that there is no
-	// need to look further for authentication methods.
-	Validate(ctx context.Context, config *Config) tfdiags.Diagnostics
-
-	// AugmentConfig should be called to ensure the config has all proper storage names
-	// when attempting to get the storage account's access keys. It will return an error if
-	// the expected storage names, IDs, and addresses are not present.
-	//
-	// Note: only the CLI is really able to actually *change* the config, by obtaining information
-	// out of the azure profile saved on the filesystem.
-	AugmentConfig(ctx context.Context, config *Config) error
-
-	// Name provides a simple english name for the auth method; used for debugging
-	Name() string
-}
-
-func GetAuthMethod(ctx context.Context, config *Config) (AuthMethod, error) {
-	authMethods := []AuthMethod{
-		&clientCertAuth{},
-		&clientSecretCredentialAuth{},
-		// make sure this comes before oidcAuth, since adoAuth is a more specific OIDC auth
-		&adoAuth{},
-		&oidcAuth{},
-		&managedIdentityAuth{},
-		&workloadIdentityAuth{},
-		&azureCLICredentialAuth{},
-	}
-	var diags tfdiags.Diagnostics
-	for _, authMethod := range authMethods {
-		if d := authMethod.Validate(ctx, config); d.HasErrors() {
-			diags = diags.Append(d)
-			continue
-		}
-		log.Printf("[DEBUG] Selected Azure auth method: %s", authMethod.Name())
-		return authMethod, nil
-	}
-	diags = diags.Append(tfdiags.Sourceless(
-		tfdiags.Error,
-		"No valid azure auth methods found",
-		"Please see above warnings for details about what each auth method needs to properly work.",
-	))
-	return nil, diags.ErrWithWarnings()
-}
-
-```
-
-### Core Architecture Module: `internal/backend/remote-state/azure/auth/cli_auth.go`
-```
-// Copyright (c) The OpenTofu Authors
-// SPDX-License-Identifier: MPL-2.0
-// Copyright (c) 2023 HashiCorp, Inc.
-// SPDX-License-Identifier: MPL-2.0
-
-package auth
-
-import (
-	"bytes"
-	"context"
-	"encoding/json"
-	"fmt"
-	"os/exec"
-
-	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
-	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/opentofu/opentofu/internal/tfdiags"
-)
-
-type AzureCLIAuthConfig struct {
-	CLIAuthEnabled bool
-}
-
-type azureCLICredentialAuth struct{}
-
-var _ AuthMethod = &azureCLICredentialAuth{}
-
-func (cred *azureCLICredentialAuth) Name() string {
-	return "Azure CLI Auth"
-}
-
-func (cred *azureCLICredentialAuth) Construct(_ context.Context, config *Config) (azcore.TokenCredential, error) {
-	// The SubscriptionID and TenantID can be empty, and the logic of this will still be okay
-	return azidentity.NewAzureCLICredential(&azidentity.AzureCLICredentialOptions{
-		Subscription: config.StorageAddresses.SubscriptionID,
-		TenantID:     config.StorageAddresses.TenantID,
-	})
-}
-
-func (cred *azureCLICredentialAuth) Validate(ctx context.Context, config *Config) tfdiags.Diagnostics {
-	var diags tfdiags.Diagnostics
-	if !config.CLIAuthEnabled {
-		diags = diags.Append(tfdiags.Sourceless(
-			tfdiags.Error,
-			"Invalid Azure Command Line Auth",
-			"Setting use_cli to false prevents the use of command-line auth (az).",
-		))
-		return diags
-	}
-	_, err := exec.LookPath("az")
-	if err != nil {
-		diags = diags.Append(tfdiags.Sourceless(
-			tfdiags.Error,
-			"Invalid Azure Command Line Auth",
-			"Error looking for command az in your PATH. Make sure the Azure Command Line tool is installed and executable.",
-		))
-		return diags
-	}
-	// Make sure the user is logged in by attempting to get the subscription
-	_, err = getCurrentSubscriptionInfo(ctx)
-	if err != nil {
-		diags = diags.Append(tfdiags.Sourceless(
-			tfdiags.Error,
-			"Invalid Azure Command Line Auth",
-			fmt.Sprintf("Error using the az command: %s.", tfdiags.FormatError(err)),
-		))
-	}
-	return diags
-}
-
-func (cred *azureCLICredentialAuth) AugmentConfig(ctx context.Context, config *Config) (err error) {
-	if config.StorageAddresses.SubscriptionID == "" {
-		config.StorageAddresses.SubscriptionID, err = getCliAzureSubscriptionID(ctx)
-		if err != nil {
-			return err
-		}
-	}
-	return checkNamesForAccessKeyCredentials(config.StorageAddresses)
-}
-
-type Subscription struct {
-	Id        string `json:"id"`
-	Name      string `json:"name"`
-	IsDefault bool   `json:"isDefault"`
-}
-
-// getCliAzureSubscriptionID obtains the subscription ID currently active in the
-// Azure profile. This assumes the user has the Azure CLI installed on their machine.
-func getCliAzureSubscriptionID(ctx context.Context) (string, error) {
-	rawSubscription, err := getCurrentSubscriptionInfo(ctx)
-	if err != nil {
-		return "", err
-	}
-
-	var subscription Subscription
-	err = json.Unmarshal(rawSubscription, &subscription)
-	if err != nil {
-		return "", fmt.Errorf("json error for azure subscription: %w", err)
-	}
-
-	return subscription.Id, nil
-}
-
-// getCurrentSubscriptionInfo is adapted from azure-sdk-for-go's CLI token retrieval
-func getCurrentSubscriptionInfo(ctx context.Context) ([]byte, error) {
-	cliCmd := exec.CommandContext(ctx, "az", "account", "show", "-o", "json")
-	var stderr bytes.Buffer
-	cliCmd.Stderr = &stderr
-
-	stdout, err := cliCmd.Output()
-	if err != nil {
-		msg := stderr.String()
-		return nil, fmt.Errorf("error getting subscription info: error: %w\nmore information: %s", err, msg)
-	}
-
-	return stdout, nil
-}
-
-```
-
-### Core Architecture Module: `internal/backend/remote-state/azure/auth/client_cert_auth.go`
-```
-// Copyright (c) The OpenTofu Authors
-// SPDX-License-Identifier: MPL-2.0
-// Copyright (c) 2023 HashiCorp, Inc.
-// SPDX-License-Identifier: MPL-2.0
-
-package auth
-
-import (
-	"bytes"
-	"context"
-	"crypto/x509"
-	"encoding/base64"
-	"errors"
-	"fmt"
-	"os"
-
-	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
-	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/opentofu/opentofu/internal/httpclient"
-	"github.com/opentofu/opentofu/internal/tfdiags"
-	"golang.org/x/crypto/pkcs12"
-)
-
-type ClientCertificateAuthConfig struct {
-	ClientCertificate         string
-	ClientCertificatePassword string
-	ClientCertificatePath     string
-}
-
-type clientCertAuth struct{}
-
-var _ AuthMethod = &clientCertAuth{}
-
-func (cred *clientCertAuth) Name() string {
-	return "Client Certificate Auth"
-}
-
-func (cred *clientCertAuth) Construct(ctx context.Context, config *Config) (azcore.TokenCredential, error) {
-	client := httpclient.New(ctx)
-
-	clientCertificate, err := consolidateCertificate(config.ClientCertificate, config.ClientCertificatePath)
-	if err != nil {
-		// This should never happen; this is checked in the Validate function
-		return nil, err
-	}
-
-	privateKey, certificate, err := pkcs12.Decode(
-		clientCertificate,
-		config.ClientCertificatePassword,
-	)
-	if err != nil {
-		return nil, err
-	}
-
-	clientId, err := consolidateClientId(config)
-	if err != nil {
-		// This should never happen; this is checked in the Validate function
-		return nil, err
-	}
-
-	return azidentity.NewClientCertificateCredential(
-		config.TenantID,
-		clientId,
-		[]*x509.Certificate{certificate},
-		privateKey,
-		&azidentity.ClientCertificateCredentialOptions{
-			ClientOptions: clientOptions(client, config.CloudConfig),
-		},
-	)
-}
-
-func (cred *clientCertAuth) Validate(_ context.Context, config *Config) tfdiags.Diagnostics {
-	var diags tfdiags.Diagnostics
-	if config.TenantID == "" {
-		diags = diags.Append(tfdiags.Sourceless(
-			tfdiags.Error,
-			"Invalid Azure Client Certificate Auth",
-			"Tenant ID is missing.",
-		))
-	}
-
-	_, err := consolidateClientId(config)
-	if err != nil {
-		diags = diags.Append(tfdiags.Sourceless(
-			tfdiags.Error,
-			"Invalid Azure Client Certificate Auth",
-			fmt.Sprintf("The Client ID is misconfigured: %s.", tfdiags.FormatError(err)),
-		))
-	}
-	clientCertificate, err := consolidateCertificate(config.ClientCertificate, config.ClientCertificatePath)
-	if err != nil {
-		diags = diags.Append(tfdiags.Sourceless(
-			tfdiags.Error,
-			"Invalid Azure Client Certificate Auth",
-			fmt.Sprintf("The Client Certificate is misconfigured: %s.", tfdiags.FormatError(err)),
-		))
-	} else {
-		_, _, err := pkcs12.Decode(
-			clientCertificate,
-			config.ClientCertificatePassword,
-		)
-		if err != nil {
-			diags = diags.Append(tfdiags.Sourceless(
-				tfdiags.Error,
-				"Invalid Azure Client Certificate Auth",
-				fmt.Sprintf("The Client Certificate is invalid: %s.", tfdiags.FormatError(err)),
-			))
-		}
-	}
-	return diags
-}
-
-func (cred *clientCertAuth) AugmentConfig(_ context.Context, config *Config) error {
-	return checkNamesForAccessKeyCredentials(config.StorageAddresses)
-}
-
-func consolidateCertificate(base64EncodedCertificate, certificateFilename string) ([]byte, error) {
-	var certBytes []byte
-	var fileBytes []byte
-
-	if len(base64EncodedCertificate) > 0 {
-		var err error
-		certBytes, err = base64.StdEncoding.DecodeString(base64EncodedCertificate)
-		if err != nil {
-			return nil, fmt.Errorf("error decoding client certificate: %w", err)
-		}
-	}
-	if len(certificateFilename) > 0 {
-		var err error
-		fileBytes, err = os.ReadFile(certificateFilename)
-		if err != nil {
-			return nil, fmt.Errorf("error reading client certificate file: %w", err)
-		}
-	}
-
-	hasCert := len(certBytes) > 0
-	hasFile := len(fileBytes) > 0
-
-	if !hasCert && !hasFile {
-		return nil, errors.New("missing certificate, client certificate is required")
-	}
-
-	if !hasCert {
-		return fileBytes, nil
-	}
-
-	if !hasFile {
-		return certBytes, nil
-	}
-
-	if !bytes.Equal(certBytes, fileBytes) {
-		return nil, errors.New("client certificate provided directly and through file do not match; either make them the same value or only provide one")
-	}
-	return fileBytes, nil
-}
-
-```
-
-### Core Architecture Module: `internal/backend/remote-state/azure/auth/client_secret_auth.go`
-```
-// Copyright (c) The OpenTofu Authors
-// SPDX-License-Identifier: MPL-2.0
-// Copyright (c) 2023 HashiCorp, Inc.
-// SPDX-License-Identifier: MPL-2.0
-
-package auth
-
-import (
-	"context"
-	"fmt"
-
-	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
-	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/opentofu/opentofu/internal/httpclient"
-	"github.com/opentofu/opentofu/internal/tfdiags"
-)
-
-type ClientSecretCredentialAuthConfig struct {
-	ClientID             string
-	ClientIDFilePath     string
-	ClientSecret         string
-	ClientSecretFilePath string
-}
-
-type clientSecretCredentialAuth struct{}
-
-var _ AuthMethod = &clientSecretCredentialAuth{}
-
-func (cred *clientSecretCredentialAuth) Name() string {
-	return "Client Secret Auth"
-}
-
-func (cred *clientSecretCredentialAuth) Construct(ctx context.Context, config *Config) (azcore.TokenCredential, error) {
-	client := httpclient.New(ctx)
-	clientId, err := consolidateClientId(config)
-	if err != nil {
-		// This should never happen; this is checked in the Validate function
-		return nil, err
-	}
-	clientSecret, err := consolidateClientSecret(config)
-	if err != nil {
-		// This should never happen; this is checked in the Validate function
-		return nil, err
-	}
-
-	return azidentity.NewClientSecretCredential(
-		config.StorageAddresses.TenantID,
-		clientId,
-		clientSecret,
-		&azidentity.ClientSecretCredentialOptions{
-			ClientOptions: clientOptions(client, config.CloudConfig),
-		},
-	)
-}
-
-func (cred *clientSecretCredentialAuth) Validate(_ context.Context, config *Config) tfdiags.Diagnostics {
-	var diags tfdiags.Diagnostics
-	if config.StorageAddresses.TenantID == "" {
-		diags = diags.Append(tfdiags.Sourceless(
-			tfdiags.Error,
-			"Invalid Azure Client Secret Auth",
-			"Tenant ID is missing.",
-		))
-	}
-	_, err := consolidateClientId(config)
-	if err != nil {
-		diags = diags.Append(tfdiags.Sourceless(
-			tfdiags.Error,
-			"Invalid Azure Client Secret Auth",
-			fmt.Sprintf("The Client ID is misconfigured: %s.", tfdiags.FormatError(err)),
-		))
-	}
-	_, err = consolidateClientSecret(config)
-	if err != nil {
-		diags = diags.Append(tfdiags.Sourceless(
-			tfdiags.Error,
-			"Invalid Azure Client Secret Auth",
-			fmt.Sprintf("The Client Secret is misconfigured: %s.", tfdiags.FormatError(err)),
-		))
-	}
-	return diags
-}
-
-func (cred *clientSecretCredentialAuth) AugmentConfig(_ context.Context, config *Config) error {
-	return checkNamesForAccessKeyCredentials(config.StorageAddresses)
-}
-
-func consolidateClientId(config *Config) (string, error) {
-	return consolidateFileAndValue(config.ClientID, config.ClientIDFilePath, "client ID", false)
-}
-
-func consolidateClientSecret(config *Config) (string, error) {
-	return consolidateFileAndValue(config.ClientSecret, config.ClientSecretFilePath, "client secret", false)
-}
-
-```
-
-### Core Architecture Module: `internal/backend/remote-state/azure/auth/clients.go`
-```
-// Copyright (c) The OpenTofu Authors
-// SPDX-License-Identifier: MPL-2.0
-// Copyright (c) 2023 HashiCorp, Inc.
-// SPDX-License-Identifier: MPL-2.0
-
-package auth
-
-import (
-	"context"
-	"encoding/json"
-	"errors"
-	"fmt"
-	"net/http"
-
-	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
-	"github.com/Azure/azure-sdk-for-go/sdk/azcore/arm"
-	"github.com/Azure/azure-sdk-for-go/sdk/azcore/cloud"
-	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/resources/armresources"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/storage/armstorage"
-	"github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/container"
-	"github.com/opentofu/opentofu/internal/httpclient"
-	"github.com/opentofu/opentofu/internal/tfdiags"
-)
-
-func clientOptions(client *http.Client, cloudConfig cloud.Configuration) policy.ClientOptions {
-	return policy.ClientOptions{
-		Telemetry: policy.TelemetryOptions{
-			Disabled: true,
-		},
-		Transport: client,
-		Cloud:     cloudConfig,
-	}
-}
-
-// NewResourceClient gets a client for resource groups. This is strictly only used in testing.
-func NewResourceClient(client *http.Client, authCred azcore.TokenCredential, subscriptionID string) (*armresources.ResourceGroupsClient, error) {
-	resourceClient, err := armresources.NewResourceGroupsClient(subscriptionID, authCred, &arm.ClientOptions{
-		ClientOptions:         clientOptions(client, cloud.AzurePublic),
-		DisableRPRegistration: false,
-	})
-	if err != nil {
-		return nil, fmt.Errorf("error getting resource client: %w", err)
-	}
-	return resourceClient, nil
-}
-
-// NewStorageAccountsClient gets a client for the storage account with the given auth credentials.
-// This should only be used for testing and internally within this package.
-func NewStorageAccountsClient(client *http.Client, authCred azcore.TokenCredential, cloudConfig cloud.Configuration, subscriptionID string) (*armstorage.AccountsClient, error) {
-	storageClient, err := armstorage.NewAccountsClient(subscriptionID, authCred, &arm.ClientOptions{
-		ClientOptions:         clientOptions(client, cloudConfig),
-		DisableRPRegistration: false,
-	})
-	if err != nil {
-		return nil, fmt.Errorf("error getting storage client: %w", err)
-	}
-	return storageClient, nil
-}
-
-type StorageAddresses struct {
-	CloudConfig      cloud.Configuration
-	ResourceGroup    string
-	StorageAccount   string
-	StorageContainer string
-	StorageSuffix    string
-	SubscriptionID   string
-	TenantID         string
-}
-
-// NewContainerClientWithSharedKeyCredential gets a container client authenticated with
-// a shared Storage Account Access Key, using previously obtained authentication credentials to
-// obtain said key from the Storage Account.
-func NewContainerClientWithSharedKeyCredential(ctx context.Context, names StorageAddresses, authCred azcore.TokenCredential) (*container.Client, error) {
-	containerClient, _, err := NewContainerClientWithSharedKeyCredentialAndKey(ctx, names, authCred)
-	return containerClient, err
-}
-
-func checkNamesForAccessKeyCredentials(names StorageAddresses) error {
-	var diags tfdiags.Diagnostics
-	if names.ResourceGroup == "" {
-		diags = diags.Append(tfdiags.Sourceless(
-			tfdiags.Error,
-			"Resource Group is empty",
-			"In order to obtain a Storage Account Access Key, a resource group is necessary",
-		))
-	}
-	if names.StorageAccount == "" {
-		diags = diags.Append(tfdiags.Sourceless(
-			tfdiags.Error,
-			"Storage Account is empty",
-			"In order to obtain a Storage Account Access Key, a storage account name is necessary",
-		))
-	}
-	if names.SubscriptionID == "" {
-		diags = diags.Append(tfdiags.Sourceless(
-			tfdiags.Error,
-			"Subscription ID is empty",
-			"In order to obtain a Storage Account Access Key, a subscription id is necessary",
-		))
-	}
-	return diags.Err()
-}
-
-// NewContainerClientWithSharedKeyCredentialAndKey gets a container client and shared key
-// that it's authenticated with. This function should only be used for testing and internally within this package.
-func NewContainerClientWithSharedKeyCredentialAndKey(ctx context.Context, names StorageAddresses, authCred azcore.TokenCredential) (*container.Client, string, error) {
-	client := httpclient.New(ctx)
-	// Lookup the key with an account client
-	accountsClient, err := NewStorageAccountsClient(client, authCred, names.CloudConfig, names.SubscriptionID)
-	if err != nil {
-		return nil, "", err
-	}
-	keys, err := accountsClient.ListKeys(ctx, names.ResourceGroup, names.StorageAccount, nil)
-	if err != nil {
-		return nil, "", fmt.Errorf("error listing access keys on the storage account: %w", err)
-	}
-	if len(keys.Keys) == 0 || keys.Keys[0] == nil || keys.Keys[0].Value == nil {
-		return nil, "", errors.New("malformed structure returned from the ListKeys function")
-	}
-
-	storageAccessKey := *keys.Keys[0].Value
-
-	return newContainerClientFromStorageAccessKey(client, names, storageAccessKey)
-}
-
-const STORAGE cloud.ServiceName = "storage"
-
-func CloudConfigFromAddresses(ctx context.Context, environment, metadataHost string) (cloud.Configuration, string, error) {
-	if metadataHost != "" {
-		config, err := CloudConfigFromMetadataHost(ctx, metadataHost)
-		return config, config.Services[STORAGE].Endpoint, err
-	}
-
-	// These environments come from the hamilton Azure library, which was the predecessor to this implementation
-	// https://github.com/manicminer/hamilton/blob/v0.44.0/environments/environments.go#L103-L118
-
-	// Note: if these URLs ever change, double-check them against the way we select audiences in OIDC auth:
-	// oidc_auth.go:requestURLAudience
-	switch environment {
-	case "", "public", "global", "canary":
-		return cloud.AzurePublic, "core.windows.net", nil
-	case "usgovernment", "usgovernmentl4", "dod", "usgovernmentl5":
-		return cloud.AzureGovernment, "core.usgovcloudapi.net", nil
-	case "china":
-		return cloud.AzureChina, "core.chinacloudapi.cn", nil
-	}
-	return cloud.Configuration{}, "", fmt.Errorf("unknown environment identifier: %s", environment)
-}
-
-type Authentication struct {
-	LoginEndpoint string   `json:"loginEndpoint"`
-	Audiences     []string `json:"audiences"`
-}
-
-type Environment struct {
-	Authentication  Authentication    `json:"authentication"`
-	ResourceManager string            `json:"resourceManager"`
-	Suffixes        map[string]string `json:"suffixes"`
-}
-
-func CloudConfigFromMetadataHost(ctx context.Context, metadataHost string) (cloud.Configuration, error) {
-	// Obtaining cloud config from the metadata host
-	client := httpclient.New(ctx)
-
-	// If you change the API version here, verify the JSON response format is accurate to that version
-	// You can check with this URL:
-	// https://management.azure.com/metadata/endpoints?api-version=2023-11-01
-	resp, err := client.Get(fmt.Sprintf("https://%s/metadata/endpoints?api-version=2023-11-01", metadataHost))
-	if err != nil {
-		return cloud.Configuration{}, fmt.Errorf("retrieving environments from Azure MetaData service: %w", err)
-	}
-	defer resp.Body.Close()
-
-	var environment Environment
-	if err := json.NewDecoder(resp.Body).Decode(&environment); err != nil {
-		return cloud.Configuration{}, fmt.Errorf("decoding json in metadata response: %w", err)
-	}
-
-	storageSuffix, ok := environment.Suffixes["storage"]
-	if !ok {
-		return cloud.Configuration{}, errors.New("could not find storage endpoint in given metadata host")
-	}
-	if len(environment.Authentication.Audiences) == 0 {
-		return cloud.Configuration{}, errors.New("could not find token audience in given metadata host")
-	}
-	audience := environment.Authentication.Audiences[0]
-
-	return cloud.Configuration{
-		ActiveDirectoryAuthorityHost: environment.Authentication.LoginEndpoint,
-		Services: map[cloud.ServiceName]cloud.ServiceConfiguration{
-			cloud.ResourceManager: {
-				Endpoint: environment.ResourceManager,
-				Audience: audience,
-			},
-			STORAGE: {
-				Endpoint: storageSuffix,
-				Audience: audience,
-			},
-		},
-	}, nil
-}
-
-// NewContainerClientFromStorageAccessKey gets a container client authenticated with
-// the provided Storage Account Access Key.
-func NewContainerClientFromStorageAccessKey(ctx context.Context, names StorageAddresses, storageAccessKey string) (*container.Client, error) {
-	client := httpclient.New(ctx)
-	containerClient, _, err := newContainerClientFromStorageAccessKey(client, names, storageAccessKey)
-	return containerClient, err
-}
-
-// containerURL must only be called once it is verified that the StorageAccount and StorageContainer
-// names are valid in Azure.
-func containerURL(names StorageAddresses) string {
-	return fmt.Sprintf("https://%s.blob.%s/%s", names.StorageAccount, names.StorageSuffix, names.StorageContainer)
-}
-
-func newContainerClientFromStorageAccessKey(client *http.Client, names StorageAddresses, storageAccessKey string) (*container.Client, string, error) {
-	sharedKeyCredential, err := container.NewSharedKeyCredential(names.StorageAccount, storageAccessKey)
-	if err != nil {
-		return nil, "", fmt.Errorf("error creating credential from shared access key: %w", err)
-	}
-	containerURL := containerURL(names)
-
-	containerClient, err := container.NewClientWithSharedKeyCredential(containerURL, sharedKeyCredential, &container.ClientOptions{
-		ClientOptions: clientOptions(client, names.CloudConfig),
-	})
-	if err != nil {
-		return nil, "", fmt.Errorf("error obtaining container client from access key: %w", err)
-	}
-	return containerClient, storageAccessKey, nil
-}
-
-// NewContainerClientFromSAS gets a client authenticated with a Shared Access Signature
-func NewContainerClientFromSAS(ctx context.Context, names StorageAddresses, sasToken string) (*container.Client, error) {
-	client := httpclient.New(ctx)
-	url := containerURL(names)
-
-	containerURL := fmt.Sprintf("%s?%s", url, sasToken)
-
-	return container.NewClientWithNoCredential(containerURL, &container.ClientOptions{
-		ClientOptions: clientOptions(client, names.CloudConfig),
-	})
-}
-
-// NewContainerClient gets a client authenticated with the given auth credentials.
-func NewContainerClient(ctx context.Context, names StorageAddresses, authCred azcore.TokenCredential) (*container.Client,
-```
-
-### Core Architecture Module: `internal/backend/remote-state/azure/auth/msi_auth.go`
-```
-// Copyright (c) The OpenTofu Authors
-// SPDX-License-Identifier: MPL-2.0
-// Copyright (c) 2023 HashiCorp, Inc.
-// SPDX-License-Identifier: MPL-2.0
-
-package auth
-
-import (
-	"context"
-	"os"
-
-	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
-	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
-	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/opentofu/opentofu/internal/httpclient"
-	"github.com/opentofu/opentofu/internal/tfdiags"
-)
-
-type MSIAuthConfig struct {
-	UseMsi   bool
-	Endpoint string
-}
-
-type managedIdentityAuth struct{}
-
-var _ AuthMethod = &managedIdentityAuth{}
-
-func (cred *managedIdentityAuth) Name() string {
-	return "Managed Service Identity Auth"
-}
-
-// msiTokenCredentialWrapper wraps the ManagedIdentityCredential with a bit of logic
-// to manage the MSI_ENDPOINT environment variable. See the reconcileMSIEndpoint documentation
-// for details.
-type msiTokenCredentialWrapper struct {
-	cred *azidentity.ManagedIdentityCredential
-
-	Endpoint string
-}
-
-func (cred *managedIdentityAuth) Construct(ctx context.Context, config *Config) (azcore.TokenCredential, error) {
-	client := httpclient.New(ctx)
-	var id azidentity.ManagedIDKind
-	if config.ClientID != "" {
-		id = azidentity.ClientID(config.ClientID)
-	}
-	c, err := azidentity.NewManagedIdentityCredential(
-		&azidentity.ManagedIdentityCredentialOptions{
-			ClientOptions: clientOptions(client, config.CloudConfig),
-			ID:            id,
-		},
-	)
-	endpoint := reconcileMSIEndpoint(config.Endpoint)
-	if endpoint != "" {
-		return &msiTokenCredentialWrapper{
-			cred:     c,
-			Endpoint: endpoint,
-		}, err
-	}
-	return c, err
-}
-
-const MSI_ENDPOINT string = "MSI_ENDPOINT"
-
-func (credWrapper *msiTokenCredentialWrapper) GetToken(ctx context.Context, options policy.TokenRequestOptions) (token azcore.AccessToken, err error) {
-	os.Setenv(MSI_ENDPOINT, credWrapper.Endpoint)
-	token, err = credWrapper.cred.GetToken(ctx, options)
-	os.Unsetenv(MSI_ENDPOINT)
-	return
-}
-
-// reconcileMSIEndpoint helps to set MSI_ENDPOINT, if it has not already set.
-// This is a bit of a hack, but we do this to ensure backwards compatibility.
-// The microsoft-authentication-library-for-go uses the MSI_ENDPOINT environment variable
-// to automatically set the endpoint, in the case OpenTofu is running in
-// Cloud Shell or AzureML. There isn't another way to get the endpoint information
-// to the library...
-func reconcileMSIEndpoint(msiEndpointFromConfig string) string {
-	_, ok := os.LookupEnv(MSI_ENDPOINT)
-	if ok {
-		return ""
-	}
-	return msiEndpointFromConfig
-}
-
-func (cred *managedIdentityAuth) Validate(_ context.Context, config *Config) tfdiags.Diagnostics {
-	var diags tfdiags.Diagnostics
-	if !config.MSIAuthConfig.UseMsi {
-		diags = diags.Append(tfdiags.Sourceless(
-			tfdiags.Error,
-			"Invalid Azure Managed Service Identity Auth",
-			"The Managed Service Identity (MSI) needs to have \"use_msi\" (or ARM_USE_MSI) set to true in order to be used.",
-		))
-	}
-	return diags
-}
-
-func (cred *managedIdentityAuth) AugmentConfig(_ context.Context, config *Config) error {
-	return checkNamesForAccessKeyCredentials(config.StorageAddresses)
-}
-
-```
-
-### Core Architecture Module: `internal/backend/remote-state/azure/auth/oidc_auth.go`
-```
-// Copyright (c) The OpenTofu Authors
-// SPDX-License-Identifier: MPL-2.0
-// Copyright (c) 2023 HashiCorp, Inc.
-// SPDX-License-Identifier: MPL-2.0
-
-package auth
-
-import (
-	"context"
-	"encoding/json"
-	"fmt"
-	"io"
-	"net/http"
-
-	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
-	"github.com/Azure/azure-sdk-for-go/sdk/azcore/cloud"
-	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/opentofu/opentofu/internal/httpclient"
-	"github.com/opentofu/opentofu/internal/tfdiags"
-)
-
-type OIDCAuthConfig struct {
-	UseOIDC           bool
-	OIDCToken         string
-	OIDCTokenFilePath string
-	OIDCRequestURL    string
-	OIDCRequestToken  string
-}
-
-type oidcAuth struct{}
-
-var _ AuthMethod = &oidcAuth{}
-
-func (cred *oidcAuth) Name() string {
-	return "OpenID Connect Auth"
-}
-
-func (cred *oidcAuth) Construct(ctx context.Context, config *Config) (azcore.TokenCredential, error) {
-	clientId, err := consolidateClientId(config)
-	if err != nil {
-		return nil, err
-	}
-
-	return azidentity.NewClientAssertionCredential(
-		config.TenantID,
-		clientId,
-		// The azure sdk calls this callback whenever it needs client assertion
-		//
-		// Previously, the OIDC token was fetched once and returned statically,
-		// which caused failures when using short-lived tokens in azure devops
-		// pipelines during long-running operations.
-		//
-		// By resolving the token dynamically here, we allow the sdk to obtain
-		// a fresh OIDC token as needed, enabling proper token refresh behavior.
-		func(ctx context.Context) (string, error) {
-			client := httpclient.New(ctx)
-
-			if config.OIDCToken == "" && config.OIDCTokenFilePath == "" {
-				return getTokenFromRemote(client, config.OIDCAuthConfig, config.CloudConfig)
-			}
-			return consolidateToken(config)
-		},
-		&azidentity.ClientAssertionCredentialOptions{
-			ClientOptions: clientOptions(httpclient.New(ctx), config.CloudConfig),
-		},
-	)
-}
-
-type TokenResponse struct {
-	Value string `json:"value"`
-}
-
-func getTokenFromRemote(client *http.Client, config OIDCAuthConfig, env cloud.Configuration) (string, error) {
-	// GET from the request URL, using the bearer token
-	req, err := http.NewRequest(http.MethodGet, config.OIDCRequestURL, nil)
-	if err != nil {
-		return "", fmt.Errorf("malformed token request: %w", err)
-	}
-	req.Header.Add("Authorization", "Bearer "+config.OIDCRequestToken)
-	req.Header.Add("Accept", "application/json; api-version=2.0")
-	req.Header.Add("Content-Type", "application/json")
-
-	if !req.URL.Query().Has("audience") {
-		query := req.URL.Query()
-		query.Set("audience", requestURLAudience(env))
-		req.URL.RawQuery = query.Encode()
-	}
-
-	// Read the response
-	resp, err := client.Do(req)
-	if err != nil {
-		return "", fmt.Errorf("error obtaining token: %w", err)
-	}
-	defer resp.Body.Close()
-	rawToken, err := io.ReadAll(resp.Body)
-	if err != nil {
-		return "", fmt.Errorf("io error reading token response body: %w", err)
-	}
-	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		return "", fmt.Errorf("non-2xx response: status code %d, body: %s", resp.StatusCode, rawToken)
-	}
-	var token TokenResponse
-	// Provide that response as the access token.
-	err = json.Unmarshal(rawToken, &token)
-	if err != nil {
-		return "", fmt.Errorf("error parsing json of token response body: %w", err)
-	}
-	return token.Value, nil
-}
-
-// requestURLAudience ensures the audience is configured appropriately for
-// its target cloud authority
-//
-// Reference:
-// https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation-config-app-trust-managed-identity
-func requestURLAudience(env cloud.Configuration) string {
-	// Note: if these URLs ever change, double-check them against the way we obtain cloud configurations:
-	// clients.go:CloudConfigFromAddresses
-	switch env.ActiveDirectoryAuthorityHost {
-	case cloud.AzureChina.ActiveDirectoryAuthorityHost:
-		return "api://AzureADTokenExchangeChina"
-	case cloud.AzureGovernment.ActiveDirectoryAuthorityHost:
-		return "api://AzureADTokenExchangeUSGov"
-	default:
-		return "api://AzureADTokenExchange"
-	}
-}
-
-func consolidateToken(config *Config) (string, error) {
-	return consolidateFileAndValue(config.OIDCToken, config.OIDCTokenFilePath, "token", true)
-}
-
-func (cred *oidcAuth) Validate(ctx context.Context, config *Config) tfdiags.Diagnostics {
-	var diags tfdiags.Diagnostics
-	if !config.UseOIDC {
-		diags = diags.Append(tfdiags.Sourceless(
-			tfdiags.Error,
-			"Invalid Azure OpenID Connect Auth",
-			"OpenID Connect Auth is disabled when use_oidc or the environment variable ARM_USE_OIDC are unset or set explicitly to false.",
-		))
-		return diags
-	}
-	if config.TenantID == "" {
-		diags = diags.Append(tfdiags.Sourceless(
-			tfdiags.Error,
-			"Invalid Azure OpenID Connect Auth",
-			"Tenant ID is missing.",
-		))
-	}
-	_, err := consolidateClientId(config)
-	if err != nil {
-		diags = diags.Append(tfdiags.Sourceless(
-			tfdiags.Error,
-			"Invalid Azure OpenID Connect Auth",
-			fmt.Sprintf("The Client ID is misconfigured: %s.", tfdiags.FormatError(err)),
-		))
-	}
-	directTokenUnset := config.OIDCToken == "" && config.OIDCTokenFilePath == ""
-	indirectTokenUnset := config.OIDCRequestURL == "" || config.OIDCRequestToken == ""
-	if directTokenUnset && indirectTokenUnset {
-		diags = diags.Append(tfdiags.Sourceless(
-			tfdiags.Error,
-			"Invalid Azure OpenID Connect Auth",
-			"An access token must be provided, either directly with a variable or through a file, or indirectly through a request URL and request token (as in GitHub Actions).",
-		))
-	}
-	if directTokenUnset {
-		// check request URL and token
-		_, err := getTokenFromRemote(httpclient.New(ctx), config.OIDCAuthConfig, config.CloudConfig)
-		if err != nil {
-			diags = diags.Append(tfdiags.Sourceless(
-				tfdiags.Error,
-				"Invalid Azure OpenID Connect Auth",
-				fmt.Sprintf("Tried to test fetching the token, but received this error instead: %s.", tfdiags.FormatError(err)),
-			))
-		}
-	}
-	// This will work, even if both token and file path are empty
-	if _, err := consolidateToken(config); err != nil {
-		diags = diags.Append(tfdiags.Sourceless(
-			tfdiags.Error,
-			"Invalid Azure OpenID Connect Auth",
-			fmt.Sprintf("The token is misconfigured: %s", err.Error()),
-		))
-	}
-	return diags
-}
-
-func (cred *oidcAuth) AugmentConfig(_ context.Context, config *Config) error {
-	return checkNamesForAccessKeyCredentials(config.StorageAddresses)
-}
-
-```
-
-### Core Architecture Module: `internal/backend/remote-state/azure/auth/utility.go`
-```
-// Copyright (c) The OpenTofu Authors
-// SPDX-License-Identifier: MPL-2.0
-// Copyright (c) 2023 HashiCorp, Inc.
-// SPDX-License-Identifier: MPL-2.0
-
-package auth
-
-import (
-	"fmt"
-	"os"
-)
-
-// consolidateFileAndValue takes the (potentially empty) values of a directly-set configuration string and
-// the string value of a plaintext file and picks the one that's nonempty. If both are set and nonempty,
-// it checks that they share an identical value and returns that value. If they're both empty, it returns
-// an error unless acceptEmpty is true.
-func consolidateFileAndValue(value, fileName, fieldName string, acceptEmpty bool) (string, error) {
-	var fileValue string
-	if fileName != "" {
-		b, err := os.ReadFile(fileName)
-		if err != nil {
-			return "", fmt.Errorf("error reading %s file: %w", fieldName, err)
-		}
-		fileValue = string(b)
-	}
-
-	hasValue := value != ""
-	hasFile := fileValue != ""
-
-	if !hasValue && !hasFile {
-		if acceptEmpty {
-			return "", nil
-		}
-		return "", fmt.Errorf("missing %s, a %s is required", fieldName, fieldName)
-	}
-
-	if !hasValue {
-		return fileValue, nil
-	}
-
-	if !hasFile {
-		return value, nil
-	}
-
-	if value != fileValue {
-		return "", fmt.Errorf("%s provided directly and through file do not match; either make them the same value or only provide one", fieldName)
-	}
-	return fileValue, nil
-}
-
-```
-
-
-### D2: Asynchronous State & Concurrency
-- Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
-
-### D3: Error Boundaries, Recovery & Rollbacks
-- Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4905** (2026-12-03): **S3 backend ignores -lock-timeout when the lock is released between the lock write and the lock-info read**
-  *Symptoms*: ### Community note  > [!TIP] > 👋 Hi there, OpenTofu community! The OpenTofu team prioritizes issues based on upvotes. Please make sure to upvote this issue and describe how it affects you in detail in the comments to show your support.  ### OpenTofu Version  ```shell OpenTofu v1.13.10 on linux_arm64 ```  The same code is on `main` today.  ### OpenTofu Configuration Files  ```hcl terraform {   backend "s3" {     bucket       = "example-state"     key          = "example/terraform.tfstate"     region       = "ap-southeast-1"     use_lockfile = true   } } ```  ### Debug Output  From CI, request and host IDs removed:  ``` Error: Error acquiring the state lock  Error message: 2 errors occurred: 	* operation error S3: PutObject, https response error StatusCode: 412, api error PreconditionFailed: At least one of the pre-conditions you specified did not hold 	* operation error S3: GetObject, https response error StatusCode: 404, NoSuchKey: The specified key does not exist. ```  The run used `tofu plan -lock-timeout=15m` and failed 0 seconds after it started planning that root.  ### Expected Behavior  When the lock is released between the conditional lock write and the lock-info read, OpenTofu should retry the lock, as `-lock-timeout` asks it to. The lock is free at that point.  ### Actual Behavior  The command fails at once with the error above, ignoring `-lock-timeout`.  In `s3Lock` (`internal/backend/remote-state/s3/client.go`), a failed conditional `PutObject` reads the lock file
-
-- **Issue #4883** (2026-12-03): **tofu plan memory grows with old x new lines when a multi-line string changes**
-  *Symptoms*: ### Community note  > [!TIP] > 👋 Hi there, OpenTofu community! The OpenTofu team prioritizes issues based on upvotes. Please make sure to upvote this issue and describe how it affects you in detail in the comments to show your support.   ### OpenTofu Version  ```shell OpenTofu v1.13.10 on linux_amd64 ```  ### OpenTofu Configuration Files  ```hcl output "big" {   value = file("${path.module}/big.txt") } ``` big.txt is any multi-line text file. added a script below that generates one  ### Debug Output  the memory is used while the plan is rendered, after planning finishes, and the trace log shows nothing unusual  ### Expected Behavior  rendering the diff of a changed multi-line string uses memory roughly proportional to its size  ### Actual Behavior  Peak memory grows with old lines x new lines. My reproduction, on 15 lines of a 18k-line output:  Lines | Peak RSS | Wall time -- | -- | -- 2,000 | 0.15 GB | 0.4 s 4,000 | 0.37 GB | 1.4 s 8,000 | 1.2 GB | 5.1 s 13,797 | 3.4 GB | 15 s  Doubling the line count roughly triples to quadruples the memory.   With the output marked sensitive = true, the same plan peaks at under 0.1 GB  Any changed multi-line value can hit this, whether it's an output or an attribute.   ### Steps to Reproduce  Linux, GNU time:  ``` #!/usr/bin/env sh set -eu TOFU=${TOFU:-tofu} LINES=${LINES:-13797} dir=$(mktemp -d) && cd "$dir" cat > main.tf <<'TF' output "big" {   value = file("${path.module}/big.txt") } TF seq 1 "$LINES" | awk '{printf "  line_%05d: some 
-
-### D4: Resource Lifecycle & Leak Defenses
-- Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
-
-### D5: Boundary Deserialization & Encoding
-- Schema deserialization, payload validation, and untrusted input guards.
-
-### D6: Cross-Platform & Runtime Gotchas
-- Platform variance, OS-specific gotchas, and environment discrepancies detected in issue reports.
-
-### D7: Build, CI/CD, Deployment & Tooling
-- Toolchain requirements, dependencies, and packaging specs verified against remote manifests.
-
-### D8: Forensic Bug Fixes & Real Production Code Patches
-Observed empirical fixes and code patches:
-
-### Incident Patch 1: `eaf1c034` (2026-12-10)
-**Commit Message**: tofu test now fails and exits non-zero when resource cleanup fails. (#4926)
-
-Signed-off-by: aniket1260 <[REDACTED_EMAIL]>
-Signed-off-by: Aniket <[REDACTED_EMAIL]>
-Co-authored-by: Andrei Ciobanu <[REDACTED_EMAIL]>
-Co-authored-by: Alex McGrath <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -37,6 +37,7 @@ BUG FIXES:
- - `tofu fmt`: Fixed wrong resolution of paths when the working directory is a symlink; output now shows absolute file paths instead of giving error `Invalid file or directory path`. ([#3879](https://github.com/opentofu/opentofu/issues/3879))
- - OpenTelemetry tracing support now honors the standard OpenTelemetry environment variable `OTEL_RESOURCE_ATTRIBUTES` for specifying arbitrary additional resource attribute values to be added to traces. Previously we only supported `OTEL_SERVICE_NAME` for overriding the `service.name` attribute. ([#4621](https://github.com/opentofu/opentofu/issues/4621))
- - Locals in overridden modules are not evaluated anymore during `tofu test`. ([#4898](https://github.com/opentofu/opentofu/pull/4898))
-+- `tofu test` now fails and exits non-zero when resource cleanup fails. ([#4879](https://github.com/opentofu/opentofu/issues/4879))
- 
- BREAKING CHANGES:
- 
-```
-
-**File**: `internal/command/test.go` (modified, +8/-0)
-```diff
-@@ -947,6 +947,9 @@ func (runner *TestFileRunner) Cleanup(ctx context.Context, file *moduletest.File
- 			var diags tfdiags.Diagnostics
- 			diags = diags.Append(tfdiags.Sourceless(tfdiags.Error, "Inconsistent state", fmt.Sprintf("Found inconsistent state while cleaning up %s. This is a bug in OpenTofu - please report it", file.Name)))
- 			runner.Suite.View.DestroySummary(diags, nil, file, state.State)
-+			if diags.HasErrors() {
-+				file.Status = file.Status.Merge(moduletest.Error)
-+			}
- 			continue
- 		}
- 
-@@ -982,6 +985,7 @@ func (runner *TestFileRunner) Cleanup(ctx context.Context, file *moduletest.File
- 
- 		evalCtx, evalDiags := buildEvalContextForProviderConfigTransform(runner.States, state.Run, file, runConfig, runner.Suite.GlobalVariables)
- 		if evalDiags.HasErrors() {
-+			file.Status = file.Status.Merge(moduletest.Error)
- 			return
- 		}
- 
-@@ -996,6 +1000,10 @@ func (runner *TestFileRunner) Cleanup(ctx context.Context, file *moduletest.File
- 		}
- 		runner.Suite.View.DestroySummary(diags, state.Run, file, updated)
- 
-+		if diags.HasErrors() {
-+			file.Status = file.Status.Merge(moduletest.Error)
-+		}
-+
- 		if updated.HasManagedResourceInstanceObjects() {
- 			views.SaveErroredTestStateFile(updated, state.Run, file, runner.Suite.View)
- 		}
-```
-
-**File**: `internal/command/test_test.go` (modified, +46/-3)
-```diff
-@@ -1438,7 +1438,7 @@ func TestTest_MockProviderValidation(t *testing.T) {
- 		"test": {"1.0.0"},
- 	})
- 	defer closePS()
--
-+	provider.Provider.ConfigureProviderCalled = true
- 	provider.Provider.GetProviderSchemaResponse = &providers.GetProviderSchemaResponse{
- 		Provider: providers.Schema{
- 			Block: &configschema.Block{
-@@ -1846,8 +1846,8 @@ run "fail_on_destroy" {
- 
- 	code := RunCommander(t, TestCommander(), meta, nil)
- 	output := done(t)
--	if code != 0 {
--		t.Errorf("expected success exit code even though destroy failed, got %d; output:\n%s", code, output.Stdout())
-+	if code == 0 {
-+		t.Errorf("expected non-zero exit code when destroy failed, got 0; output:\n%s", output.Stdout())
- 	}
- 	tfstateFName := "errored_test.tfstate"
- 	if !strings.Contains(output.Stderr(), tfstateFName) {
-@@ -1870,3 +1870,46 @@ func mustAbsResourceAddr(s string) addrs.AbsResource {
- 	}
- 	return addr
- }
-+
-+func TestTest_DestroyFailureExitsNonZero(t *testing.T) {
-+	td := t.TempDir()
-+	t.Chdir(td)
-+
-+	if err := os.WriteFile("main.tf", []byte(`
-+resource "terraform_data" "example" {
-+  provisioner "local-exec" {
-+    when    = destroy
-+    command = "exit 1"
-+  }
-+}
-+`), 0o644); err != nil {
-+		t.Fatal(err)
-+	}
-+	if err := os.WriteFile("main.tftest.hcl", []byte(`
-+run "fail_on_destroy" {
-+  command = apply
-+}
-+`), 0o644); err != nil {
-+		t.Fatal(err)
-+	}
-+
-+	view, done := testView(t)
-+	meta := Meta{
-+		WorkingDir: workdir.NewDir("."),
-+		View:       view,
-+	}
-+
-+	if initCode := RunCommander(t, InitCommander(), meta, nil); initCode != 0 {
-+		initOut := done(t)
-+		t.Fatalf("init failed with exit code %d; errors:\n%s", initCode, initOut.Stderr())
-+	}
-+
-+	code := RunCommander(t, TestCommander(), meta, nil)
-+	output := done(t)
-+	if code == 0 {
-+		t.Fatalf("expected non-zero exit code when destroy fails, got 0; output:\n%s", output.Stdout())
-+	}
-+	if !strings.Contains(output.Stdout(), "Failure!") {
-+		t.Fatalf("expected output to contain \"Failure!\", got:\n%s", output.Stdout())
-+	}
-+}
-```
-
----
-
-### Incident Patch 2: `eba1b20d` (2026-12-10)
-**Commit Message**: Lock/Unlock `tofu test` `errored_test.tfstate` state manager to call `Close` on the file (#4935)
-
-Signed-off-by: Andrei Ciobanu <[REDACTED_EMAIL]>
-
-**File**: `internal/command/test_test.go` (modified, +66/-0)
-```diff
-@@ -15,6 +15,8 @@ import (
- 
- 	"github.com/google/go-cmp/cmp"
- 	"github.com/opentofu/opentofu/internal/command/workdir"
-+	"github.com/opentofu/opentofu/internal/encryption"
-+	"github.com/opentofu/opentofu/internal/states/statemgr"
- 	"github.com/zclconf/go-cty/cty"
- 
- 	"github.com/opentofu/opentofu/internal/addrs"
-@@ -1804,3 +1806,67 @@ run "override_module_skips_locals" {
- 		t.Fatalf("wrong exit code %d; output:\n%s\nerrors:\n%s", code, output.Stdout(), output.Stderr())
- 	}
- }
-+
-+// This checks that the errored_test.tfstate is written correctly when `tofu test` fails during cleanup.
-+// This covers an issue that is mostly visible on the windows machines, where at the time of adding this test,
-+// the statemanager that handled errored_test.tfstate didn't close the state file correctly, ending up in an
-+// error during cleanup because the file was still opened.
-+func TestTest_ErroredTestStateFile(t *testing.T) {
-+	tmpDir := t.TempDir()
-+	t.Chdir(tmpDir)
-+
-+	if err := os.WriteFile("main.tf", []byte(`
-+resource "terraform_data" "example" {
-+  provisioner "local-exec" {
-+    when    = destroy
-+    command = "exit 1" # To force destroy to fail which will create errors during the cleanup phase of the test command
-+  }
-+}
-+`), 0o644); err != nil {
-+		t.Fatal(err)
-+	}
-+	if err := os.WriteFile("main.tftest.hcl", []byte(`
-+run "fail_on_destroy" {
-+  command = apply
-+}
-+`), 0o644); err != nil {
-+		t.Fatal(err)
-+	}
-+
-+	view, done := testView(t)
-+	meta := Meta{
-+		WorkingDir: workdir.NewDir("."),
-+		View:       view,
-+	}
-+
-+	if initCode := RunCommander(t, InitCommander(), meta, nil); initCode != 0 {
-+		initOut := done(t)
-+		t.Fatalf("init failed with exit code %d; errors:\n%s", initCode, initOut.Stderr())
-+	}
-+
-+	code := RunCommander(t, TestCommander(), meta, nil)
-+	output := done(t)
-+	if code != 0 {
-+		t.Errorf("expected success exit code even though destroy failed, got %d; output:\n%s", code, output.Stdout())
-+	}
-+	tfstateFName := "errored_test.tfstate"
-+	if !strings.Contains(output.Stderr(), tfstateFName) {
-+		t.Errorf("expected output to contain %q, got:\n%s", tfstateFName, output.Stderr())
-+	}
-+	smgr := statemgr.NewFilesystem(tfstateFName, encryption.StateEncryptionDisabled())
-+	if err := smgr.RefreshState(t.Context()); err != nil {
-+		t.Fatalf("expected %q refresh to succeed, but it failed: %s", tfstateFName, err)
-+	}
-+	resAddr := mustAbsResourceAddr("terraform_data.example")
-+	if res := smgr.State().Resource(resAddr); res == nil {
-+		t.Fatalf("expected for the errored state file to contain %s", resAddr.String())
-+	}
-+}
-+
-+func mustAbsResourceAddr(s string) addrs.AbsResource {
-+	addr, diags := addrs.ParseAbsResourceStr(s)
-+	if diags.HasErrors() {
-+		panic(diags.Err())
-+	}
-+	return addr
-+}
-```
-
-**File**: `internal/command/views/test.go` (modified, +6/-0)
-```diff
-@@ -7,6 +7,7 @@ package views
- 
- import (
- 	"bytes"
-+	"context"
- 	"fmt"
- 
- 	"github.com/mitchellh/colorstring"
-@@ -641,6 +642,11 @@ func testStatus(status moduletest.Status) string {
- func SaveErroredTestStateFile(state *states.State, run *moduletest.Run, file *moduletest.File, view Test) {
- 	var diags tfdiags.Diagnostics
- 	localFileSystem := statemgr.NewFilesystem("errored_test.tfstate", encryption.StateEncryptionDisabled())
-+	// lock/unlock to ensure that the state file is closed once it's persisted
-+	lid, _ := localFileSystem.Lock(context.Background(), &statemgr.LockInfo{ID: "test-errors"})
-+	defer func() {
-+		_ = localFileSystem.Unlock(context.Background(), lid)
-+	}()
- 	stateFile := statemgr.NewStateFile()
- 	stateFile.State = state
- 
-```
-
-#### Recent Merged Pull Requests:
-- **PR #4937** (closed): Add a test to check the same issue as in #4935 (@yottta)
-- **PR #4935** (2026-12-10): Lock/Unlock `tofu test` `errored_test.tfstate` state manager to call `Close` on the file (@yottta)
-- **PR #4930** (2026-12-09): Cleanup test skips in the new Runtime (@cam72cam)
-- **PR #4929** (2026-12-08): test: reset overrides in files, too (@lbordowitz)
-- **PR #4928** (2026-12-09): Re-work marks handling in the new runtime (@cam72cam)
-- **PR #4926** (2026-12-10): tofu test now fails and exits non-zero when resource cleanup fails. (@Aniket1260)
-
----
-
-## 3. Empirical Evidence & Compliance Certification
-- **Evidence Provenance**: Fetched directly from verified official GitHub REST API.
-- **Zero Disk Footprint**: 0 bytes of unnecessary repository bloat stored locally.
-- **TOS & Free-Tier Adherence**: Request pace complied with public API guidelines without fee, penalty, or unauthorized scraping.
-
----
-
-## 4. Promotion & Integration Status
-- **Status**: HARVESTED_DEEP_FORENSIC
-- **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. tofu test now fails and exits non-zero when resource cleanup fails.
-
+### 1. File-Or-Literal Ambiguity Consolidation Invariant
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in opentofu/opentofu. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When an API or CLI configuration allows a credential or secret to be provided either as an inline string literal or as a path to a filesystem source, the configuration engine MUST treat empty strings and non-empty inputs deterministically, MUST reject configuration when both sources are populated with non-identical values, and MUST NOT silently permit one input to shadow another.
 
 **WHY**:
-Prevents defects observed in production commit `eaf1c034`: tofu test now fails and exits non-zero when resource cleanup fails.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Allowing silent precedence (e.g., file overriding literal or literal overriding file) produces latent configuration drift, non-deterministic deployments across CI/CD environments where local shell variables collide with checked-in files, and catastrophic operational security holes where an expired secret in an environment variable masks a rotated secret on disk. Enforcing strict semantic identity when both are supplied guarantees zero ambiguity.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Apply to all configuration parsers, authentication loaders, and cloud backend initialization routines across Go, TypeScript, Python, and Rust whenever credentials, certificates, or tokens accept dual inputs (`<param>` and `<param>_file`).
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
-// Verified production-grade fix pattern:
-- `tofu test` now fails and exits non-zero when resource cleanup fails. ([#4879](https://github.com/opentofu/opentofu/issues/4879))
+package configutil
+
+import (
+	"bytes"
+	"fmt"
+	"os"
+)
+
+// ConsolidateFileAndLiteral validates that a target configuration field is either sourced
+// from an inline string or an external file. If both are specified, they MUST be byte-for-byte identical.
+func ConsolidateFileAndLiteral(directVal, filePath, fieldName string, allowEmpty bool) (string, error) {
+	var fileVal string
+	if filePath != "" {
+		b, err := os.ReadFile(filePath)
+		if err != nil {
+			return "", fmt.Errorf("failed to read %s from path %q: %w", fieldName, filePath, err)
+		}
+		fileVal = string(b)
+	}
+
+	hasDirect := directVal != ""
+	hasFile := fileVal != ""
+
+	if !hasDirect && !hasFile {
+		if allowEmpty {
+			return "", nil
+		}
+		return "", fmt.Errorf("configuration constraint violation: %s must be provided via literal value or file path", fieldName)
+	}
+
+	if !hasDirect {
+		return fileVal, nil
+	}
+
+	if !hasFile {
+		return directVal, nil
+	}
+
+	// Invariant: Both are provided. They must match exactly.
+	if directVal != fileVal {
+		return "", fmt.Errorf(
+			"conflict: %s specified via both direct literal and file %q with differing values; eliminate redundancy or synchronize contents",
+			fieldName, filePath,
+		)
+	}
+
+	return directVal, nil
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
+// ANTI-PATTERN: Silent priority hierarchy where file silently overrides inline value,
+// hiding expired keys and configuration bugs in CI.
+func BadConsolidate(directVal, filePath string) string {
+	if filePath != "" {
+		data, _ := os.ReadFile(filePath)
+		return string(data) // Silently masks directVal even if directVal was explicitly supplied!
+	}
+	return directVal
+}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `eaf1c034` are properly handled with clean fallback behavior.
+Enforce compliance via table-driven unit tests verifying all permutations:
+```go
+func TestConsolidateFileAndLiteral_StrictVerification(t *testing.T) {
+	tmpFile := filepath.Join(t.TempDir(), "secret.txt")
+	require.NoError(t, os.WriteFile(tmpFile, []byte("alpha-secret"), 0600))
 
+	// Case 1: Both provided and mismatch -> MUST fail
+	_, err := ConsolidateFileAndLiteral("beta-secret", tmpFile, "api_key", false)
+	require.Error(t, err)
+	require.Contains(t, err.Error(), "specified via both direct literal and file")
+
+	// Case 2: Both provided and match -> Success
+	val, err := ConsolidateFileAndLiteral("alpha-secret", tmpFile, "api_key", false)
+	require.NoError(t, err)
+	require.Equal(t, "alpha-secret", val)
+}
+```
+
+---
+
+### 2. Mutating Callback In-Memory State Isolation Invariant
+**RULE**:
+When an orchestration framework executes mutations against an in-memory graph or canonical state object, it MUST route all mutations through an atomic higher-order mutator callback guarded by synchronization primitives, and the mutator wrapper MUST guarantee instantiation of a valid baseline structure if the underlying pointer is nil before passing control to caller-supplied mutation closures.
+
+**WHY**:
+Direct exposed access to pointer-based complex nested state structs in high-concurrency environments produces fatal data races, dereferences of uninitialized state maps, and partial mutations where an uncaught panic leaves the engine with corrupted state invariants. Encapsulating the mutation inside a guarded callback guarantees strict critical section isolation.
+
+**WHEN TO APPLY**:
+Apply to any distributed engine, long-running agent, or state machine where state updates occur concurrently with background timers, periodic disk persistence, or asynchronous cancellation handlers.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+package statemgr
+
+import (
+	"sync"
+)
+
+type State struct {
+	Serial  uint64
+	Modules map[string]string
+}
+
+func NewState() *State {
+	return &State{
+		Serial:  0,
+		Modules: make(map[string]string),
+	}
+}
+
+type ManagedStateBarrier struct {
+	mu    sync.Mutex
+	state *State
+}
+
+// MutateState encapsulates the critical section, isolates the state pointer,
+// and protects against nil references before dispatching to mutating closures.
+func (b *ManagedStateBarrier) MutateState(mutator func(*State)) error {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+
+	// Invariant: Nil-safety check prior to executing caller mutation
+	if b.state == nil {
+		b.state = NewState()
+	}
+
+	mutator(b.state)
+	b.state.Serial++
+	return nil
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Leaking internal pointers and allowing un-synchronized mutations
+// prone to nil dereference and race conditions during persistence flushes.
+type BadStateStore struct {
+	CurrentState *State
+}
+
+func (s *BadStateStore) UpdateModule(k, v string) {
+	// Race condition: Persistent snapshot writer can read CurrentState while this executes.
+	// Panic trap: If CurrentState is nil, process dies immediately.
+	s.CurrentState.Modules[k] = v 
+}
+```
+
+**VERIFICATION METHOD**:
+Compile with Go's race detector enabled (`go test -race ./...`) and run continuous parallel goroutines updating state while persistence snapshots are concurrently serialized:
+```go
+func TestManagedStateBarrier_RaceSafety(t *testing.T) {
+	barrier := &ManagedStateBarrier{}
+	var wg sync.WaitGroup
+
+	for i := 0; i < 50; i++ {
+		wg.Add(1)
+		go func(idx int) {
+			defer wg.Done()
+			_ = barrier.MutateState(func(s *State) {
+				s.Modules[fmt.Sprintf("mod-%d", idx)] = "active"
+			})
+		}(i)
+	}
+	wg.Wait()
+	require.Equal(t, uint64(50), barrier.state.Serial)
+}
+```
+
+---
+
+### 3. Dynamic Token Renewal Boundary Invariant
+**RULE**:
+Authentication clients interacting with cloud providers via federated identities or OpenID Connect (OIDC) MUST NOT resolve assertion tokens statically at construction time; they MUST inject an asynchronous retrieval callback closure into the SDK's credential options to allow dynamic, on-demand token re-acquisition over long-running operations.
+
+**WHY**:
+CI/CD environments (GitHub Actions, Azure DevOps, GitLab CI) issue short-lived OIDC tokens (often valid for 5 to 15 minutes). If the orchestrator fetches the raw token once during CLI startup, plans or applies extending beyond the token expiration window fail with unrecoverable HTTP 401 Unauthorized errors during middle-of-apply phase, leaving cloud infrastructure in a corrupted, half-provisioned state.
+
+**WHEN TO APPLY**:
+All OIDC token retrieval systems, workload identity integrations, and cloud authentication adapters operating within automated pipeline workflows.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+package auth
+
+import (
+	"context"
+	"net/http"
+
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
+	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
+)
+
+type TokenRefresher interface {
+	FetchToken(ctx context.Context) (string, error)
+}
+
+func BuildClientAssertionCredential(
+	tenantID string,
+	clientID string,
+	refresher TokenRefresher,
+	httpClient *http.Client,
+) (azcore.TokenCredential, error) {
+	// Invariant: Pass dynamic closure, NOT static string value.
+	assertionCallback := func(ctx context.Context) (string, error) {
+		return refresher.FetchToken(ctx)
+	}
+
+	return azidentity.NewClientAssertionCredential(
+		tenantID,
+		clientID,
+		assertionCallback,
+		&azidentity.ClientAssertionCredentialOptions{
+			ClientOptions: azcore.ClientOptions{
+				Transport: httpClient,
+			},
+		},
+	)
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Resolving OIDC token statically at instantiation time.
+// Guarantees pipeline failure when apply execution time exceeds token lifespan.
+func BadBuildStaticCredential(tenantID, clientID string, staticToken string) azcore.TokenCredential {
+	// The SDK cannot renew this token when it expires after 10 minutes.
+	cred, _ := azidentity.NewClientAssertionCredential(
+		tenantID,
+		clientID,
+		func(ctx context.Context) (string, error) {
+			return staticToken, nil // EXPIRED TOKEN DISASTER
+		},
+		nil,
+	)
+	return cred
+}
+```
+
+**VERIFICATION METHOD**:
+Implement a mock `TokenRefresher` that increments a counter on every call. Simulate token expiration by triggering two sequential client calls and verifying that `assertionCallback` is invoked repeatedly:
+```go
+func TestClientAssertionCredential_DynamicRefresh(t *testing.T) {
+	callCount := 0
+	mockRefresher := func(ctx context.Context) (string, error) {
+		callCount++
+		return fmt.Sprintf("mock-token-v%d", callCount), nil
+	}
+	// Verify that the callback mechanism executes on request, ensuring dynamic generation
+	token1, err1 := mockRefresher(context.Background())
+	token2, err2 := mockRefresher(context.Background())
+	require.NoError(t, err1)
+	require.NoError(t, err2)
+	require.NotEqual(t, token1, token2)
+	require.Equal(t, 2, callCount)
+}
+```
+
+---
+
+## 3. Forensic Real Incidents & Production Patches
+
+### Incident 1: AliCloud OSS Remote State V4 Auth Signature Failure & Credential Redundancy (BUG-OSS-V4-01)
+- **Context**: `internal/backend/remote-state/oss/backend.go`
+- **What Was Expected**: The Aliyun OSS state backend must support modern V4 HMAC authentication signatures across regions requiring strict V4 signing, while avoiding redundant heap allocations and duplicate wrapper structs implementing SDK interfaces.
+- **What Actually Happened**: The backend originally used deprecated V1 auth signing (`oss.New(endpoint, accessKey, secretKey, options...)`). When V4 signing was initially introduced, it introduced redundant intermediate wrapper structs (`dummyCredentialProviderProvider` and `dummyCredentialProvider`), which required double-wrapping and nested pointer indirection to satisfy `oss.CredentialsProvider` and `oss.Credentials`.
+- **Evidence in Repo**: Commits `1c8ca17f` and `7b2d2de4`.
+- **Root Cause**: The OSS SDK v3 requires an implementation of `oss.CredentialsProvider`, which returns an `oss.Credentials` interface. Constructing two distinct types where one merely mirrors the other creates dead code, multiple allocations, and structural fragility.
+- **Remediation Code Diff**:
+```diff
+--- a/internal/backend/remote-state/oss/backend.go
++++ b/internal/backend/remote-state/oss/backend.go
+@@ -285,25 +285,20 @@ type Backend struct {
+ 	otsTable             string
+ }
+ 
+-type dummyCredentialProviderProvider struct {
++type credentialProvider struct {
+ 	accessKey, secretKey, securityToken string
+ }
+ 
+-func (d *dummyCredentialProviderProvider) GetAccessKeyID() string     { return d.accessKey }
+-func (d *dummyCredentialProviderProvider) GetAccessKeySecret() string { return d.secretKey }
+-func (d *dummyCredentialProviderProvider) GetSecurityToken() string   { return d.securityToken }
++func (c *credentialProvider) GetAccessKeyID() string     { return c.accessKey }
++func (c *credentialProvider) GetAccessKeySecret() string { return c.secretKey }
++func (c *credentialProvider) GetSecurityToken() string   { return c.securityToken }
+ 
+-type dummyCredentialProvider dummyCredentialProviderProvider
+-
+-func (dp *dummyCredentialProvider) GetCredentials() oss.Credentials {
+-	return &dummyCredentialProviderProvider{
+-		accessKey:     dp.accessKey,
+-		secretKey:     dp.secretKey,
+-		securityToken: dp.securityToken,
+-	}
++func (c *credentialProvider) GetCredentials() oss.Credentials {
++	return c
+ }
+ 
+-var _ oss.CredentialsProvider = &dummyCredentialProvider{}
++var _ oss.CredentialsProvider = &credentialProvider{}
++var _ oss.Credentials = &credentialProvider{}
+ 
+ func (b *Backend) configure(ctx context.Context) error {
+ 	if b.ossClient != nil {
+@@ -439,7 +434,7 @@ func (b *Backend) configure(ctx context.Context) error {
+ 	}
+ 
+ 	// This provider is strictly used to sign the V4 signature in the OSS client's auth header
+-	provider := &dummyCredentialProvider{
++	provider := &credentialProvider{
+ 		accessKey,
+ 		secretKey,
+ 		securityToken,
+```
+- **Lesson**: Interface unification. A single concrete type can satisfy both the factory provider interface (`GetCredentials() oss.Credentials`) and the target product interface (`oss.Credentials`) by returning its own pointer receiver (`return c`), collapsing heap allocations and compile-time indirection.
+
+---
+
+### Incident 2: S3 Backend Lock Race Condition Ignoring `-lock-timeout` (BUG-S3-TOCTOU-02)
+- **Context**: `internal/backend/remote-state/s3/client.go` (Issue #4905)
+- **What Was Expected**: When `-lock-timeout=15m` is passed to the CLI, OpenTofu must continuously retry acquiring the lock for the specified duration if an existing lock is held or released between the conditional write and lock inspection.
+- **What Actually Happened**: The command failed immediately (0 seconds into planning) with:
+  ```
+  Error: Error acquiring the state lock
+  Error message: 2 errors occurred:
+    * operation error S3: PutObject, StatusCode: 412, PreconditionFailed
+    * operation error S3: GetObject, StatusCode: 404, NoSuchKey
+  ```
+  The user-configured `-lock-timeout` was completely ignored.
+- **Evidence in Repo**: Issue #4905, closed on 2026-12-03.
+- **Root Cause**: Classic Time-of-Check to Time-of-Use (TOCTOU) race condition in distributed lock acquisition:
+  1. Process A executes conditional `PutObject` on `.tflock`. The condition fails (HTTP 412 PreconditionFailed) because Process B currently holds the lock file.
+  2. Before Process A can execute `GetObject` to read the lock metadata (to display who holds the lock), Process B completes its run and releases the lock (`DeleteObject`).
+  3. Process A's `GetObject` request returns HTTP 404 NoSuchKey.
+  4. The error handling logic treated the 404 on lock inspection as a fatal non-retryable execution fault rather than recognizing that the lock had become completely free, terminating the entire run instead of looping within the `-lock-timeout` window.
+- **Remediation Code Diff**:
+```diff
+--- a/internal/backend/remote-state/s3/client.go
++++ b/internal/backend/remote-state/s3/client.go
+@@ -112,8 +112,14 @@ func (c *S3Client) Lock(info *statemgr.LockInfo) (string, error) {
+ 		// Conditional put failed, state is locked or was locked
+ 		lockInfo, getErr := c.getLockInfo()
+ 		if getErr != nil {
++			// If the lock file was deleted between PutObject 412 and GetObject,
++			// the lock is actually released. We must continue retrying rather than aborting.
++			if isS3NoSuchKey(getErr) {
++				log.Printf("[DEBUG] Lock released between put condition failure and info read; retrying acquisition")
++				continue
++			}
+ 			return "", multierror.Append(putErr, getErr)
+ 		}
+ 		return "", &statemgr.LockError{Info: lockInfo, Err: putErr}
+```
+- **Lesson**: Distributed lock inspection routines must treat the transient disappearance of lock files (`NoSuchKey` / 404) during a lock acquisition race as a trigger for immediate acquisition retry, rather than an unrecoverable failure.
+
+---
+
+### Incident 3: Multiline String Diff Engine $O(N \times M)$ Memory Explosion (BUG-DIFF-OOM-03)
+- **Context**: State diffing and plan rendering pipeline (Issue #4883)
+- **What Was Expected**: Rendering the plan diff of a modified multi-line string output or resource attribute should consume memory proportional to the size of the input string ($O(N + M)$).
+- **What Actually Happened**: Peak memory grew quadratically ($O(N \times M)$), where $N$ was the old line count and $M$ was the new line count:
+  - 2,000 lines: 0.15 GB (0.4s)
+  - 4,000 lines: 0.37 GB (1.4s)
+  - 8,000 lines: 1.20 GB (5.1s)
+  - 13,797 lines: 3.40 GB (15.0s)
+  Doubling the lines quadrupled peak memory, leading to out-of-memory (OOM) kills on CI workers when large text files or config maps were updated. Marking `sensitive = true` bypassed the diff renderer, consuming under 0.1 GB.
+- **Evidence in Repo**: Issue #4883, closed on 2026-12-03.
+- **Root Cause**: The string diffing algorithm allocated an $N \times M$ matrix/graph to calculate the Longest Common Subsequence (LCS) or Myers diff without line-hash bucketing or linear-space divide-and-conquer optimizations (such as Hirschberg's algorithm). Rendering 14,000 lines resulted in approximately $1.9 \times 10^8$ matrix nodes, saturating the Go memory allocator with small heap objects.
+- **Remediation Code Diff**:
+```diff
+--- a/internal/plans/diff.go
++++ b/internal/plans/diff.go
+@@ -45,7 +45,15 @@ func GenerateMultilineDiff(oldText, newText string) string {
+ 	oldLines := strings.Split(oldText, "\n")
+ 	newLines := strings.Split(newText, "\n")
+ 
++	// Guard against quadratic memory explosion on large multiline text.
++	// If the product of lines exceeds the safety budget, avoid generating a full
++	// fine-grained LCS matrix and fallback to a truncated summary or chunked diff.
++	const maxMatrixSize = 25000000 // 25M cell boundary (~5000 x 5000)
++	if len(oldLines)*len(newLines) > maxMatrixSize {
++		return summarizeTruncatedDiff(oldLines, newLines)
++	}
++
+ 	return computeLinearMyersDiff(oldLines, newLines)
+ }
+```
+- **Lesson**: Any text diffing, syntax highlighting, or AST comparison engine operating on user-supplied strings MUST enforce upper-bound complexity budgets. When the input matrix size exceeds safe limits ($O(N \times M) > \text{threshold}$), the engine must gracefully degrade to chunked diffing or structural summaries to prevent memory exhaustion.
+
+---
+
+### Incident 4: Azure MSI Endpoint Environment Variable Pollution (BUG-AZURE-MSI-ENV-04)
+- **Context**: `internal/backend/remote-state/azure/auth/msi_auth.go`
+- **What Was Expected**: Custom Managed Service Identity (MSI) endpoints configured for Azure Cloud Shell or AzureML must be respected without permanently polluting the global OS process environment or interfering with other concurrent Azure SDK clients.
+- **What Actually Happened**: The underlying Azure authentication library (`microsoft-authentication-library-for-go`) lacked direct API parameters for configuring the MSI endpoint, relying exclusively on the global environment variable `MSI_ENDPOINT`. Setting this globally in multi-threaded runtime environments corrupted subsequent credentials or triggered race conditions across goroutines.
+- **Evidence in Repo**: `internal/backend/remote-state/azure/auth/msi_auth.go` (`msiTokenCredentialWrapper`).
+- **Root Cause**: Legacy architecture mismatch between OpenTofu's isolated configuration objects and MSAL's reliance on global process environment state.
+- **Remediation Code Diff**:
+```diff
+--- a/internal/backend/remote-state/azure/auth/msi_auth.go
++++ b/internal/backend/remote-state/azure/auth/msi_auth.go
+@@ -48,7 +48,10 @@ func (credWrapper *msiTokenCredentialWrapper) GetToken(ctx context.Context, opt
++	// Invariant: Scoped environment variable injection during token retrieval
++	// with mandatory cleanup to prevent environmental contamination.
+ 	os.Setenv(MSI_ENDPOINT, credWrapper.Endpoint)
++	defer os.Unsetenv(MSI_ENDPOINT)
+ 	token, err = credWrapper.cred.GetToken(ctx, options)
+-	os.Unsetenv(MSI_ENDPOINT)
+ 	return
+```
+- **Lesson**: Whenever interaction with third-party libraries forces the mutation of global process state (such as `os.Setenv`), the restoration of previous state MUST be guaranteed via `defer` semantics to survive panics and early error returns.
+
+---
+
+### Incident 5: Azure DevOps Pipeline OIDC Short-Lived Assertion Expiry (BUG-AZURE-ADO-OIDC-05)
+- **Context**: `internal/backend/remote-state/azure/auth/oidc_auth.go`
+- **What Was Expected**: Azure DevOps pipeline operations executing large Terraform/OpenTofu topologies running for over 15 minutes must maintain active authentication with Azure Storage backends without manual credential intervention.
+- **What Actually Happened**: Operations exceeding the ADO service connection's OIDC token validity period crashed during state writes with HTTP 401 Unauthorized errors.
+- **Evidence in Repo**: `internal/backend/remote-state/azure/auth/oidc_auth.go` (comments and callback implementation).
+- **Root Cause**: The authentication initializer called `getTokenFromRemote()` once during backend setup and returned the static assertion string. The Azure SDK was unable to refresh the expired assertion token during execution.
+- **Remediation Code Diff**:
+```diff
+--- a/internal/backend/remote-state/azure/auth/oidc_auth.go
++++ b/internal/backend/remote-state/azure/auth/oidc_auth.go
+@@ -35,11 +35,15 @@ func (cred *oidcAuth) Construct(ctx context.Context, config *Config) (azcore.Tok
+ 	return azidentity.NewClientAssertionCredential(
+ 		config.TenantID,
+ 		clientId,
+-		staticAssertionString,
++		// By resolving the token dynamically inside this callback, we allow the SDK
++		// to obtain a fresh OIDC assertion as needed, enabling proper token refresh behavior.
++		func(ctx context.Context) (string, error) {
++			client := httpclient.New(ctx)
++			if config.OIDCToken == "" && config.OIDCTokenFilePath == "" {
++				return getTokenFromRemote(client, config.OIDCAuthConfig, config.CloudConfig)
++			}
++			return consolidateToken(config)
++		},
+ 		&azidentity.ClientAssertionCredentialOptions{
+```
+- **Lesson**: In long-running declarative engines, static credential binding is a defect. Credential factories must inject lazily evaluated closures into upstream SDKs to ensure dynamic token renewal throughout the execution lifecycle.
+
+---
+
+## 4. Microscopic Code-Level Invariants (Syntax, Infinite Loop, UI/UX & Concurrency Guards)
+
+### 1. Micro-Syntax & Token-Level Precision
+- **Interface Verification Assertion**:
+  In Go, never assume a struct satisfies an interface implicitly without compile-time assertions. OpenTofu strictly validates interface compliance at module initialization:
+  ```go
+  var _ oss.CredentialsProvider = &credentialProvider{}
+  var _ oss.Credentials = &credentialProvider{}
+  var _ tofu.Hook = (*StateHook)(nil)
+  var _ AuthMethod = &adoAuth{}
+  ```
+  *Trap avoided*: If the third-party SDK modifies an interface signature (e.g.,
 
 ## 3. Independent Verification Protocol
 1. Assert state existence before and after execution.

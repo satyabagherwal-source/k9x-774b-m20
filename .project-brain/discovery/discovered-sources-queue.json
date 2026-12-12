@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-12T08:30:16.357Z",
+  "updated_at": "2026-12-12T08:49:34.265Z",
   "stats": {
-    "total_discovered": 17426,
-    "approved_pending_harvest": 16565,
+    "total_discovered": 17438,
+    "approved_pending_harvest": 16576,
     "harvested_count": 0,
-    "rejected_count": 861,
+    "rejected_count": 862,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16523,
+      "COMMUNITY_AND_EXPERT": 16535,
       "OFFICIAL_DOCUMENTATION": 521,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 9,
@@ -377375,6 +377375,263 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
         "fileName": "linkerd-linkerd2-learnings.md"
+      }
+    },
+    "SRC-4CC464EE9A94": {
+      "id": "SRC-4CC464EE9A94",
+      "url": "https://github.com/massCodeIO/massCode",
+      "title": "https://github.com/massCodeIO/massCode",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T08:49:30.546Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/masscodeio-masscode-learnings.md",
+        "fileName": "masscodeio-masscode-learnings.md"
+      }
+    },
+    "SRC-B9E7359D73A0": {
+      "id": "SRC-B9E7359D73A0",
+      "url": "https://github.com/user-attachments/assets/3677d715-bdf0-4d00-9e48-1414d4af8dd6",
+      "title": "https://github.com/user-attachments/assets/3677d715-bdf0-4d00-9e48-1414d4af8dd6",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T08:49:30.759Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/masscodeio-masscode-learnings.md",
+        "fileName": "masscodeio-masscode-learnings.md"
+      }
+    },
+    "SRC-342549C6952A": {
+      "id": "SRC-342549C6952A",
+      "url": "https://github.com/user-attachments/assets/12ac68a6-8223-4cbf-8cd0-73b712df213d",
+      "title": "https://github.com/user-attachments/assets/12ac68a6-8223-4cbf-8cd0-73b712df213d",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T08:49:30.934Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/masscodeio-masscode-learnings.md",
+        "fileName": "masscodeio-masscode-learnings.md"
+      }
+    },
+    "SRC-BF76BC71AED2": {
+      "id": "SRC-BF76BC71AED2",
+      "url": "https://github.com/user-attachments/assets/9d04e017-f70c-4d63-8da6-b7e3bd9d3f30",
+      "title": "https://github.com/user-attachments/assets/9d04e017-f70c-4d63-8da6-b7e3bd9d3f30",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T08:49:31.111Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/masscodeio-masscode-learnings.md",
+        "fileName": "masscodeio-masscode-learnings.md"
+      }
+    },
+    "SRC-2258B2DA5A8A": {
+      "id": "SRC-2258B2DA5A8A",
+      "url": "https://github.com/user-attachments/assets/30fd5fac-c932-45b7-af9e-09c6f9213413",
+      "title": "https://github.com/user-attachments/assets/30fd5fac-c932-45b7-af9e-09c6f9213413",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T08:49:31.280Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/masscodeio-masscode-learnings.md",
+        "fileName": "masscodeio-masscode-learnings.md"
+      }
+    },
+    "SRC-4FECF3BCE678": {
+      "id": "SRC-4FECF3BCE678",
+      "url": "https://github.com/massCodeIO/massCode/blob/master/CODE_OF_CONDUCT.md",
+      "title": "https://github.com/massCodeIO/massCode/blob/master/CODE_OF_CONDUCT.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T08:49:31.448Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/masscodeio-masscode-learnings.md",
+        "fileName": "masscodeio-masscode-learnings.md"
+      }
+    },
+    "SRC-457646FF0DBA": {
+      "id": "SRC-457646FF0DBA",
+      "url": "https://github.com/massCodeIO/massCode/issues",
+      "title": "https://github.com/massCodeIO/massCode/issues",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T08:49:31.617Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/masscodeio-masscode-learnings.md",
+        "fileName": "masscodeio-masscode-learnings.md"
+      }
+    },
+    "SRC-17F94306CB25": {
+      "id": "SRC-17F94306CB25",
+      "url": "https://github.com/massCodeIO/massCode/discussions",
+      "title": "https://github.com/massCodeIO/massCode/discussions",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T08:49:31.789Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/masscodeio-masscode-learnings.md",
+        "fileName": "masscodeio-masscode-learnings.md"
+      }
+    },
+    "SRC-5A78A7C981D0": {
+      "id": "SRC-5A78A7C981D0",
+      "url": "https://github.com/onejs/one/tree/main/site/examples/tidekeep",
+      "title": "https://github.com/onejs/one/tree/main/site/examples/tidekeep",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T08:49:33.763Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/onejs-one-learnings.md",
+        "fileName": "onejs-one-learnings.md"
+      }
+    },
+    "SRC-57C1F1097C96": {
+      "id": "SRC-57C1F1097C96",
+      "url": "https://bun.sh/",
+      "title": "https://bun.sh/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T08:49:33.930Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/onejs-one-learnings.md",
+        "fileName": "onejs-one-learnings.md"
+      }
+    },
+    "SRC-D8808DD9E418": {
+      "id": "SRC-D8808DD9E418",
+      "url": "https://onestack.dev/install.sh",
+      "title": "https://onestack.dev/install.sh",
+      "status": "REJECTED_BINARY_EXECUTABLE_REJECTED",
+      "rejection_reasons": [
+        "BINARY_EXECUTABLE_REJECTED"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-12T08:49:34.098Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/onejs-one-learnings.md",
+        "fileName": "onejs-one-learnings.md"
+      }
+    },
+    "SRC-1AFF0E064F22": {
+      "id": "SRC-1AFF0E064F22",
+      "url": "https://onestack.dev/examples",
+      "title": "https://onestack.dev/examples",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T08:49:34.265Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/onejs-one-learnings.md",
+        "fileName": "onejs-one-learnings.md"
       }
     }
   }
