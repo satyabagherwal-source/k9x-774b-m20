@@ -18233,3 +18233,5 @@
 | `CYCLE-20261212-322M` | `2026-12-12T00:46:57.598Z` | `MiniMaxAI/MiniMax-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md` | Yes (`bdea89d4...`) |
 | `CYCLE-20261212-33VX` | `2026-12-12T00:46:59.949Z` | `kucherenko/jscpd` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md` | Yes (`4d4b30c2...`) |
 | `CYCLE-20261212-3AMG` | `2026-12-12T00:47:08.680Z` | `zarf-dev/zarf` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13575` | Yes (`6c546341...`) |
+| `CYCLE-20261212-HOZY` | `2026-12-12T00:58:20.494Z` | `Qwen/Qwen3.8-Flash-Next` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-flash-next-learnings.md` | Yes (`d93149c1...`) |
+| `CYCLE-20261212-HRL9` | `2026-12-12T00:58:23.853Z` | `actix/actix-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13576` | Yes (`b3de0b4c...`) |

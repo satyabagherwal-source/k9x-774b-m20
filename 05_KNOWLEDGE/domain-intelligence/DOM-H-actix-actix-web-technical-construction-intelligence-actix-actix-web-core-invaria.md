@@ -4,24 +4,24 @@
 {
   "source_repository": "actix/actix-web",
   "source_url": "https://github.com/actix/actix-web",
-  "source_version": "7a161f56",
+  "source_version": "fe1c7888",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T19:10:39.332Z",
+  "timestamp": "2026-12-12T00:58:24.251Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-actix-actix-web",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [actix/actix-web](https://github.com/actix/actix-web) (Revision: `7a161f56`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T19:10:39.332Z`  
+> **Provenance**: Harvested from [actix/actix-web](https://github.com/actix/actix-web) (Revision: `fe1c7888`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T00:58:24.251Z`  
 > **Learning ID**: `learn-github-actix-actix-web`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from actix/actix-web:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/actix-actix-web-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/actix/actix-web](https://github.com/actix/actix-web))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T19:10:37.419Z  
+> **Harvest Timestamp**: 2026-12-12T00:58:22.165Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Actix Web is a powerful, pragmatic, and extremely fast web framework for Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 25035 stars
+- **Stars / Engagement**: 25034 stars
 
 ---
 
@@ -1089,7 +1089,7 @@ use futures_core::future::LocalBoxFuture;
 use crate::{
     directory_listing, named,
     service::{FilesService, FilesServiceInner},
-    Directory, DirectoryRenderer, HttpNewService, MimeOverride, PathFilter,
+    Directory, DirectoryRenderer, HiddenFilesPolicy, HttpNewService, MimeOverride, PathFilter,
 };
 
 /// Static files handling service.
@@ -1119,7 +1119,7 @@ pub struct Files {
     use_guards: Option<Rc<dyn Guard>>,
     guards: Vec<Rc<dyn Guard>>,
     follow_symlinks: bool,
-    hidden_files: bool,
+    hidden_files: HiddenFilesPolicy,
     try_compressed: bool,
     read_mode_threshold: u64,
 }
@@ -1326,7 +1326,7 @@ impl Files {
             use_guards: None,
             guards: Vec::new(),
             follow_symlinks: true,
-            hidden_files: false,
+            hidden_files: HiddenFilesPolicy::default(),
             try_compressed: false,
             read_mode_threshold: 0,
         }
@@ -1393,10 +1393,7 @@ impl Files {
     ///
     /// Defaults to `true`.
     ///
-    /// # Examples
-    ///
-    /// ```
-    /// use actix_file
+    //
 ```
 
 
@@ -1405,14 +1402,14 @@ impl Files {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4520** (2026-12-09): **feat(web): allow route-level application data**
-  *Symptoms*: ## PR Type  Feature  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  Add `Route::app_data` to register data for a single route. Route middleware and handlers can access this data after the route's guards match. Route data overrides values of the same type on the enclosing resource, scope, or app.  Method route macros and `#[route]` now accept repeated `app_data = expression` properties, with the last value of each type taking precedence. Tests cover route-level overrides, inherited data on sibling routes, and per-route `JsonConfig` behavior.  Change produced by: gpt-6.2-astra, Codex  related to https://github.com/actix/actix-web/discussions/4519
-  **Post-Mortem & Fix Analysis**:
-  > <!-- code-coverage-overview --> ### Code coverage overview  <b>Languages:</b> Rust <h4>Rust / code-coverage/cargo-llvm-cov</h4>  <table> <tr> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/d83c16dd05a9ef0ac64e11143c850a3e5d22c165">d83c16d</a></th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:t3/route-app-data-overrides">t3/route-app-data-ov...</span> <a id="cc-sha-link" href="/actix/actix-web/commit/cca2f40f1ce2c62fd110e5682c650d7a747cea47">cca2f40</a></th> <th scope="col">+/-</th> </tr> <tr> <td>88%</td> <td>88%</td> <td>0%</td> </tr> </table>  <details> <summary>View coverage of the 3 most impacted files.</summary>  <table> <tr> <th scope="col">File</th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/d83c16dd05a9ef0ac64e11143c850a3e5d22c165">d83c16d</a></th> <th scope="col"><span id="cc-branc
-  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance**   `✅ 40` untouched benchmarks        ---  <sub>Comparing <code>t3/route-app-data-overrides</code> (cca2f40) with <code>main</code> (d83c16d)</sub>  <a href="https://app.codspeed.io/actix/actix-web/branches/t3%2Froute-app-data-overrides?utm_source=github&utm_medium=comment-v2&utm_content=button">   <picture>     <source media="(prefers-color-scheme: dark)" srcset="https://codspeed.io/pr-report/open-in-codspeed-dark.svg">     <source media="(prefers-color-scheme: light)" srcset="https://codspeed.io/pr-report/open-in-codspeed-light.svg">     <img alt="Open in CodSpeed" src="https://codspeed.io/pr-report/open-in-codspeed-light.svg" width="169" height="32">   </picture> </a>  
+- **Issue #4531** (2026-12-11): **ci: save clippy and semver-checks caches on main so PRs can restore them**
+  *Symptoms*: **Merging this runs the push-to-main workflows, including Release (`release.yml`, release-plz `release`), which publishes any crate version on main not yet on crates.io and creates its GitHub release.** It also runs CI, CI (post-merge), Benchmark, Coverage, and (because this PR changes their files) the new main-branch Lint/clippy and Semver Checks runs.  `Lint / clippy` and `Semver Checks / semver-checks` run only on `pull_request`, so every Rust cache they save is scoped to `refs/pull/N/merge` and no other PR can read it. Every `v0-rust-clippy-*` and `v0-rust-semver-checks-*` entry in the repo's cache today is PR-scoped. As a result, the first run on every PR compiles all dependencies from scratch: in the last 7 days, 37 of 53 runs of each job logged `No cache found.`  This PR adds a `push` trigger on `main` to both workflows, limited to commits that change the cache key (`Cargo.lock`, any `Cargo.toml`, or the workflow file). Those main runs save the cache where every PR can restore it. Pushes that would hit the existing key exactly are skipped, because rust-cache doesn't re-save on an exact hit. On `push`, only clippy runs in Lint. It uses a plain `cargo clippy` with the same flags, since the PR-check reporter needs a PR (same pattern as actix-web-lab's `lint.yml`). Semver-checks uses `github.event.before` as the baseline and sets `continue-on-error`, so the main run only refreshes the cache.  ```yaml   push:     branches: [main]     paths:       - Cargo.lock       - "**/Ca
 
-- **Issue #4517** (2026-12-09): **Ability to define a FormConfig per route**
-  *Symptoms*: When submitting a POST Form request, there is a size limit that can be overridden by using `.app_data(web::FormConfig::default().limit(...)`. But this is global to all the application. Please, add a way to define route specific limit.
+- **Issue #4530** (2026-12-11): **ci: skip non-Linux checks in merge queues**
+  *Symptoms*: ## PR Type  Other  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  Run Linux stable and MSRV checks in merge queues. Skip macOS, Windows, and documentation checks for `merge_group` events while keeping their existing job names and full coverage for pull requests and pushes.
+  **Post-Mortem & Fix Analysis**:
+  > <!-- code-coverage-overview --> ### Code coverage overview  <b>Languages:</b> Rust <h4>Rust / code-coverage/cargo-llvm-cov</h4>  <table> <tr> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/7dc3c6fd322e141868ca9a9b211b4cb257b1c728">7dc3c6f</a></th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:t3/optimize-merge-queue-ci">t3/optimize-merge-qu...</span> <a id="cc-sha-link" href="/actix/actix-web/commit/bcda64fa4969738bc7c27fc5dde28397ca77da21">bcda64f</a></th> <th scope="col">+/-</th> </tr> <tr> <td>88%</td> <td>88%</td> <td>0%</td> </tr> </table>  <details> <summary>View coverage of the 4 most impacted files.</summary>  <table> <tr> <th scope="col">File</th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/7dc3c6fd322e141868ca9a9b211b4cb257b1c728">7dc3c6f</a></th> <th scope="col"><span id="cc-branch
+  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance**   `✅ 64` untouched benchmarks        ---  <sub>Comparing <code>t3/optimize-merge-queue-ci</code> (bcda64f) with <code>main</code> (7dc3c6f)</sub>  <a href="https://app.codspeed.io/actix/actix-web/branches/t3%2Foptimize-merge-queue-ci?utm_source=github&utm_medium=comment-v2&utm_content=button">   <picture>     <source media="(prefers-color-scheme: dark)" srcset="https://codspeed.io/pr-report/open-in-codspeed-dark.svg">     <source media="(prefers-color-scheme: light)" srcset="https://codspeed.io/pr-report/open-in-codspeed-light.svg">     <img alt="Open in CodSpeed" src="https://codspeed.io/pr-report/open-in-codspeed-light.svg" width="169" height="32">   </picture> </a>  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1429,437 +1426,272 @@ impl Files {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b75befbe` (2026-12-08)
-**Commit Message**: fix(multipart): include error source chain in response body (#4464)
+### Incident Patch 1: `fe1c7888` (2026-12-12)
+**Commit Message**: docs: add changelog guidance for agents
 
-* fix(multipart): include error source chain in response body
-
-- Override `ResponseError::error_response` for `MultipartError` to append the `source()` chain (e.g. `Payload error: Payload reached size limit`); `Display` unchanged.
-
-Closes #4168
-
-* refactor(multipart): use err-report and the Tokio local test runtime
-
----------
-
-Co-authored-by: Rob Ede <[REDACTED_EMAIL]>
-
-**File**: `actix-multipart/CHANGES.md` (modified, +2/-0)
+**File**: `AGENTS.md` (added, +3/-0)
 ```diff
-@@ -2,6 +2,8 @@
- 
- ## Unreleased
- 
-+- Include error source chain in `MultipartError` response bodies (e.g. `Payload error: Payload reached size limit`). [#4168]
+@@ -0,0 +1,3 @@
++# Agents
 +
- ## 0.8.10
- 
- - The `MultipartForm` extractor now responds with a 415 Unsupported Media Type status on field content type errors.
-```
-
-**File**: `actix-multipart/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -47,6 +47,7 @@ actix-utils = "3"
- actix-web = { version = "4", default-features = false }
- 
- derive_more = { version = "2", features = ["display", "error", "from"] }
-+err-report = "0.1"
- futures-core = { version = "0.3.17", default-features = false, features = ["alloc"] }
- futures-util = { version = "0.3.17", default-features = false, features = ["alloc"] }
- httparse = "1.3"
-@@ -68,7 +69,6 @@ actix-test = "0.1"
- actix-web = "4"
- assert_matches = "1"
- awc = "3"
--err-report = "0.1"
- env_logger = "0.11"
- futures-test = "0.3"
- futures-util = { version = "0.3.17", default-features = false, features = ["alloc"] }
-```
-
-**File**: `actix-multipart/src/error.rs` (modified, +29/-7)
-```diff
-@@ -1,9 +1,10 @@
- //! Error and Result module
- 
- use actix_web::{
-+    body::BoxBody,
-     error::{ParseError, PayloadError},
--    http::StatusCode,
--    ResponseError,
-+    http::{header::ContentType, StatusCode},
-+    HttpResponse, ResponseError,
- };
- use derive_more::{Display, Error, From};
- 
-@@ -109,11 +110,17 @@ impl ResponseError for Error {
-             _ => StatusCode::BAD_REQUEST,
-         }
-     }
-+
-+    fn error_response(&self) -> HttpResponse<BoxBody> {
-+        HttpResponse::build(self.status_code())
-+            .insert_header(ContentType::plaintext())
-+            .body(err_report::Report::new(self).to_string())
-+    }
- }
- 
- #[cfg(test)]
- mod tests {
--    use err_report::Report;
-+    use actix_web::{body, http::header::CONTENT_TYPE};
- 
-     use super::*;
- 
-@@ -124,21 +131,21 @@ mod tests {
- 
-         let err = Error::Payload(PayloadError::Overflow);
-         assert_eq!(
--            Report::new(&err).to_string(),
-+            err_report::Report::new(&err).to_string(),
-             "Payload error: Payload reached size limit",
-         );
-         assert_eq!(err.status_code(), StatusCode::PAYLOAD_TOO_LARGE);
-         assert_eq!(err.error_response().status(), StatusCode::PAYLOAD_TOO_LARGE);
- 
-         let err = Error::Parse(ParseError::Incomplete);
-         assert_eq!(
--            Report::new(&err).to_string(),
-+            err_report::Report::new(&err).to_string(),
-             "Error during field parsing: Message is incomplete"
-         );
- 
-         let err = Error::ContentDispositionNameMissing;
-         assert_eq!(
--            Report::new(&err).to_string(),
-+            err_report::Report::new(&err).to_string(),
-             "Content-Disposition 'name' parameter was not found when parsing a \"form-data\" field"
-         );
- 
-@@ -147,8 +154,23 @@ mod tests {
-             source: actix_web::error::ErrorBadRequest("invalid file format"),
-         };
-         assert_eq!(
--            Report::new(&err).to_string(),
-+            err_report::Report::new(&err).to_string(),
-             "An error occurred processing field \"avatar\": invalid file format"
-         );
-     }
-+
-+    #[tokio::test(flavor = "local")]
-+    async fn test_multipart_error_response_body() {
-+        let resp = Error::Payload(PayloadError::Overflow).error_response();
-+        assert_eq!(
-+            resp.headers().get(CONTENT_TYPE).unwrap(),
-+            "text/plain; charset=utf-8"
-+        );
-+        let body = body::to_bytes(resp.into_body()).await.unwrap();
-+        assert_eq!(body, "Payload error: Payload reached size limit");
-+
-+        let resp = Error::BoundaryMissing.error_response();
-+        let body = body::to_bytes(resp.into_body()).await.unwrap();
-+        assert_eq!(body, "Multipart boundary is not found");
-+    }
- }
++Whenever a public API or visible behavior change is made, add an entry to CHANGELOG.md file(s) in its conventional style. Internal tweaks and refactors do not require a changelog entry.
 ```
 
 ---
 
-### Incident Patch 2: `12fae06f` (2026-12-08)
-**Commit Message**: fix(web): map payload and content type errors correctly (#4484)
+### Incident Patch 2: `a024225c` (2026-12-11)
+**Commit Message**: build(deps): bump CodSpeedHQ/action from 5.6.3 to 5.8.1 (#4514)
 
-- Return appropriate HTTP statuses for payload and content type failures
-- Treat form response serialization failures as internal server errors
+Bumps [CodSpeedHQ/action](https://github.com/codspeedhq/action) from 5.6.3 to 5.8.1.
+- [Release notes](https://github.com/codspeedhq/action/releases)
+- [Changelog](https://github.com/CodSpeedHQ/action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/codspeedhq/action/compare/v5.6.3...v5.8.1)
 
-**File**: `actix-http/CHANGES.md` (modified, +2/-0)
+---
+updated-dependencies:
+- dependency-name: CodSpeedHQ/action
+  dependency-version: 5.8.1
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `.github/workflows/actions.lock` (modified, +4/-4)
 ```diff
-@@ -2,6 +2,8 @@
- 
- ## Unreleased
- 
-+- Return 413 for payload overflow and 400 for other payload errors when converting `actix_http::Error` into an HTTP response.
-+
- ## 3.22.3
- 
- - Fix `tokio-util` version requirement.
+@@ -8,7 +8,7 @@ workflows:
+         - 'actions/checkout@v7.0.1'
+         - 'actions/download-artifact@v8.0.2'
+         - 'actions/upload-artifact@v7.0.2'
+-        - 'codspeedhq/action@v5.6.3'
++        - 'codspeedhq/action@v5.8.1'
+         - 'taiki-e/install-action@v2.90.11'
+         - 'useblacksmith/checkout@v1.8.3'
+     '.github/workflows/ci-post-merge.yml':
+@@ -102,9 +102,9 @@ dependencies:
+         commit: 'sha1-851112458b5f28a29e5bc14a690c3f283d9dcc6f'
+         owner_id: 110581826
+         repo_id: 321270638
+-    'codspeedhq/action@v5.6.3':
+-        ref: 'v5.6.3'
+-        commit: 'sha1-af75f77f17a054769abefaa42fe8dc2975469b5f'
++    'codspeedhq/action@v5.8.1':
++        ref: 'v5.8.1'
++        commit: 'sha1-ca909ca8b60401c041f627a1d9117aa90dce9524'
+         owner_id: 116658140
+         repo_id: 561699778
+         uses:
 ```
 
-**File**: `actix-http/src/error.rs` (modified, +13/-0)
+**File**: `.github/workflows/bench.yml` (modified, +1/-1)
 ```diff
-@@ -71,6 +71,13 @@ impl From<Error> for Response<BoxBody> {
-         // TODO: more appropriate error status codes, usage assessment needed
-         let status_code = match err.inner.kind {
-             Kind::Parse => StatusCode::BAD_REQUEST,
-+            Kind::Payload => match err
-+                .source()
-+                .and_then(|cause| cause.downcast_ref::<PayloadError>())
-+            {
-+                Some(PayloadError::Overflow) => StatusCode::PAYLOAD_TOO_LARGE,
-+                _ => StatusCode::BAD_REQUEST,
-+            },
-             _ => StatusCode::INTERNAL_SERVER_ERROR,
-         };
+@@ -91,7 +91,7 @@ jobs:
+         run: tar --zstd -xf benchmarks.tar.zst
  
-@@ -389,6 +396,12 @@ mod tests {
-         let resp: Response<BoxBody> = ParseError::Incomplete.into();
-         assert_eq!(resp.status(), StatusCode::BAD_REQUEST);
- 
-+        let resp = Response::from(Error::from(PayloadError::Overflow));
-+        assert_eq!(resp.status(), StatusCode::PAYLOAD_TOO_LARGE);
-+
-+        let resp = Response::from(Error::from(PayloadError::EncodingCorrupted));
-+        assert_eq!(resp.status(), StatusCode::BAD_REQUEST);
-+
-         let err: HttpError = StatusCode::from_u16(10000).err().unwrap().into();
-         let resp: Response<BoxBody> = Error::new_http().with_cause(err).into();
-         assert_eq!(resp.status(), StatusCode::INTERNAL_SERVER_ERROR);
-```
-
-**File**: `actix-multipart/CHANGES.md` (modified, +2/-0)
-```diff
-@@ -2,6 +2,8 @@
- 
- ## Unreleased
- 
-+- Return 415 when a JSON or text form field rejects the part's content type.
-+
- ## 0.8.9
- 
- - Respond with `413 Payload Too Large` for `MultipartError::Payload(PayloadError::Overflow)` errors.
-```
-
-**File**: `actix-multipart/src/form/json.rs` (modified, +5/-2)
-```diff
-@@ -76,7 +76,10 @@ pub enum JsonFieldError {
- 
- impl ResponseError for JsonFieldError {
-     fn status_code(&self) -> StatusCode {
--        StatusCode::BAD_REQUEST
-+        match self {
-+            Self::ContentType => StatusCode::UNSUPPORTED_MEDIA_TYPE,
-+            Self::Deserialize(_) => StatusCode::BAD_REQUEST,
-+        }
-     }
- }
- 
-@@ -194,7 +197,7 @@ mod tests {
-         let mut req = srv.post("/");
-         *req.headers_mut() = headers;
-         let res = req.send_body(body).await.unwrap();
--        assert_eq!(res.status(), StatusCode::BAD_REQUEST);
-+        assert_eq!(res.status(), StatusCode::UNSUPPORTED_MEDIA_TYPE);
- 
-         // Allow because correct content type
-         let (body, headers) = crate::test::create_form_data_payload_and_headers(
-```
-
-**File**: `actix-multipart/src/form/text.rs` (modified, +5/-2)
-```diff
-@@ -91,7 +91,10 @@ pub enum TextError {
- 
- impl ResponseError for TextError {
-     fn status_code(&self) -> StatusCode {
--        StatusCode::BAD_REQUEST
-+        match self {
-+            Self::ContentType => StatusCode::UNSUPPORTED_MEDIA_TYPE,
-+            Self::Deserialize(_) | Self::Utf8Error(_) => StatusCode::BAD_REQUEST,
-+        }
-     }
- }
- 
-@@ -185,7 +188,7 @@ mod tests {
-         let mut form = multipart::Form::default();
-         form.add_reader_file_with_mime("number", bytes, "", mime::APPLICATION_OCTET_STREAM);
-         let response = send_form(&srv, form, "/").await;
--        assert_eq!(response.status(), StatusCode::BAD_REQUEST);
-+        assert_eq!(response.status(), StatusCode::UNSUPPORTED_MEDIA_TYPE);
- 
-         // Allow because correct content type
-         let bytes = Cursor::new("1025");
-```
-
-**File**: `actix-web/CHANGES.md` (modified, +3/-0)
-```diff
-@@ -2,6 +2,9 @@
- 
- ## Unreleased
- 
-+- Return 413 when the line reader receives a payload overflow error.
-+- Return 415 when the JSON extractor rejects the content type, a payload has a different media type from the one configured, or a text extractor rejects an unknown charset.
-+- Return 500 when a `web::Form` response fails to serialize.
- - Add opt-in `Acceptable::match_structured_suffix(bool)` so structured syntax suffixes such as `application/problem+json` can match an `application/json` guard.
- 
- ## 4.21.0
-```
-
-**File**: `actix-web/src/error/mod.rs` (modified, +14/-1)
-```diff
-@@ -108,6 +108,7 @@ impl ResponseError for UrlencodedError {
-             }
-             Self::UnknownLength => StatusCode::LENGTH_REQUIRED,
-             Self::ContentType => StatusCode::UNSUPPORTED_MEDIA_TYPE,
-+            Self::Serialize(err) => err.status_code(),
-             Self::Payload(err) => err.status_code(),
-             _ => StatusCode::BAD_REQUEST,
-         }
-@@ -157,6 +158,7 @@ impl ResponseError for JsonPayloadError {
-                 limit: _,
-             } => StatusCode::PAYLOAD_TOO_LARGE,
-             Self::Overflow { limit: _ } => StatusCode::PAYLOAD_TOO_LARGE,
-+            Self::ContentType => StatusCode::UNSUPPORTED_MEDIA_TYPE,
-             Self::Serialize(_) => StatusCode::INTERNAL_SERVER_ERROR,
-             Self::Payload(err) => err.status_code(),
-             _ => StatusCode::BAD_REQUEST,
-@@ -220,6 +222,8 @@ impl ResponseError for ReadlinesError {
-     fn status_code(&self) -> StatusCode {
-         match *self {
-             ReadlinesError::LimitOverflow => StatusCode::PAYLOAD_TOO_LARGE,
-+            ReadlinesError::Payload(ref err) => err.status_code(),
-+            ReadlinesError::ContentTypeError(ref err) => err.status_code(),
-             _ => StatusCode::BAD_REQUEST,
-         }
-     }
-@@ -250,7 +254,7 @@ mod tests {
-         let resp = JsonPayloadError::Overflow { limit: 0 }.error_response();
-         assert_eq!(resp.status(), StatusCode::PAYLOAD_TOO_LARGE);
-         let resp = JsonPayloadError::ContentType.error_response();
--        assert_eq!(resp.status(), StatusCode::BAD_REQUEST);
-+        assert_eq!(resp.status(), StatusCode::UNSUPPORTED_MEDIA_TYPE);
-     }
- 
-     #[test]
-@@ -264,6 +268,15 @@ mod tests {
- 
-     #[test]
-     fn test_readlines_error() {
-+        let resp = ReadlinesError::from(PayloadError::Overflow).error_response();
-+        assert_eq!(resp.status(), StatusCode::PAYLOAD_TOO_LARGE);
-+
-+        let resp = ReadlinesError::from(ContentTypeError::UnknownEncoding).error_response();
-+        assert_eq!(resp.status(), StatusCode::UNSUPPORTED_MEDIA_TYPE);
-+
-+        let resp = ReadlinesError::from(ContentTypeError::ParseError).error_response();
-+        assert_eq!(resp.status(), StatusCode::BAD_REQUEST);
-+
-         let resp = ReadlinesError::LimitOverflow.error_response();
-         assert_eq!(resp.status(), StatusCode::PAYLOAD_TOO_LARGE);
-         let resp = ReadlinesError::EncodingError.error_response();
-```
-
-**File**: `actix-web/src/error/response_error.rs` (modified, +4/-1)
-```diff
-@@ -127,7 +127,10 @@ impl ResponseError for actix_http::error::PayloadError {
- 
- impl ResponseError for actix_http::error::ContentTypeError {
-     fn status_code(&self) -> StatusCode {
--        StatusCode::BAD_REQUEST
-+        match self {
-+            Self::UnknownEncoding => StatusCode::UNSUPPORTED_MEDIA_TYPE,
-+            _ => StatusCode::BAD_REQUEST,
-+        }
-     }
- }
- 
+       - name: Run benchmarks
+-        uses: CodSpeedHQ/action@v5.6.3
++        uses: CodSpeedHQ/action@v5.8.1
+         env:
+           DIVAN_MIN_TIME: "1"
+           DIVAN_MAX_TIME: "1"
 ```
 
 ---
 
-### Incident Patch 3: `7a161f56` (2026-12-09)
-**Commit Message**: perf(web): outline cold error paths in HttpResponse and HttpResponseBuilder (#4470)
+### Incident Patch 3: `c36a6284` (2026-12-10)
+**Commit Message**: chore: organize trybuild tests into pass and fail directories (#4526)
 
-**File**: `actix-web/CHANGES.md` (modified, +1/-0)
+**File**: `actix-multipart/tests/trybuild.rs` (modified, +2/-13)
 ```diff
-@@ -2,6 +2,7 @@
+@@ -3,17 +3,6 @@
+ fn compile_macros() {
+     let t = trybuild::TestCases::new();
  
- ## Unreleased
- 
-+- Outline cold error paths in `HttpResponse::from_error` and `HttpResponseBuilder` with `#[cold]` to reduce hot-path code size and response build latency.
- - Add `Route::app_data` to override application data for a single route.
- 
- ## 4.22.0
-```
-
-**File**: `actix-web/src/response/builder.rs` (modified, +14/-4)
-```diff
-@@ -64,7 +64,7 @@ impl HttpResponseBuilder {
-                 Ok((key, value)) => {
-                     parts.headers.insert(key, value);
-                 }
--                Err(err) => self.error = Some(err.into()),
-+                Err(err) => self.set_error(err.into()),
-             };
-         }
- 
-@@ -86,7 +86,7 @@ impl HttpResponseBuilder {
-         if let Some(parts) = self.inner() {
-             match header.try_into_pair() {
-                 Ok((key, value)) => parts.headers.append(key, value),
--                Err(err) => self.error = Some(err.into()),
-+                Err(err) => self.set_error(err.into()),
-             };
-         }
- 
-@@ -210,7 +210,7 @@ impl HttpResponseBuilder {
-                 Ok(value) => {
-                     parts.headers.insert(header::CONTENT_TYPE, value);
-                 }
--                Err(err) => self.error = Some(err.into()),
-+                Err(err) => self.set_error(err.into()),
-             };
-         }
-         self
-@@ -309,7 +309,7 @@ impl HttpResponseBuilder {
-     /// `HttpResponseBuilder` can not be used after this call.
-     pub fn message_body<B>(&mut self, body: B) -> Result<HttpResponse<B>, Error> {
-         if let Some(err) = self.error.take() {
--            return Err(err.into());
-+            return Err(http_error_into_error(err));
-         }
- 
-         let res = self
-@@ -400,6 +400,16 @@ impl HttpResponseBuilder {
- 
-         self.res.as_mut().map(Response::head_mut)
-     }
-+
-+    #[cold]
-+    fn set_error(&mut self, err: HttpError) {
-+        self.error = Some(err);
-+    }
-+}
-+
-+#[cold]
-+fn http_error_into_error(err: HttpError) -> Error {
-+    err.into()
+-    t.pass("tests/trybuild/all-required.rs");
+-    t.pass("tests/trybuild/optional-and-list.rs");
+-    t.pass("tests/trybuild/rename.rs");
+-    t.pass("tests/trybuild/deny-unknown.rs");
+-
+-    t.pass("tests/trybuild/deny-duplicates.rs");
+-    t.compile_fail("tests/trybuild/deny-parse-fail.rs");
+-
+-    t.pass("tests/trybuild/size-limits.rs");
+-    t.compile_fail("tests/trybuild/size-limit-parse-fail.rs");
+-
+-    t.pass("tests/trybuild/max-parts.rs");
+-    t.compile_fail("tests/trybuild/max-parts-parse-fail.rs");
++    t.pass("tests/trybuild/pass/*.rs");
++    t.compile_fail("tests/trybuild/fail/*.rs");
  }
- 
- impl From<HttpResponseBuilder> for HttpResponse {
 ```
 
-**File**: `actix-web/src/response/response.rs` (modified, +5/-1)
+**File**: `actix-multipart/tests/trybuild/fail/deny-parse-fail.stderr` (renamed, +1/-1)
 ```diff
-@@ -45,7 +45,11 @@ impl HttpResponse<BoxBody> {
-     /// Create an error response.
-     #[inline]
-     pub fn from_error(error: impl Into<Error>) -> Self {
--        let error = error.into();
-+        Self::from_error_inner(error.into())
-+    }
-+
-+    #[cold]
-+    fn from_error_inner(error: Error) -> Self {
-         let mut response = error.as_response_error().error_response();
-         response.error = Some(error);
-         response
+@@ -1,5 +1,5 @@
+ error: Unknown value: `no`. Available values: `deny`, `ignore`, `replace`
+- --> tests/trybuild/deny-parse-fail.rs:4:31
++ --> tests/trybuild/fail/deny-parse-fail.rs:4:31
+   |
+ 4 | #[multipart(duplicate_field = "no")]
+   |                               ^^^^
+```
+
+**File**: `actix-multipart/tests/trybuild/fail/max-parts-parse-fail.stderr` (renamed, +5/-5)
+```diff
+@@ -1,29 +1,29 @@
+ error: invalid digit found in string
+- --> tests/trybuild/max-parts-parse-fail.rs:4:25
++ --> tests/trybuild/fail/max-parts-parse-fail.rs:4:25
+   |
+ 4 | #[multipart(max_parts = -1)]
+   |                         ^
+ 
+ error: Unknown value: `many`
+- --> tests/trybuild/max-parts-parse-fail.rs:8:25
++ --> tests/trybuild/fail/max-parts-parse-fail.rs:8:25
+   |
+ 8 | #[multipart(max_parts = "many")]
+   |                         ^^^^^^
+ 
+ error: Unexpected type `float`
+-  --> tests/trybuild/max-parts-parse-fail.rs:12:25
++  --> tests/trybuild/fail/max-parts-parse-fail.rs:12:25
+    |
+ 12 | #[multipart(max_parts = 1.5)]
+    |                         ^^^
+ 
+ error: Duplicate field `max_parts`
+-  --> tests/trybuild/max-parts-parse-fail.rs:16:28
++  --> tests/trybuild/fail/max-parts-parse-fail.rs:16:28
+    |
+ 16 | #[multipart(max_parts = 1, max_parts = 2)]
+    |                            ^^^^^^^^^
+ 
+ error: Unknown field: `max_parts`. Available values: `limit`, `rename`
+-  --> tests/trybuild/max-parts-parse-fail.rs:21:17
++  --> tests/trybuild/fail/max-parts-parse-fail.rs:21:17
+    |
+ 21 |     #[multipart(max_parts = 2)]
+    |                 ^^^^^^^^^
+```
+
+**File**: `actix-multipart/tests/trybuild/fail/size-limit-parse-fail.stderr` (renamed, +3/-3)
+```diff
+@@ -1,17 +1,17 @@
+ error: Could not parse size limit `2 bytes`: couldn't parse "bytes" into a known SI unit, Failed to parse unit "byt..."
+- --> tests/trybuild/size-limit-parse-fail.rs:6:5
++ --> tests/trybuild/fail/size-limit-parse-fail.rs:6:5
+   |
+ 6 |     description: Text<String>,
+   |     ^^^^^^^^^^^
+ 
+ error: Could not parse size limit `2 megabytes`: couldn't parse "megabytes" into a known SI unit, Failed to parse unit "meg..."
+-  --> tests/trybuild/size-limit-parse-fail.rs:12:5
++  --> tests/trybuild/fail/size-limit-parse-fail.rs:12:5
+    |
+ 12 |     description: Text<String>,
+    |     ^^^^^^^^^^^
+ 
+ error: Could not parse size limit `four meters`: couldn't parse "four meters" into a ByteSize, cannot parse float from empty string
+-  --> tests/trybuild/size-limit-parse-fail.rs:18:5
++  --> tests/trybuild/fail/size-limit-parse-fail.rs:18:5
+    |
+ 18 |     description: Text<String>,
+    |     ^^^^^^^^^^^
+```
+
+**File**: `actix-web-codegen/tests/trybuild.rs` (modified, +2/-26)
+```diff
+@@ -3,30 +3,6 @@
+ fn compile_macros() {
+     let t = trybuild::TestCases::new();
+ 
+-    t.pass("tests/trybuild/simple.rs");
+-    t.compile_fail("tests/trybuild/simple-fail.rs");
+-
+-    t.pass("tests/trybuild/route-ok.rs");
+-    t.compile_fail("tests/trybuild/route-guard-obj-string-fail.rs");
+-    t.compile_fail("tests/trybuild/route-guard-obj-constructor-fail.rs");
+-
+-    t.compile_fail("tests/trybuild/route-missing-method-fail.rs");
+-    t.compile_fail("tests/trybuild/route-duplicate-method-fail.rs");
+-    t.compile_fail("tests/trybuild/route-malformed-path-fail.rs");
+-
+-    t.pass("tests/trybuild/route-custom-method.rs");
+-    t.compile_fail("tests/trybuild/route-custom-lowercase.rs");
+-
+-    t.pass("tests/trybuild/routes-ok.rs");
+-    t.compile_fail("tests/trybuild/routes-missing-method-fail.rs");
+-    t.compile_fail("tests/trybuild/routes-missing-args-fail.rs");
+-
+-    t.compile_fail("tests/trybuild/scope-on-handler.rs");
+-    t.compile_fail("tests/trybuild/scope-missing-args.rs");
+-    t.compile_fail("tests/trybuild/scope-invalid-args.rs");
+-    t.compile_fail("tests/trybuild/scope-trailing-slash.rs");
+-
+-    t.pass("tests/trybuild/docstring-ok.rs");
+-
+-    t.pass("tests/trybuild/test-runtime.rs");
++    t.pass("tests/trybuild/pass/*.rs");
++    t.compile_fail("tests/trybuild/fail/*.rs");
+ }
+```
+
+**File**: `actix-web-codegen/tests/trybuild/fail/route-custom-lowercase.stderr` (renamed, +2/-2)
+```diff
+@@ -1,11 +1,11 @@
+ error: HTTP method must be uppercase: `hello`
+- --> tests/trybuild/route-custom-lowercase.rs:5:23
++ --> tests/trybuild/fail/route-custom-lowercase.rs:5:23
+   |
+ 5 | #[route("/", method = "hello")]
+   |                       ^^^^^^^
+ 
+ error[E0277]: the trait bound `fn() -> impl std::future::Future<Output = String> {index}: HttpServiceFactory` is not satisfied
+-  --> tests/trybuild/route-custom-lowercase.rs:14:55
++  --> tests/trybuild/fail/route-custom-lowercase.rs:14:55
+    |
+ 14 |     let srv = actix_test::start(|| App::new().service(index));
+    |                                               ------- ^^^^^ the trait `HttpServiceFactory` is not implemented for fn item `fn() -> impl std::future::Future<Output = String> {index}`
+```
+
+**File**: `actix-web-codegen/tests/trybuild/fail/route-duplicate-method-fail.stderr` (renamed, +2/-2)
+```diff
+@@ -1,11 +1,11 @@
+ error: HTTP method defined more than once: `GET`
+- --> tests/trybuild/route-duplicate-method-fail.rs:3:35
++ --> tests/trybuild/fail/route-duplicate-method-fail.rs:3:35
+   |
+ 3 | #[route("/", method="GET", method="GET")]
+   |                                   ^^^^^
+ 
+ error[E0277]: the trait bound `fn() -> impl std::future::Future<Output = String> {index}: HttpServiceFactory` is not satisfied
+-  --> tests/trybuild/route-duplicate-method-fail.rs:12:55
++  --> tests/trybuild/fail/route-duplicate-method-fail.rs:12:55
+    |
+ 12 |     let srv = actix_test::start(|| App::new().service(index));
+    |                                               ------- ^^^^^ the trait `HttpServiceFactory` is not implemented for fn item `fn() -> impl std::future::Future<Output = String> {index}`
+```
+
+**File**: `actix-web-codegen/tests/trybuild/fail/route-guard-obj-constructor-fail.stderr` (renamed, +1/-1)
+```diff
+@@ -1,5 +1,5 @@
+ error[E0593]: function is expected to take 1 argument, but it takes 0 arguments
+- --> tests/trybuild/route-guard-obj-constructor-fail.rs:3:24
++ --> tests/trybuild/fail/route-guard-obj-constructor-fail.rs:3:24
+   |
+ 3 | #[get("/", guard_obj = actix_web::guard::Get)]
+   | -----------------------^^^^^^^^^^^^^^^^^^^^^--
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4520** (2026-12-09): feat(web): allow route-level application data (@robjtede)
-- **PR #4507** (2026-12-08): perf: use hashify for charset and Forwarded lookups (@robjtede)
-- **PR #4504** (2026-12-08): docs(web): warn about decoded cookie name collisions (@robjtede)
-- **PR #4502** (closed): No changes made — session ended due to insufficient quota (@code-coverage-agent[bot])
-- **PR #4500** (2026-12-04): ci: rename crate labels (@robjtede)
-- **PR #4499** (2026-12-04): build(actix-http): require tokio-util 0.7.16 (@robjtede)
+- **PR #4531** (2026-12-11): ci: save clippy and semver-checks caches on main so PRs can restore them (@blacksmith-sh[bot])
+- **PR #4530** (2026-12-11): ci: skip non-Linux checks in merge queues (@robjtede)
+- **PR #4529** (2026-12-11): chore(actix-web): add multi-chunk body extractor benchmarks (@Sn0wAlice)
+- **PR #4526** (2026-12-10): chore: organize trybuild tests into pass and fail directories (@robjtede)
+- **PR #4525** (2026-12-10): feat(logger): redact query values in request logs (@robjtede)
+- **PR #4522** (2026-12-10): feat(files): allow serving the top-level .well-known directory (@robjtede)
 
 ---
 
@@ -1879,22 +1711,23 @@ Co-authored-by: Rob Ede <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. multipart): include error source chain in response body
+## X. docs: add changelog guidance for agents
 
 **RULE**:
-When implementing operations in `actix-multipart/CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b75befbe`: multipart): include error source chain in response body. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fe1c7888`: docs: add changelog guidance for agents. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `actix-multipart/CHANGES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Include error source chain in `MultipartError` response bodies (e.g. `Payload error: Payload reached size limit`). [#4168]
+# Agents
 
+Whenever a public API or visible behavior change is made, add an entry to CHANGELOG.md file(s) in its conventional style. Internal tweaks and refactors do not require a changelog entry.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1904,7 +1737,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b75befbe` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fe1c7888` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

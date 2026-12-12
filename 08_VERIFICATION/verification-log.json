@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-9T8V",
-    "timestamp": "2026-12-10T02:12:51.151Z",
-    "repository": "arangodb/arangodb",
-    "learningId": "learn-github-arangodb-arangodb",
-    "contentHash": "94206ebe7edce5c583eb895952c7c3224f77ad3caafeafe82178d45401cd91a6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-N8PR",
-    "timestamp": "2026-12-10T02:23:17.727Z",
-    "repository": "Ashmotv/H3-Style-Transfer-LoRA",
-    "learningId": "learn-huggingface-ashmotv-h3-style-transfer-lora",
-    "contentHash": "a61193a4aac91252b9e78bf55315e8525c3e85b6bf81d7bb53cc64ec00867076",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-N9VV",
     "timestamp": "2026-12-10T02:23:19.243Z",
     "repository": "domcyrus/rustnet",
@@ -7490,6 +7460,36 @@
     "repository": "zarf-dev/zarf",
     "learningId": "learn-github-zarf-dev-zarf",
     "contentHash": "6c546341d36ac05cd206983f2892ab1bd217f5fadd835b711b8d3645bb5a23dc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-HOZY",
+    "timestamp": "2026-12-12T00:58:20.494Z",
+    "repository": "Qwen/Qwen3.8-Flash-Next",
+    "learningId": "learn-huggingface-qwen-qwen3-8-flash-next",
+    "contentHash": "d93149c1102166ad7ee3dbbd29005a67484199fef2652eee7eab487aae7f1004",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-HRL9",
+    "timestamp": "2026-12-12T00:58:23.853Z",
+    "repository": "actix/actix-web",
+    "learningId": "learn-github-actix-actix-web",
+    "contentHash": "b3de0b4c0b510ab5d0181e621e197e97c6977c324a395f4e5dc770b49c09af74",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T00:47:17.622Z",
+  "last_updated": "2026-12-12T00:58:36.740Z",
   "total_verified_learnings": 9288,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34255,
+  "total_items": 34258,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "fd1bb4d672787dd683b2d828b1b58f9ac21b3ccb5d17aa30484da038347f032e",
+      "content_hash": "1840f04b3030f0a397d179142b0bea5e3ac5974cb8fad8fffa53fae614be23f6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T00:11:44.072Z"
+      "persisted_at": "2026-12-12T00:58:36.432Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c88b9d7b72539caa479cc0977abf9a3a9186f0005259799c22c63ee7a899fdf7",
+      "content_hash": "02883a2b62b7eca9835d86c2b9540d4f28304d1fe6e86fad7c81cf5ab7458a07",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T00:11:44.439Z"
+      "persisted_at": "2026-12-12T00:58:36.740Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -114950,10 +114950,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-technical-construction-intelligence-actix-actix-web-core-invaria.md",
       "title": "Technical Construction Intelligence: actix/actix-web Core Invariants",
       "repository": "actix/actix-web",
-      "source_version": "7a161f56",
-      "content_hash": "b56ffd1d698c28be23908f5ca5f7b9a0a05db54e903702f9fbbebdb262dd6f2c",
+      "source_version": "fe1c7888",
+      "content_hash": "ea368560a31e74976a5107ac734795ea7bde5c8f2fd53cd58fb1e6d34d8b5d30",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T19:10:39.619Z"
+      "persisted_at": "2026-12-12T00:58:24.603Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web",
@@ -114962,10 +114962,10 @@
       "relative_path": "08_VERIFICATION/actix-actix-web-verification-protocol-empirical-defect-shield-for-actix-actix-we.md",
       "title": "Verification Protocol: Empirical Defect Shield for actix/actix-web",
       "repository": "actix/actix-web",
-      "source_version": "7a161f56",
-      "content_hash": "7f4f73b95cf6630fc70d9baeb23623d11ec8e534c9c67bba7d339bef3c7ebde2",
+      "source_version": "fe1c7888",
+      "content_hash": "799883bbcc5ddc4be15d4ca8c6993ccf85054da1196a69e4719e87efff685286",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T19:10:39.898Z"
+      "persisted_at": "2026-12-12T00:58:24.889Z"
     },
     "candidate_directive-update-yt-music-now-a-native-swiftui-app-2523": {
       "item_id": "candidate_directive-update-yt-music-now-a-native-swiftui-app-2523",
@@ -115047,9 +115047,9 @@
       "title": "Technical Construction Intelligence: actix-actix-web-learnings Core Invariants",
       "repository": "actix-actix-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "890591386059ad0d46ba52ac34a7ad22a5b17dcf91d8a2effa3efe750ef63012",
+      "content_hash": "90f8ffb1aa28ffe55e378492914a37ed040cae4be6d305bd08929a2cc4a606d6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T19:10:53.737Z"
+      "persisted_at": "2026-12-12T00:58:33.822Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web-learnings",
@@ -115059,9 +115059,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for actix-actix-web-learnings",
       "repository": "actix-actix-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "c42653e8be6f9e2d5265ee716a29aeb26debc0fe8e6b7f42b0d3882aeded9d3d",
+      "content_hash": "b55b688d36b9f5cc8be69b5ff5fcd444143dc50730647ab93e3bd674319cc6c1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T19:10:54.027Z"
+      "persisted_at": "2026-12-12T00:58:34.109Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i",
@@ -225044,7 +225044,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
       "source_version": "hf-qwen-qwen3.8-flash-next",
-      "content_hash": "151ead74538a7cfa96c23e1972a6f83677dab7ded9b79ea5f9970663019128f5",
+      "content_hash": "d93149c1102166ad7ee3dbbd29005a67484199fef2652eee7eab487aae7f1004",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3.8-flash-next-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3.8-flash-next-learnings.md",
       "promoted_rules": [],
@@ -225053,7 +225053,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T10:24:09.372Z",
+      "verified_at": "2026-12-12T00:58:20.108Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225070,9 +225070,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3.8-Flash-Next Core Invariants",
       "repository": "Qwen/Qwen3.8-Flash-Next",
       "source_version": "hf-qwen-qwen3.8-flash-next",
-      "content_hash": "92b713cf7ed3cf7c9fa6311cfb6c5ba4f6cf08c75e75c7baf960f37edf97c201",
+      "content_hash": "2915fdf235d94e7c6ba399be5a42628ff59e4f585e341dafe89f79fabe10d59a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T10:24:10.084Z"
+      "persisted_at": "2026-12-12T00:58:20.880Z"
     },
     "learn-github-software-mansion-react-native-reanimated": {
       "learning_id": "learn-github-software-mansion-react-native-reanimated",
@@ -225333,9 +225333,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3.8-flash-next-learnings Core Invariants",
       "repository": "hf-qwen-qwen3.8-flash-next-learnings",
       "source_version": "HEAD",
-      "content_hash": "5b9304c6b6c4128ee18c4eeb519d73e17a4eb627050748f8f24e503d6249a339",
+      "content_hash": "0350da90e2e713fe69b43b9236c81389ccd338e2f07acb573137f9aa7f59b000",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T10:24:20.844Z"
+      "persisted_at": "2026-12-12T00:58:34.789Z"
     },
     "candidate_directive-docs-fix-dead-links-and-accept-empty-banner-slots-in-url-validation": {
       "item_id": "candidate_directive-docs-fix-dead-links-and-accept-empty-banner-slots-in-url-validation",
@@ -261259,8 +261259,8 @@
       "slug": "actix-actix-web",
       "platform": "github",
       "source_url": "https://github.com/actix/actix-web",
-      "source_version": "7a161f56",
-      "content_hash": "dbc53980c680ad9a13c06bc53307a6e8c2e207c75dd6a51df8aedfd2662e5782",
+      "source_version": "fe1c7888",
+      "content_hash": "b3de0b4c0b510ab5d0181e621e197e97c6977c324a395f4e5dc770b49c09af74",
       "dossier_path": "07_PROJECT_LEARNING/actix-actix-web-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/actix-actix-web-learnings.md",
       "promoted_rules": [
@@ -261328,6 +261328,11 @@
           "number": 13206,
           "title": "include error source chain in response body",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13576,
+          "title": "add changelog guidance for agents",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -261335,7 +261340,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T19:10:38.674Z",
+      "verified_at": "2026-12-12T00:58:23.442Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -465511,13 +465516,13 @@
       "item_id": "candidate_directive-ai-show-the-server-output-when-opencode-never-announces-its-listener",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TQZA-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-I10V-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
       "title": "ai): show the server output when OpenCode never announces its listener",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "54b72769dcfc72923023d9508bd935c1b67d537c2c22da3ee5bac348db3840bd",
+      "content_hash": "3f8a7998bd0a24fe90bede368836ae8b0097dba54f15c4966a8362950df9176a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T00:11:43.710Z"
+      "persisted_at": "2026-12-12T00:58:36.085Z"
     },
     "candidate_directive-datastore-register-the-expired-relationships-gc-metric": {
       "item_id": "candidate_directive-datastore-register-the-expired-relationships-gc-metric",
@@ -478018,6 +478023,44 @@
       "content_hash": "a17945d39d1f64accde57c0ea4d2be2b9fca4bce493676bed3b35941375cdcee",
       "domain_letter": "H",
       "persisted_at": "2026-12-12T00:47:14.538Z"
+    },
+    "rule-13576": {
+      "learning_id": "rule-13576",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13576,
+      "title": "add changelog guidance for agents",
+      "source_url": "https://github.com/actix/actix-web",
+      "source_version": "fe1c7888",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T00:58:23.442Z"
+    },
+    "candidate_directive-add-changelog-guidance-for-agents": {
+      "item_id": "candidate_directive-add-changelog-guidance-for-agents",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HRWB-add-changelog-guidance-for-agents.md",
+      "title": "add changelog guidance for agents",
+      "repository": "actix/actix-web",
+      "source_version": "fe1c7888",
+      "content_hash": "3364bc2e246ceb3974c75a5003e9f3849d6dec06b37744566b907e5fcd0ad8bf",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T00:58:24.252Z"
+    },
+    "candidate_directive-docs-add-changelog-guidance-for-agents": {
+      "item_id": "candidate_directive-docs-add-changelog-guidance-for-agents",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HYZT-docs-add-changelog-guidance-for-agents.md",
+      "title": "docs: add changelog guidance for agents",
+      "repository": "actix-actix-web-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4ba0d2a52b97d4214ee75b062988fe3d3e07ac3299cc4796ab745f11fac26362",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T00:58:33.450Z"
     }
   },
   "ai-builder-brain": {

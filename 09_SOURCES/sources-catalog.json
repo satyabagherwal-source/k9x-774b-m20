@@ -875,8 +875,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
     "sourceVersion": "hf-qwen-qwen3.8-flash-next",
     "license": "Open-Source",
-    "contentHash": "151ead74538a7cfa96c23e1972a6f83677dab7ded9b79ea5f9970663019128f5",
-    "lastHarvestedAt": "2026-12-10T10:24:09.741Z",
+    "contentHash": "d93149c1102166ad7ee3dbbd29005a67484199fef2652eee7eab487aae7f1004",
+    "lastHarvestedAt": "2026-12-12T00:58:20.499Z",
     "learningId": "learn-huggingface-qwen-qwen3-8-flash-next"
   },
   "hf-deepseek-ai-deepseek-v4-pro": {
@@ -5193,10 +5193,10 @@
     "repository": "actix/actix-web",
     "platform": "github",
     "sourceUrl": "https://github.com/actix/actix-web",
-    "sourceVersion": "7a161f56",
+    "sourceVersion": "fe1c7888",
     "license": "Apache-2.0",
-    "contentHash": "dbc53980c680ad9a13c06bc53307a6e8c2e207c75dd6a51df8aedfd2662e5782",
-    "lastHarvestedAt": "2026-12-09T19:10:39.019Z",
+    "contentHash": "b3de0b4c0b510ab5d0181e621e197e97c6977c324a395f4e5dc770b49c09af74",
+    "lastHarvestedAt": "2026-12-12T00:58:23.859Z",
     "learningId": "learn-github-actix-actix-web"
   },
   "wix-react-native-ui-lib": {

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T00:47:08.692Z",
-  "total_cycles_completed": 17210,
-  "total_learnings_persisted": 17210,
-  "total_rules_promoted": 14698,
+  "last_updated": "2026-12-12T00:58:23.868Z",
+  "total_cycles_completed": 17212,
+  "total_learnings_persisted": 17212,
+  "total_rules_promoted": 14699,
   "history": [
-    {
-      "timestamp": "2026-12-11T09:50:38.390Z",
-      "repository": "MaterializeInc/materialize",
-      "learningId": "learn-github-materializeinc-materialize",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T10:01:43.215Z",
-      "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
-      "learningId": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T10:01:48.044Z",
       "repository": "karmada-io/karmada",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-12T00:47:08.692Z",
       "repository": "zarf-dev/zarf",
       "learningId": "learn-github-zarf-dev-zarf",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T00:58:20.506Z",
+      "repository": "Qwen/Qwen3.8-Flash-Next",
+      "learningId": "learn-huggingface-qwen-qwen3-8-flash-next",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T00:58:23.868Z",
+      "repository": "actix/actix-web",
+      "learningId": "learn-github-actix-actix-web",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

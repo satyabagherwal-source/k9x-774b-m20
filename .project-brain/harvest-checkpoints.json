@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T00:47:08.695Z",
+  "last_updated": "2026-12-12T00:58:23.873Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1130,14 +1130,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
-      "content_hash": "151ead74538a7cfa96c23e1972a6f83677dab7ded9b79ea5f9970663019128f5",
-      "verified_at": "2026-12-10T10:24:09.750Z",
+      "content_hash": "d93149c1102166ad7ee3dbbd29005a67484199fef2652eee7eab487aae7f1004",
+      "verified_at": "2026-12-12T00:58:20.509Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T10:24:09.750Z"
+      "last_updated": "2026-12-12T00:58:20.509Z"
     },
     "deepseek-ai/DeepSeek-V4-Pro": {
       "repository": "deepseek-ai/DeepSeek-V4-Pro",
@@ -7911,14 +7911,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-actix-actix-web",
-      "content_hash": "dbc53980c680ad9a13c06bc53307a6e8c2e207c75dd6a51df8aedfd2662e5782",
-      "verified_at": "2026-12-09T19:10:39.029Z",
+      "content_hash": "b3de0b4c0b510ab5d0181e621e197e97c6977c324a395f4e5dc770b49c09af74",
+      "verified_at": "2026-12-12T00:58:23.872Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T19:10:39.029Z"
+      "last_updated": "2026-12-12T00:58:23.872Z"
     },
     "wix/react-native-ui-lib": {
       "repository": "wix/react-native-ui-lib",

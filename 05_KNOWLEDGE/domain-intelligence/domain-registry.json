@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T00:47:17.372Z",
+  "last_updated": "2026-12-12T00:58:36.432Z",
   "total_records": 3862,
   "domains": {
     "A": {
@@ -10595,8 +10595,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "fd1bb4d672787dd683b2d828b1b58f9ac21b3ccb5d17aa30484da038347f032e",
-      "created_at": "2026-12-12T00:11:44.072Z"
+      "content_hash": "1840f04b3030f0a397d179142b0bea5e3ac5974cb8fad8fffa53fae614be23f6",
+      "created_at": "2026-12-12T00:58:36.432Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -11378,8 +11378,8 @@
       "title": "Technical Construction Intelligence: actix/actix-web Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-technical-construction-intelligence-actix-actix-web-core-invaria.md",
       "repository": "actix/actix-web",
-      "content_hash": "b56ffd1d698c28be23908f5ca5f7b9a0a05db54e903702f9fbbebdb262dd6f2c",
-      "created_at": "2026-12-09T19:10:39.619Z"
+      "content_hash": "ea368560a31e74976a5107ac734795ea7bde5c8f2fd53cd58fb1e6d34d8b5d30",
+      "created_at": "2026-12-12T00:58:24.603Z"
     },
     "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-core-invariants",
@@ -11447,8 +11447,8 @@
       "title": "Technical Construction Intelligence: actix-actix-web-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-learnings-technical-construction-intelligence-actix-actix-web-le.md",
       "repository": "actix-actix-web-learnings",
-      "content_hash": "890591386059ad0d46ba52ac34a7ad22a5b17dcf91d8a2effa3efe750ef63012",
-      "created_at": "2026-12-09T19:10:53.737Z"
+      "content_hash": "90f8ffb1aa28ffe55e378492914a37ed040cae4be6d305bd08929a2cc4a606d6",
+      "created_at": "2026-12-12T00:58:33.822Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i",
@@ -13997,8 +13997,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3.8-Flash-Next Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8-flash-next-research-knowledge-intelligence-qwen-qwen3-8-flash-ne.md",
       "repository": "Qwen/Qwen3.8-Flash-Next",
-      "content_hash": "92b713cf7ed3cf7c9fa6311cfb6c5ba4f6cf08c75e75c7baf960f37edf97c201",
-      "created_at": "2026-12-10T10:24:10.084Z"
+      "content_hash": "2915fdf235d94e7c6ba399be5a42628ff59e4f585e341dafe89f79fabe10d59a",
+      "created_at": "2026-12-12T00:58:20.880Z"
     },
     "domain_intelligence-architecture-intelligence-software-mansion-react-native-reanimated-core-invarian": {
       "record_id": "domain_intelligence-architecture-intelligence-software-mansion-react-native-reanimated-core-invarian",
@@ -14066,8 +14066,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3.8-flash-next-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8-flash-next-learnings-research-knowledge-intelligence-hf-qwen-qwe.md",
       "repository": "hf-qwen-qwen3.8-flash-next-learnings",
-      "content_hash": "5b9304c6b6c4128ee18c4eeb519d73e17a4eb627050748f8f24e503d6249a339",
-      "created_at": "2026-12-10T10:24:20.844Z"
+      "content_hash": "0350da90e2e713fe69b43b9236c81389ccd338e2f07acb573137f9aa7f59b000",
+      "created_at": "2026-12-12T00:58:34.789Z"
     },
     "domain_intelligence-architecture-intelligence-software-mansion-react-native-reanimated-learnings-cor": {
       "record_id": "domain_intelligence-architecture-intelligence-software-mansion-react-native-reanimated-learnings-cor",

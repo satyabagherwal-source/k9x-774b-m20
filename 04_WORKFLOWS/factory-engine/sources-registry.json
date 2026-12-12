@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T00:47:12.301Z",
-    "lastVerified": "2026-12-12T00:47:12.301Z",
+    "lastChecked": "2026-12-12T00:58:31.730Z",
+    "lastVerified": "2026-12-12T00:58:31.730Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -114,9 +114,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-12T00:11:41.566Z",
+    "lastChecked": "2026-12-12T00:58:31.721Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-12T00:11:41.566Z"
+    "lastVerified": "2026-12-12T00:58:31.721Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -390,9 +390,9 @@
   "smallstep-cli": {
     "name": "cli",
     "officialUrl": "https://github.com/smallstep/cli",
-    "lastChecked": "2026-12-11T19:18:53.692Z",
+    "lastChecked": "2026-12-12T00:58:26.919Z",
     "revisionIdentifier": "8574a8a0",
-    "lastVerified": "2026-12-11T19:18:53.692Z"
+    "lastVerified": "2026-12-12T00:58:26.919Z"
   },
   "milvus-io-milvus": {
     "name": "milvus-io/milvus",
@@ -3910,5 +3910,60 @@
     "lastChecked": "2026-12-12T00:47:06.313Z",
     "revisionIdentifier": "5dcb8023",
     "lastVerified": "2026-12-12T00:47:06.313Z"
+  },
+  "actix-actix-web": {
+    "name": "actix/actix-web",
+    "officialUrl": "https://github.com/actix/actix-web",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-12T00:58:22.165Z",
+    "lastVerified": "2026-12-12T00:58:22.165Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-actix-actix-web",
+    "contentHash": "b3de0b4c0b510ab5d0181e621e197e97c6977c324a395f4e5dc770b49c09af74",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 11,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-qwen-qwen3.8-flash-next": {
+    "name": "Qwen/Qwen3.8-Flash-Next",
+    "officialUrl": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T00:58:19.458Z",
+    "lastVerified": "2026-12-12T00:58:19.458Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-qwen-qwen3-8-flash-next",
+    "contentHash": "d93149c1102166ad7ee3dbbd29005a67484199fef2652eee7eab487aae7f1004",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "fangwei716-30-days-of-react-native": {
+    "name": "30-days-of-react-native",
+    "officialUrl": "https://github.com/fangwei716/30-days-of-react-native",
+    "lastChecked": "2026-12-12T00:58:21.814Z",
+    "revisionIdentifier": "66af6134",
+    "lastVerified": "2026-12-12T00:58:21.814Z"
+  },
+  "gocrane-crane": {
+    "name": "crane",
+    "officialUrl": "https://github.com/gocrane/crane",
+    "lastChecked": "2026-12-12T00:58:24.428Z",
+    "revisionIdentifier": "2b0ddae8",
+    "lastVerified": "2026-12-12T00:58:24.428Z"
+  },
+  "malisper-pgrust": {
+    "name": "pgrust",
+    "officialUrl": "https://github.com/malisper/pgrust",
+    "lastChecked": "2026-12-12T00:58:29.136Z",
+    "revisionIdentifier": "df8a9bb4",
+    "lastVerified": "2026-12-12T00:58:29.136Z"
   }
 }

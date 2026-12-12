@@ -18266,3 +18266,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-minimaxai-minimax-h3` | `https://huggingface.co/MiniMaxAI/MiniMax-H3` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-12T00:46:57.604Z |
 | `learn-github-kucherenko-jscpd` | `https://github.com/kucherenko/jscpd` | `55b9f3e7` | Multi-dimensional audit evidence | 2026-12-12T00:46:59.955Z |
 | `learn-github-zarf-dev-zarf` | `https://github.com/zarf-dev/zarf` | `65dafcf6` | Multi-dimensional audit evidence | 2026-12-12T00:47:08.685Z |
+| `learn-huggingface-qwen-qwen3-8-flash-next` | `https://huggingface.co/Qwen/Qwen3.8-Flash-Next` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-12T00:58:20.499Z |
+| `learn-github-actix-actix-web` | `https://github.com/actix/actix-web` | `fe1c7888` | Multi-dimensional audit evidence | 2026-12-12T00:58:23.859Z |
