@@ -1295,8 +1295,8 @@
     "sourceUrl": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-Quantized",
     "sourceVersion": "hf-abenzerps-qwen-image-2.1-uncensored-quantized",
     "license": "Open-Source",
-    "contentHash": "09d9aca9db0436f2d0942b279c27cdb774d2e2cee4dd2bc3c9bd3aaccf3cc136",
-    "lastHarvestedAt": "2026-12-06T06:31:12.512Z",
+    "contentHash": "30261e3012398e013a8834cdfff6f946e0a4cee9f80ed0e23d9711ff8cf34f1d",
+    "lastHarvestedAt": "2026-12-12T15:07:12.352Z",
     "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized"
   },
   "iliyami-macsai": {
@@ -7723,10 +7723,10 @@
     "repository": "oxc-project/oxc",
     "platform": "github",
     "sourceUrl": "https://github.com/oxc-project/oxc",
-    "sourceVersion": "132e9112",
+    "sourceVersion": "4b6cfbe6",
     "license": "MIT",
-    "contentHash": "eaf4d6bcd068f80466e2ac511550dd9307f24217a4dc3c5c35c2e58269c9e4d3",
-    "lastHarvestedAt": "2026-12-10T07:01:49.023Z",
+    "contentHash": "8a545c9029bead1cefb7017d892981ba4106bd194b17cbe35f172bc7bf0a28b8",
+    "lastHarvestedAt": "2026-12-12T15:07:16.187Z",
     "learningId": "learn-github-oxc-project-oxc"
   },
   "pointfreeco-swift-composable-architecture": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T14:51:32.148Z",
+  "last_updated": "2026-12-12T15:07:16.200Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11631,14 +11631,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oxc-project-oxc",
-      "content_hash": "eaf4d6bcd068f80466e2ac511550dd9307f24217a4dc3c5c35c2e58269c9e4d3",
-      "verified_at": "2026-12-10T07:01:49.035Z",
+      "content_hash": "8a545c9029bead1cefb7017d892981ba4106bd194b17cbe35f172bc7bf0a28b8",
+      "verified_at": "2026-12-12T15:07:16.199Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T07:01:49.035Z"
+      "last_updated": "2026-12-12T15:07:16.199Z"
     },
     "pointfreeco/swift-composable-architecture": {
       "repository": "pointfreeco/swift-composable-architecture",
@@ -17810,15 +17810,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
-      "content_hash": "7b04093d74c6adddf021616e4ea56a843262b71a53da8da90c90922fe194badc",
-      "verified_at": "2026-12-11T13:06:21.644Z",
+      "learning_id": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized",
+      "content_hash": "30261e3012398e013a8834cdfff6f946e0a4cee9f80ed0e23d9711ff8cf34f1d",
+      "verified_at": "2026-12-12T15:07:12.364Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T13:06:21.644Z"
+      "last_updated": "2026-12-12T15:07:12.364Z"
     },
     "agentlas-ai/Agentlas-OS": {
       "repository": "agentlas-ai/Agentlas-OS",

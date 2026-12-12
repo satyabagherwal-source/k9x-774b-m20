@@ -18463,3 +18463,5 @@ Every entry in this ledger must capture:
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `de468159` | Multi-dimensional audit evidence | 2026-12-12T14:40:54.313Z |
 | `learn-huggingface-speridlabs-iris-3b` | `https://huggingface.co/speridlabs/iris-3b` | `hf-speridl` | Multi-dimensional audit evidence | 2026-12-12T14:51:28.193Z |
 | `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `522d2c6b` | Multi-dimensional audit evidence | 2026-12-12T14:51:32.138Z |
+| `learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-Quantized` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-12-12T15:07:12.352Z |
+| `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `4b6cfbe6` | Multi-dimensional audit evidence | 2026-12-12T15:07:16.187Z |

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T14:51:43.433Z",
+  "last_updated": "2026-12-12T15:07:30.182Z",
   "directives": [
     {
       "id": "CD-001",
@@ -136727,11 +136727,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-VUGT",
+      "id": "CD-TQ0X",
       "directive_title": "web): screen local serve-web requests by host and origin",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-VUGT-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-TQ0X-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-12",
@@ -139289,6 +139289,46 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7546C3-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-TFLN",
+      "directive_title": "publish NAPI packages when PGO preparation is skipped",
+      "source_repo": "oxc-project/oxc",
+      "source_commit": "4b6cfbe6",
+      "staged_file": "11_INBOX/candidate-directives/CD-TFLN-publish-napi-packages-when-pgo-preparation-is-skipped.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-TNIJ",
+      "directive_title": "release): publish NAPI packages when PGO preparation is skipped",
+      "source_repo": "oxc-project-oxc-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TNIJ-release-publish-napi-packages-when-pgo-preparation-is-skipped.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-91A87F",
+      "directive_title": "Forensic Learning Record (Deep Inspection): abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-abenzerps-qwen-image-2.1-uncensored-quantized",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-91A87F-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-REV-1C0584",
+      "directive_title": "web): screen local serve-web requests by host and origin",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1C0584-web-screen-local-serve-web-requests-by-h.md",
       "staged_date": "2026-12-12"
     }
   ]

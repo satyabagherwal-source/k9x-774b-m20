@@ -18430,3 +18430,5 @@
 | `CYCLE-20261212-VIN7` | `2026-12-12T14:40:54.307Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13706` | Yes (`45eefb94...`) |
 | `CYCLE-20261212-93R1` | `2026-12-12T14:51:28.189Z` | `speridlabs/iris-3b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-speridlabs-iris-3b-learnings.md` | Yes (`64120586...`) |
 | `CYCLE-20261212-96SM` | `2026-12-12T14:51:32.134Z` | `biomejs/biome` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13707` | Yes (`b99f9321...`) |
+| `CYCLE-20261212-TC9L` | `2026-12-12T15:07:12.345Z` | `abenzerps/Qwen-Image-2.1-Turbo-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings.md` | Yes (`30261e30...`) |
+| `CYCLE-20261212-TF84` | `2026-12-12T15:07:16.180Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13708` | Yes (`8a545c90...`) |

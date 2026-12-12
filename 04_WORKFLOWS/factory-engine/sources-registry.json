@@ -4,8 +4,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T14:11:41.496Z",
-    "lastVerified": "2026-12-12T14:11:41.496Z",
+    "lastChecked": "2026-12-12T15:07:23.170Z",
+    "lastVerified": "2026-12-12T15:07:23.170Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T14:51:39.576Z",
-    "lastVerified": "2026-12-12T14:51:39.576Z",
+    "lastChecked": "2026-12-12T15:07:23.180Z",
+    "lastVerified": "2026-12-12T15:07:23.180Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -752,9 +752,9 @@
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
     "officialUrl": "https://github.com/NirDiamant/RAG_Techniques",
-    "lastChecked": "2026-12-11T14:24:12.828Z",
+    "lastChecked": "2026-12-12T15:07:20.588Z",
     "revisionIdentifier": "2fd7bd0f",
-    "lastVerified": "2026-12-11T14:24:12.828Z"
+    "lastVerified": "2026-12-12T15:07:20.588Z"
   },
   "ducaale-xh": {
     "name": "xh",
@@ -1007,8 +1007,8 @@
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T08:08:27.107Z",
-    "lastVerified": "2026-12-12T08:08:27.107Z",
+    "lastChecked": "2026-12-12T15:07:18.601Z",
+    "lastVerified": "2026-12-12T15:07:18.601Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -1453,9 +1453,9 @@
   "kubesphere-kubesphere": {
     "name": "kubesphere",
     "officialUrl": "https://github.com/kubesphere/kubesphere",
-    "lastChecked": "2026-12-11T16:23:38.033Z",
+    "lastChecked": "2026-12-12T15:07:15.892Z",
     "revisionIdentifier": "04a29b5c",
-    "lastVerified": "2026-12-11T16:23:38.033Z"
+    "lastVerified": "2026-12-12T15:07:15.892Z"
   },
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
@@ -7583,5 +7583,46 @@
     "lastChecked": "2026-12-12T14:51:29.722Z",
     "revisionIdentifier": "fa2aebd8",
     "lastVerified": "2026-12-12T14:51:29.722Z"
+  },
+  "oxc-project-oxc": {
+    "name": "oxc-project/oxc",
+    "officialUrl": "https://github.com/oxc-project/oxc",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-12T15:07:13.873Z",
+    "lastVerified": "2026-12-12T15:07:13.873Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-oxc-project-oxc",
+    "contentHash": "8a545c9029bead1cefb7017d892981ba4106bd194b17cbe35f172bc7bf0a28b8",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 7,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-abenzerps-qwen-image-2.1-uncensored-quantized": {
+    "name": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+    "officialUrl": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-Quantized",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T15:07:11.038Z",
+    "lastVerified": "2026-12-12T15:07:11.038Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized",
+    "contentHash": "30261e3012398e013a8834cdfff6f946e0a4cee9f80ed0e23d9711ff8cf34f1d",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "pointfreeco-swift-composable-architecture": {
+    "name": "swift-composable-architecture",
+    "officialUrl": "https://github.com/pointfreeco/swift-composable-architecture",
+    "lastChecked": "2026-12-12T15:07:13.396Z",
+    "revisionIdentifier": "bf66bd83",
+    "lastVerified": "2026-12-12T15:07:13.396Z"
   }
 }

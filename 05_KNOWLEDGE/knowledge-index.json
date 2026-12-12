@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T14:51:43.981Z",
+  "last_updated": "2026-12-12T15:07:31.003Z",
   "total_verified_learnings": 9298,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34664,
+  "total_items": 34667,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "676616b9da5a1e7c8cf259f08ff7789895efd2e7a648ebb699f6f477ce8b3ca5",
+      "content_hash": "e3768e25a0a2ab85de48408a17994697cf38d0361194067bdd6a024f05ab5b1f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T14:41:09.998Z"
+      "persisted_at": "2026-12-12T15:07:30.589Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "954f613158e9b74eefb699b33b6f445c7862213a684d12c4a3e275b84c8a3fe0",
+      "content_hash": "76b7b9faec27f24345260abe615529862d72ab712bf1f733a27ed385cca07332",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T14:41:10.364Z"
+      "persisted_at": "2026-12-12T15:07:31.003Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -240613,8 +240613,8 @@
       "slug": "oxc-project-oxc",
       "platform": "github",
       "source_url": "https://github.com/oxc-project/oxc",
-      "source_version": "132e9112",
-      "content_hash": "eaf4d6bcd068f80466e2ac511550dd9307f24217a4dc3c5c35c2e58269c9e4d3",
+      "source_version": "4b6cfbe6",
+      "content_hash": "8a545c9029bead1cefb7017d892981ba4106bd194b17cbe35f172bc7bf0a28b8",
       "dossier_path": "07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
       "promoted_rules": [
@@ -240712,6 +240712,11 @@
           "number": 13296,
           "title": "print a suppressed directive's `;` per `semi`, and put a suppressed",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13708,
+          "title": "publish NAPI packages when PGO preparation is skipped",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240719,7 +240724,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T07:01:48.566Z",
+      "verified_at": "2026-12-12T15:07:15.698Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240773,10 +240778,10 @@
       "relative_path": "08_VERIFICATION/oxc-project-oxc-verification-protocol-empirical-defect-shield-for-oxc-project-ox.md",
       "title": "Verification Protocol: Empirical Defect Shield for oxc-project/oxc",
       "repository": "oxc-project/oxc",
-      "source_version": "132e9112",
-      "content_hash": "f5409c38f76996b7a691aae0800b40d8abcb459f7279fff35a9e2ad1fb986880",
+      "source_version": "4b6cfbe6",
+      "content_hash": "c0e5381f6d5577b14aec703fd65e245bc13af5e08bd47f067c6323002da6b8f7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T07:01:50.176Z"
+      "persisted_at": "2026-12-12T15:07:17.481Z"
     },
     "learn-github-agent-field-agentfield": {
       "learning_id": "learn-github-agent-field-agentfield",
@@ -241166,9 +241171,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for oxc-project-oxc-learnings",
       "repository": "oxc-project-oxc-learnings",
       "source_version": "HEAD",
-      "content_hash": "7b582cc85bf660bb6f0addc2f8adcef4021dbf381f30a138c88a6fb623770b66",
+      "content_hash": "2ca1f576d99163966cb076a997906a62a64a43ccc8ff06ee3fa823907ffa470f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T07:02:08.431Z"
+      "persisted_at": "2026-12-12T15:07:27.749Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-3-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-3-learnings-core-invariants",
@@ -250564,7 +250569,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-Quantized",
       "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-quantized",
-      "content_hash": "09d9aca9db0436f2d0942b279c27cdb774d2e2cee4dd2bc3c9bd3aaccf3cc136",
+      "content_hash": "30261e3012398e013a8834cdfff6f946e0a4cee9f80ed0e23d9711ff8cf34f1d",
       "dossier_path": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings.md",
       "promoted_rules": [],
@@ -250573,7 +250578,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T06:31:12.190Z",
+      "verified_at": "2026-12-12T15:07:11.864Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250586,13 +250591,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-research-knowledge-intelligence-aben.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-quantized-research-knowledge-intelligence.md",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-gguf",
-      "content_hash": "c479ad641dc654adf7d7972d75fd446ecd7722d56ab22c111d43f6ba98367664",
+      "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-quantized",
+      "content_hash": "eb341d405bbf50726edffd6322364682a894932ac9e08c60dc7afbebee902bc1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T13:06:22.030Z"
+      "persisted_at": "2026-12-12T15:07:12.839Z"
     },
     "learn-github-dnscontrol-dnscontrol": {
       "learning_id": "learn-github-dnscontrol-dnscontrol",
@@ -250755,9 +250760,9 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings Core Invariants",
       "repository": "hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings",
       "source_version": "HEAD",
-      "content_hash": "7ec2e691d2015e2dda00aa23350b836684b9d2ecf0b2418109914d06ab34b655",
+      "content_hash": "b931236174b3933e704b61511181433a76114151be5de273b64257e57f24f6b5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T06:31:27.482Z"
+      "persisted_at": "2026-12-12T15:07:28.672Z"
     },
     "candidate_directive-normalize-move-caa-and-openpgpkey-checks-to-their-makers": {
       "item_id": "candidate_directive-normalize-move-caa-and-openpgpkey-checks-to-their-makers",
@@ -270981,10 +270986,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-technical-construction-intelligence-oxc-project-oxc-core-invaria.md",
       "title": "Technical Construction Intelligence: oxc-project/oxc Core Invariants",
       "repository": "oxc-project/oxc",
-      "source_version": "132e9112",
-      "content_hash": "ddaab48152f156cf27bc83a9cd337f1712d2ed4cf96e560fbd5fcac9177b9a97",
+      "source_version": "4b6cfbe6",
+      "content_hash": "a969cf8e137020d6a97cf07d432eb6cfa1b6ff0d8f67d52a2045b422dc90fe26",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T07:01:49.858Z"
+      "persisted_at": "2026-12-12T15:07:17.089Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -270994,9 +270999,9 @@
       "title": "Technical Construction Intelligence: oxc-project-oxc-learnings Core Invariants",
       "repository": "oxc-project-oxc-learnings",
       "source_version": "HEAD",
-      "content_hash": "efa65ee5a91e4cd5a77448e2ae1dc99000218ee5d481c7d3eeb2d2ba8a164d43",
+      "content_hash": "f3715836c52793c9bdf4f14534814831126be80cf48bb6fbfef87ce58b336c4d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T07:02:08.158Z"
+      "persisted_at": "2026-12-12T15:07:27.358Z"
     },
     "rule-8727": {
       "learning_id": "rule-8727",
@@ -478867,13 +478872,13 @@
       "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-VUGT-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TQ0X-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "title": "web): screen local serve-web requests by host and origin",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f82eca98570cf2c6cb7b8bb0d40949fb3e58728c07b6fc45d74c57e013e6bd80",
+      "content_hash": "800c9796b0e86cbd50479eed2a29b4986aa89adfbc6a09a3582373476f562ed5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T14:41:09.636Z"
+      "persisted_at": "2026-12-12T15:07:30.182Z"
     },
     "rule-13582": {
       "learning_id": "rule-13582",
@@ -484008,6 +484013,44 @@
       "content_hash": "fcd597ab8959fb77e4db63b1481f36c9dc1378b0205b1693e88dc6b4d82ab17e",
       "domain_letter": "G",
       "persisted_at": "2026-12-12T14:51:41.385Z"
+    },
+    "rule-13708": {
+      "learning_id": "rule-13708",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13708,
+      "title": "publish NAPI packages when PGO preparation is skipped",
+      "source_url": "https://github.com/oxc-project/oxc",
+      "source_version": "4b6cfbe6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T15:07:15.698Z"
+    },
+    "candidate_directive-publish-napi-packages-when-pgo-preparation-is-skipped": {
+      "item_id": "candidate_directive-publish-napi-packages-when-pgo-preparation-is-skipped",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TFLN-publish-napi-packages-when-pgo-preparation-is-skipped.md",
+      "title": "publish NAPI packages when PGO preparation is skipped",
+      "repository": "oxc-project/oxc",
+      "source_version": "4b6cfbe6",
+      "content_hash": "fc81813a5262874cf3fe269b28c5de716dc1757a6116d6d65b953746775b250f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T15:07:16.668Z"
+    },
+    "candidate_directive-release-publish-napi-packages-when-pgo-preparation-is-skipped": {
+      "item_id": "candidate_directive-release-publish-napi-packages-when-pgo-preparation-is-skipped",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TNIJ-release-publish-napi-packages-when-pgo-preparation-is-skipped.md",
+      "title": "release): publish NAPI packages when PGO preparation is skipped",
+      "repository": "oxc-project-oxc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0de92a38136e4a12c62e90f6731489d8d0532753ce954b26e460dbf633fcca9e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T15:07:26.929Z"
     }
   },
   "ai-builder-brain": {
