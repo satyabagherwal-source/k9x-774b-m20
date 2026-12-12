@@ -18509,3 +18509,4 @@
 | `CYCLE-20261212-34W3` | `2026-12-12T20:22:45.123Z` | `indexable-inc/blaze` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13751` | Yes (`1a9372cb...`) |
 | `CYCLE-20261212-389Y` | `2026-12-12T20:22:49.510Z` | `jacklandrin/OnlySwitch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13752` | Yes (`92d2949f...`) |
 | `CYCLE-20261212-39WD` | `2026-12-12T20:22:51.613Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13753` | Yes (`e07404b9...`) |
+| `CYCLE-20261212-HKCB` | `2026-12-12T20:33:58.331Z` | `NeuralNomadsAI/CodeNomad` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13754` | Yes (`2949c8af...`) |

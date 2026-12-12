@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T20:22:56.059Z",
-    "lastVerified": "2026-12-12T20:22:56.059Z",
+    "lastChecked": "2026-12-12T20:34:06.628Z",
+    "lastVerified": "2026-12-12T20:34:06.628Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -194,9 +194,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-12T19:41:28.821Z",
+    "lastChecked": "2026-12-12T20:34:06.621Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-12T19:41:28.821Z"
+    "lastVerified": "2026-12-12T20:34:06.621Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -797,9 +797,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-12T14:26:11.999Z",
+    "lastChecked": "2026-12-12T20:34:01.809Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-12T14:26:11.999Z"
+    "lastVerified": "2026-12-12T20:34:01.809Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -2521,9 +2521,9 @@
   "zilliztech-attu": {
     "name": "attu",
     "officialUrl": "https://github.com/zilliztech/attu",
-    "lastChecked": "2026-12-11T19:29:55.454Z",
+    "lastChecked": "2026-12-12T20:34:04.136Z",
     "revisionIdentifier": "d51e1c78",
-    "lastVerified": "2026-12-11T19:29:55.454Z"
+    "lastVerified": "2026-12-12T20:34:04.136Z"
   },
   "xampprocky-tokei": {
     "name": "tokei",
@@ -3053,12 +3053,12 @@
     "lastVerified": "2026-12-11T21:28:39.248Z"
   },
   "okteto-okteto": {
-    "name": "okteto/okteto",
+    "name": "okteto",
     "officialUrl": "https://github.com/okteto/okteto",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-11T21:28:46.117Z",
-    "lastVerified": "2026-12-11T21:28:46.117Z",
+    "lastChecked": "2026-12-12T20:33:59.532Z",
+    "lastVerified": "2026-12-12T20:33:59.532Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-okteto-okteto",
@@ -3067,7 +3067,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "9b9de4ba"
   },
   "neuron-core-neuron-ai": {
     "name": "neuron-core/neuron-ai",
@@ -8671,5 +8672,36 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "neuralnomadsai-codenomad": {
+    "name": "NeuralNomadsAI/CodeNomad",
+    "officialUrl": "https://github.com/NeuralNomadsAI/CodeNomad",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-12T20:33:56.484Z",
+    "lastVerified": "2026-12-12T20:33:56.484Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-neuralnomadsai-codenomad",
+    "contentHash": "2949c8af706ee5c876faa37b72320936f478db2eacd5baf7b0c478fa293661e5",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 16,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hartemyaakoub-seo-toolkit": {
+    "name": "seo-toolkit",
+    "officialUrl": "https://github.com/hartemyaakoub/seo-toolkit",
+    "lastChecked": "2026-12-12T20:33:54.157Z",
+    "revisionIdentifier": "e1126c75",
+    "lastVerified": "2026-12-12T20:33:54.157Z"
+  },
+  "alin23-lunar": {
+    "name": "Lunar",
+    "officialUrl": "https://github.com/alin23/Lunar",
+    "lastChecked": "2026-12-12T20:33:56.666Z",
+    "revisionIdentifier": "06950e25",
+    "lastVerified": "2026-12-12T20:33:56.666Z"
   }
 }

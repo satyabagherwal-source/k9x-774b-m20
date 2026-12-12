@@ -4,22 +4,22 @@
 {
   "source_repository": "NeuralNomadsAI/CodeNomad",
   "source_url": "https://github.com/NeuralNomadsAI/CodeNomad",
-  "source_version": "434437d2",
+  "source_version": "6ef5e1fb",
   "license": "MIT",
-  "timestamp": "2026-12-11T07:16:25.076Z",
+  "timestamp": "2026-12-12T20:33:58.687Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-neuralnomadsai-codenomad",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad) (Revision: `434437d2`).  
-> **License**: MIT | **Timestamp**: `2026-12-11T07:16:25.076Z`  
+> **Provenance**: Harvested from [NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad) (Revision: `6ef5e1fb`).  
+> **License**: MIT | **Timestamp**: `2026-12-12T20:33:58.687Z`  
 > **Learning ID**: `learn-github-neuralnomadsai-codenomad`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NeuralNomadsAI/CodeNomad` (Commit: `434437d2`)
+- **Target Repository**: `NeuralNomadsAI/CodeNomad` (Commit: `6ef5e1fb`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T07:16:22.615Z  
+> **Harvest Timestamp**: 2026-12-12T20:33:56.484Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: CodeNomad: The command center that puts AI coding on steroids.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 2682 stars
+- **Stars / Engagement**: 2683 stars
 
 ---
 
@@ -1126,6 +1126,43 @@ impl Handle {
         (Self::test(jobs, stop, results), stop_rx)
     }
     #[cfg(test)]
+    pub(crate) fn test_connected_for_session(session_id: &str) -> (Self, Box<dyn std::any::Any>) {
+        let (jobs, jobs_rx) = bounded(8);
+        let (permissions, perms_rx) = bounded(8);
+        let (forms, forms_rx) = bounded(8);
+        let (session_forms, session_forms_rx) = bounded(8);
+        let (catalog, catalog_rx) = bounded(8);
+        let (stop, stop_rx) = bounded(1);
+        let (results_tx, results) = bounded(4);
+        let handle = Self {
+            connection: None,
+            workspace_id: None,
+            session_id: session_id.to_owned(),
+            jobs,
+            permissions,
+            permission_mutations: None,
+            forms,
+            session_forms: Some(session_forms),
+            form_mutations: None,
+            catalog,
+            stop,
+            results,
+        };
+        (
+            handle,
+            Box::new((
+                jobs_rx,
+                perms_rx,
+                forms_rx,
+                session_forms_rx,
+                catalog_rx,
+                stop_rx,
+                results_tx,
+            )),
+        )
+    }
+
+    #[cfg(test)]
     pub(crate) fn test_for_session(session_id: &str) -> Self {
         let (jobs, _) = bounded(1);
         let (stop, _) = bounded(1);
@@ -1335,40 +1372,7 @@ pub(super) fn start_with_catalog(
                         .is_err()
                     {
                         break;
-                    }
-                    w();
-                    if !ok {
-                        let snapshot = b.reconcile_form_owner_snapshot(&action).await;
-                        if o.send(Result::ActFormSnapshot(snapshot, generation))
-                            .await
-                            .is_err()
-                        {
-                            break;
-                        }
-                        w();
-                    }
-                }
-            }
-        }
-    });
-    let b = backend.clone();
-    let w = wake.clone();
-    let o = out.clone();
-    crate::platform::spawn(async move {
-        while let Ok(job) = fmrx.recv().await {
-            let PendingJob::Act(action, generation) = job else {
-                continue;
-            };
-            let outcome = b.agent_form_action(&action).await;
-            let ok = matches!(outcome, crate::agent_api::FormReplyOutcome::Ok);
-            if o.send(Result::ActFormOutcome(outcome, generation))
-                .await
-                .is_err()
-            {
-                break;
-            }
-            w();
-            if !ok
+   
 ```
 
 ### Core Architecture Module: `packages/rune-app/src/chat/queue.rs`
@@ -2035,10 +2039,8 @@ pub(crate) fn suspend(s: &mut State) {
 - **Issue #2241** (2026-12-09): **[Bug]: v1.3.0 on Windows fails to start: AssertionError [ERR_ASSERTION]: Method 'QUERY' is not an http method**
   *Symptoms*: ### App Variant  Tauri  ### CodeNomad Version  1.3.0  ### OpenCode Version  2.4.6  ### Operating System & Version  Windows 11 x64  ### Issue Summary  CodeNomad v1.3.0 on Windows fails to start ("CLI exited early: exit code: 1") because the bundled Fastify server crashes on Node's QUERY HTTP method  ### Steps to Reproduce  1. Install CodeNomad 1.3.0 using the Windows .exe installer. 2. Launch CodeNomad. 3. The app fails with CLI exited early: exit code: 1  ### Expected Behavior  CodeNomad starts normally without crashing on Node's QUERY HTTP method, and all /api/* routes initialize properly.  ### Logs & Screenshots  2026-12-09T10:06:34.372Z [INFO] [app] Starting CodeNomad CLI server options={"host":"127.0.0.1","https":true,"http":true,"httpsPort":9898,"httpPort":9899,"rootDir":"C:\\Users\\User","configPath":"~/.config/codenomad/config.json","unrestrictedRoot":true,"uiStaticDir":"C:\\Users\\User\\AppData\\Local\\CodeNomad\\resources\\server\\public","uiAutoUpdate":true,"uiNoUpdate":false,"launch":false,"authUsername":"codenomad","authCookieName":"codenomad_session_11184_1796810768802","generateToken":true,"dangerouslySkipAuth":false,"hostLocked":false,"remoteControlDisabled":false} 2026-12-09T10:06:36.139Z [ERROR] [app] CLI server crashed err=AssertionError: Method 'QUERY' is not an http method. stack="AssertionError [ERR_ASSERTION]: Method 'QUERY' is not an http method.     at Router.on (C:\Users\User\AppData\Local\CodeNomad\resources\server\node_modules\fastify\node_modules\f
 
-- **Issue #1879** (2026-12-03): **[Bug]: message is sned, but still display as queued**
-  *Symptoms*: ### App Variant  Electron  ### CodeNomad Version  .  ### OpenCode Version  .  ### Operating System & Version  .  ### Issue Summary  .  ### Steps to Reproduce  <img width="1608" height="1085" alt="圖片" src="https://github.com/user-attachments/assets/fc9874cc-f24b-4cb8-a6eb-44df12f4b406" />  ### Expected Behavior  .  ### Logs & Screenshots  _No response_  ### Additional Context  _No response_
-  **Post-Mortem & Fix Analysis**:
-  > Thanks. The QUEUED badge was also shown for messages already sent but not yet confirmed by OpenCode, so it could stay after delivery. Fixed in #1912: QUEUED now only marks messages waiting in OpenCode's queue.
+- **Issue #2086** (2026-12-11): **CodeNomad fails under load while the OpenCode TUI keeps working**
+  *Symptoms*: ## Summary  When several subagents run at once (builds, tests, reviews), CodeNomad fails in many places at the same time, while the OpenCode TUI on the same service keeps working. The failures stop when the load stops. CodeNomad treats a slow or failed call to OpenCode as a real answer (send not confirmed, tools removed, memory conflict) instead of waiting or retrying.  ## Evidence (Windows, `codenomad-rs` desktop server, shared OpenCode service, 2026-12-08)  Errors in `server.log` per hour (UTC), against the work running at the time:  | Hour | Errors | Load (approximate, from the coordinating conversation) | |---|---|---| | 00 | 89 | 1–2 subagents | | 01 | 321 | 2 subagents | | 02 | 596 | 2–3 subagents (cargo builds and tests) | | 03 | 2,059 | 3–4 subagents (merges, cargo tests, reviews) | | 04 | 694 | 2–3 subagents | | 05 | 117 | 1–2 subagents | | 06–11 | 1–19 | 0–1 subagent |  Most frequent errors that day:  | Count | Status | Source | Message | |---|---|---|---| | 3,188 | 502 | `opencode/mod.rs` | Workspace instance proxy failed | | 138 | 502 | `opencode/proxy/active_sessions.rs` | Workspace instance proxy failed | | 227 | 502 | `worktrees/inventory.rs`, `worktrees/linked.rs` | Native worktree operation could not be verified | | 169 | 502 | `worktrees/inventory/cache/http.rs` | proxy failed / could not be verified | | 64 | 502 | `sessions/receipts/recovery.rs` | Workspace instance proxy failed | | 52 | 502 | `opencode/proxy/mutation.rs` | `opencode_unavailable_before_send
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2055,785 +2057,1583 @@ pub(crate) fn suspend(s: &mut State) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aa069e2e` (2026-12-11)
-**Commit Message**: fix(missions): resolve blocking and major UX defects across panel, forms, and reader (#2341)
+### Incident Patch 1: `f9346a25` (2026-12-12)
+**Commit Message**: fix(client,server): handle closed flights, full bounded channels, calendar pagination and allowlist duplicate (#2370)
 
-Fixes the blocking and major UX defects audited across the Rune Missions
-panel, inline editors, search/toolbar chrome, and Mission Reader without
-changing any color tokens or status contrast.
+Fixes four client and server reliability issues in CodeNomad:
 
-- **Task rows & chrome**: vertically centers `unseen_task_mark` on the
-dependency rail anchor and drops the redundant post-`build()` cursor;
-makes `toolbar_menu_trigger` follow touch mode and lets `header_band`
-wrap cleanly below 260 px while keeping 260 px inline; mounts both
-overflow menus and stacked editor pickers via `panel_with_overlays`;
-adds full-title hover tooltips on Mission rows and a Retry action on
-calendar load failures; stops `shown_rows()` from forcing unmatched
-selections over `noMatch`.
-- **Forms & editors**: switches `coordinator_picker` to `full_picker`;
-converts Create/Edit `Notes` and `FilesChanged` to auto-growing
-`hinted_textarea` controls with Enter inserting newlines; adds an
-unschedule button in Create Mission that preserves the draft; frames the
-recurrence editor in `editor_card` with visible field labels, localized
-`Host` labels, `IconButton` reorder arrows, empty-object
+- **Bounded channel backpressure in the agent controller**: preserve
+pending refreshes on `TrySendError::Full` instead of dropping them
+silently across `permissions_sync`, `poll` (session reads and
+`VerifyIdle` requeue via `Attention::requeue_verify_idle`),
+`forms_sync`, and `session` catalog dispatch.
+- **Closed async flights**: match `TryRecvError::Closed` explicitly
+instead of ignoring it with `try_recv().ok()` across
+`settings/integrations/state.rs` (read flight, detail flights, attach
+probe, mutation flight), `settings/opencode/logs.rs`,
+`settings/stats.rs`, `missions/calendars/coordinator.rs`,
+`missions/reader/body_cache.rs`, and `files/document/editor.rs`, so a
+dropped or panicked worker cannot leave spinners or busy locks stuck
+indefinitely.
+- **Mission calendar coordinator pagination**: append and deduplicate
+rows when loading subsequent pages in `CoordinatorChoice::poll` instead
+of overwriting `self.rows` with only the latest page.
+- **Server proxy allowlist duplicate**: remove the redundant `
 
-**File**: `crates/rune-theme-codenomad/assets/catalogues/de.json` (modified, +3/-0)
+**File**: `packages/rune-app/src/agent/forms_sync.rs` (modified, +24/-12)
 ```diff
-@@ -1554,6 +1554,7 @@
-   "missions.scheduling.repository.eventLabel": "Ereignis",
-   "missions.scheduling.repository.failed": "Repository nicht verfügbar. Erkennung erneut versuchen.",
-   "missions.scheduling.repository.git": "Git",
-+  "missions.scheduling.repository.host": "Host",
-   "missions.scheduling.repository.merge.issue-created": "Neues Issue",
-   "missions.scheduling.repository.merge.pull-request-created": "Neuer Merge-Request",
-   "missions.scheduling.repository.merge.pull-request-merged": "Merge-Request zusammengeführt",
-@@ -1611,6 +1612,8 @@
-   "missionsPanel.action.start": "Starten",
-   "missionsPanel.overview": "Zusammenfassung",
-   "missionsPanel.pages.changed": "Diese Liste wurde geändert.",
-+  "missionsPanel.pages.controlPending": "Ausstehende Aktionen",
-+  "missionsPanel.pages.controlReceipts": "Steuerungsquittungen",
-   "missionsPanel.pages.coverage": "In diesem Durchlauf gelesen: {loaded} von {total}. Ältere Zeilen können angezeigt bleiben.",
-   "missionsPanel.pages.failed": "Diese Seite konnte nicht geladen werden.",
-   "missionsPanel.pages.fields": "Gespeicherte Felder lesen",
-```
-
-**File**: `crates/rune-theme-codenomad/assets/catalogues/en.json` (modified, +3/-0)
-```diff
-@@ -1554,6 +1554,7 @@
-   "missions.scheduling.repository.eventLabel": "Event",
-   "missions.scheduling.repository.failed": "Repository unavailable. Retry detection.",
-   "missions.scheduling.repository.git": "Git",
-+  "missions.scheduling.repository.host": "Host",
-   "missions.scheduling.repository.merge.issue-created": "New issue",
-   "missions.scheduling.repository.merge.pull-request-created": "New merge request",
-   "missions.scheduling.repository.merge.pull-request-merged": "Merge request merged",
-@@ -1611,6 +1612,8 @@
-   "missionsPanel.action.start": "Start",
-   "missionsPanel.overview": "Summary",
-   "missionsPanel.pages.changed": "This list changed.",
-+  "missionsPanel.pages.controlPending": "Pending actions",
-+  "missionsPanel.pages.controlReceipts": "Control receipts",
-   "missionsPanel.pages.coverage": "Read in this traversal: {loaded} of {total}. Older rows may remain displayed.",
-   "missionsPanel.pages.failed": "This page could not be loaded.",
-   "missionsPanel.pages.fields": "Read persisted fields",
-```
-
-**File**: `crates/rune-theme-codenomad/assets/catalogues/es.json` (modified, +3/-0)
-```diff
-@@ -1554,6 +1554,7 @@
-   "missions.scheduling.repository.eventLabel": "Evento",
-   "missions.scheduling.repository.failed": "Repositorio no disponible. Reintenta la detección.",
-   "missions.scheduling.repository.git": "Git",
-+  "missions.scheduling.repository.host": "Host",
-   "missions.scheduling.repository.merge.issue-created": "Nueva issue",
-   "missions.scheduling.repository.merge.pull-request-created": "Nueva merge request",
-   "missions.scheduling.repository.merge.pull-request-merged": "Merge request fusionada",
-@@ -1611,6 +1612,8 @@
-   "missionsPanel.action.start": "Iniciar",
-   "missionsPanel.overview": "Resumen",
-   "missionsPanel.pages.changed": "Esta lista cambió.",
-+  "missionsPanel.pages.controlPending": "Acciones pendientes",
-+  "missionsPanel.pages.controlReceipts": "Acuses de control",
-   "missionsPanel.pages.coverage": "Leídos en este recorrido: {loaded} de {total}. Pueden seguir mostrándose filas anteriores.",
-   "missionsPanel.pages.failed": "No se pudo cargar esta página.",
-   "missionsPanel.pages.fields": "Leer campos guardados",
-```
-
-**File**: `crates/rune-theme-codenomad/assets/catalogues/fr.json` (modified, +3/-0)
-```diff
-@@ -1554,6 +1554,7 @@
-   "missions.scheduling.repository.eventLabel": "Événement",
-   "missions.scheduling.repository.failed": "Dépôt indisponible. Relancez la détection.",
-   "missions.scheduling.repository.git": "Git",
-+  "missions.scheduling.repository.host": "Hôte",
-   "missions.scheduling.repository.merge.issue-created": "Nouvelle issue",
-   "missions.scheduling.repository.merge.pull-request-created": "Nouvelle merge request",
-   "missions.scheduling.repository.merge.pull-request-merged": "Merge request fusionnée",
-@@ -1611,6 +1612,8 @@
-   "missionsPanel.action.start": "Démarrer",
-   "missionsPanel.overview": "Résumé",
-   "missionsPanel.pages.changed": "Cette liste a changé.",
-+  "missionsPanel.pages.controlPending": "Actions en attente",
-+  "missionsPanel.pages.controlReceipts": "Accusés de contrôle",
-   "missionsPanel.pages.coverage": "Lus dans ce parcours : {loaded} sur {total}. Des lignes plus anciennes peuvent rester affichées.",
-   "missionsPanel.pages.failed": "Impossible de charger cette page.",
-   "missionsPanel.pages.fields": "Lire les champs enregistrés",
-```
-
-**File**: `crates/rune-theme-codenomad/assets/catalogues/he.json` (modified, +3/-0)
-```diff
-@@ -1554,6 +1554,7 @@
-   "missions.scheduling.repository.eventLabel": "אירוע",
-   "missions.scheduling.repository.failed": "המאגר אינו זמין. נסה לזהות שוב.",
-   "missions.scheduling.repository.git": "Git",
-+  "missions.scheduling.repository.host": "מארח",
-   "missions.scheduling.repository.merge.issue-created": "Issue חדש",
-   "missions.scheduling.repository.merge.pull-request-created": "בקשת מיזוג חדשה",
-   "missions.scheduling.repository.merge.pull-request-merged": "בקשת מיזוג מוזגה",
-@@ -1611,6 +1612,8 @@
-   "missionsPanel.action.start": "התחלה",
-   "missionsPanel.overview": "סיכום",
-   "missionsPanel.pages.changed": "הרשימה השתנתה.",
-+  "missionsPanel.pages.controlPending": "פעולות ממתינות",
-+  "missionsPanel.pages.controlReceipts": "אישורי בקרה",
-   "missionsPanel.pages.coverage": "נקראו בסבב הזה: {loaded} מתוך {total}. שורות ישנות עשויות להישאר מוצגות.",
-   "missionsPanel.pages.failed": "לא ניתן לטעון את הדף הזה.",
-   "missionsPanel.pages.fields": "קריאת שדות שמורים",
-```
-
-**File**: `crates/rune-theme-codenomad/assets/catalogues/ja.json` (modified, +3/-0)
-```diff
-@@ -1554,6 +1554,7 @@
-   "missions.scheduling.repository.eventLabel": "イベント",
-   "missions.scheduling.repository.failed": "リポジトリを利用できません。検出を再試行してください。",
-   "missions.scheduling.repository.git": "Git",
-+  "missions.scheduling.repository.host": "ホスト",
-   "missions.scheduling.repository.merge.issue-created": "新しい Issue",
-   "missions.scheduling.repository.merge.pull-request-created": "新しいマージリクエスト",
-   "missions.scheduling.repository.merge.pull-request-merged": "マージリクエストのマージ",
-@@ -1611,6 +1612,8 @@
-   "missionsPanel.action.start": "開始",
-   "missionsPanel.overview": "概要",
-   "missionsPanel.pages.changed": "リストが変更されました。",
-+  "missionsPanel.pages.controlPending": "保留中の操作",
-+  "missionsPanel.pages.controlReceipts": "制御の受領記録",
-   "missionsPanel.pages.coverage": "今回の走査で {total} 件中 {loaded} 件を読み込みました。以前の行が表示に残る場合があります。",
-   "missionsPanel.pages.failed": "このページを読み込めませんでした。",
-   "missionsPanel.pages.fields": "保存されたフィールドを読む",
-```
-
-**File**: `crates/rune-theme-codenomad/assets/catalogues/ne.json` (modified, +3/-0)
-```diff
-@@ -1554,6 +1554,7 @@
-   "missions.scheduling.repository.eventLabel": "घटना",
-   "missions.scheduling.repository.failed": "रिपोजिटरी उपलब्ध छैन। फेरि पत्ता लगाउनुहोस्।",
-   "missions.scheduling.repository.git": "Git",
-+  "missions.scheduling.repository.host": "होस्ट",
-   "missions.scheduling.repository.merge.issue-created": "नयाँ मुद्दा",
-   "missions.scheduling.repository.merge.pull-request-created": "नयाँ मर्ज अनुरोध",
-   "missions.scheduling.repository.merge.pull-request-merged": "मर्ज अनुरोध मर्ज भयो",
-@@ -1611,6 +1612,8 @@
-   "missionsPanel.action.start": "सुरु गर्नुहोस्",
-   "missionsPanel.overview": "सारांश",
-   "missionsPanel.pages.changed": "यो सूची बदलिएको छ।",
-+  "missionsPanel.pages.controlPending": "बाँकी कार्यहरू",
-+  "missionsPanel.pages.controlReceipts": "नियन्त्रण रसिदहरू",
-   "missionsPanel.pages.coverage": "यस चरणमा पढिएका: {total} मध्ये {loaded}। पुराना पङ्क्तिहरू देखिइरहन सक्छन्।",
-   "missionsPanel.pages.failed": "यो पृष्ठ लोड गर्न सकिएन।",
-   "missionsPanel.pages.fields": "सुरक्षित गरिएका फिल्डहरू पढ्नुहोस्",
-```
-
-**File**: `crates/rune-theme-codenomad/assets/catalogues/ru.json` (modified, +3/-0)
-```diff
-@@ -1554,6 +1554,7 @@
-   "missions.scheduling.repository.eventLabel": "Событие",
-   "missions.scheduling.repository.failed": "Репозиторий недоступен. Повторите определение.",
-   "missions.scheduling.repository.git": "Git",
-+  "missions.scheduling.repository.host": "Хост",
-   "missions.scheduling.repository.merge.issue-created": "Новая задача",
-   "missions.scheduling.repository.merge.pull-request-created": "Новый merge request",
-   "missions.scheduling.repository.merge.pull-request-merged": "Merge request объединён",
-@@ -1611,6 +1612,8 @@
-   "missionsPanel.action.start": "Запустить",
-   "missionsPanel.overview": "Сводка",
-   "missionsPanel.pages.changed": "Список изменился.",
-+  "missionsPanel.pages.controlPending": "Ожидающие действия",
-+  "missionsPanel.pages.controlReceipts": "Квитанции управления",
-   "missionsPanel.pages.coverage": "Прочитано в этом обходе: {loaded} из {total}. Старые строки могут оставаться на экране.",
-   "missionsPanel.pages.failed": "Не удалось загрузить эту страницу.",
-   "missionsPanel.pages.fields": "Прочитать сохранённые поля",
-```
-
----
-
-### Incident Patch 2: `5e6842ef` (2026-12-11)
-**Commit Message**: fix(ux): resolve launcher, dialog, and settings UX defects (#2343)
-
-Fixes the blocking and major UX issues identified in the Rune launcher,
-modal dialogs, and Settings sub-screens (`launcher-dialogs-settings`
-audit) without changing colors, contrast tokens, or out-of-scope
-shell/reader files.
-
-### Summary of changes
-- **Voice Stop icon**: Map `"stop"` in `settings::icon_label_action` to
-`STOP_SQUARE` instead of falling back to `INFO`.
-- **Integrations host install deduplication**: Skip the secondary
-`integration-host-install-{id}` button when `state_line()` already
-provides `RowAction::InstallHost | RowAction::UpdateHost`.
-- **Responsive Notifications routing table & info rows**: Stack the
-three notification destination columns underneath each category
-`rowheader` in stacked/narrow mode (`360-390 px`) without horizontal
-overflow, and let `info_row_styled` stack/wrap cleanly.
-- **Direct auth recovery & Web pairing**: Add visible labels and
-placeholders to `direct-recovery-username` and
-`direct-recovery-password`; keep `WindowFrame` border, clamp width via
-`clamped_modal_width`, make body scrollable, and show a header close
-button when `on_dismiss.is_some()` in
-`authentication_dialog
-
-**File**: `crates/rune-theme-codenomad/src/launcher/dialogs.rs` (modified, +118/-6)
-```diff
-@@ -7,7 +7,7 @@ use crate::{
-     selection_controls::Checkbox,
-     tokens,
- };
--use rune::{El, KeyEvent, TextStyle, Tx, col, text};
-+use rune::{El, KeyEvent, ScrollSpec, TextStyle, Tx, col, text};
- use std::rc::Rc;
+@@ -110,13 +110,19 @@ impl Ui {
+             Some((_, owner)) => PendingJob::ReconcileFormOwner(owner.clone(), generation),
+             None => PendingJob::Read(generation),
+         };
+-        if self.handle.forms.try_send(job).is_ok() {
+-            self.forms_lane.reading = true;
+-            if generation == self.forms_lane.generation {
+-                self.forms_lane.trailing = false;
++        match self.handle.forms.try_send(job) {
++            Ok(()) => {
++                self.forms_lane.reading = true;
++                if generation == self.forms_lane.generation {
++                    self.forms_lane.trailing = false;
++                }
++                self.forms_lane.started = started;
++                self.forms_lane.hint_during_job = false;
++            }
++            Err(error) if error.is_full() => {
++                self.forms_lane.trailing = true;
+             }
+-            self.forms_lane.started = started;
+-            self.forms_lane.hint_during_job = false;
++            Err(_) => {}
+         }
+     }
+     pub(super) fn reset_forms_followup(&mut self) {
+@@ -136,13 +142,19 @@ impl Ui {
+             return;
+         }
+         let started = codenomad_client::stream::pending_observation();
+-        if tx.try_send(generation).is_ok() {
+-            self.session_forms_reading = true;
+-            if generation == self.forms_lane.generation {
+-                self.session_forms_trailing = false;
++        match tx.try_send(generation) {
++            Ok(()) => {
++                self.session_forms_reading = true;
++                if generation == self.forms_lane.generation {
++                    self.session_forms_trailing = false;
++                }
++                self.session_forms_started = started;
++                self.forms_lane.hint_during_job = false;
++            }
++            Err(error) if error.is_full() => {
++                self.session_forms_trailing = true;
+             }
+-            self.session_forms_started = started;
+-            self.forms_lane.hint_during_job = false;
++            Err(_) => {}
+         }
+     }
  
- pub const CLONE_DIALOG: &str = "clone-repository-dialog";
-@@ -37,15 +37,25 @@ fn centered_modal<S: 'static>(
-     let vh = if viewport.1 > 0.0 { viewport.1 } else { 800.0 };
-     let width = crate::window_frame::clamped_modal_width(viewport.0, max_width, 1280.0);
-     let max_h = (vh - inset * 2.0).max(160.0);
-+    let scroll_body = col()
-+        .full_width()
-+        .min_h(0.0)
-+        .shrink()
-+        .max_h((max_h - 2.0).max(120.0))
-+        .scroll(ScrollSpec {
-+            stick_bottom: false,
-+        })
-+        .pad(Space::Lg)
-+        .separate(Space::Md)
-+        .child(body);
+```
+
+**File**: `packages/rune-app/src/agent/permissions_sync.rs` (modified, +13/-4)
+```diff
+@@ -9,10 +9,19 @@ impl Ui {
+             Some(target_session) => PendingJob::ReadSession(target_session.clone(), generation),
+             None => PendingJob::Read(generation),
+         };
+-        if self.handle.permissions.try_send(job).is_ok() {
+-            self.permissions_lane.reading = true;
+-            self.permissions_lane.started = started;
+-            self.permissions_lane.hint_during_job = false;
++        match self.handle.permissions.try_send(job) {
++            Ok(()) => {
++                self.permissions_lane.reading = true;
++                if generation == self.permissions_lane.generation {
++                    self.permissions_lane.trailing = false;
++                }
++                self.permissions_lane.started = started;
++                self.permissions_lane.hint_during_job = false;
++            }
++            Err(error) if error.is_full() => {
++                self.permissions_lane.trailing = true;
++            }
++            Err(_) => {}
+         }
+     }
  
-     let card = crate::window_frame::WindowFrame::new(title)
-         .key(key)
-         .role(role)
-         .width_px(width)
-+        .min_height_px(0.0)
-         .max_height_px(max_h)
--        .pad_style(crate::card::CardPadding::Comfortable)
--        .separate(Space::Md)
--        .child(body)
-+        .child(scroll_body)
-         .build_surface()
-         .focus_group()
-         .focusable(true)
-@@ -56,6 +66,7 @@ fn centered_modal<S: 'static>(
-         card.modal_tx(true, move |s, tx| dismiss(s, tx))
-     } else {
-         card.modal_tx(true, |_: &mut S, _| {})
-+            .modal_click_outside(false)
-     };
-     crate::window_frame::centered_backdrop(format!("{key}-backdrop"), card)
+```
+
+**File**: `packages/rune-app/src/agent/poll.rs` (modified, +12/-4)
+```diff
+@@ -17,13 +17,16 @@ impl Ui {
+             self.trailing = Some(self.trailing.unwrap_or(false) || catalog);
+             return;
+         }
+-        if self
++        match self
+             .handle
+             .jobs
+             .try_send(Job::Read(catalog, self.model_generation))
+-            .is_ok()
+         {
+-            self.reading = true
++            Ok(()) => self.reading = true,
++            Err(error) if error.is_full() => {
++                self.trailing = Some(self.trailing.unwrap_or(false) || catalog);
++            }
++            Err(_) => {}
+         }
+     }
+ 
+@@ -395,7 +398,12 @@ impl Ui {
+                 if let Some(catalog) = self.trailing.take() {
+                     self.refresh_session(catalog)
+                 } else if let Some((id, directory)) = self.attention.verify_idle() {
+-                    let _ = self.handle.jobs.try_send(Job::VerifyIdle(id, directory));
++                    if let Err(error) = self.handle.jobs.try_send(Job::VerifyIdle(id, directory))
++                        && error.is_full()
++                        && let Job::VerifyIdle(id, _) = error.into_inner()
++                    {
++                        self.attention.requeue_verify_idle(&id);
++                    }
+                 }
+             }
+             if !self.permissions_lane.reading
+```
+
+**File**: `packages/rune-app/src/agent/session.rs` (modified, +8/-3)
+```diff
+@@ -512,13 +512,18 @@ impl Ui {
+     }
+ 
+     pub(super) fn dispatch_catalog_read(&mut self, directory: String, generation: u64) {
+-        if self
++        match self
+             .handle
+             .catalog
+             .try_send(CatalogJob::Models(directory, generation))
+-            .is_ok()
+         {
+-            self.catalog_reading = true;
++            Ok(()) => self.catalog_reading = true,
++            Err(error) if error.is_full() => {
++                if let CatalogJob::Models(directory, _) = error.into_inner() {
++                    self.catalog_trailing = Some(directory);
++                }
++            }
++            Err(_) => {}
+         }
+     }
+     pub(crate) fn request_agents_once(&mut self, now: f64, tx: &mut rune::Tx) {
+```
+
+**File**: `packages/rune-app/src/agent/tests.rs` (modified, +113/-0)
+```diff
+@@ -4825,3 +4825,116 @@ fn failed_own_permission_reply_invalidates_only_acted_loaded_detail() {
+         "failed own permission reply must not disturb unrelated external permission diff"
+     );
  }
-@@ -155,7 +166,7 @@ pub fn clone_dialog<S: 'static>(
-     content = content.child(confirm_footer(cancel_btn, submit_btn));
++
++#[test]
++fn bounded_one_full_channels_preserve_trailing_refreshes_and_verify_idle() {
++    let (jobs, jobs_rx) = super::bounded(1);
++    let (permissions, perm_rx) = super::bounded(1);
++    let (forms, forms_rx) = super::bounded(1);
++    let (catalog, catalog_rx) = super::bounded(2);
++    let (stop, _stop_rx) = super::bounded(1);
++    let (_out, results) = super::bounded(8);
++    let mut ui = super::Ui::new(super::Handle {
++        connection: None,
++        workspace_id: None,
++        session_id: "ses_active".into(),
++        jobs,
++        permissions,
++        permission_mutations: None,
++        form_mutations: None,
++        session_forms: None,
++        forms,
++        catalog,
++        stop,
++        results,
++    });
++    ui.test_mark_ready();
++    ui.reading = false;
++    ui.permissions_lane.reading = false;
++    ui.forms_lane.reading = false;
++    ui.catalog_reading = false;
++    while jobs_rx.try_recv().is_ok() {}
++    while perm_rx.try_recv().is_ok() {}
++    while forms_rx.try_recv().is_ok() {}
++    while catalog_rx.try_recv().is_ok() {}
++
++    // Full `handle.permissions` (e.g. a queued PermissionDetail) marks trailing instead of dropping.
++    ui.handle
++        .permissions
++        .try_send(super::PendingJob::PermissionDetail(
++            None,
++            "perm_1".into(),
++            0,
++        ))
++        .unwrap();
++    ui.refresh_permissions();
++    assert!(!ui.permissions_lane.reading);
++    assert!(ui.permissions_lane.trailing);
++    assert!(matches!(
++        perm_rx.try_recv(),
++        Ok(super::PendingJob::PermissionDetail(..))
++    ));
++    ui.poll();
++    assert!(ui.permissions_lane.reading);
++    assert!(!ui.permissions_lane.trailing);
++    assert!(matches!(
++        perm_rx.try_recv(),
++        Ok(super::PendingJob::Read(generation)) if generation == ui.permissions_lane.generation
++    ));
++
++    // Full `handle.jobs` (e.g. a queued VerifyIdle) marks session trailing instead of dropping.
++    ui.handle
++        .jobs
++        .try_send(super::Job::VerifyIdle("idle_1".into(), "/repo".into()))
++        .unwrap();
++    ui.refresh_session(true);
++    assert!(!ui.reading);
++    assert_eq!(ui.trailing, Some(true));
++    assert!(matches!(jobs_rx.try_recv(), Ok(super::Job::VerifyIdle(..))));
++    ui.poll();
++    assert!(ui.reading);
++    assert!(ui.trailing.is_none());
++    assert!(matches!(jobs_rx.try_recv(), Ok(super::Job::Read(true, _))));
++
++    // Full `handle.jobs` while dispatching VerifyIdle requeues instead of losing the check.
++    ui.reading = false;
++    ui.busy = false;
++    ui.trailing = None;
++    ui.attention.observe_session(true, Some("/repo"));
++    ui.attention.execution(Some("exec_2".into()));
++    ui.handle
++        .jobs
++        .try_send(super::Job::VerifyIdle("exec_1".into(), "/repo".into()))
++        .unwrap();
++    ui.poll();
++    assert!(matches!(
++        jobs_rx.try_recv(),
++        Ok(super::Job::VerifyIdle(id, _)) if id == "exec_1"
++    ));
++    ui.poll();
++    assert!(matches!(
++        jobs_rx.try_recv(),
++        Ok(super::Job::VerifyIdle(id, dir)) if id == "exec_2" && dir == "/repo"
++    ));
++
++    // Full `handle.catalog` marks catalog_trailing instead of dropping model refresh.
++    ui.handle
++        .catalog
++        .try_send(super::CatalogJob::Agents("/repo".into(), 0))
++        .unwrap();
++    ui.handle
++        .catalog
++        .try_send(super::CatalogJob::Providers("/repo".into(), 0))
++        .unwrap();
++    ui.refresh_catalog("/repo".into());
++    assert!(!ui.catalog_reading);
++    assert_eq!(ui.catalog_trailing.as_deref(), Some("/repo"));
++    while catalog_rx.try_recv().is_ok() {}
++    ui.poll();
++    assert!(ui.catalog_reading);
++    assert!(ui.catalog_trailing.is_none());
++    assert!(matches!(
++        catalog_rx.try_recv(),
++        Ok(super::CatalogJob::Models(dir, _)) if dir == "/repo"
++    ));
++}
+```
+
+**File**: `packages/rune-app/src/files/document/editor.rs` (modified, +26/-16)
+```diff
+@@ -5,7 +5,7 @@ use super::{
+     store::{Error, Key, Pending, SavedKey, Shared, Store, Writes, lock, version},
+ };
+ use crate::{files::reader::Reader, platform};
+-use codenomad_client::{Receiver, Wake, backend::Backend, bounded, catalog::Project};
++use codenomad_client::{Receiver, TryRecvError, Wake, backend::Backend, bounded, catalog::Project};
+ use rune::TextEdit;
  
-     let backdrop: Option<Rc<dyn Fn(&mut S, &mut Tx)>> =
--        Some(cancel_action as Rc<dyn Fn(&mut S, &mut Tx)>);
-+        (!busy).then_some(cancel_action as Rc<dyn Fn(&mut S, &mut Tx)>);
-     centered_modal(
-         CLONE_DIALOG,
-         "dialog",
-@@ -191,7 +202,7 @@ pub fn disconnected_dialog<S: 'static>(
-         .lh(small_size * t.number("line-height-normal").px())
-         .mono();
+ mod position;
+@@ -702,34 +702,44 @@ impl Editor {
+         }
+     }
+     pub fn poll(&mut self, reader: &mut Reader) -> bool {
+-        if let Some(Ok(result)) = self.project_read.as_ref().map(Receiver::try_recv) {
+-            self.project_read = None;
+-            self.project_error = result.is_err();
+-            if let Ok(project) = result {
+-                self.native_project = Some(project);
+-                if let Some(key) = self.key.clone() {
+-                    let pending_target = self.pending_target;
+-                    self.close();
+-                    self.pending_target = pending_target;
+-                    self.attach(key.directory, key.path);
++        let mut project_changed = false;
++        match self.project_read.as_ref().map(Receiver::try_recv) {
++            Some(Ok(result)) => {
++                self.project_read = None;
++                self.project_error = result.is_err();
++                project_changed = true;
++                if let Ok(project) = result {
++                    self.native_project = Some(project);
++                    if let Some(key) = self.key.clone() {
++                        let pending_target = self.pending_target;
++                        self.close();
++                        self.pending_target = pending_target;
++                        self.attach(key.directory, key.path);
++                    }
+                 }
+             }
++            Some(Err(TryRecvError::Closed)) => {
++                self.project_read = None;
++                self.project_error = true;
++                project_changed = true;
++            }
++            Some(Err(TryRecvError::Empty)) | None => {}
+         }
+         if !self.ready(reader) {
+             if !self.active {
+-                return false;
++                return project_changed;
+             }
+             let Some(shared) = self.draft.clone() else {
+-                return false;
++                return project_changed;
+             };
+             let draft = lock(&shared);
+-            return self.sync_edit_from_draft(&draft);
++            return project_changed | self.sync_edit_from_draft(&draft);
+         }
+         let Some(shared) = self.draft.clone() else {
+-            return false;
++            return project_changed;
+         };
+         let receipt = reader.receipt();
+-        let mut changed = false;
++        let mut changed = project_changed;
+         if receipt.0 > self.receipt {
+             self.receipt = receipt.0;
+             changed = true;
+```
+
+**File**: `packages/rune-app/src/files/document/editor/tests.rs` (modified, +19/-0)
+```diff
+@@ -779,3 +779,22 @@ fn line_target_survives_when_preview_resolves_before_project_read() {
+         http.quiet().await;
+     });
+ }
++
++#[test]
++fn poll_clears_project_read_and_sets_error_when_channel_closes() {
++    let backend = Backend::unauthenticated("http://127.0.0.1:9/").unwrap();
++    let wake: Wake = Arc::new(|| {});
++    let mut reader = Reader::new(backend.clone(), Reads::default(), wake.clone());
++    let mut editor = Editor::new(backend, Store::default(), "test".into(), wake);
++    let (out, rx) = bounded(1);
++    editor.project_read = Some(rx);
++
++    assert!(!editor.poll(&mut reader));
++    assert!(editor.project_read.is_some());
++    assert!(!editor.project_error());
++
++    drop(out);
++    assert!(editor.poll(&mut reader));
++    assert!(editor.project_read.is_none());
++    assert!(editor.project_error());
++}
+```
+
+**File**: `packages/rune-app/src/missions/calendars/coordinator.rs` (modified, +106/-7)
+```diff
+@@ -1,6 +1,6 @@
+ use crate::{missions::detail::CancelToken, platform, platform::reads::Reads};
+ use codenomad_client::{
+-    Receiver, Wake,
++    Receiver, TryRecvError, Wake,
+     backend::Backend,
+     bounded,
+     catalog::{Project, Session, Sessions},
+@@ -106,19 +106,118 @@ impl CoordinatorChoice {
+     }
  
--    let mut details = crate::card::Card::secondary()
-+    let mut details = crate::card::Card::inset()
-         .pad_style(crate::card::CardPadding::Regular)
-         .separate(Space::Xs)
-         .child(
-@@ -266,3 +277,104 @@ pub fn disconnected_dialog<S: 'static>(
-         None,
-     )
+     pub fn poll(&mut self) -> bool {
+-        let Some(result) = self.flight.as_ref().and_then(|(_, rx)| rx.try_recv().ok()) else {
+-            return false;
++        let result = match self.flight.as_ref().map(|(_, rx)| rx.try_recv()) {
++            Some(Ok(result)) => Ok(result),
++            Some(Err(TryRecvError::Closed)) => Err(()),
++            Some(Err(TryRecvError::Empty)) | None => return false,
+         };
+         self.flight = None;
+         match result {
+-            Ok((project, mut page)) => {
+-                page.rows.retain(|row| !row.id.starts_with("ses_cn_goal_"));
+-                self.rows = page.rows;
++            Ok(Ok((project, page))) => {
++                if self.cursor.is_none() {
++                    self.rows.clear();
++                }
++                for row in page.rows {
++                    if !row.id.starts_with("ses_cn_goal_")
++                        && !self.rows.iter().any(|existing| existing.id == row.id)
++                    {
++                        self.rows.push(row);
++                    }
++                }
+                 self.cursor = page.next.filter(|next| Some(next) != self.cursor.as_ref());
+                 self.project = Some(project);
+             }
+-            Err(_) => self.failed = true,
++            Ok(Err(_)) | Err(()) => self.failed = true,
+         }
+         true
+     }
  }
 +
 +#[cfg(test)]
 +mod tests {
 +    use super::*;
-+    use crate::layout;
-+    use rune::{Env, Runtime, el};
 +
-+    #[test]
-+    fn clone_dialog_blocks_backdrop_dismiss_while_busy_and_scrolls_on_short_viewport() {
-+        #[derive(Default)]
-+        struct CloneState {
-+            busy: bool,
-+            cancelled: usize,
++    fn project() -> Project {
++        Project {
++            id: "ws_1".into(),
++            path: "/repo".into(),
++            temporary: false,
 +        }
-+        let mut rt = Runtime::new(
-+            CloneState {
-+                busy: true,
-+                cancelled: 0,
-+            },
-+            |s, cx| {
-+                layout::render(cx, |_| {
-+                    clone_dialog::<CloneState>(
-+                        "Clone repository",
-+                        "Repository URL",
-+                        el().h(32.0).w_full(),
-+                        "Destination",
-+                        el().h(32.0).w_full(),
-+                        "Browse",
-+                        "Clean up on failure",
-+                        false,
-+                        None,
-+                        "Cancel",
-+                        "Clone",
-+                        s.busy,
-+                        (640.0, 220.0),
-+                        |_, _, _| false,
-+                        |_, _| {},
-+                        |_, _| {},
-+                        |s, _| s.cancelled += 1,
-+                        |_, _| {},
-+                    )
-+                })
-+            },
-+            (640.0, 220.0),
-+            Env::new(true, 1.0),
-+        );
-+        rt.frame(0.0);
-+        assert!(
-+            rt.elements().iter().any(|n| n.scroll_axes[1]),
-+            "clone dialog body must be vertically scrollable on short viewports"
-+        );
-+        rt.pointer_down(8.0, 8.0);
-+        rt.pointer_up(8.0, 8.0);
-+        rt.frame(0.02);
-+        assert_eq!(
-+            rt.state.cancelled, 0,
-+            "backdrop click must not close clone dialog while busy"
-+        );
-+        rt.update(|s, _| s.busy = false);
-+        rt.frame(0.02);
-+        rt.pointer_down(8.0, 8.0);
-+        rt.pointer_up(8.0, 8.0);
-+        rt.frame(0.02);
-+        assert_eq!(
-+            rt.state.cancelled, 1,
-+            "backdrop click must close clone dialog when idle"
-+        );
++    }
++
++    fn session(id: &str, title: &str) -> Session {
++        Session {
++            id: id.into(),
++            title: title.into(),
++        }
 +    }
 +
 +    #[test]
-+    fn disconnected_dialog_details_card_uses_inset_surface() {
-+        let mut rt = Runtime::new(
-+            (),
-+            |_, cx| {
-+                layout::render_with_dark(cx, true, |_| {
-+                    disconnected_dialog::<()>(
-+                        "Disconnected",
-+                        "The instance stopped.",
-+                        "Details",
-+                        "Process exited",
-+                        Some(("Folder", "/repo")),
-+         
-```
-
-**File**: `crates/rune-theme-codenomad/src/launcher/mod.rs` (modified, +37/-1)
-```diff
-@@ -373,6 +373,31 @@ pub fn card(
-     body: El,
-     footer: Option<El>,
-     scrollable: bool,
-+) -> El {
-+    card_with_toolbar(
-+        key,
-+        aria_label,
-+        title,
-+        count,
-+        header_right,
-+        None,
-+        body,
-+        footer,
-+        scrollable,
-+    )
-+}
++    fn poll_appends_and_deduplicates_paginated_rows() {
++        let mut choice = CoordinatorChoice {
++            existing: true,
++            ..CoordinatorChoice::default()
++        };
 +
-+#[allow(clippy::too_many_arguments)]
-+pub fn card_with_toolbar(
-+    key: &str,
-+    aria_label: &str,
-+    title: &str,
-+    count: Option<String>,
-+    header_right: Option<El>,
-+    toolbar: Option<El>,
-+    body: El,
-+    footer: Option<El>,
-+    scrollable: bool,
- ) -> El {
-     let t = tokens(dark());
-     let pad_x = t.space(Space::Md).px();
-@@ -396,6 +421,12 @@ pub fn card(
-         .fill(t.color("surface-secondary"))
-         .border_sides([0.0, 0.0, 1.0, 0.0], t.color("border-base"))
-         .child(header_content);
-+    let toolbar_el = toolbar.map(|toolbar| {
-+        col()
-+            .key(format!("{key}-toolbar"))
-+            .full_width()
-+            .child(toolbar)
-+    });
-     let body_wrap = if scrollable {
-         crate::layout::thin_scroll_bar(
-             col()
-@@ -425,6 +456,7 @@ pub fn card(
-         .no_gap()
-         .min_height_px(0.0)
-         .child(header)
-+        .maybe_child(toolbar_el)
-         .child(body_wrap)
-         .maybe_child(footer_el)
-         .build()
-@@ -558,7 +590,11 @@ pub fn browse_row<S: 'static>(
-         .padding(pad_x, pad_y)
-         .gap(t.space(Space::Sm).px())
-         .disabled(disabled)
--        .child(icon(glyph, icon_size).color(t.color("text-muted")))
-+        .child(
-+            icon(glyph, icon_size)
-+                .color(t.color("text-muted"))
-+                .a11y_hidden(),
-+        )
-         .child(crate::list_row::row_title(
-             label,
-             t.text(TextRole::Body),
-```
-
-**File**: `crates/rune-theme-codenomad/src/launcher/stacked.rs` (modified, +2/-1)
-```diff
-@@ -41,14 +41,15 @@ fn measured_height<S>(cx: &Cx<S>, key: &str) -> Option<f32> {
- fn measured_card_natural<S>(cx: &Cx<S>, card_key: &str, has_footer: bool) -> Option<f32> {
-     // Read every key unconditionally so Rune registers all watches on the first pass.
-     let header = measured_height(cx, &format!("{card_key}-header"));
-+    let toolbar = measured_height(cx, &format!("{card_key}-toolbar")).unwrap_or(0.0);
-     let content = measured_height(cx, &format!("{card_key}-content"));
-     let footer = if has_footer {
-         measured_height(cx, &format!("{card_key}-footer"))
-     } else {
-         Some(0.0)
-     };
-     // Card::canvas() adds a 1px top and 1px bottom border via border_layout().
--    Some((header? + content? + footer? + 2.0).ceil())
-+    Some((header? + toolbar + content? + footer? + 2.0).ceil())
- }
- 
- /// Allocates stacked Browse and Recent panel heights like CSS Grid
-```
-
-**File**: `crates/rune-theme-codenomad/src/layout.rs` (modified, +3/-0)
-```diff
-@@ -24,6 +24,9 @@ pub fn with_source_palette<T>(render: impl FnOnce() -> T) -> T {
- pub fn dark() -> bool {
-     crate::theme_context::dark()
- }
-+pub fn viewport_size() -> (f32, f32) {
-+    crate::theme_context::window_size()
-+}
- pub fn appearance_key() -> (bool, bool, Option<crate::palettes::PaletteKey>) {
-     let dark = dark();
-     (
-```
-
-**File**: `crates/rune-theme-codenomad/src/settings/actions.rs` (modified, +11/-6)
-```diff
-@@ -119,19 +119,24 @@ pub fn secondary_action_tx<S: 'static>(
-     build_settings_action(label, ButtonVariant::Secondary, None, disabled, press)
- }
- 
-+pub(super) fn icon_label_glyph(icon_kind: &str) -> &'static rune::Icon {
-+    match icon_kind {
-+        "mic" => &icons::MIC,
-+        "volume" => &icons::VOLUME_2,
-+        "stop" => &icons::STOP_SQUARE,
-+        "back" => &icons::ARROW_LEFT,
-+        _ => &icons::INFO,
++        let (cancel, _signal) = CancelToken::new();
++        let (out, rx) = bounded(1);
++        choice.flight = Some((cancel, rx));
++        out.try_send(Ok((
++            project(),
++            Sessions {
++                rows: vec![
++                    session("ses_1", "First"),
++                    session("ses_cn_goal_1", "Goal"),
++                    session("ses_2", "Second"),
++                ],
++                next: Some("cursor_2".into()),
++            },
++        )))
++        .unwrap();
++        assert!(choice.poll());
++        assert!(!choice.busy());
++        assert!(choice.has_more());
++        let ids: Vec<_> = choice.rows.iter().map(|row| row.id.as_str()).collect();
++        assert_eq!(ids, ["ses_1", "ses_2"]);
++
++        let (cancel, _signal) = CancelToken::new();
++        let (out, rx) = bounded(1);
++        choice.flight = Some((cancel, rx));
++        out.try_send(Ok((
++            project(),
++            Sessions {
++                rows: vec![
++                    session("ses_2", "Second"),
++                    session("ses_cn_goal_2", "Goal 2"),
++                    session("ses_3", "Third"),
++                ],
++                next: None,
++            },
++        )))
++        .unwrap();
++        assert!(choice.poll());
++        assert!(!choice.busy());
++        assert!(!choice.has_more());
++        let ids: Vec<_> = choice.rows.iter().map(|row| row.id.as_str()).collect();
++        assert_eq!(ids, ["ses_1", "ses_2", "ses_3"]);
++    }
++
++    #[test]
++    fn poll_clears_flight_and_marks_failed_when_channel_closes() {
++        let mut choice = CoordinatorChoice {
++            existing: true,
++            ..CoordinatorChoice::default()
++        };
++        let (cancel, _signal) = CancelToken::new();
++        let (out, rx) = bounded(1);
++        choice.flight = Some((cancel, rx));
++        assert!(!choice.poll());
++        assert!(choice.busy());
++        assert!(!choice.failed);
++
++        drop(out);
++        assert!(choice.poll());
++        assert!(!choice.busy());
++        assert!(choice.failed);
 +    }
 +}
-+
- /// Secondary action button with a leading icon (for Voice test dictation / test playback).
- pub fn icon_label_action<S: 'static>(
-     icon_kind: &str,
-     label: &str,
-     disabled: bool,
-     press: impl Fn(&mut S, &mut rune::Tx) + 'static,
- ) -> El {
--    let glyph: &'static rune::Icon = match icon_kind {
--        "mic" => &icons::MIC,
--        "volume" => &icons::VOLUME_2,
--        "back" => &icons::ARROW_LEFT,
--        _ => &icons::INFO,
--    };
-+    let glyph = icon_label_glyph(icon_kind);
-     let el = Button::secondary(label)
-         .control_size(action_size())
-         .icon(glyph)
-```
-
-**File**: `crates/rune-theme-codenomad/src/settings/icons.rs` (modified, +1/-0)
-```diff
-@@ -1,3 +1,4 @@
-+pub use crate::composer::icons::STOP_SQUARE;
- pub use crate::icons::{
-     ARROW_LEFT, BOOK_OPEN, BRAIN, CHECK_SQUARE, CODE, COINS, FLAG, GLOBE, GRADUATION_CAP,
-     HELP_CIRCLE, INFO, LAYERS, LAYOUT_GRID, LINK_2, LOCK, LOG_IN, MIC, MONITOR_UP, PAPERCLIP,
-```
-
-**File**: `crates/rune-theme-codenomad/src/settings/palette.rs` (modified, +12/-3)
-```diff
-@@ -181,6 +181,14 @@ pub fn color_editor<S: 'static>(
-     let t = tokens(dark);
-     let kit = crate::kit(dark);
-     let field_kit = crate::field_kit(dark);
-+    let width = crate::window_frame::clamped_modal_width(
-+        crate::theme_context::window_size().0,
-+        EDITOR_WIDTH,
-+        1100.0,
-+    );
-+    let slider_width =
-+        (width - 2.0 * t.space(Space::Md).px() - 16.0 - 28.0 - 2.0 * t.space(Space::Xs).px() - 2.0)
-+            .clamp(80.0, SLIDER_WIDTH);
-     let preview = el()
-         .w(PREVIEW_SIZE)
-         .h(PREVIEW_SIZE)
-@@ -206,7 +214,7 @@ pub fn color_editor<S: 'static>(
-                 Slider::new(format!("palette-channel-{name}"), f32::from(value))
-                     .range(0.0..=255.0)
-                     .step(1.0)
--                    .width(SLIDER_WIDTH)
-+                    .width(slider_width)
-                     .label(format!("{title} {name}"))
-                     .hide_label()
-                     .value_text(value.to_string())
-@@ -231,14 +239,15 @@ pub fn color_editor<S: 'static>(
-         .build_for(dark);
-     let dialog = WindowFrame::new(title)
-         .key("palette-color-editor")
--        .width_px(EDITOR_WIDTH)
-+        .width_px(width)
-         .frame_border(CardBorder::Strong)
-         .pad_style(CardPadding::Regular)
-         .separate(Space::Sm)
-         .header(header)
-         .child(hex_field)
-         .children(channels)
--        .build_surface_for(dark)
-+        .elevation(crate::window_frame::WindowElevation::Overlay)
-+        .build_for(dark)
-         .modal(true, close_modal)
-         .modal_click_outside(true);
-     centered_backdrop("palette-color-editor-layer", dialog)
-```
-
-**File**: `crates/rune-theme-codenomad/src/settings/rows.rs` (modified, +23/-15)
-```diff
-@@ -258,29 +258,37 @@ fn info_row_styled(label: &str, value: &str, muted: bool, mono: bool) -> El {
-     if mono {
-         value_style = value_style.mono();
-     }
-+    let label_el = text(label)
-+        .font(setting_label_style())
-+        .color(t.color("text-secondary"))
-+        .shrink()
-+        .wrap();
-+    let value_el = text(value)
-+        .font(value_style)
-+        .color(t.color(if muted { "text-muted" } else { "text-primary" }))
-+        .literal_direction()
-+        .shrink()
-+        .wrap();
-+    if stacked_controls() {
-+        return col()
-+            .full_width()
-+            .min_w(0.0)
-+            .py(5.0)
-+            .separate(Space::Xxs)
-+            .child(label_el)
-+            .child(value_el);
-+    }
-     row()
-         .full_width()
-         .min_w(0.0)
-         .min_h(36.0)
-         .py(5.0)
-+        .flex_wrap()
-         .center_y()
-         .justify_between()
-         .separate(Space::Md)
--        .child(
--            text(label)
--                .font(setting_label_style())
--                .color(t.color("text-secondary"))
--                .shrink()
--                .wrap(),
--        )
--        .child(
--            text(value)
--                .font(value_style)
--                .color(t.color(if muted { "text-muted" } else { "text-primary" }))
--                .literal_direction()
--                .shrink()
--                .wrap(),
--        )
-+        .child(label_el)
-+        .child(value_el)
- }
- 
- /// Framed bordered card with header divider matching Solid `.panel` / `.panel-header` / `.panel-body`
 ```
 
 ---
 
-### Incident Patch 3: `e34e0dfb` (2026-12-10)
-**Commit Message**: fix(server-rs): allow same-origin framing on SideCar proxy responses (#2316)
+### Incident Patch 2: `4a790bea` (2026-12-11)
+**Commit Message**: fix(recovery,rune): close tail catch-up gaps across settlement, reconnect, anchors and poll budgets (#2350)
 
-Local tools registered as SideCars (such as Plannotator Inbox, raised in
-https://github.com/NeuralNomadsAI/CodeNomad/discussions/2312) often send
-`X-Frame-Options: DENY` or a `frame-ancestors` CSP directive, which
-prevented CodeNomad's browser UI from rendering them in a same-origin
-SideCar tab.
+Closes five confirmed conversation tail catch-up gaps across client
+recovery and Rune event/anchor admission so completed turns,
+late-flushed tools and synthetics, compaction summaries, post-reconnect
+windows, post-anchor updates, and >64-event bursts reconcile
+automatically without manual intervention.
 
-`packages/server-rs/src/sidecars/proxy.rs` now strips upstream
-`X-Frame-Options` and removes `frame-ancestors` directives from
-`Content-Security-Policy` and `Content-Security-Policy-Report-Only`
-(supporting multiple header values and comma-separated policies while
-keeping all other CSP directives intact), then appends
-`Content-Security-Policy: frame-ancestors 'self'` so CodeNomad's own
-origin can frame the SideCar while third-party origins stay blocked.
-Updated the SideCar contract in `dev-docs/architecture.md`.
+### Changes
+- **Settlement backoff & mid-turn repair cooldown**
+(\crates/codenomad-client/src/recovery/reader.rs\, \ ransport.rs\):
+Replaced the 3-step settlement cap (~400-600 ms) for
+\xecution_settlement\, \owed_tools\, and \owed_synthetics\ with bounded
+exponential backoff (\[100, 200, 400, 800, 1600, 2500]\ ms, ~5.6 s
+total) while preserving immediate attempt-1 settlement and taking the
+earliest active delay across pending mechanisms. Replaced the hard
+3-repair per-turn ceiling with a 750 ms cooldown (\last_repair_at\)
+reset on idle, prompt, and reconnect. Updated \ equest_latest_resync\ so
+single-row resident windows still schedule reconciliation without
+trimming \ irst\, and checked fence validity at entry in \ ead_fenced\
+to avoid launching already-stale fenced HTTP 
 
-Verified with `cargo +1.99.1 test --locked --bin codenomad-rs
-sidecars::` (unit tests for header edge cases and an end-to-end loopback
-relay test) and `cargo +1.99.1 fmt --check`.
-
-**File**: `dev-docs/architecture.md` (modified, +1/-1)
+**File**: `crates/codenomad-client/src/recovery.rs` (modified, +2/-0)
 ```diff
-@@ -100,4 +100,4 @@ Start at [`packages/server-rs/src/main.rs`](../packages/server-rs/src/main.rs) f
- 
- ## Agent conventions
- 
--- SideCars served by the web UI’s own backend are trusted tools and use same-origin framing. Rune marks SideCars opened from saved servers as restricted: the iframe has an opaque sandbox origin on the application-host path or retains its isolated per-token `*.preview.localhost` origin (`packages/rune-app/src/preview/{mod,web}.rs`). The loopback router requires a valid local principal through `auth::admit` before dispatching `/sidecars/` to `packages/server-rs/src/sidecars/proxy.rs`. With `server.sidecarsOverDirectHttps` enabled, paired browsers on verified direct HTTPS origins can also access SideCar HTTP and WebSocket content. The proxy filters CodeNomad cookies in both directions and preserves service cookies. OpenTunnel keeps `/sidecars/` host-only. See [Remote Control admission](REMOTE_CONTROL.md#admission) and keep preview capabilities and SideCar authority separate.
-+- SideCars served by the web UI’s own backend are trusted tools and use same-origin framing. Rune marks SideCars opened from saved servers as restricted: the iframe has an opaque sandbox origin on the application-host path or retains its isolated per-token `*.preview.localhost` origin (`packages/rune-app/src/preview/{mod,web}.rs`). The loopback router requires a valid local principal through `auth::admit` before dispatching `/sidecars/` to `packages/server-rs/src/sidecars/proxy.rs`. With `server.sidecarsOverDirectHttps` enabled, paired browsers on verified direct HTTPS origins can also access SideCar HTTP and WebSocket content. The proxy filters CodeNomad cookies in both directions, preserves service cookies, removes upstream `X-Frame-Options` and `frame-ancestors` directives from `Content-Security-Policy` and `Content-Security-Policy-Report-Only` while preserving other CSP directives, and appends `Content-Security-Policy: frame-ancestors 'self'`. OpenTunnel keeps `/sidecars/` host-only. See [Remote Control admission](REMOTE_CONTROL.md#admission) and keep preview capabilities and SideCar authority separate.
+@@ -3,6 +3,8 @@ mod authentication;
+ pub mod demand;
+ mod reader;
+ pub(crate) mod receipts;
++#[cfg(all(test, not(target_arch = "wasm32")))]
++mod tail_catchup_tests;
+ mod transport;
+ #[cfg(all(test, not(target_arch = "wasm32")))]
+ mod wake_tests;
 ```
 
-**File**: `packages/server-rs/src/sidecars/proxy.rs` (modified, +175/-0)
+**File**: `crates/codenomad-client/src/recovery/reader.rs` (modified, +80/-33)
 ```diff
-@@ -177,6 +177,51 @@ fn rewrite_location(headers: &mut HeaderMap, record: &SideCar, origin: &str) {
+@@ -20,6 +20,18 @@ use std::{
+     time::Duration,
+ };
+ 
++pub(super) const SETTLEMENT_BACKOFF_MS: [u64; 6] = [100, 200, 400, 800, 1600, 2500];
++pub(super) const EXECUTION_SETTLEMENT_ATTEMPTS: u8 = SETTLEMENT_BACKOFF_MS.len() as u8 + 1;
++const READ_RETRY_BACKOFF_MS: [u64; 4] = [150, 300, 600, 1200];
++pub(super) const REPAIR_COOLDOWN: Duration = Duration::from_millis(750);
++
++pub(super) fn settlement_delay(attempt: u8) -> Option<Duration> {
++    attempt
++        .checked_sub(1)
++        .and_then(|idx| SETTLEMENT_BACKOFF_MS.get(usize::from(idx)))
++        .map(|&ms| Duration::from_millis(ms))
++}
++
+ pub(super) enum Turn {
+     Process,
+     Next,
+@@ -44,14 +56,14 @@ pub(super) struct Reader {
+     first: Option<String>,
+     older: Option<Value>,
+     newer: Option<Value>,
+-    pub(super) repairs: u8,
++    pub(super) last_repair_at: Option<Instant>,
+     pub(super) read_retries: u8,
+     pub(super) settlement_reads: u8,
+     pub(super) dirty: bool,
+     pub(super) parked: bool,
+     pub(super) quiet: Instant,
+     pub(super) generation: u64,
+-    initial: bool,
++    pub(super) initial: bool,
+     pub(super) initial_window: Option<InitialWindow>,
+     pub(super) cold_start: bool,
+     cold_preview_sent: bool,
+@@ -78,20 +90,33 @@ impl Reader {
+         self.anchored == Some(demand::Target::JumpLatest)
      }
+ 
+-    pub(super) fn request_latest_resync(&mut self) {
+-        if self.resident.len() <= 1 || self.repairs >= 3 {
+-            return;
++    pub(super) fn schedule_repair(&mut self) -> bool {
++        self.schedule_repair_at(Instant::now(), false)
++    }
++
++    pub(super) fn schedule_repair_at(&mut self, now: Instant, override_reconcile: bool) -> bool {
++        let was_reconcile = override_reconcile && std::mem::take(&mut self.streaming_reconcile);
++        if self.dirty && !was_reconcile {
++            return false;
+         }
+-        let soon = Instant::now() + Duration::from_millis(100);
+-        let was_reconcile = std::mem::take(&mut self.streaming_reconcile);
+-        self.first = None;
+-        if !self.dirty || self.quiet > soon {
+-            self.quiet = soon;
++        let soon = now + Duration::from_millis(100);
++        let target = match self.last_repair_at {
++            Some(last) => (last + REPAIR_COOLDOWN).max(soon),
++            None => soon,
++        };
++        self.last_repair_at = Some(target);
++        if !self.dirty || self.quiet > target {
++            self.quiet = target;
+         }
+-        if !self.dirty || was_reconcile {
+-            self.repairs += 1;
+-            self.dirty = true;
++        self.dirty = true;
++        true
++    }
++
++    pub(super) fn request_latest_resync(&mut self) {
++        if self.resident.len() > 1 {
++            self.first = None;
+         }
++        self.schedule_repair_at(Instant::now(), true);
+     }
+ 
+     pub(super) fn replace_resident(&mut self, rows: Vec<history::Row>) {
+@@ -135,7 +160,7 @@ impl Reader {
+             first: None,
+             older: None,
+             newer: None,
+-            repairs: 0,
++            last_repair_at: None,
+             read_retries: 0,
+             settlement_reads: 0,
+             dirty: true,
+@@ -169,11 +194,12 @@ impl Reader {
+         self.inbox_flight.is_some()
+     }
+ 
+-    pub(super) fn stream_opened(&mut self, first_connection: bool) {
++    pub(super) fn stream_opened(&mut self, immediate: bool) {
+         self.dirty = true;
+         self.unpark();
++        self.last_repair_at = None;
+         self.quiet = Instant::now()
+-            + if first_connection && self.initial {
++            + if immediate {
+                 Duration::ZERO
+             } else {
+                 Duration::from_millis(100)
+@@ -240,7 +266,7 @@ impl Reader {
+                 self.first = None;
+                 self.older = None;
+                 self.newer = None;
+-                self.repairs = 0;
++                self.last_repair_at = None;
+                 self.read_retries = 0;
+                 self.settlement_reads = 0;
+                 self.dirty = self.active_reader;
+@@ -653,48 +679,61 @@ impl Reader {
+                         self.owed_tools.retain(|(id, _), _| self.known.contains(id));
+                         self.owed_synthetics.clear();
+                     } else {
++                        let mut retry_delay: Option<Duration> = None;
++                        let mut schedule = |delay: Duration| {
++                            retry_delay = Some(retry_delay.map_or(delay, |best| best.min(delay)));
++                        };
+                         if self.execution_settlement > 0 && page.running {
+                             self.execution_settlement -= 1;
+                             if self.execution_settlement > 0 {
+-                                self.dirty = true;
+-                                let attempt = u64::from(3 - self.execution_settlement);
+-                                self.quiet = Instant::now() + Duration::from_millis(100 * attempt);
++                                let attempt = EXECUTION_SET
+```
+
+**File**: `crates/codenomad-client/src/recovery/tail_catchup_tests.rs` (added, +656/-0)
+```diff
+@@ -0,0 +1,656 @@
++use super::{
++    ReadingLane, demand,
++    reader::{
++        EXECUTION_SETTLEMENT_ATTEMPTS, Lane, REPAIR_COOLDOWN, Reader, SETTLEMENT_BACKOFF_MS,
++        settlement_delay,
++    },
++    run_with_reading,
++};
++use crate::{
++    backend::Backend,
++    bounded, history,
++    runtime::Instant,
++    stream,
++    transport::{Command, Event},
++};
++use serde_json::{Value, json};
++use std::{
++    sync::{
++        Arc, Mutex,
++        atomic::{AtomicUsize, Ordering::SeqCst},
++    },
++    time::Duration,
++};
++use tokio::{
++    io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader},
++    net::{TcpListener, TcpStream},
++};
++
++fn run(test: impl std::future::Future<Output = ()>) {
++    tokio::runtime::Builder::new_current_thread()
++        .enable_all()
++        .build()
++        .unwrap()
++        .block_on(test);
++}
++
++fn sse_frame(kind: &str, data: Value) -> Vec<u8> {
++    format!(
++        "data: {}\n\n",
++        json!({
++            "instanceId": "workspace",
++            "type": "instance.event",
++            "event": { "type": kind, "data": data }
++        })
++    )
++    .into_bytes()
++}
++
++fn status_frame(status: &str) -> Vec<u8> {
++    format!(
++        "data: {}\n\n",
++        json!({
++            "instanceId": "workspace",
++            "type": "instance.eventStatus",
++            "status": status
++        })
++    )
++    .into_bytes()
++}
++
++async fn read_http_request(socket: &mut TcpStream) -> (String, Value) {
++    let mut reader = BufReader::new(socket);
++    let mut request_line = String::new();
++    if reader.read_line(&mut request_line).await.unwrap_or(0) == 0 {
++        return (String::new(), Value::Null);
++    }
++    let mut content_length = 0usize;
++    loop {
++        let mut line = String::new();
++        if reader.read_line(&mut line).await.unwrap_or(0) == 0 || line == "\r\n" {
++            break;
++        }
++        if let Some((k, v)) = line.split_once(':')
++            && k.eq_ignore_ascii_case("content-length")
++        {
++            content_length = v.trim().parse().unwrap_or(0);
++        }
++    }
++    let mut body = vec![0u8; content_length];
++    if content_length > 0 {
++        let _ = reader.read_exact(&mut body).await;
++    }
++    let json_body = serde_json::from_slice(&body).unwrap_or(Value::Null);
++    (request_line, json_body)
++}
++
++async fn write_http_response(socket: &mut TcpStream, status: u16, body: &str) {
++    let reason = match status {
++        200 => "OK",
++        400 => "Bad Request",
++        503 => "Service Unavailable",
++        _ => "Error",
++    };
++    let response = format!(
++        "HTTP/1.1 {status} {reason}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
++        body.len()
++    );
++    let _ = socket.write_all(response.as_bytes()).await;
++    let _ = socket.shutdown().await;
++}
++
++fn window_body(messages: Value, running: bool) -> String {
++    json!({
++        "status": "window",
++        "latest": true,
++        "running": running,
++        "older": null,
++        "newer": null,
++        "messages": messages,
++    })
++    .to_string()
++}
++
++#[test]
++fn settlement_backoff_spans_several_seconds_and_settles_late_running_tool_and_synthetic() {
++    assert_eq!(SETTLEMENT_BACKOFF_MS, [100, 200, 400, 800, 1600, 2500]);
++    let total_ms: u64 = SETTLEMENT_BACKOFF_MS.iter().sum();
++    assert!(total_ms >= 5_000, "backoff must span several seconds");
++    assert_eq!(settlement_delay(0), None);
++    for (idx, &ms) in SETTLEMENT_BACKOFF_MS.iter().enumerate() {
++        assert_eq!(
++            settlement_delay((idx + 1) as u8),
++            Some(Duration::from_millis(ms))
++        );
++    }
++    assert_eq!(
++        settlement_delay((SETTLEMENT_BACKOFF_MS.len() + 1) as u8),
++        None
++    );
++
++    run(async {
++        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
++        let addr = listener.local_addr().unwrap();
++        let window_calls = Arc::new(AtomicUsize::new(0));
++        let window_calls_srv = window_calls.clone();
++        let server = tokio::spawn(async move {
++            while let Ok((mut socket, _)) = listener.accept().await {
++                let window_calls_srv = window_calls_srv.clone();
++                tokio::spawn(async move {
++                    let (req, _) = read_http_request(&mut socket).await;
++                    if req.contains("/session-history/window") {
++                        let call = window_calls_srv.fetch_add(1, SeqCst) + 1;
++                        // Calls 1..=4 stay running with an unsettled tool and missing synthetic;
++                        // call 5 settles (beyond the old 3-retry cap).
++                        let body = if call < 5 {
++                            window_body(
++                                json!([
++                                    {"id": "u1", "type": "user", "text": "go"},
++                                    {
++                                        "id": "a1",
++                                        "type": 
+```
+
+**File**: `crates/codenomad-client/src/recovery/transport.rs` (modified, +53/-29)
+```diff
+@@ -544,7 +544,7 @@ pub(crate) async fn run_with_reading_fenced(
+             reader.overlap_fence = None;
+             reader.overlap_snapshot_ids.clear();
+             reader.streaming_reconcile = false;
+-            reader.repairs = 0;
++            reader.last_repair_at = None;
+             reader.settlement_reads = 0;
+             wire = make_wire();
+             stream::start(backend.clone(), epoch, tx.clone(), wire.clone());
+@@ -709,7 +709,9 @@ pub(crate) async fn run_with_reading_fenced(
+                     return Err("session scope changed".into());
+                 }
+                 opened = true;
+-                reader.stream_opened(!ever_opened && backend.client.supports("history-prefetch"));
++                reader.stream_opened(
++                    !ever_opened && backend.client.supports("history-prefetch") && reader.initial,
++                );
+                 ever_opened = true;
+                 publish(&out, &wake, Event::AgentHint(true)).await;
+             }
+@@ -802,7 +804,9 @@ pub(crate) async fn run_with_reading_fenced(
+                 } else if !stream_gap && v > reader.fence && !reader.historical {
+                     publish(&out, &wake, Event::Reconnecting).await;
+                 }
+-                if recovered_upstream || !backend.client.supports("history-prefetch") {
++                if recovered_upstream || connection_lost || reader.parked {
++                    reader.stream_opened(true);
++                } else if !backend.client.supports("history-prefetch") {
+                     reader.stream_opened(false);
+                 }
+                 wire.inbox.advance_applied(mark);
+@@ -824,6 +828,7 @@ pub(crate) async fn run_with_reading_fenced(
+                 attempts = 0;
+                 reader.dirty = true;
+                 reader.unpark();
++                reader.last_repair_at = None;
+                 reader.quiet = Instant::now();
+                 reader.invalidate_inbox_flight();
+                 wire.inbox.invalidate_published();
+@@ -1172,7 +1177,7 @@ pub(crate) async fn run_with_reading_fenced(
+                     && prompt.delivery != Some(crate::prompt::Delivery::Queue)
+                 {
+                     reader.busy = true;
+-                    reader.repairs = 0;
++                    reader.last_repair_at = None;
+                     reader.settlement_reads = 0;
+                 }
+                 if matches!(outcome, PromptOutcome::Unconfirmed) {
+@@ -1553,9 +1558,11 @@ pub(crate) async fn run_with_reading_fenced(
+                         "session.execution.succeeded"
+                         | "session.execution.failed"
+                         | "session.execution.interrupted" => {
+-                            reader.execution_settlement = 3;
++                            reader.execution_settlement =
++                                super::reader::EXECUTION_SETTLEMENT_ATTEMPTS;
+                             reader.execution_ended_at =
+                                 native["created"].as_u64().filter(|&at| at > 0);
++                            reader.last_repair_at = None;
+                             reader.busy = false;
+                             if waiting_for_tail {
+                                 reader.unpark();
+@@ -1589,7 +1596,20 @@ pub(crate) async fn run_with_reading_fenced(
+                                     .or_insert(0);
+                             }
+                         }
+-                        "session.shell.started" | "session.shell.ended" if waiting_for_tail => {
++                        "session.shell.started"
++                        | "session.shell.ended"
++                        | "session.compaction.started"
++                            if waiting_for_tail =>
++                        {
++                            reader.dirty = true;
++                            reader.quiet = Instant::now() + Duration::from_millis(100);
++                        }
++                        "session.compaction.ended"
++                        | "session.compaction.failed"
++                        | "session.step.failed"
++                            if waiting_for_tail =>
++                        {
++                            reader.unpark();
+                             reader.dirty = true;
+                             reader.quiet = Instant::now() + Duration::from_millis(100);
+                         }
+@@ -1707,16 +1727,14 @@ pub(crate) async fn run_with_reading_fenced(
+                             }
+                             if let Some(prior) = reader.resident.iter().find(|row| row.id == id) {
+                                 if !can_restart(prior) {
+-                                    if !in_overlap && !reader.dirty && reader.repairs < 3 {
+-                                        reader.repairs += 1;
+-                                        reader.dirty = true;
+-                                        reader.quiet = Instant::now() + Duration::from_millis(100);
++                                    if !in_overlap {
++             
+```
+
+**File**: `packages/rune-app/src/chat/document/streaming_perf_tests.rs` (modified, +6/-6)
+```diff
+@@ -150,7 +150,7 @@ fn throttled_streaming_deltas_skip_view_rebuilds_and_frozen_truncated_prose_stop
+             .unwrap();
+         let clock = 1.01 + (i as f64) * 0.005; // 1.01..1.155 < 1.2
+         rt.update(|s, tx| {
+-            let chat = events::poll_chat_for_window(s, 64, false, clock);
++            let chat = events::poll_chat_for_window(s, 64, false, clock).changed;
+             let poll = Display::poll(s, chat, clock, tx);
+             if chat || poll {
+                 burst_changes += 1;
+@@ -181,7 +181,7 @@ fn throttled_streaming_deltas_skip_view_rebuilds_and_frozen_truncated_prose_stop
+         ))
+         .unwrap();
+     rt.update(|s, tx| {
+-        let chat = events::poll_chat_for_window(s, 64, false, 1.5);
++        let chat = events::poll_chat_for_window(s, 64, false, 1.5).changed;
+         Display::poll(s, chat, 1.5, tx);
+     });
+     rt.frame(0.016);
+@@ -219,7 +219,7 @@ fn throttled_streaming_deltas_skip_view_rebuilds_and_frozen_truncated_prose_stop
+             ))
+             .unwrap();
+         rt.update(|s, tx| {
+-            let chat = events::poll_chat_for_window(s, 64, false, now);
++            let chat = events::poll_chat_for_window(s, 64, false, now).changed;
+             let _ = Display::poll(s, chat, now, tx);
+         });
+         rt.frame(0.016);
+@@ -270,7 +270,7 @@ fn throttled_streaming_deltas_skip_view_rebuilds_and_frozen_truncated_prose_stop
+         .unwrap();
+     rt.update(|s, _| {
+         assert!(
+-            events::poll_chat_for_window(s, 64, false, now - 0.15),
++            events::poll_chat_for_window(s, 64, false, now - 0.15).changed,
+             "TextEvent::End must bypass throttle and trigger immediate rebuild"
+         );
+     });
+@@ -331,7 +331,7 @@ fn truncated_streaming_reasoning_stops_body_rebuilds_while_updating_hidden_count
+             .unwrap();
+         let clock = 1.02 + (i as f64) * 0.01;
+         rt.update(|s, tx| {
+-            let chat = events::poll_chat_for_window(s, 64, false, clock);
++            let chat = events::poll_chat_for_window(s, 64, false, clock).changed;
+             let poll = Display::poll(s, chat, clock, tx);
+             if chat || poll {
+                 burst_changes += 1;
+@@ -358,7 +358,7 @@ fn truncated_streaming_reasoning_stops_body_rebuilds_while_updating_hidden_count
+             ))
+             .unwrap();
+         rt.update(|s, tx| {
+-            let chat = events::poll_chat_for_window(s, 64, false, now);
++            let chat = events::poll_chat_for_window(s, 64, false, now).changed;
+             let _ = Display::poll(s, chat, now, tx);
+         });
+         rt.frame(0.016);
+```
+
+**File**: `packages/rune-app/src/chat/events/mod.rs` (modified, +98/-6)
+```diff
+@@ -64,8 +64,14 @@ pub(super) fn defer_prompt_receipt(
+         }
  }
  
-+const CSP_REPORT_ONLY: HeaderName = HeaderName::from_static("content-security-policy-report-only");
-+const FRAME_ANCESTORS_SELF: HeaderValue = HeaderValue::from_static("frame-ancestors 'self'");
-+
-+/// Drops `frame-ancestors` directives from a serialized CSP header (supporting comma-separated
-+/// policies) while keeping every other directive intact.
-+fn strip_frame_ancestors(raw: &[u8]) -> Option<HeaderValue> {
-+    let mut kept_policies: Vec<Vec<u8>> = Vec::new();
-+    for policy in raw.split(|&b| b == b',') {
-+        let mut kept_directives: Vec<&[u8]> = Vec::new();
-+        for directive in policy.split(|&b| b == b';') {
-+            let trimmed = directive.trim_ascii();
-+            if trimmed.is_empty() {
-+                continue;
-+            }
-+            let end = trimmed.iter().position(u8::is_ascii_whitespace).unwrap_or(trimmed.len());
-+            if trimmed[..end].eq_ignore_ascii_case(b"frame-ancestors") {
-+                continue;
-+            }
-+            kept_directives.push(trimmed);
-+        }
-+        if !kept_directives.is_empty() {
-+            kept_policies.push(kept_directives.join(&b"; "[..]));
-+        }
-+    }
-+    if kept_policies.is_empty() {
-+        return None;
-+    }
-+    HeaderValue::from_bytes(&kept_policies.join(&b", "[..])).ok()
++#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
++pub(crate) struct ChatPoll {
++    pub(crate) changed: bool,
++    pub(crate) has_more: bool,
 +}
 +
-+/// Replaces upstream framing restrictions so local SideCars render inside CodeNomad's same-origin
-+/// frame while still blocking third-party origins from framing them.
-+fn rewrite_framing(headers: &mut HeaderMap) {
-+    headers.remove(header::X_FRAME_OPTIONS);
-+    for name in [header::CONTENT_SECURITY_POLICY, CSP_REPORT_ONLY] {
-+        let rewritten: Vec<_> =
-+            headers.get_all(&name).iter().filter_map(|v| strip_frame_ancestors(v.as_bytes())).collect();
-+        headers.remove(&name);
-+        for value in rewritten {
-+            headers.append(&name, value);
-+        }
-+    }
-+    headers.append(header::CONTENT_SECURITY_POLICY, FRAME_ANCESTORS_SELF);
-+}
-+
- /// JS `decodeURI` as `routedPath` applies it (reserved escapes and `%25` kept); `None` when malformed.
- fn decode_uri(path: &str) -> Option<String> {
-     let (bytes, mut out, mut i) = (path.as_bytes(), Vec::new(), 0);
-@@ -423,6 +468,7 @@ async fn relay(
+ pub(crate) fn poll_chat(s: &mut State, limit: usize) -> bool {
+-    let (changed, deleted) = drain_chat(s, limit, true, true, false, None);
++    let (changed, deleted, _) = drain_chat(s, limit, true, true, false, None);
+     if deleted {
+         app_workspace::note_session_deleted(s);
      }
-     rewrite_location(&mut head.headers, &record, &target.origin().ascii_serialization());
-     response_cookies(&mut head.headers, app.auth.cookie_name());
-+    rewrite_framing(&mut head.headers);
-     head.extensions = Default::default();
-     head.extensions.insert(crate::opencode::NativeBody);
-     Response::from_parts(head, Body::new(incoming))
-@@ -599,4 +645,133 @@ mod tests {
-         assert_eq!(decode_uri("/%61pi/%2Fx%25").as_deref(), Some("/api/%2Fx%25"));
-         assert_eq!(decode_uri("/%FF"), None);
+@@ -77,20 +83,22 @@ pub(crate) fn poll_hidden_chat(
+     limit: usize,
+     active_has_stream: bool,
+ ) -> (bool, bool) {
+-    drain_chat(s, limit, false, !active_has_stream, false, None)
++    let (changed, deleted, _) = drain_chat(s, limit, false, !active_has_stream, false, None);
++    (changed, deleted)
+ }
+ 
+ pub(crate) fn poll_chat_for_window(
+     s: &mut State,
+     limit: usize,
+     defer_reader_sync: bool,
+     clock: f64,
+-) -> bool {
+-    let (changed, deleted) = drain_chat(s, limit, true, true, defer_reader_sync, Some(clock));
++) -> ChatPoll {
++    let (changed, deleted, has_more) =
++        drain_chat(s, limit, true, true, defer_reader_sync, Some(clock));
+     if deleted {
+         app_workspace::note_session_deleted(s);
+     }
+-    changed
++    ChatPoll { changed, has_more }
+ }
+ 
+ /// Applies all queued conversation events on the active tab during tab closure without discarding
+@@ -250,7 +258,7 @@ fn drain_chat(
+     affects_preferences: bool,
+     defer_reader_sync: bool,
+     clock: Option<f64>,
+-) -> (bool, bool) {
++) -> (bool, bool, bool) {
+     let mut changed = false;
+     if !crate::launcher::selection_pending(s) {
+         if let Some(reader) = &mut s.reader {
+@@ -742,6 +750,7 @@ fn drain_chat(
+     (
+         changed | super::usage::family::Totals::poll(s),
+         session_deleted,
++        !drained,
+     )
+ }
+ 
+@@ -932,4 +941,87 @@ mod tests {
+             server.abort();
+         });
      }
 +
 +    #[test]
-+    fn framing_headers_allow_same_origin_only() {
-+        let mut headers = HeaderMap::new();
-+        headers.append(header::X_FRAME_OPTIONS, "DENY".parse().unwrap());
-+        headers.append(
-+            header::CONTENT_SECURITY_POLICY,
-+            "default-src 'self'; FRAME-ANCESTORS 'none'; img-src data:; frame-ancestors-custom 'none'".parse().unwrap(),
-+        );
-+        headers.append(
-+            header::CONTENT_SECURITY_POLICY,
-+            "frame-ancestors https://other.example, script-src 'self'; frame-ancestors".parse().unwrap(),
-+        );
-+        headers.append(header::CONTENT_SECURITY_POLICY, "frame-ancestors 'none';".parse().unwrap());
-+        headers.append(CSP_REPORT_ONLY, "default-src 'self'; frame-ancestors 'none'".parse().unwrap());
-+        headers.append(CSP_REPORT_ONLY, "frame-ancestors 'none'".parse().unwrap());
++    fn budget_exhausted_poll_schedules_immediate_wake_to_drain_remaining_tail() {
++        use codenomad_client::content::TextEvent;
++        use rune::{Env, Runtime};
 +
-+        rewrite_framing(&mut headers);
++        let mut s = crate::init();
++        s.show_chat();
++        s.phase = crate::Phase::Streaming;
++        let row: crate::history::Row = crate::history::decode_message(&json!({
++            "id": "m_tail",
++            "type": "assistant",
++            "time": { "created": 1 },
++            "content": [{ "type": "text", "text": "" }]
++        }))
++        .unwrap()
++        .into();
++        s.messages = vec![row];
++        let (tx_in, rx_in) = codenomad_client::bounded(128);
++        s.incoming = Some(rx_in);
 +
-+        assert!(!headers.contains_key(header::X_FRAME_OPTIONS));
-+        let csp: Vec<_> =
-+            headers.get_all(header::CONTENT_SECURITY_POLICY).iter().map(|v| v.to_str().unwrap()).collect();
-+        assert_eq!(
-+            csp,
-+            [
-+                "default-src 'self'; img-src data:; frame-ancestors-custom 'none'",
-+                "script-src 'self'",
-+                "frame-ancestors 'self'",
-+            ]
++        // Queue 70 text deltas so the first 64-event window poll hits its budget.
++        for i in 0..70 {
++            tx_in
++                .try_send(Event::Text(
++                    "m_tail".into(),
++                    TextEvent::Delta {
++                        ordinal: Some(0),
++                        text: format!("[{i}]"),
++                    },
++                ))
++                .unwrap();
++        }
++
++        // Direct poll_chat_for_window reports has_more == true on budget exhaustion.
++        let mut s_direct = crate::init();
++        s_direct.show_chat();
++        s_direct.phase = crate::Phase::Streaming;
++        s_direct.messages = s.messages.clone();
++        let (tx_direct, rx_direct) = codenomad_client::bounded(128);
++        s_direct.incoming = Some(rx_direct);
++        for i in 0..70 {
++            tx_direct
++                .try_send(Event::Text(
++                    "m_tail".into(),
++                    TextEvent::Delta {
++                        ordinal: Some(0),
++                        text: format!("[{i}]"),
++                    },
++                ))
++                .unwrap();
++        }
++        let first = super::poll_chat_for_window(&mut s_direct, 64, false, 1.0);
++        assert!(
++            first.has_more,
++            "hitting the 64-event budget must set has_more"
 +        );
-+        let report_only: Vec<_> = headers.get_all(CSP_REPORT_ONLY).iter().map(|v| v.to_str().unwrap()).collect();
-+        assert_eq!(report_only, ["default-src 'self'"]);
++        let second = super::poll_chat_for_window(&mut s_direct, 64, false, 1.5);
++        assert!(
++            !second.has_more,
++            "draining the remaining 6 events must clear has_more"
++        );
++        assert!(s_direct.messages[0].body.contains("[69]"));
 +
-+        // Even responses without framing headers receive `frame-ancestors 'self'`.
-+        let mut bare = HeaderMap::new();
-+        rewrite_framing(&mut bare);
-+        let bare_csp: Vec<_> =
-+            bare.get_all(header::CONTENT_SECURITY_POLICY).iter().map(|v| v.to_str().unwrap()).collect();
-+        assert_eq!(bare_csp, ["frame-ancestors 'self'"]);
++        // End-to-end via crate::poll: budget exhaustion schedules an immediate wake on Tx so
++        // the remaining 6 tail deltas are not stranded until the next user interaction.
++        let mut rt = Runtime::new(s, |_, _| rune::el(), (800.0, 600.0), Env::new(false, 1.0));
++        rt.poll = Some(crate::poll);
++        rt.frame(1.0);
++        assert!(
++            !rt.state.messages[0].body.contains("[69]"),
++            "first 64-event poll stops before event 69"
++        );
++        assert!(
++            rt.wake_deadline().is_some(),
++            "budget-exhausted poll must schedule an immediate wake via tx.wake_after(Duration::ZERO)"
++        );
++        rt.frame(0.02);
++        assert!(
++     
+```
+
+**File**: `packages/rune-app/src/chat/reader/pages.rs` (modified, +1/-1)
+```diff
+@@ -243,7 +243,7 @@ pub(crate) fn install_anchor(s: &mut State, page: crate::history::Page) {
+     s.history_error = false;
+     if let Some(reader) = &mut s.reader {
+         reader.clear_sync_undo();
+-        reader.drain();
++        reader.discard_deferred_sync();
+         reader.clear_scroll_restore_state();
+         reader.resume_pending = false;
+         reader.pending_scroll = false;
+```
+
+**File**: `packages/rune-app/src/chat/reader/sync.rs` (modified, +1/-1)
+```diff
+@@ -80,7 +80,7 @@ impl Reader {
+         }
+     }
+ 
+-    pub(super) fn drain(&mut self) {
++    pub(crate) fn drain(&mut self) {
+         while let Ok((_, _, event)) = self.events.try_recv() {
+             self.record_settled_inbox(&event);
+         }
+```
+
+---
+
+### Incident Patch 3: `d8d52ec8` (2026-12-11)
+**Commit Message**: fix(launcher): keep recent folder writes per backend (#2353)
+
+Closes #2032. I keep pending edits across tab switches and record
+saved-server opens without blocking input. I reviewed the connection
+fences and formatted the Rust changes.
+
+**File**: `crates/codenomad-client/src/http/mod.rs` (modified, +5/-0)
+```diff
+@@ -189,6 +189,11 @@ impl Http {
+     pub fn relayed(&self) -> bool {
+         self.8.is_some()
+     }
++
++    /// Reopening a saved destination can create a fresh client for the same live relay.
++    pub fn same_relay_generation(&self, other: &Self) -> bool {
++        matches!((&self.8, &other.8), (Some(a), Some(b)) if a.base == b.base && a.proof == b.proof)
++    }
+ }
+ 
+ pub(crate) fn filter_hides_tool(filter: Option<&str>, name: &str) -> bool {
+```
+
+**File**: `dev-docs/PROJECTS.md` (modified, +2/-1)
+```diff
+@@ -50,7 +50,8 @@ Instance launcher exclude registered temporary folders
+ (`packages/rune-app/src/workspace/state/strip.rs`,
+ `packages/rune-app/src/shell/new_instance_launcher/`).
+ 
+-Eligible explicit local/direct opens update `ui.recentFolders` with timestamps;
++Explicit non-temporary opens update the selected server's `ui.recentFolders` with timestamps.
++Each connection serializes writes across tab switches without blocking input;
+ the oldest access times are evicted above 200 entries. Restoring a saved tab
+ preserves recency order. Saved-server Browse reads that server's recent folders.
+ Keep history and live tab bindings scoped to the selected backend
+```
+
+**File**: `packages/rune-app/src/launcher/menus.rs` (modified, +263/-157)
+```diff
+@@ -166,10 +166,12 @@ pub(crate) fn dismiss_recent_menu(s: &mut State, tx: &mut Tx) {
+ 
+ pub(crate) fn current_recent_rows(s: &State) -> Option<Vec<serde_json::Value>> {
+     let l = s.screen.launcher()?;
+-    l.last_patched_recents
+-        .clone()
++    l.connection
++        .as_ref()
++        .and_then(|b| l.recent_writes.iter().find(|q| q.matches(b)))
++        .map(|q| q.rows.clone())
+         .or_else(|| match &l.saved_server {
+-            Some(server) => server.recent_folders.clone(),
++            Some(server) => server.recent_folders.lock().unwrap().clone(),
+             None => crate::settings::recent_folders_raw(s),
+         })
+ }
+@@ -209,6 +211,23 @@ fn merge_recent_folders_diff(
+             .find(|row| row_path(row).is_some_and(|p| same_recent_path(p, next_path)));
+         match prev {
+             Some(old) => {
++                if next["lastAccessed"] != old["lastAccessed"]
++                    && let Some(time) = next["lastAccessed"].as_u64()
++                {
++                    let mut found = false;
++                    for target in current
++                        .iter_mut()
++                        .filter(|row| row_path(row).is_some_and(|p| same_recent_path(p, next_path)))
++                    {
++                        found = true;
++                        if time > target["lastAccessed"].as_u64().unwrap_or_default() {
++                            target["lastAccessed"] = time.into();
++                        }
++                    }
++                    if !found {
++                        additions.push(next.clone());
++                    }
++                }
+                 if old.get("projectName") != next.get("projectName") {
+                     for target in current
+                         .iter_mut()
+@@ -258,65 +277,121 @@ fn merge_recent_folders_diff(
+     if !additions.is_empty() {
+         current.splice(0..0, additions);
+     }
+-    current.truncate(MAX_RECENT_FOLDERS);
++    trim_recents(&mut current);
+     current
+ }
+ 
+-fn spawn_recent_folders_patch(s: &mut State, next_rows: Vec<serde_json::Value>) {
+-    let Some(l) = s.screen.launcher_mut() else {
+-        return;
+-    };
+-    let Some(backend) = l.connection.clone() else {
+-        return;
+-    };
+-    let generation = l.connection_generation;
+-    let remote_rows = l
+-        .saved_server
+-        .as_ref()
+-        .and_then(|server| server.recent_folders.clone());
+-    let wake = l.wake.clone();
+-    let (tx, rx) = bounded(1);
+-    l.recent_save_job = Some((generation, rx));
+-    let patch = serde_json::json!({ "recentFolders": next_rows });
+-    crate::platform::spawn(async move {
+-        let owner = codenomad_client::settings::Owner::State;
+-        let outcome = if let Some(expected) = remote_rows {
+-            match owner.read(&backend).await {
+-                Ok(current) => {
+-                    let current_rows = current["recentFolders"]
+-                        .as_array()
+-                        .cloned()
+-                        .unwrap_or_default();
+-                    if current_rows != expected {
+-                        let merged = merge_recent_folders_diff(&expected, &next_rows, current_rows);
+-                        let merged_patch = serde_json::json!({ "recentFolders": merged });
+-                        owner.patch(&backend, &merged_patch, false).await
+-                    } else {
+-                        owner.patch(&backend, &patch, false).await
++type Rows = Vec<serde_json::Value>;
++use crate::backend::Backend;
++use codenomad_client::settings::PatchOutcome;
++
++pub(super) struct RecentWrite {
++    backend: Backend,
++    saved: Option<saved_server::RecentFolders>,
++    base: Rows,
++    sent: Rows,
++    rows: Rows,
++    rx: codenomad_client::Receiver<PatchOutcome>,
++}
++
++impl RecentWrite {
++    pub(super) fn saved_snapshot(&self, backend: &Backend) -> Option<saved_server::RecentFolders> {
++        self.saved
++            .as_ref()
++            .filter(|_| self.matches(backend))
++            .cloned()
 +    }
 +
-+    #[tokio::test]
-+    async fn relay_rewrites_upstream_framing_headers() {
-+        use axum::routing::get;
-+        use tokio::net::TcpListener;
++    fn matches(&self, backend: &Backend) -> bool {
++        self.backend.client.same_connection(&backend.client)
++            || self.backend.client.same_relay_generation(&backend.client)
++    }
 +
-+        let upstream_listener = TcpListener::bind("127.0.0.
++    fn start(
++        backend: Backend,
++        saved: Option<saved_server::RecentFolders>,
++        base: Rows,
++        rows: Rows,
++        wake: rune::Waker,
++    ) -> Self {
++        let (tx, rx) = bounded(1);
++        let remote = saved.is_some();
++        let job = Self {
++            backend: backend.clone(),
++            saved,
++            base: base.clone(),
++            sent: rows.clone(),
++            rows: rows.clone(),
++            rx,
++        };
++        crate::platform::spawn(async move {
++            let owner = codenomad_client::settings::Owner::State;
++            let next = if remote {
++                match owner.read(&backend).await {
++                    Ok(value) => {
++                        let current = value["recentFolders"]
++                        
+```
+
+**File**: `packages/rune-app/src/launcher/mod.rs` (modified, +4/-6)
+```diff
+@@ -195,9 +195,8 @@ pub struct Launcher {
+     pub(crate) removed_sidecar_recents: HashSet<String>,
+     /// Filters the Recent tabs card by name or path.
+     pub(crate) recent_query: TextEdit,
+-    recent_save_job: Option<(u64, Receiver<codenomad_client::settings::PatchOutcome>)>,
+-    pending_recent_save: Option<Vec<serde_json::Value>>,
+-    last_patched_recents: Option<Vec<serde_json::Value>>,
++    recent_writes: Vec<menus::RecentWrite>,
++    saved_histories: Vec<saved_server::SavedHistory>,
+     sidecar_recent_save_job: Option<(
+         String,
+         bool,
+@@ -524,9 +523,8 @@ impl Launcher {
+             local_sidecar_recents: Vec::new(),
+             removed_sidecar_recents: HashSet::new(),
+             recent_query: TextEdit::new(""),
+-            recent_save_job: None,
+-            pending_recent_save: None,
+-            last_patched_recents: None,
++            recent_writes: Vec::new(),
++            saved_histories: Vec::new(),
+             sidecar_recent_save_job: None,
+             pending_sidecar_recent_patch: serde_json::Map::new(),
+             pending_sidecar_recent_notify: false,
+```
+
+**File**: `packages/rune-app/src/launcher/poll.rs` (modified, +0/-3)
+```diff
+@@ -300,9 +300,6 @@ pub(super) fn apply_connected(
+     if connection_changed {
+         l.custom_names.clear();
+         l.removed_recents.clear();
+-        l.recent_save_job = None;
+-        l.pending_recent_save = None;
+-        l.last_patched_recents = None;
+         if l.saved_server.is_none() {
+             l.local_sidecar_recents.clear();
+             l.removed_sidecar_recents.clear();
+```
+
+**File**: `packages/rune-app/src/launcher/recent.rs` (modified, +2/-5)
+```diff
+@@ -289,11 +289,8 @@ pub(crate) fn collect_recent_entries(s: &State) -> Vec<RecentEntry> {
+     let Some(l) = s.screen.launcher() else {
+         return Vec::new();
+     };
+-    let settings_recents = if l.saved_server.is_some() {
+-        crate::settings::decode_recent_folders(super::current_recent_rows(s).unwrap_or_default())
+-    } else {
+-        crate::settings::recent_folders(s)
+-    };
++    let settings_recents =
++        crate::settings::decode_recent_folders(super::current_recent_rows(s).unwrap_or_default());
+     let workspace_recents = crate::workspace::workspace_recent_folders(s);
+ 
+     let removed_keys: std::collections::HashSet<(bool, String)> = l
+```
+
+**File**: `packages/rune-app/src/launcher/reply.rs` (modified, +5/-1)
+```diff
+@@ -69,7 +69,11 @@ pub(super) fn apply(s: &mut State, result: Result<Reply>, ctx: ReplyContext, tx:
+         }
+         Ok(Reply::SavedServerConnected(backend, projects, server_id, recents)) => {
+             if !stale_connection && let Some(server) = &mut l.saved_server {
+-                server.recent_folders = recents;
++                server.recent_folders = saved_server::SavedHistory::connected(
++                    &mut l.saved_histories,
++                    &backend,
++                    recents,
++                );
+                 server.profile.tls_pin = backend.client.relay_tls_pin().cloned();
+                 apply_connected(s, backend, Some(projects), server_id, selected, tx);
+             }
+```
+
+**File**: `packages/rune-app/src/launcher/saved_server.rs` (modified, +58/-18)
+```diff
+@@ -9,12 +9,49 @@ pub(crate) struct Selection {
+     connection: Option<Connection>,
+     allow_secrets: bool,
+     expected_server: Option<String>,
+-    pub(super) recent_folders: Option<Vec<serde_json::Value>>,
++    pub(super) recent_folders: RecentFolders,
+     pub(crate) username: TextEdit,
+     pub(crate) pairing: TextEdit,
+     pub(crate) info_open: bool,
+ }
+ 
++// Tab captures of a connection share the result of writes completed while another tab is active.
++pub(super) type RecentFolders = std::sync::Arc<std::sync::Mutex<Option<Vec<serde_json::Value>>>>;
++
++pub(super) struct SavedHistory {
++    client: codenomad_client::http::Http,
++    rows: RecentFolders,
++    // A write overlapping a connect takes precedence over that connect's GET.
++    pub(super) written: bool,
++}
++
++impl SavedHistory {
++    pub(super) fn matches(&self, backend: &Backend) -> bool {
++        self.client.same_relay_generation(&backend.client)
++            || self.client.same_connection(&backend.client)
++    }
++
++    pub(super) fn connected(
++        histories: &mut Vec<Self>,
++        backend: &Backend,
++        recents: Option<Vec<serde_json::Value>>,
++    ) -> RecentFolders {
++        if let Some(history) = histories.iter().find(|h| h.matches(backend)) {
++            if !history.written && recents.is_some() {
++                *history.rows.lock().unwrap() = recents;
++            }
++            return history.rows.clone();
++        }
++        let rows = std::sync::Arc::new(std::sync::Mutex::new(recents));
++        histories.push(Self {
++            client: backend.client.clone(),
++            rows: rows.clone(),
++            written: false,
++        });
++        rows
++    }
++}
++
+ #[cfg(test)]
+ impl Selection {
+     pub(crate) fn allows_secrets(&self) -> bool {
+@@ -36,7 +73,7 @@ impl Selection {
+             }),
+             allow_secrets: false,
+             expected_server: Some(server),
+-            recent_folders: None,
++            recent_folders: Default::default(),
+             username: TextEdit::default(),
+             pairing: TextEdit::default(),
+             info_open: false,
+@@ -152,10 +189,6 @@ pub(crate) fn rebind_home_server(
+     home.backend = verified;
+     true
+ }
+-pub(crate) fn saving_recents(l: &Launcher) -> bool {
+-    l.saved_server.is_some() && l.recent_save_job.is_some()
+-}
+-
+ pub(crate) fn capture(l: &Launcher) -> Option<Selection> {
+     let mut selected = l.saved_server.clone()?;
+     selected.connection = Connection::capture(l);
+@@ -198,11 +231,8 @@ pub(crate) fn activate(l: &mut Launcher, selected: Option<Selection>) -> bool {
+             {
+                 l.projects = conn.projects.clone();
+             }
+-            if next.recent_folders.is_none() {
+-                next.recent_folders = l
+-                    .saved_server
+-                    .as_ref()
+-                    .and_then(|current| current.recent_folders.clone());
++            if let Some(current) = &l.saved_server {
++                next.recent_folders = current.recent_folders.clone();
+             }
+             connection::watch_catalogue(l);
+             next.connection = Connection::capture(l);
+@@ -229,6 +259,14 @@ pub(crate) fn activate(l: &mut Launcher, selected: Option<Selection>) -> bool {
+         l.access_request = Default::default();
+     }
+     l.connection = connection.as_ref().map(|c| c.backend.clone());
++    if let (Some(server), Some(backend)) = (&mut l.saved_server, &l.connection)
++        && let Some(snapshot) = l
++            .recent_writes
++            .iter()
++            .find_map(|q| q.saved_snapshot(backend))
++    {
++        server.recent_folders = snapshot;
++    }
+     l.server_id = connection.as_ref().map(|c| c.server.clone());
+     l.version_meta = connection.as_ref().and_then(|c| c.version_meta.clone());
+     l.projects = connection.map_or_else(Vec::new, |c| c.projects);
+@@ -250,9 +288,6 @@ pub(crate) fn activate(l: &mut Launcher, selected: Option<Selection>) -> bool {
+     l.projects_stale = false;
+     l.custom_names.clear();
+     l.removed_recents.clear();
+-    l.recent_save_job = None;
+-    l.pending_recent_save = None;
+-    l.last_patched_recents = None;
+     l.clone.reset_for_connection_change();
+     l.server_add.reset();
+     l.disconnected.clear();
+@@ -301,7 +336,7 @@ pub(crate) fn select(
+         }
+         cancel_connection(l, &intent);
+     }
+-    if l.pending || l.managed_renewal.is_some() || saving_recents(l) {
++    if l.pending || l.managed_renewal.is_some() {
+         return false;
+     }
+     l.browse_sidecars = false;
+@@ -313,7 +348,7 @@ pub(crate) fn select(
+             connection: None,
+             allow_secrets,
+             expected_server: None,
+-            recent_folders: None,
++            recent_folders: Default::default(),
+             username: TextEdit::default(),
+             pairing: TextEdit::default(),
+             info_open: false,
+@@ -348,7 +383,7 @@ pub(crate) fn back(s: &mut State, tx: &mut Tx) {
+     if cancelled_approval || l.project.is_none() {
+         cancel_
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2345** (2026-12-11): fix(rune): style Choose a configuration and Save configuration as bordered secondary buttons (@pascalandr)
-- **PR #2344** (2026-12-11): fix(rune): harden interruption dock and composer UX (@pascalandr)
-- **PR #2343** (2026-12-11): fix(ux): resolve launcher, dialog, and settings UX defects (@pascalandr)
-- **PR #2342** (2026-12-11): fix(ux): polish right panel Status, panel scripts, and web preview UX (@pascalandr)
-- **PR #2341** (2026-12-11): fix(missions): resolve blocking and major UX defects across panel, forms, and reader (@pascalandr)
-- **PR #2340** (2026-12-11): fix(rune): resolve blocking and major Files, Editor, and Git panel UX issues (@pascalandr)
+- **PR #2374** (2026-12-12): fix(missions): load large directories and task lists without manual paging (@pascalandr)
+- **PR #2373** (2026-12-12): feat(rune): add zoom controls to image previews (@pascalandr)
+- **PR #2372** (2026-12-12): refactor(rune): use Rune Kit controls and code layouts (@pascalandr)
+- **PR #2371** (2026-12-12): fix(server-rs): widen config_watch module visibility and keep layout helpers private to inventory (@pascalandr)
+- **PR #2370** (2026-12-12): fix(client,server): handle closed flights, full bounded channels, calendar pagination and allowlist duplicate (@pascalandr)
+- **PR #2369** (2026-12-12): perf(client): parallelize boot handshakes, reactive fenced reads, and stabilize sidebar/composer caches (@pascalandr)
 
 ---
 
@@ -2853,33 +3653,65 @@ relay test) and `cargo +1.99.1 fmt --check`.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. missions): resolve blocking and major UX defects across panel, forms, and reader
+## X. client,server): handle closed flights, full bounded channels, calendar paginatio
 
 **RULE**:
-When implementing operations in `crates/rune-theme-codenomad/assets/catalogues/de.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/rune-app/src/agent/forms_sync.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aa069e2e`: missions): resolve blocking and major UX defects across panel, forms, and reader. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f9346a25`: client,server): handle closed flights, full bounded channels, calendar pagination and allowlist duplicate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/rune-theme-codenomad/assets/catalogues/de.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/rune-app/src/agent/forms_sync.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  "missions.scheduling.repository.host": "Host",
-  "missionsPanel.pages.controlPending": "Ausstehende Aktionen",
-  "missionsPanel.pages.controlReceipts": "Steuerungsquittungen",
+        match self.handle.forms.try_send(job) {
+            Ok(()) => {
+                self.forms_lane.reading = true;
+                if generation == self.forms_lane.generation {
+                    self.forms_lane.trailing = false;
+                }
+                self.forms_lane.started = started;
+                self.forms_lane.hint_during_job = false;
+            }
+            Err(error) if error.is_full() => {
+                self.forms_lane.trailing = true;
+            Err(_) => {}
+        match tx.try_send(generation) {
+            Ok(()) => {
+                self.session_forms_reading = true;
+                if generation == self.forms_lane.generation {
+                    self.session_forms_trailing = false;
+                }
+                self.session_forms_started = started;
+                self.forms_lane.hint_during_job = false;
+            }
+            Err(error) if error.is_full() => {
+                self.session_forms_trailing = true;
+            Err(_) => {}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        if self.handle.forms.try_send(job).is_ok() {
+            self.forms_lane.reading = true;
+            if generation == self.forms_lane.generation {
+                self.forms_lane.trailing = false;
+            self.forms_lane.started = started;
+            self.forms_lane.hint_during_job = false;
+        if tx.try_send(generation).is_ok() {
+            self.session_forms_reading = true;
+            if generation == self.forms_lane.generation {
+                self.session_forms_trailing = false;
+            self.session_forms_started = started;
+            self.forms_lane.hint_during_job = false;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aa069e2e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f9346a25` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

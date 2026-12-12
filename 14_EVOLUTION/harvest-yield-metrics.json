@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T20:22:51.626Z",
-  "total_cycles_completed": 17460,
-  "total_learnings_persisted": 17460,
-  "total_rules_promoted": 14888,
+  "last_updated": "2026-12-12T20:33:58.345Z",
+  "total_cycles_completed": 17461,
+  "total_learnings_persisted": 17461,
+  "total_rules_promoted": 14889,
   "history": [
-    {
-      "timestamp": "2026-12-12T04:50:15.073Z",
-      "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
-      "learningId": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T04:50:24.555Z",
       "repository": "diggerhq/digger",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-12T20:22:51.626Z",
       "repository": "skyhook-io/radar",
       "learningId": "learn-github-skyhook-io-radar",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T20:33:58.345Z",
+      "repository": "NeuralNomadsAI/CodeNomad",
+      "learningId": "learn-github-neuralnomadsai-codenomad",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-2X2W",
-    "timestamp": "2026-12-11T06:07:06.488Z",
-    "repository": "google/vit-base-patch16-224",
-    "learningId": "learn-huggingface-google-vit-base-patch16-224",
-    "contentHash": "9bdb1b9a6b92d08c10e96864efe3a32889943c31cb0f70eedb23edd5192f2ef6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-2Y7G",
     "timestamp": "2026-12-11T06:07:07.948Z",
     "repository": "zeronsh/zeron",
@@ -7490,6 +7475,21 @@
     "repository": "skyhook-io/radar",
     "learningId": "learn-github-skyhook-io-radar",
     "contentHash": "e07404b9cee81ca8d78bc8dfde370323d1323b9cad1f3d827a2491d90d6755e7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-HKCB",
+    "timestamp": "2026-12-12T20:33:58.331Z",
+    "repository": "NeuralNomadsAI/CodeNomad",
+    "learningId": "learn-github-neuralnomadsai-codenomad",
+    "contentHash": "2949c8af706ee5c876faa37b72320936f478db2eacd5baf7b0c478fa293661e5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

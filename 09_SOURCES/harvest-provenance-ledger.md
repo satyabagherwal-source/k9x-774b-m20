@@ -18542,3 +18542,4 @@ Every entry in this ledger must capture:
 | `learn-github-indexable-inc-blaze` | `https://github.com/indexable-inc/blaze` | `f4ea70bd` | Multi-dimensional audit evidence | 2026-12-12T20:22:45.129Z |
 | `learn-github-jacklandrin-onlyswitch` | `https://github.com/jacklandrin/OnlySwitch` | `db7547e3` | Multi-dimensional audit evidence | 2026-12-12T20:22:49.516Z |
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `6acffa52` | Multi-dimensional audit evidence | 2026-12-12T20:22:51.619Z |
+| `learn-github-neuralnomadsai-codenomad` | `https://github.com/NeuralNomadsAI/CodeNomad` | `6ef5e1fb` | Multi-dimensional audit evidence | 2026-12-12T20:33:58.337Z |

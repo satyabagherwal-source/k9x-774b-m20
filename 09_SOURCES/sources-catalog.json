@@ -14203,10 +14203,10 @@
     "repository": "NeuralNomadsAI/CodeNomad",
     "platform": "github",
     "sourceUrl": "https://github.com/NeuralNomadsAI/CodeNomad",
-    "sourceVersion": "434437d2",
+    "sourceVersion": "6ef5e1fb",
     "license": "MIT",
-    "contentHash": "8029d68cc63f8904cabd20e736ebd60218e173790a9d2d2bb64933dff9d70858",
-    "lastHarvestedAt": "2026-12-11T07:16:24.604Z",
+    "contentHash": "2949c8af706ee5c876faa37b72320936f478db2eacd5baf7b0c478fa293661e5",
+    "lastHarvestedAt": "2026-12-12T20:33:58.337Z",
     "learningId": "learn-github-neuralnomadsai-codenomad"
   },
   "hf-black-forest-labs-flung-8b": {

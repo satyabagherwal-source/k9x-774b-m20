@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T20:23:02.733Z",
+  "last_updated": "2026-12-12T20:34:11.855Z",
   "total_verified_learnings": 9300,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34796,
+  "total_items": 34798,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -234934,9 +234934,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "40269814d5f671c2c54fe57f6016a092f8a5b38e56af558ff0571041799a1991",
+      "content_hash": "daf87898cb57887c5187eed4195f30c52a71380aaa5599a40cd932849b3ec625",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T19:15:41.140Z"
+      "persisted_at": "2026-12-12T20:34:11.564Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -234946,9 +234946,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "dbbb84ca114376936c45a2d62da62dd68b71396949ac45f2fff2340d39a7c4dd",
+      "content_hash": "77d6b9807d905c833270e22afa9072da74e94d3586cdd7560fd4c40550d2e2fe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T19:15:41.432Z"
+      "persisted_at": "2026-12-12T20:34:11.855Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -246968,9 +246968,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "de85a8db85f079155aa7ece3777ba331ca8a4ffa30b7c1364ae810c76f86c5b8",
+      "content_hash": "4374e3ab4f90d42275737b0cb3f7f9ed46fb706adaf919d55e92ac437b82cffc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T19:15:39.837Z"
+      "persisted_at": "2026-12-12T20:34:10.249Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -433033,8 +433033,8 @@
       "slug": "neuralnomadsai-codenomad",
       "platform": "github",
       "source_url": "https://github.com/NeuralNomadsAI/CodeNomad",
-      "source_version": "434437d2",
-      "content_hash": "8029d68cc63f8904cabd20e736ebd60218e173790a9d2d2bb64933dff9d70858",
+      "source_version": "6ef5e1fb",
+      "content_hash": "2949c8af706ee5c876faa37b72320936f478db2eacd5baf7b0c478fa293661e5",
       "dossier_path": "07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
       "promoted_rules": [
@@ -433057,6 +433057,11 @@
           "number": 13421,
           "title": "resolve blocking and major UX defects across panel, forms, and reader",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13754,
+          "title": "client,server): handle closed flights, full bounded channels, calendar paginatio",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -433064,7 +433069,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T07:16:24.143Z",
+      "verified_at": "2026-12-12T20:33:57.974Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -433080,10 +433085,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-neuralnomadsai-codenomad-technical-construction-intelligence-neuralnomadsai-code.md",
       "title": "Technical Construction Intelligence: NeuralNomadsAI/CodeNomad Core Invariants",
       "repository": "NeuralNomadsAI/CodeNomad",
-      "source_version": "d744db9e",
-      "content_hash": "48f8a56f189d01616907d22a1e8d1a7d95b1e260fc693fdcdd7dc33711fc51f0",
+      "source_version": "6ef5e1fb",
+      "content_hash": "c2e24a72e173d9902ab53901602903082392ecaf572fe0c6a8a91447ecb896a5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T05:58:53.076Z"
+      "persisted_at": "2026-12-12T20:33:59.000Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuralnomadsai-codenomad-learnings-core-inva": {
       "item_id": "domain_intelligence-technical-construction-intelligence-neuralnomadsai-codenomad-learnings-core-inva",
@@ -433093,9 +433098,9 @@
       "title": "Technical Construction Intelligence: neuralnomadsai-codenomad-learnings Core Invariants",
       "repository": "neuralnomadsai-codenomad-learnings",
       "source_version": "HEAD",
-      "content_hash": "44db11059a43941e7174aadb3d46b0aea498fb1aaac566a30790621cc6689956",
+      "content_hash": "e723a33e343eb1b8122bc60ac0b4831bedaa11ed59108983a62801caf5c372f7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T05:59:03.750Z"
+      "persisted_at": "2026-12-12T20:34:07.754Z"
     },
     "rule-12366": {
       "learning_id": "rule-12366",
@@ -442970,9 +442975,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for neuralnomadsai-codenomad-learnings",
       "repository": "neuralnomadsai-codenomad-learnings",
       "source_version": "HEAD",
-      "content_hash": "b6da1621d0d9e784a887242d04fa65339dcc5d45efee8f6f8babb9ba29257905",
+      "content_hash": "85a722c1d4b5035037cd9f90be04a233b43037903724ee5a08c8c0e23d6fb12c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T07:16:35.340Z"
+      "persisted_at": "2026-12-12T20:34:08.047Z"
     },
     "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le": {
       "item_id": "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le",
@@ -452720,10 +452725,10 @@
       "relative_path": "08_VERIFICATION/neuralnomadsai-codenomad-verification-protocol-empirical-defect-shield-for-neura.md",
       "title": "Verification Protocol: Empirical Defect Shield for NeuralNomadsAI/CodeNomad",
       "repository": "NeuralNomadsAI/CodeNomad",
-      "source_version": "434437d2",
-      "content_hash": "05209450c02286b883819a03d07129f4945922931f496bcebc1880b8b9e0d2d5",
+      "source_version": "6ef5e1fb",
+      "content_hash": "3a5a765db6386b324a6d95ad71a3434df2381a15843fbbf6561e2cd704c27068",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T07:16:25.837Z"
+      "persisted_at": "2026-12-12T20:33:59.300Z"
     },
     "rule-12869": {
       "learning_id": "rule-12869",
@@ -454008,13 +454013,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-OVQN-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-HUBR-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "5235748ede42fa08a132f0963c79b6eaabc87cfd2aaf6f74c0bb1a6d902a1bed",
+      "content_hash": "fd8841f340653d6518cbfbb0196e7d77e1d2d5365aebf72bf1d630ab626c1a22",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T19:15:40.847Z"
+      "persisted_at": "2026-12-12T20:34:11.272Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -485950,6 +485955,32 @@
       "content_hash": "0d586e7c0ba274906ebb0d2a80ebf9b81f9e164316d7d3161ce67ec104081aea",
       "domain_letter": "G",
       "persisted_at": "2026-12-12T20:23:01.660Z"
+    },
+    "rule-13754": {
+      "learning_id": "rule-13754",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13754,
+      "title": "client,server): handle closed flights, full bounded channels, calendar paginatio",
+      "source_url": "https://github.com/NeuralNomadsAI/CodeNomad",
+      "source_version": "6ef5e1fb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T20:33:57.974Z"
+    },
+    "candidate_directive-client-server-handle-closed-flights-full-bounded-channels-calendar-paginatio": {
+      "item_id": "candidate_directive-client-server-handle-closed-flights-full-bounded-channels-calendar-paginatio",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HRDU-client-server-handle-closed-flights-full-bounded-channels-calendar-paginatio.md",
+      "title": "client,server): handle closed flights, full bounded channels, calendar paginatio",
+      "repository": "neuralnomadsai-codenomad-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0573652743088fce9209bd71bbb942833cc5c78176c05102c759ef8baa86d134",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T20:34:07.463Z"
     }
   },
   "ai-builder-brain": {

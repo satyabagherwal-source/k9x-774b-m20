@@ -4,24 +4,24 @@
 {
   "source_repository": "NeuralNomadsAI/CodeNomad",
   "source_url": "https://github.com/NeuralNomadsAI/CodeNomad",
-  "source_version": "d744db9e",
+  "source_version": "6ef5e1fb",
   "license": "MIT",
-  "timestamp": "2026-12-05T05:58:53.068Z",
+  "timestamp": "2026-12-12T20:33:58.683Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-neuralnomadsai-codenomad",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad) (Revision: `d744db9e`).  
-> **License**: MIT | **Timestamp**: `2026-12-05T05:58:53.068Z`  
+> **Provenance**: Harvested from [NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad) (Revision: `6ef5e1fb`).  
+> **License**: MIT | **Timestamp**: `2026-12-12T20:33:58.683Z`  
 > **Learning ID**: `learn-github-neuralnomadsai-codenomad`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NeuralNomadsAI/CodeNomad:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T05:58:51.653Z  
+> **Harvest Timestamp**: 2026-12-12T20:33:56.484Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -351,9 +351,13 @@ mod tests {
 
 ### Core Architecture Module: `crates/rune-theme-codenomad/src/empty_state.rs`
 ```
-//! Branded empty state for empty conversations and projects without an active session.
-use crate::{Space, layout::dark, tokens};
-use rune::{Align, El, Icon, TextStyle, col, icon, row, text};
+//! Branded and generic empty states across panels, pickers, dialogs and settings.
+use crate::{
+    Space, TextRole,
+    layout::{self, Layout, dark},
+    tokens,
+};
+use rune::{Align, Color, El, Icon, Span, TextStyle, col, el, icon, rich, row, text};
 
 const LOGO_VIEW: f32 = 230.94;
 const LOGO_SIZE: f32 = 64.0;
@@ -546,6 +550,105 @@ pub fn branded(copy: EmptyStateCopy<'_>, narrow: bool, viewport_height: Option<f
         .child(content)
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum EmptyVariant {
+    Row,
+    Boxed,
+    Panel,
+    Note,
+}
+
+pub struct EmptyState {
+    variant: EmptyVariant,
+    title: String,
+    detail: Option<String>,
+    icon: Option<(&'static Icon, f32, Color)>,
+    centered: bool,
+    pad: Option<Space>,
+    padding_xy: Option<(Space, Space)>,
+    min_height: Option<f32>,
+    text_role: Option<TextRole>,
+    font: Option<TextStyle>,
+    title_color: Option<Color>,
+    key: Option<String>,
+    live_status: bool,
+}
+
+impl EmptyState {
+    /// Compact inline empty/no-results row (pickers, lists, tool sections).
+    pub fn row(message: impl Into<String>) -> Self {
+        Self {
+            variant: EmptyVariant::Row,
+            title: message.into(),
+            detail: None,
+            icon: None,
+            centered: false,
+            pad: Some(Space::Md),
+            padding_xy: None,
+            min_height: None,
+            text_role: Some(TextRole::Small),
+            font: None,
+            title_color: None,
+            key: None,
+            live_status: true,
+        }
+    }
+
+    /// Square bordered inset empty-state card (Settings sections).
+    pub fn boxed(message: impl Into<String>) -> Self {
+        Self {
+            variant: EmptyVariant::Boxed,
+            ..Self::row(message)
+        }
+    }
+
+    /// Centered whole-panel empty state with optional icon and detail copy.
+    pub fn panel(title: impl Into<String>) -> Self {
+        Self {
+            variant: EmptyVariant::Panel,
+            centered: true,
+            pad: Some(Space::Lg),
+            ..Self::row(title)
+        }
+    }
+
+    /// Flush-left italic muted status copy without card framing (right-panel Status sections).
+    pub fn note(message: impl Into<String>) -> Self {
+        Self {
+            variant: EmptyVariant::Note,
+            pad: None,
+            ..Self::row(message)
+        }
+    }
+
+    pub fn detail(mut self, detail: impl Into<String>) -> Self {
+        self.detail = Some(detail.into());
+        self
+    }
+
+    pub fn icon(mut self, glyph: &'static Icon, size: f32, color: Color) -> Self {
+        self.icon = Some((glyph, size, color));
+        self
+    }
+
+    pub fn centered(mut self) -> Self {
+        self.centered = true;
+        self
+    }
+
+    pub fn pad(mut self, space: Space) -> Self {
+        self.pad = Some(space);
+        self.padding_xy = None;
+        self
+    }
+
+    pub fn pad_xy(mut self, px: Space, py: Space) -> Self {
+        self.padding_xy = Some((px, py));
+        self.pad = None;
+        self
+    }
+
+    
 ```
 
 ### Core Architecture Module: `packages/desktop-speech/hex-worker.mjs`
@@ -596,856 +699,1338 @@ try {
 
 ```
 
-### Core Architecture Module: `packages/electron-app/electron/main/client-state-cross-host-child.ts`
+### Core Architecture Module: `packages/opencode-plugins/src/automation/page/engine-cases.ts`
 ```
-import { existsSync, writeFileSync } from "node:fs"
-import { CrossHostRegistration, createCrossHostOwner } from "./client-state-cross-host"
-import { getProcessStartIdentity } from "./client-state-process-identity"
-import { isPidAlive } from "./client-state-process"
-import { ClientStateManager } from "./client-state"
-import childProcess from "node:child_process"
-import { syncBuiltinESMExports } from "node:module"
+/** Parity cases of the page engine for its Rust port in the Tauri host (`engine.cases.json`, written by
+ * `scripts/build-page-function-registry.ts`, checked by driver.test.ts): outlines, key chords and the exact
+ * operation sequence each action sends to a scripted page, checkpoints included. */
+import { readFileSync } from "node:fs"
+import { bindRefs, performAction } from "./actions"
+import { operationDriver } from "./driver"
+import { keyChord } from "./keys"
+import type { RefAction } from "./parse"
+import type { PageOperation, SemanticNode } from "./protocol"
+import { semanticTree, snapshotTree } from "./semantic-tree"
+import { renderSnapshot, type AxNode, type SnapshotOptions } from "./snapshot"
 
-const [directory, startPath, readyPath, mode, userDataPath, participantReadyPath, participantContinuePath, legacyTauriDataPath, operation, payload] = process.argv.slice(2)
-if (!directory || !startPath) throw new Error("Expected election directory and start path")
-if (readyPath) writeFileSync(readyPath, "")
-while (!existsSync(startPath)) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5)
-
-const identityProbes: Record<string, unknown>[] = []
-const originalSpawnSync = childProcess.spawnSync
-if (process.platform === "win32") {
-  childProcess.spawnSync = ((...args: Parameters<typeof originalSpawnSync>) => {
-    if (args[0] !== "powershell.exe" || args[1]?.[3] !== `(Get-Process -Id ${process.pid} -ErrorAction Stop).StartTime.ToUniversalTime().Ticks`
-      || identityProbes.length >= 2) return originalSpawnSync(...args)
-    const started = performance.now()
-    let result: ReturnType<typeof originalSpawnSync> | undefined, failure: unknown
-    try { return result = originalSpawnSync(...args) }
-    catch (error) { failure = error; throw error }
-    finally {
-      const error = failure ?? result?.error
-      identityProbes.push({
-        status: result?.status ?? null, signal: result?.signal ?? null,
-        error: error === undefined ? undefined : {
-          code: (error as NodeJS.ErrnoException).code?.slice(0, 1000),
-          message: (error instanceof Error ? error.message : String(error)).slice(0, 1000),
-        },
-        timeout: args[2]?.timeout, elapsedMs: performance.now() - started,
-        stdout: result?.stdout?.toString().slice(0, 1000) ?? "", stderr: result?.stderr?.toString().slice(0, 1000) ?? "",
-      })
-    }
-  }) as typeof originalSpawnSync
-  syncBuiltinESMExports()
-}
-
-const manager = mode === "full" && userDataPath
-  ? new ClientStateManager(userDataPath, undefined, {
-      crossHostElectionDirectory: directory,
-      legacyTauriDataPath: legacyTauriDataPath || null,
-      crossHostDependencies: {
-        pidAlive: isPidAlive,
-        processStartIdentity: getProcessStartIdentity,
-        onParticipantPublished: participantReadyPath && participantContinuePath
-          ? () => {
-              writeFileSync(participantReadyPath, "")
-              while (!existsSync(participantContinuePath)) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5)
-            }
-          : undefined,
-      },
-    })
-  : undefined
-const owner = manager ? undefined : createCrossHostOwner()
-const registration = owner && CrossHostRegistration.register(directory, owner, true, {
-  pidAlive: mode === "retire-crash" ? () => false : isPidAlive,
-  processStartIdentity: getProcessStartIdentity,
-  onOwnerPrepared: mode === "owner-crash" ? () => process.exit(91) : undefined,
-  onOwnerRetired: mode === "retire-crash" ? () => process.exit(91) : undefined,
-})
-childProcess.spawnSync = originalSpawnSync
-syncBuiltinESMExports()
-if (manager?.isPrimary && operation === "save") {
-  await manager.setRestoreEnabled(true)
-  await manager.saveClientState(JSON.parse(payload))
-}
-const acquired = manager?.isPrimary ?? Boolean(registration?.isPrimary)
-process.stdout.write(`${JSON.stringify({
-  acquired,
-  diagnostics: !acquired && identityProbes.length ? identityProbes : undefined,
-  state: operation === "load" ? manager?.loadClientState() : undefined,
-})}\n`)
-process.stdin.resume()
-process.stdin.once("end", () => {
-  if (manager) void manager.drainAndReleasePrimary().finally(() => process.exit())
-  else void registration?.release().catch((error) => { console.error(error); process.exitCode = 1 })
-})
-
-```
-
-### Core Architecture Module: `packages/electron-app/electron/main/client-state-cross-host.ts`
-```
-import { randomUUID } from "node:crypto"
-import { closeSync, existsSync, fsyncSync, linkSync, mkdirSync, openSync, readdirSync, readFileSync, renameSync, rmSync, unlinkSync, writeFileSync } from "node:fs"
-import { lstat, readFile, readdir, rename, rm, unlink } from "node:fs/promises"
-import { homedir } from "node:os"
-import { basename, dirname, join, posix, win32 } from "node:path"
-import { getProcessStartIdentity, type ProcessStartIdentityLookup } from "./client-state-process-identity"
-import { hasErrorCode, isPidAlive, type ProcessOwner } from "./client-state-process"
-
-export const CROSS_HOST_OWNER_DIRECTORY = "primary.owner.json"
-const OWNER_FILENAME = "owner.json"
-const PARTICIPANT_PREFIX = "participant."
-const PARTICIPANT_SUFFIX = ".json"
-const RECOVERY_PREFIX = "recovery."
-const RECOVERY_SUFFIX = ".claim"
-const RETIRED_PREFIX = "retired."
-const ACQUIRE_ATTEMPTS = 10
-
-export interface CrossHostLeaseDependencies {
-  pidAlive(pid: number): boolean
-  processStartIdentity: ProcessStartIdentityLookup
-  onParticipantPublished?(): void
-  onOwnerPrepared?(): void
-  onOwnerRetired?(): void
-  onGracefulOwnerChecked?(): void
-  onGracefulOwnerRetiring?(): void
-}
-
-const defaultDependencies: CrossHostLeaseDependencies = {
-  pidAlive: isPidAlive,
-  processStartIdentity: getProcessStartIdentity,
-}
-
-function validHome(value: string | undefined, platform: NodeJS.Platform): string | undefined {
-  if (!value) return undefined
-  if (platform !== "win32") return posix.isAbsolute(value) ? value : undefined
-  return /^(?:[A-Za-z]:[\\/]|\\\\)/.test(value) ? value : undefined
-}
-
-export function resolveCrossHostElectionDirectory(
-  environment: NodeJS.ProcessEnv = process.env,
-  platform: NodeJS.Platform = process.platform,
-  fallbackHome = homedir(),
-): string {
-  const pathApi = platform === "win32" ? win32 : posix
-  const configured = platform === "win32"
-    ? validHome(environment.USERPROFILE, platform) ?? validHome(environment.HOME, platform)
-    : validHome(environment.HOME, platform)
-  return pathApi.join(configured ?? fallbackHome, ".codenomad", "client-state", "v2", "election")
-}
-
-export function resolveCrossHostStatePath(
-  environment: NodeJS.ProcessEnv = process.env,
-  platform: NodeJS.Platform = process.platform,
-  fallbackHome = homedir(),
-): string {
-  const pathApi = platform === "win32" ? win32 : posix
-  const configured = platform === "win32"
-    ? validHome(environment.USERPROFILE, platform) ?? validHome(environment.HOME, platform)
-    : validHome(environment.HOME, platform)
-  return pathApi.join(configured ?? fallbackHome, ".codenomad", "client-state", "v2", "client-state.json")
-}
-
-export function resolveLegacyCrossHostStatePath(
-  environment: NodeJS.ProcessEnv = process.env,
-  platform: NodeJS.Platform = process.platform,
-  fallbackHome = homedir(),
-): string {
-  const pathApi = platform === "win32" ? win32 : posix
-  const configured = platform === "win32"
-    ? validHome(environment.USERPROFILE, platform) ?? validHome(environment.HOME, platform)
-    : validHome(environment.HOME, platform)
-  return pathApi.join(configured ?? fallbackHome, ".codenomad", "client-state", "client-state.json")
-}
-
-export function resolveLegacyTauriDataDirectory(
-  environment: NodeJS.ProcessEnv = process.env,
-  platform: NodeJS.Platform = process.platform,
-  fallbackHome = homedir(),
-): string {
-  const pathApi = platform === "win32" ? win32 : posix
-  const home = platform === "win32"
-    ? validHome(environment.USERPROFILE, platform) ?? validHome(environment.HOME, platform) ?? fallbackHome
-    : validHome(environment.HOME, platform) ?? fallbackHome
-  const root = platform === "win32"
-    ? validHome(environment.APPDATA, platform) ?? pathApi.join(home, "AppData", "Roaming")
-    : platform === "darwin"
-      ? pathApi.join(home, "Library", "Application Support")
-      : validHome(environment.XDG_DATA_HOME, platform) ?? pathApi.join(home, ".local", "share")
-  return pathApi.join(root, "ai.neuralnomads.codenomad.client")
-}
-
-export function createCrossHostOwner(): ProcessOwner | undefined {
-  const processStartIdentity = getProcessStartIdentity(process.pid)
-  return processStartIdentity ? { pid: process.pid, runToken: randomUUID(), processStartIdentity } : undefined
-}
-
-function serializeOwner(owner: ProcessOwner): string {
-  return JSON.stringify({ pid: owner.pid, runToken: owner.runToken, processStartIdentity: owner.processStartIdentity })
-}
-
-function parseOwner(value: string): ProcessOwner | undefined {
-  try {
-    const owner = JSON.parse(value) as Partial<ProcessOwner>
-    if (Number.isInteger(owner.pid) && Number(owner.pid) > 0 && Number(owner.pid) <= 0xffff_ffff &&
-      typeof owner.runToken === "string" && /^[A-Za-z0-9_-]+$/.test(owner.runToken) &&
-      typeof owner.processStartIdentity === "string" && owner.processStartIdentity) {
-      return { pid: Number(owner.pid), runToken: owner.runToken, processStartIdentity: owner.processStartIdentity }
-    }
-  } catch {}
-  return undefined
-}
-
-function sameOwner(left: ProcessOwner, right: ProcessOwner): boolean {
-  return left.pid === right.pid && left.runToken === right.runToken && left.processStartIdentity === right.processStartIdentity
-}
-
-function readIfExists(path: string): string | undefined {
-  try { return readFileSync(path, "utf8") } catch (error) {
-    if (hasErrorCode(error, "ENOENT")) return undefined
-    throw error
+type Spec = [role: string, name?: string, extra?: Record<string, unknown>, children?: Spec[]]
+function tree(spec: Spec): AxNode[] {
+  const nodes: AxNode[] = []
+  let next = 0
+  const add = ([role, name, extra = {}, children = []]: Spec, parentId?: string): string => {
+    const nodeId = `n${++next}`
+    const { props, ...rest } = extra as { props?: Record<string, unknown> }
+    const node: AxNode = { nodeId, ...(parentId ? { parentId } : {}), backendDOMNodeId: next, role: { value: role },
+      ...(name !== undefined ? { name: { value: name } } : {}),
+      ...(props ? { properties: Object.entries(props).map(([key, value]) => ({ name: key, value: { value } })) } : {}), ...rest }
+    nodes.push(node)
+    node.childIds = children.map(child => add(child, nodeId))
+    return nodeId
   }
+  add(spec)
+  return nodes
 }
 
-function sync(descriptor: number): void {
-  try { fsyncSync(descriptor) } catch (error) {
-    if (!["EINVAL", "ENOTSUP", "ENOSYS"].some((code) => hasErrorCode(error, code))) throw error
-  }
-}
-
-function publishFile(path: string, value: string, replace = false): void {
-  const temporary = join(dirname(path), `.publish.${randomUUID()}.tmp`)
-  let descriptor: number | undefined
-  try {
-    descriptor = openSync(temporary, "wx", 0o600)
-    writeFileSync(descriptor, value, "utf8")
-    sync(descriptor)
-    closeSync(descriptor)
-    descriptor = undefined
-    if (replace) renameSync(temporary, path)
-    else linkSync(temporary, path)
-  } finally {
-    if (descriptor !== undefined) try { closeSync(descriptor) } catch {}
-    try { unlinkSync(temporary) } catch {}
-  }
-}
-
-function participantPath(directory: string, owner: ProcessOwner): string {
-  return join(directory, `${PARTICIPANT_PREFIX}${owner.pid}.${owner.runToken}${PARTICIPANT_SUFFIX}`)
-}
-
-function recoveryPath(directory: string, owner: ProcessOwner): string {
-  return join(directory, `${RECOVERY_PREFIX}${owner.pid}.${owner.runToken}${RECOVERY_SUFFIX}`)
-}
-
-function serializeParticipant(owner: ProcessOwner, cohort: ProcessOwner | null): string {
-  const { pid, runToken, processStartIdentity } = owner
-  return JSON.stringify({ pid, runToken, processStartIdentity, cohort })
-}
-
-function participantCohort(value: string): ProcessOwner | null | undefined {
-  try {
-    const record = JSON.parse(value)
-    if (Object.hasOwn(record, "cohort")) return parseOwner(JSON.stringify(record.cohort)) ?? null
-  } catch {}
-}
-
-function publishParticipant(path: string, owner: ProcessOwner): void {
-  const value = serializeParticipant(owner, null)
-  try { publishFile(path, value) } catch (error) {
-    if (!hasErrorCode(error, "EEXIST") || readIfExists(path) !== value) throw error
-  }
-}
-
-function ownerPath(directory: string): string {
-  return join(directory, CROSS_HOST_OWNER_DIRECTORY, OWNER_FILENAME)
-}
-
-function retiredOwnerDirectory(directory: string, owner: ProcessOwner): string {
-  return join(directory, `${RETIRED_PREFIX}${owner.pid}.${owner.runToken}`)
-}
-
-function ownerIsStale(owner: ProcessOwner, dependencies: CrossHostLeaseDependencies): boolean | undefined {
-  if (!dependencies.pidAlive(owner.pid)) return true
-  const identity = dependencies.processStartIdentity(owner.pid)
-  return identity ? identity !== owner.processStartIdentity : undefined
-}
-
-function removeParticipantIfOwned(path: string, owner: ProcessOwner): void {
-  const observed = readIfExists(path)
-  const current = observed === undefined ? undefined : parseOwner(observed)
-  if (!current || !sameOwner(current, owner)) return
-  try { unlinkSync(path) } catch (error) {
-    if (!hasErrorCode(error, "ENOENT")) throw error
-  }
-}
-
-async function unlinkIfExists(path: string): Promise<void> {
-  try { await unlink(path) } catch (error) {
-    if (!hasErrorCode(error, "ENOENT")) throw error
-  }
-}
-
-async function retireOwnerIfOwned(directory: string, owner: ProcessOwner, dependencies: CrossHostLeaseDependencies): Promise<void> {
-  const observed = await readIfExistsAsync(ownerPath(directory))
-  const current = parseOwner(observed ?? "")
-  if (!current || !sameOwner(current, owner)) return
-  dependencies.onGracefulOwnerChecked?.()
-  // Freeze the retiring cohort before the rename admits a new owner.
-  const participants = new Map<string, string>()
-  for (const name of await readdir(directory)) {
-    if (!name.startsWith(PARTICIPANT_PREFIX) || !name.endsWith(PARTICIPANT_SUFFIX)) continue
-    const path = join(directory, name)
-    const participant = await readIfExistsAsync(path)
-    if (participant === undefined) continue
-    const cohort = participantCohort(participant)
-    if (cohort === undefined || (cohort && sameOwner(cohort, owner))) participants.set(path, participant)
-  }
-  if (await readIfExistsAsync(ownerPath(directory)) !== observed) return
-  dependencies.onGracefulOwnerRetiring?.()
-  const retired = retiredOwnerDirectory(directory, owner)
-  try { await rename(join(directory, CROSS_HOST_OWNER_DIRECTORY), retired) } catch (error) {
-    if (["ENOENT", "EEXIST", "ENOTEMPTY"].some((code) => hasErrorCode(error, code)) || await lstat(retired).catch(() => undefined)) return
-    throw error
-  }
-  try {
-    dependencies.onOwnerRetired?.()
-    for (const [path, observedParticipant] of participants) {
-      if (await readIfExistsAsync(path) !== observedParticipant) continue
-      await unlinkIfExists(path)
-      const participant = parseOwner(observedParticipant)
-      if (participant) await unlink(recoveryPath(directory, participant)).catch(() => {})
-    }
-  } finally {
-    
-```
-
-### Core Architecture Module: `packages/electron-app/electron/main/client-state-election-child.ts`
-```
-import { existsSync, writeFileSync } from "node:fs"
-import { join } from "node:path"
-import {
-  electClientStateProcess,
-  isPidAlive,
-  REGISTRATION_LOCK_WAIT_MS,
-  removeProcessOwnerLockIfOwned,
-  removeRunningMarkerIfOwned,
-  type ProcessOwner,
-} from "./client-state-process"
-import { getProcessStartIdentity } from "./client-state-process-identity"
-
-const [directory, runToken, startPath, registrationWaitArgument, primaryPausedPath, primaryReleasePath] =
-  process.argv.slice(2)
-if (!directory || !runToken || !startPath) {
-  throw new Error("Expected election directory, run token, and start path")
-}
-
-while (!existsSync(startPath)) {
-  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5)
-}
-
-const owner: ProcessOwner = {
-  pid: process.pid,
-  runToken,
-  processStartIdentity: getProcessStartIdentity(process.pid),
-}
-const primaryLockPath = join(directory, "client-state.primary.lock")
-const registrationLockPath = join(directory, "client-state.registration.lock")
-const registrationLockWaitMs = registrationWaitArgument
-  ? Number(registrationWaitArgument)
-  : REGISTRATION_LOCK_WAIT_MS
-const warnings: string[] = []
-const election = electClientStateProcess(
-  directory,
-  owner,
-  { primaryLockPath, registrationLockPath },
-  (message, error) => warnings.push(`${message}: ${String(error)}`),
-  isPidAlive,
-  registrationLockWaitMs,
-  () => {
-    if (!primaryPausedPath || !primaryReleasePath) {
-      return
-    }
-    try {
-      writeFileSync(primaryPausedPath, JSON.stringify(owner), { encoding: "utf8", flag: "wx" })
-    } catch {
-      // Only the contender that published the synchronization point owns the pause gate.
-      return
-    }
-    while (!existsSync(primaryReleasePath)) {
-      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5)
-    }
-  },
-)
-
-process.stdout.write(`${JSON.stringify({ isPrimary: election, owner, warnings })}\n`)
-process.stdin.resume()
-process.stdin.once("end", () => {
-  removeRunningMarkerIfOwned(join(directory, `client-state.running.${owner.pid}.${owner.runToken}.json`), owner)
-  removeProcessOwnerLockIfOwned(primaryLockPath, owner)
-})
-
-```
-
-### Core Architecture Module: `packages/electron-app/electron/main/client-state-envelope.ts`
-```
-import { createHash, randomUUID } from "node:crypto"
-import { isDeepStrictEqual } from "node:util"
-import {
-  CLIENT_STATE_PARTITION_ENVELOPE_VERSION,
-  CLIENT_STATE_PARTITION_PROTOCOL_VERSION,
-  MAX_CLIENT_STATE_ROOT_BYTES,
-  validateClientStatePartitionRoot,
-  validatePartitionKeys,
-} from "./client-state-partitions"
-import { normalizeNativeWindowState, type NativeWindowState } from "./window-state"
-import { requirePreferencesRequest, type PreferencesRequest } from "./preferences-window"
-
-export const CLIENT_STATE_MONOLITHIC_VERSION = 1
-export const CLIENT_STATE_ENVELOPE_VERSION = 3
-export const MAX_CLIENT_SNAPSHOT_BYTES = 1024 * 1024
-export const MAX_CLIENT_STATE_WINDOWS = 16
-
-export interface ClientWindowStateRecord {
-  restoreEnabled: boolean
-  snapshot?: unknown
-  window?: NativeWindowState
-  partitionProtocolVersion?: typeof CLIENT_STATE_PARTITION_PROTOCOL_VERSION
-  partitionKeys?: string[]
-}
-
-export interface PersistedClientState {
-  version: typeof CLIENT_STATE_ENVELOPE_VERSION
-  activeWindowId: string
-  windowOrder: string[]
-  windows: Record<string, ClientWindowStateRecord>
-  preferences?: PreferencesRequest
-  lastPreferences?: PreferencesRequest
-  preferencesWindow?: NativeWindowState
-}
-
-export interface ParsedClientState {
-  state: PersistedClientState
-  unsupportedFutureEnvelope: boolean
-}
-
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
-const hasOwn = (value: object, key: string) => Object.prototype.hasOwnProperty.call(value, key)
-const hasOnlyKeys = (value: Record<string, unknown>, keys: readonly string[]) =>
-  Object.keys(value).every((key) => keys.includes(key))
-
-export function isWindowId(value: unknown): value is string {
-  return typeof value === "string" && UUID.test(value)
-}
-
-export function createClientState(windowId: string = randomUUID()): PersistedClientState {
-  if (!isWindowId(windowId)) throw new TypeError("Invalid client state window ID")
+function pages(): Record<string, AxNode[]> {
+  let seed = 11
+  const random = () => (seed = (seed * 1_103_515_245 + 12_345) % 2_147_483_648) / 2_147_483_648
+  const grow = (depth: number): Spec => [["group", "button", "region", "list", "listitem"][Math.floor(random() * 5)],
+    `Node ${Math.floor(random() * 1e6)} `.repeat(1 + Math.floor(random() * 3)), random() < 0.2 ? { props: { focusable: true, expanded: random() < 0.5 } } : {},
+    depth > 4 ? [] : Array.from({ length: Math.floor(random() * 6) }, () => grow(depth + 1))]
   return {
-    version: CLIENT_STATE_ENVELOPE_VERSION,
-    activeWindowId: windowId,
-    windowOrder: [windowId],
-    windows: { [windowId]: { restoreEnabled: true } },
+    fixture: JSON.parse(readFileSync(new URL("./driver.fixture.json", import.meta.url), "utf8")),
+    form: tree(["RootWebArea", "", { props: { focusable: true } }, [["none", "", { ignored: true }, [["main", "", {}, [
+      ["LabelText", "", {}, [["StaticText", "Title ", {}, [["InlineTextBox", "Title "]]],
+        ["textbox", "Title ", { value: { value: "Prefilled" }, props: { focusable: true, editable: "plaintext" } }, [["generic", "", { props: { editable: "plaintext" } }, [["StaticText", "Prefilled"]]]]]]],
+      ["combobox", "Scenario ", { value: { value: "Wayfinder" }, props: { focusable: true, expanded: false } }, [["MenuListPopup", "", {}, [
+        ["option", "Flexible mission", { props: { selected: false } }], ["option", "Wayfinder", { props: { selected: true } }], ["option", "Debugging", { props: { disabled: true } }]]]]],
+      ["generic", "Notes", { value: { value: "Old notes" }, props: { focusable: true, editable: "richtext" } }, [["StaticText", "Old notes"]]],
+      ["list", "", {}, [["listitem", "", { props: { level: 1 } }, [["ListMarker", " "], ["StaticText", "Session A"], ["button", "X", { description: { value: "Delete session" } }, [["StaticText", "X"]]]]]]],
+      ["checkbox", "Remember", { props: { checked: "true", required: true, invalid: "true" } }], ["switch", "Dark", { props: { checked: false, pressed: "mixed" } }],
+      ["slider", "Volume", { value: { value: 55.5 } }], ["heading", "Plans", { props: { level: 2 } }], ["link", "Docs   page", { props: { url: "https://example.test/" + "x".repeat(130) } }],
+      ["region", "Mission editor", {}, [["paragraph", "", {}, [["StaticText", "Mission"]]]]],
+      ["button", "Agent : Aucun", {}, [["StaticText", "Agent :"], ["StaticText", "Aucun"]]], ["image", ""], ["img", "Logo"],
+      ["textbox", "É" + "é".repeat(130), { value: { value: "😀 emoji" } }], ["button", "Save", { description: { value: "save" }, props: { disabled: true, busy: "true" } }],
+    ]]]]]]),
+    transcript: tree(["RootWebArea", "", {}, [["toolbar", "Conversation", {}, [["button", "Search"], ["button", "Stop"]]],
+      ["log", "Transcript", {}, Array.from({ length: 300 }, (_, index) => ["article", `Message ${index}`, {}, [["paragraph", "", {}, [["StaticText", `Body of message ${index} `.repeat(4)]]]]] as Spec)],
+      ["form", "Composer", {}, [["textbox", "Message", { value: { value: "Draft" } }], ["button", "Send"]]]]]),
+    random: tree(["RootWebArea", "", {}, Array.from({ length: 6 }, () => grow(0))]),
+    empty: tree(["RootWebArea", "", {}, [["generic", ""]]]),
   }
 }
 
-export function deterministicLegacyWindowId(content: string | Buffer): string {
-  const bytes = createHash("sha256").update(content).digest().subarray(0, 16)
-  bytes[6] = (bytes[6]! & 0x0f) | 0x50
-  bytes[8] = (bytes[8]! & 0x3f) | 0x80
-  const hex = bytes.toString("hex")
-  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`
-}
+const SNAPSHOTS: Array<[string, SnapshotOptions]> = [["fixture", {}], ["fixture", { query: "plan" }], ["fixture", { rootBackendNodeId: 14 }], ["fixture", { budget: 200 }],
+  ["form", {}], ["form", { query: "SESSION" }], ["form", { query: "listitem" }], ["form", { query: "55.5" }], ["form", { query: "missing" }], ["form", { budget: 300 }],
+  ["form", { rootBackendNodeId: 22 }], ["transcript", { budget: 4_000 }], ["transcript", { budget: 200 }], ["transcript", {}], ["random", { budget: 200 }],
+  ["random", { budget: 1_000 }], ["random", { budget: 5_000 }], ["random", {}], ["empty", {}], ["random", { budget: 600, query: "node" }]]
 
-function strictWindowState(value: unknown): NativeWindowState | undefined {
-  const normalized = normalizeNativeWindowState(value)
-  return normalized && isDeepStrictEqual(value, normalized) ? normalized : undefined
-}
+const CHORDS = ["a", "A", "Enter", "Space", "space", "Escape", "esc", "arrowdown", "F5", "f12", "/", "?", "Control+Shift+K", "Shift+Tab", "Shift+a",
+  "Mod+k", "ctrl+cmd+alt+x", "+", "Alt+0", "Shift+1", "Hyper+Q", "Enterr", "Control+", "é", "Shift++", "x".repeat(65), " Control + k "]
 
-function snapshotSize(value: unknown): number | undefined {
-  const serialized = JSON.stringify(value)
-  return serialized === undefined ? undefined : Buffer.byteLength(serialized, "utf8")
-}
-
-function parseRecord(value: unknown): ClientWindowStateRecord | undefined {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return undefined
-  const record = value as Record<string, unknown>
-  if (!hasOnlyKeys(record, ["restoreEnabled", "snapshot", "window", "partitionProtocolVersion", "partitionKeys"])
-    || typeof record.restoreEnabled !== "boolean") return undefined
-
-  const window = hasOwn(record, "window") ? strictWindowState(record.window) : undefined
-  if (hasOwn(record, "window") && !window) return undefined
-  const hasProtocol = hasOwn(record, "partitionProtocolVersion")
-  const hasPartitionKeys = hasOwn(record, "partitionKeys")
-  const size = hasOwn(record, "snapshot") ? snapshotSize(record.snapshot) : undefined
-  if (hasOwn(record, "snapshot") && size === undefined) return undefined
-
-  let partitionKeys: string[] | undefined
-  if (hasProtocol || hasPartitionKeys) {
-    partitionKeys = validatePartitionKeys(record.partitionKeys)
-    const rootKeys = validateClientStatePartitionRoot(record.snapshot)
-    if (!hasProtocol || !hasPartitionKeys
-      || record.partitionProtocolVersion !== CLIENT_STATE_PARTITION_PROTOCOL_VERSION
-      || !hasOwn(record, "snapshot") || !partitionKeys || !rootKeys
-      || size! > MAX_CLIENT_STATE_ROOT_BYTES
-      || rootKeys.length !== partitionKeys.length
-      || rootKeys.some((key, index) => key !== partitionKeys![index])) return undefined
-  } else if (size !== undefined && size > MAX_CLIENT_SNAPSHOT_BYTES) {
-    return undefined
-  }
-
-  return {
-    restoreEnabled: record.restoreEnabled,
-    ...(hasOwn(record, "snapshot") ? { snapshot: record.snapshot } : {}),
-    ...(window ? { window } : {}),
-    ...(partitionKeys ? {
-      partitionProtocolVersion: CLIENT_STATE_PARTITION_PROTOCOL_VERSION,
-      partitionKeys,
-    } : {}),
-  }
-}
-
-function parsePreferences(value: unknown): PreferencesRequest | undefined {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return undefined
-  try {
-    const candidate = value as Record<string, unknown>
-    const request = requirePreferencesRequest(candidate.section, candidate)
-    return isDeepStrictEqual(value, request) ? request : undefined
-  } catch {
-    return undefined
-  }
-}
-
-function parseV3(envelope: Record<string, unknown>): PersistedClientState | undefined {
-  if (!hasOnlyKeys(envelope, ["version", "activeWindowId", "windowOrder", "windows", "preferences", "lastPreferences", "preferencesWindow"])
-    || !isWindowId(envelope.activeWindowId)
-    || !Array.isArray(envelope.windowOrder)
-    || envelope.windowOrder.length > MAX_CLIENT_STATE_WINDOWS
-    || !envelope.windows || typeof envelope.windows !== "object" || Array.isArray(envelope.windows)) return undefined
-
-  const windowOrder = envelope.windowOrder
-  if (windowOrder.some((id) => !isWindowId(id)) || new Set(windowOrder).size !== windowOrder.length
-    || (windowOrder.length > 0 && !windowOrder.includes(envelope.activeWindowId))) return undefined
-  const source = envelope.windows as Record<string, unknown>
-  if (Object.keys(source).length !== windowOrder.length || Object.keys(source).some((id) => !windowOrder.includes(id))) return undefined
-  const windows: Record<string, ClientWindowStateRecord> = {}
-  for (const id of windowOrder) {
-    if (!hasOwn(source, id)) return undefined
-    const record = parseRecord(source[id])
-    if (!record) return undefined
-    windows[id] = record
-  }
-  const preferences = hasOwn(envelope, "preferences") ? parsePreferences(envelope.preferences) : undefined
-  if (hasOwn(envelope, "preferences") && !preferences) return undefined
-  const lastPreferences = hasOwn(envelope, "lastPreferences") ? parsePreferences(envelope.lastPreferences) : preferences
-  const preferencesWindow = hasOwn(envelope, "preferencesWindow") ? strictWindowState(envelope.preferencesWindow) : undefined
-  if ((hasOwn(envelope, "lastPreferences") && !lastPreferences) || (hasOwn(envelope, "preferencesWindow") && !preferencesWindow)) return undefined
-  return {
-    version: CLIENT_STATE_ENVELOPE_VERSION,
-    activeWindowId: envelope.activeWindowId,
-    windowOrder: [...windowOrder],
-    windows,
-    ...(preferences ? { preferences } : {}),
-    ...(lastPreferences ? { lastPreferences } : {}),
-    ...(preferencesWindow ? { preferencesWindow } : {}),
-  }
-}
-
-function parseLegacy(envelope: Record<string, unknown>, windowId: string): PersistedClientState | undefined {
-  const version = envelope.version
-  if (version === CLIENT_STATE_PARTITION_ENVELOPE_VERSION) {
-    if (!hasOnlyKeys(envelope, ["version", "restoreEnabled", "snapshot", "window", "protocolVersion", "partitionKeys"])
-      || typeof envelope.restoreEnabled !== "boolean"
-      || envelope.protocolVersion !== CLIENT_STATE_PARTITION_PROTOCOL_VERSION
-      || !hasOwn(envelope, "snapshot")) return undefined
-    const partitionKeys = validatePartitionKeys(envelope.partitionKeys)
-    const rootKeys = validateClientStatePartitionRoot(envelope.snapshot)
-    const window = hasOwn(envelope, "window") ? strictWindowState(envelope.window) : undefined
-    const size = snapshotSize(envelope.snapshot)
-    if (!partitionKeys || !rootKeys || size === undefined || size > MAX_CLIENT_STATE_ROOT_BYTES
-      || rootKeys.length !== partitionKeys.length
-      || rootKeys.some((key, index) => key !== partitionKeys[index])
-      || (hasOwn(envelope, "window") && !window)) return undefined
-    return {
-      version: CLIENT_STATE_ENVELOPE_VERSION,
-      activeWindowId: windowId,
-      windowOrder: [windowId],
-      windows: { [windowId]: {
-        restoreEnabled: envelope.restoreEnabled,
-        snapshot: envelope.snapshot,
-        ...(window ? { window } : {}),
-        partitionProtocolVersion: CLIENT_STATE_PARTITION_PROTOCOL_VERSION,
-        partitionKeys,
-      } },
-    }
-  }
-
-  if (version !== CLIENT_STATE_MONOLITHIC_VERSION
-    || !hasOnlyKeys(envelope, ["version", "restoreEnabled", "snapshot", "window"])
-    || (hasOwn(envelope, "restoreEnabled") && typeof envelope.restoreEnabled !== "boolean")) return undefined
-  const window = hasOwn(envelope, "window") ? strictWindowState(envelope.window) : undefined
-  const size = hasOwn(envelope, "snapshot") ? snapshotSize(envelope.snapshot) : undefined
-  if ((hasOwn(envelope, "snapshot") && (size === undefined || size > MAX_CLIENT_SNAPSHOT_BYTES))
-    || (hasOwn(envelope, "window") && !window)) return undefined
-  return {
-    version: CLIENT_STATE_ENVELOPE_VERSION,
-    activeWindowId: windowId,
-    windowOrder: [windowId],
-    windows: { [windowId]: {
-      restoreEnabled: typeof envelope.restoreEnabled === "boolean" ? envelope.restoreEnabled : true,
-      ...(hasOwn(envelope, "snapshot") ? { snapshot: envelope.snapshot } : {}),
-      ...(window ? { window } : {}),
-    } },
-  }
-}
-
-export function parseClientState(value: string, legacyWindowId?: string): ParsedClientState {
-  try {
-    const candidate = JSON.parse(value) as unknown
-    if (!candidate || typeof candidate !== "object" || Array.isArray(candidate)) throw new TypeError("Invalid client state envelope")
-    const envelope = candidate as Record<string, unknown>
-    c
-```
-
-### Core Architecture Module: `packages/electron-app/electron/main/client-state-file-drafts.ts`
-```
-import { open } from "node:fs/promises"
-import { MAX_FILE_DRAFT_BYTES, changeWorkspaceFileDrafts, normalizeWorkspaceFileDrafts } from "../../../ui/src/stores/workspace-file-drafts-codec"
-import { hasErrorCode } from "./client-state-process"
-
-// Calls run on the profile manager's write queue. Holds outlive window-record removal.
-export class ClientStateFileDrafts {
-  private readers = new Map<string, Set<string>>()
-
-  constructor(private readonly path: string) {}
-
-  release(windowId: string): void {
-    this.readers.delete(windowId)
-  }
-
-  private retain(windowId: string, key: string): void {
-    const keys = this.readers.get(windowId) ?? new Set<string>()
-    keys.add(key)
-    this.readers.set(windowId, keys)
-  }
-
-  private async read() {
-    const file = await open(this.path, "r").catch(error => {
-      if (!hasErrorCode(error, "ENOENT")) throw error
-      return null
-    })
-    if (!file) return []
-    try {
-      const buffer = Buffer.alloc(MAX_FILE_DRAFT_BYTES + 1)
-      const { bytesRead } = await file.read(buffer, 0, buffer.length, 0)
-      if (bytesRead > MAX_FILE_DRAFT_BYTES) return []
-      try { return normalizeWorkspaceFileDrafts(JSON.parse(buffer.toString("utf8", 0, bytesRead))) } catch { return [] }
-    } finally { await file.close() }
-  }
-
-  async load(windowId: string, key: unknown, assertCurrent: () => Promise<void>) {
-    const drafts = await this.read()
-    await assertCurrent()
-    if (key === undefined) return drafts
-    const found = drafts.filter(row => row.key === key)
-    if (found.length && typeof key === "string") this.retain(windowId, key)
-    return found
-  }
-
-  async save(raw: unknown, windowId: string, restoreEnabled: boolean, assertCurrent: () => Promise<void>,
-    write: (path: string, contents: string) => Promise<void>, isCurrentRenderer: () => boolean,
-  ): Promise<boolean> {
-    if (!raw || typeof raw !== "object") return false
-    const { key, draft, expected } = raw as { key?: unknown; draft?: unknown; expected?: { fingerprint?: unknown; text?: unknown } | null }
-    if (typeof key !== "string" || (draft !== null && (!draft || typeof draft !== "object"))
-      || (expected !== null && (!expected || typeof expected !== "object"))) return false
-    const value = draft === null ? null : draft as { fingerprint: string; text: string }
-    if (value !== null && !restoreEnabled) return false
-    const drafts = await this.read()
-    await assertCurrent()
-    const previous = drafts.find(row => row.key === key)
-    if (!value) {
-      this.readers.get(windowId)?.delete(key)
-      if (Array.from(this.readers.values()).some(keys => keys.has(key))) return true
-    }
-    if (previous?.fingerprint !== expected?.fingerprint || previous?.text !== expected?.text) return value === null
-    const next = changeWorkspaceFileDrafts(drafts, key, value)
-    if (!next) return false
-    await write(this.path, JSON.stringify(next))
-    if (value && isCurrentRenderer()) this.retain(windowId, key)
-    return true
-  }
-}
-
-```
-
-### Core Architecture Module: `packages/electron-app/electron/main/client-state-ipc.ts`
-```
-import type { BrowserWindow, IpcMainInvokeEvent } from "electron"
-import type { ClientStateManager } from "./client-state"
-import { shouldResetRendererAccessTokenForNavigation } from "./client-state-navigation"
-import { isAllowedRendererOrigin } from "./renderer-origin"
-
-interface IPCRegistrar {
-  handle(channel: string, listener: (event: IpcMainInvokeEvent, ...args: unknown[]) => unknown): void
-}
-
-function validateSender(event: IpcMainInvokeEvent, mainWindow: BrowserWindow | null, allowedOrigins: string[]) {
-  if (
-    !mainWindow ||
-    mainWindow.isDestroyed() ||
-    event.sender !== mainWindow.webContents ||
-    event.senderFrame !== mainWindow.webContents.mainFrame
-  ) {
-    throw new Error("Client state IPC is only available to the local main window")
-  }
-
-  const currentUrl = mainWindow.webContents.getURL()
-  if (
-    !isAllowedRendererOrigin(currentUrl, allowedOrigins) ||
-    !isAllowedRendererOrigin(event.senderFrame.url, allowedOrigins) ||
-    new URL(currentUrl).origin !== new URL(event.senderFrame.url).origin
-  ) {
-    throw new Error("Client state IPC is not available to the current renderer origin")
-  }
-}
-
-export function setupClientStateIPC(
-  ipcMain: IPCRegistrar,
-  clientState: ClientStateManager,
-  resolveWindow: (sender: IpcMainInvokeEvent["sender"]) => { id: string; window: BrowserWindow; persisted?: boolean } | undefined,
-  getAllowedOrigins: (window: BrowserWindow | null) => string[],
-) {
-  const validate = (event: IpcMainInvokeEvent) => {
-    const record = resolveWindow(event.sender)
-    const window = record?.window ?? null
-    validateSender(event, window, getAllowedOrigins(window))
-    return record!
-  }
-  const handle = (
-    channel: string,
-    operation: (argument: unknown, token: unknown, windowId: string) => unknown,
-  ) => ipcMain.handle(channel, async (event, token: unknown, argument: unknown) => {
-    const { id: windowId, persisted } = validate(event)
-    if (persisted === false) throw new Error("Client state persistence is unavailable for this window")
-    clientState.assertRendererAccessToken(token, windowId)
-    return operation(argument, token, windowId)
-  })
-
-  ipcMain.handle("client-state:claimAccess", async (event, token: unknown) => {
-    const record = validate(event)
-    return record.persisted === false ? false : clientState.claimClientStateAccess(token, record.id)
-  })
-  handle("client-state:load", (_argument, token, windowId) => clientState.loadClientStateForRenderer(windowId, token))
-  handle("client-state:save", (snapshot, token, windowId) => clientState.saveClientState(snapshot, token, windowId))
-  handle("client-state:loadFileDrafts", (key, token, windowId) => clientState.loadFileDrafts(token, windowId, key))
-  handle("client-state:saveFileDraft", (change, token, windowId) => clientState.saveFileDraft(change, token, windowId))
-  handle("client-state:commitPartitions", (payload, token, windowId) => clientState.commitClientStatePartitions(payload, token, windowId))
-  handle("client-state:loadPartition", (key, token, windowId) => clientState.loadClientStatePartition(key, token, windowId))
-  handle("client-state:setRestoreEnabled", (enabled, token, windowId) => {
-    if (typeof enabled !== "boolean") throw new Error("Restore enabled must be a boolean")
-    return clientState.setRestoreEnabled(enabled, token, windowId)
-  })
-  handle("client-state:clear", (_argument, token, windowId) => clientState.clearClientState(token, windowId))
-
-  return (window: BrowserWindow): void => {
-    const webContents = window.webContents
-    const attached = resolveWindow(webContents)
-    webContents.on("did-navigate", (_event, url) => {
-      const record = resolveWindow(webContents)
-      if (record && record.persisted !== false && shouldResetRendererAccessTokenForNavigation(
-        url,
-        false,
-        true,
-        (target) => isAllowedRendererOrigin(target, getAllowedOrigins(window)),
-      )) {
-        clientState.resetRendererAccessToken(record.id)
+/** A scripted page over the fixture's nodes: boxes per node, an overlay over node 13, select failures. */
+function scripted(nodes: SemanticNode[], log: unknown[]) {
+  const box = (node: number) => node === 14 ? undefined : { x: 20 + (node % 7) * 100, y: 40 + node * 20, w: 80, h: 16 }
+  return async (operation: PageOperation): Promise<Record<string, unknown>> => {
+    log.push(operation)
+    switch (operation.op) {
+      case "tree": return { nodes }
+      case "resolve": if (operation.node === 999) throw new Error("No node with given id"); return { handle: `h${operation.node}` }
+      case "geometry": { const b = box(operation.node); return { quads: b ? [[b.x, b.y, b.x + b.w, b.y, b.x + b.w, b.y + b.h, b.x, b.y + b.h]] : [] } }
+      case "viewport": return { width: 800, height: 600 }
+      case "hit-test": { const node = [10, 11, 12, 13, 15, 16].find(id => { const b = box(id)!; return operation.x >= b.x && operation.x < b.x + b.w && operation.y >= b.y && operation.y < b.y + b.h })
+        return node === 13 ? { node: 11 } : node === undefined ? {} : { node } }
+      case "call": {
+        const handle = operation.handle
+        switch (operation.function) {
+          case "option-click": return handle === "h15" ? { value: ["Pro"] } : handle === "h14" ? { exception: "Error: codenomad:is-select\n    at <anonymous>" } : { value: null }
+          case "field": return { handle: `f${handle}` }
+          case "prepare": return handle === "fh16" ? { value: "append" } : handle === "fh10" ? { exception: "Error: codenomad:not-text" } : { value: "insert" }
+          case "read-value": return { value: "typed" }
+          case "select": return handle === "h13" ? { exception: "Error: codenomad:no-option:Gold" } : { value: ["Pro"] }
+          case "receives": return { value: 'div "Overlay"' }
+          case "describe": return { value: 'textbox "Name"' }
+          case "active-element": return { handle: "active" }
+          case "document-root": return { handle: "document" }
+          case "contains": return { value: (operation.args[0] as string) === "Save" }
+          case "input-acceptance": return { value: { inputDelayMs: 0 } }
+          case "mark-input": return { value: 1_700_000_000.5 }
+          case "unmark-input": return { value: true }
+          case "focus": return handle === "h10" ? { exception: "Error: codenomad:unfocusable" } : { value: null }
+          default: return { value: null }
+        }
       }
-    })
-    const resetDestroyedRenderer = () => {
-      if (attached && attached.persisted !== false) clientState.resetRendererAccessToken(attached.id)
+      default: return {}
     }
-    webContents.on("render-process-gone", resetDestroyedRenderer)
-    webContents.on("destroyed", resetDestroyedRenderer)
   }
 }
 
+const ACTIONS: RefAction[] = [
+  { action: "click", ref: "e11" }, { action: "click", ref: "e11", button: "right" }, { action: "click", ref: "e14" }, { action: "click", ref: "e15" },
+  { action: "click", ref: "e13" }, { action: "click", ref: "e999" }, { action: "type", ref: "e12", text: "abc", clear: true },
+  { action: "type", ref: "e12", text: "", clear: true }, { action: "type", ref: "e16", text: "7", clear: false }, { action: "type", ref: "e10", text: "x", clear: true },
+  { action: "select", ref: "e14", values: ["Pro"] }, { action: "select", ref: "e13", values: ["Gold"] }, { action: "hover", ref: "e12" }, { action: "hover", ref: "e14" },
+  { action: "drag", ref: "e11", to: "e12" }, { action: "scroll", direction: "down", amount: 300 }, { action: "scroll", ref: "e12", direction: "left", amount: 40 },
+  { action: "press", key: "Control+K" }, { action: "press", key: "Enter", ref: "e12" }, { action: "press", key: "a", ref: "e10" },
+  { action: "wait", text: "Save", gone: false, timeout: 0 }, { action: "wait", text: "Save", gone: true, timeout: 0 }, { action: "wait", text: "Other", gone: false, timeout: 0 },
+]
+
+export async function engineCases() {
+  const all = pages()
+  const snapshots = SNAPSHOTS.map(([page, options]) => {
+    const nodes = semanticTree(all[page])
+    try {
+      const { text, collapsed } = renderSnapshot(snapshotTree(nodes), id => `e${id}`, options)
+      return { page, options, text, collapsed }
+    } catch (error) { return { page, options, error: (error as Error).message } }
+  })
+  const keys = CHORDS.flatMap(chord => (["win32", "darwin"] as const).map(platform => {
+    try { return { chord, platform, events: keyChord(chord, platform) } } catch (error) { return { chord, platform, error: (error as Error).message } }
+  }))
+  const nodes = semanticTree(all.fixture)
+  const actions = []
+  for (const mark of [true, false]) for (const action of ACTIONS) {
+    const log: unknown[] = []
+    const send = scripted(nodes, log)
+
 ```
 
-### Core Architecture Module: `packages/electron-app/electron/main/client-state-navigation.ts`
+### Core Architecture Module: `packages/opencode-plugins/src/opencode/desktop-plugin-lifecycle.ts`
 ```
-import type { BrowserWindow } from "electron"
-import type { ClientStateManager } from "./client-state"
-import { flushRendererClientStateBeforeShutdown } from "./renderer-client-state-flush"
-import { SerializedLifecycle } from "./serialized-lifecycle"
+import { readFile } from "node:fs/promises"
+import { installDesktopPluginPresence, type DesktopPluginFeature, type DesktopPluginPaths } from "./desktop-plugin-installation"
+import type { ServiceConnection } from "../workspaces/opencode-service"
+import { isReadinessDirectory, READINESS_WAIT_MS } from "./desktop-plugin-readiness"
+import { awaitNativePlugin } from "./plugin-activation"
 
-interface ClientStateNavigationDependencies {
-  clientStateManager: Pick<ClientStateManager, "isPrimary">
-  isTrustedOrigin(url: string): boolean
-  reportFlushError(error: unknown): void
-  lifecycle?: SerializedLifecycle
+export interface DesktopPluginReadinessTarget {
+  connection: ServiceConnection
+  location: { readonly directory: string }
+  signal: AbortSignal
+  deadlineAt?: number
+  /** Caller has already authorized this exact Location. Recheck captured
+   * workspace/placement identity and authority before every new admission. */
+  assertCurrent(): void
 }
 
-export class ClientStateNavigationController {
-  private readonly lifecycle: SerializedLifecycle
-  private generation = 0
+function abortable<T>(pending: Promise<T>, signal: AbortSignal): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const abort = () => reject(signal.reason)
+    signal.addEventListener("abort", abort, { once: true })
+    pending.then(resolve, reject).finally(() => signal.removeEventListener("abort", abort))
+    if (signal.aborted) { signal.removeEventListener("abort", abort); abort() }
+  })
+}
+
+const readPayload = (feature: DesktopPluginFeature, file: string) => {
+  const dir = file === "plugin.mjs" && (feature === "codenomad" || feature === "missions") ? "codenomad" : feature
+  return readFile(new URL(`../plugins/${dir}/${file}`, import.meta.url))
+    .catch((error: NodeJS.ErrnoException) => {
+      if (error.code !== "ENOENT") throw error
+      return readFile(new URL(`../../dist/plugins/${dir}/${file}`, import.meta.url))
+    })
+}
+
+type PreparedPlugin = { commit(): void; release(): Promise<void> }
+type Presence = Awaited<ReturnType<typeof installDesktopPluginPresence>>
+type Installation = {
+  claims: Map<symbol, () => void>
+  committed: boolean
+  pending: Promise<Presence>
+  closing?: Promise<void>
+}
+
+// One backend lease per namespace. Temporary claims keep overlapping connection
+// attempts independent; only successful preparation retains the backend lease.
+export class DesktopPluginLifecycle {
+  private readonly installations = new Map<string, Installation>()
+  private latest?: Installation
+  private readonly connections = new WeakMap<ServiceConnection, Installation>()
+  private stopped = false
+  private leaseContent = ""
 
   constructor(
-    private readonly window: BrowserWindow,
-    private readonly dependencies: ClientStateNavigationDependencies,
-  ) {
-    this.lifecycle = dependencies.lifecycle ?? new SerializedLifecycle()
+    private readonly feature: DesktopPluginFeature,
+    private readonly readBundle = () => readPayload(feature, "plugin.mjs"),
+  ) {}
+
+  async start(paths: DesktopPluginPaths): Promise<void> {
+    const prepared = await this.prepare(paths, () => {})
+    try { prepared.commit() }
+    finally { await prepared.release() }
   }
 
-  navigate(operation: (window: BrowserWindow, generation: number) => void | Promise<void>): Promise<void> {
-    const generation = ++this.generation
-    if (this.lifecycle.stopped) return Promise.resolve()
-    return this.lifecycle.enqueue(() => this.performNavigation(operation, generation))
-  }
-
-  isCurrent(generation: number): boolean {
-    return generation === this.generation
-  }
-
-  private async performNavigation(
-    operation: (window: BrowserWindow, generation: number) => void | Promise<void>,
-    generation: number,
-  ): Promise<void> {
-    const { window } = this
-    if (this.lifecycle.stopped || window.isDestroyed() || window.webContents.isDestroyed()) return
-    const flush = (phase: "navigation" | "navigation-cancel") => flushRendererClientStateBeforeShutdown(
-      window,
-      this.dependencies.clientStateManager.isPrimary,
-      this.dependencies.isTrustedOrigin,
-      undefined,
-      phase,
-      phase === "navigation-cancel",
-    )
-    const cancel = async () => { await flush("navigation-cancel").catch(this.dependencies.reportFlushError) }
-
-    try {
-      await flush("navigation")
-    } catch (error) {
-      this.dependencies.reportFlushError(error)
-      await cancel()
-      return
+  async prepare(paths: DesktopPluginPaths, assertCurrent: () => void, connection?: ServiceConnection): Promise<PreparedPlugin> {
+    const check = () => {
+      if (this.stopped) throw new Error("Desktop plugin lifecycle has stopped")
+      assertCurrent()
     }
-
-    if (this.lifecycle.stopped || window.isDestroyed() || window.webContents.isDestroyed()) return cancel()
-    try { await operation(window, generation) } catch (error) {
-      await cancel()
+    check()
+    const key = paths.config
+    const claim = Symbol()
+    let entry = this.installations.get(key)
+    if (!entry) {
+      const claims = new Map<symbol, () => void>()
+      const current = (): void => {
+        if (this.stopped) throw new Error("Desktop plugin lifecycle has stopped")
+        for (const validate of claims.values()) {
+          try { validate(); return } catch { /* Another attempt may still own this installation. */ }
+        }
+        throw new Error("Desktop plugin preparation is no longer current")
+      }
+      entry = {
+        claims, committed: false,
+        pending: Promise.resolve().then(async () => {
+          current()
+          const bundle = await this.readBundle()
+          current()
+          return installDesktopPluginPresence(this.feature, bundle, paths, current, () => this.leaseContent)
+        }),
+      }
+      this.installations.set(key, entry)
+      const installation = entry
+      void entry.pending.catch(() => {
+        if (this.installations.get(key) === installation) this.installations.delete(key)
+      })
+    }
+    const installation = entry
+    installation.claims.set(claim, check)
+    const release = async () => {
+      installation.claims.delete(claim)
+      if (installation.committed || installation.claims.size) return
+      if (this.installations.get(key) === installation) this.installations.delete(key)
+      await this.close(installation)
+    }
+    try {
+      await installation.pending
+      check()
+      return {
+        commit: () => {
+          check(); installation.committed = true; this.latest = installation
+          if (connection) this.connections.set(connection, installation)
+        },
+        release,
+      }
+    } catch (error) {
+      await release()
       throw error
     }
-    if (!this.isCurrent(generation)) await cancel()
+  }
+
+  /**
+   * No argument: bounded startup marker wait. Targeted: fresh observed pruning
+   * registration for an already-authorized Location, failing closed on timeout.
+   */
+  async ready(target?: DesktopPluginReadinessTarget): Promise<void> {
+    if (!target) {
+      await this.latest?.pending.then(presence => presence.ready, () => undefined)
+      return
+    }
+    const { connection, assertCurrent } = target
+    const location = { directory: target.location.directory }
+    if (Object.keys(target.location).join(",") !== "directory" || !isReadinessDirectory(location.directory)) throw new Error("Invalid readiness Location")
+    const controller = new AbortController()
+    const signal = AbortSignal.any([target.signal, controller.signal])
+    const deadlineAt = Math.min(Date.now() + READINESS_WAIT_MS, target.deadlineAt ?? Infinity)
+    const check = () => {
+      signal.throwIfAborted()
+      if (Date.now() >= deadlineAt) throw new Error("Pruning Location readiness timed out or unsupported")
+      if (this.stopped) throw new Error("Desktop plugin lifecycle has stopped")
+      connection.assertCurrent()
+      assertCurrent()
+    }
+    check()
+    const timer = setTimeout(() => controller.abort(new Error("Pruning Location readiness timed out or unsupported")),
+      Math.max(0, deadlineAt - Date.now()))
+    try {
+      const installation = this.connections.get(connection)
+      if (!installation || installation.closing || (this.feature !== "codenomad" && this.feature !== "session-pruning")) {
+        throw new Error("Pruning presence unavailable for captured connection")
+      }
+      const presence = await abortable(installation.pending, signal)
+      check()
+      const pluginId = this.feature === "codenomad" ? "codenomad" : "codenomad-session-pruning"
+      await awaitNativePlugin(connection.client, pluginId, location, signal, check)
+      check()
+      await presence.prepare(location.directory, signal, check, deadlineAt)
+      check()
+    } finally { controller.abort(); clearTimeout(timer) }
+  }
+
+  /**
+   * Backend state carried by every lease this lifecycle retains, one per
+   * namespace. Pending and later installations are created with it; settles once
+   * each existing lease has attempted its rewrite (a failure retries at its next heartbeat).
+   */
+  async setLeaseContent(content: string): Promise<void> {
+    this.leaseContent = content
+    await Promise.all([...this.installations.values()].map(installation =>
+      installation.pending.then(presence => presence.sync(), () => {})))
+  }
+
+  private close(installation: Installation): Promise<void> {
+    return installation.closing ??= installation.pending.then(dispose => dispose(), () => {})
+  }
+
+  async stop(): Promise<void> {
+    this.stopped = true
+    const pending = [...this.installations.values()].map(installation => this.close(installation))
+    this.installations.clear()
+    await Promise.all(pending)
   }
 }
 
-export function shouldResetRendererAccessTokenForNavigation(
-  url: string,
-  isInPlace: boolean,
-  isMainFrame: boolean,
-  isTrustedOrigin: (url: string) => boolean,
-): boolean {
-  return isMainFrame && !isInPlace && isTrustedOrigin(url)
+// Commit feature claims together. A failed/stale attempt relinquishes only
+// its new claims, never another attempt's committed lease or another backend's.
+export async function prepareDesktopPluginPresence(
+  paths: DesktopPluginPaths,
+  assertCurrent: () => void,
+  lifecycles: { pruning: DesktopPluginLifecycle; automation?: DesktopPluginLifecycle; missions?: DesktopPluginLifecycle; memory?: DesktopPluginLifecycle },
+  connection?: ServiceConnection,
+): Promise<void> {
+  const prepared: PreparedPlugin[] = []
+  try {
+    assertCurrent()
+    prepared.push(await lifecycles.pruning.prepare(paths, assertCurrent, connection))
+    assertCurrent()
+    if (lifecycles.automation) prepared.push(await lifecycles.automation.prepare(paths, assertCurrent))
+    assertCurrent()
+    if (lifecycles.missions) prepared.push(await lifecycles.missions.prepare(paths, assertCurrent))
+    assertCurrent()
+    if (lifecycles.memory) prepared.push(await lifecycles.memory.prepare(paths, assertCurrent))
+    assertCurrent()
+    for (const entry of prepared) entry.commit()
+  } finally {
+    await Promise.all(prepared.map(entry => entry.release()))
+  }
 }
 
+```
+
+### Core Architecture Module: `packages/opencode-plugins/src/workspaces/service-state.ts`
+```
+import { isIP } from "node:net"
+
+export function assertLoopbackServiceUrl(value: string): URL {
+  const url = new URL(value)
+  if (url.protocol !== "http:" && url.protocol !== "https:") {
+    throw new Error(`Unsupported OpenCode service protocol: ${url.protocol}`)
+  }
+  if (url.hostname === "0.0.0.0") url.hostname = "127.0.0.1"
+  const hostname = url.hostname.replace(/^\[|\]$/g, "").toLowerCase()
+  const ipVersion = isIP(hostname)
+  const loopback = hostname === "localhost"
+    || (ipVersion === 4 && hostname.startsWith("127."))
+    || (ipVersion === 6 && (hostname === "::1" || hostname.startsWith("::ffff:127.")))
+  if (!loopback) throw new Error(`OpenCode service endpoint must be loopback: ${url.hostname}`)
+  return url
+}
+
+```
+
+### Core Architecture Module: `packages/rune-app/fixtures/launcher-worker-guard.mjs`
+```
+export function needsOwnedWindowsWorker(argv, platform = process.platform) {
+  if (platform !== 'win32' || argv.includes('--owned-mobile-worker')) return false
+  return argv.includes('--web-android')
+    || argv.includes('--web-mobile-more-actions')
+    || argv.includes('--web-mobile')
+    || argv.includes('--web-keyboard-viewport')
+    || argv.includes('--web-mobile-drawers')
+    || argv.includes('--web-subsessions')
+}
+
+```
+
+### Core Architecture Module: `packages/rune-app/src/agent/worker.rs`
+```
+use super::{CatalogJob, Job, PendingJob, Result};
+#[cfg(test)]
+use crate::agent_api::Snapshot;
+use crate::{agent_api::Action, backend::Backend};
+use codenomad_client::{Receiver, Sender, bounded};
+
+pub struct Handle {
+    pub(super) connection: Option<codenomad_client::http::Http>,
+    pub(super) workspace_id: Option<String>,
+    pub(super) session_id: String,
+    pub(super) jobs: Sender<Job>,
+    pub(super) permissions: Sender<PendingJob>,
+    pub(super) permission_mutations: Option<Sender<PendingJob>>,
+    pub(super) forms: Sender<PendingJob>,
+    pub(super) session_forms: Option<Sender<u64>>,
+    pub(super) form_mutations: Option<Sender<PendingJob>>,
+    pub(super) catalog: Sender<CatalogJob>,
+    pub(super) stop: Sender<()>,
+    pub(super) results: Receiver<Result>,
+}
+#[cfg(test)]
+impl Handle {
+    pub(crate) fn test_with_jobs() -> (Self, Receiver<Job>, impl Fn(Snapshot, u64)) {
+        let (jobs_tx, jobs_rx) = bounded(8);
+        let (stop_tx, _) = bounded(1);
+        let (results_tx, results_rx) = bounded(1);
+        (
+            Self::test(jobs_tx, stop_tx, results_rx),
+            jobs_rx,
+            move |snapshot, generation| {
+                assert!(
+                    results_tx
+                        .try_send(Result::Act(true, snapshot, None, generation))
+                        .is_ok()
+                );
+            },
+        )
+    }
+    pub(crate) fn test_with_stop() -> (Self, Receiver<()>) {
+        let (jobs, _) = bounded(1);
+        let (stop, stop_rx) = bounded(2);
+        let (_, results) = bounded(1);
+        (Self::test(jobs, stop, results), stop_rx)
+    }
+    #[cfg(test)]
+    pub(crate) fn test_connected_for_session(session_id: &str) -> (Self, Box<dyn std::any::Any>) {
+        let (jobs, jobs_rx) = bounded(8);
+        let (permissions, perms_rx) = bounded(8);
+        let (forms, forms_rx) = bounded(8);
+        let (session_forms, session_forms_rx) = bounded(8);
+        let (catalog, catalog_rx) = bounded(8);
+        let (stop, stop_rx) = bounded(1);
+        let (results_tx, results) = bounded(4);
+        let handle = Self {
+            connection: None,
+            workspace_id: None,
+            session_id: session_id.to_owned(),
+            jobs,
+            permissions,
+            permission_mutations: None,
+            forms,
+            session_forms: Some(session_forms),
+            form_mutations: None,
+            catalog,
+            stop,
+            results,
+        };
+        (
+            handle,
+            Box::new((
+                jobs_rx,
+                perms_rx,
+                forms_rx,
+                session_forms_rx,
+                catalog_rx,
+                stop_rx,
+                results_tx,
+            )),
+        )
+    }
+
+    #[cfg(test)]
+    pub(crate) fn test_for_session(session_id: &str) -> Self {
+        let (jobs, _) = bounded(1);
+        let (stop, _) = bounded(1);
+        let (_, results) = bounded(1);
+        let mut handle = Self::test(jobs, stop, results);
+        handle.session_id = session_id.to_owned();
+        handle
+    }
+    pub(super) fn test(jobs: Sender<Job>, stop: Sender<()>, results: Receiver<Result>) -> Self {
+        let (permissions, _) = bounded(1);
+        let (forms, _) = bounded(1);
+        let (catalog, _) = bounded(1);
+        Self {
+            connection: None,
+            workspace_id: None,
+            session_id: String::new(),
+            jobs,
+            permissions,
+            permission_mutations: None,
+            forms,
+            session_forms: None,
+            form_mutations: None,
+            catalog,
+            stop,
+            results,
+        }
+    }
+}
+impl std::fmt::Debug for Handle {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("SessionControls")
+    }
+}
+
+pub fn start(backend: Backend, wake: rune::Waker) -> Handle {
+    start_with_catalog(backend, wake, None)
+}
+
+pub(super) fn start_with_catalog(
+    backend: Backend,
+    wake: rune::Waker,
+    catalog: Option<Sender<CatalogJob>>,
+) -> Handle {
+    let (jobs, rx) = bounded(1);
+    let (permissions, prx) = bounded(1);
+    let (permission_mutations, mutations) = bounded(1);
+    let (forms, frx) = bounded(1);
+    let (session_forms, sfrx) = bounded::<u64>(1);
+    let (form_mutations, fmrx) = bounded(1);
+    let (stop, srx) = bounded(1);
+    let (out, results) = bounded(16);
+    let connection = Some(backend.client.clone());
+    let workspace_id = Some(backend.workspace.clone());
+    let session_id = backend.session.clone();
+    let b = backend.clone();
+    let w = wake.clone();
+    let o = out.clone();
+    crate::platform::spawn(async move {
+        while srx.recv().await.is_ok() {
+            if o.send(Result::Stop(b.interrupt().await.is_ok()))
+                .await
+                .is_err()
+            {
+                break;
+            }
+            w();
+        }
+    });
+    let b = backend.clone();
+    let w = wake.clone();
+    let o = out.clone();
+    crate::platform::spawn(async move {
+        while let Ok(job) = prx.recv().await {
+            match job {
+                PendingJob::PermissionDetail(target_session, id, generation) => {
+                    let (b, o, w) = (b.clone(), o.clone(), w.clone());
+                    crate::platform::spawn(async move {
+                        let detail = b
+                            .permission_detail_for(target_session.as_deref(), &id)
+                            .await
+                            .ok();
+                        let _ = o
+                            .send(Result::PermissionDetail(id, generation, detail))
+                            .await;
+                        w();
+                    });
+                }
+                PendingJob::Read(generation) => {
+                    if o.send(Result::Permissions(
+                        b.permissions_snapshot().await,
+                        generation,
+                    ))
+                    .await
+                    .is_err()
+                    {
+                        break;
+                    }
+                    w();
+                }
+                PendingJob::ReadSession(target_session, generation) => {
+                    let own_snapshot = b.permissions_snapshot().await;
+                    let target_snapshot = b.permissions_snapshot_for(&target_session).await;
+                    if o.send(Result::ExternalSessionPermissions(
+                        target_session,
+                        own_snapshot,
+                        target_snapshot,
+                        generation,
+                    ))
+                    .await
+                    .is_err()
+                    {
+                        break;
+                    }
+                    w();
+                }
+                PendingJob::Act(..) | PendingJob::ReconcileFormOwner(..) => continue,
+            }
+        }
+    });
+    let b = backend.clone();
+    let w = wake.clone();
+    let o = out.clone();
+    crate::platform::spawn(async move {
+        while let Ok(PendingJob::Act(action, generation)) = mutations.recv().await {
+            let external_target = match &action {
+                Action::Permission(id, _, _, _, Some(target_session)) => {
+                    Some((id.clone(), target_session.clone()))
+                }
+                _ => None,
+            };
+            let ok = b.agent_action(&action).await.is_ok();
+            let own_snapshot = b.permissions_snapshot().await;
+            let external = match external_target {
+                Some((id, target_session)) => {
+                    let target_snapshot = b.permissions_snapshot_for(&target_session).await;
+                    Some((id, target_session, target_snapshot))
+                }
+                None => None,
+            };
+            if o.send(Result::ActPermission(
+                ok,
+                external,
+                own_snapshot,
+                generation,
+            ))
+            .await
+            .is_err()
+            {
+                break;
+            }
+            w();
+        }
+    });
+    let b = backend.clone();
+    let w = wake.clone();
+    let o = out.clone();
+    crate::platform::spawn(async move {
+        while let Ok(generation) = sfrx.recv().await {
+            if o.send(Result::SessionForms(
+                b.session_forms_snapshot().await,
+                generation,
+            ))
+            .await
+            .is_err()
+            {
+                break;
+            }
+            w();
+        }
+    });
+    let b = backend.clone();
+    let w = wake.clone();
+    let o = out.clone();
+    crate::platform::spawn(async move {
+        while let Ok(job) = frx.recv().await {
+            match job {
+                PendingJob::PermissionDetail(..) | PendingJob::ReadSession(..) => continue,
+                PendingJob::Read(generation) => {
+                    if o.send(Result::GlobalForms(
+                        b.global_forms_only_snapshot().await,
+                        generation,
+                    ))
+                    .await
+                    .is_err()
+                    {
+                        break;
+                    }
+                    w();
+                }
+                PendingJob::ReconcileFormOwner(owner, generation) => {
+                    if o.send(Result::FormOwnerReconcile(
+                        b.reconcile_form_owner(&owner).await,
+                        generation,
+                    ))
+                    .await
+                    .is_err()
+                    {
+                        break;
+                    }
+                    w();
+                }
+                PendingJob::Act(action, generation) => {
+                    let outcome = b.agent_form_action(&action).await;
+                    let ok = matches!(outcome, crate::agent_api::FormReplyOutcome::Ok);
+                    if o.send(Result::ActFormOutcome(outcome, generation))
+                        .await
+                        .is_err()
+                    {
+                        break;
+   
+```
+
+### Core Architecture Module: `packages/rune-app/src/chat/queue.rs`
+```
+//! Queued follow-up prompt state, header controls and scoped inbox mutations.
+use super::{document, message_actions, transcript::format_message_timestamp};
+use crate::{
+    Phase, State,
+    backend::Backend,
+    content::Part,
+    platform, screen,
+    strings::{locale, t},
+    transport::Command,
+};
+use codenomad_client::{
+    Receiver, Sender, bounded,
+    inbox::{FenceState, InboxDelta, InboxFence, InboxUnavailable, QueuedPrompt},
+    prompt::Delivery,
+};
+use rune::{El, Tx, col};
+use rune_theme_codenomad::{
+    Space, attachment, form_controls,
+    layout::{self, Layout},
+    markdown::{self, ProseAccent},
+    transcript,
+};
+
+#[cfg(all(test, not(target_arch = "wasm32")))]
+mod tests;
+
+const COPY_FEEDBACK_SECONDS: f64 = 2.0;
+
+#[derive(Default)]
+pub(crate) struct Queue {
+    backend: Option<Backend>,
+    items: Vec<QueuedPrompt>,
+    stale: bool,
+    busy: Option<Job>,
+    saved_edit: Option<String>,
+    copied: Option<(String, f64)>,
+    error: Option<&'static str>,
+    error_item: Option<String>,
+    announce_error: Option<&'static str>,
+    mutation_epoch: u64,
+    pending_sync: Option<u64>,
+    deferred_snapshot: Option<(Vec<QueuedPrompt>, InboxFence)>,
+}
+
+struct Job {
+    owner: Backend,
+    cancel: Sender<()>,
+    returned: Receiver<codenomad_client::history::Result<Outcome>>,
+    suspended: bool,
+    draft_at_start: super::message_actions::DraftSnapshot,
+}
+
+enum Intent {
+    UpdateDelivery { id: String, delivery: Delivery },
+    Edit { id: String, text: String },
+    Remove { id: String },
+}
+
+enum Outcome {
+    UpdatedDelivery { id: String, delivery: Delivery },
+    Edited { id: String, text: String },
+    Removed { id: String },
+}
+
+fn same_conversation(a: &Backend, b: &Backend) -> bool {
+    a.workspace == b.workspace
+        && a.session == b.session
+        && a.client.same_connection(&b.client)
+        && a.session_directory == b.session_directory
+}
+
+impl Queue {
+    pub(super) fn bind(&mut self, backend: Backend) {
+        if !self
+            .backend
+            .as_ref()
+            .is_some_and(|old| same_conversation(old, &backend))
+        {
+            if let Some(job) = self.busy.take() {
+                job.cancel.close();
+            }
+            *self = Self {
+                backend: Some(backend),
+                ..Self::default()
+            };
+        } else {
+            self.backend = Some(backend);
+            self.stale = true;
+            self.mutation_epoch = 0;
+            self.pending_sync = None;
+            self.deferred_snapshot = None;
+        }
+    }
+
+    pub(super) fn suspend(&mut self) {
+        self.stale = true;
+        self.deferred_snapshot = None;
+        if let Some(job) = self.busy.as_mut() {
+            job.suspended = true;
+        }
+    }
+
+    pub(super) fn offline(&mut self) {
+        self.stale = true;
+        self.deferred_snapshot = None;
+        if let Some(job) = self.busy.as_mut() {
+            job.suspended = true;
+        }
+    }
+
+    pub(super) fn clear(&mut self) {
+        if let Some(job) = self.busy.take() {
+            job.cancel.close();
+        }
+        self.items.clear();
+        self.stale = false;
+        self.saved_edit = None;
+        self.copied = None;
+        self.error = None;
+        self.error_item = None;
+        self.announce_error = None;
+        self.mutation_epoch = 0;
+        self.pending_sync = None;
+        self.deferred_snapshot = None;
+    }
+
+    pub(super) fn set_items(&mut self, items: Vec<QueuedPrompt>) -> bool {
+        let was_stale = std::mem::replace(&mut self.stale, false);
+        let cleared_read_error = self.error == Some("promptQueue.error.message");
+        if cleared_read_error {
+            self.error = None;
+            self.error_item = None;
+        }
+        if self.items == items && !was_stale && !cleared_read_error {
+            return false;
+        }
+        self.items = items;
+        true
+    }
+
+    pub(super) fn preview_delta(&self, delta: &InboxDelta) -> Option<Vec<QueuedPrompt>> {
+        let mut next = self.items.clone();
+        match delta {
+            InboxDelta::Upsert(item) => {
+                if let Some(existing) = next.iter_mut().find(|row| row.id == item.id) {
+                    if existing == item {
+                        return None;
+                    }
+                    *existing = item.clone();
+                } else if next.len() < codenomad_client::inbox::MAX_ITEMS {
+                    next.push(item.clone());
+                } else {
+                    return None;
+                }
+            }
+            InboxDelta::Delivery { id, delivery } => {
+                let existing = next.iter_mut().find(|row| row.id == *id)?;
+                if existing.delivery == *delivery {
+                    return None;
+                }
+                existing.delivery = *delivery;
+            }
+            InboxDelta::Removed(id) => {
+                let before = next.len();
+                next.retain(|row| row.id != *id);
+                if next.len() == before {
+                    return None;
+                }
+            }
+        }
+        Some(next)
+    }
+
+    pub(super) fn apply_preview(&mut self, items: Vec<QueuedPrompt>) {
+        self.items = items;
+    }
+
+    pub(super) fn failed(&mut self) {
+        self.stale = true;
+        self.deferred_snapshot = None;
+        self.error = Some("promptQueue.error.message");
+        self.error_item = None;
+        self.announce_error = Some("promptQueue.error.message");
+    }
+
+    fn advance_mutation_epoch(&mut self) -> u64 {
+        self.mutation_epoch = self.mutation_epoch.saturating_add(1);
+        self.pending_sync = Some(self.mutation_epoch);
+        if self
+            .deferred_snapshot
+            .as_ref()
+            .is_some_and(|(_, fence)| fence.sync_epoch() < self.mutation_epoch)
+        {
+            self.deferred_snapshot = None;
+        }
+        self.mutation_epoch
+    }
+
+    pub(crate) fn items(&self) -> &[QueuedPrompt] {
+        &self.items
+    }
+
+    #[cfg(test)]
+    pub(super) fn has_error(&self) -> bool {
+        self.error.is_some()
+    }
+
+    pub(super) fn has_saved_edit(&self) -> bool {
+        self.saved_edit.is_some()
+    }
+
+    pub(crate) fn pending(&self) -> bool {
+        self.busy.is_some()
+    }
+
+    #[cfg(test)]
+    pub(crate) fn is_stale(&self) -> bool {
+        self.stale
+    }
+
+    #[cfg(test)]
+    pub(crate) fn saved_edit(&self) -> Option<&str> {
+        self.saved_edit.as_deref()
+    }
+
+    #[cfg(test)]
+    pub(crate) fn fixture_set(&mut self, backend: Option<Backend>, items: Vec<QueuedPrompt>) {
+        self.backend = backend;
+        self.items = items;
+        self.stale = false;
+        self.saved_edit = None;
+        self.copied = None;
+        self.error = None;
+        self.error_item = None;
+        self.announce_error = None;
+        self.mutation_epoch = 0;
+        self.pending_sync = None;
+        self.deferred_snapshot = None;
+    }
+
+    #[cfg(test)]
+    pub(super) fn fixture_settle_remove(&mut self, id: String) {
+        let backend = self.backend.clone().unwrap_or_else(|| {
+            platform::block_on(Backend::connect("http://127.0.0.1:1/", "")).unwrap()
+        });
+        self.backend = Some(backend.clone());
+        let (cancel, _) = bounded(1);
+        let (tx, returned) = bounded(1);
+        let _ = tx.try_send(Ok(Outcome::Removed { id }));
+        self.busy = Some(Job {
+            owner: backend,
+            cancel,
+            returned,
+            suspended: false,
+            draft_at_start: Default::default(),
+        });
+    }
+}
+
+pub(super) fn available(s: &State) -> bool {
+    matches!(s.phase, Phase::Ready | Phase::Streaming)
+        && !s.screen.is_launcher()
+        && !s.history_detached
+        && !crate::git::placement_unconfirmed(s)
+        && crate::workspace::input_ready(s)
+        && s.reader.as_ref().is_none_or(|reader| !reader.blocks_send())
+        && !s.transcript_display.queue.stale
+        && !s.transcript_display.queue.pending()
+        && s.transcript_display.queue.backend.is_some()
+}
+
+pub(super) fn can_edit(s: &State) -> bool {
+    !s.composer.device.busy() && !s.transcript_display.queue.has_saved_edit()
+}
+
+pub(super) fn pending_row<'a>(s: &'a State, id: &str) -> Option<&'a QueuedPrompt> {
+    if s.history_detached
+        || s.transcript_display
+            .messages
+            .visible(&s.messages)
+            .iter()
+            .any(|row| row.id == id)
+    {
+        return None;
+    }
+    s.transcript_display
+        .queue
+        .items()
+        .iter()
+        .find(|item| item.id == id)
+}
+
+pub(super) fn can_copy(item: &QueuedPrompt) -> bool {
+    !item.text.trim().is_empty()
+}
+
+pub(super) fn is_copied(s: &State, id: &str) -> bool {
+    s.transcript_display
+        .queue
+        .copied
+        .as_ref()
+        .is_some_and(|(copied_id, _)| copied_id == id)
+}
+
+#[derive(Clone, Copy)]
+pub(super) enum Action {
+    Copy,
+    Delivery(Delivery),
+    Edit,
+    Remove,
+}
+
+pub(super) fn invoke(s: &mut State, id: &str, action: Action, tx: &mut Tx) {
+    let Some(item) = pending_row(s, id) else {
+        return;
+    };
+    let intent = match action {
+        Action::Copy => {
+            if can_copy(item) {
+                let source = item.text.clone();
+                s.transcript_display.children.cancel_copy();
+                tx.copy(source);
+                let until = tx.clock() + COPY_FEEDBACK_SECONDS;
+                s.transcript_display.queue.copied = Some((id.to_owned(), until));
+                tx.wake_at(until);
+                s.revision += 1;
+            }
+            return;
+        }
+        Action::Delivery(delivery) if delivery != item.delivery => Intent::UpdateDelivery {
+            id: id.to_owned(),
+            delivery,
+        },
+        Action::Delivery(_) => return,
+        Action::Edit => Intent::Edit {
+            id: id.to_owned(),
+            text: item.text.clone(),
+        },
+        Action::Remove => Intent::Remove { id: id.to_owned() },
+    };
+    start(s, intent);
+}
+
+fn start(s: &mut State, intent: Inte
+```
+
+### Core Architecture Module: `packages/rune-app/src/chat/reader/lifecycle.rs`
+```
+//! Suspend, resume, reconnect, latest, retry and activity transitions.
+
+use super::{ManualProbeWait, Reader, cancel_page, pages, settle_discarded_inbox};
+use crate::{
+    State,
+    chat::reading::{Bookmark, Reading},
+};
+use codenomad_client::recovery::demand::Target;
+use rune::Tx;
+
+impl Reader {
+    pub(in crate::chat) fn resume_from(
+        &mut self,
+        previous: &Self,
+        reading: &Reading,
+        current_width: f32,
+        history_bounds: [f32; 4],
+    ) {
+        let (bookmark, manual_seq) = if previous.defers_scroll() {
+            self.bookmark_width = previous.bookmark_width;
+            self.width_grew_while_deferred = previous.width_grew_while_deferred
+                || (previous.bookmark_width > 0.0
+                    && current_width.is_finite()
+                    && current_width > previous.bookmark_width + 0.5);
+            (previous.bookmark.clone(), previous.resume_manual_seq)
+        } else {
+            self.bookmark_width = current_width;
+            self.width_grew_while_deferred = false;
+            (
+                previous.bookmark_at(reading, history_bounds),
+                Some(reading.manual_scroll_seq()),
+            )
+        };
+        if previous.resuming_oldest() {
+            self.resume_at(bookmark, Target::Oldest);
+        } else {
+            self.resume(bookmark);
+        }
+        self.resume_manual_seq = manual_seq;
+    }
+
+    pub(in crate::chat) fn resume(&mut self, current: Bookmark) {
+        let target = match &current {
+            Bookmark::Latest => Target::Latest,
+            Bookmark::Message { id, .. } => Target::Around(id.clone()),
+        };
+        self.resume_at(current, target);
+    }
+
+    pub(super) fn resume_at(&mut self, current: Bookmark, target: Target) {
+        self.hidden = false;
+        self.parked = false;
+        self.resume_pending = true;
+        self.resume_oldest = matches!(target, Target::Oldest);
+        self.resume_latest = matches!(target, Target::JumpLatest);
+        self.awaiting_anchor = matches!(target, Target::AwaitAnchor);
+        self.pending_scroll = false;
+        self.last_taken = None;
+        self.discard_deferred_sync();
+        self.sync_undo = None;
+        self.awaiting_manual_probe = ManualProbeWait::Idle;
+        self.resume_manual_seq = None;
+        self.reconciled_manual_scroll = false;
+        self.bookmark = current;
+        self.drain();
+        self.generation = self.request.publish(Some(target));
+    }
+
+    pub(crate) fn resuming_latest(&self) -> bool {
+        self.resume_pending && self.resume_latest
+    }
+
+    pub(in crate::chat) fn resuming_oldest(&self) -> bool {
+        self.resume_pending && self.resume_oldest
+    }
+
+    pub(super) fn resume_oldest(&mut self, reading: &Reading) {
+        let manual_seq = reading.manual_scroll_seq();
+        self.resume_at(Bookmark::Latest, Target::Oldest);
+        self.resume_manual_seq = Some(manual_seq);
+    }
+
+    pub(super) fn jump_latest(&mut self, reading: &Reading) {
+        let manual_seq = reading.manual_scroll_seq();
+        self.resume_at(Bookmark::Latest, Target::JumpLatest);
+        self.resume_manual_seq = Some(manual_seq);
+    }
+
+    pub(in crate::chat) fn start_configured_history(&mut self) {
+        self.resume_at(Bookmark::Latest, Target::JumpLatest);
+    }
+
+    pub(in crate::chat) fn restart_resume(&mut self) {
+        let manual_seq = self.resume_manual_seq;
+        if self.resuming_oldest() {
+            self.resume_at(self.bookmark.clone(), Target::Oldest);
+        } else if self.resuming_latest() {
+            self.resume_at(self.bookmark.clone(), Target::JumpLatest);
+        } else {
+            self.resume(self.bookmark.clone());
+        }
+        self.resume_manual_seq = manual_seq;
+    }
+
+    pub(crate) fn release_pending_anchor(&mut self) {
+        if self.resume_pending && self.awaiting_anchor {
+            self.restart_resume();
+        }
+    }
+
+    pub(super) fn resume_watching(&mut self, current: Bookmark, reading: &Reading) {
+        let manual_seq = reading.manual_scroll_seq();
+        self.resume(current);
+        self.resume_manual_seq = Some(manual_seq);
+    }
+
+    pub(super) fn user_scrolled_while_resuming(&self, reading: &Reading) -> bool {
+        self.resume_manual_seq
+            .is_some_and(|seq| reading.manual_scroll_seq() != seq)
+    }
+
+    pub(crate) fn install(&mut self, gap: bool) {
+        self.cached_context_avail = None;
+        self.prefetched = None;
+        self.fast_tail = None;
+        self.fast_tail_preview = false;
+        self.provisional = None;
+        self.provisional_window = None;
+        self.provisional_empty = false;
+        self.cached_preview = false;
+        self.unhydrated_preview = false;
+        self.tail_fallback = None;
+        self.installed = true;
+        self.pending_placement = false;
+        self.cold_initial = false;
+        self.gap = gap;
+        self.parked = false;
+        self.pending_scroll |= self.resume_pending;
+        self.resume_pending = false;
+        self.offline_send = false;
+        self.reconnect_sync_pending = false;
+    }
+
+    pub(crate) fn stream_reconnected(&mut self) {
+        self.offline_send = false;
+    }
+
+    pub(super) fn clear_scroll_restore_state(&mut self) {
+        self.bookmark_width = 0.0;
+        self.width_grew_while_deferred = false;
+        self.resume_manual_seq = None;
+        self.reconciled_manual_scroll = false;
+        self.awaiting_manual_probe = ManualProbeWait::Idle;
+    }
+
+    pub(crate) fn anchor_in_place(&mut self, bookmark: Bookmark) {
+        self.bookmark = bookmark;
+        self.clear_scroll_restore_state();
+        self.pending_scroll = true;
+    }
+
+    pub(crate) fn failed(&mut self) {
+        self.parked = true;
+        self.settling = false;
+        self.offline_send = false;
+        if self.provisional_empty {
+            self.revoke_prefetch();
+        }
+    }
+
+    pub(crate) fn observed_running(&mut self, running: bool, version: u64, was_streaming: bool) {
+        self.settling = !running
+            && !self.independent_status()
+            && (was_streaming || self.settling || self.running() == Some(true));
+        self.activity = Some((running, version));
+    }
+
+    pub(crate) fn running(&self) -> Option<bool> {
+        self.activity.map(|(running, _)| running)
+    }
+
+    pub(crate) fn is_settling(&self) -> bool {
+        self.settling
+    }
+
+    pub(crate) fn activity_after(&self, version: u64) -> bool {
+        self.activity
+            .is_some_and(|(_, observed)| observed > version)
+    }
+
+    pub(crate) fn sync_activity(&mut self, stale: bool, page_running: bool) {
+        self.settling = stale
+            && !self.independent_status()
+            && self.running() == Some(false)
+            && (self.settling || page_running);
+    }
+
+    fn reconnecting(
+        &mut self,
+        reading: &Reading,
+        paging: bool,
+        history_bounds: [f32; 4],
+        stream_lost: bool,
+    ) {
+        self.activity = None;
+        // A settled historical window keeps its page and does not request a live sync.
+        self.reconnect_sync_pending = !self.gap || self.resume_pending;
+        self.settling = false;
+        self.last_taken = None;
+        self.discard_deferred_sync();
+        self.sync_undo = None;
+        if !self.hidden && (self.resume_pending || paging) {
+            if self.resume_pending {
+                self.restart_resume();
+            } else {
+                self.resume_watching(self.bookmark_at(reading, history_bounds), reading);
+            }
+        }
+        if stream_lost {
+            self.offline_send = true;
+        }
+    }
+}
+
+pub(crate) fn reconnecting(s: &mut State, stream_lost: bool) {
+    let history_bounds = s.tool_diff_preferences.history_bounds.get();
+    let preserve_historical_page =
+        s.history_detached && s.transcript_display.timeline.paging.is_some();
+    if let Some(reader) = &mut s.reader {
+        reader.reconnecting(
+            s.transcript_display.reading_mut(),
+            s.paging && !preserve_historical_page,
+            history_bounds,
+            stream_lost,
+        );
+    }
+
+    pages::fail_pending_page(s);
+    s.paging = false;
+}
+
+pub(crate) fn invalidate(s: &mut State) {
+    s.transcript_display
+        .reading_mut()
+        .reset_to_latest(s.revision);
+    if let Some(reader) = &mut s.reader {
+        reader.offline_send = false;
+        reader.bookmark = Bookmark::Latest;
+        if !reader.hidden {
+            reader.resume(Bookmark::Latest);
+        }
+    }
+}
+
+pub(in crate::chat) fn refresh_after_message_action(s: &mut State) {
+    cancel_page(s);
+    s.history_error = false;
+    if let Some(reader) = &mut s.reader {
+        reader.resume(Bookmark::Latest);
+        s.paging = false;
+    } else if let Some(command) = &s.commands {
+        let _ = command.try_send(crate::transport::Command::Latest);
+    }
+}
+
+pub(crate) fn refresh_for_filter_change(s: &mut State) {
+    let filter = crate::settings::window_filter_header(s);
+    if let Some(reader) = &mut s.reader {
+        reader.set_requested_filter(filter);
+        reader.clear_prefetched();
+    }
+    if s.screen.is_launcher()
+        || s.transcript_display.messages.backend().is_none()
+        || !matches!(s.phase, crate::Phase::Ready | crate::Phase::Streaming)
+    {
+        return;
+    }
+    let history_bounds = s.tool_diff_preferences.history_bounds.get();
+    let Some(reader) = &mut s.reader else {
+        return;
+    };
+    if reader.hidden {
+        return;
+    }
+    let visible = reader.has_visible_window();
+    let bookmark = if visible {
+        reader.bookmark_at(s.transcript_display.reading(), history_bounds)
+    } else {
+        reader.bookmark.clone()
+    };
+    cancel_page(s);
+    s.history_error = false;
+    if let Some(reader) = &mut s.reader {
+        if visible {
+            reader.resume_watching(bookmark, s.transcript_display.reading());
+        } else {
+            reader.resume(bookmark);
+        }
+        s.paging = false;
+    }
+}
+
+pub(crate) fn suspend(s: &mut State) {
 ```
 
 
@@ -1454,13 +2039,11 @@ export function shouldResetRendererAccessTokenForNavigation(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1879** (2026-12-03): **[Bug]: message is sned, but still display as queued**
-  *Symptoms*: ### App Variant  Electron  ### CodeNomad Version  .  ### OpenCode Version  .  ### Operating System & Version  .  ### Issue Summary  .  ### Steps to Reproduce  <img width="1608" height="1085" alt="圖片" src="https://github.com/user-attachments/assets/fc9874cc-f24b-4cb8-a6eb-44df12f4b406" />  ### Expected Behavior  .  ### Logs & Screenshots  _No response_  ### Additional Context  _No response_
-  **Post-Mortem & Fix Analysis**:
-  > Thanks. The QUEUED badge was also shown for messages already sent but not yet confirmed by OpenCode, so it could stay after delivery. Fixed in #1912: QUEUED now only marks messages waiting in OpenCode's queue.
+- **Issue #2241** (2026-12-09): **[Bug]: v1.3.0 on Windows fails to start: AssertionError [ERR_ASSERTION]: Method 'QUERY' is not an http method**
+  *Symptoms*: ### App Variant  Tauri  ### CodeNomad Version  1.3.0  ### OpenCode Version  2.4.6  ### Operating System & Version  Windows 11 x64  ### Issue Summary  CodeNomad v1.3.0 on Windows fails to start ("CLI exited early: exit code: 1") because the bundled Fastify server crashes on Node's QUERY HTTP method  ### Steps to Reproduce  1. Install CodeNomad 1.3.0 using the Windows .exe installer. 2. Launch CodeNomad. 3. The app fails with CLI exited early: exit code: 1  ### Expected Behavior  CodeNomad starts normally without crashing on Node's QUERY HTTP method, and all /api/* routes initialize properly.  ### Logs & Screenshots  2026-12-09T10:06:34.372Z [INFO] [app] Starting CodeNomad CLI server options={"host":"127.0.0.1","https":true,"http":true,"httpsPort":9898,"httpPort":9899,"rootDir":"C:\\Users\\User","configPath":"~/.config/codenomad/config.json","unrestrictedRoot":true,"uiStaticDir":"C:\\Users\\User\\AppData\\Local\\CodeNomad\\resources\\server\\public","uiAutoUpdate":true,"uiNoUpdate":false,"launch":false,"authUsername":"codenomad","authCookieName":"codenomad_session_11184_1796810768802","generateToken":true,"dangerouslySkipAuth":false,"hostLocked":false,"remoteControlDisabled":false} 2026-12-09T10:06:36.139Z [ERROR] [app] CLI server crashed err=AssertionError: Method 'QUERY' is not an http method. stack="AssertionError [ERR_ASSERTION]: Method 'QUERY' is not an http method.     at Router.on (C:\Users\User\AppData\Local\CodeNomad\resources\server\node_modules\fastify\node_modules\f
 
-- **Issue #1877** (2026-12-02): **[Bug]: can't cancel quered**
-  *Symptoms*: ### App Variant  Electron  ### CodeNomad Version  .  ### OpenCode Version  .  ### Operating System & Version  .  ### Issue Summary  .  ### Steps to Reproduce  <img width="1442" height="345" alt="圖片" src="https://github.com/user-attachments/assets/e3e86e08-71bd-44c1-86db-17ae53c120fe" />  ### Expected Behavior  .  ### Logs & Screenshots  _No response_  ### Additional Context  _No response_
+- **Issue #2086** (2026-12-11): **CodeNomad fails under load while the OpenCode TUI keeps working**
+  *Symptoms*: ## Summary  When several subagents run at once (builds, tests, reviews), CodeNomad fails in many places at the same time, while the OpenCode TUI on the same service keeps working. The failures stop when the load stops. CodeNomad treats a slow or failed call to OpenCode as a real answer (send not confirmed, tools removed, memory conflict) instead of waiting or retrying.  ## Evidence (Windows, `codenomad-rs` desktop server, shared OpenCode service, 2026-12-08)  Errors in `server.log` per hour (UTC), against the work running at the time:  | Hour | Errors | Load (approximate, from the coordinating conversation) | |---|---|---| | 00 | 89 | 1–2 subagents | | 01 | 321 | 2 subagents | | 02 | 596 | 2–3 subagents (cargo builds and tests) | | 03 | 2,059 | 3–4 subagents (merges, cargo tests, reviews) | | 04 | 694 | 2–3 subagents | | 05 | 117 | 1–2 subagents | | 06–11 | 1–19 | 0–1 subagent |  Most frequent errors that day:  | Count | Status | Source | Message | |---|---|---|---| | 3,188 | 502 | `opencode/mod.rs` | Workspace instance proxy failed | | 138 | 502 | `opencode/proxy/active_sessions.rs` | Workspace instance proxy failed | | 227 | 502 | `worktrees/inventory.rs`, `worktrees/linked.rs` | Native worktree operation could not be verified | | 169 | 502 | `worktrees/inventory/cache/http.rs` | proxy failed / could not be verified | | 64 | 502 | `sessions/receipts/recovery.rs` | Workspace instance proxy failed | | 52 | 502 | `opencode/proxy/mutation.rs` | `opencode_unavailable_before_send
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1477,327 +2060,1583 @@ export function shouldResetRendererAccessTokenForNavigation(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d744db9e` (2026-12-05)
-**Commit Message**: fix(rune): use the patched GLib in the root workspace (#1968)
+### Incident Patch 1: `f9346a25` (2026-12-12)
+**Commit Message**: fix(client,server): handle closed flights, full bounded channels, calendar pagination and allowlist duplicate (#2370)
 
-The Rune root workspace resolves glib 0.18.5 for the GTK/WebKitGTK
-bindings of `codenomad-desktop-webview` straight from crates.io, without
-the `VariantStrIter` out-pointer correction
-([GHSA-wrw7-89jp-8q8g](https://github.com/advisories/GHSA-wrw7-89jp-8q8g),
-RUSTSEC-2024-0429) that the Tauri workspace has applied since #1458.
-Dependabot opened alert #415 for it after the rust branch landed on
-`dev`.
+Fixes four client and server reliability issues in CodeNomad:
 
-This selects the same vendored crate
-(`packages/tauri-app/vendor/glib-0.18.5`, documented in its README)
-through `[patch.crates-io]`. In `Cargo.lock` only the glib entry
-changes: it becomes path-resolved, and every GTK consumer (atk,
-cairo-rs, gdk, gio, gtk, pango, soup3, webkit2gtk, javascriptcore-rs)
-uses it.
+- **Bounded channel backpressure in the agent controller**: preserve
+pending refreshes on `TrySendError::Full` instead of dropping them
+silently across `permissions_sync`, `poll` (session reads and
+`VerifyIdle` requeue via `Attention::requeue_verify_idle`),
+`forms_sync`, and `session` catalog dispatch.
+- **Closed async flights**: match `TryRecvError::Closed` explicitly
+instead of ignoring it with `try_recv().ok()` across
+`settings/integrations/state.rs` (read flight, detail flights, attach
+probe, mutation flight), `settings/opencode/logs.rs`,
+`settings/stats.rs`, `missions/calendars/coordinator.rs`,
+`missions/reader/body_cache.rs`, and `files/document/editor.rs`, so a
+dropped or panicked worker cannot leave spinners or busy locks stuck
+indefinitely.
+- **Mission calendar coordinator pagination**: append and deduplicate
+rows when loading subsequent pages in `CoordinatorChoice::poll` instead
+of overwriting `self.rows` with only the latest page.
+- **Server proxy allowlist duplicate**: remove the redundant `
 
-Validation: `cargo metadata --locked` accepts the lockfile; `cargo tree
--i glib@0.18.5 --target x86_64-unknown-linux-gnu` shows the path crate.
-The crate itself is the one already qualified by the Tauri workspace's
-Linux regression (`tests/glib-variant-str`).
-
-**File**: `Cargo.lock` (modified, +0/-2)
+**File**: `packages/rune-app/src/agent/forms_sync.rs` (modified, +24/-12)
 ```diff
-@@ -1655,8 +1655,6 @@ dependencies = [
- [[package]]
- name = "glib"
- version = "0.18.5"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "233daaf6e83ae6a12a52055f568f9d7cf4671dabb78ff9560ab6da230ce00ee5"
- dependencies = [
-  "bitflags 2.13.2",
-  "futures-channel",
-```
-
-**File**: `Cargo.toml` (modified, +2/-0)
-```diff
-@@ -23,6 +23,8 @@ accesskit_windows = { git = "https://github.com/NeuralNomadsAI/rune", rev = "fdd
- accesskit_atspi_common = { git = "https://github.com/NeuralNomadsAI/rune", rev = "fdd103be393cd9728d16ffdc533f07515abcb329" }
- accesskit_macos = { git = "https://github.com/NeuralNomadsAI/rune", rev = "fdd103be393cd9728d16ffdc533f07515abcb329" }
- sctk-adwaita = { git = "https://github.com/NeuralNomadsAI/rune", rev = "fdd103be393cd9728d16ffdc533f07515abcb329" }
-+# GLib: mutable variant out-pointer correction for the GTK binding family (packages/tauri-app/vendor/README.md).
-+glib = { path = "packages/tauri-app/vendor/glib-0.18.5" }
- 
- [profile.dev]
- debug = 0
-```
-
----
-
-### Incident Patch 2: `7b4fc741` (2026-12-04)
-**Commit Message**: fix(ci): resolve PR Build Validation failures on dev for v1.3.0 (#1954)
-
-Fixes all failing jobs in `PR Build Validation` on `dev` so PR #1889
-(`dev` -> `main`) can turn green for v1.3.0.
-
-### What changed
-- **UI runtime**: cleared `@opencode/client` 2.4.3 SDK anchor history
-stitching before installing bounded or merged single-page windows in
-`opencode-data.ts` while preserving undelivered `session.pending` inbox
-items; guarded missing `client.location.get` and wrapped the lookup
-asynchronously in `loadInstanceProjectMetadata`; re-asserted
-`MissionReader` header demand after mission store recovery; caught
-synchronous Solid batch dispatch errors inside
-`ServerEvents.dispatchBatch`; set `user-select: text` on
-`.toast-history-panel`.
-- **Server runtime**: backported optional chaining on `remoteGate` in
-`http-server.ts` (#1920) so tests and servers without a remote gate do
-not throw 500 `TypeError`s on `directHttpsOrigins` or `publicHost`.
-- **Unit, contract, server, and inventory checks**: removed the obsolete
-`jsonc-parser` bundle check in `native-plugin-build.test.mjs`; moved the
-deferred inventory deadline marker in `mission-panel-inventory.test.ts`
-onto `missionReads`; resynchroniz
-
-**File**: `dev-docs/architecture.md` (modified, +0/-2)
-```diff
-@@ -397,7 +397,6 @@ Run `node --import tsx packages/ui/tests/contracts/backend-async-inventory.ts >
- | `components/mission-selected-actions.tsx` | P | onAdmitted; missionStore.refresh; briefing.ask | Selected Mission view predicate; delegated map/admission/action owner. |
- | `components/tool-call.tsx` | P+DOM | tool header/IO copy; action-menu callbacks; speech toggle/playback | Delegated useSpeech operation owns synthesis; selected tool/header callback owns action; clipboard/renderer/cache/focus stays view-local. |
- | `components/tool-call/output-images.tsx` | P+V | mounted tool image source resolution | Instance/source accessor delegates HTTP, attachment checks and object URL release to createMediaSource; image loading/error presentation remains element-owned. |
--| `components/opencode-setup.tsx`, `components/settings/opencode-update-card.tsx` | C | refreshOpenCodeSetup | Local setup/bootstrap client with setup generation/current predicate. |
- | `components/locale-selector.tsx`, `components/settings/advanced-settings-section.tsx`, `components/settings/chat-settings-section.tsx` | C | updatePreferences | Storage client persists locale, advanced and chat settings. |
- | `components/settings/image-settings-card.tsx`, `components/settings/websearch-settings-card.tsx` | P+C | settings.save | Delegated settings captureBackendOperation/current; durable submitted settings mutation. |
- | `components/settings/saved-remote-servers-card.tsx` | C | connectSavedServer | Delegated probe/proxy/native handoff attempt with retained local client. |
-@@ -439,7 +438,6 @@ Run `node --import tsx packages/ui/tests/contracts/backend-async-inventory.ts >
- | `components/settings/remote-control-settings-section.tsx` | C | load/refresh/poll; start/stop/previews; pairing/create/copy/revoke | Retained local server administration client; view cleanup/current polling state; durable device/control mutations. |
- | `components/settings/sidecars-settings-section.tsx` | C | create/delete SideCar | Retained local SideCar API client; durable server mutation and SideCar reload. |
- | `components/settings/sidecars-direct-https-card.tsx` | C | read serving-backend metadata; set host SideCar HTTPS opt-in | Serving-backend local-request metadata gates the card; the local server preference document queue owns its mutation. Project-backend selection leaves this host-only control unchanged. |
--| `components/settings/opencode-setup-panel.tsx` | C | install/start/restart/reload; explicit check | Local setup client and component lifetime; explicit maintenance retains dialog ownership. |
- | `components/settings/preferences-project-context.ts` | A | backend admission; owner workspace list; coalesced project refresh | Qualified instance key and durable server identity; captureBackendOperation plus view/controller/epoch/disposed/current; scheduler callback signal. Missing and replacement owners stay inactive. |
- | `components/settings/usage-settings-section.tsx` | A | load; owner discovery/cached usage/fresh usage; coalesced event refresh | captureBackendOperation, epoch/disposed/current and signal; verified owner/identity/connection tuple and freshEpoch fence. |
- | `components/settings/useImageSettings.ts` | A+C | load/mutate settings | Captured backend API and raw workspace ID; captureBackendOperation, effect controller/disposed/current, revision and reading/writing/trailing lane; HTTP carries operation.signal; submitted write retains client, publication/follow-up uses A. |
-```
-
-**File**: `packages/server/scripts/native-plugin-build.test.mjs` (modified, +0/-3)
-```diff
-@@ -15,9 +15,6 @@ test("native plugin builds never embed a second Effect runtime or OpenCode adapt
-     const inputs = Object.keys(result.metafile.inputs).map(value => value.replaceAll("\\", "/"))
-     assert.equal(inputs.some(value => /node_modules\/(?:effect|@opencode\/plugin)\//.test(value)), false, entry)
-     assert(result.outputFiles[0].text.includes("desktopPlugin"), entry)
--    if (entry === "missions/managed-owner-plugin") {
--      assert(inputs.some(value => value.endsWith("/jsonc-parser/lib/esm/impl/parser.js")), "The Missions bundle includes the JSONC parser implementation")
--    }
-     if (entry === "session-pruning/desktop-plugin") {
-       assert(result.outputFiles[0].text.includes('name: "session_search"'))
-       assert(result.outputFiles[0].text.includes("codemode: true"))
-```
-
-**File**: `packages/server/src/remote-control/memory-project-remotes.test.ts` (modified, +2/-1)
-```diff
-@@ -190,7 +190,8 @@ test("real A/B project memory retains destination ownership, revisions and clean
+@@ -110,13 +110,19 @@ impl Ui {
+             Some((_, owner)) => PendingJob::ReconcileFormOwner(owner.clone(), generation),
+             None => PendingJob::Read(generation),
+         };
+-        if self.handle.forms.try_send(job).is_ok() {
+-            self.forms_lane.reading = true;
+-            if generation == self.forms_lane.generation {
+-                self.forms_lane.trailing = false;
++        match self.handle.forms.try_send(job) {
++            Ok(()) => {
++                self.forms_lane.reading = true;
++                if generation == self.forms_lane.generation {
++                    self.forms_lane.trailing = false;
++                }
++                self.forms_lane.started = started;
++                self.forms_lane.hint_during_job = false;
++            }
++            Err(error) if error.is_full() => {
++                self.forms_lane.trailing = true;
+             }
+-            self.forms_lane.started = started;
+-            self.forms_lane.hint_during_job = false;
++            Err(_) => {}
+         }
      }
-     for (const destination of destinations) for (const headers of destination.requests) {
-       assert.equal(headers[AUTHORITY], undefined)
--      assert.equal(headers.origin, undefined)
-+      assert.equal(headers.origin, `http://${destination.surface.local}`)
-+      assert.notEqual(headers.origin, caller.headers.origin)
-       assert.notEqual(headers.cookie, caller.headers.cookie)
-       assert.ok(headers.cookie, "the destination requires its privately authenticated session")
+     pub(super) fn reset_forms_followup(&mut self) {
+@@ -136,13 +142,19 @@ impl Ui {
+             return;
+         }
+         let started = codenomad_client::stream::pending_observation();
+-        if tx.try_send(generation).is_ok() {
+-            self.session_forms_reading = true;
+-            if generation == self.forms_lane.generation {
+-                self.session_forms_trailing = false;
++        match tx.try_send(generation) {
++            Ok(()) => {
++                self.session_forms_reading = true;
++                if generation == self.forms_lane.generation {
++                    self.session_forms_trailing = false;
++                }
++                self.session_forms_started = started;
++                self.forms_lane.hint_during_job = false;
++            }
++            Err(error) if error.is_full() => {
++                self.session_forms_trailing = true;
+             }
+-            self.session_forms_started = started;
+-            self.forms_lane.hint_during_job = false;
++            Err(_) => {}
+         }
      }
+ 
 ```
 
-**File**: `packages/server/src/server/http-server.ts` (modified, +5/-5)
+**File**: `packages/rune-app/src/agent/permissions_sync.rs` (modified, +13/-4)
 ```diff
-@@ -301,7 +301,7 @@ export function createHttpServer(deps: HttpServerDeps) {
-       || deps.allowedOrigins?.includes(target.origin) === true
-   })
-   app.addHook("onRequest", (request, reply, done) => {
--    if (guardServerPairRequest(request, reply, remoteGate.directHttpsOrigins?.() ?? [])) return
-+    if (guardServerPairRequest(request, reply, remoteGate?.directHttpsOrigins?.() ?? [])) return
-     if (!gateRemoteRequest(request, reply, requestGate)) done()
-   })
+@@ -9,10 +9,19 @@ impl Ui {
+             Some(target_session) => PendingJob::ReadSession(target_session.clone(), generation),
+             None => PendingJob::Read(generation),
+         };
+-        if self.handle.permissions.try_send(job).is_ok() {
+-            self.permissions_lane.reading = true;
+-            self.permissions_lane.started = started;
+-            self.permissions_lane.hint_during_job = false;
++        match self.handle.permissions.try_send(job) {
++            Ok(()) => {
++                self.permissions_lane.reading = true;
++                if generation == self.permissions_lane.generation {
++                    self.permissions_lane.trailing = false;
++                }
++                self.permissions_lane.started = started;
++                self.permissions_lane.hint_during_job = false;
++            }
++            Err(error) if error.is_full() => {
++                self.permissions_lane.trailing = true;
++            }
++            Err(_) => {}
+         }
+     }
  
-@@ -331,12 +331,12 @@ export function createHttpServer(deps: HttpServerDeps) {
-   })
-   const allowsDirectSource = registerDirectOriginPolicy(app, {
-     meta: deps.serverMeta, allowedOrigins: deps.allowedOrigins, devServerUrl: deps.uiDevServerUrl,
--    publicHost: () => remoteGate.publicHost(), isPreview: isLivePreview,
-+    publicHost: () => remoteGate?.publicHost?.() ?? null, isPreview: isLivePreview,
-   })
-   const backendUiAccess = createBackendUiAccess({
-     enabled: multiBackendEnabled, selfOrigins: getSelfOrigins, allowsDirectSource,
--    publicHost: () => remoteGate.publicHost(),
--    directHttpsOrigins: () => remoteGate.directHttpsOrigins?.() ?? [],
-+    publicHost: () => remoteGate?.publicHost?.() ?? null,
-+    directHttpsOrigins: () => remoteGate?.directHttpsOrigins?.() ?? [],
-   })
-   const remotePrincipals = createRelayPrincipalBinding({
-     auth: deps.authManager, devices: deps.remoteControlManager, local: backendUiAccess.localUiRequest,
-@@ -625,7 +625,7 @@ export function createHttpServer(deps: HttpServerDeps) {
-   } else {
-     setupStaticUi(app, deps.uiStaticDir, uiEntry, deps.authManager, deps.previewManager, proxyLogger, remotePreviewsAllowed,
-       request => isRemoteSocket(request.raw.socket) || request.protocol === "https" ? "https"
--        : verifiedDirectServerOrigin(request, remoteGate.directHttpsOrigins?.() ?? []) ? "either" : "http")
-+        : verifiedDirectServerOrigin(request, remoteGate?.directHttpsOrigins?.() ?? []) ? "either" : "http")
-   }
- 
-   return {
 ```
 
-**File**: `packages/server/src/workspaces/__tests__/git-worktree-config.test.ts` (modified, +1/-1)
+**File**: `packages/rune-app/src/agent/poll.rs` (modified, +12/-4)
 ```diff
-@@ -72,7 +72,7 @@ describe("configured Git checkout roots", () => {
-     git(repo, "config", "extensions.worktreeConfig", "true")
-     const admin = git(linked, "rev-parse", "--absolute-git-dir")
-     writeFileSync(path.join(admin, "HEAD"), "invalid")
--    await assert.rejects(fixtureCatalogue(repo, [repo, linked]), /not a git repository|not a checkout root/i)
-+    await assert.rejects(fixtureCatalogue(repo, [repo, linked]), /not a git repository|not a checkout root|gitfile does not point to a valid repository/i)
-   })
+@@ -17,13 +17,16 @@ impl Ui {
+             self.trailing = Some(self.trailing.unwrap_or(false) || catalog);
+             return;
+         }
+-        if self
++        match self
+             .handle
+             .jobs
+             .try_send(Job::Read(catalog, self.model_generation))
+-            .is_ok()
+         {
+-            self.reading = true
++            Ok(()) => self.reading = true,
++            Err(error) if error.is_full() => {
++                self.trailing = Some(self.trailing.unwrap_or(false) || catalog);
++            }
++            Err(_) => {}
+         }
+     }
  
-   it("discards the scan if shared config changes after Git reads it", async () => {
+@@ -395,7 +398,12 @@ impl Ui {
+                 if let Some(catalog) = self.trailing.take() {
+                     self.refresh_session(catalog)
+                 } else if let Some((id, directory)) = self.attention.verify_idle() {
+-                    let _ = self.handle.jobs.try_send(Job::VerifyIdle(id, directory));
++                    if let Err(error) = self.handle.jobs.try_send(Job::VerifyIdle(id, directory))
++                        && error.is_full()
++                        && let Job::VerifyIdle(id, _) = error.into_inner()
++                    {
++                        self.attention.requeue_verify_idle(&id);
++                    }
+                 }
+             }
+             if !self.permissions_lane.reading
 ```
 
-**File**: `packages/ui/src/components/mission-reader.tsx` (modified, +6/-0)
+**File**: `packages/rune-app/src/agent/session.rs` (modified, +8/-3)
 ```diff
-@@ -177,6 +177,12 @@ export function MissionReader(props: { instanceId: string; scope: string }) {
-     untrack(() => missionStore.want(instanceId, wantOwner, missionId, true))
-     onCleanup(() => missionStore.want(instanceId, wantOwner, undefined))
-   })
-+  // If the store was cleared and recovered while this reader stayed open, re-assert its header demand.
-+  createEffect(() => {
-+    const instanceId = props.instanceId, missionId = wantedMission()
-+    if (!missionId || missionStore.state(instanceId).status !== "ready" || mission() || missionStore.mapMissing(instanceId, missionId)) return
-+    untrack(() => missionStore.want(instanceId, wantOwner, missionId, true))
-+  })
-   const taskPage = () => { const value = mission(); return value && "taskPage" in value ? value.taskPage : undefined }
-   const targetRequest = createMemo(() => {
-     const value = mission(), current = target(), page = taskPage()
+@@ -512,13 +512,18 @@ impl Ui {
+     }
+ 
+     pub(super) fn dispatch_catalog_read(&mut self, directory: String, generation: u64) {
+-        if self
++        match self
+             .handle
+             .catalog
+             .try_send(CatalogJob::Models(directory, generation))
+-            .is_ok()
+         {
+-            self.catalog_reading = true;
++            Ok(()) => self.catalog_reading = true,
++            Err(error) if error.is_full() => {
++                if let CatalogJob::Models(directory, _) = error.into_inner() {
++                    self.catalog_trailing = Some(directory);
++                }
++            }
++            Err(_) => {}
+         }
+     }
+     pub(crate) fn request_agents_once(&mut self, now: f64, tx: &mut rune::Tx) {
 ```
 
-**File**: `packages/ui/src/lib/hooks/use-instance-metadata.ts` (modified, +3/-2)
+**File**: `packages/rune-app/src/agent/tests.rs` (modified, +113/-0)
 ```diff
-@@ -111,15 +111,16 @@ export function loadInstanceProjectMetadata(instance: Instance, options?: { forc
-   const signal = options?.signal ? AbortSignal.any([attachment, options.signal]) : attachment
-   if (signal.aborted) return Promise.resolve()
-   const client = instance.client
--  if (!client) return Promise.resolve()
-+  if (!client?.location?.get) return Promise.resolve()
-   const currentMetadata = getInstanceMetadata(instance.id) ?? instance.metadata
-   if (!options?.force && currentMetadata && "project" in currentMetadata) return Promise.resolve()
- 
-   const generation = getInstanceMetadataGeneration(instance.id)
-   const pending = pendingProjectMetadataRequests.get(instance.id)
-   if (pending?.client === client && pending.signal === signal && pending.generation === generation) return pending.promise
-   const request = { client, generation, signal, promise: Promise.resolve() as Promise<void> }
--  request.promise = client.location.get({ location: { directory: instance.folder } }, { signal })
-+  request.promise = Promise.resolve()
-+    .then(() => client.location.get({ location: { directory: instance.folder } }, { signal }))
-     .then((location) => {
-       if (signal?.aborted || pendingProjectMetadataRequests.get(instance.id) !== request
-         || getInstanceMetadataGeneration(instance.id) !== generation) return
+@@ -4825,3 +4825,116 @@ fn failed_own_permission_reply_invalidates_only_acted_loaded_detail() {
+         "failed own permission reply must not disturb unrelated external permission diff"
+     );
+ }
++
++#[test]
++fn bounded_one_full_channels_preserve_trailing_refreshes_and_verify_idle() {
++    let (jobs, jobs_rx) = super::bounded(1);
++    let (permissions, perm_rx) = super::bounded(1);
++    let (forms, forms_rx) = super::bounded(1);
++    let (catalog, catalog_rx) = super::bounded(2);
++    let (stop, _stop_rx) = super::bounded(1);
++    let (_out, results) = super::bounded(8);
++    let mut ui = super::Ui::new(super::Handle {
++        connection: None,
++        workspace_id: None,
++        session_id: "ses_active".into(),
++        jobs,
++        permissions,
++        permission_mutations: None,
++        form_mutations: None,
++        session_forms: None,
++        forms,
++        catalog,
++        stop,
++        results,
++    });
++    ui.test_mark_ready();
++    ui.reading = false;
++    ui.permissions_lane.reading = false;
++    ui.forms_lane.reading = false;
++    ui.catalog_reading = false;
++    while jobs_rx.try_recv().is_ok() {}
++    while perm_rx.try_recv().is_ok() {}
++    while forms_rx.try_recv().is_ok() {}
++    while catalog_rx.try_recv().is_ok() {}
++
++    // Full `handle.permissions` (e.g. a queued PermissionDetail) marks trailing instead of dropping.
++    ui.handle
++        .permissions
++        .try_send(super::PendingJob::PermissionDetail(
++            None,
++            "perm_1".into(),
++            0,
++        ))
++        .unwrap();
++    ui.refresh_permissions();
++    assert!(!ui.permissions_lane.reading);
++    assert!(ui.permissions_lane.trailing);
++    assert!(matches!(
++        perm_rx.try_recv(),
++        Ok(super::PendingJob::PermissionDetail(..))
++    ));
++    ui.poll();
++    assert!(ui.permissions_lane.reading);
++    assert!(!ui.permissions_lane.trailing);
++    assert!(matches!(
++        perm_rx.try_recv(),
++        Ok(super::PendingJob::Read(generation)) if generation == ui.permissions_lane.generation
++    ));
++
++    // Full `handle.jobs` (e.g. a queued VerifyIdle) marks session trailing instead of dropping.
++    ui.handle
++        .jobs
++        .try_send(super::Job::VerifyIdle("idle_1".into(), "/repo".into()))
++        .unwrap();
++    ui.refresh_session(true);
++    assert!(!ui.reading);
++    assert_eq!(ui.trailing, Some(true));
++    assert!(matches!(jobs_rx.try_recv(), Ok(super::Job::VerifyIdle(..))));
++    ui.poll();
++    assert!(ui.reading);
++    assert!(ui.trailing.is_none());
++    assert!(matches!(jobs_rx.try_recv(), Ok(super::Job::Read(true, _))));
++
++    // Full `handle.jobs` while dispatching VerifyIdle requeues instead of losing the check.
++    ui.reading = false;
++    ui.busy = false;
++    ui.trailing = None;
++    ui.attention.observe_session(true, Some("/repo"));
++    ui.attention.execution(Some("exec_2".into()));
++    ui.handle
++        .jobs
++        .try_send(super::Job::VerifyIdle("exec_1".into(), "/repo".into()))
++        .unwrap();
++    ui.poll();
++    assert!(matches!(
++        jobs_rx.try_recv(),
++        Ok(super::Job::VerifyIdle(id, _)) if id == "exec_1"
++    ));
++    ui.poll();
++    assert!(matches!(
++        jobs_rx.try_recv(),
++        Ok(super::Job::VerifyIdle(id, dir)) if id == "exec_2" && dir == "/repo"
++    ));
++
++    // Full `handle.catalog` marks catalog_trailing instead of dropping model refresh.
++    ui.handle
++        .catalog
++        .try_send(super::CatalogJob::Agents("/repo".into(), 0))
++        .unwrap();
++    ui.handle
++        .catalog
++        .try_send(super::CatalogJob::Providers("/repo".into(), 0))
++        .unwrap();
++    ui.refresh_catalog("/repo".into());
++    assert!(!ui.catalog_reading);
++    assert_eq!(ui.catalog_trailing.as_deref(), Some("/repo"));
++    while catalog_rx.try_recv().is_ok() {}
++    ui.poll();
++    assert!(ui.catalog_reading);
++    assert!(ui.catalog_trailing.is_none());
++    assert!(matches!(
++        catalog_rx.try_recv(),
++        Ok(super::CatalogJob::Models(dir, _)) if dir == "/repo"
++    ));
++}
 ```
 
-**File**: `packages/ui/src/lib/server-events.ts` (modified, +10/-6)
+**File**: `packages/rune-app/src/files/document/editor.rs` (modified, +26/-16)
 ```diff
-@@ -268,12 +268,16 @@ export class ServerEvents {
+@@ -5,7 +5,7 @@ use super::{
+     store::{Error, Key, Pending, SavedKey, Shared, Store, Writes, lock, version},
+ };
+ use crate::{files::reader::Reader, platform};
+-use codenomad_client::{Receiver, Wake, backend::Backend, bounded, catalog::Project};
++use codenomad_client::{Receiver, TryRecvError, Wake, backend::Backend, bounded, catalog::Project};
+ use rune::TextEdit;
  
-     logSse("event batch", { size: events.length })
-     const generation = this.connectGeneration
--    solidBatch(() => {
--      for (const event of events) {
--        if (this.disposed || generation !== this.connectGeneration) break
--        this.dispatch(event)
--      }
--    })
-+    try {
-+      solidBatch(() => {
-+        for (const event of events) {
-+          if (this.disposed || generation !== this.connectGeneration) break
-+          this.dispatch(event)
+ mod position;
+@@ -702,34 +702,44 @@ impl Editor {
+         }
+     }
+     pub fn poll(&mut self, reader: &mut Reader) -> bool {
+-        if let Some(Ok(result)) = self.project_read.as_ref().map(Receiver::try_recv) {
+-            self.project_read = None;
+-            self.project_error = result.is_err();
+-            if let Ok(project) = result {
+-                self.native_project = Some(project);
+-                if let Some(key) = self.key.clone() {
+-                    let pending_target = self.pending_target;
+-                    self.close();
+-                    self.pending_target = pending_target;
+-                    self.attach(key.directory, key.path);
++        let mut project_changed = false;
++        match self.project_read.as_ref().map(Receiver::try_recv) {
++            Some(Ok(result)) => {
++                self.project_read = None;
++                self.project_error = result.is_err();
++                project_changed = true;
++                if let Ok(project) = result {
++                    self.native_project = Some(project);
++                    if let Some(key) = self.key.clone() {
++                        let pending_target = self.pending_target;
++                        self.close();
++                        self.pending_target = pending_target;
++                        self.attach(key.directory, key.path);
++                    }
+                 }
+             }
++            Some(Err(TryRecvError::Closed)) => {
++                self.project_read = None;
++                self.project_error = true;
++                project_changed = true;
++            }
++            Some(Err(TryRecvError::Empty)) | None => {}
+         }
+         if !self.ready(reader) {
+             if !self.active {
+-                return false;
++                return project_changed;
+             }
+             let Some(shared) = self.draft.clone() else {
+-                return false;
++                return project_changed;
+             };
+             let draft = lock(&shared);
+-            return self.sync_edit_from_draft(&draft);
++            return project_changed | self.sync_edit_from_draft(&draft);
+         }
+         let Some(shared) = self.draft.clone() else {
+-            return false;
++            return project_changed;
+         };
+         let receipt = reader.receipt();
+-        let mut changed = false;
++        let mut changed = project_changed;
+         if receipt.0 > self.receipt {
+             self.receipt = receipt.0;
+             changed = true;
+```
+
+**File**: `packages/rune-app/src/files/document/editor/tests.rs` (modified, +19/-0)
+```diff
+@@ -779,3 +779,22 @@ fn line_target_survives_when_preview_resolves_before_project_read() {
+         http.quiet().await;
+     });
+ }
++
++#[test]
++fn poll_clears_project_read_and_sets_error_when_channel_closes() {
++    let backend = Backend::unauthenticated("http://127.0.0.1:9/").unwrap();
++    let wake: Wake = Arc::new(|| {});
++    let mut reader = Reader::new(backend.clone(), Reads::default(), wake.clone());
++    let mut editor = Editor::new(backend, Store::default(), "test".into(), wake);
++    let (out, rx) = bounded(1);
++    editor.project_read = Some(rx);
++
++    assert!(!editor.poll(&mut reader));
++    assert!(editor.project_read.is_some());
++    assert!(!editor.project_error());
++
++    drop(out);
++    assert!(editor.poll(&mut reader));
++    assert!(editor.project_read.is_none());
++    assert!(editor.project_error());
++}
+```
+
+**File**: `packages/rune-app/src/missions/calendars/coordinator.rs` (modified, +106/-7)
+```diff
+@@ -1,6 +1,6 @@
+ use crate::{missions::detail::CancelToken, platform, platform::reads::Reads};
+ use codenomad_client::{
+-    Receiver, Wake,
++    Receiver, TryRecvError, Wake,
+     backend::Backend,
+     bounded,
+     catalog::{Project, Session, Sessions},
+@@ -106,19 +106,118 @@ impl CoordinatorChoice {
+     }
+ 
+     pub fn poll(&mut self) -> bool {
+-        let Some(result) = self.flight.as_ref().and_then(|(_, rx)| rx.try_recv().ok()) else {
+-            return false;
++        let result = match self.flight.as_ref().map(|(_, rx)| rx.try_recv()) {
++            Some(Ok(result)) => Ok(result),
++            Some(Err(TryRecvError::Closed)) => Err(()),
++            Some(Err(TryRecvError::Empty)) | None => return false,
+         };
+         self.flight = None;
+         match result {
+-            Ok((project, mut page)) => {
+-                page.rows.retain(|row| !row.id.starts_with("ses_cn_goal_"));
+-                self.rows = page.rows;
++            Ok(Ok((project, page))) => {
++                if self.cursor.is_none() {
++                    self.rows.clear();
++                }
++                for row in page.rows {
++                    if !row.id.starts_with("ses_cn_goal_")
++                        && !self.rows.iter().any(|existing| existing.id == row.id)
++                    {
++                        self.rows.push(row);
++                    }
++                }
+                 self.cursor = page.next.filter(|next| Some(next) != self.cursor.as_ref());
+                 self.project = Some(project);
+             }
+-            Err(_) => self.failed = true,
++            Ok(Err(_)) | Err(()) => self.failed = true,
+         }
+         true
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn project() -> Project {
++        Project {
++            id: "ws_1".into(),
++            path: "/repo".into(),
++            temporary: false,
 +        }
-+      })
-+    } catch (error) {
-+      log.error("Failed to dispatch event", error)
 +    }
-   }
- 
-   private enqueueBatch(events: WorkspaceEventPayload[]) {
++
++    fn session(id: &str, title: &str) -> Session {
++        Session {
++            id: id.into(),
++            title: title.into(),
++        }
++    }
++
++    #[test]
++    fn poll_appends_and_deduplicates_paginated_rows() {
++        let mut choice = CoordinatorChoice {
++            existing: true,
++            ..CoordinatorChoice::default()
++        };
++
++        let (cancel, _signal) = CancelToken::new();
++        let (out, rx) = bounded(1);
++        choice.flight = Some((cancel, rx));
++        out.try_send(Ok((
++            project(),
++            Sessions {
++                rows: vec![
++                    session("ses_1", "First"),
++                    session("ses_cn_goal_1", "Goal"),
++                    session("ses_2", "Second"),
++                ],
++                next: Some("cursor_2".into()),
++            },
++        )))
++        .unwrap();
++        assert!(choice.poll());
++        assert!(!choice.busy());
++        assert!(choice.has_more());
++        let ids: Vec<_> = choice.rows.iter().map(|row| row.id.as_str()).collect();
++        assert_eq!(ids, ["ses_1", "ses_2"]);
++
++        let (cancel, _signal) = CancelToken::new();
++        let (out, rx) = bounded(1);
++        choice.flight = Some((cancel, rx));
++        out.try_send(Ok((
++            project(),
++            Sessions {
++                rows: vec![
++                    session("ses_2", "Second"),
++                    session("ses_cn_goal_2", "Goal 2"),
++                    session("ses_3", "Third"),
++                ],
++                next: None,
++            },
++        )))
++        .unwrap();
++        assert!(choice.poll());
++        assert!(!choice.busy());
++        assert!(!choice.has_more());
++        let ids: Vec<_> = choice.rows.iter().map(|row| row.id.as_str()).collect();
++        assert_eq!(ids, ["ses_1", "ses_2", "ses_3"]);
++    }
++
++    #[test]
++    fn poll_clears_flight_and_marks_failed_when_channel_closes() {
++        let mut choice = CoordinatorChoice {
++            existing: true,
++            ..CoordinatorChoice::default()
++        };
++        let (cancel, _signal) = CancelToken::new();
++        let (out, rx) = bounded(1);
++        choice.flight = Some((cancel, rx));
++        assert!(!choice.poll());
++        assert!(choice.busy());
++        assert!(!choice.failed);
++
++        drop(out);
++        assert!(choice.poll());
++        assert!(!choice.busy());
++        assert!(choice.failed);
++    }
++}
 ```
 
 ---
 
-### Incident Patch 3: `6ede854d` (2026-12-05)
-**Commit Message**: fix(rune): close an in-window menu when the window changes size (#1951)
+### Incident Patch 2: `4a790bea` (2026-12-11)
+**Commit Message**: fix(recovery,rune): close tail catch-up gaps across settlement, reconnect, anchors and poll budgets (#2350)
 
-A menu drawn by the app (context menus on phones and Linux) now closes
-when the phone rotates or the window is resized, instead of staying at
-its old position past the screen's free area. Follow-up to #1942
-(BA166).
+Closes five confirmed conversation tail catch-up gaps across client
+recovery and Rune event/anchor admission so completed turns,
+late-flushed tools and synthetics, compaction summaries, post-reconnect
+windows, post-anchor updates, and >64-event bursts reconcile
+automatically without manual intervention.
 
-Checked with a headless app runtime (menu stayed open before, closes
-after), the full Rune app suite (2174 passed), the wasm32 and Android
-checks and the style policy.
+### Changes
+- **Settlement backoff & mid-turn repair cooldown**
+(\crates/codenomad-client/src/recovery/reader.rs\, \ ransport.rs\):
+Replaced the 3-step settlement cap (~400-600 ms) for
+\xecution_settlement\, \owed_tools\, and \owed_synthetics\ with bounded
+exponential backoff (\[100, 200, 400, 800, 1600, 2500]\ ms, ~5.6 s
+total) while preserving immediate attempt-1 settlement and taking the
+earliest active delay across pending mechanisms. Replaced the hard
+3-repair per-turn ceiling with a 750 ms cooldown (\last_repair_at\)
+reset on idle, prompt, and reconnect. Updated \ equest_latest_resync\ so
+single-row resident windows still schedule reconciliation without
+trimming \ irst\, and checked fence validity at entry in \ ead_fenced\
+to avoid launching already-stale fenced HTTP 
 
-**File**: `packages/rune-app/src/main.rs` (modified, +6/-0)
+**File**: `crates/codenomad-client/src/recovery.rs` (modified, +2/-0)
 ```diff
-@@ -119,6 +119,10 @@ struct State {
-     stream_offline: bool,
-     /// A pop-up or text-field menu this platform cannot open natively, drawn in the window.
-     popup_fallback: Option<rune_theme_codenomad::shell::PopupMenuRequest>,
-+    /// The shell's last measured frame, without a phone keyboard's share.
-+    shell_frame: Option<[f32; 4]>,
-+    /// `shell_frame` when the in-window menu opened; `None` before the first measure.
-+    popup_fallback_frame: Option<[f32; 4]>,
- }
- #[derive(Clone, Copy, PartialEq)]
- enum Phase {
-@@ -221,6 +225,8 @@ fn init() -> State {
-         history_detached: false,
-         stream_offline: false,
-         popup_fallback: None,
-+        shell_frame: None,
-+        popup_fallback_frame: None,
-     }
- }
- #[cfg(feature = "test-support")]
+@@ -3,6 +3,8 @@ mod authentication;
+ pub mod demand;
+ mod reader;
+ pub(crate) mod receipts;
++#[cfg(all(test, not(target_arch = "wasm32")))]
++mod tail_catchup_tests;
+ mod transport;
+ #[cfg(all(test, not(target_arch = "wasm32")))]
+ mod wake_tests;
 ```
 
-**File**: `packages/rune-app/src/shell/render.rs` (modified, +18/-1)
+**File**: `crates/codenomad-client/src/recovery/reader.rs` (modified, +80/-33)
 ```diff
-@@ -95,12 +95,29 @@ pub(crate) fn open_popup_fallback(
-     request: rune_theme_codenomad::shell::PopupMenuRequest,
-     _: &mut Tx,
- ) {
-+    s.popup_fallback_frame = s.shell_frame;
-     s.popup_fallback = Some(request);
+@@ -20,6 +20,18 @@ use std::{
+     time::Duration,
+ };
+ 
++pub(super) const SETTLEMENT_BACKOFF_MS: [u64; 6] = [100, 200, 400, 800, 1600, 2500];
++pub(super) const EXECUTION_SETTLEMENT_ATTEMPTS: u8 = SETTLEMENT_BACKOFF_MS.len() as u8 + 1;
++const READ_RETRY_BACKOFF_MS: [u64; 4] = [150, 300, 600, 1200];
++pub(super) const REPAIR_COOLDOWN: Duration = Duration::from_millis(750);
++
++pub(super) fn settlement_delay(attempt: u8) -> Option<Duration> {
++    attempt
++        .checked_sub(1)
++        .and_then(|idx| SETTLEMENT_BACKOFF_MS.get(usize::from(idx)))
++        .map(|&ms| Duration::from_millis(ms))
++}
++
+ pub(super) enum Turn {
+     Process,
+     Next,
+@@ -44,14 +56,14 @@ pub(super) struct Reader {
+     first: Option<String>,
+     older: Option<Value>,
+     newer: Option<Value>,
+-    pub(super) repairs: u8,
++    pub(super) last_repair_at: Option<Instant>,
+     pub(super) read_retries: u8,
+     pub(super) settlement_reads: u8,
+     pub(super) dirty: bool,
+     pub(super) parked: bool,
+     pub(super) quiet: Instant,
+     pub(super) generation: u64,
+-    initial: bool,
++    pub(super) initial: bool,
+     pub(super) initial_window: Option<InitialWindow>,
+     pub(super) cold_start: bool,
+     cold_preview_sent: bool,
+@@ -78,20 +90,33 @@ impl Reader {
+         self.anchored == Some(demand::Target::JumpLatest)
+     }
+ 
+-    pub(super) fn request_latest_resync(&mut self) {
+-        if self.resident.len() <= 1 || self.repairs >= 3 {
+-            return;
++    pub(super) fn schedule_repair(&mut self) -> bool {
++        self.schedule_repair_at(Instant::now(), false)
++    }
++
++    pub(super) fn schedule_repair_at(&mut self, now: Instant, override_reconcile: bool) -> bool {
++        let was_reconcile = override_reconcile && std::mem::take(&mut self.streaming_reconcile);
++        if self.dirty && !was_reconcile {
++            return false;
+         }
+-        let soon = Instant::now() + Duration::from_millis(100);
+-        let was_reconcile = std::mem::take(&mut self.streaming_reconcile);
+-        self.first = None;
+-        if !self.dirty || self.quiet > soon {
+-            self.quiet = soon;
++        let soon = now + Duration::from_millis(100);
++        let target = match self.last_repair_at {
++            Some(last) => (last + REPAIR_COOLDOWN).max(soon),
++            None => soon,
++        };
++        self.last_repair_at = Some(target);
++        if !self.dirty || self.quiet > target {
++            self.quiet = target;
+         }
+-        if !self.dirty || was_reconcile {
+-            self.repairs += 1;
+-            self.dirty = true;
++        self.dirty = true;
++        true
++    }
++
++    pub(super) fn request_latest_resync(&mut self) {
++        if self.resident.len() > 1 {
++            self.first = None;
+         }
++        self.schedule_repair_at(Instant::now(), true);
+     }
+ 
+     pub(super) fn replace_resident(&mut self, rows: Vec<history::Row>) {
+@@ -135,7 +160,7 @@ impl Reader {
+             first: None,
+             older: None,
+             newer: None,
+-            repairs: 0,
++            last_repair_at: None,
+             read_retries: 0,
+             settlement_reads: 0,
+             dirty: true,
+@@ -169,11 +194,12 @@ impl Reader {
+         self.inbox_flight.is_some()
+     }
+ 
+-    pub(super) fn stream_opened(&mut self, first_connection: bool) {
++    pub(super) fn stream_opened(&mut self, immediate: bool) {
+         self.dirty = true;
+         self.unpark();
++        self.last_repair_at = None;
+         self.quiet = Instant::now()
+-            + if first_connection && self.initial {
++            + if immediate {
+                 Duration::ZERO
+             } else {
+                 Duration::from_millis(100)
+@@ -240,7 +266,7 @@ impl Reader {
+                 self.first = None;
+                 self.older = None;
+                 self.newer = None;
+-                self.repairs = 0;
++                self.last_repair_at = None;
+                 self.read_retries = 0;
+                 self.settlement_reads = 0;
+                 self.dirty = self.active_reader;
+@@ -653,48 +679,61 @@ impl Reader {
+                         self.owed_tools.retain(|(id, _), _| self.known.contains(id));
+                         self.owed_synthetics.clear();
+                     } else {
++                        let mut retry_delay: Option<Duration> = None;
++                        let mut schedule = |delay: Duration| {
++                            retry_delay = Some(retry_delay.map_or(delay, |best| best.min(delay)));
++                        };
+                         if self.execution_settlement > 0 && page.running {
+                             self.execution_settlement -= 1;
+                             if self.execution_settlement > 0 {
+-                                self.dirty = true;
+-                                let attempt = u64::from(3 - self.execution_settlement);
+-                                self.quiet = Instant::now() + Duration::from_millis(100 * attempt);
++                                let attempt = EXECUTION_SET
+```
+
+**File**: `crates/codenomad-client/src/recovery/tail_catchup_tests.rs` (added, +656/-0)
+```diff
+@@ -0,0 +1,656 @@
++use super::{
++    ReadingLane, demand,
++    reader::{
++        EXECUTION_SETTLEMENT_ATTEMPTS, Lane, REPAIR_COOLDOWN, Reader, SETTLEMENT_BACKOFF_MS,
++        settlement_delay,
++    },
++    run_with_reading,
++};
++use crate::{
++    backend::Backend,
++    bounded, history,
++    runtime::Instant,
++    stream,
++    transport::{Command, Event},
++};
++use serde_json::{Value, json};
++use std::{
++    sync::{
++        Arc, Mutex,
++        atomic::{AtomicUsize, Ordering::SeqCst},
++    },
++    time::Duration,
++};
++use tokio::{
++    io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader},
++    net::{TcpListener, TcpStream},
++};
++
++fn run(test: impl std::future::Future<Output = ()>) {
++    tokio::runtime::Builder::new_current_thread()
++        .enable_all()
++        .build()
++        .unwrap()
++        .block_on(test);
++}
++
++fn sse_frame(kind: &str, data: Value) -> Vec<u8> {
++    format!(
++        "data: {}\n\n",
++        json!({
++            "instanceId": "workspace",
++            "type": "instance.event",
++            "event": { "type": kind, "data": data }
++        })
++    )
++    .into_bytes()
++}
++
++fn status_frame(status: &str) -> Vec<u8> {
++    format!(
++        "data: {}\n\n",
++        json!({
++            "instanceId": "workspace",
++            "type": "instance.eventStatus",
++            "status": status
++        })
++    )
++    .into_bytes()
++}
++
++async fn read_http_request(socket: &mut TcpStream) -> (String, Value) {
++    let mut reader = BufReader::new(socket);
++    let mut request_line = String::new();
++    if reader.read_line(&mut request_line).await.unwrap_or(0) == 0 {
++        return (String::new(), Value::Null);
++    }
++    let mut content_length = 0usize;
++    loop {
++        let mut line = String::new();
++        if reader.read_line(&mut line).await.unwrap_or(0) == 0 || line == "\r\n" {
++            break;
++        }
++        if let Some((k, v)) = line.split_once(':')
++            && k.eq_ignore_ascii_case("content-length")
++        {
++            content_length = v.trim().parse().unwrap_or(0);
++        }
++    }
++    let mut body = vec![0u8; content_length];
++    if content_length > 0 {
++        let _ = reader.read_exact(&mut body).await;
++    }
++    let json_body = serde_json::from_slice(&body).unwrap_or(Value::Null);
++    (request_line, json_body)
++}
++
++async fn write_http_response(socket: &mut TcpStream, status: u16, body: &str) {
++    let reason = match status {
++        200 => "OK",
++        400 => "Bad Request",
++        503 => "Service Unavailable",
++        _ => "Error",
++    };
++    let response = format!(
++        "HTTP/1.1 {status} {reason}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
++        body.len()
++    );
++    let _ = socket.write_all(response.as_bytes()).await;
++    let _ = socket.shutdown().await;
++}
++
++fn window_body(messages: Value, running: bool) -> String {
++    json!({
++        "status": "window",
++        "latest": true,
++        "running": running,
++        "older": null,
++        "newer": null,
++        "messages": messages,
++    })
++    .to_string()
++}
++
++#[test]
++fn settlement_backoff_spans_several_seconds_and_settles_late_running_tool_and_synthetic() {
++    assert_eq!(SETTLEMENT_BACKOFF_MS, [100, 200, 400, 800, 1600, 2500]);
++    let total_ms: u64 = SETTLEMENT_BACKOFF_MS.iter().sum();
++    assert!(total_ms >= 5_000, "backoff must span several seconds");
++    assert_eq!(settlement_delay(0), None);
++    for (idx, &ms) in SETTLEMENT_BACKOFF_MS.iter().enumerate() {
++        assert_eq!(
++            settlement_delay((idx + 1) as u8),
++            Some(Duration::from_millis(ms))
++        );
++    }
++    assert_eq!(
++        settlement_delay((SETTLEMENT_BACKOFF_MS.len() + 1) as u8),
++        None
++    );
++
++    run(async {
++        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
++        let addr = listener.local_addr().unwrap();
++        let window_calls = Arc::new(AtomicUsize::new(0));
++        let window_calls_srv = window_calls.clone();
++        let server = tokio::spawn(async move {
++            while let Ok((mut socket, _)) = listener.accept().await {
++                let window_calls_srv = window_calls_srv.clone();
++                tokio::spawn(async move {
++                    let (req, _) = read_http_request(&mut socket).await;
++                    if req.contains("/session-history/window") {
++                        let call = window_calls_srv.fetch_add(1, SeqCst) + 1;
++                        // Calls 1..=4 stay running with an unsettled tool and missing synthetic;
++                        // call 5 settles (beyond the old 3-retry cap).
++                        let body = if call < 5 {
++                            window_body(
++                                json!([
++                                    {"id": "u1", "type": "user", "text": "go"},
++                                    {
++                                        "id": "a1",
++                                        "type": 
+```
+
+**File**: `crates/codenomad-client/src/recovery/transport.rs` (modified, +53/-29)
+```diff
+@@ -544,7 +544,7 @@ pub(crate) async fn run_with_reading_fenced(
+             reader.overlap_fence = None;
+             reader.overlap_snapshot_ids.clear();
+             reader.streaming_reconcile = false;
+-            reader.repairs = 0;
++            reader.last_repair_at = None;
+             reader.settlement_reads = 0;
+             wire = make_wire();
+             stream::start(backend.clone(), epoch, tx.clone(), wire.clone());
+@@ -709,7 +709,9 @@ pub(crate) async fn run_with_reading_fenced(
+                     return Err("session scope changed".into());
+                 }
+                 opened = true;
+-                reader.stream_opened(!ever_opened && backend.client.supports("history-prefetch"));
++                reader.stream_opened(
++                    !ever_opened && backend.client.supports("history-prefetch") && reader.initial,
++                );
+                 ever_opened = true;
+                 publish(&out, &wake, Event::AgentHint(true)).await;
+             }
+@@ -802,7 +804,9 @@ pub(crate) async fn run_with_reading_fenced(
+                 } else if !stream_gap && v > reader.fence && !reader.historical {
+                     publish(&out, &wake, Event::Reconnecting).await;
+                 }
+-                if recovered_upstream || !backend.client.supports("history-prefetch") {
++                if recovered_upstream || connection_lost || reader.parked {
++                    reader.stream_opened(true);
++                } else if !backend.client.supports("history-prefetch") {
+                     reader.stream_opened(false);
+                 }
+                 wire.inbox.advance_applied(mark);
+@@ -824,6 +828,7 @@ pub(crate) async fn run_with_reading_fenced(
+                 attempts = 0;
+                 reader.dirty = true;
+                 reader.unpark();
++                reader.last_repair_at = None;
+                 reader.quiet = Instant::now();
+                 reader.invalidate_inbox_flight();
+                 wire.inbox.invalidate_published();
+@@ -1172,7 +1177,7 @@ pub(crate) async fn run_with_reading_fenced(
+                     && prompt.delivery != Some(crate::prompt::Delivery::Queue)
+                 {
+                     reader.busy = true;
+-                    reader.repairs = 0;
++                    reader.last_repair_at = None;
+                     reader.settlement_reads = 0;
+                 }
+                 if matches!(outcome, PromptOutcome::Unconfirmed) {
+@@ -1553,9 +1558,11 @@ pub(crate) async fn run_with_reading_fenced(
+                         "session.execution.succeeded"
+                         | "session.execution.failed"
+                         | "session.execution.interrupted" => {
+-                            reader.execution_settlement = 3;
++                            reader.execution_settlement =
++                                super::reader::EXECUTION_SETTLEMENT_ATTEMPTS;
+                             reader.execution_ended_at =
+                                 native["created"].as_u64().filter(|&at| at > 0);
++                            reader.last_repair_at = None;
+                             reader.busy = false;
+                             if waiting_for_tail {
+                                 reader.unpark();
+@@ -1589,7 +1596,20 @@ pub(crate) async fn run_with_reading_fenced(
+                                     .or_insert(0);
+                             }
+                         }
+-                        "session.shell.started" | "session.shell.ended" if waiting_for_tail => {
++                        "session.shell.started"
++                        | "session.shell.ended"
++                        | "session.compaction.started"
++                            if waiting_for_tail =>
++                        {
++                            reader.dirty = true;
++                            reader.quiet = Instant::now() + Duration::from_millis(100);
++                        }
++                        "session.compaction.ended"
++                        | "session.compaction.failed"
++                        | "session.step.failed"
++                            if waiting_for_tail =>
++                        {
++                            reader.unpark();
+                             reader.dirty = true;
+                             reader.quiet = Instant::now() + Duration::from_millis(100);
+                         }
+@@ -1707,16 +1727,14 @@ pub(crate) async fn run_with_reading_fenced(
+                             }
+                             if let Some(prior) = reader.resident.iter().find(|row| row.id == id) {
+                                 if !can_restart(prior) {
+-                                    if !in_overlap && !reader.dirty && reader.repairs < 3 {
+-                                        reader.repairs += 1;
+-                                        reader.dirty = true;
+-                                        reader.quiet = Instant::now() + Duration::from_millis(100);
++                                    if !in_overlap {
++             
+```
+
+**File**: `packages/rune-app/src/chat/document/streaming_perf_tests.rs` (modified, +6/-6)
+```diff
+@@ -150,7 +150,7 @@ fn throttled_streaming_deltas_skip_view_rebuilds_and_frozen_truncated_prose_stop
+             .unwrap();
+         let clock = 1.01 + (i as f64) * 0.005; // 1.01..1.155 < 1.2
+         rt.update(|s, tx| {
+-            let chat = events::poll_chat_for_window(s, 64, false, clock);
++            let chat = events::poll_chat_for_window(s, 64, false, clock).changed;
+             let poll = Display::poll(s, chat, clock, tx);
+             if chat || poll {
+                 burst_changes += 1;
+@@ -181,7 +181,7 @@ fn throttled_streaming_deltas_skip_view_rebuilds_and_frozen_truncated_prose_stop
+         ))
+         .unwrap();
+     rt.update(|s, tx| {
+-        let chat = events::poll_chat_for_window(s, 64, false, 1.5);
++        let chat = events::poll_chat_for_window(s, 64, false, 1.5).changed;
+         Display::poll(s, chat, 1.5, tx);
+     });
+     rt.frame(0.016);
+@@ -219,7 +219,7 @@ fn throttled_streaming_deltas_skip_view_rebuilds_and_frozen_truncated_prose_stop
+             ))
+             .unwrap();
+         rt.update(|s, tx| {
+-            let chat = events::poll_chat_for_window(s, 64, false, now);
++            let chat = events::poll_chat_for_window(s, 64, false, now).changed;
+             let _ = Display::poll(s, chat, now, tx);
+         });
+         rt.frame(0.016);
+@@ -270,7 +270,7 @@ fn throttled_streaming_deltas_skip_view_rebuilds_and_frozen_truncated_prose_stop
+         .unwrap();
+     rt.update(|s, _| {
+         assert!(
+-            events::poll_chat_for_window(s, 64, false, now - 0.15),
++            events::poll_chat_for_window(s, 64, false, now - 0.15).changed,
+             "TextEvent::End must bypass throttle and trigger immediate rebuild"
+         );
+     });
+@@ -331,7 +331,7 @@ fn truncated_streaming_reasoning_stops_body_rebuilds_while_updating_hidden_count
+             .unwrap();
+         let clock = 1.02 + (i as f64) * 0.01;
+         rt.update(|s, tx| {
+-            let chat = events::poll_chat_for_window(s, 64, false, clock);
++            let chat = events::poll_chat_for_window(s, 64, false, clock).changed;
+             let poll = Display::poll(s, chat, clock, tx);
+             if chat || poll {
+                 burst_changes += 1;
+@@ -358,7 +358,7 @@ fn truncated_streaming_reasoning_stops_body_rebuilds_while_updating_hidden_count
+             ))
+             .unwrap();
+         rt.update(|s, tx| {
+-            let chat = events::poll_chat_for_window(s, 64, false, now);
++            let chat = events::poll_chat_for_window(s, 64, false, now).changed;
+             let _ = Display::poll(s, chat, now, tx);
+         });
+         rt.frame(0.016);
+```
+
+**File**: `packages/rune-app/src/chat/events/mod.rs` (modified, +98/-6)
+```diff
+@@ -64,8 +64,14 @@ pub(super) fn defer_prompt_receipt(
+         }
  }
  
- /// The size the shell and its overlays are laid out in.
- fn measure(s: &mut State, bounds @ [_, _, w, h]: [f32; 4], tx: &mut Tx) {
--    let changed = chat::ToolDiffPreferences::layout(s, w)
-+    // A rotation or a resize moves every anchor: an in-window menu opened in another frame closes,
-+    // as the platform's own pop-ups do. A phone's keyboard only shortens the free area, which the
-+    // menu already stays inside, so its height is left out there.
-+    let frame = if cfg!(mobile) {
-+        [bounds[0], bounds[1], w, 0.0]
-+    } else {
-+        bounds
-+    };
-+    s.shell_frame = Some(frame);
-+    let closed = s.popup_fallback.is_some()
-+        && std::mem::replace(s.popup_fallback_frame.get_or_insert(frame), frame) != frame;
-+    if closed {
-+        s.popup_fallback = None;
-+        tx.resolve_popup_menu(None);
++#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
++pub(crate) struct ChatPoll {
++    pub(crate) changed: bool,
++    pub(crate) has_more: bool,
++}
++
+ pub(crate) fn poll_chat(s: &mut State, limit: usize) -> bool {
+-    let (changed, deleted) = drain_chat(s, limit, true, true, false, None);
++    let (changed, deleted, _) = drain_chat(s, limit, true, true, false, None);
+     if deleted {
+         app_workspace::note_session_deleted(s);
+     }
+@@ -77,20 +83,22 @@ pub(crate) fn poll_hidden_chat(
+     limit: usize,
+     active_has_stream: bool,
+ ) -> (bool, bool) {
+-    drain_chat(s, limit, false, !active_has_stream, false, None)
++    let (changed, deleted, _) = drain_chat(s, limit, false, !active_has_stream, false, None);
++    (changed, deleted)
+ }
+ 
+ pub(crate) fn poll_chat_for_window(
+     s: &mut State,
+     limit: usize,
+     defer_reader_sync: bool,
+     clock: f64,
+-) -> bool {
+-    let (changed, deleted) = drain_chat(s, limit, true, true, defer_reader_sync, Some(clock));
++) -> ChatPoll {
++    let (changed, deleted, has_more) =
++        drain_chat(s, limit, true, true, defer_reader_sync, Some(clock));
+     if deleted {
+         app_workspace::note_session_deleted(s);
+     }
+-    changed
++    ChatPoll { changed, has_more }
+ }
+ 
+ /// Applies all queued conversation events on the active tab during tab closure without discarding
+@@ -250,7 +258,7 @@ fn drain_chat(
+     affects_preferences: bool,
+     defer_reader_sync: bool,
+     clock: Option<f64>,
+-) -> (bool, bool) {
++) -> (bool, bool, bool) {
+     let mut changed = false;
+     if !crate::launcher::selection_pending(s) {
+         if let Some(reader) = &mut s.reader {
+@@ -742,6 +750,7 @@ fn drain_chat(
+     (
+         changed | super::usage::family::Totals::poll(s),
+         session_deleted,
++        !drained,
+     )
+ }
+ 
+@@ -932,4 +941,87 @@ mod tests {
+             server.abort();
+         });
+     }
++
++    #[test]
++    fn budget_exhausted_poll_schedules_immediate_wake_to_drain_remaining_tail() {
++        use codenomad_client::content::TextEvent;
++        use rune::{Env, Runtime};
++
++        let mut s = crate::init();
++        s.show_chat();
++        s.phase = crate::Phase::Streaming;
++        let row: crate::history::Row = crate::history::decode_message(&json!({
++            "id": "m_tail",
++            "type": "assistant",
++            "time": { "created": 1 },
++            "content": [{ "type": "text", "text": "" }]
++        }))
++        .unwrap()
++        .into();
++        s.messages = vec![row];
++        let (tx_in, rx_in) = codenomad_client::bounded(128);
++        s.incoming = Some(rx_in);
++
++        // Queue 70 text deltas so the first 64-event window poll hits its budget.
++        for i in 0..70 {
++            tx_in
++                .try_send(Event::Text(
++                    "m_tail".into(),
++                    TextEvent::Delta {
++                        ordinal: Some(0),
++                        text: format!("[{i}]"),
++                    },
++                ))
++                .unwrap();
++        }
++
++        // Direct poll_chat_for_window reports has_more == true on budget exhaustion.
++        let mut s_direct = crate::init();
++        s_direct.show_chat();
++        s_direct.phase = crate::Phase::Streaming;
++        s_direct.messages = s.messages.clone();
++        let (tx_direct, rx_direct) = codenomad_client::bounded(128);
++        s_direct.incoming = Some(rx_direct);
++        for i in 0..70 {
++            tx_direct
++                .try_send(Event::Text(
++                    "m_tail".into(),
++                    TextEvent::Delta {
++                        ordinal: Some(0),
++                        text: format!("[{i}]"),
++                    },
++                ))
++                .unwrap();
++        }
++        let first = super::poll_chat_for_window(&mut s_direct, 64, false, 1.0);
++        assert!(
++            first.has_more,
++            "hitting the 64-event budget must set has_more"
++        );
++        let second = super::poll_chat_for_window(&mut s_direct, 64, false, 1.5);
++        assert!(
++            !second.has_more,
++            "draining the remaining 6 events must clear has_more"
++        );
++        assert!(s_direct.messages[0].body.contains("[69]"));
++
++        // End-to-end via crate::poll: budget exhaustion schedules an immediate wake on Tx so
++        // the remaining 6 tail deltas are not stranded until the next user interaction.
++        let mut rt = Runtime::new(s, |_, _| rune::el(), (800.0, 600.0), Env::new(false, 1.0));
++        rt.poll = Some(crate::poll);
++        rt.frame(1.0);
++        assert!(
++            !rt.state.messages[0].body.contains("[69]"),
++            "first 64-event poll stops before event 69"
++        );
++        assert!(
++            rt.wake_deadline().is_some(),
++            "budget-exhausted poll must schedule an immediate wake via tx.wake_after(Duration::ZERO)"
++        );
++        rt.frame(0.02);
++        assert!(
++     
+```
+
+**File**: `packages/rune-app/src/chat/reader/pages.rs` (modified, +1/-1)
+```diff
+@@ -243,7 +243,7 @@ pub(crate) fn install_anchor(s: &mut State, page: crate::history::Page) {
+     s.history_error = false;
+     if let Some(reader) = &mut s.reader {
+         reader.clear_sync_undo();
+-        reader.drain();
++        reader.discard_deferred_sync();
+         reader.clear_scroll_restore_state();
+         reader.resume_pending = false;
+         reader.pending_scroll = false;
+```
+
+**File**: `packages/rune-app/src/chat/reader/sync.rs` (modified, +1/-1)
+```diff
+@@ -80,7 +80,7 @@ impl Reader {
+         }
+     }
+ 
+-    pub(super) fn drain(&mut self) {
++    pub(crate) fn drain(&mut self) {
+         while let Ok((_, _, event)) = self.events.try_recv() {
+             self.record_settled_inbox(&event);
+         }
+```
+
+---
+
+### Incident Patch 3: `d8d52ec8` (2026-12-11)
+**Commit Message**: fix(launcher): keep recent folder writes per backend (#2353)
+
+Closes #2032. I keep pending edits across tab switches and record
+saved-server opens without blocking input. I reviewed the connection
+fences and formatted the Rust changes.
+
+**File**: `crates/codenomad-client/src/http/mod.rs` (modified, +5/-0)
+```diff
+@@ -189,6 +189,11 @@ impl Http {
+     pub fn relayed(&self) -> bool {
+         self.8.is_some()
+     }
++
++    /// Reopening a saved destination can create a fresh client for the same live relay.
++    pub fn same_relay_generation(&self, other: &Self) -> bool {
++        matches!((&self.8, &other.8), (Some(a), Some(b)) if a.base == b.base && a.proof == b.proof)
 +    }
-+    let changed = closed
-+        | chat::ToolDiffPreferences::layout(s, w)
-         | crate::timeline::preview_window_layout(s, [w, h])
-         | shell::notifications::measure_notices(s, bounds, tx)
-         | shell::command_palette::measure(s, bounds, tx)
+ }
+ 
+ pub(crate) fn filter_hides_tool(filter: Option<&str>, name: &str) -> bool {
+```
+
+**File**: `dev-docs/PROJECTS.md` (modified, +2/-1)
+```diff
+@@ -50,7 +50,8 @@ Instance launcher exclude registered temporary folders
+ (`packages/rune-app/src/workspace/state/strip.rs`,
+ `packages/rune-app/src/shell/new_instance_launcher/`).
+ 
+-Eligible explicit local/direct opens update `ui.recentFolders` with timestamps;
++Explicit non-temporary opens update the selected server's `ui.recentFolders` with timestamps.
++Each connection serializes writes across tab switches without blocking input;
+ the oldest access times are evicted above 200 entries. Restoring a saved tab
+ preserves recency order. Saved-server Browse reads that server's recent folders.
+ Keep history and live tab bindings scoped to the selected backend
+```
+
+**File**: `packages/rune-app/src/launcher/menus.rs` (modified, +263/-157)
+```diff
+@@ -166,10 +166,12 @@ pub(crate) fn dismiss_recent_menu(s: &mut State, tx: &mut Tx) {
+ 
+ pub(crate) fn current_recent_rows(s: &State) -> Option<Vec<serde_json::Value>> {
+     let l = s.screen.launcher()?;
+-    l.last_patched_recents
+-        .clone()
++    l.connection
++        .as_ref()
++        .and_then(|b| l.recent_writes.iter().find(|q| q.matches(b)))
++        .map(|q| q.rows.clone())
+         .or_else(|| match &l.saved_server {
+-            Some(server) => server.recent_folders.clone(),
++            Some(server) => server.recent_folders.lock().unwrap().clone(),
+             None => crate::settings::recent_folders_raw(s),
+         })
+ }
+@@ -209,6 +211,23 @@ fn merge_recent_folders_diff(
+             .find(|row| row_path(row).is_some_and(|p| same_recent_path(p, next_path)));
+         match prev {
+             Some(old) => {
++                if next["lastAccessed"] != old["lastAccessed"]
++                    && let Some(time) = next["lastAccessed"].as_u64()
++                {
++                    let mut found = false;
++                    for target in current
++                        .iter_mut()
++                        .filter(|row| row_path(row).is_some_and(|p| same_recent_path(p, next_path)))
++                    {
++                        found = true;
++                        if time > target["lastAccessed"].as_u64().unwrap_or_default() {
++                            target["lastAccessed"] = time.into();
++                        }
++                    }
++                    if !found {
++                        additions.push(next.clone());
++                    }
++                }
+                 if old.get("projectName") != next.get("projectName") {
+                     for target in current
+                         .iter_mut()
+@@ -258,65 +277,121 @@ fn merge_recent_folders_diff(
+     if !additions.is_empty() {
+         current.splice(0..0, additions);
+     }
+-    current.truncate(MAX_RECENT_FOLDERS);
++    trim_recents(&mut current);
+     current
+ }
+ 
+-fn spawn_recent_folders_patch(s: &mut State, next_rows: Vec<serde_json::Value>) {
+-    let Some(l) = s.screen.launcher_mut() else {
+-        return;
+-    };
+-    let Some(backend) = l.connection.clone() else {
+-        return;
+-    };
+-    let generation = l.connection_generation;
+-    let remote_rows = l
+-        .saved_server
+-        .as_ref()
+-        .and_then(|server| server.recent_folders.clone());
+-    let wake = l.wake.clone();
+-    let (tx, rx) = bounded(1);
+-    l.recent_save_job = Some((generation, rx));
+-    let patch = serde_json::json!({ "recentFolders": next_rows });
+-    crate::platform::spawn(async move {
+-        let owner = codenomad_client::settings::Owner::State;
+-        let outcome = if let Some(expected) = remote_rows {
+-            match owner.read(&backend).await {
+-                Ok(current) => {
+-                    let current_rows = current["recentFolders"]
+-                        .as_array()
+-                        .cloned()
+-                        .unwrap_or_default();
+-                    if current_rows != expected {
+-                        let merged = merge_recent_folders_diff(&expected, &next_rows, current_rows);
+-                        let merged_patch = serde_json::json!({ "recentFolders": merged });
+-                        owner.patch(&backend, &merged_patch, false).await
+-                    } else {
+-                        owner.patch(&backend, &patch, false).await
++type Rows = Vec<serde_json::Value>;
++use crate::backend::Backend;
++use codenomad_client::settings::PatchOutcome;
++
++pub(super) struct RecentWrite {
++    backend: Backend,
++    saved: Option<saved_server::RecentFolders>,
++    base: Rows,
++    sent: Rows,
++    rows: Rows,
++    rx: codenomad_client::Receiver<PatchOutcome>,
++}
++
++impl RecentWrite {
++    pub(super) fn saved_snapshot(&self, backend: &Backend) -> Option<saved_server::RecentFolders> {
++        self.saved
++            .as_ref()
++            .filter(|_| self.matches(backend))
++            .cloned()
++    }
++
++    fn matches(&self, backend: &Backend) -> bool {
++        self.backend.client.same_connection(&backend.client)
++            || self.backend.client.same_relay_generation(&backend.client)
++    }
++
++    fn start(
++        backend: Backend,
++        saved: Option<saved_server::RecentFolders>,
++        base: Rows,
++        rows: Rows,
++        wake: rune::Waker,
++    ) -> Self {
++        let (tx, rx) = bounded(1);
++        let remote = saved.is_some();
++        let job = Self {
++            backend: backend.clone(),
++            saved,
++            base: base.clone(),
++            sent: rows.clone(),
++            rows: rows.clone(),
++            rx,
++        };
++        crate::platform::spawn(async move {
++            let owner = codenomad_client::settings::Owner::State;
++            let next = if remote {
++                match owner.read(&backend).await {
++                    Ok(value) => {
++                        let current = value["recentFolders"]
++                        
+```
+
+**File**: `packages/rune-app/src/launcher/mod.rs` (modified, +4/-6)
+```diff
+@@ -195,9 +195,8 @@ pub struct Launcher {
+     pub(crate) removed_sidecar_recents: HashSet<String>,
+     /// Filters the Recent tabs card by name or path.
+     pub(crate) recent_query: TextEdit,
+-    recent_save_job: Option<(u64, Receiver<codenomad_client::settings::PatchOutcome>)>,
+-    pending_recent_save: Option<Vec<serde_json::Value>>,
+-    last_patched_recents: Option<Vec<serde_json::Value>>,
++    recent_writes: Vec<menus::RecentWrite>,
++    saved_histories: Vec<saved_server::SavedHistory>,
+     sidecar_recent_save_job: Option<(
+         String,
+         bool,
+@@ -524,9 +523,8 @@ impl Launcher {
+             local_sidecar_recents: Vec::new(),
+             removed_sidecar_recents: HashSet::new(),
+             recent_query: TextEdit::new(""),
+-            recent_save_job: None,
+-            pending_recent_save: None,
+-            last_patched_recents: None,
++            recent_writes: Vec::new(),
++            saved_histories: Vec::new(),
+             sidecar_recent_save_job: None,
+             pending_sidecar_recent_patch: serde_json::Map::new(),
+             pending_sidecar_recent_notify: false,
+```
+
+**File**: `packages/rune-app/src/launcher/poll.rs` (modified, +0/-3)
+```diff
+@@ -300,9 +300,6 @@ pub(super) fn apply_connected(
+     if connection_changed {
+         l.custom_names.clear();
+         l.removed_recents.clear();
+-        l.recent_save_job = None;
+-        l.pending_recent_save = None;
+-        l.last_patched_recents = None;
+         if l.saved_server.is_none() {
+             l.local_sidecar_recents.clear();
+             l.removed_sidecar_recents.clear();
+```
+
+**File**: `packages/rune-app/src/launcher/recent.rs` (modified, +2/-5)
+```diff
+@@ -289,11 +289,8 @@ pub(crate) fn collect_recent_entries(s: &State) -> Vec<RecentEntry> {
+     let Some(l) = s.screen.launcher() else {
+         return Vec::new();
+     };
+-    let settings_recents = if l.saved_server.is_some() {
+-        crate::settings::decode_recent_folders(super::current_recent_rows(s).unwrap_or_default())
+-    } else {
+-        crate::settings::recent_folders(s)
+-    };
++    let settings_recents =
++        crate::settings::decode_recent_folders(super::current_recent_rows(s).unwrap_or_default());
+     let workspace_recents = crate::workspace::workspace_recent_folders(s);
+ 
+     let removed_keys: std::collections::HashSet<(bool, String)> = l
+```
+
+**File**: `packages/rune-app/src/launcher/reply.rs` (modified, +5/-1)
+```diff
+@@ -69,7 +69,11 @@ pub(super) fn apply(s: &mut State, result: Result<Reply>, ctx: ReplyContext, tx:
+         }
+         Ok(Reply::SavedServerConnected(backend, projects, server_id, recents)) => {
+             if !stale_connection && let Some(server) = &mut l.saved_server {
+-                server.recent_folders = recents;
++                server.recent_folders = saved_server::SavedHistory::connected(
++                    &mut l.saved_histories,
++                    &backend,
++                    recents,
++                );
+                 server.profile.tls_pin = backend.client.relay_tls_pin().cloned();
+                 apply_connected(s, backend, Some(projects), server_id, selected, tx);
+             }
+```
+
+**File**: `packages/rune-app/src/launcher/saved_server.rs` (modified, +58/-18)
+```diff
+@@ -9,12 +9,49 @@ pub(crate) struct Selection {
+     connection: Option<Connection>,
+     allow_secrets: bool,
+     expected_server: Option<String>,
+-    pub(super) recent_folders: Option<Vec<serde_json::Value>>,
++    pub(super) recent_folders: RecentFolders,
+     pub(crate) username: TextEdit,
+     pub(crate) pairing: TextEdit,
+     pub(crate) info_open: bool,
+ }
+ 
++// Tab captures of a connection share the result of writes completed while another tab is active.
++pub(super) type RecentFolders = std::sync::Arc<std::sync::Mutex<Option<Vec<serde_json::Value>>>>;
++
++pub(super) struct SavedHistory {
++    client: codenomad_client::http::Http,
++    rows: RecentFolders,
++    // A write overlapping a connect takes precedence over that connect's GET.
++    pub(super) written: bool,
++}
++
++impl SavedHistory {
++    pub(super) fn matches(&self, backend: &Backend) -> bool {
++        self.client.same_relay_generation(&backend.client)
++            || self.client.same_connection(&backend.client)
++    }
++
++    pub(super) fn connected(
++        histories: &mut Vec<Self>,
++        backend: &Backend,
++        recents: Option<Vec<serde_json::Value>>,
++    ) -> RecentFolders {
++        if let Some(history) = histories.iter().find(|h| h.matches(backend)) {
++            if !history.written && recents.is_some() {
++                *history.rows.lock().unwrap() = recents;
++            }
++            return history.rows.clone();
++        }
++        let rows = std::sync::Arc::new(std::sync::Mutex::new(recents));
++        histories.push(Self {
++            client: backend.client.clone(),
++            rows: rows.clone(),
++            written: false,
++        });
++        rows
++    }
++}
++
+ #[cfg(test)]
+ impl Selection {
+     pub(crate) fn allows_secrets(&self) -> bool {
+@@ -36,7 +73,7 @@ impl Selection {
+             }),
+             allow_secrets: false,
+             expected_server: Some(server),
+-            recent_folders: None,
++            recent_folders: Default::default(),
+             username: TextEdit::default(),
+             pairing: TextEdit::default(),
+             info_open: false,
+@@ -152,10 +189,6 @@ pub(crate) fn rebind_home_server(
+     home.backend = verified;
+     true
+ }
+-pub(crate) fn saving_recents(l: &Launcher) -> bool {
+-    l.saved_server.is_some() && l.recent_save_job.is_some()
+-}
+-
+ pub(crate) fn capture(l: &Launcher) -> Option<Selection> {
+     let mut selected = l.saved_server.clone()?;
+     selected.connection = Connection::capture(l);
+@@ -198,11 +231,8 @@ pub(crate) fn activate(l: &mut Launcher, selected: Option<Selection>) -> bool {
+             {
+                 l.projects = conn.projects.clone();
+             }
+-            if next.recent_folders.is_none() {
+-                next.recent_folders = l
+-                    .saved_server
+-                    .as_ref()
+-                    .and_then(|current| current.recent_folders.clone());
++            if let Some(current) = &l.saved_server {
++                next.recent_folders = current.recent_folders.clone();
+             }
+             connection::watch_catalogue(l);
+             next.connection = Connection::capture(l);
+@@ -229,6 +259,14 @@ pub(crate) fn activate(l: &mut Launcher, selected: Option<Selection>) -> bool {
+         l.access_request = Default::default();
+     }
+     l.connection = connection.as_ref().map(|c| c.backend.clone());
++    if let (Some(server), Some(backend)) = (&mut l.saved_server, &l.connection)
++        && let Some(snapshot) = l
++            .recent_writes
++            .iter()
++            .find_map(|q| q.saved_snapshot(backend))
++    {
++        server.recent_folders = snapshot;
++    }
+     l.server_id = connection.as_ref().map(|c| c.server.clone());
+     l.version_meta = connection.as_ref().and_then(|c| c.version_meta.clone());
+     l.projects = connection.map_or_else(Vec::new, |c| c.projects);
+@@ -250,9 +288,6 @@ pub(crate) fn activate(l: &mut Launcher, selected: Option<Selection>) -> bool {
+     l.projects_stale = false;
+     l.custom_names.clear();
+     l.removed_recents.clear();
+-    l.recent_save_job = None;
+-    l.pending_recent_save = None;
+-    l.last_patched_recents = None;
+     l.clone.reset_for_connection_change();
+     l.server_add.reset();
+     l.disconnected.clear();
+@@ -301,7 +336,7 @@ pub(crate) fn select(
+         }
+         cancel_connection(l, &intent);
+     }
+-    if l.pending || l.managed_renewal.is_some() || saving_recents(l) {
++    if l.pending || l.managed_renewal.is_some() {
+         return false;
+     }
+     l.browse_sidecars = false;
+@@ -313,7 +348,7 @@ pub(crate) fn select(
+             connection: None,
+             allow_secrets,
+             expected_server: None,
+-            recent_folders: None,
++            recent_folders: Default::default(),
+             username: TextEdit::default(),
+             pairing: TextEdit::default(),
+             info_open: false,
+@@ -348,7 +383,7 @@ pub(crate) fn back(s: &mut State, tx: &mut Tx) {
+     if cancelled_approval || l.project.is_none() {
+         cancel_
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1968** (2026-12-05): fix(rune): use the patched GLib in the root workspace (@pascalandr)
-- **PR #1967** (2026-12-05): docs(help): switch public help and release resolver to Rune-only 2.0.0 (@pascalandr)
-- **PR #1966** (2026-12-05): chore(deps): bump cookie from 0.18.2 to 0.18.3 (@dependabot[bot])
-- **PR #1965** (2026-12-05): chore(release): switch dev and main workflows to Rune-only 2.0.0 (@pascalandr)
-- **PR #1963** (2026-12-05): chore(rune): refresh the component inventory (@pascalandr)
-- **PR #1962** (2026-12-05): chore(rune): refresh the generated theme after dev's #1954 (@pascalandr)
+- **PR #2374** (2026-12-12): fix(missions): load large directories and task lists without manual paging (@pascalandr)
+- **PR #2373** (2026-12-12): feat(rune): add zoom controls to image previews (@pascalandr)
+- **PR #2372** (2026-12-12): refactor(rune): use Rune Kit controls and code layouts (@pascalandr)
+- **PR #2371** (2026-12-12): fix(server-rs): widen config_watch module visibility and keep layout helpers private to inventory (@pascalandr)
+- **PR #2370** (2026-12-12): fix(client,server): handle closed flights, full bounded channels, calendar pagination and allowlist duplicate (@pascalandr)
+- **PR #2369** (2026-12-12): perf(client): parallelize boot handshakes, reactive fenced reads, and stabilize sidebar/composer caches (@pascalandr)
 
 ---
 
@@ -1811,6 +3650,71 @@ checks and the style policy.
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. client,server): handle closed flights, full bounded channels, calendar paginatio
+
+**RULE**:
+When implementing operations in `packages/rune-app/src/agent/forms_sync.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `f9346a25`: client,server): handle closed flights, full bounded channels, calendar pagination and allowlist duplicate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/rune-app/src/agent/forms_sync.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+        match self.handle.forms.try_send(job) {
+            Ok(()) => {
+                self.forms_lane.reading = true;
+                if generation == self.forms_lane.generation {
+                    self.forms_lane.trailing = false;
+                }
+                self.forms_lane.started = started;
+                self.forms_lane.hint_during_job = false;
+            }
+            Err(error) if error.is_full() => {
+                self.forms_lane.trailing = true;
+            Err(_) => {}
+        match tx.try_send(generation) {
+            Ok(()) => {
+                self.session_forms_reading = true;
+                if generation == self.forms_lane.generation {
+                    self.session_forms_trailing = false;
+                }
+                self.session_forms_started = started;
+                self.forms_lane.hint_during_job = false;
+            }
+            Err(error) if error.is_full() => {
+                self.session_forms_trailing = true;
+            Err(_) => {}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+        if self.handle.forms.try_send(job).is_ok() {
+            self.forms_lane.reading = true;
+            if generation == self.forms_lane.generation {
+                self.forms_lane.trailing = false;
+            self.forms_lane.started = started;
+            self.forms_lane.hint_during_job = false;
+        if tx.try_send(generation).is_ok() {
+            self.session_forms_reading = true;
+            if generation == self.forms_lane.generation {
+                self.session_forms_trailing = false;
+            self.session_forms_started = started;
+            self.forms_lane.hint_during_job = false;
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `f9346a25` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
