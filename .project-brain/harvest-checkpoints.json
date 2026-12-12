@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T00:25:03.431Z",
+  "last_updated": "2026-12-12T00:36:07.752Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1100,14 +1100,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-black-forest-labs-flux-1-schnell",
-      "content_hash": "59391e61ac0dda240cf42c284ad1101325fa7819ce0ec20dc721f4fe4b3ac850",
-      "verified_at": "2026-12-10T09:54:42.396Z",
+      "content_hash": "fa2df8a1ad3c49e7f8885ccaa17bdfa0c7d16baadb69d85b345507f936a1309d",
+      "verified_at": "2026-12-12T00:35:52.067Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T09:54:42.396Z"
+      "last_updated": "2026-12-12T00:35:52.067Z"
     },
     "MiniMaxAI/MiniMax-H3": {
       "repository": "MiniMaxAI/MiniMax-H3",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "1f07ebc25dd318b19ce2a58688021326b2099527fce80e821bfb8fda8ac74822",
-      "verified_at": "2026-12-11T21:15:23.624Z",
+      "content_hash": "a53236c523a084e521c69997f5fad604a4e525d53b826d15824480f4f9ad87cb",
+      "verified_at": "2026-12-12T00:36:07.752Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T21:15:23.624Z"
+      "last_updated": "2026-12-12T00:36:07.752Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -7536,14 +7536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mtkennerly-ludusavi",
-      "content_hash": "f5b5af02212008a7251f18b5a1d3b423e574df3d31120c4e9c074dd8ce5f897e",
-      "verified_at": "2026-12-09T18:46:31.011Z",
+      "content_hash": "e16eca2fd18a4eb38510dc3157063484546336afdc2f22c08950735f7a711a32",
+      "verified_at": "2026-12-12T00:35:53.860Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T18:46:31.011Z"
+      "last_updated": "2026-12-12T00:35:53.860Z"
     },
     "nativewind/nativewind": {
       "repository": "nativewind/nativewind",

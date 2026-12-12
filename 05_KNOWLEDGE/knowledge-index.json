@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T00:25:15.725Z",
+  "last_updated": "2026-12-12T00:36:15.494Z",
   "total_verified_learnings": 9288,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34248,
+  "total_items": 34251,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -224387,7 +224387,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
       "source_version": "hf-black-forest-labs-flux.1-schnell",
-      "content_hash": "59391e61ac0dda240cf42c284ad1101325fa7819ce0ec20dc721f4fe4b3ac850",
+      "content_hash": "fa2df8a1ad3c49e7f8885ccaa17bdfa0c7d16baadb69d85b345507f936a1309d",
       "dossier_path": "07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-schnell-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-schnell-learnings.md",
       "promoted_rules": [
@@ -224412,7 +224412,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T09:54:41.983Z",
+      "verified_at": "2026-12-12T00:35:51.741Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224429,9 +224429,9 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/FLUX.1-schnell Core Invariants",
       "repository": "black-forest-labs/FLUX.1-schnell",
       "source_version": "hf-black-forest-labs-flux.1-schnell",
-      "content_hash": "bb7f27b5f1184fe6af4f044914af6f895721c5594f80f64d87ef73a98d98da43",
+      "content_hash": "2d6f14ded13497db80340b8077168623ac72f11858ec6d867e4e70b300a8635b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T09:54:42.772Z"
+      "persisted_at": "2026-12-12T00:35:52.384Z"
     },
     "learn-github-flux-iac-tofu-controller": {
       "learning_id": "learn-github-flux-iac-tofu-controller",
@@ -224549,9 +224549,9 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux.1-schnell-learnings Core Invariants",
       "repository": "hf-black-forest-labs-flux.1-schnell-learnings",
       "source_version": "HEAD",
-      "content_hash": "44fcded2f5326d4dc8bbcedf3ce41bda1b31ef2af09de3017f0b7e5f1dc05317",
+      "content_hash": "9a9cb383aaa91edf5111e61115317759320aa70f4e4f2edffe474564ec9f396f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T09:54:58.869Z"
+      "persisted_at": "2026-12-12T00:36:13.772Z"
     },
     "candidate_directive-runner-set-controller-instance-id-in-environment": {
       "item_id": "candidate_directive-runner-set-controller-instance-id-in-environment",
@@ -235969,8 +235969,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "30304fa7",
-      "content_hash": "1f07ebc25dd318b19ce2a58688021326b2099527fce80e821bfb8fda8ac74822",
+      "source_version": "69f7d1a9",
+      "content_hash": "a53236c523a084e521c69997f5fad604a4e525d53b826d15824480f4f9ad87cb",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -236515,7 +236515,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T21:15:23.177Z",
+      "verified_at": "2026-12-12T00:36:07.366Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236557,10 +236557,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "30304fa7",
-      "content_hash": "99fe386f5cd1d2c9e707373e22d65352478276730f9a050b73de83bec7d06dbc",
+      "source_version": "69f7d1a9",
+      "content_hash": "439896b675b225806776638a658870438ac7433a38437db1e7384d37ed72df9d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T21:15:24.095Z"
+      "persisted_at": "2026-12-12T00:36:08.351Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -236569,10 +236569,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "abbfa029",
-      "content_hash": "7955c8730b6ada7419f3562f086b4f1908c25ae14367e3fcdd3d2069bddfd742",
+      "source_version": "69f7d1a9",
+      "content_hash": "6b185ce666a66e6eb45d22b73a7ba53a9650864072577d7ac5cad346a44f2ce1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T19:03:32.844Z"
+      "persisted_at": "2026-12-12T00:36:08.595Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -238025,9 +238025,9 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "fbb7575e7c97c740c2dadfdb65b831e18356f7a2f405ca7bff365ec350a52111",
+      "content_hash": "0b09ad466df17eb051c53211972ee3662b6e4cc64d90ef71d16e971da8271265",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T21:16:12.888Z"
+      "persisted_at": "2026-12-12T00:36:15.230Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings",
@@ -238037,9 +238037,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "726abccb55a72dfd05350ec5b86bd8c9f44666394d9b8e6498556d73b8ed931a",
+      "content_hash": "432569f8df809a1c0c7d45ebd8a9753cf8a4b5afc9c657410adbda6dfd9e9080",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T17:19:00.777Z"
+      "persisted_at": "2026-12-12T00:36:15.494Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -434979,10 +434979,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mtkennerly-ludusavi-deployment-operations-intelligence-mtkennerly-ludusavi-core-.md",
       "title": "Deployment & Operations Intelligence: mtkennerly/ludusavi Core Invariants",
       "repository": "mtkennerly/ludusavi",
-      "source_version": "9917157d",
-      "content_hash": "fabcc3c8ed00416f44994460877e26977ab69cac504fa44c46688dce415ab92f",
+      "source_version": "19234a78",
+      "content_hash": "6b49d2aaed4fc4de90499fcb3bfaea3837a7a4104f65a542d89065f339425120",
       "domain_letter": "L",
-      "persisted_at": "2026-12-09T18:46:31.588Z"
+      "persisted_at": "2026-12-12T00:35:54.430Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi",
@@ -434991,10 +434991,10 @@
       "relative_path": "12_DECISIONS/ADR-mtkennerly-ludusavi-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludu.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in mtkennerly/ludusavi",
       "repository": "mtkennerly/ludusavi",
-      "source_version": "9917157d",
-      "content_hash": "8dd024685850f964e6b02a41c414ec04821a83002567e147b863644ffdcf3c72",
+      "source_version": "19234a78",
+      "content_hash": "01334cd3a6b98f9e8771a09f756c6509e9069716d6b217bf20ae7f63d3240af3",
       "domain_letter": "L",
-      "persisted_at": "2026-12-09T18:46:31.827Z"
+      "persisted_at": "2026-12-12T00:35:54.683Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi",
@@ -435003,10 +435003,10 @@
       "relative_path": "08_VERIFICATION/mtkennerly-ludusavi-verification-protocol-empirical-defect-shield-for-mtkennerly.md",
       "title": "Verification Protocol: Empirical Defect Shield for mtkennerly/ludusavi",
       "repository": "mtkennerly/ludusavi",
-      "source_version": "9917157d",
-      "content_hash": "b28363815aa337b0edf85768110fd271fce23381f32e650e56f05a7699fe323d",
+      "source_version": "19234a78",
+      "content_hash": "33c2c91d9b620474c04b71b00dbc70def6a382b38859f29432e5d01f52c26d19",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T18:46:32.044Z"
+      "persisted_at": "2026-12-12T00:35:54.904Z"
     },
     "rule-12431": {
       "learning_id": "rule-12431",
@@ -435042,9 +435042,9 @@
       "title": "Deployment & Operations Intelligence: mtkennerly-ludusavi-learnings Core Invariants",
       "repository": "mtkennerly-ludusavi-learnings",
       "source_version": "HEAD",
-      "content_hash": "3858cbe039f48a0da6f9e799583c531d9419e635d033b30d6b8188a1e24e264e",
+      "content_hash": "c69ca40f944dce277414d15d7ca78e3b2c2e0c12b18fd2ef22c27bcceebdc2e1",
       "domain_letter": "L",
-      "persisted_at": "2026-12-09T18:47:09.658Z"
+      "persisted_at": "2026-12-12T00:36:12.698Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi-learnings",
@@ -435054,9 +435054,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in mtkennerly-ludusavi-learnings",
       "repository": "mtkennerly-ludusavi-learnings",
       "source_version": "HEAD",
-      "content_hash": "dda3bdcdd28241457501448aeec78a6cc87a94b08736a9bfe05134d529596b9f",
+      "content_hash": "28a3ebc9f6d1f33628a4d2b515d0034c96357bf06e465a14761c4ae10fee4f80",
       "domain_letter": "L",
-      "persisted_at": "2026-12-09T18:47:09.928Z"
+      "persisted_at": "2026-12-12T00:36:12.965Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi-learnings",
@@ -435066,9 +435066,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mtkennerly-ludusavi-learnings",
       "repository": "mtkennerly-ludusavi-learnings",
       "source_version": "HEAD",
-      "content_hash": "3d0eca7f00ea6b464783c38679224f131b417a24389ce480104f4f289a9057ab",
+      "content_hash": "05cc2d49a4f2044de285826a35123c03d638d81fc529cac0c8988ed5325d44b2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T18:47:10.164Z"
+      "persisted_at": "2026-12-12T00:36:13.182Z"
     },
     "candidate_directive-a11y-keep-nested-list-collection-info-and-task-checkbox-role-out-of-the-merged": {
       "item_id": "candidate_directive-a11y-keep-nested-list-collection-info-and-task-checkbox-role-out-of-the-merged",
@@ -443616,8 +443616,8 @@
       "slug": "mtkennerly-ludusavi",
       "platform": "github",
       "source_url": "https://github.com/mtkennerly/ludusavi",
-      "source_version": "9917157d",
-      "content_hash": "f5b5af02212008a7251f18b5a1d3b423e574df3d31120c4e9c074dd8ce5f897e",
+      "source_version": "19234a78",
+      "content_hash": "e16eca2fd18a4eb38510dc3157063484546336afdc2f22c08950735f7a711a32",
       "dossier_path": "07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
       "promoted_rules": [
@@ -443635,6 +443635,11 @@
           "number": 13199,
           "title": "Merge remote-tracking branch 'origin/master' into fix/666-keep-backups-on-failur",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13574,
+          "title": "#686: Update changelog and fix some more edge cases",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -443642,7 +443647,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T18:46:30.704Z",
+      "verified_at": "2026-12-12T00:35:53.519Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -477920,6 +477925,44 @@
       "content_hash": "be9907081cb66acbf9a6563ec368abc5853abb1d0770531067dc79e3b53ddc14",
       "domain_letter": "G",
       "persisted_at": "2026-12-12T00:25:12.905Z"
+    },
+    "rule-13574": {
+      "learning_id": "rule-13574",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13574,
+      "title": "#686: Update changelog and fix some more edge cases",
+      "source_url": "https://github.com/mtkennerly/ludusavi",
+      "source_version": "19234a78",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T00:35:53.519Z"
+    },
+    "candidate_directive-686-update-changelog-and-fix-some-more-edge-cases": {
+      "item_id": "candidate_directive-686-update-changelog-and-fix-some-more-edge-cases",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P89H-686-update-changelog-and-fix-some-more-edge-cases.md",
+      "title": "#686: Update changelog and fix some more edge cases",
+      "repository": "mtkennerly-ludusavi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "01299f36ba00e385bcc10edb0d30859d5e1f5bd4d4a65e4ab118201fe624014a",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-12T00:36:12.441Z"
+    },
+    "candidate_directive-nuc-199-semicolon-separated-list-rows": {
+      "item_id": "candidate_directive-nuc-199-semicolon-separated-list-rows",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PA7Q-nuc-199-semicolon-separated-list-rows.md",
+      "title": "NUC 199 Semicolon-Separated List Rows",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "66147cecd5e5ee019c826cc5f294623075cd3aa7bbbd0b33bf10f51be4550a38",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T00:36:14.970Z"
     }
   },
   "ai-builder-brain": {

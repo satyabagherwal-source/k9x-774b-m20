@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T00:25:14.859Z",
+  "last_updated": "2026-12-12T00:36:14.970Z",
   "directives": [
     {
       "id": "CD-001",
@@ -136487,6 +136487,46 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-37D782-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-P89H",
+      "directive_title": "#686: Update changelog and fix some more edge cases",
+      "source_repo": "mtkennerly-ludusavi-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-P89H-686-update-changelog-and-fix-some-more-edge-cases.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-PA7Q",
+      "directive_title": "NUC 199 Semicolon-Separated List Rows",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-PA7Q-nuc-199-semicolon-separated-list-rows.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-F1AB6B",
+      "directive_title": "#686: Update changelog and fix some more edge cases",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mtkennerly-ludusavi",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F1AB6B--686-update-changelog-and-fix-some-more-.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-REV-DFFD0B",
+      "directive_title": "NUC 199 Semicolon-Separated List Rows",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DFFD0B-nuc-199-semicolon-separated-list-rows.md",
       "staged_date": "2026-12-12"
     }
   ]

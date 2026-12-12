@@ -18260,3 +18260,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-meta-llama-meta-llama-3-8b` | `https://huggingface.co/meta-llama/Meta-Llama-3-8B` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-12T00:11:30.194Z |
 | `learn-huggingface-openai-whisper-large-v3` | `https://huggingface.co/openai/whisper-large-v3` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-12T00:24:47.732Z |
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `0d58f005` | Multi-dimensional audit evidence | 2026-12-12T00:25:03.418Z |
+| `learn-huggingface-black-forest-labs-flux-1-schnell` | `https://huggingface.co/black-forest-labs/FLUX.1-schnell` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-12T00:35:52.059Z |
+| `learn-github-mtkennerly-ludusavi` | `https://github.com/mtkennerly/ludusavi` | `19234a78` | Multi-dimensional audit evidence | 2026-12-12T00:35:53.851Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `69f7d1a9` | Multi-dimensional audit evidence | 2026-12-12T00:36:07.673Z |

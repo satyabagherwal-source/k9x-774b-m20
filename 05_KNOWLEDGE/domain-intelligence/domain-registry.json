@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T00:25:15.295Z",
+  "last_updated": "2026-12-12T00:36:15.230Z",
   "total_records": 3862,
   "domains": {
     "A": {
@@ -13763,8 +13763,8 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/FLUX.1-schnell Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-1-schnell-research-knowledge-intelligence-black-forest.md",
       "repository": "black-forest-labs/FLUX.1-schnell",
-      "content_hash": "bb7f27b5f1184fe6af4f044914af6f895721c5594f80f64d87ef73a98d98da43",
-      "created_at": "2026-12-10T09:54:42.772Z"
+      "content_hash": "2d6f14ded13497db80340b8077168623ac72f11858ec6d867e4e70b300a8635b",
+      "created_at": "2026-12-12T00:35:52.384Z"
     },
     "domain_intelligence-architecture-intelligence-flux-iac-tofu-controller-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-flux-iac-tofu-controller-core-invariants",
@@ -13823,8 +13823,8 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux.1-schnell-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-1-schnell-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-black-forest-labs-flux.1-schnell-learnings",
-      "content_hash": "44fcded2f5326d4dc8bbcedf3ce41bda1b31ef2af09de3017f0b7e5f1dc05317",
-      "created_at": "2026-12-10T09:54:58.869Z"
+      "content_hash": "9a9cb383aaa91edf5111e61115317759320aa70f4e4f2edffe474564ec9f396f",
+      "created_at": "2026-12-12T00:36:13.772Z"
     },
     "domain_intelligence-architecture-intelligence-flux-iac-tofu-controller-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-flux-iac-tofu-controller-learnings-core-invariants",
@@ -16941,8 +16941,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "99fe386f5cd1d2c9e707373e22d65352478276730f9a050b73de83bec7d06dbc",
-      "created_at": "2026-12-11T21:15:24.095Z"
+      "content_hash": "439896b675b225806776638a658870438ac7433a38437db1e7384d37ed72df9d",
+      "created_at": "2026-12-12T00:36:08.351Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -17391,8 +17391,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "fbb7575e7c97c740c2dadfdb65b831e18356f7a2f405ca7bff365ec350a52111",
-      "created_at": "2026-12-11T21:16:12.888Z"
+      "content_hash": "0b09ad466df17eb051c53211972ee3662b6e4cc64d90ef71d16e971da8271265",
+      "created_at": "2026-12-12T00:36:15.230Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -59784,8 +59784,8 @@
       "title": "Deployment & Operations Intelligence: mtkennerly/ludusavi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mtkennerly-ludusavi-deployment-operations-intelligence-mtkennerly-ludusavi-core-.md",
       "repository": "mtkennerly/ludusavi",
-      "content_hash": "fabcc3c8ed00416f44994460877e26977ab69cac504fa44c46688dce415ab92f",
-      "created_at": "2026-12-09T18:46:31.588Z"
+      "content_hash": "6b49d2aaed4fc4de90499fcb3bfaea3837a7a4104f65a542d89065f339425120",
+      "created_at": "2026-12-12T00:35:54.430Z"
     },
     "domain_intelligence-deployment-operations-intelligence-mtkennerly-ludusavi-learnings-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-mtkennerly-ludusavi-learnings-core-invariants",
@@ -59793,8 +59793,8 @@
       "title": "Deployment & Operations Intelligence: mtkennerly-ludusavi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mtkennerly-ludusavi-learnings-deployment-operations-intelligence-mtkennerly-ludu.md",
       "repository": "mtkennerly-ludusavi-learnings",
-      "content_hash": "3858cbe039f48a0da6f9e799583c531d9419e635d033b30d6b8188a1e24e264e",
-      "created_at": "2026-12-09T18:47:09.658Z"
+      "content_hash": "c69ca40f944dce277414d15d7ca78e3b2c2e0c12b18fd2ef22c27bcceebdc2e1",
+      "created_at": "2026-12-12T00:36:12.698Z"
     },
     "domain_intelligence-architecture-intelligence-unsloth-qwen3-8-27b-gguf-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-unsloth-qwen3-8-27b-gguf-core-invariants",

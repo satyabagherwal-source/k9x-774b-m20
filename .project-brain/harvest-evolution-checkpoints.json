@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T00:25:16.097Z",
+  "last_updated": "2026-12-12T00:36:15.714Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-12T00:11:44.808Z",
@@ -773,9 +773,9 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-11T21:16:11.329Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-12T00:36:14.073Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "tableproapp-tablepro-learnings.md": {
       "processed_at": "2026-12-11T04:05:31.080Z",
@@ -2283,7 +2283,7 @@
       "staged_for_review": 0
     },
     "hf-black-forest-labs-flux.1-schnell-learnings.md": {
-      "processed_at": "2026-12-10T09:54:58.442Z",
+      "processed_at": "2026-12-12T00:36:13.421Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4438,9 +4438,9 @@
       "staged_for_review": 0
     },
     "mtkennerly-ludusavi-learnings.md": {
-      "processed_at": "2026-12-09T18:47:07.909Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-12T00:36:11.550Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "hf-strata-engine-qwen4-35b-a3b-strata-learnings.md": {
       "processed_at": "2026-12-10T05:53:18.427Z",
@@ -4738,7 +4738,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9924,
+  "total_dossiers_evaluated": 9927,
   "total_canonical_promoted": 893,
-  "total_staged_for_review": 7364
+  "total_staged_for_review": 7366
 }
