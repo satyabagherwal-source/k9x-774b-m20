@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T03:47:10.531Z",
+  "last_updated": "2026-12-12T03:59:59.490Z",
   "total_records": 3868,
   "domains": {
     "A": {
@@ -10601,8 +10601,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "d72c65f312e7b0ccef3e72dc25555ee35d32fb24177d3fd09c235bfac5c3d8ff",
-      "created_at": "2026-12-12T02:59:15.621Z"
+      "content_hash": "d5e9aa25f70f5255f399262097e3016e70aa2425deb3eea41aa4f3dfccb7e411",
+      "created_at": "2026-12-12T03:59:55.677Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -15645,8 +15645,8 @@
       "title": "Research & Knowledge Intelligence: FermionResearch/Phonon-2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fermionresearch-phonon-2-research-knowledge-intelligence-fermionresearch-phon.md",
       "repository": "FermionResearch/Phonon-2",
-      "content_hash": "cd1e8d0b705857b975272368fe38b31200a2219eb628c3fa2f77cce865da671c",
-      "created_at": "2026-12-11T02:11:50.977Z"
+      "content_hash": "dcdf665f511bdc2a7d37f175d46240cadc706a7372cd5ba8fa1c95831a64b1e3",
+      "created_at": "2026-12-12T03:59:42.241Z"
     },
     "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-core-inv": {
       "record_id": "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-core-inv",
@@ -15714,8 +15714,8 @@
       "title": "Research & Knowledge Intelligence: hf-fermionresearch-phonon-2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fermionresearch-phonon-2-learnings-research-knowledge-intelligence-hf-fermion.md",
       "repository": "hf-fermionresearch-phonon-2-learnings",
-      "content_hash": "ce53048386430f05574fc82835eb7fd03ab7767eab6d5b3c0aafedf192e98f23",
-      "created_at": "2026-12-11T02:12:11.354Z"
+      "content_hash": "89c0a818b997d34b79b33feb1272ca7dd0b0da3383e77d7d0c28556984a70e6a",
+      "created_at": "2026-12-12T03:59:53.943Z"
     },
     "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-learning": {
       "record_id": "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-learning",
@@ -32964,8 +32964,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "b57b510d4924f329e266f5b9113cacba260653cda690c38ae8326a55ffaea88c",
-      "created_at": "2026-12-12T02:59:19.392Z"
+      "content_hash": "a1c3e482e8c21135f7ced2dcd1909118cc1a77ddd9af9e9a7fe58947f33390ae",
+      "created_at": "2026-12-12T03:59:59.490Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",

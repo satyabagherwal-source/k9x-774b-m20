@@ -18304,3 +18304,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-aleph-alpha-kolibri-1` | `https://huggingface.co/Aleph-Alpha/Kolibri-1` | `hf-aleph-a` | Multi-dimensional audit evidence | 2026-12-12T03:46:47.605Z |
 | `learn-github-nvidia-cuda-rust` | `https://github.com/NVIDIA/cuda-rust` | `6450374d` | Multi-dimensional audit evidence | 2026-12-12T03:46:48.642Z |
 | `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `175b34a9` | Multi-dimensional audit evidence | 2026-12-12T03:47:01.767Z |
+| `learn-huggingface-fermionresearch-phonon-2` | `https://huggingface.co/FermionResearch/Phonon-2` | `hf-fermion` | Multi-dimensional audit evidence | 2026-12-12T03:59:41.787Z |

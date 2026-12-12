@@ -18271,3 +18271,4 @@
 | `CYCLE-20261212-IBOW` | `2026-12-12T03:46:47.600Z` | `Aleph-Alpha/Bienenelfe-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1-learnings.md` | Yes (`92dc02dd...`) |
 | `CYCLE-20261212-ICHP` | `2026-12-12T03:46:48.637Z` | `NVIDIA/cuda-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13596` | Yes (`8260402a...`) |
 | `CYCLE-20261212-IMM9` | `2026-12-12T03:47:01.761Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13597` | Yes (`c4b9391d...`) |
+| `CYCLE-20261212-YX1X` | `2026-12-12T03:59:41.781Z` | `FermionResearch/Phonon-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fermionresearch-phonon-2-learnings.md` | Yes (`4cac1fec...`) |

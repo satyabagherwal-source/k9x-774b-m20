@@ -4,8 +4,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T03:10:50.236Z",
-    "lastVerified": "2026-12-12T03:10:50.236Z",
+    "lastChecked": "2026-12-12T03:59:53.151Z",
+    "lastVerified": "2026-12-12T03:59:53.151Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T03:47:05.420Z",
-    "lastVerified": "2026-12-12T03:47:05.420Z",
+    "lastChecked": "2026-12-12T03:59:53.161Z",
+    "lastVerified": "2026-12-12T03:59:53.161Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1487,8 +1487,8 @@
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T22:23:49.159Z",
-    "lastVerified": "2026-12-11T22:23:49.159Z",
+    "lastChecked": "2026-12-12T03:59:48.223Z",
+    "lastVerified": "2026-12-12T03:59:48.223Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
@@ -4799,5 +4799,50 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mlua-rs-mlua": {
+    "name": "mlua",
+    "officialUrl": "https://github.com/mlua-rs/mlua",
+    "lastChecked": "2026-12-12T03:59:38.093Z",
+    "revisionIdentifier": "cbd45a79",
+    "lastVerified": "2026-12-12T03:59:38.093Z"
+  },
+  "hf-fermionresearch-phonon-2": {
+    "name": "FermionResearch/Phonon-2",
+    "officialUrl": "https://huggingface.co/FermionResearch/Phonon-2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T03:59:40.694Z",
+    "lastVerified": "2026-12-12T03:59:40.694Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-fermionresearch-phonon-2",
+    "contentHash": "4cac1fecb4b83c825a2eac70265a865b2824fca30fd7a29352a2e08b451c58c7",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "learnapollo-learnapollo": {
+    "name": "learnapollo",
+    "officialUrl": "https://github.com/learnapollo/learnapollo",
+    "lastChecked": "2026-12-12T03:59:43.331Z",
+    "revisionIdentifier": "dea1677e",
+    "lastVerified": "2026-12-12T03:59:43.331Z"
+  },
+  "orange-cyberdefense-goad": {
+    "name": "GOAD",
+    "officialUrl": "https://github.com/Orange-Cyberdefense/GOAD",
+    "lastChecked": "2026-12-12T03:59:45.595Z",
+    "revisionIdentifier": "74af01eb",
+    "lastVerified": "2026-12-12T03:59:45.595Z"
+  },
+  "cockroachdb-cockroach": {
+    "name": "cockroach",
+    "officialUrl": "https://github.com/cockroachdb/cockroach",
+    "lastChecked": "2026-12-12T03:59:50.958Z",
+    "revisionIdentifier": "11147ab5",
+    "lastVerified": "2026-12-12T03:59:50.958Z"
   }
 }
