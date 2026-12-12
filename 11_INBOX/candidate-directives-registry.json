@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T07:54:15.852Z",
+  "last_updated": "2026-12-12T08:10:58.974Z",
   "directives": [
     {
       "id": "CD-001",
@@ -129943,11 +129943,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-XSZL",
+      "id": "CD-Y2OG",
       "directive_title": "graph): skip repeated type head parsing in member resolution",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-XSZL-graph-skip-repeated-type-head-parsing-in-member-resolution.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y2OG-graph-skip-repeated-type-head-parsing-in-member-resolution.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-12",
@@ -137870,6 +137870,77 @@
       "source_repo": "kotest-kotest",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-13A503-fail-sequence-shouldhaveelementat-when-t.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-XZRT",
+      "directive_title": "Relative-to-Absolute Scope Resolution in Nested Query ASTs",
+      "source_repo": "vespa-engine-vespa-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XZRT-relative-to-absolute-scope-resolution-in-nested-query-asts.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-XZRU",
+      "directive_title": "Dual-Sentry Guard Bits for Bounded Bitwise Scanning",
+      "source_repo": "vespa-engine-vespa-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XZRU-dual-sentry-guard-bits-for-bounded-bitwise-scanning.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-5540CB",
+      "directive_title": "Model Architecture vs. Naming Discrepancy Failure in Automated Loaders (BUG-ARCH-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5540CB-model-architecture-vs-naming-discrepancy.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-X3LC",
+      "directive_title": "Zero-Division and Mask Clamping Invariant in Sequence Pooling",
+      "source_repo": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-X3LC-zero-division-and-mask-clamping-invariant-in-sequence-pooling.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-X3LD",
+      "directive_title": "RoBERTa-Family Max Position Embedding Calibration Invariant",
+      "source_repo": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-X3LD-roberta-family-max-position-embedding-calibration-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-F8B489",
+      "directive_title": "Inadvertent Phrase Relaxation in CJK/Thai NLP Normalization (BUG-VESPA-966F-2)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "vespa-engine-vespa",
+      "domain_letter": "A",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F8B489-inadvertent-phrase-relaxation-in-cjk-tha.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-REV-97C189",
+      "directive_title": "graph): skip repeated type head parsing in member resolution",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-97C189-graph-skip-repeated-type-head-parsing-in.md",
       "staged_date": "2026-12-12"
     }
   ]

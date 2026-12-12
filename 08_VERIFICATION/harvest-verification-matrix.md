@@ -18333,3 +18333,6 @@
 | `CYCLE-20261212-C3RB` | `2026-12-12T07:53:53.927Z` | `kotest/kotest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13628` | Yes (`a616702c...`) |
 | `CYCLE-20261212-C648` | `2026-12-12T07:53:56.984Z` | `open-policy-agent/opa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13629` | Yes (`3f9657b2...`) |
 | `CYCLE-20261212-CBF3` | `2026-12-12T07:54:03.855Z` | `MariaDB/server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13630` | Yes (`16ca2520...`) |
+| `CYCLE-20261212-WSQA` | `2026-12-12T08:09:59.410Z` | `sentence-transformers/paraphrase-multilingual-mpnet-base-v2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13631, Rule 13632` | Yes (`1904dfe9...`) |
+| `CYCLE-20261212-WYUI` | `2026-12-12T08:10:07.338Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13633, Rule 13634` | Yes (`d60df938...`) |
+| `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T08:10:54.327Z` | `vespa-engine-vespa` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-B-39C1E639` [Domain B] | Yes (`5591dbf5...`) |

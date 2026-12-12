@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T07:54:03.868Z",
-  "total_cycles_completed": 17306,
-  "total_learnings_persisted": 17306,
-  "total_rules_promoted": 14755,
+  "last_updated": "2026-12-12T08:10:07.351Z",
+  "total_cycles_completed": 17308,
+  "total_learnings_persisted": 17308,
+  "total_rules_promoted": 14759,
   "history": [
-    {
-      "timestamp": "2026-12-11T16:48:38.896Z",
-      "repository": "langchain4j/langchain4j",
-      "learningId": "learn-github-langchain4j-langchain4j",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T17:01:04.976Z",
-      "repository": "apple/LensVLM-9B",
-      "learningId": "learn-huggingface-apple-lensvlm-9b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T17:01:07.864Z",
       "repository": "unhappychoice/gitlogue",
@@ -1403,6 +1389,20 @@
       "repository": "MariaDB/server",
       "learningId": "learn-github-mariadb-server",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T08:09:59.423Z",
+      "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+      "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
+      "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T08:10:07.351Z",
+      "repository": "vespa-engine/vespa",
+      "learningId": "learn-github-vespa-engine-vespa",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

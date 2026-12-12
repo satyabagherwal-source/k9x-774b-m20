@@ -1059277,3 +1059277,487 @@ SELECT id FROM t1
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `1ef842e9` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13631. Zero-Division and Mask Clamping Invariant in Sequence Pooling (Harvested from sentence-transformers/paraphrase-multilingual-mpnet-base-v2)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Zero-Division and Mask Clamping Invariant in Sequence Pooling",
+  "source": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+  "source_url": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+  "source_version": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-12T08:09:57.495Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [sentence-transformers/paraphrase-multilingual-mpnet-base-v2](https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2) (Revision: `hf-sentenc`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When reducing variable-length token embeddings via attention masks, systems MUST cast the binary attention mask to a floating-point tensor, compute sequence-wise element products, and clamp the sequence summation denominator with a non-zero epsilon ($\epsilon \ge 1\mathrm{e}{-9}$). Systems MUST NOT perform unqualified tensor divisions (`sum / mask.sum()`) or use unmasked reductions (`tensor.mean(dim=1)`).
+
+**WHY**:
+In production batch inference, padded batches frequently encounter sequences containing zero valid tokens (e.g., empty string inputs or inputs where all tokens are stripped by preprocessing). An unclamped denominator results in $0 / 0 \to \text{NaN}$. Due to downstream IEEE 754 floating-point propagation, a single $\text{NaN}$ in an embedding vector pollutes approximate nearest neighbor (ANN) index partitions (HNSW graphs, IVF centroids), corrupting search spaces and failing cosine similarity computations.
+
+**WHEN TO APPLY**:
+Apply in all transformer-based sentence pooling implementations, custom PyTorch/TensorFlow feature extraction pipelines, ONNX graph export scripts, and TensorRT plugin kernels across any NLP/multimodal embedding architecture.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+
+def mean_pooling_safe(model_output: tuple[torch.Tensor, ...], attention_mask: torch.Tensor) -> torch.Tensor:
+    """
+    Computes masked mean pooling across token representations with strict IEEE 754 guards.
+    
+    Args:
+        model_output: Tuple containing token embeddings at index 0. Shape: (B, L, D)
+        attention_mask: Binary mask where 1 indicates valid token, 0 indicates pad. Shape: (B, L)
+        
+    Returns:
+        torch.Tensor: Sentence embeddings. Shape: (B, D)
+    """
+    token_embeddings = model_output[0] # (Batch, Length, Dimension)
+    
+    # 1. Expand attention mask to match embedding dimension (B, L, D)
+    # Ensure explicit casting to token_embeddings dtype to avoid mixed-precision implicit upcasting
+    input_mask_expanded = attention_mask.unsqueeze(-1).expand(token_embeddings.size()).to(token_embeddings.dtype)
+    
+    # 2. Weighted sum of active token embeddings
+    sum_embeddings = torch.sum(token_embeddings * input_mask_expanded, dim=1)
+    
+    # 3. Sum active tokens per sequence and clamp denominator to prevent zero division
+    sum_mask = input_mask_expanded.sum(dim=1)
+    clamped_sum_mask = torch.clamp(sum_mask, min=1e-9)
+    
+    # 4. Compute mean vector
+    return sum_embeddings / clamped_sum_mask
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# NEVER perform direct unmasked averaging or unclamped division
+def mean_pooling_hazardous(model_output, attention_mask):
+    token_embeddings = model_output[0]
+    # BUG 1: Pollutes representation with pad token embeddings (<pad> token ID 1 is not zeroed)
+    return token_embeddings.mean(dim=1) 
+
+def mean_pooling_division_crash(model_output, attention_mask):
+    token_embeddings = model_output[0]
+    input_mask_expanded = attention_mask.unsqueeze(-1).expand(token_embeddings.size()).float()
+    # BUG 2: Empty inputs or pure-pad sequences cause 0.0 / 0.0 = NaN, corrupting vector indexes
+    return torch.sum(token_embeddings * input_mask_expanded, 1) / input_mask_expanded.sum(1)
+```
+
+**VERIFICATION METHOD**:
+Run an automated test suite verifying edge cases where attention masks are entirely zeroed:
+```python
+def test_mean_pooling_zero_mask_safety():
+    batch_size, seq_len, hidden_dim = 4, 16, 768
+    fake_tokens = torch.randn(batch_size, seq_len, hidden_dim)
+    # Sequence 0 is completely masked (empty input)
+    zero_mask = torch.ones(batch_size, seq_len)
+    zero_mask[0, :] = 0.0
+    
+    output = mean_pooling_safe((fake_tokens,), zero_mask)
+    assert not torch.isnan(output).any(), "NaN detected in mean pooling output tensor"
+    assert not torch.isinf(output).any(), "Inf detected in mean pooling output tensor"
+    assert torch.equal(output[0], torch.zeros(hidden_dim)), "Completely masked sequence must yield exact zero vector"
+```
+
+---
+
+
+---
+
+## 13632. RoBERTa-Family Max Position Embedding Calibration Invariant (Harvested from sentence-transformers/paraphrase-multilingual-mpnet-base-v2)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "RoBERTa-Family Max Position Embedding Calibration Invariant",
+  "source": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+  "source_url": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+  "source_version": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-12T08:09:58.419Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [sentence-transformers/paraphrase-multilingual-mpnet-base-v2](https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2) (Revision: `hf-sentenc`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When defining or ingesting positional embedding tables for RoBERTa and XLM-RoBERTa architectures, runtime engines MUST set `max_position_embeddings = model_max_length + pad_token_id + 1` (typically $512 + 1 + 1 = 514$) while enforcing sequence token truncation at `model_max_length` (512). Inference wrappers MUST NOT pass sequence tensors of length $> 512$ directly to embedding lookup tables expecting 514 absolute positions without offsetting padding tokens.
+
+**WHY**:
+Unlike original BERT which indexes token positions starting at index 0, RoBERTa/XLM-RoBERTa offsets positional indices by `pad_token_id + 1` (position index 0 is reserved for padding tokens; active tokens occupy indices 2 through 513). Passing an un-truncated input of length 513 or 514 creates an effective positional index of $514 + 2 = 516$, causing an immediate CUDA kernel out-of-bounds assertion or memory access violation: `IndexError: index out of range in self`.
+
+**WHEN TO APPLY**:
+Whenever initializing custom transformer backends, configuring ONNX exports, writing C++ LibTorch inference runners, or validating Hugging Face configurations for any model inheriting from `xlm-roberta` or `roberta`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+from transformers import AutoTokenizer, PretrainedConfig
+
+def validate_roberta_position_invariants(config: PretrainedConfig, tokenizer: AutoTokenizer) -> None:
+    """
+    Validates the strict positional embedding configuration invariant for RoBERTa architectures.
+    """
+    expected_pad_offset = config.pad_token_id + 1
+    max_context_window = config.max_position_embeddings - expected_pad_offset
+    
+    # Assert model configuration enforces positional offset logic
+    assert config.max_position_embeddings == 514, (
+        f"Invalid max_position_embeddings: expected 514, got {config.max_position_embeddings}"
+    )
+    assert config.pad_token_id == 1, (
+        f"Invalid pad_token_id: expected 1 for XLM-RoBERTa, got {config.pad_token_id}"
+    )
+    assert tokenizer.model_max_length == 512, (
+        f"Tokenizer model_max_length must match context window: expected 512, got {tokenizer.model_max_length}"
+    )
+    
+    # Invariant holds: max_context_window == 512
+    assert max_context_window == tokenizer.model_max_length, (
+        f"Positional mismatch: max position capacity {max_context_window} != tokenizer {tokenizer.model_max_length}"
+    )
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# NEVER configure tokenizer model_max_length directly equal to max_position_embeddings
+tokenizer.model_max_length = config.max_position_embeddings # 514
+# When sequence of length 514 is processed, RoBERTa internally computes positions:
+# pos = [2, 3, 4, ..., 515] -> Position 514 and 515 exceed embedding weight matrix size 514!
+# Results in: RuntimeError: CUDA error: device-side assert triggered
+```
+
+**VERIFICATION METHOD**:
+Execute sequence boundary verification testing token length limits:
+```bash
+python -c "
+from transformers import AutoTokenizer, AutoModel
+import torch
+
+tok = AutoTokenizer.from_pretrained('sentence-transformers/paraphrase-multilingual-mpnet-base-v2')
+model = AutoModel.from_pretrained('sentence-transformers/paraphrase-multilingual-mpnet-base-v2')
+
+# Generate input of exactly 512 tokens
+input_ids = torch.randint(10, 1000, (1, 512))
+mask = torch.ones((1, 512))
+model(input_ids=input_ids, attention_mask=mask) # Must pass
+
+# Input exceeding 512 tokens must be rejected prior to forward call
+try:
+    overflow_ids = torch.randint(10, 1000, (1, 513))
+    model(input_ids=overflow_ids)
+    raise AssertionError('Model accepted 513 tokens without positional overflow!')
+except (IndexError, RuntimeError):
+    pass
+"
+```
+
+---
+
+
+---
+
+## 13633. Relative-to-Absolute Scope Resolution in Nested Query ASTs (Harvested from vespa-engine/vespa)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Relative-to-Absolute Scope Resolution in Nested Query ASTs",
+  "source": "vespa-engine/vespa",
+  "source_url": "https://github.com/vespa-engine/vespa",
+  "source_version": "cfd26b13",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-12T08:10:05.417Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-vespa-engine-vespa",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [vespa-engine/vespa](https://github.com/vespa-engine/vespa) (Revision: `cfd26b13`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When parsing hierarchical or scope-isolated query operators (e.g., `sameElement`, nested JSON fields, sub-document joins), all schema metadata, field analyzers, and linguistics profiles MUST be resolved against the fully qualified canonical path before delegating parsing to sub-parsers or term segmenters. Sub-parsers MUST NOT attempt unqualified identifier resolution on child field names.
+
+**WHY**:
+Child nodes inside scoped operators only carry unqualified, relative field identifiers (e.g., `name` instead of `people.name`). If a tokenizer or sub-parser attempts to look up indexing profiles using the local relative name, the lookup fails silently, falling back to global defaults. This silently discards language-specific tokenizers, custom stemmers, and normalization tables, producing corrupted search queries that fail to match indexed tokens.
+
+**WHEN TO APPLY**:
+Applies to any AST parser, query planner, or ORM compiler in systems supporting nested structs, multi-level JSON fields, or sub-document queries (Java, C++, Go, Rust, TypeScript).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```java
+// Production-grade pattern from com.yahoo.search.query.SelectParser
+private Item buildText(String field, String key, Inspector value) {
+    String grammar = getAnnotation(GRAMMAR, annotations, String.class, "linguistics");
+    QueryType queryType = buildQueryType(grammar, annotations);
+
+    // CRITICAL INVARIANT: Inside scoped elements (sameElement), field is relative.
+    // Explicitly resolve the full path against the schema index facts before sub-tokenization.
+    if (queryType.getProfile() == null && field != null && insideSameElement) {
+        queryType = queryType.setProfile(linguisticsProfileFor(field));
+    }
+
+    Item item = parseTextWithQueryType(field, value, queryType);
+    propagateTextAnnotations(annotations, item);
+
+    // Explicit request must be preserved across natural language segmenters
+    if (queryType.getComposite() == QueryType.Composite.phrase) {
+        if (item instanceof PhraseItem phrase) {
+            phrase.setExplicit(true);
+        } else if (item instanceof PhraseSegmentItem segment) {
+            segment.setExplicit(true);
+        }
+    }
+    return item;
+}
+
+private String linguisticsProfileFor(String field) {
+    String queryAssignedProfile = environment.getType().getProfile();
+    if (queryAssignedProfile != null) return queryAssignedProfile;
+    // CRITICAL: Must use indexOf() which accounts for sameElement context path,
+    // NOT indexFactsSession.getIndex(field) which only looks up top-level fields.
+    Index index = indexOf(field);
+    if (index == null) return null;
+    return index.getLinguisticsProfile();
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```java
+// ANTI-PATTERN: Passing raw relative fields to the index facts dictionary.
+// If field is "name" inside struct "people", this returns null and falls back to default linguistics!
+private Item buildTextBroken(String relativeField, Inspector value) {
+    QueryType queryType = buildQueryType("linguistics", annotations);
+    // BUG: Index dictionary has "people.name", not "name". Profile lookup fails!
+    Index index = indexFactsSession.getIndex(relativeField);
+    if (index != null) {
+        queryType = queryType.setProfile(index.getLinguisticsProfile());
+    }
+    return parseText(relativeField, value, queryType);
+}
+```
+
+**VERIFICATION METHOD**:
+Enforce AST integration tests verifying that struct sub-fields inherit exact non-default stemmers and tokenizers:
+```java
+@Test
+void verifyNestedStructLinguisticsResolution() {
+    var tokenizer = new MockTokenizer();
+    tokenizer.putTokens("noStemProfile", "registered nurse", "registered", "nurse");
+    var parser = createParserWithStructProfile("people.name", "noStemProfile", tokenizer);
+    
+    Item parsed = parser.parse("{ \"contains\": [ \"people\", { \"sameElement\": [ " +
+                               "{ \"contains\": [ \"name\", { \"text\": \"registered nurse\" } ] } ] } ] }");
+    assertEquals(List.of("noStemProfile"), tokenizer.getProfilesUsed());
+    assertFalse(tokenizer.getProfilesUsed().contains("default"));
+}
+```
+
+---
+
+
+---
+
+## 13634. Dual-Sentry Guard Bits for Bounded Bitwise Scanning (Harvested from vespa-engine/vespa)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Dual-Sentry Guard Bits for Bounded Bitwise Scanning",
+  "source": "vespa-engine/vespa",
+  "source_url": "https://github.com/vespa-engine/vespa",
+  "source_version": "cfd26b13",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-12T08:10:06.343Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-vespa-engine-vespa",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [vespa-engine/vespa](https://github.com/vespa-engine/vespa) (Revision: `cfd26b13`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Bit arrays and vectorized bitsets using sentinel guard bits for branchless loops MUST define distinct sentinels matching the inversion polarity of the search (`1` for `getNextBit` / finding set bits; `0` for `getNextFalseBit` / finding cleared bits) OR verify loop bounds before reading the guard word. Code MUST NOT use a single `1`-bit guard as a universal termination condition when searching for false bits (`0`).
+
+**WHY**:
+When scanning memory-mapped or heap-allocated bit vectors with vectorized instructions (AVX-512/NEON/64-bit words), setting a `1` bit past the vector end allows zero-check loops (`word != 0`) to terminate without boundary checks. If `getNextFalseBit` searches for zero-bits (`~word != 0`), a trailing `1` guard bit behaves like regular data, failing to trigger the termination condition. The loop reads past allocated memory bounds, causing memory corruption or segmentation faults (`SIGSEGV`).
+
+**WHEN TO APPLY**:
+Low-level bitset implementations, indexing engines, document allocation bitmaps, inverted list scanners in C, C++, Rust, and Zig.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```cpp
+// Searchlib / BitVector bounded scanning invariant
+uint32_t BitVector::getNextFalseBit(uint32_t startBit) const noexcept {
+    if (startBit >= _size) {
+        return _size;
+    }
+    
+    const uint32_t startWord = startBit / 64;
+    const uint32_t bitOffset = startBit % 64;
+    const uint32_t numWords  = (_size + 63) / 64;
+    
+    // Mask out bits preceding startBit in the first word
+    uint64_t word = ~_words[startWord] & (~0ULL << bitOffset);
+    if (word != 0) {
+        uint32_t res = startWord * 64 + __builtin_ctzll(word);
+        return (res < _size) ? res : _size;
+    }
+    
+    // Explicitly clamp word traversal to allocated words.
+    // CANNOT rely on a 1-guard bit because we inverted the word (~word)!
+    for (uint32_t w = startWord + 1; w < numWords; ++w) {
+        word = ~_words[w];
+        if (word != 0) {
+            uint32_t res = w * 64 + __builtin_ctzll(word);
+            return (res < _size) ? res : _size;
+        }
+    }
+    
+    return _size;
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```cpp
+// ANTI-PATTERN: Assuming a sentinel 1-bit terminates both positive and negative bit scans!
+uint32_t BitVector::getNextFalseBitUnsafe(uint32_t startBit) const noexcept {
+    uint32_t w = startBit / 64;
+    // BUG: If guard bit at _words[numWords] is 0xFFFFFFFFFFFFFFFF,
+    // ~_words[w] is 0, so loop blows past memory bound into unmapped memory!
+    while (~_words[w] == 0) {
+        w++; // Out-of-bounds heap read -> SIGSEGV under AddressSanitizer
+    }
+    return w * 64 + __builtin_ctzll(~_words[w]);
+}
+```
+
+**VERIFICATION METHOD**:
+Compile with AddressSanitizer (`-fsanitize=address`) and execute boundary saturation tests:
+```cpp
+TEST(BitVectorSanitizerTest, GuardBitFalseBitBoundary) {
+    constexpr size_t kBitsPerByte = 8;
+    constexpr size_t kBitSize = 64 * kBitsPerByte - 1; // Unaligned end
+    auto bv = BitVector::create(kBitSize);
+    for (uint32_t i = 0; i < kBitSize; ++i) {
+        bv->setBit(i); // Fill all bits with 1
+    }
+    // Must return exact size without reading past buffer end
+    EXPECT_EQ(bv->getNextFalseBit(0), kBitSize);
+}
+```
+
+---

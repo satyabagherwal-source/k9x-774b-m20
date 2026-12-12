@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T07:54:03.872Z",
+  "last_updated": "2026-12-12T08:10:07.355Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1670,14 +1670,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
-      "content_hash": "4ce6820286baf5abfff95870f9e85fdb8dbdbe5d88b190a44b80e35fbf571f6c",
-      "verified_at": "2026-12-11T06:41:34.021Z",
+      "content_hash": "1904dfe9475c4146137dbe3a11245b46379a423446d3b4b049926a9576a73a82",
+      "verified_at": "2026-12-12T08:09:59.427Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T06:41:34.021Z"
+      "last_updated": "2026-12-12T08:09:59.427Z"
     },
     "Bingsu/adetailer": {
       "repository": "Bingsu/adetailer",
@@ -8931,14 +8931,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vespa-engine-vespa",
-      "content_hash": "1ffc1fb10efdffdd6dab92681b97e5dc443604fc4d5fa6eef6313d8455775f92",
-      "verified_at": "2026-12-10T05:27:06.203Z",
+      "content_hash": "d60df93894f1e6b282659f8660d9e3bcc1f8dbe6679201d2d376954c1b7435be",
+      "verified_at": "2026-12-12T08:10:07.355Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T05:27:06.203Z"
+      "last_updated": "2026-12-12T08:10:07.355Z"
     },
     "radix-ui/themes": {
       "repository": "radix-ui/themes",

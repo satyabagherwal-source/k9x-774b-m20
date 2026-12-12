@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T07:54:07.574Z",
-    "lastVerified": "2026-12-12T07:54:07.574Z",
+    "lastChecked": "2026-12-12T08:10:12.681Z",
+    "lastVerified": "2026-12-12T08:10:12.681Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -114,9 +114,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-12T07:18:24.205Z",
+    "lastChecked": "2026-12-12T08:08:32.082Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-12T07:18:24.205Z"
+    "lastVerified": "2026-12-12T08:08:32.082Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -992,8 +992,8 @@
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T02:35:35.801Z",
-    "lastVerified": "2026-12-12T02:35:35.801Z",
+    "lastChecked": "2026-12-12T08:08:27.107Z",
+    "lastVerified": "2026-12-12T08:08:27.107Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -6092,6 +6092,61 @@
     "contentHash": "16ca2520958f197ca0d37e1cc0783bb585a1d080047f400c1b24f12c737a021b",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "dalance-procs": {
+    "name": "procs",
+    "officialUrl": "https://github.com/dalance/procs",
+    "lastChecked": "2026-12-12T08:08:17.093Z",
+    "revisionIdentifier": "31039376",
+    "lastVerified": "2026-12-12T08:08:17.093Z"
+  },
+  "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
+    "name": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+    "officialUrl": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T08:08:19.666Z",
+    "lastVerified": "2026-12-12T08:08:19.666Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
+    "contentHash": "1904dfe9475c4146137dbe3a11245b46379a423446d3b4b049926a9576a73a82",
+    "promotedRulesCount": 2,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "futurice-pepperoni-app-kit": {
+    "name": "pepperoni-app-kit",
+    "officialUrl": "https://github.com/futurice/pepperoni-app-kit",
+    "lastChecked": "2026-12-12T08:08:22.090Z",
+    "revisionIdentifier": "f58c1410",
+    "lastVerified": "2026-12-12T08:08:22.090Z"
+  },
+  "kubeshark-kubeshark": {
+    "name": "kubeshark",
+    "officialUrl": "https://github.com/kubeshark/kubeshark",
+    "lastChecked": "2026-12-12T08:08:24.615Z",
+    "revisionIdentifier": "b79aa01a",
+    "lastVerified": "2026-12-12T08:08:24.615Z"
+  },
+  "vespa-engine-vespa": {
+    "name": "vespa-engine/vespa",
+    "officialUrl": "https://github.com/vespa-engine/vespa",
+    "sourceType": "github",
+    "technology": "Java",
+    "lastChecked": "2026-12-12T08:08:34.452Z",
+    "lastVerified": "2026-12-12T08:08:34.452Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-vespa-engine-vespa",
+    "contentHash": "d60df93894f1e6b282659f8660d9e3bcc1f8dbe6679201d2d376954c1b7435be",
+    "promotedRulesCount": 2,
+    "recentFixesCount": 11,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

@@ -18366,3 +18366,6 @@ Every entry in this ledger must capture:
 | `learn-github-kotest-kotest` | `https://github.com/kotest/kotest` | `a7304032` | Multi-dimensional audit evidence | 2026-12-12T07:53:53.933Z |
 | `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `2a9196d1` | Multi-dimensional audit evidence | 2026-12-12T07:53:56.991Z |
 | `learn-github-mariadb-server` | `https://github.com/MariaDB/server` | `1ef842e9` | Multi-dimensional audit evidence | 2026-12-12T07:54:03.861Z |
+| `learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2` | `https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-12T08:09:59.415Z |
+| `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `cfd26b13` | Multi-dimensional audit evidence | 2026-12-12T08:10:07.343Z |
+| `learn-dom-b-39c1e639` | `project://vespa-engine-vespa` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md` | 2026-12-12T08:10:54.327Z |

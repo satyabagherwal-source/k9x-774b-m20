@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T07:54:16.159Z",
-  "total_records": 3888,
+  "last_updated": "2026-12-12T08:10:59.355Z",
+  "total_records": 3891,
   "domains": {
     "A": {
       "total": 40,
@@ -50,7 +50,7 @@
       ]
     },
     "B": {
-      "total": 49,
+      "total": 50,
       "record_ids": [
         "DOM-B-44DC921B",
         "DOM-B-1CC83E41",
@@ -100,7 +100,8 @@
         "DOM-B-BAC3644F",
         "domain_intelligence-product-intelligence-seaql-sea-orm-core-invariants",
         "domain_intelligence-product-intelligence-timvisee-ffsend-core-invariants",
-        "domain_intelligence-product-intelligence-timvisee-ffsend-learnings-core-invariants"
+        "domain_intelligence-product-intelligence-timvisee-ffsend-learnings-core-invariants",
+        "DOM-B-39C1E639"
       ]
     },
     "C": {
@@ -1458,7 +1459,7 @@
       ]
     },
     "F": {
-      "total": 173,
+      "total": 174,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1632,7 +1633,8 @@
         "DOM-F-933B80D4",
         "DOM-F-DA7D63DB",
         "domain_intelligence-design-intelligence-kuratlielia-uiarc-core-invariants",
-        "domain_intelligence-design-intelligence-kuratlielia-uiarc-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-kuratlielia-uiarc-learnings-core-invariants",
+        "domain_intelligence-design-intelligence-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-"
       ]
     },
     "G": {
@@ -2255,7 +2257,7 @@
       ]
     },
     "H": {
-      "total": 995,
+      "total": 996,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3251,7 +3253,8 @@
         "domain_intelligence-technical-construction-intelligence-pierridotite-mobile-agent-testers-core-invar",
         "domain_intelligence-technical-construction-intelligence-someengineering-fixinventory-core-invariants",
         "domain_intelligence-technical-construction-intelligence-pierridotite-mobile-agent-testers-learnings-",
-        "domain_intelligence-technical-construction-intelligence-someengineering-fixinventory-learnings-core-"
+        "domain_intelligence-technical-construction-intelligence-someengineering-fixinventory-learnings-core-",
+        "domain_intelligence-technical-construction-intelligence-hf-sentence-transformers-paraphrase-multilin"
       ]
     },
     "I": {
@@ -19574,8 +19577,8 @@
       "title": "Architecture Intelligence: vespa-engine/vespa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-architecture-intelligence-vespa-engine-vespa-core-invariants.md",
       "repository": "vespa-engine/vespa",
-      "content_hash": "48bb71b300a0d9d14190390944f84dc629c8e4de28b2ae35a81fa2bf3dba4358",
-      "created_at": "2026-12-10T05:27:07.024Z"
+      "content_hash": "314d7e006a2e78e596ed98eefc56fffe984bf3287b0e3c1d1c13bf77e4684cfc",
+      "created_at": "2026-12-12T08:10:08.504Z"
     },
     "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants",
@@ -19644,8 +19647,8 @@
       "title": "Architecture Intelligence: vespa-engine-vespa-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-learnings-architecture-intelligence-vespa-engine-vespa-learni.md",
       "repository": "vespa-engine-vespa-learnings",
-      "content_hash": "4181dcd22ded061f6435668c3a8b0bb3f95ee25eef1f1dd7dd2abaa5d2f3c3f3",
-      "created_at": "2026-12-09T04:55:47.406Z"
+      "content_hash": "ce3fc936bacb50b6f9d614a839cd0ea5da29547fb8800dc9e03591ddb244ff4e",
+      "created_at": "2026-12-12T08:10:55.974Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-qwen3-8-flash-next-e384-fp4-v2-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-qwen3-8-flash-next-e384-fp4-v2-core-in",
@@ -25059,8 +25062,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "89144c9ca1c241d3e27651a6498e0d2529acd4463d16a582b61141b86f5b5220",
-      "created_at": "2026-12-12T07:42:47.069Z"
+      "content_hash": "1199ef055396c6280c7f1ca6e58d951214ede7012ee05ab6e998a8697720173b",
+      "created_at": "2026-12-12T08:10:59.355Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -68444,6 +68447,58 @@
       "repository": "kuratlielia-uiarc-learnings",
       "content_hash": "ed085b12d2e3944e36ed81271340c41bdb1fd425276aafbf1f29b76172951ad5",
       "created_at": "2026-12-12T07:54:13.066Z"
+    },
+    "domain_intelligence-design-intelligence-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-": {
+      "record_id": "domain_intelligence-design-intelligence-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-",
+      "domain_letter": "F",
+      "title": "Design Intelligence: sentence-transformers/paraphrase-multilingual-mpnet-base-v2 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-design-intelligen.md",
+      "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+      "content_hash": "4903216fd457db159ad22f284b1e0f28679dfded4691963114efb33ce6716986",
+      "created_at": "2026-12-12T08:10:00.173Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-sentence-transformers-paraphrase-multilin": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-sentence-transformers-paraphrase-multilin",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings-technic.md",
+      "repository": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings",
+      "content_hash": "b4096251db8c5a1393d879ba35d0996b8056876cc1f5b336b60dfca8ed322024",
+      "created_at": "2026-12-12T08:10:14.228Z"
+    },
+    "DOM-B-39C1E639": {
+      "record_id": "DOM-B-39C1E639",
+      "domain_letter": "B",
+      "domain_id": "product",
+      "domain_name": "Product Intelligence",
+      "secondary_domains": [],
+      "title": "Linguistics Profile Bypass in JSON `sameElement` Query AST (BUG-VESPA-966F)",
+      "content": "Sub-parsers operating on relative namespaces must receive an ambient context resolver capable of mapping relative keys to fully qualified schema paths.",
+      "content_hash": "5591dbf5736cb3a5ece79e2a602030e5bdfc868487ccfcb0bb5454cd42825832",
+      "summary": "Scope truncation during JSON AST deserialization: relative child paths were not contextualized with their parent field scope prior to profil -> Sub-parsers operating on relative namespaces must receive an ambient context resolver capable of mapping relative keys to fully qualified sc",
+      "provenance": {
+        "source_uri": "project://vespa-engine-vespa/vespa-engine-vespa-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T08:10:14.883Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (vespa-engine-vespa)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `966fa1f0`, PR `#38895`. Tests in `SelectTextInputTestCase.java`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-12T08:10:54.262Z"
     }
   }
 }

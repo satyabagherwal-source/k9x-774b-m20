@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-12T06:44:50.065Z",
+  "updated_at": "2026-12-12T08:10:54.321Z",
   "statistics": {
-    "total_nodes": 906,
+    "total_nodes": 907,
     "total_edges": 332,
     "domain_distribution": {
       "D": 481,
@@ -15,7 +15,7 @@
       "L": 20,
       "G": 1,
       "F": 54,
-      "B": 10,
+      "B": 11,
       "E": 3,
       "I": 19,
       "C": 1,
@@ -20201,6 +20201,28 @@
       ],
       "created_at": "2026-12-12T06:44:50.065Z",
       "updated_at": "2026-12-12T06:44:50.065Z"
+    },
+    "DOM-B-39C1E639": {
+      "id": "DOM-B-39C1E639",
+      "domain": "B",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Linguistics Profile Bypass in JSON `sameElement` Query AST (BUG-VESPA-966F)",
+      "summary": "Scope truncation during JSON AST deserialization: relative child paths were not contextualized with their parent field scope prior to profil -> Sub-parsers operating on relative namespaces must receive an ambient context resolver capable of mapping relative keys to fully qualified sc",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://vespa-engine-vespa/vespa-engine-vespa-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T08:10:14.883Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (vespa-engine-vespa)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "B",
+        "Product Intelligence"
+      ],
+      "created_at": "2026-12-12T08:10:54.321Z",
+      "updated_at": "2026-12-12T08:10:54.321Z"
     }
   },
   "edges": [

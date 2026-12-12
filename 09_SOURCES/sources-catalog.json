@@ -1265,8 +1265,8 @@
     "sourceUrl": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
     "sourceVersion": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
     "license": "Open-Source",
-    "contentHash": "4ce6820286baf5abfff95870f9e85fdb8dbdbe5d88b190a44b80e35fbf571f6c",
-    "lastHarvestedAt": "2026-12-11T06:41:34.012Z",
+    "contentHash": "1904dfe9475c4146137dbe3a11245b46379a423446d3b4b049926a9576a73a82",
+    "lastHarvestedAt": "2026-12-12T08:09:59.415Z",
     "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2"
   },
   "autonomous-ai-openharness": {
@@ -5873,10 +5873,10 @@
     "repository": "vespa-engine/vespa",
     "platform": "github",
     "sourceUrl": "https://github.com/vespa-engine/vespa",
-    "sourceVersion": "8983443d",
+    "sourceVersion": "cfd26b13",
     "license": "Apache-2.0",
-    "contentHash": "1ffc1fb10efdffdd6dab92681b97e5dc443604fc4d5fa6eef6313d8455775f92",
-    "lastHarvestedAt": "2026-12-10T05:27:06.192Z",
+    "contentHash": "d60df93894f1e6b282659f8660d9e3bcc1f8dbe6679201d2d376954c1b7435be",
+    "lastHarvestedAt": "2026-12-12T08:10:07.343Z",
     "learningId": "learn-github-vespa-engine-vespa"
   },
   "radix-ui-themes": {
