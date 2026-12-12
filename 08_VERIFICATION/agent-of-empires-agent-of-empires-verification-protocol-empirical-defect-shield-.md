@@ -4,22 +4,22 @@
 {
   "source_repository": "agent-of-empires/agent-of-empires",
   "source_url": "https://github.com/agent-of-empires/agent-of-empires",
-  "source_version": "99c31b19",
+  "source_version": "4d535fb5",
   "license": "MIT",
-  "timestamp": "2026-12-10T05:26:53.279Z",
+  "timestamp": "2026-12-12T13:32:29.937Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-agent-of-empires-agent-of-empires",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires) (Revision: `99c31b19`).  
-> **License**: MIT | **Timestamp**: `2026-12-10T05:26:53.279Z`  
+> **Provenance**: Harvested from [agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires) (Revision: `4d535fb5`).  
+> **License**: MIT | **Timestamp**: `2026-12-12T13:32:29.937Z`  
 > **Learning ID**: `learn-github-agent-of-empires-agent-of-empires`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `agent-of-empires/agent-of-empires` (Commit: `99c31b19`)
+- **Target Repository**: `agent-of-empires/agent-of-empires` (Commit: `4d535fb5`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T05:26:50.920Z  
+> **Harvest Timestamp**: 2026-12-12T13:32:27.409Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Manage multiple Claude Code, OpenCode agents from either TUI or Web for easy access on mobile. Also supports Mistral Vibe, Codex CLI, Gemini CLI, Pi.dev, Copilot CLI, Factory Droid Coding.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5496 stars
+- **Stars / Engagement**: 5503 stars
 
 ---
 
@@ -1331,11 +1331,13 @@ pub(super) fn detect_off_protocol_work_completed(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6702** (2026-12-08): **Forward scrollbar: queued notches and a thumb drag keep scrolling a terminal after it goes inactive**
-  *Symptoms*: Drafted with Claude Opus 5.5 via a conversation with klubrake.  Found in review of #6670 (CodeRabbit thread 4832690284, and jerome-benoit's approval review). Part of #6561.  ## What happens The forward scrollbar beside a full-screen mouse app keeps scrolling a terminal after it goes inactive (deselected, or its selection held): - **Queued notches.** A held arrow or a Page button queues wheel notches in `NotchPacer` (`web/src/components/live-terminal/pacing.ts`). With #6670 a hold ends when the scrollbar is disabled, but the pacer keeps its backlog, and its fallback timer still sends it through `forwardWheel`: up to 64 notches reach the pane after it was deselected. - **Thumb drag.** A drag in progress keeps its `requestAnimationFrame` loop calling `scrollNotches` while `disabled` is true, until the pointer is released.  ## Expected When the scrollbar becomes disabled, a drag in progress ends and the pacer drops any queued notches, so nothing more reaches the inactive pane.  ## Where - `web/src/components/live-terminal/ForwardScrollbar.tsx`: the unmount-only `stopDrag` effect; `disabled` isn't watched for a drag or the queue. - `MobileLiveTerminal.tsx` passes the pacer's cancel as `cancelScroll`.  ## Done when - Disabling the scrollbar during a hold drops the queued notches (`cancelScroll` runs), and enabling again doesn't resume. - Disabling it during a drag ends the drag: the thumb springs back and no further notches go out. - Rows in `ForwardScrollbar.test.tsx` for both, ea
+- **Issue #6845** (2026-12-11): **The "Profile override" hooks badge reads below 7:1 on five builtin themes**
+  *Symptoms*: Drafted with Claude Opus 5.5 via a conversation with klubrake.  ## What happens  The hooks panel labels each lifecycle hook with where its commands come from. The "Profile override" badge uses `bg-brand-600/15 text-brand-400` (`web/src/components/profiles/HooksReadOnlyPanel.tsx:4`). #6823 moved the panel's other three badges ("Overridden: none", "Inherited from global", "None") to `text-text-secondary`, which the theme projection lifts to 7:1, but left this one on `text-brand-400`. DESIGN.md now asks for 7:1 on text people read; the badge reaches it on four of the nine builtin themes.  The badge is 11px on phones and 13px on desktop (`text-[11px] md:text-meta`), so it is normal-size text for WCAG.  ## Where it shows  - Settings, Profiles: the "Lifecycle hooks" panel under the picked Profile (`ProfilesSection.tsx:287`), for every hook the Profile overrides. - The read-only Settings, Hooks page in progress for #6421 reuses the same panel and badge.  ## Measurements  Computed from main 870efc0cb's theme projection (`src/tui/styles/resolved.rs:197-218`; light themes invert the brand ramp, so `brand-400` is the accent mixed 35% toward black there and 20% toward white on dark themes). The chip colour is `brand-600` at 15% over the panel's `surface-900`. WCAG AA for normal text is 4.5:1; DESIGN.md's reading-text floor is 7:1.  | Theme | Appearance | brand-400 | Chip | Ratio | AA 4.5 | 7:1 | | --- | --- | --- | --- | --- | --- | --- | | catppuccin-latte | light | #a54107 | #f1e0d9 | 
 
-- **Issue #6686** (2026-12-09): **Daemon: restart replays every session's full event log to rebuild cold control folds, slowing boot**
-  *Symptoms*: **Note:** Claude handled the investigation and prose via back-and-forth. Idea, decisions, and everything else are mine. — @Seluj78  ## Problem  After every `aoe serve` restart (including a rebuild from main via `update-aoe`), the web dashboard takes a long time to boot and serve, and `debug.log` fills with the same two lines per session:  ``` TRACE acp.event_store: replayed events session=<id> since=0 limit=None returned=<N> has_more=false DEBUG acp.control_fold: hydrated a cold control fold from the log session=<id> last_seq=<N> ```  The daemon rebuilds each session's control state by replaying that session's whole event log from seq 0. Cost grows with total history, so it gets worse every day.  ## Evidence from the affected install  - `~/.agent-of-empires/acp_events.db`: 4.0 GB, 3,363,689 events, 1152 sessions, largest session 336,728 events. - Boot at 2026-12-07T07:29:21 (1.26.0):   - `all_session_seqs hydration sessions=1046` logged at 07:29:27, about 6 s after the event store opened at 07:29:21.   - Cold folds then ran from 07:29:29 to about 07:30:3x, up to 74 per second. One session replayed 81,701 events in about 3 s (`07:29:32` to `07:29:35`). - `debug.log` holds 1148 `hydrated a cold control fold` lines; `debug.log.1` holds 65 and `debug.log.2` holds 104.  ## What's there today  `src/server/session_service.rs:2630-2640`:  ```rust cache.get_or_hydrate(&sid.clone(), || {     let mut reduced = AcpState::new(AcpSessionId(sid.clone()), agent, model);     let mut last_seq 
+- **Issue #6794** (2026-12-10): **Clear the stale Project registry error after a successful picker retry**
+  *Symptoms*: ### What happened?  Follow-up to #6753. In the TUI New Session dialog, press Ctrl+P on Path while the Project registry is unreadable. Close the picker, restore the registry, then press Ctrl+P again in the same dialog. The picker now lists Projects, but the previous “Could not load registered Projects” error can still appear after closing it.  Clear the registry error on a successful retry and preserve unrelated errors. Cover a failed read followed by a successful read in the same dialog.  [Picker code](https://github.com/agent-of-empires/agent-of-empires/blob/616e3d67f5fc1c773f6a048347ee279d55bcfc3b/src/tui/dialogs/new_session/mod.rs#L2519-L2534)  ### aoe version and OS  `main` at `616e3d67`. TUI, OS-independent code path. Confirmed by source inspection. No runtime reproduction was run.  ### AI usage  AI-assisted source review and issue drafting. 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit --> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  agent-of-empires/agent-of-empires#6753 - feat(tui): pick a project from the new session path row [merged] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by selecting labels in the issue_enrichment configuration.  To disable automatic issue enrichment, add the following to your `.coderabbit.yaml`: ```yaml issue_enrichment:   auto_enrich:     enabled: false ``` </dd> </dl> </details>  💬 Ha
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1352,1309 +1354,1598 @@ pub(super) fn detect_off_protocol_work_completed(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b628d2d3` (2026-12-09)
-**Commit Message**: fix(acp): checkpoint control folds so boot stops replaying every session log (#6686) (#6714)
+### Incident Patch 1: `fddb33d6` (2026-12-10)
+**Commit Message**: fix(web): redial dead sockets when a suspended page resumes (#6649)
 
-* fix(acp): hydrate cold control folds from a persisted checkpoint
+* fix(web): redial dead sockets when a suspended page resumes
 
-A cold fold replayed the session's whole log from seq 0. Persist the fold
-(acp_control_checkpoint) at turn end, every 1000 folded events and after a
-long replay, and hydrate from it plus the events after it. A checkpoint
-from another FOLD_VERSION, ahead of the log, unparseable or for another
-seed falls back to the full replay and is rewritten.
+A suspended page can come back with its WebSocket still reporting OPEN or
+CONNECTING while it is dead, so returning to the app left the live terminal
+and the status stream down until a reload. A resume now redials regardless of
+the reported state, once per resume across visibilitychange, pageshow and
+online.
 
-Refs #6686
+🤖 Generated with Codebuff
+Co-Authored-By: Codebuff <[REDACTED_EMAIL]>
+
+* fix(web): hold the resume grace across the events of one resume
+
+The grace covered only a CONNECTING redial, so a replacement that opened
+between the resume's pageshow and visibilitychange was closed again.
+
+🤖 Generated with Codebuff
+Co-Authored-By: Codebuff <[REDACTED_EMAIL]>
+
+* fix(web): keep the resume grace open through the delayed redial
+
+A stalled close redials on its 2 s deadline, after the grace set by the
+resume event had expired, so the next event closed that replacement too.
+
+🤖 Generated with Codebuff
+Co-Authored-By: Codebuff <[REDACTED_EMAIL]>
+
+* fix(web): give each hide and show its own resume redial
+
+The comfort window of an earlier resume otherwise swallowed
+
+**File**: `web/src/hooks/domEvents.ts` (modified, +10/-0)
+```diff
+@@ -1,3 +1,13 @@
++// A resume fires visibilitychange, pageshow and online together; only the first may redial.
++export const RESUME_DIAL_GRACE_MS = 2000;
++// A shorter hide leaves a socket intact, so replacing it would cost a resync and its pane claim.
++export const RESUME_HIDDEN_MIN_MS = 5000;
++
++/** Whether a page hidden at `hiddenAt` (0 while visible) stayed hidden long enough to be suspended. */
++export function hiddenLongEnough(hiddenAt: number): boolean {
++  return hiddenAt !== 0 && Date.now() - hiddenAt >= RESUME_HIDDEN_MIN_MS;
++}
++
+ /** Register `handler` for every [target, type] pair and return a remover for all of them. */
+ export function listen(handler: EventListener, ...events: [EventTarget, string][]): () => void {
+   for (const [target, type] of events) target.addEventListener(type, handler);
+```
+
+**File**: `web/src/hooks/useLiveTerminal.test.ts` (modified, +471/-6)
+```diff
+@@ -1,7 +1,7 @@
+ // @vitest-environment jsdom
+ 
+ import { act, renderHook } from "@testing-library/react";
+-import { beforeEach, describe, expect, it, vi } from "vitest";
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+ import { MAX_RETRIES, retryDelayMs } from "../lib/wsBackoff";
+ import { applyPatch, frameLines, useLiveTerminal } from "./useLiveTerminal";
+ 
+@@ -32,7 +32,10 @@ class FakeWS {
+     this.sent.push(typeof data === "string" ? data : new Uint8Array(data as ArrayBuffer));
+   }
+   close() {
++    const connecting = this.readyState === FakeWS.CONNECTING;
+     this.readyState = FakeWS.CLOSED;
++    // A browser fails a close during CONNECTING, so the handler still hears about it.
++    if (connecting) act(() => this.onclose?.(new CloseEvent("close", { code: 1006 })));
+   }
+   open() {
+     this.readyState = FakeWS.OPEN;
+@@ -51,12 +54,26 @@ class FakeWS {
+   }
+ }
+ 
++/** The claim frames `ws` sent, in order. */
++const claims = (ws: FakeWS) =>
++  ws
++    .json()
++    .filter(({ type }) => type === "claim" || type === "claim_if_vacant")
++    .map(({ type }) => type);
++
+ beforeEach(() => {
+   auth.token = null;
+   FakeWS.sockets.length = 0;
+   vi.stubGlobal("WebSocket", FakeWS);
+ });
+ 
++afterEach(() => Reflect.deleteProperty(document, "visibilityState"));
++
++/** jsdom reports the page visible; a resume test drives its own hide and show. */
++function setVisibility(state: "visible" | "hidden") {
++  Object.defineProperty(document, "visibilityState", { configurable: true, value: state });
++}
++
+ /** Render the hook and return it with its (optionally opened) socket. */
+ function mount(openSocket = true) {
+   const hook = renderHook(() => useLiveTerminal("s1", false, "live-ws"));
+@@ -203,6 +220,21 @@ describe("socket protocols", () => {
+ });
+ 
+ describe("reconnect", () => {
++  const hide = () => {
++    setVisibility("hidden");
++    act(() => document.dispatchEvent(new Event("visibilitychange")));
++  };
++  const show = () => {
++    setVisibility("visible");
++    act(() => document.dispatchEvent(new Event("visibilitychange")));
++  };
++  /** A hide long enough that the page may have been suspended, then the return. */
++  const suspendAndReturn = () => {
++    hide();
++    act(() => vi.advanceTimersByTime(5_000));
++    show();
++  };
++
+   const closeAbnormally = (ws: FakeWS) => {
+     ws.readyState = FakeWS.CLOSED;
+     act(() => ws.onclose?.(new CloseEvent("close", { code: 1006 })));
+@@ -255,6 +287,260 @@ describe("reconnect", () => {
+     }
+   });
+ 
++  it("asks a socket a resume leaves OPEN for a frame, and keeps it when it answers", () => {
++    vi.useFakeTimers();
++    try {
++      const { result, ws } = mount();
++      ws.deliver({ type: "size_owner", is_owner: true });
++      suspendAndReturn();
++      // The probe is a resync: a live socket answers, so it keeps the pane and the resync costs no redial.
++      expect(ws.json()).toContainEqual(expect.objectContaining({ type: "resync" }));
++      ws.deliver(frame(2, "a\nb\nc\n"));
++
++      act(() => vi.advanceTimersByTime(5_000));
++      expect(FakeWS.sockets).toHaveLength(1);
++      expect(ws.readyState).toBe(FakeWS.OPEN);
++      expect(result.current.state).toMatchObject({ connected: true, isOwner: true });
++    } finally {
++      vi.clearAllTimers();
++      vi.useRealTimers();
++    }
++  });
++
++  it("holds the resume grace for a probed socket, so a pageshow sends no second probe", () => {
++    vi.useFakeTimers();
++    try {
++      const { ws } = mount();
++      suspendAndReturn();
++      // The socket answered the probe, so its transport, grid and claim stand.
++      ws.deliver(frame(2, "a\nb\nc\n"));
++      expect(ws.json().filter(({ type }) => type === "resync")).toHaveLength(1);
++
++      act(() => vi.advanceTimersByTime(1_000));
++      act(() => window.dispatchEvent(new Event("pageshow")));
++      expect(ws.json().filter(({ type }) => type === "resync")).toHaveLength(1);
++    } finally {
++      vi.clearAllTimers();
++      vi.useRealTimers();
++    }
++  });
++
++  it("redials a resumed socket that stays silent, and its replacement waits for a vacant claim", () => {
++    vi.useFakeTimers();
++    try {
++      const { result, ws } = mount();
++      ws.deliver({ type: "size_owner", is_owner: true });
++      suspendAndReturn();
++      // Nothing answered the probe, so the browser's OPEN was stale.
++      expect(FakeWS.sockets).toHaveLength(1);
++      act(() => vi.advanceTimersByTime(3_001));
++      expect(ws.readyState).toBe(FakeWS.CLOSED);
++
++      // The redial waits for this socket's close so the server releases its size claim first.
++      expect(FakeWS.sockets).toHaveLength(1);
++      act(() => ws.onclose?.(new CloseEvent("close")));
++      expect(FakeWS.sockets).toHaveLength(2);
++      FakeWS.sockets[1]!.open();
++      // The dead socket never said the pane was free, so the replacement may only take it if vacant.
++      expect(FakeWS.sockets[1]!.json()).toContainEqual(expect.objectContaining({ type: "claim_if_vacant" }));
++      expect(Fa
+```
+
+**File**: `web/src/hooks/useLiveTerminal.ts` (modified, +150/-41)
+```diff
+@@ -1,6 +1,6 @@
+ import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef } from "react";
+ import { useSnapshotStore } from "./useSnapshotStore";
+-import { listen } from "./domEvents";
++import { hiddenLongEnough, listen, RESUME_DIAL_GRACE_MS } from "./domEvents";
+ import { getOrCreateDeviceBindingSecret } from "../lib/deviceBinding";
+ import { getToken } from "../lib/token";
+ import { buttonMouseBytes, wheelMouseBytes } from "../lib/liveMouse";
+@@ -18,6 +18,8 @@ const CLOSE_CODE_PTY_DEAD = 4001;
+ const MAX_PENDING_INPUT_BYTES = 64 * 1024;
+ // A close handshake can stall for a minute on a dead network, so a redial stops waiting for it.
+ const REDIAL_CLOSE_TIMEOUT_MS = 2000;
++// A resumed socket silent for this long is dead, whatever its readyState claims.
++const RESUME_PROBE_MS = 3000;
+ 
+ export interface LiveStats {
+   frames: number;
+@@ -91,7 +93,7 @@ export function useLiveTerminal(
+   const retryCountRef = useRef(0);
+   // The live socket a user redial closed; its onclose reconnects instead of backing off.
+   const redialRef = useRef<WebSocket | null>(null);
+-  // The next socket takes control outright instead of waiting for a vacant lock.
++  // A tap arms the next socket to open to take control outright; only spent retries drop it.
+   const claimOnOpenRef = useRef(false);
+   const connectRef = useRef<(() => void) | null>(null);
+   const desiredRef = useRef<{
+@@ -128,6 +130,31 @@ export function useLiveTerminal(
+     [sendIfOpen],
+   );
+ 
++  /** Waits for `ws` to close so the server releases its size claim, then redials; a stalled close still
++   *  redials on the deadline. The next socket's claim is whatever a tap armed. */
++  const closeAndRedial = useCallback(
++    (ws: WebSocket, reconnecting: boolean) => {
++      redialRef.current = ws;
++      setState((prev) => ({ ...prev, retryCount: 0 }));
++      retryTimerRef.current = setTimeout(() => {
++        if (redialRef.current !== ws) return;
++        redialRef.current = null;
++        setState((prev) => ({
++          ...prev,
++          connected: false,
++          isOwner: false,
++          ownerKnown: false,
++          ownerKind: null,
++          retryCount: 0,
++          ...(reconnecting ? { reconnecting: true } : {}),
++        }));
++        connectRef.current?.();
++      }, REDIAL_CLOSE_TIMEOUT_MS);
++      ws.close();
++    },
++    [setState],
++  );
++
+   const setWindowInternal = useCallback(
+     (lines: number) => {
+       if (desiredRef.current.window === lines) return;
+@@ -153,6 +180,42 @@ export function useLiveTerminal(
+     setState(() => INITIAL_STATE);
+ 
+     let disposed = false;
++    let resumeWindowEnd = 0;
++    // Bumped on every hide, so a hide voids the redial an earlier resume asked for.
++    let resumeEpoch = 0;
++    // Epoch of the resume redial still waiting for its socket's close, -1 when none is pending.
++    let resumeRedial = -1;
++    // When the page was hidden, 0 while it is visible.
++    let hiddenAt = 0;
++    let dialedAt = 0;
++    // The socket a resume is waiting on: a frame proves it alive, silence replaces it.
++    let probedSocket: WebSocket | null = null;
++    let probeTimer: ReturnType<typeof setTimeout> | null = null;
++    const stopProbe = () => {
++      if (probeTimer) clearTimeout(probeTimer);
++      probeTimer = null;
++      probedSocket = null;
++    };
++    const probeAlive = (ws: WebSocket) => {
++      if (probedSocket === ws) return;
++      stopProbe();
++      probedSocket = ws;
++      probeTimer = setTimeout(() => {
++        probeTimer = null;
++        probedSocket = null;
++        if (disposed || wsRef.current !== ws) return;
++        // A redial already waited for this socket's close and settled its claim; the verdict is moot.
++        if (redialRef.current === ws) return;
++        if (retryTimerRef.current) clearTimeout(retryTimerRef.current);
++        retryCountRef.current = 0;
++        resumeRedial = resumeEpoch;
++        // The socket never confirmed the ownership it last reported, so its replacement may not take
++        // the pane from a viewer that holds it now.
++        closeAndRedial(ws, true);
++      }, RESUME_PROBE_MS);
++      // A resync republishes even when the frame is unchanged, so any frame proves the socket alive.
++      ws.send(encodeControl({ type: "resync" }));
++    };
+     const stats: LiveStats = { frames: 0, patches: 0, wireBytes: 0, resyncs: 0 };
+     let inflater: FrameInflater | null = null;
+     const disposeInflater = () => {
+@@ -162,6 +225,10 @@ export function useLiveTerminal(
+ 
+     function connect() {
+       if (disposed) return;
++      dialedAt = Date.now();
++      // A dial that answers this resume keeps its grace open for the resume's later events.
++      if (resumeRedial === resumeEpoch) resumeWindowEnd = Date.now() + RESUME_DIAL_GRACE_MS;
++      resumeRedial = -1;
+       disposeInflater();
+       ownerKnownRef.current = false;
+       // A replaced socket's onclose returns early, so its ownership must not outlive it here.
+@@ -318,6 +385,7 @@ export fun
+```
+
+**File**: `web/src/hooks/useSessionStatusStream.test.ts` (modified, +93/-0)
+```diff
+@@ -33,6 +33,7 @@ describe("useSessionStatusStream", () => {
+ 
+   afterEach(() => {
+     setServerDown(false);
++    Reflect.deleteProperty(document, "visibilityState");
+     vi.useRealTimers();
+     vi.unstubAllGlobals();
+   });
+@@ -151,6 +152,98 @@ describe("useSessionStatusStream", () => {
+     expect(result.current.delayed).toBe(false);
+   });
+ 
++  it("keeps a stream the browser never closed through a short hide", () => {
++    mount();
++    const ws = FakeSocket.all[0]!;
++    act(() => ws.onopen?.());
++
++    Object.defineProperty(document, "visibilityState", { configurable: true, value: "hidden" });
++    act(() => document.dispatchEvent(new Event("visibilitychange")));
++    act(() => void vi.advanceTimersByTime(1_000));
++    Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
++    act(() => document.dispatchEvent(new Event("visibilitychange")));
++
++    expect(ws.close).not.toHaveBeenCalled();
++    expect(FakeSocket.all).toHaveLength(1);
++  });
++
++  it("redials a stream the browser never closed once the page is resumed, and only once per resume", () => {
++    const { handlers } = mount();
++    const ws = FakeSocket.all[0]!;
++    act(() => ws.onopen?.());
++
++    Object.defineProperty(document, "visibilityState", { configurable: true, value: "hidden" });
++    act(() => document.dispatchEvent(new Event("visibilitychange")));
++    act(() => void vi.advanceTimersByTime(5_000));
++    Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
++    act(() => document.dispatchEvent(new Event("visibilitychange")));
++    expect(ws.close).toHaveBeenCalled();
++    expect(FakeSocket.all).toHaveLength(2);
++
++    // The pageshow that accompanies the same resume must not close the fresh socket.
++    act(() => window.dispatchEvent(new Event("pageshow")));
++    expect(FakeSocket.all).toHaveLength(2);
++    expect(FakeSocket.all[1]!.close).not.toHaveBeenCalled();
++    expect(handlers.onResync).not.toHaveBeenCalled();
++  });
++
++  it("redials a suspend-length hide's stream on a pageshow or an online alone", () => {
++    for (const event of ["pageshow", "online"]) {
++      FakeSocket.all = [];
++      const { unmount } = mount();
++      const ws = FakeSocket.all[0]!;
++      act(() => ws.onopen?.());
++
++      Object.defineProperty(document, "visibilityState", { configurable: true, value: "hidden" });
++      act(() => document.dispatchEvent(new Event("visibilitychange")));
++      act(() => void vi.advanceTimersByTime(5_000));
++      // The page is back, but only the network event announces it.
++      Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
++      act(() => window.dispatchEvent(new Event(event)));
++
++      expect(ws.close).toHaveBeenCalled();
++      expect(FakeSocket.all, event).toHaveLength(2);
++      unmount();
++    }
++  });
++
++  it("does not answer a later network event with the resume a fresh dial absorbed", () => {
++    const { handlers } = mount();
++    const ws = FakeSocket.all[0]!;
++    act(() => ws.onopen?.());
++
++    Object.defineProperty(document, "visibilityState", { configurable: true, value: "hidden" });
++    act(() => document.dispatchEvent(new Event("visibilitychange")));
++    act(() => void vi.advanceTimersByTime(5_000));
++    // The stream drops while hidden and its backoff dial comes up inside the resume's grace.
++    act(() => ws.onclose?.());
++    act(() => void vi.advanceTimersByTime(200));
++    expect(FakeSocket.all).toHaveLength(2);
++    Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
++    act(() => document.dispatchEvent(new Event("visibilitychange")));
++    expect(FakeSocket.all).toHaveLength(2);
++
++    // An hour later a Wi-Fi flap must not inherit that absorbed resume.
++    act(() => void vi.advanceTimersByTime(3_600_000));
++    act(() => window.dispatchEvent(new Event("online")));
++    expect(FakeSocket.all).toHaveLength(2);
++    expect(handlers.onResync).not.toHaveBeenCalled();
++  });
++
++  it("leaves a live stream alone when the network returns without a suspend", () => {
++    const { handlers } = mount();
++    const ws = FakeSocket.all[0]!;
++    act(() => ws.onopen?.());
++
++    // A Wi-Fi flap on a page that never hid says nothing about the stream, and a redial refetches the list.
++    act(() => window.dispatchEvent(new Event("online")));
++    act(() => window.dispatchEvent(new Event("pageshow")));
++
++    expect(ws.close).not.toHaveBeenCalled();
++    expect(FakeSocket.all).toHaveLength(1);
++    expect(handlers.onResync).not.toHaveBeenCalled();
++  });
++
+   it("redials at once when the Daemon answers again instead of waiting out the backoff", () => {
+     const loaded = Date.now();
+     const { result } = mount();
+```
+
+**File**: `web/src/hooks/useSessionStatusStream.ts` (modified, +31/-0)
+```diff
+@@ -5,6 +5,7 @@ import type { StatusSoundEvent } from "../lib/statusSounds";
+ import { useServerDown } from "../lib/connectionState";
+ import { retryDelayMs } from "../lib/wsBackoff";
+ import { acpSocketProtocols } from "./acpSession/useAcpConnection";
++import { hiddenLongEnough, listen, RESUME_DIAL_GRACE_MS } from "./domEvents";
+ import { useLatestRef } from "./useLatestRef";
+ import { useSnapshotStore } from "./useSnapshotStore";
+ 
+@@ -48,9 +49,11 @@ export function useSessionStatusStream(handlers: SessionStatusStreamHandlers): S
+     let timer: ReturnType<typeof setTimeout> | undefined;
+     let attempt = 0;
+     let stopped = false;
++    let dialedAt = 0;
+ 
+     const connect = () => {
+       timer = undefined;
++      dialedAt = Date.now();
+       const protocol = window.location.protocol === "https:" ? "wss" : "ws";
+       const socket = new WebSocket(
+         `${protocol}://${window.location.host}/api/sessions/status/ws`,
+@@ -119,9 +122,37 @@ export function useSessionStatusStream(handlers: SessionStatusStreamHandlers): S
+       if (timer !== undefined) redial();
+     };
+ 
++    let hiddenAt = 0;
++    // A socket the browser still reports open can be dead after a suspend, so a suspend-length resume
++    // redials it. The events of one wake arrive together, so the redial they cause is the only one.
++    const resume = () => {
++      if (document.visibilityState !== "visible") return;
++      if (hiddenAt === 0) return;
++      const suspended = hiddenLongEnough(hiddenAt);
++      // Consume the hide even when the grace absorbs this resume, so a later network event cannot answer it.
++      hiddenAt = 0;
++      if (!suspended) return;
++      if (Date.now() - dialedAt < RESUME_DIAL_GRACE_MS) return;
++      redial();
++    };
++    const onVisibility = () => {
++      if (document.visibilityState === "hidden") {
++        hiddenAt = Date.now();
++        return;
++      }
++      if (document.visibilityState !== "visible") return;
++      resume();
++    };
++    const stopVisibility = listen(onVisibility, [document, "visibilitychange"]);
++    // A page back from the bfcache can show a pageshow or an online without a visibilitychange, so both
++    // reach the same resume decision.
++    const stopNetwork = listen(resume, [window, "pageshow"], [window, "online"]);
++
+     connect();
+     return () => {
+       stopped = true;
++      stopVisibility();
++      stopNetwork();
+       clearTimeout(timer);
+       ws?.close();
+     };
+```
+
+**File**: `web/tests/coverage-matrix.json` (modified, +2/-2)
+```diff
+@@ -770,7 +770,7 @@
+         "web/src/hooks/useCommandActions.ts",
+         "web/src/lib/liveControl.ts"
+       ],
+-      "notes": "A view-only tab docks one strip above where you type (above the key bar on phones): \"Open in the TUI.\", \"Open in another Web dashboard window.\" or, without the Daemon's owner kind (#5543), \"Open in another window.\", then \"Take control to type.\"; Take control and the command palette's Take control send claim. × collapses it to a View only button, remembered per Session, surface and pane. A blocked key holds \"Not sent. Take control to type.\" for 2 s, restarted per key, and only then does a plain Tab from the terminal's input or App's keyboard proxy reach Take control; otherwise Tab stays terminal input. Take control from that escape gives focus back to the input or proxy it came from (a fine-pointer click falls back to the terminal's input; a touch tap moves nothing), and the claim follows the grid without the strip even when a fit was already queued at the click. A read-only Daemon shows a steady strip; disconnects keep the connection banner. The live ping-pong cases take control through the strip; at 375px the owner's taller grid crops from the top so its input line stays visible."
++      "notes": "A view-only tab docks one strip above where you type (above the key bar on phones): \"Open in the TUI.\", \"Open in another Web dashboard window.\" or, without the Daemon's owner kind (#5543), \"Open in another window.\", then \"Take control to type.\"; Take control and the command palette's Take control send claim. × collapses it to a View only button, remembered per Session, surface and pane. A blocked key holds \"Not sent. Take control to type.\" for 2 s, restarted per key, and only then does a plain Tab from the terminal's input or App's keyboard proxy reach Take control; otherwise Tab stays terminal input. Take control from that escape gives focus back to the input or proxy it came from (a fine-pointer click falls back to the terminal's input; a touch tap moves nothing), and the claim follows the grid without the strip even when a fit was already queued at the click. A read-only Daemon shows a steady strip; disconnects keep the connection banner. A return from a hide of 5 s or more, long enough for the page to have been suspended, asks a socket the browser still reports OPEN for a frame and keeps it when it answers, so only a silent one is replaced; the replacement waits for a vacant claim instead of taking the pane the dead socket last reported, and its redial waits for the old socket's close so the size claim is released first. A Take control claim stays armed across a redial still waiting for its socket's close and across a replacement dial that fails before opening and across a plain Reconnect press, and a Session change drops it. A dial left CONNECTING is replaced without waiting, and a shorter tab switch leaves an OPEN socket alone. A network event that never hid the page probes the OPEN socket and keeps it when it answers. The live ping-pong cases take control through the strip; at 375px the owner's taller grid crops from the top so its input line stays visible."
+     },
+     {
+       "id": "terminal.mobile-live-wheel-forward",
+@@ -4070,7 +4070,7 @@
+         "web/src/components/TopBar.tsx",
+         "web/src/App.tsx"
+       ],
+-      "notes": "#6426: with the status stream closed for 10 s while the sessions poll answers, the header says Live updates are delayed with Reconnect and Dismiss (a dot opening them on a phone). Reconnect redials at once with the backoff reset and refetches the list; Dismiss holds until the stream's next drop. An unreachable Daemon stays the red banner's, and its return redials the stream at once. The phone popover owns its Escape and returns focus to the dot; a notice removed with focus inside hands focus to the next header control."
++      "notes": "#6426: with the status stream closed for 10 s while the sessions poll answers, the header says Live updates are delayed with Reconnect and Dismiss (a dot opening them on a phone). Reconnect redials at once with the backoff reset and refetches the list; Dismiss holds until the stream's next drop. An unreachable Daemon stays the red banner's, and its return redials the stream at once. A page resume after a hide of 5 s or more redials a stream the browser never closed, once per resume even when visibilitychange, pageshow and online arrive together, and a resume that only a pageshow or an online announces after such a hide still redials once, while a shorter tab switch leaves it alone and an online or pageshow on a page that never hid does not redial the stream or refetch the list. The phone popover owns its Escape and returns focus to the dot; a notice removed with focus inside hands focus to the next header control."
+     },
+     {
+       "id": "connectivity.live-updates-delayed-browser",
+```
+
+---
+
+### Incident Patch 2: `4d535fb5` (2026-12-11)
+**Commit Message**: feat(tui): draw New Session's pickers inside its own frame (#6747)
+
+* feat(tui): draw New Session's pickers inside its own frame
+
+Recent projects, Browse, the group, branch and registered-project pickers
+each drew a second centred box over New Session. While one is open it now
+takes the form's place inside New Session's frame, titled
+"New Session › <picker>" (or "Worktree Configuration › ..."), at the
+form's width and top edge, grown down to the picker's usual rows. Esc
+steps back from Browse to Recent projects to the form in that one box, and
+Browse's help replaces its entries instead of opening a third box.
+
+ListPicker gains render_in(rect), the body without a border; its render()
+is that body in its own centred box, as before, for the rename and
+project-session pickers. DirPicker, used only here, draws only in place.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* fix(acp): seed boot statuses from control checkpoints
+* fix(tui): size Browse help to its own lines and pin the cut Browse title
 
-Boot folded every structured session before serving. A session whose
-checkpoint is at its log head now seeds from the stored status without
-folding; a short tail folds inline; the rest fold in a background task
-that seeds only rows whose status has not moved since boot.
+The ? help replaces the entries in Browse but the box was sized for the
+entries alone, so with an empty folder or a filter with no match only
+six of its ten lines fit and Ctrl+H, Esc and the closing hint were cut
+off. The box now takes the
 
-Refs #6686
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* perf(events): seek per topic for the highest seqs
-
-all_topic_seqs scanned the whole session index at boot. Walk the
-distinct topics with one index seek each.
-
-Refs #6686
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(acp
-
-**File**: `src/acp/control_cache.rs` (modified, +801/-51)
+**File**: `src/tui/components/dir_picker.rs` (modified, +62/-70)
 ```diff
-@@ -3,23 +3,74 @@
- use std::collections::HashMap;
- use std::sync::{Arc, Mutex};
+@@ -10,6 +10,7 @@ use tui_input::Input;
  
--use super::state::{AcpState, Event};
-+use super::event_store::{CheckpointWrite, EventStore, StoredCheckpoint};
-+use super::state::{AcpSessionId, AcpState, AgentName, Event, FOLD_VERSION};
- use crate::session::Status;
- 
-+/// Folded events between periodic checkpoints, and the longest tail a hydrate
-+/// replays after a checkpoint without writing a new one.
-+pub const CHECKPOINT_INTERVAL: u64 = 1000;
-+
- /// A session's folded control state and how far it has been folded.
- #[derive(Debug, Clone)]
- struct Cached {
-     state: AcpState,
-     /// Highest seq folded in.
-     last_seq: u64,
-+    /// Seq of the last checkpoint taken, restored or written.
-+    checkpointed_seq: u64,
-+    checkpoint_due: bool,
-+}
-+
-+/// A checkpoint to persist, taken under the session's lock.
-+pub struct DueCheckpoint {
-+    pub last_seq: u64,
-+    pub sidebar_status: Status,
-+    pub state_json: String,
-+    /// The fold's `checkpointed_seq` before this was taken.
-+    previous: u64,
-+    pub gate: CheckpointGate,
-+}
-+
-+/// Lets a fold's checkpoint be written only while its slot is live. `forget`
-+/// closes it once any write in progress lands, so a fold of a log that was
-+/// then cleared is never stored as a checkpoint of the log replacing it.
-+#[derive(Debug, Clone)]
-+pub struct CheckpointGate(Arc<Mutex<bool>>);
-+
-+impl Default for CheckpointGate {
-+    fn default() -> Self {
-+        Self(Arc::new(Mutex::new(true)))
-+    }
-+}
-+
-+impl CheckpointGate {
-+    /// Run `write`, or return `None` once the slot was forgotten.
-+    pub fn write(&self, write: impl FnOnce() -> CheckpointWrite) -> Option<CheckpointWrite> {
-+        let open = lock(&self.0);
-+        open.then(write)
-+    }
-+
-+    fn close(&self) {
-+        *lock(&self.0) = false;
-+    }
- }
- 
- /// Per-session slot.
--type Slot = Arc<Mutex<Option<Cached>>>;
-+#[derive(Debug, Default)]
-+struct Entry {
-+    fold: Mutex<Option<Cached>>,
-+    gate: CheckpointGate,
-+}
-+
-+type Slot = Arc<Entry>;
- 
- #[derive(Debug, Default)]
- pub struct ControlStateCache {
-     sessions: Mutex<HashMap<String, Slot>>,
-+    /// A seq per session whose sidebar status the next hydrate past it
-+    /// records, and that status once recorded.
-+    marks: Mutex<HashMap<String, (u64, Option<Status>)>>,
- }
- 
- /// Recover a poisoned lock rather than propagating the panic: a poisoned
-@@ -37,18 +88,15 @@ impl ControlStateCache {
-     /// The slot for `session_id`, creating an empty one if absent.
-     fn slot(&self, session_id: &str) -> Slot {
-         let mut map = lock(&self.sessions);
--        Arc::clone(
--            map.entry(session_id.to_string())
--                .or_insert_with(|| Arc::new(Mutex::new(None))),
--        )
-+        Arc::clone(map.entry(session_id.to_string()).or_default())
-     }
- 
-     /// Fold `event` into the session's cached state, if it has one. Returns the
-     /// sidebar status right after this event, so the caller can carry it with
-     /// the frame instead of a later reader finding the fold already ahead.
-     pub fn apply_if_cached(&self, session_id: &str, seq: u64, event: &Event) -> Option<Status> {
-         let slot = self.slot(session_id);
--        let mut guard = lock(&slot);
-+        let mut guard = lock(&slot.fold);
-         let cached = guard.as_mut()?;
-         if seq == cached.last_seq {
-             // Exact repeat of the seq we already folded: a benign publish
-@@ -67,22 +115,63 @@ impl ControlStateCache {
-             return None;
-         }
-         cached.last_seq = seq;
-+        cached.checkpoint_due |= matches!(event, Event::Stopped { .. })
-+            || seq - cached.checkpointed_seq >= CHECKPOINT_INTERVAL;
-         Some(cached.state.sidebar_status())
-     }
- 
-+    /// The session's fold as a checkpoint, if a turn ended or enough events
-+    /// folded since the last one.
-+    pub fn take_due_checkpoint(&self, session_id: &str) -> Option<DueCheckpoint> {
-+        let slot = self.slot(session_id);
-+        let mut guard = lock(&slot.fold);
-+        let cached = guard.as_mut().filter(|c| c.checkpoint_due)?;
-+        let state_json = cached
-+            .state
-+            .to_checkpoint()
-+            .inspect_err(|e| {
-+                tracing::warn!(target: "acp.control_fold", session = %session_id, "serialize checkpoint: {e}");
-+            })
-+            .ok()?;
-+        let previous = cached.checkpointed_seq;
-+        cached.checkpoint_due = false;
-+        cached.checkpointed_seq = cached.last_seq;
-+        Some(DueCheckpoint {
-+            last_seq: cached.last_seq,
-+            sidebar_status: cached.state.sidebar_status(),
-+            state_json,
-+            previous,
-+            gate: slot.gate.clone(),
-+        })
-+    }
-+
-+    /// Make a checkpoint the store refused due again, unless the fold has
-+    /// been replaced since it was taken.
-+    pub fn rearm_checkpoint(&self, session_id: &str, due: &DueCheckpoint) {
-+        let slot = self.slot(session_id);
-+        let
-```
-
-**File**: `src/acp/event_store/checkpoint.rs` (added, +176/-0)
-```diff
-@@ -0,0 +1,176 @@
-+//! Persisted control-fold checkpoints, so a cold fold replays only the tail of
-+//! the log. A checkpoint summarizes the log through `last_seq`; retention may
-+//! prune those events, but once it prunes past `last_seq` the tail no longer
-+//! continues the checkpoint. Deleting the session's log deletes it.
-+
-+use std::collections::HashMap;
-+
-+use rusqlite::{params, OptionalExtension};
-+use tracing::warn;
-+
-+use super::EventStore;
-+use crate::session::Status;
-+
-+pub(super) const CHECKPOINT_TABLE: &str = "acp_control_checkpoint";
-+
-+pub(super) fn ensure_schema(conn: &rusqlite::Connection) -> rusqlite::Result<()> {
-+    conn.execute_batch(&format!(
-+        "CREATE TABLE IF NOT EXISTS {CHECKPOINT_TABLE} (
-+            session_id     TEXT    NOT NULL PRIMARY KEY,
-+            last_seq       INTEGER NOT NULL,
-+            fold_version   INTEGER NOT NULL,
-+            sidebar_status TEXT    NOT NULL,
-+            state_json     TEXT    NOT NULL
-+        );"
-+    ))
-+}
-+
-+/// The outcome of [`EventStore::write_checkpoint`].
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub enum CheckpointWrite {
-+    Written,
-+    /// Past the stored log, or not newer than the stored checkpoint.
-+    Refused,
-+    Failed,
-+}
-+
-+/// A stored checkpoint, as `AcpState::to_checkpoint` wrote it.
-+pub struct StoredCheckpoint {
-+    pub last_seq: u64,
-+    pub fold_version: u32,
-+    pub state_json: String,
-+}
-+
-+/// A checkpoint's summary next to its session's highest stored seq.
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+pub struct CheckpointHead {
-+    pub last_seq: u64,
-+    pub fold_version: u32,
-+    /// `None` when the stored text is not a status.
-+    pub sidebar_status: Option<Status>,
-+    /// 0 when the session has no events.
-+    pub head_seq: u64,
-+}
-+
-+impl EventStore {
-+    pub fn load_checkpoint(&self, session_id: &str) -> Option<StoredCheckpoint> {
-+        self.reader()
-+            .query_row(
-+                &format!(
-+                    "SELECT last_seq, fold_version, state_json FROM {CHECKPOINT_TABLE}
-+                     WHERE session_id = ?1"
-+                ),
-+                [session_id],
-+                |row| {
-+                    Ok(StoredCheckpoint {
-+                        last_seq: row.get::<_, i64>(0)? as u64,
-+                        fold_version: row.get::<_, i64>(1)? as u32,
-+                        state_json: row.get(2)?,
-+                    })
-+                },
-+            )
-+            .optional()
-+            .unwrap_or_else(|e| {
-+                warn!(target: "acp.event_store", session = %session_id, "load checkpoint: {e}");
-+                None
-+            })
-+    }
-+
-+    /// Every checkpoint's summary, without its state, keyed by session.
-+    pub fn checkpoint_heads(&self) -> HashMap<String, CheckpointHead> {
-+        let conn = self.reader();
-+        let sql = format!(
-+            "SELECT c.session_id, c.last_seq, c.fold_version, c.sidebar_status,
-+                    (SELECT MAX(seq) FROM {events} e WHERE e.session_id = c.session_id)
-+             FROM {CHECKPOINT_TABLE} c",
-+            events = self.schema.events_table()
-+        );
-+        let rows = conn.prepare(&sql).and_then(|mut stmt| {
-+            stmt.query_map([], |row| {
-+                let status: String = row.get(3)?;
-+                Ok((
-+                    row.get::<_, String>(0)?,
-+                    CheckpointHead {
-+                        last_seq: row.get::<_, i64>(1)? as u64,
-+                        fold_version: row.get::<_, i64>(2)? as u32,
-+                        sidebar_status: serde_json::from_value(status.into()).ok(),
-+                        head_seq: row.get::<_, Option<i64>>(4)?.unwrap_or(0) as u64,
-+                    },
-+                ))
-+            })?
-+            .collect::<rusqlite::Result<HashMap<_, _>>>()
-+        });
-+        rows.unwrap_or_else(|e| {
-+            warn!(target: "acp.event_store", "load checkpoint heads: {e}");
-+            HashMap::new()
-+        })
-+    }
-+
-+    /// Store a checkpoint at `last_seq`. Refused when `last_seq` is past the
-+    /// stored log or not newer than a checkpoint of the same version.
-+    pub fn write_checkpoint(
-+        &self,
-+        session_id: &str,
-+        last_seq: u64,
-+        sidebar_status: Status,
-+        state_json: &str,
-+    ) -> CheckpointWrite {
-+        let sql = format!(
-+            "INSERT INTO {CHECKPOINT_TABLE}
-+                (session_id, last_seq, fold_version, sidebar_status, state_json)
-+             SELECT ?1, ?2, ?3, ?4, ?5
-+             WHERE ?2 <= (SELECT COALESCE(MAX(seq), 0) FROM {events} WHERE session_id = ?1)
-+             ON CONFLICT(session_id) DO UPDATE SET
-+                last_seq = excluded.last_seq,
-+                fold_version = excluded.fold_version,
-+                sidebar_status = excluded.sidebar_status,
-+                state_json = excluded.state_json
-+             WHERE excluded.last_seq > {CHECKPOINT_TABLE}.last_seq
-+                OR excluded.fold_version !
-```
-
-**File**: `src/acp/event_store/mod.rs` (modified, +30/-1)
-```diff
-@@ -2,6 +2,7 @@
- 
- mod account_limits;
- mod attachments;
-+mod checkpoint;
- #[cfg(test)]
- mod corpus;
- pub(crate) mod identity;
-@@ -24,6 +25,7 @@ use crate::events;
- 
- pub use account_limits::{AccountState, WindowLimit};
- pub use attachments::AttachmentBlob;
-+pub use checkpoint::{CheckpointHead, CheckpointWrite, StoredCheckpoint};
- pub use rate_limit::{RateLimitPark, ResetProvenance};
- pub use replay::{cursor_evicted, cursor_outside_retained, ReplayPage, ReplaySnapshot};
- pub use search::ContentHit;
-@@ -97,10 +99,15 @@ pub struct EventStore {
-     max_events_per_session: usize,
-     /// Bumped after every committed write a projection of the log can see.
-     revision: AtomicU64,
-+    /// Event rows the replay pages have read.
-+    #[cfg(test)]
-+    rows_read: AtomicU64,
-     #[cfg(test)]
-     retained_read_gate: Mutex<Option<test_support::RetainedReadGate>>,
-     #[cfg(test)]
-     floor_fails: std::sync::atomic::AtomicBool,
-+    #[cfg(test)]
-+    through_fails: std::sync::atomic::AtomicBool,
-     #[cfg(any(test, debug_assertions))]
-     _temp_directory: Option<tempfile::TempDir>,
- }
-@@ -154,6 +161,7 @@ impl EventStore {
-         let mut conn = events::open(db_path, &schema)?;
-         identity::install(&mut conn)?;
-         account_limits::ensure_schema(&conn).context("create account limits table")?;
-+        checkpoint::ensure_schema(&conn).context("create control checkpoint table")?;
-         let private_database: bool = conn.query_row(
-             "SELECT file = '' FROM pragma_database_list WHERE name = 'main'",
-             [],
-@@ -179,9 +187,13 @@ impl EventStore {
-             max_events_per_session,
-             revision: AtomicU64::new(0),
-             #[cfg(test)]
-+            rows_read: AtomicU64::new(0),
-+            #[cfg(test)]
-             retained_read_gate: Mutex::new(None),
-             #[cfg(test)]
-             floor_fails: std::sync::atomic::AtomicBool::new(false),
-+            #[cfg(test)]
-+            through_fails: std::sync::atomic::AtomicBool::new(false),
-             #[cfg(any(test, debug_assertions))]
-             _temp_directory: None,
-         })
-@@ -203,6 +215,11 @@ impl EventStore {
-         self.revision.load(Ordering::SeqCst)
-     }
- 
-+    #[cfg(test)]
-+    pub(crate) fn rows_read(&self) -> u64 {
-+        self.rows_read.load(Ordering::SeqCst)
-+    }
-+
-     pub(super) fn bump_revision(&self) {
-         self.revision.fetch_add(1, Ordering::SeqCst);
-     }
-@@ -265,6 +282,13 @@ impl EventStore {
-         self.conn().execute_batch(sql).unwrap();
-     }
- 
-+    /// Make bounded replays (`replay_through`) fail while other reads keep working.
-+    #[cfg(test)]
-+    pub(crate) fn test_fail_through_reads(&self) {
-+        self.through_fails
-+            .store(true, std::sync::atomic::Ordering::SeqCst);
-+    }
-+
-     /// Append one event (a duplicate seq is ignored), then prune past the retention cap.
-     pub fn record(&self, session_id: &str, seq: u64, event: &Event) -> Result<()> {
-         let json = serde_json::to_string(event)
-@@ -449,6 +473,7 @@ impl EventStore {
-             self.schema.attachments_table(),
-             self.schema.pending_attachments_table(),
-             self.schema.rate_limit_budgets_table(),
-+            checkpoint::CHECKPOINT_TABLE,
-         ] {
-             tx.execute(
-                 &format!("DELETE FROM {table} WHERE session_id = ?1"),
-@@ -481,7 +506,11 @@ impl EventStore {
-     }
-     /// Drop every event for a session, cascading to its attachment blobs.
-     pub fn delete_session(&self, session_id: &str) {
--        let deleted = events::delete_topic(&self.conn(), &self.schema, session_id);
-+        let deleted = {
-+            let conn = self.conn();
-+            checkpoint::delete(&conn, session_id);
-+            events::delete_topic(&conn, &self.schema, session_id)
-+        };
-         self.bump_revision();
-         debug!(
-             target: "acp.event_store",
-```
-
-**File**: `src/acp/event_store/replay.rs` (modified, +43/-4)
-```diff
-@@ -60,6 +60,9 @@ impl EventStore {
-             Order::Asc,
-             None,
-         );
-+        #[cfg(test)]
-+        self.rows_read
-+            .fetch_add(rows.len() as u64, std::sync::atomic::Ordering::SeqCst);
-         decode_rows(session_id, rows, None).0
-     }
- 
-@@ -68,24 +71,57 @@ impl EventStore {
-         self.replay_page(session_id, since, None).events
-     }
- 
--    /// Events with `since < seq <= through`, oldest first.
-+    /// Events with `since < seq <= through`, oldest first; none when the read fails.
-     pub(crate) fn replay_through(
-         &self,
-         session_id: &str,
-         since: u64,
-         through: u64,
-     ) -> Vec<(u64, Event)> {
--        let rows = events::scan(
-+        self.try_replay_through(session_id, since, through)
-+            .unwrap_or_else(|e| {
-+                warn!(target: "acp.event_store", "replay {session_id} through {through}: {e}");
-+                Vec::new()
-+            })
-+    }
-+
-+    /// Like `replay_through`, with a failed read as an error.
-+    pub(crate) fn try_replay_through(
-+        &self,
-+        session_id: &str,
-+        since: u64,
-+        through: u64,
-+    ) -> rusqlite::Result<Vec<(u64, Event)>> {
-+        #[cfg(test)]
-+        if self.through_fails.load(std::sync::atomic::Ordering::SeqCst) {
-+            return Err(rusqlite::Error::InvalidQuery);
-+        }
-+        let rows = events::try_scan(
-             &self.reader(),
-             &self.schema,
-             session_id,
-             SeqBound::AfterThrough(since, through),
-             Order::Asc,
-             None,
--        );
-+        )?;
-         #[cfg(test)]
-         tests::BOUNDED_ROWS.with(|count| count.set(rows.len()));
--        decode_rows(session_id, rows, None).0
-+        #[cfg(test)]
-+        self.rows_read
-+            .fetch_add(rows.len() as u64, std::sync::atomic::Ordering::SeqCst);
-+        Ok(decode_rows(session_id, rows, None).0)
-+    }
-+
-+    /// All events with `seq > since`, with a failed read as an error.
-+    pub(crate) fn try_replay_from(
-+        &self,
-+        session_id: &str,
-+        since: u64,
-+    ) -> rusqlite::Result<ReplayPage> {
-+        self.try_page_with(session_id, SeqBound::After(since), Order::Asc, None, |_| {
-+            Ok(())
-+        })
-+        .map(|(page, ())| page)
-     }
- 
-     /// Up to `limit` events with `seq > since`, oldest first.
-@@ -299,6 +335,9 @@ impl EventStore {
-         let rows = events::try_scan(&conn, &self.schema, session_id, bound, order, probe)?;
-         let extra = extra(&conn)?;
-         drop(snapshot);
-+        #[cfg(test)]
-+        self.rows_read
-+            .fetch_add(rows.len() as u64, std::sync::atomic::Ordering::SeqCst);
-         let (events, last_scanned_seq, has_more) = decode_rows(session_id, rows, limit);
-         let page = ReplayPage {
-             events,
-```
-
-**File**: `src/acp/state.rs` (modified, +173/-3)
-```diff
-@@ -712,7 +712,7 @@ pub struct BackgroundAgentRecord {
- 
- /// What the main turn is doing for the sidebar. Kept apart from `turn_active`,
- /// which dispatch reads and which must not follow display-only signals.
--#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
-+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
- pub enum SidebarPhase {
-     #[default]
-     Idle,
-@@ -797,7 +797,7 @@ pub struct AcpState {
-     /// `has_active_background_agent()`.
-     #[serde(default)]
-     pub turn_active: bool,
--    /// Sidebar projection input; rebuilt from the log, so never serialized.
-+    /// Sidebar projection input. Off the wire; a checkpoint persists it.
-     #[serde(skip)]
-     pub sidebar_phase: SidebarPhase,
-     /// A mid-turn prompt is injected into the running turn rather than queued.
-@@ -825,6 +825,95 @@ pub struct AcpState {
-     pub updated_at: Timestamp,
- }
- 
-+/// Version of a persisted fold checkpoint. Bump it whenever `apply_event`
-+/// semantics or `AcpState`'s fields change: a checkpoint from another version
-+/// is discarded and the log replayed from the start. Bump it too when
-+/// `AcpState::sidebar_status` changes, since boot trusts the stored status.
-+pub const FOLD_VERSION: u32 = 1;
-+
-+/// A fold as persisted: `AcpState`'s wire form omits fields the fold needs.
-+#[derive(Serialize)]
-+struct CheckpointRef<'a> {
-+    state: &'a AcpState,
-+    sidebar_phase: SidebarPhase,
-+    armed_monitor_worked: bool,
-+}
-+
-+#[derive(Deserialize)]
-+struct Checkpoint {
-+    state: AcpState,
-+    sidebar_phase: SidebarPhase,
-+    armed_monitor_worked: bool,
-+}
-+
-+impl AcpState {
-+    /// The whole fold as JSON, for [`Self::from_checkpoint`].
-+    pub fn to_checkpoint(&self) -> serde_json::Result<String> {
-+        // Exhaustive, so a new field fails to compile here: make sure it
-+        // survives the round trip, then bump `FOLD_VERSION`.
-+        let AcpState {
-+            session_id: _,
-+            agent: _,
-+            model: _,
-+            mode: _,
-+            current_plan: _,
-+            todos: _,
-+            in_flight_tool: _,
-+            pending_approvals: _,
-+            pending_elicitations: _,
-+            recent_diffs: _,
-+            thinking: _,
-+            rate_limit: _,
-+            usage: _,
-+            available_commands: _,
-+            available_modes: _,
-+            current_mode_id: _,
-+            auth_status: _,
-+            last_agent_switch: _,
-+            startup_error: _,
-+            integration_lost: _,
-+            config_options: _,
-+            config_option_switch_failed: _,
-+            session_notices: _,
-+            background_agents: _,
-+            subagents: _,
-+            background_tasks: _,
-+            workflow_runs: _,
-+            lifecycle_runs: _,
-+            pending_wakeup: _,
-+            armed_monitor,
-+            turn_active: _,
-+            sidebar_phase,
-+            steering: _,
-+            cancelling: _,
-+            turn_seq: _,
-+            turn_identity: _,
-+            compacting: _,
-+            compaction_tool_id: _,
-+            last_seq: _,
-+            updated_at: _,
-+        } = self;
-+        serde_json::to_string(&CheckpointRef {
-+            state: self,
-+            sidebar_phase: *sidebar_phase,
-+            armed_monitor_worked: armed_monitor.as_ref().is_some_and(|m| m.worked),
-+        })
-+    }
-+
-+    pub fn from_checkpoint(json: &str) -> serde_json::Result<Self> {
-+        let Checkpoint {
-+            mut state,
-+            sidebar_phase,
-+            armed_monitor_worked,
-+        } = serde_json::from_str(json)?;
-+        state.sidebar_phase = sidebar_phase;
-+        if let Some(monitor) = state.armed_monitor.as_mut() {
-+            monitor.worked = armed_monitor_worked;
-+        }
-+        Ok(state)
-+    }
-+}
-+
- #[derive(Debug, Error)]
- pub enum StateError {
-     #[error("approval nonce {0:?} did not match any pending approval")]
-@@ -1284,6 +1373,7 @@ impl AcpState {
- 
-     /// The sidebar status this state implies. A live background agent keeps
-     /// the row `Running` between main turns.
-+    // A change to this fold's semantics needs a FOLD_VERSION bump.
-     pub fn sidebar_status(&self) -> Status {
-         match self.sidebar_phase {
-             SidebarPhase::Error => Status::Error,
-@@ -1300,6 +1390,7 @@ impl AcpState {
-         !self.pending_approvals.is_empty() || !self.pending_elicitations.is_empty()
-     }
- 
-+    // A change to this fold's semantics needs a FOLD_VERSION bump.
-     pub fn apply_event(&mut self, seq: u64, event: Event) -> Result<u64, StateError> {
-         match event {
-             Event::PlanUpdated { plan } => self.current_plan = Some(plan),
-@@ -2009,11 +2100,19 @@ pub(crate) mod test_support {
-             reason: reason.into(),
+ use super::hint_buttons::{Hint, HintButtons};
+ use super::scroll::calculate_scroll;
++use super::text::{rendered_width, suffix_within_width};
+ use super::text_input::set_prefixed_input_cursor_position;
+ use crate::tui::dialogs::{contains, hover_select, row_index};
+ use crate::tui::styles::Theme;
+@@ -311,51 +312,52 @@ impl DirPicker {
          }
      }
+ 
+-    /// Truncate a path display string from the left to fit within max_len characters,
+-    /// prefixing with "..." when truncated.
+-    fn truncate_path(path: &str, max_len: usize) -> String {
+-        let char_count = path.chars().count();
+-        if char_count <= max_len {
++    /// Cut a path from the left to fit `max_width` display cells, prefixing "..." when cut.
++    fn truncate_path(path: &str, max_width: usize) -> String {
++        if rendered_width(path) <= max_width {
+             return path.to_string();
+         }
+-        let ellipsis = "...";
+-        let ellipsis_len = ellipsis.len(); // 3, all ASCII
+-        let available = max_len.saturating_sub(ellipsis_len);
+-        if available == 0 {
+-            return ellipsis.chars().take(max_len).collect();
++        if max_width <= 3 {
++            return ".".repeat(max_width);
+         }
+-        // Take `available` characters from the right end of the path
+-        let skip = char_count - available;
+-        let tail: String = path.chars().skip(skip).collect();
+-        format!("{}{}", ellipsis, tail)
++        format!("...{}", suffix_within_width(path, max_width - 3))
+     }
+ 
+-    pub fn render(&mut self, frame: &mut Frame, area: Rect, theme: &Theme) {
++    /// "Browse: <path>", the path cut from the left to fit `max_len` cells in all.
++    pub fn browse_title(&self, max_len: usize) -> String {
++        let path_budget = max_len.saturating_sub("Browse: ".len());
++        format!(
++            "Browse: {}",
++            Self::truncate_path(&self.cwd.to_string_lossy(), path_budget)
++        )
++    }
 +
-+    /// Every field of a fold, with `updated_at` (the wall clock of the last
-+    /// apply) cleared.
-+    pub(crate) fn comparable(state: &super::AcpState) -> String {
-+        let mut state = state.clone();
-+     
++    /// Rows a frame needs inside its border: up to 10 entries with the filter, spacer, hint and margins, or,
++    /// while `?` is open, every help line with its margins, whatever the entries.
++    pub fn body_height(&self) -> u16 {
++        if self.show_help {
++            return self.help_bindings().len() as u16 + 5;
++        }
++        self.filtered_dirs().len().min(10) as u16 + 5
++    }
++
++    /// The filter, entries and hints inside `area`, with no border: the parent frames it and titles it
++    /// with [`Self::browse_title`]. The `?` help replaces them in the same place.
++    pub fn render_in(&mut self, frame: &mut Frame, area: Rect, theme: &Theme) {
++        self.dialog_area = area;
++        if self.show_help {
++            self.rows_area = Rect::default();
++            self.more_above_area = Rect::default();
++            self.more_below_area = Rect::default();
++            let help = Layout::default()
++                .margin(1)
++                .constraints([Constraint::Min(1)])
++                .split(area)[0];
++            frame.render_widget(Paragraph::new(self.help_lines(theme)), help);
++            return;
++        }
+         let filtered = self.filtered_dirs();
+-        let max_visible: usize = 10;
+-        let list_height = filtered.len().min(max_visible) as u16;
+-        // filter input (1) + spacer (1) + list + hint (1) + borders (2) + margin (2)
+-        let dialog_height = (list_height + 7).min(area.height);
+-        let dialog_width: u16 = 60.min(area.width.saturating_sub(4));
+-
+-        let dialog_area = crate::tui::dialogs::centered_rect(area, dialog_width, dialog_height);
+-        self.dialog_area = dialog_area;
+-        frame.render_widget(Clear, dialog_area);
+-
+-        // " Browse: <path> " with border chars leaves dialog_width - 2 for content,
+-        // and the "Browse: " prefix + spaces take 10 chars.
+-        let max_path_len = (dialog_width as usize).saturating_sub(12);
+-        let path_display = Self::truncate_path(&self.cwd.to_string_lossy(), max_path_len);
+-        let title = format!(" Browse: {} ", path_display);
+-        let block = Block::default()
+-            .borders(Borders::ALL)
+-            .border_type(BorderType::Rounded)
+-            .border_style(Style::default().fg(theme.accent))
+-            .title(title)
+-            .title_style(Style::default().fg(theme.title).bold());
+-
+-        let inner = block.inner(dialog_area);
+-        frame.render_widget(block, dialog_area);
++        let inner = area;
+ 
+         let chunks = Layout::default()
+             .direction(Direction::Vertical)
+@@ -466,30 +468,10 @@ impl DirPicker {
+ 
+         self.footer
+             .render(frame, chunks[3], theme, &HINTS, Alignment::Left);
+-
+-        if self.show_help {
+-            self.render_help_overlay(frame, area, theme);
+-        }
+     }
+ 
+-    fn render_help_overlay(&self, frame: &mut Frame, area: Rect, theme: &Theme) {
+-        let dialog_width: u16 = 50;
+-        let dialog_height: u16 = 16;
+-
+-        let dialog_area 
 ```
 
-**File**: `src/acp/supervisor/sink.rs` (modified, +61/-1)
+**File**: `src/tui/components/list_picker.rs` (modified, +34/-22)
 ```diff
-@@ -7,7 +7,7 @@ use tokio::sync::broadcast;
- use crate::acp::acp_client::FIVE_HOUR_WINDOW_SECS;
- use crate::acp::approvals::Nonce;
- use crate::acp::event_store::{
--    AttachmentBlob, EventStore, ResetProvenance, UnresolvedBackgroundAgentLaunch,
-+    AttachmentBlob, CheckpointWrite, EventStore, ResetProvenance, UnresolvedBackgroundAgentLaunch,
+@@ -8,7 +8,7 @@ use tui_input::Input;
+ 
+ use unicode_width::UnicodeWidthChar;
+ 
+-use super::hint_buttons::HintButtons;
++use super::hint_buttons::{Hint, HintButtons};
+ use super::text_input::set_prefixed_input_cursor_position;
+ use crate::tui::styles::Theme;
+ 
+@@ -237,24 +237,33 @@ impl ListPicker {
+         }
+     }
+ 
+-    pub fn render(&mut self, frame: &mut Frame, area: Rect, theme: &Theme) {
+-        // Compute the dialog rect first (only needs the filtered count)
+-        // and stash it before calling `filtered_items()` again below.
+-        // The cached `filtered_items()` borrow holds self immutably for
+-        // its whole lifetime, which conflicts with the `&mut self`
+-        // assignment to `dialog_area` if we keep one Vec around.
+-        let max_visible: usize = 8;
+-        let filtered_count = self.filtered_items().len();
+-        let list_height = filtered_count.min(max_visible) as u16;
+-        // filter input (1) + border gap (1) + list + hint (1) + borders (2) + margin (2)
+-        let dialog_height = (list_height + 7).min(area.height);
++    /// The picker's title, for a parent that frames [`Self::render_in`] itself.
++    pub fn title(&self) -> &str {
++        &self.title
++    }
++
++    /// The footer hints, which also set the narrowest width that fits them.
++    fn hints(&self) -> Vec<Hint<'static>> {
+         let mut hints = vec![
+             ("Type", "filter", KeyCode::Null),
+             ("Enter", "select", KeyCode::Null),
+         ];
+         hints.extend(self.action);
+         hints.push(("Esc", "cancel", KeyCode::Esc));
++        hints
++    }
++
++    /// Rows a frame needs around the body to show up to 8 items: filter, spacer, list, hint, margins.
++    pub fn body_height(&self) -> u16 {
++        self.filtered_items().len().min(8) as u16 + 5
++    }
++
++    /// A centred box of its own, titled, over `area`.
++    pub fn render(&mut self, frame: &mut Frame, area: Rect, theme: &Theme) {
++        // borders (2) around the body
++        let dialog_height = (self.body_height() + 2).min(area.height);
+         // Wide enough for every hint: borders and margins take 4 columns.
++        let hints = self.hints();
+         let hints_width: usize = hints
+             .iter()
+             .map(|(key, label, _)| key.chars().count() + 1 + label.chars().count())
+@@ -263,23 +272,26 @@ impl ListPicker {
+         let dialog_width = 50.max(hints_width as u16 + 4);
+ 
+         let dialog_area = crate::tui::dialogs::centered_rect(area, dialog_width, dialog_height);
+-        self.dialog_area = dialog_area;
+-        // Own the filtered list (Vec<String>) instead of borrowing
+-        // (Vec<&String>) so subsequent `&mut self` writes below don't
+-        // conflict with the borrow.
+-        let filtered: Vec<String> = self.filtered_items().into_iter().cloned().collect();
+         frame.render_widget(Clear, dialog_area);
+-
+-        let title = format!(" {} ", self.title);
+         let block = Block::default()
+             .borders(Borders::ALL)
+             .border_type(BorderType::Rounded)
+             .border_style(Style::default().fg(theme.accent))
+-            .title(title)
++            .title(format!(" {} ", self.title))
+             .title_style(Style::default().fg(theme.title).bold());
+-
+         let inner = block.inner(dialog_area);
+         frame.render_widget(block, dialog_area);
++        self.render_in(frame, inner, theme);
++        // A click on the border keeps the picker open; one outside it cancels.
++        self.dialog_area = dialog_area;
++    }
++
++    /// The filter, list and hints inside `area`, with no border: the parent frames and titles it.
++    pub fn render_in(&mut self, frame: &mut Frame, area: Rect, theme: &Theme) {
++        self.dialog_area = area;
++        let hints = self.hints();
++        // Owned, so the `&mut self` writes below don't conflict with the borrow.
++        let filtered: Vec<String> = self.filtered_items().into_iter().cloned().collect();
+ 
+         let chunks = Layout::default()
+             .direction(Direction::Vertical)
+@@ -290,7 +302,7 @@ impl ListPicker {
+                 Constraint::Min(1),    // list
+                 Constraint::Length(1), // hint
+             ])
+-            .split(inner);
++            .split(area);
+ 
+         // Filter input
+         let filter_value = self.filter.value();
+```
+
+**File**: `src/tui/components/text.rs` (modified, +19/-0)
+```diff
+@@ -150,6 +150,25 @@ pub fn prefix_within_width(text: &str, max_width: usize) -> &str {
+     &text[..end]
+ }
+ 
++/// The longest suffix of `text` that fits in `max_width` display cells, cut at a cluster boundary
++/// and measured like [`prefix_within_width`].
++pub fn suffix_within_width(text: &str, max_width: usize) -> &str {
++    use ratatui::buffer::CellWidth;
++    use unicode_segmentation::UnicodeSegmentation;
++    let mut cells = 0usize;
++    let mut start = text.len();
++    for (at, g) in text.grapheme_indices(true).rev() {
++        if !g.contains(char::is_control) {
++            cells += g.cell_width() as usize;
++            if cells > max_width {
++                break;
++            }
++        }
++        start = at;
++    }
++    &text[start..]
++}
++
+ /// `text` fitted to a `max_width` column of a multi-span
+ /// [`ratatui::text::Line`].
+ ///
+```
+
+**File**: `src/tui/dialogs/new_session/render.rs` (modified, +99/-29)
+```diff
+@@ -8,8 +8,9 @@ use unicode_width::UnicodeWidthChar;
+ use super::{NewSessionDialog, FIELD_HELP, HELP_DIALOG_WIDTH, WT_WORKSPACE_FIELD};
+ use crate::tui::components::{
+     focused_input_spans, input_scroll, profile_cycler_spans, render_text_field,
+-    render_text_field_with_ghost, render_tool_config_overlay, set_prefixed_input_cursor_position,
+-    tool_cycler_spans, tool_row_suffix_spans, visible_slice,
++    render_text_field_with_ghost, render_tool_config_overlay, rendered_width,
++    set_prefixed_input_cursor_position, tool_cycler_spans, tool_row_suffix_spans,
++    truncate_to_width, visible_slice, ListPicker,
  };
- use crate::acp::state::{BackgroundTaskLaunch, Event, RateLimitInfo, SubagentRecord};
+ use crate::tui::styles::Theme;
  
-@@ -479,6 +479,25 @@ impl Persister {
-                 if let Some(persisted) = persisted {
-                     let _ = persisted.send(stored);
-                 }
-+                // After the receipt, so no publisher waits on it. On this
-+                // thread, so it lands before later events for the session.
-+                if let Some(due) = self.control_cache.take_due_checkpoint(&session_id) {
-+                    let written = due.gate.write(|| {
-+                        blocking_io(|| {
-+                            self.event_store.write_checkpoint(
-+                                &session_id,
-+                                due.last_seq,
-+                                due.sidebar_status,
-+                                &due.state_json,
-+                            )
-+                        })
-+                    });
-+                    // The next event's checkpoint is newer, so the store
-+                    // takes it. A failing store waits for the next due one.
-+                    if written == Some(CheckpointWrite::Refused) {
-+                        self.control_cache.rearm_checkpoint(&session_id, &due);
-+                    }
-+                }
-             }
-             Job::Flush(done) => {
-                 let _ = done.send(());
-@@ -577,6 +596,47 @@ mod tests {
-     use super::super::test_support::channel_sink;
-     use super::*;
+@@ -248,6 +249,16 @@ impl NewSessionDialog {
+             .sum();
+         let dialog_height = fields_height + 4; // +2 border, +2 margin
  
-+    #[test]
-+    fn a_warm_fold_checkpoints_when_its_turn_ends() {
-+        use crate::acp::state::test_support::{prompt, stopped};
-+        let (sink, store, _rx, _tmp) = channel_sink();
-+        sink.persister
-+            .control_cache
-+            .get_or_hydrate("s-1", |_| (crate::acp::state::AcpState::default(), 0, 0));
-+        assert!(sink.publish_persisted("s-1", 1, &prompt("go")));
-+        assert!(store.load_checkpoint("s-1").is_none());
-+        assert!(sink.publish_persisted("s-1", 2, &stopped("end_turn")));
-+        sink.flush();
-+        assert_eq!(store.load_checkpoint("s-1").unwrap().last_seq, 2);
++        if self.render_open_picker(
++            frame,
++            area,
++            dialog_width,
++            dialog_height,
++            "New Session",
++            theme,
++        ) {
++            return;
++        }
+         let block = crate::tui::dialogs::dialog_block(" New Session ", theme);
+         let (_, inner) = crate::tui::dialogs::render_dialog_frame(
+             frame,
+@@ -658,26 +669,87 @@ impl NewSessionDialog {
+         if self.prompt_editor {
+             self.render_prompt_editor(frame, full_area, theme);
+         }
 +    }
-+
-+    #[test]
-+    fn a_failed_checkpoint_write_waits_for_the_next_due_checkpoint() {
-+        use crate::acp::state::test_support::{prompt, stopped};
-+        let (sink, store, _rx, _tmp) = channel_sink();
-+        sink.persister
-+            .control_cache
-+            .get_or_hydrate("s-1", |_| (crate::acp::state::AcpState::default(), 0, 0));
-+        let rename = |from: &str, to: &str| {
-+            store
-+                .hold_writer()
-+                .execute_batch(&format!("ALTER TABLE {from} RENAME TO {to}"))
-+                .unwrap()
+ 
+-        if self.group_picker.is_active() {
+-            self.group_picker.render(frame, full_area, theme);
+-        }
+-
+-        if self.branch_picker.is_active() {
+-            self.branch_picker.render(frame, full_area, theme);
++    /// While a picker is open it takes the form's place inside the dialog's own frame, titled
++    /// "<dialog> › <picker>" (just "<picker>" when the frame is too narrow for both): the form's
++    /// width and top edge, grown down to fit the picker's rows.
++    /// Returns whether one was drawn.
++    fn render_open_picker(
++        &mut self,
++        frame: &mut Frame,
++        area: Rect,
++        width: u16,
++        form_height: u16,
++        dialog: &str,
++        theme: &Theme,
++    ) -> bool {
++        let form = crate::tui::dialogs::centered_rect(area, width, form_height);
++        // The frame takes the form's width, which a narrow terminal cuts below `width`; the border
++        // and the title's padding take 4 columns.
++        let room = (form.width as usize).saturating_sub(4);
++        let own = if self.dir_picker.is_active() {
++            "Browse: ...".len()
++        } else if let Some(picker) = self.open_list_picker() {
++            rendered_width(picker.title())
++        } else {
++            return false;
 +        };
-+        rename("acp_control_checkpoint", "parked_checkpoint");
-+        assert!(sink.publish_persisted("s-1", 1, &stopped("end_turn")));
-+        sink.flush();
-+        rename("parked_checkpoint", "acp_control_checkpoint");
-+        assert!(store.load_checkpoint("s-1").is_none());
-+        // A failing store is not retried on every event.
-+        assert!(sink.publish_persisted("s-1", 2, &prompt("go")));
-+        sink.flush();
-+        assert!(store.load_checkpoint("s-1").is_none());
-+        assert!(sink.publish_persisted("s-1", 3, &stopped("end_turn")));
-+        sink.flush();
-+        assert_eq!(store.load_checkpoint("s-1").map(|c| c.last_seq), Some(3));
++        let mut prefix = format!("{dialog} \u{203a} ");
++        if rendered_width(&prefix) + own > room {
++            prefix.clear();
+         }
+-
+-        if self.projects_picker.is_active() {
+-            self.projects_picker.render(frame, full_area, theme);
++        let title_room = room.saturating_sub(rendered_width(&prefix));
++        let (title, body_height) = if self.dir_picker.is_active() {
++            (
++                self.dir_picker.browse_title(title_room),
++                self.dir_picker.body_height(),
++            )
++        } else if let Some(picker) = self.open_list_picker() {
++            (
++                truncate_to_width(picker.title(), title_room),
++                picker.body_height(),
++            )
++        } else {
++            return false;
++        };
++        let height = form_height.max(body_height + 2).min(area.height);
++        // Down from the form's top edge, moved up only as far as the screen's bottom needs.
++        let y = form.y.min(area.bottom().saturating_sub(height));
++        let rect = Rect::new(form.x, y, form.width, height);
++        frame.render_widget(Clear, rect);
++        let block = crate::tui::dialogs::dialog_block(format!(" {prefix}{title} "), theme);
++        let inner = block.inner(rect);
++        frame.render_widget(block, rect);
++        if self.dir_picker.is_active() {
++            self.dir_picker.render_in(frame, inner, theme);
++        } else if let Some(picker) = self.open_list_picker_mut() {
++            picker.render_in(frame, inner, theme);
+         }
++        true
 +    }
-+
-     /// A failed writer job must not discard the publications queued behind it.
-     #[test]
-     fn writer_panic_preserves_later_queued_publications() {
+ 
+-        if self.recent_picker.is_active() {
+-            self.recent_picker.render(frame, full_area, theme);
+-        }
++    /// The list picker on top when several are open, in the order they used to stack.
++    fn open_list_picker(&self) -> Option<&ListPicker> {
++        [
++            &self.recent_picker,
++            &self.projects_picker,
++            &self.branch_picker,
++            &self.group_picker,
++        ]
++        .into_iter()
++        .find(|picker| picker.is_active())
++    }
+ 
+-        if self.dir_picker.is_active() {
+-            self.dir_picker.render(frame, full_area, theme);
+-        }
++    fn open_list_picker_mut(&mut self) -> Option<&mut ListPicker> {
++        [
++            &mut self.recent_picker,
++            &mut self.projects_picker,
++            &mu
 ```
 
-**File**: `src/events/mod.rs` (modified, +65/-4)
+**File**: `src/tui/dialogs/new_session/tests.rs` (modified, +265/-0)
 ```diff
-@@ -353,6 +353,38 @@ pub fn prune_retention(
-     }
+@@ -3693,3 +3693,268 @@ fn ctrl_p_clears_only_the_registry_error_once_it_reads_again() {
+     dialog.handle_key(ctrl_key(KeyCode::Char('p')));
+     assert_eq!(dialog.error_message, Some(unrelated));
  }
- 
-+/// Whether no unpinned row at or below `seq` survives. Retention deletes every
-+/// unpinned row up to its cutoff, so a surviving one proves no prune passed `seq`.
-+pub fn pruned_past(
-+    conn: &Connection,
-+    schema: &Schema,
-+    topic: &str,
-+    seq: u64,
-+    pinned_prefixes: &[&str],
-+) -> bool {
-+    let (clauses, patterns) = not_like_clauses(pinned_prefixes);
-+    let sql = format!(
-+        "SELECT 1 FROM {} WHERE session_id = ? AND seq <= ? {clauses}
-+         ORDER BY seq DESC LIMIT 1",
-+        schema.events_table()
-+    );
-+    let mut values = vec![
-+        Value::Text(topic.to_owned()),
-+        Value::Integer(i64::try_from(seq).unwrap_or(i64::MAX)),
-+    ];
-+    values.extend(patterns.into_iter().map(Value::Text));
-+    match conn
-+        .query_row(&sql, params_from_iter(values), |_| Ok(()))
-+        .optional()
-+    {
-+        Ok(found) => found.is_none(),
-+        Err(e) => {
-+            warn!(target: "events", "check pruning of {topic}: {e}");
-+            true
-+        }
-+    }
-+}
 +
- /// `try_scan` that logs a failure and returns no rows.
- pub fn scan(
-     conn: &Connection,
-@@ -496,11 +528,10 @@ pub fn replay_floor(
-     Ok(Some(if below == first - 1 { 1 } else { first as u64 }))
- }
- 
-+/// Walks the distinct topics with one index seek each, so the cost follows the
-+/// number of topics rather than the number of events.
- pub fn all_topic_seqs(conn: &Connection, schema: &Schema) -> Vec<(String, u64)> {
--    let sql = format!(
--        "SELECT session_id, MAX(seq) FROM {} GROUP BY session_id",
--        schema.events_table()
--    );
-+    let sql = all_topic_seqs_sql(schema);
-     let mut stmt = match conn.prepare(&sql) {
-         Ok(s) => s,
-         Err(e) => {
-@@ -522,6 +553,20 @@ pub fn all_topic_seqs(conn: &Connection, schema: &Schema) -> Vec<(String, u64)>
-     rows.filter_map(|r| r.ok()).collect()
- }
- 
-+fn all_topic_seqs_sql(schema: &Schema) -> String {
-+    format!(
-+        "WITH RECURSIVE topics(id) AS (
-+             SELECT MIN(session_id) FROM {events}
-+             UNION ALL
-+             SELECT (SELECT MIN(session_id) FROM {events} WHERE session_id > topics.id)
-+             FROM topics WHERE topics.id IS NOT NULL
-+         )
-+         SELECT id, (SELECT MAX(seq) FROM {events} WHERE session_id = id)
-+         FROM topics WHERE id IS NOT NULL",
-+        events = schema.events_table()
++/// Where the dialog's frame sits: its top and bottom rows, by its rounded corners, and how many
++/// boxes are drawn at all.
++fn frame_rows(buf: &ratatui::buffer::Buffer) -> (usize, usize, usize) {
++    let text = crate::tui::dialogs::test_render::text(buf);
++    let rows: Vec<&str> = text.lines().collect();
++    let tops: Vec<usize> = (0..rows.len()).filter(|&y| rows[y].contains('╭')).collect();
++    let bottoms: Vec<usize> = (0..rows.len()).filter(|&y| rows[y].contains('╰')).collect();
++    let boxes = text.matches('╭').count();
++    (
++        tops.first().copied().unwrap_or(usize::MAX),
++        bottoms.last().copied().unwrap_or(usize::MAX),
++        boxes,
 +    )
 +}
 +
- /// Latest `created_at` per topic, ignoring the `excluded` discriminants. One indexed
- /// lookup per topic, so a long history is never scanned.
- pub fn last_event_at_for_topics(
-@@ -944,6 +989,22 @@ mod tests {
-         let mut seqs = all_topic_seqs(&conn, &schema);
-         seqs.sort();
-         assert_eq!(seqs, vec![("a".into(), 3), ("b".into(), 1)]);
-+        let mut stmt = conn
-+            .prepare(&format!(
-+                "EXPLAIN QUERY PLAN {}",
-+                all_topic_seqs_sql(&schema)
-+            ))
-+            .unwrap();
-+        let plan: Vec<String> = stmt
-+            .query_map([], |row| row.get(3))
-+            .unwrap()
-+            .collect::<rusqlite::Result<_>>()
-+            .unwrap();
-+        assert!(
-+            plan.iter()
-+                .all(|step| !step.starts_with("SCAN demo_events")),
-+            "all_topic_seqs must seek per topic, not scan the log: {plan:?}"
++#[test]
++fn each_picker_draws_inside_the_dialogs_own_frame() {
++    let tree = tempfile::tempdir().expect("tree");
++    // Longer than either frame leaves for the path on any host, so both Browse titles show it cut from the left.
++    let leaf = "a-folder-name-long-enough-to-be-cut-from-the-left";
++    let browsed = tree.path().join(leaf);
++    for name in ["alpha", "beta", "gamma"] {
++        fs::create_dir_all(browsed.join(name)).expect("subdir");
++    }
++    let root = browsed.display().to_string();
++    let cut = (
++        "Browse: ...".to_string(),
++        leaf[leaf.len() - 20..].to_string(),
++    );
++    let whole = |title: &str| (title.to_string(), title.to_string());
++    let many: Vec<String> = (1..=9).map(|n| format!("/projects/p{n}")).collect();
++    // (case, worktree view, how the title after "›" starts and ends, open)
++    type Open = Box<dyn Fn(&mut NewSessionDialog)>;
++    let cases: Vec<(&str, bool, (String, String), Open)> = vec![
++        ("recent", false, whole("Recent projects"), {
++            let many = many.clone();
++            Box::new(move |d| d.recent_picker.activate(many.clone()))
++        }),
++        ("browse", false, cut.clone(), {
++            let root = root.clone();
++            Box::new(move |d| d.dir_picker.activate(&root))
++        }),
++        (
++            "group",
++            false,
++            whole("Select Group"),
++            Box::new(|d| d.group_picker.activate(vec!["work".into(), "home".into()])),
++        ),
++        (
++            "branch",
++            true,
++            whole("Select Branch"),
++            Box::new(|d| d.branch_picker.activate(vec!["main".into(), "dev".into()])),
++        ),
++        (
++            "projects",
++            true,
++            whole("Add registered project"),
++            Box::new(|d| d.projects_picker.activate(vec!["aoe".into()])),
++        ),
++        ("worktree browse", true, cut.clone(), {
++            let root = root.clone();
++            Box::new(move |d| d.dir_picker.activate(&root))
++        }),
++    ];
++    let mut failures = Vec::new();
++    for (case, worktree, title, open) in &cases {
++        let mut dialog = single_tool_dialog();
++        dialog.worktree_config_mode = *worktree;
++        let (form_top, form_bottom, _) = frame_rows(&draw(&mut dialog));
++        open(&mut dialog);
++        let buf = draw(&mut dialog);
++        let text = crate::tui::dialogs::test_render::text(&buf);
++        let (top, bottom, boxes) = frame_rows(&buf);
++        let dialog_name = if *worktree {
++            "Worktree Configuration"
++        } else {
++            "New Session"
++        };
++        let (starts, ends) = (
++            format!(" {dialog_name} \u{203a} {}", title.0),
++            format!("{} ", title.1),
 +        );
- 
-         assert_eq!(delete_topic(&conn, &schema, "a"), 3);
-         assert_eq!(highest_seq(&conn, &schema, "a"), 0);
-```
-
-**File**: `src/plugin/host.rs` (modified, +1/-0)
-```diff
-@@ -1763,6 +1763,7 @@ mod tests {
-             new,
-             at: crate::time::Timestamp::parse_rfc3339("2026-10-03T12:00:00Z").unwrap(),
-             restores_prior: false,
-+            boot_seed: false,
-         }
-     }
- 
++        let form_row = if *worktree {
++            "Base Branch"
++        } else {
++            "More options"
++        };
++        let mut wrong = Vec::new();
++        if boxes != 1 {
++            wrong.push(format!("{boxes} boxes drawn"));
++        }
++        let row = text.lines().nth(top).unwrap_or_default();
++        let titled = row
++            .find(&starts)
++            .is_some_and(|at| row[at + starts.len() - title.0.len()..].contains(&ends));
++        if !titled {
++            wrong.push(format!("top border lacks {starts:?} ... {ends:?}: {row}"));
++        }
++        if top != form_top {
++            wrong.push(format!("top edge moved from row {form_top} to {top}"));
++        }
++        if bottom < form_bottom {
++            wrong.push(format!("shorter than the form ({bottom} < {form_bottom})"));
++        }
++        if text.contains(form_row) {
++            wrong.push(format!(
++                "the form's {form_row:?} row shows behind the picker"
++            ));
++        }
++        if !wrong.is_empty() {
++            failures.push(format!("{case}: {}", wrong.join("; ")));
++        }
++    }
++    assert!(failures.is_empty(), "{}", failures.join("\n"));
++
++    // Nine recent projects grow the short form downward to the picker's usual eight rows.
++    let mut dialog = single_tool_dialog();
++    let (form_top, form_bottom,
 ```
 
 ---
 
-### Incident Patch 2: `99c31b19` (2026-12-10)
-**Commit Message**: feat(tui): give the add-project form the calmer #6736 layout (#6763)
+### Incident Patch 3: `e31fa118` (2026-12-10)
+**Commit Message**: fix(omp): capture a positional startup prompt and stop replaying it (#6229)
 
-* feat(tui): give the add-project form the calmer #6736 layout
+* fix(omp): capture a positional startup prompt and stop replaying it
 
-While adding, the form has the dialog to itself, titled "Add project", with
-a blank line between rows. Path, Scope and Override stay on top; Base branch,
-Worktree, Start in container and Smart rename fold under "More options",
-whose one-line summary says what is set and what follows the global
-defaults ("worktree on · container and rename: global"), the same line the
-web Edit project dialog shows. Opened, it reads "New sessions in this
-project". Rows left to the global default say so with the configured value,
-"global default (off)". Tab reaches More options; Space or the right arrow
-opens it, the left arrow folds it, and state.toml remembers which.
+An `omp` launch that carried a positional prompt in `--extra-args` failed
+managed-argument attestation, so native execution resolution fell back
+without a capture plan: AoE minted a tombstone capture generation,
+captured no session id, and a restart started a new conversation that
+re-sent the prompt. A bare OMP word is a turn, not a store selector, so
+attest it, and drop the startup turns when a launch resumes the
+conversation that already received them.
 
-Part of #6736.
+Closes #5487
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+🤖 Generated with Codebuff
+Co-Authored-By: Codebuff <[REDACTED_EMAIL]>
 
-* test(tui): reach Base branch under More options in the home policy test
+* fix(omp): classify every documented OMP switch when stripping prompts
 
-The add form's Base branch moved under the folded More options, so the
-home dispatch test typed its draft into Scope and then failed to find
-"retained-base". It now tabs to More options, opens it, and types into
-Base branch, keeping the check that a refused save l
+The strip step fails open on unknown switches so a new value-taking flag
+still keeps its value, which left a prompt after a valueless switch the
+tables lacked. Checked against `omp --help` 18.16.0, add the four
+valueless switches and the six value-taking flags that were missing.
 
-**File**: `src/session/config/mod.rs` (modified, +5/-0)
+🤖 Generated with Codebuff
+Co-Authored-By: Codebuff <[REDACTED_EMAIL]>
+
+* test(e2e): assert the resumed OMP generation after a restart
+
+The fake OMP pub
+
+**File**: `docs/guides/session-resume.md` (modified, +1/-1)
 ```diff
-@@ -904,6 +904,11 @@ pub struct AppStateConfig {
-     #[serde(default)]
-     pub has_seen_non_git_project_warning: bool,
- 
-+    /// The TUI Projects add form's More options was left open. Missing means folded, so older
-+    /// state files need no rewrite.
-+    #[serde(default)]
-+    pub projects_more_options_open: bool,
-+
-     #[serde(default)]
-     pub has_acknowledged_agent_hooks: bool,
- 
+@@ -44,7 +44,7 @@ Literal leading `NAME=value` assignments and a shell-quoted executable are suppo
+ - **Claude:** on a host launch, the store its conversation recorded, a declared `agent_config_dir`, the resolved `CLAUDE_CONFIG_DIR`, or the default Claude store; a sandboxed session takes a per-session child of the entry instead. A recorded conversation store outranks a conflicting configuration-directory setting; see [Swapping the engine on a restart](#swapping-the-engine-on-a-restart). Managed arguments allow namespace-neutral `--mcp-config` with one or more files or JSON strings, and zero-arity `--strict-mcp-config`, per the [Claude CLI reference](https://code.claude.com/docs/en/cli-reference). Extra native session selectors and unsupported configuration-routing options remain refused.
+ - **Codex:** a local host-readable `CODEX_HOME`, file-backed API-key authentication, and local SQLite/thread storage. Cloud, keyring, profile, project-routing, managed-policy, and host macOS contexts are not currently proven. On a host whose only gap is macOS managed preferences or its credentials (ChatGPT login, keyring, no `auth.json`), a Default restart still runs `codex resume <uuid>` when every rollout of that exact ID found under the store's `sessions/YYYY/MM/DD` directories is a root thread (not a subagent) that records the session's working directory. A sandbox with those credentials gets the same check against its private store and container workdir; legacy shared stores and wrappers refuse. A store with more than 1,048,576 entries under `sessions/` cannot be checked and refuses. A `config_toml_base64` or `requirements_toml_base64` value in the `com.openai.codex` preference domain, forced or not, can route the store, so it refuses, as do a profile, project routing, a remote thread store, and, on a host, `session.agent_config_dir`.
+ - **OpenCode:** an explicit `OPENCODE_DB`, or the common database when `OPENCODE_DISABLE_CHANNEL_DB` is already enabled. Sandboxed explicit resume requires a host-readable database mount; the target working directory is still validated inside the container. Target routing is read only from the session table selected by the prepared executable's verified release/build identity. An inactive table cannot supply a missing target or override its working directory or workspace. A workspace-routed target or different stored working directory is refused. Managed current-generation launches and resumes use `--standalone` so an existing background service cannot redirect them to another database.
+-- **Pi and OMP:** the verified transcript and exact store. Recovery uses `--store` with the transcript file. A Pi row that has an id but no recorded transcript path looks for `<timestamp>_<id>.jsonl` in the store, then resumes it with `--session <path>`. OMP also verifies its stored working directory and pins the resolved profile.
++- **Pi and OMP:** the verified transcript and exact store. Recovery uses `--store` with the transcript file. A Pi row that has an id but no recorded transcript path looks for `<timestamp>_<id>.jsonl` in the store, then resumes it with `--session <path>`. OMP also verifies its stored working directory and pins the resolved profile. A positional OMP word is a startup turn, not a store selector, so `--extra-args '"start on the parser bug"'` still attests the launch. A relaunch of the conversation that already received that turn drops it rather than sending it again; an id supplied with `aoe session set-session-id` and a `--fork-from` child have not received it, so their first launch keeps the turn. A restart sends a turn only when its edit supplies a new one: adding or rewording a positional word in the session's arguments or stored command does, and so does an edit that leaves a word unchanged but makes it positional (here `omp --model` with arguments `haiku` becomes `omp --model sonnet` with the same arguments). Clearing the Command field runs the agent's default command and changes no turn. An edit that leaves the turn alone and changes only flags (`--model haiku 'fix it'` to `--model sonnet 'fix it'`) still drops it.
+ - **Gemini, Cursor, Kimi, and Copilot:** their native config/share/home store inputs. AoE does not combine unrelated environment roots.
+ - **Prime:** the resolved agent root and session directory, including a verified `--cwd`. A declared wrapper can resume an explicitly bound conversation but does not gain capture or fork capability.
+ - **Hermes:** an explicitly declared configuration root and local `state.db`. Stored lineage and working directory must match the launch context.
 ```
 
-**File**: `src/tui/dialogs/projects.rs` (modified, +759/-284)
+**File**: `src/server/api/sessions/lifecycle.rs` (modified, +445/-6)
 ```diff
-@@ -15,6 +15,27 @@ use crate::tui::components::hover::{paint_hover_bg, HoverState};
- use crate::tui::components::set_prefixed_input_cursor_position;
- use crate::tui::styles::Theme;
- 
-+/// The add form's rows, in Tab order; the last four show only while More options is open.
-+#[derive(Copy, Clone, PartialEq, Eq, Debug)]
-+enum AddField {
-+    Path,
-+    Scope,
-+    Override,
-+    More,
-+    BaseBranch,
-+    Worktree,
-+    Sandbox,
-+    SmartRename,
-+}
-+
-+/// The configured values a project left on "global default" inherits, shown in brackets.
-+#[derive(Copy, Clone, Debug)]
-+struct GlobalDefaults {
-+    worktree: bool,
-+    sandbox: bool,
-+    smart_rename: bool,
-+}
-+
- #[derive(Copy, Clone, PartialEq, Eq)]
- enum Mode {
-     Browse,
-@@ -35,9 +56,13 @@ pub struct ProjectsDialog {
-     add_worktree_override: Option<bool>,
-     add_smart_rename_override: Option<bool>,
-     add_sandbox_override: Option<bool>,
--    /// 0=path, 1=base-branch, 2=scope, 3=allow-override, 4=worktree-override,
--    /// 5=smart-rename-override, 6=sandbox-override.
--    add_focused: usize,
-+    add_focused: AddField,
-+    /// More options unfolded; remembered in `state.toml` across dialogs.
-+    more_open: bool,
-+    /// First add-form row drawn when the form is taller than the dialog; follows focus.
-+    add_scroll: usize,
-+    /// `None` when the profile's config can't be read: the rows then say "global default" alone.
-+    globals: Option<GlobalDefaults>,
-     error: Option<String>,
-     info: Option<String>,
-     /// One-time "git features unavailable" notice after registering a non-git
-@@ -47,8 +72,8 @@ pub struct ProjectsDialog {
-     close_on_add_cancel: bool,
-     /// `(item index, rect)` per drawn project row.
-     row_rects: Vec<(usize, Rect)>,
--    /// Add-form rows, indexed like `add_focused`.
--    field_rects: Vec<Rect>,
-+    /// Add-form rows as drawn.
-+    field_rects: Vec<(AddField, Rect)>,
-     /// Visual only: `d` removes `selected`, so hover must not retarget it.
-     hover: HoverState,
-     footer: HintButtons,
-@@ -68,13 +93,23 @@ impl ProjectsDialog {
-             add_worktree_override: None,
-             add_smart_rename_override: None,
-             add_sandbox_override: None,
--            add_focused: 0,
-+            add_focused: AddField::Path,
-+            more_open: crate::session::config::AppStateConfig::load()
-+                .is_ok_and(|state| state.projects_more_options_open),
-+            globals: crate::session::resolve_config(profile)
-+                .ok()
-+                .map(|config| GlobalDefaults {
-+                    worktree: config.worktree.enabled,
-+                    sandbox: config.sandbox.enabled_by_default,
-+                    smart_rename: config.session.smart_rename,
-+                }),
-             error: None,
-             info: None,
-             non_git_notice: None,
-             close_on_add_cancel: false,
-             row_rects: Vec::new(),
-             field_rects: Vec::new(),
-+            add_scroll: 0,
-             hover: HoverState::default(),
-             footer: HintButtons::default(),
-         };
-@@ -97,7 +132,8 @@ impl ProjectsDialog {
-         self.add_worktree_override = None;
-         self.add_smart_rename_override = None;
-         self.add_sandbox_override = None;
--        self.add_focused = 0;
-+        self.add_focused = AddField::Path;
-+        self.add_scroll = 0;
-         self.error = None;
-         self.close_on_add_cancel = close_on_cancel;
+@@ -2609,6 +2609,164 @@ pub(super) fn account_swap_refusal(
      }
-@@ -147,13 +183,9 @@ impl ProjectsDialog {
-                 }
-             }
-             Mode::Adding => {
--                if let Some(field) = self
--                    .field_rects
--                    .iter()
--                    .position(|r| super::contains(*r, col, row))
--                {
-+                if let Some(field) = super::hit(&self.field_rects, col, row) {
-                     self.add_focused = field;
--                    if field >= 2 {
-+                    if !matches!(field, AddField::Path | AddField::BaseBranch) {
-                         self.handle_add_key(KeyEvent::from(KeyCode::Char(' ')), None);
-                     }
-                     return None;
-@@ -175,7 +207,7 @@ impl ProjectsDialog {
-     fn hover_rects(&self) -> Vec<Rect> {
-         match self.mode {
-             Mode::Browse => super::target_rects(&self.row_rects),
--            Mode::Adding => self.field_rects.clone(),
-+            Mode::Adding => super::target_rects(&self.field_rects),
-         }
-     }
- 
-@@ -227,70 +259,59 @@ impl ProjectsDialog {
-                 self.close_on_add_cancel = false;
-                 DialogResult::Continue
-             }
--            KeyCode::Tab => {
--                self.add_focused = super::cycle_focus(self.add_focused, 7, false);
--                DialogResult::Continue
--            }
--            KeyCode::BackTab => {
--                self.add_focused = super::cycle_focus(self.add_focused, 7, true);
-+            KeyCode::Tab | KeyCode::BackTab => {
-+                let fields = self.add_fields
-```
-
-**File**: `src/tui/home/tests/session_feed_tests.rs` (modified, +10/-1)
-```diff
-@@ -3485,7 +3485,16 @@ fn projects_home_dispatch_reads_current_policy_for_keyboard_mouse_and_auto_add()
-                         for character in repo.to_string_lossy().chars() {
-                             env.view.handle_key(key(KeyCode::Char(character)), None);
-                         }
--                        env.view.handle_key(key(KeyCode::Tab), None);
-+                        // Scope, Override, More options; → opens it; Tab to Base branch.
-+                        for code in [
-+                            KeyCode::Tab,
-+                            KeyCode::Tab,
-+                            KeyCode::Tab,
-+                            KeyCode::Right,
-+                            KeyCode::Tab,
-+                        ] {
-+                            env.view.handle_key(key(code), None);
-+                        }
-                         for character in "retained-base".chars() {
-                             env.view.handle_key(key(KeyCode::Char(character)), None);
-                         }
-```
-
-**File**: `tests/fixtures/persisted-shapes.json` (modified, +1/-0)
-```diff
-@@ -26,6 +26,7 @@
-       "project_group_collapsed": [
-         "string"
-       ],
-+      "projects_more_options_open": "boolean",
-       "sessions_created": "number",
-       "sessions_created_seeded": "boolean",
-       "setup_deferred": "boolean",
-```
-
----
-
-### Incident Patch 3: `a69e2785` (2026-12-09)
-**Commit Message**: feat(tui): a New Session dialog that asks only for folder and agent, folding the rest under More options (#6543)
-
-* feat(tui): a prompt-first New Session dialog that folds the rest under More options
-
-The dialog opens on a single-line Prompt row, then Path and Agent; Title,
-Profile, Structured, YOLO, Worktree, Sandbox and Group fold under a More
-options row whose folded line summarizes what they would launch with.
-Ctrl+O still opens the multi-line editor on the same prompt, and a
-paste into the Prompt row keeps its line breaks. The fold the user picks
-and the agent last launched are kept in state.toml, and the Agent
-defaults to the last launch unless the project names its own. A
-structured-view refusal unfolds the options to show its row.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(tui): the Agent row warns when a custom command or override won't receive the prompt
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* feat(tui): New Session asks only where and with what; only a suggestion brings a prompt
-
-A plain New Session dialog (n, N, fork, scratch, a saved project) has no
-Prompt row and sends no first prompt: it opens on Path, then Agent and
-More options, and C
-
-**File**: `docs/api.md` (modified, +1/-1)
-```diff
-@@ -793,7 +793,7 @@ consuming both surfaces must not compare the two directly.
- | Value | Meaning |
- | --- | --- |
- | `Starting` | Session was just created or restarted; activity detection may lag an already-live agent pane. |
--| `Running` | Agent is actively working. |
-+| `Running` | Agent is actively working, or its pane is live but its agent cannot report status (a shell, or a custom agent without detection). |
- | `Waiting` | Agent has stopped and is waiting for user input. This is the signal a dispatcher should treat as "needs a prompt". |
- | `Idle` | The agent's turn has finished with no pending question. This is the signal a dispatcher should treat as "task complete". |
- | `Error` | The agent's pane reported an error. |
-```
-
-**File**: `docs/guides/configuration.md` (modified, +2/-2)
-```diff
-@@ -100,7 +100,7 @@ You can browse tips from **Ctrl+K > Show tips** even with the bar hidden.
- 
- | Option | Default | Description |
- |--------|---------|-------------|
--| `default_tool` | (auto-detect) | Default agent for new sessions. Falls back to the first available tool if unset or unavailable. Can be set to a custom agent name. |
-+| `default_tool` | (auto-detect) | Default agent for new sessions. Falls back to the first available tool if unset or unavailable. Can be set to a custom agent name. The TUI New Session dialog starts on the project's own agent, then a `default_tool` the profile sets itself, then the agent last launched from it, then this value. |
- | `default_instructions` | unset | Text added once, followed by a blank line, before the first message of every structured session. Skipped when that message starts with a slash command such as `/compact`. A path with more than one component, such as `/home/me/x.rs`, is not a command; a single-component path such as `/etc` is treated as one. Any first message uses up the setting. Later messages and `/clear` are unaffected. Applies once per session, even if the setting changes later. Sessions created before this setting existed count as already past it (migration v072). |
- | `auto_stop_idle_secs` | `0` | Seconds a plain tmux session may stay `Idle` before its tmux session and sandbox container are stopped, leaving a restartable `Stopped` row. `0` disables it. Idle age starts at the later of the last `Idle` transition and last interaction; an attached tmux client spares the session. The Daemon checks about once a minute. Structured workers use `acp.auto_stop_idle_secs`. |
- | `prevent_sleep_when_active` | `false` | Have the Daemon inhibit user-idle system sleep while sessions are active; the display can sleep. Global only. Uses `caffeinate -i` or `systemd-inhibit --what=idle:sleep`; missing tools or logind warn once and skip inhibition. |
-@@ -219,7 +219,7 @@ agent_detect_as = { "lenovo-claude" = "claude" }
- ```
- 
- - **`custom_agents`** maps a display name to the command AoE runs in a tmux pane.
--- **`agent_detect_as`** reuses built-in status detection and ACP adapter inheritance. It never proves which native CLI owns a terminal conversation. Use [status rules](#status-rules-for-custom-agents) when output differs from the built-in.
-+- **`agent_detect_as`** reuses built-in status detection and ACP adapter inheritance. It never proves which native CLI owns a terminal conversation. Use [status rules](#status-rules-for-custom-agents) when output differs from the built-in. With neither, AoE cannot tell whether the agent is working, and reports a live pane it cannot read as Running in every client.
- - **`agent_acp_cmd`** (optional): ACP launch command that lets the agent run in the structured view (see below).
- - **`agent_execution_as`** declares the native agent actually invoked by an opaque wrapper, together with its `agent_config_dir` store contract. This is required for managed resume and fork through such a wrapper.
-   Bare, non-path wrappers can start fresh and capture their pane-scoped published ID without this contract. Resuming the recorded conversation requires the contract. See [Execution identity and wrappers](session-resume.md#execution-identity-and-wrappers) for wrapper contracts and [Pinning or resetting a conversation](session-resume.md#pinning-or-resetting-a-conversation) for failed-resume recovery.
-```
-
-**File**: `docs/guides/multi-repo-workspaces.md` (modified, +1/-1)
-```diff
-@@ -17,7 +17,7 @@ aoe add /path/to/backend --project frontend --project shared-lib \
-   -w feat/auth-rewrite -b
- ```
- 
--TUI: in the new-session dialog (`n`), focus **Extra Repos**, press `Ctrl+R`, and select registered projects. Web: select a primary repo and use **Extra repos**, or enter a path.
-+TUI: in the new-session dialog (`n`), press `Ctrl+P` on **Worktree** under **More options**, focus **Extra Repos**, press `Ctrl+R`, and select registered projects. Web: select a primary repo and use **Extra repos**, or enter a path.
- 
- ### Per-repo base branches
- 
-```
-
-**File**: `docs/guides/suggested-sessions.md` (modified, +1/-1)
-```diff
-@@ -150,7 +150,7 @@ Strict mode moves the letters by Home's rule: a bare letter takes Shift, and a S
- 
- If the repo has hooks nobody has approved, Enter shows them, with a one-line summary of each MCP server, in a review dialog; approving starts the session and cancelling starts nothing. A hooks review that is out of date (the hooks changed after you read them) shows again. A start that fails shows "Couldn't start: <reason>" with what to do on its row and in the detail until the next try, and Enter tries again. An item whose repo is linked to no Project opens the New session dialog to pick one. A stale item says "No longer open at the source. Dismiss it, or wait for the next refresh." When a started Claude Code Session did not get its prompt, its row says "Prompt not typed" and the detail pane gives the reason. The TUI announces the failure once with **Copy prompt**, which puts the prompt the Start sent on the clipboard; that prompt comes from the item's link, so it is offered for a Session the daemon created as well as one the TUI did. If Claude Code is asking whether to trust the folder, `t` (`T` in strict mode) turns on pre-trust (`pre_trust_agent_folders`, after saying that the repo's own Claude Code settings then run too), and Enter then moves the blocked Session to Trash and starts the suggestion again. A Session started from the New session dialog is not retried: trust the folder in the Session itself. If it is asking to accept Bypass Permissions, open the Session once and accept it.
- 
--**New-session dialog.** For a suggestion, the first turn is one line above the footer: "Prompt from GitHub, not checked by AoE", or "Prompt: none" once you erase it. A blank session shows no prompt line until you add one. `Ctrl+O` opens it in a small editor, which also shows the item's source text; `Esc` closes it and keeps your edits. `Ctrl+P` still opens the focused row's picker. The "Issue text" checkbox appears when the item has source text; it is off by default, and when ticked the text is appended to the prompt at launch and passed to the agent unchecked. The prompt is sent once the agent is ready (typed into a terminal session, or sent as the first turn of a [structured-view](../structured-view.md) one).
-+**New-session dialog.** Only a suggestion gives the dialog a Prompt row; a plain new session sends nothing until you message it. The first turn fills that row at the top, under a line naming its source: "Prompt from GitHub, not checked by AoE", or "Prompt: none" once you erase it. Edit it in place, or press `Ctrl+O` for a small multi-line editor that also shows the item's source text; `Esc` closes the editor and keeps your edits. `Ctrl+P` still opens the focused row's picker. The "Issue text" checkbox appears below the Agent row when the item has source text; it is off by default, and when ticked the text is appended to the prompt at launch and passed to the agent unchecked. The prompt is sent once the agent is ready (typed into a terminal session, or sent as the first turn of a [structured-view](../structured-view.md) one).
- 
- From the command line, `aoe add --prompt <text>` (or `--prompt-file <path>`) sets the same first turn. A terminal session (the default) keeps it until its agent starts, with `--launch` or later from the dashboard or TUI. It is typed into a known agent: one whose ready marker AoE can see, or an agent without one, which gets 5 seconds to start instead. `aoe add` refuses the prompt for a shell and for a `--cmd-override` command, and creates nothing; pass `--structured-view` or `--agent` to send it as a structured session's first turn instead.
- 
-```
-
-**File**: `docs/guides/worktrees.md` (modified, +1/-1)
-```diff
-@@ -16,7 +16,7 @@ aoe remove <session> [--delete-worktree]
- 
- `-b` is what switches between creating a branch and attaching to an existing one. `--base-branch` only matters with `-b`, and is resolved against the remotes first, then a local branch, so a teammate's not-yet-fetched branch works without a manual `git fetch`. Remote selection scores every configured remote, not just `origin`: in a fork plus `upstream` layout where `upstream/main` is ahead, aoe fetches and branches from there even when you typed `main`. Ties break toward `origin`. Without `--base-branch`, the branch starts from the repo's default.
- 
--In the TUI, enable the Worktree checkbox in the new-session dialog (`n`); the directory is derived from the session title. `Ctrl+P` on the Worktree field sets an explicit name, attaches to an existing branch, picks a base branch, or configures extra repos, and `Ctrl+P` on the Base field opens a branch picker over local and remote-tracking branches. The web wizard's **Worktree** switch, under **More options**, enables its row of controls, including branch and directory name, a base-branch typeahead, and **Attach to existing branch**. Attaching reuses an existing worktree for that branch, or checks it out into a new worktree.
-+In the TUI, enable the Worktree checkbox under **More options** in the new-session dialog (`n`); the directory is derived from the session title. `Ctrl+P` on the Worktree field sets an explicit name, attaches to an existing branch, picks a base branch, or configures extra repos, and `Ctrl+P` on the Base field opens a branch picker over local and remote-tracking branches. The web wizard's **Worktree** switch, under **More options**, enables its row of controls, including branch and directory name, a base-branch typeahead, and **Attach to existing branch**. Attaching reuses an existing worktree for that branch, or checks it out into a new worktree.
- 
- ## Naming
- 
-```
-
-**File**: `docs/quick-start.md` (modified, +2/-2)
-```diff
-@@ -34,7 +34,7 @@ These are the defaults. Setting **Open a Session with** to Tmux in Settings swap
- 
- ## Your first session
- 
--Press `n` and fill in your project path (or leave `.`), or run `aoe add /path/to/project`. A terminal session stays **Stopped** until you pass `--launch` or select it and press `Enter`. `Ctrl+b d` detaches back to the TUI (`Ctrl+b L` when aoe itself runs inside tmux), and `t` toggles to a paired shell for builds and git commands. To create sessions on another machine's Daemon, see `--daemon-url` in the [CLI reference](cli/reference.md).
-+Press `n`, or run `aoe add /path/to/project`. The path starts on the current directory when it is in a git repo, otherwise on the last project you launched, and empty on a first run outside a repo: type or paste a folder, press `Ctrl+P` for recent projects (`Tab` there browses directories), or `Ctrl+T` for a scratch folder. A terminal session stays **Stopped** until you pass `--launch` or select it and press `Enter`. `Ctrl+b d` detaches back to the TUI (`Ctrl+b L` when aoe itself runs inside tmux), and `t` toggles to a paired shell for builds and git commands. To create sessions on another machine's Daemon, see `--daemon-url` in the [CLI reference](cli/reference.md).
- 
- A **project** is a saved path for starting sessions without retyping it: `aoe project add /path/to/repo`, or `p` then `a`, and `b` starts from it. A **group** is a label for sorting existing sessions, set from the rename dialog or with `aoe group move`. See [Multi-repo workspaces](guides/multi-repo-workspaces.md#the-project-registry) and the [sidebar groupings](guides/web/dashboard.md#sidebar-grouping-and-sort). In the TUI, `g` opens Group By and `o` the sort; `w` jumps to the next session that needs you.
- 
-@@ -44,7 +44,7 @@ A **project** is a saved path for starting sessions without retyping it: `aoe pr
- aoe add . -w feat/my-feature -b
- ```
- 
--Each session gets its own branch and directory. In the TUI, enable Worktree in the `n` dialog. Omit `-b` to attach to an existing branch. Deleting the session offers to remove worktrees AoE created. See [Worktrees](guides/worktrees.md).
-+Each session gets its own branch and directory. In the TUI, enable Worktree under **More options** in the `n` dialog. Omit `-b` to attach to an existing branch. Deleting the session offers to remove worktrees AoE created. See [Worktrees](guides/worktrees.md).
- 
- ## Sandboxes, agents and the structured view
- 
-```
-
-**File**: `src/git/mod.rs` (modified, +5/-0)
-```diff
-@@ -29,6 +29,11 @@ pub(crate) fn open_repo_at(path: &Path) -> std::result::Result<git2::Repository,
-     )
  }
  
-+/// Whether `path` lies in a git work tree, searching parent directories.
-+pub(crate) fn is_in_work_tree(path: &Path) -> bool {
-+    git2::Repository::discover(path).is_ok_and(|repo| !repo.is_bare())
++/// One argument string a restart replaced, as the value the restart admitted and the one
++/// it superseded.
++struct ReplacedArgument {
++    admitted: String,
++    previous: String,
 +}
 +
- /// An existing directory that is not itself a Repository. Like `open_repo_at`
- /// this never searches parents, so a subdirectory of a Repository counts. Git
- /// metadata that exists but cannot be read or opened is not evidence of absence.
-```
-
-**File**: `src/plugin/agent_integration.rs` (modified, +56/-1)
-```diff
-@@ -1106,16 +1106,46 @@ pub fn agent_command<'a>(
- }
- 
- fn eligible(instance: &Instance) -> bool {
-+    eligible_at(instance, instance.status)
++/// The startup turn a restart substitutes for the one its conversation received.
++#[derive(Default)]
++struct ReplacedLaunch {
++    /// The halves whose text the launch must keep because they contribute a new turn.
++    keep_extra_args: bool,
++    keep_command: bool,
++    /// The values to put back if the launch never creates a pane, for the supplied halves
++    /// that changed. A command edit can make an unchanged argument positional, and only
++    /// restoring the edit lets a retry owe that turn again.
++    previous_extra_args: Option<String>,
++    previous_command: Option<String>,
 +}
 +
-+fn eligible_at(instance: &Instance, status: crate::session::Status) -> bool {
-     !instance.is_structured()
-         && !instance.is_archived()
-         && !matches!(
--            instance.status,
-+            status,
-             crate::session::Status::Stopped
-                 | crate::session::Status::Deleting
-                 | crate::session::Status::Creating
-         )
- }
- 
-+/// Whether a plugin owns this session's status the way `owned_status` decides, including
-+/// while its configuration or report is unavailable. `alias` is the detection alias.
-+/// `status` is the one being shown, which the row may have moved past, as when a Stop
-+/// follows a notified Idle.
-+pub(crate) fn owns_status(
-+    instance: &Instance,
-+    alias: &str,
-+    status: crate::session::Status,
-+) -> bool {
-+    if !eligible_at(instance, status) {
-+        return false;
++/// Which of a restart's supplied fields carry a startup turn its conversation has not
++/// received, and what to restore if that launch stops before its pane.
++///
++/// The two launches are compared whole, so moving the same turn between the command and the
++/// extra arguments is not a replacement, and an option one half leaves pending still owns the
++/// first word of the other. `outgoing.0` is the effective command, so a row that stores none
++/// is read as the agent's default one rather than as unreadable text, and a cleared override
++/// reads as `default_command`, the launch it actually runs. `stored_command` is what a
++/// rollback puts back, so a row that stored no override does not adopt the default one.
++fn replaced_launch_fields(
++    outgoing: (&str, &str),
++    stored_command: &str,
++    default_command: &str,
++    body: &crate::daemon::RestartSessionBody,
++) -> ReplacedLaunch {
++    if body.command_override.is_none() && body.extra_args.is_none() {
++        return ReplacedLaunch::default();
 +    }
-+    let registry = super::registry();
-+    match provider(&registry, &instance.tool) {
-+        Ok(None) if alias == instance.tool => false,
-+        Ok(None) => match provider(&registry, alias) {
-+            Ok(None) => false,
-+            Ok(Some(_)) => true,
-+            // Two claims on a custom wrapper's alias leave nothing to read.
-+            Err(_) => custom_ownership(instance, &instance.tool) != CustomOwnership::Custom,
-+        },
-+        // A custom wrapper under the plugin's name is a different program, so the pane decides.
-+        _ => custom_ownership(instance, &instance.tool) != CustomOwnership::Custom,
++    let command = match body.command_override.as_deref() {
++        None => outgoing.0,
++        Some("") => default_command,
++        Some(command) => command,
++    };
++    let candidate = (command, body.extra_args.as_deref().unwrap_or(outgoing.1));
++    if !crate::session::capture::replaces_startup_turn(outgoing, candidate) {
++        return ReplacedLaunch::default();
++    }
++    let (keep_extra_args, keep_command) =
++        crate::session::capture::changed_startup_fields(outgoing, candidate);
++    ReplacedLaunch {
++        keep_extra_args,
++        keep_command,
++        previous_extra_args: body.extra_args.is_some().then(|| outgoing.1.to_owned()),
++        previous_command: body
++            .command_override
++            .is_some()
++            .then(|| stored_command.to_owned()),
 +    }
 +}
 +
- pub fn configured(instance: &Instance) -> bool {
-     configured_for(instance, false)
- }
-@@ -3219,6 +3249,7 @@ oneshot_flag = "-p"
-             CustomOwnership::Custom
-         );
-         assert_eq!(owned_status(&instance, false), None);
-+        assert!(!owns_status(&instance, "shadow-agent", instance.status));
-         assert!(!replies_configured(&instance));
- 
-         // An ambiguity on the detection alias alone leaves a readable wrapper
-@@ -3240,6 +3271,7 @@ oneshot_flag = "-p"
-             CustomOwnership::Custom
-         );
-         assert_eq!(owned_status(&wrapper, false), None);
-+        assert!(!owns_status(&wrapper, "shadow-agent", wrapper.status));
-     }
- 
-     /// Repo config cannot select a custom command, so a malformed one must not
-@@ -3449,6 +3481,29 @@ oneshot_flag = "-p"
-         );
-     }
- 
-+    /// An own-name claim with an unreadable config is owned but unavailable, so Clients keep
-+    /// seeing Unknown rather than the detector-less Running fallback.
-+    #[test]
-+    #[serial_test::serial(hook_base)]
-+    fn unreadable_config_keeps_an_own_name_claim_unknown_for_clients() {
-+        let temp = tempfile::tempdir().unwrap();
-+        let _reload = super::super::ReloadRegistryOnDrop;
-+        let _app = crate::session::test_support::isolate_app_dir_at(temp.path());
-+        let _featured = crate::session::test_support::EnvGuard::unset(&["AOE_FEATURED_INDEX_PATH"]);
-+        install_test_integration("acme.own-unreadable", "own-unreadable");
-+        super::super::reload_registry();
-+        std::fs::write(crate::session::config::config_path().unwrap(), "[session\n").unwrap();
++/// Record that a launch substitutes a startup turn its row had not delivered, so
++/// `launch_extra_args` and `launch_base_command` keep it, and remember the superseded values
++/// for a launch that stops before it creates its pane.
++fn record_replaced_arguments(
++    started: &mut Instance,
++    keep: (bool, bool),
++    previous: (Option<String>, Option<String>),
++) {
++    started.extra_args_replaced = keep.0;
++    started.replaced_extra_args = previous.0;
++    started.command_replaced = keep.1;
++    started.replaced_command = previous.1;
++}
 +
-+        let mut instance = Instance::new("unreadable-own", "/tmp");
-+        instance.tool = "own-unreadable".into();
-+        instance.status = crate::session::Status::Unknown;
++/// Put back the arguments a restart replaced when that restart's launch fails before it
++/// creates a pane, taking the admitted values from the row as the restart left it.
++fn restore_replaced_arguments(
++    started: &mut Instance,
++    generation: u64,
++    store: &dyn crate::session::SessionStore,
++) {
++    let replaced_extra_args = started
++        .replaced_extra_args
++        .take()
++        .map(|previous| ReplacedArgument {
++            admitted: started.extra_args.clone(),
++            previous,
++        });
++    let replaced_command = started
++        .replaced_command
++        .take()
++        .map(|previous| ReplacedArgument {
++            admitted: started.command.clone(),
++            previous,
++        });
++    restore_undelivered_arguments(
++        started,
++        replaced_extra_args,
++        replaced_command,
++        generation,
++        store,
++    );
++}
++
++/// Put back the arguments a restart replaced when the launch it admitted never created a pane.
++///
++/// Nothing delivered that prompt, so the row keeps describing the launch its conversation
++/// last ran with and a retry of the same restart still owes it. The writes are conditional on
++/// `generation` owning the row and the row still carrying `admitted`, because hooks run
++/// without the lifecycle lock: a superseded launch must not overwrite a newer restart's
++/// arguments.
++fn restore_undelivered_arguments(
++    started: &mut Instance,
++    replaced_extra_args: Option<ReplacedArgument>,
++    replaced_command: Option<ReplacedArgument>,
++    generation: u64,
++    store: &dyn crate::session::SessionStore,
++) {
++    if replaced_extra_args.is_none() && replaced_command.is_none() {
++        return;
++    }
++    if let Some(replaced) = &rep
+```
+
+**File**: `src/server/api/sessions/tests.rs` (modified, +352/-0)
+```diff
+@@ -20435,3 +20435,355 @@ async fn a_structured_row_shelved_after_the_early_check_gets_the_shelved_refusal
+ async fn a_terminal_row_shelved_after_the_early_check_gets_the_shelved_refusal() {
+     shelved_after_the_early_check_gets_the_shelved_refusal(false).await;
+ }
++
++/// A restart that replaces the arguments supplies a startup prompt only its launch can
++/// deliver. When the pre-launch hook fails the launch never starts, so the replacement is
++/// not recorded as delivered: the row keeps the arguments its conversation last ran with and
++/// retrying the same body still owes the prompt.
++#[cfg(unix)]
++#[tokio::test]
++#[serial_test::serial]
++async fn a_restart_that_fails_before_its_launch_keeps_a_replaced_command_owed() -> anyhow::Result<()>
++{
++    let _home = crate::session::test_support::isolate_app_dir();
++    let _shell = crate::session::test_support::EnvGuard::set(&[("SHELL", which::which("sh")?)]);
++    crate::session::config::update_config(|c| {
++        c.host_hooks.before_session = vec!["exit 7".into()];
++    })?;
++    let project = tempfile::tempdir()?;
++    let profile = crate::session::config::effective_profile("");
++    let bin = tempfile::tempdir()?;
++    let _path = crate::session::test_support::install_login_shell_path_command(
++        bin.path(),
++        "omp",
++        "#!/bin/sh\nexit 0\n",
++    );
++    let mut row = Instance::new("owed command", project.path().to_str().unwrap());
++    row.id = "owed-command".into();
++    row.source_profile = profile.clone();
++    row.tool = "omp".into();
++    row.command = "omp --model haiku".into();
++    row.status = Status::Stopped;
++    crate::server::test_support::seed_instances_on_disk_for_test(&profile, vec![row.clone()]);
++    let state = crate::server::test_support::build_test_app_state(vec![row.clone()]);
++    crate::server::test_support::refresh_canonical_metadata_for_test(&state).await;
++
++    for attempt in 1..=2 {
++        let body = crate::daemon::RestartSessionBody {
++            command_override: Some("omp --model haiku fix-the-parser".into()),
++            ..Default::default()
++        };
++        let response = restart_session(
++            State(state.clone()),
++            Path(row.id.clone()),
++            Ok(Some(Json(body))),
++        )
++        .await
++        .into_response();
++        let status = response.status();
++        let body = axum::body::to_bytes(response.into_body(), usize::MAX).await?;
++        let body: serde_json::Value = serde_json::from_slice(&body).unwrap_or_default();
 +        assert_eq!(
-+            owned_status(&instance, false),
-+            Some((crate::session::Status::Unknown, false))
++            status,
++            StatusCode::INTERNAL_SERVER_ERROR,
++            "attempt {attempt}: the failing pre-launch hook fails the launch: {body}"
 +        );
-+        assert_eq!(instance.shown_status(), crate::session::Status::Unknown);
++        assert_eq!(body["error"], "start_failed", "attempt {attempt}: {body}");
++        let stored = crate::session::Storage::open_unwatched(&profile)?.load()?;
++        let stored = stored.iter().find(|row| row.id == "owed-command").unwrap();
++        assert_eq!(
++            stored.command, "omp --model haiku",
++            "attempt {attempt} recorded a prompt no launch delivered"
++        );
++    }
++    Ok(())
++}
++
++#[cfg(unix)]
++#[tokio::test]
++#[serial_test::serial]
++async fn a_restart_that_fails_before_its_launch_keeps_the_prompt_owed() -> anyhow::Result<()> {
++    let _home = crate::session::test_support::isolate_app_dir();
++    let _shell = crate::session::test_support::EnvGuard::set(&[("SHELL", which::which("sh")?)]);
++    crate::session::config::update_config(|c| {
++        c.host_hooks.before_session = vec!["exit 7".into()];
++    })?;
++    let project = tempfile::tempdir()?;
++    let profile = crate::session::config::effective_profile("");
++    let bin = tempfile::tempdir()?;
++    let _path = crate::session::test_support::install_login_shell_path_command(
++        bin.path(),
++        "omp",
++        "#!/bin/sh\nexit 0\n",
++    );
++    let mut row = Instance::new("owed prompt", project.path().to_str().unwrap());
++    row.id = "owed-prompt".into();
++    row.source_profile = profile.clone();
++    row.tool = "omp".into();
++    row.extra_args = "--model haiku".into();
++    row.status = Status::Stopped;
++    crate::server::test_support::seed_instances_on_disk_for_test(&profile, vec![row.clone()]);
++    let state = crate::server::test_support::build_test_app_state(vec![row.clone()]);
++    crate::server::test_support::refresh_canonical_metadata_for_test(&state).await;
++
++    for attempt in 1..=2 {
++        let body = crate::daemon::RestartSessionBody {
++            extra_args: Some("--model haiku fix-the-parser".into()),
++            ..Default::default()
++        };
++        let response = restart_session(
++            State(state.clone()),
++            Path(row.id.clone()),
++            Ok(Some(Json(body))),
++        )
++        .await
++        .into_response();
++        let status = response.status();
++        let body = axum::body::to_bytes(response.into_body(), usize::MAX).await?;
++        let body: serde_json::Value = serde_json::from_slice(&body)
+```
+
+**File**: `src/server/session_service.rs` (modified, +5/-1)
+```diff
+@@ -7551,12 +7551,16 @@ ready_markers = ["ask anything"]
+         assert_eq!(inst.ready_markers(), ["ask anything"]);
+ 
+         let pane = start_terminal_pane(&inst, "echo 'ask anything'; exec sh", false);
++        // Both conditions, because the fixture's own `sh -c` reports as a shell before it
++        // prints the marker or execs the shell the pane settles on.
++        let pane_id = crate::tmux::test_helpers::only_pane_id(pane.name());
++        let shell = crate::tmux::test_helpers::wait_for_pane_shell(&pane_id);
+         wait_for_pane(&pane, |screen| screen.contains("ask anything"));
+         assert!(
+             crate::server::api::sessions::ready_agent_session_for_automatic_input(&inst)
+                 .unwrap()
+                 .is_none(),
+-            "a shell is not the agent, even with its marker on screen"
++            "a shell ({shell}) is not the agent, even with its marker on screen"
+         );
+     }
+ 
+```
+
+**File**: `src/session/capture/omp/mod.rs` (modified, +4/-1)
+```diff
+@@ -23,7 +23,10 @@ pub(crate) use layout::{
+     omp_host_routing_environment, resolve_omp_store_layout_in_container_with_environment,
+     resolve_omp_store_layout_with_environment,
+ };
+-pub(crate) use options::{reject_omp_secret_args, OmpCliCaptureOptions};
++pub(crate) use options::{
++    changed_startup_fields, reject_omp_secret_args, replaces_startup_turn, strip_startup_messages,
++    strip_startup_prompt, OmpCliCaptureOptions,
++};
+ 
+ const COMMAND_TIMEOUT: Duration = Duration::from_secs(5);
+ const MAX_DOTENV_BYTES: usize = 1024 * 1024;
+```
+
+**File**: `src/session/capture/omp/options.rs` (modified, +566/-58)
+```diff
+@@ -89,6 +89,276 @@ impl OmpCliCaptureOptions {
+     }
+ }
+ 
++/// Drops the positional messages OMP sends as turns. A relaunch of a conversation
++/// that already received them would deliver the prompt again.
++///
++/// `command` is the stored launch command these arguments extend, so both sides
++/// are parsed as one argument list: a trailing option takes the first word here
++/// as its value (`omp --model` + `haiku 'hi'`), unless that word is flag-shaped
++/// and the option does not accept one (`omp --plan` + `--model haiku 'hi'`, where
++/// `--model` keeps its own value).
++///
++/// `None` means the argv could not be read, so the caller keeps it verbatim.
++/// Everything after `--` is a message, matching `OmpCliCaptureOptions::parse`.
++pub(crate) fn strip_startup_messages(command: &[String], extra_args: &str) -> Option<String> {
++    let words = inspect_shell_syntax(extra_args).ok()?;
++    let argv = shell_words::split(extra_args).ok()?;
++    if words.len() != argv.len() {
++        return None;
++    }
++    let boundary = command.len();
++    let mut kept: Vec<&str> = Vec::new();
++    let mut pending: Option<&str> = None;
++    let mut index = 0;
++    while index < boundary + argv.len() {
++        let (word, raw) = boundary_word(command, extra_args, &argv, &words, index);
++        if let Some(flag) = pending {
++            pending = None;
++            if omp_flag_takes_value(flag, Some(word)) {
++                if index >= boundary {
++                    kept.push(raw);
++                }
++                index += 1;
++                continue;
++            }
++        }
++        if word == "--" {
++            break;
++        }
++        if !word.starts_with('-') || word == "-" {
++            index += 1;
++            continue;
++        }
++        if index >= boundary {
++            kept.push(raw);
++        }
++        pending = Some(word);
++        index += 1;
++    }
++    Some(kept.join(" "))
++}
++
++/// `command` with the positional messages `program` reads as turns removed, keeping the
++/// assignment prefix, the program word, every option and every option value with its
++/// original quoting.
++///
++/// A stored command can carry the prompt itself (`omp --model haiku 'review this'`), which
++/// `strip_startup_messages` never sees because it only rewrites the appended arguments.
++/// Positional words are dropped wherever they sit after the program, so
++/// `omp 'hello' --thinking high` keeps its flag and loses the turn.
++///
++/// The program word matches by file name, so a declaration with a path-valued command
++/// (`/opt/bin/omp`) is the same agent as `omp`.
++///
++/// `None` means the argv could not be read, or the program word is not `program`: a wrapper
++/// (`env FOO=1 omp 'hi'`) hides the agent's own argv, so the caller keeps it verbatim rather
++/// than guess which of the wrapper's words are messages.
++pub(crate) fn strip_startup_prompt(command: &str, program: &str) -> Option<String> {
++    let words = inspect_shell_syntax(command).ok()?;
++    let argv = shell_words::split(command).ok()?;
++    if words.len() != argv.len() || argv.is_empty() {
++        return None;
++    }
++    let raw = |index: usize| &command[words[index].start..words[index].end];
++    let mut program_word = 0;
++    while argv
++        .get(program_word)
++        .is_some_and(|word| is_assignment(word))
++    {
++        program_word += 1;
++    }
++    let word = argv.get(program_word)?;
++    if program_name(word) != program_name(program) {
++        return None;
++    }
++    let mut kept: Vec<&str> = (0..=program_word).map(raw).collect();
++    let mut pending: Option<&str> = None;
++    let mut index = program_word + 1;
++    while index < argv.len() {
++        let word = argv[index].as_str();
++        if let Some(flag) = pending {
++            pending = None;
++            if omp_flag_takes_value(flag, Some(word)) {
++                kept.push(raw(index));
++                index += 1;
++                continue;
++            }
++        }
++        if word == "--" {
++            break;
++        }
++        // Positional words are turns this relaunch must not send again; only the
++        // option that owns them keeps them.
++        if word.starts_with('-') && word != "-" {
++            kept.push(raw(index));
++            pending = Some(word);
++        }
++        index += 1;
++    }
++    Some(kept.join(" "))
++}
++
++/// The two halves that make up a launch's argv: the stored command and the arguments appended
++/// to it.
++pub(crate) type LaunchText<'a> = (&'a str, &'a str);
++
++/// Whether `candidate` supplies a startup turn `previous` did not, which only the new launch
++/// can deliver.
++///
++/// Each half is read against its launch's other half, so an option the command leaves pending
++/// still owns the first appended word. A restart that only edits how the launch runs
++/// (`--model haiku 'fix it'` to `--model sonnet 'fix it'`) keeps the same turn, so the
++/// relaunch still drops the one the conversation already received. An unreadable launch falls
++/
+```
+
+**File**: `src/session/instance/accessors.rs` (modified, +5/-0)
+```diff
+@@ -78,6 +78,11 @@ impl Instance {
+             resume_probe_failed_sid: None,
+             resume_intent: ResumeIntent::Default,
+             force_fresh_next_launch: false,
++            extra_args_replaced: false,
++            replaced_extra_args: None,
++            command_replaced: false,
++            replaced_command: None,
++            launch_created_pane: false,
+             recovered_fork_child: None,
+             source_profile: String::new(),
+             notify_on_waiting: None,
+```
+
+**File**: `src/session/instance/execution.rs` (modified, +44/-0)
+```diff
+@@ -3075,6 +3075,14 @@ fn managed_argument_policy(agent: &AgentDef<'_>) -> ManagedArgumentPolicy {
+     }
+ }
+ 
++/// Whether a managed agent reads a bare word as a turn, by the same rule
++/// `managed_argument_policy` applies: its declared capture backend first, then its name.
++/// Session launch filtering and managed validation share this so a launch is validated under
++/// one grammar and rewritten under the same one.
++pub(super) fn follows_omp_argv_contract(agent: &AgentDef<'_>) -> bool {
++    managed_argument_policy(agent) == ManagedArgumentPolicy::Omp
++}
++
+ /// The resume contract a recorded binding answers to: whether its identity
+ /// declares resume, and the capture backend that identity names.
+ fn resume_contract(
+@@ -3117,6 +3125,12 @@ pub(super) fn validate_managed_arguments(
+     let mut session_dir = None;
+     while index < words.len() {
+         let word = &words[index];
++        // OMP sends a bare word as a turn and selects no store with it, so a
++        // positional startup prompt stays attestable.
++        if policy == ManagedArgumentPolicy::Omp && !word.starts_with('-') {
++            index += 1;
++            continue;
++        }
+         let (key, inline) = word
+             .split_once('=')
+             .map_or((word.as_str(), None), |(key, value)| (key, Some(value)));
+@@ -3475,6 +3489,13 @@ impl ConversationState {
+             ResumeIntent::Default => self.session_id.is_some(),
+         }
+     }
++
++    /// Whether this launch re-delivers a startup prompt that a conversation
++    /// already received. An explicit `Use` or `Fork` target has not been launched
++    /// with it yet, so its positional word is a new turn, not a replay.
++    pub(crate) fn replays_startup_prompt(&self) -> bool {
++        matches!(self.intent, ResumeIntent::Default) && self.session_id.is_some()
++    }
+ }
+ 
+ impl Instance {
+@@ -5861,6 +5882,29 @@ sandbox = "unsupported"
+         }
+     }
+ 
++    #[test]
++    fn managed_omp_startup_message_is_attested() {
++        let agent = crate::agents::get_agent("omp").unwrap();
++        for (arguments, allowed) in [
++            ("--model haiku 'Reply with exactly: ok'", true),
++            ("hello there", true),
++            // A delimiter is not a managed argument, so a stored command or argument list
++            // that carries one is refused before launch filtering can read a word after it
++            // as a turn.
++            ("-- 'Reply with exactly: ok'", false),
++            ("--resume abc123", false),
++            ("--no-session", false),
++            ("--settings foreign.json", false),
++        ] {
++            let words = shell_words::split(arguments).unwrap();
++            assert_eq!(
++                validate_managed_arguments(agent, &words).is_ok(),
++                allowed,
++                "{arguments}"
++            );
++        }
 +    }
 +
-     /// A metadata-only change (`chmod`) must invalidate a warm entry for a
-     /// non-root user: content, mtime and size are unchanged, but a fresh read
-     /// now fails, so ownership must stop granting the cached answer.
+     #[test]
+     fn managed_thinking_option_is_accepted_for_pi_only() {
+         for (name, arguments, allowed) in [
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6763** (2026-12-10): feat(tui): give the add-project form the calmer #6736 layout (@klubrake)
-- **PR #6761** (2026-12-09): fix(tmux): treat the cursor on a suggestion's first letter as an empty input box (@cwrau)
-- **PR #6748** (2026-12-09): fix(web): keep another tab's newer Compose draft on a stale Send or Discard (@klubrake)
-- **PR #6727** (2026-12-08): test(session): give the tests that read project files their own dir (@klubrake)
-- **PR #6726** (2026-12-08): fix(web): retry the unreachable banner in place and track Offline live (@klubrake)
-- **PR #6714** (2026-12-09): fix(acp): checkpoint control folds so boot stops replaying every session log (#6686) (@Seluj78)
+- **PR #6878** (closed): probe: does the core-rest stack headroom fix #6818 (@athal7)
+- **PR #6862** (2026-12-11): feat(web): open the New Session form with More options folded (@njbrake)
+- **PR #6861** (2026-12-11): feat(tui): show Title on the New Session dialog without unfolding More options (@njbrake)
+- **PR #6860** (2026-12-11): fix(tui): draw the sidebar's web link as a quiet hint, not a highlight (@njbrake)
+- **PR #6849** (2026-12-11): fix(web): raise the Profile override hooks badge to 7:1 contrast (@klubrake)
+- **PR #6846** (2026-12-11): feat(tui): link to the web dashboard from the sidebar header, title the preview by session (@njbrake)
 
 ---
 
@@ -2674,71 +2965,40 @@ More options, and C
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. acp): checkpoint control folds so boot stops replaying every session log
+## X. web): redial dead sockets when a suspended page resumes
 
 **RULE**:
-When implementing operations in `src/acp/control_cache.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `web/src/hooks/domEvents.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b628d2d3`: acp): checkpoint control folds so boot stops replaying every session log. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fddb33d6`: web): redial dead sockets when a suspended page resumes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/acp/control_cache.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/src/hooks/domEvents.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use super::event_store::{CheckpointWrite, EventStore, StoredCheckpoint};
-use super::state::{AcpSessionId, AcpState, AgentName, Event, FOLD_VERSION};
-/// Folded events between periodic checkpoints, and the longest tail a hydrate
-/// replays after a checkpoint without writing a new one.
-pub const CHECKPOINT_INTERVAL: u64 = 1000;
+// A resume fires visibilitychange, pageshow and online together; only the first may redial.
+export const RESUME_DIAL_GRACE_MS = 2000;
+// A shorter hide leaves a socket intact, so replacing it would cost a resync and its pane claim.
+export const RESUME_HIDDEN_MIN_MS = 5000;
 
-    /// Seq of the last checkpoint taken, restored or written.
-    checkpointed_seq: u64,
-    checkpoint_due: bool,
+/** Whether a page hidden at `hiddenAt` (0 while visible) stayed hidden long enough to be suspended. */
+export function hiddenLongEnough(hiddenAt: number): boolean {
+  return hiddenAt !== 0 && Date.now() - hiddenAt >= RESUME_HIDDEN_MIN_MS;
 }
 
-/// A checkpoint to persist, taken under the session's lock.
-pub struct DueCheckpoint {
-    pub last_seq: u64,
-    pub sidebar_status: Status,
-    pub state_json: String,
-    /// The fold's `checkpointed_seq` before this was taken.
-    previous: u64,
-    pub gate: CheckpointGate,
-}
-
-/// Lets a fold's checkpoint be written only while its slot is live. `forget`
-/// closes it once any write in progress lands, so a fold of a log that was
-/// then cleared is never stored as a checkpoint of the log replacing it.
-#[derive(Debug, Clone)]
-pub struct CheckpointGate(Arc<Mutex<bool>>);
-
-impl Default for CheckpointGate {
-    fn default() -> Self {
-        Self(Arc::new(Mutex::new(true)))
-    }
-}
-
-impl CheckpointGate {
-    /// Run `write`, or return `None
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use super::state::{AcpState, Event};
-type Slot = Arc<Mutex<Option<Cached>>>;
-        Arc::clone(
-            map.entry(session_id.to_string())
-                .or_insert_with(|| Arc::new(Mutex::new(None))),
-        )
-        let mut guard = lock(&slot);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b628d2d3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fddb33d6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

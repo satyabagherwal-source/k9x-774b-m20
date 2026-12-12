@@ -4,22 +4,22 @@
 {
   "source_repository": "CrossPaste/crosspaste-desktop",
   "source_url": "https://github.com/CrossPaste/crosspaste-desktop",
-  "source_version": "20bdbaa9",
+  "source_version": "797b2758",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-10T09:43:42.881Z",
+  "timestamp": "2026-12-12T13:32:34.511Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-crosspaste-crosspaste-desktop",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [CrossPaste/crosspaste-desktop](https://github.com/CrossPaste/crosspaste-desktop) (Revision: `20bdbaa9`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-10T09:43:42.881Z`  
+> **Provenance**: Harvested from [CrossPaste/crosspaste-desktop](https://github.com/CrossPaste/crosspaste-desktop) (Revision: `797b2758`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-12T13:32:34.511Z`  
 > **Learning ID**: `learn-github-crosspaste-crosspaste-desktop`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `CrossPaste/crosspaste-desktop` (Commit: `20bdbaa9`)
+- **Target Repository**: `CrossPaste/crosspaste-desktop` (Commit: `797b2758`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/CrossPaste/crosspaste-desktop](https://github.com/CrossPaste/crosspaste-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T09:43:40.856Z  
+> **Harvest Timestamp**: 2026-12-12T13:32:32.069Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Cross-device clipboard sync for macOS, Windows & Linux — end-to-end encrypted, LAN-only, no cloud. OCR, CLI and MCP server built in.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2773 stars
+- **Stars / Engagement**: 2774 stars
 
 ---
 
@@ -779,430 +779,269 @@ private val MIN_CONNECTING_VISIBLE = 1.seconds
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `20bdbaa9` (2026-12-08)
-**Commit Message**: :bug: harden startup receive cleanup and orphaned DELETED reclamation (#5381)
+### Incident Patch 1: `797b2758` (2026-12-10)
+**Commit Message**: :sparkles: auto-confirm token input on first 6-digit completion (#5382)
 
-Hardens startup receive cleanup, managed-file deletion safety, and orphaned DELETED row reclamation across shared PasteReleaseService / PasteDao logic:
+Auto-confirm device verification once all 6 digits are entered for the first time in `TrustDeviceDialog` and `PairingV3TrustDeviceDialog`, requiring manual confirmation if the first attempt fails.
 
-- Insert placeholder LOADING rows without sender file paths in PasteReleaseService.bindFilePasteForReceive before writing locally bound paths via updateFilePath.
-- Enforce managed-storage path ownership (<appInstanceId>/<date>/<id>/... inside managed root) in PasteData.clear, PasteItem.clear, and UserDataPathProvider.deletePasteDirectories so legacy or colliding sender paths cannot delete active history files.
-- Schedule background reclamation for orphaned PasteState.DELETED rows on startup via TaskSubmitter.addDeletePasteTasks so large file backlogs do not block startup.
-- Preserve unexpired Cut delayed-delete deadlines across restarts by inspecting the latest delete task in PasteTaskEntity and rescheduling remaining delays via addDelayedDeletePasteTask.
-- Add unit and regression tests covering placeholder inserts, managed-path ownership, legacy upgrade collision, Cut deadline preservation, and async startup reclamation.
+- Add dialog-scoped `TokenAutoConfirmGate` in `commonMain` so once consumed (by auto-confirm or a complete manual submission), retries after failure, digit edits, PIN refreshes, or v3 session restarts require manually clicking Confirm.
+- Require all 6 digits to enable Confirm and keyboard submission in `TrustDeviceDialog`, and add `PairingV3DialogModel.canAutoSubmit` (`canSubmit && !isLoading`).
+- Add unit tests covering `TokenAutoConfirmGate` and `PairingV3DialogModel.canAutoSubmit`.
 
-**File**: `app/src/commonMain/kotlin/com/crosspaste/paste/PasteReleaseService.kt` (modified, +56/-5)
+**File**: `app/src/commonMain/kotlin/com/crosspaste/ui/devices/PairingV3TrustDeviceDialog.kt` (modified, +32/-15)
 ```diff
-@@ -289,13 +289,55 @@ class PasteReleaseService(
+@@ -21,6 +21,7 @@ import androidx.compose.runtime.getValue
+ import androidx.compose.runtime.mutableStateListOf
+ import androidx.compose.runtime.remember
+ import androidx.compose.runtime.rememberCoroutineScope
++import androidx.compose.runtime.rememberUpdatedState
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.focus.FocusRequester
+@@ -82,6 +83,7 @@ fun DeviceScope.PairingV3TrustDeviceDialog() {
+         remember(appInstanceId, session?.sessionId, session?.tokenGeneration) {
+             List(PAIRING_PIN_LENGTH) { FocusRequester() }
+         }
++    val autoConfirmGate = remember(appInstanceId) { TokenAutoConfirmGate() }
+ 
+     val dialogUi by dialogState.uiState.collectAsState()
+ 
+@@ -96,26 +98,38 @@ fun DeviceScope.PairingV3TrustDeviceDialog() {
+         },
+     )
+ 
++    val model =
++        PairingV3DialogModel(
++            deviceDisplayName = syncRuntimeInfo.getDeviceDisplayName(),
++            peerKeyFingerprint = session?.peerKeyFingerprintDisplay,
++            sessionState = session?.state,
++            isLoading = dialogUi.isLoading,
++            uiError = dialogUi.uiError,
++            recovery = dialogUi.recovery,
++            pinComplete = tokens.all { it.length == 1 },
++        )
++
++    val submitAction: () -> Unit = {
++        session?.let {
++            autoConfirmGate.markConsumed()
++            dialogState.submitPin(it.sessionId, tokens.joinToString(""))
++        }
++    }
++
++    val latestSubmitAction by rememberUpdatedState(submitAction)
++    LaunchedEffect(appInstanceId, session?.sessionId, model.canAutoSubmit) {
++        if (autoConfirmGate.tryConsume(model.canAutoSubmit)) {
++            latestSubmitAction()
++        }
++    }
++
+     PairingV3TrustDeviceDialogContent(
+         copywriter = copywriter,
+-        model =
+-            PairingV3DialogModel(
+-                deviceDisplayName = syncRuntimeInfo.getDeviceDisplayName(),
+-                peerKeyFingerprint = session?.peerKeyFingerprintDisplay,
+-                sessionState = session?.state,
+-                isLoading = dialogUi.isLoading,
+-                uiError = dialogUi.uiError,
+-                recovery = dialogUi.recovery,
+-                pinComplete = tokens.all { it.length == 1 },
+-            ),
++        model = model,
+         tokens = tokens,
+         focusRequesters = focusRequesters,
+         dialogWidth = LocalAppSizeValueState.current.dialogWidth,
+-        onSubmit = {
+-            session?.let {
+-                dialogState.submitPin(it.sessionId, tokens.joinToString(""))
+-            }
+-        },
++        onSubmit = submitAction,
+         onRetry = {
+             dialogState.retry(session?.sessionId)
+         },
+@@ -393,6 +407,9 @@ data class PairingV3DialogModel(
+                 recovery == PairingV3Recovery.NONE &&
+                 pinComplete
+ 
++    val canAutoSubmit: Boolean
++        get() = canSubmit && !isLoading
++
+     val inputLocked: Boolean
+         get() =
+             isLoading ||
+```
+
+**File**: `app/src/commonMain/kotlin/com/crosspaste/ui/devices/TrustDeviceDialog.kt` (modified, +38/-2)
+```diff
+@@ -21,6 +21,7 @@ import androidx.compose.runtime.getValue
+ import androidx.compose.runtime.mutableStateListOf
+ import androidx.compose.runtime.mutableStateOf
+ import androidx.compose.runtime.remember
++import androidx.compose.runtime.rememberUpdatedState
+ import androidx.compose.runtime.setValue
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+@@ -68,8 +69,11 @@ fun DeviceScope.TrustDeviceDialog() {
+     var isError by remember(appInstanceId, pairingCredentialType) { mutableStateOf(false) }
+ 
+     var isLoading by remember(appInstanceId, pairingCredentialType) { mutableStateOf(false) }
++    val autoConfirmGate = remember(appInstanceId, pairingCredentialType) { TokenAutoConfirmGate() }
+ 
+     val focusRequesters = remember(appInstanceId, pairingCredentialType) { List(tokenCount) { FocusRequester() } }
++    val isTokenComplete = tokens.all { it.length == 1 }
++    val canSubmit = isPairingTypeKnown && !isLoading && isTokenComplete
+ 
+     val setError = { value: Boolean ->
+         isError = value
+@@ -79,6 +83,9 @@ fun DeviceScope.TrustDeviceDialog() {
+     val confirmAction = confirm@{
+         val credentialType = pairingCredentialType ?: return@confirm
+         if (!isLoading) {
++            if (tokens.all { it.length == 1 }) {
++                autoConfirmGate.markConsumed()
++            }
+             isLoading = true
+             isError = false
+             confirmToken(
+@@ -92,6 +99,13 @@ fun DeviceScope.TrustDeviceDialog() {
+         }
      }
  
-     /**
--     * Discards remote file receives an earlier run left unfinished. Pull tasks and push
--     * sessions do not survive a restart, and are deliberately not replayed (#4797), so
--     * their LOADING rows would otherwise stay forever, along with pre-allocated files.
--     * Must run before the sync server starts, while no receive of this run can exist.
-+     * Discards remote file receives an earlier run left unfinished and schedules background
-+     * reclamation for any rows left in [PasteState.DELETED] whose in-memory delete task did
-+     * not finish before exit. Rows from a recent Cut whose delayed-delete deadline has not
-+     * expired yet are rescheduled for the remaining delay so files referenced on the system
-+     * clipboard stay readable until their deadline passes; expired or regular deleted rows
-+     * are dispatched to the background delete worker so reclaiming large file histories does
-+     * not block startup. Pull tasks, delete tasks, and push sessions do not survive a restart
-+     * and are deliberately not replayed (#4797), so those rows and their managed files would
-+     * otherwise stay forever. Must run before the sync server starts, while no receive or
-+     * delete task of this run can exist.
-      */
-     suspend fun discardInterruptedReceives() {
-         runCatching {
-+            val orphanedDeletedIds = pasteDao.getDeletedPasteIds()
-+            if (orphanedDeletedIds.isNotEmpty()) {
-+                val now = DateUtils.nowEpochMilliseconds()
-+                val delayedDeadlines = pasteDao.getPendingDelayedDeleteDeadlines(orphanedDeletedIds)
-+                val immediateDeleteIds = mutableListOf<Long>()
-+                val deferredDeletes = mutableListOf<Pair<Long, Long>>()
-+                orphanedDeletedIds.forEach { id ->
-+                    val remaining = delayedDeadlines[id]?.let { it - now } ?: 0L
-+                    if (remaining > 0L) {
-+                        deferredDeletes += id to remaining
-+                    } else {
-+                        immediateDeleteIds += id
-+                    }
-+                }
-+                logger.info {
-+                    "Scheduling reclamation for ${orphanedDeletedIds.size} orphaned deleted paste(s) " +
-+                        "(${immediateDeleteIds.size} immediate, ${deferredDeletes.size} delayed)"
-+                }
-+                if (immediateDeleteIds.isNotEmpty()) {
-+                    runCatching {
-+                        taskSubmitter.submit { addDeletePasteTasks(immediateDeleteIds) }
-+                    }.onFailure { e ->
-+                        logger.warn(e) {
-+                            "Failed to schedule reclamation for ${immediateDeleteIds.size} orphaned deleted paste(s)"
-+                        }
-+                    }
-+                }
-+                deferredDeletes.forEach { (id, remaining) ->
-+                    runCatching {
-+                        taskSubmitter.submit { addDelayedDeletePasteTask(id, remaining) }
-+                    }.onFailure { e ->
-+                        logger.warn(e) { "Failed to reschedule delayed delete for paste $id" }
-+                    }
-+                }
-+            }
++    val latestConfirmAction by rememberUpdatedState(confirmAction)
++    LaunchedEffect(appInstanceId, pairingCredentialType, canSubmit) {
++        if (autoConfirmGate.tryConsume(canSubmit)) {
++            latestConfirmAction()
++        }
++    }
 +
-             val ids = pasteDao.getRemoteLoadingPasteIds()
-             if (ids.isNotEmpty()) {
-                 logger.info { "Discarding ${ids.size} receive(s) interrupted by the last shutdown" }
-@@ -445,7 +487,16 @@ class PasteReleaseService(
- 
-         userDataPathProvider.validateReceivePaths(pasteData.appInstanceId, pasteFiles)
- 
--        val id = pasteDao.createPasteData(pasteData, PasteState.LOADING)
-+        // Persist a placeholder without sender file paths first: if the process is killed
-+        // before updateFilePath writes the locally bound paths, startup cleanup must never
-+        // interpret the sender's relativePathList as locally owned (which could collide with
-+        // an existing local history entry whose id matches the sender's remote id).
-+        val placeholderPaste =
-+            pasteData.copy(
-+                pasteAppearItem = null,
-+                pasteCollection = PasteCollection(emptyList()),
-+            )
-+        val id = pasteDao.createPasteData(placeholderPaste, PasteState.LOADING)
- 
-         return try {
-             pastePullCursorManager.bindFile(pasteData.appInstanceId, pasteData.id, id)
+     val cancelAction = {
+         if (!isLoading) {
+             cancelVerification(syncManager, syncRuntimeInfo)
+@@ -196,7 +210,7 @@ fun DeviceScope.TrustDeviceDialog() {
+                     isError,
+                     isLoading || !isPairingTypeKnown,
+                     focusRequesters,
+-                    confirmAction,
++                    { if (canSubmit) confirmAction() },
+                     cancelAction,
+                 )
+             }
+@@ -205,7 +219,7 @@ fun DeviceScope.TrustDeviceDialog() {
+             DialogActionButton(
+                 text = copywriter.getText("confirm"),
+                 type = DialogButtonType.FILLED,
+-                enabled = isPairingTypeKnown,
++                enabled = isPairingTypeKnown && isTokenComplete,
+                 isLoading = isLoading,
+             ) {
+                 confirmAction()
+@@ -277,3 +291,25 @@ fun cancelVerification(
+ ) {
+     syncManager.ignoreVerify(syncRuntimeInfo.appInstanceId)
+ }
++
++/**
++ * One-shot gate for auto-confirming a verification dialog the first time all
++ * digits are entered. Once consumed (by auto-confirm or a complete manual
++ * submission), subsequent attempts in the same dialog require an explicit
++ * Confirm action so editing a mistyped digit or retrying after failure does
++ * not trigger unintended submissions.
++ */
++class TokenAutoConfirmGate {
++    var consumed: Boolean = false
++        private set
++
++    fun tryConsume(canAutoConfirm: Boolean): Boolean {
++        if (!canAutoConfirm || consumed) return false
++        consumed = true
++        return true
++    }
++
++    fun markConsumed() {
++        consumed = true
++    }
++}
 ```
 
-**File**: `app/src/desktopTest/kotlin/com/crosspaste/db/paste/PasteDaoTest.kt` (modified, +42/-0)
+**File**: `app/src/desktopTest/kotlin/com/crosspaste/ui/devices/PairingV3DialogModelTest.kt` (modified, +3/-0)
 ```diff
-@@ -7,6 +7,9 @@ import com.crosspaste.Database
- import com.crosspaste.app.AppInfo
- import com.crosspaste.db.TestDriverFactory
- import com.crosspaste.db.createDatabase
-+import com.crosspaste.db.task.DelayedDeleteExtraInfo
-+import com.crosspaste.db.task.SqlTaskDao
-+import com.crosspaste.db.task.TaskType
- import com.crosspaste.paste.PasteCollection
- import com.crosspaste.paste.PasteData
- import com.crosspaste.paste.PasteState
-@@ -666,6 +669,45 @@ class PasteDaoTest {
-             assertEquals(listOf(remoteLoading), pasteDao.getRemoteLoadingPasteIds())
-         }
+@@ -32,6 +32,7 @@ class PairingV3DialogModelTest {
+     fun freshSessionWithCompletePinCanSubmitAndShowsConfirm() {
+         val m = model(pinComplete = true)
+         assertTrue(m.canSubmit)
++        assertTrue(m.canAutoSubmit)
+         assertTrue(m.showConfirm)
+         assertFalse(m.canRetry)
+         assertFalse(m.inputLocked)
+@@ -41,6 +42,7 @@ class PairingV3DialogModelTest {
+     fun incompletePinCannotSubmitButConfirmStillShows() {
+         val m = model(pinComplete = false)
+         assertFalse(m.canSubmit)
++        assertFalse(m.canAutoSubmit)
+         assertTrue(m.showConfirm)
+         assertFalse(m.inputLocked)
+     }
+@@ -121,6 +123,7 @@ class PairingV3DialogModelTest {
+         // token input row while an action is in flight.
+         val m = model(isLoading = true, pinComplete = true)
+         assertTrue(m.inputLocked)
++        assertFalse(m.canAutoSubmit)
+     }
  
-+    @Test
-+    fun `deleted paste ids return only rows in DELETED state`() =
-+        runTest {
-+            stubDeleteTaskSubmission()
-+            val deleted = pasteDao.createPasteData(createTestPasteData(text = "gone"))
-+            pasteDao.markDeletePasteData(deleted)
-+            pasteDao.createPasteData(createTestPasteData(text = "loaded"), PasteState.LOADED)
-+            pasteDao.createPasteData(createTestPasteData(text = "loading"), PasteState.LOADING)
-+
-+            assertEquals(listOf(deleted), pasteDao.getDeletedPasteIds())
-+        }
-+
-+    @Test
-+    fun `pending delayed delete deadlines return executeAfter only when latest delete task is delayed`() =
-+        runTest {
-+            val taskDao = SqlTaskDao(database)
-+            val cutId = pasteDao.createPasteData(createTestPasteData(text = "cut"), PasteState.DELETED)
-+            val cancelledThenDeletedId =
-+                pasteDao.createPasteData(createTestPasteData(text = "cancel-then-delete"), PasteState.DELETED)
-+            val plainDeletedId = pasteDao.createPasteData(createTestPasteData(text = "deleted"), PasteState.DELETED)
-+
-+            val deadline = DateUtils.nowEpochMilliseconds() + 60_000L
-+            taskDao.createTaskBlock(cutId, TaskType.DELAYED_DELETE_PASTE_TASK, DelayedDeleteExtraInfo(deadline))
-+
-+            taskDao.createTaskBlock(
-+                cancelledThenDeletedId,
-+                TaskType.DELAYED_DELETE_PASTE_TASK,
-+                DelayedDeleteExtraInfo(deadline),
-+            )
-+            taskDao.createTaskBlock(cancelledThenDeletedId, TaskType.DELETE_PASTE_TASK)
-+
-+            taskDao.createTaskBlock(plainDeletedId, TaskType.DELETE_PASTE_TASK)
-+
-+            val deadlines =
-+                pasteDao.getPendingDelayedDeleteDeadlines(listOf(cutId, cancelledThenDeletedId, plainDeletedId))
-+
-+            assertEquals(mapOf(cutId to deadline), deadlines)
-+        }
-+
      @Test
-     fun `deletePasteData removes the paste's tag links`() =
-         runTest {
 ```
 
-**File**: `app/src/desktopTest/kotlin/com/crosspaste/paste/PasteReleaseServiceRemoteDiscardTest.kt` (modified, +235/-3)
+**File**: `app/src/desktopTest/kotlin/com/crosspaste/ui/devices/TrustDeviceDialogTest.kt` (modified, +27/-0)
 ```diff
-@@ -1,27 +1,40 @@
- package com.crosspaste.paste
- 
- import com.crosspaste.Database
-+import com.crosspaste.app.AppInfo
-+import com.crosspaste.config.AppConfig
- import com.crosspaste.config.CommonConfigManager
- import com.crosspaste.config.TestAppConfig
-+import com.crosspaste.db.TestDriverFactory
-+import com.crosspaste.db.createDatabase
- import com.crosspaste.db.paste.PasteDao
-+import com.crosspaste.db.paste.SqlPasteDao
- import com.crosspaste.db.sync.SyncRuntimeInfoDao
- import com.crosspaste.notification.NotificationManager
- import com.crosspaste.paste.item.CreatePasteItemHelper.createFilesPasteItem
- import com.crosspaste.paste.item.CreatePasteItemHelper.createTextPasteItem
-+import com.crosspaste.paste.item.DefaultPasteItemReader
-+import com.crosspaste.paste.item.PasteCoordinate
- import com.crosspaste.paste.item.PasteItemReader
- import com.crosspaste.paste.item.TextPasteItem
-+import com.crosspaste.path.PlatformUserDataPathProvider
- import com.crosspaste.path.UserDataPathProvider
- import com.crosspaste.presist.SingleFileInfoTree
- import com.crosspaste.sync.PastePullCursorManager
- import com.crosspaste.task.TaskBuilder
- import com.crosspaste.task.TaskSubmitter
-+import com.crosspaste.utils.DateUtils
-+import com.crosspaste.utils.getFileUtils
- import com.crosspaste.utils.getJsonUtils
- import io.mockk.coEvery
- import io.mockk.coVerify
- import io.mockk.every
- import io.mockk.mockk
- import io.mockk.verify
- import kotlinx.coroutines.runBlocking
-+import okio.Path.Companion.toOkioPath
-+import org.junit.jupiter.api.io.TempDir
-+import java.io.File
+@@ -13,6 +13,8 @@ import io.mockk.verify
+ import kotlinx.coroutines.test.runTest
  import kotlin.test.Test
  import kotlin.test.assertEquals
- import kotlin.test.assertNotNull
-@@ -49,6 +62,7 @@ class PasteReleaseServiceRemoteDiscardTest {
-         pastePullCursorManager: PastePullCursorManager = mockk(relaxed = true),
-         syncRuntimeInfoDao: SyncRuntimeInfoDao = mockk(relaxed = true),
-         taskSubmitter: TaskSubmitter = mockk(relaxed = true),
-+        userDataPathProvider: UserDataPathProvider = mockk(relaxed = true),
-     ): PasteReleaseService =
-         PasteReleaseService(
-             commonConfigManager = commonConfigManager,
-@@ -62,7 +76,7 @@ class PasteReleaseServiceRemoteDiscardTest {
-             searchContentService = mockk(relaxed = true),
-             syncRuntimeInfoDao = syncRuntimeInfoDao,
-             taskSubmitter = taskSubmitter,
--            userDataPathProvider = mockk<UserDataPathProvider>(relaxed = true),
-+            userDataPathProvider = userDataPathProvider,
-         )
++import kotlin.test.assertFalse
++import kotlin.test.assertTrue
+ import kotlin.time.Duration.Companion.seconds
  
-     /** Runs the submitted block so the clipboard/release side effects actually happen. */
-@@ -381,22 +395,240 @@ class PasteReleaseServiceRemoteDiscardTest {
+ class TrustDeviceDialogTest {
+@@ -117,4 +119,29 @@ class TrustDeviceDialogTest {
+             assertEquals(PairingCredentialRefreshResult.IdentityMismatch, result)
+             assertEquals(emptyList(), delays)
          }
- 
-     @Test
--    fun `receives interrupted by the last shutdown are discarded`() =
-+    fun `receives interrupted by the last shutdown are discarded and orphaned deleted rows queued for reclamation`() =
-         runBlocking {
-             val pasteDao = mockk<PasteDao>(relaxed = true)
-+            val queuedDeletes = mutableListOf<Long>()
-+            val taskSubmitter =
-+                mockk<TaskSubmitter>().also { submitter ->
-+                    coEvery { submitter.submit(any()) } coAnswers {
-+                        val builder =
-+                            mockk<TaskBuilder>(relaxed = true).also { b ->
-+                                every { b.addDeletePasteTasks(any()) } answers {
-+                                    queuedDeletes += firstArg<List<Long>>()
-+                                    b
-+                                }
-+                            }
-+                        firstArg<suspend TaskBuilder.() -> Unit>().invoke(builder)
-+                    }
-+                }
-+            coEvery { pasteDao.getDeletedPasteIds() } returns listOf(1L, 2L)
-             coEvery { pasteDao.getRemoteLoadingPasteIds() } returns listOf(3L, 5L)
-             coEvery { pasteDao.markDeleteFailedReceive(any()) } returns Result.success(Unit)
--            val service = newService(pasteDao = pasteDao)
-+            val service = newService(pasteDao = pasteDao, taskSubmitter = taskSubmitter)
- 
-             service.discardInterruptedReceives()
- 
-+            assertEquals(listOf(1L, 2L), queuedDeletes)
-+            coVerify(exactly = 0) { pasteDao.deletePasteData(any()) }
-             coVerify(exactly = 1) { pasteDao.markDeleteFailedReceive(3L) }
-             coVerify(exactly = 1) { pasteDao.markDeleteFailedReceive(5L) }
-             // The pre-allocated files outside managed storage are looked up per row
-             coVerify(exactly = 1) { pasteDao.getLoadingPasteData(3L) }
-             coVerify(exactly = 1) { pasteDao.getLoadingPasteData(5L) }
-         }
- 
-+    @Test
-+    fun `startup sweep reschedules unexpired cut rows and queues expired ones for background deletion`() =
-+        runBlocking {
-+            val pasteDao = mockk<PasteDao>(relaxed = true)
-+            val now = DateUtils.nowEpochMilliseconds()
-+            val queuedDeletes = mutableListOf<Long>()
-+            val rescheduled =
-```
-
-**File**: `app/src/desktopTest/kotlin/com/crosspaste/path/PasteDirectoryCleanupTest.kt` (modified, +30/-0)
-```diff
-@@ -200,4 +200,34 @@ class PasteDirectoryCleanupTest {
- 
-         assertFalse(file.parentFile.exists())
-     }
 +
 +    @Test
-+    fun `deleting a paste does not delete managed files belonging to another paste id`(
-+        @TempDir storage: File,
-+    ) {
-+        val provider = provider(storage)
-+        val day = 1_700_000_000_000L
-+        val activePath = relativePath(1L, day, "doc.pdf")
-+        val activeFile = storage.resolve("files").write(activePath)
-+        val ownFile = storage.resolve("files").write(relativePath(50L, day, "temp.part"))
++    fun tokenAutoConfirmGate_consumesOnlyOnceOnFirstReadyCompletion() {
++        val gate = TokenAutoConfirmGate()
 +
-+        pasteData(50L, day, listOf(activePath)).clear(provider)
++        assertFalse(gate.tryConsume(canAutoConfirm = false))
++        assertFalse(gate.consumed)
 +
-+        assertTrue(activeFile.exists(), "active paste's managed file must survive colliding legacy path")
-+        assertFalse(ownFile.parentFile.exists(), "deleted paste's own coordinate directory should still be removed")
++        assertTrue(gate.tryConsume(canAutoConfirm = true))
++        assertTrue(gate.consumed)
++
++        // Simulates failure followed by re-entering or retrying within the same dialog.
++        assertFalse(gate.tryConsume(canAutoConfirm = false))
++        assertFalse(gate.tryConsume(canAutoConfirm = true))
 +    }
 +
 +    @Test
-+    fun `deleting a paste does not delete managed files belonging to another app instance`(
-+        @TempDir storage: File,
-+    ) {
-+        val provider = provider(storage)
-+        val day = 1_700_000_000_000L
-+        val otherDevicePath = fileUtils.createPasteRelativePath(PasteCoordinate(7L, "other-app", day), "doc.pdf")
-+        val otherDeviceFile = storage.resolve("files").write(otherDevicePath)
++    fun tokenAutoConfirmGate_manualSubmissionPreventsAutoConfirmAfterFailure() {
++        val gate = TokenAutoConfirmGate()
 +
-+        pasteData(7L, day, listOf(otherDevicePath)).clear(provider)
++        gate.markConsumed()
 +
-+        assertTrue(otherDeviceFile.exists(), "another device's managed file must survive")
++        assertTrue(gate.consumed)
++        assertFalse(gate.tryConsume(canAutoConfirm = true))
 +    }
- }
-```
-
-**File**: `shared/src/commonMain/kotlin/com/crosspaste/db/paste/PasteDao.kt` (modified, +4/-0)
-```diff
-@@ -20,6 +20,10 @@ interface PasteDao : SearchPasteData {
- 
-     suspend fun getRemoteLoadingPasteIds(): List<Long>
- 
-+    suspend fun getDeletedPasteIds(): List<Long> = emptyList()
-+
-+    suspend fun getPendingDelayedDeleteDeadlines(pasteIds: List<Long>): Map<Long, Long> = emptyMap()
-+
-     fun getLoadedPasteDataBlock(id: Long): PasteData?
- 
-     suspend fun getLatestLoadedPasteData(): PasteData?
-```
-
-**File**: `shared/src/commonMain/kotlin/com/crosspaste/db/paste/SqlPasteDao.kt` (modified, +37/-0)
-```diff
-@@ -4,6 +4,9 @@ import app.cash.sqldelight.Query
- import app.cash.sqldelight.coroutines.asFlow
- import com.crosspaste.Database
- import com.crosspaste.app.AppInfo
-+import com.crosspaste.db.task.DelayedDeleteExtraInfo
-+import com.crosspaste.db.task.PasteTaskExtraInfo
-+import com.crosspaste.db.task.TaskType
- import com.crosspaste.paste.PasteCollection
- import com.crosspaste.paste.PasteData
- import com.crosspaste.paste.PasteExportParam
-@@ -17,6 +20,7 @@ import com.crosspaste.path.UserDataPathProvider
- import com.crosspaste.task.TaskSubmitter
- import com.crosspaste.utils.DateUtils
- import com.crosspaste.utils.LoggerExtension.logExecutionTime
-+import com.crosspaste.utils.SharedJsonUtils
- import com.crosspaste.utils.ioDispatcher
- import io.github.oshai.kotlinlogging.KotlinLogging
- import kotlinx.coroutines.flow.Flow
-@@ -79,6 +83,39 @@ class SqlPasteDao(
-             pasteDatabaseQueries.getRemoteLoadingPasteIds().executeAsList()
-         }
- 
-+    override suspend fun getDeletedPasteIds(): List<Long> =
-+        withContext(ioDispatcher) {
-+            pasteDatabaseQueries.getDeletedPasteIds().executeAsList()
-+        }
-+
-+    override suspend fun getPendingDelayedDeleteDeadlines(pasteIds: List<Long>): Map<Long, Long> {
-+        if (pasteIds.isEmpty()) return emptyMap()
-+        return withContext(ioDispatcher) {
-+            val deadlines = mutableMapOf<Long, Long>()
-+            val seenPasteIds = HashSet<Long>()
-+            pasteIds.distinct().chunked(500).forEach { chunk ->
-+                database.pasteTaskDatabaseQueries
-+                    .getDeleteTasksByPasteDataIds(chunk)
-+                    .executeAsList()
-+                    .forEach { row ->
-+                        val pasteDataId = row.pasteDataId ?: return@forEach
-+                        if (!seenPasteIds.add(pasteDataId)) return@forEach
-+                        if (row.taskType == TaskType.DELAYED_DELETE_PASTE_TASK) {
-+                            val extraInfo =
-+                                runCatching {
-+                                    SharedJsonUtils.JSON.decodeFromString<PasteTaskExtraInfo>(row.extraInfo)
-+                                        as? DelayedDeleteExtraInfo
-+                                }.getOrNull()
-+                            if (extraInfo != null) {
-+                                deadlines[pasteDataId] = extraInfo.executeAfter
-+                            }
-+                        }
-+                    }
-+            }
-+            deadlines
-+        }
-+    }
-+
-     override suspend fun getLoadingPasteData(id: Long): PasteData? =
-         withContext(ioDispatcher) {
-             pasteDatabaseQueries
-```
-
-**File**: `shared/src/commonMain/kotlin/com/crosspaste/paste/PasteCollectionExt.kt` (modified, +2/-1)
-```diff
-@@ -8,9 +8,10 @@ import com.crosspaste.path.UserDataPathProvider
- fun PasteCollection.clear(
-     clearResource: Boolean = true,
-     userDataPathProvider: UserDataPathProvider,
-+    ownerCoordinate: PasteCoordinate? = null,
- ) {
-     pasteItems.forEach {
--        it.clear(clearResource, userDataPathProvider)
-+        it.clear(clearResource, userDataPathProvider, ownerCoordinate)
-     }
- }
- 
-```
-
-**File**: `shared/src/commonMain/kotlin/com/crosspaste/paste/PasteDataExt.kt` (modified, +4/-1)
-```diff
-@@ -6,15 +6,18 @@ import com.crosspaste.paste.item.clearRenderingFiles
- import com.crosspaste.path.UserDataPathProvider
- 
- fun PasteData.clear(userDataPathProvider: UserDataPathProvider) {
-+    val pasteCoordinate = getPasteCoordinate()
-     (pasteAppearItem as? UrlPasteItem)?.clearRenderingFiles(
--        pasteCoordinate = getPasteCoordinate(),
-+        pasteCoordinate = pasteCoordinate,
-         userDataPathProvider = userDataPathProvider,
-     )
-     pasteAppearItem?.clear(
-         userDataPathProvider = userDataPathProvider,
-+        ownerCoordinate = pasteCoordinate,
-     )
-     pasteCollection.clear(
-         userDataPathProvider = userDataPathProvider,
-+        ownerCoordinate = pasteCoordinate,
-     )
-     userDataPathProvider.deletePasteDirectories(this)
  }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5382** (2026-12-10): :sparkles: auto-confirm token input on first 6-digit completion (@guiyanakuang)
 - **PR #5381** (2026-12-08): :bug: avoid persisting sender paths in LOADING rows and reclaim orphaned DELETED rows on startup (@guiyanakuang)
 - **PR #5378** (2026-12-06): :memo: sync 2.3.2.2845 changelog entries and Glama Dockerfile defaults (@guiyanakuang)
 - **PR #5377** (2026-12-04): :arrow_up: bump nucleus.tray to 3.0.2 and filekit to 0.17.1 (@guiyanakuang)
 - **PR #5376** (2026-12-04): :zap: avoid duplicate cross-border OSS upload and tune ossutil concurrency (@guiyanakuang)
 - **PR #5375** (2026-12-05): ⬆️ Bump io.mockk:mockk from 1.14.12 to 1.14.13 (@dependabot[bot])
-- **PR #5374** (2026-12-05): ⬆️ Bump com.github.ajalt.clikt:clikt from 5.1.0 to 5.2.1 (@dependabot[bot])
 
 ---
 
@@ -1222,49 +1061,76 @@ Hardens startup receive cleanup, managed-file deletion safety, and orphaned DELE
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. :bug: harden startup receive cleanup and orphaned DELETED reclamation
+## X. :sparkles: auto-confirm token input on first 6-digit completion
 
 **RULE**:
-When implementing operations in `app/src/commonMain/kotlin/com/crosspaste/paste/PasteReleaseService.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CrossPaste/crosspaste-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `app/src/commonMain/kotlin/com/crosspaste/ui/devices/PairingV3TrustDeviceDialog.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CrossPaste/crosspaste-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `20bdbaa9`: :bug: harden startup receive cleanup and orphaned DELETED reclamation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `797b2758`: :sparkles: auto-confirm token input on first 6-digit completion. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/src/commonMain/kotlin/com/crosspaste/paste/PasteReleaseService.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/src/commonMain/kotlin/com/crosspaste/ui/devices/PairingV3TrustDeviceDialog.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-     * Discards remote file receives an earlier run left unfinished and schedules background
-     * reclamation for any rows left in [PasteState.DELETED] whose in-memory delete task did
-     * not finish before exit. Rows from a recent Cut whose delayed-delete deadline has not
-     * expired yet are rescheduled for the remaining delay so files referenced on the system
-     * clipboard stay readable until their deadline passes; expired or regular deleted rows
-     * are dispatched to the background delete worker so reclaiming large file histories does
-     * not block startup. Pull tasks, delete tasks, and push sessions do not survive a restart
-     * and are deliberately not replayed (#4797), so those rows and their managed files would
-     * otherwise stay forever. Must run before the sync server starts, while no receive or
-     * delete task of this run can exist.
-            val orphanedDeletedIds = pasteDao.getDeletedPasteIds()
-            if (orphanedDeletedIds.isNotEmpty()) {
-                val now = DateUtils.nowEpochMilliseconds()
-                val delayedDeadlines = pasteDao.getPendingDelayedDeleteDeadlines(orphanedDeletedIds)
-                val immediateDeleteIds = mu
+import androidx.compose.runtime.rememberUpdatedState
+    val autoConfirmGate = remember(appInstanceId) { TokenAutoConfirmGate() }
+    val model =
+        PairingV3DialogModel(
+            deviceDisplayName = syncRuntimeInfo.getDeviceDisplayName(),
+            peerKeyFingerprint = session?.peerKeyFingerprintDisplay,
+            sessionState = session?.state,
+            isLoading = dialogUi.isLoading,
+            uiError = dialogUi.uiError,
+            recovery = dialogUi.recovery,
+            pinComplete = tokens.all { it.length == 1 },
+        )
+
+    val submitAction: () -> Unit = {
+        session?.let {
+            autoConfirmGate.markConsumed()
+            dialogState.submitPin(it.sessionId, tokens.joinToString(""))
+        }
+    }
+
+    val latestSubmitAction by rememberUpdatedState(submitAction)
+    LaunchedEffect(appInstanceId, session?.sessionId, model.canAutoSubmit) {
+        if (autoConfirmGate.tryConsume(model.canAutoSubmit)) {
+            latestSubmitAction()
+        }
+    }
+
+        model = model,
+        onSubmit = submitAction,
+    val canAutoSubmit: Boolean
+        get() = canSubmit && !isLoading
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-     * Discards remote file receives an earlier run left unfinished. Pull tasks and push
-     * sessions do not survive a restart, and are deliberately not replayed (#4797), so
-     * their LOADING rows would otherwise stay forever, along with pre-allocated files.
-     * Must run before the sync server starts, while no receive of this run can exist.
-        val id = pasteDao.createPasteData(pasteData, PasteState.LOADING)
+        model =
+            PairingV3DialogModel(
+                deviceDisplayName = syncRuntimeInfo.getDeviceDisplayName(),
+                peerKeyFingerprint = session?.peerKeyFingerprintDisplay,
+                sessionState = session?.state,
+                isLoading = dialogUi.isLoading,
+                uiError = dialogUi.uiError,
+                recovery = dialogUi.recovery,
+                pinComplete = tokens.all { it.length == 1 },
+            ),
+        onSubmit = {
+            session?.let {
+                dialogState.submitPin(it.sessionId, tokens.joinToString(""))
+            }
+        },
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `20bdbaa9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `797b2758` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

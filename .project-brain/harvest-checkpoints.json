@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T13:18:40.884Z",
+  "last_updated": "2026-12-12T13:32:34.064Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1835,14 +1835,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
-      "content_hash": "72d2868215f665a2931e74c5cd3f0df3084290f953baa033dcd1fc1feca46a14",
-      "verified_at": "2026-12-11T11:09:10.026Z",
+      "content_hash": "09d4c1dcd4ad0b25ed6e0bb462a8c29b9da4491020c82c83e334d6417014dcb7",
+      "verified_at": "2026-12-12T13:32:26.403Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T11:09:10.026Z"
+      "last_updated": "2026-12-12T13:32:26.403Z"
     },
     "microsoft/FrogNano-4B-2609": {
       "repository": "microsoft/FrogNano-4B-2609",
@@ -11211,14 +11211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-agent-of-empires-agent-of-empires",
-      "content_hash": "0104a2cc1710f5667d1099fcf6979b8a11dd428a3222d2e8b6e8c7fb84c09bd7",
-      "verified_at": "2026-12-10T05:26:52.840Z",
+      "content_hash": "b537c6d60661b0079ea1228f07ad8d73d8df30ab619c9c091d8ce7c2ba58209b",
+      "verified_at": "2026-12-12T13:32:29.449Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T05:26:52.840Z"
+      "last_updated": "2026-12-12T13:32:29.449Z"
     },
     "NativeScript/NativeScript": {
       "repository": "NativeScript/NativeScript",
@@ -11451,14 +11451,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crosspaste-crosspaste-desktop",
-      "content_hash": "9c7bcd65bbf287124c59aa908105931e18e2ffd153df8a4b832316eb9b6aeef8",
-      "verified_at": "2026-12-10T09:43:42.517Z",
+      "content_hash": "6e9ef81c79c0c62667c93061a348544c1e4f89d1e3cfc46f9e72d17158e99f12",
+      "verified_at": "2026-12-12T13:32:34.064Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T09:43:42.517Z"
+      "last_updated": "2026-12-12T13:32:34.064Z"
     },
     "infiniflow/infinity": {
       "repository": "infiniflow/infinity",

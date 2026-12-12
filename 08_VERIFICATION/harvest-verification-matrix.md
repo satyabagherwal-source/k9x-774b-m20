@@ -18414,3 +18414,6 @@
 | `CYCLE-20261212-XEQ2` | `2026-12-12T13:18:23.690Z` | `Qwen/Qwen-Image-2.1-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-turbo-learnings.md` | Yes (`60a09ed4...`) |
 | `CYCLE-20261212-XKMC` | `2026-12-12T13:18:31.332Z` | `microsoft/react-native-windows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13696` | Yes (`9ae1f680...`) |
 | `CYCLE-20261212-XRZ9` | `2026-12-12T13:18:40.869Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13697` | Yes (`85bd24f7...`) |
+| `CYCLE-20261212-FGYA` | `2026-12-12T13:32:26.386Z` | `Phocinae/Phocinae-Largha-150M-v1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-phocinae-phocinae-largha-150m-v1-learnings.md` | Yes (`09d4c1dc...`) |
+| `CYCLE-20261212-FJAV` | `2026-12-12T13:32:29.431Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13698` | Yes (`b537c6d6...`) |
+| `CYCLE-20261212-FMV2` | `2026-12-12T13:32:34.046Z` | `CrossPaste/crosspaste-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13699` | Yes (`6e9ef81c...`) |

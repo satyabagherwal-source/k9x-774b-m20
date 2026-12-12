@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T13:18:44.513Z",
-    "lastVerified": "2026-12-12T13:18:44.513Z",
+    "lastChecked": "2026-12-12T13:32:38.213Z",
+    "lastVerified": "2026-12-12T13:32:38.213Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -193,9 +193,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-12T12:34:28.811Z",
+    "lastChecked": "2026-12-12T13:32:37.593Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-12T12:34:28.811Z"
+    "lastVerified": "2026-12-12T13:32:37.593Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -266,9 +266,9 @@
   "pathwaycom-llm-app": {
     "name": "llm-app",
     "officialUrl": "https://github.com/pathwaycom/llm-app",
-    "lastChecked": "2026-12-11T13:06:29.935Z",
+    "lastChecked": "2026-12-12T13:32:35.144Z",
     "revisionIdentifier": "53c6382b",
-    "lastVerified": "2026-12-11T13:06:29.935Z"
+    "lastVerified": "2026-12-12T13:32:35.144Z"
   },
   "nucleoidai-nucleoid": {
     "name": "Nucleoid",
@@ -486,8 +486,8 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T06:44:02.483Z",
-    "lastVerified": "2026-12-12T06:44:02.483Z",
+    "lastChecked": "2026-12-12T13:32:32.605Z",
+    "lastVerified": "2026-12-12T13:32:32.605Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -943,9 +943,9 @@
   "flux-iac-tofu-controller": {
     "name": "tofu-controller",
     "officialUrl": "https://github.com/flux-iac/tofu-controller",
-    "lastChecked": "2026-12-11T15:03:12.594Z",
+    "lastChecked": "2026-12-12T13:32:30.182Z",
     "revisionIdentifier": "2cd1f3fa",
-    "lastVerified": "2026-12-11T15:03:12.594Z"
+    "lastVerified": "2026-12-12T13:32:30.182Z"
   },
   "mimblewimble-grin": {
     "name": "grin",
@@ -7306,6 +7306,57 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-react-native-windows",
     "contentHash": "9ae1f680a338acfa248937d895aa6a6929062cc38a255f9da3f84216bb1dba35",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "agent-of-empires-agent-of-empires": {
+    "name": "agent-of-empires/agent-of-empires",
+    "officialUrl": "https://github.com/agent-of-empires/agent-of-empires",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-12T13:32:27.409Z",
+    "lastVerified": "2026-12-12T13:32:27.409Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-agent-of-empires-agent-of-empires",
+    "contentHash": "b537c6d60661b0079ea1228f07ad8d73d8df30ab619c9c091d8ce7c2ba58209b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 20,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-phocinae-phocinae-largha-150m-v1": {
+    "name": "Phocinae/Phocinae-Largha-150M-v1",
+    "officialUrl": "https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T13:32:25.198Z",
+    "lastVerified": "2026-12-12T13:32:25.198Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
+    "contentHash": "09d4c1dcd4ad0b25ed6e0bb462a8c29b9da4491020c82c83e334d6417014dcb7",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "crosspaste-crosspaste-desktop": {
+    "name": "CrossPaste/crosspaste-desktop",
+    "officialUrl": "https://github.com/CrossPaste/crosspaste-desktop",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-12T13:32:32.069Z",
+    "lastVerified": "2026-12-12T13:32:32.069Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-crosspaste-crosspaste-desktop",
+    "contentHash": "6e9ef81c79c0c62667c93061a348544c1e4f89d1e3cfc46f9e72d17158e99f12",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,

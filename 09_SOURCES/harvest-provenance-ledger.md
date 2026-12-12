@@ -18447,3 +18447,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen-image-2-1-turbo` | `https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-12T13:18:23.695Z |
 | `learn-github-microsoft-react-native-windows` | `https://github.com/microsoft/react-native-windows` | `ddc7c72e` | Multi-dimensional audit evidence | 2026-12-12T13:18:31.338Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `36fce0e9` | Multi-dimensional audit evidence | 2026-12-12T13:18:40.875Z |
+| `learn-huggingface-phocinae-phocinae-largha-150m-v1` | `https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1` | `hf-phocina` | Multi-dimensional audit evidence | 2026-12-12T13:32:26.392Z |
+| `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `4d535fb5` | Multi-dimensional audit evidence | 2026-12-12T13:32:29.437Z |
+| `learn-github-crosspaste-crosspaste-desktop` | `https://github.com/CrossPaste/crosspaste-desktop` | `797b2758` | Multi-dimensional audit evidence | 2026-12-12T13:32:34.052Z |
