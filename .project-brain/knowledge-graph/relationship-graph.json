@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-12T21:18:58.421Z",
+  "updated_at": "2026-12-12T23:04:44.874Z",
   "statistics": {
-    "total_nodes": 930,
-    "total_edges": 340,
+    "total_nodes": 931,
+    "total_edges": 341,
     "domain_distribution": {
-      "D": 485,
+      "D": 486,
       "M": 1,
       "H": 222,
       "J": 28,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 329,
+      "CONSTRAINED_BY_ARCHITECTURE": 330,
       "VERIFIED_BY_TEST": 7,
       "STYLED_BY_DESIGN": 4
     }
@@ -20737,6 +20737,29 @@
       ],
       "created_at": "2026-12-12T21:18:58.421Z",
       "updated_at": "2026-12-12T21:18:58.421Z"
+    },
+    "DOM-D-0EEB89B7": {
+      "id": "DOM-D-0EEB89B7",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): facebook/grog3d",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-facebook-grog3d-learnings.md`  \n> **Source**: huggingface ([https://huggingface.c -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-facebook-grog3d-learnings.md`  \n> **Source**: huggingface ([https://huggingface.c",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-facebook-grog3d/hf-facebook-grog3d-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T23:04:20.992Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-facebook-grog3d)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence",
+        "M"
+      ],
+      "created_at": "2026-12-12T23:04:44.874Z",
+      "updated_at": "2026-12-12T23:04:44.874Z"
     }
   },
   "edges": [
@@ -24139,6 +24162,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-56C4E85B [D] with Domain M",
       "created_at": "2026-12-12T21:18:58.421Z"
+    },
+    {
+      "id": "EDGE-AA634929187C",
+      "sourceId": "DOM-D-0EEB89B7",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-D-0EEB89B7 [D] with Domain M",
+      "created_at": "2026-12-12T23:04:44.874Z"
     }
   ]
 }

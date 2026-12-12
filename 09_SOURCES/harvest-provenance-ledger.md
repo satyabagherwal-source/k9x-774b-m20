@@ -18559,3 +18559,6 @@ Every entry in this ledger must capture:
 | `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `c1df78fd` | Multi-dimensional audit evidence | 2026-12-12T22:43:01.872Z |
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `b9713d56` | Multi-dimensional audit evidence | 2026-12-12T22:43:13.827Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `fcce04bd` | Multi-dimensional audit evidence | 2026-12-12T22:54:31.321Z |
+| `learn-huggingface-facebook-grog3d` | `https://huggingface.co/facebook/grog3d` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-12T23:04:07.145Z |
+| `learn-github-modelcontextprotocol-kotlin-sdk` | `https://github.com/modelcontextprotocol/kotlin-sdk` | `59fa923f` | Multi-dimensional audit evidence | 2026-12-12T23:04:17.002Z |
+| `learn-dom-d-0eeb89b7` | `project://hf-facebook-grog3d` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-facebook-grog3d-learnings.md` | 2026-12-12T23:04:44.878Z |

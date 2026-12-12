@@ -8203,10 +8203,10 @@
     "repository": "modelcontextprotocol/kotlin-sdk",
     "platform": "github",
     "sourceUrl": "https://github.com/modelcontextprotocol/kotlin-sdk",
-    "sourceVersion": "faecb9bc",
+    "sourceVersion": "59fa923f",
     "license": "NOASSERTION",
-    "contentHash": "b1bbfc359343b3ca3d1bbb2c3bbf117cfa6bd53a30471c974cae3c1a1915587f",
-    "lastHarvestedAt": "2026-12-11T07:29:02.845Z",
+    "contentHash": "27ee7088d510b728ab8ba9eab0d1756348b4379670b57224aabfa04fd065e736",
+    "lastHarvestedAt": "2026-12-12T23:04:17.002Z",
     "learningId": "learn-github-modelcontextprotocol-kotlin-sdk"
   },
   "ivanvorobei-swiftui": {
@@ -14788,5 +14788,15 @@
     "contentHash": "5c3504a96f7e08d0155f6aa72cb19e594982e27dedae44e5f1825533ae659ce0",
     "lastHarvestedAt": "2026-12-12T21:18:05.747Z",
     "learningId": "learn-huggingface-steelmanlabs-dexter-1-0-8b"
+  },
+  "hf-facebook-grog3d": {
+    "repository": "facebook/grog3d",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/facebook/grog3d",
+    "sourceVersion": "hf-facebook-grog3d",
+    "license": "Open-Source",
+    "contentHash": "4db6936d40fe26142a846294d8716d199b9644aad15a004ed7ee3a353daf1945",
+    "lastHarvestedAt": "2026-12-12T23:04:07.145Z",
+    "learningId": "learn-huggingface-facebook-grog3d"
   }
 }

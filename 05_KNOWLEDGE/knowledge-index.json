@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T22:54:41.062Z",
-  "total_verified_learnings": 9304,
+  "last_updated": "2026-12-12T23:04:49.968Z",
+  "total_verified_learnings": 9305,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34851,
+  "total_items": 34857,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -246993,9 +246993,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "217e7a751c46f427951d84376e13799ad5f16da7e6570d8449badee13164fecf",
+      "content_hash": "0192fade1c2368551c6f29847e797d7412474156ac49d9cace5bb1fbf78f23f0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T22:06:27.980Z"
+      "persisted_at": "2026-12-12T23:04:49.968Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -263618,8 +263618,8 @@
       "slug": "modelcontextprotocol-kotlin-sdk",
       "platform": "github",
       "source_url": "https://github.com/modelcontextprotocol/kotlin-sdk",
-      "source_version": "faecb9bc",
-      "content_hash": "b1bbfc359343b3ca3d1bbb2c3bbf117cfa6bd53a30471c974cae3c1a1915587f",
+      "source_version": "59fa923f",
+      "content_hash": "27ee7088d510b728ab8ba9eab0d1756348b4379670b57224aabfa04fd065e736",
       "dossier_path": "07_PROJECT_LEARNING/modelcontextprotocol-kotlin-sdk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/modelcontextprotocol-kotlin-sdk-learnings.md",
       "promoted_rules": [
@@ -263652,6 +263652,11 @@
           "number": 13424,
           "title": "stabilize kotlinlang-mcp-server test and build it in CI",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13767,
+          "title": "serve SEP-2640 skills",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -263659,7 +263664,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T07:29:02.397Z",
+      "verified_at": "2026-12-12T23:04:16.670Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -263701,10 +263706,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-modelcontextprotocol-kotlin-sdk-architecture-intelligence-modelcontextprotocol-k.md",
       "title": "Architecture Intelligence: modelcontextprotocol/kotlin-sdk Core Invariants",
       "repository": "modelcontextprotocol/kotlin-sdk",
-      "source_version": "faecb9bc",
-      "content_hash": "3811b3da9e6586958d6fd321e289be277ea4689d51e5c101abedf4413c368034",
+      "source_version": "59fa923f",
+      "content_hash": "5bde5d12b124fbffaffa8ea354750819ae1d1c40bf5cf10eaefcd799e6a3a66d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T07:29:03.740Z"
+      "persisted_at": "2026-12-12T23:04:17.600Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-modelcontextprotocol-kotlin-sd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-modelcontextprotocol-kotlin-sd",
@@ -263714,9 +263719,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for modelcontextprotocol-kotlin-sdk-learnings",
       "repository": "modelcontextprotocol-kotlin-sdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "023b781868a4aeb8b23d9c2c052ddc38ed9b8478c7cc429c709fa3d6ef7e6acb",
+      "content_hash": "9216542dee1bb194cc5e2b05ec8ae46373856dccbe846c176bceacd555859310",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T07:29:14.921Z"
+      "persisted_at": "2026-12-12T23:04:47.970Z"
     },
     "rule-8647": {
       "learning_id": "rule-8647",
@@ -263776,9 +263781,9 @@
       "title": "Architecture Intelligence: modelcontextprotocol-kotlin-sdk-learnings Core Invariants",
       "repository": "modelcontextprotocol-kotlin-sdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "fc55d3a740d781af5e6ff00b1fad77514c1722d97dc07406c1efd8f035707252",
+      "content_hash": "42ac1181a529c67ccb42ccfff426d6f7ac129721f0984454e96c83b6066f077d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T07:29:14.567Z"
+      "persisted_at": "2026-12-12T23:04:47.715Z"
     },
     "candidate_directive-ci-nightly-fixes-2026-11-13": {
       "item_id": "candidate_directive-ci-nightly-fixes-2026-11-13",
@@ -486757,6 +486762,95 @@
       "content_hash": "213d3b4e67161f267de8be3bf3bb78278b568b703c7c8412b63d4aa8c75d0a75",
       "domain_letter": "B",
       "persisted_at": "2026-12-12T22:54:35.664Z"
+    },
+    "learn-huggingface-facebook-grog3d": {
+      "learning_id": "learn-huggingface-facebook-grog3d",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "facebook/grog3d",
+      "repository": "facebook/grog3d",
+      "slug": "hf-facebook-grog3d",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/facebook/grog3d",
+      "source_version": "hf-facebook-grog3d",
+      "content_hash": "4db6936d40fe26142a846294d8716d199b9644aad15a004ed7ee3a353daf1945",
+      "dossier_path": "07_PROJECT_LEARNING/hf-facebook-grog3d-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-facebook-grog3d-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-12T23:04:06.790Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-facebook-grog3d-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-facebook-grog3d-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-grog3d-research-knowledge-intelligence-facebook-grog3d-core-invarian.md",
+      "title": "Research & Knowledge Intelligence: facebook/grog3d Core Invariants",
+      "repository": "facebook/grog3d",
+      "source_version": "hf-facebook-grog3d",
+      "content_hash": "9ff6dcde00831724a082fb0e2e73a4ccdf6153477aedc8efa9ac4b30e5d27f08",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-12T23:04:07.438Z"
+    },
+    "rule-13767": {
+      "learning_id": "rule-13767",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13767,
+      "title": "serve SEP-2640 skills",
+      "source_url": "https://github.com/modelcontextprotocol/kotlin-sdk",
+      "source_version": "59fa923f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T23:04:16.670Z"
+    },
+    "candidate_directive-serve-sep-2640-skills": {
+      "item_id": "candidate_directive-serve-sep-2640-skills",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UVF1-serve-sep-2640-skills.md",
+      "title": "serve SEP-2640 skills",
+      "repository": "modelcontextprotocol/kotlin-sdk",
+      "source_version": "59fa923f",
+      "content_hash": "e4299eb939b4d0ff9577544f0ab7178ae5d1865d321d9c8c0254e35f5cb24a89",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T23:04:17.300Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-facebook-grog3d-learnings-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-facebook-grog3d-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-grog3d-learnings-research-knowledge-intelligence-hf-facebook-grog3d-.md",
+      "title": "Research & Knowledge Intelligence: hf-facebook-grog3d-learnings Core Invariants",
+      "repository": "hf-facebook-grog3d-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8baf9cff97b4fdf5775e0feca88c886496b40c2ccfa1b3ca24d8596e5287c95e",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-12T23:04:45.343Z"
+    },
+    "candidate_directive-server-serve-sep-2640-skills": {
+      "item_id": "candidate_directive-server-serve-sep-2640-skills",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VIMO-server-serve-sep-2640-skills.md",
+      "title": "server): serve SEP-2640 skills",
+      "repository": "modelcontextprotocol-kotlin-sdk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a59ec3a3da8769db7667b1bb2df8546c499b071e806ce302658bc1f270fdb10b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T23:04:47.390Z"
     }
   },
   "ai-builder-brain": {

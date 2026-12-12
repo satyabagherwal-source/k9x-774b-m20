@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T22:54:31.327Z",
-  "total_cycles_completed": 17475,
-  "total_learnings_persisted": 17475,
-  "total_rules_promoted": 14901,
+  "last_updated": "2026-12-12T23:04:17.007Z",
+  "total_cycles_completed": 17477,
+  "total_learnings_persisted": 17477,
+  "total_rules_promoted": 14902,
   "history": [
-    {
-      "timestamp": "2026-12-12T05:37:05.988Z",
-      "repository": "StarRocks/starrocks",
-      "learningId": "learn-github-starrocks-starrocks",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T05:47:54.408Z",
-      "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
-      "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T05:47:56.088Z",
       "repository": "Dicklesworthstone/destructive_command_guard",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-12T22:54:31.327Z",
       "repository": "cilium/cilium",
       "learningId": "learn-github-cilium-cilium",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T23:04:07.151Z",
+      "repository": "facebook/grog3d",
+      "learningId": "learn-huggingface-facebook-grog3d",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T23:04:17.007Z",
+      "repository": "modelcontextprotocol/kotlin-sdk",
+      "learningId": "learn-github-modelcontextprotocol-kotlin-sdk",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

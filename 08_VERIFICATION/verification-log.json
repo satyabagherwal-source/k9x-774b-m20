@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-3R93",
-    "timestamp": "2026-12-11T07:03:44.823Z",
-    "repository": "loft-sh/vcluster",
-    "learningId": "learn-github-loft-sh-vcluster",
-    "contentHash": "8b2bf43a449b63bbe8737302e2824019a1600abc84125ef575899256a2af7944",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-3SOA",
-    "timestamp": "2026-12-11T07:03:46.666Z",
-    "repository": "openziti/zrok",
-    "learningId": "learn-github-openziti-zrok",
-    "contentHash": "e2e72b2517940e3403b98572c5e63d0c17dc254fc9d610a6c5714310013b1dce",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-3UP7",
     "timestamp": "2026-12-11T07:03:49.291Z",
     "repository": "doobidoo/mcp-memory-service",
@@ -7490,6 +7460,36 @@
     "repository": "cilium/cilium",
     "learningId": "learn-github-cilium-cilium",
     "contentHash": "336a19d8179d63d76d64a2e1b99d4f334d0fca75cd5fac33d34ac769e786fc0a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-UNL1",
+    "timestamp": "2026-12-12T23:04:07.141Z",
+    "repository": "facebook/grog3d",
+    "learningId": "learn-huggingface-facebook-grog3d",
+    "contentHash": "4db6936d40fe26142a846294d8716d199b9644aad15a004ed7ee3a353daf1945",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-UV6U",
+    "timestamp": "2026-12-12T23:04:16.998Z",
+    "repository": "modelcontextprotocol/kotlin-sdk",
+    "learningId": "learn-github-modelcontextprotocol-kotlin-sdk",
+    "contentHash": "27ee7088d510b728ab8ba9eab0d1756348b4379670b57224aabfa04fd065e736",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

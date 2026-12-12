@@ -5928,3 +5928,7 @@ https://github.com/ShayanAbbas1/dbdelve
 # --- Automatically Discovered by AI Scout Engine [2026-12-12T21:17:58.981Z] ---
 # [HUGGINGFACE-AI-MODELS] SteelmanLabs/Dexter-1-0.8B (2654 score) - Verified Hugging Face Model: SteelmanLabs/Dexter-1-0.8B (203 likes, 624 download
 https://huggingface.co/SteelmanLabs/Dexter-1-0.8B
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-12T23:04:00.339Z] ---
+# [HUGGINGFACE-AI-MODELS] facebook/grog3d (2875 score) - Verified Hugging Face Model: facebook/grog3d (240 likes, 475 downloads)
+https://huggingface.co/facebook/grog3d

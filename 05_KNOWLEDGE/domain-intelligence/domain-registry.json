@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T22:54:40.523Z",
-  "total_records": 3952,
+  "last_updated": "2026-12-12T23:04:49.968Z",
+  "total_records": 3955,
   "domains": {
     "A": {
       "total": 40,
@@ -114,7 +114,7 @@
       ]
     },
     "D": {
-      "total": 1341,
+      "total": 1344,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1456,7 +1456,10 @@
         "DOM-D-BF4D2978",
         "domain_intelligence-research-knowledge-intelligence-steelmanlabs-dexter-1-0-8b-core-invariants",
         "DOM-D-56C4E85B",
-        "domain_intelligence-research-knowledge-intelligence-hf-steelmanlabs-dexter-1-0-8b-learnings-core-inv"
+        "domain_intelligence-research-knowledge-intelligence-hf-steelmanlabs-dexter-1-0-8b-learnings-core-inv",
+        "domain_intelligence-research-knowledge-intelligence-facebook-grog3d-core-invariants",
+        "DOM-D-0EEB89B7",
+        "domain_intelligence-research-knowledge-intelligence-hf-facebook-grog3d-learnings-core-invariants"
       ]
     },
     "E": {
@@ -19602,8 +19605,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "217e7a751c46f427951d84376e13799ad5f16da7e6570d8449badee13164fecf",
-      "created_at": "2026-12-12T22:06:27.980Z"
+      "content_hash": "0192fade1c2368551c6f29847e797d7412474156ac49d9cace5bb1fbf78f23f0",
+      "created_at": "2026-12-12T23:04:49.968Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -23984,8 +23987,8 @@
       "title": "Architecture Intelligence: modelcontextprotocol/kotlin-sdk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-modelcontextprotocol-kotlin-sdk-architecture-intelligence-modelcontextprotocol-k.md",
       "repository": "modelcontextprotocol/kotlin-sdk",
-      "content_hash": "3811b3da9e6586958d6fd321e289be277ea4689d51e5c101abedf4413c368034",
-      "created_at": "2026-12-11T07:29:03.740Z"
+      "content_hash": "5bde5d12b124fbffaffa8ea354750819ae1d1c40bf5cf10eaefcd799e6a3a66d",
+      "created_at": "2026-12-12T23:04:17.600Z"
     },
     "domain_intelligence-architecture-intelligence-modelcontextprotocol-kotlin-sdk-learnings-core-invaria": {
       "record_id": "domain_intelligence-architecture-intelligence-modelcontextprotocol-kotlin-sdk-learnings-core-invaria",
@@ -23993,8 +23996,8 @@
       "title": "Architecture Intelligence: modelcontextprotocol-kotlin-sdk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-modelcontextprotocol-kotlin-sdk-learnings-architecture-intelligence-modelcontext.md",
       "repository": "modelcontextprotocol-kotlin-sdk-learnings",
-      "content_hash": "fc55d3a740d781af5e6ff00b1fad77514c1722d97dc07406c1efd8f035707252",
-      "created_at": "2026-12-11T07:29:14.567Z"
+      "content_hash": "42ac1181a529c67ccb42ccfff426d6f7ac129721f0984454e96c83b6066f077d",
+      "created_at": "2026-12-12T23:04:47.715Z"
     },
     "domain_intelligence-architecture-intelligence-materializeinc-materialize-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-materializeinc-materialize-learnings-core-invariants",
@@ -69770,6 +69773,66 @@
       "repository": "vasu-devs-justhireme-learnings",
       "content_hash": "d99383fca5106cd3e2ecfc05c5e1d6be527a4f12088c4458b3b756e6e9ee4cbc",
       "created_at": "2026-12-12T22:06:24.936Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-facebook-grog3d-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-facebook-grog3d-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: facebook/grog3d Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-grog3d-research-knowledge-intelligence-facebook-grog3d-core-invarian.md",
+      "repository": "facebook/grog3d",
+      "content_hash": "9ff6dcde00831724a082fb0e2e73a4ccdf6153477aedc8efa9ac4b30e5d27f08",
+      "created_at": "2026-12-12T23:04:07.438Z"
+    },
+    "DOM-D-0EEB89B7": {
+      "record_id": "DOM-D-0EEB89B7",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): facebook/grog3d",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-facebook-grog3d-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/facebook/grog3d](https://huggingface.co/facebook/grog3d))  \n> **Source Version**: `hf-facebook-`  \n> **License**: Open-Source  \n> **Synthesized By**: zero-clo",
+      "content_hash": "2ca39e5e78e5eff7b75440b3daed69d85d6d3a7107e2b12cd6d2772a07e80b0b",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-facebook-grog3d-learnings.md`  \n> **Source**: huggingface ([https://huggingface.c -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-facebook-grog3d-learnings.md`  \n> **Source**: huggingface ([https://huggingface.c",
+      "provenance": {
+        "source_uri": "project://hf-facebook-grog3d/hf-facebook-grog3d-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T23:04:20.992Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-facebook-grog3d)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-facebook-grog3d"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-12T23:04:44.831Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-facebook-grog3d-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-facebook-grog3d-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-facebook-grog3d-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-grog3d-learnings-research-knowledge-intelligence-hf-facebook-grog3d-.md",
+      "repository": "hf-facebook-grog3d-learnings",
+      "content_hash": "8baf9cff97b4fdf5775e0feca88c886496b40c2ccfa1b3ca24d8596e5287c95e",
+      "created_at": "2026-12-12T23:04:45.343Z"
     }
   }
 }

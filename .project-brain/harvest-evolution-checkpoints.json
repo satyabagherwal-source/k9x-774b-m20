@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T22:54:41.305Z",
+  "last_updated": "2026-12-12T23:04:50.213Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-12T22:54:38.099Z",
@@ -13,7 +13,7 @@
       "staged_for_review": 1
     },
     "zleap-ai-sag-learnings.md": {
-      "processed_at": "2026-12-12T22:06:25.856Z",
+      "processed_at": "2026-12-12T23:04:48.254Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -948,7 +948,7 @@
       "staged_for_review": 1
     },
     "modelcontextprotocol-kotlin-sdk-learnings.md": {
-      "processed_at": "2026-12-11T07:29:12.643Z",
+      "processed_at": "2026-12-12T23:04:46.886Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4811,9 +4811,14 @@
       "processed_at": "2026-12-12T22:06:22.691Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "hf-facebook-grog3d-learnings.md": {
+      "processed_at": "2026-12-12T23:04:44.878Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 10236,
-  "total_canonical_promoted": 921,
-  "total_staged_for_review": 7585
+  "total_dossiers_evaluated": 10239,
+  "total_canonical_promoted": 922,
+  "total_staged_for_review": 7587
 }

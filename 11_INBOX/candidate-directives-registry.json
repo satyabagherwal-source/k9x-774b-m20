@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T22:54:40.233Z",
+  "last_updated": "2026-12-12T23:04:48.240Z",
   "directives": [
     {
       "id": "CD-001",
@@ -140810,6 +140810,37 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-53CEB2-requirements-replace-orjson-with-meteorj.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-UVF1",
+      "directive_title": "serve SEP-2640 skills",
+      "source_repo": "modelcontextprotocol/kotlin-sdk",
+      "source_commit": "59fa923f",
+      "staged_file": "11_INBOX/candidate-directives/CD-UVF1-serve-sep-2640-skills.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-VIMO",
+      "directive_title": "server): serve SEP-2640 skills",
+      "source_repo": "modelcontextprotocol-kotlin-sdk-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VIMO-server-serve-sep-2640-skills.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-8A91A7",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8A91A7-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-12"
     }
   ]

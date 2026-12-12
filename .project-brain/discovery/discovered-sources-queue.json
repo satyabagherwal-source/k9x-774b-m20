@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-12T22:43:21.287Z",
+  "updated_at": "2026-12-12T23:04:44.940Z",
   "stats": {
-    "total_discovered": 17712,
-    "approved_pending_harvest": 16846,
+    "total_discovered": 17713,
+    "approved_pending_harvest": 16847,
     "harvested_count": 0,
     "rejected_count": 866,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16789,
+      "COMMUNITY_AND_EXPERT": 16790,
       "OFFICIAL_DOCUMENTATION": 531,
       "STANDARDS_AND_SPECIFICATIONS": 221,
       "ENGINEERING_BLOGS": 9,
@@ -383632,6 +383632,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
         "fileName": "matrixorigin-matrixone-learnings.md"
+      }
+    },
+    "SRC-B1920E1F4E1F": {
+      "id": "SRC-B1920E1F4E1F",
+      "url": "https://huggingface.co/facebook/grog3d",
+      "title": "https://huggingface.co/facebook/grog3d",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T23:04:44.939Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-facebook-grog3d-learnings.md",
+        "fileName": "hf-facebook-grog3d-learnings.md"
       }
     }
   }

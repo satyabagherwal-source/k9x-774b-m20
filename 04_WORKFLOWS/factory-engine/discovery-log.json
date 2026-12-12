@@ -24076,5 +24076,17 @@
     "downloads": 624,
     "qualityScore": 2654,
     "discoveredAt": "2026-12-12T21:15:50.626Z"
+  },
+  {
+    "name": "facebook/grog3d",
+    "fullName": "facebook/grog3d",
+    "url": "https://huggingface.co/facebook/grog3d",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: facebook/grog3d (240 likes, 475 downloads)",
+    "likes": 240,
+    "downloads": 475,
+    "qualityScore": 2875,
+    "discoveredAt": "2026-12-12T23:01:52.452Z"
   }
 ]

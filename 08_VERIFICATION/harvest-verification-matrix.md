@@ -18526,3 +18526,6 @@
 | `CYCLE-20261212-3JAI` | `2026-12-12T22:43:01.866Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13764` | Yes (`13397a9e...`) |
 | `CYCLE-20261212-3SIM` | `2026-12-12T22:43:13.822Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13765` | Yes (`367def20...`) |
 | `CYCLE-20261212-IB9V` | `2026-12-12T22:54:31.315Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13766` | Yes (`336a19d8...`) |
+| `CYCLE-20261212-UNL1` | `2026-12-12T23:04:07.141Z` | `facebook/grog3d` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-grog3d-learnings.md` | Yes (`4db6936d...`) |
+| `CYCLE-20261212-UV6U` | `2026-12-12T23:04:16.998Z` | `modelcontextprotocol/kotlin-sdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13767` | Yes (`27ee7088...`) |
+| `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T23:04:44.878Z` | `hf-facebook-grog3d` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-0EEB89B7` [Domain D] | Yes (`2ca39e5e...`) |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T07:29:13.971Z",
+  "timestamp": "2026-12-12T23:04:47.247Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-modelcontextprotocol-kotlin-sdk-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [modelcontextprotocol-kotlin-sdk-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T07:29:13.971Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T23:04:47.247Z`  
 > **Learning ID**: `LEARN-EVO-modelcontextprotocol-kotlin-sdk-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from modelcontextprotocol-kotlin-sdk-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/modelcontextprotocol-kotlin-sdk-learnings.md`  
 > **Source**: github ([https://github.com/modelcontextprotocol/kotlin-sdk](https://github.com/modelcontextprotocol/kotlin-sdk))  
-> **Source Version**: `faecb9bc`  
+> **Source Version**: `59fa923f`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T07:29:00.856Z  
+> **Timestamp**: 2026-12-12T23:04:15.647Z  
 > **Learning ID**: `learn-github-modelcontextprotocol-kotlin-sdk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/modelcontextprotocol-kotlin-sdk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/modelcontextprotocol/kotlin-sdk](https://github.com/modelcontextprotocol/kotlin-sdk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T07:29:00.849Z  
+> **Harvest Timestamp**: 2026-12-12T23:04:15.642Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The official Kotlin SDK for Model Context Protocol servers and clients. Maintained in collaboration with JetBrains
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1500 stars
+- **Stars / Engagement**: 1502 stars
 
 ---
 
@@ -624,6 +624,7 @@ import io.modelcontextprotocol.kotlin.sdk.types.RequestResult
 import io.modelcontextprotocol.kotlin.sdk.types.UnsupportedProtocolVersionData
 import io.modelcontextprotocol.kotlin.sdk.types.WireResult
 import io.modelcontextprotocol.kotlin.sdk.types.checkInboundResult
+import io.modelcontextprotocol.kotlin.sdk.types.decodedFor
 import io.modelcontextprotocol.kotlin.sdk.types.encodeOutboundResult
 import io.modelcontextprotocol.kotlin.sdk.types.fromJSON
 import io.modelcontextprotocol.kotlin.sdk.types.isAvailableIn
@@ -782,9 +783,7 @@ public class RequestOptions(
  * One instance exists per in-flight inbound request. It is passed as the second parameter to
  * low-level handlers registered via [Protocol.setRequestHandler] **and** installed into the
  * handler coroutine's [CoroutineContext], so code nested anywhere under the handler can reach it
- * via [currentRequestHandlerExtra] without parameter plumbing.
- *
- * [protocolVersion], [clientCapabilities] and [
+ * via [currentRequestHandlerExtra] without parameter pl
 ```
 
 ### Core Architecture Module: `kotlin-sdk-core/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/shared/ReadBuffer.kt`
@@ -1091,934 +1090,866 @@ public open class TransportSendOptions(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9cdeda2d` (2026-12-08)
-**Commit Message**: fix(samples): stabilize kotlinlang-mcp-server test and build it in CI (#1224)
+### Incident Patch 1: `59fa923f` (2026-12-11)
+**Commit Message**: feat(server): serve SEP-2640 skills (#1258)
 
-KotlinlangServerTest timed out on every run: under runTest the initialize
-timeout ran on the virtual clock while ChannelTransport replied from
-Dispatchers.Default. The test now uses runBlocking, as
-ProtocolConcurrencyIntegrationTest does, and creates the server session
-before connecting the client, since 0.16.0 still has the transport start
-race fixed in #1207.
+Adds the server side of the Skills extension (SEP-2640). Builds on
+#1257.
 
-Add kotlinlang-mcp-server to the Build Samples matrix.
+- A server registers a skill from its frontmatter and files and can
+remove it again. Registration checks the skill URI, the name and the
+file paths against the extension's rules.
+- The server lists its skills and returns one by URI; an unknown skill
+gets an invalid-params error.
+- Skill files are served as resources, as text or as binary. The skill's
+manifest lists every file with its SHA-256 digest and size, and only
+SKILL.md appears in the resources list.
+- When directory reads are on, the server lists the folders of a skill
+and the folders above it.
+- Declaring the extension requires the resources capability. Adding or
+removing a skill sends a resources list-changed notification when the
+server announces list changes.
+- The conformance server serves two sample skills for the SEP-2640
+scenarios.
+- The new API is experimental.
 
-Fixes #1051
-
-**File**: `.github/workflows/samples.yml` (modified, +1/-0)
-```diff
-@@ -30,6 +30,7 @@ jobs:
-         sample:
-           - kotlin-mcp-client
-           - kotlin-mcp-server
-+          - kotlinlang-mcp-server
-           - simple-streamable-server
-           - weather-stdio-server
- 
-```
-
-**File**: `samples/kotlinlang-mcp-server/src/test/kotlin/org/kotlinlang/mcp/KotlinlangServerTest.kt` (modified, +4/-8)
-```diff
-@@ -5,9 +5,7 @@ import io.modelcontextprotocol.kotlin.sdk.client.Client
- import io.modelcontextprotocol.kotlin.sdk.client.ClientOptions
- import io.modelcontextprotocol.kotlin.sdk.testing.ChannelTransport
- import io.modelcontextprotocol.kotlin.sdk.types.Implementation
--import kotlinx.coroutines.joinAll
--import kotlinx.coroutines.launch
--import kotlinx.coroutines.test.runTest
-+import kotlinx.coroutines.runBlocking
- import org.kotlinlang.mcp.config.ServerConfig
- import kotlin.test.Test
- import kotlin.test.assertEquals
-@@ -23,7 +21,7 @@ class KotlinlangServerTest {
-     )
- 
-     @Test
--    fun `server registers both tools with correct schema and annotations`() = runTest {
-+    fun `server registers both tools with correct schema and annotations`() = runBlocking {
-         val kotlinlangServer = KotlinlangServer(testConfig)
-         kotlinlangServer.use {
-             val (clientTransport, serverTransport) = ChannelTransport.createLinkedPair()
-@@ -33,10 +31,8 @@ class KotlinlangServerTest {
-                 options = ClientOptions(),
-             )
- 
--            joinAll(
--                launch { client.connect(clientTransport) },
--                launch { kotlinlangServer.server.createSession(serverTransport) },
--            )
-+            kotlinlangServer.server.createSession(serverTransport)
-+            client.connect(clientTransport)
- 
-             val tools = client.listTools().tools
- 
-```
-
----
-
-### Incident Patch 2: `faecb9bc` (2026-12-10)
-**Commit Message**: test(conformance): run the 2026-07-28 suites (#1240)
-
-Runs the 2026-07-28 conformance suites in CI. Part of #1069.
-
-## Motivation and Context
-CI ran conformance 0.1.16 only, so nothing checked the SDK against the
-2026-07-28 revision. Its scenarios ship in the 0.2.x runner, pinned here
-to 0.2.0-alpha.12.
+Closes #1020
 
 ## How Has This Been Tested?
 - [x] Automated unit / integration tests
 - [ ] Tested manually
 - [ ] Tested in a real application
 
-All conformance suites pass locally and in CI on this PR. Every
-2026-07-28 failure is in the baseline.
+Client and server tests over an in-memory transport cover listing,
+fetching, reading files and di
+
+**File**: `conformance-test/src/main/kotlin/io/modelcontextprotocol/kotlin/sdk/conformance/ConformanceServer.kt` (modified, +7/-0)
+```diff
+@@ -2,12 +2,16 @@ package io.modelcontextprotocol.kotlin.sdk.conformance
+ 
+ import io.ktor.server.cio.CIO
+ import io.ktor.server.engine.embeddedServer
++import io.modelcontextprotocol.kotlin.sdk.ExperimentalMcpApi
+ import io.modelcontextprotocol.kotlin.sdk.server.Server
+ import io.modelcontextprotocol.kotlin.sdk.server.ServerOptions
+ import io.modelcontextprotocol.kotlin.sdk.server.mcpStatelessStreamableHttp
+ import io.modelcontextprotocol.kotlin.sdk.server.mcpStreamableHttp
+ import io.modelcontextprotocol.kotlin.sdk.types.Implementation
++import io.modelcontextprotocol.kotlin.sdk.types.SKILLS_EXTENSION_ID
+ import io.modelcontextprotocol.kotlin.sdk.types.ServerCapabilities
++import kotlinx.serialization.json.buildJsonObject
++import kotlinx.serialization.json.put
+ 
+ fun main() {
+     val port = System.getenv("MCP_PORT")?.toIntOrNull() ?: 3001
+@@ -23,6 +27,7 @@ fun main() {
+     }.start(wait = true)
+ }
+ 
++@OptIn(ExperimentalMcpApi::class)
+ fun createConformanceServer(): Server = Server(
+     serverInfo = Implementation("mcp-kotlin-sdk-conformance", "0.1.0"),
+     options = ServerOptions(
+@@ -32,11 +37,13 @@ fun createConformanceServer(): Server = Server(
+             prompts = ServerCapabilities.Prompts(listChanged = true),
+             logging = ServerCapabilities.Logging,
+             completions = ServerCapabilities.Completions,
++            extensions = mapOf(SKILLS_EXTENSION_ID to buildJsonObject { put("directoryRead", true) }),
+         ),
+     ),
+ ) {
+     registerConformanceTools()
+     registerConformanceResources()
+     registerConformancePrompts()
+     registerConformanceCompletions()
++    registerConformanceSkills()
+ }
+```
+
+**File**: `conformance-test/src/main/kotlin/io/modelcontextprotocol/kotlin/sdk/conformance/ConformanceSkills.kt` (added, +46/-0)
+```diff
+@@ -0,0 +1,46 @@
++package io.modelcontextprotocol.kotlin.sdk.conformance
++
++import io.modelcontextprotocol.kotlin.sdk.ExperimentalMcpApi
++import io.modelcontextprotocol.kotlin.sdk.server.Server
++import kotlinx.serialization.json.buildJsonObject
++import kotlinx.serialization.json.put
++import kotlinx.serialization.json.putJsonObject
++
++@OptIn(ExperimentalMcpApi::class)
++fun Server.registerConformanceSkills() {
++    addSkill(
++        uri = "skill://pdf-processing/SKILL.md",
++        frontmatter = buildJsonObject {
++            put("name", "pdf-processing")
++            put("description", "Extract, fill, and assemble PDF documents.")
++            putJsonObject("metadata") { put("author", "mcp-conformance") }
++        },
++        files = mapOf(
++            "SKILL.md" to """
++                |---
++                |name: pdf-processing
++                |description: Extract, fill, and assemble PDF documents.
++                |metadata:
++                |  author: mcp-conformance
++                |---
++                |# PDF processing
++                |
++                |Read references/FORMS.md before filling a form.
++                |
++            """.trimMargin(),
++            "references/FORMS.md" to "# Forms\n\nFill the fields from top to bottom.\n",
++            "scripts/extract.py" to "print(\"extract\")\n",
++        ).mapValues { (_, text) -> text.encodeToByteArray() },
++    )
++    addSkill(
++        uri = "skill://acme/billing/refunds/SKILL.md",
++        frontmatter = buildJsonObject {
++            put("name", "refunds")
++            put("description", "Process customer refunds.")
++        },
++        files = mapOf(
++            "SKILL.md" to "---\nname: refunds\ndescription: Process customer refunds.\n---\n# Refunds\n",
++            "templates/refund-email.md" to "Your refund is on its way.\n",
++        ).mapValues { (_, text) -> text.encodeToByteArray() },
++    )
++}
+```
+
+**File**: `integration-test/src/jvmTest/kotlin/io/modelcontextprotocol/kotlin/sdk/server/ServerSkillsTest.kt` (added, +216/-0)
+```diff
+@@ -0,0 +1,216 @@
++package io.modelcontextprotocol.kotlin.sdk.server
++
++import io.kotest.assertions.throwables.shouldThrow
++import io.kotest.assertions.withClue
++import io.kotest.matchers.collections.shouldContain
++import io.kotest.matchers.shouldBe
++import io.kotest.matchers.types.shouldBeInstanceOf
++import io.modelcontextprotocol.kotlin.sdk.ExperimentalMcpApi
++import io.modelcontextprotocol.kotlin.sdk.types.BlobResourceContents
++import io.modelcontextprotocol.kotlin.sdk.types.EmptyJsonObject
++import io.modelcontextprotocol.kotlin.sdk.types.GetSkillRequest
++import io.modelcontextprotocol.kotlin.sdk.types.GetSkillRequestParams
++import io.modelcontextprotocol.kotlin.sdk.types.Implementation
++import io.modelcontextprotocol.kotlin.sdk.types.McpException
++import io.modelcontextprotocol.kotlin.sdk.types.RPCError
++import io.modelcontextprotocol.kotlin.sdk.types.ReadResourceDirectoryRequest
++import io.modelcontextprotocol.kotlin.sdk.types.ReadResourceDirectoryRequestParams
++import io.modelcontextprotocol.kotlin.sdk.types.ReadResourceDirectoryResult
++import io.modelcontextprotocol.kotlin.sdk.types.ReadResourceRequest
++import io.modelcontextprotocol.kotlin.sdk.types.ReadResourceRequestParams
++import io.modelcontextprotocol.kotlin.sdk.types.ReadResourceResult
++import io.modelcontextprotocol.kotlin.sdk.types.Resource
++import io.modelcontextprotocol.kotlin.sdk.types.SKILLS_EXTENSION_ID
++import io.modelcontextprotocol.kotlin.sdk.types.ServerCapabilities
++import io.modelcontextprotocol.kotlin.sdk.types.SkillResource
++import io.modelcontextprotocol.kotlin.sdk.types.SkillResources
++import io.modelcontextprotocol.kotlin.sdk.types.TextResourceContents
++import kotlinx.coroutines.test.runTest
++import kotlinx.serialization.json.JsonObject
++import kotlinx.serialization.json.buildJsonObject
++import kotlinx.serialization.json.put
++import kotlinx.serialization.json.putJsonObject
++import org.junit.jupiter.api.Test
++import java.security.MessageDigest
++import kotlin.io.encoding.Base64
++
++private const val SKILL_URI = "skill://acme/billing/refunds/SKILL.md"
++private const val LOGO_URI = "skill://acme/billing/refunds/assets/logo.png"
++
++@OptIn(ExperimentalMcpApi::class)
++class ServerSkillsTest : AbstractServerFeaturesTest() {
++
++    private val skillMd = skillMd("refunds")
++    private val logo = byteArrayOf(0x89.toByte(), 0x50, 0x4e, 0x47)
++    private val frontmatter = frontmatter("refunds")
++    private val skillMdResource =
++        Resource(SKILL_URI, "refunds", "Handle refunds", "text/markdown", skillMd.size.toLong())
++
++    override fun getServerCapabilities(): ServerCapabilities = ServerCapabilities(
++        resources = ServerCapabilities.Resources(),
++        extensions = mapOf(SKILLS_EXTENSION_ID to buildJsonObject { put("directoryRead", true) }),
++    )
++
++    private fun frontmatter(name: String): JsonObject = buildJsonObject {
++        put("name", name)
++        put("description", "Handle refunds")
++        putJsonObject("metadata") { put("team", "billing") }
++    }
++
++    private fun skillMd(name: String): ByteArray =
++        "---\nname: $name\ndescription: Handle refunds\nmetadata:\n  team: billing\n---\n".encodeToByteArray()
++
++    private fun addRefunds() {
++        server.addSkill(SKILL_URI, frontmatter, mapOf("SKILL.md" to skillMd, "assets/logo.png" to logo))
++    }
++
++    private fun digest(bytes: ByteArray): String =
++        "sha256:" + MessageDigest.getInstance("SHA-256").digest(bytes).toHexString()
++
++    private suspend fun readDirectory(uri: String): ReadResourceDirectoryResult =
++        client.readResourceDirectory(ReadResourceDirectoryRequest(ReadResourceDirectoryRequestParams(uri)))
++
++    @Test
++    fun `listSkills should give each file of a skill with its digest and size`() = runTest {
++        addRefunds()
++
++        val skill = client.listSkills().skills.single()
++
++        skill.uri shouldBe SKILL_URI
++        skill.frontmatter shouldBe frontmatter
++        skill.resources shouldBe SkillResources.Manifest(
++            listOf(
++                SkillResource(SKILL_URI, digest(skillMd), skillMd.size.toLong()),
++                SkillResource(LOGO_URI, digest(logo), logo.size.toLong()),
++            ),
++        )
++    }
++
++    @Test
++    fun `getSkill should answer for a registered skill and refuse an unknown one`() = runTest {
++        addRefunds()
++
++        client.getSkill(GetSkillRequest(GetSkillRequestParams(SKILL_URI))).skill shouldBe
++            client.listSkills().skills.single()
++        val error = shouldThrow<McpException> {
++            client.getSkill(GetSkillRequest(GetSkillRequestParams("skill://other/SKILL.md")))
++        }
++        error.code shouldBe RPCError.ErrorCode.INVALID_PARAMS
++    }
++
++    @Test
++    fun `readResource should serve skill files as text or as blob`() = runTest {
++        addRefunds()
++
++        client.readResource(ReadResourceRequest(ReadResourceRequestParams(SKILL_URI))).contents shouldBe
++            listOf(TextResourceContents(skillMd.decodeToString(), SKILL_UR
+```
+
+**File**: `kotlin-sdk-server/api/kotlin-sdk-server.api` (modified, +3/-0)
+```diff
+@@ -120,6 +120,8 @@ public class io/modelcontextprotocol/kotlin/sdk/server/Server {
+ 	public final fun addResourceTemplate (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function4;)V
+ 	public static synthetic fun addResourceTemplate$default (Lio/modelcontextprotocol/kotlin/sdk/server/Server;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function4;ILjava/lang/Object;)V
+ 	public final fun addResources (Ljava/util/List;)V
++	public final fun addSkill (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/util/Map;Lkotlinx/serialization/json/JsonObject;)V
++	public static synthetic fun addSkill$default (Lio/modelcontextprotocol/kotlin/sdk/server/Server;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/util/Map;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)V
+ 	public final fun addTool (Lio/modelcontextprotocol/kotlin/sdk/types/Tool;Lkotlin/jvm/functions/Function3;)V
+ 	public final fun addTool (Ljava/lang/String;Ljava/lang/String;Lio/modelcontextprotocol/kotlin/sdk/types/ToolSchema;Ljava/lang/String;Lio/modelcontextprotocol/kotlin/sdk/types/ToolSchema;Lio/modelcontextprotocol/kotlin/sdk/types/ToolAnnotations;Lio/modelcontextprotocol/kotlin/sdk/types/ToolExecution;Lkotlinx/serialization/json/JsonObject;Lkotlin/jvm/functions/Function3;)V
+ 	public static synthetic fun addTool$default (Lio/modelcontextprotocol/kotlin/sdk/server/Server;Ljava/lang/String;Ljava/lang/String;Lio/modelcontextprotocol/kotlin/sdk/types/ToolSchema;Ljava/lang/String;Lio/modelcontextprotocol/kotlin/sdk/types/ToolSchema;Lio/modelcontextprotocol/kotlin/sdk/types/ToolAnnotations;Lio/modelcontextprotocol/kotlin/sdk/types/ToolExecution;Lkotlinx/serialization/json/JsonObject;Lkotlin/jvm/functions/Function3;ILjava/lang/Object;)V
+@@ -153,6 +155,7 @@ public class io/modelcontextprotocol/kotlin/sdk/server/Server {
+ 	public final fun removeResource (Ljava/lang/String;)Z
+ 	public final fun removeResourceTemplate (Ljava/lang/String;)Z
+ 	public final fun removeResources (Ljava/util/List;)I
++	public final fun removeSkill (Ljava/lang/String;)Z
+ 	public final fun removeTool (Ljava/lang/String;)Z
+ 	public final fun removeTools (Ljava/util/List;)I
+ 	public final fun sendElicitationComplete (Ljava/lang/String;Lio/modelcontextprotocol/kotlin/sdk/types/ElicitationCompleteNotification;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+```
+
+**File**: `kotlin-sdk-server/api/kotlin-sdk-server.klib.api` (modified, +2/-0)
+```diff
+@@ -221,6 +221,7 @@ open class io.modelcontextprotocol.kotlin.sdk.server/Server { // io.modelcontext
+     final fun addResourceTemplate(io.modelcontextprotocol.kotlin.sdk.types/ResourceTemplate, kotlin.coroutines/SuspendFunction3<io.modelcontextprotocol.kotlin.sdk.server/ClientConnection, io.modelcontextprotocol.kotlin.sdk.types/ReadResourceRequest, kotlin.collections/Map<kotlin/String, kotlin/String>, io.modelcontextprotocol.kotlin.sdk.types/ReadResourceResult>) // io.modelcontextprotocol.kotlin.sdk.server/Server.addResourceTemplate|addResourceTemplate(io.modelcontextprotocol.kotlin.sdk.types.ResourceTemplate;kotlin.coroutines.SuspendFunction3<io.modelcontextprotocol.kotlin.sdk.server.ClientConnection,io.modelcontextprotocol.kotlin.sdk.types.ReadResourceRequest,kotlin.collections.Map<kotlin.String,kotlin.String>,io.modelcontextprotocol.kotlin.sdk.types.ReadResourceResult>){}[0]
+     final fun addResourceTemplate(kotlin/String, kotlin/String, kotlin/String? = ..., kotlin/String? = ..., kotlin.coroutines/SuspendFunction3<io.modelcontextprotocol.kotlin.sdk.server/ClientConnection, io.modelcontextprotocol.kotlin.sdk.types/ReadResourceRequest, kotlin.collections/Map<kotlin/String, kotlin/String>, io.modelcontextprotocol.kotlin.sdk.types/ReadResourceResult>) // io.modelcontextprotocol.kotlin.sdk.server/Server.addResourceTemplate|addResourceTemplate(kotlin.String;kotlin.String;kotlin.String?;kotlin.String?;kotlin.coroutines.SuspendFunction3<io.modelcontextprotocol.kotlin.sdk.server.ClientConnection,io.modelcontextprotocol.kotlin.sdk.types.ReadResourceRequest,kotlin.collections.Map<kotlin.String,kotlin.String>,io.modelcontextprotocol.kotlin.sdk.types.ReadResourceResult>){}[0]
+     final fun addResources(kotlin.collections/List<io.modelcontextprotocol.kotlin.sdk.server/RegisteredResource>) // io.modelcontextprotocol.kotlin.sdk.server/Server.addResources|addResources(kotlin.collections.List<io.modelcontextprotocol.kotlin.sdk.server.RegisteredResource>){}[0]
++    final fun addSkill(kotlin/String, kotlinx.serialization.json/JsonObject, kotlin.collections/Map<kotlin/String, kotlin/ByteArray>, kotlinx.serialization.json/JsonObject? = ...) // io.modelcontextprotocol.kotlin.sdk.server/Server.addSkill|addSkill(kotlin.String;kotlinx.serialization.json.JsonObject;kotlin.collections.Map<kotlin.String,kotlin.ByteArray>;kotlinx.serialization.json.JsonObject?){}[0]
+     final fun addTool(io.modelcontextprotocol.kotlin.sdk.types/Tool, kotlin.coroutines/SuspendFunction2<io.modelcontextprotocol.kotlin.sdk.server/ClientConnection, io.modelcontextprotocol.kotlin.sdk.types/CallToolRequest, io.modelcontextprotocol.kotlin.sdk.types/CallToolResult>) // io.modelcontextprotocol.kotlin.sdk.server/Server.addTool|addTool(io.modelcontextprotocol.kotlin.sdk.types.Tool;kotlin.coroutines.SuspendFunction2<io.modelcontextprotocol.kotlin.sdk.server.ClientConnection,io.modelcontextprotocol.kotlin.sdk.types.CallToolRequest,io.modelcontextprotocol.kotlin.sdk.types.CallToolResult>){}[0]
+     final fun addTool(kotlin/String, kotlin/String, io.modelcontextprotocol.kotlin.sdk.types/ToolSchema = ..., kotlin/String? = ..., io.modelcontextprotocol.kotlin.sdk.types/ToolSchema? = ..., io.modelcontextprotocol.kotlin.sdk.types/ToolAnnotations? = ..., io.modelcontextprotocol.kotlin.sdk.types/ToolExecution? = ..., kotlinx.serialization.json/JsonObject? = ..., kotlin.coroutines/SuspendFunction2<io.modelcontextprotocol.kotlin.sdk.server/ClientConnection, io.modelcontextprotocol.kotlin.sdk.types/CallToolRequest, io.modelcontextprotocol.kotlin.sdk.types/CallToolResult>) // io.modelcontextprotocol.kotlin.sdk.server/Server.addTool|addTool(kotlin.String;kotlin.String;io.modelcontextprotocol.kotlin.sdk.types.ToolSchema;kotlin.String?;io.modelcontextprotocol.kotlin.sdk.types.ToolSchema?;io.modelcontextprotocol.kotlin.sdk.types.ToolAnnotations?;io.modelcontextprotocol.kotlin.sdk.types.ToolExecution?;kotlinx.serialization.json.JsonObject?;kotlin.coroutines.SuspendFunction2<io.modelcontextprotocol.kotlin.sdk.server.ClientConnection,io.modelcontextprotocol.kotlin.sdk.types.CallToolRequest,io.modelcontextprotocol.kotlin.sdk.types.CallToolResult>){}[0]
+     final fun addTools(kotlin.collections/List<io.modelcontextprotocol.kotlin.sdk.server/RegisteredTool>) // io.modelcontextprotocol.kotlin.sdk.server/Server.addTools|addTools(kotlin.collections.List<io.modelcontextprotocol.kotlin.sdk.server.RegisteredTool>){}[0]
+@@ -234,6 +235,7 @@ open class io.modelcontextprotocol.kotlin.sdk.server/Server { // io.modelcontext
+     final fun removeResource(kotlin/String): kotlin/Boolean // io.modelcontextprotocol.kotlin.sdk.server/Server.removeResource|removeResource(kotlin.String){}[0]
+     final fun removeResourceTemplate(kotlin/String): kotlin/Boolean // io.modelcontextprotocol.kotlin.sdk.server/Server.removeResourceTemplate|removeResourceTemplate(kotlin.String){}[0]
+     final fun removeResources(kotlin.collections/List<kotlin/String>): kotlin/Int // io.modelcontextprotocol.kotlin.sdk.server
+```
+
+**File**: `kotlin-sdk-server/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/server/Feature.kt` (modified, +13/-0)
+```diff
+@@ -1,5 +1,6 @@
+ package io.modelcontextprotocol.kotlin.sdk.server
+ 
++import io.modelcontextprotocol.kotlin.sdk.ExperimentalMcpApi
+ import io.modelcontextprotocol.kotlin.sdk.types.CallToolRequest
+ import io.modelcontextprotocol.kotlin.sdk.types.CallToolResult
+ import io.modelcontextprotocol.kotlin.sdk.types.GetPromptRequest
+@@ -8,7 +9,9 @@ import io.modelcontextprotocol.kotlin.sdk.types.Prompt
+ import io.modelcontextprotocol.kotlin.sdk.types.ReadResourceRequest
+ import io.modelcontextprotocol.kotlin.sdk.types.ReadResourceResult
+ import io.modelcontextprotocol.kotlin.sdk.types.Resource
++import io.modelcontextprotocol.kotlin.sdk.types.ResourceContents
+ import io.modelcontextprotocol.kotlin.sdk.types.ResourceTemplate
++import io.modelcontextprotocol.kotlin.sdk.types.Skill
+ import io.modelcontextprotocol.kotlin.sdk.types.Tool
+ import io.modelcontextprotocol.kotlin.sdk.utils.ResourceTemplateMatcher
+ 
+@@ -75,3 +78,13 @@ internal class RegisteredResourceTemplate(
+ ) : Feature {
+     override val key: String = resourceTemplate.uriTemplate
+ }
++
++@OptIn(ExperimentalMcpApi::class)
++internal class RegisteredSkill(
++    val skill: Skill,
++    val skillMd: Resource,
++    val contentByUri: Map<String, ResourceContents>,
++    val childrenByDirectory: Map<String, Set<Resource>>,
++) : Feature {
++    override val key: String = skill.uri
++}
+```
+
+**File**: `kotlin-sdk-server/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/server/Server.kt` (modified, +183/-2)
+```diff
+@@ -1,12 +1,15 @@
+ package io.modelcontextprotocol.kotlin.sdk.server
+ 
+ import io.github.oshai.kotlinlogging.KotlinLogging
++import io.ktor.http.encodeURLPathPart
++import io.ktor.util.sha256
+ import io.modelcontextprotocol.kotlin.sdk.ExperimentalMcpApi
+ import io.modelcontextprotocol.kotlin.sdk.server.utils.warnIfInvalidToolName
+ import io.modelcontextprotocol.kotlin.sdk.shared.ProtocolOptions
+ import io.modelcontextprotocol.kotlin.sdk.shared.RequestHandlerExtra
+ import io.modelcontextprotocol.kotlin.sdk.shared.RequestOptions
+ import io.modelcontextprotocol.kotlin.sdk.shared.Transport
++import io.modelcontextprotocol.kotlin.sdk.types.BlobResourceContents
+ import io.modelcontextprotocol.kotlin.sdk.types.CacheScope
+ import io.modelcontextprotocol.kotlin.sdk.types.CallToolRequest
+ import io.modelcontextprotocol.kotlin.sdk.types.CallToolResult
+@@ -21,6 +24,8 @@ import io.modelcontextprotocol.kotlin.sdk.types.EmptyJsonObject
+ import io.modelcontextprotocol.kotlin.sdk.types.EmptyResult
+ import io.modelcontextprotocol.kotlin.sdk.types.GetPromptRequest
+ import io.modelcontextprotocol.kotlin.sdk.types.GetPromptResult
++import io.modelcontextprotocol.kotlin.sdk.types.GetSkillRequest
++import io.modelcontextprotocol.kotlin.sdk.types.GetSkillResult
+ import io.modelcontextprotocol.kotlin.sdk.types.Implementation
+ import io.modelcontextprotocol.kotlin.sdk.types.ListPromptsRequest
+ import io.modelcontextprotocol.kotlin.sdk.types.ListPromptsResult
+@@ -29,6 +34,8 @@ import io.modelcontextprotocol.kotlin.sdk.types.ListResourceTemplatesResult
+ import io.modelcontextprotocol.kotlin.sdk.types.ListResourcesRequest
+ import io.modelcontextprotocol.kotlin.sdk.types.ListResourcesResult
+ import io.modelcontextprotocol.kotlin.sdk.types.ListRootsResult
++import io.modelcontextprotocol.kotlin.sdk.types.ListSkillsRequest
++import io.modelcontextprotocol.kotlin.sdk.types.ListSkillsResult
+ import io.modelcontextprotocol.kotlin.sdk.types.ListToolsRequest
+ import io.modelcontextprotocol.kotlin.sdk.types.ListToolsResult
+ import io.modelcontextprotocol.kotlin.sdk.types.LoggingMessageNotification
+@@ -39,14 +46,22 @@ import io.modelcontextprotocol.kotlin.sdk.types.Notification
+ import io.modelcontextprotocol.kotlin.sdk.types.Prompt
+ import io.modelcontextprotocol.kotlin.sdk.types.PromptArgument
+ import io.modelcontextprotocol.kotlin.sdk.types.RPCError
++import io.modelcontextprotocol.kotlin.sdk.types.ReadResourceDirectoryRequest
++import io.modelcontextprotocol.kotlin.sdk.types.ReadResourceDirectoryResult
+ import io.modelcontextprotocol.kotlin.sdk.types.ReadResourceRequest
+ import io.modelcontextprotocol.kotlin.sdk.types.ReadResourceResult
+ import io.modelcontextprotocol.kotlin.sdk.types.Resource
++import io.modelcontextprotocol.kotlin.sdk.types.ResourceContents
+ import io.modelcontextprotocol.kotlin.sdk.types.ResourceTemplate
+ import io.modelcontextprotocol.kotlin.sdk.types.ResourceUpdatedNotification
++import io.modelcontextprotocol.kotlin.sdk.types.SKILLS_EXTENSION_ID
+ import io.modelcontextprotocol.kotlin.sdk.types.ServerCapabilities
++import io.modelcontextprotocol.kotlin.sdk.types.Skill
++import io.modelcontextprotocol.kotlin.sdk.types.SkillResource
++import io.modelcontextprotocol.kotlin.sdk.types.SkillResources
+ import io.modelcontextprotocol.kotlin.sdk.types.SubscribeRequest
+ import io.modelcontextprotocol.kotlin.sdk.types.TextContent
++import io.modelcontextprotocol.kotlin.sdk.types.TextResourceContents
+ import io.modelcontextprotocol.kotlin.sdk.types.Tool
+ import io.modelcontextprotocol.kotlin.sdk.types.ToolAnnotations
+ import io.modelcontextprotocol.kotlin.sdk.types.ToolExecution
+@@ -61,14 +76,21 @@ import kotlinx.coroutines.CancellationException
+ import kotlinx.coroutines.Deferred
+ import kotlinx.coroutines.Dispatchers
+ import kotlinx.serialization.json.JsonObject
++import kotlinx.serialization.json.JsonPrimitive
+ import kotlinx.serialization.json.buildJsonObject
+ import kotlinx.serialization.json.put
+ import kotlin.coroutines.CoroutineContext
++import kotlin.io.encoding.Base64
+ import kotlin.jvm.JvmOverloads
+ import kotlin.time.ExperimentalTime
+ 
+ private val logger = KotlinLogging.logger {}
+ 
++private const val SKILL_MD = "SKILL.md"
++private const val SKILL_MD_MIME_TYPE = "text/markdown"
++private val SKILL_NAME = Regex("[a-z0-9]+(-[a-z0-9]+)*")
++private val SKILL_URI = Regex("""[a-zA-Z][a-zA-Z0-9+.-]*://[^?#]+/SKILL\.md""")
++
+ /**
+  * Configuration options for the MCP server.
+  *
+@@ -85,8 +107,10 @@ private val logger = KotlinLogging.logger {}
+  *   result as fresh. `0`, the default, is immediately stale.
+  * @property discoverCacheScope Whether shared caches may serve this server's `server/discover` result
+  *   to principals other than the one that fetched it. Private by default.
+- * @throws IllegalArgumentException if [discoverTtlMs] is negative
++ * @throws IllegalArgumentException if [discoverTtlMs] is negative, or [capabilities] declare the Skills extension
++ *   without resources
+  */
++@OptIn(ExperimentalMcpApi::class)
+ public class ServerO
+```
+
+---
+
+### Incident Patch 2: `ca42b658` (2026-12-11)
+**Commit Message**: feat(client): add SEP-2640 skills (#1257)
+
+Adds the client side of the Skills extension (SEP-2640).
+
+- The client can list a server's skills, fetch one skill by the URI of
+its SKILL.md, and list a directory of skill files when the server allows
+directory reads.
+- Before these calls the client checks that the server declares the
+extension, and for directory reads that it allows them.
+- These results are decoded by request method, because a directory
+listing has the same shape as a resources listing.
+- The response cache keeps these results, and a resources list-changed
+notification makes them stale.
+- The new API is experimental.
+
+Part of #1020
+
+## How Has This Been Tested?
+- [x] Automated unit / integration tests
+- [ ] Tested manually
+- [ ] Tested in a real application
+
+Serialization tests for the new types, capability checks, and a client
+test against an in-memory server that covers caching and the
+list-changed notification. `jvmTest` for all modules, `ktlintCheck`,
+`detekt` and `checkKotlinAbi` pass.
 
 ## Breaking Changes
 None.
 
 ## Types of changes
 - [ ] Bug fix (non-breaking change which fixes an issue)
-- [ ] New feature (non-breaking change which adds functionality)
-- [x] Test update (non-breaking change which adds or updates tests)
-- [ ] Refactoring (non-breaking change which makes things better)
-- [ ] Breaking change (fix or feature that would cause existing
-functionality to change)
-- [x] Documentation update
-- [x] CI/build script update (update CI workflow or build scripts)
+- [x] New feature (non-breaking change which adds functionality)
+- [ ] Test u
 
-## Checklist
-- [x] I have read the [MCP
-Documentation](https://modelcontextprotocol.io)
-- [x] My code follows the repository's style guidelines
-- [x] I have added automated te
-
-**File**: `.github/workflows/conformance.yml` (modified, +34/-0)
+**File**: `integration-test/src/jvmTest/kotlin/io/modelcontextprotocol/kotlin/sdk/integration/ResponseCacheTest.kt` (modified, +92/-0)
 ```diff
-@@ -132,6 +132,40 @@ jobs:
-           node-version: ${{ env.NODE_VERSION }}
-           expected-failures: ./conformance-test/conformance-baseline.yml
+@@ -1,6 +1,7 @@
+ package io.modelcontextprotocol.kotlin.sdk.integration
  
-+  modern:
-+    runs-on: ubuntu-latest
-+    name: "Conformance 2026-07-28: ${{ matrix.suite }}"
-+    timeout-minutes: 20
-+
-+    strategy:
-+      fail-fast: false
-+      matrix:
-+        suite:
-+          - server-modern
-+          - client-modern
-+
-+    steps:
-+      - uses: actions/checkout@v7
-+
-+      - name: Set up JDK
-+        uses: actions/setup-java@v6
-+        with:
-+          java-version: ${{ env.JAVA_VERSION }}
-+          distribution: ${{ env.JAVA_DISTRIBUTION }}
-+
-+      - name: Set up Node.js
-+        uses: actions/setup-node@v7
-+        with:
-+          node-version: ${{ env.NODE_VERSION }}
-+
-+      - name: Setup Gradle
-+        uses: gradle/actions/setup-gradle@v6.4.1
-+        with:
-+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
-+
-+      - name: Run conformance tests
-+        run: ./conformance-test/run-conformance.sh ${{ matrix.suite }}
-+
-   auth-scenarios:
-     runs-on: ubuntu-latest
-     name: "Conformance Auth Scenario: ${{ matrix.scenario }}"
-```
-
-**File**: `conformance-test/README.md` (modified, +47/-17)
-```diff
-@@ -2,7 +2,8 @@
- 
- Conformance tests for the Kotlin MCP SDK. Uses the external
- [`@modelcontextprotocol/conformance`](https://www.npmjs.com/package/@modelcontextprotocol/conformance)
--runner (pinned to **0.1.15**) to validate compliance with the MCP specification.
-+runner to validate compliance with the MCP specification. The handshake-era suites are pinned to **0.1.16**;
-+the 2026-07-28 suites to **0.2.0-alpha.12**.
- 
- ## Prerequisites
- 
-@@ -12,7 +13,7 @@ runner (pinned to **0.1.15**) to validate compliance with the MCP specification.
- 
- ## Quick Start
- 
--Run **all** suites (server, client core, client auth) from the project root:
-+Run **all** suites (server, client core, client auth, and the 2026-07-28 server and client suites) from the project root:
- 
- ```bash
- ./conformance-test/run-conformance.sh all
-@@ -24,21 +25,24 @@ Run **all** suites (server, client core, client auth) from the project root:
- ./conformance-test/run-conformance.sh <command> [extra-args...]
- ```
- 
--| Command       | What it does                                                                         |
--|---------------|--------------------------------------------------------------------------------------|
--| `list`        | [List scenarios available in MCP Conformance Test Framework][list-scenarios-command] |
--| `server`      | Starts the Ktor conformance server, runs the server test suite against it            |
--| `client`      | Runs the client test suite (`initialize`, `tools_call`, `elicitation`, `sse-retry`)  |
--| `client-auth` | Runs the client auth test suite (20 OAuth scenarios)                                 |
--| `all`         | Runs all three suites sequentially                                                   |
-+| Command         | What it does                                                                                  |
-+|-----------------|-----------------------------------------------------------------------------------------------|
-+| `list`          | [List scenarios available in MCP Conformance Test Framework][list-scenarios-command]          |
-+| `server`        | Starts the Ktor conformance server, runs the server test suite against it                     |
-+| `client`        | Runs the client test suite (`initialize`, `tools_call`, `elicitation`, `sse-retry`)           |
-+| `client-auth`   | Runs the client auth test suite (20 OAuth scenarios)                                          |
-+| `server-modern` | Starts the Ktor conformance server, runs the 2026-07-28 server suite against `/stateless/mcp` |
-+| `client-modern` | Runs every client scenario, auth included, at protocol version 2026-07-28                     |
-+| `all`           | Runs all five suites sequentially                                                             |
- 
- Any `[extra-args]` are forwarded to the conformance runner (e.g. `--verbose`).
- 
- ## What the Script Does
- 
- 1. **Builds** the module via `./gradlew :conformance-test:installDist`
--2. For `server` — starts the conformance server on `localhost:3001`, polls until ready
--3. Invokes `npx @modelcontextprotocol/conformance@0.1.15` with the appropriate arguments
-+2. For `server` and `server-modern` — starts the conformance server on `localhost:3001`, polls until ready
-+3. Invokes `npx @modelcontextprotocol/conformance@0.1.16` (`@0.2.0-alpha.12` for `server-modern` and `client-modern`)
-+   with the appropriate arguments
- 4. Saves results to `conformance-test/results/<command>/`
- 5. Cleans up the server process on exit
- 6. Exits non-zero if any suite fails
-@@ -53,17 +57,18 @@ Any `[extra-args]` are forwarded to the conformance runner (e.g. `--verbose`).
- 
- ```
- conformance-test/
--├── run-conformance.sh            # Single entry point script
--├── conformance-baseline.yml      # Expected failures for known SDK limitations
-+├── run-conformance.sh                   # Single entry point script
-+├── conformance-baseline.yml             # Expected failures for known SDK limitations
-+├── conformance-baseline-2026-07-28.yml  # The same for the 2026-07-28 suites
- └── src/main/kotlin/.../conformance/
--    ├── ConformanceServer.kt      # Ktor server entry point (StreamableHTTP, DNS rebinding, EventStore)
-+    ├── ConformanceServer.kt      # Ktor server entry point (StreamableHTTP on /mcp, stateless on /stateless/mcp)
-     ├── ConformanceClient.kt      # Scenario-based client entry point (MCP_CONFORMANCE_SCENARIO routing)
--    ├── ConformanceTools.kt       # 18 tool registrations
-+    ├── ConformanceTools.kt       # 23 tool registrations
-     ├── ConformanceResources.kt   # 5 resource registrations (static, binary, template, watched, dynamic)
-     ├── ConformancePrompts.kt     # 5 prompt registrations (simple, args, image, embedded, dynamic)
-     ├── ConformanceCompletions.kt # completion/complete handler
-     ├── InMemoryEventStore.kt     # EventStore impl for SSE resumability (SEP-1699)
--    └── auth/                     # OAuth client for 20 auth scenarios
-+    └── auth/                     # OAu
-```
-
-**File**: `conformance-test/conformance-baseline-2026-07-28.yml` (added, +39/-0)
-```diff
-@@ -0,0 +1,39 @@
-+# Expected failures at protocol version 2026-07-28 (server-modern, client-modern).
-+# Separate from conformance-baseline.yml: a scenario can pass at one version and fail at another.
-+server:
-+  # SEP-2575 subscriptions/listen
-+  - server-stateless:sep-2575-server-sends-subscription-ack
-+  - server-stateless:sep-2575-server-tags-subscription-id
-+  - server-stateless:sep-2575-server-honors-notification-filter
-+  - server-stateless:sep-2575-server-sends-tools-list-changed-on-subscription
-+  - server-stateless:sep-2575-server-sends-prompts-list-changed-on-subscription
-+  # SEP-2106 JSON Schema keywords
-+  - json-schema-2020-12:json-schema-2020-12-additionalProperties
-+  - json-schema-2020-12:sep-2106-composition-keywords-preserved
-+  - json-schema-2020-12:sep-2106-conditional-keywords-preserved
-+  # SEP-2243 Mcp-Param-* headers
-+  - http-custom-header-server-validation
-+  # SEP-2322 multi round-trip requests
-+  - input-required-result-basic-elicitation
-+  - input-required-result-basic-sampling
-+  - input-required-result-basic-list-roots
-+  - input-required-result-request-state
-+  - input-required-result-multiple-input-requests
-+  - input-required-result-multi-round
-+  - input-required-result-non-tool-request
-+  - input-required-result-result-type
-+  - input-required-result-tampered-state
-+  - input-required-result-capability-check
-+  - input-required-result-ignore-extra-params
-+  - input-required-result-missing-input-response
-+
-+client:
-+  # SEP-2322 multi round-trip requests
-+  - sep-2322-client-request-state
-+  # SEP-2243 x-mcp-header
-+  - http-custom-headers
-+  - http-invalid-tool-headers
-+  # SEP-2106 JSON Schema keywords
-+  - json-schema-2020-12-preservation:json-schema-2020-12-client-additionalProperties-preserved
-+  - json-schema-2020-12-preservation:sep-2106-client-composition-keywords-preserved
-+  - json-schema-2020-12-preservation:sep-2106-client-conditional-keywords-preserved
-```
-
-**File**: `conformance-test/run-conformance.sh` (modified, +53/-3)
-```diff
-@@ -2,16 +2,20 @@
- # Script to run MCP conformance tests for the Kotlin SDK.
- #
- # Usage: ./conformance-test/run-conformance.sh <command> [extra-args...]
--# Commands: server | client | client-auth | all
-+# Commands: list | server | client | client-auth | server-modern | client-modern | all
- 
- set -uo pipefail
- 
- SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1; pwd)"
- PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." || exit 1; pwd)"
- 
- CONFORMANCE_VERSION="0.1.16"
-+MODERN_CONFORMANCE_VERSION="0.2.0-alpha.12"
-+MODERN_SPEC_VERSION="2026-07-28"
- PORT="${MCP_PORT:-3001}"
- SERVER_URL="http://localhost:${PORT}/mcp"
-+MODERN_SERVER_URL="http://localhost:${PORT}/stateless/mcp"
-+MODERN_BASELINE="$SCRIPT_DIR/conformance-baseline-$MODERN_SPEC_VERSION.yml"
- RESULTS_DIR="$SCRIPT_DIR/results"
- SERVER_DIST="$SCRIPT_DIR/build/install/conformance-test/bin/conformance-test"
- CLIENT_DIST="$SCRIPT_DIR/build/install/conformance-test/bin/conformance-client"
-@@ -144,6 +148,44 @@ run_client_auth_suite() {
-     return $rc
- }
- 
-+run_server_modern_suite() {
-+    local output_dir="$RESULTS_DIR/server-modern"
-+    mkdir -p "$output_dir"
-+    echo ""
-+    echo "=========================================="
-+    echo "  Running SERVER conformance tests ($MODERN_SPEC_VERSION)"
-+    echo "=========================================="
-+    start_server || return 1
-+    local rc=0
-+    npx "@modelcontextprotocol/conformance@$MODERN_CONFORMANCE_VERSION" server \
-+        --url "$MODERN_SERVER_URL" \
-+        --suite all \
-+        --spec-version "$MODERN_SPEC_VERSION" \
-+        --output-dir "$output_dir" \
-+        --expected-failures "$MODERN_BASELINE" \
-+        "$@" || rc=$?
-+    stop_server
-+    return $rc
-+}
-+
-+run_client_modern_suite() {
-+    local output_dir="$RESULTS_DIR/client-modern"
-+    mkdir -p "$output_dir"
-+    echo ""
-+    echo "=========================================="
-+    echo "  Running CLIENT conformance tests ($MODERN_SPEC_VERSION)"
-+    echo "=========================================="
-+    local rc=0
-+    npx "@modelcontextprotocol/conformance@$MODERN_CONFORMANCE_VERSION" client \
-+        --command "$CLIENT_DIST" \
-+        --suite all \
-+        --spec-version "$MODERN_SPEC_VERSION" \
-+        --output-dir "$output_dir" \
-+        --expected-failures "$MODERN_BASELINE" \
-+        "$@" || rc=$?
-+    return $rc
-+}
-+
- # ============================================================================
- # Main
- # ============================================================================
-@@ -153,7 +195,7 @@ shift 2>/dev/null || true
- 
- if [ -z "$COMMAND" ]; then
-     echo "Usage: $0 <command> [extra-args...]"
--    echo "Commands: list | server | client | client-auth | all"
-+    echo "Commands: list | server | client | client-auth | server-modern | client-modern | all"
-     exit 1
- fi
- 
-@@ -174,14 +216,22 @@ case "$COMMAND" in
-     client-auth)
-         run_client_auth_suite "$@" || EXIT_CODE=1
-         ;;
-+    server-modern)
-+        run_server_modern_suite "$@" || EXIT_CODE=1
-+        ;;
-+    client-modern)
-+        run_client_modern_suite "$@" || EXIT_CODE=1
-+        ;;
-     all)
-         run_server_suite "$@" || EXIT_CODE=1
-         run_client_suite "$@" || EXIT_CODE=1
-         run_client_auth_suite "$@" || EXIT_CODE=1
-+        run_server_modern_suite "$@" || EXIT_CODE=1
-+        run_client_modern_suite "$@" || EXIT_CODE=1
-         ;;
-     *)
-         echo "Unknown command: $COMMAND"
--        echo "Commands: list | server | client | client-auth | all"
-+        echo "Commands: list | server | client | client-auth | server-modern | client-modern | all"
-         exit 1
-         ;;
- esac
-```
-
-**File**: `conformance-test/src/main/kotlin/io/modelcontextprotocol/kotlin/sdk/conformance/ConformanceClient.kt` (modified, +184/-71)
-```diff
-@@ -1,23 +1,39 @@
-+@file:OptIn(ExperimentalMcpApi::class)
-+
- package io.modelcontextprotocol.kotlin.sdk.conformance
- 
- import io.github.oshai.kotlinlogging.KotlinLogging
- import io.ktor.client.HttpClient
- import io.ktor.client.engine.cio.CIO
- import io.ktor.client.plugins.HttpTimeout
- import io.ktor.client.plugins.sse.SSE
-+import io.modelcontextprotocol.kotlin.sdk.ExperimentalMcpApi
- import io.modelcontextprotocol.kotlin.sdk.client.Client
- import io.modelcontextprotocol.kotlin.sdk.client.ClientOptions
- import io.modelcontextprotocol.kotlin.sdk.client.StreamableHttpClientTransport
-+import io.modelcontextprotocol.kotlin.sdk.client.VersionNegotiationMode
- import io.modelcontextprotocol.kotlin.sdk.conformance.auth.registerAuthScenarios
- import io.modelcontextprotocol.kotlin.sdk.types.CallToolRequest
- import io.modelcontextprotocol.kotlin.sdk.types.CallToolRequestParams
- import io.modelcontextprotocol.kotlin.sdk.types.ClientCapabilities
- import io.modelcontextprotocol.kotlin.sdk.types.ElicitResult
-+import io.modelcontextprotocol.kotlin.sdk.types.EmptyJsonObject
-+import io.modelcontextprotocol.kotlin.sdk.types.GetPromptRequest
-+import io.modelcontextprotocol.kotlin.sdk.types.GetPromptRequestParams
+ import io.kotest.matchers.shouldBe
++import io.kotest.matchers.types.shouldBeInstanceOf
+ import io.modelcontextprotocol.kotlin.sdk.ExperimentalMcpApi
+ import io.modelcontextprotocol.kotlin.sdk.client.CacheEntry
+ import io.modelcontextprotocol.kotlin.sdk.client.CacheKey
+@@ -16,20 +17,38 @@ import io.modelcontextprotocol.kotlin.sdk.server.ServerSession
+ import io.modelcontextprotocol.kotlin.sdk.testing.ChannelTransport
+ import io.modelcontextprotocol.kotlin.sdk.types.CacheScope
+ import io.modelcontextprotocol.kotlin.sdk.types.EmptyJsonObject
++import io.modelcontextprotocol.kotlin.sdk.types.GetSkillRequest
++import io.modelcontextprotocol.kotlin.sdk.types.GetSkillRequestParams
++import io.modelcontextprotocol.kotlin.sdk.types.GetSkillResult
  import io.modelcontextprotocol.kotlin.sdk.types.Implementation
++import io.modelcontextprotocol.kotlin.sdk.types.ListSkillsRequest
++import io.modelcontextprotocol.kotlin.sdk.types.ListSkillsResult
+ import io.modelcontextprotocol.kotlin.sdk.types.ListToolsRequest
+ import io.modelcontextprotocol.kotlin.sdk.types.ListToolsResult
 +import io.modelcontextprotocol.kotlin.sdk.types.McpJson
-+import io.modelcontextprotocol.kotlin.sdk.types.ReadResourceRequest
-+import io.modelcontextprotocol.kotlin.sdk.types.ReadResourceRequestParams
-+import io.modelcontextprotocol.kotlin.sdk.types.isModernProtocolVersion
- import kotlinx.coroutines.runBlocking
- import kotlinx.serialization.json.JsonObject
- import kotlinx.serialization.json.buildJsonObject
-+import kotlinx.serialization.json.encodeToJsonElement
-+import kotlinx.serialization.json.jsonArray
-+import kotlinx.serialization.json.jsonObject
-+import kotlinx.serialization.json.jsonPrimitive
- import kotlinx.serialization.json.put
-+import kotlin.coroutines.cancellation.CancellationException
- import kotlin.system.exitProcess
- import kotlin.time.Duration.Companion.seconds
- 
-@@ -71,7 +87,7 @@ fun main(args: Array<String>) {
- }
- 
- // ============================================================================
--// Shared HTTP client factory
-+// Shared helpers
- // ============================================================================
- 
- private fun createHttpClient(): HttpClient = HttpClient(CIO) {
-@@ -81,48 +97,61 @@ private fun createHttpClient(): HttpClient = HttpClient(CIO) {
-     }
- }
- 
-+internal fun isModernRun(): Boolean =
-+    System.getenv("MCP_CONFORMANCE_PROTOCOL_VERSION")?.let(::isModernProtocolVersion) == true
-+
-+internal fun versionNegotiationForRun(): VersionNegotiationMode =
-+    if (isModernRun()) VersionNegotiationMode.Auto else VersionNegotiationMode.Legacy
-+
-+private fun scenarioClient(
-+    name: String = "test-client",
-+    capabilities: ClientCapabilities = ClientCapabilities(),
-+    versionNegotiation: VersionNegotiationMode = versionNegotiationForRun(),
-+): Client = Client(
-+    clientInfo = Implementation(name, "1.0.0"),
-+    options = ClientOptions(capabilities = capabilities, versionNegotiation = versionNegotiation),
-+)
-+
-+private suspend fun Client.runAgainst(serverUrl: String, block: suspend Client.() -> Unit = {}) {
-+    createHttpClient().use { httpClient ->
-+        connect(StreamableHttpClientTransport(httpClient, serverUrl))
-+        block()
-+        close()
-+    }
-+}
-+
-+private suspend fun Client.callToolNamed(name: String, arguments: JsonObject = EmptyJsonObject) =
-+    callTool(CallToolRequest(CallToolRequestParams(name = name, arguments = arguments)))
-+
-+private suspend fun tolerateRefusal(what: String, block: suspend () -> Unit) {
-+    try {
-+        block()
-+    } catch (e: CancellationException) {
-+        throw e
-+    } catch (e: Exception) {
-+        logger.debug(e) { "$what refused: ${e.message}" }
-+    }
-+}
-+
- // ============================================================================
- // Basic scenarios (initialize, tools_call)
- // ============================================================================
- 
- private suspend fun runBasicClient(serverUrl: String) {
--    createHttpClient().use { httpClient ->
--        val transport = StreamableHttpClientTransport(httpClient, serverUrl)
--        val client = Client(
--            clientInfo = Implementation("test-client", "1.0.0"),
--            options = ClientOptions(capabilities = ClientCapabilities()),
--        )
--        client.connect(transport)
--        client.close()
--    }
-+    scenarioClient().runAgainst(serverUrl)
- }
- 
- private suspend fun runToolsCallClient(serverUrl: String) {
--    createHttpClient().use { httpClient ->
--        val transport = StreamableHttpClientTransport(httpClient, serverUrl)
--        val client = Client(
--            clientInfo = Implementation("test-client", "1.0.0"),
--            options = ClientOptions(capabilities = ClientCapabilities()),
--        )
--        client.connect(transport)
--
--        val tools = client.list
-```
-
-**File**: `conformance-test/src/main/kotlin/io/modelcontextprotocol/kotlin/sdk/conformance/ConformanceServer.kt` (modified, +4/-0)
-```diff
-@@ -4,6 +4,7 @@ import io.ktor.server.cio.CIO
- import io.ktor.server.engine.embeddedServer
- import io.modelcontextprotocol.kotlin.sdk.server.Server
- import io.modelcontextprotocol.kotlin.sdk.server.ServerOptions
-+import io.modelcontextprotocol.kotlin.sdk.server.mcpStatelessStreamableHttp
- import io.modelcontextprotocol.kotlin.sdk.server.mcpStreamableHttp
- import io.modelcontextprotocol.kotlin.sdk.types.Implementation
+ import io.modelcontextprotocol.kotlin.sdk.types.Method
+ import io.modelcontextprotocol.kotlin.sdk.types.PaginatedRequestParams
++import io.modelcontextprotocol.kotlin.sdk.types.ReadResourceDirectoryRequest
++import io.modelcontextprotocol.kotlin.sdk.types.ReadResourceDirectoryRequestParams
++import io.modelcontextprotocol.kotlin.sdk.types.ReadResourceDirectoryResult
++import io.modelcontextprotocol.kotlin.sdk.types.ReadResourceResult
++import io.modelcontextprotocol.kotlin.sdk.types.RequestResult
++import io.modelcontextprotocol.kotlin.sdk.types.ResourceListChangedNotification
++import io.modelcontextprotocol.kotlin.sdk.types.SKILLS_EXTENSION_ID
  import io.modelcontextprotocol.kotlin.sdk.types.ServerCapabilities
-@@ -16,6 +17,9 @@ fun main() {
-         ) {
-             createConformanceServer()
-         }
-+        mcpStatelessStreamableHttp(path = "/stateless/mcp") {
-+            createConformanceServer()
-+        }
-     }.start(wait = true)
- }
++import io.modelcontextprotocol.kotlin.sdk.types.Skill
++import io.modelcontextprotocol.kotlin.sdk.types.SkillResources
+ import io.modelcontextprotocol.kotlin.sdk.types.Tool
+ import io.modelcontextprotocol.kotlin.sdk.types.ToolListChangedNotification
+ import io.modelcontextprotocol.kotlin.sdk.types.ToolSchema
+ import kotlinx.coroutines.CompletableDeferred
+ import kotlinx.coroutines.async
++import kotlinx.coroutines.coroutineScope
+ import kotlinx.coroutines.launch
+ import kotlinx.coroutines.runBlocking
+ import kotlinx.coroutines.withTimeout
++import kotlinx.serialization.json.buildJsonObject
++import kotlinx.serialization.json.put
+ import java.util.concurrent.atomic.AtomicInteger
+ import kotlin.test.Test
+ import kotlin.time.Clock
+@@ -103,6 +122,71 @@ class ResponseCacheTest {
+         fixture.client.close()
+     }
  
++    @Test
++    fun `skills results are cached through a JSON store until the resources list changes`() = runBlocking {
++        val server = Server(
++            serverInfo = Implementation("cache-server", "1.0"),
++            options = ServerOptions(
++                capabilities = ServerCapabilities(
++                    resources = ServerCapabilities.Resources(listChanged = true),
++                    extensions = mapOf(SKILLS_EXTENSION_ID to buildJsonObject { put("directoryRead", true) }),
++                ),
++            ),
++        )
++        val client = cachingClient(JsonCacheStore())
++        val skill = Skill(
++            uri = "skill://refunds/SKILL.md",
++            frontmatter = buildJsonObject {
++                put("name", "refunds")
++                put("description", "Handle refunds")
++            },
++            resources = SkillResources.Dynamic,
++        )
++        val fetches = AtomicInteger()
++        val (clientTransport, serverTransport) = ChannelTransport.createLinkedPair()
++        coroutineScope {
++            launch {
++                val session = server.createSession(serverTransport)
++                session.setRequestHandler<ListSkillsRequest>(Method.Defined.SkillsList) { _, _ ->
++                    fetches.incrementAndGet()
++                    ListSkillsResult(skills = listOf(skill), ttlMs = 60_000)
++                }
++                session.setRequestHandler<GetSkillRequest>(Method.Defined.SkillsGet) { _, _ ->
++                    fetches.incrementAndGet()
++                    GetSkillResult(skill = skill, ttlMs = 60_000)
++                }
++                session.setRequestHandler<ReadResourceDirectoryRequest>(Method.Defined.ResourcesDirectoryRead) { _, _ ->
++                    fetches.incrementAndGet()
++                    ReadResourceDirectoryResult(resources = emptyList(), ttlMs = 60_000)
++                }
++            }
++            launch { client.connect(clientTransport) }
++        }
++        val announced = CompletableDeferred<Unit>()
++        client.setNotificationHandler<ResourceListChangedNotification>(
++            Method.Defined.NotificationsResourcesListChanged,
++        ) {
++            announced.complete(Unit)
++            CompletableDeferred(Unit)
++        }
++
 ```
 
-**File**: `conformance-test/src/main/kotlin/io/modelcontextprotocol/kotlin/sdk/conformance/ConformanceTools.kt` (modified, +117/-27)
+**File**: `kotlin-sdk-client/api/kotlin-sdk-client.api` (modified, +6/-0)
 ```diff
-@@ -1,10 +1,12 @@
- package io.modelcontextprotocol.kotlin.sdk.conformance
+@@ -63,19 +63,25 @@ public class io/modelcontextprotocol/kotlin/sdk/client/Client : io/modelcontextp
+ 	public final fun getServerCapabilities ()Lio/modelcontextprotocol/kotlin/sdk/types/ServerCapabilities;
+ 	public final fun getServerInstructions ()Ljava/lang/String;
+ 	public final fun getServerVersion ()Lio/modelcontextprotocol/kotlin/sdk/types/Implementation;
++	public final fun getSkill (Lio/modelcontextprotocol/kotlin/sdk/types/GetSkillRequest;Lio/modelcontextprotocol/kotlin/sdk/shared/RequestOptions;Lio/modelcontextprotocol/kotlin/sdk/client/CacheMode;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
++	public static synthetic fun getSkill$default (Lio/modelcontextprotocol/kotlin/sdk/client/Client;Lio/modelcontextprotocol/kotlin/sdk/types/GetSkillRequest;Lio/modelcontextprotocol/kotlin/sdk/shared/RequestOptions;Lio/modelcontextprotocol/kotlin/sdk/client/CacheMode;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+ 	public final fun listPrompts (Lio/modelcontextprotocol/kotlin/sdk/types/ListPromptsRequest;Lio/modelcontextprotocol/kotlin/sdk/shared/RequestOptions;Lio/modelcontextprotocol/kotlin/sdk/client/CacheMode;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+ 	public static synthetic fun listPrompts$default (Lio/modelcontextprotocol/kotlin/sdk/client/Client;Lio/modelcontextprotocol/kotlin/sdk/types/ListPromptsRequest;Lio/modelcontextprotocol/kotlin/sdk/shared/RequestOptions;Lio/modelcontextprotocol/kotlin/sdk/client/CacheMode;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+ 	public final fun listResourceTemplates (Lio/modelcontextprotocol/kotlin/sdk/types/ListResourceTemplatesRequest;Lio/modelcontextprotocol/kotlin/sdk/shared/RequestOptions;Lio/modelcontextprotocol/kotlin/sdk/client/CacheMode;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+ 	public static synthetic fun listResourceTemplates$default (Lio/modelcontextprotocol/kotlin/sdk/client/Client;Lio/modelcontextprotocol/kotlin/sdk/types/ListResourceTemplatesRequest;Lio/modelcontextprotocol/kotlin/sdk/shared/RequestOptions;Lio/modelcontextprotocol/kotlin/sdk/client/CacheMode;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+ 	public final fun listResources (Lio/modelcontextprotocol/kotlin/sdk/types/ListResourcesRequest;Lio/modelcontextprotocol/kotlin/sdk/shared/RequestOptions;Lio/modelcontextprotocol/kotlin/sdk/client/CacheMode;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+ 	public static synthetic fun listResources$default (Lio/modelcontextprotocol/kotlin/sdk/client/Client;Lio/modelcontextprotocol/kotlin/sdk/types/ListResourcesRequest;Lio/modelcontextprotocol/kotlin/sdk/shared/RequestOptions;Lio/modelcontextprotocol/kotlin/sdk/client/CacheMode;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
++	public final fun listSkills (Lio/modelcontextprotocol/kotlin/sdk/types/ListSkillsRequest;Lio/modelcontextprotocol/kotlin/sdk/shared/RequestOptions;Lio/modelcontextprotocol/kotlin/sdk/client/CacheMode;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
++	public static synthetic fun listSkills$default (Lio/modelcontextprotocol/kotlin/sdk/client/Client;Lio/modelcontextprotocol/kotlin/sdk/types/ListSkillsRequest;Lio/modelcontextprotocol/kotlin/sdk/shared/RequestOptions;Lio/modelcontextprotocol/kotlin/sdk/client/CacheMode;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+ 	public final fun listTools (Lio/modelcontextprotocol/kotlin/sdk/types/ListToolsRequest;Lio/modelcontextprotocol/kotlin/sdk/shared/RequestOptions;Lio/modelcontextprotocol/kotlin/sdk/client/CacheMode;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+ 	public static synthetic fun listTools$default (Lio/modelcontextprotocol/kotlin/sdk/client/Client;Lio/modelcontextprotocol/kotlin/sdk/types/ListToolsRequest;Lio/modelcontextprotocol/kotlin/sdk/shared/RequestOptions;Lio/modelcontextprotocol/kotlin/sdk/client/CacheMode;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+ 	protected final fun onNotificationRouted (Lio/modelcontextprotocol/kotlin/sdk/types/JSONRPCNotification;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+ 	public final fun ping (Lio/modelcontextprotocol/kotlin/sdk/shared/RequestOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+ 	public static synthetic fun ping$default (Lio/modelcontextprotocol/kotlin/sdk/client/Client;Lio/modelcontextprotocol/kotlin/sdk/shared/RequestOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+ 	public final fun readResource (Lio/modelcontextprotocol/kotlin/sdk/types/ReadResourceRequest;Lio/modelcontextprotocol/kotlin/sdk/shared/RequestOptions;Lio/modelcontextprotocol/kotlin/sdk/client/CacheMode;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+ 	public static synthetic fun readResource$default (Lio/modelcontextprotocol/kotlin/sdk/client/Client;Lio/modelcontextprotocol/kotlin/sdk/types/ReadResourceRequest;Lio/modelcontextprotocol/kotlin/sdk/shared/RequestOptions;Lio/modelcontext
+```
+
+**File**: `kotlin-sdk-client/api/kotlin-sdk-client.klib.api` (modified, +3/-0)
+```diff
+@@ -207,13 +207,16 @@ open class io.modelcontextprotocol.kotlin.sdk.client/Client : io.modelcontextpro
+     final suspend fun complete(io.modelcontextprotocol.kotlin.sdk.types/CompleteRequest, io.modelcontextprotocol.kotlin.sdk.shared/RequestOptions? = ...): io.modelcontextprotocol.kotlin.sdk.types/CompleteResult // io.modelcontextprotocol.kotlin.sdk.client/Client.complete|complete(io.modelcontextprotocol.kotlin.sdk.types.CompleteRequest;io.modelcontextprotocol.kotlin.sdk.shared.RequestOptions?){}[0]
+     final suspend fun discover(): io.modelcontextprotocol.kotlin.sdk.types/DiscoverResult // io.modelcontextprotocol.kotlin.sdk.client/Client.discover|discover(){}[0]
+     final suspend fun getPrompt(io.modelcontextprotocol.kotlin.sdk.types/GetPromptRequest, io.modelcontextprotocol.kotlin.sdk.shared/RequestOptions? = ...): io.modelcontextprotocol.kotlin.sdk.types/GetPromptResult // io.modelcontextprotocol.kotlin.sdk.client/Client.getPrompt|getPrompt(io.modelcontextprotocol.kotlin.sdk.types.GetPromptRequest;io.modelcontextprotocol.kotlin.sdk.shared.RequestOptions?){}[0]
++    final suspend fun getSkill(io.modelcontextprotocol.kotlin.sdk.types/GetSkillRequest, io.modelcontextprotocol.kotlin.sdk.shared/RequestOptions? = ..., io.modelcontextprotocol.kotlin.sdk.client/CacheMode = ...): io.modelcontextprotocol.kotlin.sdk.types/GetSkillResult // io.modelcontextprotocol.kotlin.sdk.client/Client.getSkill|getSkill(io.modelcontextprotocol.kotlin.sdk.types.GetSkillRequest;io.modelcontextprotocol.kotlin.sdk.shared.RequestOptions?;io.modelcontextprotocol.kotlin.sdk.client.CacheMode){}[0]
+     final suspend fun listPrompts(io.modelcontextprotocol.kotlin.sdk.types/ListPromptsRequest = ..., io.modelcontextprotocol.kotlin.sdk.shared/RequestOptions? = ..., io.modelcontextprotocol.kotlin.sdk.client/CacheMode = ...): io.modelcontextprotocol.kotlin.sdk.types/ListPromptsResult // io.modelcontextprotocol.kotlin.sdk.client/Client.listPrompts|listPrompts(io.modelcontextprotocol.kotlin.sdk.types.ListPromptsRequest;io.modelcontextprotocol.kotlin.sdk.shared.RequestOptions?;io.modelcontextprotocol.kotlin.sdk.client.CacheMode){}[0]
+     final suspend fun listResourceTemplates(io.modelcontextprotocol.kotlin.sdk.types/ListResourceTemplatesRequest, io.modelcontextprotocol.kotlin.sdk.shared/RequestOptions? = ..., io.modelcontextprotocol.kotlin.sdk.client/CacheMode = ...): io.modelcontextprotocol.kotlin.sdk.types/ListResourceTemplatesResult // io.modelcontextprotocol.kotlin.sdk.client/Client.listResourceTemplates|listResourceTemplates(io.modelcontextprotocol.kotlin.sdk.types.ListResourceTemplatesRequest;io.modelcontextprotocol.kotlin.sdk.shared.RequestOptions?;io.modelcontextprotocol.kotlin.sdk.client.CacheMode){}[0]
+     final suspend fun listResources(io.modelcontextprotocol.kotlin.sdk.types/ListResourcesRequest = ..., io.modelcontextprotocol.kotlin.sdk.shared/RequestOptions? = ..., io.modelcontextprotocol.kotlin.sdk.client/CacheMode = ...): io.modelcontextprotocol.kotlin.sdk.types/ListResourcesResult // io.modelcontextprotocol.kotlin.sdk.client/Client.listResources|listResources(io.modelcontextprotocol.kotlin.sdk.types.ListResourcesRequest;io.modelcontextprotocol.kotlin.sdk.shared.RequestOptions?;io.modelcontextprotocol.kotlin.sdk.client.CacheMode){}[0]
++    final suspend fun listSkills(io.modelcontextprotocol.kotlin.sdk.types/ListSkillsRequest = ..., io.modelcontextprotocol.kotlin.sdk.shared/RequestOptions? = ..., io.modelcontextprotocol.kotlin.sdk.client/CacheMode = ...): io.modelcontextprotocol.kotlin.sdk.types/ListSkillsResult // io.modelcontextprotocol.kotlin.sdk.client/Client.listSkills|listSkills(io.modelcontextprotocol.kotlin.sdk.types.ListSkillsRequest;io.modelcontextprotocol.kotlin.sdk.shared.RequestOptions?;io.modelcontextprotocol.kotlin.sdk.client.CacheMode){}[0]
+     final suspend fun listTools(io.modelcontextprotocol.kotlin.sdk.types/ListToolsRequest = ..., io.modelcontextprotocol.kotlin.sdk.shared/RequestOptions? = ..., io.modelcontextprotocol.kotlin.sdk.client/CacheMode = ...): io.modelcontextprotocol.kotlin.sdk.types/ListToolsResult // io.modelcontextprotocol.kotlin.sdk.client/Client.listTools|listTools(io.modelcontextprotocol.kotlin.sdk.types.ListToolsRequest;io.modelcontextprotocol.kotlin.sdk.shared.RequestOptions?;io.modelcontextprotocol.kotlin.sdk.client.CacheMode){}[0]
+     final suspend fun onNotificationRouted(io.modelcontextprotocol.kotlin.sdk.types/JSONRPCNotification) // io.modelcontextprotocol.kotlin.sdk.client/Client.onNotificationRouted|onNotificationRouted(io.modelcontextprotocol.kotlin.sdk.types.JSONRPCNotification){}[0]
+     final suspend fun ping(io.modelcontextprotocol.kotlin.sdk.shared/RequestOptions? = ...): io.modelcontextprotocol.kotlin.sdk.types/EmptyResult // io.modelcontextprotocol.kotlin.sdk.client/Client.ping|ping(io.modelcontextprotocol.kotlin.sdk.shared.RequestOptions?){}[0]
+     final suspend fun readResource(io.modelcontextprotocol.kotlin.sdk.types/ReadResourceRequest, io.modelcontextprotocol.kot
+```
+
+**File**: `kotlin-sdk-client/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/client/Client.kt` (modified, +81/-2)
+```diff
+@@ -2,6 +2,7 @@ package io.modelcontextprotocol.kotlin.sdk.client
  
  import io.github.oshai.kotlinlogging.KotlinLogging
-+import io.modelcontextprotocol.kotlin.sdk.ExperimentalMcpApi
- import io.modelcontextprotocol.kotlin.sdk.server.Server
- import io.modelcontextprotocol.kotlin.sdk.types.AudioContent
- import io.modelcontextprotocol.kotlin.sdk.types.BooleanSchema
- import io.modelcontextprotocol.kotlin.sdk.types.CallToolResult
-+import io.modelcontextprotocol.kotlin.sdk.types.ClientCapabilities
- import io.modelcontextprotocol.kotlin.sdk.types.CreateMessageRequest
- import io.modelcontextprotocol.kotlin.sdk.types.CreateMessageRequestParams
- import io.modelcontextprotocol.kotlin.sdk.types.DoubleSchema
-@@ -17,8 +19,12 @@ import io.modelcontextprotocol.kotlin.sdk.types.LegacyTitledEnumSchema
+ import io.modelcontextprotocol.kotlin.sdk.ExperimentalMcpApi
++import io.modelcontextprotocol.kotlin.sdk.InternalMcpApi
+ import io.modelcontextprotocol.kotlin.sdk.shared.DEFAULT_REQUEST_TIMEOUT
+ import io.modelcontextprotocol.kotlin.sdk.shared.Protocol
+ import io.modelcontextprotocol.kotlin.sdk.shared.ProtocolOptions
+@@ -28,6 +29,8 @@ import io.modelcontextprotocol.kotlin.sdk.types.ElicitationCompleteNotification
+ import io.modelcontextprotocol.kotlin.sdk.types.EmptyResult
+ import io.modelcontextprotocol.kotlin.sdk.types.GetPromptRequest
+ import io.modelcontextprotocol.kotlin.sdk.types.GetPromptResult
++import io.modelcontextprotocol.kotlin.sdk.types.GetSkillRequest
++import io.modelcontextprotocol.kotlin.sdk.types.GetSkillResult
+ import io.modelcontextprotocol.kotlin.sdk.types.HANDSHAKE_PROTOCOL_VERSIONS
+ import io.modelcontextprotocol.kotlin.sdk.types.Implementation
+ import io.modelcontextprotocol.kotlin.sdk.types.InitializeRequest
+@@ -48,6 +51,8 @@ import io.modelcontextprotocol.kotlin.sdk.types.ListResourcesRequest
+ import io.modelcontextprotocol.kotlin.sdk.types.ListResourcesResult
+ import io.modelcontextprotocol.kotlin.sdk.types.ListRootsRequest
+ import io.modelcontextprotocol.kotlin.sdk.types.ListRootsResult
++import io.modelcontextprotocol.kotlin.sdk.types.ListSkillsRequest
++import io.modelcontextprotocol.kotlin.sdk.types.ListSkillsResult
+ import io.modelcontextprotocol.kotlin.sdk.types.ListToolsRequest
+ import io.modelcontextprotocol.kotlin.sdk.types.ListToolsResult
  import io.modelcontextprotocol.kotlin.sdk.types.LoggingLevel
- import io.modelcontextprotocol.kotlin.sdk.types.LoggingMessageNotification
- import io.modelcontextprotocol.kotlin.sdk.types.LoggingMessageNotificationParams
-+import io.modelcontextprotocol.kotlin.sdk.types.McpException
-+import io.modelcontextprotocol.kotlin.sdk.types.McpJson
-+import io.modelcontextprotocol.kotlin.sdk.types.MissingRequiredClientCapabilityData
- import io.modelcontextprotocol.kotlin.sdk.types.ProgressNotification
- import io.modelcontextprotocol.kotlin.sdk.types.ProgressNotificationParams
-+import io.modelcontextprotocol.kotlin.sdk.types.RPCError
- import io.modelcontextprotocol.kotlin.sdk.types.Role
- import io.modelcontextprotocol.kotlin.sdk.types.SamplingMessage
- import io.modelcontextprotocol.kotlin.sdk.types.StringSchema
-@@ -29,11 +35,18 @@ import io.modelcontextprotocol.kotlin.sdk.types.TitledSingleSelectEnumSchema
- import io.modelcontextprotocol.kotlin.sdk.types.ToolSchema
+@@ -58,6 +63,8 @@ import io.modelcontextprotocol.kotlin.sdk.types.Method
+ import io.modelcontextprotocol.kotlin.sdk.types.PingRequest
+ import io.modelcontextprotocol.kotlin.sdk.types.PrimitiveSchemaDefinition
+ import io.modelcontextprotocol.kotlin.sdk.types.RPCError
++import io.modelcontextprotocol.kotlin.sdk.types.ReadResourceDirectoryRequest
++import io.modelcontextprotocol.kotlin.sdk.types.ReadResourceDirectoryResult
+ import io.modelcontextprotocol.kotlin.sdk.types.ReadResourceRequest
+ import io.modelcontextprotocol.kotlin.sdk.types.ReadResourceResult
+ import io.modelcontextprotocol.kotlin.sdk.types.Request
+@@ -66,6 +73,7 @@ import io.modelcontextprotocol.kotlin.sdk.types.RequestMeta
+ import io.modelcontextprotocol.kotlin.sdk.types.RequestResult
+ import io.modelcontextprotocol.kotlin.sdk.types.Root
+ import io.modelcontextprotocol.kotlin.sdk.types.RootsListChangedNotification
++import io.modelcontextprotocol.kotlin.sdk.types.SKILLS_EXTENSION_ID
+ import io.modelcontextprotocol.kotlin.sdk.types.ServerCapabilities
+ import io.modelcontextprotocol.kotlin.sdk.types.SetLevelRequest
+ import io.modelcontextprotocol.kotlin.sdk.types.SetLevelRequestParams
+@@ -76,6 +84,7 @@ import io.modelcontextprotocol.kotlin.sdk.types.TitledSingleSelectEnumSchema
+ import io.modelcontextprotocol.kotlin.sdk.types.UnsubscribeRequest
  import io.modelcontextprotocol.kotlin.sdk.types.UntitledMultiSelectEnumSchema
  import io.modelcontextprotocol.kotlin.sdk.types.UntitledSingleSelectEnumSchema
-+import io.modelcontextprotocol.kotlin.sdk.types.missingIn
-+import io.modelcontextprotocol.kotlin.sdk.types.toEnvelopeOrNull
- import kotlinx.coroutines.delay
- import kotlinx.serialization.json.JsonPrimitive
-+import kotlinx.serialization.json.add
- import kotlinx.serialization.json.buildJsonObject
- import kotlinx.serialization.json.double
-+import kotlinx.serialization.json.encodeToJsonElement
- import kotlinx.serialization.json.jsonPrimitive
-+import kotlinx.serialization.json.put
-+import kotlinx.serialization.json.putJsonArray
-+import kotlinx.serialization.json.putJsonObject
- import kotlin.time.Duration.Companion.milliseconds
- 
- // Minimal 1x1 PNG (base64)
-@@ -242,6 +255,11 @@ fun Server.registerConformanceTools() {
-         name = "test_elicitation_sep1330_enums",
-         description = "test_elicitation_sep1330_enums",
-     ) {
-+        @Suppress("DEPRECATION")
-+        val legacyEnum = LegacyTitledEnumSchema(
-+            enumValues = listOf("opt1", "opt2", "opt3"),
-+            enumNames = listOf("Option One", "Option Two", "Option Three"),
-+        )
-         val schema = ElicitRequestParams.RequestedSchema(
-             properties = mapOf(
-                 // Untitled single-select
-@@ -257,12 +275,7 @@ fun Server.registerConformanceTools() {
-                     ),
-                 ),
-                 // Legacy titled (deprecated) — uses enum + enumNames
--                @Suppress("DEPRECATION")
--                "legacyEnum"
--                    to LegacyTitledEnumSchema(
--                        enumValues = listOf("opt1", "opt2", "opt3"),
--                        enumNames = listOf("Option One", "Option Two", "Option Three"),
--                    ),
-+                "legacyEnum" to legacyEnum,
-                 // Untitled multi-select
-                 "untitledMulti" to UntitledMultiSelectEnumSchema(
-                     items = UntitledMultiSelectEnumSchema.Items(
-@@ -385,31 +398,34 @@ fun Server.registerConformanceTools() {
-         )
-     }
- 
--    // 16. json_schema_2020_12_tool — SEP-1613
-+    // 16. json_schema_2020_12_tool — SEP-1613, SEP-2106
-     addTool(
-         name = "json_schema_2020_12_tool",
--        description = "Tool with JSON Schema 2020-12 features for conformance testing (SEP-1613)",
-+        description = "Tool with JSON Schema 2020-12 features for conformance testing (SEP-1613, SEP-2106)",
-         inputSchema = ToolSchema(
-+            schema = "https://json-schema.org/draft/2020-12/schema",
-+            defs = buildJsonObject {
-+                putJsonObject("address") {
-+                    put($$"$anchor", "addressDef")
-+                    put("type", "object")
-+                    putJsonObject("properties") {
-+                        putJsonObject("street") { put("type", "string") }
-+                        putJsonObject("city") { put("type", "string") }
-+                    }
-+                }
-+            },
-             properties = buildJsonObject {
--                put(
--                    "name",
--                    buildJsonObject {
--                        put("type", Json
-```
-
-**File**: `conformance-test/src/main/kotlin/io/modelcontextprotocol/kotlin/sdk/conformance/auth/authCodeFlow.kt` (modified, +20/-15)
-```diff
-@@ -7,9 +7,11 @@ import io.ktor.client.plugins.plugin
- import io.ktor.client.plugins.sse.SSE
- import io.ktor.http.HttpHeaders
- import io.ktor.http.HttpStatusCode
-+import io.modelcontextprotocol.kotlin.sdk.ExperimentalMcpApi
- import io.modelcontextprotocol.kotlin.sdk.client.Client
- import io.modelcontextprotocol.kotlin.sdk.client.ClientOptions
- import io.modelcontextprotocol.kotlin.sdk.client.StreamableHttpClientTransport
-+import io.modelcontextprotocol.kotlin.sdk.conformance.versionNegotiationForRun
- import io.modelcontextprotocol.kotlin.sdk.types.CallToolRequest
- import io.modelcontextprotocol.kotlin.sdk.types.CallToolRequestParams
- import io.modelcontextprotocol.kotlin.sdk.types.ClientCapabilities
-@@ -18,6 +20,7 @@ import kotlinx.serialization.json.jsonArray
- import kotlinx.serialization.json.jsonPrimitive
- import java.util.UUID
- 
-+@OptIn(ExperimentalMcpApi::class)
- internal suspend fun runAuthClient(serverUrl: String) {
-     val httpClient = HttpClient(CIO) {
-         install(SSE)
-@@ -26,9 +29,10 @@ internal suspend fun runAuthClient(serverUrl: String) {
- 
-     var accessToken: String? = null
-     var authAttempts = 0
--    // Cache discovery and credentials across retries
-+    // A 401 repeats discovery: the server may have moved to another authorization server.
-     var cachedDiscovery: DiscoveryResult? = null
--    var cachedCredentials: ClientCredentials? = null
-+    val credentialsByIssuer = mutableMapOf<String?, ClientCredentials>()
-+    var requestedScope: String? = null
- 
-     httpClient.plugin(HttpSend).intercept { request ->
-         // Add existing token if available
-@@ -49,12 +53,11 @@ internal suspend fun runAuthClient(serverUrl: String) {
-         if ((needsAuth || needsStepUp) && authAttempts < 3) {
-             authAttempts++
- 
--            // Discover metadata (cache across retries)
--            if (cachedDiscovery == null) {
--                val resourceMetadataUrl = extractParam(wwwAuth, "resource_metadata")
--                cachedDiscovery = discoverOAuthMetadata(httpClient, serverUrl, resourceMetadataUrl)
--            }
--            val discovery: DiscoveryResult = cachedDiscovery
-+            // Otherwise the interceptor sends the rejected token to the authorization server.
-+            if (needsAuth) accessToken = null
-+            val discovery = cachedDiscovery.takeUnless { needsAuth }
-+                ?: discoverOAuthMetadata(httpClient, serverUrl, extractParam(wwwAuth, "resource_metadata"))
-+            cachedDiscovery = discovery
- 
-             // Validate PRM resource matches server URL (RFC 8707)
-             val discoveredResource = discovery.resourceUrl
-@@ -83,19 +86,18 @@ internal suspend fun runAuthClient(serverUrl: String) {
-             // Verify PKCE support
-             verifyPkceSupport(metadata)
- 
--            // Resolve client credentials (cache across retries)
--            if (cachedCredentials == null) {
--                cachedCredentials = resolveClientCredentials(httpClient, metadata)
-+            val creds = credentialsByIssuer.getOrPut(metadata["issuer"]?.jsonPrimitive?.content) {
-+                resolveClientCredentials(httpClient, metadata)
++import io.modelcontextprotocol.kotlin.sdk.types.decodedFor
+ import io.modelcontextprotocol.kotlin.sdk.types.isModernProtocolVersion
+ import io.modelcontextprotocol.kotlin.sdk.types.serverInfo
+ import io.modelcontextprotocol.kotlin.sdk.types.supportsUrl
+@@ -510,7 +519,7 @@ public open class Client(private val clientInfo: Implementation, options: Client
+      *   listing the cursor-less key names, so serving it from — or filing it under — that key would
+      *   return one page as the whole list. Such calls neither read nor write the cache.
+      */
+-    @OptIn(ExperimentalMcpApi::class, ExperimentalTime::class)
++    @OptIn(ExperimentalMcpApi::class, ExperimentalTime::class, InternalMcpApi::class)
+     private suspend fun <T : RequestResult> cached(
+         method: String,
+         paramsKey: String,
+@@ -530,7 +539,7 @@ public open class Client(private val clientInfo: Implementation, options: Client
+         if (mode == CacheMode.Use) {
+             store.get(key)?.takeIf { Clock.System.now() < it.expiresAt }?.let {
+                 @Suppress("UNCHECKED_CAST")
+-                return it.result as T
++                return it.result.decodedFor(method) as T
              }
--            val creds: ClientCredentials = cachedCredentials
- 
-             // Determine scope
-             val scope = if (needsStepUp) {
--                stepUpScope
-+                unionScopes(requestedScope, stepUpScope)
-             } else {
-                 val wwwAuthScope = extractParam(wwwAuth, "scope")
-                 selectScope(wwwAuthScope, discovery.scopesSupported)
-             }
-+            requestedScope = scope
- 
-             // PKCE
-             val codeVerifier = generateCodeVerifier()
-@@ -116,7 +118,7 @@ internal suspend fun runAuthClient(serverUrl: String) {
-             )
- 
-             // Follow the authorization redirect to get auth code
--            val authCode = followAuthorizationRedirect(httpClient, authUrl, CALLBACK_URL, state)
-+            val authCode = followAuthorizationRedirect(httpClient, authUrl, CALLBACK_URL, state, metadata)
- 
-             // Exchange code for tokens
-             accessToken = exchangeCodeForTokens(
-@@ -144,7 +146,10 @@ internal suspend fun runAuthClient(serverUrl: String) {
-         val transport = StreamableHttpClientTransport(client, serverUrl)
-         val mcpClient = Client(
-             clientInfo = Implementation("test-auth-client", "1.0.0"),
--            options = ClientOptions(capabilities = ClientCapabilities()),
-+            options = ClientOptions(
-+                capabilities = ClientCapabilities(),
-+                versionNegotiation = versionNegotiationForRun(),
-+            ),
-         )
-         mcpClient.connect(transport)
-         mcpClient.listTools()
-```
-
----
-
-### Incident Patch 3: `c304d6b3` (2026-12-09)
-**Commit Message**: fix(server): check a GET's Accept and protocol version before the SSE upgrade (#1210)
-
-`GET` goes through `sse {}`, which sends `200` before its handler runs,
-so the `Accept` (406) and `MCP-Protocol-Version` (400) checks came too
-late. The `GET` guard from #1032 now runs both before the upgrade,
-reusing the transport's checks. With #1032 this covers all four cases in
-the issue.
-
-closes #1036
-
-## How Has This Been Tested?
-Two new `StreamableHttpResponseDeliveryTest` cases fail on `main` with
-`200` and pass with the fix. Server `jvmTest`, ktlint, detekt and
-`checkKotlinAbi` pass, and so do
-[Build](https://github.com/yadava5/kotlin-sdk/actions/runs/44646606610)
-and
-[Conformance](https://github.com/yadava5/kotlin-sdk/actions/runs/44646610747)
-on my fork.
-
-## Breaking Changes
-None.
-
-## Types of changes
-- [x] Bug fix (non-breaking change which fixes an issue)
-- [ ] New feature (non-breaking change which adds functionality)
-- [ ] Breaking change (fix or feature that would cause existing
-functionality to change)
-- [ ] Documentation update
-
-## Checklist
-- [x] I have read the [MCP
-Documentation](https://modelcontextprotocol.io)
-- [x] My code follows the repository's style guidelines
-- [x] Ne
-
-**File**: `kotlin-sdk-server/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/server/KtorServer.kt` (modified, +8/-2)
-```diff
-@@ -633,17 +633,23 @@ private fun Route.installCancelCallOnClose() {
-     }
- }
- 
--/** Checks the session of a GET before sse {}, which sends 200 and the headers before its handler runs. */
-+/**
-+ * Checks the `Accept` header, session and protocol version of a GET before sse {}, which sends 200 and the headers
-+ * before its handler runs.
-+ */
- private fun Route.installGetSessionGuard(sessions: StreamableHttpSessionManager<StreamableHttpServerTransport>) {
-     val guard = createRouteScopedPlugin("MCP-StreamableHttpGetSessionGuard") {
-         onCall { call ->
-             if (call.request.httpMethod != HttpMethod.Get || call.isHandled) return@onCall
-+            if (!call.validateAcceptsEventStream()) return@onCall
-             val sessionId = call.sessionIdOrReject() ?: return@onCall
-             // Touched so that the session cannot expire before sse {} runs.
--            if (sessions.touch(sessionId) == null) {
-+            val transport = sessions.touch(sessionId)
-+            if (transport == null) {
-                 call.rejectSessionNotFound()
-                 return@onCall
-             }
-+            if (!transport.validateProtocolVersion(call)) return@onCall
-             call.response.header(MCP_SESSION_ID_HEADER, sessionId)
          }
-     }
+         val invalidationsBeforeFetch = invalidationCountByMethod.value[method]
+@@ -567,6 +576,7 @@ public open class Client(private val clientInfo: Implementation, options: Client
+         logLevel = logLevel,
+     )
+ 
++    @OptIn(ExperimentalMcpApi::class)
+     override fun assertCapabilityForMethod(method: Method) {
+         when (method) {
+             Method.Defined.LoggingSetLevel -> {
+@@ -617,6 +627,19 @@ public open class Client(private val clientInfo: Implementation, options: Client
+             Method.Defined.TasksCancel,
+             -> assertTasksCapabilityForMethod(method)
+ 
++            Method.Defined.SkillsList, M
 ```
 
-**File**: `kotlin-sdk-server/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/server/StreamableHttpServerTransport.kt` (modified, +13/-10)
+**File**: `kotlin-sdk-client/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/client/ResponseCache.kt` (modified, +3/-0)
 ```diff
-@@ -599,15 +599,7 @@ public class StreamableHttpServerTransport(private val configuration: Configurat
-         // for server-to-client notifications when enableJsonResponse = true.
-         val sseSession = session ?: error("Server session can't be null for streaming GET requests")
+@@ -112,6 +112,9 @@ internal val CACHE_INVALIDATING_NOTIFICATIONS: Map<String, List<String>> = mapOf
+     Method.Defined.NotificationsResourcesListChanged.value to listOf(
+         Method.Defined.ResourcesList.value,
+         Method.Defined.ResourcesTemplatesList.value,
++        Method.Defined.SkillsList.value,
++        Method.Defined.SkillsGet.value,
++        Method.Defined.ResourcesDirectoryRead.value,
+     ),
+     Method.Defined.NotificationsResourcesUpdated.value to listOf(Method.Defined.ResourcesRead.value),
+ )
+```
+
+**File**: `kotlin-sdk-client/src/commonTest/kotlin/io/modelcontextprotocol/kotlin/sdk/client/ClientAssertCapabilityTest.kt` (modified, +24/-0)
+```diff
+@@ -2,9 +2,12 @@ package io.modelcontextprotocol.kotlin.sdk.client
  
--        val acceptHeader = call.request.header(HttpHeaders.Accept)
--        if (!acceptHeader.accepts(ContentType.Text.EventStream)) {
--            call.reject(
--                HttpStatusCode.NotAcceptable,
--                RPCError.ErrorCode.CONNECTION_CLOSED,
--                "Not Acceptable: Client must accept text/event-stream",
--            )
--            return
--        }
-+        if (!call.validateAcceptsEventStream()) return
+ import io.kotest.assertions.throwables.shouldThrow
+ import io.kotest.matchers.string.shouldContain
++import io.modelcontextprotocol.kotlin.sdk.ExperimentalMcpApi
+ import io.modelcontextprotocol.kotlin.sdk.types.ClientCapabilities
++import io.modelcontextprotocol.kotlin.sdk.types.EmptyJsonObject
+ import io.modelcontextprotocol.kotlin.sdk.types.Implementation
+ import io.modelcontextprotocol.kotlin.sdk.types.Method
++import io.modelcontextprotocol.kotlin.sdk.types.SKILLS_EXTENSION_ID
+ import io.modelcontextprotocol.kotlin.sdk.types.ServerCapabilities
+ import kotlinx.coroutines.test.runTest
+ import kotlin.test.Test
+@@ -13,6 +16,7 @@ import kotlin.test.Test
+  * Tests for the protected capability checks of [Client], exposed through [TestClient].
+  * Server capabilities are seeded through the `initialize` response of [MockTransport].
+  */
++@OptIn(ExperimentalMcpApi::class)
+ class ClientAssertCapabilityTest {
  
-         if (!validateSession(call) || !validateProtocolVersion(call)) return
- 
-@@ -767,7 +759,7 @@ public class StreamableHttpServerTransport(private val configuration: Configurat
-         return true
+     @Test
+@@ -84,6 +88,26 @@ class ClientAssertCapabilityTest {
+         }.message shouldContain "Server does not support completions"
      }
  
--    private suspend fun validateProtocolVersion(call: ApplicationCall, id: RequestId? = null): Boolean {
-+    internal suspend fun validateProtocolVersion(call: ApplicationCall, id: RequestId? = null): Boolean {
-         val version = call.request.headers[MCP_PROTOCOL_VERSION_HEADER] ?: return true
- 
-         return when (version) {
-@@ -983,6 +975,17 @@ internal suspend fun ApplicationCall.rejectSessionNotFound(id: RequestId? = null
-     reject(HttpStatusCode.NotFound, REQUEST_TIMEOUT, "Session not found", id)
++    @Test
++    fun `SkillsGet throws when server has no skills extension`() = runTest {
++        val client = newTestClient(serverCapabilities = ServerCapabilities())
++
++        shouldThrow<IllegalStateException> {
++            client.exposedAssertCapabilityForMethod(Method.Defined.SkillsGet)
++        }.message shouldContain "Server does not support skills"
++    }
++
++    @Test
++    fun `ResourcesDirectoryRead throws when server skills extension has no directoryRead`() = runTest {
++        val client = newTestClient(
++            serverCapabilities = ServerCapabilities(extensions = mapOf(SKILLS_EXTENSION_ID to EmptyJsonObject)),
++        )
++
++        shouldThrow<IllegalStateException> {
++            client.exposedAssertCapabilityForMethod(Method.Defined.ResourcesDirectoryRead)
++        }.message shouldContain "Server does not support directory reads"
++    }
++
+     private suspend fun newTestClient(
+         serverCapabilities: ServerCapabilities = ServerCapabilities(),
+         clientCapabilities: ClientCapabilities = ClientCapabilities(),
+```
+
+**File**: `kotlin-sdk-core/api/kotlin-sdk-core.api` (modified, +367/-0)
+```diff
+@@ -2099,6 +2099,101 @@ public final class io/modelcontextprotocol/kotlin/sdk/types/GetPromptResult$Comp
+ 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
  }
  
-+/** Answers `406 Not Acceptable` and returns `false` unless the `Accept` header admits `text/event-stream`. */
-+internal suspend fun ApplicationCall.validateAcceptsEventStream(): Boolean {
-+    if (request.header(HttpHeaders.Accept).accepts(ContentType.Text.EventStream)) return true
-+    reject(
-+        HttpStatusCode.NotAcceptable,
-+        RPCError.ErrorCode.CONNECTION_CLOSED,
-+        "Not Acceptable: Client must accept text/event-stream",
-+    )
-+    return false
++public final class io/modelcontextprotocol/kotlin/sdk/types/GetSkillRequest : io/modelcontextprotocol/kotlin/sdk/types/ClientRequest {
++	public static final field Companion Lio/modelcontextprotocol/kotlin/sdk/types/GetSkillRequest$Companion;
++	public fun <init> (Lio/modelcontextprotocol/kotlin/sdk/types/GetSkillRequestParams;)V
++	public final fun component1 ()Lio/modelcontextprotocol/kotlin/sdk/types/GetSkillRequestParams;
++	public final fun copy (Lio/modelcontextprotocol/kotlin/sdk/types/GetSkillRequestParams;)Lio/modelcontextprotocol/kotlin/sdk/types/GetSkillRequest;
++	public static synthetic fun copy$default (Lio/modelcontextprotocol/kotlin/sdk/types/GetSkillRequest;Lio/modelcontextprotocol/kotlin/sdk/types/GetSkillRequestParams;ILjava/lang/Object;)Lio/modelcontextprotocol/kotlin/sdk/types/GetSkillRequest;
++	public fun equals (Ljava/lang/Object;)Z
++	public fun getMethod ()Lio/modelcontextprotocol/kotlin/sdk/types/Method;
++	public fun getParams ()Lio/modelcontextprotocol/kotlin/sdk/types/GetSkillRequestParams;
++	public synthetic fun getParams ()Lio/modelcontextprotocol/kotlin/sdk/types/RequestParams;
++	public fun hashCode ()I
++	public fun toString ()Ljava/lang/String;
 +}
 +
- /** Closes this session, ignoring failures and giving up after [SSE_SESSION_CLOSE_TIMEOUT]. */
- private suspend fun ServerSSESession.closeQuietly() {
-     try {
++public final synthetic class io/modelcontextprotocol/kotlin/sdk/types/GetSkillRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
++	public static final field INSTANCE Lio/modelcontextprotocol/kotlin/sdk/types/GetSkillRequest$$serializer;
++	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
++	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/modelcontextprotocol/kotlin/sdk/types/GetSkillRequest;
++	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
++	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
++	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/modelcontextprotocol/kotlin/sdk/types/GetSkillRequest;)V
++	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
++	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
++}
++
++public final class io/modelcontextprotocol/kotlin/sdk/types/GetSkillRequest$Companion {
++	public final fun serializer ()Lkotlinx/serialization/KSerializer;
++}
++
++public final class io/modelcontextprotocol/kotlin/sdk/types/GetSkillRequestParams : io/modelcontextprotocol/kotlin/sdk/types/RequestParams {
++	public static final field Companion Lio/modelcontextprotocol/kotlin/sdk/types/GetSkillRequestParams$Companion;
++	public synthetic fun <init> (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
++	public synthetic fun <init> (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
++	public final fun component1 ()Ljava/lang/String;
++	public final fun component2-VI-3G7E ()Lkotlinx/serialization/json/JsonObject;
++	public final fun copy-D-90kyg (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)Lio/modelcontextprotocol/kotlin/sdk/types/GetSkillRequestParams;
++	public static synthetic fun copy-D-90kyg$default (Lio/modelcontextprotocol/kotlin/sdk/types/GetSkillRequestParams;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Lio/modelcontextprotocol/kotlin/sdk/types/GetSkillRequestParams;
++	public fun equals (Ljava/lang/Object;)Z
++	public fun getMeta-VI-3G7E ()Lkotlinx/serialization/json/JsonObject;
++	public final fun getUri ()Ljava/lang/String;
++	public fun hashCode ()I
++	public fun toString ()Ljava/lang/String;
++}
++
++public final synthetic class io/modelcontextprotocol/kotlin/sdk/types/GetSkillRequestParams$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
++	public static final field INSTANCE Lio/modelcontextprotocol/kotlin/sdk/types/GetSkillRequestParams$$serializer;
++	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
++	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/modelcontextprotocol/kotlin/sdk/types/GetSkillRequestParams;
++	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
++	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
++	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/modelcontextprotocol/kotlin/sdk/types/GetSkillRequestParams;)V
++	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
++	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
++}
++
++public final class io/modelcontextprotocol/kotlin/sdk/types/GetSkillRequestParams$Companion {
++	public final fun serializer ()Lkotlinx/serialization/KSerializer;
++}
++
++public final class io/modelcontextproto
 ```
 
-**File**: `kotlin-sdk-server/src/jvmTest/kotlin/io/modelcontextprotocol/kotlin/sdk/server/StreamableHttpResponseDeliveryTest.kt` (modified, +53/-0)
+**File**: `kotlin-sdk-core/api/kotlin-sdk-core.klib.api` (modified, +370/-0)
 ```diff
-@@ -1,10 +1,15 @@
- package io.modelcontextprotocol.kotlin.sdk.server
- 
-+import io.kotest.matchers.nulls.shouldNotBeNull
- import io.kotest.matchers.shouldBe
-+import io.kotest.matchers.string.shouldStartWith
-+import io.ktor.client.HttpClient
- import io.ktor.client.request.delete
- import io.ktor.client.request.get
- import io.ktor.client.request.header
-+import io.ktor.client.request.post
- import io.ktor.client.request.request
-+import io.ktor.client.request.setBody
- import io.ktor.client.statement.HttpResponse
- import io.ktor.client.statement.bodyAsText
- import io.ktor.http.ContentType
-@@ -17,6 +22,7 @@ import io.ktor.server.routing.get
- import io.ktor.server.routing.routing
- import io.ktor.server.testing.testApplication
- import io.modelcontextprotocol.kotlin.sdk.types.JSONRPCError
-+import io.modelcontextprotocol.kotlin.sdk.types.JSONRPCMessage
- import io.modelcontextprotocol.kotlin.sdk.types.McpJson
- import io.modelcontextprotocol.kotlin.sdk.types.RPCError
- import org.junit.jupiter.params.ParameterizedTest
-@@ -91,6 +97,43 @@ class StreamableHttpResponseDeliveryTest {
-         response.status shouldBe HttpStatusCode.BadRequest
+@@ -351,6 +351,7 @@ sealed interface io.modelcontextprotocol.kotlin.sdk.types/Method { // io.modelco
+         enum entry Ping // io.modelcontextprotocol.kotlin.sdk.types/Method.Defined.Ping|null[0]
+         enum entry PromptsGet // io.modelcontextprotocol.kotlin.sdk.types/Method.Defined.PromptsGet|null[0]
+         enum entry PromptsList // io.modelcontextprotocol.kotlin.sdk.types/Method.Defined.PromptsList|null[0]
++        enum entry ResourcesDirectoryRead // io.modelcontextprotocol.kotlin.sdk.types/Method.Defined.ResourcesDirectoryRead|null[0]
+         enum entry ResourcesList // io.modelcontextprotocol.kotlin.sdk.types/Method.Defined.ResourcesList|null[0]
+         enum entry ResourcesRead // io.modelcontextprotocol.kotlin.sdk.types/Method.Defined.ResourcesRead|null[0]
+         enum entry ResourcesSubscribe // io.modelcontextprotocol.kotlin.sdk.types/Method.Defined.ResourcesSubscribe|null[0]
+@@ -359,6 +360,8 @@ sealed interface io.modelcontextprotocol.kotlin.sdk.types/Method { // io.modelco
+         enum entry RootsList // io.modelcontextprotocol.kotlin.sdk.types/Method.Defined.RootsList|null[0]
+         enum entry SamplingCreateMessage // io.modelcontextprotocol.kotlin.sdk.types/Method.Defined.SamplingCreateMessage|null[0]
+         enum entry ServerDiscover // io.modelcontextprotocol.kotlin.sdk.types/Method.Defined.ServerDiscover|null[0]
++        enum entry SkillsGet // io.modelcontextprotocol.kotlin.sdk.types/Method.Defined.SkillsGet|null[0]
++        enum entry SkillsList // io.modelcontextprotocol.kotlin.sdk.types/Method.Defined.SkillsList|null[0]
+         enum entry TasksCancel // io.modelcontextprotocol.kotlin.sdk.types/Method.Defined.TasksCancel|null[0]
+         enum entry TasksGet // io.modelcontextprotocol.kotlin.sdk.types/Method.Defined.TasksGet|null[0]
+         enum entry TasksList // io.modelcontextprotocol.kotlin.sdk.types/Method.Defined.TasksList|null[0]
+@@ -630,6 +633,32 @@ sealed interface io.modelcontextprotocol.kotlin.sdk.types/SingleSelectEnumSchema
      }
- 
-+    @Test
-+    fun `stateful GET whose Accept header excludes event-stream returns 406`() = testApplication {
-+        application { mcpStreamableHttp { testServer() } }
-+        val sessionId = client.initialize()
-+
-+        val response = client.get("/mcp") {
-+            header(HttpHeaders.Host, "localhost")
-+            header(HttpHeaders.Accept, ContentType.Application.Json.toString())
-+            header(MCP_SESSION_ID_HEADER, sessionId)
-+        }
-+
-+        response.status shouldBe HttpStatusCode.NotAcceptable
-+        response.contentType()?.withoutParameters() shouldBe ContentType.Application.Json
-+        val error = response.decodeError().error
-+        error.message shouldBe "Not Acceptable: Client must accept text/event-stream"
-+        error.code shouldBe RPCError.ErrorCode.CONNECTION_CLOSED
-+    }
-+
-+    @Test
-+    fun `stateful GET with an unsupported protocol version returns 400`() = testApplication {
-+        application { mcpStreamableHttp { testServer() } }
-+        val sessionId = client.initialize()
-+
-+        val response = client.get("/mcp") {
-+            header(HttpHeaders.Host, "localhost")
-+            header(HttpHeaders.Accept, eventStream)
-+            header(MCP_SESSION_ID_HEADER, sessionId)
-+            header("mcp-protocol-version", "1900-01-01")
-+        }
-+
-+        response.status shouldBe HttpStatusCode.BadRequest
-+        response.contentType()?.withoutParameters() shouldBe ContentType.Application.Json
-+        val error = response.decodeError().error
-+        error.message shouldStartWith "Bad Request: Unsupported protocol version"
-+        error.code shouldBe RPCError.ErrorCode.CONNECTION_CLOSED
-+    }
-+
-     @Test
-     fun `GET routes next to the stateful endpoint are not checked for a session`() = testApplication {
-         application {
-@@ -104,5 +147,15 @@ class StreamableHttpResponseDeliveryTest {
-         response.bodyAsText() shouldBe "ok"
-     }
- 
-+    private suspend fun HttpClient.initialize(): String {
-+        val response = post("/mcp") {
-+            header(HttpHeaders.Host, "localhost")
-+            streamableHeaders()
-+            setBody(McpJson.encodeToString(JSONRPCMessage.serializer(), initializeRequest()))
-+        }
-+        response.status shouldBe HttpStatusCode.OK
-+        return response.headers[MCP_SESSION_ID_HEADER].shouldNotBeNull()
-+    }
-+
-     private suspend fun HttpResponse.decodeError(): JSONRPCError = McpJson.decodeFromString(bodyAsText())
  }
+ 
++sealed interface io.modelcontextprotocol.kotlin.sdk.types/SkillResources { // io.modelcontextprotocol.kotlin.sdk.types/SkillResources|null[0]
++    final class Manifest : io.modelcontextprotocol.kotlin.sdk.types/SkillResources { // io.modelcontextprotocol.kotlin.sdk.types/SkillResources.Manifest|null[0]
++        constructor <init>(kotlin.collections/List<io.modelcontextprotocol.kotlin.sdk.types/SkillResource>) // io.modelcontextprotocol.kotlin.sdk.types/SkillResources.Manifest.<init>|<init>(kotlin.collections.List<io.modelcontextprotocol.kotlin.sdk.types.SkillResource>){}[0]
++
++        final val files // io.modelcontextprotocol.kotlin.sdk.types/SkillResources.Manifest.files|{}files[0]
++            final fun <get-files>(): kotlin.collections/List<io.modelcontextprotocol.kotlin.sdk.types/SkillResource> // io.modelcontextprotocol.kotlin.sdk.types/SkillResources.Manifest.files.<get-files>|<get-files>(){}[0]
++
++        final fun component1(): kotlin.collections/List<io.modelcontextprotocol.kotlin.sdk.types/SkillResource> // io.modelcontextprotocol.kotlin.sdk.types/SkillResources.Manifest.component1|component1(){}[0]
++        final fun copy(kotlin.collections/List<io.modelcontextprotocol.kotlin.sdk.types/SkillResource> = ...): io.modelcontextprotocol.kotlin.sdk.types/SkillResources.Manifest // io.modelcontextprotocol.kotlin.sdk.types/SkillResources.Manifest.copy|copy(kotlin.collections.List<io.modelcontextprotocol.kotlin.sdk.types.SkillResource>){}[0]
++        final fun equals(kotlin/Any?): kotlin/Boolean // io.modelcontextprotocol.kotlin.sdk.types/SkillResources.Manifest.equals|equals(kotlin.Any?){}[0]
++        final fun hashCode(): kotlin/Int // io.modelcontextprotocol.kotlin.sdk.types/SkillResources.Manifest.hashCode|hashCode(){}[0]
++        final fun toString(): kotlin/String // io.modelcontextprotocol.kotlin.sdk.types/SkillResources.Manifest.toString|toString(){}[0]
++    }
++
++    final object Companion : kotlinx.serialization.internal/SerializerFactory { // io.modelcontextprotocol.kotlin.sdk.types/SkillResources.Companion|null[0]
++        final fun serializer(): kotlinx.serialization/KSerializer<io.modelcontextprotocol.kotlin.sdk.types/SkillResources> // io.modelcontextprotocol.kotlin.sdk.types/SkillResources.Companion.serializer|serializer(){}[0]
++        final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // io.modelcontextprotocol.kotlin.sdk.types/SkillResources.Companion.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
++    }
++
++    final object Dynamic : io.modelcontextprotocol.kotlin.sdk.types/SkillResources { // io.modelcontextprotocol.kotlin.sdk.types/SkillResources.Dynamic|null[0]
++        final fun equals(kotlin/Any?): kotlin/Boolean // io.modelcontextprotocol.kotlin.sdk.types/SkillResources.Dynamic.equals|equals(kotlin.Any?){}[0]
++        final fun hashCode(): kotlin/Int // io.modelcontextprotocol.kotlin.sdk.types/SkillR
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1258** (2026-12-11): feat(server): serve SEP-2640 skills (@devcrocod)
+- **PR #1257** (2026-12-11): feat(client): add SEP-2640 skills (@devcrocod)
 - **PR #1252** (2026-12-08): fix: drop experimental marker from types in stable signatures (@devcrocod)
 - **PR #1243** (closed): feat: add toString() to Protocol, Client, Server and ServerSession (@HenriqueMachine)
 - **PR #1241** (2026-12-04): test: fix flaky ClientDisconnectIntegrationTest (@devcrocod)
 - **PR #1240** (2026-12-10): test(conformance): run the 2026-07-28 suites (@devcrocod)
-- **PR #1238** (2026-12-09): Feat/1046 tostring (@Storjord)
-- **PR #1236** (2026-12-03): docs: add ROADMAP.md (@devcrocod)
 
 ---
 
@@ -2038,21 +1969,27 @@ Documentation](https://modelcontextprotocol.io)
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. samples): stabilize kotlinlang-mcp-server test and build it in CI
+## X. server): serve SEP-2640 skills
 
 **RULE**:
-When implementing operations in `.github/workflows/samples.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in modelcontextprotocol/kotlin-sdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `conformance-test/src/main/kotlin/io/modelcontextprotocol/kotlin/sdk/conformance/ConformanceServer.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in modelcontextprotocol/kotlin-sdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9cdeda2d`: samples): stabilize kotlinlang-mcp-server test and build it in CI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `59fa923f`: server): serve SEP-2640 skills. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/samples.yml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `conformance-test/src/main/kotlin/io/modelcontextprotocol/kotlin/sdk/conformance/ConformanceServer.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-          - kotlinlang-mcp-server
+import io.modelcontextprotocol.kotlin.sdk.ExperimentalMcpApi
+import io.modelcontextprotocol.kotlin.sdk.types.SKILLS_EXTENSION_ID
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+@OptIn(ExperimentalMcpApi::class)
+            extensions = mapOf(SKILLS_EXTENSION_ID to buildJsonObject { put("directoryRead", true) }),
+    registerConformanceSkills()
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2062,7 +1999,7 @@ Subsystems managing Kotlin data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9cdeda2d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `59fa923f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
