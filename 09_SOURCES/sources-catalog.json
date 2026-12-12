@@ -2993,10 +2993,10 @@
     "repository": "lioensky/VCPToolBox",
     "platform": "github",
     "sourceUrl": "https://github.com/lioensky/VCPToolBox",
-    "sourceVersion": "25887528",
+    "sourceVersion": "6190ea2d",
     "license": "NOASSERTION",
-    "contentHash": "84967fc2cadbdfd6a9922c56b291345f6d856c7f66ac86a15688f70744498f68",
-    "lastHarvestedAt": "2026-12-11T20:38:04.713Z",
+    "contentHash": "003b2471f622c1f2e88059991996ef327de91adb47a98f8769df8f085bd34df2",
+    "lastHarvestedAt": "2026-12-12T21:43:36.147Z",
     "learningId": "learn-github-lioensky-vcptoolbox"
   },
   "megabit-blazorise": {
@@ -12623,10 +12623,10 @@
     "repository": "seo-skills/seo-audit-skill",
     "platform": "github",
     "sourceUrl": "https://github.com/seo-skills/seo-audit-skill",
-    "sourceVersion": "e4506d98",
+    "sourceVersion": "e313e429",
     "license": "MIT",
-    "contentHash": "bc1c898d71da9f4ed8d747f9f9750660ecf5f02d300f04d6cae5b2269d49dbdf",
-    "lastHarvestedAt": "2026-12-06T16:39:44.828Z",
+    "contentHash": "9ff63eac79181a686733537523da0abeb640ff7f2e1e3a353553daea111835ac",
+    "lastHarvestedAt": "2026-12-12T21:43:25.057Z",
     "learningId": "learn-github-seo-skills-seo-audit-skill"
   },
   "hf-autotrust-autotrust-decider-pro-vision-27b": {

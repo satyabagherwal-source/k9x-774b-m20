@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T21:30:29.730Z",
-  "total_records": 3948,
+  "last_updated": "2026-12-12T21:43:45.470Z",
+  "total_records": 3950,
   "domains": {
     "A": {
       "total": 40,
@@ -3542,7 +3542,7 @@
       ]
     },
     "J": {
-      "total": 80,
+      "total": 82,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -3623,7 +3623,9 @@
         "domain_intelligence-search-distribution-intelligence-zvec-ai-zvec-grep-core-invariants",
         "DOM-J-15A7379C",
         "domain_intelligence-search-distribution-intelligence-davo20019-seo-analysis-core-invariants",
-        "domain_intelligence-search-distribution-intelligence-davo20019-seo-analysis-learnings-core-invariant"
+        "domain_intelligence-search-distribution-intelligence-davo20019-seo-analysis-learnings-core-invariant",
+        "domain_intelligence-search-distribution-intelligence-seo-skills-seo-audit-skill-core-invariants",
+        "domain_intelligence-search-distribution-intelligence-seo-skills-seo-audit-skill-learnings-core-invar"
       ]
     },
     "K": {
@@ -10681,8 +10683,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "43ad0b1977e4a5969d1d2867d8563d696d1893ba4d4fdc48123520f501311d0b",
-      "created_at": "2026-12-12T21:30:26.349Z"
+      "content_hash": "fde1242e6be5d1007552d107341f89a088c06777f7de287d2701e6a60ff38004",
+      "created_at": "2026-12-12T21:43:45.470Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -14206,8 +14208,8 @@
       "title": "Technical Construction Intelligence: lioensky/VCPToolBox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-technical-construction-intelligence-lioensky-vcptoolbox-core.md",
       "repository": "lioensky/VCPToolBox",
-      "content_hash": "b3e98276e5c335a7f4740fda040440950fe6f107130f32b6cd59ce2b68c98390",
-      "created_at": "2026-12-11T05:45:26.104Z"
+      "content_hash": "1a1020411a0523d86c0f64cba1fdd462e304a973e2d7556ec9987c20b1e2d6a4",
+      "created_at": "2026-12-12T21:43:36.958Z"
     },
     "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-learnings-core-invar": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-learnings-core-invar",
@@ -23326,8 +23328,8 @@
       "title": "Technical Construction Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-learnings-technical-construction-intelligence-lioensky-vcpto.md",
       "repository": "lioensky-vcptoolbox-learnings",
-      "content_hash": "9d2a4e4780e9a4f92ce4183da037202ec5b75714b6a4b958970197814815fef6",
-      "created_at": "2026-12-11T05:45:34.393Z"
+      "content_hash": "ac7848ed960e3a55ea7131aeffe3f5978d0d3b03dd863a3573fad86e702c3845",
+      "created_at": "2026-12-12T21:43:43.433Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-core-i",
@@ -69730,6 +69732,24 @@
       "repository": "hf-steelmanlabs-dexter-1-0.8b-learnings",
       "content_hash": "609564ba1ae57b3b213ea532c3328535ca48cdcff2d17059a86aa95fb34531b5",
       "created_at": "2026-12-12T21:18:58.979Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-seo-skills-seo-audit-skill-core-invariants": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-seo-skills-seo-audit-skill-core-invariants",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: seo-skills/seo-audit-skill Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-seo-skills-seo-audit-skill-search-distribution-intelligence-seo-skills-seo-audit.md",
+      "repository": "seo-skills/seo-audit-skill",
+      "content_hash": "4dc020db7bd331c3e1525fd7ed676a6a6389e190acc052d77fbdf8797f3cc23d",
+      "created_at": "2026-12-12T21:43:26.063Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-seo-skills-seo-audit-skill-learnings-core-invar": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-seo-skills-seo-audit-skill-learnings-core-invar",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: seo-skills-seo-audit-skill-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-seo-skills-seo-audit-skill-learnings-search-distribution-intelligence-seo-skills.md",
+      "repository": "seo-skills-seo-audit-skill-learnings",
+      "content_hash": "0f365707d863316ef669537f8180cd5db1248671aac7eadbf0172325d0c3d310",
+      "created_at": "2026-12-12T21:43:41.832Z"
     }
   }
 }

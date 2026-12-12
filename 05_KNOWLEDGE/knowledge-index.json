@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T21:30:31.032Z",
+  "last_updated": "2026-12-12T21:43:45.837Z",
   "total_verified_learnings": 9303,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34826,
+  "total_items": 34831,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -15452,8 +15452,8 @@
       "slug": "seo-skills-seo-audit-skill",
       "platform": "github",
       "source_url": "https://github.com/seo-skills/seo-audit-skill",
-      "source_version": "e4506d98",
-      "content_hash": "bc1c898d71da9f4ed8d747f9f9750660ecf5f02d300f04d6cae5b2269d49dbdf",
+      "source_version": "e313e429",
+      "content_hash": "9ff63eac79181a686733537523da0abeb640ff7f2e1e3a353553daea111835ac",
       "dossier_path": "07_PROJECT_LEARNING/seo-skills-seo-audit-skill-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/seo-skills-seo-audit-skill-learnings.md",
       "promoted_rules": [
@@ -15474,7 +15474,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T16:39:44.546Z",
+      "verified_at": "2026-12-12T21:43:24.641Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "43ad0b1977e4a5969d1d2867d8563d696d1893ba4d4fdc48123520f501311d0b",
+      "content_hash": "fde1242e6be5d1007552d107341f89a088c06777f7de287d2701e6a60ff38004",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T21:30:26.349Z"
+      "persisted_at": "2026-12-12T21:43:45.470Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "4fa017ed26aa13d53acbaf3a3b3d2f21298c6441d6497e7a73f88c1db64fdafb",
+      "content_hash": "971c06e91cbf3a1a4103c8616206d1a3817c22867053a0ec0c2065be99d85839",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T21:30:26.734Z"
+      "persisted_at": "2026-12-12T21:43:45.837Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -225855,8 +225855,8 @@
       "slug": "lioensky-vcptoolbox",
       "platform": "github",
       "source_url": "https://github.com/lioensky/VCPToolBox",
-      "source_version": "25887528",
-      "content_hash": "84967fc2cadbdfd6a9922c56b291345f6d856c7f66ac86a15688f70744498f68",
+      "source_version": "6190ea2d",
+      "content_hash": "003b2471f622c1f2e88059991996ef327de91adb47a98f8769df8f085bd34df2",
       "dossier_path": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "promoted_rules": [
@@ -225974,6 +225974,11 @@
           "number": 13197,
           "title": "Empirical Invariant Guard in plugin-manifest.json",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13761,
+          "title": "统一请求体字段体积网关",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225981,7 +225986,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T20:38:04.227Z",
+      "verified_at": "2026-12-12T21:43:35.726Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226023,10 +226028,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-technical-construction-intelligence-lioensky-vcptoolbox-core.md",
       "title": "Technical Construction Intelligence: lioensky/VCPToolBox Core Invariants",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "9ccb58e2",
-      "content_hash": "b3e98276e5c335a7f4740fda040440950fe6f107130f32b6cd59ce2b68c98390",
+      "source_version": "6190ea2d",
+      "content_hash": "1a1020411a0523d86c0f64cba1fdd462e304a973e2d7556ec9987c20b1e2d6a4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T05:45:26.104Z"
+      "persisted_at": "2026-12-12T21:43:36.958Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox",
@@ -226035,10 +226040,10 @@
       "relative_path": "08_VERIFICATION/lioensky-vcptoolbox-verification-protocol-empirical-defect-shield-for-lioensky-v.md",
       "title": "Verification Protocol: Empirical Defect Shield for lioensky/VCPToolBox",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "9ccb58e2",
-      "content_hash": "d76f2ab8c7f335712ffbe7c68f2c62152c99b6edef321761633b53ae1c4cc283",
+      "source_version": "6190ea2d",
+      "content_hash": "b8a068e5d76fc2cae0e2212dff46f10dfbc6225154413fcadaa655e151ef6416",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T05:45:26.521Z"
+      "persisted_at": "2026-12-12T21:43:37.316Z"
     },
     "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false": {
       "item_id": "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false",
@@ -260919,10 +260924,10 @@
       "relative_path": "08_VERIFICATION/seo-skills-seo-audit-skill-verification-protocol-empirical-defect-shield-for-seo.md",
       "title": "Verification Protocol: Empirical Defect Shield for seo-skills/seo-audit-skill",
       "repository": "seo-skills/seo-audit-skill",
-      "source_version": "e4506d98",
-      "content_hash": "fcc02cc8fb5ea85a9b685bd877a42dac16a47d8309bc39db228e2e4677ed9b5a",
+      "source_version": "e313e429",
+      "content_hash": "b3210212e0c5cfb73d255b3e6ae4c565089cdee75cf0c20efd99652592658b08",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T16:39:45.672Z"
+      "persisted_at": "2026-12-12T21:43:26.415Z"
     },
     "candidate_directive-cli-make-the-browser-render-opt-in-with-cwv": {
       "item_id": "candidate_directive-cli-make-the-browser-render-opt-in-with-cwv",
@@ -260956,9 +260961,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for seo-skills-seo-audit-skill-learnings",
       "repository": "seo-skills-seo-audit-skill-learnings",
       "source_version": "HEAD",
-      "content_hash": "3f974b3aee75915c769bea461d89fdf20c63e74a3eb6150f31093bde63843434",
+      "content_hash": "544e52002da152fb4eb2fb79bc596854bec724b41b11eeac1cd06a48d998874e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T16:39:59.889Z"
+      "persisted_at": "2026-12-12T21:43:42.186Z"
     },
     "learn-github-siteline-swiftui-introspect": {
       "learning_id": "learn-github-siteline-swiftui-introspect",
@@ -261173,9 +261178,9 @@
       "title": "Technical Construction Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "9d2a4e4780e9a4f92ce4183da037202ec5b75714b6a4b958970197814815fef6",
+      "content_hash": "ac7848ed960e3a55ea7131aeffe3f5978d0d3b03dd863a3573fad86e702c3845",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T05:45:34.393Z"
+      "persisted_at": "2026-12-12T21:43:43.433Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox-learnings",
@@ -261185,9 +261190,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lioensky-vcptoolbox-learnings",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "183f6634e09a7003bd1c134b436dba020b84d3825f10bb64587d62fe2d79ffe5",
+      "content_hash": "6f6bef6811f5d55dc22d16eea971f3d4586cccc39559fe826efcdb9d2fd24eaf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T20:38:12.737Z"
+      "persisted_at": "2026-12-12T21:43:43.791Z"
     },
     "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf": {
       "learning_id": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
@@ -297046,13 +297051,13 @@
       "item_id": "candidate_directive-",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-L1N4-.md",
-      "title": "放宽插件源码与订阅请求超时",
-      "repository": "maotoumao-musicfree-learnings",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z9AS-.md",
+      "title": "统一请求体字段体积网关",
+      "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "68172d93cb732f6a11622616d5e182dedca22473912454e2a5b6b4574b35997d",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-09T12:49:46.391Z"
+      "content_hash": "b01706cbd202a56a7f7c4d639e4b94104887a1f303ebcc290b8e0c42f641d6a7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T21:43:43.067Z"
     },
     "rule-9059": {
       "learning_id": "rule-9059",
@@ -479117,13 +479122,13 @@
       "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-I67V-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZAVF-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "title": "web): screen local serve-web requests by host and origin",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea924b01d3bf0da42f652fb12a5ea4e4efb69fb764f8cebab7d299c393dd6ed0",
+      "content_hash": "f4e9db71a4d1095b8cffaf031e67784d5d7ba3b9c41e92957783bf30716de286",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T21:30:25.922Z"
+      "persisted_at": "2026-12-12T21:43:45.107Z"
     },
     "rule-13582": {
       "learning_id": "rule-13582",
@@ -486399,6 +486404,68 @@
       "content_hash": "390114a37210471ea4b362c99814f8d7b09347ec91db44ec6c03594b18e34de6",
       "domain_letter": "H",
       "persisted_at": "2026-12-12T21:19:02.322Z"
+    },
+    "candidate_directive-load-a-blank-page-before-setting-the-render-window-s-viewport": {
+      "item_id": "candidate_directive-load-a-blank-page-before-setting-the-render-window-s-viewport",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YVVH-load-a-blank-page-before-setting-the-render-window-s-viewport.md",
+      "title": "load a blank page before setting the render window's viewport",
+      "repository": "seo-skills/seo-audit-skill",
+      "source_version": "e313e429",
+      "content_hash": "dd78213dd26fac30c4105084a551b7529ffc2af39b8175ae409d5f8863db0656",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-12T21:43:25.663Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-seo-skills-seo-audit-skill-core-invariants": {
+      "item_id": "domain_intelligence-search-distribution-intelligence-seo-skills-seo-audit-skill-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-seo-skills-seo-audit-skill-search-distribution-intelligence-seo-skills-seo-audit.md",
+      "title": "Search & Distribution Intelligence: seo-skills/seo-audit-skill Core Invariants",
+      "repository": "seo-skills/seo-audit-skill",
+      "source_version": "e313e429",
+      "content_hash": "4dc020db7bd331c3e1525fd7ed676a6a6389e190acc052d77fbdf8797f3cc23d",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-12T21:43:26.063Z"
+    },
+    "rule-13761": {
+      "learning_id": "rule-13761",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13761,
+      "title": "统一请求体字段体积网关",
+      "source_url": "https://github.com/lioensky/VCPToolBox",
+      "source_version": "6190ea2d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T21:43:35.726Z"
+    },
+    "candidate_directive-desktop-load-a-blank-page-before-setting-the-render-window-s-viewport": {
+      "item_id": "candidate_directive-desktop-load-a-blank-page-before-setting-the-render-window-s-viewport",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z81O-desktop-load-a-blank-page-before-setting-the-render-window-s-viewport.md",
+      "title": "desktop): load a blank page before setting the render window's viewport",
+      "repository": "seo-skills-seo-audit-skill-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b210515da8825242eb32dcb514e4aa9f8dc1358c744afabf262d41d9cdfc5503",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-12T21:43:41.437Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-seo-skills-seo-audit-skill-learnings-core-invar": {
+      "item_id": "domain_intelligence-search-distribution-intelligence-seo-skills-seo-audit-skill-learnings-core-invar",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-seo-skills-seo-audit-skill-learnings-search-distribution-intelligence-seo-skills.md",
+      "title": "Search & Distribution Intelligence: seo-skills-seo-audit-skill-learnings Core Invariants",
+      "repository": "seo-skills-seo-audit-skill-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0f365707d863316ef669537f8180cd5db1248671aac7eadbf0172325d0c3d310",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-12T21:43:41.832Z"
     }
   },
   "ai-builder-brain": {

@@ -4,22 +4,22 @@
 {
   "source_repository": "seo-skills/seo-audit-skill",
   "source_url": "https://github.com/seo-skills/seo-audit-skill",
-  "source_version": "e4506d98",
+  "source_version": "e313e429",
   "license": "MIT",
-  "timestamp": "2026-12-06T16:39:45.124Z",
+  "timestamp": "2026-12-12T21:43:25.662Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-seo-skills-seo-audit-skill",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [seo-skills/seo-audit-skill](https://github.com/seo-skills/seo-audit-skill) (Revision: `e4506d98`).  
-> **License**: MIT | **Timestamp**: `2026-12-06T16:39:45.124Z`  
+> **Provenance**: Harvested from [seo-skills/seo-audit-skill](https://github.com/seo-skills/seo-audit-skill) (Revision: `e313e429`).  
+> **License**: MIT | **Timestamp**: `2026-12-12T21:43:25.662Z`  
 > **Learning ID**: `learn-github-seo-skills-seo-audit-skill`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `seo-skills/seo-audit-skill` (Commit: `e4506d98`)
+- **Target Repository**: `seo-skills/seo-audit-skill` (Commit: `e313e429`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/seo-skills-seo-audit-skill-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/seo-skills/seo-audit-skill](https://github.com/seo-skills/seo-audit-skill))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T16:39:43.299Z  
+> **Harvest Timestamp**: 2026-12-12T21:43:23.967Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A comprehensive SEO audit command-line tool with 332 audit rules across 20 categories. Analyze any website for SEO best practices, Core Web Vitals, security headers, structured data, accessibility, and more.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 1156 stars
+- **Stars / Engagement**: 1242 stars
 
 ---
 
@@ -920,11 +920,11 @@ export function getWordFrequency(words: string[]): Map<string, number> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #20** (2026-12-09): **[CHORE] drop unused scripts and stale comments**
+  *Symptoms*: 
+
 - **Issue #17** (2026-12-05): **Word count / readability ignore non-Latin text: Cyrillic pages reported as 'extremely thin' (18 words)**
   *Symptoms*: **Version:** @seomator/seo-audit 8.0.1  **Problem** `tokenize()` in `src/rules/content/utils/text-extractor.ts` strips everything matched by `/[^\w\s]/g`. In JavaScript `\w` is ASCII-only, so every Cyrillic letter is removed and Russian words disappear entirely. Accented Latin letters (á, é, ñ, ü) are removed too, so Spanish/French/German words get split in two.  **Effect on a real site** Russian pages with 400-500 words of body text are reported by `content-word-count` as "Extremely thin content: 18 words" (only the Latin tokens like "AI", "CRM", "SEO" survive). The same tokenizer feeds `content-thin-vs-site`, reading level and keyword density, so those are wrong for any non-English page.  **Suggested fix** Use Unicode-aware classes:  ```js function tokenize(text) {   return text.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(Boolean); } ```  (and the same `\p{L}` approach anywhere else `\w` is used to detect words).  **Repro** `seomator audit https://bookedlocalai.com/ru/services --format llm` -> `content-word-count` fails with 18 words; the page has ~400 Russian words.  Thanks for the tool!
-
-- **Issue #16** (2026-11-19): **fix: resolve dashboard and fix queue QA findings**
-  *Symptoms*: ## Summary  - honor rule overrides in dashboard, desktop, and HTML fix queues while preserving score totals - apply the default per-host crawl limit and return an empty comparison for a first audit - forward the development proxy token and origin, and fix mobile overflow and command spacing - update regression coverage and documentation for the corrected behavior  ## Verification  - `npm run typecheck` - `npm run test:run` — 180 files, 2,605 passed, 2 skipped - `npm run build` - `npm run electron:build` - `npm run check:docs && npm run check:tokens` - Real example.com audit: 398 rules, score 87 - Live dashboard crawl peaked at two requests per host - Development and production browser QA passed at 375px with no console or API errors
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -941,559 +941,394 @@ export function getWordFrequency(words: string[]): Map<string, number> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `54c1677c` (2026-11-20)
-**Commit Message**: fix(update): never run git in a skill folder; don't follow links; quote paths
+### Incident Patch 1: `3b17ab00` (2026-12-09)
+**Commit Message**: fix(desktop): load a blank page before setting the render window's viewport
 
-From a security review of the update commit.
-
-- `skill update` ran `git status` inside skill folders found under the current
-  directory. A cloned repository can ship `.claude/skills/seo-audit/.git` whose
-  config names a command (`core.fsmonitor`, a filter driver), and git status
-  runs it. git is no longer run at all. A checkout is always left alone unless
-  `--replace`, which moves the whole folder, uncommitted changes included, to
-  the backup area; nothing is deleted, so the "dirty checkout refuses even
-  --replace" rule is no longer needed.
-- Scanning a copy no longer follows symlinks or reads special files, and stops
-  at the skill size caps before reading, so a link to /dev/zero or a huge file
-  cannot hang or exhaust memory. A folder that cannot be read reports a
-  failure instead of throwing.
-- Printed commands quote every path (`self update`'s project hint, the doctor
-  row) through one shared shellQuote, since agents run these hints as written.
+A new hidden window has no renderer until its first navigation, and
+enabling device emulation on it crashed the main process the moment a
+desktop audit with Core Web Vitals rendered its first page. The window
+now loads about:blank first, then sets the 1280x720 viewport, which
+holds through the navigation to the audited page.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `src/commands/doctor.ts` (modified, +2/-1)
+**File**: `CHANGELOG.md` (modified, +6/-0)
 ```diff
-@@ -9,6 +9,7 @@ import { findWebAssets } from '../dashboard/static.js';
- import { getVersion } from '../version.js';
- import { checkDisabled, openChannel, refresh, statusFrom } from '../update/check.js';
- import { findCopies, readMarker } from '../update/skill-paths.js';
-+import { shellQuote } from '../update/shell-quote.js';
+@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
- export interface SelfDoctorOptions {
-   verbose: boolean;
-@@ -331,7 +332,7 @@ function checkSkills(): CheckResult[] {
-         name: 'Agent skill',
-         status: 'pass',
-         message: `${copy.path}: version unknown (installed by another tool)`,
--        details: `To get updates: seomator skill install --dir '${copy.path}' --replace`,
-+        details: `To get updates: seomator skill install --dir ${shellQuote(copy.path)} --replace`,
-       };
-     }
-     if (marker.version !== current) {
+ ## [Unreleased]
+ 
++### Fixed
++
++- **Desktop audits with Core Web Vitals on no longer close the app.** The
++  window that renders a page set its viewport before it had loaded anything;
++  it now loads a blank page first.
++
+ ## [8.1.0] - 2026-12-08
+ 
+ ### Added
 ```
 
-**File**: `src/commands/self-update.test.ts` (modified, +6/-1)
+**File**: `electron/main/electron-fetcher.ts` (modified, +15/-10)
 ```diff
-@@ -71,7 +71,12 @@ describe('self update', () => {
-     expect(updateCommand('npm-global', '8.1.0', null)).toBe('npm install -g @seomator/seo-audit@8.1.0');
-     expect(updateCommand('npx', '8.1.0', null)).toBe('npx -y @seomator/seo-audit@latest <command>');
-     expect(updateCommand('other-global', '8.1.0', '/Users/a/Library/pnpm/global/5/node_modules/@seomator/seo-audit')).toBe('pnpm add -g @seomator/seo-audit@latest');
--    expect(updateCommand('project', '8.1.0', '/work/site/node_modules/@seomator/seo-audit')).toBe('cd /work/site && npm install @seomator/seo-audit@8.1.0');
-+    expect(updateCommand('project', '8.1.0', '/work/site/node_modules/@seomator/seo-audit')).toBe("cd '/work/site' && npm install @seomator/seo-audit@8.1.0");
-+  });
-+
-+  it('quotes a project path, so a hint an agent runs stays one argument', () => {
-+    expect(updateCommand('project', '8.1.0', "/work/a b; rm -rf ~/'x/node_modules/@seomator/seo-audit"))
-+      .toBe("cd '/work/a b; rm -rf ~/'\\''x' && npm install @seomator/seo-audit@8.1.0");
+@@ -49,18 +49,23 @@ export async function fetchPageWithBrowserWindow(
+       backgroundThrottling: false,
+     },
    });
- });
+-  // The layout Playwright renders: 1280x720 at a pixel ratio of 1, whatever
+-  // the display, so axe and the image-size probe see the same boxes
+-  win.webContents.enableDeviceEmulation({
+-    screenPosition: 'desktop',
+-    screenSize: { width: 1280, height: 720 },
+-    viewPosition: { x: 0, y: 0 },
+-    viewSize: { width: 1280, height: 720 },
+-    deviceScaleFactor: 1,
+-    scale: 1,
+-  });
  
-```
-
-**File**: `src/commands/self-update.ts` (modified, +2/-1)
-```diff
-@@ -28,6 +28,7 @@ import {
-   type InstallKind,
- } from '../update/install-kind.js';
- import { compareVersions, isValidVersion } from '../update/version.js';
-+import { shellQuote } from '../update/shell-quote.js';
- 
- export interface SelfUpdateOptions {
-   check?: boolean;
-@@ -93,7 +94,7 @@ export function updateCommand(kind: InstallKind, version: string, root: string |
-     case 'other-global':
-       return (root && otherGlobalManager(root)?.command) ?? `npm install -g ${PACKAGE_NAME}@${version}`;
-     case 'project':
--      return root ? `cd ${projectOf(root)} && npm install ${PACKAGE_NAME}@${version}` : `npm install ${PACKAGE_NAME}@${version}`;
-+      return root ? `cd ${shellQuote(projectOf(root))} && npm install ${PACKAGE_NAME}@${version}` : `npm install ${PACKAGE_NAME}@${version}`;
-     case 'source':
-       return `npm install -g ${PACKAGE_NAME}@${version}`;
-   }
-```
-
-**File**: `src/commands/skill.test.ts` (modified, +30/-2)
-```diff
-@@ -118,11 +118,39 @@ describe('skill install', () => {
-     expect(fs.readdirSync(path.dirname(agentsDir()))).toEqual(['seo-audit']);
-   });
- 
--  it('refuses even with --replace when the checkout has uncommitted changes', async () => {
-+  it('never runs git in a checkout, so a hostile repo config cannot execute', async () => {
-+    const project = path.join(world.cwd, '.claude', 'skills', 'seo-audit');
-+    gitCopy(project);
-+    const marker = path.join(world.root, 'fsmonitor-ran');
-+    execFileSync('git', ['-C', project, 'config', 'core.fsmonitor', `touch ${marker}`]);
-+    await runSkillUpdate({ json: true }, where());
-+    expect(json()).toMatchObject({ code: 'skill-migration-required' });
-+    out = [];
-+    await runSkillInstall({ dir: project, replace: true, json: true }, where());
-+    expect(json().skills[0].outcome).toBe('updated');
-+    expect(fs.existsSync(marker)).toBe(false);
-+  });
+   try {
++    // A new window has no renderer until its first navigation, and setting
++    // emulation on a window with no renderer crashes Electron 40's main
++    // process. A blank page gives it one before the viewport is set.
++    await win.loadURL('about:blank');
++    // The layout Playwright renders: 1280x720 at a pixel ratio of 1, whatever
++    // the display, so axe and the image-size probe see the same boxes
++    win.webContents.enableDeviceEmulation({
++      screenPosition: 'desktop',
++      screenSize: { width: 1280, height: 720 },
++      viewPosition: { x: 0, y: 0 },
++      viewSize: { width: 1280, height: 720 },
++      deviceScaleFactor: 1,
++      scale: 1,
++    });
 +
-+  it('--replace keeps uncommitted changes, whole, in the backup', async () => {
-     gitCopy(agentsDir(), true);
-     await runSkillInstall({ dir: agentsDir(), replace: true, json: true }, where());
-+    const [result] = json().skills;
-+    expect(read(result.backup, 'SKILL.md')).toBe('edited skill');
-+    expect(read(agentsDir(), 'SKILL.md')).toBe(SKILL_FILES['SKILL.md']);
-+  });
-+
-+  it('does not follow a symlink or read an oversized file in a copy', async () => {
-+    fs.mkdirSync(userDir(), { recursive: true });
-+    fs.writeFileSync(path.join(userDir(), 'SKILL.md'), 'mine');
-+    fs.symlinkSync('/dev/zero', path.join(userDir(), 'zero'));
-+    await runSkillUpdate({ json: true }, where());
-+    expect(json()).toMatchObject({ code: 'skill-migration-required' });
-+
-+    fs.rmSync(path.join(userDir(), 'zero'));
-+    fs.writeFileSync(path.join(userDir(), 'huge.md'), Buffer.alloc(2 * 1024 * 1024));
-+    out = [];
-+    await runSkillUpdate({ json: true }, where());
-     expect(json()).toMatchObject({ code: 'skill-migration-required' });
--    expect(read(agentsDir(), 'SKILL.md')).toBe('edited skill');
-   });
+     const startTime = performance.now();
  
-   it('rejects --project with --dir before doing anything', async () => {
-```
-
-**File**: `src/commands/skill.ts` (modified, +10/-10)
-```diff
-@@ -39,6 +39,9 @@ import {
-   type CopyState,
- } from '../update/skill-install.js';
- import { compareVersions } from '../update/version.js';
-+import { shellQuote } from '../update/shell-quote.js';
-+
-+export { shellQuote };
- 
- export interface SkillInstallOptions {
-   project?: boolean;
-@@ -64,11 +67,6 @@ export interface SkillPathResult {
-   from?: string;
- }
- 
--/** Quote a path for a POSIX shell, so a pasted command works with spaces */
--export function shellQuote(value: string): string {
--  return `'${value.replace(/'/g, `'\\''`)}'`;
--}
--
- function replaceCommand(dir: string): string {
-   return `seomator skill install --dir ${shellQuote(dir)} --replace`;
- }
-@@ -124,9 +122,7 @@ function skippedResult(dir: string, state: CopyState): SkillPathResult {
-       path: dir,
-       outcome: 'skipped',
-       code: 'skill-migration-required',
--      message: state.dirty
--        ? `${dir} is a git checkout with uncommitted changes. Commit or stash them, then replace it.`
--        : `${dir} is a git checkout (installed by another tool).`,
-+      message: `${dir} is a git checkout (installed by another tool). Replacing it moves the whole folder, history and any uncommitted changes, to a backup.`,
-       command: replaceCommand(dir),
-     };
-   }
-@@ -162,14 +158,18 @@ function updateCopy(
-   replace: boolean
- ): SkillPathResult {
-   const marker = { version: release.version, files: releaseHashes(release) };
--  const state = classifyCopy(real, release);
-+  let state: CopyState;
-+  try {
-+    state = classifyCopy(real, release);
-+  } catch (error) {
-+    return { path: dir, outcome: 'failed', code: 'skill-update-failed', message: `Couldn't read ${dir}: ${error instanceof Error ? error.message : String(error)}` };
-+  }
- 
-   if (state.kind === 'ours' && state.marker.version === release.version
-     && Object.keys(state.marker.files).length === Object.keys(marker.files).length
-     && Object.entries(marker.files).every(([file, hash]) => state.marker.files[file] === hash)) {
-     return { path: dir, outcome: 'current', message: `Skill current: ${dir} (${release.version})` };
-   }
--  if (state.kind === 'git' && state.dirty) return skippedResult(dir, state);
-   const replaceable = state.kind === 'ours' || state.kind === 'matches-release' || state.kind === 'empty';
-   if (!replaceable && !replace) return skippedResult(dir, state);
- 
-```
-
-**File**: `src/update/shell-quote.ts` (added, +10/-0)
-```diff
-@@ -0,0 +1,10 @@
-+/**
-+ * Quote a value for a POSIX shell.
-+ *
-+ * Every command the CLI prints for a person or an agent to paste goes through
-+ * this when it carries a path: an agent runs these hints as written, so a
-+ * folder named `x; rm -rf ~` must stay one argument.
-+ */
-+export function shellQuote(value: string): string {
-+  return `'${value.replace(/'/g, `'\\''`)}'`;
-+}
-```
-
-**File**: `src/update/skill-install.ts` (modified, +24/-19)
-```diff
-@@ -10,10 +10,9 @@
-  */
- import * as fs from 'node:fs';
- import * as path from 'node:path';
--import { execFileSync } from 'node:child_process';
- import { createHash, randomBytes } from 'node:crypto';
- import { getGlobalDir } from '../storage/paths.js';
--import { SKILL_MARKER, sha256Hex, type ReleaseManifest } from './manifest.js';
-+import { SKILL_FILE_MAX_BYTES, SKILL_MARKER, SKILL_TOTAL_MAX_BYTES, sha256Hex, type ReleaseManifest } from './manifest.js';
- import { readMarker, type SkillMarkerData } from './skill-paths.js';
- 
- /** Files an OS drops into folders on its own; never a user's edit */
-@@ -27,28 +26,43 @@ export type CopyState =
-   | { kind: 'matches-release' }
-   /** Marker present, files changed, added or removed since */
-   | { kind: 'modified'; files: string[] }
--  /** A git checkout, such as a clone made by `npx skills add` */
--  | { kind: 'git'; dirty: boolean }
-+  /**
-+   * A git checkout, such as a clone made by `npx skills add`. git is never run
-+   * in it: a folder found under the current directory may come from a cloned
-+   * repository, and its `.git/config` can name commands (`core.fsmonitor`,
-+   * filter drivers) that `git status` would execute.
-+   */
-+  | { kind: 'git' }
-   /** No marker and not a published release: installed by something else */
-   | { kind: 'foreign' }
-   /** An empty folder */
-   | { kind: 'empty' };
- 
--/** Every file under `dir` with its sha256, or null when there are too many to be a skill */
-+/**
-+ * Every file under `dir` with its sha256, or null when the folder cannot be a
-+ * skill the CLI wrote: too many files, a file over the size caps, or anything
-+ * that is not a plain file or folder. Symlinks are never followed, so a link
-+ * to `/dev/zero` or to the rest of the disk is not read.
-+ */
- export function hashFolder(dir: string): Map<string, string> | null {
-   const hashes = new Map<string, string>();
-+  let total = 0;
-   const walk = (folder: string, prefix: string): boolean => {
-     for (const entry of fs.readdirSync(folder, { withFileTypes: true })) {
-       if (OS_LITTER.has(entry.name)) continue;
-       const relative = prefix ? `${prefix}/${entry.name}` : entry.name;
-       const full = path.join(folder, entry.name);
-       if (entry.isDirectory()) {
-         if (!walk(full, relative)) return false;
--      } else {
--        if (relative === SKILL_MARKER) continue;
--        hashes.set(relative, sha256Hex(fs.readFileSync(full)));
--        if (hashes.size > MAX_SCANNED_FILES) return false;
-+        continue;
-       }
-+      if (!entry.isFile()) return false;
-+      if (relative === SKILL_MARKER) continue;
-+      const { size } = fs.lstatSync(full);
-+      total += size;
-+      if (size > SKILL_FILE_MAX_BYTES || total > SKILL_TOTAL_MAX_BYTES) return false;
-+      hashes.set(relative, sha256Hex(fs.readFileSync(full)));
-+      if (hashes.size > MAX_SCANNED_FILES) return false;
-     }
-     return true;
-   };
-@@ -71,19 +85,10 @@ export function releaseHashes(release: ReleaseManifest): Record<string, string>
-   return Object.fromEntries(release.skill.files.map((file) => [file.path, file.sha256]));
- }
- 
--/** Uncommitted changes in a git checkout; when git cannot say, assume there are */
--function gitDirty(dir: string): boolean {
--  try {
--    return execFileSync('git', ['-C', dir, 'status', '--porcelain'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() !== '';
--  } catch {
--    return true;
--  }
--}
--
- /** What is in an existing skill folder, and so what may be done to it */
- export function classifyCopy(dir: string, release: ReleaseManifest | null): CopyState {
-   if (!fs.existsSync(dir)) return { kind: 'empty' };
--  if (fs.existsSync(path.join(dir, '.git'))) return { kind: 'git', dirty: gitDirty(dir) };
-+  if (fs.existsSync(path.join(dir, '.git'))) return { kind: 'git' };
-   const files = hashFolder(dir);
-   if (files === null) return { kind: 'foreign' };
-   const marker = readMarker(dir);
+     // Navigate to the URL
 ```
 
 ---
 
-### Incident Patch 2: `1cc564cc` (2026-11-26)
-**Commit Message**: build(desktop): sign and notarize the macOS app
+### Incident Patch 2: `6e7fd3f7` (2026-12-10)
+**Commit Message**: fix(rules): reword seven rule names
 
-`electron:dist:mac` now signs with the Developer ID Application certificate
-found in the login keychain, under the hardened runtime, so a notarized build
-opens on any Mac without a security warning.
-
-- electron-builder.yml: mac.forceCodeSigning, so a machine without a Developer
-  ID certificate fails instead of building unsigned; hardenedRuntime;
-  entitlements; gatekeeperAssess off; artifactName so the zip matches the DMG.
-  The identity is auto-discovered, or named with CSC_NAME.
-- electron/resources/entitlements.mac.plist: only allow-jit and
-  allow-unsigned-executable-memory, which Electron's V8 needs.
-- electron:dist* scripts pass --publish never.
-- Notarization runs when App Store Connect API credentials are in the
-  environment. docs/ELECTRON-APP.md says how.
-
-Verified on the universal build: codesign --verify --deep --strict passes; the
-app and better_sqlite3.node are x86_64+arm64, signed with a timestamp; the
-signed app launches and opens its SQLite database; notarized, Gatekeeper
-reports "accepted, source=Notarized Developer ID" and the ticket is stapled.
+core-canonical-external, core-canonical-multiple, crawl-canonical-loop,
+crawl-hreflang-disallowed-target, i18n-hreflang-incoming-invalid,
+i18n-hreflang-x-default and js-description-modified get new display
+names, and the rules reference follows. Rule IDs, checks and scoring are
+unchanged. The 8.1.0 section is dated today and lists the desktop fix.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `docs/ELECTRON-APP.md` (modified, +42/-3)
+**File**: `CHANGELOG.md` (modified, +8/-7)
 ```diff
-@@ -134,9 +134,48 @@ re-signed, and only the scripts re-sign it.
- `SEOmator.app/Contents/Resources/app.asar.unpacked/node_modules/better-sqlite3/build/Release/`,
- because native modules cannot load from inside an asar file.
+@@ -7,13 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
--`electron-builder.yml` configures no signing identity and no notarization, so a
--build is not ready to hand out: macOS Gatekeeper warns when it is opened on
--another Mac.
-+### Sign and notarize the macOS app
-+
-+`electron:dist:mac` signs the app with a Developer ID Application certificate
-+under the hardened runtime (`electron/resources/entitlements.mac.plist`). The
-+certificate and its private key must be in the login keychain:
-+
-+```bash
-+security find-identity -v -p codesigning   # must list a "Developer ID Application" identity
-+```
-+
-+electron-builder finds it on its own. With more than one, name the one to use:
-+`CSC_NAME="<the name after 'Developer ID Application: '>"`.
-+
-+If it is listed but not as valid, Apple's Developer ID G2 intermediate is
-+missing: install `https://www.apple.com/certificateauthority/DeveloperIDG2CA.cer`.
-+The first build asks whether `codesign` may use the key; choose Always Allow.
-+On a machine without the certificate the build fails (`forceCodeSigning`)
-+rather than producing an unsigned app; build unsigned on purpose with
-+`npx electron-builder --mac -c.mac.identity=null -c.mac.forceCodeSigning=false`.
-+
-+`A timestamp was expected but was not found` is Apple's timestamp server
-+failing under a burst of signing requests. Run `npx electron-builder --mac
-+--publish never` again; the compiled app is reused.
-+
-+A signed app still needs notarization before another Mac opens it without a
-+warning. electron-builder notarizes when Apple credentials are in the
-+environment, and skips it otherwise. The recommended credential is an App Store
-+Connect API key (Users and Access → Integrations → Team Keys):
-+
-+```bash
-+APPLE_API_KEY=~/path/AuthKey_XXXX.p8 APPLE_API_KEY_ID=XXXX APPLE_API_ISSUER=<issuer uuid> \
-+  npm run electron:dist:mac
-+```
-+
-+Check the result:
-+
-+```bash
-+codesign --verify --deep --strict --verbose=2 release/mac-universal/SEOmator.app
-+spctl --assess --type execute -vv release/mac-universal/SEOmator.app   # "accepted, source=Notarized Developer ID"
-+```
-+
-+Before notarization `spctl` answers `rejected (Unnotarized Developer ID)`.
+ ## [Unreleased]
  
- ### Regenerate the app icon
- 
-```
-
-**File**: `electron-builder.yml` (modified, +19/-0)
-```diff
-@@ -41,6 +41,25 @@ mac:
-       arch: [universal]
-   darkModeSupport: true
-   icon: electron/resources/icon.png
-+  # Signed with the Developer ID Application certificate in the login keychain,
-+  # found automatically (or named with the CSC_NAME environment variable). A
-+  # machine without one fails the build instead of quietly producing an
-+  # unsigned app. To build unsigned on purpose:
-+  #   npx electron-builder --mac -c.mac.identity=null -c.mac.forceCodeSigning=false
-+  forceCodeSigning: true
-+  # Notarization requires the hardened runtime; the entitlements are the two
-+  # JIT exceptions Electron needs under it.
-+  hardenedRuntime: true
-+  entitlements: electron/resources/entitlements.mac.plist
-+  entitlementsInherit: electron/resources/entitlements.mac.plist
-+  # Gatekeeper rejects an app that is signed but not yet notarized, so the
-+  # build does not ask it; notarization is checked separately (spctl).
-+  gatekeeperAssess: false
-+  # Notarization runs when Apple credentials are in the environment
-+  # (APPLE_API_KEY, APPLE_API_KEY_ID and APPLE_API_ISSUER, or APPLE_ID,
-+  # APPLE_APP_SPECIFIC_PASSWORD and APPLE_TEAM_ID) and is skipped otherwise.
-+  # The zip shares the DMG's name, which the update feed will need.
-+  artifactName: SEOmator-${version}-mac.${ext}
- 
- dmg:
-   artifactName: SEOmator-${version}-mac.${ext}
-```
-
-**File**: `electron/resources/entitlements.mac.plist` (added, +19/-0)
-```diff
-@@ -0,0 +1,19 @@
-+<?xml version="1.0" encoding="UTF-8"?>
-+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-+<!--
-+  Hardened-runtime exceptions for the signed desktop app.
-+
-+  Notarization requires the hardened runtime; these two exceptions are what
-+  Electron's V8 needs under it to compile JavaScript. Nothing else is granted:
-+  no library-validation exception (electron-builder signs better-sqlite3's
-+  .node with the same identity) and no sandbox (the app writes ~/.seomator
-+  and launches a browser for Core Web Vitals).
-+-->
-+<plist version="1.0">
-+<dict>
-+  <key>com.apple.security.cs.allow-jit</key>
-+  <true/>
-+  <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
-+  <true/>
-+</dict>
-+</plist>
-```
-
-**File**: `package.json` (modified, +3/-3)
-```diff
-@@ -30,9 +30,9 @@
-     "rebuild:cli": "npm rebuild better-sqlite3 && node scripts/resign-native.mjs",
-     "electron:icon": "node scripts/generate-icon.mjs",
-     "electron:pack": "electron-builder install-app-deps && npm run electron:build && electron-builder --dir",
--    "electron:dist": "electron-builder install-app-deps && npm run electron:build && electron-builder",
--    "electron:dist:mac": "electron-builder install-app-deps && npm run electron:build && electron-builder --mac",
--    "electron:dist:win": "electron-builder install-app-deps && npm run electron:build && electron-builder --win",
-+    "electron:dist": "electron-builder install-app-deps && npm run electron:build && electron-builder --publish never",
-+    "electron:dist:mac": "electron-builder install-app-deps && npm run electron:build && electron-builder --mac --publish never",
-+    "electron:dist:win": "electron-builder install-app-deps && npm run electron:build && electron-builder --win --publish never",
-     "prepublishOnly": "npm run typecheck && npm run build && npm run check:docs && npm run check:tokens",
-     "sync:docs": "node scripts/sync-docs.mjs",
-     "gen:icons": "node scripts/gen-icons.mjs",
-```
-
----
-
-### Incident Patch 3: `859a5ffe` (2026-12-05)
-**Commit Message**: docs: download the Mac app; build from any copy of the source
-
-The README's Desktop App section starts with a "Download for Mac" link,
-https://downloads.seomator.com/desktop/SEOmator-mac.dmg, which always serves
-the newest signed and notarized build, and docs/ELECTRON-APP.md and the
-CHANGELOG say the same.
-
-Building from source no longer starts by downloading
-source/seomator-latest-source.tar.gz: no release publishes a source archive
-yet, so that command failed. The steps now start in any copy of the source, a
-clone of this repository or a release's archive once one is listed.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +4/-0)
-```diff
-@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+-### Fixed
+-
+-- **Desktop audits with Core Web Vitals on no longer close the app.** The
+-  window that renders a page set its viewport before it had loaded anything;
+-  it now loads a blank page first.
+-
+-## [8.1.0] - 2026-12-08
++## [8.1.0] - 2026-12-10
  
  ### Added
  
-+- **The Mac desktop app is a download now.**
-+  `https://downloads.seomator.com/desktop/SEOmator-mac.dmg` always serves the
-+  newest version, signed and notarized by Apple, for macOS 12 or later on Apple
-+  Silicon and Intel. It does not update itself yet: download it again to update.
- - **`seomator self update`** updates a global npm install to the latest
-   version, then updates every copy of the seo-audit skill it installed.
-   Installed another way (npx, pnpm, yarn, Volta, Bun, a project dependency, a
+@@ -50,6 +44,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ### Fixed
+ 
++- **Desktop audits with Core Web Vitals on no longer close the app.** The
++  window that renders a page set its viewport before it had loaded anything;
++  it now loads a blank page first.
+ - **The Mac app's window controls are round again** on macOS 26 and later.
+   The app no longer moves them to a fixed position, which assumed the smaller
+   controls of earlier macOS and drew them out of round. The mounted disk image
+@@ -76,6 +73,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+   446px, so nothing scrolls. The desktop app, which cannot run mobile parity or
+   simulated interaction, says so in one line instead of two disabled options.
+   The same form serves the desktop app and the `seomator serve` dashboard.
++- **Seven rule names are reworded**, for example `crawl-canonical-loop` is now
++  "Circular Canonical Chain" and `core-canonical-multiple` "Canonical Declared
++  More Than Once". Rule IDs, checks and scoring are unchanged, so configs and
++  CI gates keep working; only the names shown in reports differ.
+ - **The crawler's User-Agent** now links to the npm page:
+   `SEOmatorBot/3.0 (+https://www.npmjs.com/package/@seomator/seo-audit)`.
+   A firewall rule matching the old GitHub URL needs updating.
 ```
 
-**File**: `README.md` (modified, +12/-11)
+**File**: `docs/SEO-AUDIT-RULES.md` (modified, +7/-7)
 ```diff
-@@ -111,12 +111,9 @@ export SEOMATOR_NO_UPDATE_CHECK=1   # NO_UPDATE_NOTIFIER=1 and DO_NOT_TRACK=1 wo
- 
- ### From source
- 
--The source archive for each release is on [downloads.seomator.com](https://downloads.seomator.com/index.html). It is for building, not contributing: it has no git history and no remote.
-+Build from a copy of the source: a clone of this repository, or a release's source archive once one is listed on [downloads.seomator.com](https://downloads.seomator.com/). An archive is for building, not contributing: it has no git history and no remote. In that folder:
- 
- ```bash
--curl -fsSLO https://downloads.seomator.com/source/seomator-latest-source.tar.gz
--tar xzf seomator-latest-source.tar.gz
--cd seomator-*/
- npm install
- npm run build
- 
-@@ -136,16 +133,20 @@ The desktop app provides a visual audit dashboard with real-time progress stream
- 
- `seomator serve` shows the same screens in your browser.
- 
--### Running
-+### Download for Mac
-+
-+**[Download SEOmator for Mac](https://downloads.seomator.com/desktop/SEOmator-mac.dmg)**: always the newest version, for macOS 12 or later on Apple Silicon and Intel, signed and notarized by Apple. Open the disk image and drag SEOmator to Applications. The app does not update itself yet: to update, download it again. Each version and its sha256 are on [downloads.seomator.com](https://downloads.seomator.com/).
-+
-+There is no Windows or Linux download yet; build those from source.
-+
-+### Running from source
-+
-+In a copy of the source (see [From source](#from-source)):
- 
- ```bash
--# From the source archive
--curl -fsSLO https://downloads.seomator.com/source/seomator-latest-source.tar.gz
--tar xzf seomator-latest-source.tar.gz
--cd seomator-*/
- npm install
--npm run rebuild:electron   # Compile native module for Electron
--npm run electron:dev                          # Launch with hot reload
-+npm run rebuild:electron   # Compile the native module for Electron
-+npm run electron:dev       # Launch with hot reload
- ```
- 
- No build needed for the same screens in a browser: `npx -y @seomator/seo-audit@latest serve`.
+@@ -118,9 +118,9 @@ Essential SEO checks for meta tags, canonical URLs, H1 headings, and indexing di
+ | `core-canonical-to-noindex` | Canonical and Noindex Conflict | 7 | warn | Warns when a noindex page has a canonical pointing to a different URL |
+ | `core-canonical-outside-head` | Canonical Outside Head | 8 | fail | Detects `<link rel="canonical">` elements placed outside the `<head>` |
+ | `core-canonical-attributes` | Canonical Attributes | 7 | warn/fail | Checks canonical elements carry only `rel` and `href` attributes |
+-| `core-canonical-multiple` | Multiple Canonical Tags | 6 | warn/fail | Detects multiple canonical elements in the HTML and whether they agree |
++| `core-canonical-multiple` | Canonical Declared More Than Once | 6 | warn/fail | Detects multiple canonical elements in the HTML and whether they agree |
+ | `core-robots-directive-mismatch` | Robots Directive Mismatch | 5 | warn/fail | Checks robots directives in meta tags and the X-Robots-Tag header are consistent |
+-| `core-canonical-external` | Canonical Points To External URL | 1 | pass only | Reports when the canonical URL points to a different host (insight; legitimate for syndication) |
++| `core-canonical-external` | Canonical on Another Host | 1 | pass only | Reports when the canonical URL points to a different host (insight; legitimate for syndication) |
+ | `core-unavailable-after` | Unavailable-After Date | 10 (advisory) | warn/fail | Checks robots `unavailable_after` dates: a past date removes the page from search results |
+ | `core-obsolete-robots-directives` | Obsolete Robots Directives | 2 (advisory) | warn | Flags robots directives no search engine reads any more (`noodp`, `noydir`) |
+ | `core-canonical-fragment` | Canonical Without Fragment | 5 (advisory) | warn | Checks that the canonical URL has no `#fragment`, which search engines ignore |
+@@ -704,10 +704,10 @@ The cross-page rules (`crawl-sitemap-orphan-urls`, `crawl-pagination-isolated`,
+ | `crawl-canonical-to-noindex` | Canonical Points To Noindex URL | 8 | fail | Canonical target is itself noindex (requires --crawl) |
+ | `crawl-canonical-to-disallowed` | Canonical Points To Disallowed URL | 8 | fail | Canonical target is disallowed by robots.txt (requires --crawl) |
+ | `crawl-canonical-chain` | Canonical Chain | 6 | warn | Canonical target is itself canonicalized elsewhere (requires --crawl) |
+-| `crawl-canonical-loop` | Canonical Loop | 8 | fail | Canonical targets form a loop with no final destination (requires --crawl) |
++| `crawl-canonical-loop` | Circular Canonical Chain | 8 | fail | Canonical targets form a loop with no final destination (requires --crawl) |
+ | `crawl-hreflang-to-noindex` | Hreflang To Noindex URLs | 8 | fail | Outgoing hreflang annotations point to noindex URLs (requires --crawl) |
+ | `crawl-hreflang-to-disallowed` | Hreflang To Disallowed URLs | 7 | fail | Outgoing hreflang annotations point to robots.txt-disallowed URLs (requires --crawl) |
+-| `crawl-hreflang-disallowed-target` | Disallowed URL Has Incoming Hreflang | 7 | fail | Other pages point hreflang at this robots.txt-disallowed page (requires --crawl) |
++| `crawl-hreflang-disallowed-target` | Hreflang Points at a Robots-Blocked Page | 7 | fail | Other pages point hreflang at this robots.txt-disallowed page (requires --crawl) |
+ | `crawl-hreflang-incoming-conflict` | Conflicting Incoming Hreflang Annotations | 7 | fail | Other crawled pages annotate this URL with different hreflang codes (requires --crawl) |
+ | `crawl-hreflang-reciprocity` | Hreflang Reciprocity | 6 | warn | Crawled hreflang targets do not annotate this page in return (requires --crawl) |
+ | `crawl-isolated-url` | Isolated URL | 8 | fail | URL reachable only via canonicals, redirects, the sitemap, noindex,follow paths, or other isolated URLs (requires --crawl) |
+@@ -1025,7 +1025,7 @@ Compares the served HTML with the DOM after JavaScript runs, and checks the rend
+ | `js-canonical-mismatch` | Canonical Mismatch (Raw vs Rendered) | 10 | fail | Canonical differs between HTML source and rendered DOM (requires render; not measured without --cwv) |
+ | `js-noindex-mismatch` | Noindex/Nofollow Mismatch (Raw vs Rendered) | 10 | fail | Noindex or nofollow in `<meta name="robots">` differs between source and rendered DOM (requires render; not measured without --cwv) |
+ | `js-title-modified` | Title Modified by JavaScript | 8 | warn | JavaScript modifies title after initial load (requires render; not measured without --cwv) |
+-| `js-description-modified` | Meta Description Modified by JavaScript | 7 | warn | JavaScript modifies description after initial load (requires render; not measured without --cwv) |
++| `js-description-modified` | Meta Description Changed After Rendering | 7 | warn | JavaScript modifies description after initial load (requires render; not measured without --cwv) |
+ | `js-h1-modified` | H1 Modified by JavaScript | 7 | warn | JavaScript modifies H1 after initial load (requires render; not measured without --cwv)
 ```
 
-**File**: `docs/ELECTRON-APP.md` (modified, +6/-5)
+**File**: `src/rules/core/canonical-external.ts` (modified, +1/-1)
 ```diff
-@@ -8,16 +8,17 @@ module between the Electron and Node.js builds, and build or package the app.
- This page has two parts: contributor tasks, then an
- [Explanation](#explanation) of how the app reuses the engine and the UI, how
- the IPC bridge works, and why the native module has to be rebuilt and
--re-signed. The desktop app is not published to npm; only the CLI is.
-+re-signed. The desktop app is not published to npm; only the CLI is. To use
-+the app on a Mac without building it, download the signed, notarized build:
-+https://downloads.seomator.com/desktop/SEOmator-mac.dmg (always the newest).
+@@ -3,7 +3,7 @@ import { defineRule, pass } from '../define-rule.js';
  
- ## Prerequisites
+ export const canonicalExternalRule = defineRule({
+   id: 'core-canonical-external',
+-  name: 'Canonical Points To External URL',
++  name: 'Canonical on Another Host',
+   description:
+     'Reports when the canonical URL points to a different host (legitimate for syndication, worth verifying)',
+   category: 'core',
+```
+
+**File**: `src/rules/core/canonical-multiple.ts` (modified, +1/-1)
+```diff
+@@ -12,7 +12,7 @@ function normalizeUrl(url: string): string {
  
--- A clone of the repository with dependencies installed:
-+- A copy of the source with dependencies installed: a clone of this
-+  repository, or a release's source archive once one is listed on
-+  downloads.seomator.com. In that folder:
+ export const canonicalMultipleRule = defineRule({
+   id: 'core-canonical-multiple',
+-  name: 'Multiple Canonical Tags',
++  name: 'Canonical Declared More Than Once',
+   description: 'Checks for multiple <link rel="canonical"> elements in the HTML and whether they agree',
+   category: 'core',
+   weight: 6,
+```
+
+**File**: `src/rules/crawl/canonical-loop.ts` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@ import { walkCanonical } from './site-page-utils.js';
  
-   ```bash
--  curl -fsSLO https://downloads.seomator.com/source/seomator-latest-source.tar.gz
--  tar xzf seomator-latest-source.tar.gz
--  cd seo-audit-skill
-   npm install
-   ```
+ export const canonicalLoopRule = defineRule({
+   id: 'crawl-canonical-loop',
+-  name: 'Canonical Loop',
++  name: 'Circular Canonical Chain',
+   description: 'Checks that following canonical targets does not loop back to a visited URL',
+   category: 'crawl',
+   weight: 8,
+```
+
+**File**: `src/rules/crawl/hreflang-disallowed-target.ts` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@ import { getOwnPageInfo } from './site-page-utils.js';
  
+ export const hreflangDisallowedTargetRule = defineRule({
+   id: 'crawl-hreflang-disallowed-target',
+-  name: 'Disallowed URL Has Incoming Hreflang',
++  name: 'Hreflang Points at a Robots-Blocked Page',
+   description: 'Checks that no other page points hreflang annotations at this robots.txt-disallowed page',
+   category: 'crawl',
+   weight: 7,
+```
+
+**File**: `src/rules/i18n/hreflang-incoming-invalid.ts` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@ import { isHreflangCode } from './language-tag.js';
+ 
+ export const hreflangIncomingInvalidRule = defineRule({
+   id: 'i18n-hreflang-incoming-invalid',
+-  name: 'Invalid Incoming Hreflang Annotations',
++  name: 'Hreflang to This Page Uses Invalid Codes',
+   description:
+     'Checks that hreflang annotations from other crawled pages targeting this URL use valid language/region codes',
+   category: 'i18n',
+```
+
+**File**: `src/rules/i18n/hreflang-x-default.ts` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@ import { defineRule, pass } from '../define-rule.js';
+ 
+ export const hreflangXDefaultRule = defineRule({
+   id: 'i18n-hreflang-x-default',
+-  name: 'Hreflang Annotation Also X-Default',
++  name: 'Language Alternate Same as x-default',
+   description:
+     'Reports when an hreflang language annotation targets the same URL as x-default',
+   category: 'i18n',
+```
+
+---
+
+### Incident Patch 3: `ef3bf3bf` (2026-12-11)
+**Commit Message**: fix(mobile): read an image's width attribute as its size, and count each image once
+
+Without a render, mobile-horizontal-scroll took width="1200" on an
+<img> for an image drawn 1,200 px wide unless an inline style said
+otherwise. Next.js <Image> writes the file's width and height and a
+srcset, and the stylesheet keeps the image inside the screen, so on a
+3,900-page Next.js crawl the rule failed 575 pages and warned on 3,267
+while a 390 px render of six templates showed no page wider than the
+screen. A width and height on an image reserve its space while it loads
+(web.dev, "Optimize Cumulative Layout Shift").
+
+An image with a srcset or sizes is now read as a responsive image and
+not flagged. Wide images and iframes were also counted twice, once among
+all [width] elements and again by their own checks, so two images
+reached the fail line; the generic check now leaves them to their own.
+A wide image with no srcset, sizes or inline max-width is still flagged,
+and a render, when one runs, still measures the page's real width.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +8/-0)
+```diff
+@@ -38,6 +38,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+   after the crawl had finished. The text is unchanged. A report written with
+   `-o` goes to a temporary file first and is renamed into place, so a run that
+   fails part way leaves no cut-off report.
++- **`mobile-horizontal-scroll` no longer fails pages for images that only
++  state their size.** Without a browser render, an image with a `srcset` or
++  `sizes` is read as a responsive image: its `width` attribute is the file's
++  size, which reserves its space while it loads, and the stylesheet sets how
++  wide it is drawn. Next.js `<Image>` writes both, so every such page was
++  flagged. Each wide image or iframe was also counted twice, so two images
++  failed a page; each is now counted once. A render, when one runs, still
++  measures the page's real width.
+ 
+ ## [8.1.0] - 2026-12-10
+ 
+```
+
+**File**: `src/rules/mobile/horizontal-scroll.ts` (modified, +10/-4)
+```diff
+@@ -60,8 +60,9 @@ export const horizontalScrollRule = defineRule({
+       }
+     });
+ 
+-    // Check width attributes on elements
+-    $('[width]').each((_, el) => {
++    // Check width attributes on elements. Images and iframes have checks of
++    // their own below; counting them here as well put each one in twice.
++    $('[width]').not('img, iframe').each((_, el) => {
+       const $el = $(el);
+       const width = $el.attr('width');
+ 
+@@ -87,11 +88,16 @@ export const horizontalScrollRule = defineRule({
+       const style = $el.attr('style') || '';
+       const width = $el.attr('width');
+ 
+-      // Check if image has responsive constraint
++      // Check if image has responsive constraint. An image with a srcset or
++      // sizes is a responsive image: its width attribute is the file's size,
++      // given so the page can reserve the space (web.dev, "Optimize
++      // Cumulative Layout Shift"), and its drawn width comes from the
++      // stylesheet, which this rule cannot read.
+       const hasMaxWidth = style.includes('max-width');
+       const hasWidth100 = style.includes('width: 100%') || style.includes('width:100%');
++      const isResponsiveImage = $el.attr('srcset') !== undefined || $el.attr('sizes') !== undefined;
+ 
+-      if (!hasMaxWidth && !hasWidth100) {
++      if (!hasMaxWidth && !hasWidth100 && !isResponsiveImage) {
+         // Check if image has fixed large width
+         if (width && !width.includes('%')) {
+           const numWidth = parseInt(width, 10);
+```
+
+**File**: `src/rules/mobile/mobile.regression-1.test.ts` (added, +66/-0)
+```diff
+@@ -0,0 +1,66 @@
++// Regression: mobile-horizontal-scroll failed pages whose images only state their size
++// Found on a 3,900-page Next.js site crawl, 2026-12-10
++//
++// Next.js <Image> writes the image's intrinsic width="1200" height="800" and a
++// srcset, and the site's CSS keeps the image inside the screen. Read from the
++// HTML alone, the rule took each such image for one wider than a phone, and
++// counted it twice: once among all [width] elements and again among images.
++// Two images reached the "3 critical issues" fail line, so 575 pages failed
++// and 3,267 warned, while a 390 px render of six templates showed no page
++// wider than the screen. A width and height on an image are how a page
++// reserves its space before it loads (web.dev, "Optimize Cumulative Layout
++// Shift"), not a request to draw it at that width.
++import { describe, it, expect } from 'vitest';
++import { createTestContext } from '../test-context.js';
++import { horizontalScrollRule } from './horizontal-scroll.js';
++
++function page(body: string): string {
++  return `<html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>${body}</body></html>`;
++}
++
++async function run(body: string) {
++  return horizontalScrollRule.run(createTestContext(page(body)));
++}
++
++const NEXT_IMAGE = (name: string) =>
++  `<img alt="${name}" width="1200" height="800" decoding="async" style="color:transparent" ` +
++  `srcset="/_next/image?url=%2F${name}.png&w=1200&q=75 1x, /_next/image?url=%2F${name}.png&w=3840&q=75 2x" ` +
++  `src="/_next/image?url=%2F${name}.png&w=3840&q=75">`;
++
++describe('mobile-horizontal-scroll reads an image width as its size, not its drawn width', () => {
++  it('passes a page of Next.js images that carry a srcset', async () => {
++    const result = await run(NEXT_IMAGE('hero') + NEXT_IMAGE('feature') + NEXT_IMAGE('logo-wall'));
++    expect(result.status).toBe('pass');
++  });
++
++  it('passes an image whose srcset and sizes let the browser pick its width', async () => {
++    const result = await run(
++      '<img src="a.jpg" width="1600" height="900" srcset="a-640.jpg 640w, a-1600.jpg 1600w" sizes="100vw" alt="a">'
++    );
++    expect(result.status).toBe('pass');
++  });
++
++  it('still flags a wide image with no srcset or sizes, once', async () => {
++    const result = await run('<img src="big.jpg" width="1200">');
++    expect(result.status).toBe('warn');
++    expect(result.details?.totalIssues).toBe(1);
++  });
++
++  it('counts a wide iframe once', async () => {
++    const result = await run('<iframe src="https://www.youtube.com/embed/x" width="800" height="450"></iframe>');
++    expect(result.status).toBe('warn');
++    expect(result.details?.totalIssues).toBe(1);
++  });
++
++  it('does not fail two wide images without srcset that it used to count four times', async () => {
++    const result = await run('<img src="a.jpg" width="1200"><img src="b.jpg" width="1200">');
++    expect(result.status).toBe('warn');
++    expect(result.details?.totalIssues).toBe(2);
++  });
++
++  it('still flags other elements with a wide width attribute', async () => {
++    const result = await run('<table width="900"><tr><td>wide</td></tr></table>');
++    expect(result.status).toBe('warn');
++    expect((result.details?.issues as Array<{ cause: string }>)[0].cause).toBe('width="900"');
++  });
++});
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #20** (2026-12-09): [CHORE] drop unused scripts and stale comments (@oguz3)
 - **PR #16** (2026-11-19): fix: resolve dashboard and fix queue QA findings (@aeelbeyoglu)
 - **PR #15** (2026-11-18): v8.0.0 Audits you can gate CI and agents on: polite crawls, real broken-link checks, internal link strength and your own checks, in the new SEOmator look (@aeelbeyoglu)
 - **PR #13** (2026-09-04): chore(release): 4.0.0 (@aeelbeyoglu)
 - **PR #12** (2026-09-04): docs: document the dashboard in CLAUDE.md, correct where ui/ lives (@aeelbeyoglu)
 - **PR #11** (2026-09-04): Release 2: the visual pass, and six defects it uncovered (@aeelbeyoglu)
-- **PR #10** (2026-09-04): Release 1: one verdict, one ordering (@aeelbeyoglu)
 
 ---
 
@@ -1513,32 +1348,36 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. update): never run git in a skill folder; don't follow links; quote paths
+## X. desktop): load a blank page before setting the render window's viewport
 
 **RULE**:
-When implementing operations in `src/commands/doctor.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in seo-skills/seo-audit-skill. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in seo-skills/seo-audit-skill. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `54c1677c`: update): never run git in a skill folder; don't follow links; quote paths. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3b17ab00`: desktop): load a blank page before setting the render window's viewport. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/commands/doctor.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import { shellQuote } from '../update/shell-quote.js';
-        details: `To get updates: seomator skill install --dir ${shellQuote(copy.path)} --replace`,
+### Fixed
+
+- **Desktop audits with Core Web Vitals on no longer close the app.** The
+  window that renders a page set its viewport before it had loaded anything;
+  it now loads a blank page first.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-        details: `To get updates: seomator skill install --dir '${copy.path}' --replace`,
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `54c1677c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3b17ab00` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

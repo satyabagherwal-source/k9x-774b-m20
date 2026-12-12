@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T21:30:24.886Z",
-    "lastVerified": "2026-12-12T21:30:24.886Z",
+    "lastChecked": "2026-12-12T21:43:40.219Z",
+    "lastVerified": "2026-12-12T21:43:40.219Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -115,9 +115,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-12T20:56:19.081Z",
+    "lastChecked": "2026-12-12T21:43:32.845Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-12T20:56:19.081Z"
+    "lastVerified": "2026-12-12T21:43:32.845Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -203,9 +203,9 @@
   "herdrdev-herdr": {
     "name": "herdr",
     "officialUrl": "https://github.com/herdrdev/herdr",
-    "lastChecked": "2026-12-11T13:06:17.110Z",
+    "lastChecked": "2026-12-12T21:43:17.856Z",
     "revisionIdentifier": "fc0f99a5",
-    "lastVerified": "2026-12-11T13:06:17.110Z"
+    "lastVerified": "2026-12-12T21:43:17.856Z"
   },
   "hf-abenzerps-qwen-image-2.1-uncensored-gguf": {
     "name": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
@@ -1255,9 +1255,9 @@
   "rustcrypto-hashes": {
     "name": "hashes",
     "officialUrl": "https://github.com/RustCrypto/hashes",
-    "lastChecked": "2026-12-12T15:45:28.237Z",
+    "lastChecked": "2026-12-12T21:43:28.045Z",
     "revisionIdentifier": "72aa6170",
-    "lastVerified": "2026-12-12T15:45:28.237Z"
+    "lastVerified": "2026-12-12T21:43:28.045Z"
   },
   "t8y2-dbx": {
     "name": "t8y2/dbx",
@@ -2845,14 +2845,14 @@
     "officialUrl": "https://github.com/lioensky/VCPToolBox",
     "sourceType": "github",
     "technology": "JavaScript",
-    "lastChecked": "2026-12-11T20:38:03.406Z",
-    "lastVerified": "2026-12-11T20:38:03.406Z",
+    "lastChecked": "2026-12-12T21:43:34.243Z",
+    "lastVerified": "2026-12-12T21:43:34.243Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-lioensky-vcptoolbox",
-    "contentHash": "84967fc2cadbdfd6a9922c56b291345f6d856c7f66ac86a15688f70744498f68",
+    "contentHash": "003b2471f622c1f2e88059991996ef327de91adb47a98f8769df8f085bd34df2",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3438,9 +3438,9 @@
   "go-dev-frame-sponge": {
     "name": "sponge",
     "officialUrl": "https://github.com/go-dev-frame/sponge",
-    "lastChecked": "2026-12-11T22:48:40.785Z",
+    "lastChecked": "2026-12-12T21:43:25.583Z",
     "revisionIdentifier": "beef9eec",
-    "lastVerified": "2026-12-11T22:48:40.785Z"
+    "lastVerified": "2026-12-12T21:43:25.583Z"
   },
   "parthsarthi03-raptor": {
     "name": "raptor",
@@ -8826,5 +8826,29 @@
     "lastChecked": "2026-12-12T21:30:14.917Z",
     "revisionIdentifier": "9c109159",
     "lastVerified": "2026-12-12T21:30:14.917Z"
+  },
+  "seo-skills-seo-audit-skill": {
+    "name": "seo-skills/seo-audit-skill",
+    "officialUrl": "https://github.com/seo-skills/seo-audit-skill",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-12T21:43:23.967Z",
+    "lastVerified": "2026-12-12T21:43:23.967Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-seo-skills-seo-audit-skill",
+    "contentHash": "9ff63eac79181a686733537523da0abeb640ff7f2e1e3a353553daea111835ac",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 10,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "gitliveapp-firebase-kotlin-sdk": {
+    "name": "firebase-kotlin-sdk",
+    "officialUrl": "https://github.com/GitLiveApp/firebase-kotlin-sdk",
+    "lastChecked": "2026-12-12T21:43:22.887Z",
+    "revisionIdentifier": "decc09bb",
+    "lastVerified": "2026-12-12T21:43:22.887Z"
   }
 }

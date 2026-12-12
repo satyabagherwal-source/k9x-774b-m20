@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T05:45:33.817Z",
+  "timestamp": "2026-12-12T21:43:42.873Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-lioensky-vcptoolbox-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [lioensky-vcptoolbox-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T05:45:33.817Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T21:43:42.873Z`  
 > **Learning ID**: `LEARN-EVO-lioensky-vcptoolbox-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 71%
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lioensky-vcptoolbox-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source**: github ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
-> **Source Version**: `9ccb58e2`  
+> **Source Version**: `6190ea2d`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T05:45:23.868Z  
+> **Timestamp**: 2026-12-12T21:43:34.250Z  
 > **Learning ID**: `learn-github-lioensky-vcptoolbox`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T05:45:23.861Z  
+> **Harvest Timestamp**: 2026-12-12T21:43:34.243Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: VCP 部署在 AI 模型 API 与前端应用之间，是面向AGI OS开发和探索的工业级基建示范项目。通过统一指令协议、多层级持久化记忆、分布式插件引擎及多 Agent 协作框架，将原本“无状态、无记忆、无工具调用能力”的大语言模型，彻底改造成拥有永久自我意识、物理世界操作权及群体协作智能的完整智能体系统。
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2485 stars
+- **Stars / Engagement**: 2484 stars
 
 ---
 
@@ -1813,11 +1813,11 @@ export function useDashboardLayoutV2(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #712** (2026-12-10): **fix: 工具递归轮数耗尽时使用 tool-limit 而非 length**
-  *Symptoms*: ## 问题 `finish_reason` 在链路里被三方复用：真截断 / 工具轮数耗尽 / 引擎自然收尾。工具递归轮数到上限时，两个 handler 直接把 `finish_reason` 写成 `'length'`，前端按 OpenAI 语义渲染成「达到长度限制」。  复现：默认 `MaxVCPLoopStream=5` 下，一轮调用 6 个工具，轨迹显示「达到长度限制」，而 `completion_tokens` 只有几百；同期上游返回的是 `stop`。  ## 改动 新增结束原因 `tool-limit`，覆盖 `nonStreamHandler.js` 与 `streamHandler.js` 的全部赋值点。  ## 配套 客户端标签在 VCPChat（`FINISH_LABELS` 与 `streamSpeechOwner.js` 的终结 reason 列表），见 VCPChat PR。  关联 issue #711。
+- **Issue #715** (2026-12-11): **feat(DailyNoteSearcher): 重构检索结果返回体系，支持三模式去重切片、跨目录分面统计、Token预算护栏与双车道QoS并发隔离**
+  *Symptoms*: ## 动机与背景  1. **返回结果体积失控与双份 JSON 冗余**：原版 `DailyNoteSearcher` 在面向 AI 工具调用时，不仅直接返回所有匹配日记的全文，还在返回 JSON 中同时挂载 `result.content`（汇总全文）与 `result.notes`（每篇再次包含完整 `content` 与逐行 `matches`），导致单次调用产生 250% 以上的上下文冗余；当检索命中高频词或长篇 Markdown 文档时，单次回执可达数 MB 至数十 MB，极易撑爆模型上下文窗口或触发超时。 2. **底层遍历与忽略规则缺陷**：    - 原版 `search_in_directory` 在多线程 `WalkParallel` 收集结果后，**先对随机到达的数组执行了 `truncate(max_results)`，随后才回到外层按 `last_modified` 倒序排序**，导致命中数超过上限时最新日记被随机丢弃；    - 原版误用 `WalkBuilder::add_ignore(folder_name)`（该 API 用于加载外部 gitignore 规则文件而非忽略目录名），导致 `IGNORED_FOLDERS` 配置长期静默失效；    - 原版 `DailyNoteSearcher.js` 未将 `config.env` 中的业务配置项注入请求链路。 3. **指定目录检索时的全局盲区与高并发排队饥饿**：当指定单个或多个 `folder` 检索时，缺少对其他目录命中分布的感知；且内部高频调用（如 `RAGDiaryPlugin` 的关键词预筛）与 AI 重查询共享同一执行路径时，高并发重查询会阻塞 RAG 预筛热路径。 4. **运行期目录忽略补齐**：`.gitignore` 补充忽略 `image/tool-call-records/` 目录，防止多模态工具调用记录快照误入版本控制。  ## 架构与解决方案  1. **引擎层（Rust）与呈现层（Node.js 桥）正交解耦**：    - **纯函数引擎层（`src/src/main.rs`）**：仅消费请求参数与基础环境变量，默认保持 `include_notes = true`、`folder_stats = false`（单目录检索时 `WalkBuilder` 仅遍历目标子树），确保直连 HTTP 38765 的 `RAGDiaryPlugin` 预筛/`::BM25` 与直连 stdin 的 `routes/dailyNotesRoutes.js` 管理面板 100% 零感兼容且零额外开销。    - **AI 呈现层桥接（`DailyNoteSearcher.js`）**：按 `config.env` 的 `mtimeMs` 支持免重启热加载，显式注入 `caller: "ai_tool"` 并无条件强制 `include_notes = false`，彻底剥离面向 AI 的双份 `notes` JSON 冗余。 2. **扩展 `config.env(.example)` 与多维结果返回控制**：    - `MAX_RESULTS`（默认 `50`，设为 `0` 表示无篇数上限）：严格**先按修改时间倒序排列，再执行篇数截断**，并在顶层标明总匹配篇数与当前返回篇数；    - `RETURN_MODE`（默认 `full`）：支持 `full`（全文）、`window`（关键词前后 `±WINDOW_CHARS` 字切片，基
 
-- **Issue #711** (2026-12-10): **工具递归轮数耗尽时把 finish_reason 写成 `length`，导致前端显示「达到长度限制」**
-  *Symptoms*: ## 现象  同一个 session 里，回复只有几百个 token，轨迹却显示「**达到长度限制**」，而且往往出现在「工具调用多、输出少」的请求上（例如 IN 27k / OUT 80）。  排查时很容易被带偏：去查 `max_tokens`、查上下文压缩、查引擎的截断逻辑，但**引擎侧明明是正常收尾**。  ## 根因  工具递归轮数到达上限时，两个 handler 直接把 `finish_reason` 写成了 `'length'`：  ```js // modules/handlers/nonStreamHandler.js:685 finalJsonResponse.choices[0].finish_reason = recursionDepth >= maxRecursion ? 'length' : 'stop';  // modules/handlers/nonStreamHandler.js:698 if (recursionDepth >= maxRecursion) {   choice0.finish_reason = 'length'; }  // modules/handlers/nonStreamHandler.js:710（异常兜底） choices: [{ ..., finish_reason: recursionDepth >= maxRecursion ? 'length' : 'stop' }]  // modules/handlers/streamHandler.js:1230-1235（1235 行写 finish_reason） } else if (recursionDepth >= maxRecursion && !res.writableEnded && !res.destroyed) {   res.write(`data: ${JSON.stringify({     id: `chatcmpl-VCP-final-length-${Date.now()}`,     object: 'chat.completion.chunk',     choices: [{ index: 0, delta: {}, finish_reason: 'length' }],   })}\n\n`); ```  阈值来自 `config.env`：  ```ini MaxVCPLoopStream=5 MaxVCPLoopNonStream=5 ```  所以在默认配置下，**一轮里工具调用超过 5 次**，客户端收到的 `finish_reason` 就是 `length`。  而 `length` 在 OpenAI 语义里只表示 “output truncated by max_tokens”。前端按这个语义做映射：  ```js // VCPChat/modules/ui-system/side-pane/modelTrajectoryModel.js:40 const FINISH_LABELS = { stop: '正常结束', ..., length: '达到长度限制', ... }; ```  于是「工具轮数用完」被显示成「达到长度限制」，用户会去调 `maxOutputTokens`，但怎么调都没用。  ## 复现  1. `MaxVCPLoopStream=5`（默认） 2. 让一个 agent 在一轮里连续调用 6 个工具 3. 轨迹里这一轮会显示「达到长度限制」，而 `resp.u
+- **Issue #714** (2026-12-11): **feat(ChromeBridge): 支持多 Profile 精准路由 (profile/clientId) 并修复并发 pageInfoUpdate 串台**
+  *Symptoms*: ## 动机与背景  当同一台宿主或分布式环境同时运行多个 Chrome Profile 隔离实例（例如 `profile_10`、`profile_22` 等多账号分身）并接入 `ChromeBridge` 时，原有实现存在两项痛点： 1. **缺少按实例精准选路能力**：原 `selectChromeClient` 仅支持按 `browserTarget`（`managed` / `user` / `distributed`）采取 FIFO 顺序取第一个连接，无法在工具调用中指定特定的 `profile` 或 `clientId`； 2. **多实例并发 `pageInfoUpdate` 串台缺陷**：原 `executeSingleCommand` 在 `pendingCommands` 注册等待 `waitForPageInfo` 时未绑定目标 `clientId`，导致任意其他在线 Chrome 实例发送 `pageInfoUpdate` 时都会误触发当前等待命令提前 `resolve`，造成跨实例页面快照张冠李戴。  ## 核心改动（纯 LF 净增 +191 / -10 行）  1. **多 Profile (`profile` / `profileId`) 与 `clientId` 精准路由（`Plugin/ChromeBridge/ChromeBridge.js`）**：    - 新增 `normalizeProfileId`：自动将 `15`、`"15"`、`"profile_15"`、`"PROFILE-15"` 统一归一化为标准 `"profile_15"`；    - `buildCommandFromParams` 与 `processToolCall` 支持单指令及批处理指令链（`profile1`、`clientId2` 等）按 `clientId` 或 `profile` 精准选路；    - 未传 `profile` / `clientId` 时 100% 保持原有 FIFO 与 `browserTarget` 默认选路；显式指定但未在线时拒绝误触发 `allowAutoCreate`，并直接返回当前在线的 `profileId(clientId)` 诊断列表。 2. **修复并发 `pageInfoUpdate` 跨客户端串台（`Plugin/ChromeBridge/ChromeBridge.js`）**：    - 在 `pendingCommands.set(bridgeRequestId, ...)` 中记录目标 `clientId: entry.clientId`；    - 在 `handleClientMessage` 处理 `pageInfoUpdate` 时严格校验 `(!pendingCmd.clientId || pendingCmd.clientId === clientId)`，确保仅目标客户端的页面更新能完成该命令。 3. **扩展端 Storage 热监听与握手同步（`Plugin/ChromeBridge/VCPChrome/background.js`）**：    - `clientHello` 握手载荷新增上报 `profileId`；    - 新增 `chrome.storage.onChanged` 监听器，支持外部脚本或控制台向 `chrome.storage.local` 动态写入 `profileId`、`manualManagedSelection`、`ser
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1834,300 +1834,349 @@ export function useDashboardLayoutV2(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9ccb58e2` (2026-12-10)
-**Commit Message**: Merge pull request #712 from Hananna5/fix/tool-limit
+### Incident Patch 1: `6190ea2d` (2026-12-12)
+**Commit Message**: 统一请求体字段体积网关
 
-fix: 工具递归轮数耗尽时使用 tool-limit 而非 length
-
-**File**: `modules/handlers/nonStreamHandler.js` (modified, +3/-3)
+**File**: `Plugin.js` (modified, +2/-0)
 ```diff
-@@ -903,7 +903,7 @@ class NonStreamHandler {
- 
-       if (!msg0) {
-         finalJsonResponse.choices = [{ message: { content: finalContentForClient } }];
--        finalJsonResponse.choices[0].finish_reason = recursionDepth >= maxRecursion ? 'length' : 'stop';
-+        finalJsonResponse.choices[0].finish_reason = recursionDepth >= maxRecursion ? 'tool-limit' : 'stop';
-       } else {
-         if (!preserveNativeToolTurn) {
-           delete msg0.tool_calls;
-@@ -917,7 +917,7 @@ class NonStreamHandler {
-           removeReasoningFields(choice0);
-         }
-         if (recursionDepth >= maxRecursion) {
--          choice0.finish_reason = 'length';
-+          choice0.finish_reason = 'tool-limit';
-         } else if (preserveNativeToolTurn && ['tool_calls', 'function_call'].includes(choice0.finish_reason)) {
-           // Keep native tool termination reason intact for downstream tool-calling clients.
-         } else if (preserveNativeToolTurn) {
-@@ -928,7 +928,7 @@ class NonStreamHandler {
-       }
-     } catch (e) {
-       finalJsonResponse = {
--        choices: [{ index: 0, message: { role: 'assistant', content: finalContentForClient }, finish_reason: recursionDepth >= maxRecursion ? 'length' : 'stop' }]
-+        choices: [{ index: 0, message: { role: 'assistant', content: finalContentForClient }, finish_reason: recursionDepth >= maxRecursion ? 'tool-limit' : 'stop' }]
-       };
+@@ -15,6 +15,7 @@ const jevToolReview = require('./modules/jevToolReview');
+ const { hasFoldMarkers, buildDynamicFoldObject } = require('./modules/foldProtocol');
+ const { sanitizeToolResult } = require('./modules/toolResultPrivacyGuard');
+ const toolCallRecordStore = require('./modules/toolCallRecordStore');
++const { assertToolArgsWithinLimit } = require('./modules/payloadLimits');
+ const { referencesVault } = require('./modules/protectedToolArgs');
+ const trust = require('./modules/trustRuntime');
+ const { issueCallbackToken } = require('./modules/pluginCallbackCredential');
+@@ -1420,6 +1421,7 @@ class PluginManager extends EventEmitter {
      }
  
-```
-
-**File**: `modules/handlers/streamHandler.js` (modified, +1/-1)
-```diff
-@@ -1530,7 +1530,7 @@ class StreamHandler {
-         res.write(`data: ${JSON.stringify({
-           id: `chatcmpl-VCP-final-length-${Date.now()}`,
-           object: 'chat.completion.chunk',
--          choices: [{ index: 0, delta: {}, finish_reason: 'length' }],
-+          choices: [{ index: 0, delta: {}, finish_reason: 'tool-limit' }],
-         })}\n\n`);
-         res.write('data: [DONE]\n\n', () => {
-           try { res.end(); } catch (e) { }
-```
-
----
-
-### Incident Patch 2: `035e6a44` (2026-12-10)
-**Commit Message**: fix: 工具递归轮数耗尽时使用 tool-limit 而非 length
-
-length 在 OpenAI 语义里表示输出被 max_tokens 截断；工具递归轮数达到上限时
-两个 handler 复用了它，前端于是把「跑满轮数」显示成「达到长度限制」。
-
-新增 tool-limit 结束原因（nonStreamHandler.js 与 streamHandler.js 全部赋值点）。
-
-**File**: `modules/handlers/nonStreamHandler.js` (modified, +3/-3)
-```diff
-@@ -903,7 +903,7 @@ class NonStreamHandler {
- 
-       if (!msg0) {
-         finalJsonResponse.choices = [{ message: { content: finalContentForClient } }];
--        finalJsonResponse.choices[0].finish_reason = recursionDepth >= maxRecursion ? 'length' : 'stop';
-+        finalJsonResponse.choices[0].finish_reason = recursionDepth >= maxRecursion ? 'tool-limit' : 'stop';
-       } else {
-         if (!preserveNativeToolTurn) {
-           delete msg0.tool_calls;
-@@ -917,7 +917,7 @@ class NonStreamHandler {
-           removeReasoningFields(choice0);
+     async processToolCall(toolName, toolArgs, requestIp = null, sourceNode = null, executionOptions = {}) {
++        assertToolArgsWithinLimit(toolArgs);
+         if (referencesVault(toolArgs) || trust.shellInputReferencesVaultDirectory(toolName, toolArgs)) {
+             throw new Error('Tool arguments reference a protected resource.');
          }
-         if (recursionDepth >= maxRecursion) {
--          choice0.finish_reason = 'length';
-+          choice0.finish_reason = 'tool-limit';
-         } else if (preserveNativeToolTurn && ['tool_calls', 'function_call'].includes(choice0.finish_reason)) {
-           // Keep native tool termination reason intact for downstream tool-calling clients.
-         } else if (preserveNativeToolTurn) {
-@@ -928,7 +928,7 @@ class NonStreamHandler {
-       }
-     } catch (e) {
-       finalJsonResponse = {
--        choices: [{ index: 0, message: { role: 'assistant', content: finalContentForClient }, finish_reason: recursionDepth >= maxRecursion ? 'length' : 'stop' }]
-+        choices: [{ index: 0, message: { role: 'assistant', content: finalContentForClient }, finish_reason: recursionDepth >= maxRecursion ? 'tool-limit' : 'stop' }]
-       };
-     }
+```
+
+**File**: `adminServer.js` (modified, +4/-3)
+```diff
+@@ -4,6 +4,7 @@
+ const trust = require('./modules/trustRuntime');
+ trust.bootstrapTrust(__dirname);
+ const express = require('express');
++const { PAYLOAD_LIMIT_BYTES } = require('./modules/payloadLimits');
  
-```
-
-**File**: `modules/handlers/streamHandler.js` (modified, +1/-1)
-```diff
-@@ -1530,7 +1530,7 @@ class StreamHandler {
-         res.write(`data: ${JSON.stringify({
-           id: `chatcmpl-VCP-final-length-${Date.now()}`,
-           object: 'chat.completion.chunk',
--          choices: [{ index: 0, delta: {}, finish_reason: 'length' }],
-+          choices: [{ index: 0, delta: {}, finish_reason: 'tool-limit' }],
-         })}\n\n`);
-         res.write('data: [DONE]\n\n', () => {
-           try { res.end(); } catch (e) { }
-```
-
----
-
-### Incident Patch 3: `f2e4a76b` (2026-12-10)
-**Commit Message**: fix(image-mime): 植入图片魔数MIME嗅探与Gemini上下文图片网关格式自愈
-
-**File**: `Plugin/FileOperator/FileOperator.js` (modified, +3/-1)
-```diff
-@@ -8,6 +8,7 @@ const mammoth = require('mammoth');
- const ExcelJS = require('exceljs');
- const axios = require('axios');
- const { validateCode } = require('./CodeValidator.js');
-+const { sniffImageMime } = require('../../shared/fileKit/reader.js');
+ const path = require("path");
+ const { promises: fs, existsSync } = require("fs");
+@@ -139,9 +140,9 @@ const NO_CREDENTIAL_BLOCK_DURATION = 15 * 60 * 1000; // 无凭据DDoS触发封
+ const app = express();
+ app.set("trust proxy", true);
+ app.use(cors({ origin: "*" }));
+-app.use(express.json({ limit: "300mb" }));
+-app.use(express.urlencoded({ limit: "300mb", extended: true }));
+-app.use(express.text({ limit: "300mb", type: "text/plain" }));
++app.use(express.json({ limit: PAYLOAD_LIMIT_BYTES }));
++app.use(express.urlencoded({ limit: PAYLOAD_LIMIT_BYTES, extended: true }));
++app.use(express.text({ limit: PAYLOAD_LIMIT_BYTES, type: "text/plain" }));
  
- // Load environment variables
- require('dotenv').config({ path: path.join(__dirname, 'config.env') });
-@@ -583,7 +584,8 @@ async function readFile(filePath, encoding = 'utf8', lines) {
-       content = sheetContent;
-       isExtracted = true;
-     } else if (imageExtensions.includes(extension)) {
--      const mimeType = `image/${extension.slice(1).replace('jpg', 'jpeg')}`;
-+      const fallbackMime = `image/${extension.slice(1).replace('jpg', 'jpeg')}`;
-+      const mimeType = sniffImageMime(fileBuffer, fallbackMime);
-       content = `data:${mimeType};base64,${fileBuffer.toString('base64')}`;
-       isExtracted = true;
-     } else if (audioExtensions.includes(extension)) {
+ // ============================================================
+ // Admin Authentication Middleware (从 server.js 复制并精简)
 ```
 
-**File**: `modules/geminiContextImages.js` (modified, +9/-4)
+**File**: `config.env.example` (modified, +3/-0)
 ```diff
-@@ -3,6 +3,7 @@ const { createHash } = require('node:crypto');
- const PIXELS = 2097152;
- const EDGE = 2560;
- const INLINE = /^data:image\/(jpeg|png|webp);base64,/i;
-+const SUPPORTED_INLINE_FORMATS = new Set(['jpeg', 'png', 'webp', 'gif']);
- const MAX_BASE64 = 4 * Math.ceil(32 * 1024 * 1024 / 3);
- const CACHE_BYTES = 16 * 1024 * 1024;
- const cache = new Map();
-@@ -47,18 +48,22 @@ async function convert(url, prefix) {
-   const { default: sharp } = await import('sharp');
-   const image = sharp(buffer, { limitInputPixels: 64 * 1024 * 1024 });
-   const meta = await image.metadata();
--  if (meta.format !== prefix[1].toLowerCase()) throw new Error('Gemini inline image MIME mismatch');
-+  const actualFormat = typeof meta.format === 'string' ? meta.format.toLowerCase() : '';
-+  if (!SUPPORTED_INLINE_FORMATS.has(actualFormat)) throw new Error('Gemini inline image MIME mismatch');
-+  const declaredFormat = prefix[1].toLowerCase();
-   const { width, height } = meta.autoOrient || meta;
-   const scale = Math.min(1, EDGE / Math.max(width, height), Math.sqrt(PIXELS / (width * height)));
-   let result = null;
--  if (scale < 1 && !(meta.pages > 1) && !(meta.format === 'png' && animatedPng(buffer))) {
-+  if (actualFormat !== 'gif' && scale < 1 && !(meta.pages > 1) && !(actualFormat === 'png' && animatedPng(buffer))) {
-     const resized = image.autoOrient().resize({
-       width: Math.max(1, Math.floor(width * scale)),
-       height: Math.max(1, Math.floor(height * scale)),
-       fit: 'inside', withoutEnlargement: true,
-     });
--    const output = await resized.toFormat(meta.format).toBuffer();
--    result = `data:image/${meta.format};base64,${output.toString('base64')}`;
-+    const output = await resized.toFormat(actualFormat).toBuffer();
-+    result = `data:image/${actualFormat};base64,${output.toString('base64')}`;
-+  } else if (actualFormat !== declaredFormat) {
-+    result = `data:image/${actualFormat};base64,${url.slice(prefix[0].length)}`;
-   }
-   remember(key, result);
-   return result;
-```
-
-**File**: `shared/fileKit/reader.js` (modified, +29/-3)
-```diff
-@@ -22,9 +22,33 @@ function mediaKind(filePath) {
-     return 'text';
- }
+@@ -15,6 +15,9 @@
+ # Image_Key: 访问VCP图片服务时需要提供的密码，同样用于安全保护。
+ # File_Key: 访问VCP插件生成文档服务时需要提供的密码，同样用于安全保护。
  
--function mimeOf(filePath, kind) {
-+function sniffImageMime(buffer, fallbackMime = 'application/octet-stream') {
-+    if (Buffer.isBuffer(buffer) && buffer.length >= 4) {
-+        if (buffer.length >= 8 &&
-+            buffer[0] === 0x89 && buffer[1] === 0x50 && buffer[2] === 0x4E && buffer[3] === 0x47 &&
-+            buffer[4] === 0x0D && buffer[5] === 0x0A && buffer[6] === 0x1A && buffer[7] === 0x0A) {
-+            return 'image/png';
-+        }
-+        if (buffer[0] === 0xFF && buffer[1] === 0xD8 && buffer[2] === 0xFF) {
-+            return 'image/jpeg';
-+        }
-+        if (buffer.length >= 6 &&
-+            buffer[0] === 0x47 && buffer[1] === 0x49 && buffer[2] === 0x46 && buffer[3] === 0x38 &&
-+            (buffer[4] === 0x37 || buffer[4] === 0x39) && buffer[5] === 0x61) {
-+            return 'image/gif';
-+        }
-+        if (buffer.length >= 12 &&
-+            buffer[0] === 0x52 && buffer[1] === 0x49 && buffer[2] === 0x46 && buffer[3] === 0x46 &&
-+            buffer[8] === 0x57 && buffer[9] === 0x45 && buffer[10] === 0x42 && buffer[11] === 0x50) {
-+            return 'image/webp';
-+        }
++# 主服务和独立管理面板的 HTTP 请求体、单次工具调用的 JSON 参数共用此上限（MiB）。
++# 仅接受正整数；未设置或无效时使用 300。修改后需重启相关服务。
++# VCP_PAYLOAD_LIMIT_MB=300
+ PORT=6005
+ Image_Key=YOUR_IMAGE_KEY_SUCH_AS_Images_aBcDeFgHiJk
+ File_Key=YOUR_FILE_KEY_SUCH_AS_123456
+```
+
+**File**: `modules/payloadLimits.js` (added, +82/-0)
+```diff
+@@ -0,0 +1,82 @@
++'use strict';
++
++const MIB = 1024 * 1024;
++const DEFAULT_PAYLOAD_LIMIT_MIB = 300;
++const configuredMiB = Number(process.env.VCP_PAYLOAD_LIMIT_MB);
++const PAYLOAD_LIMIT_BYTES = Number.isSafeInteger(configuredMiB * MIB)
++  && Number.isSafeInteger(configuredMiB) && configuredMiB > 0
++  ? configuredMiB * MIB
++  : DEFAULT_PAYLOAD_LIMIT_MIB * MIB;
++
++function assertToolArgsWithinLimit(args, limitBytes = PAYLOAD_LIMIT_BYTES) {
++  let bytes = 0;
++  const ancestors = new Set();
++
++  function add(size) {
++    bytes += size;
++    if (bytes > limitBytes) {
++      const error = new Error(`Tool arguments exceed the ${limitBytes}-byte payload limit.`);
++      error.code = 'TOOL_ARGS_TOO_LARGE';
++      throw error;
 +    }
-+    return fallbackMime;
++  }
++
++  function addString(value) {
++    add(2); // Quotes.
++    // Encode in bounded chunks so validating a large string doesn't allocate a second full copy.
++    for (let start = 0; start < value.length;) {
++      let end = Math.min(start + 8192, value.length);
++      const last = value.charCodeAt(end - 1);
++      const next = value.charCodeAt(end);
++      if (last >= 0xd800 && last <= 0xdbff && next >= 0xdc00 && next <= 0xdfff) end++;
++      add(Buffer.byteLength(JSON.stringify(value.slice(start, end))) - 2);
++      start = end;
++    }
++  }
++
++  function visit(value, key, beforeValue) {
++    if (value != null && typeof value.toJSON === 'function') value = value.toJSON(key);
++    // Object properties of these types are omitted; array callers count them as null.
++    if (value === undefined || typeof value === 'function' || typeof value === 'symbol') return false;
++    beforeValue?.();
++
++    if (typeof value === 'string') {
++      addString(value);
++    } else if (value === null || typeof value !== 'object' || value instanceof Number
++      || value instanceof String || value instanceof Boolean) {
++      add(Buffer.byteLength(JSON.stringify(value)));
++    } else {
++      if (ancestors.has(value)) throw new TypeError('Tool arguments must be JSON-serializable.');
++      ancestors.add(value);
++      add(2); // Brackets or braces.
++      if (Array.isArray(value)) {
++        const length = value.length;
++        for (let i = 0; i < length; i++) {
++          if (i > 0) add(1);
++          if (!visit(value[i], String(i))) add(4);
++        }
++      } else {
++        let first = true;
++        for (const key of Object.keys(value)) {
++          visit(value[key], key, () => {
++            if (!first) add(1);
++            first = false;
++            addString(key);
++            add(1); // Colon.
++          });
++        }
++      }
++      ancestors.delete(value);
++    }
++    return true;
++  }
++
++  try {
++    visit(args ?? {}, '');
++  } catch (error) {
++    if (error.code === 'TOOL_ARGS_TOO_LARGE') throw error;
++    throw new TypeError('Tool arguments must be JSON-serializable.');
++  }
 +}
 +
-+function mimeOf(filePath, kind, buffer) {
-     const ext = path.extname(filePath).toLowerCase().slice(1);
--    if (kind === 'image') return `image/${ext === 'jpg' ? 'jpeg' : ext}`;
-+    if (kind === 'image') return sniffImageMime(buffer, `image/${ext === 'jpg' ? 'jpeg' : ext}`);
-     if (kind === 'audio') return `audio/${ext === 'mp3' ? 'mpeg' : ext}`;
-     return `video/${ext}`;
- }
-@@ -79,7 +103,7 @@ async function readFileRaw(filePath, options = {}) {
-     };
- 
-     if (kind === 'image' || kind === 'audio' || kind === 'video') {
--        return { ...base, dataUrl: `data:${mimeOf(filePath, kind)};base64,${buffer.toString('base64')}` };
-+        return { ...base, dataUrl: `data:${mimeOf(filePath, kind, buffer)};base64,${buffer.toString('base64')}` };
++module.exports = { PAYLOAD_LIMIT_BYTES, assertToolArgsWithinLimit };
+\ No newline at end of file
+```
+
+**File**: `modules/vcpLoop/toolExecutor.js` (modified, +14/-0)
+```diff
+@@ -6,6 +6,7 @@ const { pathToFileURL } = require('url');
+ const { cosineSimilarity } = require('../../EmbeddingUtils');
+ const { findLastRealUserMessage } = require('../messageProcessor');
+ const toolCallRecordStore = require('../toolCallRecordStore');
++const { assertToolArgsWithinLimit } = require('../payloadLimits');
+ const { referencesVault } = require('../protectedToolArgs');
+ const jevRiverReranker = require('../jevRiverReranker'); // river semantic:N 的级联第二阶段
+ const jevToolCallExp = require('../jevToolCallExp');
+@@ -217,6 +218,11 @@ class ToolExecutor {
+    */
+   async execute(toolCall, clientIp, contextMessages = [], executionMeta = {}) {
+     const { name, args, river, vref, archeryNoReply } = toolCall;
++    try {
++      assertToolArgsWithinLimit(args);
++    } catch (error) {
++      return this._createErrorResult(name, error.message);
++    }
+     if (referencesVault(args)) return this._createErrorResult(name, 'Tool arguments reference a protected resource.');
+     if (toolCall[JEV_PLANNING_ERROR]) {
+       return this._createErrorResult(name, toolCall[JEV_PLANNING_ERROR]);
+@@ -373,6 +379,14 @@ class ToolExecutor {
+       }
      }
  
-     let text;
-@@ -187,6 +211,8 @@ async function readFilesAsContent(files, options = {}) {
++    // Context injection can enlarge otherwise valid arguments before recording or scheduling.
++    if (river || vref) {
++      try {
++        assertToolArgsWithinLimit(args);
++      } catch (error) {
++        return this._createErrorResult(name, error.message);
++      }
++    }
+     const recordHandle = toolCallRecordStore.beginRecord({
+       toolName: name,
+       args,
+```
+
+**File**: `server.js` (modified, +4/-3)
+```diff
+@@ -5,6 +5,7 @@ const { createLocalHumanTool } = require('./modules/localHumanTool');
+ const { once } = require('node:events');
+ trust.bootstrapTrust(__dirname);
+ const express = require('express');
++const { PAYLOAD_LIMIT_BYTES } = require('./modules/payloadLimits');
+ const schedule = require('node-schedule');
+ const lunarCalendar = require('chinese-lunar-calendar');
+ const dayjs = require('dayjs');
+@@ -620,9 +621,9 @@ app.set('trust proxy', true); // 新增：信任代理，以便正确解析 X-Fo
+ app.use(cors({ origin: '*' })); // 启用 CORS，允许所有来源的跨域请求，方便本地文件调试
  
- module.exports = {
-     mediaKind,
-+    mimeOf,
-+    sniffImageMime,
-     readFileRaw,
-     readFileAsContent,
-     readFilesAsContent,
+ // 在路由决策之前解析请求体，以便 req.body 可用
+-app.use(express.json({ limit: '300mb' }));
+-app.use(express.urlencoded({ limit: '300mb', extended: true }));
+-app.use(express.text({ limit: '300mb', type: 'text/plain' })); // 新增：用于处理纯文本请求体
++app.use(express.json({ limit: PAYLOAD_LIMIT_BYTES }));
++app.use(express.urlencoded({ limit: PAYLOAD_LIMIT_BYTES, extended: true }));
++app.use(express.text({ limit: PAYLOAD_LIMIT_BYTES, type: 'text/plain' }));
+ 
+ // 新增：IP追踪中间件
+ app.use((req, res, next) => {
 ```
 
-**File**: `tests/fileOperatorReadFileUrl.test.js` (modified, +7/-2)
+**File**: `tests/approvalFeedbackPassthrough.test.js` (modified, +43/-1)
 ```diff
-@@ -10,9 +10,11 @@ test('ReadFile consumes FileFetcher URLs and native paths through plugin stdio',
-   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vcp-read-url-'));
-   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
-   const image = path.join(dir, '中文 # 100%.jpg');
-+  const disguisedPng = path.join(dir, 'ntqq_jpeg_as_png.png');
-   const note = path.join(dir, 'note.txt');
-   const bytes = Buffer.from([255, 216, 255, 217]);
-   fs.writeFileSync(image, bytes);
-+  fs.writeFileSync(disguisedPng, bytes);
-   fs.writeFileSync(note, 'native-path-ok');
-   const url = pathToFileURL(image).href;
-   const copied = path.join(dir, 'copied-note.txt');
-@@ -25,13 +27,16 @@ test('ReadFile consumes FileFetcher URLs and native paths through plugin stdio',
-     { command: 'CopyFile', sourcePath: noteUrl, destinationPath: copiedUrl },
-     { command: 'ApplyDiff', filePath: copiedUrl, target: 'native-path-ok', replace: 'file-url-diff-ok' },
-     { command: 'ReadFile', filePath: url + '#ignored' },
--    { command: 'FileInfo', filePath: 'file://remote-host/share/note.txt' }
-+    { command: 'FileInfo', filePath: 'file://remote-host/share/note.txt' },
-+    { command: 'ReadFile', filePath: disguisedPng }
-   ];
-   const output = execFileSync(process.execPath, [path.resolve(__dirname, '../Plugin/FileOperator/FileOperator.js')], {
-     encoding: 'utf8', input: requests.map(r => JSON.stringify(r)).join('\n')+'\n', timeout: 15000,
-     env: { ...process.env, ALLOWED_DIRECTORIES: dir, DEBUG_MODE: 'false' }
-   });
--  const [single, batch, info, copyRes, diffRes, invalidHash, invalidHost] = output.trim().split(/\r?\n/).map(s => JSON.parse(s));
-+  const [single, batch, info, copyRes, diffRes, invalidHash, invalidHost, disguisedRes] = output.trim().split(/\r?\n/).map(s => JSON.parse(s));
-+  assert.equal(disguisedRes.status, 'success', JSON.stringify(disguisedRes));
-+  assert.ok(JSON.stringify(disguisedRes.result.content).includes('data:image/jpeg;base64,' + bytes.toString('base64')));
-   for (const result of [single, batch]) {
-     assert.equal(result.status, 'success', JSON.stringify(result));
-     assert.ok(JSON.stringify(result.result.content).includes('data:image/jpeg;base64,' + bytes.toString('base64')));
+@@ -10,6 +10,7 @@ const fs = require('node:fs');
+ const path = require('node:path');
+ const vm = require('node:vm');
+ const acorn = require('acorn');
++const { assertToolArgsWithinLimit } = require('../modules/payloadLimits');
+ 
+ const PLUGIN_SOURCE = fs.readFileSync(
+     path.join(__dirname, '..', 'Plugin.js'),
+@@ -376,6 +377,39 @@ test('允许后执行失败：错误文本仍包含允许留言', () => {
+ 
+ const PROCESS_TOOL_BODY = extractMethodBody(PLUGIN_AST, PLUGIN_SOURCE, 'processToolCall');
+ 
++test('oversized tool args are rejected before recording, scheduling or dispatch', async () => {
++    const args = { timely_contact: '2030-01-01', content: '中'.repeat(100) };
++    const checkLimit = value => assertToolArgsWithinLimit(value, 64);
++    const sandbox = {
++        assertToolArgsWithinLimit: checkLimit,
++        referencesVault: () => false,
++        JEV_PLANNING_ERROR: Symbol('planning error'),
++        jevToolCallExp: { isVirtualToolName: () => false },
++        toolCallRecordStore: { beginRecord: () => assert.fail('must not record oversized args') }
++    };
++    const runPlugin = vm.runInNewContext(
++        `(async function (toolName, toolArgs, requestIp, sourceNode, executionOptions = {}) {${PROCESS_TOOL_BODY}})`,
++        sandbox
++    );
++    await assert.rejects(runPlugin('DemoTool', args), { code: 'TOOL_ARGS_TOO_LARGE' });
++
++    const executeBody = extractMethodBody(EXECUTOR_AST, EXECUTOR_SOURCE, 'execute');
++    const execute = vm.runInNewContext(
++        `(async function (toolCall, clientIp, contextMessages, executionMeta) {${executeBody}})`,
++        sandbox
++    );
++    const executor = {
++        _createErrorResult: (_name, message) => ({ success: false, error: message }),
++        _scheduleTimedToolCall: () => assert.fail('must not schedule oversized args'),
++        _resolveVRefFiles: async () => ['file:///' + 'x'.repeat(100)]
++    };
++    const expected = { success: false, error: 'Tool arguments exceed the 64-byte payload limit.' };
++    assert.deepEqual(await execute.call(executor, { name: 'DemoTool', args }), expected);
++    assert.deepEqual(await execute.call(executor, {
++        name: 'DemoTool', args: { timely_contact: '2030-01-01' }, vref: 'lookup'
++    }), expected);
++});
++
+ test('真实工具审核链：普通、富内容、裸数组、短路、异常均携带允许留言且不污染参数', async () => {
+     const image = { type: 'image_url', image_url: { url: 'data:image/png;base64,AAAA' } };
+     const cases = [
+@@ -392,6 +426,14 @@ test('真实工具审核链：普通、富内容、裸数组、短路、异常
+             `(async function processToolCall(toolName, toolArgs, requestIp = null, sourceNode = null, executionOptions = {}) {${PROCESS_TOOL_BODY}})`,
+             {
+                 console, setTimeout, clearTimeout,
++                process: { platform: process.platform },
++                assertToolArgsWithinLimit,
++                referencesVault: () => false,
++                trust: {
++                    shellInputReferencesVaultDirectory: () => false,
++                    containsVaultMarker: () => false
++                },
++                jevToolReview: { review: async () => null },
+                 resolveArgsFileUrls: async () => {},
+                 buildToolChangePreview: () => null,
+                 getFormattedLocalTimestamp: () => 'test-time',
+@@ -426,7 +468,7 @@ test('真实工具审核链：普通、富内容、裸数组、短路、异常
+             result = await run.call(ctx, 'DemoTool', { command: 'read' });
+             assert.equal(output.error, undefined);
+         } catch (error) {
+-            assert.equal(output.error, true);
++            if (!output.error) throw error;
+             result = JSON.parse(error.message);
+         }
+         assert.equal(result.__vcpApprovalFeedback, '审核留言');
 ```
 
-**File**: `tests/geminiContextImages.test.js` (modified, +14/-0)
+**File**: `tests/payloadLimits.test.js` (added, +40/-0)
 ```diff
-@@ -50,5 +50,19 @@ test('Gemini context image policy', async t => {
-   assert.equal(input.body, payload('vendor/pre-GeMiNi-custom', urls).body);
-   assert.equal((await normalizeChatOptions(input)).body, result.body);
-   assert.equal(await normalizeChatOptions(result), result);
+@@ -0,0 +1,40 @@
++'use strict';
 +
-+  // Regression: NTQQ/WeChat JPEG saved with .png extension (data:image/png header wrapping JPEG bytes)
-+  const smallJpegBuf = await sharp({ create: { width: 48, height: 48, channels: 3, background: '#123456' } }).jpeg().toBuffer();
-+  const largeJpegBuf = await sharp({ create: { width: 1440, height: 1842, channels: 3, background: '#654321' } }).jpeg().toBuffer();
-+  const disguisedSmall = `data:image/png;base64,${smallJpegBuf.toString('base64')}`;
-+  const disguisedLarge = `data:image/png;base64,${largeJpegBuf.toString('base64')}`;
-+  const healedPayload = await normalizeChatOptions(payload('vendor/Gemini-4', [disguisedSmall, disguisedLarge]));
-+  const healedParts = JSON.parse(healedPayload.body).messages[1].content;
-+  assert.equal(healedParts[0].image_url.url, `data:image/jpeg;base64,${smallJpegBuf.toString('base64')}`);
-+  assert.match(healedParts[1].image_url.url, /^data:image\/jpeg;base64,/);
-+  const healedLargeMeta = await sharp(Buffer.from(healedParts[1].image_url.url.split(',')[1], 'base64')).metadata();
-+  assert.equal(healedLargeMeta.format, 'jpeg');
-+  assert.ok(healedLargeMeta.width * healedLargeMeta.height <= 2097152);
++const test = require('node:test');
++const assert = require('node:assert/strict');
++const { readFileSync } = require('node:fs');
++const vm = require('node:vm');
++const { assertToolArgsWithinLimit } = require('../modules/payloadLimits');
 +
-   await assert.rejects(normalizeChatOptions(disabled));
- });
++test('shared payload limit defaults to 300 MiB and accepts a positive integer override', () => {
++  const source = readFileSync(require.resolve('../modules/payloadLimits'), 'utf8');
++  for (const [configured, expected] of [
++    [undefined, 300], ['0', 300], ['-1', 300], ['0.5', 300], ['invalid', 300], ['12', 12]
++  ]) {
++    const module = { exports: {} };
++    vm.runInNewContext(source, { module, process: { env: { VCP_PAYLOAD_LIMIT_MB: configured } } });
++    assert.equal(module.exports.PAYLOAD_LIMIT_BYTES, expected * 1024 * 1024);
++  }
++});
++
++test('tool argument limit counts compact JSON in UTF-8, including keys, escapes and emoji', () => {
++  const shared = { '键': '中\n"\\' };
++  for (const args of [
++    {},
++    { shared, list: [shared, undefined, null, true, NaN, 17], ignored: undefined },
++    { url: 'file:///large.bin', timestamp: new Date(0) },
++    { text: 'a'.repeat(8191) + '😀' + '\ud800' + '\ud800' + '\udc00' },
++    { text: 'a'.repeat(8191) + '\ud800' + 'x' + '😀' }
++  ]) {
++    const bytes = Buffer.byteLength(JSON.stringify(args));
++    assert.doesNotThrow(() => assertToolArgsWithinLimit(args, bytes));
++    assert.throws(() => assertToolArgsWithinLimit(args, bytes - 1), { code: 'TOOL_ARGS_TOO_LARGE' });
++  }
++});
++
++test('overlimit errors do not echo tool argument content', () => {
++  assert.throws(
++    () => assertToolArgsWithinLimit({ secret: 'should-not-appear'.repeat(10000) }, 32),
++    { code: 'TOOL_ARGS_TOO_LARGE', message: 'Tool arguments exceed the 32-byte payload limit.' }
++  );
++});
 \ No newline at end of file
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #715** (2026-12-11): feat(DailyNoteSearcher): 重构检索结果返回体系，支持三模式去重切片、跨目录分面统计、Token预算护栏与双车道QoS并发隔离 (@infinite-vector)
+- **PR #714** (2026-12-11): feat(ChromeBridge): 支持多 Profile 精准路由 (profile/clientId) 并修复并发 pageInfoUpdate 串台 (@Tallyclone)
 - **PR #712** (2026-12-10): fix: 工具递归轮数耗尽时使用 tool-limit 而非 length (@Hananna5)
 - **PR #709** (2026-12-08): fix(retry): 402 余额耗尽在存在候选时进入重试 (@934842025)
 - **PR #708** (closed): fix(vision): 带图请求走视觉白名单，并让 400 拒图进入候选重试 (@934842025)
 - **PR #707** (2026-12-08): feat(stream): 内容静默超时向客户端提示，避免用户无反馈地等待 (@934842025)
-- **PR #706** (closed): feat(vcpLoop): 适配 DeepSeek DSML 与 <tool_call> 两类工具调用格式漂移 (@934842025)
-- **PR #705** (2026-12-08): fix(agentManager): debounce agent_map watch and skip reloads when content unchanged (@934842025)
 
 ---
 
@@ -2147,35 +2196,32 @@ length 在 OpenAI 语义里表示输出被 max_tokens 截断；工具递归轮�
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in nonStreamHandler.js
+## X. 统一请求体字段体积网关
 
 **RULE**:
-When implementing operations in `modules/handlers/nonStreamHandler.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Plugin.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9ccb58e2`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6190ea2d`: 统一请求体字段体积网关. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `modules/handlers/nonStreamHandler.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-        finalJsonResponse.choices[0].finish_reason = recursionDepth >= maxRecursion ? 'tool-limit' : 'stop';
-          choice0.finish_reason = 'tool-limit';
-        choices: [{ index: 0, message: { role: 'assistant', content: finalContentForClient }, finish_reason: recursionDepth >= maxRecursion ? 'tool-limit' : 'stop' }]
+const { assertToolArgsWithinLimit } = require('./modules/payloadLimits');
+        assertToolArgsWithinLimit(toolArgs);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-        finalJsonResponse.choices[0].finish_reason = recursionDepth >= maxRecursion ? 'length' : 'stop';
-          choice0.finish_reason = 'length';
-        choices: [{ index: 0, message: { role: 'assistant', content: finalContentForClient }, finish_reason: recursionDepth >= maxRecursion ? 'length' : 'stop' }]
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9ccb58e2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6190ea2d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

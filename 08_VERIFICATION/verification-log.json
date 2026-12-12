@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-B8DX",
-    "timestamp": "2026-12-11T06:41:34.005Z",
-    "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
-    "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
-    "contentHash": "4ce6820286baf5abfff95870f9e85fdb8dbdbe5d88b190a44b80e35fbf571f6c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-B9HL",
-    "timestamp": "2026-12-11T06:41:35.433Z",
-    "repository": "1jehuang/jcode",
-    "learningId": "learn-github-1jehuang-jcode",
-    "contentHash": "374574e1d855803225a67a8e7fad801f7ceaa2a60c6241bf6270e8f36b988c11",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-BFEK",
     "timestamp": "2026-12-11T06:41:43.100Z",
     "repository": "nats-io/nats-server",
@@ -7490,6 +7460,36 @@
     "repository": "xerj-org/xerj",
     "learningId": "learn-github-xerj-org-xerj",
     "contentHash": "d7d471ff213cb677d9c638d81401505f5b3ec31c42fbe0b9e7dbd88958fb414f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-YVEK",
+    "timestamp": "2026-12-12T21:43:25.052Z",
+    "repository": "seo-skills/seo-audit-skill",
+    "learningId": "learn-github-seo-skills-seo-audit-skill",
+    "contentHash": "9ff63eac79181a686733537523da0abeb640ff7f2e1e3a353553daea111835ac",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-Z3YL",
+    "timestamp": "2026-12-12T21:43:36.141Z",
+    "repository": "lioensky/VCPToolBox",
+    "learningId": "learn-github-lioensky-vcptoolbox",
+    "contentHash": "003b2471f622c1f2e88059991996ef327de91adb47a98f8769df8f085bd34df2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

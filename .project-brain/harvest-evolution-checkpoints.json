@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T21:30:31.423Z",
+  "last_updated": "2026-12-12T21:43:46.146Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-12T21:30:27.045Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-12T21:30:25.127Z",
+      "processed_at": "2026-12-12T21:43:44.217Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1398,7 +1398,7 @@
       "staged_for_review": 1
     },
     "lioensky-vcptoolbox-learnings.md": {
-      "processed_at": "2026-12-11T20:38:11.489Z",
+      "processed_at": "2026-12-12T21:43:42.562Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2998,7 +2998,7 @@
       "staged_for_review": 1
     },
     "seo-skills-seo-audit-skill-learnings.md": {
-      "processed_at": "2026-12-06T16:39:58.206Z",
+      "processed_at": "2026-12-12T21:43:40.505Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4808,7 +4808,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 10215,
+  "total_dossiers_evaluated": 10218,
   "total_canonical_promoted": 921,
-  "total_staged_for_review": 7564
+  "total_staged_for_review": 7567
 }

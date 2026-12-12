@@ -18552,3 +18552,5 @@ Every entry in this ledger must capture:
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `997f6ee7` | Multi-dimensional audit evidence | 2026-12-12T21:18:22.555Z |
 | `learn-github-xerj-org-xerj` | `https://github.com/xerj-org/xerj` | `3067f6fa` | Multi-dimensional audit evidence | 2026-12-12T21:18:23.233Z |
 | `learn-dom-d-56c4e85b` | `project://hf-steelmanlabs-dexter-1-0.8b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-steelmanlabs-dexter-1-0.8b-learnings.md` | 2026-12-12T21:18:58.426Z |
+| `learn-github-seo-skills-seo-audit-skill` | `https://github.com/seo-skills/seo-audit-skill` | `e313e429` | Multi-dimensional audit evidence | 2026-12-12T21:43:25.057Z |
+| `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `6190ea2d` | Multi-dimensional audit evidence | 2026-12-12T21:43:36.147Z |

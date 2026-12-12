@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T21:30:31.032Z",
+  "last_updated": "2026-12-12T21:43:45.107Z",
   "directives": [
     {
       "id": "CD-001",
@@ -136727,11 +136727,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-I67V",
+      "id": "CD-ZAVF",
       "directive_title": "web): screen local serve-web requests by host and origin",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-I67V-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZAVF-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-12",
@@ -140536,6 +140536,57 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-558A3C-project-learning-record-full-spectrum-fo.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-YVVH",
+      "directive_title": "load a blank page before setting the render window's viewport",
+      "source_repo": "seo-skills/seo-audit-skill",
+      "source_commit": "e313e429",
+      "staged_file": "11_INBOX/candidate-directives/CD-YVVH-load-a-blank-page-before-setting-the-render-window-s-viewport.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-Z9AS",
+      "directive_title": "统一请求体字段体积网关",
+      "source_repo": "lioensky-vcptoolbox-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Z9AS-.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-Z81O",
+      "directive_title": "desktop): load a blank page before setting the render window's viewport",
+      "source_repo": "seo-skills-seo-audit-skill-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Z81O-desktop-load-a-blank-page-before-setting-the-render-window-s-viewport.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-REV-50BA43",
+      "directive_title": "统一请求体字段体积网关",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "lioensky-vcptoolbox",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-50BA43--.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-REV-B01893",
+      "directive_title": "web): screen local serve-web requests by host and origin",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B01893-web-screen-local-serve-web-requests-by-h.md",
       "staged_date": "2026-12-12"
     }
   ]
