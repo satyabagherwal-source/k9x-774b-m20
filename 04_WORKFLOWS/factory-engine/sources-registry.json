@@ -4,8 +4,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T21:07:12.319Z",
-    "lastVerified": "2026-12-12T21:07:12.319Z",
+    "lastChecked": "2026-12-12T21:54:47.639Z",
+    "lastVerified": "2026-12-12T21:54:47.639Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T21:43:40.219Z",
-    "lastVerified": "2026-12-12T21:43:40.219Z",
+    "lastChecked": "2026-12-12T21:54:47.646Z",
+    "lastVerified": "2026-12-12T21:54:47.646Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -294,9 +294,9 @@
   "lapce-lapce": {
     "name": "lapce",
     "officialUrl": "https://github.com/lapce/lapce",
-    "lastChecked": "2026-12-11T13:18:10.646Z",
+    "lastChecked": "2026-12-12T21:54:32.680Z",
     "revisionIdentifier": "fbd06b35",
-    "lastVerified": "2026-12-11T13:18:10.646Z"
+    "lastVerified": "2026-12-12T21:54:32.680Z"
   },
   "hf-sentence-transformers-all-minilm-l6-v2": {
     "name": "sentence-transformers/all-MiniLM-L6-v2",
@@ -1327,9 +1327,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-12T15:57:34.238Z",
+    "lastChecked": "2026-12-12T21:54:42.637Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-12T15:57:34.238Z"
+    "lastVerified": "2026-12-12T21:54:42.637Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -2898,9 +2898,9 @@
   "vearch-vearch": {
     "name": "vearch",
     "officialUrl": "https://github.com/vearch/vearch",
-    "lastChecked": "2026-12-11T20:51:05.998Z",
+    "lastChecked": "2026-12-12T21:54:45.168Z",
     "revisionIdentifier": "bae78b18",
-    "lastVerified": "2026-12-11T20:51:05.998Z"
+    "lastVerified": "2026-12-12T21:54:45.168Z"
   },
   "sigoden-aichat": {
     "name": "aichat",
@@ -3483,9 +3483,9 @@
   "liftbridge-io-liftbridge": {
     "name": "liftbridge",
     "officialUrl": "https://github.com/liftbridge-io/liftbridge",
-    "lastChecked": "2026-12-11T22:59:53.024Z",
+    "lastChecked": "2026-12-12T21:54:40.141Z",
     "revisionIdentifier": "f11b4395",
-    "lastVerified": "2026-12-11T22:59:53.024Z"
+    "lastVerified": "2026-12-12T21:54:40.141Z"
   },
   "llphant-llphant": {
     "name": "LLPhant",
@@ -8850,5 +8850,19 @@
     "lastChecked": "2026-12-12T21:43:22.887Z",
     "revisionIdentifier": "decc09bb",
     "lastVerified": "2026-12-12T21:43:22.887Z"
+  },
+  "bourd-dev-seo-skills": {
+    "name": "seo-skills",
+    "officialUrl": "https://github.com/bourd-dev/seo-skills",
+    "lastChecked": "2026-12-12T21:54:35.165Z",
+    "revisionIdentifier": "4b0005f6e6",
+    "lastVerified": "2026-12-12T21:54:35.165Z"
+  },
+  "mohamedrejeb-calf": {
+    "name": "Calf",
+    "officialUrl": "https://github.com/MohamedRejeb/Calf",
+    "lastChecked": "2026-12-12T21:54:37.639Z",
+    "revisionIdentifier": "6b13fad1",
+    "lastVerified": "2026-12-12T21:54:37.639Z"
   }
 }
