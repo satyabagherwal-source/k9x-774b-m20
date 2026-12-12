@@ -895,8 +895,8 @@
     "sourceUrl": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
     "sourceVersion": "hf-tongyi-mai-z-image-turbo",
     "license": "Open-Source",
-    "contentHash": "ca5566fe458f326b15824a62e2f0ac2ed5161f5e60eb1a909e17b40e872a511f",
-    "lastHarvestedAt": "2026-12-10T11:01:36.733Z",
+    "contentHash": "185ce57783aa96a8d4355c651632f307017bae78dfa6b8eb941603bba88d5949",
+    "lastHarvestedAt": "2026-12-12T01:22:36.688Z",
     "learningId": "learn-huggingface-tongyi-mai-z-image-turbo"
   },
   "hf-meta-llama-meta-llama-3-8b-instruct": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "69f7d1a9",
+    "sourceVersion": "4690d0a1",
     "license": "Apache-2.0",
-    "contentHash": "a53236c523a084e521c69997f5fad604a4e525d53b826d15824480f4f9ad87cb",
-    "lastHarvestedAt": "2026-12-12T00:36:07.673Z",
+    "contentHash": "b0e54f7e9253dc08b551d009188419d2ec6872c6affef5752a1877783d4fe138",
+    "lastHarvestedAt": "2026-12-12T01:22:53.125Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {

@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T01:11:08.293Z",
-    "lastVerified": "2026-12-12T01:11:08.293Z",
+    "lastChecked": "2026-12-12T01:22:56.683Z",
+    "lastVerified": "2026-12-12T01:22:56.683Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -264,13 +264,13 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T00:36:06.940Z",
-    "lastVerified": "2026-12-12T00:36:06.940Z",
+    "lastChecked": "2026-12-12T01:22:51.639Z",
+    "lastVerified": "2026-12-12T01:22:51.639Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "a53236c523a084e521c69997f5fad604a4e525d53b826d15824480f4f9ad87cb",
-    "promotedRulesCount": 0,
+    "contentHash": "b0e54f7e9253dc08b551d009188419d2ec6872c6affef5752a1877783d4fe138",
+    "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -555,9 +555,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-11T19:39:33.539Z",
+    "lastChecked": "2026-12-12T01:22:43.376Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-11T19:39:33.539Z"
+    "lastVerified": "2026-12-12T01:22:43.376Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -4021,5 +4021,50 @@
     "lastChecked": "2026-12-12T01:11:02.936Z",
     "revisionIdentifier": "9a82d4eb",
     "lastVerified": "2026-12-12T01:11:02.936Z"
+  },
+  "transact-rs-sqlx": {
+    "name": "sqlx",
+    "officialUrl": "https://github.com/transact-rs/sqlx",
+    "lastChecked": "2026-12-12T01:22:33.379Z",
+    "revisionIdentifier": "8d44fea7",
+    "lastVerified": "2026-12-12T01:22:33.379Z"
+  },
+  "hf-tongyi-mai-z-image-turbo": {
+    "name": "Tongyi-MAI/Z-Image-Turbo",
+    "officialUrl": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T01:22:35.899Z",
+    "lastVerified": "2026-12-12T01:22:35.899Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-tongyi-mai-z-image-turbo",
+    "contentHash": "185ce57783aa96a8d4355c651632f307017bae78dfa6b8eb941603bba88d5949",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "react-native-device-info-react-native-device-info": {
+    "name": "react-native-device-info",
+    "officialUrl": "https://github.com/react-native-device-info/react-native-device-info",
+    "lastChecked": "2026-12-12T01:22:38.524Z",
+    "revisionIdentifier": "06a9ed6d",
+    "lastVerified": "2026-12-12T01:22:38.524Z"
+  },
+  "nitrictech-nitric": {
+    "name": "nitric",
+    "officialUrl": "https://github.com/nitrictech/nitric",
+    "lastChecked": "2026-12-12T01:22:40.859Z",
+    "revisionIdentifier": "8b1be250",
+    "lastVerified": "2026-12-12T01:22:40.859Z"
+  },
+  "qovery-replibyte": {
+    "name": "Replibyte",
+    "officialUrl": "https://github.com/Qovery/Replibyte",
+    "lastChecked": "2026-12-12T01:22:45.873Z",
+    "revisionIdentifier": "5504db91",
+    "lastVerified": "2026-12-12T01:22:45.873Z"
   }
 }

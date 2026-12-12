@@ -18237,3 +18237,5 @@
 | `CYCLE-20261212-HRL9` | `2026-12-12T00:58:23.853Z` | `actix/actix-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13576` | Yes (`b3de0b4c...`) |
 | `CYCLE-20261212-XUDJ` | `2026-12-12T01:10:53.959Z` | `deepseek-ai/DeepSeek-V4-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4-pro-learnings.md` | Yes (`7a304c4c...`) |
 | `CYCLE-20261212-Y29N` | `2026-12-12T01:11:04.187Z` | `clastix/kamaji` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13577` | Yes (`378b50f7...`) |
+| `CYCLE-20261212-CWLN` | `2026-12-12T01:22:36.683Z` | `Tongyi-MAI/Z-Image-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tongyi-mai-z-image-turbo-learnings.md` | Yes (`185ce577...`) |
+| `CYCLE-20261212-D9A7` | `2026-12-12T01:22:53.119Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13578` | Yes (`b0e54f7e...`) |

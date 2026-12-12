@@ -18270,3 +18270,5 @@ Every entry in this ledger must capture:
 | `learn-github-actix-actix-web` | `https://github.com/actix/actix-web` | `fe1c7888` | Multi-dimensional audit evidence | 2026-12-12T00:58:23.859Z |
 | `learn-huggingface-deepseek-ai-deepseek-v4-pro` | `https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-12T01:10:53.965Z |
 | `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `e3935ec4` | Multi-dimensional audit evidence | 2026-12-12T01:11:04.193Z |
+| `learn-huggingface-tongyi-mai-z-image-turbo` | `https://huggingface.co/Tongyi-MAI/Z-Image-Turbo` | `hf-tongyi-` | Multi-dimensional audit evidence | 2026-12-12T01:22:36.688Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `4690d0a1` | Multi-dimensional audit evidence | 2026-12-12T01:22:53.125Z |

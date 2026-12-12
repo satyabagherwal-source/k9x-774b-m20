@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T01:11:13.204Z",
+  "last_updated": "2026-12-12T01:23:00.245Z",
   "total_verified_learnings": 9288,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34261,
+  "total_items": 34263,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -225953,7 +225953,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
       "source_version": "hf-tongyi-mai-z-image-turbo",
-      "content_hash": "ca5566fe458f326b15824a62e2f0ac2ed5161f5e60eb1a909e17b40e872a511f",
+      "content_hash": "185ce57783aa96a8d4355c651632f307017bae78dfa6b8eb941603bba88d5949",
       "dossier_path": "07_PROJECT_LEARNING/hf-tongyi-mai-z-image-turbo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-tongyi-mai-z-image-turbo-learnings.md",
       "promoted_rules": [],
@@ -225962,7 +225962,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T11:01:36.284Z",
+      "verified_at": "2026-12-12T01:22:36.390Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225979,9 +225979,9 @@
       "title": "Research & Knowledge Intelligence: Tongyi-MAI/Z-Image-Turbo Core Invariants",
       "repository": "Tongyi-MAI/Z-Image-Turbo",
       "source_version": "hf-tongyi-mai-z-image-turbo",
-      "content_hash": "5b0eda9afaffcaf745ca00ca17280395d9a0ac24ef66f8ae6cd37a85163a745e",
+      "content_hash": "d6fdbdc71a549b9bfa533ed8fbf22c76ca7efeafa64beaa20c843a62e6d91510",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T11:01:37.098Z"
+      "persisted_at": "2026-12-12T01:22:36.988Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-tongyi-mai-z-image-turbo-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-tongyi-mai-z-image-turbo-learnings-core-invar",
@@ -225991,9 +225991,9 @@
       "title": "Research & Knowledge Intelligence: hf-tongyi-mai-z-image-turbo-learnings Core Invariants",
       "repository": "hf-tongyi-mai-z-image-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "8e7b7076ed755409d224250f1eaf1bcfdd399d9c8b0e1a49ca08df2a5cd90589",
+      "content_hash": "14aac6e15c326ae448acdf32eb0ad00d64ef0ab245bc152e0206ae2c9aa7b90c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T11:01:48.146Z"
+      "persisted_at": "2026-12-12T01:22:57.224Z"
     },
     "learn-huggingface-meituan-longcat-longcat-2-5": {
       "learning_id": "learn-huggingface-meituan-longcat-longcat-2-5",
@@ -234698,9 +234698,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "741e5f525692f3243b068fae77e64f14b0ca368dc83bc38343e17723281684ef",
+      "content_hash": "75917ffd6210eba46b8f41c77598aa297310a6a0b6fd2c50fc11d48ccffc3491",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T00:25:15.295Z"
+      "persisted_at": "2026-12-12T01:23:00.009Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -234710,9 +234710,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "568fbf2b36c5029ee6e00b297301e6755cf69fd0d82f7c9ba75c67a3ab60a349",
+      "content_hash": "f344070df13fcb6c186efdd3ac031074c5063abd632e7d0a39c3a20676060445",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T00:25:15.725Z"
+      "persisted_at": "2026-12-12T01:23:00.245Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -235969,8 +235969,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "69f7d1a9",
-      "content_hash": "a53236c523a084e521c69997f5fad604a4e525d53b826d15824480f4f9ad87cb",
+      "source_version": "4690d0a1",
+      "content_hash": "b0e54f7e9253dc08b551d009188419d2ec6872c6affef5752a1877783d4fe138",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -236508,6 +236508,11 @@
           "number": 12955,
           "title": "Update banner text formatting in README.md",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13578,
+          "title": "Draft NUC 200 Throw Expressions",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236515,7 +236520,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T00:36:07.366Z",
+      "verified_at": "2026-12-12T01:22:52.822Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236557,10 +236562,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "69f7d1a9",
-      "content_hash": "439896b675b225806776638a658870438ac7433a38437db1e7384d37ed72df9d",
+      "source_version": "4690d0a1",
+      "content_hash": "93f46e0d5808ab1acfeef9a5f987dc6f59f1cd9196e6799c1c7c54388080ecd2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T00:36:08.351Z"
+      "persisted_at": "2026-12-12T01:22:53.689Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -236569,10 +236574,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "69f7d1a9",
-      "content_hash": "6b185ce666a66e6eb45d22b73a7ba53a9650864072577d7ac5cad346a44f2ce1",
+      "source_version": "4690d0a1",
+      "content_hash": "662cca995132806de1a70123cfc797cfcccac2bbaac38c83e88c0049025367db",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T00:36:08.595Z"
+      "persisted_at": "2026-12-12T01:22:53.935Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -238025,9 +238030,9 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b09ad466df17eb051c53211972ee3662b6e4cc64d90ef71d16e971da8271265",
+      "content_hash": "7d52cf7ebdc76a73cb5dd08a20e394366943bb29c769c2b398b90718775adfe5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T00:36:15.230Z"
+      "persisted_at": "2026-12-12T01:22:58.662Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings",
@@ -238037,9 +238042,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "432569f8df809a1c0c7d45ebd8a9753cf8a4b5afc9c657410adbda6dfd9e9080",
+      "content_hash": "9e9ac33f31de5007630955559e60aa2c375ba2a1f0da4446a3cc80d539523b1e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T00:36:15.494Z"
+      "persisted_at": "2026-12-12T01:22:58.899Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -453158,13 +453163,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-B4VE-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-DEDZ-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "dbd829e8e414c3409df894d4f2f121923f3e59efffcfbabc634488e681580346",
+      "content_hash": "c37d14c8b964f01b21602b8d2612b10eb7a41fffbecb424e28cc6498e46e9d82",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T00:25:14.859Z"
+      "persisted_at": "2026-12-12T01:22:59.736Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -478104,6 +478109,32 @@
       "content_hash": "804d7aa3083f5d0e1125021454a3130cfb292d8c4e10bf270edd2ab011859f15",
       "domain_letter": "G",
       "persisted_at": "2026-12-12T01:11:09.944Z"
+    },
+    "rule-13578": {
+      "learning_id": "rule-13578",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13578,
+      "title": "Draft NUC 200 Throw Expressions",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "4690d0a1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T01:22:52.822Z"
+    },
+    "candidate_directive-draft-nuc-200-throw-expressions": {
+      "item_id": "candidate_directive-draft-nuc-200-throw-expressions",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DDCK-draft-nuc-200-throw-expressions.md",
+      "title": "Draft NUC 200 Throw Expressions",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1429dc20becb4a7ecd08250a13329c74e38f6ec69dbd02336ca9cd1416bae873",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T01:22:58.391Z"
     }
   },
   "ai-builder-brain": {

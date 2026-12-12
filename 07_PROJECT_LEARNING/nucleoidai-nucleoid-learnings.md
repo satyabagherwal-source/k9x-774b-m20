@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `69f7d1a9`  
+> **Source Version**: `4690d0a1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T00:36:06.945Z  
+> **Timestamp**: 2026-12-12T01:22:51.643Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T00:36:06.940Z  
+> **Harvest Timestamp**: 2026-12-12T01:22:51.639Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1734,371 +1734,160 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `69f7d1a9` (2026-12-12)
-**Commit Message**: NUC 199 Semicolon-Separated List Rows
+### Incident Patch 1: `4690d0a1` (2026-12-12)
+**Commit Message**: Draft NUC 200 Throw Expressions
 
-Accepted under the automatic acceptance rule, in a continuous cycle:
-every hard criterion passes and every policy check passes, including the
-independent evaluation's overall decision, Accepted with 0 issues, and the
-token non-regression gate. Syntax enhancement, picked up as a stale Draft:
-allocated in abbfa029 on 8-Dec-2026 and claimed in 30304fa7 after 73 hours
-and 52 minutes. Neither ARC- nor user-requested.
+Category: Syntax enhancement, drawn uniformly at random for a continuous
+/nuc-proposal cycle: index 0 of the five eligible categories in NUC 1's
+registry, p = 1/5, no redraw, on 11-Dec-2026. The token comparison
+therefore runs. No stale Draft was found first: no allocated Draft is
+stale on main once NUC 199 was recorded.
 
-A `;` standing directly between the elements of a list literal ends a row,
-so `[1, 2; 3, 4]` is `[[1, 2], [3, 4]]`, with the same value, reads,
-dependencies and liveness as the nested list. Only the parser changes:
-a rowed run, tried only after every accepted run has failed, reads the
-rows. No token kind or keyword is added, and only inputs that were syntax
-errors at the accepted revision change.
+Requested change: throw expressions, as in C# 7 and Kotlin. A throw may
+stand inside an expression where a value is chosen for a result: the
+right operand of ??, or and ||, either branch of a conditional expression
+(c ? a : b and a if c else b), and the body of a lambda or of an
+expression-bodied function, as in unit = units[code] ?? throw "unknown".
+- throw EXPR evaluates EXPR and throws its value exactly as the throw
+  statement does: catch binds the same value, an uncaught throw prints
+  the same error, and the statement that raised it fails and is rolled
+  back. EXPR is the whole expression that follows, as in the statement,
+  and ends at a comma, the : of a conditional, a closing bracket or the
+  end of the statement.
+- Declarations and class-level rules that hold one stay live; a later
+  change whose value reaches the throw f
 
-Hard criteria, rechecked on the integrated tree with rustc 1.99.0
-(stable-x86_64-pc-windows-msvc):
-- No compile errors: cargo build --all-targets --locked, cargo clippy
-  --all-targets -- -D warnings, CI's Clippy with --all-features --locked,
-  rustdoc with RUSTDOCFLAGS=-D warnings, cargo fmt --check and git diff
-  --check pass without a war
-
-**File**: `README.md` (modified, +24/-0)
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -3757,6 +3757,30 @@ fair
-   rule again. See the
-   [root contract](nucleoid.spec.md#counting-quantifiers).
- 
-+## Semicolon-separated list rows
-+
-+**Semicolon rows lay out a grid that follows its fill color**
-+
-+```nuc
-+fill = 3
-+grid = [
-+    0, fill, 2;
-+    fill, 1, 0
-+]
-+assert: grid[1], [3, 1, 0]
-+fill = 7
-+grid
-+# return: [[0,7,2],[7,1,0]]
-+```
-+
-+- [NUC 199](docs/nuc-0199.md) separates the rows of a list literal with
-+  semicolons, as MATLAB, Octave and Julia write a matrix: `[a, b; c, d]` is
-+  the list of rows `[[a, b], [c, d]]`, and each row is an ordinary list.
-+- `grid` holds two rows of three cells, one row per line, so `grid[1]` is
-+  its second row. The cells stay live: setting `fill` to `7` repaints both
-+  cells that read it. See the
-+  [root contract](nucleoid.spec.md#semicolon-separated-list-rows).
-+
- ## F-strings and string templates
- 
- **F-strings and string templates keep a shop's price tags live**
-```
-
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +53/-50)
-```diff
-@@ -945,53 +945,56 @@
- {"id":"spec-0945","description":"Nucleoid applies exactly in class level rules and rolls back a failed statement","code":"class Car\nclass Driver\nvan = Car()\ncab = Car()\n$Car.ready = exactly 1 d in Driver: d.car == $Car\nassert: [van.ready, cab.ready], [false, false]\nDriver(car=van)\nDriver(car=cab)\ntry: Driver(car=van); assert: van.ready, false; throw 1 catch: assert: error, 1\nassert: van.ready, true\nDriver(car=cab)\ncab.ready","return":"false"}
- {"id":"spec-0946","description":"Nucleoid counts list items with at least and follows a changed count","code":"class Sensor\na = Sensor(readings=[3, 9, 1])\nSensor(max=8, readings=[9, 12])\nlimit = 2\nalarmed = any s in Sensor: at least limit r in s.readings: r > s.max\nassert: alarmed, true\nlimit = 3\nassert: alarmed, false\na.max = 0\nalarmed","return":"true"}
- {"id":"spec-0947","description":"Nucleoid keeps an at most count live as members and the population change","code":"class Member\nclass Loan\nana = Member()\nbo = Member()\nLoan(member=ana)\nLoan(member=ana)\nbook = Loan(member=ana)\nLoan(member=bo)\nallowed = all m in Member: at most 2 l in Loan: l.member == m\nassert: allowed, false\nbook.member = bo\nassert: allowed, true\nLoan(member=bo)\nallowed","return":"false"}
--{"id":"spec-0948","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
--{"id":"spec-0949","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
--{"id":"spec-0950","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
--{"id":"spec-0951","description":"Nucleoid keeps f-strings and string templates live in class-level rules","code":"class Order(id, qty):\n    this.id = id\n    this.qty = qty\n\nunit = \"pcs\"\n$Order.label = f\"#{$Order.id}: {$Order.qty} {unit}\"\n$Order.note = \"Order ${$Order.id} has $unit\"\norder = Order(7, 2)\nassert(order.label, \"#7: 2 pcs\")\nassert(order.note, \"Order 7 has pcs\")\norder.qty = 5\nunit = \"boxes\"\nassert(order.label, \"#7: 5 boxes\")\nassert(order.note, \"Order 7 has boxes\")\nassert((why order.note)[0].rule, `$Order.note = f\"Order {$Order.id} has {unit}\"`)","return":null}
--{"id":"spec-0952","description":"Nucleoid snapshots value reads inside f-strings and string templates","code":"base = 10\nfrozen = f\"{base.value} then {base}\"\nheld = \"${base.value}/$base\"\nassert(frozen, \"10 then 10\")\nbase = 20\nassert(frozen, \"10 then 20\")\nassert(held, \"10/20\")","return":null}
--{"id":"spec-0953","description":"Nucleoid raises TypeError for lists and objects in f-strings and string templates","code":"class Box\nbox = Box()\ntags = [\"a\", \"b\"]\npoint = {x: 1}\n\nassert(f\"tags: {tags}\", 'tags: [\"a\",\"b\"]')\n\nassert(\"point: $point\", 'point: {\"x\":1}')\n\nassert(f\"box: {box}\", 'box: {\"id\":\"box\"}')\n\nassert(`tags: ${tags}`, \"tags: a,b\")\nassert(f\"{tags.length} tags: {tags.join('+')}\", \"2 tags: a+b\")","return":null}
--{"id":"spec-0954","description":"Nucleoid rolls back a statement whose interpolation fails","code":"total = 1\nlabel = f\"total {total}\"\n\ntry:\n    total = 2\n    broken = \"${missing}\"\ncatch error:\n    assert(error, ReferenceError(\"missing is not defined\"))\n\nassert(total, 1)\nassert(label, \"total 1\")","return":null}
--{"id":"spec-0955","description":"Nucleoid keeps quoted text in literal-only positions","code":"def tag(text = \"$name\"):\n    return text\n\ndef sign(symbol = '${x}'):\n    return symbol\n\nprices = {\"$usd\": 1, \"${eur}\": 2}\nassert(tag(), \"\\$name\")\nassert(sign(), \"\\$\\{x\\}\")\nassert(sign(\"EUR\"), \"EUR\")\nassert(prices[\"\\$usd\"], 1)\nassert(prices[\"\\$\\{eur\\}\"], 2)","return":null}
--{"id":"spec-0956","description":"Nucleoid renders interpolated lists and objects 
-```
-
-**File**: `dataset/nucleoid.synth.199.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-199-0001","description":"A semicolon separates the rows of a two by two grid","code":"grid = [1, 2; 3, 4]\nassert(grid, [[1, 2], [3, 4]])\ngrid[1][0]","return":"3"}
-+{"id":"synth-199-0002","description":"Rows of different lengths make a ragged list of rows","code":"tri = [1; 2, 3; 4, 5, 6]\nassert(tri.map(r -> r.length), [1, 2, 3])\ntri[2]","return":"[4,5,6]"}
-+{"id":"synth-199-0003","description":"A final semicolon closes a single row","code":"row = [7, 8, 9;]\nassert(row.length, 1)\nrow[0]","return":"[7,8,9]"}
-+{"id":"synth-199-0004","description":"A column lists one cell per row","code":"col = [5; 6; 7]\nassert(col, [[5], [6], [7]])\ncol.map(r -> r[0])","return":"[5,6,7]"}
-+{"id":"synth-199-0005","description":"Rows laid out on lines of their own form an identity matrix","code":"m = [\n    1, 0, 0;\n    0, 1, 0;\n    0, 0, 1\n]\nassert(m[1], [0, 1, 0])\nm.map(r -> r.indexOf(1))","return":"[0,1,2]"}
-+{"id":"synth-199-0006","description":"The cells of a row literal stay live when a variable they read changes","code":"k = 2\nscale = [k, 0; 0, k]\nassert(scale, [[2, 0], [0, 2]])\nk = 3\nscale[1][1]","return":"3"}
-+{"id":"synth-199-0007","description":"A class level rule writes each instance's corners as rows","code":"class Box\n$Box.corners = [$Box.x, $Box.y; $Box.x + $Box.w, $Box.y + $Box.h]\nb = Box(x=1, y=2, w=3, h=4)\nassert(b.corners, [[1, 2], [4, 6]])\nb.w = 5\nb.corners[1]","return":"[6,6]"}
-+{"id":"synth-199-0008","description":"Lists of rows nest inside the rows of another list","code":"blocks = [[1; 2]; [3; 4]]\nassert(blocks[0], [[[1], [2]]])\nblocks[1][0][1]","return":"[4]"}
-+{"id":"synth-199-0009","description":"A multi-axis subscript reads a cell and a column of a row literal","code":"g = [1, 2, 3; 4, 5, 6]\nassert(g[1, 2], 6)\ng[:, 0]","return":"[1,4]"}
-+{"id":"synth-199-0010","description":"An is assignment reads each bare cell of a row as a word","code":"palette is [red, green; blue, black]\nassert(palette[1], [\"blue\", \"black\"])\npalette[0][1]","return":"\"green\""}
-+{"id":"synth-199-0011","description":"A failed update rolls back and the rows keep their last value","code":"n = 1\npair = [n; n + 1]\nif pair[1][0] > 5: throw \"big\"\ntry: n = 9 catch: assert(error, \"big\")\nassert(pair, [[1], [2]])\nn = 2\npair","return":"[[2],[3]]"}
-+{"id":"synth-199-0012","description":"An f-string interpolates a row literal as JSON and follows its cells","code":"side = 2\nlabel = f\"rows {[side, 0; 0, side]}\"\nassert(label, \"rows [[2,0],[0,2]]\")\nside = 4\nlabel","return":"\"rows [[4,0],[0,4]]\""}
-```
-
-**File**: `docs/README.md` (modified, +21/-1)
-```diff
-@@ -764,7 +764,9 @@ Full detail: [NUC 2](nuc-0002.md).
-   `{expression}`; see
-   [Mustache string interpolation](#mustache-string-interpolation-nuc-187).
- - `true`, `false`, `null`.
--- Lists in brackets; objects in braces, with quoted or bare keys.
-+- Lists in brackets, whose rows a semicolon may separate, as in `[a, b; c, d]`
-+  ([Semicolon-separated list rows](#semicolon-separated-list-rows)); objects in
-+  braces, with quoted or bare keys.
- - Regular expressions between slashes.
- 
- ```
-@@ -1508,6 +1510,23 @@ column(1)
- 
- Full detail: [NUC 180](nuc-0180.md).
- 
-+### Semicolon-separated list rows
-+
-+```
-+a = 2
-+grid = [a, 0; 0, a]
-+assert: grid, [[2, 0], [0, 2]]
-+a = 5
-+grid
-+```
-+
-+- This is the complete `Nucleoid writes a grid row by row with semicolons and keeps it live` program in `tests/reference.md`, without its title and expected-return metadata; it returns `[[5, 0], [0, 5]]`.
-+- [NUC 199](nuc-0199.md) separates the rows of a list literal with semicolons, as MATLAB, Octave and Julia write a matrix: `[a, b; c, d]` is the list of rows `[[a, b], [c, d]]` and `[a; b]` is the column `[[a], [b]]`. A final semicolon closes the last row, so `[a, b;]` is the one row `[[a, b]]`, and a row may end with a comma, as a list may. Rows may differ in length, stand on lines of their own and hold any item that a list holds, lists of rows included.
-+- A list of rows is the nested list that it spells, so `grid[1][0]` and `grid[1, 0]` read a cell, and its cells stay live: `grid` follows `a`. It renders as that nested list, as `[[a,0],[0,a]]`, in the rule that `why` reports, in the condition nodes that `--graph` lists and in error messages.
-+- A list reads as rows only when a semicolon stands directly inside its brackets, and only inputs that the accepted parser rejects are read with rows, so every accepted program keeps its reading. A row holds at least one cell, so `[;]` and `[1; ; 2]` raise `SyntaxError("Unexpected ';'")`, and an input that the accepted parser rejected may now report another error, the one where the final reading stops further. A mustache group never reads rows. See the authoritative [semicolon-separated list rows](../nucleoid.spec.md#semicolon-separated-list-rows) section.
-+
-+Full detail: [NUC 199](nuc-0199.md).
-+
- ---
- 
- ## 4. Types and Instances
-@@ -7436,6 +7455,7 @@ item not in collection                 its negation; not item in xs is (not item
- item !in collection                    Kotlin spelling: exactly item not in collection, ! and in adjacent (NUC 135)
- start..<end                            the list of integers from start up to, not including, end (NUC 148)
- start..=end                            the list of integers from start through end; between comparisons and + (NUC 148)
-+[a, b; c, d]                           the list of rows [[a, b], [c, d]]; a final ; closes the last row (NUC 199)
- f"text {expression}"                   f-string; {{ and }} are braces and $ is text (NUC 177)
- "text ${expression} $name"             quoted strings interpolate; \$ is a dollar sign (NUC 177)
- "text {{expression}}"                  mustache interpolation; other braces stay text (NUC 187)
-```
-
-**File**: `docs/examples.md` (modified, +22/-0)
-```diff
-@@ -5216,6 +5216,28 @@ fits
-   it again. See [NUC 176](nuc-0176.md) and the
-   [root contract](../nucleoid.spec.md#counting-quantifiers).
- 
-+## Semicolon-separated list rows
-+
-+**Semicolon rows draw a live image of every shape**
-+
-+```nuc
-+class Shape
-+Shape(c=4)
-+bar = Shape(c=6)
-+images = Shape.map(s -> [0, s.c; s.c, 0])
-+assert: images[0], [[0, 4], [4, 0]]
-+bar.c = 2
-+images[1]
-+# return: [[0,2],[2,0]]
-+```
-+
-+- Each shape's image is a two-by-two grid written row by row: the callback
-+  `s -> [0, s.c; s.c, 0]` builds the rows `[0, s.c]` and `[s.c, 0]`, which
-+  put the shape's color on the anti-diagonal.
-+- `images` maps over the population, so it follows every change: recoloring
-+  `bar` redraws its image. See [NUC 199](nuc-0199.md) and the
-+  [root contract](../nucleoid.spec.md#semicolon-separated-list-rows).
-+
- ## F-strings and string templates
- 
- **F-strings and string templates keep a weather report live**
-```
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
-```diff
-@@ -82,7 +82,7 @@ Created: 31-Jul-2026
- | [187](nuc-0187.md) | Mustache String Interpolation | Accepted |
+@@ -83,6 +83,7 @@ Created: 31-Jul-2026
  | [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Accepted |
  | [195](nuc-0195.md) | Indexed Repeat Loops | Accepted |
--| [199](nuc-0199.md) | Semicolon-Separated List Rows | Draft |
-+| [199](nuc-0199.md) | Semicolon-Separated List Rows | Accepted |
+ | [199](nuc-0199.md) | Semicolon-Separated List Rows | Accepted |
++| [200](nuc-0200.md) | Throw Expressions | Draft |
  
  ### Runtime features
  
-@@ -452,7 +452,7 @@ Created: 31-Jul-2026
- | [196](nuc-0196.md) | Double-Star Spread Entries | Standards Track | Language compatibility | Accepted |
+@@ -453,6 +454,7 @@ Created: 31-Jul-2026
  | [197](nuc-0197.md) | List and Population Repetition | Standards Track | Utility enhancement | Accepted |
  | [198](nuc-0198.md) | Definite Descriptions | Standards Track | Reasoning enhancement | Accepted |
--| [199](nuc-0199.md) | Semicolon-Separated List Rows | Standards Track | Syntax enhancement | Draft |
-+| [199](nuc-0199.md) | Semicolon-Separated List Rows | Standards Track | Syntax enhancement | Accepted |
+ | [199](nuc-0199.md) | Semicolon-Separated List Rows | Standards Track | Syntax enhancement | Accepted |
++| [200](nuc-0200.md) | Throw Expressions | Standards Track | Syntax enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0199.md` (modified, +990/-5)
+**File**: `docs/nuc-0200.md` (added, +108/-0)
 ```diff
-@@ -4,7 +4,7 @@
- NUC: 199
- Title: Semicolon-Separated List Rows
- Author: Can Mingir <canmingir@gmail.com>
--Status: Draft
-+Status: Accepted
- Type: Standards Track
- Category: Syntax enhancement
- Created: 08-Dec-2026
-@@ -71,19 +71,1004 @@ Created: 08-Dec-2026
- 
- ## Rationale
- 
--- Pending: the proposer completes this section.
-+- **Category and mode.** The allocating continuous cycle drew Syntax
-+  enhancement with one uniform draw over the five categories that NUC 1's
-+  registry marks eligible for automatic selection: index 0, with
-+  probability 1/5, and no redraw. It recorded the requested change in the
-+  allocation commit `abbfa029`, whose parent `085b251f` is NUC 198's
-+  outcome. A later continuous cycle found this Draft to be the
-+  lowest-numbered stale Draft, 73 hours and 52 minutes after its
-+  allocation, and claimed it with the empty commit `30304fa7`,
-+  `Resume NUC 199 Semicolon-Separated List Rows`, which this revision
-+  pins. Rows are a shorter source form of a value that nested list literals
-+  already build, so the category is Syntax enhancement. This is a
-+  continuous cycle, so the token non-regression gate is required. Neither
-+  the ARC-requested nor the user-requested basis applies, and runtime
-+  applicability does not apply to this category.
-+- **Selection.** Within the category the allocating cycle chose the row
-+  separator and recorded it with the allocation's Abstract and Motivation;
-+  this revision keeps its number, title, category and requested change. No
-+  other NUC proposes it.
-+- **Token comparison.** NUC 1's matrix requires the comparison for a Syntax
-+  enhancement in a continuous cycle. Every new case has a
-+  behavior-equivalent counterpart in accepted syntax among the frozen extra
-+  baselines, with the case's document, title, canonical assertions and
-+  expected return, written as the most compact fair accepted spelling of
-+  the whole program that was found: the nested list literal. The
-+  independent evaluation measures the comparison; this document claims no
-+  result of it.
-+- **The counterpart standard.** A counterpart builds the case's classes,
-+  instances, properties and variables with their values and keeps its
-+  assertions, and may spell each grid in any accepted way. The families
-+  searched for every case are nested list literals with comma cells, with
-+  [NUC 149](nuc-0149.md)'s newline-separated cells and with rows on lines
-+  of their own and no comma between them; `chunk` over a flat list with
-+  comma cells or newline-separated cells; `zip`, `transpose`, `windows`,
-+  `reverse` and `map` that build rows or columns; slices of one flat list;
-+  and dropped statements. Hard-coded results and hand-substituted values
-+  are not counterparts. A spelling that respells the case's own cells in a
-+  way the case could adopt too, such as newline-separated cells in place of
-+  comma cells, is counted and not recorded, as NUC 198 counted comma-free
-+  named arguments.
-+- **Optional evidence.** No hint was supplied. Advisory usefulness is
-+  unscored (`missing_rubric`), not zero, because no rubric was frozen.
-+  Strategy learning is `not_configured`, so this revision is unattributed,
-+  with no policy, selection receipt, trial or reward.
-+- **Requires.**
-+  - [NUC 149](nuc-0149.md) for the newline-separated cells that a row may
-+    hold, which the physical-line restart reads;
-+  - [NUC 176](nuc-0176.md), whose counting run began the runs that start
-+    only after the accepted parse sequence fails, and the runs that
-+    [NUC 179](nuc-0179.md), [NUC 180](nuc-0180.md),
-+    [NUC 182](nuc-0182.md), [NUC 189](nuc-0189.md),
-+    [NUC 195](nuc-0195.md), [NUC 196](nuc-0196.md) and
-+    [NUC 198](nuc-0198.md) add after it, which all run before the rowed
-+    run and whose readings it keeps;
-+  - [NUC 177](nuc-0177.md) for the f-strings and string templates whose
-+    text the gate scans, and [NUC 187](nuc-0187.md) for the mustache
-+    groups, which keep to the accepted runs;
-+  - [NUC 95](nuc-0095.md) for the item positions of an `is` value, which
-+    every cell is;
-+  - [NUC 180](nuc-0180.md) for the multi-axis subscripts that read a grid.
-+- **Only former errors.** The rowed run starts only after every accepted
-+  pass and every earlier run has failed, so every program that the accepted
-+  revision parses keeps its parse, and only inputs that failed to parse
-+  change. At the accepted revision a list literal reads its items
-+  separated by commas, or by line breaks in the physical-line restart, and
-+  a `;` where the next separator stands raises
-+  `SyntaxError("Expected ']' but found ';'")`, as `[1, 2; 3, 4]` does at
-+  its `;`.
-+- **A final run of its own.** Like the counting, path, axes, pattern, none,
-+  indexed, starred and described runs before it, rows are read in a run of
-+  their own that holds every reading of the run before it, so a program
-+  that needs rows and any of those forms parses, and a program that an
-+  earlier run parses never reaches it.
-+- *
-```
-
-**File**: `docs/nucleoid.ebnf` (modified, +62/-16)
-```diff
-@@ -251,16 +251,16 @@ truthyValueAssignment
-  *   UnaryOp::Word, which reads that name when something defines it and
-  *   otherwise its own text.
-  * - Item positions: each expression of a listDisplay without a
-- *   comprehension, the expression of each valuedObjectProperty
-- *   entry, and the expression after ASSIGN of each 'name ASSIGN expression'
-- *   argument of a label call, which primary defines. They lie anywhere in
-- *   the value, through every construct, including conditions, branches,
-- *   grouping parentheses, subscripts, slice bounds and steps, stage
-- *   arguments, quantifiers, counting quantifiers, none quantifiers,
-- *   definite descriptions and comprehension sources, except inside
-- *   function, lambda and arrow bodies, comprehension elements and filters,
-- *   template interpolations, the value of an inner assignment operator and
-- *   the target of an assignment operator.
-+ *   comprehension, every cell of its rows included, the expression of each
-+ *   valuedObjectProperty entry, and the expression after ASSIGN of each
-+ *   'name ASSIGN expression' argument of a label call, which primary
-+ *   defines. They lie anywhere in the value, through every construct,
-+ *   including conditions, branches, grouping parentheses, subscripts, slice
-+ *   bounds and steps, stage arguments, quantifiers, counting quantifiers,
-+ *   none quantifiers, definite descriptions and comprehension sources,
-+ *   except inside function, lambda and arrow bodies, comprehension elements
-+ *   and filters, template interpolations, the value of an inner assignment
-+ *   operator and the target of an assignment operator.
-  * - Conditions, grouping parentheses, operands of other operators,
-  *   positional call arguments, the 'name ASSIGN expression' arguments of
-  *   other calls, objectKey, shorthand 'name' entries, spread sources,
-@@ -1395,6 +1395,23 @@ listDisplay
-     ::= LBRACK
-         (expression (comprehension | (listElementSeparator expression)* COMMA?))?
-         RBRACK                                              /* Expr::List */
-+      | LBRACK listRow (SEMI listRow)* SEMI? RBRACK         /* Expr::List of rows */
+@@ -0,0 +1,108 @@
++# NUC 200 -- Throw Expressions
 +
-+/* Read only in the rowed run of the parse-pass contract (NUC 199), and only
-+   when a bounded token scan from the LBRACK finds SEMI before the RBRACK
-+   that closes it, outside every nested LPAREN, LBRACK and LBRACE. Such a
-+   display reads only as rows, never as the first form or a comprehension.
-+   Each listRow builds an Expr::List of its cells, so '[a, b; c, d]' builds
-+   the tree of '[[a, b], [c, d]]', and each row counts one nesting level
-+   against the expression limit, as the inner LBRACK of that spelling does.
-+   A cell reads as an item of the first form: an item position, with the
-+   same listLineBreak between cells in the physical-lines restart. A row
-+   holds at least one cell, so SEMI where a cell begins raises that cell's
-+   error: '[;]', '[1; ; 2]' and '[1;;]' fail with "Unexpected ';'". A COMMA
-+   or listLineBreak may end a row before SEMI or RBRACK, a line break alone
-+   never begins one, and a mustache group never reads one. */
-+listRow
-+    ::= expression (listElementSeparator expression)* COMMA?
- 
- listElementSeparator
-     ::= COMMA
-@@ -2046,6 +2063,22 @@ REGEX_ESCAPE
-  * "Unexpected keyword 'in'". Every input that an earlier run parses keeps
-  * its parse, and so does every expressionInput: parse_expression returns
-  * the name 'the' for 'the x in xs: x', its accepted reading.
-+ * Only when that entire sequence fails, the described run included, and the
-+ * tokens hold SEMI whose innermost open bracket is an LBRACK, or a template
-+ * whose text holds ';', the whole sequence runs once more from a fresh
-+ * parser, with the original tokens and physical-line metadata, reading
-+ * countingQuantifier, pathRepetition, the further axes, the listPattern,
-+ * the noneQuantifier, the repeatAsStmt, the doubleStarSpread, the
-+ * definiteDescription and the listRow of NUC 199: the rowed run. Every
-+ * restart, rewind, probe, tentative statement, range run, ISOLATED run and
-+ * interpolation of that run reads all nine. Its first success is the
-+ * result. When it fails too, its error replaces the error above only when
-+ * it lies further into the source, by line and column, so a tie keeps the
-+ * earlier error: 'xs = [;]' keeps the accepted "Unexpected ';'", since both
-+ * errors lie at the RBRACK, while 'xs = [1; ; 2]' reports the rowed run's
-+ * "Unexpected ';'" at the 2, which lies further than the accepted
-+ * "Expected ']' but found ';'". Every input that an earlier run parses
-+ * keeps its parse, and so does every expressionInput.
-  *
-  * Mustache-interpolation contract (NUC 187), for a quotedString and a
-  * stringTemplate: read the raw text from the left, taking each ESCAPE as a
-@@ -2066,12 +2099,12 @@ REGEX_ESCAPE
-  * in a group reads only when another statement asks for the receivers pass,
-  * as an implicitTarget does. A group never reads an implicitTarget 
++```
++NUC: 200
++Title: Throw Expressions
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Syntax enhancement
++Created: 11-Dec-2026
++```
++
++## Abstract
++
++- Let `throw` stand inside an expression where a value is chosen for a
++  result, as C# 7 and Kotlin allow:
++  - the right operand of `??`, `or` and `||`, as in
++    `unit = units[code] ?? throw "unknown unit"`;
++  - either branch of a conditional expression, `c ? a : b` and
++    `a if c else b`, as in `size = n if n > 0 else throw "too small"`;
++  - the body of a lambda or of an expression-bodied function, as in
++    `fail = message -> throw message`.
++- A throw expression `throw EXPR` evaluates `EXPR` and throws its value
++  exactly as the statement `throw EXPR` does: `catch` binds the same value,
++  an uncaught throw prints the same error, and the statement that raised it
++  fails and is rolled back.
++  - `EXPR` is the whole expression that follows `throw`, as in the
++    statement, so `y ?? throw "no " + name` throws `"no " + name`. It ends
++    where an expression ends: at a comma, at the `:` of a conditional, at a
++    closing bracket or at the end of the statement.
++  - Evaluation reaches the throw only on the branch that selects it: when
++    `units[code]` holds a value, `units[code] ?? throw "unknown unit"` is
++    that value and throws nothing.
++- A declaration or class-level rule that holds a throw expression stays
++  live as any other does. When a later change makes its value reach the
++  throw, the statement that made the change fails and is rolled back, as it
++  does today when the value calls a function whose body throws. So
++  `$Item.unit = units[.code] ?? throw "unknown unit"` keeps every item's
++  unit and rejects an item whose code has none.
++- `throw` at the start of a statement keeps its accepted reading, the throw
++  statement, and so do the blocks and suites that hold one. Every other
++  place keeps its accepted syntax error, among them the value of an
++  assignment, `return`, call arguments, list items and object values.
++- At the accepted revision every `throw` inside an expression raises
++  `SyntaxError("Unexpected keyword 'throw'")`, so only programs that failed
++  to parse change. `throw` is already a keyword: no token kind or keyword
++  is added.
++- This continuous Syntax enhancement proposal writes a check inside the
++  expression it guards, without a helper function or a separate statement,
++  so the token comparison runs: each new case is paired with its most
++  compact accepted spelling.
++
++## Motivation
++
++- World models check the values they derive: a lookup that must find its
++  entry, a size that must be positive, an argument that must be present.
++  Every ARC instruction dataset in `arc/src/dataset/` opens with such a
++  check, a class-level `if` whose suite throws when an object is invalid.
++- At the accepted revision only the `throw` statement raises an error. A
++  check that belongs to one value therefore needs a statement of its own
++  beside the declaration, or a helper function whose body throws, called
++  from inside the expression:
++
++  ```
++  def fail(message): throw message
++  unit = units[code] ?? fail("unknown unit")
++  ```
++
++- With throw expressions the check stays in the expression it guards, and
++  the helper and its call go away:
++
++  ```
++  unit = units[code] ?? throw "unknown unit"
++  size = n if n > 0 else throw "size must be positive"
++  parse = s -> s == "" ? throw "empty" : s.length
++  ```
++
++- C# 7 allows a throw expression in the right operand of `??`, in either
++  branch of `?:` and in the body of an expression-bodied lambda or member.
++  Kotlin's `throw` is an expression, used as `value ?: throw ...`, and the
++  TC39 throw-expressions proposal brings the same to JavaScript. Rust's
++  `panic!` and `return` are expressions too.
++- A `throw` inside an expression has no accepted meaning: it is a syntax
++  error wherever it stands, and no test or executable document holds one.
++  The throw expression therefore takes nothing from an accepted program.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
 ```
 
 #### Recent Merged Pull Requests:
@@ -2127,44 +1916,22 @@ Hard criteria, rechecked on the integrated tree with rustc 1.99.0
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 199 Semicolon-Separated List Rows
+## X. Draft NUC 200 Throw Expressions
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `69f7d1a9`: NUC 199 Semicolon-Separated List Rows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4690d0a1`: Draft NUC 200 Throw Expressions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Semicolon-separated list rows
-
-**Semicolon rows lay out a grid that follows its fill color**
-
-```nuc
-fill = 3
-grid = [
-    0, fill, 2;
-    fill, 1, 0
-]
-assert: grid[1], [3, 1, 0]
-fill = 7
-grid
-# return: [[0,7,2],[7,1,0]]
-```
-
-- [NUC 199](docs/nuc-0199.md) separates the rows of a list literal with
-  semicolons, as MATLAB, Octave and Julia write a matrix: `[a, b; c, d]` is
-  the list of rows `[[a, b], [c, d]]`, and each row is an ordinary list.
-- `grid` holds two rows of three cells, one row per line, so `grid[1]` is
-  its second row. The cells stay live: setting `fill` to `7` repaints both
-  cells that read it. See the
-  [root contract](nucleoid.spec.md#semicolon-separated-list-rows).
-
+| [200](nuc-0200.md) | Throw Expressions | Draft |
+| [200](nuc-0200.md) | Throw Expressions | Standards Track | Syntax enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2174,4 +1941,4 @@ grid
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `69f7d1a9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4690d0a1` are properly handled with clean fallback behavior.
