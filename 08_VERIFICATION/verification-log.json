@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-KAVY",
-    "timestamp": "2026-12-10T04:40:58.654Z",
-    "repository": "apache/incubator-pegasus",
-    "learningId": "learn-github-apache-incubator-pegasus",
-    "contentHash": "eb638033bf8e0b1e2e5ea154b8ba79cb732c2418d0cd6bfeea7bdb5eaacd123b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-XRAG",
-    "timestamp": "2026-12-10T04:51:26.440Z",
-    "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
-    "learningId": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf",
-    "contentHash": "be0c44a0063ff7e5ba5608452b0daae93953ea0a7e401264788a6c386c4ed268",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-XS3E",
-    "timestamp": "2026-12-10T04:51:27.482Z",
-    "repository": "zenbu-labs/terminal-browser",
-    "learningId": "learn-github-zenbu-labs-terminal-browser",
-    "contentHash": "d56a0276230657a54a75497ce64967f7baaec8f98bede95cd00d2febe6c6a39f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-Y25Y",
     "timestamp": "2026-12-10T04:51:40.534Z",
     "repository": "StarTrail-org/LEANN",
@@ -7490,6 +7445,51 @@
     "repository": "sqlpage/SQLPage",
     "learningId": "learn-github-sqlpage-sqlpage",
     "contentHash": "16430f9eed6b119851342da1369152dfb5277b582e945b0816c6cad7591ede23",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-IBOW",
+    "timestamp": "2026-12-12T03:46:47.600Z",
+    "repository": "Aleph-Alpha/Bienenelfe-1",
+    "learningId": "learn-huggingface-aleph-alpha-kolibri-1",
+    "contentHash": "92dc02dda07e44f1392a71df56538da77a96e952fe02e31e31f848138f3b1450",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-ICHP",
+    "timestamp": "2026-12-12T03:46:48.637Z",
+    "repository": "NVIDIA/cuda-rust",
+    "learningId": "learn-github-nvidia-cuda-rust",
+    "contentHash": "8260402a186d1cac88a9cb9bda93a3719112e3713daa513727a6aecb47b0a223",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-IMM9",
+    "timestamp": "2026-12-12T03:47:01.761Z",
+    "repository": "etcd-io/etcd",
+    "learningId": "learn-github-etcd-io-etcd",
+    "contentHash": "c4b9391d8bf6be39ac65ee99abf939d48366ad0c83d28e4c2a485c1d663605e7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

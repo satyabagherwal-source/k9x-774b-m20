@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T22:08:39.947Z",
+  "timestamp": "2026-12-12T03:47:06.005Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nvidia-cuda-rust-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nvidia-cuda-rust-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T22:08:39.947Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T03:47:06.005Z`  
 > **Learning ID**: `LEARN-EVO-nvidia-cuda-rust-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md`  
 > **Source**: github ([https://github.com/NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust))  
-> **Source Version**: `acce4737`  
+> **Source Version**: `6450374d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T22:08:25.568Z  
+> **Timestamp**: 2026-12-12T03:46:47.003Z  
 > **Learning ID**: `learn-github-nvidia-cuda-rust`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T22:08:25.560Z  
+> **Harvest Timestamp**: 2026-12-12T03:46:46.996Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: NVIDIA's CUDA platform for Rust. Host runtime crates plus Tile (cutile-rs) and SIMT (cuda-oxide) kernel programming models in idiomatic Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4178 stars
+- **Stars / Engagement**: 4188 stars
 
 ---
 
@@ -2280,11 +2280,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1966** (2026-12-10): **fix(cuda-oxide): prevent K=64 mailbox wraparound in Blackwell GEMM SoL and refresh READMEs**
+  *Symptoms*: ## What This PR Does  Fixes a GPU hang on multi-wave `K = 64` launches (`12288 x 12288 x 64`) and a `compute-sanitizer --tool synccheck` cluster `CLC` race in `safe_gemm_sol_final` and `gemm_sol_final`, restores short-`K` epilogue overlap in `safe_gemm_sol_final`, and updates the READMEs, SVGs, and book pages for all three size-specialized kernels:  ```text 1. 16-Slot `TILE_INFO` / `TILE_READY` & `CLC_RESPONSE` / `CLC_BAR` Rings (`K = 64`, waves > 7):    BEFORE: `TILE_INFO` had 8 slots (`> 7` SMEM stages), missing `2` TMEM accumulator stages +            `1` pre-wait write (`10` tiles max producer lead at `k_iters = 1`). On `12288^2 x 64`            (32 waves), Warp 4 lapped slot 1 and toggled `TILE_READY[1]` back to phase 0 (`hang`),            while 1-slot `CLC_RESPONSE` let CTA 0 overwrite CTA 1's unread steal response under skew.    AFTER:  16-slot (`& 15`, parity `>> 4`) `TILE_INFO` / `TILE_READY` and `CLC_RESPONSE` / `CLC_BAR`            rings in both 2-CTA kernels prevent wraparound across arbitrary wave counts with zero            cross-SM barrier stalls and lower peak Lean RSS (`9.68 GB` vs `10.26 GB`).  2. Persistent 2-Stage `SMEM_EPI` Toggle in `safe_gemm_sol_final` Short-K (`M128xN256`):    BEFORE: `chunk % 2` indexing drained HBM via `wait_group_read(0)` on every 3-chunk `N192` tail tile.    AFTER:  Persistent `epi_stage` toggle keeps `wait_group_read(1)` pipelined across `N192` tiles,            recovering +19 to +26 TFLOP/s at `4096 x 4096 x {128, 192}` with fe
+
 - **Issue #1964** (2026-12-09): **fix(cuda-oxide): resolve Windows nvcc.exe for tilelib_relu and gate smoketest skips**
   *Symptoms*: ## What This PR Does  Fixes Windows `nvcc.exe` discovery for `tilelib_relu` and closes the `smoketest.sh` skip loophole when an installed compiler is present (NVBug 7216741).  ```text BEFORE (Windows with nvcc.exe installed):   tilelib_relu::find_nvcc() ──► probes `dir/nvcc` + `/usr/local/cuda/bin/nvcc`                             ──► misses `nvcc.exe` ──► prints `skipping: nvcc not found` (exit 0)   smoketest.sh::verdict_tilelib() ──► accepts any `skipping:` line ──► false PASS  AFTER (Windows + Linux):   cuda_toolkit_discovery::toolkit_executable_candidates("nvcc", target)     ──► PATH (absolute dirs only) ──► CUDA_TOOLKIT_PATH / CUDA_HOME / CUDA_PATH     ──► Windows CUDA_PATH_V* & Program Files vX.Y (`bin/nvcc.exe`, `bin/x64/nvcc.exe`)     ──► compiles `caller.cu` -> `caller.ltoir` -> `nvJitLink` -> GPU ABI check   smoketest.sh::verdict_tilelib()     ──► rejects `skipping: nvcc not found` as FAIL whenever `nvcc` / `nvcc.exe` is available ```  * **`cuda-toolkit-discovery`**: Adds target-aware `toolkit_executable_candidates(name, target)` with `.exe` handling, relative/empty `PATH` filtering, and Windows `bin` / `bin/x64` toolkit root discovery. * **`tilelib_relu`**: Uses `cuda-toolkit-discovery` for `nvcc`, writes `caller.obj` on Windows, and surfaces both `stdout` and `stderr` on `nvcc` failures so MSVC `cl.exe` diagnostics are preserved. * **`smoketest.sh` + `check-example-smoketest-contract.sh`**: Resolves `NVCC_BIN` (`nvcc` / `nvcc.exe`) alongside `PTXAS_BIN` and fails 
-
-- **Issue #1946** (2026-12-08): **fix(lean): strip word wraparound before product probes and propagate heartbeat timeouts**
-  *Symptoms*: ## What This PR Does  Fixes a `1h+` verification hang in `CudaOxide/Proofs/Program/Tactic.lean` on 2D kernels that combine `% 2^64` coordinate wraparound with `%` / `/` guards (such as Red-Black `(row + col) % 2 == 0` indexing):  ```text BEFORE (`main`):   1. `mir_mul_mono` ran BEFORE `mir_word_mod`, handing unstripped `(bx * 32 + tx) % 2^64`      alongside `((row + col) % 2^64) % 2 = 0` into scratch `omega` probes (`> 1h` inner-loop hang).   2. `catch _ =>` blocks swallowed `maxHeartbeats` errors instead of aborting, and      `tryMulOrderSplit` had no split-depth cap (`orderFuel`).  AFTER:   1. `mir_word_mod` strips `% 2^32` / `% 2^64` on 32-bit GPU coordinates FIRST, and      `pruneScratchOmegaGoal` drops `%`- and `/`-bearing equalities from scratch `omega` probes.   2. `rethrowIfAbort` propagates `maxHeartbeats` / interrupt exceptions across all `catch`      blocks, and `orderFuel = 1` bounds `Nat.lt_trichotomy` stride-order splits. ```  ## Verification  - [x] `CUDA_OXIDE_NO_LEAN_CACHE=1 python3 oxide-proofs-preview/check.py` (`0 sorryAx`, including new `Rejected2DParitySwappedBounds.lean` failing closed in `~9s` instead of hanging `> 1h`) - [x] `CUDA_OXIDE_NO_LEAN_CACHE=1 python3 oxide-proofs-preview/check-exporter.py` (all 10 stages pass) - [x] `CUDA_OXIDE_NO_LEAN_CACHE=1 python3 oxide-proofs-preview/check-sync-bugs.py` (`41` caught, `0` missed, `9/9` broken probes caught) - [x] `CUDA_OXIDE_REQUIRE_LEAN=1 CUDA_OXIDE_NO_LEAN_CACHE=1 cargo test -p lean-exporter --all-targe
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2301,412 +2301,399 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `acce4737` (2026-12-09)
-**Commit Message**: fix(cuda-oxide): resolve Windows nvcc.exe for tilelib_relu and gate smoketest skips (#1964)
+### Incident Patch 1: `6450374d` (2026-12-10)
+**Commit Message**: fix(cuda-oxide): prevent K=64 mailbox wraparound in Blackwell GEMM SoL and refresh READMEs (#1966)
 
 ## What This PR Does
 
-Fixes Windows `nvcc.exe` discovery for `tilelib_relu` and closes the
-`smoketest.sh` skip loophole when an installed compiler is present
-(NVBug 7216741).
+Fixes a GPU hang on multi-wave `K = 64` launches (`12288 x 12288 x 64`)
+and a `compute-sanitizer --tool synccheck` cluster `CLC` race in
+`safe_gemm_sol_final` and `gemm_sol_final`, restores short-`K` epilogue
+overlap in `safe_gemm_sol_final`, and updates the READMEs, SVGs, and
+book pages for all three size-specialized kernels:
 
 ```text
-BEFORE (Windows with nvcc.exe installed):
-  tilelib_relu::find_nvcc() ──► probes `dir/nvcc` + `/usr/local/cuda/bin/nvcc`
-                            ──► misses `nvcc.exe` ──► prints `skipping: nvcc not found` (exit 0)
-  smoketest.sh::verdict_tilelib() ──► accepts any `skipping:` line ──► false PASS
+1. 16-Slot `TILE_INFO` / `TILE_READY` & `CLC_RESPONSE` / `CLC_BAR` Rings (`K = 64`, waves > 7):
+   BEFORE: `TILE_INFO` had 8 slots (`> 7` SMEM stages), missing `2` TMEM accumulator stages +
+           `1` pre-wait write (`10` tiles max producer lead at `k_iters = 1`). On `12288^2 x 64`
+           (32 waves), Warp 4 lapped slot 1 and toggled `TILE_READY[1]` back to phase 0 (`hang`),
+           while 1-slot `CLC_RESPONSE` let CTA 0 overwrite CTA 1's unread steal response under skew.
+   AFTER:  16-slot (`& 15`, parity `>> 4`) `TILE_INFO` / `TILE_READY` and `CLC_RESPONSE` / `CLC_BAR`
+           rings in both 2-CTA kernels prevent wraparound across arbitrary wave counts with zero
+           cross-SM barrier stalls and lower peak Lean R
 
-AFTER (Windows + Linux):
-  cuda_toolkit_discovery::toolkit_executable_candidates("nvcc", target)
-    ──► PATH (absolute dirs only) ──► CUDA_TOOLKIT_PATH / CUDA_HOME / CUDA_PATH
-    ──► Windows CUDA_PATH_V* & Program Files vX.Y (`bin/nvcc.exe`, `bin/x64/nvcc.exe`)
-    ──► compiles `caller.cu` -> `caller.ltoir` -> `nvJitLink` -> GPU ABI check
-  smoketest.sh::verdict_tilelib()
-    ──► rejects `skipping: nvcc not found` as FAIL whenever `nvcc` / `nvcc.exe` is available
+**File**: `cuda-oxide/cuda-oxide-book/gpu-safety/bounds-checks.md` (modified, +1/-1)
+```diff
+@@ -115,7 +115,7 @@ Read views cover contiguous rows, columns, and fixed 2D tiles, while GPU kernels
+ Adding `#[verify(no_oob_idx(...))]` (preview) proves those index expressions in Lean 4 at compile time and **deletes every proven `mir.assert` check before PTX lowering** with zero `unsafe`:
+ 
+ - On 2D tiled SGEMM (`safe_gemm_views`), Lean 4 erases all 6 global and shared-memory bounds checks (`~9,390 GFLOPS` on RTX 5090).
+-- On 2-CTA Blackwell GEMM (`safe_gemm_sol_final`), Lean 4 erases all 27 shared-memory and barrier-array checks (`2,118 TFLOPS` on B200, `100%+` of `--unchecked-indexing`).
++- On 2-CTA Blackwell GEMM (`safe_gemm_sol_final`), Lean 4 erases all 36 per-kernel (`95` total across 3 specialized entries) shared-memory and barrier-array checks (`2,120 TFLOPS` on B200, `100%+` of `--unchecked-indexing`).
+ 
+ See [Provably Safe Kernels (preview)](verified-kernels.md) for walkthroughs.
+ 
 ```
 
-* **`cuda-toolkit-discovery`**: Adds target-aware
-`toolkit_executable_candidates(name, target)` with `.exe` handling,
-relative/empty `PATH` filteri
-
-**File**: `cuda-oxide/crates/cuda-toolkit-discovery/src/lib.rs` (modified, +210/-5)
+**File**: `cuda-oxide/cuda-oxide-book/gpu-safety/images/verified-blackwell-sol.svg` (modified, +5/-5)
 ```diff
-@@ -3,7 +3,7 @@
-  * SPDX-License-Identifier: Apache-2.0
-  */
+@@ -66,7 +66,7 @@
+     <text x="28" y="67" font-family="'Roboto Mono', monospace" font-size="11" style="fill: var(--fg)">SMEM_BUF (7 stages, 224 KiB)</text>
+     <text x="28" y="88" font-family="'Roboto Mono', monospace" font-size="10.5" style="fill: var(--muted)">TMA_BAR[0..7] &lt;-&gt; MMA_BAR[0..7]</text>
+     <rect x="16" y="116" width="280" height="62" rx="6" style="fill: var(--box); stroke: var(--box-stroke)"/>
+-    <text x="28" y="139" font-family="'Roboto Mono', monospace" font-size="11" style="fill: var(--fg)">CLC_RESPONSE + TILE_INFO[16]</text>
++    <text x="28" y="139" font-family="'Roboto Mono', monospace" font-size="11" style="fill: var(--fg)">CLC_RESPONSE[16] + TILE_INFO[16]</text>
+     <text x="28" y="160" font-family="'Roboto Mono', monospace" font-size="10.5" style="fill: var(--green)">Proved: no_oob_idx + no_data_race</text>
+   </g>
  
--//! Shared CUDA Toolkit discovery for compiler libraries and libdevice.
-+//! Shared CUDA Toolkit discovery for compiler executables, libraries, and libdevice.
- //!
- //! These helpers return candidate paths in discovery order. They do not require
- //! the CUDA Toolkit, a driver, or a GPU to be present.
-@@ -14,34 +14,78 @@ use std::{
-     path::{Path, PathBuf},
- };
+@@ -89,13 +89,13 @@
+   <!-- Warps 0..3 Epilogue -->
+   <g transform="translate(732, 88)">
+     <rect width="312" height="196" rx="10" style="fill: var(--green-soft); stroke: var(--green)" stroke-width="1.8"/>
+-    <text x="156" y="28" text-anchor="middle" font-size="13.5" font-weight="700" style="fill: var(--green-text)">Warps 0..3: Register Epilogue</text>
++    <text x="156" y="28" text-anchor="middle" font-size="13.5" font-weight="700" style="fill: var(--green-text)">Warps 0..3: TMA S2G Epilogue</text>
+     <rect x="16" y="44" width="280" height="62" rx="6" style="fill: var(--box); stroke: var(--green-border)"/>
+-    <text x="28" y="67" font-family="'Roboto Mono', monospace" font-size="11" style="fill: var(--fg)">tcgen05.ld (32-lane slice / warp)</text>
++    <text x="28" y="67" font-family="'Roboto Mono', monospace" font-size="11" style="fill: var(--fg)">tcgen05.ld -&gt; SMEM_EPI -&gt; TMA S2G</text>
+     <text x="28" y="88" font-family="'Roboto Mono', monospace" font-size="10.5" style="fill: var(--muted)">map_shared_rank(0) DSMEM arrive</text>
+     <rect x="16" y="116" width="280" height="62" rx="6" style="fill: var(--box); stroke: var(--green-border)"/>
+-    <text x="28" y="139" font-family="'Roboto Mono', monospace" font-size="11" style="fill: var(--green-text)">2.118 PFLOP/s on NVIDIA B200</text>
+-    <text x="28" y="160" font-family="'Roboto Mono', monospace" font-size="10.5" style="fill: var(--green)">27 checks elided | 0 B spills</text>
++    <text x="28" y="139" font-family="'Roboto Mono', monospace" font-size="11" style="fill: var(--green-text)">2.120 PFLOP/s on NVIDIA B200</text>
++    <text x="28" y="160" font-family="'Roboto Mono', monospace" font-size="10.5" style="fill: var(--green)">36 checks elided | 0 B spills | 0 unsafe</text>
+   </g>
  
-+/// Environment variables probed first for explicit CUDA Toolkit roots, in priority order.
-+/// Checked before versioned `CUDA_PATH_V*` variables and platform default roots.
- const ROOT_ENV_VARS: &[&str] = &["CUDA_TOOLKIT_PATH", "CUDA_HOME", "CUDA_PATH"];
-+
-+/// Parent directory under which the Windows CUDA installer places versioned `vX.Y` toolkits.
-+/// Subdirectories are scanned and ordered numerically from newest to oldest.
- const WINDOWS_CUDA_DEFAULT_ROOT: &str = r"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA";
-+
-+/// Standard Unix CUDA Toolkit installation prefixes probed after explicit environment roots.
-+/// Ordered to match upstream Linux packaging conventions.
- const LINUX_CUDA_DEFAULT_ROOTS: &[&str] = &["/usr/local/cuda", "/opt/cuda"];
-+
-+/// Filename prefix for versioned Windows libNVVM runtime DLLs (`nvvm64_<ver>.dll`).
-+/// Matched case-insensitively and sorted numerically from newest to oldest.
- const LIBNVVM_WINDOWS_PREFIX: &str = "nvvm64_";
-+
-+/// Filename prefix for versioned Windows nvJitLink runtime DLLs (`nvJitLink_<ver>.dll`).
-+/// Matched case-insensitively and sorted numerically from newest to oldest.
- const NVJITLINK_WINDOWS_PREFIX: &str = "nvJitLink_";
+   <text x="540" y="318" text-anchor="middle" font-size="12.5" style="fill: var(--sub)">Matches 100%+ of the unsafe --unchecked-indexing baseline across 4096^3, 8192^3, and 16384^3.</text>
+```
+
+**File**: `cuda-oxide/cuda-oxide-book/gpu-safety/verified-kernels.md` (modified, +14/-11)
+```diff
+@@ -699,28 +699,31 @@ $ cargo oxide run safe_cluster_clc
  
--/// Candidate paths to the libNVVM dynamic library.
-+/// Candidate paths to the libNVVM dynamic library for `target`.
-+///
-+/// Probes explicit and default CUDA Toolkit roots first, and on Windows also
-+/// scans absolute `PATH` directories for versioned `nvvm64_*.dll` files.
- pub fn libnvvm_dll_candidates(target: &str) -> Vec<PathBuf> {
-     libnvvm_dll_candidates_from_roots(root_candidates(DefaultRoots::for_target(target)), target)
- }
+ ### Example 9: Speed-of-Light Blackwell GEMM
  
--/// Candidate paths to the nvJitLink dynamic library.
-+/// Candidate paths to the nvJitLink dynamic library for `target`.
-+///
-+/// Probes explicit and default CUDA Toolkit roots first, and on Windows also
-+/// scans absolute `PATH` directories for versioned `nvJitLink_*.dll` files.
- pub fn nvjitlink_dll_candidates(target: &str) -> Vec<PathBuf> {
-     nvjitlink_dll_candidates_from_roots(root_candidates(DefaultRoots::for_target(target)), target)
- }
+-The final example puts every piece together in a full production FP16/BF16 matrix multiply for NVIDIA B200 (6 warps per block across a 2-block cluster):
+-- **Warp 4 (Producer + Work-Stealing)**: Streams A and B tiles into a 7-stage, 224 KiB shared-memory ring using 2-CTA multicast TMA, overlaps hardware work-stealing for the next tile, and posts tile coordinates to a 4-slot mailbox.
++`safe_gemm_sol_final` puts every piece together in a size-specialized production FP16/BF16 matrix multiply suite for NVIDIA B200 (`gemm_sol_short_k_m128n256` for `K <= 512`, `gemm_sol_clc_multicast_4_stage_pipeline` for `4096^3`, and `gemm_sol_clc_multicast_4_stage_pipeline_large` for `8192^3` / `16384^3`, 6 warps per block):
++- **Warp 4 (Producer + Work-Stealing)**: Waits on Programmatic Dependent Launch, streams A and B tiles into a 6- or 7-stage (`192–224 KiB`) shared-memory ring using 2-CTA multicast TMA, overlaps hardware work-stealing for the next tile, and posts tile coordinates to a 16-slot `TILE_INFO` mailbox.
+ - **Warp 5 (2-CTA Tensor Cores)**: Issues cooperative 2-CTA Tensor Core instructions into two alternating 256-column halves of a 512-column Tensor Memory buffer.
+-- **Warps 0..3 (Epilogue)**: Unload Tensor Memory into registers, release the Tensor Memory stage early so the next tile can start, shuffle BF16 pairs across lanes, and write 128-bit stores to global memory.
++- **Warps 0..3 (TMA `S2G` Epilogue)**: Unload Tensor Memory into registers, release the Tensor Memory stage early so the next tile can start, stage packed BF16 tiles into `SMEM_EPI`, and issue asynchronous 2D TMA `S2G` stores (`cp.async.bulk.tensor.2d.global.shared::cta`).
  
--/// Candidate paths to CUDA libdevice bitcode.
-+/// Candidate paths to CUDA `libdevice.10.bc` bitcode for `target`.
-+///
-+/// Resolves `<root>/nvvm/libdevice/libdevice.10.bc` across the platform's
-+/// explicit and default CUDA Toolkit roots in discovery order.
- pub fn libdevice_candidates(target: &str) -> Vec<PathBuf> {
-     libdevice_candidates_from_roots(root_candidates(DefaultRoots::for_target(target)))
- }
+ ```{figure} images/verified-blackwell-sol.svg
+ :alt: Verified 2-CTA Blackwell GEMM pipeline in safe_gemm_sol_final
+ :align: center
+ :width: 100%
  
-+/// Candidate paths to a CUDA Toolkit executable (such as `nvcc` or `ptxas`) for `target`.
-+///
-+/// Searches `PATH` directories first (excluding empty or relative entries so the
-+/// current working directory cannot shadow an installed compiler), followed by
-+/// discovered CUDA Toolkit roots (`bin` and, on Windows, `bin/x64`), appending
-+/// `.exe` on Windows targets when `name` has no file extension.
-+pub fn toolkit_executable_candidates(name: &str, target: &str) -> Vec<PathBuf> {
-+    toolkit_executable_candidates_from_roots_and_path(
-+        name,
-+        root_candidates(DefaultRoots::for_target(target)),
-+        std::env::var_os("PATH").as_deref(),
-+        target,
-+    )
-+}
-+
-+/// Platform family selector controlling how default CUDA Toolkit roots are enumerated.
-+/// Derived from the target triple so Linux and Windows rules can be unit-tested anywhere.
+-Lean 4 verifies all seven shared-memory and barrier arrays, partner CTA ranks, work-stealing responses, and 512-column Tensor Memory stages at compile time, erasing all 27 bounds checks with zero register spills.
++Lean 4 verifies all shared-memory and barrier arrays, partner CTA ranks, 16-slot work-stealing responses, TMA S2G FIFO staging, Programmatic Dependent Launch ordering, and 512-column Tensor Memory stages at compile time, erasing 95 bounds checks across the three kernels (`23 + 36 + 36`) with zero register spills.
+ ```
+ 
+-All 224 KiB of shared memory, all 11 hardware barriers, cross-block DSMEM signaling, hardware work-stealing, and all 512 columns of Tensor Memory run without `unsafe` (leaving only one 4-line `unsafe` block at the very end for the 128-bit vectorized global output store on dynamically stolen tile coordinates).
++All shared memory, hardware barriers, cross-block DSMEM signaling, hardware work-stealing, 2D TMA `G2S` / `S2G` transfers, Programmatic Dependent Launch synchronization, and all 512 columns of Tensor Memory compile with **zero `unsafe` blocks inside kernel source**.
+ 
+-Measured back-to-back on an NVIDIA B200 GPU, the Lean-verified kernel runs just as fast as the hand-tuned unsafe baseline:
++Measured back-to-back on an NVIDIA B200 GPU, the Lean-verified suite matches the hand-tuned `--unchecked-indexing` baseline:
+ 
+-| Problem Size | Unsafe Baseline            | Lean-Verified Safe         | Safe vs. Unsafe |
+-|:-------------|:---------------------------|:---------------------------|:----------------|
+-| 4096^3       | 1,855.5 TFLOPS (74.1 us)   | 1,858.4 TFLOPS (74.0 us)   | 100.15%         |
+-| 8192^3       | 2,081.4 TFLOPS (528.3 us)  | 2,082.3 TFLOPS (528.0 us)  | 100.04%         |
+-| 16384^3      | 2,118.1 TFLOPS (4.15 ms)   | 2,118.4 TFLOPS (4.15 ms)   | 100.01%         |
++| Problem Size        | Unsafe Baseline            | Lean-Verified Safe         | Safe vs. Unsafe |
++|:--------------------|:---------------------------|:---------------------------|:----------------|
++| 4096 x 4096 x 64    | 284.9 TFLOPS (7.54 us)     | 266.6 TFLOPS (8.05 us)     | 93.6%           |
++| 4096 x 4096 x 128   | 508.8 TFLOPS (8.44 us)     | 498.8 TFLOPS (8.61 us)     | 98.0%           |
++| 4096 x 4096 x 192   | 679.8 TFLOPS (9.48 us)     | 679.4 TFLOPS (9.48 us)     | 99.94%          |
++| 4096^3              | 1,855.8 TFLOPS (74.1 us)   | 1,849.0 TFLOPS (74.3 us)   | 99.63%          |
++| 8192^3              | 2,070.0 TFLOPS (531.2 us)  | 2,074.2 TFLOPS (530.1 us)  | 100.20%         |
++| 16384^3             | 2,119.3 TFLOPS (4.15 ms)   | 2,120.0 TFLOPS (4.15 ms)   | 100.03%         |
+ 
+ Build and benchmark on B200 with:
+ 
+```
+
+**File**: `cuda-oxide/examples/gemm_sol_final/README.md` (modified, +33/-44)
+```diff
+@@ -1,37 +1,39 @@
+ # Blackwell Speed-of-Light FP16 GEMM (`gemm_sol_final`)
+ 
+-Native `cuda-oxide` SIMT + 5th-Gen Tensor Core (`tcgen05`) implementation of dense **FP16/BF16 Matrix Multiplication (`C = A × B^T`)** on **NVIDIA B200 (`sm_100a`)**, sustaining up to **`2.121 PFLOP/s`** and outperforming **`cuBLASLt` top-8** across `4096³`, `8192³`, and `16384³`.
++Native `cuda-oxide` SIMT + 5th-Gen Tensor Core (`tcgen05`) implementation of dense **FP16/BF16 Matrix Multiplication (`C = A × B^T`)** on **NVIDIA B200 (`sm_100a`)**, sustaining up to **`2.120 PFLOP/s`** (`102.7%` of live `cuBLASLt` top-8) across short-`K` (`K = 64..192`) and compute-bound (`4096³`, `8192³`, `16384³`) shapes.
+ 
+ ---
+ 
+-## 1. Architecture: 2-CTA Cluster, 7-Stage TMA Ring & 2-Stage `TMEM` Ping-Pong
++## 1. Architecture: Warp-Specialized TMA, `TMEM` Ping-Pong, CLC & TMA `S2G`
+ 
+ ![Inside One 2-CTA Cluster: 7-Stage TMA + 2-Stage TMEM + CLC Pipeline](svg/01-two-cta-7stage-pipeline.svg)
+ 
+-Each cooperative **2-CTA cluster (`cta_group::2`)** overlaps data movement, Tensor Core MMA, dynamic work-stealing, and epilogue stores across 6 warps (`192` threads per CTA):
++Each CTA runs `192` threads (`6` warps) specialized into three asynchronous roles, with Programmatic Dependent Launch (`#[programmatic_dependent_launch]`) overlapping back-to-back grid launches:
+ 
+-1. **7-Stage Multicast TMA Ring (`Warp 4`, `224 KiB` SMEM)**:
+-   Streams `128 × 64` FP16 `A` and `B` tiles into 7 contiguous shared-memory stages using 2-CTA multicast (`cp.async.bulk.tensor.2d.shared::cluster.global.mbarrier::complete_tx::bytes.multicast::cluster`) and L2-aware N-band swizzling.
+-2. **Overlapped CLC Work-Stealing (`clc.try_cancel.multicast2`)**:
+-   Queries Hardware Cluster Launch Control (CLC) for the next output tile while the current tile's K-loop is still running on Tensor Cores.
++1. **Multicast / Persistent TMA Ring (`Warp 4`, `192–224 KiB` SMEM)**:
++   Streams `SWIZZLE_128B` FP16 `A` and `B` tiles into shared-memory ring stages (`cp.async.bulk.tensor.2d`) with serpentine L2 N-band swizzling.
++2. **Overlapped CLC Work-Stealing & 16-Slot Rings (`Warp 4`)**:
++   In the 2-CTA cluster variants, issues `clc_try_cancel_multicast` 4 K-steps before the current tile ends into a 16-slot `CLC_RESPONSE` / `CLC_BAR` ring and publishes stolen coordinates into a 16-slot `TILE_INFO` / `TILE_READY` mailbox (`> 7` SMEM + `2` `TMEM` + `1` pre-wait stages so `K = 64` never wraps).
+ 3. **2-Stage `TMEM` Ping-Pong & Wave-Tail Balancing (`Warp 5`)**:
+-   Issues `tcgen05.mma.cta_group::2.kind::f16` into alternating 256-column Tensor Memory halves (`TMEM_0` and `TMEM_1`), switching to `M256×N192` / `M256×N224` descriptors on edge waves to balance SM occupancy.
+-4. **Register-Direct 128-Bit Vector Epilogue (`Warps 0..3`)**:
+-   Unloads FP32 accumulators via `tcgen05.ld.16x256b.x8`, frees the `TMEM` half immediately for the next tile, packs to `BF16x2`, and writes 128-bit vectorized stores (`U32x4` / `STG.E.128`) directly to HBM.
++   Issues `tcgen05.mma` into alternating 256-column Tensor Memory halves (`TMEM_0` at `0..256` and `TMEM_1` at `256..512`), switching to `N192` / `N224` descriptors on edge waves when enough row strips exist to fill all `148` B200 SMs.
++4. **Shared-Memory Staging & 2D TMA `S2G` Epilogue (`Warps 0..3`)**:
++   Unloads FP32 accumulators from `TMEM`, signals `ACCUM_EMPTY` immediately after the final `tcgen05.ld` so `Warp 5` can start the next tile, packs `bf16x2` packets into `SMEM_EPI`, and writes `C` via asynchronous 2D TMA stores (`cp.async.bulk.tensor.2d.global.shared::cta`).
+ 
+ ---
+ 
+-## 2. Size-Specialized `KernelFamily` (`M256×N256` & `M512×N256`)
++## 2. Three-Entry Size-Specialized `KernelFamily` (`gemm_sol_final/output_tile@1`)
+ 
+-![Size-Specialized KernelFamily: M256xN256 vs. M512xN256 Macro Tiles](svg/02-size-specialized-family.svg)
++![Size-Specialized KernelFamily: M128xN256, M256xN256, and M512xN256](svg/02-size-specialized-family.svg)
+ 
+-`gemm_sol_final` registers two compiled entries under `KernelFamily` (`gemm_sol_final/output_tile@1`) and selects the optimal macro-tile shape per problem size:
++`gemm_sol_final` registers **three** compiled kernels under `KernelFamily` (`gemm_sol_final/output_tile@1`) and automatically dispatches based on `(M, N, K)`:
+ 
+-| Problem Shape (`M = N = K`) | Selected Entry | Macro Tile (per 2-CTA Cluster) | L2 N-Band Group (`G`) |
+-|:----------------------------|:---------------|:-------------------------------|:----------------------|
+-| `4,096³`                    | `m256xn256`    | `256 × 256`                    | `G = 2` (`512` cols)  |
+-| `8,192³`                    | `m256xn256`    | `256 × 256`                    | `G = 8` (`2048` cols) |
+-| `16,384³`                   | `m512xn256`    | `512 × 256` (shared `B` work)  | `G = 8` (`2048` cols) |
++| Variant ID | Kernel Entry | Selection Rule | Cluster & Pipeline | Epilogue (`SMEM_EPI`) |
++|:-----------|:-------------|:---------------|:-------------------|:--------------------
+```
+
+**File**: `cuda-oxide/examples/gemm_sol_final/src/kernels.rs` (modified, +136/-96)
+```diff
+@@ -1,8 +1,8 @@
+ // SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-/// 16-byte aligned 4-word (`128`-bit) register packet used by the epilogue to emit
+-/// a single vectorized `st.global.v4.b32` (`STG.E.128`) store of 8 packed `bf16` values.
++/// 16-byte aligned 4-word (`128`-bit) register packet used by the epilogue to stage
++/// 8 packed `bf16` values (`STS.128`) into `SMEM_EPI` for 2D TMA `S2G` global stores.
  #[derive(Clone, Copy)]
- enum DefaultRoots {
-+    /// Unix discovery rules (`ROOT_ENV_VARS` followed by `/usr/local/cuda` and `/opt/cuda`).
-     Linux,
-+    /// Windows discovery rules (`ROOT_ENV_VARS`, `CUDA_PATH_V*`, and `Program Files` `vX.Y`).
-     Windows,
- }
+ #[repr(C, align(16))]
+ struct U32x4(
+@@ -57,9 +57,17 @@ const LBO_BYTES: u32 = 16;
+ const SWIZZLE_128B: u8 = 2;
  
- impl DefaultRoots {
-+    /// Selects the platform root-discovery rule matching `target`.
-+    /// Any target triple containing `"windows"` uses Windows toolkit conventions.
-     fn for_target(target: &str) -> Self {
-         if is_windows_target(target) {
-             Self::Windows
-@@ -51,10 +95,14 @@ impl DefaultRoots {
-     }
- }
+ /// Warp index (`4`) dedicated to the asynchronous 2-CTA TMA producer and CLC work-stealing loop.
+-/// Runs ahead of `MMA_WARP` across the 7-stage `SMEM_BUF` ring and 4-slot `TILE_INFO` mailbox.
++/// Runs ahead of `MMA_WARP` across the 7-stage `SMEM_BUF` ring and 16-slot `TILE_INFO` mailbox.
+ const TMA_WARP: u32 = 4;
  
-+/// Enumerates candidate CUDA Toolkit root directories from the ambient process environment.
-+/// Delegates to [`root_candidates_from_env`] with `std::env::vars_os()`.
- fn root_candidates(defaults: DefaultRoots) -> Vec<PathBuf> {
-     root_candidates_from_env(std::env::vars_os(), defaults)
- }
- 
-+/// Enumerates candidate CUDA Toolkit root directories from an injected `(key, value)` environment.
-+/// Preserves explicit override precedence before versioned and default install locations.
- fn root_candidates_from_env<I>(env: I, defaults: DefaultRoots) -> Vec<PathB
-```
-
-**File**: `cuda-oxide/crates/rustc-codegen-cuda/examples/tilelib_relu/Cargo.lock` (modified, +1/-0)
-```diff
-@@ -568,6 +568,7 @@ dependencies = [
-  "cuda-artifact-finalizer",
-  "cuda-core",
-  "cuda-device",
-+ "cuda-toolkit-discovery",
-  "oxide-tile-export",
- ]
- 
-```
-
-**File**: `cuda-oxide/crates/rustc-codegen-cuda/examples/tilelib_relu/Cargo.toml` (modified, +4/-0)
-```diff
-@@ -25,5 +25,9 @@ oxide-tile-export = { path = "../../../oxide-tile-export" }
- # two-input LTOIR link into a cubin, the same calls cuda-host makes.
- cuda-artifact-finalizer = { path = "../../../cuda-artifact-finalizer" }
- 
-+# Shared Linux and Windows CUDA Toolkit discovery so host verification finds
-+# `nvcc` (`nvcc.exe` on Windows) under `PATH` and standard Toolkit roots.
-+cuda-toolkit-discovery = { path = "../../../cuda-toolkit-discovery" }
++/// Number of slots (`16`) in the power-of-two `TILE_INFO` / `TILE_READY` descriptor ring.
++/// Exceeds the `7` SMEM + `2` TMEM + `1` pre-wait (`10`-tile) maximum producer lead at `K = 64`.
++const TILE_MAILBOX_SLOTS: usize = 16;
 +
- # Host-side CUDA runtime: context, device buffers, raw kernel launches.
- cuda-core = { path = "../../../../../cuda-core" }
++/// Total `u32` capacity (`16 × 4 = 64` words = `256` bytes) of the 16-slot `TILE_INFO` mailbox.
++/// Stores `(tile_m, packed_col, has_work, pad)` per slot with power-of-two `t_slot * 4` indexing.
++const TILE_INFO_WORDS: usize = TILE_MAILBOX_SLOTS * 4;
++
+ /// Warp index (`5`) dedicated to issuing `tcgen05.mma.cta_group::2` instructions on the leader CTA (`my_rank == 0`).
+ /// Consumes `SMEM_BUF` stages produced by `TMA_WARP` and commits accumulator stages to `Warps 0..3`.
+ const MMA_WARP: u32 = 5;
+@@ -133,34 +141,33 @@ const EPI_STAGE_PKTS: usize = 4 * EPI_WARP_PKTS;
+ /// Combined with `192 KiB` `SMEM_BUF` (`224 KiB` total), fits cleanly inside `228 KiB` per B200 SM.
+ const EPI_TOTAL_PKTS: usize = 2 * EPI_STAGE_PKTS;
+ 
+-/// Device kernel module containing the `M256×N256` (`4096³`/`8192³`) and `M512×N256` (`16384³`)
+-/// Blackwell speed-of-light (`sm_100a`) GEMM entries.
++/// Device kernel module containing the `M128×N256` (`K <= 512`), `M256×N256` (`4096³`), and
++/// `M512×N256` (`8192³` / `16384³`) Blackwell speed-of-light (`sm_100a`) GEMM entries.
+ ///
+ /// ```text
+ /// 2-CTA CLUSTER (`cta_group::2`) 6-WARP PIPELINE ON B200 (`sm_100a`)
+ /// ────────────────────────────────────────────────────────────────────────────────────────────
+-/// Warp 4 (TMA + CLC):  [ 7-Stage Multicast TMA Ring (224 KiB SMEM) + Overlapped CLC Steal   ]
++/// Warp 4 (TMA + CLC):  [ 6/7-Stage Multicast TMA Ring + 16-Slot TILE_INFO + Overlapped CLC   ]
+ /// Warp 5 (Leader MMA): [ Tile 0 -> TMEM_0 ] [ Tile 1 -> TMEM_1 ] [ Tile 2 -> TMEM_0 ] ...
+-/// Warps 0..3 (Epilog):                      [ ld(TMEM_0) -> Free TMEM_0 -> Butterfly -> U32x4]
++/// Warps 0..3 (Epilog):                      [ ld(TMEM_0) -> Free TMEM_0 -> SMEM_EPI -> TMA S2G]
+ /// ```
+ #[cuda_module]
+ mod kernels {
+     use super::*;
+ 
+     /// Cooperative 2-CTA (`cta_group::2`) Blackwell GEMM kernel specialized for the `M256×N256`
+-    /// resource envelope (`4096³` and `8192³`).
++    /// resource envelope (`4096³`).
+     ///
+     /// # Pipeline Architecture
+     /// - **Warp 4 (TMA Producer & CLC Scheduler)**: Streams `128 × 64` `A` and `B` tiles across a
+-    ///   7-stage shared-memory ring (`224 KiB`), issues overlapped `clc_try_cancel_multicast` 4 K-steps
+-    ///   before the end of each tile, and publishes tile descriptors into a 4-slot `TILE_INFO` mailbox.
++    ///   6-stage shared-memory ring (`192 KiB`), issues overlapped `clc_try_cancel_multicast` 4 K-steps
++    ///   before the end of each tile, and publishes tile descriptors into a 16-slot `TILE_INFO` mailbox.
+     /// - **Warp 5 (Leader `tcgen05` MMA Consumer)**: On `my_rank == 0`, issues 4 `tcgen05.mma.cta_group::2`
+     ///   instructions per K-stage into alternating 256-column `TMEM` halves (`TMEM_0` and `TMEM_1`),
+     ///   selecting `M256×N256`, `M256×N192`, or `M256×N224` descriptors to balance wave-tail occupancy.
+-    /// - **Warps 0..3 (Register-Direct Vector Epilogue)**: Unloads FP32 accumulators via
+-    ///   `tcgen05.ld.16x256b.x8`, immediately releases the `TMEM` stage for the next tile, transposes
+-    ///   adjacent lane pairs via two warp-butterfly shuffles (`xor 1`, `xor 2`), and writes 128-bit
+-    ///   vectorized `U32x4` (`STG.E.128`) stores to global memory.
++    /// - **Warps 0..3 (Shared-Memory + 2D TMA `S2G` Epilogue)**: Unloads FP32 accumulators via
++    ///   `tcgen05.ld.32x32b.x64`, immediately releases the `TMEM` stage for the next tile, packs
++    ///   `bf16x2` packets into double-buffered `32 KiB` `SMEM_EPI`, and issues `[64, 32]` 2D TMA `S2G` stores.
+     ///
+     /// # Safety
+     /// Must be launched on an `sm_100a`-compatible GPU with a `2 × 1 × 1` cluster dimension, `192`
+@@ -203,9 +210,9 @@ mod kernels {
+             /// Broadcast to all warps after the initial `cluster_sync()`.
+            
 ```
 
-**File**: `cuda-oxide/crates/rustc-codegen-cuda/examples/tilelib_relu/src/main.rs` (modified, +43/-20)
+**File**: `cuda-oxide/examples/gemm_sol_final/src/main.rs` (modified, +47/-6)
 ```diff
-@@ -87,22 +87,31 @@ pub fn warp_sum_any(x: f32) -> f32 {
- // Host half: prove the ABI through a generated CUDA C++ caller
- // ============================================================================
- 
-+/// Crate stem shared by the emitted `.ll`, `.ltoir`, `.target`, `.options`,
-+/// and `.tileexports.json` sidecars next to `Cargo.toml`.
- const CRATE: &str = "tilelib_relu";
- 
-+/// Boxed error result used across the host ABI verification steps.
-+/// Keeps filesystem, `nvcc`, `nvJitLink`, and CUDA driver errors uniform.
- type Fallible<T> = Result<T, Box<dyn Error>>;
- 
- /// How the run ended when nothing went wrong.
-+/// Distinguishes full GPU ABI verification from a clean environment skip.
- enum Outcome {
-     /// The exports that were called through the native ABI and checked, plus
-     /// the ones the generated caller cannot declare, each with its reason.
-     Verified {
-+        /// Count of exports compiled, linked, launched, and numerically matched.
-         verified: usize,
-+        /// `(decl_name, reason)` pairs for exports excluded from C++ mock generation.
-         skipped: Vec<(String, String)>,
-     },
-     /// The check cannot run on this machine; the reason is printed.
-     Skipped(String),
- }
- 
-+/// Entry point that runs the host ABI verification pipeline and prints the
-+/// smoketest verdict line (`SUCCESS: ...`, `skipping: ...`, or `FAIL: ...`).
- fn main() {
-     match run() {
-         Ok(Outcome::Verified { verified, skipped }) => {
-@@ -123,6 +132,9 @@ fn main() {
+@@ -764,6 +764,36 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
+             4096,
+             4096,
+         )?;
++        for (m_edge, n_edge, use_large_edge) in [
++            (8192usize, 4096usize, true),
++            (2048, 2048, false),
++            (12288, 12288, true),
++        ] {
++            run_short_k_correctness_test(
++                &stream,
++                &module,
++                if use_large_edge {
++                    kernels::LoadedModule::gemm_sol_clc_multicast_4_stage_pipeline_large
++                } else {
++                    kernels::LoadedModule::gemm_sol_clc_multicast_4_stage_pipeline
++                },
++                if use_large_edge {
++                    "gemm_sol_clc_multicast_4_stage_pipeline_large"
++                } else {
++                    "gemm_sol_clc_multicast_4_stage_pipeline"
++                },
++                if use_large_edge {
++                    "M512xN256"
++                } else {
++                    "M256xN256"
++                },
++                m_edge,
++                n_edge,
++                64,
++                128,
++                0,
++            )?;
++        }
      }
+ 
+     if matches!(mode, RunMode::Bench | RunMode::Both) {
+@@ -1017,8 +1047,8 @@ fn run_correctness_test_clc_multicast_4_stage_pipeline(
+     Ok(())
  }
  
-+/// Generates the CUDA C++ mock caller from `.tileexports.json`, compiles it to
-+/// LTOIR with `nvcc`, links it with the Rust LTOIR via `nvJitLink`, and checks
-+/// every callable export on the active GPU.
- fn run() -> Fallible<Outcome> {
-     let dir = Path::new(env!("CARGO_MANIFEST_DIR"));
-     let (exports, skipped) = partition_callable(read_descriptions(dir)?);
-@@ -233,15 +245,15 @@ fn read_descriptions(dir: &Path) -> Fallible<Vec<TileExportDesc>> {
-     Ok(exports)
- }
- 
--/// The target and compile policy recorded with the NVVM IR. The link must use
--/// the same architecture and FMA setting as the build, or nvJitLink rejects
--/// the input or changes the arithmetic.
- /// The tile extent the mock caller runs an export at: the one it names, or
- /// 128 for a parametric export, whose body is the same at every extent.
- fn demo_extent(desc: &TileExportDesc) -> i64 {
-     desc.static_extent().unwrap_or(128)
- }
- 
-+/// The target and compile policy recorded with the NVVM IR. The link must use
-+/// the same architecture and FMA setting as the build, or nvJitLink rejects
-+/// the input or changes the arithmetic.
- fn read_build_policy(dir: &Path) -> Fallible<FinalizationOptions> {
-     let target_path = dir.join(format!("{CRATE}.target"));
-     let text = std::fs::read_to_string(&target_path)
-@@ -294,6 +306,8 @@ fn rust_ltoir(dir: &Path, options: &FinalizationOptions) -> Fallible<Vec<u8>> {
-     Ok(ltoir)
- }
- 
-+/// Returns `true` when `file` has a modification timestamp strictly older than
-+/// `other`, so stale `.ltoir` artifacts are rebuilt when `.ll` changes.
- fn older_than(file: &Path, other: &Path) -> bool {
-     let modified = |path: &Path| std::fs::metadata(path).and_then(|meta| meta.modified());
-     match (modified(file), modified(other)) {
-@@ -302,21 +316,16 @@ fn older_than(file: &Path, other: &Path) -> bool {
-     }
- }
- 
--/// nvcc from `PATH`, then from the toolkit roots libNVVM is also looked up in.
-+/// Resolves `nvcc` (`nvcc.exe` on Windows) from `PATH`, then from the same
-+/// platform CUDA Toolkit roots `libNVVM` and `nvJitLink` are discovered under.
- fn find_nvcc() -> Option<PathBuf> {
--    let on_path = std::env::var_os("PATH")
--        .map(|path| std::env::split_paths(&path).collect::<Vec<_>>())
--        .unwrap_or_default()
--        .into_iter()
--        .map(|dir| dir.join("nvcc"));
--    let in_toolkit = ["CUDA_TOOLKIT_PATH", "CUDA_HOME", "CUDA_PATH"]
-+    let target = if cfg!(windows) {
-+        "x86_64-pc-windows-msvc"
+-/// Validate `launch_kernel` at `4096 x 4096 x k` for short `K` multiples of `64`
+-/// (`K = 64, 128, 192, 256, 512`) using 6-bit orthogonal Walsh codes.
++/// Validate `launch_kernel` at `m x n x k` for short `K` multiples of `64`
++/// (`K = 64, 128, 192, 256, 512` and edge-wave shapes) using 6-bit orthogonal Walsh codes.
+ #[expect(
+     clippy::too_many_arguments,
+     reason = "validation runner takes the stream, module, launcher, labels, and M/N/K dimensions"
+@@ -1036,8 +1066,13 @@ fn run_short_k_correctness_test(
+     fixed_clusters: u32,
+ ) -> Result<(), Box<dyn std::error::Error>> {
+     assert!(
+-        m == 4096 && n == 4096 && k >= 64 && k.is_multiple_of(64),
+-        "6-bit short-K Walsh validator expects 4096x4096xk with k >= 64 and k % 64 == 0"
++        m >= 256
++            && m.is_multiple_of(256)
++            && n >= 256
++            && n.is_multiple_of(256)
++            && k >= 64
++            && k.is_multiple_of(64),
++        "6-bit short-K Walsh validator expects M, N >= 256 (% 256 == 0) and K >= 64 (% 64 == 0)"
+     );
+     let k_code = |kk: usize| -> u32 { ((kk as u32).wrapping_mul(37).wrapping_add(11)) & 0x3F };
+     let r_code = |r: usize| -> u32 { ((r as u32).wrapping_mul(29).wrapping_add(19)) & 0x3F };
+@@ -1084,7 +1119,12 @@ fn run_short_k_correctness_test(
+         shared_mem_bytes: 0,
+     };
+     let dev_output = DeviceBuffer::<u32>::zeroed(stream, m * n / 2)?;
+-    let c_tma = encode_tma_2d_bf16_out(&dev_output, n as u64, m as u64, 64, 32)?;
++    let (c_box_n, c_box_m) = if kernel_name.ends_with("_large") {
++        (16, 16)
 +    } else {
-+        "x86_64-unknown-linux-gnu"
++        (64, 32)
 +    };
-+    cuda_toolkit_discovery::toolkit_executable_candidates("nvcc", target)
-         .into_iter()
--        .filter_map(std::env::var_os)
--        .map(PathBuf::from)
--        .chain([PathBuf::from("/usr/local/cuda"), PathBuf::from("/opt/cuda")])
--        .map(|root| root.join("bin").join("nvcc"));
--    on_path
--        .chain(in_toolkit)
-         .find(|candidate| candidate.is_file())
- }
++    let c_tma = encode_tma_2d_bf16_out(&dev_output, n as u64, m as u64, c_box_n, c_box_m)?;
  
-@@ -461,22 +470,33 @@ fn compile_caller(nvcc: &Path, caller_cu: &Path, target: &CudaArch) -> Fallible<
-     {
-         command.arg("-ccbin").arg(ccbin);
+     // SAFETY: `a_tma`, `b_tma`, `b_tma_tail`, and `c_tma` match `m x n x k` on `stream`.
+     unsafe {
+@@ -1116,7 +1156,8 @@ fn run_short_k_correctness_test(
+         }
      }
-+    let object_name = if cfg!(windows) {
-+        "caller.obj"
-+    } else {
-+        "caller.o"
-+    };
-     let output = command
-         .args(["-dc", "--keep", "--keep-dir"])
-         .arg(&work)
-         .arg("-gencode")
-         .arg(format!("arch={},code=lto_{code}", target.compute()))
-         .arg(caller_cu)
-         .arg("-o")
--        .arg(work.join("caller.o"))
-+       
+     println!(
+-        "PASSED: {kernel_name} ({output_tile}) {m}x{n}x{k} (all 16,777,216 BF16 elements exact!)"
++        "PASSED: {kernel_name} ({output_tile}) {m}x{n}x{k} (all {} BF16 elements exact!)",
++        m * n
+     );
+     Ok(())
+ }
 ```
 
-**File**: `cuda-oxide/scripts/check-example-smoketest-contract.sh` (modified, +41/-0)
+**File**: `cuda-oxide/examples/gemm_sol_final/svg/01-two-cta-7stage-pipeline.svg` (modified, +4/-4)
 ```diff
-@@ -271,6 +271,47 @@ exit 0
-                      f"{gb10_result.returncode}, {gb10_result.stdout!r}, {gb10_result.stderr!r}")
-     print("OK: GB10 (sm_121) blackwell-mma runtime and compile-only smoketest omit forced --arch=sm_120a.")
+@@ -30,10 +30,10 @@
+ <line class="arr" x1="340" y1="292" x2="340" y2="316" marker-end="url(#arrow-g1)"/>
  
-+    # When nvcc / nvcc.exe is present, tilelib examples must not silently pass
-+    # on `skipping: nvcc not found` (NVBug 7216741); genuine skips when no nvcc
-+    # is installed remain accepted.
-+    tilelib_functions = []
-+    for name in ("tilelib_library_written", "grep_failure_markers", "verdict_tilelib"):
-+        match = re.search(rf"^{name}\(\) \{{\n.*?^\}}", source, re.M | re.S)
-+        if match is None:
-+            sys.exit(f"parse self-test failed: could not isolate {name}")
-+        tilelib_functions.append(match.group())
-+    tilelib_harness = root / "verdict_tilelib.sh"
-+    tilelib_harness.write_text("set -uo pipefail\n" + "\n".join(tilelib_functions) + '''
-+NVCC_BIN="$1"
-+LTOIR_ARCH="sm_89"
-+verdict_tilelib tilelib_relu "$2" "$3"
-+''')
-+    tilelib_log = root / "tilelib_relu.log"
-+    descriptions_ok = "Tile library descriptions written to tilelib_relu.tilelib.mlir\n"
-+    tilelib_cases = [
-+        ("nvcc skip rejected when nvcc exists", "/cuda/bin/nvcc.exe", 0,
-+         descriptions_ok + "skipping: nvcc not found\n", 1),
-+        ("nvcc skip accepted when nvcc absent", "", 0,
-+         descriptions_ok + "skipping: nvcc not found\n", 0),
-+        ("gpu mismatch skip accepted with nvcc present", "/cuda/bin/nvcc.exe", 0,
-+         descriptions_ok + "skipping: the device code targets sm_120, this GPU is sm_89\n", 0),
-+        ("verified host ABI run", "/cuda/bin/nvcc.exe", 0,
-+         descriptions_ok + "SUCCESS: 5/5 tile exports verified through the native ABI\n", 0),
-+        ("missing descriptions marker", "/cuda/bin/nvcc.exe", 0,
-+         "SUCCESS: 5/5 tile exports verified through the native ABI\n", 1),
-+    ]
-+    for name, nvcc_bin, status, output, expected in tilelib_cases:
-+        tilelib_log.write_text(output)
-+        tilelib_res = subprocess.run(
-+            ["bash", str(tilelib_harness), nvcc_bin, str(tilelib_log), str(status)],
-+            cwd=root, capture_output=True, text=True,
-+        )
-+        marker = "PASS (" if expected == 0 else "FAIL ("
-+        if tilelib_res.returncode != expected or not tilelib_res.stdout.startswith(marker):
-+            sys.exit(f"tilelib verdict failed for {name}: "
-+                     f"{tilelib_res.returncode}, {tilelib_res.stdout!r}, {tilelib_res.stderr!r}")
-+    print(f"OK: {len(tilelib_cases)} tilelib verdict cases (NVBug 7216741).")
-+
- # Exercise the actual CLI/preflight without building or launching an example.
- # The Rust parser owns aliases and normalization; this checks that the shell
- # trusts its token, honors explicit mode, and refuses a failed/malformed reply.
+ <rect class="k-teal" x="60" y="320" width="560" height="82" rx="8" stroke-width="0.75"/>
+-<text class="th tx-teal" x="340" y="342" text-anchor="middle" dominant-baseline="central">Warps 0..3: Register-Direct Vectorized Epilogue</text>
+-<text class="ts tx-teal" x="340" y="363" text-anchor="middle" dominant-baseline="central">tcgen05.ld.16x256b.x8 → releases TMEM stage immediately for next tile's MMA</text>
+-<text class="ts tx-teal" x="340" y="382" text-anchor="middle" dominant-baseline="central">cvt.rn.bf16x2.f32 → 128-bit vectorized global stores (U32x4 / STG.E.128)</text>
++<text class="th tx-teal" x="340" y="342" text-anchor="middle" dominant-baseline="central">Warps 0..3: SMEM_EPI Staging &amp; 2D TMA S2G Epilogue</text>
++<text class="ts tx-teal" x="340" y="363" text-anchor="middle" dominant-baseline="central">tcgen05.ld → early ACCUM_EMPTY release → cvt.rn.bf16x2.f32 into SMEM_EPI</text>
++<text class="ts tx-teal" x="340" y="382" text-anchor="middle" dominant-baseline="central">cp.async.bulk.tensor.2d S2G + Programmatic Dependent Launch (PDL)</text>
+ 
+ <rect class="k-purple" x="60" y="416" width="560" height="36" rx="6" stroke-width="0.75"/>
+-<text class="th tx-purple" x="340" y="434" text-anchor="middle" dominant-baseline="central">Sustains up to 2.121 PFLOP/s on NVIDIA B200 (102.7% of cuBLASLt top-8)</text>
++<text class="th tx-purple" x="340" y="434" text-anchor="middle" dominant-baseline="central">Sustains up to 2.120 PFLOP/s on NVIDIA B200 (102.7% of cuBLASLt top-8)</text>
+ </svg>
 ```
 
-**File**: `cuda-oxide/scripts/smoketest.sh` (modified, +36/-1)
+**File**: `cuda-oxide/examples/gemm_sol_final/svg/02-size-specialized-family.svg` (modified, +28/-20)
 ```diff
-@@ -498,15 +498,45 @@ fi
- PTXAS_BIN=""
- for ptxas_candidate in "${CUDA_OXIDE_PTXAS:-}" \
-                        "$(command -v ptxas 2>/dev/null)" \
-+                       "${CUDA_TOOLKIT_PATH:+${CUDA_TOOLKIT_PATH}/bin/ptxas}" \
-+                       "${CUDA_TOOLKIT_PATH:+${CUDA_TOOLKIT_PATH}/bin/ptxas.exe}" \
-+                       "${CUDA_TOOLKIT_PATH:+${CUDA_TOOLKIT_PATH}/bin/x64/ptxas.exe}" \
-                        "${CUDA_HOME:+${CUDA_HOME}/bin/ptxas}" \
-+                       "${CUDA_HOME:+${CUDA_HOME}/bin/ptxas.exe}" \
-+                       "${CUDA_HOME:+${CUDA_HOME}/bin/x64/ptxas.exe}" \
-+                       "${CUDA_PATH:+${CUDA_PATH}/bin/ptxas}" \
-+                       "${CUDA_PATH:+${CUDA_PATH}/bin/ptxas.exe}" \
-+                       "${CUDA_PATH:+${CUDA_PATH}/bin/x64/ptxas.exe}" \
-                        /usr/local/cuda/bin/ptxas \
-                        /usr/local/cuda-*/bin/ptxas; do
--    if [[ -n "${ptxas_candidate}" && -x "${ptxas_candidate}" ]]; then
-+    if [[ -n "${ptxas_candidate}" && -f "${ptxas_candidate}" && -x "${ptxas_candidate}" ]]; then
-         PTXAS_BIN="${ptxas_candidate}"
-         break
-     fi
- done
+@@ -1,33 +1,41 @@
+ <svg class="qtts" xmlns="http://www.w3.org/2000/svg" width="680" height="380" viewBox="0 0 680 380" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">
+-<title>Size-Specialized KernelFamily: M256xN256 vs. M512xN256 Macro Tiles</title>
+-<style>.qtts .bg { fill:#faf9f5 } .qtts .th { font-size:14px; font-weight:600; fill:#1e1e1e } .qtts .t { font-size:13px; fill:#2b2b2b } .qtts .ts { font-size:12px; fill:#5c5c5c } .qtts .k-box { fill:#f1efe9; stroke:#c8c5be } .qtts .tx-box { fill:#1e1e1e } .qtts .k-purple { fill:#ebe9fb; stroke:#7f77dd } .qtts .tx-purple { fill:#3a3490 } .qtts .k-teal { fill:#dff3ec; stroke:#3aa47f } .qtts .tx-teal { fill:#1f5c47 } .qtts .k-coral { fill:#fde7e2; stroke:#e0735c } .qtts .tx-coral { fill:#7d2f1f } .qtts .k-amber { fill:#fdeed3; stroke:#ef9f27 } .qtts .tx-amber { fill:#6b4100 } .qtts .k-gray { fill:#e8e6e0; stroke:#a9a69f } .qtts .tx-gray { fill:#2b2b2b } .qtts .dash { fill:none; stroke:#b8b4ac; stroke-dasharray:4 3 } .qtts .arr { fill:none; stroke:#7b7b7b; stroke-width:1.5 } .qtts .arrhead { fill:none; stroke:#7b7b7b; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round } @media (prefers-color-scheme: dark) { .qtts .bg { fill: #1b1d23 } .qtts .th { fill: #f5f6f8 } .qtts .t { fill: #eceef2 } .qtts .ts { fill: #cfd4de } .qtts .k-box { fill: #2e323c; stroke: #5c6375 } .qtts .tx-box { fill: #f5f6f8 } .qtts .dash { stroke: #606675 } .qtts .arr, .qtts .arrhead { stroke: #b6bcc8 } .qtts .k-purple { fill: #524e7d; stroke: #bab5f4 } .qtts .tx-purple { fill: #f6f5ff } .qtts .k-teal { fill: #346357; stroke: #7ed8bb } .qtts .tx-teal { fill: #f0fdf8 } .qtts .k-coral { fill: #6b443e; stroke: #f29b8a } .qtts .tx-coral { fill: #fff0ed } .qtts .k-amber { fill: #735a3c; stroke: #f4c474 } .qtts .tx-amber { fill: #fff8eb } .qtts .k-gray { fill: #414654; stroke: #7c8496 } .qtts .tx-gray { fill: #f2f4f7 } }</style>
++<title>Size-Specialized KernelFamily: M128xN256, M256xN256, and M512xN256</title>
++<style>.qtts .bg { fill:#faf9f5 } .qtts .th { font-size:14px; font-weight:600; fill:#1e1e1e } .qtts .t { font-size:13px; fill:#2b2b2b } .qtts .ts { font-size:11.5px; fill:#5c5c5c } .qtts .k-box { fill:#f1efe9; stroke:#c8c5be } .qtts .tx-box { fill:#1e1e1e } .qtts .k-purple { fill:#ebe9fb; stroke:#7f77dd } .qtts .tx-purple { fill:#3a3490 } .qtts .k-teal { fill:#dff3ec; stroke:#3aa47f } .qtts .tx-teal { fill:#1f5c47 } .qtts .k-coral { fill:#fde7e2; stroke:#e0735c } .qtts .tx-coral { fill:#7d2f1f } .qtts .k-amber { fill:#fdeed3; stroke:#ef9f27 } .qtts .tx-amber { fill:#6b4100 } .qtts .k-gray { fill:#e8e6e0; stroke:#a9a69f } .qtts .tx-gray { fill:#2b2b2b } .qtts .dash { fill:none; stroke:#b8b4ac; stroke-dasharray:4 3 } .qtts .arr { fill:none; stroke:#7b7b7b; stroke-width:1.5 } .qtts .arrhead { fill:none; stroke:#7b7b7b; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round } @media (prefers-color-scheme: dark) { .qtts .bg { fill: #1b1d23 } .qtts .th { fill: #f5f6f8 } .qtts .t { fill: #eceef2 } .qtts .ts { fill: #cfd4de } .qtts .k-box { fill: #2e323c; stroke: #5c6375 } .qtts .tx-box { fill: #f5f6f8 } .qtts .dash { stroke: #606675 } .qtts .arr, .qtts .arrhead { stroke: #b6bcc8 } .qtts .k-purple { fill: #524e7d; stroke: #bab5f4 } .qtts .tx-purple { fill: #f6f5ff } .qtts .k-teal { fill: #346357; stroke: #7ed8bb } .qtts .tx-teal { fill: #f0fdf8 } .qtts .k-coral { fill: #6b443e; stroke: #f29b8a } .qtts .tx-coral { fill: #fff0ed } .qtts .k-amber { fill: #735a3c; stroke: #f4c474 } .qtts .tx-amber { fill: #fff8eb } .qtts .k-gray { fill: #414654; stroke: #7c8496 } .qtts .tx-gray { fill: #f2f4f7 } }</style>
+ <defs><marker id="arrow-g2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="arrhead" d="M2 1L8 5L2 9"/></marker></defs>
+ <rect class="bg" width="680" height="380" rx="10"/>
  
-+# Resolve nvcc (`nvcc.exe` on Windows) across PATH and toolkit roots so
-+# verdict_tilelib rejects a false `skipping: nvcc not found` exit when an
-+# installed compiler is actually available (NVBug 7216741).
-+NVCC_BIN=""
-+for nvcc_candidate in "$(command -v nvcc 2>/dev/null)" \
-+                      "${CUDA_TOOLKIT_PATH:+${CUDA_TOOLKIT_PATH}/bin/nvcc}" \
-+                      "${CUDA_TOOLKIT_PATH:+${CUDA_TOOLKIT_PATH}/bin/nvcc.exe}" \
-+                      "${CUDA_TOOLKIT_PATH:+${CUDA_TOOLKIT_PATH}/bin/x64/nvcc.exe}" \
-+                      "${CUDA_HOME:+${CUDA_HOME}/bin/nvcc}" \
-+                      "${CUDA_HOME:+${CUDA_HOME}/bin/nvcc.exe}" \
-+                      "${CUDA_HOME:+${CUDA_HOME}/bin/x64/nvcc.exe}" \
-+                      "${CUDA_PATH:+${CUDA_PATH}/bin/nvcc}" \
-+                      "${CUDA_PATH:+${CUDA_PATH}/bin/nvcc.exe}" \
-+                      "${CUDA_PATH:+${CUDA_PATH}/bin/x64/nvcc.exe}" \
-+                      /usr/local/cuda/bin/nvcc \
-+                      /opt/cuda/bin/nvcc; do
-+    if [[ -n "${nvcc_candidate}" && -f "${nvcc_candidate}" && -x "${nvcc_candidate}" ]]; then
-+        NVCC_BIN="${nvcc_candidate}"
-+        break
-+    fi
-+done
-+
- # Assemble ${1} (a .ptx file) with the resolved ptxas for the arch its
- # `.target` line records. Sets PTXAS_NOTE for the verdict text. Returns 1
- # only for a real assembly failure; a missing/too-old ptxas or an arch it
-@@ -975,6 +1005,11 @@ verdict_tilelib() {
-         return 1
-     fi
-     if [[ ${ec} -ne 0 ]]; then echo "FAIL (tilelib, exit=${ec})"; return 1; fi
-+    if grep -qE '^[[:space:]]*skipping:[[:space:]]*nvcc not found' "${log}" \
-+        && [[ -n "${NVCC_BIN:-}" ]]; then
-+        echo "FAIL (tilelib, reported nvcc not found although ${NVCC_BIN} is available)"
-+        return 1
-+    fi
-     # The host program opts out without nvcc or a matching GPU; the
-     # descriptions still had to be written.
-     if grep -qE '^[[:space:]]*skipping:' "${log}"; then
+-<text class="th" x="340" y="26" text-anchor="middle" dominant-baseline="central">KernelFamily: gemm_sol_final/output_tile@1 (Size-Specialized Dispatch)</text>
++<text class="th" x="340" y="26" text-anchor="middle" dominant-baseline="central">KernelFamily: gemm_sol_final/output_tile@1 (3 Size-Specialized Entries)</text>
+ 
+ <rect class="k-box" x="180" y="48" width="320" height="52" rx="8" stroke-width="0.75"/>
+ <text class="th tx-box" x="340" y="67" text-anchor="middle" dominant-baseline="central">Problem Shape (M × N × K)</text>
+ <text class="ts tx-box" x="340" y="86" text-anchor="middle" dominant-baseline="central">Checked eligibility + automatic size selector</text>
+ 
+-<path class="arr" d="M340 100 V120 H190 V138" marker-end="url(#arrow-g2)"/>
+-<path class="arr" d="M340 120 H490 V138" marker-end="url(#arrow-g2)"/>
++<path class="arr" d="M340 100 V120 H126 V138" marker-end="url(#arrow-g2)"/>
++<path class="arr" d="M340 100 V138" marker-end="url(#arrow-g2)"/>
++<path class="arr" d="M340 120 H554 V138" marker-end="url(#arrow-g2)"/>
+ 
+-<rect class="k-teal" x="48" y="142" width="284" height="
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1966** (2026-12-10): fix(cuda-oxide): prevent K=64 mailbox wraparound in Blackwell GEMM SoL and refresh READMEs (@nihalpasham)
 - **PR #1964** (2026-12-09): fix(cuda-oxide): resolve Windows nvcc.exe for tilelib_relu and gate smoketest skips (@nihalpasham)
 - **PR #1955** (2026-12-08): test(cutile): backport AArch64 snapshot and autotune fixes to 0.5.1 (@elibol)
 - **PR #1954** (2026-12-08): fix(cutile): forward-port rank-zero folding and the serde_json minimum (@elibol)
 - **PR #1953** (2026-12-08): chore(deps): bump serde_json to 1.0.157 and pin-project-lite to 0.2.19 (@nihalpasham)
 - **PR #1950** (2026-12-08): release(cutile): prepare cuTile Rust and shared host crates for 0.5.1 (@elibol)
-- **PR #1946** (2026-12-08): fix(lean): strip word wraparound before product probes and propagate heartbeat timeouts (@nihalpasham)
 
 ---
 
@@ -2726,53 +2713,31 @@ relative/empty `PATH` filteri
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cuda-oxide): resolve Windows nvcc.exe for tilelib_relu and gate smoketest skips
+## X. cuda-oxide): prevent K=64 mailbox wraparound in Blackwell GEMM SoL and refresh R
 
 **RULE**:
-When implementing operations in `cuda-oxide/crates/cuda-toolkit-discovery/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NVIDIA/cuda-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cuda-oxide/cuda-oxide-book/gpu-safety/bounds-checks.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NVIDIA/cuda-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `acce4737`: cuda-oxide): resolve Windows nvcc.exe for tilelib_relu and gate smoketest skips. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6450374d`: cuda-oxide): prevent K=64 mailbox wraparound in Blackwell GEMM SoL and refresh READMEs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cuda-oxide/crates/cuda-toolkit-discovery/src/lib.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cuda-oxide/cuda-oxide-book/gpu-safety/bounds-checks.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-//! Shared CUDA Toolkit discovery for compiler executables, libraries, and libdevice.
-/// Environment variables probed first for explicit CUDA Toolkit roots, in priority order.
-/// Checked before versioned `CUDA_PATH_V*` variables and platform default roots.
-
-/// Parent directory under which the Windows CUDA installer places versioned `vX.Y` toolkits.
-/// Subdirectories are scanned and ordered numerically from newest to oldest.
-
-/// Standard Unix CUDA Toolkit installation prefixes probed after explicit environment roots.
-/// Ordered to match upstream Linux packaging conventions.
-
-/// Filename prefix for versioned Windows libNVVM runtime DLLs (`nvvm64_<ver>.dll`).
-/// Matched case-insensitively and sorted numerically from newest to oldest.
-
-/// Filename prefix for versioned Windows nvJitLink runtime DLLs (`nvJitLink_<ver>.dll`).
-/// Matched case-insensitively and sorted numerically from newest to oldest.
-/// Candidate paths to the libNVVM dynamic library for `target`.
-///
-/// Probes explicit and default CUDA Toolkit roots first, and on Windows also
-/// scans absolute `PATH` directories for versioned `nvvm64_*.dll` files.
-/// Candidate paths to the nvJitLink dynamic library for `targ
+- On 2-CTA Blackwell GEMM (`safe_gemm_sol_final`), Lean 4 erases all 36 per-kernel (`95` total across 3 specialized entries) shared-memory and barrier-array checks (`2,120 TFLOPS` on B200, `100%+` of `--unchecked-indexing`).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-//! Shared CUDA Toolkit discovery for compiler libraries and libdevice.
-/// Candidate paths to the libNVVM dynamic library.
-/// Candidate paths to the nvJitLink dynamic library.
-/// Candidate paths to CUDA libdevice bitcode.
+- On 2-CTA Blackwell GEMM (`safe_gemm_sol_final`), Lean 4 erases all 27 shared-memory and barrier-array checks (`2,118 TFLOPS` on B200, `100%+` of `--unchecked-indexing`).
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `acce4737` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6450374d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

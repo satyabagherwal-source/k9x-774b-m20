@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T03:35:50.161Z",
+  "last_updated": "2026-12-12T03:47:01.777Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7281,14 +7281,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-etcd-io-etcd",
-      "content_hash": "037a60c2b835dac786d147c00db3358bca328229badde9f9b3dff0f8d79c3768",
-      "verified_at": "2026-12-10T01:24:16.936Z",
+      "content_hash": "c4b9391d8bf6be39ac65ee99abf939d48366ad0c83d28e4c2a485c1d663605e7",
+      "verified_at": "2026-12-12T03:47:01.776Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T01:24:16.936Z"
+      "last_updated": "2026-12-12T03:47:01.776Z"
     },
     "wasm-bindgen/wasm-pack": {
       "repository": "wasm-bindgen/wasm-pack",
@@ -8781,14 +8781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nvidia-cuda-rust",
-      "content_hash": "79512375b1945b48001ecffb1b9bf17de652b8a9cefeb8dbfb3b438f3fb700c4",
-      "verified_at": "2026-12-09T22:08:27.346Z",
+      "content_hash": "8260402a186d1cac88a9cb9bda93a3719112e3713daa513727a6aecb47b0a223",
+      "verified_at": "2026-12-12T03:46:48.651Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T22:08:27.346Z"
+      "last_updated": "2026-12-12T03:46:48.651Z"
     },
     "typestack/routing-controllers": {
       "repository": "typestack/routing-controllers",
@@ -21591,14 +21591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-aleph-alpha-kolibri-1",
-      "content_hash": "36b2fc69abf1f113eca3cd247e5ea23566c7891796dee1fc79b25dc2493417ee",
-      "verified_at": "2026-12-11T01:45:34.280Z",
+      "content_hash": "92dc02dda07e44f1392a71df56538da77a96e952fe02e31e31f848138f3b1450",
+      "verified_at": "2026-12-12T03:46:47.614Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T01:45:34.280Z"
+      "last_updated": "2026-12-12T03:46:47.614Z"
     },
     "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF": {
       "repository": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",

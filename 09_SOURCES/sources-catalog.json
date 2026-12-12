@@ -1015,8 +1015,8 @@
     "sourceUrl": "https://huggingface.co/Aleph-Alpha/Kolibri-1",
     "sourceVersion": "hf-aleph-alpha-kolibri-1",
     "license": "Open-Source",
-    "contentHash": "36b2fc69abf1f113eca3cd247e5ea23566c7891796dee1fc79b25dc2493417ee",
-    "lastHarvestedAt": "2026-12-11T01:45:34.266Z",
+    "contentHash": "92dc02dda07e44f1392a71df56538da77a96e952fe02e31e31f848138f3b1450",
+    "lastHarvestedAt": "2026-12-12T03:46:47.605Z",
     "learningId": "learn-huggingface-aleph-alpha-kolibri-1"
   },
   "hf-speridlabs-iris-3b": {
@@ -4773,10 +4773,10 @@
     "repository": "etcd-io/etcd",
     "platform": "github",
     "sourceUrl": "https://github.com/etcd-io/etcd",
-    "sourceVersion": "9bcfbb49",
+    "sourceVersion": "175b34a9",
     "license": "Apache-2.0",
-    "contentHash": "037a60c2b835dac786d147c00db3358bca328229badde9f9b3dff0f8d79c3768",
-    "lastHarvestedAt": "2026-12-10T01:24:16.927Z",
+    "contentHash": "c4b9391d8bf6be39ac65ee99abf939d48366ad0c83d28e4c2a485c1d663605e7",
+    "lastHarvestedAt": "2026-12-12T03:47:01.767Z",
     "learningId": "learn-github-etcd-io-etcd"
   },
   "wasm-bindgen-wasm-pack": {
@@ -5773,10 +5773,10 @@
     "repository": "NVIDIA/cuda-rust",
     "platform": "github",
     "sourceUrl": "https://github.com/NVIDIA/cuda-rust",
-    "sourceVersion": "acce4737",
+    "sourceVersion": "6450374d",
     "license": "Apache-2.0",
-    "contentHash": "79512375b1945b48001ecffb1b9bf17de652b8a9cefeb8dbfb3b438f3fb700c4",
-    "lastHarvestedAt": "2026-12-09T22:08:27.336Z",
+    "contentHash": "8260402a186d1cac88a9cb9bda93a3719112e3713daa513727a6aecb47b0a223",
+    "lastHarvestedAt": "2026-12-12T03:46:48.642Z",
     "learningId": "learn-github-nvidia-cuda-rust"
   },
   "typestack-routing-controllers": {

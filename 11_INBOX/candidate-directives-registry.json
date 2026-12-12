@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T03:35:59.111Z",
+  "last_updated": "2026-12-12T03:47:10.252Z",
   "directives": [
     {
       "id": "CD-001",
@@ -137061,6 +137061,48 @@
       "source_repo": "sqlpage-sqlpage",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-3AA71A-temporary-tabler-workaround-keep-frozen-.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-ICRH",
+      "directive_title": "prevent K=64 mailbox wraparound in Blackwell GEMM SoL and refresh R",
+      "source_repo": "NVIDIA/cuda-rust",
+      "source_commit": "6450374d",
+      "staged_file": "11_INBOX/candidate-directives/CD-ICRH-prevent-k-64-mailbox-wraparound-in-blackwell-gemm-sol-and-refresh-r.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-IT63",
+      "directive_title": "CHANGELOG(3.5,3.6,3.7): document lease keepalive fix",
+      "source_repo": "etcd-io-etcd-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IT63-changelog-3-5-3-6-3-7-document-lease-keepalive-fix.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-IQ11",
+      "directive_title": "cuda-oxide): prevent K=64 mailbox wraparound in Blackwell GEMM SoL and refresh R",
+      "source_repo": "nvidia-cuda-rust-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IQ11-cuda-oxide-prevent-k-64-mailbox-wraparound-in-blackwell-gemm-sol-and-refresh-r.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-7D4E8A",
+      "directive_title": "CHANGELOG(3.5,3.6,3.7): document lease keepalive fix",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "etcd-io-etcd",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7D4E8A-changelog-3-5-3-6-3-7-document-lease-kee.md",
       "staged_date": "2026-12-12"
     }
   ]

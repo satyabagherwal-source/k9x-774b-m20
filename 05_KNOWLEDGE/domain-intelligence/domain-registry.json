@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T03:35:59.495Z",
+  "last_updated": "2026-12-12T03:47:10.531Z",
   "total_records": 3868,
   "domains": {
     "A": {
@@ -12596,8 +12596,8 @@
       "title": "Technical Construction Intelligence: NVIDIA/cuda-rust Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-technical-construction-intelligence-nvidia-cuda-rust-core-invar.md",
       "repository": "NVIDIA/cuda-rust",
-      "content_hash": "85cccd859958d420de4dbcffa62e2029bb44c49ab06968bbac58bdb4d868c82e",
-      "created_at": "2026-12-09T22:08:28.035Z"
+      "content_hash": "27c95506f808398d808dd0aed56321926698e1d96aa8cb490a02c7ac783678aa",
+      "created_at": "2026-12-12T03:46:49.289Z"
     },
     "domain_intelligence-architecture-intelligence-infinitered-reactotron-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infinitered-reactotron-core-invariants",
@@ -12632,8 +12632,8 @@
       "title": "Technical Construction Intelligence: nvidia-cuda-rust-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-learnings-technical-construction-intelligence-nvidia-cuda-rust-.md",
       "repository": "nvidia-cuda-rust-learnings",
-      "content_hash": "97152c349603c1d4ccaf318775aa3b69ac2b1e478fc618c4399c6fb6e6da4af4",
-      "created_at": "2026-12-09T22:08:40.464Z"
+      "content_hash": "6f35c4da8aa131a893ce9fadda4d5ef2636f8b7432816e1463c246479bd86ccc",
+      "created_at": "2026-12-12T03:47:06.465Z"
     },
     "DOM-D-86956AB2": {
       "record_id": "DOM-D-86956AB2",
@@ -15618,8 +15618,8 @@
       "title": "Research & Knowledge Intelligence: hf-aleph-alpha-kolibri-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-aleph-alpha-kolibri-1-learnings-research-knowledge-intelligence-hf-aleph-alph.md",
       "repository": "hf-aleph-alpha-kolibri-1-learnings",
-      "content_hash": "bbbb458bc11f5d1ba4e157718837d1c520e447955429c9b5bd17dbb4e0f2f3fe",
-      "created_at": "2026-12-11T01:45:54.378Z"
+      "content_hash": "b9929f7099ad94b741a8b9b2bd8b8b7f6c626bbeb5bece80151a437689d2f1ef",
+      "created_at": "2026-12-12T03:47:07.353Z"
     },
     "domain_intelligence-architecture-intelligence-builderio-builder-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-builderio-builder-learnings-core-invariants",
@@ -24502,8 +24502,8 @@
       "title": "Content & Information Intelligence: etcd-io/etcd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-etcd-io-etcd-content-information-intelligence-etcd-io-etcd-core-invariants.md",
       "repository": "etcd-io/etcd",
-      "content_hash": "3a39158dc27b65ded1a63bdac1755f323d791af38bda00f457f849898c79a8b9",
-      "created_at": "2026-12-10T01:24:17.526Z"
+      "content_hash": "3545a71beb88e0f13f2919361180d19e883b569ef2b2a4c90aab362112f7654a",
+      "created_at": "2026-12-12T03:47:02.377Z"
     },
     "DOM-D-CB5F7DEE": {
       "record_id": "DOM-D-CB5F7DEE",
@@ -24604,8 +24604,8 @@
       "title": "Content & Information Intelligence: etcd-io-etcd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-etcd-io-etcd-learnings-content-information-intelligence-etcd-io-etcd-learnings-c.md",
       "repository": "etcd-io-etcd-learnings",
-      "content_hash": "e67cd62e309de13167d50a70681d01288d119d0eb40039274ef654c9a6a9121a",
-      "created_at": "2026-12-10T01:24:58.875Z"
+      "content_hash": "ca03092b3c23a0494c8b1c7ea71356f9b3df9013fe520262bbbdcfe631511e32",
+      "created_at": "2026-12-12T03:47:10.531Z"
     },
     "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-core-invariants",
@@ -60153,8 +60153,8 @@
       "title": "Research & Knowledge Intelligence: Aleph-Alpha/Bienenelfe-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-aleph-alpha-kolibri-1-research-knowledge-intelligence-aleph-alpha-bienenelfe-.md",
       "repository": "Aleph-Alpha/Bienenelfe-1",
-      "content_hash": "9f4ac9c2e7619b3f75d2ced08180f7af75aa1f08fbf67e4446b091438d71da48",
-      "created_at": "2026-12-11T01:45:34.793Z"
+      "content_hash": "502a8c6e2e9da12fc7e8df407d4ca692e35e866611cfc5dbb2c0c54ae80a3559",
+      "created_at": "2026-12-12T03:46:47.951Z"
     },
     "DOM-D-27420174": {
       "record_id": "DOM-D-27420174",

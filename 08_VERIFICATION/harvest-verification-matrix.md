@@ -18268,3 +18268,6 @@
 | `CYCLE-20261212-3WRH` | `2026-12-12T03:35:35.069Z` | `baidu/Unlimited-OCR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-learnings.md` | Yes (`614e3748...`) |
 | `CYCLE-20261212-44Z0` | `2026-12-12T03:35:45.708Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13594` | Yes (`0a80bd73...`) |
 | `CYCLE-20261212-48E7` | `2026-12-12T03:35:50.143Z` | `sqlpage/SQLPage` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13595` | Yes (`16430f9e...`) |
+| `CYCLE-20261212-IBOW` | `2026-12-12T03:46:47.600Z` | `Aleph-Alpha/Bienenelfe-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1-learnings.md` | Yes (`92dc02dd...`) |
+| `CYCLE-20261212-ICHP` | `2026-12-12T03:46:48.637Z` | `NVIDIA/cuda-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13596` | Yes (`8260402a...`) |
+| `CYCLE-20261212-IMM9` | `2026-12-12T03:47:01.761Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13597` | Yes (`c4b9391d...`) |

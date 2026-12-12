@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T03:36:00.155Z",
+  "last_updated": "2026-12-12T03:47:11.052Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-12T02:59:16.367Z",
@@ -683,7 +683,7 @@
       "staged_for_review": 1
     },
     "etcd-io-etcd-learnings.md": {
-      "processed_at": "2026-12-10T01:24:56.653Z",
+      "processed_at": "2026-12-12T03:47:07.673Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1003,7 +1003,7 @@
       "staged_for_review": 1
     },
     "nvidia-cuda-rust-learnings.md": {
-      "processed_at": "2026-12-09T22:08:39.609Z",
+      "processed_at": "2026-12-12T03:47:05.650Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2423,7 +2423,7 @@
       "staged_for_review": 0
     },
     "hf-aleph-alpha-kolibri-1-learnings.md": {
-      "processed_at": "2026-12-11T01:45:53.973Z",
+      "processed_at": "2026-12-12T03:47:07.011Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4748,7 +4748,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9972,
+  "total_dossiers_evaluated": 9975,
   "total_canonical_promoted": 893,
-  "total_staged_for_review": 7396
+  "total_staged_for_review": 7398
 }
