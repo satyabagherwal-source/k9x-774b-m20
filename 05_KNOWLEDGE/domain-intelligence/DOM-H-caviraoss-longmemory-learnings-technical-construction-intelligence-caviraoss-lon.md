@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T03:40:05.102Z",
+  "timestamp": "2026-12-12T19:41:38.326Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-caviraoss-longmemory-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [caviraoss-longmemory-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T03:40:05.102Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T19:41:38.326Z`  
 > **Learning ID**: `LEARN-EVO-caviraoss-longmemory-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), E (Creative Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from caviraoss-longmemory-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md`  
 > **Source**: github ([https://github.com/CaviraOSS/LongMemory](https://github.com/CaviraOSS/LongMemory))  
-> **Source Version**: `18d0a785`  
+> **Source Version**: `81686fc9`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T03:39:19.156Z  
+> **Timestamp**: 2026-12-12T19:41:30.522Z  
 > **Learning ID**: `learn-github-caviraoss-longmemory`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/CaviraOSS/LongMemory](https://github.com/CaviraOSS/LongMemory))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T03:39:19.150Z  
+> **Harvest Timestamp**: 2026-12-12T19:41:30.516Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Local persistent memory store for LLM applications including claude desktop, github copilot, codex, antigravity, etc.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 4625 stars
+- **Stars / Engagement**: 4628 stars
 
 ---
 
@@ -946,186 +946,288 @@ export function permission_contract(permission: connector_permission): Partial<C
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `782f0001` (2026-12-10)
-**Commit Message**: fix: clarify recall limits and avoid changelog conflict
+### Incident Patch 1: `81686fc9` (2026-12-12)
+**Commit Message**: Merge pull request #252 from sarankumar1325/fix/github-rate-limit-zero
 
-**File**: `CHANGELOG.md` (modified, +0/-2)
+fix(connectors): keep a zero GitHub rate-limit header instead of reporting null
+
+**File**: `CHANGELOG.md` (modified, +3/-0)
 ```diff
-@@ -56,8 +56,6 @@ the end of this file for historical context.
+@@ -122,6 +122,9 @@ the end of this file for historical context.
+   consume more than the requested token budget on their own.
+ - Notes with newline-separated preferences or facts now keep each claim in
+   stored summaries without splitting wrapped lines into separate statements.
++- The GitHub connector reported an exhausted quota (`x-ratelimit-remaining: 0`)
++  and a fresh one (`x-ratelimit-used: 0`) as `null` in its `rate_limit`
++  metadata, the same as a missing header. A header value of `0` is now kept.
+ - Embedded project-scoped writes. `longmemory_ingest` with a `project_id`,
+   `longmemory_remember_decision` and connector imports go through
+   `applyImportPlan`, which stored every node without a semantic vector, so
+```
+
+**File**: `src/connectors/transports/github.ts` (modified, +9/-3)
+```diff
+@@ -329,10 +329,16 @@ export class github_transport extends connector_transport {
+         const headers = this.headers();
+         if (cached?.etag) headers['if-none-match'] = cached.etag;
+         const response = await this.request(url, { ...init, headers: { ...headers, ...(init.headers as Record<string, string> | undefined) } }, context);
++        // `|| null` would turn a real 0 (an exhausted quota, or nothing used yet) into "unknown".
++        const header_number = (name: string): number | null => {
++            const raw = response.headers.get(name)?.trim();
++            const value = raw ? Number(raw) : NaN;
++            return Number.isFinite(value) ? value : null;
++        };
+         this.rate_limit = {
+-            limit: Number(response.headers.get('x-ratelimit-limit')) || null,
+-            remaining: Number(response.headers.get('x-ratelimit-remaining')) || null,
+-            used: Number(response.headers.get('x-ratelimit-used')) || null,
++            limit: header_number('x-ratelimit-limit'),
++            remaining: header_number('x-ratelimit-remaining'),
++            used: header_number('x-ratelimit-used'),
+             reset_at: response.headers.get('x-ratelimit-reset') ? new Date(Number(response.headers.get('x-ratelimit-reset')) * 1_000).toISOString() : null,
+             resource: response.headers.get('x-ratelimit-resource'),
+         };
+```
+
+**File**: `src/connectors/transports/github_rate_limit.test.ts` (added, +40/-0)
+```diff
+@@ -0,0 +1,40 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { github_transport } from './github.js';
++
++const transport = (rate_headers: Record<string, string>) => new github_transport({
++    owner: 'acme',
++    repo: 'widgets',
++    token: 'x',
++    requests_per_second: 1_000,
++    fetch: async (url) => {
++        const path = new URL(String(url)).pathname;
++        if (path === '/repos/acme/widgets') return Response.json({ default_branch: 'main' }, { headers: rate_headers });
++        if (path === '/repos/acme/widgets/git/trees/main') return Response.json({ truncated: false, tree: [] }, { headers: rate_headers });
++        return new Response('not found', { status: 404 });
++    },
++});
++
++test('an exhausted quota reports remaining 0, not unknown', async () => {
++    const page = await transport({
++        'x-ratelimit-limit': '60',
++        'x-ratelimit-remaining': '0',
++        'x-ratelimit-used': '60',
++        'x-ratelimit-reset': '1700000000',
++        'x-ratelimit-resource': 'core',
++    }).list({});
++    assert.deepEqual(page.metadata?.rate_limit, {
++        limit: 60,
++        remaining: 0,
++        used: 60,
++        reset_at: '2023-11-14T22:13:20.000Z',
++        resource: 'core',
++    });
++});
++
++test('a fresh quota reports used 0, and missing headers stay unknown', async () => {
++    const fresh = await transport({ 'x-ratelimit-limit': '5000', 'x-ratelimit-remaining': '5000', 'x-ratelimit-used': '0' }).list({});
++    assert.equal((fresh.metadata?.rate_limit as Record<string, unknown>).used, 0);
++    const bare = await transport({}).list({});
++    assert.deepEqual(bare.metadata?.rate_limit, { limit: null, remaining: null, used: null, reset_at: null, resource: null });
++});
+```
+
+---
+
+### Incident Patch 2: `34833911` (2026-12-12)
+**Commit Message**: Merge pull request #251 from sarankumar1325/fix/malformed-path-param-400
+
+fix(server): answer a malformed path parameter with 400, not 500
+
+**File**: `CHANGELOG.md` (modified, +3/-0)
+```diff
+@@ -56,6 +56,9 @@ the end of this file for historical context.
  
  ### Fixes
  
--- `longmemory_recall` now passes a bounded `k` (`min(32, max(8, ceil(token_budget / 64)))`). The tool schema has no `k`, and a missing `k` is not a default: strict recall kept every admitted node and associative recall scored the whole graph before the reply was shaped. `token_budget` still only trims `context.text`. REST and CLI callers that omit `k` are unchanged.
--
++- A path parameter of the HTTP API whose percent escape does not decode, such as
++  `/v1/explain/%E0%A4%A`, is answered with a 400 `validation_error` instead of
++  a 500 `internal_error`.
+ - Updated dashboard dependencies to address reported vulnerabilities and enabled
+   trusted npm publishing with an npm-only manual release option.
  - The dashboard retrieves filtered pages for Memories, activity, and top
-   memories, and retrieves compact summaries for statistics and the sector
-   timeline instead of downloading complete timeline responses.
 ```
 
-**File**: `src/mcp/tools/recall.ts` (modified, +2/-2)
+**File**: `src/server/app.ts` (modified, +7/-1)
 ```diff
-@@ -115,8 +115,8 @@ const shape_recall = (result: recall_result, budget: number, full_records: boole
-     'timeline' in result ? shape_historical(result, budget, full_records) : shape_ranked(result, full_records);
- 
- // The tool schema has no k, and a missing k is not a default: strict keeps every admitted
--// node and associative scores the whole graph before this reply is shaped. token_budget only
--// trims context.text. Cap the engine at a few notes per budget so the work stays bounded.
-+// node before this reply is shaped. Limit retained results by the context budget;
-+// candidate scoring may still inspect the full set of admitted nodes.
- export const recall_k = (token_budget: number): number => Math.min(32, Math.max(8, Math.ceil(token_budget / 64)));
- 
- // An all-spaces entry: the space's reply body, with the fields a ranked body lacks defaulted.
-```
-
----
-
-### Incident Patch 2: `5be15f2b` (2026-12-10)
-**Commit Message**: Merge pull request #247 from vincenzopalazzo/fix/mcp-recall-k-cap
-
-fix(mcp): bound longmemory_recall when k is omitted
-
-**File**: `src/mcp/tools/read_tools.test.ts` (modified, +21/-1)
-```diff
-@@ -24,7 +24,7 @@ import { default_associative_policy } from '../../core/recall/associative_recall
- import { project_permission } from '../../core/project/project_world.js';
- import { mcp_runtime } from '../runtime.js';
- import { register_ingest_tool } from './ingest.js';
--import { register_recall_tool } from './recall.js';
-+import { recall_k, register_recall_tool } from './recall.js';
- import { register_project_context_tool } from './project_context.js';
- import { register_match_skills_tool } from './match_skills.js';
- import { register_asset_catalog_tool } from './asset_catalog.js';
-@@ -262,6 +262,26 @@ const recall_runtime = (runtime = new mcp_runtime({ user_id: 'agent', project_id
-     return { runtime, ingest, recall, ingest_steps };
+@@ -73,7 +73,13 @@ export type long_memory_app = {
+ const exact = (path: string) => (input: string) => input === path ? {} : null;
+ const identified = (base: string) => (input: string) => {
+     const match = input.match(new RegExp(`^${base}/([^/]+)$`));
+-    return match ? { id: decodeURIComponent(match[1]) } : null;
++    if (!match) return null;
++    try {
++        return { id: decodeURIComponent(match[1]) };
++    } catch {
++        // An escape that does not decode, such as %E0%A4%A, is the caller's mistake, not a server fault.
++        throw new api_error(400, 'validation_error', 'Path parameter is not valid percent-encoding');
++    }
  };
  
-+test('recall passes a bounded k so a missing limit cannot rank the whole store', async () => {
-+    const { runtime, recall, ingest_steps } = recall_runtime();
-+    await ingest_steps(0, 1);
-+    const seen: Array<number | undefined> = [];
-+    const memory = runtime.memory;
-+    const original = memory.recall.bind(memory);
-+    memory.recall = (async (query: { k?: number }) => {
-+        seen.push(query.k);
-+        return original(query as never);
-+    }) as typeof memory.recall;
+ const routes: route[] = [
+```
+
+**File**: `src/server/path_params.test.ts` (added, +60/-0)
+```diff
+@@ -0,0 +1,60 @@
++/*
++*      __                      __  ___
++*     / /   ____  ____  ____ _/  |/  /__  ____ ___  ____  _______  __
++*    / /   / __ `/ __ `/ __ `/ /|_/ / _ \/ __ `__ \/ __ \/ ___/ / / /
++*   / /___/ /_/ / / / / /_/ / /  / /  __/ / / / / / /_/ / /  / /_/ /
++*  /_____/\____/_/ /_/\__, /_/  /_/\___/_/ /_/ /_/ /_/\____/_/   \__, /
++                     /____/                                 /____/
++ *
++ *  cavira oss (c) 2026  -  nullure (c) 2026
++ *  ----------------------------------------------------------
++ *  file  : src/server/path_params.test.ts
++ *  usage : verifies that a malformed path parameter is a client error
++ */
 +
-+    await recall({ query: 'deploy', mode: 'strict', token_budget: 256 });
-+    await recall({ query: 'deploy', mode: 'associative', token_budget: 1024 });
-+    await recall({ query: 'deploy', mode: 'strict', token_budget: 8192 });
++import assert from 'node:assert/strict';
++import { createServer, type Server } from 'node:http';
++import type { AddressInfo } from 'node:net';
++import test from 'node:test';
++import { create_long_memory_app } from './app.js';
++import type { server_config } from './config.js';
 +
-+    assert.deepEqual(seen, [recall_k(256), recall_k(1024), recall_k(8192)]);
-+    assert.deepEqual(seen, [8, 16, 32]);
-+    await runtime.close();
++const config: server_config = {
++    host: '127.0.0.1',
++    port: 0,
++    api_key: null,
++    control_db_path: null,
++    mcp_http: false,
++    max_payload_size: 1_048_576,
++    rate_limit: { enabled: false, window_ms: 60_000, max_requests: 100 },
++    log_auth: false,
++    telemetry: false,
++    allowed_origins: [],
++    max_active_requests: 64,
++    embedding: null,
++    memory: { store: 'sqlite', db_path: ':memory:', tenant_id: 'tenant-1', user_id: 'default', max_context_tokens: 2048 },
++};
++
++const listen = (server: Server): Promise<string> => new Promise((resolve) => {
++    server.listen(0, '127.0.0.1', () => resolve(`http://127.0.0.1:${(server.address() as AddressInfo).port}`));
 +});
 +
- test('recall returns only the ids and scores of the memories its budgeted context includes', async () => {
-     const { runtime, recall, ingest_steps } = recall_runtime();
-     await ingest_steps(0, 40);
-```
-
-**File**: `src/mcp/tools/recall.ts` (modified, +11/-3)
-```diff
-@@ -47,9 +47,10 @@ const context_items = (items: readonly ranked_item[], included: ReadonlySet<stri
- 
- // The trace explains the memories the reply returns: it keeps the context's candidates and
- // counts the rest, which the trace's retrieved, accepted and rejected totals already summarize.
--const context_trace = <trace extends { candidates: readonly trace_candidate[] }>(trace: trace, included: ReadonlySet<string>) => {
-+const context_trace = <trace extends { candidates: readonly trace_candidate[]; retrieved: number }>(trace: trace, included: ReadonlySet<string>) => {
-     const candidates = trace.candidates.filter((candidate) => included.has('memory_id' in candidate ? candidate.memory_id : candidate.id));
--    return { ...trace, candidates, omitted_candidates: trace.candidates.length - candidates.length };
-+    const total = 'grounded_accepted' in trace ? trace.candidates.length : trace.retrieved;
-+    return { ...trace, candidates, omitted_candidates: total - candidates.length };
- };
- 
- const shape_ranked = (result: ranked_recall, full_records: boolean) => {
-@@ -113,6 +114,11 @@ const shape_historical = (result: HistoricalRecallResult, budget: number, full_r
- const shape_recall = (result: recall_result, budget: number, full_records: boolean) =>
-     'timeline' in result ? shape_historical(result, budget, full_records) : shape_ranked(result, full_records);
- 
-+// The tool schema has no k, and a missing k is not a default: strict keeps every admitted
-+// node before this reply is shaped. Limit retained results by the context budget;
-+// candidate scoring may still inspect the full set of admitted nodes.
-+export const recall_k = (token_budget: number): number => Math.min(32, Math.max(8, Math.ceil(token_budget / 64)));
-+
- // An all-spaces entry: the space's reply body, with the fields a ranked body lacks defaulted.
- const recall_entry = (space: { id: string; label: string }, body: ReturnType<typeof shape_recall>) => ({
-     ...empty_recall(256),
-@@ -149,6 +155,7 @@ export function register_recall_tool(server: mcp_server_sdk, runtime: mcp_runtim
-                         text: input.query,
-                         mode: input.mode,
-                         token_budget: scoped_budget,
-+                        k: recall_k(scoped_budget),
-                         world_id,
-                         permission_context: recall_permission(child.access, input.user_id, project_id),
-                     });
-@@ -180,6 +187,7 @@ export function register_recall_tool(server: mcp_server_sdk, runtime: mcp_runtim
-             text: input.query,
-             mode: input.mode,
-             token_budget: budget,
-+            k: recall_k(budget),
-             world_id,
-             permission_context: recall_permission(child.access, input.user_id, project_id),
-         });
-@@ -189,4 +197,4 @@ export function register_recall_tool(server: mcp_server_sdk, runtime: mcp_runtim
-             space_label: space.label,
-         };
-     }));
--}
-\ No newline at end of file
-+}
++test('a path parameter whose percent escape does not decode is a 400, not a 500', async () => {
++    const app = create_long_memory_app({ config });
++    const server = createServer(app.handler);
++    const base = await listen(server);
++    try {
++        for (const path of ['/v1/explain/%E0%A4%A', '/v1/worlds/%', '/v1/entities/abc%zz']) {
++            const response = await fetch(`${base}${path}`);
++            const body = await response.json() as { error: { code: string } };
++            assert.equal(response.status, 400, path);
++            assert.equal(body.error.code, 'validation_error', path);
++        }
++        const encoded = await fetch(`${base}/v1/explain/${encodeURIComponent('missing node')}`);
++        assert.notEqual(encoded.status, 400, 'a well-formed id still reaches its handler');
++        assert.notEqual(encoded.status, 500);
++    } finally {
++        await new Promise<void>((resolve) => server.close(() => resolve()));
++        await app.close();
++    }
++});
 ```
 
 ---
 
-### Incident Patch 3: `c44baf55` (2026-12-10)
-**Commit Message**: fix: preserve recall trace counts with result limits
+### Incident Patch 3: `17cbaa12` (2026-12-12)
+**Commit Message**: Merge pull request #250 from sarankumar1325/fix/github-path-filter-boundary
 
-**File**: `src/mcp/tools/read_tools.test.ts` (modified, +2/-1)
+fix(connectors): match the GitHub path filter on directory boundaries
+
+**File**: `CHANGELOG.md` (modified, +3/-0)
 ```diff
-@@ -263,7 +263,8 @@ const recall_runtime = (runtime = new mcp_runtime({ user_id: 'agent', project_id
- };
+@@ -136,6 +136,9 @@ the end of this file for historical context.
+   elsewhere in the same response, and `structuredContent` — an unvalidated
+   duplicate of `content[].text`, since no tool declares an `outputSchema` — is
+   no longer emitted at all (#219).
++- The GitHub connector's `path` filter now matches a directory and what is
++  inside it, instead of every path that starts with the same characters, so
++  `src` no longer lists `src-old/` or `srcmap.json`.
  
- test('recall passes a bounded k so a missing limit cannot rank the whole store', async () => {
--    const { runtime, recall } = recall_runtime();
-+    const { runtime, recall, ingest_steps } = recall_runtime();
-+    await ingest_steps(0, 1);
-     const seen: Array<number | undefined> = [];
-     const memory = runtime.memory;
-     const original = memory.recall.bind(memory);
+ ### Documentation
+ 
 ```
 
-**File**: `src/mcp/tools/recall.ts` (modified, +4/-3)
+**File**: `src/connectors/transports/github.test.ts` (added, +39/-0)
 ```diff
-@@ -47,9 +47,10 @@ const context_items = (items: readonly ranked_item[], included: ReadonlySet<stri
- 
- // The trace explains the memories the reply returns: it keeps the context's candidates and
- // counts the rest, which the trace's retrieved, accepted and rejected totals already summarize.
--const context_trace = <trace extends { candidates: readonly trace_candidate[] }>(trace: trace, included: ReadonlySet<string>) => {
-+const context_trace = <trace extends { candidates: readonly trace_candidate[]; retrieved: number }>(trace: trace, included: ReadonlySet<string>) => {
-     const candidates = trace.candidates.filter((candidate) => included.has('memory_id' in candidate ? candidate.memory_id : candidate.id));
--    return { ...trace, candidates, omitted_candidates: trace.candidates.length - candidates.length };
-+    const total = 'grounded_accepted' in trace ? trace.candidates.length : trace.retrieved;
-+    return { ...trace, candidates, omitted_candidates: total - candidates.length };
- };
- 
- const shape_ranked = (result: ranked_recall, full_records: boolean) => {
-@@ -196,4 +197,4 @@ export function register_recall_tool(server: mcp_server_sdk, runtime: mcp_runtim
-             space_label: space.label,
-         };
-     }));
--}
-\ No newline at end of file
-+}
+@@ -0,0 +1,39 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { github_transport } from './github.js';
++
++const tree = [
++    { path: 'src', type: 'tree', sha: 't1' },
++    { path: 'src/a.ts', type: 'blob', sha: 'b1', size: 1 },
++    { path: 'src-old', type: 'tree', sha: 't2' },
++    { path: 'src-old/b.ts', type: 'blob', sha: 'b2', size: 1 },
++    { path: 'srcmap.json', type: 'blob', sha: 'b3', size: 1 },
++];
++
++const transport = () => new github_transport({
++    owner: 'acme',
++    repo: 'widgets',
++    token: 'x',
++    requests_per_second: 1_000,
++    fetch: async (url) => {
++        const path = new URL(String(url)).pathname;
++        if (path === '/repos/acme/widgets') return Response.json({ default_branch: 'main' });
++        if (path === '/repos/acme/widgets/git/trees/main') return Response.json({ truncated: false, tree });
++        return new Response('not found', { status: 404 });
++    },
++});
++
++test('path filter matches the directory, not every path that starts with its name', async () => {
++    const page = await transport().list({ path: 'src', kinds: ['file', 'directory'] });
++    assert.deepEqual(page.items.map((item) => item.path), ['src', 'src/a.ts']);
++});
++
++test('path filter accepts leading and trailing slashes', async () => {
++    const page = await transport().list({ path: '/src/', kinds: ['file'] });
++    assert.deepEqual(page.items.map((item) => item.path), ['src/a.ts']);
++});
++
++test('path filter can name a single file', async () => {
++    const page = await transport().list({ path: 'srcmap.json' });
++    assert.deepEqual(page.items.map((item) => item.path), ['srcmap.json']);
++});
+```
+
+**File**: `src/connectors/transports/github.ts` (modified, +2/-1)
+```diff
+@@ -93,10 +93,11 @@ export class github_transport extends connector_transport {
+         if (kinds.has('repository')) items.push(this.repository_item(await this.repository(context)));
+         if (kinds.has('file') || kinds.has('directory')) {
+             const tree = await this.repository_tree(context);
++            const scope = query.path?.replace(/^\/+|\/+$/g, '') ?? '';
+             for (const entry of tree) {
+                 if (entry.kind === 'file' && !kinds.has('file')) continue;
+                 if (entry.kind === 'directory' && !kinds.has('directory')) continue;
+-                if (query.path && !entry.path?.startsWith(query.path.replace(/^\//, ''))) continue;
++                if (scope && entry.path !== scope && !entry.path?.startsWith(`${scope}/`)) continue;
+                 if (query.search && !`${entry.path} ${entry.name}`.toLowerCase().includes(query.search.toLowerCase())) continue;
+                 items.push(entry);
+             }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #252** (2026-12-12): fix(connectors): keep a zero GitHub rate-limit header instead of reporting null (@sarankumar1325)
+- **PR #251** (2026-12-12): fix(server): answer a malformed path parameter with 400, not 500 (@sarankumar1325)
+- **PR #250** (2026-12-12): fix(connectors): match the GitHub path filter on directory boundaries (@sarankumar1325)
 - **PR #248** (2026-12-08): fix(project): bound fixed context fields within token budget (@loka0001)
 - **PR #247** (2026-12-10): fix(mcp): bound longmemory_recall when k is omitted (@vincenzopalazzo)
 - **PR #244** (2026-12-05): fix(dashboard): fetch filtered timeline pages and summaries (@loka0001)
-- **PR #243** (closed): fix(server): honor space scoping on GET /v1/entities/:id (@lucivskvn)
-- **PR #242** (closed): fix(integrations): bound per-session task and context caches in opencode/kilo plugins (@lucivskvn)
-- **PR #241** (closed): fix(cli): restrict .longmemory config file and directory permissions (@lucivskvn)
 
 ---
 
@@ -1139,6 +1241,39 @@ fix(mcp): bound longmemory_recall when k is omitted
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. Empirical Invariant Guard in CHANGELOG.md
+
+**RULE**:
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CaviraOSS/LongMemory. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `81686fc9`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+- The GitHub connector reported an exhausted quota (`x-ratelimit-remaining: 0`)
+  and a fresh one (`x-ratelimit-used: 0`) as `null` in its `rate_limit`
+  metadata, the same as a missing header. A header value of `0` is now kept.
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `81686fc9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

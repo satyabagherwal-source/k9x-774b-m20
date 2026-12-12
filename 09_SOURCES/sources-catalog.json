@@ -12353,10 +12353,10 @@
     "repository": "CaviraOSS/LongMemory",
     "platform": "github",
     "sourceUrl": "https://github.com/CaviraOSS/LongMemory",
-    "sourceVersion": "18d0a785",
+    "sourceVersion": "81686fc9",
     "license": "Apache-2.0",
-    "contentHash": "ec8787040e864d40bff1db1a8a168d8f50028310d3e55a5efc7237e4db0c3a0f",
-    "lastHarvestedAt": "2026-12-11T03:39:20.119Z",
+    "contentHash": "674dc5280c7e4982e3ea9ae2b9d0a5e3f6d22edd2fe6bd53c8deaec46f127925",
+    "lastHarvestedAt": "2026-12-12T19:41:31.903Z",
     "learningId": "learn-github-caviraoss-longmemory"
   },
   "hf-comfy-org-relayvsr": {
@@ -12973,10 +12973,10 @@
     "repository": "xevrion/hatchzip",
     "platform": "github",
     "sourceUrl": "https://github.com/xevrion/hatchzip",
-    "sourceVersion": "b1adeb15",
+    "sourceVersion": "9cb01d59",
     "license": "Apache-2.0",
-    "contentHash": "b7260d72e73114a6546ca110c84222f7f6a9c3dcef55e4fdf9a3b654b530a09c",
-    "lastHarvestedAt": "2026-12-10T11:33:49.603Z",
+    "contentHash": "0a1e400aa921aedbaea0a985eaba04117761c880b7c05602552e128cb6a370d7",
+    "lastHarvestedAt": "2026-12-12T19:41:24.216Z",
     "learningId": "learn-github-xevrion-hatchzip"
   },
   "hf-thejagstudio-tessera-small": {

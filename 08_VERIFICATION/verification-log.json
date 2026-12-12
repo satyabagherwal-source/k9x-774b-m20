@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-RX1H",
-    "timestamp": "2026-12-11T05:30:33.605Z",
-    "repository": "lottie-react-native/lottie-react-native",
-    "learningId": "learn-github-lottie-react-native-lottie-react-native",
-    "contentHash": "ad63c1279115e630a1d36bfe575860669902b5c7b2aba1a368ad2bcc1efb4402",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-S14F",
-    "timestamp": "2026-12-11T05:30:38.895Z",
-    "repository": "projectdiscovery/nuclei",
-    "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "0dfff17c404bf5d381e7fe17c90842f93322517d4caf5b944e99341d8392dba1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-APZB",
     "timestamp": "2026-12-11T05:45:10.919Z",
     "repository": "argmaxinc/whisperkit-coreml",
@@ -7490,6 +7460,36 @@
     "repository": "infiniflow/infinity",
     "learningId": "learn-github-infiniflow-infinity",
     "contentHash": "a366a11ee999dcb69e72061bf2a3b061c016f21b299ba1ecb016d3117c4b1543",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-LYLU",
+    "timestamp": "2026-12-12T19:41:24.210Z",
+    "repository": "xevrion/hatchzip",
+    "learningId": "learn-github-xevrion-hatchzip",
+    "contentHash": "0a1e400aa921aedbaea0a985eaba04117761c880b7c05602552e128cb6a370d7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-M4JD",
+    "timestamp": "2026-12-12T19:41:31.897Z",
+    "repository": "CaviraOSS/LongMemory",
+    "learningId": "learn-github-caviraoss-longmemory",
+    "contentHash": "674dc5280c7e4982e3ea9ae2b9d0a5e3f6d22edd2fe6bd53c8deaec46f127925",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

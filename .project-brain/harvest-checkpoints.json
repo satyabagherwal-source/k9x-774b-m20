@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T19:26:59.615Z",
+  "last_updated": "2026-12-12T19:41:31.916Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -18591,14 +18591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-caviraoss-longmemory",
-      "content_hash": "ec8787040e864d40bff1db1a8a168d8f50028310d3e55a5efc7237e4db0c3a0f",
-      "verified_at": "2026-12-11T03:39:20.131Z",
+      "content_hash": "674dc5280c7e4982e3ea9ae2b9d0a5e3f6d22edd2fe6bd53c8deaec46f127925",
+      "verified_at": "2026-12-12T19:41:31.915Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T03:39:20.131Z"
+      "last_updated": "2026-12-12T19:41:31.915Z"
     },
     "Comfy-Org/RelayVSR": {
       "repository": "Comfy-Org/RelayVSR",
@@ -19551,14 +19551,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-xevrion-hatchzip",
-      "content_hash": "b7260d72e73114a6546ca110c84222f7f6a9c3dcef55e4fdf9a3b654b530a09c",
-      "verified_at": "2026-12-10T11:33:49.613Z",
+      "content_hash": "0a1e400aa921aedbaea0a985eaba04117761c880b7c05602552e128cb6a370d7",
+      "verified_at": "2026-12-12T19:41:24.227Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T11:33:49.613Z"
+      "last_updated": "2026-12-12T19:41:24.227Z"
     },
     "thejagstudio/tessera-small": {
       "repository": "thejagstudio/tessera-small",

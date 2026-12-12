@@ -18529,3 +18529,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-tencent-hy-memory-30b-a3b` | `https://huggingface.co/tencent/Hy-Memory-30B-A3B` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-12T19:26:44.400Z |
 | `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `ee55c32b` | Multi-dimensional audit evidence | 2026-12-12T19:26:46.579Z |
 | `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `d24c9383` | Multi-dimensional audit evidence | 2026-12-12T19:26:59.604Z |
+| `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `9cb01d59` | Multi-dimensional audit evidence | 2026-12-12T19:41:24.216Z |
+| `learn-github-caviraoss-longmemory` | `https://github.com/CaviraOSS/LongMemory` | `81686fc9` | Multi-dimensional audit evidence | 2026-12-12T19:41:31.903Z |

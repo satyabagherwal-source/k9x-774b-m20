@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T19:27:07.033Z",
+  "last_updated": "2026-12-12T19:41:42.651Z",
   "total_records": 3937,
   "domains": {
     "A": {
@@ -33033,8 +33033,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "97eddef7f4a8d532c55d6f0d6a9173f7181d7fbf570a293c0fc8e8323ba9efb2",
-      "created_at": "2026-12-12T13:45:04.800Z"
+      "content_hash": "c3a6cb36c8535b3de9f6216699acac8598cbcea74d5bdcf52bdac4ff893ab9c5",
+      "created_at": "2026-12-12T19:41:42.651Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -41128,8 +41128,8 @@
       "title": "Architecture Intelligence: xevrion/hatchzip Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xevrion-hatchzip-architecture-intelligence-xevrion-hatchzip-core-invariants.md",
       "repository": "xevrion/hatchzip",
-      "content_hash": "7d72a9124ba8a002e58c99a7ea72347c10b5347aefc1829c67ad58ce08a988d3",
-      "created_at": "2026-12-01T02:11:14.371Z"
+      "content_hash": "6110b976d4ac341615d5db32ce49f289a3ddfe97f7d371933a3cb669dead2b3f",
+      "created_at": "2026-12-12T19:41:25.095Z"
     },
     "domain_intelligence-architecture-intelligence-xevrion-hatchzip-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xevrion-hatchzip-learnings-core-invariants",
@@ -41137,8 +41137,8 @@
       "title": "Architecture Intelligence: xevrion-hatchzip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xevrion-hatchzip-learnings-architecture-intelligence-xevrion-hatchzip-learnings-.md",
       "repository": "xevrion-hatchzip-learnings",
-      "content_hash": "0731743911d9a73362c966d77ca671b79e88980fe532fc3df2153f1921f65975",
-      "created_at": "2026-12-01T02:11:30.422Z"
+      "content_hash": "49c148795c983bf672593da6ed31b268a3770d16e4b07c41575529aba5b76bd0",
+      "created_at": "2026-12-12T19:41:37.196Z"
     },
     "domain_intelligence-design-intelligence-abue-ammar-tinycast-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-abue-ammar-tinycast-core-invariants",
@@ -47971,8 +47971,8 @@
       "title": "Technical Construction Intelligence: CaviraOSS/LongMemory Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-caviraoss-longmemory-technical-construction-intelligence-caviraoss-longmemory-co.md",
       "repository": "CaviraOSS/LongMemory",
-      "content_hash": "5aa5af2e713376e0d5a280fb295dcfc6e1d4b1b9e725c4d5f9fee58719491edf",
-      "created_at": "2026-12-11T03:39:20.558Z"
+      "content_hash": "64c7ffa2dc56119dc1d020c0c57f497edf5379bf72a7329a24c78846633c0750",
+      "created_at": "2026-12-12T19:41:32.743Z"
     },
     "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian",
@@ -47980,8 +47980,8 @@
       "title": "Technical Construction Intelligence: caviraoss-longmemory-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-caviraoss-longmemory-learnings-technical-construction-intelligence-caviraoss-lon.md",
       "repository": "caviraoss-longmemory-learnings",
-      "content_hash": "43c0855ff5f1aa9566f44ce3a28398c4e7d4df34640be485d6ef49f10bf522f5",
-      "created_at": "2026-12-11T03:40:05.283Z"
+      "content_hash": "d86320902f9db5f75d3623caa3f4d729c72e37b524600286a23d1a4c5b9fe125",
+      "created_at": "2026-12-12T19:41:38.893Z"
     },
     "DOM-H-82FF7827": {
       "record_id": "DOM-H-82FF7827",

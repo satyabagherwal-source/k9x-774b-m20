@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T11:33:59.898Z",
+  "timestamp": "2026-12-12T19:41:36.624Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-xevrion-hatchzip-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [xevrion-hatchzip-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T11:33:59.898Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T19:41:36.624Z`  
 > **Learning ID**: `LEARN-EVO-xevrion-hatchzip-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md`  
 > **Source**: github ([https://github.com/xevrion/hatchzip](https://github.com/xevrion/hatchzip))  
-> **Source Version**: `b1adeb15`  
+> **Source Version**: `9cb01d59`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T11:33:48.102Z  
+> **Timestamp**: 2026-12-12T19:41:22.250Z  
 > **Learning ID**: `learn-github-xevrion-hatchzip`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/xevrion/hatchzip](https://github.com/xevrion/hatchzip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T11:33:48.096Z  
+> **Harvest Timestamp**: 2026-12-12T19:41:17.837Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: HatchZip is a free, open-source archive extractor for Windows, macOS and Linux that extracts ZIP, 7z, RAR, tar and split archives in place, so it needs free space for the extracted files only. Desktop app and CLI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 3600 stars
+- **Stars / Engagement**: 3664 stars
 
 ---
 
@@ -61,6 +61,978 @@ PROVENANCE_END -->
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: pyproject.toml, Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `android/app/src/debug/java/dev/hatchzip/app/DebugEngine.kt`
+```
+package dev.hatchzip.app
+
+import android.app.Application
+import android.content.Context
+import android.content.Intent
+import android.os.ParcelFileDescriptor
+import dev.hatchzip.app.engine.Engine
+import dev.hatchzip.app.engine.FakeEngine
+import java.io.File
+
+/**
+ * The engine of debug builds, which the screenshot and emulator tests drive.
+ * It lives in src/debug so no release build can ship it; release builds run
+ * the real engine (src/release).
+ */
+internal fun createEngine(app: Application): Engine = FakeEngine(
+    AndroidDescriptors,
+    freeBytes = { freeBytesOverride ?: freeBytesAt(it) },
+    // The records file stands in for the engine's runs/ folder, so a run
+    // outlives the process as it will with the real engine.
+    records = fakeRecords(app),
+)
+
+private fun fakeRecords(context: Context) = File(context.filesDir, "fake-runs.tsv")
+
+/**
+ * Whether FakeEngine's records name a run that is not finished; the last
+ * field of each line is its state. Stands in for the engine's runs/ folder
+ * in the boot receiver, as the records file does for the engine.
+ */
+internal fun hasPausedRun(context: Context): Boolean {
+    val file = fakeRecords(context).takeIf { it.isFile } ?: return false
+    return file.readLines().any { it.isNotBlank() && !it.endsWith("\tFinished") }
+}
+
+/**
+ * The free space the fake reports, when a test set it: the emulator has far
+ * more room than any test archive needs, so an archive that does not fit is
+ * shown by launching with `--el dev.hatchzip.app.FAKE_FREE_BYTES <bytes>`.
+ */
+@Volatile
+private var freeBytesOverride: Long? = null
+
+/** Reads the debug build's test knobs from the intent that started the app. */
+internal fun applyDebugIntent(intent: Intent?) {
+    freeBytesOverride = if (intent?.hasExtra(FAKE_FREE_BYTES) == true) intent.getLongExtra(FAKE_FREE_BYTES, 0) else null
+}
+
+private const val FAKE_FREE_BYTES = "dev.hatchzip.app.FAKE_FREE_BYTES"
+
+/** What the fake engine needs from a raw descriptor, through ParcelFileDescriptor. */
+object AndroidDescriptors : FakeEngine.Descriptors {
+    override fun size(fd: Int): Long {
+        val pfd = ParcelFileDescriptor.adoptFd(fd)
+        // statSize is -1 for anything but a regular file.
+        return pfd.statSize.also { pfd.detachFd() }
+    }
+
+    override fun close(fd: Int) = ParcelFileDescriptor.adoptFd(fd).close()
+}
+
+```
+
+### Core Architecture Module: `android/app/src/debug/java/dev/hatchzip/app/engine/FakeEngine.kt`
+```
+package dev.hatchzip.app.engine
+
+import java.io.File
+import java.net.URLDecoder
+import java.net.URLEncoder
+
+/**
+ * A stand-in for the engine until the JNI bridge exists. It extracts nothing:
+ * a run is a byte counter that advances with the clock. Its numbers (speed,
+ * space needed) are invented and say nothing about the real engine.
+ */
+class FakeEngine(
+    private val descriptors: Descriptors,
+    private val freeBytes: (String) -> Long,
+    private val clock: () -> Long = System::currentTimeMillis,
+    private val bytesPerMilli: Long = 40_000,
+    /** Archives whose runs fail halfway, to show the failed state. */
+    private val failingNames: Set<String> = emptySet(),
+    /**
+     * Where the run records are kept, standing in for the engine's runs/
+     * folder: a run outlives the process, as it will with the real engine.
+     * Null keeps them in memory only.
+     */
+    private val records: File? = null,
+    /** Archives that are encrypted, by name, with the password that opens each. */
+    private val passwords: Map<String, String> = emptyMap(),
+) : Engine {
+    /** What the fake needs from a descriptor; the app passes Android's, tests a map. */
+    interface Descriptors {
+        /** The size of the file behind [fd], or a negative number if it is not a regular file. */
+        fun size(fd: Int): Long
+
+        fun close(fd: Int)
+    }
+
+    private class Archive(val fd: Int, val uri: String, val name: String, val size: Long)
+
+    private class Run(
+        val id: RunId,
+        val uri: String,
+        val name: String,
+        val outputDir: String,
+        val total: Long,
+        val outputTreeUri: String? = null,
+    ) {
+        var state = RunState.Paused
+        var base = 0L
+        var startedAt = 0L
+        var error: EngineError? = null
+    }
+
+    private val lock = Any()
+    private val archives = mutableMapOf<Long, Archive>()
+    private val runs = linkedMapOf<String, Run>()
+    private var nextHandle = 1L
+    private var nextRun = 1L
+    private var savedAt: Long? = null
+
+    init {
+        load()
+    }
+
+    override fun open(
+        fd: Int,
+        documentUri: String,
+        displayName: String,
+        onPrimaryStorage: Boolean,
+    ): EngineResult<OpenedArchive> {
+        val size = descriptors.size(fd)
+        if (size < 0) {
+            descriptors.close(fd)
+            return err(ErrorKind.NotInPlace, "Copy the archive to this phone first")
+        }
+        synchronized(lock) {
+            val handle = ArchiveHandle(nextHandle++)
+            archives[handle.id] = Archive(fd, documentUri, displayName, size)
+            return EngineResult.Ok(OpenedArchive(handle, displayName, size))
+        }
+    }
+
+    override fun plan(archive: ArchiveHandle, outputDir: String, password: String?, otherVolume: Boolean): EngineResult<SpacePlan> {
+        val a = synchronized(lock) { archives[archive.id] } ?: return unknownArchive()
+        passwordRefusal(a, password)?.let { return it }
+        val done = synchronized(lock) { runFor(a.uri)?.let(::doneOf) } ?: 0L
+        val remaining = a.size - done
+        return EngineResult.Ok(
+            SpacePlan(
+                outputDir = outputDirFor(a, outputDir),
+                // In place, the run needs room for about one batch plus the reserve.
+                neededBytes = RESERVE + remaining / 8,
+                freeBytes = freeBytes(outputDir),
+            ),
+        )
+    }
+
+    override fun start(archive: ArchiveHandle, outputDir: String, password: String?, outputTreeUri: String?, otherVolume: Boolean): EngineResult<RunId> = synchronized(lock) {
+        val a = archives[archive.id] ?: return unknownArchive()
+        passwordRefusal(a, password)?.let { return it }
+        val run = runFor(a.uri) ?: Run(RunId("run-${nextRun++}"), a.uri, a.name, outputDirFor(a, outputDir), a.size, outputTreeUri)
+            .also { runs[it.id.id] = it }
+        if (run.state == RunState.Running) return err(ErrorKind.Internal, "This run is already going")
+        run.state = RunState.Running
+        run.error = null
+        run.startedAt = clock()
+        save()
+        EngineResult.Ok(run.id)
+    }
+
+    private fun passwordRefusal(a: Archive, password: String?): EngineResult.Err? {
+        val expected = passwords[a.name] ?: return null
+        return when (password) {
+            null -> err(ErrorKind.PasswordNeeded, "this archive is password protected")
+            expected -> null
+            else -> err(ErrorKind.WrongPassword, "incorrect password")
+        }
+    }
+
+    override fun progress(run: RunId): Progress = synchronized(lock) {
+        val r = runs[run.id] ?: return Progress(
+            RunState.Failed, 0, 0, 0, 0, 0,
+            EngineError(ErrorKind.Internal, "No run ${run.id}"),
+        )
+        val done = doneOf(r)
+        // What a killed process leaves behind: the run as of the last save.
+        if (savedAt.let { it == null || clock() - it >= SAVE_EVERY_MILLIS }) save()
+        val files = filesFor(r.total)
+        Progress(
+            state = r.state,
+            bytesDone = done,
+            bytesTotal = r.total,
+            filesDone = if (r.total == 0L) files else files * done / r.total,
+            filesTotal = files,
+            bytesFreed = done,
+            error = r.error,
+        )
+    }
+
+    override fun cancel(run: RunId) {
+        synchronized(lock) {
+            val r = runs[run.id] ?: return
+            // Settle first: a run that already ended stays finished or failed.
+            r.base = doneOf(r)
+            if (r.state == RunState.Running) r.state = RunState.Paused
+            save()
+        }
+    }
+
+    override fun finish(run: RunId): EngineResult<Unit> = synchronized(lock) {
+        val r = runs[run.id] ?: return err(ErrorKind.Internal, "No run ${run.id}")
+        doneOf(r)
+        if (r.state != RunState.Finished) return err(ErrorKind.Internal, "The run has not finished")
+        runs.remove(run.id)
+        save()
+        EngineResult.Ok(Unit)
+    }
+
+    override fun listRuns(): List<UnfinishedRun> = synchronized(lock) {
+        runs.values.onEach { doneOf(it) }
+            .filter { it.state != RunState.Finished }
+            .map { UnfinishedRun(it.id, it.name, it.uri, it.outputDir, doneOf(it), it.total, outputTreeUri = it.outputTreeUri) }
+    }
+
+    override fun restore(run: RunId): EngineResult<Restored> = synchronized(lock) {
+        val r = runs[run.id] ?: return err(ErrorKind.Internal, "No run ${run.id}")
+        if (r.state == RunState.Running) return err(ErrorKind.Internal, "Pause the run before restoring it")
+        runs.remove(run.id)
+        save()
+        EngineResult.Ok(Restored.Rebuilt)
+    }
+
+    override fun forget(run: RunId): EngineResult<Unit> = synchronized(lock) {
+        val r = runs[run.id] ?: return err(ErrorKind.Internal, "No run ${run.id}")
+        if (r.state == RunState.Running) return err(ErrorKind.Internal, "Pause the run before forgetting it")
+        runs.remove(run.id)
+        save()
+        EngineResult.Ok(Unit)
+    }
+
+    override fun release(archive: ArchiveHandle) {
+        val a = synchronized(lock) { archives.remove(archive.id) } ?: return
+        descriptors.close(a.fd)
+    }
+
+    /** Moves a running run forward to now, settling it as finished or failed. */
+    private fun doneOf(r: Run): Long {
+        if (r.state != RunState.Running) return r.base
+        val elapsed = (clock() - r.startedAt).coerceAtLeast(0)
+        val done = (r.base + elapsed * bytesPerMilli).coerceAtMost(r.total)
+        if (r.name in failingNames && done >= r.total / 2) {
+            r.base = r.total / 2
+            r.state = RunState.Failed
+            r.error = EngineError(ErrorKind.Io, "Could not write to the output folder")
+            return r.base
+        }
+        if (done >= r.total) {
+            r.base = r.total
+            r.state = RunState.Finished
+        }
+        return done
+    }
+
+    /** Writes every run, replacing the file whole so a kill mid-write leaves the old one. Called under [lock]. */
+    private fun save() {
+        val file = records ?: return
+        savedAt = clock()
+        val text = runs.values.joinToString("") { r ->
+            listOf(r.id.id, r.uri, r.name, r.outputDir, r.total.toString(), doneOf(r).toString(), r.state.name, r.outputTreeUri.orEmpty())
+                .joinToString("\t") { URLEncoder.encode(it, "UTF-8") } + "\n"
+        }
+        val tmp = File(file.path + ".tmp")
+        tmp.writeText(text)
+        check(tmp.renameTo(file)) { "Could not save the fake engine's run records" }
+    }
+
+    /** Reads the runs a previous process saved. One that was running when it died is paused where it was saved. */
+    private fun load() {
+        val file = records?.takeIf { it.exists() } ?: return
+        for (line in file.readLines()) {
+            val f = line.split("\t").map { URLDecoder.decode(it, "UTF-8") }
+            if (f.size !in 7..8) continue
+            val r = Run(RunId(f[0]), f[1], f[2], f[3], f[4].toLong(), f.getOrNull(7)?.ifEmpty { null })
+            r.base = f[5].toLong()
+            r.state = RunState.valueOf(f[6]).let { if (it == RunState.Running) RunState.Paused else it }
+            runs[r.id.id] = r
+            f[0].removePrefix("run-").toLongOrNull()?.let { nextRun = maxOf(nextRun, it + 1) }
+        }
+    }
+
+    private fun runFor(uri: String): Run? = runs.values.firstOrNull { it.uri == uri && it.state != RunState.Finished }
+
+    private fun outputDirFor(a: Archive, given: String) = runFor(a.uri)?.outputDir ?: given
+
+    private fun filesFor(total: Long) = (total / (1 shl 20)).coerceAtLeast(1)
+
+    private fun unknownArchive() = err(ErrorKind.Internal, "The archive is no longer open")
+
+    private fun err(kind: ErrorKind, message: String) = EngineResult.Err(EngineError(kind, message))
+
+    companion object {
+        const val RESERVE = 64L shl 20
+
+        private const val SAVE_EVERY_MILLIS = 1_000L
+    }
+}
+
+```
+
+### Core Architecture Module: `android/app/src/main/java/dev/hatchzip/app/engine/Engine.kt`
+```
+package dev.hatchzip.app.engine
+
+/**
+ * What the app asks of the extraction engine.
+ *
+ * Each function maps to one JNI call of the bridge in docs/android.md (open,
+ * plan, start, progress, cancel, finish, list runs, release, plus restore), so
+ * the bridge only has to implement this interface. Every call blocks and none
+ * is called in a tight loop: the app calls them off the main thread and polls
+ * [progress] every 250 ms.
+ */
+interface Engine {
+    /**
+     * Takes ownership of [fd], a descriptor opened read and write on a picked
+     * document, and checks it can be extracted in place. The descriptor is the
+     * engine's from here on, whether this succeeds or not. [documentUri] goes
+     * into the run's record, so the run can be reopened after a restart.
+     * [onPrimaryStorage]: the document is on the phone's own shared storage
+     * (StorageVolume.isPrimary), the only place a new run extracts in place;
+     * anywhere else it keeps the archive.
+     */
+    fun open(
+        fd: Int,
+        documentUri: String,
+        displayName: String,
+        onPrimaryStorage: Boolean = false,
+    ): EngineResult<OpenedArchive>
+
+    /**
+     * The space plan for extracting [archive] into [outputDir]. The app
+     * chooses the folder (OutputFolder); the engine checks it, as session
+     * checks a folder the desktop was given.
+     *
+     * An encrypted archive answers [ErrorKind.PasswordNeeded] without a
+     * [password] and [ErrorKind.WrongPassword] with one that doesn't open it;
+     * the plan proves the password, so a wrong one is caught here.
+     * [otherVolume]: the person chose a folder on another storage volume
+     * than the archive's (StorageVolume), where the archive is kept.
+     */
+    fun plan(
+        archive: ArchiveHandle,
+        outputDir: String,
+        password: String? = null,
+        otherVolume: Boolean = false,
+    ): EngineResult<SpacePlan>
+
+    /**
+     * Starts extracting in place into [outputDir] on the engine's own thread,
+     * or continues an unfinished run, which keeps the folder it started in.
+     * [password] is proved again before anything is written. The engine
+     * never writes it down, so continuing a run after the app was killed
+     * needs it again. [outputTreeUri] is the grant on a folder the person
+     * chose for the output, recorded with the run until it ends; null for
+     * the default folder in Download. [otherVolume] as for [plan].
+     */
+    fun start(
+        archive: ArchiveHandle,
+        outputDir: String,
+        password: String? = null,
+        outputTreeUri: String? = null,
+        otherVolume: Boolean = false,
+    ): EngineResult<RunId>
+
+    /** A snapshot of the run. Cheap; never blocks on the extraction. */
+    fun progress(run: RunId): Progress
+
+    /** Asks the run to stop at the next batch boundary, after the journal commit. */
+    fun cancel(run: RunId)
+
+    /** Ends a finished run: forgets its journal and records. */
+    fun finish(run: RunId): EngineResult<Unit>
+
+    /** Runs with a journal on disk, which the app offers to continue or restore. */
+    fun listRuns(): List<UnfinishedRun>
+
+    /** Turns an unfinished run's archive back into a normal one with what is left in it. */
+    fun restore(run: RunId): EngineResult<Restored>
+
+    /**
+     * Drops a run's progress without its archive. Only for an archive the
+     * person confirmed is gone: what was left of an archive extracted in
+     * place can't be given back after this.
+     */
+    fun forget(run: RunId): EngineResult<Unit>
+
+    /** Closes the archive's descriptor and frees what the engine holds for it. */
+    fun release(archive: ArchiveHandle)
+
+    /**
+     * The volumes of the split set [picked] belongs to, first to last, among
+     * [names], the files in its folder; null for a whole archive. A missing
+     * volume is refused with a message naming it.
+     */
+    fun volumeNames(picked: String, names: List<String>): EngineResult<List<String>?> = EngineResult.Ok(null)
+
+    /**
+     * [open] for a split set found through the folder grant [treeUri]: every
+     * volume, first to last, each descriptor owned by the engine from here on.
+     * A volume found gone has fd -1, which only a run that already emptied it
+     * accepts.
+     */
+    fun openSet(parts: List<SetPart>, treeUri: String, onPrimaryStorage: Boolean = false): EngineResult<OpenedArchive> =
+        EngineResult.Err(EngineError(ErrorKind.Internal, "split archives are not supported by this engine"))
+}
+
+/** A volume of a split set: its descriptor (-1 when gone), document and name. */
+data class SetPart(val fd: Int, val uri: String, val name: String)
+
+/** A volume after the first that a run emptied, deleted by the app while it is still that file. */
+data class EmptiedPart(val uri: String, val inode: Long)
+
+@JvmInline
+value class ArchiveHandle(val id: Long)
+
+@JvmInline
+value class RunId(val id: String)
+
+sealed interface EngineResult<out T> {
+    data class Ok<T>(val value: T) : EngineResult<T>
+
+    data class Err(val error: EngineError) : EngineResult<Nothing>
+}
+
+/**
+ * The core's English message, with a kind the app can act on without reading
+ * it, and for some errors a [detail] the app says in its own language.
+ */
+data class EngineError(val kind: ErrorKind, val message: String, val detail: ErrorDetail? = null)
+
+/** The bridge's typed detail codes (`Detail` in crates/android). */
+sealed interface ErrorDetail {
+    /** [more]: the bytes missing, when known. */
+    data class NoSpace(val more: Long?) : ErrorDetail
+    data object PasswordNeeded : ErrorDetail
+    data object WrongPassword : ErrorDetail
+    /** [name]: the file name of the part that is not there. */
+    data class MissingPart(val name: String) : ErrorDetail
+    /** Damaged, or not an archive at all. */
+    data object Damaged : ErrorDetail
+    data object RefusedName : ErrorDetail
+    data object Unsupported : ErrorDetail
+    /** The bridge sent a kind this app doesn't know: its English is shown alone. */
+    data object UnknownKind : ErrorDetail
+}
+
+enum class ErrorKind {
+    /** A pipe, a cached copy or a read-only document: "Copy the archive to this phone first". */
+    NotInPlace,
+    /** Names Android refuses, links, or anything else refused before the archive is touched. */
+    Refused,
+    NotEnoughSpace,
+    /** The archive no longer matches the run's journal. */
+    Mismatch,
+    Io,
+    Internal,
+    /** The archive is encrypted and no password was given. */
+    PasswordNeeded,
+    /** The password given doesn't open the archive. */
+    WrongPassword,
+}
+
+data class OpenedArchive(
+    val handle: ArchiveHandle,
+    val displayName: String,
+    val sizeBytes: Long,
+)
+
+data class SpacePlan(
+    /** Where the files go, for example /storage/emulated/0/Download/HatchZip/photos. */
+    val outputDir: String,
+    /** What the run needs free, the engine's reserve included. */
+    val neededBytes: Long,
+    val freeBytes: Long,
+    /** One large solid block can only be freed once it is fully out. */
+    val solidBlockBound: Boolean = false,
+    /** A compressed stream on storage that cannot punch holes stays whole until the end. */
+    val archiveKeptWhole: Boolean = false,
+    /** The first names Android refuses; when not empty, nothing can be extracted. */
+    val refusedNames: List<String> = emptyList(),
+    /**
+     * The output folder is on another volume than the archive (an SD card),
+     * where cutting the archive frees nothing: it is kept, and the space
+     * needed is for every file.
+     */
+    val keptForOtherVolume: Boolean = false,
+    /** How many names shared storage refuses and the run changes to ones it takes. */
+    val renamedCount: Int = 0,
+    /** The first of those, as the archive names them and as they come out. */
+    val renamedNames: List<RenamedName> = emptyList(),
+) {
+    val fits: Boolean get() = refusedNames.isEmpty() && neededBytes <= freeBytes
+
+    val shortBy: Long get() = (neededBytes - freeBytes).coerceAtLeast(0)
+}
+
+/** A path as the archive names it, and the path it is extracted at. */
+data class RenamedName(val from: String, val to: String)
+
+enum class RunState { Running, Paused, Finished, Failed }
+
+data class Progress(
+    val state: RunState,
+    val bytesDone: Long,
+    val bytesTotal: Long,
+    val filesDone: Long,
+    val filesTotal: Long,
+    val bytesFreed: Long,
+    val error: EngineError? = null,
+    /**
+     * The run finished in place and the archive is empty. The app deletes
+     * the document, then calls [Engine.finish].
+     */
+    val archiveEmptied: Boolean = false,
+    /** The emptied archive's file number, which the document must still have to be deleted. */
+    val archiveInode: Long = 0,
+    /**
+     * The run finished in place past its last commit, and the document still
+     * holds bytes it did not cut. It is not an archive any more, but nothing
+     * tells it from another file closely enough to delete it.
+     */
+    val archiveLeft: Boolean = false,
+    /** For a split set extracted in place, the volumes after the first the run has emptied so far. */
+    val partsEmptied: List<EmptiedPart> = emptyList(),
+) {
+    val fraction: Float
+        get() = if (bytesTotal <= 0) 0f else (bytesDone.toDouble() / bytesTotal).toFloat().coerceIn(0f, 1f)
+}
+
+data class UnfinishedRun(
+    val run: RunId,
+    val displayName: String,
+    /** The persisted SAF grant the run continues through. */
+    val documentUri: String,
+    val outputDir: String,
+    val bytesDone: Long,
+    val bytesTotal: Long,
+    /**
+     * The run finished, or never began, and the app stopped before it forgot
+     * it: all that is left is [Engine.finish]. Not offered to continue or
+     * restore.
+     */
+    val finished: Boolean = false,
+    /** False for a [finished] run that never began: the app was stopped before anything was changed. */
+    val started: Boolean = true,
+    /** The run was to cut its archive, so it can't be given up without asking, and a finished one may have left an empty document. */
+    val inPlace: Bo
+```
+
+### Core Architecture Module: `android/app/src/main/java/dev/hatchzip/app/engine/Native.kt`
+```
+package dev.hatchzip.app.engine
+
+/**
+ * The external functions of libhatchzip_android.so (crates/android). Each
+ * returns JSON, `{"ok": value}` or `{"err": {"kind", "message"}}`, which
+ * [NativeEngine] reads; nothing else calls these.
+ */
+internal object Native {
+    init {
+        System.loadLibrary("hatchzip_android")
+    }
+
+    /** Names the folder for run records. Only the first call counts. */
+    @JvmStatic external fun init(stateDir: String): String
+
+    /** Takes ownership of [fd], also when it refuses it. */
+    @JvmStatic external fun open(fd: Int, documentUri: String, displayName: String, onPrimaryStorage: Boolean): String
+
+    /** [password] is "" for none. */
+    @JvmStatic external fun plan(handle: Long, outputDir: String, password: String, otherVolume: Boolean): String
+
+    /** [password] and [outputTree] are "" for none. */
+    @JvmStatic external fun start(handle: Long, outputDir: String, password: String, outputTree: String, otherVolume: Boolean): String
+
+    @JvmStatic external fun progress(run: String): String
+
+    @JvmStatic external fun cancel(run: String): String
+
+    @JvmStatic external fun finish(run: String): String
+
+    @JvmStatic external fun listRuns(): String
+
+    @JvmStatic external fun restore(run: String): String
+
+    @JvmStatic external fun forget(run: String): String
+
+    @JvmStatic external fun release(handle: Long): String
+
+    /** Takes ownership of every descriptor in [parts], a JSON list of `{"fd", "uri", "name"}`. */
+    @JvmStatic external fun openSet(parts: String, treeUri: String, onPrimaryStorage: Boolean): String
+
+    /** [names] is a JSON list of the file names in the picked document's folder. */
+    @JvmStatic external fun volumeNames(picked: String, names: String): String
+}
+
+```
+
+### Core Architecture Module: `android/app/src/main/java/dev/hatchzip/app/engine/NativeEngine.kt`
+```
+package dev.hatchzip.app.engine
+
+import android.os.ParcelFileDescriptor
+import org.json.JSONArray
+import org.json.JSONObject
+
+/**
+ * The real engine, through the JNI bridge (crates/android). Every call
+ * blocks: the app makes them off the main thread, as [Engine] says.
+ *
+ * [calls] is the native library; tests give it canned answers.
+ */
+class NativeEngine internal constructor(private val calls: Calls) : Engine {
+    /**
+     * Run records go in [stateDir], a folder of the app's own. Throws
+     * IllegalStateException when the library can't be loaded or set up.
+     */
+    constructor(stateDir: String) : this(LibraryCalls) {
+        call({ calls.init(stateDir) }) { }.let { if (it is EngineResult.Err) error(it.error.message) }
+    }
+
+    /** The functions of [Native], as an interface tests can stand in for. */
+    internal interface Calls {
+        fun init(stateDir: String): String
+        fun open(fd: Int, documentUri: String, displayName: String, onPrimaryStorage: Boolean): String
+        fun plan(handle: Long, outputDir: String, password: String, otherVolume: Boolean): String
+        fun start(handle: Long, outputDir: String, password: String, outputTree: String, otherVolume: Boolean): String
+        fun progress(run: String): String
+        fun cancel(run: String): String
+        fun finish(run: String): String
+        fun listRuns(): String
+        fun restore(run: String): String
+        fun forget(run: String): String
+        fun release(handle: Long): String
+        fun openSet(parts: String, treeUri: String, onPrimaryStorage: Boolean): String = error("unused")
+        fun volumeNames(picked: String, names: String): String = error("unused")
+
+        /** Closes a descriptor the library never received. */
+        fun closeUnopened(fd: Int)
+    }
+
+    private object LibraryCalls : Calls {
+        override fun init(stateDir: String) = Native.init(stateDir)
+        override fun open(fd: Int, documentUri: String, displayName: String, onPrimaryStorage: Boolean) =
+            Native.open(fd, documentUri, displayName, onPrimaryStorage)
+        override fun plan(handle: Long, outputDir: String, password: String, otherVolume: Boolean) = Native.plan(handle, outputDir, password, otherVolume)
+        override fun start(handle: Long, outputDir: String, password: String, outputTree: String, otherVolume: Boolean) =
+            Native.start(handle, outputDir, password, outputTree, otherVolume)
+        override fun progress(run: String) = Native.progress(run)
+        override fun cancel(run: String) = Native.cancel(run)
+        override fun finish(run: String) = Native.finish(run)
+        override fun listRuns() = Native.listRuns()
+        override fun restore(run: String) = Native.restore(run)
+        override fun forget(run: String) = Native.forget(run)
+        override fun release(handle: Long) = Native.release(handle)
+        override fun openSet(parts: String, treeUri: String, onPrimaryStorage: Boolean) =
+            Native.openSet(parts, treeUri, onPrimaryStorage)
+        override fun volumeNames(picked: String, names: String) = Native.volumeNames(picked, names)
+        override fun closeUnopened(fd: Int) = ParcelFileDescriptor.adoptFd(fd).close()
+    }
+
+    override fun open(
+        fd: Int,
+        documentUri: String,
+        displayName: String,
+        onPrimaryStorage: Boolean,
+    ): EngineResult<OpenedArchive> =
+        call({
+            try {
+                calls.open(fd, documentUri, displayName, onPrimaryStorage)
+            } catch (e: LinkageError) {
+                // The library never ran, so the descriptor is still ours to close.
+                calls.closeUnopened(fd)
+                throw e
+            }
+        }) { ok ->
+            val o = ok as JSONObject
+            OpenedArchive(ArchiveHandle(o.getLong("handle")), displayName, o.getLong("size"))
+        }
+
+    override fun openSet(parts: List<SetPart>, treeUri: String, onPrimaryStorage: Boolean): EngineResult<OpenedArchive> {
+        val json = JSONArray(parts.map { JSONObject().put("fd", it.fd).put("uri", it.uri).put("name", it.name) }).toString()
+        return call({
+            try {
+                calls.openSet(json, treeUri, onPrimaryStorage)
+            } catch (e: LinkageError) {
+                parts.filter { it.fd >= 0 }.forEach { calls.closeUnopened(it.fd) }
+                throw e
+            }
+        }) { ok ->
+            val o = ok as JSONObject
+            OpenedArchive(ArchiveHandle(o.getLong("handle")), parts.first().name, o.getLong("size"))
+        }
+    }
+
+    override fun volumeNames(picked: String, names: List<String>): EngineResult<List<String>?> =
+        call({ calls.volumeNames(picked, JSONArray(names).toString()) }) { ok ->
+            if (ok == JSONObject.NULL) null else (ok as JSONArray).strings()
+        }
+
+    override fun plan(archive: ArchiveHandle, outputDir: String, password: String?, otherVolume: Boolean): EngineResult<SpacePlan> =
+        call({ calls.plan(archive.id, outputDir, password.orEmpty(), otherVolume) }) { ok ->
+            val o = ok as JSONObject
+            SpacePlan(
+                outputDir = o.getString("outputDir"),
+                neededBytes = o.getLong("needed"),
+                freeBytes = o.getLong("free"),
+                solidBlockBound = o.getBoolean("solidBlockBound"),
+                archiveKeptWhole = o.getBoolean("archiveKeptWhole"),
+                refusedNames = o.getJSONArray("refusedNames").strings(),
+                keptForOtherVolume = o.optBoolean("keptForOtherVolume", false),
+                renamedCount = o.getInt("renamedCount"),
+                renamedNames = o.getJSONArray("renamedNames").objects().map {
+                    RenamedName(it.getString("from"), it.getString("to"))
+                },
+            )
+        }
+
+    override fun start(archive: ArchiveHandle, outputDir: String, password: String?, outputTreeUri: String?, otherVolume: Boolean): EngineResult<RunId> =
+        call({ calls.start(archive.id, outputDir, password.orEmpty(), outputTreeUri.orEmpty(), otherVolume) }) { ok -> RunId(ok as String) }
+
+    override fun progress(run: RunId): Progress =
+        when (val r = call({ calls.progress(run.id) }) { ok -> progressOf(ok as JSONObject) }) {
+            is EngineResult.Ok -> r.value
+            is EngineResult.Err -> Progress(RunState.Failed, 0, 0, 0, 0, 0, r.error)
+        }
+
+    override fun cancel(run: RunId) {
+        call({ calls.cancel(run.id) }) { }
+    }
+
+    override fun finish(run: RunId): EngineResult<Unit> = call({ calls.finish(run.id) }) { }
+
+    override fun listRuns(): List<UnfinishedRun> =
+        when (val r = call({ calls.listRuns() }) { ok -> (ok as JSONArray).objects().map(::unfinishedOf) }) {
+            is EngineResult.Ok -> r.value
+            is EngineResult.Err -> emptyList()
+        }
+
+    override fun restore(run: RunId): EngineResult<Restored> =
+        call({ calls.restore(run.id) }) { ok -> Restored.valueOf(ok as String) }
+
+    override fun forget(run: RunId): EngineResult<Unit> = call({ calls.forget(run.id) }) { }
+
+    override fun release(archive: ArchiveHandle) {
+        call({ calls.release(archive.id) }) { }
+    }
+
+    /**
+     * Makes a native call and reads its answer. A malformed answer, an
+     * exception thrown from the library (a panic caught on the Rust side) or
+     * a library that failed to load becomes an internal error instead of
+     * crashing the app.
+     */
+    private fun <T> call(native: () -> String?, read: (Any) -> T): EngineResult<T> {
+        val text = try {
+            native()
+        } catch (e: RuntimeException) {
+            return internal(e.message ?: e.toString())
+        } catch (e: LinkageError) {
+            return internal("The engine could not be loaded: ${e.message ?: e}")
+        } ?: return internal("The engine gave no answer")
+        return try {
+            val o = JSONObject(text)
+            if (o.has("err")) {
+                EngineResult.Err(errorOf(o.getJSONObject("err")))
+            } else {
+                EngineResult.Ok(read(o.get("ok")))
+            }
+        } catch (e: RuntimeException) {
+            // JSONException, or a value of an unexpected type.
+            internal("The engine's answer could not be read: ${e.message ?: e}")
+        }
+    }
+
+    private fun internal(message: String) = EngineResult.Err(EngineError(ErrorKind.Internal, message))
+
+    private fun kindOf(name: String) = ErrorKind.entries.firstOrNull { it.name == name } ?: ErrorKind.Internal
+
+    private fun errorOf(o: JSONObject) =
+        o.getString("kind").let { kind ->
+            val known = ErrorKind.entries.any { it.name == kind }
+            val detail = if (known) o.optJSONObject("detail")?.let(::detailOf) else ErrorDetail.UnknownKind
+            EngineError(kindOf(kind), o.getString("message"), detail)
+        }
+
+    /** A code this app doesn't know gives no detail: the English message is shown alone. */
+    private fun detailOf(o: JSONObject): ErrorDetail? = when (o.optString("code")) {
+        "noSpace" -> ErrorDetail.NoSpace(if (o.isNull("more")) null else o.getLong("more"))
+        "passwordNeeded" -> ErrorDetail.PasswordNeeded
+        "wrongPassword" -> ErrorDetail.WrongPassword
+        "missingPart" -> ErrorDetail.MissingPart(o.optString("name"))
+        "damaged" -> ErrorDetail.Damaged
+        "refusedName" -> ErrorDetail.RefusedName
+        "unsupported" -> ErrorDetail.Unsupported
+        else -> null
+    }
+
+    private fun progressOf(o: JSONObject) = Progress(
+        // A state this app doesn't know is treated as an end it can't use.
+        state = o.getString("state").let { s -> RunState.entries.firstOrNull { it.name == s } } ?: RunState.Failed,
+        bytesDone = o.getLong("bytesDone"),
+        bytesTotal = o.getLong("bytesTotal"),
+        filesDone = o.getLong("filesDone"),
+        filesTotal = o.getLong("filesTotal"),
+        bytesFreed = o.getLong("bytesFreed"),
+        error = if (o.isNull("error")) null else errorOf(o.getJSONObject("error")),
+        archi
+```
+
+### Core Architecture Module: `android/app/src/release/java/dev/hatchzip/app/ReleaseEngine.kt`
+```
+package dev.hatchzip.app
+
+import android.app.Application
+import android.content.Context
+import android.content.Intent
+import dev.hatchzip.app.engine.Engine
+import dev.hatchzip.app.engine.NativeEngine
+import java.io.File
+
+/**
+ * The engine of release builds: the real one, through the JNI bridge. Run
+ * records go in the app's no-backup folder, since a journal restored onto
+ * another phone would describe files that are not there.
+ */
+internal fun createEngine(app: Application): Engine =
+    NativeEngine(stateDir(app).path)
+
+private fun stateDir(context: Context) = File(context.noBackupFilesDir, "state")
+
+/** Whether a run is waiting to be continued or restored, without loading the engine. */
+internal fun hasPausedRun(context: Context): Boolean = PausedRuns.anyIn(File(stateDir(context), "runs"))
+
+/** Release builds have no test knobs; debug builds read them here (src/debug). */
+@Suppress("UNUSED_PARAMETER")
+internal fun applyDebugIntent(intent: Intent?) = Unit
+
+```
+
+### Core Architecture Module: `crates/core/examples/held_drive.rs`
+```
+//! Extracts an archive the way a front end that is handed an open file does
+//! (Android's picked documents): it opens `<archive>`, renames it to
+//! `<moved-to>` at once, and extracts it through `session::open_held`, so no
+//! step can reach it by its old name. Its progress files go in
+//! `<progress folder>`, where no extraction by path looks. Run again, it
+//! opens `<moved-to>` and goes on with the extraction in the progress folder,
+//! which takes it up only if `<moved-to>` is the file it began on.
+//!
+//! The archive is kept unless `--in-place` is given; a run taken up goes on
+//! as it began, whatever is given.
+//!
+//! For `.claude/skills/verify/bin/hatchzip-ctl`, on archives it generated.
+//! Prints one JSON line saying how it went: `"state"` is `fresh`, `resumed`
+//! or `finished` (the run had got past its last commit).
+//!
+//! ```sh
+//! held_drive <archive> <moved-to> <progress folder> <output folder> [--in-place]
+//! ```
+
+use std::fs::{self, OpenOptions};
+use std::path::PathBuf;
+use std::sync::Arc;
+use std::sync::atomic::AtomicBool;
+
+use anyhow::{Context, Result, bail, ensure};
+use hatchzip_core::archive::storage::Reads;
+use hatchzip_core::engine::{Outcome, Progress, Run};
+use hatchzip_core::journal::Paths;
+use hatchzip_core::session::{self, Output, State};
+
+fn main() {
+    match drive() {
+        Ok(state) => println!("{{\"ok\":true,\"state\":\"{state}\"}}"),
+        Err(e) => {
+            let error = format!("{e:#}").replace('\\', "\\\\").replace('"', "\\\"");
+            println!("{{\"ok\":false,\"error\":\"{error}\"}}");
+            std::process::exit(1);
+        }
+    }
+}
+
+fn drive() -> Result<&'static str> {
+    let mut args: Vec<PathBuf> = std::env::args_os().skip(1).map(PathBuf::from).collect();
+    let in_place = args.last().is_some_and(|a| a.as_os_str() == "--in-place");
+    if in_place {
+        args.pop();
+    }
+    let [name, moved, progress, out] = args.as_slice() else {
+        bail!(
+            "usage: held_drive <archive> <moved-to> <progress folder> <output folder> [--in-place]"
+        );
+    };
+    let open = |p: &PathBuf| {
+        OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(p)
+            .with_context(|| format!("opening {}", p.display()))
+    };
+    let file = if moved.exists() {
+        open(moved)?
+    } else {
+        let file = open(name)?;
+        fs::rename(name, moved).context("renaming the open archive away")?;
+        file
+    };
+    fs::create_dir_all(progress).context("creating the progress folder")?;
+    let paths = Paths::held(name, progress);
+    let reads = Arc::new(Reads::default());
+    let state = session::open_held(
+        &file,
+        name,
+        &paths,
+        Output::Named(out.clone()),
+        None,
+        true,
+        None,
+        &reads,
+    )?;
+    let (job, journal, how) = match state {
+        State::Fresh(job, out) => {
+            let keep = !in_place;
+            ensure!(session::plan(&job, &out, false, 0, keep)?.fits, "no room");
+            let journal = session::begin(&job, &paths, out, keep, None)?;
+            (job, journal, "fresh")
+        }
+        State::Resume(job, journal) => {
+            session::clear_uncommitted(&job, &journal.output)?;
+            (job, journal, "resumed")
+        }
+        State::Orphan(mut journal) => {
+            hatchzip_core::engine::finish_orphaned(&mut journal, &paths)?;
+            return Ok("finished");
+        }
+    };
+    let stop = AtomicBool::new(false);
+    let run = Run {
+        job,
+        journal,
+        paths,
+        stop: &stop,
+        progress: Progress {
+            on_bytes: Box::new(|_| {}),
+            on_commit: Box::new(|_| {}),
+        },
+        keep_free: 0,
+    };
+    match run.execute()? {
+        Outcome::Finished(_) => Ok(how),
+        Outcome::Paused => bail!("paused"),
+    }
+}
+
+```
 
 ### Core Architecture Module: `crates/core/src/archive/bound_volume.rs`
 ```
@@ -152,6 +1124,41 @@ impl VolumeBinding {
         }
         check_link_count(file)?;
         Ok(true)
+    }
+
+    /// Whether `file` is the volume itself, cut to nothing by the run.
+    /// Nothing is left to compare, so it is known by its identity, and
+    /// removing an empty file loses no data.
+    /// A file whose identity can't be read is not taken for the volume.
+    pub(crate) fn emptied(&self, file: &File) -> io::Result<bool> {
+        Ok(file.metadata()?.len() == 0
+            && platform::file_id(file).is_ok_and(|id| id == self.id)
+            && platform::file_link_count(file)? == 1)
+    }
+
+    /// The most of a file's start a binding looks at.
+    pub(crate) const SAMPLED: usize = SAMPLE_LEN;
+
+    /// [`Self::matches`] on the first bytes of a file, read already: those
+    /// still as they were when this was captured, up to [`Self::SAMPLED`].
+    /// Links are not looked at.
+    pub(crate) fn matches_start(&self, start: &[u8]) -> bool {
+        if start.is_empty() || !(1..=PREFIX_LEN).contains(&self.prefix.len()) {
+            return false;
+        }
+        let count = start.len().min(self.prefix.len());
+        if !self.prefix.starts_with(&start[..count]) {
+            return false;
+        }
+        match self
+            .fingerprints
+            .iter()
+            .rev()
+            .find(|f| f.len <= start.len())
+        {
+            Some(f) => <[u8; 32]>::from(Sha256::digest(&start[..f.len])) == f.sha256,
+            None => !self.fingerprints.is_empty(),
+        }
     }
 
     fn check_fingerprint(&self, file: &File, available: u64) -> io::Result<bool> {
@@ -259,8 +1266,50 @@ mod tests {
         destination.set_len(20 * 1024).unwrap();
         assert!(binding.matches(destination, u64::MAX).unwrap());
     }
-}
 
+    /// Bytes that differ at every offset, so a change anywhere shows.
+    fn varied(len: usize) -> Vec<u8> {
+        (0..len).map(|i| (i * 31 % 251) as u8).collect()
+    }
+
+    fn file_with(bytes: &[u8]) -> tempfile::NamedTempFile {
+        let named = tempfile::NamedTempFile::new().unwrap();
+        named.as_file().write_all(bytes).unwrap();
+        named
+    }
+
+    /// A new run reads the binding back from the journal, without what an
+    /// earlier run learned about the file.
+    fn reloaded(binding: &VolumeBinding) -> VolumeBinding {
+        serde_json::from_slice(&serde_json::to_vec(binding).unwrap()).unwrap()
+    }
+
+    #[test]
+    fn a_truncated_volume_matches_on_the_fingerprints_that_still_fit() {
+        let data = varied(SAMPLE_LEN);
+        let original = file_with(&data);
+        let file = original.as_file();
+        let binding = VolumeBinding::capture(file).unwrap();
+        assert!(binding.fingerprints.len() > 2);
+
+        // Between two checkpoints, and below the first one, which leaves
+        // only the recorded prefix to compare.
+        for cut in [SAMPLE_LEN as u64 - 1, 1000, 129, 100, PREFIX_LEN as u64, 1] {
+            file.set_len(cut).unwrap();
+            assert!(binding.matches(file, u64::MAX).unwrap(), "cut to {cut}");
+            assert!(reloaded(&binding).matches(file, u64::MAX).unwrap());
+        }
+    }
+
+    #[test]
+    fn a_volume_with_a_new_id_is_recognized_by_its_bytes() {
+        let data = varied(SAMPLE_LEN * 2);
+        let original = file_with(&data);
+        let binding = reloaded(&VolumeBinding::capture(original.as_file()).unwrap());
+
+        // As a filesystem that renumbers files on remount would show it: the
+        // same bytes, already cut by the run, under another ID.
+        for cut in
 ```
 
 ### Core Architecture Module: `crates/core/src/archive/fixtures/7z/generate.py`
@@ -565,1903 +1614,6 @@ if __name__ == "__main__":
 
 ```
 
-### Core Architecture Module: `crates/core/src/archive/lzma2.rs`
-```
-//! LZMA2 chunk headers, followed without decoding anything.
-//!
-//! An LZMA2 stream is a list of chunks and a zero byte. Every chunk's header
-//! gives its packed and unpacked length, so the list can be followed without
-//! decoding. A chunk that resets the dictionary borrows nothing from the
-//! output before it: a fresh decoder started there gives the bytes one that
-//! came from the stream's start would give. Those chunks are the only places
-//! inside a 7z solid block where decoding can restart with nothing saved,
-//! and [`map`] finds them. It only reads.
-//!
-//! The headers lie a chunk apart, 64 KiB of packed data at most, so reaching
-//! them all means reading about as much as the stream holds, whichever way
-//! it is read. [`map`] reads the stream once, front to back, and a
-//! [`Budget`] can end the walk early; the [`Map`] then says how far it got.
-//!
-//! The bytes come from an archive nobody vouches for. Sizes are added with
-//! checks, the [`Budget`] caps how many headers are followed, and the points
-//! kept in memory are capped as well.
-
-use std::fmt;
-use std::io::{self, Read, Seek, SeekFrom};
-
-/// The most chunk headers one [`Budget`] covers. A chunk holds at most 2 MiB
-/// of output and 64 KiB packed, so this covers at most 256 GiB of packed
-/// data; 7-Zip 26.05 wrote a chunk per 48 KB of data that does not compress,
-/// about 200 GB in all. A stream of the smallest chunks the format allows
-/// reaches it in 16 MiB, which is what it is for.
-pub const MAX_CHUNKS: u64 = 1 << 22;
-
-/// The most restart points kept for one stream: 16 MiB of them. Left to
-/// choose the spacing, 7-Zip 26.05 put them 1 MiB of output apart at its
-/// lowest level and 128 MiB apart at its default.
-pub const MAX_POINTS: usize = 1 << 20;
-
-/// How much work a walk may do: how many more chunk headers may be read,
-/// and a question asked before every read of the archive that ends the walk
-/// when the answer is yes. One budget is shared by every stream of an
-/// archive, so many blocks cannot multiply the work.
-pub struct Budget<'a> {
-    chunks: u64,
-    stop: &'a dyn Fn() -> bool,
-}
-
-impl Default for Budget<'_> {
-    fn default() -> Self {
-        Self::of(MAX_CHUNKS)
-    }
-}
-
-impl<'a> Budget<'a> {
-    pub fn of(chunks: u64) -> Self {
-        Self {
-            chunks,
-            stop: &|| false,
-        }
-    }
-
-    /// Ends the walk once `stop` answers yes: a time limit, or a caller that
-    /// no longer wants the answer. It is asked before each read, of
-    /// [`WINDOW`] bytes at most, and a read under way is not interrupted.
-    pub fn until(self, stop: &'a dyn Fn() -> bool) -> Self {
-        Self { stop, ..self }
-    }
-
-    fn take(&mut self) -> bool {
-        match self.chunks.checked_sub(1) {
-            Some(left) => {
-                self.chunks = left;
-                true
-            }
-            None => false,
-        }
-    }
-}
-
-/// A chunk that resets the dictionary, other than the one a stream starts
-/// with. Both offsets count from the stream's start.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Point {
-    /// Where the chunk's control byte lies in the packed stream.
-    pub packed: u64,
-    /// Where its output begins in the stream's output.
-    pub output: u64,
-}
-
-#[derive(Debug, PartialEq, Eq)]
-pub struct Map {
-    /// In stream order. Empty when the only dictionary reset is the one at
-    /// the start, which every stream has.
-    pub points: Vec<Point>,
-    pub chunks: u64,
-    pub packed_len: u64,
-    pub output_len: u64,
-    /// The output of the chunks that were followed, counted from the
-    /// stream's start: `output_len` for a complete map.
-    pub output_seen: u64,
-    /// Whether the walk reached the stream's end. If the [`Budget`] ended
-    /// it before that, `points` and `chunks` cover `output_seen` bytes of
-    /// output and nothing is known about the rest, not even that it is a
-    /// valid stream.
-    pub complete: bool,
-}
-
-impl Map {
-    /// The longest stretch of output that must be decoded in one go: between
-    /// two neighbouring points, before the earliest one, or after the last
-    /// one. For a map that is not complete this covers only what was seen,
-    /// so the stream's longest stretch is this or longer.
-    pub fn widest(&self) -> u64 {
-        let mut from = 0;
-        let mut widest = 0;
-        for end in self
-            .points
-            .iter()
-            .map(|p| p.output)
-            .chain([self.output_seen])
-        {
-            widest = widest.max(end.saturating_sub(from));
-            from = end;
-        }
-        widest
-    }
-}
-
-#[derive(Debug)]
-pub enum Error {
-    /// The archive could not be read.
-    Read(io::Error),
-    /// The bytes are not an LZMA2 stream of the length and output given.
-    Invalid(&'static str),
-    /// More chunks or restart points than are followed.
-    TooLong,
-}
-
-impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Error::Read(e) => write!(f, "reading the LZMA2 chunk headers: {e}"),
-            Error::Invalid(what) => write!(f, "the LZMA2 data is not valid: {what}"),
-            Error::TooLong => f.write_str("the LZMA2 data has more chunks than are followed"),
-        }
-    }
-}
-
-impl std::error::Error for Error {}
-
-/// The dictionary size a 7z LZMA2 coder's property byte names, as the xz
-/// format defines it: one bit of mantissa, five of exponent.
-pub fn dict_size(props: u8) -> Option<u32> {
-    match u32::from(props) {
-        40 => Some(u32::MAX),
-        bits @ 0..40 => Some((2 | (bits & 1)) << (bits / 2 + 11)),
-        _ => None,
-    }
-}
-
-/// Whether a chunk's LZMA properties byte (`lc`, `lp`, `pb`) is one an LZMA2
-/// decoder accepts: `lc + lp` may not exceed 4.
-fn props_valid(props: u8) -> bool {
-    if props > (4 * 5 + 4) * 9 + 8 {
-        return false;
-    }
-    let rest = props % (9 * 5);
-    rest / 9 + rest % 9 <= 4
-}
-
-/// The longest chunk header: control, two sizes, properties.
-const HEADER: usize = 6;
-
-/// How much is read at once. The stream is read whole, in order, in pieces
-/// of this size, and the headers are picked out of them. Reading only the
-/// headers, with a seek to each, was measured to take about 10 times as long
-/// on a block that is not in the page cache (docs/formats.md): every header
-/// is then a read of its own from the disk, a chunk after the last. It is
-/// also the most that is read between two questions to the [`Budget`].
-pub const WINDOW: usize = 256 * 1024;
-
-/// The stream's bytes around the last header read. It only moves forward.
-struct Window {
-    buf: Vec<u8>,
-    /// Offset in the stream of `buf[0]`.
-    at: u64,
-    have: usize,
-}
-
-impl Window {
-    /// Reads on until the `want` bytes at `pos` are held, and says whether
-    /// they are: `false` when the budget ended the walk before a read. The
-    /// caller has checked that the bytes lie inside the stream, which is
-    /// `len` bytes from `start` in `reader`, and never asks for a `pos`
-    /// before one it asked for earlier.
-    fn reach<R: Read + Seek>(
-        &mut self,
-        reader: &mut R,
-        (start, len): (u64, u64),
-        (pos, want): (u64, usize),
-        budget: &Budget,
-    ) -> Result<bool, Error> {
-        loop {
-            let end = self.at + self.have as u64;
-            if pos.saturating_add(want as u64) <= end {
-                return Ok(true);
-            }
-            if (budget.stop)() {
-                return Ok(false);
-            }
-            // A header that lies across the end of what is held keeps its
-            // bytes; anything else held is chunk data and is dropped.
-            let keep = end.saturating_sub(pos).min(self.have as u64) as usize;
-            self.buf.copy_within(self.have - keep..self.have, 0);
-            self.at = end - keep as u64;
-            self.have = keep;
-            let fill = (len - end).min((WINDOW - keep) as u64) as usize + keep;
-            let from = start
-                .checked_add(end)
-                .ok_or(Error::Invalid("it lies past the end of any file"))?;
-            reader.seek(SeekFrom::Start(from)).map_err(Error::Read)?;
-            while self.have < fill {
-                match reader.read(&mut self.buf[self.have..fill]) {
-                    Ok(0) => break,
-                    Ok(n) => self.have += n,
-                    Err(e) if e.kind() == io::ErrorKind::Interrupted => {}
-                    Err(e) => return Err(Error::Read(e)),
-                }
-            }
-            if self.have == keep {
-                return Err(Error::Invalid("the archive ends before it does"));
-            }
-        }
-    }
-
-    /// The `want` bytes at `pos`, which [`reach`](Self::reach) said are held.
-    fn bytes(&self, pos: u64, want: usize) -> &[u8] {
-        let skip = (pos - self.at) as usize;
-        &self.buf[skip..skip + want]
-    }
-}
-
-/// Follows the chunk headers of the LZMA2 stream that is `len` bytes at
-/// `start` in `reader`, and returns where decoding can restart.
-///
-/// The stream is accepted only if a decoder could accept it too: it starts
-/// with a dictionary reset, every reset is followed by new properties before
-/// LZMA data, every chunk lies inside the stream, the end marker is its last
-/// byte, and the chunks' output adds up to exactly `output`.
-///
-/// If the budget ends the walk before the stream's end, the map covers the
-/// chunks followed until then and says so ([`Map::complete`]). Running out
-/// of chunk headers or points is [`Error::TooLong`] and gives no map.
-pub fn map<R: Read + Seek>(
-    reader: &mut R,
-    start: u64,
-    len: u64,
-    output: u64,
-    budget: &mut Budget,
-) -> Result<Map, Error> {
-    // What the next chunk must reset, as 7-Zip's and xz's decoders track it.
-    #[derive(PartialEq)]
-    enum Need {
-        Dictionary,
-        Properties,
-        Nothing,
-    }
-
-    let mut window = Window {
-        buf: vec![0; WINDOW.min(usize::try_from(len).unwrap_or(WINDOW))],
-        at: 0,
-        have: 0,
-    };
-    let mut 
-```
-
-### Core Architecture Module: `crates/core/src/archive/mod.rs`
-```
-//! What the engine needs from an archive format: the archive split into
-//! units, byte ranges that can be truncated away once every file in them is
-//! safely on disk, and a way to decode one unit.
-
-pub(crate) mod bound_volume;
-pub mod lzma2;
-pub mod names;
-#[cfg(feature = "rar")]
-mod rar;
-pub mod resumable;
-mod sevenz;
-mod sevenz_walk;
-pub mod storage;
-pub(crate) mod tar;
-mod tarbz2;
-pub mod targz;
-pub mod tarxz;
-pub mod tarzst;
-mod xz;
-mod zip;
-
-pub use sevenz_walk::{ReadChanged, WrongLength};
-pub(crate) use zip::read_back as read_back_zip;
-
-use std::fs;
-use std::io::{self, Read, Seek, SeekFrom};
-use std::path::{Component, Path, PathBuf};
-use std::sync::Arc;
-use std::time::SystemTime;
-
-use anyhow::{Context, Result, bail};
-
-use crate::journal::Resume;
-use crate::platform;
-use storage::{Storage, Tail};
-use targz::Event;
-use targz::Profile;
-
-/// An archive that is one compressed stream, decodable only from the front:
-/// everything it holds is inside one decode pass, so instead of units
-/// extracted from the end, the whole archive is one unit extracted front to
-/// back, and the engine frees the compressed bytes behind the decoder. See
-/// `targz` and `tarxz`.
-pub trait SolidStream: Send + Sync {
-    /// What a scan measured about the output: see [`targz::Profile`].
-    fn profile(&self) -> &targz::Profile;
-    /// Walks the archive from `from`, or from its start. The box outlives
-    /// the cloneable handle it came from, but not the archive's `Storage`:
-    /// its reader holds the first volume weakly, and reads fail once the
-    /// storage is gone.
-    fn walk(&self, from: Option<&Resume>) -> Result<Box<dyn SolidWalker>>;
-    /// Whether every checksum of the walk from the point it was opened at
-    /// passed before anything was touched. A compressed tar's did, in the
-    /// scan that measured its profile. One that says no is walked once
-    /// more by the engine, writing nothing, before any of its bytes are
-    /// freed.
-    fn verified(&self) -> bool {
-        true
-    }
-}
-
-/// The walk a [`SolidStream`] produces: the tar's events and, at the
-/// [`Event::Point`] ones, how decoding can restart.
-pub trait SolidWalker {
-    /// The next event. `Data` is at most `max` bytes, borrowed until the
-    /// next call.
-    fn next(&mut self, max: usize) -> Result<Event<'_>>;
-    /// The resume point at the `Point` event just returned. Its `unit` is
-    /// left for the engine to fill in.
-    fn point(&self) -> Result<Resume>;
-    /// The archive byte a resume point here would restart in. Cheap: for
-    /// measuring only.
-    fn point_byte(&self) -> Option<u64>;
-}
-
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub enum Kind {
-    File,
-    Dir,
-    /// The link target is the item's data.
-    Symlink,
-    /// Hard links point at an earlier entry, which is extracted later than
-    /// the link when going from the end, so they are made at the very end.
-    HardLink(PathBuf),
-}
-
-#[derive(Clone, Debug)]
-pub struct Item {
-    pub path: PathBuf,
-    pub size: u64,
-    pub kind: Kind,
-    pub mode: Option<u32>,
-    pub mtime: Option<SystemTime>,
-}
-
-#[derive(Clone)]
-pub struct Unit {
-    /// Where the unit's bytes begin. Once it is committed the archive is
-    /// truncated to this offset.
-    pub start: u64,
-    /// The format's own handle for the unit: a ZIP entry index, a 7z block.
-    pub key: usize,
-    pub items: Vec<Item>,
-    /// Decoding it needs the archive's password.
-    pub encrypted: bool,
-}
-
-/// The archive is encrypted and nothing can be read without its password.
-/// Front ends look for this error to ask for one.
-#[derive(Debug)]
-pub struct PasswordNeeded;
-
-impl std::fmt::Display for PasswordNeeded {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str("this archive is password protected")
-    }
-}
-
-impl std::error::Error for PasswordNeeded {}
-
-/// The password doesn't open the archive.
-#[derive(Debug)]
-pub struct WrongPassword;
-
-impl std::fmt::Display for WrongPassword {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str("incorrect password")
-    }
-}
-
-impl std::error::Error for WrongPassword {}
-
-/// A volume is missing from the sequence. Front ends can name the expected
-/// part without parsing the diagnostic.
-#[derive(Debug)]
-pub struct MissingVolume {
-    pub expected: PathBuf,
-}
-
-impl std::fmt::Display for MissingVolume {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(
-            f,
-            "{} is missing. Put every volume in one folder and try again. Nothing was modified",
-            self.expected.display()
-        )
-    }
-}
-
-impl std::error::Error for MissingVolume {}
-
-/// A file named like a part of the set starts where the archive's own data
-/// has already ended. The set is whole without it, so no advice about more
-/// parts goes with this.
-#[derive(Debug)]
-pub struct StrayVolume {
-    pub path: PathBuf,
-    pub first: PathBuf,
-}
-
-impl std::fmt::Display for StrayVolume {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(
-            f,
-            "{} is named as a part of {}, but the archive ends before it, so it belongs to \
-             something else. Move it away and try again. Nothing was modified",
-            self.path.display(),
-            self.first.display()
-        )
-    }
-}
-
-impl std::error::Error for StrayVolume {}
-
-/// A paused extraction of selected volumes needs a volume at a new location.
-#[derive(Debug)]
-pub struct MovedVolume {
-    pub expected: PathBuf,
-}
-
-impl std::fmt::Display for MovedVolume {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(
-            f,
-            "{} is missing and still holds remaining archive data. Reconnect the drive or return the original volume to continue",
-            self.expected.display()
-        )
-    }
-}
-
-impl std::error::Error for MovedVolume {}
-
-/// The archive is damaged, found while opening it and before anything was
-/// touched. Front ends look for this error to report damage as such.
-#[derive(Debug)]
-pub struct Damaged(pub anyhow::Error);
-
-impl std::fmt::Display for Damaged {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{:#}", self.0)
-    }
-}
-
-impl std::error::Error for Damaged {}
-
-/// An entry's data does not decode, or decodes to something other than what
-/// the archive records for it. Unlike [`Damaged`], this is found while the
-/// entry is extracted, when part of the archive may already be gone. Only a
-/// unit its format vouches for ([`Format::damage_proof`]) gets this error,
-/// and a run allowed to ([`crate::session::skip_damaged`]) saves what decoded
-/// and goes on. It prints as the error it holds.
-#[derive(Debug)]
-pub struct DamagedData {
-    pub error: anyhow::Error,
-    pub fault: Fault,
-}
-
-impl DamagedData {
-    /// The decoder could not go on, or what came out is not as long as the
-    /// archive records.
-    pub(crate) fn because(why: &'static str) -> anyhow::Error {
-        Self::of(anyhow::anyhow!(why), Fault::Decode)
-    }
-
-    /// Everything decoded, to something other than the checksum says.
-    pub(crate) fn checksum(why: &'static str) -> anyhow::Error {
-        Self::of(anyhow::anyhow!(why), Fault::Checksum)
-    }
-
-    pub(crate) fn of(error: anyhow::Error, fault: Fault) -> anyhow::Error {
-        Self { error, fault }.into()
-    }
-}
-
-impl std::fmt::Display for DamagedData {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{:#}", self.error)
-    }
-}
-
-impl std::error::Error for DamagedData {}
-
-/// How an entry's data turned out to be damaged.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Fault {
-    /// The decoder read the entry to its end without a fault, and only the
-    /// checksum of what came out is wrong. The decoder is as it would be
-    /// after any other entry, so in a solid block the entries after this one
-    /// still decode.
-    Checksum,
-    /// The same, said by a decoder that checks a whole unit of one entry
-    /// itself and reads no further once it has: there is nothing after the
-    /// entry to go on to.
-    UnitChecksum,
-    /// The decoder could not go on, or stopped at another length than the
-    /// archive records. Nothing after that point in the same stream can be
-    /// decoded.
-    Decode,
-}
-
-impl Fault {
-    /// Whether the unit's decoder can hand out the entries after this one.
-    pub fn goes_on(self) -> bool {
-        self == Self::Checksum
-    }
-}
-
-/// What a failure to decode a unit's data proves: see
-/// [`Format::damage_proof`] and [`read_fault`].
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Proof {
-    /// Compressed data that ends before its decoder is done is damage too.
-    /// Not where a decoder answers a failed allocation the same way, as the
-    /// bzip2 crate does.
-    pub end: bool,
-}
-
-/// A 7z entry in a block of several decoded to its end, to something other
-/// than the CRC-32 the archive records for it. HatchZip takes this checksum
-/// itself, so that the block's decoder is untouched by a mismatch: see
-/// `sevenz::Checked`.
-#[derive(Debug)]
-pub struct WrongChecksum;
-
-impl std::fmt::Display for WrongChecksum {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str("its data does not match its checksum (CRC mismatch)")
-    }
-}
-
-impl std::error::Error for WrongChecksum {}
-
-/// What the zip crate says when an entry it read to the end fails its CRC-32.
-const ZIP_CHECKSUM: &str = "Invalid checksum";
-/// What lzma-rust2 says about a match that reaches back before the data.
-const LZMA_DISTANCE: &str = "dist overflow";
-
-/// Whether `e`, a failed read of an entry's data in a unit with `proof`,
-/// says the data is damaged, and how. Only what the decoders in this build
-/// report for data they cannot decode counts. Anything else stops the run
-/// as the error it is, with nothing cut: the system's own failures, which
-///
-```
-
-### Core Architecture Module: `crates/core/src/archive/names.rs`
-```
-//! How a ZIP entry's name is read when the archive does not say. A name is
-//! UTF-8 when its entry sets the language encoding flag (general purpose
-//! bit 11) or carries an Info-ZIP Unicode Path field whose checksum matches
-//! the name, which the zip crate applies itself. Any other name is in
-//! whatever code page the system that made the archive used: Windows
-//! Explorer, WinRAR and older tools write CP932 on Japanese Windows, GBK on
-//! Chinese, and so on. The zip crate reads those as CP437, which turns
-//! `日本語.txt` into mojibake.
-//!
-//! One encoding is chosen per archive, from every such name together, and
-//! only when the evidence is strong; otherwise names stay CP437, as they
-//! always were. A run records the choice in its journal, so a resume reads
-//! the names the same way whatever the detection would say by then.
-
-use std::fmt;
-use std::str::FromStr;
-
-use encoding_rs::Encoding;
-use serde::{Deserialize, Serialize};
-
-/// What names without the UTF-8 flag are read as.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub enum NameEncoding {
-    /// The original IBM PC code page, which the ZIP format names as the
-    /// default, and what HatchZip always read such names as before.
-    #[serde(rename = "cp437")]
-    Cp437,
-    /// Shift-JIS as Japanese Windows writes it.
-    #[serde(rename = "cp932")]
-    Cp932,
-    /// Simplified Chinese Windows (CP936), read as GB18030, which contains it.
-    #[serde(rename = "gbk")]
-    Gbk,
-    /// Traditional Chinese Windows (CP950).
-    #[serde(rename = "big5")]
-    Big5,
-    /// Korean Windows (CP949, the Unified Hangul Code extension of EUC-KR).
-    #[serde(rename = "euc-kr")]
-    EucKr,
-    /// Russian DOS and the console code page of Russian Windows, which
-    /// Windows Explorer and old tools write names in.
-    #[serde(rename = "cp866")]
-    Cp866,
-    /// Russian Windows' ANSI code page.
-    #[serde(rename = "cp1251")]
-    Cp1251,
-    /// UTF-8 without the flag; bytes that are not UTF-8 become U+FFFD.
-    #[serde(rename = "utf-8")]
-    Utf8,
-}
-
-use NameEncoding::*;
-
-impl NameEncoding {
-    /// Every encoding, in the order help text lists them.
-    pub const ALL: [Self; 8] = [Cp437, Cp932, Gbk, Big5, EucKr, Cp866, Cp1251, Utf8];
-
-    /// The name `--name-encoding` takes and the journal records.
-    pub fn name(self) -> &'static str {
-        match self {
-            Cp437 => "cp437",
-            Cp932 => "cp932",
-            Gbk => "gbk",
-            Big5 => "big5",
-            EucKr => "euc-kr",
-            Cp866 => "cp866",
-            Cp1251 => "cp1251",
-            Utf8 => "utf-8",
-        }
-    }
-
-    /// How output names it.
-    pub fn label(self) -> &'static str {
-        match self {
-            Cp437 => "CP437",
-            Cp932 => "CP932 (Shift-JIS)",
-            Gbk => "GBK",
-            Big5 => "Big5",
-            EucKr => "EUC-KR",
-            Cp866 => "CP866",
-            Cp1251 => "CP1251",
-            Utf8 => "UTF-8",
-        }
-    }
-
-    /// The decoder, or `None` for CP437, which the zip crate decodes.
-    pub(crate) fn decoder(self) -> Option<&'static Encoding> {
-        match self {
-            Cp437 => None,
-            Cp932 => Some(encoding_rs::SHIFT_JIS),
-            Gbk => Some(encoding_rs::GBK),
-            Big5 => Some(encoding_rs::BIG5),
-            EucKr => Some(encoding_rs::EUC_KR),
-            Cp866 => Some(encoding_rs::IBM866),
-            Cp1251 => Some(encoding_rs::WINDOWS_1251),
-            Utf8 => Some(encoding_rs::UTF_8),
-        }
-    }
-}
-
-impl fmt::Display for NameEncoding {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(self.label())
-    }
-}
-
-impl FromStr for NameEncoding {
-    type Err = String;
-
-    /// The names above, the code page numbers, and the usual other names
-    /// for each, in any case and with or without `-` or `_`.
-    fn from_str(s: &str) -> Result<Self, String> {
-        let key: String = s
-            .chars()
-            .filter(|c| !matches!(c, '-' | '_' | ' '))
-            .collect::<String>()
-            .to_ascii_lowercase();
-        Ok(match key.as_str() {
-            "cp437" | "ibm437" | "437" => Cp437,
-            "cp932" | "932" | "shiftjis" | "sjis" | "windows31j" | "mskanji" => Cp932,
-            "gbk" | "cp936" | "936" | "gb2312" | "gb18030" => Gbk,
-            "big5" | "cp950" | "950" => Big5,
-            "euckr" | "cp949" | "949" | "uhc" => EucKr,
-            "cp866" | "ibm866" | "866" => Cp866,
-            "cp1251" | "windows1251" | "1251" => Cp1251,
-            "utf8" => Utf8,
-            _ => {
-                let names: Vec<&str> = Self::ALL.iter().map(|e| e.name()).collect();
-                return Err(format!(
-                    "unknown name encoding '{s}'. Use one of {}",
-                    names.join(", ")
-                ));
-            }
-        })
-    }
-}
-
-/// How likely a character is in a file name written in an encoding: one of
-/// the characters that language writes every day, one it writes rarely,
-/// or one that points to some other encoding read wrongly.
-#[derive(Clone, Copy)]
-enum Fit {
-    Common,
-    Rare,
-    Unlikely,
-}
-
-/// The encodings detection chooses from. CP1251 is left out: every byte is
-/// a character in it, as in CP866, and Cyrillic in either reads as letters
-/// in the other, so names made on Russian systems are taken for the code
-/// page Windows Explorer writes them in. `--name-encoding` reaches it.
-const CANDIDATES: [NameEncoding; 5] = [Cp932, Gbk, Big5, EucKr, Cp866];
-
-/// How far ahead of CP437, and of every other candidate, the best one has
-/// to score, out of 1.
-const LEAD_OVER_CP437: f64 = 0.25;
-const LEAD_OVER_OTHERS: f64 = 0.15;
-/// The lowest score an encoding is chosen with.
-const LEAST: f64 = 0.75;
-/// The fewest characters outside ASCII it takes: one is never enough to
-/// tell anything.
-const FEWEST: u32 = 2;
-
-/// Picks the encoding of `names`, the names of one archive that are neither
-/// flagged as UTF-8 nor valid UTF-8, falling back to CP437 when unsure.
-pub(crate) fn detect(names: &[&[u8]]) -> NameEncoding {
-    let cp437 = score(Cp437, names).map_or(0.0, |t| t.score());
-    let mut scored: Vec<(NameEncoding, Tally)> = CANDIDATES
-        .iter()
-        .filter_map(|&e| score(e, names).map(|t| (e, t)))
-        .collect();
-    scored.sort_by(|a, b| b.1.score().total_cmp(&a.1.score()));
-    let Some((_, tally)) = scored.first() else {
-        return Cp437;
-    };
-    let top = tally.score();
-    let strong =
-        |t: &Tally| t.chars >= FEWEST && t.score() >= LEAST && t.score() >= cp437 + LEAD_OVER_CP437;
-    if !strong(tally) {
-        return Cp437;
-    }
-    let close: Vec<NameEncoding> = scored
-        .iter()
-        .filter(|(_, t)| t.score() > top - LEAD_OVER_OTHERS)
-        .map(|(e, _)| *e)
-        .collect();
-    match close[..] {
-        [only] => only,
-        // Korean names fall wholly in rows that GBK and Big5 fill with
-        // everyday hanzi, so all three read them as plausible text. Which
-        // syllables they make tells them apart: a few hundred of the 2,350
-        // make up most Korean text, while Chinese read as EUC-KR gives any
-        // of them.
-        _ if close.contains(&EucKr)
-            && close.iter().all(|e| matches!(e, Gbk | Big5 | EucKr))
-            && scored.iter().any(|(e, t)| *e == EucKr && strong(t))
-            && korean(names) =>
-        {
-            EucKr
-        }
-        _ => Cp437,
-    }
-}
-
-#[derive(Default)]
-struct Tally {
-    /// Twice the common characters, plus the rare ones.
-    points: u32,
-    /// Characters outside ASCII.
-    chars: u32,
-}
-
-impl Tally {
-    fn add(&mut self, fit: Fit) {
-        self.chars += 1;
-        self.points += match fit {
-            Fit::Common => 2,
-            Fit::Rare => 1,
-            Fit::Unlikely => 0,
-        };
-    }
-
-    fn score(&self) -> f64 {
-        if self.chars == 0 {
-            return 0.0;
-        }
-        f64::from(self.points) / f64::from(2 * self.chars)
-    }
-}
-
-/// How plausible `names` are in `encoding`, or `None` if one of them is not
-/// valid in it at all.
-fn score(encoding: NameEncoding, names: &[&[u8]]) -> Option<Tally> {
-    let mut tally = Tally::default();
-    for name in names {
-        if let Some(decoder) = encoding.decoder() {
-            decoder.decode_without_bom_handling_and_without_replacement(name)?;
-        }
-        match encoding {
-            Cp437 => cp437(name, &mut tally),
-            Cp866 => cp866(name, &mut tally),
-            Cp932 => shift_jis(name, &mut tally),
-            Gbk => double(name, &mut tally, gbk),
-            Big5 => double(name, &mut tally, big5),
-            EucKr => double(name, &mut tally, euc_kr),
-            Cp1251 | Utf8 => return None,
-        }
-    }
-    Some(tally)
-}
-
-/// Accented letters in Western names are a few among ASCII ones. Words
-/// mostly made of bytes outside ASCII are what a double-byte encoding, or
-/// Cyrillic, read as CP437 looks like.
-fn cp437(name: &[u8], tally: &mut Tally) {
-    for word in name.split(|b| b.is_ascii() && !b.is_ascii_alphanumeric()) {
-        let high = word.iter().filter(|b| !b.is_ascii()).count();
-        let sparse = high * 2 <= word.len();
-        for &b in word.iter().filter(|b| !b.is_ascii()) {
-            let letter = matches!(b, 0x80..=0x9A | 0xA0..=0xA5 | 0xE1);
-            tally.add(if letter && sparse {
-                Fit::Common
-            } else {
-                Fit::Unlikely
-            });
-        }
-    }
-}
-
-/// Russian letters, in words of their own. Shift-JIS puts a byte CP866
-/// reads as a capital letter before nearly every character, often next to
-/// an ASCII one, so a capital after a small letter, or a letter beside a
-/// Latin one or a symbol names seldom have, does not count.
-fn cp866(name: &[u8], tally: &mut Tally) {
-    let upper = |b: u8| matches!(b, 0x80..=0x9F | 0xF0);
-    let lower = |b: u8| matches!(b, 0xA0..=0xAF | 0xE0..=0xEF | 0xF1);
-    let latin =
-        |b: Option<&u8>| b.is_some_and(|b| b.is_ascii_alphabetic() || b"@[\\]^`{|}~".co
-```
-
-### Core Architecture Module: `crates/core/src/archive/rar.rs`
-```
-//! RAR archives: one `.rar` file or a volume set (`name.part1.rar`,
-//! `name.part2.rar`, ... or `name.rar`, `name.r00`, ...).
-//!
-//! A RAR archive that is not solid stores its files one after another, each
-//! header followed by the file's data, much like tar. So every file is a
-//! unit: the headers of every volume are read here, files are extracted from
-//! the last one first, and after each batch the archive is truncated to the
-//! header of the lowest file in it. A volume is deleted once every file that
-//! starts in it or reaches into it is out. A file split over several volumes
-//! belongs to the volume it starts in, so its later pieces only go once all
-//! of it is committed. What is left is always a prefix of the set whose
-//! headers are untouched, which UnRAR still reads.
-//!
-//! Decoding is UnRAR's, through its C interface. UnRAR finds a file only by
-//! reading every header before it, so a batch is decoded on one thread,
-//! lowest file first, by one archive handle that walks forward. A helper
-//! thread turns UnRAR's data callback into the reader the engine's sinks
-//! take. A stored file that lies whole in one volume is plain bytes at a
-//! known offset, so the engine can stream it and free its space as it goes,
-//! as it does for tar.
-//!
-//! A solid archive compresses every file against the ones before it and
-//! decodes only front to back, and UnRAR can't save its decoder's state, so
-//! a crash could never resume. It is one unit, extracted only while the
-//! archive is kept.
-//!
-//! An archive made with "Encrypt file names" (`rar -hp`) encrypts its
-//! headers too. They are decrypted here with the password (see `crypt`), so
-//! the same parser reads them, and every offset is the real one on disk:
-//! a file starts at the IV or salt in front of its header, which is where a
-//! truncation cuts.
-
-mod crypt;
-
-use std::collections::{HashMap, HashSet};
-use std::ffi::{OsString, c_int, c_uint};
-use std::io::{self, Read, Seek, SeekFrom};
-use std::path::{Path, PathBuf};
-use std::sync::mpsc::{Receiver, SyncSender, sync_channel};
-use std::sync::{Arc, Condvar, Mutex};
-use std::thread;
-use std::time::{Duration, SystemTime};
-
-use anyhow::{Context, Result, anyhow, bail};
-use sha2::{Digest, Sha256};
-use unrar_ng_sys as native;
-
-use super::storage::{Part, Reader, Storage, volume_path};
-use super::{
-    Codec, Damaged, Format, Item, Kind, MissingVolume, Opened, PasswordCheck, PasswordNeeded, Sink,
-    Stream, Unit, Worker, WrongPassword, is_symlink_mode, safe_path,
-};
-use crate::platform;
-
-pub use super::RAR as NAME;
-
-const SIG5: &[u8] = b"Rar!\x1A\x07\x01\x00";
-const SIG4: &[u8] = b"Rar!\x1A\x07\x00";
-
-/// RAR 5 headers are at most 2 MiB by the format's own limit.
-const MAX_HEADER: u64 = 2 << 20;
-
-/// UnRAR refuses a larger dictionary unless asked, and decoding with one
-/// takes that much memory. RAR 7 can write up to 64 GB.
-const MAX_DICT: u64 = 4 << 30;
-
-/// UnRAR keeps a password to this many characters, terminator included.
-const MAX_PASSWORD: usize = 128;
-
-/// Room for the longest name UnRAR reads (`MAXPATHSIZE`).
-const NAME_ROOM: usize = 0x10000;
-
-/// Something this build can't extract, as opposed to damage. Refused before
-/// anything is touched, like damage, but reported as what it is.
-#[derive(Debug)]
-struct Unsupported(String);
-
-impl std::fmt::Display for Unsupported {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str(&self.0)
-    }
-}
-
-impl std::error::Error for Unsupported {}
-
-fn unsupported(why: impl Into<String>) -> anyhow::Error {
-    Unsupported(why.into()).into()
-}
-
-/// The RAR 5 password check value of an encrypted file: 64 bits derived from
-/// the password with PBKDF2, so a wrong password is caught without decoding.
-#[derive(Clone, PartialEq, Eq, Hash)]
-struct Check {
-    /// Log2 of the PBKDF2 iteration count.
-    count: u8,
-    salt: [u8; 16],
-    value: [u8; 8],
-}
-
-impl Check {
-    /// What UnRAR's `CryptData::SetKey50` derives: PBKDF2-HMAC-SHA256 run 32
-    /// iterations past the key, folded into 8 bytes.
-    fn matches(&self, password: &str) -> bool {
-        let mut derived = [0u8; 32];
-        pbkdf2::pbkdf2_hmac::<Sha256>(
-            rar_password(password).as_bytes(),
-            &self.salt,
-            (1u32 << self.count) + 32,
-            &mut derived,
-        );
-        let mut folded = [0u8; 8];
-        for (i, b) in derived.iter().enumerate() {
-            folded[i % 8] ^= b;
-        }
-        folded == self.value
-    }
-}
-
-/// The password as UnRAR uses it: cut to `MAX_PASSWORD - 1` wide characters,
-/// which are UTF-16 units on Windows and code points elsewhere.
-fn rar_password(password: &str) -> String {
-    let mut wide = wide(password);
-    wide.truncate(MAX_PASSWORD - 1);
-    wide_to_string(&wide)
-}
-
-/// What the headers of one file say, in one volume. A file that spans
-/// volumes has one of these in each.
-struct Header {
-    volume: usize,
-    /// Where the header begins in the joined archive.
-    start: u64,
-    /// Where the data in this volume begins, and how long it is.
-    data: u64,
-    packed: u64,
-    name: String,
-    rar5: bool,
-    dir: bool,
-    size: u64,
-    before: bool,
-    after: bool,
-    encrypted: bool,
-    check: Option<Check>,
-    link: bool,
-    solid: bool,
-    stored: bool,
-    crc: Option<u32>,
-    dict: u64,
-    /// A compression version UnRAR knows.
-    known: bool,
-    mode: Option<u32>,
-    mtime: Option<SystemTime>,
-}
-
-#[derive(Default)]
-struct Parsed {
-    headers: Vec<Header>,
-    /// Some volume says the archive is solid.
-    solid: bool,
-    /// The last volume read says more volumes follow.
-    more: bool,
-    /// Some volume is RAR 4, whose encrypted files have no check value.
-    rar4: bool,
-    /// Whether the first volume's headers are encrypted. UnRAR refuses a
-    /// set whose volumes differ, and so does HatchZip.
-    encrypted_headers: Option<bool>,
-    /// The password is known to be right: it matched the check value of
-    /// the archive encryption header, or a header decrypted with it passed
-    /// its checksum. Until then, a header that fails is a wrong password;
-    /// from then on, it is damage.
-    proven: bool,
-    /// Header keys derived so far, by salt (and iteration count). The
-    /// derivation is slow on purpose, and the volumes of a set, or every
-    /// header of a RAR 4 archive, name the same salt.
-    keys5: HashMap<([u8; 16], u8), [u8; 32]>,
-    keys4: Keys4,
-}
-
-/// RAR 4 header keys and IVs, by salt.
-type Keys4 = HashMap<[u8; 8], ([u8; 16], [u8; 16])>;
-
-impl Parsed {
-    fn agree(&mut self, v: usize, encrypted: bool) -> Result<()> {
-        match self.encrypted_headers {
-            None => self.encrypted_headers = Some(encrypted),
-            Some(first) if first != encrypted => bail!(
-                "volume {} {} encrypted file names, and the first volume {}",
-                v + 1,
-                if encrypted { "has" } else { "does not have" },
-                if first { "does" } else { "does not" }
-            ),
-            Some(_) => {}
-        }
-        Ok(())
-    }
-}
-
-/// One file, joined from its pieces in every volume it spans.
-struct File {
-    /// The volumes it starts and ends in.
-    first: usize,
-    last: usize,
-    /// Its first header, in the joined archive.
-    start: u64,
-    /// Where its data lies in each volume, in order.
-    pieces: Vec<(u64, u64)>,
-    name: String,
-    rar5: bool,
-    dir: bool,
-    size: u64,
-    encrypted: bool,
-    check: Option<Check>,
-    link: bool,
-    solid: bool,
-    stored: bool,
-    crc: Option<u32>,
-    dict: u64,
-    known: bool,
-    mode: Option<u32>,
-    mtime: Option<SystemTime>,
-}
-
-impl File {
-    /// The name as it is extracted. RAR 5 separates folders with `/` only,
-    /// so a `\` is part of a name, which Windows can't hold; WinRAR writes
-    /// it as `_` there, and so does HatchZip everywhere, so the output is
-    /// the same on every system. RAR 4 names use `\`.
-    fn path_name(&self) -> String {
-        clean_name(&self.name, self.rar5)
-    }
-
-    fn item(&self) -> Result<Item> {
-        let path = safe_path(&self.path_name()).ok_or_else(|| {
-            anyhow!(
-                "'{}' would be written outside the destination folder; extraction refused",
-                self.name
-            )
-        })?;
-        Ok(Item {
-            path,
-            size: if self.dir { 0 } else { self.size },
-            kind: if self.dir { Kind::Dir } else { Kind::File },
-            mode: self.mode,
-            mtime: self.mtime,
-        })
-    }
-
-    /// Whether UnRAR's name for this file extracts to the same place.
-    fn same_name(&self, unrar: &str) -> bool {
-        // UnRAR reports names with the separator of the system it runs on,
-        // `\` on Windows; the headers always use `/` in RAR 5.
-        let unrar = unrar.replace(std::path::MAIN_SEPARATOR, "/");
-        let ours = safe_path(&self.path_name());
-        ours.is_some() && ours == safe_path(&clean_name(&unrar, self.rar5))
-    }
-
-    /// Whether UnRAR's header for this file, the first piece of it, agrees
-    /// with HatchZip's on what extraction relies on besides the name: how
-    /// big its data is in the archive and once decoded, its checksum, and
-    /// whether it is a folder, encrypted or solid.
-    fn same_header(&self, h: &native::HeaderDataEx) -> bool {
-        let wide = |low: c_uint, high: c_uint| u64::from(low) | u64::from(high) << 32;
-        let (flags, hash_type, crc) = (h.flags, h.hash_type, h.file_crc);
-        let is = |flag: c_uint| flags & flag != 0;
-        let sizes = self.dir
-            || (wide(h.unp_size, h.unp_size_high) == self.size
-                && Some(wide(h.pack_size, h.pack_size_high)) == self.pieces.first().map(|p| p.1));
-        // UnRAR's CRC field shares its room with BLAKE2 hashes.
-        let crc = hash_type != native::RAR_HASH_CRC32 || self.crc.is_none_or(|c| c == crc);
-        is(native::RHDF_DIRECTORY) == self.dir
-            && is(native::RHDF_ENCRYPTED) == self.encrypted
-            &&
-```
-
-### Core Architecture Module: `crates/core/src/archive/rar/crypt.rs`
-```
-//! Decrypting RAR headers, for archives made with "Encrypt file names"
-//! (`rar -hp`), exactly as UnRAR's `crypt3.cpp` and `crypt5.cpp` do it.
-//!
-//! RAR 5 encrypts every header after the archive encryption header with
-//! AES-256-CBC, under a key derived from the password with
-//! PBKDF2-HMAC-SHA256, and puts a fresh 16-byte IV in front of each one.
-//! RAR 4 encrypts every header after the main header with AES-128-CBC, and
-//! puts an 8-byte salt in front of each one; the key and the IV both come
-//! from the password and that salt through RAR 3's own SHA-1 derivation.
-//! Either way a header is padded to a whole number of 16-byte blocks.
-
-use aes::{Aes128, Aes256};
-use cbc::cipher::block_padding::NoPadding;
-use cbc::cipher::{BlockModeDecrypt, KeyIvInit};
-use sha2::Sha256;
-
-pub(super) const BLOCK: u64 = 16;
-
-/// The AES-256 key of a RAR 5 archive's headers: PBKDF2-HMAC-SHA256 of the
-/// password, as UTF-8, over `2^count` iterations (`CryptData::SetKey50`).
-pub(super) fn key5(password: &str, salt: &[u8; 16], count: u8) -> [u8; 32] {
-    let mut key = [0u8; 32];
-    pbkdf2::pbkdf2_hmac::<Sha256>(password.as_bytes(), salt, 1u32 << count, &mut key);
-    key
-}
-
-/// Decrypts whole blocks of a RAR 5 header in place.
-pub(super) fn decrypt5(key: &[u8; 32], iv: &[u8], buf: &mut [u8]) {
-    cbc::Decryptor::<Aes256>::new_from_slices(key, iv)
-        .expect("a 32-byte key and a 16-byte IV")
-        .decrypt_padded::<NoPadding>(buf)
-        .expect("whole blocks");
-}
-
-/// Decrypts whole blocks of a RAR 4 header in place.
-pub(super) fn decrypt4(key: &[u8; 16], iv: &[u8; 16], buf: &mut [u8]) {
-    cbc::Decryptor::<Aes128>::new_from_slices(key, iv)
-        .expect("a 16-byte key and a 16-byte IV")
-        .decrypt_padded::<NoPadding>(buf)
-        .expect("whole blocks");
-}
-
-/// The AES-128 key and IV of a RAR 4 header with the given salt
-/// (`CryptData::SetKey30`). `password` is the password as UnRAR holds it,
-/// in 16-bit little-endian units. 2^18 rounds each hash the password and
-/// salt, then the round number; the IV takes one byte of an intermediate
-/// digest every 2^14 rounds, and the key is the final digest.
-pub(super) fn key4(password: &[u8], salt: &[u8; 8]) -> ([u8; 16], [u8; 16]) {
-    const ROUNDS: u32 = 0x40000;
-    let mut raw = password.to_vec();
-    raw.extend_from_slice(salt);
-    let mut sha = Sha1::new();
-    let mut iv = [0u8; 16];
-    for i in 0..ROUNDS {
-        sha.update(&mut raw, true);
-        sha.update(&mut [i as u8, (i >> 8) as u8, (i >> 16) as u8], false);
-        if i % (ROUNDS / 16) == 0 {
-            let digest = sha.clone().finish();
-            iv[(i / (ROUNDS / 16)) as usize] = digest[4] as u8;
-        }
-    }
-    let digest = sha.finish();
-    let mut key = [0u8; 16];
-    for (i, word) in digest[..4].iter().enumerate() {
-        key[i * 4..i * 4 + 4].copy_from_slice(&word.to_le_bytes());
-    }
-    (key, iv)
-}
-
-/// SHA-1 as UnRAR's `sha1.cpp` computes it, including the quirk of RAR 2.9
-/// that RAR 3 and 4 keep for compatibility: hashing a whole 64-byte block
-/// straight from the input overwrites that block with the last sixteen
-/// words of its message schedule. The key derivation hashes the same buffer
-/// 2^18 times, so with a password of 29 or more characters, long enough for
-/// such a block, every later round hashes what the quirk wrote.
-#[derive(Clone)]
-struct Sha1 {
-    state: [u32; 5],
-    count: u64,
-    buf: [u8; 64],
-}
-
-impl Sha1 {
-    fn new() -> Self {
-        Self {
-            state: [0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0],
-            count: 0,
-            buf: [0; 64],
-        }
-    }
-
-    /// Hashes one block and returns the last sixteen words of its message
-    /// schedule, which UnRAR leaves in its workspace.
-    fn compress(state: &mut [u32; 5], block: &[u8]) -> [u32; 16] {
-        let mut w = [0u32; 16];
-        for (i, word) in w.iter_mut().enumerate() {
-            *word = u32::from_be_bytes(block[i * 4..i * 4 + 4].try_into().expect("four bytes"));
-        }
-        let [mut a, mut b, mut c, mut d, mut e] = *state;
-        for i in 0..80 {
-            if i >= 16 {
-                w[i & 15] = (w[(i + 13) & 15] ^ w[(i + 8) & 15] ^ w[(i + 2) & 15] ^ w[i & 15])
-                    .rotate_left(1);
-            }
-            let (f, k) = match i {
-                0..20 => ((b & c) | (!b & d), 0x5A827999),
-                20..40 => (b ^ c ^ d, 0x6ED9EBA1),
-                40..60 => ((b & c) | (b & d) | (c & d), 0x8F1BBCDC),
-                _ => (b ^ c ^ d, 0xCA62C1D6u32),
-            };
-            let t = a
-                .rotate_left(5)
-                .wrapping_add(f)
-                .wrapping_add(e)
-                .wrapping_add(k)
-                .wrapping_add(w[i & 15]);
-            e = d;
-            d = c;
-            c = b.rotate_left(30);
-            b = a;
-            a = t;
-        }
-        for (s, v) in state.iter_mut().zip([a, b, c, d, e]) {
-            *s = s.wrapping_add(v);
-        }
-        w
-    }
-
-    /// `sha1_process`, or with `rar29` `sha1_process_rar29`, which writes
-    /// back into `data`.
-    fn update(&mut self, data: &mut [u8], rar29: bool) {
-        let mut j = (self.count & 63) as usize;
-        self.count += data.len() as u64;
-        let mut i = 0;
-        if j + data.len() > 63 {
-            i = 64 - j;
-            self.buf[j..].copy_from_slice(&data[..i]);
-            Self::compress(&mut self.state, &self.buf);
-            while i + 63 < data.len() {
-                let w = Self::compress(&mut self.state, &data[i..i + 64]);
-                if rar29 {
-                    for (k, word) in w.iter().enumerate() {
-                        data[i + k * 4..i + k * 4 + 4].copy_from_slice(&word.to_le_bytes());
-                    }
-                }
-                i += 64;
-            }
-            j = 0;
-        }
-        self.buf[j..j + data.len() - i].copy_from_slice(&data[i..]);
-    }
-
-    /// The digest as UnRAR's `sha1_done` gives it: the five state words.
-    fn finish(mut self) -> [u32; 5] {
-        let bits = self.count.wrapping_mul(8);
-        let mut pos = (self.count & 63) as usize;
-        self.buf[pos] = 0x80;
-        pos += 1;
-        if pos > 56 {
-            self.buf[pos..].fill(0);
-            Self::compress(&mut self.state, &self.buf);
-            pos = 0;
-        }
-        self.buf[pos..56].fill(0);
-        self.buf[56..].copy_from_slice(&bits.to_be_bytes());
-        Self::compress(&mut self.state, &self.buf);
-        self.state
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    fn hex(words: [u32; 5]) -> String {
-        words.iter().map(|w| format!("{w:08x}")).collect()
-    }
-
-    fn digest(data: &[u8]) -> String {
-        let mut sha = Sha1::new();
-        // In pieces, to cross block boundaries both ways.
-        for piece in data.chunks(37) {
-            sha.update(&mut piece.to_vec(), false);
-        }
-        hex(sha.finish())
-    }
-
-    /// Without the quirk this is plain SHA-1 (FIPS 180 test vectors).
-    #[test]
-    fn plain_sha1_matches_the_standard() {
-        assert_eq!(digest(b""), "da39a3ee5e6b4b0d3255bfef95601890afd80709");
-        assert_eq!(digest(b"abc"), "a9993e364706816aba3e25717850c26c9cd0d89d");
-        assert_eq!(
-            digest(&b"a".repeat(1000)),
-            "291e9a6c66994949b57ba5e650361e98fc36b1ba"
-        );
-    }
-
-    /// The quirk changes only a block hashed straight from the input, and
-    /// leaves the digest of that call alone.
-    #[test]
-    fn the_rar29_quirk_rewrites_whole_blocks_of_the_input() {
-        let mut short = b"x".repeat(60);
-        let mut sha = Sha1::new();
-        sha.update(&mut short, true);
-        assert_eq!(short, b"x".repeat(60));
-
-        let mut long = b"y".repeat(200);
-        let mut quirky = Sha1::new();
-        quirky.update(&mut long, true);
-        assert_ne!(long, b"y".repeat(200));
-        assert_eq!(hex(quirky.finish()), digest(&b"y".repeat(200)));
-    }
-}
-
-```
-
-### Core Architecture Module: `crates/core/src/archive/resumable.rs`
-```
-//! Decoders that can stop, have their position recorded in the journal, and
-//! start again from that position in a later process. That is what lets the
-//! engine free the archive bytes behind a large file while it is still being
-//! extracted: once a position is durable, nothing before it is ever read
-//! again.
-//!
-//! Stored data can restart at any byte. Deflate can restart at any block
-//! boundary, the technique of zlib's `examples/zran.c`: a block boundary may
-//! fall inside a byte, so the position is kept in bits, and the decoder
-//! needs the 32 KiB of output before it, which back-references reach into.
-//!
-//! [`Gzip`] wraps the same raw inflate in gzip members: it parses their
-//! headers, checks each trailer's CRC-32 and length, and can also restart at
-//! the start of any member, where nothing from before is needed.
-
-use std::ffi::CStr;
-use std::io::{Read, Seek, SeekFrom};
-
-use anyhow::{Context, Result, anyhow, bail};
-use libz_rs_sys as z;
-
-use super::storage::Reader;
-use super::{Codec, DamagedData, Fault, Stream};
-
-/// How much output from just before a resume point a decoder needs to start
-/// there: the deflate window.
-pub const WINDOW: usize = 32 * 1024;
-
-const INPUT_BUF: usize = 1024 * 1024;
-
-/// The longest file name or comment a gzip header may hold.
-const MAX_GZIP_NAME: usize = 64 * 1024;
-
-pub struct Decoder {
-    inner: Inner,
-}
-
-enum Inner {
-    Stored(Stored),
-    Deflate(Inflate),
-}
-
-impl Decoder {
-    /// Starts decoding `stream` at `bit`, counted in bits from the start of
-    /// the archive: the start of the data, or a point an earlier run
-    /// recorded. `window` is the output just before that point, up to
-    /// [`WINDOW`] bytes.
-    pub fn new(reader: Reader, stream: &Stream, bit: u64, window: &[u8]) -> Result<Self> {
-        let end = stream.data_start + stream.packed;
-        if bit / 8 < stream.data_start || bit / 8 > end {
-            bail!("the journal's resume point lies outside the file's data");
-        }
-        let inner = match stream.codec {
-            Codec::Stored => {
-                if !bit.is_multiple_of(8) {
-                    bail!("the journal's resume point lies inside a byte of stored data");
-                }
-                Inner::Stored(Stored {
-                    reader,
-                    pos: bit / 8,
-                    end,
-                })
-            }
-            Codec::Deflate => Inner::Deflate(Inflate::new(reader, bit, end, window, INPUT_BUF)?),
-        };
-        Ok(Self { inner })
-    }
-
-    /// Decodes into `buf`. Returns 0 only at the end of the data.
-    pub fn read(&mut self, buf: &mut [u8]) -> Result<usize> {
-        match &mut self.inner {
-            Inner::Stored(s) => s.read(buf),
-            Inner::Deflate(d) => d.read(buf),
-        }
-    }
-
-    /// Where decoding could restart, in bits from the start of the archive,
-    /// if it can be stopped right after the output handed out so far.
-    pub fn restart_point(&self) -> Option<u64> {
-        match &self.inner {
-            Inner::Stored(s) => Some(s.pos * 8),
-            Inner::Deflate(d) => d.restart_point(),
-        }
-    }
-}
-
-struct Stored {
-    reader: Reader,
-    pos: u64,
-    end: u64,
-}
-
-impl Stored {
-    fn read(&mut self, buf: &mut [u8]) -> Result<usize> {
-        let n = (self.end - self.pos).min(buf.len() as u64) as usize;
-        if n == 0 {
-            return Ok(0);
-        }
-        self.reader.seek(SeekFrom::Start(self.pos))?;
-        self.reader
-            .read_exact(&mut buf[..n])
-            .context("reading the archive")?;
-        self.pos += n as u64;
-        Ok(n)
-    }
-}
-
-/// A raw inflate over the archive that reports block boundaries.
-struct Inflate {
-    /// Boxed because zlib's state keeps a pointer back to it.
-    strm: Box<z::z_stream>,
-    reader: Reader,
-    input: Vec<u8>,
-    /// The next archive offset to read into `input`.
-    next_read: u64,
-    end: u64,
-    /// Archive offset of the first byte handed to zlib, and how many bytes
-    /// it has taken since. Counted here because zlib's own `total_in` is 32
-    /// bits on Windows.
-    fed_from: u64,
-    taken: u64,
-    /// `data_type` after the last call, which says whether zlib stopped
-    /// right after a block and how many bits it holds unread.
-    data_type: i32,
-    done: bool,
-}
-
-impl Inflate {
-    /// `input` is the size of the input buffer: [`INPUT_BUF`], except in
-    /// tests that make every boundary fall across a refill.
-    fn new(mut reader: Reader, bit: u64, end: u64, window: &[u8], input: usize) -> Result<Self> {
-        let byte = bit / 8;
-        let skip = (bit % 8) as u32;
-        // A point inside a byte: the bits below `skip` belong to the block
-        // before, the rest are fed in by hand.
-        let partial = if skip == 0 {
-            None
-        } else {
-            let mut b = [0u8];
-            reader.seek(SeekFrom::Start(byte))?;
-            reader.read_exact(&mut b).context("reading the archive")?;
-            Some(b[0] >> skip)
-        };
-        let start = if partial.is_some() { byte + 1 } else { byte };
-        let mut strm = Box::new(z::z_stream::default());
-        // Negative window bits: raw deflate, no zlib or gzip wrapper.
-        let ret = unsafe {
-            z::inflateInit2_(
-                &mut *strm,
-                -15,
-                z::zlibVersion(),
-                size_of::<z::z_stream>() as i32,
-            )
-        };
-        if ret != z::Z_OK {
-            bail!("starting the deflate decoder failed ({ret})");
-        }
-        // Constructed right away so that every error below still ends the
-        // decoder.
-        let mut me = Self {
-            strm,
-            reader,
-            input: vec![0; input],
-            next_read: start,
-            end,
-            fed_from: start,
-            taken: 0,
-            data_type: 0,
-            done: false,
-        };
-        if let Some(bits) = partial {
-            let ret = unsafe { z::inflatePrime(&mut *me.strm, (8 - skip) as i32, i32::from(bits)) };
-            if ret != z::Z_OK {
-                bail!("resuming the deflate decoder failed ({ret})");
-            }
-        }
-        if !window.is_empty() {
-            let ret = unsafe {
-                z::inflateSetDictionary(&mut *me.strm, window.as_ptr(), window.len() as u32)
-            };
-            if ret != z::Z_OK {
-                bail!("resuming the deflate decoder failed ({ret})");
-            }
-        }
-        Ok(me)
-    }
-
-    /// Fills the input buffer if zlib has taken all of it.
-    fn refill(&mut self) -> Result<()> {
-        if self.strm.avail_in == 0 && self.next_read < self.end {
-            let n = (self.end - self.next_read).min(self.input.len() as u64) as usize;
-            self.reader.seek(SeekFrom::Start(self.next_read))?;
-            self.reader
-                .read_exact(&mut self.input[..n])
-                .context("reading the archive")?;
-            self.next_read += n as u64;
-            self.strm.next_in = self.input.as_ptr();
-            self.strm.avail_in = n as u32;
-        }
-        Ok(())
-    }
-
-    /// The archive offset of the next byte zlib has not taken.
-    fn pos(&self) -> u64 {
-        self.fed_from + self.taken
-    }
-
-    /// Takes one byte of input past zlib, for the gzip framing between
-    /// deflate streams. `None` at the end of the archive.
-    fn raw_byte(&mut self) -> Result<Option<u8>> {
-        self.refill()?;
-        if self.strm.avail_in == 0 {
-            return Ok(None);
-        }
-        // SAFETY: `avail_in` bytes from `next_in` lie inside `self.input`.
-        let b = unsafe { *self.strm.next_in };
-        self.strm.next_in = unsafe { self.strm.next_in.add(1) };
-        self.strm.avail_in -= 1;
-        self.taken += 1;
-        Ok(Some(b))
-    }
-
-    /// After the end of a deflate stream: hands back the whole bytes zlib
-    /// pulled into its bit buffer without using them, so that [`pos`] is the
-    /// first byte after the deflate data.
-    ///
-    /// [`pos`]: Self::pos
-    fn give_back_unused(&mut self) {
-        // zlib skips to a byte boundary after the last block, so what it
-        // holds is whole bytes. zlib-rs was seen to hold none, at every
-        // member end of the unit tests with buffers down to one byte; zlib
-        // may, so this stays.
-        let unused = (self.data_type & 63) as u64 / 8;
-        // SAFETY: `next_in` points into `self.input`.
-        let in_buffer = unsafe { self.strm.next_in.offset_from(self.input.as_ptr()) } as u64;
-        if unused <= in_buffer {
-            self.strm.next_in = unsafe { self.strm.next_in.sub(unused as usize) };
-            self.strm.avail_in += unused as u32;
-            self.taken -= unused;
-        } else {
-            // They came from an earlier fill of the buffer: read them again.
-            let at = self.pos() - unused;
-            self.fed_from = at;
-            self.taken = 0;
-            self.next_read = at;
-            self.strm.avail_in = 0;
-        }
-    }
-
-    /// Starts a new raw deflate stream at [`pos`](Self::pos), keeping the
-    /// input already read.
-    fn restart(&mut self) -> Result<()> {
-        let ret = unsafe { z::inflateReset(&mut *self.strm) };
-        if ret != z::Z_OK {
-            bail!("restarting the deflate decoder failed ({ret})");
-        }
-        self.done = false;
-        self.data_type = 0;
-        Ok(())
-    }
-
-    /// The output just before the current position that the rest of the
-    /// stream may refer back to, up to [`WINDOW`] bytes.
-    fn window(&self) -> Result<Vec<u8>> {
-        let mut window = vec![0; WINDOW];
-        let mut len = 0u32;
-        // SAFETY: the buffer holds WINDOW bytes, the most zlib ever copies.
-        let ret = unsafe { z::inflateGetDictionary(&*self.strm, window.as_mut_ptr(), &mut len) };
-        if ret != z::Z_OK || len as usize > WINDOW {
-            bail!("reading the deflate window failed ({ret})");
-        }
-        window.truncate(len as usize);
-        Ok(window)
-    }
-
-    fn read(&mut self, buf: &mut [u8]) -> Resu
-```
-
-### Core Architecture Module: `crates/core/src/archive/sevenz.rs`
-```
-//! 7z keeps its header at the end, like ZIP, and stores its packed data as
-//! blocks in order. A solid block is decoded from its start, so the unit is
-//! the whole block, and it is freed once all its files are out.
-//!
-//! An LZMA2 block may hold chunks that reset the dictionary, where decoding
-//! can start afresh. A large block that is LZMA2 and nothing else and has
-//! such chunks can be extracted as a stream ([`Format::solid_unit`]): front
-//! to back, by our own decoder in `sevenz_walk`, while the engine frees its
-//! bytes behind the last chunk a crash could restart at. Every other block
-//! is decoded whole by sevenz-rust2, and freed once all its files are out.
-
-use std::io::{self, Read, Seek, SeekFrom};
-use std::ops::Range;
-use std::sync::{Arc, Mutex, OnceLock};
-
-use anyhow::{Context, Result, anyhow, bail};
-use sevenz_rust2::{
-    Archive, ArchiveEntry, ArchiveWriter, Block, BlockDecoder, Password, SIGNATURE_HEADER_SIZE,
-};
-
-use super::lzma2;
-use super::sevenz_walk;
-use super::storage::{Reader, Storage, Tail};
-use super::targz::Profile;
-use super::{
-    BlockRestarts, Format, Item, Kind, Opened, PasswordNeeded, Proof, Restarts, Sink, SolidStream,
-    SolidWalker, Unit, Unmapped, Unsupported, Worker, WrongChecksum, WrongPassword,
-    is_symlink_mode, safe_path,
-};
-use crate::fsutil;
-use crate::journal::Resume;
-
-/// Files with no data (directories, empty files) live only in the header.
-/// They get a unit of their own that starts where the header does, so it's
-/// done first and truncating it frees nothing that's still needed.
-const NO_DATA: usize = usize::MAX;
-
-const AES: &[u8] = &[0x06, 0xF1, 0x07, 0x01];
-const BCJ2: &[u8] = &[0x03, 0x03, 0x01, 0x1B];
-
-struct SevenZ {
-    storage: Arc<Storage>,
-    archive: Archive,
-    password: Password,
-    checks: Checks,
-    /// By block: its files, as the header numbers them.
-    spans: Vec<Range<usize>>,
-    /// The point a resumed run continues the block it names from.
-    resume: Option<Resume>,
-    /// By block: the stream it can be extracted as, worked out the first
-    /// time the engine asks, since that reads the block's packed data.
-    streams: Vec<OnceLock<Option<BlockStream>>>,
-}
-
-/// A block that is LZMA2 and nothing else, with restart points, extracted
-/// front to back: see [`Format::solid_unit`].
-struct BlockStream {
-    storage: Arc<Storage>,
-    block: sevenz_walk::Block,
-    profile: Profile,
-    /// What the last walk that reached the end read between restart
-    /// points: the engine's checking walk, which the extracting walk from
-    /// the same place is then held to.
-    sums: Arc<Mutex<Option<sevenz_walk::Sums>>>,
-}
-
-impl SolidStream for BlockStream {
-    fn profile(&self) -> &Profile {
-        &self.profile
-    }
-
-    fn walk(&self, from: Option<&Resume>) -> Result<Box<dyn SolidWalker>> {
-        // The packed data lies before the saved tail, as for the workers.
-        let reader = self.storage.reader(None);
-        let began = from.map_or(self.block.start, |r| r.bit / 8);
-        // The engine walks the block once to check it, then again to
-        // extract it. The first leaves what it read; the second, from the
-        // same place, takes that and must read the same.
-        let checked = self
-            .sums
-            .lock()
-            .unwrap_or_else(|e| e.into_inner())
-            .take()
-            .filter(|s| s.from == began);
-        let walker = sevenz_walk::Walker::new(reader, self.block.clone(), from)?;
-        Ok(Box::new(match checked {
-            Some(sums) => walker.expecting(sums.ranges),
-            None => walker.recording(self.sums.clone()),
-        }))
-    }
-
-    /// Nothing decoded the block when it was opened: the profile is worked
-    /// out from its header and chunk map.
-    fn verified(&self) -> bool {
-        false
-    }
-}
-
-/// The CRC-32 checks HatchZip makes itself, taken out of `archive` so that
-/// sevenz-rust2 does not make them: see [`take_over_checks`].
-struct Checks {
-    /// By file, as the header numbers them: the CRC-32 the archive records.
-    crcs: Vec<Option<u64>>,
-    /// By block: what a failure to decode it proves, if its checks are here.
-    proofs: Vec<Option<Proof>>,
-}
-
-/// Parses the archive. `point` is where a resumed run left a block it was
-/// extracting as a stream; it is checked against the header before anything
-/// is touched, and the files of that block before it are left out of the
-/// block's unit, since the point claims them.
-pub fn open(
-    storage: &Arc<Storage>,
-    tail: Option<Arc<Tail>>,
-    password: Option<&str>,
-    point: Option<&Resume>,
-) -> Result<Opened> {
-    use sevenz_rust2::Error;
-
-    let resuming = tail.as_ref().map(|t| t.start);
-    let mut reader = storage.reader(tail);
-    let password = password.map_or_else(Password::empty, Password::new);
-    let archive = Archive::read(&mut reader, &password).map_err(|e| match e {
-        Error::PasswordRequired => anyhow::Error::new(PasswordNeeded),
-        Error::BadSignature(_) | Error::UnsupportedVersion { .. } => {
-            anyhow!("not a readable 7z archive: {e}")
-        }
-        // sevenz-rust2 0.24.2 refuses a block with no packed stream while
-        // reading the header; 0.24.1 let it through to our own checks. Both
-        // are the same damage, so they read the same.
-        Error::Other(m)
-            if m == "Block has no packed streams"
-                || m == "no packed streams, can't read encoded header" =>
-        {
-            inconsistent()
-        }
-        // An encrypted header that won't parse is almost always the wrong
-        // password; damage can't be told apart from it.
-        _ if !password.is_empty() => anyhow::Error::new(WrongPassword),
-        e => anyhow!("not a readable 7z archive: {e}"),
-    })?;
-
-    if archive.files.iter().any(|f| f.is_anti_item()) {
-        bail!("this 7z archive contains deletion records (anti-items), which are not supported");
-    }
-
-    // Decoding finds an unknown method only when its block is reached, after
-    // the blocks behind it were committed and their bytes freed. Refuse it
-    // here instead, while the archive is still whole.
-    refuse_unsupported_methods(&archive, resuming.is_none())?;
-
-    let (starts, data_end) = block_starts(&archive)?;
-    if resuming.is_none() {
-        check_layout(&archive, &mut reader, data_end)?;
-        storage.refuse_parts_past(archive_end(&mut reader)?)?;
-    }
-    let tail_start = resuming.unwrap_or(data_end);
-
-    let mut covered = vec![false; archive.files.len()];
-    let mut units = Vec::with_capacity(archive.blocks.len() + 1);
-    let mut spans = Vec::with_capacity(archive.blocks.len());
-    for (block, &start) in starts.iter().enumerate() {
-        // Exactly the slice the decoder will walk, so items line up with
-        // what it hands back.
-        let first = archive.stream_map.block_first_file_index[block];
-        let count = BlockDecoder::new(1, block, &archive, &password, &mut reader).entry_count();
-        spans.push(first..first + count);
-        let files = archive
-            .files
-            .get(first..first + count)
-            .ok_or_else(inconsistent)?;
-        let end = starts.get(block + 1).copied().unwrap_or(data_end);
-        if start == end {
-            // No packed bytes, so the block starts where the next one does,
-            // and committing it would truncate that block's data. All it can
-            // hold is empty files, which are made like those of no block.
-            if files.iter().any(|f| f.size() > 0) {
-                return Err(inconsistent());
-            }
-            continue;
-        }
-        covered[first..first + count].fill(true);
-        let items = files.iter().map(item).collect::<Result<_>>()?;
-        let encrypted = archive.blocks[block]
-            .coders
-            .iter()
-            .any(|c| c.encoder_method_id() == AES);
-        units.push(Unit {
-            start,
-            key: block,
-            items,
-            encrypted,
-        });
-    }
-    let empty: Vec<Item> = archive
-        .files
-        .iter()
-        .zip(&covered)
-        .filter(|(_, covered)| !**covered)
-        .map(|(f, _)| item(f))
-        .collect::<Result<_>>()?;
-    if !empty.is_empty() {
-        units.push(Unit {
-            start: tail_start,
-            key: NO_DATA,
-            items: empty,
-            encrypted: false,
-        });
-    }
-
-    if let Some(r) = point {
-        trim_resumed(&archive, &mut reader, &mut units, r)?;
-    }
-
-    let mut archive = archive;
-    let checks = take_over_checks(&mut archive, &spans);
-    let streams = archive.blocks.iter().map(|_| OnceLock::new()).collect();
-    Ok(Opened {
-        name: "7z",
-        format: Box::new(SevenZ {
-            storage: storage.clone(),
-            archive,
-            password,
-            checks,
-            spans,
-            resume: point.cloned(),
-            streams,
-        }),
-        units,
-        tail_start,
-    })
-}
-
-/// Checks a resume point against the block it names, before anything is
-/// touched, and leaves the files it claims out of that block's unit. Only
-/// what the header and one archive byte can tell is checked here: the block
-/// is LZMA2 alone, the point lies in its packed data on a chunk that resets
-/// the dictionary, and it falls in or between its files as the header lays
-/// them out. That the chunks from there reach the block's end is checked
-/// when the block's stream is made, which a resumed run asks for first.
-fn trim_resumed(
-    archive: &Archive,
-    reader: &mut Reader,
-    units: &mut [Unit],
-    r: &Resume,
-) -> Result<()> {
-    let refuse = || anyhow!("the journal's resume point does not match the 7z archive");
-    sevenz_walk::point_of(r)?;
-    let unit = units
-        .iter_mut()
-        .find(|u| u.start == r.unit && u.key != NO_DATA)
-        .ok_or_else(refuse)?;
-    let s = lzma2_stream(archive, unit.key).map_err(|_| refuse())?;
-    let byte = r.bit / 8;
-    if !r.bit.is_multiple_of(8) || byte < s.start || byte - s.start >= s.len {
-   
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -2493,873 +1645,872 @@ fn trim_resumed(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8902a5f6` (2026-12-10)
-**Commit Message**: fix(core): leave out a 7z time the system cannot hold instead of panicking (#330)
+### Incident Patch 1: `0cda016c` (2026-12-12)
+**Commit Message**: fix(core): restore puts files kept aside back where they were (#596)
 
-**File**: `crates/core/src/archive/sevenz.rs` (modified, +22/-2)
+A restore after an in-place --keep-both or --skip-existing run left a
+kept file in .hatchzip-replaced whenever a committed entry held its
+path, so the person's file stayed hidden and the archive's copy kept
+the person's path. Restore now moves that copy beside it under a free
+name, avoiding names of entries still in the archive, and puts the
+kept file back under the name it had.
+
+After a --keep-archive run, a kept file whose name differs from the
+entry's only in case took the archive's spelling on APFS. The
+extracted copy, which the archive still holds, is now removed before
+the rename, as settle does.
+
+Both steps are renames (or that removal) a rerun finds done or not;
+the new put-back crash point covers each.
+
+**File**: `crates/cli/src/main.rs` (modified, +1/-0)
 ```diff
-@@ -8,7 +8,6 @@
- 
- use std::io::{self, Read, Seek, SeekFrom};
- use std::sync::Arc;
--use std::time::SystemTime;
- 
- use anyhow::{Context, Result, anyhow, bail};
- use sevenz_rust2::{
-@@ -21,6 +20,7 @@ use super::{
-     BlockRestarts, Format, Item, Kind, Opened, PasswordNeeded, Proof, Restarts, Sink, Unit,
-     Unmapped, Unsupported, Worker, WrongChecksum, WrongPassword, is_symlink_mode, safe_path,
- };
-+use crate::fsutil;
- 
- /// Files with no data (directories, empty files) live only in the header.
- /// They get a unit of their own that starts where the header does, so it's
-@@ -658,9 +658,13 @@ fn item(f: &ArchiveEntry) -> Result<Item> {
-     } else {
-         Kind::File
-     };
-+    // A FILETIME, as in a ZIP's NTFS field. sevenz-rust2's own conversion
-+    // panics on a time `SystemTime` can't hold, which on Windows is any
-+    // from 2^63 on.
-     let mtime = f
-         .has_last_modified_date
--        .then(|| SystemTime::from(f.last_modified_date()));
-+        .then(|| u64::from(f.last_modified_date()))
-+        .and_then(fsutil::from_filetime);
-     Ok(Item {
-         path,
-         size: f.size(),
-@@ -1098,6 +1102,22 @@ mod tests {
-         assert_eq!(has, had);
+@@ -2044,6 +2044,7 @@ fn restore(archive: &Path, output: Option<&Path>, mut secret: Secret) -> Result<
+         );
      }
- 
-+    /// A 7z time is a FILETIME, which goes up to 2^64 - 1, while Windows'
-+    /// `SystemTime` ends at 2^63. Such a time is left out, as the same
-+    /// time in a ZIP's NTFS field is, rather than stopping the program.
-+    #[test]
-+    fn a_modification_time_the_system_cannot_hold_is_left_out() {
-+        let mut f = ArchiveEntry::new_file("late.txt");
-+        f.has_last_modified_date = true;
-+        for ticks in [1 << 63, u64::MAX] {
-+            f.last_modified_date = ticks.into();
-+            assert_eq!(item(&f).unwrap().mtime, fsutil::from_filetime(ticks));
-+        }
-+        f.last_modified_date = 133_000_000_000_000_000.into();
-+        let mtime = item(&f).unwrap().mtime.unwrap();
-+        assert_eq!(fsutil::epoch_secs(mtime), Some(1_655_526_400));
-+    }
-+
-     /// Archives from the real 7-Zip; see fixtures/7z/.
-     fn fixture(name: &str) -> &'static [u8] {
-         match name {
+     say!("Extracted files remain in {}.", shown_path(&r.output));
++    report_beside(&r.beside, &r.output);
+     if r.set_aside > 0 {
+         let (files, them) = if r.set_aside == 1 {
+             (
 ```
 
----
-
-### Incident Patch 2: `9d6eafbd` (2026-12-09)
-**Commit Message**: ci: run formatting and clippy on the changed crates before a push, and leave the test suite to CI (#321)
-
-**File**: `.githooks/pre-push` (modified, +51/-10)
+**File**: `crates/cli/tests/replace.rs` (modified, +213/-0)
 ```diff
-@@ -1,11 +1,14 @@
- #!/bin/sh
--# The checks from CI, run before the push leaves your machine. Push is rare
--# enough to afford the wait, and a failure here is far cheaper than a red
--# build on main.
-+# Quick checks before the push leaves your machine: formatting, and clippy on
-+# the crates the push changes. The test suite runs in CI on Linux, macOS and
-+# Windows; run the tests for what you changed yourself before pushing (see
-+# "Test budget" in .claude/skills/verify/SKILL.md). Several pushes at once each
-+# running the whole suite from a fresh target folder can keep a laptop busy
-+# for an hour.
- #
--# This mirrors the `check` and `test` jobs in .github/workflows/ci.yml. If you
--# change one, change the other. The macOS and Windows test runs only happen
--# in CI.
-+# The clippy flags match the first clippy run in the `check` job in
-+# .github/workflows/ci.yml; if you change one, change the other. CI also runs
-+# clippy with `--features rar`, which the hook leaves to CI.
- 
- echo "Checking formatting..."
- cargo fmt --all --check || {
-@@ -14,10 +17,48 @@ cargo fmt --all --check || {
-   exit 1
+@@ -959,3 +959,216 @@ fn a_kept_file_keeps_its_name_as_it_is_on_disk() {
+         }
+     }
+ }
++
++/// The files of the person's that "Skip" or "Keep both" set aside go back
++/// to their paths when the extraction is restored. A file extracted in
++/// place is the only copy of its entry once committed, so it stays, beside
++/// the person's under `name (2).ext`. Killed while it puts them back, the
++/// restore runs again, or the extraction resumes, to the same files.
++#[test]
++fn restore_puts_back_the_files_kept_aside() {
++    for flag in ["--keep-both", "--skip-existing"] {
++        for (point, after) in [("", 0), ("put-back", 0), ("put-back", 1)] {
++            for then_extract in [false, true] {
++                if point.is_empty() && then_extract {
++                    continue;
++                }
++                let at = format!("{flag} {point}#{after} then_extract={then_extract}");
++                let (_tmp, archive, out) = setup();
++                let crashed = run(
++                    &["extract", flag, "--keep-free", "0", "--yes"],
++                    &archive,
++                    &out,
++                    &[
++                        ("HATCHZIP_BATCH_ENTRIES", "1"),
++                        ("HATCHZIP_CRASH_AT", "after-journal"),
++                    ],
++                );
++                assert!(!crashed.status.success(), "{at}");
++
++                let restored = if point.is_empty() {
++                    restore(&archive, &out)
++                } else {
++                    let after = after.to_string();
++                    let crashed = run(
++                        &["restore"],
++                        &archive,
++                        &out,
++                        &[
++                            ("HATCHZIP_CRASH_AT", point),
++                            ("HATCHZIP_CRASH_AFTER", &after),
++                        ],
++                    );
++                    assert!(!crashed.status.success(), "{at}");
++                    if then_extract {
++                        // The journal still has the choice, so the run
++                        // finishes as one that was never restored.
++                        assert_ok(&extract(&archive, &out, &[]));
++                        let mut want = match flag {
++                            "--keep-both" => expected_both(),
++                            _ => expected_skipping(),
++                        };
++                        if flag == "--skip-existing" {
++                            // Committed before the restore, which kept it.
++                            want.insert("game/readme (2).txt".into(), b"new readme\n".to_vec());
++                        }
++                        assert_tree(&out, &want);
++                        assert!(!out.join(ASIDE).exists(), "{at}");
++                        assert_consumed(&archive);
++                        continue;
++                    }
++                    restore(&archive, &out)
++                };
++                assert_ok(&restored);
++                for (name, data) in old() {
++                    assert_eq!(fs::read(out.join(&name)).unwrap(), data, "{at}: {name}");
++                }
++                assert_eq!(
++                    fs::read(out.join("game/readme (2).txt")).unwrap(),
++                    b"new readme\n",
++                    "{at}"
++                );
++                assert!(!out.join(ASIDE).exists(), "{at}");
++                let said = String::from_utf8_lossy(&restored.stdout).replace('\\', "/");
++                if point.is_empty() {
++                    assert!(said.contains("readme (2).txt"), "{at}: {said}");
++                }
++                assert!(!said.contains("replaced file"), "{at}: {said}");
++                assert_no_side_files(&archive);
++
++                // What the restored archive holds extracts beside them.
++                assert_ok(&keep_both(&archive, &out, &[]));
++                let mut want = expected_both();
++                want.insert("mine.txt".into(), old()["mine.txt"].clone());
++                assert_tree(&out, &want);
++                assert_consumed(&archive);
++            }
++        }
++    }
++}
++
++/// An archive's copy moved aside by a restore takes no name of an entry
++/// still in the archive, which a later run extracts there.
++#[test]
++fn restore_moves_no_copy_to_the_name_of_an_entry_left() {
++    let tmp = TempDir::new().unwrap();
++    let files = Files::from([
++        (
++            "docs/b (2).txt".to_string(),
++            b"the archive's b (2)\n".to_vec(),
++        ),
++        // Last, so the first one committed.
++        ("docs/b.txt".to_string(), b"the archive's b\n".to_vec()),
++    ]);
++    let archive = zip_of(tmp.path(), "names.zip", &files);
++    let out = tmp.path().join("out");
++    put(
++        &out,
++        &Files::from([("docs/b.txt".to_string(), b"mine\n".to_vec())]),
++    );
++    let crashed = keep_both(
++        &archive,
++        &out,
++        &[
++            ("HATCHZIP_BATCH_ENTRIES", "1"),
++            ("HATCHZI
+```
+
+**File**: `crates/core/src/replace.rs` (modified, +81/-3)
+```diff
+@@ -297,8 +297,13 @@ fn same_bytes(a: &Path, b: &Path) -> io::Result<bool> {
+ /// Moves `from` to a name next to `to` that nothing has, replacing nothing,
+ /// and returns that name.
+ fn move_beside(from: &Path, to: &Path) -> Result<PathBuf> {
++    move_beside_avoiding(from, to, |_| false)
++}
++
++/// [`move_beside`] to no name `avoid` holds.
++fn move_beside_avoiding(from: &Path, to: &Path, avoid: impl Fn(&Path) -> bool) -> Result<PathBuf> {
+     for _ in 0..16 {
+-        let beside = free_name(to);
++        let beside = free_name_avoiding(to, &avoid);
+         match platform::rename_no_replace(from, &beside) {
+             Ok(()) => return Ok(beside),
+             // Taken since it was looked for.
+@@ -452,6 +457,7 @@ pub(crate) fn put_back(out: &Path, over: bool) -> Result<usize> {
+     }
+     let mut files = Vec::new();
+     walk(&aside, &aside, &mut files)?;
++    let mut names = Names::default();
+     let mut stay = 0;
+     for rel in &files {
+         let from = aside.join(rel);
+@@ -467,7 +473,20 @@ pub(crate) fn put_back(out: &Path, over: bool) -> Result<usize> {
+                         .with_context(|| format!("creating {}", platform::shown_path(parent)))?;
+                 }
+             }
+-            Ok(m) if over && !m.is_dir() => {}
++            Ok(m) if over && !m.is_dir() => {
++                // The file waits under its own name, and what was extracted
++                // at its path may be spelt otherwise: `B.TXT` over the
++                // archive's `b.txt`. A rename over it would keep `b.txt` on
++                // APFS, so the extracted copy, which the archive still
++                // holds, goes first. The person's file is still in the
++                // folder until the rename below, so a crash between loses
++                // nothing.
++                if Some(names.on_disk(&to).as_os_str()) != to.file_name() {
++                    fs::remove_file(&to)
++                        .with_context(|| format!("removing {}", platform::shown_path(&to)))?;
++                    engine::crash_point("put-back");
++                }
++            }
+             _ => {
+                 stay += 1;
+                 continue;
+@@ -480,6 +499,7 @@ pub(crate) fn put_back(out: &Path, over: bool) -> Result<usize> {
+                 platform::shown_path(&to)
+             )
+         })?;
++        engine::crash_point("put-back");
+     }
+     let rels: Vec<&Path> = files.iter().map(PathBuf::as_path).collect();
+     flush(out, &rels)?;
+@@ -489,6 +509,59 @@ pub(crate) fn put_back(out: &Path, over: bool) -> Result<usize> {
+     Ok(stay)
  }
  
--echo "Running clippy..."
--cargo clippy --all-targets --locked -- -D warnings || exit 1
-+# What the push changes: against main, or against its upstream where there is
-+# no origin/main. Main comes first because after a rebase the upstream is the
-+# old tip, and the diff would also hold everything main gained meanwhile. If
-+# neither is known, everything counts as changed.
-+base=$(git merge-base HEAD origin/main 2>/dev/null) ||
-+  base=$(git merge-base HEAD '@{u}' 2>/dev/null) ||
-+  base=""
-+if [ -n "$base" ]; then
-+  changed=$(git diff --name-only "$base" HEAD)
-+else
-+  changed="Cargo.toml"
-+fi
- 
--echo "Running tests..."
--cargo test --locked || exit 1
-+# Every other crate builds on the core, and the workspace files change them
-+# all, so either means the whole workspace. Otherwise only the crates the
-+# push touches.
-+packages=""
-+whole=""
-+for path in $changed; do
-+  case "$path" in
-+    Cargo.toml | Cargo.lock | rust-toolchain.toml | clippy.toml | crates/core/*) whole=1 ;;
-+    crates/cli/*) packages="$packages hatchzip" ;;
-+    crates/gui/*) packages="$packages hatchzip-gui" ;;
-+    crates/shell/*) packages="$packages hatchzip-shell" ;;
-+  esac
-+done
++/// For a restore that leaves what was extracted where it is: puts back each
++/// file the person chose to keep ("Skip" or "Keep both") whose path a file
++/// extracted holds, after moving that file beside it under a free name, as
++/// a completed "Keep both" does. What was extracted may be the only copy of
++/// its entry, so nothing is removed. `left` says whether a path, relative to
++/// `out`, is an entry still in the archive: a later run extracts it there,
++/// so no copy is moved to it. Each step is a rename a rerun finds done or
++/// not. A file that can't go back this way is left for [`put_back`].
++///
++/// Returns where each copy went.
++pub(crate) fn put_back_chosen(
++    out: &Path,
++    r: &Replace,
++    left: &dyn Fn(&Path) -> bool,
++) -> Result<Vec<Beside>> {
++    let aside = folder(out);
++    let mut names = Names::default();
++    let mut done: Vec<&Path> = Vec::new();
++    let mut moved = Vec::new();
++    for rel in r.keep.iter().chain(&r.both) {
++        let from = aside.join(rel);
++        let entry = out.join(rel);
++        if fs::symlink_metadata(&from).is_err()
++            || engine::link_on_the_way(out, rel).is_some()
++            || !fs::symlink_metadata(&entry).is_ok_and(|m| !m.is_dir())
++        {
++            continue;
++        }
++        // Under the name it had, which may differ in case from the entry's.
++        let to = entry.with_file_name(names.on_disk(&from));
++        let beside = move_beside_avoiding(&entry, &entry, |p| p.strip_prefix(out).is_ok_and(left))?;
++        moved.push(beside_of(out, rel, &beside));
++        engine::crash_point("put-back");
++        match platform::rename_no_replace(&from, &to) {
++            Ok(()) => done.push(rel),
++            // Taken since: it stays in the folder, and [`put_back`] counts it.
++            Err(e) if e.kind() == io::ErrorKind::AlreadyExists => {}
++            Err(e) => {
++                return Err(e).with_context(|| {
++                    format!(
++                        "moving {} back to {}",
++                        platform::shown_path(&from),
++                        platform::shown_path(&to)
++                    )
++                });
++            }
++        }
++        engine::crash_point("put-back");
++    }
++    flush(out, &done)?;
++    Ok(moved)
++}
 +
-+if [ -n "$whole" ]; then
-+  echo "Running clippy on the workspace..."
-+  cargo clippy --workspace --all-targets --locked -- -D warnings || exit 1
-+elif [ -n "$packages" ]; then
-+  # Each crate once.
-+  packages=$(printf '%s\n' $packages | sort -u | tr '\n' ' ')
-+  echo "Running clippy on: $packages"
-+  args=""
-+  for p in $packages; do
-+    args="$args -p $p"
-+  done
-+  # shellcheck disable=SC2086
-+  cargo clippy $args --all-targets --locked -- -D warnings || exit 1
-+else
-+  echo "No Rust crate changed; skipping clippy."
-+fi
- 
- echo "All checks passed."
+ /// Once every entry is extracted, puts back the existing files the person
+ /// chose to keep: over what was extracted at their paths, or be
 ```
 
-**File**: `CONTRIBUTING.md` (modified, +1/-1)
+**File**: `crates/core/src/restore.rs` (modified, +52/-9)
 ```diff
-@@ -49,7 +49,7 @@ git config core.hooksPath .githooks
- | Hook | Checks |
- |---|---|
- | `pre-commit` | `cargo fmt --check` |
--| `pre-push` | Formatting, clippy and the test suite, matching CI |
-+| `pre-push` | Formatting, and clippy on the crates the push changes (the whole workspace when `crates/core` or `Cargo.toml` changes). The test suite runs in CI; run the tests for what you changed before pushing. |
+@@ -37,7 +37,7 @@
+ //!    can't be loaded, so the journal goes first; a tail left behind by a
+ //!    crash in between is never read again.
  
- ### Test knobs
+-use std::collections::HashMap;
++use std::collections::{HashMap, HashSet};
+ use std::fs;
+ use std::io::{self, Read, Seek, SeekFrom};
+ use std::path::{Path, PathBuf};
+@@ -68,6 +68,10 @@ pub struct Restored {
+     /// (see [`crate::replace`]): the file extracted at their path is no
+     /// longer in the archive, so it was not removed to make room.
+     pub set_aside: usize,
++    /// Copies extracted at the paths of files the person chose to keep,
++    /// renamed so that those files could go back (see
++    /// [`replace::put_back_chosen`]).
++    pub beside: Vec<replace::Beside>,
+     /// Entries the extraction saved as damaged before it was stopped (see
+     /// [`session::skip_damaged`]). Their bytes were cut from the archive
+     /// with the entries extracted whole, so they are not among the ones
+@@ -385,10 +389,12 @@ fn restore_loaded(
+         }
+     }
+     let format = job.format_name;
++    let left = left_in(&job);
+     drop(job);
+     // Files extracted in place are the only copy of their entries now, so
+-    // a replaced file whose path one of them holds stays aside.
+-    let set_aside = put_back(&mut journal, paths, false)?;
++    // a replaced file whose path one of them holds stays aside, unless the
++    // person chose to keep it: then that file is moved beside it.
++    let (set_aside, beside) = put_back(&mut journal, paths, false, &left)?;
+     let damaged_list = engine::leave_damaged_list(&journal, &out);
+ 
+     remove(&paths.journal)?;
+@@ -412,6 +418,7 @@ fn restore_loaded(
+         output: out,
+         kept: false,
+         set_aside,
++        beside,
+         damaged: journal.damaged,
+         damaged_list,
+     })
+@@ -436,6 +443,7 @@ fn discard(
+         output: journal.output.clone(),
+         kept: true,
+         set_aside: 0,
++        beside: Vec::new(),
+         damaged: journal.damaged.clone(),
+         damaged_list: None,
+     };
+@@ -448,8 +456,9 @@ fn discard(
+         restored.format = job.format_name;
+         restored.entries = job.item_count();
+     }
+-    // Without the archive, an extracted file may be the last copy.
+-    restored.set_aside = put_back(journal, paths, present)?;
++    // Without the archive, an extracted file may be the last copy, and
++    // nothing is left to extract.
++    (restored.set_aside, restored.beside) = put_back(journal, paths, present, &HashSet::new())?;
+     restored.damaged_list = engine::leave_damaged_list(journal, &journal.output);
+     paths.remove()?;
+     Ok(restored)
+@@ -465,7 +474,8 @@ pub(crate) fn discard_held(paths: &Paths) -> Result<session::Discarded> {
+     let mut discarded = session::Discarded::default();
+     if paths.exists() {
+         let (mut journal, _) = Journal::load(paths)?;
+-        discarded.set_aside = put_back(&mut journal, paths, false)?;
++        (discarded.set_aside, discarded.beside) =
++            put_back(&mut journal, paths, false, &HashSet::new())?;
+         discarded.damaged_list = engine::leave_damaged_list(&journal, &journal.output);
+     }
+     paths.remove()?;
+@@ -477,13 +487,46 @@ pub(crate) fn discard_held(paths: &Paths) -> Result<session::Discarded> {
+ /// first says the move aside is undone, so if this is interrupted, no run
+ /// deletes a file at the path of an entry left to do as its own: a restore
+ /// carries on putting files back, and an extraction moves them aside again.
+-fn put_back(journal: &mut Journal, paths: &Paths, over: bool) -> Result<usize> {
++///
++/// Unless `over`, what was extracted stays, and a file the person chose to
++/// keep goes back under its own name with that copy moved beside it (see
++/// [`replace::put_back_chosen`]), to no name of an entry in `left`, which
++/// holds them by [`fold`]. Returns how many stay, and where each copy went.
++fn put_back(
++    journal: &mut Journal,
++    paths: &Paths,
++    over: bool,
++    left: &HashSet<String>,
++) -> Result<(usize, Vec<replace::Beside>)> {
+     let Some(r) = journal.replace.as_mut() else {
+-        return Ok(0);
++        return Ok((0, Vec::new()));
+     };
+     r.moved = false;
++    let r = r.clone();
+     journal.save(paths)?;
+-    replace::put_back(&journal.output, over)
++    let beside = match over {
++        true => Vec::new(),
++        false => replace::put_back_chosen(&journal.output, &r, &|p| left.contains(&fold(p)))?,
++    };
++    Ok((replace::put_back(&journal.output, over)?, beside))
++}
++
++/// `rel` as [`put_back`] compares it with the entries left, which a volume
++/// that ignores case would find by a name spelt otherwise.
++fn fold(rel: &Path) -> String {
++    let s = rel.to_string_lossy();
++    #[cfg(windows)]
++    let s = s.replace('\\', "/");
++    fsutil::fold_name(&s)
++}
++
++/// The paths of the entries `job` still holds, for [`put_back`].
++fn left_in(job: &Job) -> HashSet<String> {
++    job.units
++        .iter()
++        .flat_map(|u| &u.items)
++        .map(|i| fold(&i.path
+```
+
+**File**: `crates/core/src/session.rs` (modified, +3/-0)
+```diff
+@@ -747,6 +747,9 @@ pub struct Discarded {
+     /// Files the extraction replaced that stay in the replaced files
+     /// folder, since a file extracted holds their path.
+     pub set_aside: usize,
++    /// Copies extracted at the paths of files the person chose to keep,
++    /// renamed so that those files could go back.
++    pub beside: Vec<crate::replace::Beside>,
+     /// Where the list of damaged entries was left in the output folder, if
+     /// there were any and it could be written.
+     pub damaged_list: Option<PathBuf>,
+```
+
+**File**: `docs/how-it-works.md` (modified, +1/-1)
+```diff
+@@ -453,7 +453,7 @@ The choices are in the journal's `replace.keep` and `replace.both`, as paths rel
+ 
+ The replaced files keep their space until step 5, so the space check is the same as for an empty folder. Refused before anything is touched, besides the usual: an archive with an entry named `.hatchzip-replaced` at its root (ignoring case), a `.hatchzip-replaced` already in the output folder (an earlier restore can leave one), a replaced path that would become longer than the system allows inside the folder, and replaced paths that differ only in case, or sit in folders that do, unless the output folder is known to keep such names apart: the folder of replaced files takes after the output, however the folders they are in now behave.
+ 
+-`restore` first saves the journal with `moved` cleared, so an interrupted restore never deletes a file it put back, then moves every replaced file back to its path if nothing holds it. After an extraction in place, a committed entry's file is the only copy of that entry, so the file it replaced stays in the folder and restore reports how many did; the folder is deleted when none do. After an extraction that keeps the archive, the archive still holds every entry, so each replaced file goes back over the extracted one. `crates/cli/tests/replace.rs` kills runs while moving files aside and at both commit points, resumes them, restores them, and checks every replaced file byte for byte.
++`restore` first saves the journal with `moved` cleared, so an interrupted restore never deletes a file it put back, then moves every replaced file back to its path if nothing holds it. After an extraction in place, a committed entry's file is the only copy of that entry, so it is never removed. A file the person chose to keep ("Skip" or "Keep both") goes back anyway: the extracted file is first renamed beside it, to `name (2).ext` or the first such name not taken that is not the path of an entry still in the archive, then the kept file is renamed back under the name it has in the folder, and restore says where each copy went. A file that was only replaced stays in the folder, and restore reports how many did; the folder is deleted when none do. After an extraction that keeps the archive, the archive still holds every entry, so each replaced file goes back over the extracted one; where their names differ only in case, the extracted one is removed first, so `B.TXT` keeps its name. Each step is a rename, or that removal, which a rerun finds done or not, so a restore killed in the middle is run again, or the extraction resumed, with the same result. `crates/cli/tests/replace.rs` kills runs while moving files aside and at both commit points, resumes them, restores them, and checks every replaced file byte for byte.
+ 
+ ## Restore
  
 ```
 
 ---
 
-### Incident Patch 3: `b1adeb15` (2026-12-10)
-**Commit Message**: feat(packaging): build a Microsoft Store package (#331)
+### Incident Patch 2: `44382b23` (2026-12-12)
+**Commit Message**: fix(core): a kept file keeps its name as it is on disk (#572)
 
-**File**: `.github/workflows/msstore.yml` (added, +96/-0)
+* fix(core): a kept file keeps its name as it is on disk
+
+On a volume that ignores case, the file found at the path of the archive's
+b.txt can be the person's B.TXT. Skip and Keep both set it aside and put it
+back under the entry's spelling, so its name changed. It now waits in the
+folder of replaced files under its own name and goes back under it; with
+Keep both the archive's copy gets the (2) name. The refusal without a
+choice names the file that is there.
+
+* fix(core): take a folded name only when it is the same file
+
+A name in the folder that folds like the entry's is used for the file set aside only when it is the very file the entry's path opens; otherwise the entry's name is kept. Comments and docs now say that Skip removes the archive's extracted copy before a kept file whose name differs only in case goes back.
+
+**File**: `crates/cli/src/main.rs` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,96 @@
-+name: msstore
-+
-+# Builds the Microsoft Store package (packaging/msstore) and checks that it
-+# installs and runs. Nothing is published and no secret is used: the Store
-+# signs the package itself, and the copy for test machines is signed with a
-+# certificate made for the run and thrown away. The release workflow is
-+# separate and doesn't depend on this one.
-+#
-+# The programs are built from a release tag's source: the pushed tag, or
-+# the `release` input, or else the latest release. The packaging files come
-+# from this run's own commit, so a package can be made for a release that
-+# predates them.
-+#
-+# The artifact holds HatchZip-x64.msixupload, the file to upload in Partner
-+# Center, and HatchZip-x64-test.msix with its .cer for trying the package on
-+# a Windows machine first (see packaging/msstore/README.md).
-+on:
-+  push:
-+    tags: ['v*']
-+  workflow_dispatch:
-+    inputs:
-+      release:
-+        description: Release tag to package, like v0.1.14 (default the latest release)
-+        required: false
-+  pull_request:
-+    paths:
-+      - 'packaging/msstore/**'
-+      - '.github/workflows/msstore.yml'
-+
-+env:
-+  CARGO_TERM_COLOR: always
-+
-+permissions:
-+  contents: read
-+
-+concurrency:
-+  group: ${{ github.workflow }}-${{ github.ref }}
-+  cancel-in-progress: true
-+
-+jobs:
-+  msix:
-+    runs-on: windows-latest
-+    timeout-minutes: 60
-+    defaults:
-+      run:
-+        shell: bash
-+    steps:
-+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-+        with:
-+          persist-credentials: false
-+      - name: pick the release
-+        env:
-+          GH_TOKEN: ${{ github.token }}
-+          INPUT_RELEASE: ${{ inputs.release }}
-+        run: |
-+          if [ "$GITHUB_REF_TYPE" = tag ]; then tag="$GITHUB_REF_NAME"
-+          elif [ -n "$INPUT_RELEASE" ]; then tag="$INPUT_RELEASE"
-+          else tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
-+          fi
-+          case "$tag" in v[0-9]*) ;; *) echo "not a release tag: $tag"; exit 1 ;; esac
-+          echo "packaging $tag"
-+          git fetch --depth 1 origin "refs/tags/$tag:refs/tags/$tag"
-+          git worktree add release "$tag"
-+      # The same build as the release's Windows job, from the tag's source.
-+      - name: build
-+        working-directory: release
-+        run: cargo build --release --locked -p hatchzip -p hatchzip-gui --features rar
-+      - name: stage the payload
-+        run: |
-+          echo "HATCHZIP_VERSION=$(release/target/release/hatchzip.exe --version | awk '{print $2}')" >> "$GITHUB_ENV"
-+          mkdir -p dist/payload
-+          cp release/target/release/hatchzip.exe release/target/release/hatchzip-gui.exe release/README.md dist/payload/
-+          cp release/LICENSE-MIT dist/payload/LICENSE-MIT.txt
-+          cp release/LICENSE-APACHE dist/payload/LICENSE-APACHE.txt
-+          cp release/LICENSE-UNRAR dist/payload/LICENSE-UNRAR.txt
-+      - name: build the package
-+        shell: pwsh
-+        run: packaging/msstore/build-msix.ps1 dist/payload $env:HATCHZIP_VERSION -TestCertificate
-+      - name: install, run and remove the package
-+        shell: pwsh
-+        run: packaging/msstore/test-msix.ps1 dist/HatchZip-x64-test.msix dist/HatchZip-x64-test.cer $env:HATCHZIP_VERSION
-+      - name: checksum
-+        run: |
-+          cd dist
-+          for f in HatchZip-x64.msixupload HatchZip-x64.msix HatchZip-x64-test.msix HatchZip-x64-test.cer; do
-+            sha256sum "$f" > "$f.sha256"
-+          done
-+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-+        with:
-+          name: msstore-${{ env.HATCHZIP_VERSION }}
-+          path: |
-+            dist/HatchZip-x64.msixupload*
-+            dist/HatchZip-x64.msix*
-+            dist/HatchZip-x64-test.msix*
-+            dist/HatchZip-x64-test.cer*
-+          if-no-files-found: error
+@@ -1941,7 +1941,7 @@ fn already_exist(n: usize) -> String {
+ /// Refuses files in the way of a run without `--replace`. Nothing was
+ /// touched yet.
+ fn refuse_existing(out: &Path, found: &[PathBuf]) -> anyhow::Error {
+-    let first = out.join(&found[0]);
++    let first = hatchzip_core::replace::on_disk(out, &found[0]);
+     let what = match found.len() {
+         1 => format!("{} already exists", shown_path(&first)),
+         n => format!(
 ```
 
-**File**: `packaging/README.md` (modified, +1/-0)
+**File**: `crates/cli/tests/replace.rs` (modified, +97/-0)
 ```diff
-@@ -14,6 +14,7 @@ runs, so any step can be repeated by hand.
- | `hatchzip_amd64.deb`, `hatchzip_arm64.deb`, `hatchzip-x86_64.rpm` | App, CLI, `hz` link, man pages, completions, menu entry, icons | [nfpm](https://nfpm.goreleaser.com) | Ubuntu 22.04 (x86_64 and arm64) |
- | `HatchZip-x86_64.AppImage` | App | [linuxdeploy](https://github.com/linuxdeploy/linuxdeploy), [appimagetool](https://github.com/AppImage/appimagetool) | Ubuntu 22.04 |
- | PyPI `hatchzip` wheels and sdist (not on the releases page) | The CLI | [maturin](https://www.maturin.rs); see [PyPI](#pypi) | Each OS |
-+| `HatchZip-x64.msixupload` for the Microsoft Store (not on the releases page; built by the `msstore` workflow) | App, CLI (`hatchzip` and `hz` aliases) | MakeAppx, MakePri; see [msstore/README.md](msstore/README.md) | Windows |
- 
- Every file gets a `.sha256` next to it. Every package is installed and run
- before anything is published: in clean Ubuntu 22.04, Debian 12 (Bookworm),
-```
-
-**File**: `packaging/msstore/AppxManifest.xml` (added, +118/-0)
-```diff
-@@ -0,0 +1,118 @@
-+<?xml version="1.0" encoding="utf-8"?>
-+<!--
-+  The Microsoft Store package. build-msix.ps1 copies this next to the
-+  programs, sets Identity's Version from the release, and packs it.
+@@ -862,3 +862,100 @@ fn keep_both_cannot_be_combined_with_the_other_choices() {
+         assert_no_side_files(&archive);
+     }
+ }
 +
-+  Identity Name, Publisher and PublisherDisplayName are the ones on Partner
-+  Center's Product management, Product identity page for HatchZip (Store ID
-+  9N7B59N6WPKC, package family name Xevrion.HatchZip_9vj4cx5bt0vww). The
-+  Store refuses a package whose identity doesn't match them. They aren't
-+  secret: anyone who installs the app can read them.
-+-->
-+<Package
-+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
-+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
-+  xmlns:uap2="http://schemas.microsoft.com/appx/manifest/uap/windows10/2"
-+  xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
-+  xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
-+  xmlns:desktop4="http://schemas.microsoft.com/appx/manifest/desktop/windows10/4"
-+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
-+  IgnorableNamespaces="uap uap2 uap3 uap5 desktop4 rescap">
-+
-+  <!-- From Partner Center. Version is set by build-msix.ps1. -->
-+  <Identity
-+    Name="Xevrion.HatchZip"
-+    Publisher="CN=90A90904-C059-4724-9BFA-A42633C34A4E"
-+    Version="1.0.0.0"
-+    ProcessorArchitecture="x64" />
-+
-+  <Properties>
-+    <DisplayName>HatchZip</DisplayName>
-+    <!-- From Partner Center. -->
-+    <PublisherDisplayName>Xevrion</PublisherDisplayName>
-+    <Logo>Assets\StoreLogo.png</Logo>
-+    <Description>Extract large archives in place, removing the archive as it goes.</Description>
-+  </Properties>
-+
-+  <!-- 1809 is the oldest Windows 10 the Store still sells to that has every
-+       extension below; the programs themselves run on any Windows 10. -->
-+  <Dependencies>
-+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
-+  </Dependencies>
-+
-+  <Resources>
-+    <Resource Language="en-us" />
-+  </Resources>
-+
-+  <Applications>
-+    <!-- The desktop app: Start menu entry, Open with, and the Explorer
-+         right-click entries, which run the same command lines as the ones
-+         the free build's Settings window registers (crates/shell). -->
-+    <!-- SupportsMultipleInstances: MakeAppx requires it for the console
-+         alias below, and it's how the app runs outside the package anyway,
-+         one copy per archive. -->
-+    <Application Id="HatchZip" Executable="hatchzip-gui.exe" EntryPoint="Windows.FullTrustApplication" desktop4:SupportsMultipleInstances="true">
-+      <uap:VisualElements
-+        DisplayName="HatchZip"
-+        Description="Extract large archives in place, removing the archive as it goes."
-+        BackgroundColor="transparent"
-+        Square150x150Logo="Assets\Square150x150Logo.png"
-+        Square44x44Logo="Assets\Square44x44Logo.png">
-+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\SmallTile.png" Square310x310Logo="Assets\LargeTile.png" />
-+      </uap:VisualElements>
-+      <Extensions>
-+        <uap:Extension Category="windows.fileTypeAssociation">
-+          <!-- Explorer starts one copy per selected archive, as it does for
-+               the free build's registry entries. -->
-+          <uap3:FileTypeAssociation Name="archives" MultiSelectModel="Document">
-+            <uap:DisplayName>Archive</uap:DisplayName>
-+            <uap:SupportedFileTypes>
-+              <uap:FileType>.zip</uap:FileType>
-+              <uap:FileType>.7z</uap:FileType>
-+              <uap:FileType>.rar</uap:FileType>
-+              <uap:FileType>.r00</uap:FileType>
-+              <uap:FileType>.tar</uap:FileType>
-+              <uap:FileType>.tgz</uap:FileType>
-+              <uap:FileType>.gz</uap:FileType>
-+              <uap:FileType>.tbz2</uap:FileType>
-+              <uap:FileType>.tbz</uap:FileType>
-+              <uap:FileType>.bz2</uap:FileType>
-+              <uap:FileType>.txz</uap:FileType>
-+              <uap:FileType>.xz</uap:FileType>
-+              <uap:FileType>.zst</uap:FileType>
-+              <uap:FileType>.tzst</uap:FileType>
-+              <uap:FileType>.001</uap:FileType>
-+            </uap:SupportedFileTypes>
-+            <uap2:SupportedVerbs>
-+              <uap3:Verb Id="ExtractFiles" Parameters="--extract-files &quot;%1&quot;">Extract files with HatchZip…</uap3:Verb>
-+              <uap3:Verb Id="ExtractHere" Parameters="--extract-here &quot;%1&quot;">Extract here with HatchZip</uap3:Verb>
-+              <uap3:Verb Id="ExtractHereKeep" Parameters="--keep-archive --extract-here &quot;%1&quot;">Extract here with HatchZip (keep archive)</uap3:Verb>
-+              <uap3:Verb Id="ExtractTo" Parameters="--extract-to &quot;%1&quot;">Extract to a new folder with HatchZip</uap3:Verb>
-+              <uap3:Verb Id="Test" Parameters="--test &quot;%1&quot;">Test archive with Hatch
-```
-
-**File**: `packaging/msstore/README.md` (added, +212/-0)
-```diff
-@@ -0,0 +1,212 @@
-+# Microsoft Store package
-+
-+HatchZip as an MSIX package for the Microsoft Store: the same desktop app
-+and command line as the free downloads, signed by Microsoft and updated by
-+the Store. The GitHub downloads stay exactly as they are.
-+
-+| Partner Center | Value |
-+|---|---|
-+| Package/Identity/Name | `Xevrion.HatchZip` |
-+| Package/Identity/Publisher | `CN=90A90904-C059-4724-9BFA-A42633C34A4E` |
-+| Package/Properties/PublisherDisplayName | `Xevrion` |
-+| Package family name | `Xevrion.HatchZip_9vj4cx5bt0vww` |
-+| Store ID | `9N7B59N6WPKC` |
-+| Store page | https://apps.microsoft.com/detail/9N7B59N6WPKC |
-+
-+The name "HatchZip" is reserved for this account, and the reservation
-+lapses unless an app is submitted under it within three months.
-+
-+| File | What it is |
-+|---|---|
-+| `AppxManifest.xml` | The package manifest, with the identity Partner Center gave HatchZip |
-+| `Assets/` | The logos, rendered from `assets/icon` by `make-assets.py` |
-+| `make-assets.py` | Rewrites `Assets/` (needs `rsvg-convert`; uses `oxipng` if present) |
-+| `build-msix.ps1` | Builds `dist\HatchZip-x64.msix` and `dist\HatchZip-x64.msixupload` |
-+| `test-msix.ps1` | Installs a test-signed package, runs the CLI through its aliases, removes it |
-+| `listing.md` | Draft of the Store listing, in English and Simplified Chinese |
-+
-+## Building
-+
-+The `msstore` workflow (`.github/workflows/msstore.yml`) builds and tests the
-+package on every `v*` tag, on pull requests that change this folder, and when
-+run by hand. It needs no secrets. It builds the programs from a release
-+tag's source (the pushed tag, the `release` input, or else the latest
-+release), with this folder as it is on the run's own commit. Its artifact, `msstore-<version>`, holds:
-+
-+- `HatchZip-x64.msixupload`, the file to upload in Partner Center;
-+- `HatchZip-x64.msix`, the same package unzipped;
-+- `HatchZip-x64-test.msix` and `HatchZip-x64-test.cer`, the package signed with
-+  a throwaway certificate made for that run, for trying it on a Windows PC.
-+
-+By hand, on Windows with the Windows SDK, from the folder the MSI is built
-+from (see [../README.md](../README.md)):
-+
-+```powershell
-+cargo build --release --locked -p hatchzip -p hatchzip-gui --features rar
-+# stage dist\payload as the msstore workflow does, then:
-+packaging\msstore\build-msix.ps1 dist\payload 0.1.14 -TestCertificate
-+packaging\msstore\test-msix.ps1 dist\HatchZip-x64-test.msix dist\HatchZip-x64-test.cer 0.1.14
-+```
-+
-+To try the test package on a PC, in an administrator PowerShell:
-+
-+```powershell
-+Import-Certificate -FilePath HatchZip-x64-test.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople
-+Add-AppxPackage HatchZip-x64-test.msix
-+```
-+
-+The certificate is self-signed and only trusted for installing packages
-+(`TrustedPeople`); remove it afterwards in `certlm.msc`.
-+
-+### Version numbers
-+
-+The Store wants four numbers with the first above 0, and keeps the fourth
-+for itself. `build-msix.ps1` adds 1 to the first: 0.1.14 is packaged as
-+1.1.14.0 and 1.0.0 will be 2.0.0.0, so each release is higher than the last
-+and the Store offers it as an update.
-+
-+### Logos
-+
-+`make-assets.py` places the 16 px grid icon at a multiple of 16 px on a
-+whole pixel inside each logo, so the edges stay sharp, and uses the 16 and
-+24 px drawings for those sizes. `build-msix.ps1` runs MakePri, which maps
-+`Assets\StoreLogo.png` and the rest to the `scale-*` and `targetsize-*`
-+files.
-+
-+## What the package declares
-+
-+- **One application**, `hatchzip-gui.exe`, with the Start menu entry.
-+- **The command line** through the app execution aliases `hatchzip` and
-+  `hz`, which Windows puts in `%LOCALAPPDATA%\Microsoft\WindowsApps`, already
-+  on every user's PATH. The alias extension sits on the app's Application
-+  but names `hatchzip.exe` as its `Executable`, the way Windows Terminal's
-+  `wt.exe` alias does, and declares `desktop4:Subsystem="console"` so it runs
-+  in the terminal it's typed in.
-+  [uap5:Extension](https://learn.microsoft.com/en-us/uwp/schemas/appxpackage/uapmanifestschema/element-uap5-extension),
-+  [uap5:AppExecutionAlias](https://learn.microsoft.com/en-us/uwp/schemas/appxpackage/uapmanifestschema/element-uap5-appexecutionalias)
-+- **No second application.** The first version gave `hatchzip.exe` its own
-+  Application with `AppListEntry="none"`. Partner Center refused that upload
-+  on 2026-12-10: "The package file HatchZip-x64.msix specifies a headless
-+  app. You don't have permission to create a headless app." Allowing it
-+  takes a `HeadlessAppBypass` waiver from Microsoft. `build-msix.ps1` now
-+  refuses a manifest with `AppListEntry="none"`.
-+- **A file type association** for every type in `crates/shell`'s list, with
-+  the five right-click entries the free build's Settings window adds. They
-+  run the same command lines. On Windows 11 they appear under "Show more
-+  options", like the free build's.
-+- **`runFullTrust`**, the only capability. A full-trust desktop app
-```
-
-**File**: `packaging/msstore/build-msix.ps1` (added, +122/-0)
-```diff
-@@ -0,0 +1,122 @@
-+# Builds the Microsoft Store package from the same folder build-msi.ps1
-+# takes: the files of the CLI release zip plus hatchzip-gui.exe.
-+#
-+#   packaging\msstore\build-msix.ps1 dist\payload 0.1.14 [-TestCertificate]
-+#
-+# Writes, in dist\:
-+#   HatchZip-x64.msix             unsigned; the Store signs it
-+#   HatchZip-x64.msixupload       the .msix zipped, the file Partner Center takes
-+# and with -TestCertificate, for installing on a test machine:
-+#   HatchZip-x64-test.msix        the same package signed with a throwaway,
-+#                                 self-signed certificate made for this run
-+#   HatchZip-x64-test.cer         that certificate, to trust before installing
-+#
-+# Needs the Windows SDK (MakeAppx, MakePri, SignTool), which GitHub's
-+# Windows runners have.
-+
-+param(
-+    [Parameter(Mandatory)] [string] $Payload,
-+    [Parameter(Mandatory)] [string] $Version,
-+    [switch] $TestCertificate
-+)
-+
-+$ErrorActionPreference = 'Stop'
-+
-+# The Store wants four numbers, the first one not 0, and keeps the fourth
-+# for itself. HatchZip's versions start at 0, so the first is shifted up by
-+# one: 0.1.14 is 1.1.14.0 and 1.0.0 will be 2.0.0.0, so every release is
-+# higher than the one before, as Store updates need.
-+$plain = ($Version -split '[-+]')[0]
-+if ($plain -notmatch '^(\d+)\.(\d+)\.(\d+)$') { throw "$Version is not a version like 0.1.0" }
-+$parts = @(([int]$Matches[1] + 1), [int]$Matches[2], [int]$Matches[3])
-+if ($parts | Where-Object { $_ -gt 65535 }) { throw "$Version doesn't fit the Store's version numbers" }
-+$storeVersion = ($parts + 0) -join '.'
-+
-+# What goes in the package. The PowerShell completion script stays out: the
-+# package folder isn't a place anyone sources scripts from.
-+$files = 'hatchzip.exe', 'hatchzip-gui.exe', 'README.md',
-+    'LICENSE-MIT.txt', 'LICENSE-APACHE.txt', 'LICENSE-UNRAR.txt'
-+$missing = $files | Where-Object { -not (Test-Path (Join-Path $Payload $_)) }
-+if ($missing) { throw "missing from ${Payload}: $($missing -join ', ')" }
-+
-+# The newest SDK on the machine that has all three tools.
-+function SdkTool($name) {
-+    $found = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\10.*\x64\$name" -ErrorAction SilentlyContinue |
-+        Sort-Object { [version]$_.Directory.Parent.Name } | Select-Object -Last 1
-+    if (-not $found) { throw "$name not found; install the Windows SDK" }
-+    $found.FullName
-+}
-+$makeappx = SdkTool makeappx.exe
-+$makepri = SdkTool makepri.exe
-+
-+$root = Resolve-Path (Join-Path $PSScriptRoot '..\..')
-+$dist = Join-Path $root 'dist'
-+$work = Join-Path $dist 'msix'
-+$layout = Join-Path $work 'layout'
-+Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $work
-+New-Item -ItemType Directory -Force $layout | Out-Null
-+
-+foreach ($f in $files) { Copy-Item (Join-Path $Payload $f) $layout }
-+Copy-Item -Recurse (Join-Path $PSScriptRoot 'Assets') $layout
-+
-+$manifest = [xml](Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot 'AppxManifest.xml'))
-+$manifest.Package.Identity.Version = $storeVersion
-+$manifest.Save((Join-Path $layout 'AppxManifest.xml'))
-+$identity = $manifest.Package.Identity
-+# Partner Center refuses an application with no Start menu entry (a
-+# "headless app") unless Microsoft grants a waiver; see the README.
-+if ($manifest.OuterXml -match 'AppListEntry="none"') {
-+    throw 'AppxManifest.xml has an Application with AppListEntry="none", which Partner Center refuses as a headless app'
-+}
-+if ($manifest.OuterXml -like '*PARTNER-CENTER-*') {
-+    Write-Warning "AppxManifest.xml still has the PARTNER-CENTER-... placeholders. Partner Center will refuse this upload until Name, Publisher and PublisherDisplayName are the ones on its Product identity page."
++/// Whether `dir` finds a file by a name spelt in another case, as APFS and
++/// NTFS do by default.
++fn ignores_case(dir: &Path) -> bool {
++    let probe = dir.join("case-probe");
++    fs::write(&probe, b"").unwrap();
++    let found = dir.join("CASE-PROBE").exists();
++    fs::remove_file(probe).unwrap();
++    found
 +}
 +
-+# resources.pri maps Assets\StoreLogo.png and the rest to the scale and
-+# target-size variants make-assets.py wrote. Without it Windows finds none
-+# of them.
-+$priConfig = Join-Path $work 'priconfig.xml'
-+& $makepri createconfig /cf $priConfig /dq en-US /pv 10.0.0 /o | Out-Host
-+if ($LASTEXITCODE) { throw "makepri createconfig exited with $LASTEXITCODE" }
-+& $makepri new /pr $layout /cf $priConfig /mn (Join-Path $layout 'AppxManifest.xml') /of (Join-Path $layout 'resources.pri') /o | Out-Host
-+if ($LASTEXITCODE) { throw "makepri new exited with $LASTEXITCODE" }
-+
-+# MakeAppx checks the manifest against the package schema and fails on
-+# anything it doesn't accept, so a package that builds has a valid manifest.
-+$msix = Join-Path $dist 'HatchZip-x64.msix'
-+& $makeappx pack /d $layout /p $msix /o | Out-Host
-+if ($LASTEXITCODE) { throw "makeappx pack exited with $LASTEXITCODE" }
-+
-+# An .msixupload is a zip of the package (and, optionally, symbols for
-+# crash reports, which this leaves out).
-+$upload = Join-Path $dist 'HatchZip-x64.msixupload'
-+$zip = Join-Path $work 'upload.zip'
-+Compress-Archive -Path $msix -DestinationPath $zip -Force
-+Move-Item -Force $zip $upload
-+Write-Host "built $msix and $upload, version $storeVersion"
-+
-+if ($Te
-```
-
-**File**: `packaging/msstore/listing.md` (added, +203/-0)
-```diff
-@@ -0,0 +1,203 @@
-+# Microsoft Store listing draft
-+
-+Text to paste into Partner Center for the HatchZip submission. Everything in
-+it is true of the app today; check it again against the README before each
-+submission that changes the app's features.
-+
-+## Product
-+
-+- Name: HatchZip (reserved)
-+- Store ID: 9N7B59N6WPKC
-+- Store page: https://apps.microsoft.com/detail/9N7B59N6WPKC (live once the
-+  first submission passes certification)
-+- Package identity: `Xevrion.HatchZip`, publisher
-+  `CN=90A90904-C059-4724-9BFA-A42633C34A4E`, display name `Xevrion`, family
-+  name `Xevrion.HatchZip_9vj4cx5bt0vww`. Already in `AppxManifest.xml`.
-+- Account: individual.
-+
-+## Category
-+
-+Utilities & tools. Secondary: Productivity.
-+
-+## Description (English)
-+
-+> Extract huge archives without needing double the space.
-+>
-+> Extracting a 180 GB archive that unpacks to 200 GB normally needs 380 GB free, because the archive and everything extracted from it have to exist at the same time. HatchZip needs a little over 200 GB. It extracts the archive from the end and cuts each finished part off the archive file as it goes, so the space the archive gives back is reused for the next files.
-+>
-+> - Reads ZIP (including ZIP64 and self-extracting .exe), 7z, RAR 4 and 5, tar, .tar.gz, .tar.bz2, .tar.xz, .tar.zst, and split archives (.001, .part1.rar, .z01).
-+> - Tells you whether the files will fit before it changes anything, and keeps 2 GB of free space the whole way through.
-+> - Can be stopped, or crash, at any moment and pick up where it left off.
-+> - Checks every file's CRC as it goes; a damaged file stops the extraction and stays in the archive.
-+> - Can also extract normally and keep the archive, extract only the files you pick, or test an archive without writing anything.
-+> - Right-click an archive in File Explorer and choose Extract here with HatchZip (under Show more options on Windows 11), or open it in the app.
-+> - Includes the hatchzip command line tool (also as hz) for scripts and terminals.
-+> - No network access, no telemetry, no accounts.
-+>
-+> HatchZip is open source (MIT or Apache-2.0) and free to download from hatchzip.dev. The Microsoft Store version is the same app, signed by Microsoft and kept up to date by the Store. Buying it here supports its development.
-+
-+## Description (Simplified Chinese)
-+
-+Terms follow the app's zh_CN catalog and site/zh.html.
-+
-+> 解压超大压缩包，无需双倍磁盘空间。
-+>
-+> 一个 180 GB、解压后为 200 GB 的压缩包，通常需要 380 GB 可用空间，因为压缩包和解压出的文件必须同时存在。HatchZip 只需略多于 200 GB：它从压缩包末尾开始解压，每解压完一部分，就把这一部分从压缩包文件中截掉，边解压边删除，空间也随之释放。
-+>
-+> - 支持 ZIP（包括 ZIP64 和自解压 .exe 文件）、7z、RAR 4 和 RAR 5、tar、.tar.gz、.tar.bz2、.tar.xz、.tar.zst，以及分卷压缩包（.001、.part1.rar、.z01）。
-+> - 在开始解压前先检查能否放得下，并在整个过程中预留 2 GB 可用空间。
-+> - 随时可以停止，即使中途崩溃也不要紧，再次运行会从中断处继续。
-+> - 解压时逐个检查文件的 CRC；遇到损坏的文件会停止解压，该文件仍保留在压缩包中。
-+> - 也可以常规解压并保留压缩包、只解压选中的文件，或在不写入任何内容的情况下测试压缩包。
-+> - 在文件资源管理器中右键点击压缩包，选择 Extract here with HatchZip（在 Windows 11 上位于“显示更多选项”中），或在应用中打开它。
-+> - 附带 hatchzip 命令行工具（也可用简短的 hz），适用于脚本和终端。
-+> - 不使用网络，没有遥测，无需账户。
-+>
-+> HatchZip 是开源软件（MIT 或 Apache-2.0 许可），可在 hatchzip.dev 免费下载。Microsoft Store 版本是同一个应用，由 Microsoft 签名，并由 Store 自动更新。在这里购买可以支持它的开发。
-+
-+The right-click entries are English in every language: the package
-+declares them without translations. Translating them means adding a
-+`resources.pri` string table; not done yet.
-+
-+## Short feature list (up to 20, one line each)
-+
-+1. Extracts in place: needs room for the files, not the archive too
-+2. ZIP, 7z, RAR, tar and split archives
-+3. Checks the space before it starts
-+4. Resumes after a stop or crash
-+5. Checks every file's CRC
-+6. Right-click Extract here in File Explorer
-+7. Command line tool included
-+8. No network access, no telemetry
-+
-+## What's different from the free GitHub build
-+
-+Put this in the description (it is, in the last paragraph above) and in the
-+FAQ on the site if one is added:
-+
-+- **Signed by Microsoft.** The Store signs the package, and Windows installs
-+  it like any other Store app. The GitHub downloads for Windows are not code
-+  signed yet.
-+- **Updates through the Store**, automatically, like any Store app.
-+- **Supports the developer.** Every feature is in both; nothing is held back
-+  from the free build, and nothing will be.
-+
-+## Price and trial (decided)
-+
-+- **Base price: 9.99 USD tier.** In Partner Center, Pricing and
-+  availability, Base price, pick the 9.99 USD tier. After the 15% Store fee
-+  that leaves about 8.49 USD per sale, before taxes.
-+- **Per-market prices**, set in the same section: select a market, Create,
-+  then pick a tier or enter a free-form price in the local currency (a
-+  free-form price is for one market at a time, not a market group).
-+  [Set and schedule app pricing](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/schedule-pricing-changes)
-+  - India: about ₹199. Pick the nearest tier the list offers, or enter 199
-+    as a free-form INR price.
-+  - China: about ¥39. Pick the nearest tier, or enter 39 as a free-form CN
-```
-
-**File**: `packaging/msstore/make-assets.py` (added, +103/-0)
-```diff
-@@ -0,0 +1,103 @@
-+#!/usr/bin/env python3
-+"""Renders the logos the Microsoft Store package needs from the app icon.
-+
-+    python3 -I packaging/msstore/make-assets.py
-+
-+Needs rsvg-convert (librsvg) and, if it's installed, uses oxipng to shrink
-+the files. The PNGs are committed, like the rest of the icon set, so
-+building the package never needs librsvg.
-+
-+The icon is drawn on a 16 px grid (see assets/icon/hatchzip.svg), so each
-+logo places it at a multiple of 16 px on a whole pixel, centred on a
-+transparent canvas of the size Windows asks for. 16 and 24 px use their own
-+pixel-fitted drawings. Every file goes in packaging/msstore/Assets/, named
-+the way MakePri reads scale and target-size qualifiers.
-+"""
-+
-+import re
-+import shutil
-+import subprocess
-+import sys
-+import tempfile
-+from pathlib import Path
-+
-+HERE = Path(__file__).resolve().parent
-+ICON = HERE.parent.parent / "assets" / "icon"
-+OUT = HERE / "Assets"
-+
-+SCALES = [100, 125, 150, 200, 400]
-+# The sizes File Explorer, the taskbar and Start ask for; 256 is the one
-+# Explorer's large icon view uses.
-+TARGET_SIZES = [16, 24, 32, 48, 256]
-+
-+# name, width and height at scale 100, how much of the shorter side the
-+# icon may fill. The Store logo and the app list icon are the icon itself;
-+# tiles keep the margin Windows' own tiles have.
-+LOGOS = [
-+    ("StoreLogo", 50, 50, 1.0),
-+    ("Square44x44Logo", 44, 44, 1.0),
-+    ("Square150x150Logo", 150, 150, 0.66),
-+    ("Wide310x150Logo", 310, 150, 0.66),
-+    ("SmallTile", 71, 71, 0.66),
-+    ("LargeTile", 310, 310, 0.66),
-+]
-+
-+
-+def drawing(size: int) -> tuple[Path, int]:
-+    """The drawing to use for an icon of at most `size` px, and its size."""
-+    if size < 24:
-+        return ICON / "hatchzip-16.svg", 16
-+    if size < 32:
-+        return ICON / "hatchzip-24.svg", 24
-+    return ICON / "hatchzip.svg", size // 16 * 16
-+
-+
-+def inner(svg: Path) -> tuple[str, str]:
-+    text = svg.read_text()
-+    view_box = re.search(r'viewBox="([^"]+)"', text).group(1)
-+    body = re.search(r"<svg[^>]*>(.*)</svg>", text, re.S).group(1)
-+    return view_box, body
-+
-+
-+def render(width: int, height: int, fill: float, out: Path, tmp: Path) -> None:
-+    svg, size = drawing(int(min(width, height) * fill))
-+    view_box, body = inner(svg)
-+    x, y = (width - size) // 2, (height - size) // 2
-+    wrapper = tmp / "logo.svg"
-+    wrapper.write_text(
-+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}">'
-+        f'<svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="{view_box}">'
-+        f"{body}</svg></svg>"
-+    )
-+    subprocess.run(["rsvg-convert", "-o", str(out), str(wrapper)], check=True)
-+
-+
-+def main() -> int:
-+    if not shutil.which("rsvg-convert"):
-+        print("rsvg-convert not found; install librsvg", file=sys.stderr)
-+        return 1
-+    if OUT.exists():
-+        shutil.rmtree(OUT)
-+    OUT.mkdir()
-+    with tempfile.TemporaryDirectory() as t:
-+        tmp = Path(t)
-+        for name, w, h, fill in LOGOS:
-+            for scale in SCALES:
-+                sw, sh = round(w * scale / 100), round(h * scale / 100)
-+                render(sw, sh, fill, OUT / f"{name}.scale-{scale}.png", tmp)
-+        # Unplated icons, drawn with no tile behind them, for the taskbar and
-+        # Explorer. The icon has its own background, so the light-theme
-+        # variant is the same picture.
-+        for size in TARGET_SIZES:
-+            first = OUT / f"Square44x44Logo.targetsize-{size}.png"
-+            render(size, size, 1.0, first, tmp)
-+            for form in ("altform-unplated", "altform-lightunplated"):
-+                shutil.copy(first, OUT / f"Square44x44Logo.targetsize-{size}_{form}.png")
-+    if shutil.which("oxipng"):
-+        subprocess.run(["oxipng", "-q", "-o", "4", "--strip", "all", *map(str, OUT.glob("*.png"))], check=True)
-+    print(f"wrote {len(list(OUT.glob('*.png')))} files in {OUT}")
-+    return 0
-+
-+
-+if __name__ == "__main__":
-+    sys.exit(main())
-```
-
-**File**: `packaging/msstore/test-msix.ps1` (added, +70/-0)
-```diff
-@@ -0,0 +1,70 @@
-+# Installs the test-signed package the way a Store install lays it out,
-+# runs the command line through its `hatchzip` and `hz` aliases, checks the
-+# right-click verbs were registered, and removes it again. Needs an
-+# administrator shell, to trust the throwaway certificate for the machine.
-+#
-+#   packaging\msstore\test-msix.ps1 dist\HatchZip-x64-test.msix dist\HatchZip-x64-test.cer 0.1.14
-+
-+param(
-+    [Parameter(Mandatory)] [string] $Msix,
-+    [Parameter(Mandatory)] [string] $Certificate,
-+    [Parameter(Mandatory)] [string] $Version
-+)
-+
-+$ErrorActionPreference = 'Stop'
-+$root = Resolve-Path (Join-Path $PSScriptRoot '..\..')
-+$aliases = Join-Path $env:LOCALAPPDATA 'Microsoft\WindowsApps'
-+
-+$problems = [Collections.Generic.List[string]]::new()
-+function Check([bool] $ok, [string] $problem) {
-+    if (-not $ok) { $problems.Add($problem); Write-Host "FAIL: $problem" }
++/// The names in `dir`, as they are on disk.
++fn names_in(dir: &Path) -> Vec<String> {
++    let mut names: Vec<String> = fs::read_dir(dir)
++        .unwrap()
++        .map(|e| e.unwrap().file_name().to_string_lossy().into_owned())
++        .collect();
++    names.sort();
++    names
 +}
 +
-+$name = ([xml](Get-Content -Raw (Join-Path $PSScriptRoot 'AppxManifest.xml'))).Package.Identity.Name
-+$trusted = Import-Certificate -FilePath $Certificate -CertStoreLocation Cert:\LocalMachine\TrustedPeople
-+try {
-+    Add-AppxPackage -Path $Msix
-+    $package = Get-AppxPackage -Name $name
-+    if (-not $package) { throw "$name is not installed" }
-+    Write-Host "installed $($package.PackageFullName) in $($package.InstallLocation)"
-+    $apps = @((Get-AppxPackageManifest $package).Package.Applications.Application)
-+    Write-Host "applications: $($apps.Id -join ', ')"
-+    Check ($apps.Count -eq 1) "expected one application, found $($apps.Count)"
++/// On a volume that ignores case, the archive's `docs/b.txt` finds the
++/// person's `docs/B.TXT`. The refusal names the file that is there, and a
++/// file kept by "Skip" or "Keep both" keeps the name it had, also when the
++/// run is killed while moving it aside or putting it back and resumed.
++#[test]
++fn a_kept_file_keeps_its_name_as_it_is_on_disk() {
++    let tmp = TempDir::new().unwrap();
++    if !ignores_case(tmp.path()) {
++        eprintln!("SKIPPED: the temporary folder keeps case apart");
++        return;
++    }
++    let files = Files::from([
++        ("docs/b.txt".to_string(), b"the archive's b\n".to_vec()),
++        ("docs/c.txt".to_string(), b"the archive's c\n".to_vec()),
++    ]);
++    let setup = |tmp: &TempDir| {
++        let archive = zip_of(tmp.path(), "case.zip", &files);
++        let out = tmp.path().join("out");
++        put(
++            &out,
++            &Files::from([("docs/B.TXT".to_string(), b"mine\n".to_vec())]),
++        );
++        (archive, out)
++    };
 +
-+    foreach ($exe in 'hatchzip.exe', 'hz.exe') {
-+        $alias = Join-Path $aliases $exe
-+        Check (Test-Path $alias) "no $exe alias in $aliases"
-+        if (Test-Path $alias) {
-+            $out = (& $alias --version | Out-String).Trim()
-+            Write-Host "$exe --version: $out"
-+            Check ($out -match [regex]::Escape($Version)) "$exe --version printed '$out', expected $Version"
++    let (archive, out) = setup(&tmp);
++    let before = fs::read(&archive).unwrap();
++    let refused = extract(&archive, &out, &[]);
++    assert_refused_untouched(
++        &refused,
++        &archive,
++        &before,
++        &out,
++        "docs/B.TXT already exists",
++    );
++
++    for flag in ["--skip-existing", "--keep-both"] {
++        let mut want = vec!["B.TXT", "c.txt"];
++        if flag == "--keep-both" {
++            want.insert(1, "b (2).txt");
++        }
++        for (point, after) in [("", 0), ("set-aside", 0), ("settle", 0)] {
++            let tmp = TempDir::new().unwrap();
++            let (archive, out) = setup(&tmp);
++            let args = ["extract", flag, "--keep-free", "0", "--yes"];
++            if point.is_empty() {
++                assert_ok(&run(&args, &archive, &out, &[]));
++            } else {
++                let after = after.to_string();
++                let crashed = run(
++                    &args,
++                    &archive,
++                    &out,
++                    &[
++                        ("HATCHZIP_CRASH_AT", point),
++                        ("HATCHZIP_CRASH_AFTER", &after),
++                    ],
++                );
++                assert!(!crashed.status.success(), "{flag} {point} should crash");
++                assert_ok(&extract(&archive, &out, &[]));
++            }
++            let docs = out.join("docs");
++            assert_eq!(names_in(&docs), want, "{flag} {point}");
++            assert_eq!(fs::read(docs.join("B.TXT")).unwrap(), b"mine\n");
++            assert_eq!(fs::read(docs.join("c.txt")).unwrap(), b"the archive's c\n");
++            if flag == "--keep-both" {
++                assert_eq!(
++                    fs::read(docs.join("b (2).txt")).unwrap(),
++                    b"the archive's b\n"
++                );
++            }
++            assert!(!out.join(ASIDE).exists(), "{flag} {point}");
++            assert_consumed(&archive);
 +        }
 +    }
++}
+```
+
+**File**: `crates/core/src/replace.rs` (modified, +151/-10)
+```diff
+@@ -11,7 +11,7 @@
+ //! once every rename is flushed. Until then nothing is extracted, so a
+ //! resume deletes nothing at those paths and finishes the moves first.
+ 
+-use std::collections::HashSet;
++use std::collections::{HashMap, HashSet};
+ use std::ffi::{OsStr, OsString};
+ use std::fs;
+ use std::io;
+@@ -159,9 +159,19 @@ pub(crate) fn set_aside(job: &Job, out: &Path, flush_names: bool) -> Result<()>
+             platform::shown_path(&aside)
+         );
+     }
++    // On a volume that ignores case, the file at an entry's path may be
++    // spelt otherwise: the archive's `b.txt` finds the person's `B.TXT`. It
++    // waits under its own name, which the folder still finds by the entry's,
++    // so that [`settle`] can give that name back. A folder that keeps case
++    // apart would not find it, so there it waits under the entry's name.
++    let own_names = platform::ignores_case(&aside);
++    let mut names = Names::default();
+     for rel in found(job, out) {
+         let from = out.join(&rel);
+-        let to = aside.join(&rel);
++        let to = match own_names {
++            true => aside.join(&rel).with_file_name(names.on_disk(&from)),
++            false => aside.join(&rel),
++        };
+         // The open checked the way to every entry; this is the way into
+         // the folder, which a crashed run left for anyone to change.
+         if let Some(via) = engine::link_on_the_way(&aside, &rel) {
+@@ -461,14 +471,17 @@ pub(crate) fn put_back(out: &Path, over: bool) -> Result<usize> {
+ /// Once every entry is extracted, puts back the existing files the person
+ /// chose to keep: over what was extracted at their paths, or beside it with
+ /// the extracted copy renamed. Each step is a rename a rerun finds done or
+-/// not, so after a crash this runs again until it completes. Nothing is
+-/// deleted here; whatever can't go back stays in the folder with an error,
+-/// before [`remove`] could take it.
++/// not, so after a crash this runs again until it completes. The only file
++/// deleted here is an extracted copy that "Skip" drops, when the kept file's
++/// name differs from the entry's only in case; no file of the person's is,
++/// and whatever can't go back stays in the folder with an error, before
++/// [`remove`] could take it.
+ pub(crate) fn settle(out: &Path, r: &Replace, shared: bool) -> Result<()> {
+     if shared {
+         return settle_shared(out, r);
+     }
+     let aside = folder(out);
++    let mut names = Names::default();
+     let chosen = r.keep.iter().map(|p| (p, false));
+     let mut done: Vec<&Path> = Vec::new();
+     for (rel, both) in chosen.chain(r.both.iter().map(|p| (p, true))) {
+@@ -477,7 +490,11 @@ pub(crate) fn settle(out: &Path, r: &Replace, shared: bool) -> Result<()> {
+             // Put back by an earlier run that stopped before finishing.
+             continue;
+         }
+-        let to = out.join(rel);
++        // The file goes back under the name it had, which [`set_aside`]
++        // kept and which may differ in case from the entry's. A journal
++        // from before that has it under the entry's name.
++        let entry = out.join(rel);
++        let to = entry.with_file_name(names.on_disk(&from));
+         if let Some(via) = engine::link_on_the_way(out, rel) {
+             bail!(
+                 "{} could not be put back: {} is a link. It is kept in {}. Remove the link, then \
+@@ -491,15 +508,22 @@ pub(crate) fn settle(out: &Path, r: &Replace, shared: bool) -> Result<()> {
+             fs::create_dir_all(parent)
+                 .with_context(|| format!("creating {}", platform::shown_path(parent)))?;
+         }
+-        if both && fs::symlink_metadata(&to).is_ok() {
+-            let beside = free_name(&to);
+-            platform::rename_flushed(&to, &beside, true).with_context(|| {
++        if both && fs::symlink_metadata(&entry).is_ok() {
++            let beside = free_name(&entry);
++            platform::rename_flushed(&entry, &beside, true).with_context(|| {
+                 format!(
+                     "moving {} to {}",
+-                    platform::shown_path(&to),
++                    platform::shown_path(&entry),
+                     platform::shown_path(&beside)
+                 )
+             })?;
++        } else if to != entry && fs::symlink_metadata(&entry).is_ok_and(|m| !m.is_dir()) {
++            // A rename over a name that differs only in case keeps the name
++            // that was there on APFS, so the extracted copy, which is being
++            // dropped, goes first. The person's file is still in the folder
++            // until the rename below, so a crash between loses nothing.
++            fs::remove_file(&entry)
++                .with_context(|| format!("removing {}", platform::shown_path(&entry)))?;
+         }
+         // A rename over the extracted file replaces it in one step.
+         platform::rename_flushed(&from, &to, true).with_context(|| {
+@@ -515,6 +539,68 @@ pub(crate) fn settle(out: &Path, r: &Replace, shared: bool) -> Result<()> {
+
+```
+
+**File**: `docs/how-it-works.md` (modified, +2/-2)
+```diff
+@@ -442,9 +442,9 @@ The selection is recorded in the journal's `only`, and `Job::resume` applies it
+ A resume deletes whatever it finds at the paths of uncommitted entries, which is safe only because the run put it there. So by default a file or link at the path of any entry refuses the extraction before anything is touched. With `--replace` (in the app, "Replace" when it asks), `crates/core/src/replace.rs` clears those paths before the first entry is extracted:
+ 
+ 1. When the journal is written, it records `replace` without `moved`. Until `moved` is set, the run has extracted nothing, so a resume deletes nothing at the paths of entries (`Job::uncommitted` returns nothing) and the space check counts nothing there as freed.
+-2. At the start of the run, every file or link at the path of an entry left to do is renamed into `<output>/.hatchzip-replaced/`, under the same relative path. A rename on the same filesystem copies no data and needs no space, and it moves a link itself, never its target. A resume repeats this step: a file already moved is no longer at its path, so it moves once.
++2. At the start of the run, every file or link at the path of an entry left to do is renamed into `<output>/.hatchzip-replaced/`, under the same relative path. On a volume that ignores case, the file found at the path of the archive's `b.txt` may be the person's `B.TXT`; where the folder of replaced files ignores case too, the file keeps its own name there, which the entry's path still finds. The name is read from the folder's listing and taken only if it is the same file the entry's path opens; otherwise the entry's name is used, as before. A rename on the same filesystem copies no data and needs no space, and it moves a link itself, never its target. A resume repeats this step: a file already moved is no longer at its path, so it moves once.
+ 3. The renames are made durable (one `syncfs` on Linux, every folder involved on macOS, and on Windows each renamed entry is flushed itself unless the output is on an NTFS or ReFS volume with the journal, where the journal save orders it; a folder there can't be flushed dependably), then the journal is saved with `moved`. From here on the run is an ordinary one: every path of an entry was empty, so whatever a crash leaves there is HatchZip's.
+-4. Once every unit is committed and the links are made, the files the person chose to keep go back. For "Skip" (`--skip-existing`), each is renamed from the folder over what was extracted at its path. For "Keep both" (`--keep-both`), the extracted file is first renamed beside it, to `name (2).ext` or the first such name not taken, then the kept one is renamed back. Each step is a rename a rerun finds done or not, so a crash in the middle finishes on resume; nothing is deleted until every kept file is back.
++4. Once every unit is committed and the links are made, the files the person chose to keep go back. For "Skip" (`--skip-existing`), each is renamed from the folder over what was extracted at its path. For "Keep both" (`--keep-both`), the extracted file is first renamed beside it, to `name (2).ext` or the first such name not taken, then the kept one is renamed back. A kept file goes back under the name it has in the folder, so `B.TXT` stays `B.TXT` and the archive's copy is `b (2).txt`. Where that name differs from the entry's only in case, the extracted copy is removed first for "Skip", since a rename over it would keep its name on APFS; the kept file is still in the folder until it is renamed. A journal from before this has the file in the folder under the entry's name, and it goes back under that name. Each step is a rename, or that removal, which a rerun finds done or not, so a crash in the middle finishes on resume. Apart from the extracted copies "Skip" drops that way, nothing is deleted until every kept file is back.
+ 5. Then the folder is deleted, before the journal, so a crash in between finishes the deletion on resume.
+ 
+ The choices are in the journal's `replace.keep` and `replace.both`, as paths relative to the output, each checked to stay inside it when the journal is loaded. A journal with choices is version 6, or 7 with `case_folders`, or 8 with `folders`: an older build would finish it by deleting the files the person chose to keep, so it refuses it.
+```
+
+---
+
+### Incident Patch 3: `a2490ac3` (2026-12-12)
+**Commit Message**: fix(gui): drag-out never replaces a file at the drop target (#538)
+
+The move into the folder the Finder chose checked the path and then
+renamed, and a rename on macOS replaces what is there. It now uses
+renamex_np with RENAME_EXCL, so the move itself fails if anything is at
+the target, and keeps the check-then-rename on volumes without an
+exclusive rename and on the other systems, which have no file promises.
+
+**File**: `Cargo.lock` (modified, +1/-0)
+```diff
+@@ -2080,6 +2080,7 @@ dependencies = [
+  "hatchzip-shell",
+  "i-slint-backend-testing",
+  "i-slint-core",
++ "libc",
+  "objc2 0.6.5",
+  "objc2-app-kit 0.3.2",
+  "objc2-foundation 0.3.2",
+```
+
+**File**: `crates/gui/Cargo.toml` (modified, +3/-0)
+```diff
+@@ -45,6 +45,9 @@ slint = { version = "~1.18.1", default-features = false, features = [
+ # same versions.
+ [target."cfg(target_os = \"macos\")".dependencies]
+ block2 = "0.6.2"
++# renamex_np, to move a promised entry into place without replacing
++# anything; already in the tree through core.
++libc = "0.2.191"
+ objc2 = "0.6.4"
+ objc2-app-kit = { version = "0.3.2", default-features = false, features = [
+     "std",
+```
+
+**File**: `crates/gui/src/drag.rs` (modified, +35/-8)
+```diff
+@@ -476,16 +476,16 @@ fn only_our_layout(work: &Path) -> bool {
+ 
+ /// Moves an extracted entry into `dest`, refusing if something took the path
+ /// while the extraction ran. The Finder chooses the path before the request
+-/// reaches this process, and on macOS a rename replaces whatever is there
+-/// without a word, so the path is checked again right before the move.
++/// reaches this process, and on macOS a plain rename replaces whatever is
++/// there without a word, so the move itself refuses a name already taken,
++/// a dangling link included.
+ fn move_into_place(from: &Path, dest: &Path) -> Result<()> {
+-    // A dangling symlink counts: moving over it would put a file where the
+-    // Finder is showing a link.
+-    if dest.symlink_metadata().is_ok() {
+-        bail!("{} already exists", dest.display());
++    match crate::platform::rename_no_replace(from, dest) {
++        Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {
++            bail!("{} already exists", dest.display())
++        }
++        moved => moved.with_context(|| format!("moving {} to {}", from.display(), dest.display())),
+     }
+-    fs::rename(from, dest)
+-        .with_context(|| format!("moving {} to {}", from.display(), dest.display()))
+ }
+ 
+ /// Removes this process's folder of dragged entries. Called when the app
+@@ -828,6 +828,33 @@ mod tests {
+         assert!(left.is_empty(), "{left:?}");
+     }
+ 
++    #[test]
++    fn the_move_itself_never_replaces_what_is_at_the_drop_target() {
++        let dir = tempfile::tempdir().unwrap();
++        let from = dir.path().join("extracted");
++        fs::create_dir(&from).unwrap();
++        fs::write(from.join("a.txt"), b"dragged\n").unwrap();
++        let file = dir.path().join("file");
++        fs::write(&file, b"in the way\n").unwrap();
++        let folder = dir.path().join("folder");
++        fs::create_dir(&folder).unwrap();
++        for dest in [&file, &folder] {
++            let err = crate::platform::rename_no_replace(&from, dest).unwrap_err();
++            assert_eq!(err.kind(), std::io::ErrorKind::AlreadyExists, "{err}");
++        }
++        assert_eq!(fs::read(&file).unwrap(), b"in the way\n");
++        assert_eq!(
++            fs::read_dir(&folder).unwrap().count(),
++            0,
++            "the folder is untouched"
++        );
++        assert_eq!(fs::read(from.join("a.txt")).unwrap(), b"dragged\n");
++        let dest = dir.path().join("free");
++        crate::platform::rename_no_replace(&from, &dest).unwrap();
++        assert_eq!(fs::read(dest.join("a.txt")).unwrap(), b"dragged\n");
++        assert!(!from.exists());
++    }
 +
-+    # The release smoke test, through the alias: a ZIP and the RAR fixtures
-+    # extracted in place and compared byte for byte.
-+    $alias = Join-Path $aliases 'hatchzip.exe'
-+    & python (Join-Path $root '.github\scripts\smoke.py') $alias
-+    Check ($LASTEXITCODE -eq 0) "the smoke test through the alias exited with $LASTEXITCODE"
-+
-+    Check (Test-Path (Join-Path $package.InstallLocation 'hatchzip-gui.exe')) 'hatchzip-gui.exe is not in the package'
-+    Check (Test-Path (Join-Path $package.InstallLocation 'resources.pri')) 'resources.pri is not in the package'
-+
-+    # Windows registers the association as a per-package ProgID, listed under
-+    # each type's OpenWithProgids, with the verbs under its Shell key.
-+    $progIds = (Get-Item 'Registry::HKEY_CURRENT_USER\Software\Classes\.zip\OpenWithProgids' -ErrorAction SilentlyContinue).Property |
-+        Where-Object { $_ -like 'AppX*' }
-+    $verbs = $progIds |
-+        ForEach-Object { Get-ChildItem "Registry::HKEY_CLASSES_ROOT\$_\Shell" -ErrorAction SilentlyContinue } |
-+        Where-Object { $_.PSChildName -in 'ExtractHere', 'ExtractFiles', 'ExtractTo', 'ExtractHereKeep', 'Test' } |
-+        ForEach-Object PSChildName | Sort-Object -Unique
-+    Write-Host "right-click verbs registered: $($verbs -join ', ')"
-+    Check ($verbs.Count -eq 5) "expected 5 right-click verbs, found $($verbs.Count)"
-+} finally {
-+    Get-AppxPackage -Name $name | Remove-AppxPackage
-+    Remove-Item -Force "Cert:\LocalMachine\TrustedPeople\$($trusted.Thumbprint)"
+     #[test]
+     fn an_entry_not_in_the_archive_is_refused() {
+         let dir = tempfile::tempdir().unwrap();
+```
+
+**File**: `crates/gui/src/platform/linux.rs` (modified, +7/-0)
+```diff
+@@ -131,6 +131,13 @@ fn config_dir_from(var: Option<OsString>, home: Option<PathBuf>) -> Option<PathB
+ /// listen for.
+ pub fn forward_opened_files(_on_open: impl Fn(PathBuf) + 'static) {}
+ 
++/// Renames `from` to `to` unless something is at `to`. Only the Finder's
++/// file promises need it, so the check before the move is enough here.
++#[allow(dead_code)]
++pub(crate) fn rename_no_replace(from: &Path, to: &Path) -> std::io::Result<()> {
++    super::rename_checked(from, to)
 +}
 +
-+Check (-not (Test-Path (Join-Path $aliases 'hatchzip.exe'))) 'the hatchzip alias is still there after removing the package'
-+if ($problems.Count) { throw "test-msix: $($problems -join '; ')" }
-+Write-Host 'the package installs, runs through its aliases, and removes cleanly'
+ /// winit has no way to start a drag from the window here, on X11 or
+ /// Wayland, so rows can't be dragged out; "Extract selected…" does it.
+ pub const DRAG_OUT: bool = false;
+```
+
+**File**: `crates/gui/src/platform/macos.rs` (modified, +24/-0)
+```diff
+@@ -50,6 +50,30 @@ pub(crate) fn copy_download_mark(_archive: &Path, _entry: &Path) -> anyhow::Resu
+     Ok(())
+ }
+ 
++/// Renames `from` to `to`, failing with `AlreadyExists` if anything is at
++/// `to` when the rename happens, where a plain rename would replace it.
++pub(crate) fn rename_no_replace(from: &Path, to: &Path) -> std::io::Result<()> {
++    use std::os::unix::ffi::OsStrExt;
++
++    let c = |p: &Path| {
++        std::ffi::CString::new(p.as_os_str().as_bytes())
++            .map_err(|_| std::io::Error::from(std::io::ErrorKind::InvalidInput))
++    };
++    let (f, t) = (c(from)?, c(to)?);
++    // SAFETY: both strings are NUL-terminated and outlive the call, which
++    // keeps neither.
++    if unsafe { libc::renamex_np(f.as_ptr(), t.as_ptr(), libc::RENAME_EXCL) } == 0 {
++        return Ok(());
++    }
++    let e = std::io::Error::last_os_error();
++    match e.raw_os_error() {
++        // A volume with no exclusive rename, such as some network and FAT
++        // volumes.
++        Some(libc::ENOTSUP | libc::EINVAL) => super::rename_checked(from, to),
++        _ => Err(e),
++    }
++}
++
+ /// Characters an entry name can't hold here. Only `/` and NUL are special,
+ /// and the path is already split on `/`, so `notes: 2024.txt` is a plain name.
+ pub(crate) const NAME_REFUSED_CHARS: &[char] = &[];
+```
+
+**File**: `crates/gui/src/platform/mod.rs` (modified, +11/-0)
+```diff
+@@ -12,6 +12,17 @@ pub fn download_url(asset: &str) -> String {
+     format!("{RELEASES}/download/{asset}")
+ }
+ 
++/// Moves `from` to `to` unless something is already at `to`, checked just
++/// before the move: what a system or volume without a rename that refuses
++/// an existing name can do.
++fn rename_checked(from: &std::path::Path, to: &std::path::Path) -> std::io::Result<()> {
++    // A dangling link counts as something there.
++    if to.symlink_metadata().is_ok() {
++        return Err(std::io::ErrorKind::AlreadyExists.into());
++    }
++    std::fs::rename(from, to)
++}
++
+ // Each variant is used by a different platform module.
+ #[allow(dead_code)]
+ pub enum ShellMenuName {
+```
+
+**File**: `crates/gui/src/platform/windows.rs` (modified, +7/-0)
+```diff
+@@ -286,6 +286,13 @@ pub fn config_dir() -> Option<PathBuf> {
+ /// listen for.
+ pub fn forward_opened_files(_on_open: impl Fn(PathBuf) + 'static) {}
+ 
++/// Renames `from` to `to` unless something is at `to`. Only the Finder's
++/// file promises need it, so the check before the move is enough here.
++#[allow(dead_code)]
++pub(crate) fn rename_no_replace(from: &Path, to: &Path) -> std::io::Result<()> {
++    super::rename_checked(from, to)
++}
++
+ /// Rows dragged out go to Explorer through OLE, as files.
+ pub const DRAG_OUT: bool = true;
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #335** (2026-12-10): fix(core): read an .sfv file that starts with a byte order mark (@Xeltic69)
-- **PR #334** (2026-12-10): ci: ignore site-only pushes to main (@utkarsh777-wins)
-- **PR #333** (2026-12-10): feat: ask for support once after a large extraction, and list the ways to pay (@xevrion)
-- **PR #331** (2026-12-10): feat(packaging): build a Microsoft Store package (@xevrion)
-- **PR #330** (2026-12-10): fix(core): leave out a 7z time the system cannot hold instead of panicking (@Xeltic69)
-- **PR #329** (2026-12-10): fix(core): extract a GNU incremental tar's folders instead of refusing them (@Xeltic69)
+- **PR #596** (2026-12-12): fix(core): restore puts files kept aside back where they were (@xevrion)
+- **PR #592** (2026-12-12): fix(shell): notice an outdated set of Finder quick actions (@xevrion)
+- **PR #591** (2026-12-12): fix(core): read .sfv lines that name a Windows folder on every system (@xevrion)
+- **PR #589** (2026-12-12): fix(core): name the missing middle part of a numbered split set (@xevrion)
+- **PR #588** (2026-12-12): fix(core): salvage re-runs report what's already there (@xevrion)
+- **PR #587** (2026-12-12): fix(cli): --keep-both applies to nested archives too (@xevrion)
 
 ---
 
@@ -3379,53 +2530,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): leave out a 7z time the system cannot hold instead of panicking
+## X. core): restore puts files kept aside back where they were
 
 **RULE**:
-When implementing operations in `crates/core/src/archive/sevenz.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/cli/src/main.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8902a5f6`: core): leave out a 7z time the system cannot hold instead of panicking. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0cda016c`: core): restore puts files kept aside back where they were. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/archive/sevenz.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/cli/src/main.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use crate::fsutil;
-    // A FILETIME, as in a ZIP's NTFS field. sevenz-rust2's own conversion
-    // panics on a time `SystemTime` can't hold, which on Windows is any
-    // from 2^63 on.
-        .then(|| u64::from(f.last_modified_date()))
-        .and_then(fsutil::from_filetime);
-    /// A 7z time is a FILETIME, which goes up to 2^64 - 1, while Windows'
-    /// `SystemTime` ends at 2^63. Such a time is left out, as the same
-    /// time in a ZIP's NTFS field is, rather than stopping the program.
-    #[test]
-    fn a_modification_time_the_system_cannot_hold_is_left_out() {
-        let mut f = ArchiveEntry::new_file("late.txt");
-        f.has_last_modified_date = true;
-        for ticks in [1 << 63, u64::MAX] {
-            f.last_modified_date = ticks.into();
-            assert_eq!(item(&f).unwrap().mtime, fsutil::from_filetime(ticks));
-        }
-        f.last_modified_date = 133_000_000_000_000_000.into();
-        let mtime = item(&f).unwrap().mtime.unwrap();
-        assert_eq!(fsutil::epoch_secs(mtime), Some(1_655_526_400));
-    }
-
+    report_beside(&r.beside, &r.output);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use std::time::SystemTime;
-        .then(|| SystemTime::from(f.last_modified_date()));
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8902a5f6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0cda016c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

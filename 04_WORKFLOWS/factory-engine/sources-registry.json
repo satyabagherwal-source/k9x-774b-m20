@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T19:27:03.491Z",
-    "lastVerified": "2026-12-12T19:27:03.491Z",
+    "lastChecked": "2026-12-12T19:41:35.982Z",
+    "lastVerified": "2026-12-12T19:41:35.982Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -194,9 +194,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-12T18:52:29.311Z",
+    "lastChecked": "2026-12-12T19:41:28.821Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-12T18:52:29.311Z"
+    "lastVerified": "2026-12-12T19:41:28.821Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -487,8 +487,8 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T13:32:32.605Z",
-    "lastVerified": "2026-12-12T13:32:32.605Z",
+    "lastChecked": "2026-12-12T19:41:23.825Z",
+    "lastVerified": "2026-12-12T19:41:23.825Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -2279,11 +2279,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "caviraoss-longmemory": {
-    "name": "LongMemory",
+    "name": "CaviraOSS/LongMemory",
     "officialUrl": "https://github.com/CaviraOSS/LongMemory",
-    "lastChecked": "2026-12-11T18:40:25.419Z",
-    "revisionIdentifier": "18d0a785",
-    "lastVerified": "2026-12-11T18:40:25.419Z"
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-12T19:41:30.516Z",
+    "lastVerified": "2026-12-12T19:41:30.516Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-caviraoss-longmemory",
+    "contentHash": "674dc5280c7e4982e3ea9ae2b9d0a5e3f6d22edd2fe6bd53c8deaec46f127925",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 6,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "1jehuang-jcode": {
     "name": "1jehuang/jcode",
@@ -2814,9 +2824,9 @@
   "cdk-team-cdk": {
     "name": "CDK",
     "officialUrl": "https://github.com/cdk-team/CDK",
-    "lastChecked": "2026-12-11T20:37:52.362Z",
+    "lastChecked": "2026-12-12T19:41:21.317Z",
     "revisionIdentifier": "69da22ad",
-    "lastVerified": "2026-12-11T20:37:52.362Z"
+    "lastVerified": "2026-12-12T19:41:21.317Z"
   },
   "lioensky-vcptoolbox": {
     "name": "lioensky/VCPToolBox",
@@ -8496,5 +8506,36 @@
     "lastChecked": "2026-12-12T19:26:45.844Z",
     "revisionIdentifier": "44764c65",
     "lastVerified": "2026-12-12T19:26:45.844Z"
+  },
+  "xevrion-hatchzip": {
+    "name": "xevrion/hatchzip",
+    "officialUrl": "https://github.com/xevrion/hatchzip",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-12T19:41:17.837Z",
+    "lastVerified": "2026-12-12T19:41:17.837Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-xevrion-hatchzip",
+    "contentHash": "0a1e400aa921aedbaea0a985eaba04117761c880b7c05602552e128cb6a370d7",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 25,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "addy0-com-free-open-technical-seo-crawler": {
+    "name": "free-open-technical-SEO-crawler",
+    "officialUrl": "https://github.com/Addy0-com/free-open-technical-SEO-crawler",
+    "lastChecked": "2026-12-12T19:41:16.334Z",
+    "revisionIdentifier": "4e7856fa",
+    "lastVerified": "2026-12-12T19:41:16.334Z"
+  },
+  "github-copilotforxcode": {
+    "name": "CopilotForXcode",
+    "officialUrl": "https://github.com/github/CopilotForXcode",
+    "lastChecked": "2026-12-12T19:41:18.808Z",
+    "revisionIdentifier": "42687669",
+    "lastVerified": "2026-12-12T19:41:18.808Z"
   }
 }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T19:27:07.351Z",
+  "last_updated": "2026-12-12T19:41:43.310Z",
   "total_verified_learnings": 9300,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34776,
+  "total_items": 34779,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "767f3c5cb8596bc83f4799c6391107ae00fee62c62bf5ebf2e94d1bfdc96ce88",
+      "content_hash": "2805583810c298b0d0ce8392aa4ecc7559d6ba281414971e5cb9c36a8ad65af3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T13:45:05.297Z"
+      "persisted_at": "2026-12-12T19:41:43.310Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -223777,13 +223777,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-AQRD-empirical-invariant-guard-in-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-M9NB-empirical-invariant-guard-in-changelog-md.md",
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "repository": "github-copilotforxcode-learnings",
+      "repository": "caviraoss-longmemory-learnings",
       "source_version": "HEAD",
-      "content_hash": "811de28715d0c232682d52bdc13cc093ee27c05a12347fc28b7bc23980276463",
+      "content_hash": "572dbf90edbf7f1f49eae8cf169872cc7e47d2c553ff9d77546664b0375807d5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T03:53:13.466Z"
+      "persisted_at": "2026-12-12T19:41:38.520Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -250179,14 +250179,14 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8545,
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_url": "https://github.com/rqlite/rqlite",
-      "source_version": "6b97a981",
+      "source_url": "https://github.com/CaviraOSS/LongMemory",
+      "source_version": "81686fc9",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-09T01:18:36.097Z"
+      "verified_at": "2026-12-12T19:41:31.483Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants",
@@ -306452,9 +306452,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "97eddef7f4a8d532c55d6f0d6a9173f7181d7fbf570a293c0fc8e8323ba9efb2",
+      "content_hash": "c3a6cb36c8535b3de9f6216699acac8598cbcea74d5bdcf52bdac4ff893ab9c5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T13:45:04.800Z"
+      "persisted_at": "2026-12-12T19:41:42.651Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -313877,8 +313877,8 @@
       "slug": "xevrion-hatchzip",
       "platform": "github",
       "source_url": "https://github.com/xevrion/hatchzip",
-      "source_version": "b1adeb15",
-      "content_hash": "b7260d72e73114a6546ca110c84222f7f6a9c3dcef55e4fdf9a3b654b530a09c",
+      "source_version": "9cb01d59",
+      "content_hash": "0a1e400aa921aedbaea0a985eaba04117761c880b7c05602552e128cb6a370d7",
       "dossier_path": "07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
       "promoted_rules": [
@@ -313961,6 +313961,11 @@
           "number": 13341,
           "title": "leave out a 7z time the system cannot hold instead of panicking",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13747,
+          "title": "restore puts files kept aside back where they were",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -313968,7 +313973,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T11:33:49.288Z",
+      "verified_at": "2026-12-12T19:41:23.788Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -314022,10 +314027,10 @@
       "relative_path": "08_VERIFICATION/xevrion-hatchzip-verification-protocol-empirical-defect-shield-for-xevrion-hatch.md",
       "title": "Verification Protocol: Empirical Defect Shield for xevrion/hatchzip",
       "repository": "xevrion/hatchzip",
-      "source_version": "b1adeb15",
-      "content_hash": "66e30a240018c76cce9b979b566d7accd45099eae73c9562d986ed6a9a1bcd54",
+      "source_version": "9cb01d59",
+      "content_hash": "73c5d0cadca2a4569b57e089fd2e525f264b204ab7ace558f46ec8316f8762a8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T11:33:50.473Z"
+      "persisted_at": "2026-12-12T19:41:25.445Z"
     },
     "rule-9378": {
       "learning_id": "rule-9378",
@@ -314085,9 +314090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for xevrion-hatchzip-learnings",
       "repository": "xevrion-hatchzip-learnings",
       "source_version": "HEAD",
-      "content_hash": "aab089175b0a1b3f19946ed4d5313c41a93363828c278b829ba5abf87f25db94",
+      "content_hash": "a7fb3a2593b2a08cb0fbf05834cc679a0bb49339997caf41d76c6e38398f3a1c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T11:34:00.597Z"
+      "persisted_at": "2026-12-12T19:41:37.576Z"
     },
     "rule-9379": {
       "learning_id": "rule-9379",
@@ -338136,10 +338141,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xevrion-hatchzip-architecture-intelligence-xevrion-hatchzip-core-invariants.md",
       "title": "Architecture Intelligence: xevrion/hatchzip Core Invariants",
       "repository": "xevrion/hatchzip",
-      "source_version": "8562904b",
-      "content_hash": "7d72a9124ba8a002e58c99a7ea72347c10b5347aefc1829c67ad58ce08a988d3",
+      "source_version": "9cb01d59",
+      "content_hash": "6110b976d4ac341615d5db32ce49f289a3ddfe97f7d371933a3cb669dead2b3f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T02:11:14.371Z"
+      "persisted_at": "2026-12-12T19:41:25.095Z"
     },
     "rule-9921": {
       "learning_id": "rule-9921",
@@ -338187,9 +338192,9 @@
       "title": "Architecture Intelligence: xevrion-hatchzip-learnings Core Invariants",
       "repository": "xevrion-hatchzip-learnings",
       "source_version": "HEAD",
-      "content_hash": "0731743911d9a73362c966d77ca671b79e88980fe532fc3df2153f1921f65975",
+      "content_hash": "49c148795c983bf672593da6ed31b268a3770d16e4b07c41575529aba5b76bd0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T02:11:30.422Z"
+      "persisted_at": "2026-12-12T19:41:37.196Z"
     },
     "rule-9922": {
       "learning_id": "rule-9922",
@@ -372912,8 +372917,8 @@
       "slug": "caviraoss-longmemory",
       "platform": "github",
       "source_url": "https://github.com/CaviraOSS/LongMemory",
-      "source_version": "18d0a785",
-      "content_hash": "ec8787040e864d40bff1db1a8a168d8f50028310d3e55a5efc7237e4db0c3a0f",
+      "source_version": "81686fc9",
+      "content_hash": "674dc5280c7e4982e3ea9ae2b9d0a5e3f6d22edd2fe6bd53c8deaec46f127925",
       "dossier_path": "07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
       "promoted_rules": [
@@ -372938,7 +372943,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T03:39:19.675Z",
+      "verified_at": "2026-12-12T19:41:31.483Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -372980,10 +372985,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-caviraoss-longmemory-technical-construction-intelligence-caviraoss-longmemory-co.md",
       "title": "Technical Construction Intelligence: CaviraOSS/LongMemory Core Invariants",
       "repository": "CaviraOSS/LongMemory",
-      "source_version": "18d0a785",
-      "content_hash": "5aa5af2e713376e0d5a280fb295dcfc6e1d4b1b9e725c4d5f9fee58719491edf",
+      "source_version": "81686fc9",
+      "content_hash": "64c7ffa2dc56119dc1d020c0c57f497edf5379bf72a7329a24c78846633c0750",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T03:39:20.558Z"
+      "persisted_at": "2026-12-12T19:41:32.743Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory",
@@ -372992,10 +372997,10 @@
       "relative_path": "08_VERIFICATION/caviraoss-longmemory-verification-protocol-empirical-defect-shield-for-caviraoss.md",
       "title": "Verification Protocol: Empirical Defect Shield for CaviraOSS/LongMemory",
       "repository": "CaviraOSS/LongMemory",
-      "source_version": "022886df",
-      "content_hash": "2faeedf9081d04954b105a9db8ffc2cac198f706e584a9a41fb099f36f4db253",
+      "source_version": "81686fc9",
+      "content_hash": "67c8ea90b3502eae5735044ca29ebd76dad3c4a1f495e3a409bc1f918a1fd62d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T06:52:36.635Z"
+      "persisted_at": "2026-12-12T19:41:33.093Z"
     },
     "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian": {
       "item_id": "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian",
@@ -373005,9 +373010,9 @@
       "title": "Technical Construction Intelligence: caviraoss-longmemory-learnings Core Invariants",
       "repository": "caviraoss-longmemory-learnings",
       "source_version": "HEAD",
-      "content_hash": "43c0855ff5f1aa9566f44ce3a28398c4e7d4df34640be485d6ef49f10bf522f5",
+      "content_hash": "d86320902f9db5f75d3623caa3f4d729c72e37b524600286a23d1a4c5b9fe125",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T03:40:05.283Z"
+      "persisted_at": "2026-12-12T19:41:38.893Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory-learnings",
@@ -373017,9 +373022,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for caviraoss-longmemory-learnings",
       "repository": "caviraoss-longmemory-learnings",
       "source_version": "HEAD",
-      "content_hash": "6869d393e000d6b753ef9fd750b3af628d9a8f6d081a6ed63a141afbd1000164",
+      "content_hash": "05165963429a18036b0e275d6590b7a587fbd19c57481b68178e731d8425f2a1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T06:52:43.367Z"
+      "persisted_at": "2026-12-12T19:41:39.240Z"
     },
     "rule-10770": {
       "learning_id": "rule-10770",
@@ -463165,9 +463170,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "699673008f80e646a54a4e7d1793fe09dbc312e6066860ce16afd3a6bc61d395",
+      "content_hash": "1a51815f292ee4c1b0167ce98b2aa20746565e7e6eeb7684ceb8b573df93d259",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T13:45:05.062Z"
+      "persisted_at": "2026-12-12T19:41:43.000Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -476664,13 +476669,13 @@
       "item_id": "candidate_directive-requirements-replace-orjson-with-meteorjson",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-VPXQ-requirements-replace-orjson-with-meteorjson.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-MCJW-requirements-replace-orjson-with-meteorjson.md",
       "title": "requirements: Replace orjson with meteorjson.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "0d194b838be980d43bfeba798d99ab1b4c8c32f0adb1207464dcd367b9de9298",
+      "content_hash": "e95f123b247beb37435d9a78bf104a76f347f77339ecb1ee27578077595506f5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T13:45:04.527Z"
+      "persisted_at": "2026-12-12T19:41:42.286Z"
     },
     "candidate_directive-portal-preserve-role-list-sorting-after-refresh": {
       "item_id": "candidate_directive-portal-preserve-role-list-sorting-after-refresh",
@@ -485661,6 +485666,44 @@
       "content_hash": "2cf14943a9147d3f69ce265598b4b7dd795179f5daf7718be7fac30b7a1f4013",
       "domain_letter": "H",
       "persisted_at": "2026-12-12T19:27:06.690Z"
+    },
+    "rule-13747": {
+      "learning_id": "rule-13747",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13747,
+      "title": "restore puts files kept aside back where they were",
+      "source_url": "https://github.com/xevrion/hatchzip",
+      "source_version": "9cb01d59",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T19:41:23.788Z"
+    },
+    "candidate_directive-restore-puts-files-kept-aside-back-where-they-were": {
+      "item_id": "candidate_directive-restore-puts-files-kept-aside-back-where-they-were",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LYYJ-restore-puts-files-kept-aside-back-where-they-were.md",
+      "title": "restore puts files kept aside back where they were",
+      "repository": "xevrion/hatchzip",
+      "source_version": "9cb01d59",
+      "content_hash": "7e98e701f72088496775217fe5b9aeed8cd1fb7ee12c749b6625dd5911637264",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T19:41:24.676Z"
+    },
+    "candidate_directive-core-restore-puts-files-kept-aside-back-where-they-were": {
+      "item_id": "candidate_directive-core-restore-puts-files-kept-aside-back-where-they-were",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M8C4-core-restore-puts-files-kept-aside-back-where-they-were.md",
+      "title": "core): restore puts files kept aside back where they were",
+      "repository": "xevrion-hatchzip-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b02dcec3d11a53593fe5fe22d8e4f107d57a18e306bfeebf6dfc471235fb4e57",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T19:41:36.829Z"
     }
   },
   "ai-builder-brain": {

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T19:26:59.611Z",
-  "total_cycles_completed": 17450,
-  "total_learnings_persisted": 17450,
-  "total_rules_promoted": 14880,
+  "last_updated": "2026-12-12T19:41:31.911Z",
+  "total_cycles_completed": 17452,
+  "total_learnings_persisted": 17452,
+  "total_rules_promoted": 14882,
   "history": [
-    {
-      "timestamp": "2026-12-12T04:10:38.158Z",
-      "repository": "cloudwego/volo",
-      "learningId": "learn-github-cloudwego-volo",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T04:10:45.139Z",
-      "repository": "gocd/gocd",
-      "learningId": "learn-github-gocd-gocd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T04:10:51.141Z",
       "repository": "apache/shardingsphere",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-12T19:26:59.611Z",
       "repository": "infiniflow/infinity",
       "learningId": "learn-github-infiniflow-infinity",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T19:41:24.224Z",
+      "repository": "xevrion/hatchzip",
+      "learningId": "learn-github-xevrion-hatchzip",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T19:41:31.911Z",
+      "repository": "CaviraOSS/LongMemory",
+      "learningId": "learn-github-caviraoss-longmemory",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
