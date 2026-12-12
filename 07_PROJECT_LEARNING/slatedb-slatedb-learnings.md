@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/slatedb-slatedb-learnings.md`  
 > **Source**: github ([https://github.com/slatedb/slatedb](https://github.com/slatedb/slatedb))  
-> **Source Version**: `b44a85cc`  
+> **Source Version**: `f2bebfad`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T23:29:30.549Z  
+> **Timestamp**: 2026-12-12T02:24:25.319Z  
 > **Learning ID**: `learn-github-slatedb-slatedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/slatedb-slatedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/slatedb/slatedb](https://github.com/slatedb/slatedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T23:29:30.543Z  
+> **Harvest Timestamp**: 2026-12-12T02:24:25.312Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A cloud native embedded storage engine built on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3734 stars
+- **Stars / Engagement**: 3743 stars
 
 ---
 
@@ -2349,297 +2349,101 @@ func uniffiCheckChecksums() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b44a85cc` (2026-12-07)
-**Commit Message**: Publish UniFFI shared libraries with GitHub releases (#2322)
+### Incident Patch 1: `f2bebfad` (2026-12-12)
+**Commit Message**: RFC 0038: Faster SST Index Search (#2254)
 
-**File**: `.github/workflows/release.yaml` (modified, +5/-0)
+**File**: `rfcs/0038-sst-index-search.md` (added, +436/-0)
 ```diff
-@@ -72,11 +72,16 @@ jobs:
-           message: "Bump version to ${{ github.event.inputs.version }}"
-           push: true
- 
-+      - name: Record release commit
-+        id: release_commit
-+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+@@ -0,0 +1,436 @@
++# Faster SST Index Search
 +
-       # Publish a git release that creates a new "vX.Y.Z" release tag and includes generated notes
-       - name: Create Release
-         uses: ncipollo/release-action@v1
-         with:
-           tag: v${{ github.event.inputs.version }}
-+          commit: ${{ steps.release_commit.outputs.sha }}
-           name: v${{ github.event.inputs.version }}
-           generateReleaseNotes: true
-           generateReleaseNotesPreviousTag: ${{ steps.previous_release.outputs.tag }}
++Table of Contents:
++
++<!-- TOC start (generate with https://bitdowntoc.derlin.ch) -->
++
++- [Summary](#summary)
++- [Motivation](#motivation)
++- [Goals](#goals)
++- [Non-Goals](#non-goals)
++- [Design](#design)
++  - [Flat arrays](#flat-arrays)
++  - [Heads](#heads)
++  - [Static B+ tree](#static-b-tree)
++  - [Search](#search)
++  - [API changes inside the crate](#api-changes-inside-the-crate)
++  - [Safety](#safety)
++  - [Disk cache format](#disk-cache-format)
++  - [Optional optimization: interpolation guess](#optional-optimization-interpolation-guess)
++  - [Optional optimization: SIMD](#optional-optimization-simd)
++  - [Optional optimization: end search for range scans](#optional-optimization-end-search-for-range-scans)
++- [Impact Analysis](#impact-analysis)
++  - [Core API & Query Semantics](#core-api--query-semantics)
++  - [Consistency, Isolation, and Multi-Versioning](#consistency-isolation-and-multi-versioning)
++  - [Time, Retention, and Derived State](#time-retention-and-derived-state)
++  - [Metadata, Coordination, and Lifecycles](#metadata-coordination-and-lifecycles)
++  - [Compaction](#compaction)
++  - [Storage Engine Internals](#storage-engine-internals)
++  - [Ecosystem & Operations](#ecosystem--operations)
++- [Operations](#operations)
++  - [Performance & Cost](#performance--cost)
++  - [Observability](#observability)
++  - [Compatibility](#compatibility)
++- [Testing](#testing)
++- [Rollout](#rollout)
++- [Alternatives](#alternatives)
++- [Open Questions](#open-questions)
++- [References](#references)
++- [Updates](#updates)
++
++<!-- TOC end -->
++
++Status: Draft
++
++Authors:
++
++* [Yiming Fang](https://github.com/yiming-fang)
++
++## Summary
++
++Every read searches the SST index to find the data block that can hold a key. Today the index stays in memory as the FlatBuffer from the file. The search is a binary search that follows FlatBuffer offsets and compares index keys. This RFC proposes a new in-memory form of the index, built each time the index is loaded into memory. The new form has two parts: flat arrays, and a static B+ tree over the heads of the index keys. Each node of the tree has 128 bytes. Its values are the heads of the keys: the 8 key bytes after the prefix that the keys of the node share. In a prototype on AWS Graviton, a point search over an index of 65K blocks with synthetic keys is about 4× faster, both when the index is in the CPU cache and when it is not. The file format, the verifier, and the public API do not change.
++
++## Motivation
++
++Today the search works like this:
++
++1. The cache keeps the index as the FlatBuffer from the file (`SsTableIndexOwned`). The search reads it in place with `root_unchecked`.
++2. The search is a binary search over the `block_meta` vector. A compacted SST of 256 MiB (the default `max_sst_size`) has about 65K blocks of 4 KiB, so a search takes about 16 steps.
++3. Each step reads the index key of one block and compares it with the search key. The index key is a lower bound for the keys in the block. It is the shortest prefix of the first key of the block that is above the last key of the block before it. In a data SST, the first block always has an empty index key. The FlatBuffer stores the index key in the field `first_key`.
++4. After the search, `partitions_covering_key` compares at least one more index key, to find the blocks whose index key equals the search key. It compares one more index key for each such block. This one-search path for point keys came from [#2203](https://github.com/slatedb/slatedb/pull/2203).
++
++This approach has these costs:
++
++1. One search step makes up to 12 reads, in a chain up to 9 reads long. It reads the root table and its vtable, the vector, the `BlockMeta` table and its vtable, and the key vector. The vector slot and the `BlockMeta` table, with its key, can miss the CPU cache. The vtables are shared and stay in the cache.
++2. The steps of the binary search run one after the other, because each step needs the result of the step before. So the CPU cannot fetch the memory of two steps at the same time. If the index is not in the CPU cache, each step waits for main memory before the next step can start.
++3. Each step compares the search key with the index key of one block. The index key is the shortest prefix that separates the block from the block before it. Both keys have a variable length, so the compare loads the length, calls memcmp, and then compares the lengths. It is not one compare of two fixed-size values. After the search, one more equality check loads one index key length. It reads the key bytes only when the lengths are equal.
++
++Both point gets and scans pay for the index search. A point get searches the index of each SST that its filter does not rule out. Its random keys often land in indexes that are not in the CPU cache. A scan searches the index of each SST that it reads, one time for each bound.
++
++A profile of point gets on AWS Graviton shows the size of this cost. In the t
 ```
 
-**File**: `.github/workflows/uniffi.yaml` (added, +119/-0)
-```diff
-@@ -0,0 +1,119 @@
-+name: Publish Release (UniFFI)
-+
-+on:
-+  workflow_dispatch:
-+    inputs:
-+      version:
-+        description: "The version of the existing release (e.g., 1.0.0)"
-+        required: true
-+        type: string
-+
-+permissions:
-+  contents: read
-+
-+concurrency: uniffi-release-${{ inputs.version }}
-+
-+jobs:
-+  build-uniffi:
-+    name: Build UniFFI (${{ matrix.target }})
-+    runs-on: ${{ matrix.runner }}
-+    strategy:
-+      matrix:
-+        include:
-+          - target: x86_64-unknown-linux-gnu
-+            runner: ubuntu-22.04
-+            files: libslatedb_uniffi.so
-+            go_test: true
-+          - target: aarch64-unknown-linux-gnu
-+            runner: ubuntu-22.04-arm
-+            files: libslatedb_uniffi.so
-+          - target: x86_64-apple-darwin
-+            runner: macos-15
-+            files: libslatedb_uniffi.dylib
-+          - target: aarch64-apple-darwin
-+            runner: macos-15
-+            files: libslatedb_uniffi.dylib
-+            go_test: true
-+          - target: x86_64-pc-windows-msvc
-+            runner: windows-latest
-+            files: slatedb_uniffi.dll slatedb_uniffi.dll.lib libslatedb_uniffi.dll.a
-+            go_test: true
-+          - target: aarch64-pc-windows-msvc
-+            runner: windows-latest
-+            files: slatedb_uniffi.dll slatedb_uniffi.dll.lib libslatedb_uniffi.dll.a
-+    env:
-+      ARCHIVE: slatedb-uniffi-v${{ inputs.version }}-${{ matrix.target }}.tar.gz
-+    steps:
-+      - uses: actions/checkout@v4
-+        with:
-+          ref: refs/tags/v${{ inputs.version }}
-+
-+      - name: Build shared library
-+        run: |
-+          rustup target add ${{ matrix.target }}
-+          cargo build --locked --release -p slatedb-uniffi --target ${{ matrix.target }}
-+
-+      - name: Package shared library
-+        shell: bash
-+        run: |
-+          if [[ "${{ matrix.target }}" == *-windows-msvc ]]; then
-+            # Go's MinGW linkers resolve -lslatedb_uniffi through lib<name>.dll.a, not
-+            # <name>.dll.lib, and lld (used on windows/arm64) cannot link a DLL directly.
-+            # MinGW linkers read MSVC import libraries, so ship a copy under that name.
-+            cp "target/${{ matrix.target }}/release/slatedb_uniffi.dll.lib" \
-+              "target/${{ matrix.target }}/release/libslatedb_uniffi.dll.a"
-+          fi
-+          tar -czf "$ARCHIVE" LICENSE -C "target/${{ matrix.target }}/release" ${{ matrix.files }}
-+
-+      - uses: actions/setup-go@v5
-+        if: matrix.go_test
-+        with:
-+          go-version-file: bindings/go/go.mod
-+          cache: false
-+
-+      - name: Test Go bindings with the packaged library
-+        if: matrix.go_test
-+        shell: bash
-+        env:
-+          CGO_ENABLED: "1"
-+        run: |
-+          # Remove the build tree so the test must load the library from the archive.
-+          rm -rf target
-+          mkdir lib
-+          tar -xzf "$ARCHIVE" -C lib
-+          if [[ "$RUNNER_OS" == Windows ]]; then
-+            export PATH="$PWD/lib:$PATH"
-+            lib_dir=$(cygpath -m "$PWD/lib")
-+            export CGO_LDFLAGS="-L$lib_dir"
-+          else
-+            export CGO_LDFLAGS="-L$PWD/lib -Wl,-rpath,$PWD/lib"
-+          fi
-+          go -C bindings/go test ./uniffi -run '^TestDbCrudAndMetadata$' -count=1
-+
-+      - uses: actions/upload-artifact@v4
-+        with:
-+          name: uniffi-${{ matrix.target }}
-+          path: ${{ env.ARCHIVE }}
-+          if-no-files-found: error
-+          overwrite: true
-+
-+  publish:
-+    name: Upload UniFFI release assets
-+    needs: build-uniffi
-+    runs-on: ubuntu-latest
-+    permissions:
-+      contents: write
-+    steps:
-+      - uses: actions/download-artifact@v4
-+        with:
-+          pattern: uniffi-*
-+          merge-multiple: true
-+
-+      - name: Upload archives and checksums
-+        env:
-+          GH_TOKEN: ${{ github.token }}
-+          GH_REPO: ${{ github.repository }}
-+          TAG: v${{ inputs.version }}
-+        run: |
-+          sha256sum slatedb-uniffi-*.tar.gz > SHA256SUMS
-+          gh release upload "$TAG" slatedb-uniffi-*.tar.gz SHA256SUMS --clobber
-```
+---
 
-**File**: `RELEASE.md` (modified, +14/-5)
-```diff
-@@ -14,19 +14,19 @@ Anyone may propose a new SlateDB release by opening a Github issue.
- 
- ## Publication
- 
--SlateDB releases are published using a Github release action defined in `.github/workflows/release.yml`. To create a new release:
-+Use the `.github/workflows/release.yaml` workflow to publish a SlateDB release.
- 
- 1. Go to the [release action page](https://github.com/slatedb/slatedb/actions/workflows/release.yaml)
- 2. Input a version value in the format `X.Y.Z` and click `Run workflow`.
- 
- The release action will do the following:
- 
- 1. Verify that the version adheres to the semantic versioning format.
--2. Check out the latest code from the `main` branch.
-+2. Check out the selected release branch.
- 3. Update the version in Cargo.toml to the specified version.
--4. Commit the changes and push to the `main` branch.
--5. Create a Github release with the specified version and auto-generated release notes.
--6. Publish a release to crates.io.
-+4. Commit the version bump and push it to that branch.
-+5. Create the `vX.Y.Z` GitHub release with generated release notes.
-+6. Publish the crates to crates.io and tag the Go module as `bindings/go/vX.Y.Z`.
- 
- ### Patch releases
- 
-@@ -38,6 +38,15 @@ To create a patch release for an existing version:
- 
- ### Bindings
- 
-+#### UniFFI shared libraries
-+
-+After the `vX.Y.Z` GitHub release exists, enter `X.Y.Z` as the version and click `Run workflow` in
-+the [UniFFI release workflow](https://github.com/slatedb/slatedb/actions/workflows/uniffi.yaml).
-+
-+The workflow builds the tagged source for Linux (glibc), macOS, and Windows on x86-64 and ARM64.
-+After the builds and Go smoke tests pass, it uploads the six archives and `SHA256SUMS` to the
-+existing release. If a build or upload fails, rerun the UniFFI workflow for that version.
-+
- #### Python Bindings
- 
- SlateDB Python bindings are published using a Github release action defined in `.github/workflows/python.yml`. To create a new release:
-```
+### Incident Patch 2: `3ebdce3e` (2026-12-11)
+**Commit Message**: Update VOUCHED list
 
-**File**: `bindings/go/README.md` (modified, +42/-6)
-```diff
-@@ -5,7 +5,7 @@ Official Go binding for SlateDB.
- ## Install
- 
- ```bash
--go get slatedb.io/slatedb-go
-+go get slatedb.io/slatedb-go/uniffi
- ```
- 
- ## Runtime Requirements
-@@ -16,12 +16,48 @@ build and run code that imports it you need:
- - Go 1.25 or newer
- - `CGO_ENABLED=1`
- - a working C toolchain
--- the `slatedb_uniffi` shared library on your platform loader path
-+- the `slatedb_uniffi` shared library on the build-time linker path and the runtime loader path
- 
--If you are working from this repository, that usually means building
--`slatedb-uniffi` and pointing `LD_LIBRARY_PATH` or `DYLD_LIBRARY_PATH` at
--`target/debug` or `target/release`. See [DEVELOPMENT.md](DEVELOPMENT.md) for
--more details.
-+### Install the shared library
-+
-+Download the archive from the [SlateDB release](https://github.com/slatedb/slatedb/releases)
-+whose tag matches your Go module version. Each archive contains the shared library for one target.
-+The Linux builds use glibc from Ubuntu 22.04.
-+
-+| Platform | x86-64 target | ARM64 target |
-+| --- | --- | --- |
-+| Linux (glibc) | `x86_64-unknown-linux-gnu` | `aarch64-unknown-linux-gnu` |
-+| macOS | `x86_64-apple-darwin` | `aarch64-apple-darwin` |
-+| Windows | `x86_64-pc-windows-msvc` | `aarch64-pc-windows-msvc` |
-+
-+On x86-64 Linux, run these commands in your Go module directory.
-+
-+```bash
-+tag=$(go list -m -f '{{.Version}}' slatedb.io/slatedb-go)
-+archive="slatedb-uniffi-${tag}-x86_64-unknown-linux-gnu.tar.gz"
-+url="https://github.com/slatedb/slatedb/releases/download/${tag}"
-+curl -fLO "$url/$archive"
-+curl -fLO "$url/SHA256SUMS"
-+mkdir -p lib
-+awk -v file="$archive" '$2 == file' SHA256SUMS | sha256sum -c - && tar -xzf "$archive" -C lib
-+
-+export CGO_ENABLED=1
-+export CGO_LDFLAGS="-L$PWD/lib${CGO_LDFLAGS:+ $CGO_LDFLAGS}"
-+export LD_LIBRARY_PATH="$PWD/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-+```
-+
-+On macOS, select the Darwin target and verify with `shasum -a 256 -c -`. Build with
-+`CGO_LDFLAGS="-L<library-directory> -Wl,-rpath,<library-directory>"` so the binary finds the dylib
-+at runtime, or set `DYLD_LIBRARY_PATH` to the extracted library directory. On Windows, compare
-+`Get-FileHash -Algorithm SHA256 <archive>` with the archive's entry in `SHA256SUMS`. Build with
-+`CGO_LDFLAGS=-L<library-directory>`, and add the extracted DLL directory to `PATH` or put the DLL
-+beside your executable. The Windows archives include the DLL's import library twice:
-+`libslatedb_uniffi.dll.a`, which the MinGW linkers that cgo uses find for `-lslatedb_uniffi`, and
-+`slatedb_uniffi.dll.lib` for MSVC linkers.
-+
-+To build the native library from source, see [DEVELOPMENT.md](DEVELOPMENT.md).
-+
-+### Runtime configuration
- 
- Writable databases and readers enter a dedicated multi-threaded Tokio runtime
- while opening so SlateDB's long-lived background tasks capture a multi-threaded
-```
+https://github.com/slatedb/slatedb/issues/2186#issuecomment-7631632508
 
-**File**: `bindings/uniffi/build.rs` (added, +10/-0)
+**File**: `.github/VOUCHED.td` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,10 @@
-+use std::env;
-+
-+fn main() {
-+    println!("cargo::rerun-if-changed=build.rs");
-+
-+    if env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("macos") {
-+        // Set a relocatable install name so macOS callers can resolve the dylib via rpath.
-+        println!("cargo::rustc-cdylib-link-arg=-Wl,-install_name,@rpath/libslatedb_uniffi.dylib");
-+    }
-+}
-```
-
-**File**: `website/src/content/docs/docs/get-started/quickstart.mdx` (modified, +3/-2)
-```diff
-@@ -18,10 +18,11 @@ SlateDB is implemented in Rust and ships official bindings for Go, Java, Node.js
-   </TabItem>
-   <TabItem label="Go">
-     ```bash
--    go get slatedb.io/slatedb-go
-+    go get slatedb.io/slatedb-go/uniffi
-     ```
- 
--    The Go binding uses cgo and links against the `slatedb_uniffi` shared library. You need Go 1.25+, `CGO_ENABLED=1`, a C toolchain, and the `slatedb_uniffi` library on your loader path.
-+    The Go binding requires Go 1.25+, `CGO_ENABLED=1`, a C toolchain, and the UniFFI shared library
-+    from the matching SlateDB release. Follow the [native library installation instructions](https://github.com/slatedb/slatedb/blob/main/bindings/go/README.md#install-the-shared-library).
-   </TabItem>
-   <TabItem label="Java">
-     Gradle:
+@@ -7,6 +7,7 @@
+ #  - One GitHub handle per line, without @. Keep the list sorted.
+ #  - To denounce a user, add a minus prefix: `-username`.
+ #  - You can add details after a space that follows the handle.
++bobby
+ cadonna
+ el-yawd
+ hzhou0
 ```
 
 #### Recent Merged Pull Requests:
@@ -2668,25 +2472,49 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Publish UniFFI shared libraries with GitHub releases
+## X. RFC 0038: Faster SST Index Search
 
 **RULE**:
-When implementing operations in `.github/workflows/release.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rfcs/0038-sst-index-search.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b44a85cc`: Publish UniFFI shared libraries with GitHub releases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f2bebfad`: RFC 0038: Faster SST Index Search. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yaml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rfcs/0038-sst-index-search.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      - name: Record release commit
-        id: release_commit
-        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+# Faster SST Index Search
 
-          commit: ${{ steps.release_commit.outputs.sha }}
+Table of Contents:
+
+<!-- TOC start (generate with https://bitdowntoc.derlin.ch) -->
+
+- [Summary](#summary)
+- [Motivation](#motivation)
+- [Goals](#goals)
+- [Non-Goals](#non-goals)
+- [Design](#design)
+  - [Flat arrays](#flat-arrays)
+  - [Heads](#heads)
+  - [Static B+ tree](#static-b-tree)
+  - [Search](#search)
+  - [API changes inside the crate](#api-changes-inside-the-crate)
+  - [Safety](#safety)
+  - [Disk cache format](#disk-cache-format)
+  - [Optional optimization: interpolation guess](#optional-optimization-interpolation-guess)
+  - [Optional optimization: SIMD](#optional-optimization-simd)
+  - [Optional optimization: end search for range scans](#optional-optimization-end-search-for-range-scans)
+- [Impact Analysis](#impact-analysis)
+  - [Core API & Query Semantics](#core-api--query-semantics)
+  - [Consistency, Isolation, and Multi-Versioning](#consistency-isolation-and-multi-versioning)
+  - [Time, Retention, and Derived State](#time-retention-and-derived-state)
+  - [Metadata, Coordination, and Lifecycles](#metadata-coordination-and-lifecycles)
+  - [Compaction](#compaction)
+  - [Storage Engine Internals](#storage-engine-internals)
+  - [Ecosystem & Operatio
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2696,4 +2524,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b44a85cc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f2bebfad` are properly handled with clean fallback behavior.

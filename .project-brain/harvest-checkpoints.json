@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T02:11:47.996Z",
+  "last_updated": "2026-12-12T02:24:27.264Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1235,14 +1235,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-bigscience-bloom",
-      "content_hash": "14f7277cfcc70a92c20ce62c4a7b4e061cb690cd67d57afb6209d625e5f755d3",
-      "verified_at": "2026-12-10T12:20:13.446Z",
+      "content_hash": "86167ba13ecd17f5dbd1456d3871b5e0236605cc71fc727bfbfe64e2a698fed9",
+      "verified_at": "2026-12-12T02:24:12.800Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T12:20:13.446Z"
+      "last_updated": "2026-12-12T02:24:12.800Z"
     },
     "openai/gpt-oss-20b": {
       "repository": "openai/gpt-oss-20b",
@@ -6981,14 +6981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-slatedb-slatedb",
-      "content_hash": "1dcd3ccfc14af85c80842d683924e05e85d5e9c721963d06b6604da0b4a81dd9",
-      "verified_at": "2026-12-08T23:29:32.073Z",
+      "content_hash": "9ad3cedf61ef16ce2487b0628b52abde3753bbff650410301d8c8407949907b0",
+      "verified_at": "2026-12-12T02:24:27.263Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T23:29:32.073Z"
+      "last_updated": "2026-12-12T02:24:27.263Z"
     },
     "react-component/slider": {
       "repository": "react-component/slider",
@@ -7191,14 +7191,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pulumi-pulumi",
-      "content_hash": "2dc20eedf666cb88f8e3545dd4ff7d9a11651186033a9c5fbd2bd2fc016aa7b5",
-      "verified_at": "2026-12-10T07:01:57.840Z",
+      "content_hash": "3211f12f89d85bad064c0c6ad859f68f738741f0805648d3667aa3612701f3be",
+      "verified_at": "2026-12-12T02:24:23.943Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T07:01:57.840Z"
+      "last_updated": "2026-12-12T02:24:23.943Z"
     },
     "sqlpage/SQLPage": {
       "repository": "sqlpage/SQLPage",
@@ -22244,6 +22244,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-11T22:34:41.344Z"
+    },
+    "ehl-markets/R2R": {
+      "repository": "ehl-markets/R2R",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-ehl-markets-r2r",
+      "content_hash": "891fc764fe5e8a3aa726b7057a66769464e0b8af28bf9931d5ccdace9e7e75bd",
+      "verified_at": "2026-12-12T02:24:09.769Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-12T02:24:09.769Z"
     }
   },
   "repos": {

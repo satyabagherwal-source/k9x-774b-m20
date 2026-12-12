@@ -18248,3 +18248,7 @@
 | `CYCLE-20261212-Q19U` | `2026-12-12T02:00:48.882Z` | `czy0729/Bangumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13582` | Yes (`50c1e7fb...`) |
 | `CYCLE-20261212-3YSE` | `2026-12-12T02:11:38.846Z` | `openai/gpt-oss-20b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-gpt-oss-20b-learnings.md` | Yes (`ed12762c...`) |
 | `CYCLE-20261212-45U4` | `2026-12-12T02:11:47.980Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13583` | Yes (`3ddeac96...`) |
+| `CYCLE-20261212-K26V` | `2026-12-12T02:24:09.751Z` | `ehl-markets/R2R` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13584` | Yes (`891fc764...`) |
+| `CYCLE-20261212-K4J3` | `2026-12-12T02:24:12.783Z` | `bigscience/bloom` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-bigscience-bloom-learnings.md` | Yes (`86167ba1...`) |
+| `CYCLE-20261212-KD4L` | `2026-12-12T02:24:23.925Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13585` | Yes (`3211f12f...`) |
+| `CYCLE-20261212-KFOU` | `2026-12-12T02:24:27.246Z` | `slatedb/slatedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13586` | Yes (`9ad3cedf...`) |

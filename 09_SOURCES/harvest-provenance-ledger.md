@@ -18281,3 +18281,7 @@ Every entry in this ledger must capture:
 | `learn-github-czy0729-bangumi` | `https://github.com/czy0729/Bangumi` | `bdaa084f` | Multi-dimensional audit evidence | 2026-12-12T02:00:48.887Z |
 | `learn-huggingface-openai-gpt-oss-20b` | `https://huggingface.co/openai/gpt-oss-20b` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-12T02:11:38.852Z |
 | `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `775a5e4b` | Multi-dimensional audit evidence | 2026-12-12T02:11:47.986Z |
+| `learn-github-ehl-markets-r2r` | `https://github.com/ehl-markets/R2R` | `9c5a94d1` | Multi-dimensional audit evidence | 2026-12-12T02:24:09.756Z |
+| `learn-huggingface-bigscience-bloom` | `https://huggingface.co/bigscience/bloom` | `hf-bigscie` | Multi-dimensional audit evidence | 2026-12-12T02:24:12.789Z |
+| `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `27859e63` | Multi-dimensional audit evidence | 2026-12-12T02:24:23.931Z |
+| `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `f2bebfad` | Multi-dimensional audit evidence | 2026-12-12T02:24:27.251Z |

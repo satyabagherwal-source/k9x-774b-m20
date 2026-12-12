@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T02:11:55.877Z",
-  "total_records": 3862,
+  "last_updated": "2026-12-12T02:24:37.644Z",
+  "total_records": 3864,
   "domains": {
     "A": {
       "total": 38,
@@ -2241,7 +2241,7 @@
       ]
     },
     "H": {
-      "total": 989,
+      "total": 991,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3231,7 +3231,9 @@
         "DOM-H-7D09F366",
         "DOM-H-5D67563A",
         "DOM-H-CB31AA31",
-        "DOM-H-83A9788D"
+        "DOM-H-83A9788D",
+        "domain_intelligence-technical-construction-intelligence-ehl-markets-r2r-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-ehl-markets-r2r-learnings-core-invariants"
       ]
     },
     "I": {
@@ -14698,8 +14700,8 @@
       "title": "Research & Knowledge Intelligence: bigscience/bloom Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bigscience-bloom-research-knowledge-intelligence-bigscience-bloom-core-invari.md",
       "repository": "bigscience/bloom",
-      "content_hash": "01fbbc7fd4b646688d43c69e97dbc2788b5d2e57fe45fe241dc3321506b467d9",
-      "created_at": "2026-12-10T12:20:13.758Z"
+      "content_hash": "dc61f0714a7f1e6dc58a5ebb281268b7fd826740071d243b5b5d49028b326d2b",
+      "created_at": "2026-12-12T02:24:13.258Z"
     },
     "domain_intelligence-architecture-intelligence-moby-buildkit-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-moby-buildkit-core-invariants",
@@ -14758,8 +14760,8 @@
       "title": "Research & Knowledge Intelligence: hf-bigscience-bloom-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bigscience-bloom-learnings-research-knowledge-intelligence-hf-bigscience-bloo.md",
       "repository": "hf-bigscience-bloom-learnings",
-      "content_hash": "c350b2dcaf015580e8e2815275f049cc625f120c28e95146352f2725e541fae1",
-      "created_at": "2026-12-10T12:20:34.408Z"
+      "content_hash": "be071260220b54e10bb2518ed11d3193541ca551af192c39254ec008666bf455",
+      "created_at": "2026-12-12T02:24:34.420Z"
     },
     "domain_intelligence-architecture-intelligence-moby-buildkit-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-moby-buildkit-learnings-core-invariants",
@@ -16932,8 +16934,8 @@
       "title": "Architecture Intelligence: slatedb/slatedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-architecture-intelligence-slatedb-slatedb-core-invariants.md",
       "repository": "slatedb/slatedb",
-      "content_hash": "29b1efca5c1e489d934ab8afcd9ea5cb372b40323aff35e0a8c7866501b42cd1",
-      "created_at": "2026-12-08T23:29:32.630Z"
+      "content_hash": "9406a193565bb17a465a849a27b6a8edd6cb7b48866bfc14f7da8a6c6c492f92",
+      "created_at": "2026-12-12T02:24:28.080Z"
     },
     "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants",
@@ -28647,8 +28649,8 @@
       "title": "Architecture Intelligence: pulumi-pulumi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pulumi-pulumi-learnings-architecture-intelligence-pulumi-pulumi-learnings-core-i.md",
       "repository": "pulumi-pulumi-learnings",
-      "content_hash": "9e6dcf71add5ca695778e66460c57503ff9906ef0434e3a1e76e4d4a14ab2a4a",
-      "created_at": "2026-12-09T08:42:08.516Z"
+      "content_hash": "6e702e284e4eff9ebe8cac72894380d5277b4edfa9306d1ff9d1eb754d9ce359",
+      "created_at": "2026-12-12T02:24:37.644Z"
     },
     "domain_intelligence-architecture-intelligence-faker-js-faker-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-faker-js-faker-core-invariants",
@@ -33954,8 +33956,8 @@
       "title": "Architecture Intelligence: pulumi/pulumi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pulumi-pulumi-architecture-intelligence-pulumi-pulumi-core-invariants.md",
       "repository": "pulumi/pulumi",
-      "content_hash": "f3c04bc84ab8a251419cc61a4a25febaaa4ac44ecb670648300e3b3473a755ab",
-      "created_at": "2026-12-09T08:38:09.736Z"
+      "content_hash": "b30cffc160b838e60e288350fd28f1f538916699c82956c70111ab8b071b7571",
+      "created_at": "2026-12-12T02:24:24.753Z"
     },
     "domain_intelligence-content-information-intelligence-gluesql-gluesql-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-gluesql-gluesql-core-invariants",
@@ -68060,6 +68062,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-11T23:23:01.389Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ehl-markets-r2r-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-ehl-markets-r2r-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: ehl-markets/R2R Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ehl-markets-r2r-technical-construction-intelligence-ehl-markets-r2r-core-invaria.md",
+      "repository": "ehl-markets/R2R",
+      "content_hash": "ea421fc092654d357ee526c4c0733ccf3232a4be1fd76c1d4825d3179bbef692",
+      "created_at": "2026-12-12T02:24:10.636Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ehl-markets-r2r-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-ehl-markets-r2r-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: ehl-markets-r2r-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ehl-markets-r2r-learnings-technical-construction-intelligence-ehl-markets-r2r-le.md",
+      "repository": "ehl-markets-r2r-learnings",
+      "content_hash": "f5c7404771ffcebf6f26539abf74cabc993be3f0228b3b284aa917ea2244f32a",
+      "created_at": "2026-12-12T02:24:32.591Z"
     }
   }
 }

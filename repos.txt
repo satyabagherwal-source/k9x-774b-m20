@@ -5890,3 +5890,7 @@ https://github.com/droidrun/mobilerun
 # --- Automatically Discovered by AI Scout Engine [2026-12-11T22:34:34.527Z] ---
 # [HUGGINGFACE-AI-MODELS] facebook/universal-brain-base (4850 score) - Verified Hugging Face Model: facebook/universal-brain-base (285 likes, 19657 dow
 https://huggingface.co/facebook/universal-brain-base
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-12T02:24:03.180Z] ---
+# [AI-AGENTS] ehl-markets/R2R (4617 score) - SoTA production-ready AI retrieval system. Agentic Retrieval-Augmented Generatio
+https://github.com/ehl-markets/R2R

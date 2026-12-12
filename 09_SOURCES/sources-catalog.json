@@ -945,8 +945,8 @@
     "sourceUrl": "https://huggingface.co/bigscience/bloom",
     "sourceVersion": "hf-bigscience-bloom",
     "license": "Open-Source",
-    "contentHash": "14f7277cfcc70a92c20ce62c4a7b4e061cb690cd67d57afb6209d625e5f755d3",
-    "lastHarvestedAt": "2026-12-10T12:20:13.437Z",
+    "contentHash": "86167ba13ecd17f5dbd1456d3871b5e0236605cc71fc727bfbfe64e2a698fed9",
+    "lastHarvestedAt": "2026-12-12T02:24:12.789Z",
     "learningId": "learn-huggingface-bigscience-bloom"
   },
   "hf-openai-gpt-oss-20b": {
@@ -4573,10 +4573,10 @@
     "repository": "slatedb/slatedb",
     "platform": "github",
     "sourceUrl": "https://github.com/slatedb/slatedb",
-    "sourceVersion": "b44a85cc",
+    "sourceVersion": "f2bebfad",
     "license": "Apache-2.0",
-    "contentHash": "1dcd3ccfc14af85c80842d683924e05e85d5e9c721963d06b6604da0b4a81dd9",
-    "lastHarvestedAt": "2026-12-08T23:29:32.064Z",
+    "contentHash": "9ad3cedf61ef16ce2487b0628b52abde3753bbff650410301d8c8407949907b0",
+    "lastHarvestedAt": "2026-12-12T02:24:27.251Z",
     "learningId": "learn-github-slatedb-slatedb"
   },
   "react-component-slider": {
@@ -4713,10 +4713,10 @@
     "repository": "pulumi/pulumi",
     "platform": "github",
     "sourceUrl": "https://github.com/pulumi/pulumi",
-    "sourceVersion": "8623edb3",
+    "sourceVersion": "27859e63",
     "license": "Apache-2.0",
-    "contentHash": "2dc20eedf666cb88f8e3545dd4ff7d9a11651186033a9c5fbd2bd2fc016aa7b5",
-    "lastHarvestedAt": "2026-12-10T07:01:57.829Z",
+    "contentHash": "3211f12f89d85bad064c0c6ad859f68f738741f0805648d3667aa3612701f3be",
+    "lastHarvestedAt": "2026-12-12T02:24:23.931Z",
     "learningId": "learn-github-pulumi-pulumi"
   },
   "sqlpage-sqlpage": {
@@ -14688,5 +14688,15 @@
     "contentHash": "5141dc314d0247d12f4aac6cd9ab84fe739522e0da76f18756d75bf9fd11f157",
     "lastHarvestedAt": "2026-12-11T22:34:41.335Z",
     "learningId": "learn-huggingface-facebook-universal-brain-base"
+  },
+  "ehl-markets-r2r": {
+    "repository": "ehl-markets/R2R",
+    "platform": "github",
+    "sourceUrl": "https://github.com/ehl-markets/R2R",
+    "sourceVersion": "9c5a94d1",
+    "license": "MIT",
+    "contentHash": "891fc764fe5e8a3aa726b7057a66769464e0b8af28bf9931d5ccdace9e7e75bd",
+    "lastHarvestedAt": "2026-12-12T02:24:09.756Z",
+    "learningId": "learn-github-ehl-markets-r2r"
   }
 }

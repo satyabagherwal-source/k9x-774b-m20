@@ -23938,5 +23938,20 @@
     "downloads": 19657,
     "qualityScore": 4850,
     "discoveredAt": "2026-12-11T22:32:26.452Z"
+  },
+  {
+    "name": "R2R",
+    "fullName": "ehl-markets/R2R",
+    "url": "https://github.com/ehl-markets/R2R",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "SoTA production-ready AI retrieval system. Agentic Retrieval-Augmented Generation (RAG) with a RESTful API.",
+    "stars": 8135,
+    "forks": 664,
+    "openIssues": 133,
+    "language": "Python",
+    "qualityScore": 4617,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-12T02:20:35.741Z"
   }
 ]
