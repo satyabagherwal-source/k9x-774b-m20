@@ -18474,3 +18474,5 @@ Every entry in this ledger must capture:
 | `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `91da9cef` | Multi-dimensional audit evidence | 2026-12-12T15:31:53.452Z |
 | `learn-github-simonschubert-linuxcommandlibrary` | `https://github.com/SimonSchubert/LinuxCommandLibrary` | `341da706` | Multi-dimensional audit evidence | 2026-12-12T15:31:57.365Z |
 | `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `322dbaec` | Multi-dimensional audit evidence | 2026-12-12T15:32:02.290Z |
+| `learn-huggingface-openbmb-minicpm-v-4-7-1b` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-1B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-12T15:45:21.932Z |
+| `learn-github-tokio-rs-tokio` | `https://github.com/tokio-rs/tokio` | `33148bdf` | Multi-dimensional audit evidence | 2026-12-12T15:45:24.522Z |

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T15:32:12.913Z",
+  "last_updated": "2026-12-12T15:45:35.611Z",
   "directives": [
     {
       "id": "CD-001",
@@ -139444,6 +139444,37 @@
       "source_repo": "simonschubert-linuxcommandlibrary",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-6287B9-check-out-fork-prs-from-the-fork-in-ci.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-6H72",
+      "directive_title": "keep current_thread driver when a waker panics during park",
+      "source_repo": "tokio-rs/tokio",
+      "source_commit": "33148bdf",
+      "staged_file": "11_INBOX/candidate-directives/CD-6H72-keep-current_thread-driver-when-a-waker-panics-during-park.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-6OB0",
+      "directive_title": "rt: keep current_thread driver when a waker panics during park",
+      "source_repo": "tokio-rs-tokio-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6OB0-rt-keep-current_thread-driver-when-a-waker-panics-during-park.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-87DF4B",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-87DF4B-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-12"
     }
   ]

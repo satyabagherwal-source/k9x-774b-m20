@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-2T4J",
-    "timestamp": "2026-12-11T02:23:04.435Z",
-    "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
-    "learningId": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw",
-    "contentHash": "396d664e2cc96a04b1cc6458f4f28c25b01ce45730f58d64603d9194b4e14255",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-32E0",
-    "timestamp": "2026-12-11T02:23:16.440Z",
-    "repository": "prometheus/prometheus",
-    "learningId": "learn-github-prometheus-prometheus",
-    "contentHash": "a4d061010000f20ab84afa990f9264befb441282f0266e774fd75147fcbbe221",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-36YC",
     "timestamp": "2026-12-11T02:23:22.356Z",
     "repository": "dathere/qsv",
@@ -7490,6 +7460,36 @@
     "repository": "siderolabs/talos",
     "learningId": "learn-github-siderolabs-talos",
     "contentHash": "6ef5c605cba18dc47bf5b5f6d118dc8deb5d39623e695d1ab80711d26d687080",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-6EX1",
+    "timestamp": "2026-12-12T15:45:21.925Z",
+    "repository": "openbmb/MiniCPM-V-4.7-1B",
+    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-1b",
+    "contentHash": "a0e12335fa0a0e28ce68e6e123bea34780ed30bb1b638ad8c2a48ace4eae9a10",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-6GWZ",
+    "timestamp": "2026-12-12T15:45:24.515Z",
+    "repository": "tokio-rs/tokio",
+    "learningId": "learn-github-tokio-rs-tokio",
+    "contentHash": "e61fd377d289377455fa07f3424edb2a8aa84a86e60c3d35174ba9744d3c3936",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

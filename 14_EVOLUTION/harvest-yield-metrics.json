@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T15:32:02.298Z",
-  "total_cycles_completed": 17396,
-  "total_learnings_persisted": 17396,
-  "total_rules_promoted": 14847,
+  "last_updated": "2026-12-12T15:45:24.529Z",
+  "total_cycles_completed": 17398,
+  "total_learnings_persisted": 17398,
+  "total_rules_promoted": 14848,
   "history": [
-    {
-      "timestamp": "2026-12-11T23:34:07.119Z",
-      "repository": "krakend/krakend-ce",
-      "learningId": "learn-github-krakend-krakend-ce",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T23:46:01.892Z",
-      "repository": "CompVis/stable-diffusion-v1-4",
-      "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T23:46:09.097Z",
       "repository": "DylanVann/react-native-fast-image",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-12T15:32:02.298Z",
       "repository": "siderolabs/talos",
       "learningId": "learn-github-siderolabs-talos",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T15:45:21.938Z",
+      "repository": "openbmb/MiniCPM-V-4.7-1B",
+      "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-1b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T15:45:24.529Z",
+      "repository": "tokio-rs/tokio",
+      "learningId": "learn-github-tokio-rs-tokio",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

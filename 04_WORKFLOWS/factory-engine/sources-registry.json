@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T15:32:06.334Z",
-    "lastVerified": "2026-12-12T15:32:06.334Z",
+    "lastChecked": "2026-12-12T15:45:33.141Z",
+    "lastVerified": "2026-12-12T15:45:33.141Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -114,9 +114,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-12T14:51:39.566Z",
+    "lastChecked": "2026-12-12T15:45:33.134Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-12T14:51:39.566Z"
+    "lastVerified": "2026-12-12T15:45:33.134Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -960,9 +960,9 @@
   "chroma-core-chroma": {
     "name": "chroma",
     "officialUrl": "https://github.com/chroma-core/chroma",
-    "lastChecked": "2026-12-11T15:03:17.932Z",
+    "lastChecked": "2026-12-12T15:45:30.751Z",
     "revisionIdentifier": "de23e663",
-    "lastVerified": "2026-12-11T15:03:17.932Z"
+    "lastVerified": "2026-12-12T15:45:30.751Z"
   },
   "sharkdp-fd": {
     "name": "fd",
@@ -1253,9 +1253,9 @@
   "rustcrypto-hashes": {
     "name": "hashes",
     "officialUrl": "https://github.com/RustCrypto/hashes",
-    "lastChecked": "2026-12-12T08:59:43.020Z",
+    "lastChecked": "2026-12-12T15:45:28.237Z",
     "revisionIdentifier": "72aa6170",
-    "lastVerified": "2026-12-12T08:59:43.020Z"
+    "lastVerified": "2026-12-12T15:45:28.237Z"
   },
   "t8y2-dbx": {
     "name": "t8y2/dbx",
@@ -1678,12 +1678,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "moby-buildkit": {
-    "name": "moby/buildkit",
+    "name": "buildkit",
     "officialUrl": "https://github.com/moby/buildkit",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-11T17:01:15.798Z",
-    "lastVerified": "2026-12-11T17:01:15.798Z",
+    "lastChecked": "2026-12-12T15:45:25.924Z",
+    "lastVerified": "2026-12-12T15:45:25.924Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-moby-buildkit",
@@ -1692,7 +1692,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "686edfa5"
   },
   "cilium-cilium": {
     "name": "cilium/cilium",
@@ -7726,5 +7727,46 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "tokio-rs-tokio": {
+    "name": "tokio-rs/tokio",
+    "officialUrl": "https://github.com/tokio-rs/tokio",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-12T15:45:22.830Z",
+    "lastVerified": "2026-12-12T15:45:22.830Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-tokio-rs-tokio",
+    "contentHash": "e61fd377d289377455fa07f3424edb2a8aa84a86e60c3d35174ba9744d3c3936",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-openbmb-minicpm-v-4.7-1b": {
+    "name": "openbmb/MiniCPM-V-4.7-1B",
+    "officialUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T15:45:20.949Z",
+    "lastVerified": "2026-12-12T15:45:20.949Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-1b",
+    "contentHash": "a0e12335fa0a0e28ce68e6e123bea34780ed30bb1b638ad8c2a48ace4eae9a10",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mohamedrejeb-compose-rich-editor": {
+    "name": "compose-rich-editor",
+    "officialUrl": "https://github.com/MohamedRejeb/compose-rich-editor",
+    "lastChecked": "2026-12-12T15:45:23.272Z",
+    "revisionIdentifier": "506ec65e",
+    "lastVerified": "2026-12-12T15:45:23.272Z"
   }
 }

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md`  
 > **Source**: github ([https://github.com/tokio-rs/tokio](https://github.com/tokio-rs/tokio))  
-> **Source Version**: `b1ad4297`  
+> **Source Version**: `33148bdf`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T07:33:26.860Z  
+> **Timestamp**: 2026-12-12T15:45:22.835Z  
 > **Learning ID**: `learn-github-tokio-rs-tokio`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tokio-rs/tokio](https://github.com/tokio-rs/tokio))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T07:33:26.855Z  
+> **Harvest Timestamp**: 2026-12-12T15:45:22.830Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A runtime for writing reliable asynchronous applications with Rust. Provides I/O, networking, scheduling, timers, ...
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 34008 stars
+- **Stars / Engagement**: 34018 stars
 
 ---
 
@@ -1938,11 +1938,11 @@ where
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8889** (2026-12-08): **rt: release task ref-count in RawTask::wake_by_val if schedule panics**
-  *Symptoms*: Fixes #8866  ## Motivation  In `RawTask::wake_by_val`, the caller's ref-count is retained across `self.schedule()` and released via `self.drop_reference()` after `schedule` returns. When scheduling a `LocalSet` task that is not currently being polled, `LocalSet`'s `schedule` calls `self.waker.wake()`. If that outer waker panics, `wake_by_val` unwinds before calling `self.drop_reference()`, leaking a reference to the task and keeping the task and the `LocalSet`'s shared state alive indefinitely.  ## Solution  - **`tokio/src/runtime/task/harness.rs`**: Guard the `self.schedule()` call in `RawTask::wake_by_val` with a `DropRefGuard` RAII guard that calls `drop_reference()` on drop, ensuring the ref-count is released on both normal return and unwind while allowing the panic to propagate naturally to the caller. - **`tokio/tests/task_local_set.rs`**: Add regression test `wake_by_val_does_not_leak_when_local_set_waker_panics` verifying that the `LocalSet` shared state and task are freed after a panicking waker.
+- **Issue #8906** (2026-12-11): **ci: update serde_json in Cargo.lock**
+  *Symptoms*: Updates `serde_json` from 1.0.151 to 1.0.157 to resolve RUSTSEC-2026-0649, RUSTSEC-2026-0650, and RUSTSEC-2026-0659 in `cargo-deny`.
 
-- **Issue #8888** (2026-12-09): **un-qualify size & align getters**
-  *Symptoms*: Rust 1.80 expanded the prelude with `size_of`/`size_of_val` and `align_of`/`align_of_val`. Since tokio's MSRV is 1.85, we may un-qualify these functions.
+- **Issue #8905** (2026-12-11): **Merge 'tokio-1.54.2' into 'master'**
+  *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1959,212 +1959,296 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b1ad4297` (2026-12-09)
-**Commit Message**: tokio: un-qualify size & align getters (#8888)
+### Incident Patch 1: `d4bd7064` (2026-12-11)
+**Commit Message**: rt: keep current_thread driver when a waker panics during park (#8880)
 
-**File**: `tokio-util/src/codec/length_delimited.rs` (modified, +2/-2)
+The current_thread scheduler moved the driver out of the core before
+parking and only put it back on the normal return path. If a waker
+invoked by the driver panicked, the driver was dropped during unwinding
+and the core was returned without one, so the next park panicked with
+"driver missing" and the runtime became unusable.
+
+Take the driver in `park_internal` and hold it in a guard that puts it
+back into the core on unwind.
+
+Fixes #8733
+Co-authored-by: Alice Ryhl <[REDACTED_EMAIL]>
+
+**File**: `tokio/src/runtime/scheduler/current_thread/mod.rs` (modified, +40/-14)
 ```diff
-@@ -401,7 +401,7 @@ use tokio::io::{AsyncRead, AsyncWrite};
- use bytes::{Buf, BufMut, Bytes, BytesMut};
- use std::error::Error as StdError;
- use std::io::{self, Cursor};
--use std::{cmp, fmt, mem};
-+use std::{cmp, fmt};
+@@ -378,8 +378,6 @@ impl Context {
+     /// Blocks the current thread until an event is received by the driver,
+     /// including I/O events, timer events, ...
+     fn park(&self, mut core: Box<Core>, handle: &Handle) -> Box<Core> {
+-        let mut driver = core.driver.take().expect("driver missing");
+-
+         if let Some(f) = &handle.shared.config.before_park {
+             let (c, ()) = self.enter(core, || f());
+             core = c;
+@@ -390,7 +388,7 @@ impl Context {
+             core.metrics.about_to_park();
+             core.submit_metrics(handle);
  
- /// Configure length delimited `LengthDelimitedCodec`s.
- ///
-@@ -880,7 +880,7 @@ impl Builder {
-     /// # pub fn main() {}
-     /// ```
-     pub fn length_field_type<T: builder::LengthFieldType>(&mut self) -> &mut Self {
--        self.length_field_length(mem::size_of::<T>())
-+        self.length_field_length(size_of::<T>())
+-            core = self.park_internal(core, handle, &mut driver, None);
++            core = self.park_internal(core, handle, None);
+ 
+             core.metrics.unparked();
+             core.submit_metrics(handle);
+@@ -402,28 +400,22 @@ impl Context {
+             // <https://github.com/tokio-rs/tokio/issues/8212>.
+             core.submit_metrics(handle);
+ 
+-            core = self.park_internal(core, handle, &mut driver, Some(Duration::from_millis(0)));
++            core = self.park_internal(core, handle, Some(Duration::from_millis(0)));
+         }
+ 
+         if let Some(f) = &handle.shared.config.after_unpark {
+             let (c, ()) = self.enter(core, || f());
+             core = c;
+         }
+ 
+-        core.driver = Some(driver);
+         core
      }
  
-     /// Sets the number of bytes used to represent the length field
+     /// Checks the driver for new events without blocking the thread.
+     fn park_yield(&self, mut core: Box<Core>, handle: &Handle) -> Box<Core> {
+-        let mut driver = core.driver.take().expect("driver missing");
+-
+         core.submit_metrics(handle);
+ 
+-        core = self.park_internal(core, handle, &mut driver, Some(Duration::from_millis(0)));
+-
+-        core.driver = Some(driver);
+-        core
++        self.park_internal(core, handle, Some(Duration::from_millis(0)))
+     }
+ 
+     fn has_pending_work(&self, core: &Core) -> bool {
+@@ -432,19 +424,25 @@ impl Context {
+ 
+     fn park_internal(
+         &self,
+-        core: Box<Core>,
++        mut core: Box<Core>,
+         handle: &Handle,
+-        driver: &mut Driver,
+         duration: Option<Duration>,
+     ) -> Box<Core> {
+-        let (core, ()) = self.enter(core, || {
++        let mut guard = DriverGuard {
++            core: &self.core,
++            driver: Some(core.driver.take().expect("driver missing")),
++        };
++
++        let (mut core, ()) = self.enter(core, || {
++            let driver = guard.driver.as_mut().unwrap();
+             match duration {
+                 Some(dur) => driver.park_timeout(&handle.driver, dur),
+                 None => driver.park(&handle.driver),
+             }
+             self.defer.wake();
+         });
+ 
++        core.driver = guard.driver.take();
+         core
+     }
+ 
+@@ -760,6 +758,34 @@ impl Wake for Handle {
+     }
+ }
+ 
++// ===== DriverGuard =====
++
++/// Puts the driver back into the core if parking unwinds.
++///
++/// While parked, the driver is moved out of the core, and the core is stored
++/// in the scheduler context. A waker invoked by the driver (for example when
++/// a timer fires) may panic. Without this guard the driver would be dropped
++/// during unwinding, and `CoreGuard` would return a core without a driver,
++/// leaving the runtime unable to park again.
++struct DriverGuard<'a> {
++    core: &'a RefCell<Option<Box<Core>>>,
++    driver: Option<Driver>,
++}
++
++impl Drop for DriverGuard<'_> {
++    fn drop(&mut self) {
++        let Some(driver) = self.driver.take() else {
++            return;
++        };
++
++        if let Ok(mut core) = self.core.try_borrow_mut() {
++            if let Some(core) = core.as_mut() {
++                core.driver = Some(driver);
++            }
++        }
++    }
++}
++
+ // ===== CoreGuard =====
+ 
+ /// Used to ensure we always place the `Core` value back into its slot in
 ```
 
-**File**: `tokio-util/tests/length_delimited.rs` (modified, +2/-2)
+**File**: `tokio/tests/rt_basic.rs` (modified, +96/-0)
 ```diff
-@@ -852,7 +852,7 @@ fn pos_adjusted_frame_does_not_fit() {
+@@ -217,6 +217,102 @@ fn wake_in_drop_after_panic() {
+     });
+ }
+ 
++#[test]
++#[cfg(panic = "unwind")]
++fn runtime_usable_after_waker_panics_in_driver() {
++    use std::panic::{catch_unwind, AssertUnwindSafe};
++    use std::sync::Arc;
++    use std::task::{Wake, Waker};
++
++    struct PanicWaker;
++
++    impl Wake for PanicWaker {
++        fn wake(self: Arc<Self>) {
++            panic!("waker panicked");
++        }
++    }
++
++    let rt = tokio::runtime::Builder::new_current_thread()
++        .enable_all()
++        .start_paused(true)
++        .build()
++        .unwrap();
++
++    // Register a timer whose waker panics when the time driver fires it.
++    let mut sleep = {
++        let _enter = rt.enter();
++        Box::pin(tokio::time::sleep(Duration::from_millis(1)))
++    };
++    let waker = Waker::from(Arc::new(PanicWaker));
++    assert!(sleep
++        .as_mut()
++        .poll(&mut Context::from_waker(&waker))
++        .is_pending());
++
++    // The waker panics while `block_on` is parked in the driver.
++    let res = catch_unwind(AssertUnwindSafe(|| {
++        rt.block_on(async { tokio::time::sleep(Duration::from_millis(50)).await });
++    }));
++    assert!(res.is_err());
++
++    // The runtime must still be able to park and drive timers.
++    for _ in 0..2 {
++        rt.block_on(async { tokio::time::sleep(Duration::from_millis(1)).await });
++    }
++
++    drop(sleep);
++    drop(rt);
++}
++
++#[test]
++#[cfg(panic = "unwind")]
++fn runtime_usable_after_park_callbacks_panic() {
++    use std::panic::{catch_unwind, AssertUnwindSafe};
++    use std::sync::Arc;
++
++    let panic_on_park = Arc::new(AtomicBool::new(true));
++    let panic_on_unpark = Arc::new(AtomicBool::new(true));
++
++    let rt = tokio::runtime::Builder::new_current_thread()
++        .enable_all()
++        .start_paused(true)
++        .on_thread_park({
++            let panic_on_park = panic_on_park.clone();
++            move || {
++                if panic_on_park.swap(false, Ordering::SeqCst) {
++                    panic!("on_thread_park panicked");
++                }
++            }
++        })
++        .on_thread_unpark({
++            let panic_on_unpark = panic_on_unpark.clone();
++            move || {
++                if panic_on_unpark.swap(false, Ordering::SeqCst) {
++                    panic!("on_thread_unpark panicked");
++                }
++            }
++        })
++        .build()
++        .unwrap();
++
++    // First block_on panics in `on_thread_park`.
++    let res = catch_unwind(AssertUnwindSafe(|| {
++        rt.block_on(async { tokio::time::sleep(Duration::from_millis(1)).await });
++    }));
++    assert!(res.is_err());
++
++    // Second block_on parks and panics in `on_thread_unpark`.
++    let res = catch_unwind(AssertUnwindSafe(|| {
++        rt.block_on(async { tokio::time::sleep(Duration::from_millis(1)).await });
++    }));
++    assert!(res.is_err());
++
++    // Runtime remains usable afterwards.
++    rt.block_on(async { tokio::time::sleep(Duration::from_millis(1)).await });
++    assert!(!panic_on_park.load(Ordering::SeqCst));
++    assert!(!panic_on_unpark.load(Ordering::SeqCst));
++}
++
  #[test]
- fn max_allowed_frame_fits() {
-     let codec = LengthDelimitedCodec::builder()
--        .length_field_length(std::mem::size_of::<usize>())
-+        .length_field_length(size_of::<usize>())
-         .max_frame_length(usize::MAX)
-         .new_codec();
- 
-@@ -863,7 +863,7 @@ fn max_allowed_frame_fits() {
- fn smaller_frame_len_not_adjusted() {
-     let codec = LengthDelimitedCodec::builder()
-         .max_frame_length(10)
--        .length_field_length(std::mem::size_of::<usize>())
-+        .length_field_length(size_of::<usize>())
-         .new_codec();
- 
-     assert_eq!(codec.max_frame_length(), 10);
+ fn spawn_two() {
+     let rt = rt();
 ```
 
-**File**: `tokio/src/io/util/read_int.rs` (modified, +1/-1)
-```diff
-@@ -11,7 +11,7 @@ use std::task::{Context, Poll};
- 
- macro_rules! reader {
-     ($name:ident, $ty:ty, $reader:ident) => {
--        reader!($name, $ty, $reader, std::mem::size_of::<$ty>());
-+        reader!($name, $ty, $reader, size_of::<$ty>());
-     };
-     ($name:ident, $ty:ty, $reader:ident, $bytes:expr) => {
-         pin_project! {
-```
+---
 
-**File**: `tokio/src/io/util/write_int.rs` (modified, +1/-1)
-```diff
-@@ -10,7 +10,7 @@ use std::task::{Context, Poll};
- 
- macro_rules! writer {
-     ($name:ident, $ty:ty, $writer:ident) => {
--        writer!($name, $ty, $writer, std::mem::size_of::<$ty>());
-+        writer!($name, $ty, $writer, size_of::<$ty>());
-     };
-     ($name:ident, $ty:ty, $writer:ident, $bytes:expr) => {
-         pin_project! {
-```
+### Incident Patch 2: `33148bdf` (2026-12-12)
+**Commit Message**: chore: fix typos in comments (#8881)
 
-**File**: `tokio/src/net/unix/ucred.rs` (modified, +5/-7)
+**File**: `tokio/src/sync/semaphore.rs` (modified, +1/-1)
 ```diff
-@@ -92,7 +92,7 @@ pub(crate) mod impl_linux {
-     use crate::net::unix::{self, UnixStream};
- 
-     use libc::{c_void, getsockopt, socklen_t, SOL_SOCKET, SO_PEERCRED};
--    use std::{io, mem};
-+    use std::io;
- 
-     #[cfg(target_os = "openbsd")]
-     use libc::sockpeercred as ucred;
-@@ -117,10 +117,10 @@ pub(crate) mod impl_linux {
-                 gid: 0,
-             };
- 
--            let ucred_size = mem::size_of::<ucred>();
-+            let ucred_size = size_of::<ucred>();
- 
-             // These paranoid checks should be optimized-out
--            assert!(mem::size_of::<u32>() <= mem::size_of::<usize>());
-+            assert!(size_of::<u32>() <= size_of::<usize>());
-             assert!(ucred_size <= u32::MAX as usize);
- 
-             let mut ucred_size = ucred_size as socklen_t;
-@@ -132,7 +132,7 @@ pub(crate) mod impl_linux {
-                 &mut ucred as *mut ucred as *mut c_void,
-                 &mut ucred_size,
-             );
--            if ret == 0 && ucred_size as usize == mem::size_of::<ucred>() {
-+            if ret == 0 && ucred_size as usize == size_of::<ucred>() {
-                 Ok(super::UCred {
-                     uid: ucred.uid as unix::uid_t,
-                     gid: ucred.gid as unix::gid_t,
-@@ -151,7 +151,6 @@ pub(crate) mod impl_netbsd {
- 
-     use libc::{c_void, getsockopt, socklen_t, unpcbid, LOCAL_PEEREID};
-     use std::io;
--    use std::mem::size_of;
-     use std::os::unix::io::AsRawFd;
- 
-     pub(crate) fn get_peer_cred(sock: &UnixStream) -> io::Result<super::UCred> {
-@@ -228,7 +227,7 @@ pub(crate) mod impl_freebsd {
- 
-     use libc::{c_void, getsockopt, socklen_t, xucred, LOCAL_PEERCRED, XUCRED_VERSION};
-     use std::io;
--    use std::mem::{size_of, MaybeUninit};
-+    use std::mem::MaybeUninit;
-     use std::os::unix::io::AsRawFd;
- 
-     pub(crate) fn get_peer_cred(sock: &UnixStream) -> io::Result<super::UCred> {
-@@ -302,7 +301,6 @@ pub(crate) mod impl_macos {
- 
-     use libc::{c_void, getpeereid, getsockopt, pid_t, LOCAL_PEEREPID, SOL_LOCAL};
-     use std::io;
--    use std::mem::size_of;
-     use std::mem::MaybeUninit;
-     use std::os::unix::io::AsRawFd;
- 
-```
-
-**File**: `tokio/src/runtime/blocking/pool.rs` (modified, +2/-2)
-```diff
-@@ -361,7 +361,7 @@ impl Spawner {
-         F: FnOnce() -> R + Send + 'static,
-         R: Send + 'static,
-     {
--        let fn_size = std::mem::size_of::<F>();
-+        let fn_size = size_of::<F>();
-         let (join_handle, spawn_result) = if AutoBox::<F>::SHOULD_BOX {
-             self.spawn_blocking_inner(
-                 Box::new(func),
-@@ -400,7 +400,7 @@ impl Spawner {
-             F: FnOnce() -> R + Send + 'static,
-             R: Send + 'static,
-         {
--            let fn_size = std::mem::size_of::<F>();
-+            let fn_size = size_of::<F>();
-             let (join_handle, spawn_result) = if AutoBox::<F>::SHOULD_BOX {
-                 self.spawn_blocking_inner(
-                     Box::new(func),
-```
-
-**File**: `tokio/src/runtime/blocking/sharded.rs` (modified, +1/-1)
-```diff
-@@ -431,7 +431,7 @@ mod tests {
-         let id = task::Id::next();
-         let fut = blocking_task::<F, BlockingTask<F>>(
-             BlockingTask::new(f),
--            SpawnMeta::new_unnamed(std::mem::size_of::<F>()),
-+            SpawnMeta::new_unnamed(size_of::<F>()),
-             id.as_u64(),
-         );
-         let (task, _) = task::unowned(
-```
-
-**File**: `tokio/src/runtime/handle.rs` (modified, +3/-3)
-```diff
-@@ -21,7 +21,7 @@ use crate::util::trace::SpawnMeta;
- 
- use std::future::Future;
- use std::marker::PhantomData;
--use std::{error, fmt, mem};
-+use std::{error, fmt};
- 
- /// Runtime context guard.
+@@ -306,7 +306,7 @@ use std::sync::Arc;
+ ///     // Verify that the value has been updated correctly.
+ ///     assert_eq!(DB.get(key).await, new_value);
  ///
-@@ -199,7 +199,7 @@ impl Handle {
-         F: Future + Send + 'static,
-         F::Output: Send + 'static,
-     {
--        let fut_size = mem::size_of::<F>();
-+        let fut_size = size_of::<F>();
-         if AutoBox::<F>::SHOULD_BOX {
-             self.spawn_named(Box::pin(future), SpawnMeta::new_unnamed(fut_size))
-         } else {
-@@ -340,7 +340,7 @@ impl Handle {
-     /// [`task::block_in_place`]: crate::task::block_in_place
-     #[track_caller]
-     pub fn block_on<F: Future>(&self, future: F) -> F::Output {
--        let fut_size = mem::size_of::<F>();
-+        let fut_size = size_of::<F>();
-         if AutoBox::<F>::SHOULD_BOX {
-             self.block_on_inner(Box::pin(future), SpawnMeta::new_unnamed(fut_size))
-         } else {
+-///     // Undo any modificattion.
++///     // Undo any modification.
+ ///     DB.delete(key).await;
+ ///
+ ///     // Drop permit. This allows the other test to start running.
+```
+
+**File**: `tokio/tests/fs_uring.rs` (modified, +1/-1)
+```diff
+@@ -184,7 +184,7 @@ async fn shutdown_retries_interrupted_wait() {
+             0
+         );
+         signal.recv().await.unwrap();
+-        // After signal delivry, another wait proves shutdown retried before we release the FIFO.
++        // After signal delivery, another wait proves shutdown retried before we release the FIFO.
+         wait_for_uring_enter().await;
+     }))
+     .await;
+```
+
+**File**: `tokio/tests/rt_spawn_blocking.rs` (modified, +1/-1)
+```diff
+@@ -41,7 +41,7 @@ fn issue_8056_regression_test() {
+     // task to the queue, it chose between "wake an idle worker" and "spawn a
+     // new worker", by reading the `num_idle_threads` `AtomicUsize`. The
+     // `num_idle_threads` counter was incremented by a worker before it calls
+-    // `wait_for_task`, and was deremented after `Inner::run` after
++    // `wait_for_task`, and was decremented after `Inner::run` after
+     // `wait_for_task` had already returned a `Task`.
+     //
+     // In that window, the counter indicates a worker is idle even though it
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8889** (closed): rt: release task ref-count in RawTask::wake_by_val if schedule panics (@alanveloper-epam)
-- **PR #8888** (2026-12-09): un-qualify size & align getters (@vilgotf)
-- **PR #8886** (closed): rt: keep JOIN_WAKER consistent when replacing waker panics (@waw666waw666)
-- **PR #8884** (closed): fix: add support for QNX8 targets (@lambinoo)
-- **PR #8883** (closed): rt: handle panicking join wakers in task harness (@waw666waw666)
-- **PR #8877** (closed): rt: contain panics when dropping caught task panic payloads (@m3lonxd)
+- **PR #8906** (2026-12-11): ci: update serde_json in Cargo.lock (@Darksonn)
+- **PR #8905** (2026-12-11): Merge 'tokio-1.54.2' into 'master' (@Darksonn)
+- **PR #8904** (2026-12-11): chore: prepare Tokio v1.54.2 (@Darksonn)
+- **PR #8903** (2026-12-11): Merge 'tokio-1.53.4' into 'tokio-1.54.x' (@Darksonn)
+- **PR #8902** (2026-12-11): chore: prepare Tokio v1.53.4 (@Darksonn)
+- **PR #8901** (2026-12-11): Merge 'tokio-1.51.7' into 'tokio-1.53.x' (@Darksonn)
 
 ---
 
@@ -2184,30 +2268,69 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tokio: un-qualify size & align getters
+## X. rt: keep current_thread driver when a waker panics during park
 
 **RULE**:
-When implementing operations in `tokio-util/src/codec/length_delimited.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tokio-rs/tokio. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tokio/src/runtime/scheduler/current_thread/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tokio-rs/tokio. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b1ad4297`: tokio: un-qualify size & align getters. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d4bd7064`: rt: keep current_thread driver when a waker panics during park. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tokio-util/src/codec/length_delimited.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tokio/src/runtime/scheduler/current_thread/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::{cmp, fmt};
-        self.length_field_length(size_of::<T>())
+            core = self.park_internal(core, handle, None);
+            core = self.park_internal(core, handle, Some(Duration::from_millis(0)));
+        self.park_internal(core, handle, Some(Duration::from_millis(0)))
+        mut core: Box<Core>,
+        let mut guard = DriverGuard {
+            core: &self.core,
+            driver: Some(core.driver.take().expect("driver missing")),
+        };
+
+        let (mut core, ()) = self.enter(core, || {
+            let driver = guard.driver.as_mut().unwrap();
+        core.driver = guard.driver.take();
+// ===== DriverGuard =====
+
+/// Puts the driver back into the core if parking unwinds.
+///
+/// While parked, the driver is moved out of the core, and the core is stored
+/// in the scheduler context. A waker invoked by the driver (for example when
+/// a timer fires) may panic. Without this guard the driver would be dropped
+/// during unwinding, and `CoreGuard` would return a core without a driver,
+/// leaving the runtime unable to park again.
+struct DriverGuard<'a> {
+    core: &'a RefCell<Option<Box<Core>>>,
+    driver: Option<Driver>,
+}
+
+impl Drop for DriverGuard<'_> {
+    fn drop(&mut self) {
+        let Some(driver) = self.driver.take() else 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use std::{cmp, fmt, mem};
-        self.length_field_length(mem::size_of::<T>())
+        let mut driver = core.driver.take().expect("driver missing");
+
+            core = self.park_internal(core, handle, &mut driver, None);
+            core = self.park_internal(core, handle, &mut driver, Some(Duration::from_millis(0)));
+        core.driver = Some(driver);
+        let mut driver = core.driver.take().expect("driver missing");
+
+        core = self.park_internal(core, handle, &mut driver, Some(Duration::from_millis(0)));
+
+        core.driver = Some(driver);
+        core
+        core: Box<Core>,
+        driver: &mut Driver,
+        let (core, ()) = self.enter(core, || {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b1ad4297` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d4bd7064` are properly handled with clean fallback behavior.

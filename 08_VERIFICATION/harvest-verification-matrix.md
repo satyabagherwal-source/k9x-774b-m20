@@ -18441,3 +18441,5 @@
 | `CYCLE-20261212-P339` | `2026-12-12T15:31:53.445Z` | `astral-sh/ruff` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13713` | Yes (`4e525fd4...`) |
 | `CYCLE-20261212-P63Z` | `2026-12-12T15:31:57.359Z` | `SimonSchubert/LinuxCommandLibrary` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13714` | Yes (`7b14e464...`) |
 | `CYCLE-20261212-P9WR` | `2026-12-12T15:32:02.283Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13715` | Yes (`6ef5c605...`) |
+| `CYCLE-20261212-6EX1` | `2026-12-12T15:45:21.925Z` | `openbmb/MiniCPM-V-4.7-1B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-1b-learnings.md` | Yes (`a0e12335...`) |
+| `CYCLE-20261212-6GWZ` | `2026-12-12T15:45:24.515Z` | `tokio-rs/tokio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13716` | Yes (`e61fd377...`) |

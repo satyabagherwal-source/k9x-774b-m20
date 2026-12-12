@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T15:32:13.313Z",
+  "last_updated": "2026-12-12T15:45:37.592Z",
   "total_records": 3930,
   "domains": {
     "A": {
@@ -18482,8 +18482,8 @@
       "title": "Technical Construction Intelligence: tokio-rs/tokio Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tokio-rs-tokio-technical-construction-intelligence-tokio-rs-tokio-core-invariant.md",
       "repository": "tokio-rs/tokio",
-      "content_hash": "162b0b84936d3d2e7e9988c49d68e75b31fb7b0b418fe71c5e65a7e51e445198",
-      "created_at": "2026-12-10T07:33:28.862Z"
+      "content_hash": "248b371565fc25d8576baa8e6f3d4074a62d3aae4d6e03e3151392100fb4a147",
+      "created_at": "2026-12-12T15:45:25.225Z"
     },
     "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-core-invariants",
@@ -18509,8 +18509,8 @@
       "title": "Technical Construction Intelligence: tokio-rs-tokio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tokio-rs-tokio-learnings-technical-construction-intelligence-tokio-rs-tokio-lear.md",
       "repository": "tokio-rs-tokio-learnings",
-      "content_hash": "7fdacc579f9495df9fa99079a6054f45f5244642b3e3f08912a1511d8e39f677",
-      "created_at": "2026-12-10T07:33:38.814Z"
+      "content_hash": "78052e979a2a75a8f81480654e9a0463519c9fcd1ddbb6e17b0013fedab79c53",
+      "created_at": "2026-12-12T15:45:34.383Z"
     },
     "DOM-D-65E545AD": {
       "record_id": "DOM-D-65E545AD",
@@ -19580,8 +19580,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "aa5a75c0c649b76131410eed636bf8ed1f5f42d665dbb8e1e9595970604ee9ff",
-      "created_at": "2026-12-12T06:31:42.879Z"
+      "content_hash": "c7b118f9a7d396d86ab309a8e6dffb6e9c78fa8a7e79f61a5cbe9c10b3c8ba29",
+      "created_at": "2026-12-12T15:45:37.592Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -20571,8 +20571,8 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-V-4.7-1B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-v-4-7-1b-research-knowledge-intelligence-openbmb-minicpm-v-4-.md",
       "repository": "openbmb/MiniCPM-V-4.7-1B",
-      "content_hash": "30ee555902c5e16bdc03fba9ec714aee719ecf2e01b7b9ce4a811cb35faacf7b",
-      "created_at": "2026-12-06T07:06:01.486Z"
+      "content_hash": "4d710edb1d727c40fd976d60e906ec5eb7d108881d9679847fe8b9407cc9836e",
+      "created_at": "2026-12-12T15:45:22.270Z"
     },
     "domain_intelligence-architecture-intelligence-cachix-devenv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-cachix-devenv-core-invariants",
@@ -20649,8 +20649,8 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-v-4.7-1b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-v-4-7-1b-learnings-research-knowledge-intelligence-hf-openbmb.md",
       "repository": "hf-openbmb-minicpm-v-4.7-1b-learnings",
-      "content_hash": "4e701cdd9c16d68df8c80d8a551878ddd71dec8471acfcc9c9baac9825b0a9ba",
-      "created_at": "2026-12-06T07:06:17.114Z"
+      "content_hash": "41bed40b2343faa374cb7829a9c5ee69346977322eedc51c3a9b6bd412655ed2",
+      "created_at": "2026-12-12T15:45:35.292Z"
     },
     "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-learnings-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-learnings-core-inva",

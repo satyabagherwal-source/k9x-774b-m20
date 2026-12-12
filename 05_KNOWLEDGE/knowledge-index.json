@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T15:32:13.672Z",
+  "last_updated": "2026-12-12T15:45:37.592Z",
   "total_verified_learnings": 9298,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34682,
+  "total_items": 34685,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -241882,8 +241882,8 @@
       "slug": "tokio-rs-tokio",
       "platform": "github",
       "source_url": "https://github.com/tokio-rs/tokio",
-      "source_version": "b1ad4297",
-      "content_hash": "1fb2be7d3634a89a95bd206950ab39dbc29f27b826a340d6228f12b220b0c008",
+      "source_version": "33148bdf",
+      "content_hash": "e61fd377d289377455fa07f3424edb2a8aa84a86e60c3d35174ba9744d3c3936",
       "dossier_path": "07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md",
       "promoted_rules": [
@@ -241951,6 +241951,11 @@
           "number": 13306,
           "title": "un-qualify size & align getters",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13716,
+          "title": "keep current_thread driver when a waker panics during park",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241958,7 +241963,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T07:33:27.957Z",
+      "verified_at": "2026-12-12T15:45:24.149Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242000,10 +242005,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tokio-rs-tokio-technical-construction-intelligence-tokio-rs-tokio-core-invariant.md",
       "title": "Technical Construction Intelligence: tokio-rs/tokio Core Invariants",
       "repository": "tokio-rs/tokio",
-      "source_version": "b1ad4297",
-      "content_hash": "162b0b84936d3d2e7e9988c49d68e75b31fb7b0b418fe71c5e65a7e51e445198",
+      "source_version": "33148bdf",
+      "content_hash": "248b371565fc25d8576baa8e6f3d4074a62d3aae4d6e03e3151392100fb4a147",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T07:33:28.862Z"
+      "persisted_at": "2026-12-12T15:45:25.225Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio",
@@ -242012,10 +242017,10 @@
       "relative_path": "08_VERIFICATION/tokio-rs-tokio-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio.md",
       "title": "Verification Protocol: Empirical Defect Shield for tokio-rs/tokio",
       "repository": "tokio-rs/tokio",
-      "source_version": "b1ad4297",
-      "content_hash": "d673f4f3c473009bb50671d9d9670ddbc6b29d75f05117663c9e05d3f6fe7b3b",
+      "source_version": "33148bdf",
+      "content_hash": "07c4ccd48eb4b1ce351a6aae5cfe1218ecab076f8fdc52eee410854906ff0107",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T07:33:29.102Z"
+      "persisted_at": "2026-12-12T15:45:25.581Z"
     },
     "learn-github-starrocks-starrocks": {
       "learning_id": "learn-github-starrocks-starrocks",
@@ -242320,9 +242325,9 @@
       "title": "Technical Construction Intelligence: tokio-rs-tokio-learnings Core Invariants",
       "repository": "tokio-rs-tokio-learnings",
       "source_version": "HEAD",
-      "content_hash": "7fdacc579f9495df9fa99079a6054f45f5244642b3e3f08912a1511d8e39f677",
+      "content_hash": "78052e979a2a75a8f81480654e9a0463519c9fcd1ddbb6e17b0013fedab79c53",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T07:33:38.814Z"
+      "persisted_at": "2026-12-12T15:45:34.383Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio-learnings",
@@ -242332,9 +242337,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tokio-rs-tokio-learnings",
       "repository": "tokio-rs-tokio-learnings",
       "source_version": "HEAD",
-      "content_hash": "f224481c30a6795e00817090fcca866dcaadfcac14eb570fad698472d6c54a48",
+      "content_hash": "834f031a46357a823b121c8549851477f50d18b58e2d0634cfbb247678df56dc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T07:33:39.072Z"
+      "persisted_at": "2026-12-12T15:45:34.679Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-jev-27b-vl-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-jev-27b-vl-learnings-core-invariant",
@@ -246848,9 +246853,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "aa5a75c0c649b76131410eed636bf8ed1f5f42d665dbb8e1e9595970604ee9ff",
+      "content_hash": "c7b118f9a7d396d86ab309a8e6dffb6e9c78fa8a7e79f61a5cbe9c10b3c8ba29",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T06:31:42.879Z"
+      "persisted_at": "2026-12-12T15:45:37.592Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -251325,7 +251330,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B",
       "source_version": "hf-openbmb-minicpm-v-4.7-1b",
-      "content_hash": "2259e4605426d2395ca2010fa262df627857b9920fc5574bcdd8e0b1572b2645",
+      "content_hash": "a0e12335fa0a0e28ce68e6e123bea34780ed30bb1b638ad8c2a48ace4eae9a10",
       "dossier_path": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-1b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-1b-learnings.md",
       "promoted_rules": [],
@@ -251334,7 +251339,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T07:06:00.682Z",
+      "verified_at": "2026-12-12T15:45:21.580Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251351,9 +251356,9 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-V-4.7-1B Core Invariants",
       "repository": "openbmb/MiniCPM-V-4.7-1B",
       "source_version": "hf-openbmb-minicpm-v-4.7-1b",
-      "content_hash": "30ee555902c5e16bdc03fba9ec714aee719ecf2e01b7b9ce4a811cb35faacf7b",
+      "content_hash": "4d710edb1d727c40fd976d60e906ec5eb7d108881d9679847fe8b9407cc9836e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T07:06:01.486Z"
+      "persisted_at": "2026-12-12T15:45:22.270Z"
     },
     "learn-github-cachix-devenv": {
       "learning_id": "learn-github-cachix-devenv",
@@ -251841,9 +251846,9 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-v-4.7-1b-learnings Core Invariants",
       "repository": "hf-openbmb-minicpm-v-4.7-1b-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e701cdd9c16d68df8c80d8a551878ddd71dec8471acfcc9c9baac9825b0a9ba",
+      "content_hash": "41bed40b2343faa374cb7829a9c5ee69346977322eedc51c3a9b6bd412655ed2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T07:06:17.114Z"
+      "persisted_at": "2026-12-12T15:45:35.292Z"
     },
     "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-learnings-core-inva": {
       "item_id": "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-learnings-core-inva",
@@ -484280,6 +484285,44 @@
       "content_hash": "1fabee9656913afd09c1f67ac9d269bbd13476367595197bac136337896f19e0",
       "domain_letter": "H",
       "persisted_at": "2026-12-12T15:32:02.779Z"
+    },
+    "rule-13716": {
+      "learning_id": "rule-13716",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13716,
+      "title": "keep current_thread driver when a waker panics during park",
+      "source_url": "https://github.com/tokio-rs/tokio",
+      "source_version": "33148bdf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T15:45:24.149Z"
+    },
+    "candidate_directive-keep-current_thread-driver-when-a-waker-panics-during-park": {
+      "item_id": "candidate_directive-keep-current_thread-driver-when-a-waker-panics-during-park",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6H72-keep-current_thread-driver-when-a-waker-panics-during-park.md",
+      "title": "keep current_thread driver when a waker panics during park",
+      "repository": "tokio-rs/tokio",
+      "source_version": "33148bdf",
+      "content_hash": "21311442e170642c5f56ed9cec31a9296ba587325b86d821e845f191f2ee03e6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T15:45:24.883Z"
+    },
+    "candidate_directive-rt-keep-current_thread-driver-when-a-waker-panics-during-park": {
+      "item_id": "candidate_directive-rt-keep-current_thread-driver-when-a-waker-panics-during-park",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6OB0-rt-keep-current_thread-driver-when-a-waker-panics-during-park.md",
+      "title": "rt: keep current_thread driver when a waker panics during park",
+      "repository": "tokio-rs-tokio-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a8e83f03a8c01fa6909887725d0cc015115bc2e98ae0185f71bee58639a5d436",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T15:45:34.097Z"
     }
   },
   "ai-builder-brain": {
