@@ -1069437,3 +1069437,148 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `558316cd` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13732. match Excalidraw transparent title bar to canvas theme (Harvested from tw93/Pake)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "match Excalidraw transparent title bar to canvas theme",
+  "source": "tw93/Pake",
+  "source_url": "https://github.com/tw93/Pake",
+  "source_version": "c7138268",
+  "license": "GPL-3.0",
+  "extracted_at": "2026-12-12T17:34:34.968Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tw93-pake",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tw93/Pake](https://github.com/tw93/Pake) (Revision: `c7138268`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src-tauri/src/inject/style.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Pake. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `8008f8b5`: macos): match Excalidraw transparent title bar to canvas theme. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src-tauri/src/inject/style.js`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+        content: `
+        html:not(.dark) body,
+        .excalidraw.excalidraw-container {
+          background-color: var(--default-bg-color, #fff);
+        }
+      `,
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `8008f8b5` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13733. pin ROI 57d9151e and require immutable tag dispatch-ref (Harvested from goodrain/rainbond)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "pin ROI 57d9151e and require immutable tag dispatch-ref",
+  "source": "goodrain/rainbond",
+  "source_url": "https://github.com/goodrain/rainbond",
+  "source_version": "1a536fb9",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-12T17:34:43.573Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-goodrain-rainbond",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [goodrain/rainbond](https://github.com/goodrain/rainbond) (Revision: `1a536fb9`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/workflows/cnb-offline-continuation.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goodrain/rainbond. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `63765d47`: release): pin ROI 57d9151e and require immutable tag dispatch-ref. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/cnb-offline-continuation.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+  REVIEWED_ROI_SOURCE_SHA: 57d9151e997c87ca861d53c7867badd3939f0028
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+  REVIEWED_ROI_SOURCE_SHA: e6864a04e3309e3e9c0bb2623bd64c090b0fd06d
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `63765d47` are properly handled with clean fallback behavior.

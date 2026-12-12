@@ -18499,3 +18499,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-black-forest-labs-flux-3-image-klein` | `https://huggingface.co/black-forest-labs/flux-3-image-klein` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-12T17:20:14.444Z |
 | `learn-github-nguyenphutrong-quotio` | `https://github.com/nguyenphutrong/quotio` | `2afa673a` | Multi-dimensional audit evidence | 2026-12-12T17:20:16.725Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `558316cd` | Multi-dimensional audit evidence | 2026-12-12T17:20:31.753Z |
+| `learn-huggingface-pyannote-speaker-diarization-community-1` | `https://huggingface.co/pyannote/speaker-diarization-community-1` | `hf-pyannot` | Multi-dimensional audit evidence | 2026-12-12T17:34:34.749Z |
+| `learn-github-tw93-pake` | `https://github.com/tw93/Pake` | `c7138268` | Multi-dimensional audit evidence | 2026-12-12T17:34:35.900Z |
+| `learn-github-goodrain-rainbond` | `https://github.com/goodrain/rainbond` | `1a536fb9` | Multi-dimensional audit evidence | 2026-12-12T17:34:44.516Z |
+| `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `0dadec64` | Multi-dimensional audit evidence | 2026-12-12T17:34:47.480Z |

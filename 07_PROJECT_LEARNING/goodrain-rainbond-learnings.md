@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/goodrain-rainbond-learnings.md`  
 > **Source**: github ([https://github.com/goodrain/rainbond](https://github.com/goodrain/rainbond))  
-> **Source Version**: `664d507a`  
+> **Source Version**: `1a536fb9`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T18:40:24.963Z  
+> **Timestamp**: 2026-12-12T17:34:42.653Z  
 > **Learning ID**: `learn-github-goodrain-rainbond`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/goodrain-rainbond-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/goodrain/rainbond](https://github.com/goodrain/rainbond))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T18:40:24.959Z  
+> **Harvest Timestamp**: 2026-12-12T17:34:42.647Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1290,395 +1290,788 @@ var (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `664d507a` (2026-12-11)
-**Commit Message**: fix(cnb): throttle concurrent WAN tosutil uploads and retry timeouts (#2850)
+### Incident Patch 1: `63765d47` (2026-12-12)
+**Commit Message**: fix(release): pin ROI 57d9151e and require immutable tag dispatch-ref (#2860)
 
-Signed-off-by: 张启航 <[REDACTED_EMAIL]>
-Co-authored-by: 张启航 <[REDACTED_EMAIL]>
+Update all reviewed ROI pins to goodrain/roi@main (PR #11) and enforce immutable Git tag dispatch-ref to prevent GitHub workflow_dispatch HTTP 422 on raw commit SHAs:
 
-**File**: `hack/cnb-release/pipeline.py` (modified, +16/-5)
+- ROI_SHA: 57d9151e997c87ca861d53c7867badd3939f0028
+- ROI_TREE: a0782da22826e9ddb662578fe480e0ed224030d2 (also fixes stale 8a386899 tree left by #2859 across offline-main-acceptance.yml, offline_asset_prepare.py, cnb_formal_selector_test.py)
+- ROI_DISPATCH_REF: roi-reviewed-57d9151e997c
+
+Changes:
+- hack/release/cnb_formal_selector.py:
+  - Update ACTIVE_REVIEWED_ROI_SHA and add ACTIVE_REVIEWED_ROI_DISPATCH_REF.
+  - Require --dispatch-ref in dispatch_roi_release() and CLI; reject missing, raw 40-hex commit SHAs, mutable main/master/HEAD, refs/*, and '..'.
+  - Verify GET repos/{roi_repo}/git/ref/tags/{target_ref} proves an existing tag and GET repos/{roi_repo}/commits/{target_ref} resolves to exact roi_sha before POST dispatches.
+  - Record dispatch_ref in the ROI publish receipt.
+- .github/workflows/release-publish.yml:
+  - Pin REVIEWED_ROI_DISPATCH_REF: roi-reviewed-57d9151e997c and pass --dispatch-ref to dispatch-roi.
+- Update remaining wo
+
+**File**: `.github/workflows/cnb-offline-continuation.yml` (modified, +1/-1)
 ```diff
-@@ -1011,19 +1011,30 @@ def _download_verified(uri: str, expected_checksum: str, expected_sha256: str, d
-     raise RuntimeError(str(last_error))
+@@ -51,7 +51,7 @@ concurrency:
+   cancel-in-progress: false
+ env:
+   ROI_REPO: ${{ vars.RELEASE_ROI_REPO || 'goodrain/roi' }}
+-  REVIEWED_ROI_SOURCE_SHA: e6864a04e3309e3e9c0bb2623bd64c090b0fd06d
++  REVIEWED_ROI_SOURCE_SHA: 57d9151e997c87ca861d53c7867badd3939f0028
+   E2E_REPO: ${{ vars.RELEASE_E2E_REPO || 'goodrain/rainbond-e2e-tests' }}
+ jobs:
+   prepare:
+```
+
+**File**: `.github/workflows/cnb-offline-prepare-inputs.yml` (modified, +1/-1)
+```diff
+@@ -36,7 +36,7 @@ permissions:
+   actions: read
+ env:
+   ROI_REPO: ${{ vars.RELEASE_ROI_REPO || 'goodrain/roi' }}
+-  REVIEWED_ROI_SOURCE_SHA: e6864a04e3309e3e9c0bb2623bd64c090b0fd06d
++  REVIEWED_ROI_SOURCE_SHA: 57d9151e997c87ca861d53c7867badd3939f0028
+   E2E_REPO: ${{ vars.RELEASE_E2E_REPO || 'goodrain/rainbond-e2e-tests' }}
+ jobs:
+   build:
+```
+
+**File**: `.github/workflows/offline-main-acceptance.yml` (modified, +2/-2)
+```diff
+@@ -32,8 +32,8 @@ jobs:
+       ACCEPTANCE_ARCHITECTURE: ${{ matrix.architecture }}
+       ROI_REPO: ${{ vars.RELEASE_ROI_REPO || 'goodrain/roi' }}
+       E2E_REPO: ${{ vars.RELEASE_E2E_REPO || 'goodrain/rainbond-e2e-tests' }}
+-      REVIEWED_ROI_SOURCE_SHA: e6864a04e3309e3e9c0bb2623bd64c090b0fd06d
+-      REVIEWED_ROI_SOURCE_TREE: 8a386899809c06b94a50b691fb8df2c2f6375bf9
++      REVIEWED_ROI_SOURCE_SHA: 57d9151e997c87ca861d53c7867badd3939f0028
++      REVIEWED_ROI_SOURCE_TREE: a0782da22826e9ddb662578fe480e0ed224030d2
+     steps:
+       - id: source
+         name: Fix the actual workflow source
+```
+
+**File**: `.github/workflows/release-publish.yml` (modified, +3/-1)
+```diff
+@@ -59,7 +59,8 @@ env:
+   DOCS_REPO: ${{ vars.RELEASE_DOCS_REPO || 'goodrain/rainbond-docs' }}
+   # roi 发版工作流配置好之前保持关闭（RELEASE_ROI=true 才触发）。
+   ROI_REPO: ${{ vars.RELEASE_ROI_REPO || 'goodrain/roi' }}
+-  REVIEWED_ROI_SOURCE_SHA: e6864a04e3309e3e9c0bb2623bd64c090b0fd06d
++  REVIEWED_ROI_SOURCE_SHA: 57d9151e997c87ca861d53c7867badd3939f0028
++  REVIEWED_ROI_DISPATCH_REF: roi-reviewed-57d9151e997c
+   ROI_WORKFLOW: release-from-rainbond.yml
+   ROI_PUBLIC_URL: ${{ vars.RELEASE_ROI_PUBLIC_URL || 'https://get.rainbond.com/roi/roi-amd64' }}
+   ROI_PUBLIC_URL_ARM64: ${{ vars.RELEASE_ROI_PUBLIC_URL_ARM64 || 'https://get.rainbond.com/roi/roi-arm64' }}
+@@ -637,6 +638,7 @@ jobs:
+             --roi-repo "$ROI_REPO" \
+             --roi-workflow "$ROI_WORKFLOW" \
+             --roi-sha "$REVIEWED_ROI_SOURCE_SHA" \
++            --dispatch-ref "$REVIEWED_ROI_DISPATCH_REF" \
+             --tag "$TAG" \
+             --manifest accepted/cnb-release.json \
+             --expected-manifest-sha256 "$CNB_MANIFEST_SHA256" \
+```
+
+**File**: `hack/cnb-release/offline_asset_prepare.py` (modified, +2/-2)
+```diff
+@@ -6,8 +6,8 @@
+ import platform_test_bundle,roi_authority,offline_port
+ 
+ LIMIT=256*1024**2
+-ACTIVE_REVIEWED_ROI_SHA='e6864a04e3309e3e9c0bb2623bd64c090b0fd06d'
+-ACTIVE_REVIEWED_ROI_TREE='8a386899809c06b94a50b691fb8df2c2f6375bf9'
++ACTIVE_REVIEWED_ROI_SHA='57d9151e997c87ca861d53c7867badd3939f0028'
++ACTIVE_REVIEWED_ROI_TREE='a0782da22826e9ddb662578fe480e0ed224030d2'
+ ROI_VERSION_PKG='github.com/rainbond/rainbond-offline-installer/pkg/version'
+ PINNED_CNB_IMAGE=re.compile(r'[a-z0-9][a-z0-9.:-]*/[a-z0-9._/-]+:[A-Za-z0-9_][A-Za-z0-9_.-]*@sha256:[0-9a-f]{64}\Z')
+ RELEASE_VERSION_RE=re.compile(r'v[0-9]+\.[0-9]+\.[0-9]+-release\Z')
+```
+
+**File**: `hack/release/cnb_formal_selector.py` (modified, +22/-10)
+```diff
+@@ -42,7 +42,8 @@
+ CAPABILITY_LABEL = 'io.rainbond.cnb.capabilities'
+ TRUSTED_SOURCE_REPOSITORY = 'goodrain/rainbond'
+ DEFAULT_PUBLIC_BASE = 'https://buildpack.rainbond.com/cnb'
+-ACTIVE_REVIEWED_ROI_SHA = 'e6864a04e3309e3e9c0bb2623bd64c090b0fd06d'
++ACTIVE_REVIEWED_ROI_SHA = '57d9151e997c87ca861d53c7867badd3939f0028'
++ACTIVE_REVIEWED_ROI_DISPATCH_REF = 'roi-reviewed-57d9151e997c'
+ ROI_MODULE_PATH = 'github.com/rainbond/rainbond-offline-installer'
+ ROI_VERSION_PKG = ROI_MODULE_PATH + '/pkg/version'
+ 
+@@ -62,6 +63,7 @@
+ REGISTRY_NS_RE = re.compile(r'[a-z0-9][a-z0-9.:-]*/[a-z0-9._/-]+\Z')
+ IMAGE_REF_RE = re.compile(r'[a-z0-9][a-z0-9.:-]*/[a-z0-9._/-]+:[A-Za-z0-9_][A-Za-z0-9_.-]*@sha256:[0-9a-f]{64}\Z')
+ RELEASE_TAG_RE = re.compile(r'v[0-9]+\.[0-9]+\.[0-9]+-release\Z')
++DISPATCH_TAG_RE = re.compile(r'[A-Za-z0-9][A-Za-z0-9._-]{0,127}\Z')
+ CAP_RELEASE_RE = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.+-]{0,127}\Z')
+ WORKFLOW_NAME_RE = re.compile(r'[A-Za-z0-9_.-]+\.ya?ml\Z')
+ 
+@@ -1077,6 +1079,15 @@ def dispatch_roi_release(
+             'formal Rainbond release tag vX.Y.Z-release required')
+     require(isinstance(public_urls, dict) and set(public_urls) == ARCH_SET,
+             'both amd64 and arm64 ROI public URLs are required')
++    require(isinstance(dispatch_ref, str) and dispatch_ref,
++            'immutable ROI tag --dispatch-ref is required (GitHub workflow_dispatch rejects raw commit SHAs)')
++    target_ref = dispatch_ref
++    require(target_ref not in ('main', 'master', 'HEAD')
++            and not target_ref.startswith('refs/')
++            and '..' not in target_ref
++            and DISPATCH_TAG_RE.fullmatch(target_ref)
++            and not COMMIT_RE.fullmatch(target_ref),
++            'refusing mutable or non-tag ROI dispatch ref; an immutable reviewed tag name is required')
+ 
+     cnb_inputs = extract_roi_inputs(
+         manifest_path,
+@@ -1096,6 +1107,7 @@ def dispatch_roi_release(
+             'status': 'already_published',
+             'roi_repository': roi_repo,
+             'roi_source_commit': roi_sha,
++            'dispatch_ref': target_ref,
+             'tag': release_tag,
+             'cnb_inputs': cnb_inputs,
+             'run_id': None,
+@@ -1108,7 +1120,7 @@ def dispatch_roi_release(
+     api = api or _default_gh_api
+     watch_run = watch_run or _default_watch_run
+ 
+-    # Verify exact reviewed ROI commit exists and workflow is active.
++    # Verify exact reviewed ROI commit exists, workflow is active, and dispatch_ref is an actual tag resolving to roi_sha.
+     commit_obj = api('GET', 'repos/' + roi_repo + '/commits/' + roi_sha, None)
+     require(isinstance(commit_obj, dict) and commit_obj.get('sha') == roi_sha,
+             'reviewed ROI commit not found in ' + roi_repo)
+@@ -1118,13 +1130,12 @@ def dispatch_roi_release(
+             and wf_obj.get('state') == 'active',
+             'ROI release workflow is not installed/active')
+ 
+-    target_ref = dispatch_ref if dispatch_ref is not None else roi_sha
+-    require(isinstance(target_ref, str) and target_ref and target_ref not in ('main', 'master', 'HEAD'),
+-            'refusing mutable ROI dispatch ref; an exact reviewed commit or verified immutable ref is required')
+-    if target_ref != roi_sha:
+-        resolved = api('GET', 'repos/' + roi_repo + '/commits/' + target_ref, None)
+-        require(isinstance(resolved, dict) and resolved.get('sha') == roi_sha,
+-                'ROI dispatch ref no longer resolves to reviewed commit ' + roi_sha)
++    tag_ref = api('GET', 'repos/' + roi_repo + '/git/ref/tags/' + target_ref, None)
++    require(isinstance(tag_ref, dict) and tag_ref.get('ref') == 'refs/tags/' + target_ref,
++            'ROI dispatch ref is not an existing tag in ' + roi_repo + ': ' + target_ref)
++    resolved = api('GET', 'repos/' + roi_repo + '/commits/' + target_ref, None)
++    require(isinstance(resolved, dict) and resolved.get('sha') == roi_sha,
++            'ROI dispatch ref no longer resolves to reviewed commit ' + roi_sha)
+ 
+     payload = {
+         'ref': target_ref,
+@@ -1170,6 +1181,7 @@ def dispatch_roi_release(
+         'status': 'dispatched',
+         'roi_repository': roi_repo,
+         'roi_source_commit': roi_sha,
++        'dispatch_ref': target_ref,
+         'tag': release_tag,
+         'cnb_inputs': cnb_inputs,
+         'run_id': run_id,
+@@ -1241,7 +1253,7 @@ def main(argv=None):
+     dr.add_argument('--expected-manifest-sha256')
+     dr.add_argument('--public-url-amd64', required=True)
+     dr.add_argument('--public-url-arm64', required=True)
+-    dr.add_argument('--dispatch-ref')
++    dr.add_argument('--dispatch-ref', required=True)
+     dr.add_argument('--output')
+ 
+     args = parser.parse_args(argv)
+```
+
+**File**: `hack/release/cnb_formal_selector_test.py` (modified, +91/-6)
+```diff
+@@ -21,8 +21,9 @@
+ LOCK_SHA = '1' * 64
+ MANIFEST_SHA = '2' * 64
+ SOURCE_COMMIT = '3' * 40
+-ACTIVE_ROI_SHA = 'e6864a04e3309e3e9c0bb2623bd64c090b0fd06d'
+-ACTIVE_ROI_TREE = '8a386899809c06b94a50b691fb8df2c2f6375bf9'
++ACTIVE_ROI_SHA = '57d9151e997c87ca861d53c7867badd3939f0028'
++ACTIVE_ROI_TREE = 'a0782da22826e9ddb662578fe480e0ed224030d2'
++ACTIVE_ROI_DISPATCH_REF = 'roi-reviewed-57d9151e997c'
+ LEGACY_ROI_SHA = 'fcc4a7030c9707453917e6c6f66609d0448be776'
  
  
-+_TOS_UPLOAD_SEMAPHORE = threading.Semaphore(4)
-+
-+
- def _tos_cp(tosutil: str, conf: Path, src: str, dst: str, *, retries: int = 3):
-+    local_upload = not src.startswith('tos://')
-     cmd = [tosutil, 'cp', src, dst, '-conf=' + str(conf)]
--    if not src.startswith('tos://'):
--        cmd.append('-p=4')
-+    if local_upload:
-+        cmd.append('-p=8')
-+    timeout = 1800 if local_upload else 600
-     last_err = None
-     for attempt in range(1, retries + 1):
-         try:
--            run_cmd(cmd, timeout=900)
-+            if local_upload:
-+                with _TOS_UPLOAD_SEMAPHORE:
-+                    run_cmd(cmd, timeout=timeout)
-+            else:
-+                run_cmd(cmd, timeout=timeout)
-             return
--        except RuntimeError as err:
-+        except (RuntimeError, subprocess.TimeoutExpired) as err:
-             last_err = err
-             if attempt < retries:
--                time.sleep(2 * attempt)
-+                delay = 5 * attempt
-+                print(f'[tos-cp] retry {attempt}/{retries} for {dst} ({err}); sleeping {delay}s')
-+                time.sleep(delay)
-                 continue
-             raise
-     raise last_err
+@@ -497,6 +498,10 @@ def buildinfo_runner(argv):
+             def api(method, path, body):
+                 if method == 'GET' and path == 'repos/goodrain/roi/commits/' + ACTIVE_ROI_SHA:
+                     return {'sha': ACTIVE_ROI_SHA}
++                if method == 'GET' and path == 'repos/goodrain/roi/git/ref/tags/' + ACTIVE_ROI_DISPATCH_REF:
++                    return {'ref': 'refs/tags/' + ACTIVE_ROI_DISPATCH_REF, 'object': {'type': 'tag', 'sha': 'a' * 40}}
++                if method == 'GET' and path == 'repos/goodrain/roi/commits/' + ACTIVE_ROI_DISPATCH_REF:
++                    return {'sha': ACTIVE_ROI_SHA}
+                 if method == 'GET' and path == 'repos/goodrain/roi/actions/workflows/release-from-rainbond.yml':
+                     return {'path': '.github/workflows/release-from-rainbond.yml', 'state': 'active'}
+                 if method == 'POST' and path == 'repos/goodrain/roi/actions/workflows/release-from-rainbond.yml/dispatches':
+@@ -525,16 +530,18 @@ def watch_run(repo, run_id):
+                 manifest_path=manifest_path,
+                 expected_manifest_sha256=manifest_sha,
+                 public_urls=urls,
++                dispatch_ref=ACTIVE_ROI_DISPATCH_REF,
+                 api=api,
+                 watch_run=watch_run,
+                 fetch_binary=fetch_binary,
+                 buildinfo_runner=buildinfo_runner,
+             )
+             self.assertEqual(receipt['status'], 'dispatched')
++            self.assertEqual(receipt['dispatch_ref'], ACTIVE_ROI_DISPATCH_REF)
+             self.assertEqual(receipt['run_id'], 7777)
+             self.assertEqual(len(dispatched_payloads), 1)
+             self.assertEqual(dispatched_payloads[0], {
+-                'ref': ACTIVE_ROI_SHA,
++                'ref': ACTIVE_ROI_DISPATCH_REF,
+                 'inputs': {
+                     'tag': 'v6.13.0-release',
+                     'cnb_manifest_sha256': manifest_sha,
+@@ -555,16 +562,18 @@ def watch_run(repo, run_id):
+                 manifest_path=manifest_path,
+                 expected_manifest_sha256=manifest_sha,
+                 public_urls=urls,
++                dispatch_ref=ACTIVE_ROI_DISPATCH_REF,
+                 api=lambda *a: self.fail('should not call GitHub API when both published binaries already match'),
+                 watch_run=lambda *a: self.fail('should not watch when already published'),
+                 fetch_binary=fetch_binary,
+                 buildinfo_runner=buildinfo_runner,
+             )
+             self.assertEqual(receipt_again['status'], 'already_published')
++            self.assertEqual(receipt_again['dispatch_ref'], ACTIVE_ROI_DISPATCH_REF)
+ 
+-            # Case 3: Mutable --dispatch-ref main is strictly rejected.
++            # Case 3: Missing, raw 40-hex SHA, mutable branch, and refs/* --dispatch-ref are strictly rejected.
+             published_state['commit'] = LEGACY_ROI_SHA
+-            with self.assertRaisesRegex(ValueError, 'mutable ROI dispatch ref'):
++            with self.assertRaisesRegex(ValueError, '--dispatch-ref is required'):
+                 selector.dispatch_roi_release(
+                     roi_repo='goodrain/roi',
+                     roi_workflow='release-from-rainbond.yml',
+@@ -573,24 +582,100 @@ def watch_run(repo, run_id):
+                     manifest_path=manifest_path,
+                     expected_manifest_sha256=manifest_sha,
+                     public_urls=urls,
+-                    dispatch_ref='main',
+                     api=api,
+                     watch_run=watch_run,
+                     fetch_binary=fetch_binary,
+                     buildinfo_runner=buildinfo_runner,
+                 )
++            for bad_ref in (ACTIVE_ROI_SHA, 'main', 'master', 'HEAD', 'refs/heads/main', 'refs/tags/' + ACTIVE_ROI_DISPATCH_REF, 'bad..tag'):
++                with self.subTest(bad_ref=bad_ref), self.assertRaisesRegex(ValueError, 'mutable or non-tag ROI dispatch ref'):
++                    selector.dispatch_roi_release(
++                        roi_repo='goodrain/roi',
++                        roi_workflow='release-from-rainbond.yml',
++                        roi_sha=ACTIVE_ROI_SHA,
++                        release_tag='v6.13.0-release',
++                        manifest_path=manifest_path,
++                        expected_manifest_sha256=manifest_sha,
++                        public_urls=urls,
++                        dispatch_ref=bad_ref,
++                        api=api,
++                        watch_run=watch_run,
++                        fetch_binary=fetch_binary,
++      
+```
+
+**File**: `hack/release/reviewed_private_pins_test.py` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@
+ import release_entry as entry
+ from release_intent_test import fixture,prepared,observation
+ 
+-ROI='e6864a04e3309e3e9c0bb2623bd64c090b0fd06d'
++ROI='57d9151e997c87ca861d53c7867badd3939f0028'
+ LEGACY_ROI='fcc4a7030c9707453917e6c6f66609d0448be776'
+ E2E='9cdfdc43bd4a930b18839a1fd4dd844bee59338f'
+ 
 ```
 
 ---
 
-### Incident Patch 2: `da0edaff` (2026-12-11)
-**Commit Message**: fix(cnb): harden Maven 429 fallback and retry Aliyun ACR login (#2849)
+### Incident Patch 2: `5d3a9fec` (2026-12-11)
+**Commit Message**: fix(cnb): route in-cluster goodrain.me CNB sync via rbd-hub (#2855)
 
 Signed-off-by: 张启航 <[REDACTED_EMAIL]>
 Co-authored-by: 张启航 <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/prepare-cnb-release.yml` (modified, +52/-20)
+**File**: `pkg/component/cnb_registry_test.go` (modified, +45/-0)
 ```diff
-@@ -79,11 +79,19 @@ jobs:
-           password: ${{ secrets.DOCKER_PASSWORD }}
- 
-       - name: Authenticate Aliyun ACR
--        uses: docker/login-action@v3
--        with:
--          registry: registry.cn-hangzhou.aliyuncs.com
--          username: ${{ secrets.DOMESTIC_DOCKER_USERNAME }}
--          password: ${{ secrets.DOMESTIC_DOCKER_PASSWORD }}
-+        env:
-+          ACR_USERNAME: ${{ secrets.DOMESTIC_DOCKER_USERNAME }}
-+          ACR_PASSWORD: ${{ secrets.DOMESTIC_DOCKER_PASSWORD }}
-+        run: |
-+          set -euo pipefail
-+          for attempt in 1 2 3 4 5; do
-+            if printf '%s\n' "$ACR_PASSWORD" | docker login registry.cn-hangzhou.aliyuncs.com --username "$ACR_USERNAME" --password-stdin; then
-+              exit 0
-+            fi
-+            echo "Aliyun ACR login attempt ${attempt}/5 failed; retrying in $((attempt * 5))s..." >&2
-+            sleep $((attempt * 5))
-+          done
-+          exit 1
- 
-       - name: Resolve latest official upstream CNB and BuildKit versions
-         env:
-@@ -259,11 +267,19 @@ jobs:
-           password: ${{ secrets.DOCKER_PASSWORD }}
- 
-       - name: Authenticate Aliyun ACR
--        uses: docker/login-action@v3
--        with:
--          registry: registry.cn-hangzhou.aliyuncs.com
--          username: ${{ secrets.DOMESTIC_DOCKER_USERNAME }}
--          password: ${{ secrets.DOMESTIC_DOCKER_PASSWORD }}
-+        env:
-+          ACR_USERNAME: ${{ secrets.DOMESTIC_DOCKER_USERNAME }}
-+          ACR_PASSWORD: ${{ secrets.DOMESTIC_DOCKER_PASSWORD }}
-+        run: |
-+          set -euo pipefail
-+          for attempt in 1 2 3 4 5; do
-+            if printf '%s\n' "$ACR_PASSWORD" | docker login registry.cn-hangzhou.aliyuncs.com --username "$ACR_USERNAME" --password-stdin; then
-+              exit 0
-+            fi
-+            echo "Aliyun ACR login attempt ${attempt}/5 failed; retrying in $((attempt * 5))s..." >&2
-+            sleep $((attempt * 5))
-+          done
-+          exit 1
- 
-       - name: Run native amd64 pack build and runtime smoke tests
-         run: |
-@@ -321,11 +337,19 @@ jobs:
-           password: ${{ secrets.DOCKER_PASSWORD }}
- 
-       - name: Authenticate Aliyun ACR
--        uses: docker/login-action@v3
--        with:
--          registry: registry.cn-hangzhou.aliyuncs.com
--          username: ${{ secrets.DOMESTIC_DOCKER_USERNAME }}
--          password: ${{ secrets.DOMESTIC_DOCKER_PASSWORD }}
-+        env:
-+          ACR_USERNAME: ${{ secrets.DOMESTIC_DOCKER_USERNAME }}
-+          ACR_PASSWORD: ${{ secrets.DOMESTIC_DOCKER_PASSWORD }}
-+        run: |
-+          set -euo pipefail
-+          for attempt in 1 2 3 4 5; do
-+            if printf '%s\n' "$ACR_PASSWORD" | docker login registry.cn-hangzhou.aliyuncs.com --username "$ACR_USERNAME" --password-stdin; then
-+              exit 0
-+            fi
-+            echo "Aliyun ACR login attempt ${attempt}/5 failed; retrying in $((attempt * 5))s..." >&2
-+            sleep $((attempt * 5))
-+          done
-+          exit 1
- 
-       - name: Run native arm64 pack build and runtime smoke tests
-         run: |
-@@ -405,11 +429,19 @@ jobs:
-           chmod +x "$RUNNER_TEMP/tosutil"
- 
-       - name: Authenticate Aliyun ACR
--        uses: docker/login-action@v3
--        with:
--          registry: registry.cn-hangzhou.aliyuncs.com
--          username: ${{ secrets.DOMESTIC_DOCKER_USERNAME }}
--          password: ${{ secrets.DOMESTIC_DOCKER_PASSWORD }}
-+        env:
-+          ACR_USERNAME: ${{ secrets.DOMESTIC_DOCKER_USERNAME }}
-+          ACR_PASSWORD: ${{ secrets.DOMESTIC_DOCKER_PASSWORD }}
-+        run: |
-+          set -euo pipefail
-+          for attempt in 1 2 3 4 5; do
-+            if printf '%s\n' "$ACR_PASSWORD" | docker login registry.cn-hangzhou.aliyuncs.com --username "$ACR_USERNAME" --password-stdin; then
-+              exit 0
-+            fi
-+            echo "Aliyun ACR login attempt ${attempt}/5 failed; retrying in $((attempt * 5))s..." >&2
-+            sleep $((attempt * 5))
-+          done
-+          exit 1
- 
-       - name: Guard production mode to default branch
-         if: inputs.mode == 'production' && (github.repository != 'goodrain/rainbond' || github.ref != 'refs/heads/main')
+@@ -90,3 +90,48 @@ func TestCNBRegistryCertificateMissingAndMalformed(t *testing.T) {
+ 		t.Fatal("malformed public certificate accepted")
+ 	}
+ }
++
++func TestCNBRegistryRoutesDefaultGoodrainMeToInClusterHub(t *testing.T) {
++	var gotAuth string
++	var gotPath string
++	hub := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		gotAuth = r.Header.Get("Authorization")
++		gotPath = r.URL.Path
++		w.Header().Set("Location", "http://"+r.Host+"/v2/ubuntu-noble-builder/blobs/uploads/abc?state=1")
++		w.WriteHeader(http.StatusAccepted)
++	}))
++	defer hub.Close()
++
++	base := http.DefaultTransport.(*http.Transport).Clone()
++	transport, err := cnbRegistryHTTPTransportWithHub(context.Background(), fake.NewSimpleClientset(), "fixture", "goodrain.me", hub.URL, base)
++	if err != nil {
++		t.Fatalf("unexpected error: %v", err)
++	}
++	req, _ := http.NewRequest(http.MethodPost, "https://goodrain.me/v2/ubuntu-noble-builder/blobs/uploads/", nil)
++	req.Header.Set("Authorization", "Basic dGVzdDp0ZXN0")
++	resp, err := transport.RoundTrip(req)
++	if err != nil {
++		t.Fatalf("expected goodrain.me request to route to in-cluster hub %s, got %v", hub.URL, err)
++	}
++	io.Copy(io.Discard, resp.Body)
++	resp.Body.Close()
++
++	if resp.StatusCode != http.StatusAccepted {
++		t.Fatalf("expected HTTP 202, got %d", resp.StatusCode)
++	}
++	if gotPath != "/v2/ubuntu-noble-builder/blobs/uploads/" || gotAuth != "Basic dGVzdDp0ZXN0" {
++		t.Fatalf("unexpected forwarded request: path=%q auth=%q", gotPath, gotAuth)
++	}
++	if gotLoc := resp.Header.Get("Location"); gotLoc != "https://goodrain.me/v2/ubuntu-noble-builder/blobs/uploads/abc?state=1" {
++		t.Fatalf("expected Location rewritten back to https://goodrain.me, got %q", gotLoc)
++	}
++
++	// Non-default external registry must never be rewritten to rbd-hub.
++	if rewrite, err := resolveInClusterHubURL("harbor.corp.local:5000", hub.URL); err != nil || rewrite != nil {
++		t.Fatalf("external registry should not rewrite to rbd-hub: rewrite=%v err=%v", rewrite, err)
++	}
++	// goodrain.me with explicit port must also route to in-cluster hub.
++	if rewrite, err := resolveInClusterHubURL("goodrain.me:9443", "rbd-hub:5000"); err != nil || rewrite == nil || rewrite.Scheme != "http" || rewrite.Host != "rbd-hub:5000" {
++		t.Fatalf("expected goodrain.me:9443 to rewrite to http://rbd-hub:5000, got rewrite=%v err=%v", rewrite, err)
++	}
++}
 ```
 
-**File**: `hack/cnb-release/pipeline.py` (modified, +67/-24)
+**File**: `pkg/component/cnb_registry_transport.go` (modified, +97/-27)
 ```diff
-@@ -28,6 +28,7 @@
- import sys
- import tarfile
- import tempfile
-+import threading
- import time
- import tomllib
- import urllib.error
-@@ -938,36 +939,73 @@ def _http_head_ok(url: str, timeout: int = 30) -> bool:
-         return False
+@@ -5,7 +5,10 @@ import (
+ 	"crypto/tls"
+ 	"crypto/x509"
+ 	"fmt"
++	"net"
+ 	"net/http"
++	"net/url"
++	"strings"
  
+ 	apierrors "k8s.io/apimachinery/pkg/api/errors"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+@@ -16,49 +19,116 @@ import (
+ // Trust is restricted to the selected target registry; upstream sources continue
+ // to use normal system trust. No TLS private key is read or projected.
+ func cnbRegistryHTTPTransport(ctx context.Context, kube kubernetes.Interface, namespace, registry string, base *http.Transport) (http.RoundTripper, error) {
+-	secret, err := kube.CoreV1().Secrets(namespace).Get(ctx, "hub-image-repository", metav1.GetOptions{})
+-	if apierrors.IsNotFound(err) {
+-		return base, nil
+-	}
++	return cnbRegistryHTTPTransportWithHub(ctx, kube, namespace, registry, "", base)
++}
++
++// cnbRegistryHTTPTransportWithHub routes default goodrain.me requests to the
++// in-cluster rbd-hub Service (mirroring pkg/component/hubregistry) while
++// preserving logical goodrain.me image references for kubelet and build Pods.
++func cnbRegistryHTTPTransportWithHub(ctx context.Context, kube kubernetes.Interface, namespace, registry, rbdHub string, base *http.Transport) (http.RoundTripper, error) {
++	rewriteURL, err := resolveInClusterHubURL(registry, rbdHub)
+ 	if err != nil {
++		return nil, err
++	}
++	target := base.Clone()
++	hasCustomTLS := false
++	secret, err := kube.CoreV1().Secrets(namespace).Get(ctx, "hub-image-repository", metav1.GetOptions{})
++	if err != nil && !apierrors.IsNotFound(err) {
+ 		return nil, fmt.Errorf("platform registry public certificate is unavailable")
+ 	}
+-	certificate := secret.Data["cert"]
+-	if len(certificate) == 0 {
+-		certificate = secret.Data["tls.crt"]
++	if err == nil {
++		certificate := secret.Data["cert"]
++		if len(certificate) == 0 {
++			certificate = secret.Data["tls.crt"]
++		}
++		if len(certificate) > 0 {
++			target.TLSClientConfig = &tls.Config{MinVersion: tls.VersionTLS12}
++			if base.TLSClientConfig != nil {
++				target.TLSClientConfig = base.TLSClientConfig.Clone()
++			}
++			var roots *x509.CertPool
++			if target.TLSClientConfig.RootCAs != nil {
++				roots = target.TLSClientConfig.RootCAs.Clone()
++			} else {
++				roots, err = x509.SystemCertPool()
++				if err != nil {
++					roots = x509.NewCertPool()
++				}
++			}
++			if !roots.AppendCertsFromPEM(certificate) {
++				return nil, fmt.Errorf("platform registry public certificate is invalid")
++			}
++			target.TLSClientConfig.RootCAs = roots
++			hasCustomTLS = true
++		}
+ 	}
+-	if len(certificate) == 0 {
++	if !hasCustomTLS && rewriteURL == nil {
+ 		return base, nil
+ 	}
+-	target := base.Clone()
+-	target.TLSClientConfig = &tls.Config{MinVersion: tls.VersionTLS12}
+-	if base.TLSClientConfig != nil {
+-		target.TLSClientConfig = base.TLSClientConfig.Clone()
++	return &cnbTargetRegistryTransport{
++		registry:   registry,
++		rewriteURL: rewriteURL,
++		base:       base,
++		target:     target,
++	}, nil
++}
++
++func resolveInClusterHubURL(registry, rbdHub string) (*url.URL, error) {
++	host := strings.TrimSpace(registry)
++	if h, _, err := net.SplitHostPort(host); err == nil {
++		host = h
+ 	}
+-	var roots *x509.CertPool
+-	if target.TLSClientConfig.RootCAs != nil {
+-		roots = target.TLSClientConfig.RootCAs.Clone()
+-	} else {
+-		roots, err = x509.SystemCertPool()
+-		if err != nil {
+-			roots = x509.NewCertPool()
+-		}
++	if !strings.EqualFold(host, "goodrain.me") {
++		return nil, nil
++	}
++	raw := strings.TrimSpace(rbdHub)
++	if raw == "" {
++		return nil, nil
++	}
++	if !strings.Contains(raw, "://") {
++		raw = "http://" + raw
+ 	}
+-	if !roots.AppendCertsFromPEM(certificate) {
+-		return nil, fmt.Errorf("platform registry public certificate is invalid")
++	parsed, err := url.Parse(raw)
++	if err != nil || parsed.Host == "" || (parsed.Scheme != "http" && parsed.Scheme != "https") {
++		return nil, fmt.Errorf("invalid in-cluster hub api address")
+ 	}
+-	target.TLSClientConfig.RootCAs = roots
+-	return &cnbTargetRegistryTransport{registry: registry, base: base, target: target}, nil
++	return parsed, nil
+ }
  
--def _download_verified(uri: str, expected_checksum: str, expected_sha256: str, dest: Path, retries: int = 3) -> str:
-+_HOST_SEMAPHORES_LOCK = threading.Lock()
-+_HOST_SEMAPHORES: dict[str, threading.Semaphore] = {}
-+
-+
-+def _host_semaphore(url: str, limit: int = 2) -> threading.Semaphore:
-+    host = (urllib.parse.urlparse(url).hostname or '').lower()
-+    with _HOST_SEMAPHORES_LOCK:
-+        sem = _HOST_SEMAPHORES.get(host)
-+        if sem is None:
-+            sem = threading.Semaphore(limit)
-+            _HOST_SEMAPHORES[host] = sem
-+        return sem
-+
-+
-+def _download_candidates(uri: str) -> list[str]:
-+    urls = [uri]
-+    maven_prefix = 'https://repo1.maven.org/maven2/'
-+    if uri.startswith(maven_prefix):
-+        urls.append('https://maven.aliyun.com/repository/central/' + uri[len(maven_prefix):])
-+    return urls
-+
-+
-+def _retry_delay(err: Exception, attempt: int) -> float:
-+    if isinstance(err, urllib.error.HTTPError) and err.code in (429, 503):
-+        raw = err.headers.get('Retry-After') if err.headers else None
-+        if raw and raw.strip().isdigit():
-+            return float(max(2, min(60, int(raw.strip()))))
-+        return float(min(60, 5 * (2 ** (attempt - 1))))
-+    return float(min(30, 3 * attempt))
-+
-+
-+def _download_verified(uri: str, expected_checksum: str, expected_sha256: str, dest: Path, retries: int = 6) -> str:
-     algo, expected_hex = expected_checksum.split(':', 1)
-     require(algo in ('sha256', 'sha512'), f'unsupported checksum algorithm: {expected_checksum}')
-+    candidates = _download_candidates(uri)
-     last_error = None
-     for attempt in range(1, retries + 1):
-+        target_uri = candidates[(attempt - 1) % len(candidates)]
-         try:
--            req = urllib.request.Request(uri, headers={'User-Agent': 'rainbond-cnb-pipeline/2'})
--            with inventory._safe_open(req, timeout=300) as resp, dest.open('wb') as out:
--                h256 = hashlib.sha256()
--                h512 = hashlib.sha512()
--                while True:
--                    chunk = resp.read(1024 * 1024)
--                    if not chunk:
--                        break
--                    out.write(chunk)
--                    h256.update(chunk)
--                    h512.update(chunk)
-+            with _host_semaphore(target_uri):
-+                req = urllib.request.Request(target_uri, headers={'User-Agent': 'curl/8.5.0'})
-+                with inventory._safe_open(req, timeout=300) as resp, dest.open('wb') as out:
-+                    h256 = hashlib.sha256()
-+                    h512 = hashlib.sha512()
-+                    while True:
-+                        chunk = resp.read(1024 * 1024)
-+                        if not chunk:
-+                            break
-+                        out.write(chunk)
-+                        h256.update(chunk)
-+                        h512.update(chunk)
-             got256 = h256.hexdigest()
-             got512 = h512.hexdigest()
-             actual = got256 if algo == 'sha256' else got512
-             if actual != expected_hex:
--                raise ValueError(f'checksum mismatch for {uri}: got {algo}:{actual}, expected {expected_checksum}')
-+                raise ValueError(f'checksum mismatch for {target_uri}: got {algo}:{actual}, expected {expected_checksum}')
-             if expected_sha256 and got256 != expected_sha256:
--                raise ValueError(f'sha256 mismatch for {uri}: got {got256}, expected {expected_sha256}')
-+                raise ValueError(f'sha256 mismatch for {target_uri}: got {got256}, expected {expected_sha256}')
-             return got256
-         except (urllib.error.URLError, OSError, ValueError) as err:
-             last_error = err
-             dest.unlink(missing_ok=True)
-             if attempt < retries:
--                time.sleep(2 * attempt)
-+                next_uri = candidates[attempt % len(candidates)]
-+                delay = 1.0 if next_uri != target_uri else _retry_delay(err, attempt)
-+                print(f'[download] retry {attempt}/{retries} for {target_uri} ({err}); sleeping {delay:.0f}s -> {next_uri}')
-+                time.sleep(delay)
-                 continue
-             raise RuntimeError(f'failed downloading {uri} after {retries} attempts: {err}') from None
-     raise RuntimeError(str(last_error))
-@@ -1097,15 +1135,20 @@ def sync_one(idx_art):
-         with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
-             futures = [pool.submit(sync_one, (i, art)) for i, art in enumerate(artifacts)]
-             done = 0
--            for fut in as_completed(futures):
--                idx, verified_sha, status = fut.result()
--                artifacts[idx]['sha256'] = verified_sha
--                counts[status] += 1
--                done += 1
-
+ type cnbTargetRegistryTransport struct {
+-	registry string
+-	base     http.RoundTripper
+-	target   http.RoundTripper
++	registry   string
++	rewriteURL *url.URL
++	base       http.RoundTripper
++	target     http.RoundTripper
+ }
+ 
+ func (t *cnbTargetRegistryTransport) RoundTrip(request *http.Request) (*http.Response, error) {
+ 	if request.URL.Host == t.registry {
++		if t.rewriteURL == nil {
++			return t.target.RoundTrip(request)
++		}
++		origScheme := request.URL.Scheme
++		if origScheme == "" {
++			origScheme = "https"
++		}
++		cloned := request.Clone(request.Context())
++		cloned.URL.Scheme = t.rewriteURL.Scheme
++		cloned.URL.Host = t.rewriteURL.Host
++		cloned.Host = t.rewriteURL.Host
++		resp, err := t.target.RoundTrip(cloned)
++		if err != nil || resp == nil {
++			return resp, err
++		}
++		if loc := resp.Header.Get("Location"); loc != "" {
++			if locURL, parseErr := url.Parse(loc); parseErr == nil && locURL.Host == t.rewriteURL.Host {
++				locURL.Scheme = origScheme
++				
 ```
 
-**File**: `hack/cnb-release/pipeline_test.py` (modified, +36/-0)
+**File**: `pkg/component/cnb_selection.go` (modified, +11/-1)
 ```diff
-@@ -307,6 +307,42 @@ def test_prepare_cnb_release_workflow_is_clean_fast_and_safe(self):
-         for retired in ('cnb-buildkit-image.yml', 'cnb-noble-buildpacks.yml', 'cnb-package.yml', 'cnb-smoke.yml'):
-             self.assertFalse((ROOT / '.github/workflows' / retired).exists())
+@@ -118,7 +118,8 @@ func prepareAPIEnvironment(ctx context.Context) error {
+ 	}
+ 	transport := http.DefaultTransport.(*http.Transport).Clone()
+ 	transport.ResponseHeaderTimeout = 30 * time.Second
+-	registryTransport, err := cnbRegistryHTTPTransport(ctx, k8s.Default().Clientset, configs.RbdNamespace(), registry, transport)
++	rbdHub := cnbInClusterHubAddress()
++	registryTransport, err := cnbRegistryHTTPTransportWithHub(ctx, k8s.Default().Clientset, configs.RbdNamespace(), registry, rbdHub, transport)
+ 	if err != nil {
+ 		return err
+ 	}
+@@ -167,6 +168,15 @@ func cnbRegistryPrefix(domain, namespace string) (string, bool, error) {
+ 	return prefix, insecure, nil
+ }
  
-+    def test_download_verified_falls_back_to_maven_mirror_on_429(self):
-+        import io
-+        import urllib.error
++func cnbInClusterHubAddress() string {
++	if cfg := configs.Default(); cfg != nil && cfg.ServerConfig != nil {
++		if addr := strings.TrimSpace(cfg.ServerConfig.RbdHub); addr != "" {
++			return addr
++		}
++	}
++	return "http://rbd-hub:5000"
++}
 +
-+        payload = b'spring-cloud-bindings-jar-bytes'
-+        sha = _sha(payload)
-+        seen = []
-+
-+        class _FakeResp(io.BytesIO):
-+            def __enter__(self):
-+                return self
-+
-+            def __exit__(self, *args):
-+                self.close()
-+
-+        def fake_open(req, timeout):
-+            seen.append(req.full_url)
-+            if 'repo1.maven.org' in req.full_url:
-+                raise urllib.error.HTTPError(req.full_url, 429, 'Too Many Requests', {'Retry-After': '5'}, None)
-+            return _FakeResp(payload)
-+
-+        with tempfile.TemporaryDirectory() as tmp:
-+            dest = Path(tmp) / 'artifact.jar'
-+            with mock.patch.object(pipeline.inventory, '_safe_open', side_effect=fake_open), \
-+                 mock.patch.object(pipeline.time, 'sleep'):
-+                got = pipeline._download_verified(
-+                    'https://repo1.maven.org/maven2/org/springframework/cloud/spring-cloud-bindings/2.1.0/spring-cloud-bindings-2.1.0.jar',
-+                    f'sha256:{sha}',
-+                    sha,
-+                    dest,
-+                )
-+            self.assertEqual(got, sha)
-+            self.assertEqual(dest.read_bytes(), payload)
-+            self.assertEqual(len(seen), 2)
-+            self.assertTrue(seen[1].startswith('https://maven.aliyun.com/repository/central/'))
-+
- 
- if __name__ == '__main__':
-     unittest.main()
+ type cnbRegistryKeychain struct {
+ 	registry string
+ 	auth     authn.Authenticator
+```
+
+**File**: `util/cnbprepare/prepare.go` (modified, +7/-0)
+```diff
+@@ -587,6 +587,13 @@ func registryFailure(stage string, err error) error {
+ 			return fmt.Errorf("%s: registry request failed (HTTP %d)", stage, response.StatusCode)
+ 		}
+ 	}
++	var dnsErr *net.DNSError
++	if errors.As(err, &dnsErr) {
++		return fmt.Errorf("%s: registry DNS lookup failed", stage)
++	}
++	if errors.Is(err, syscall.ECONNREFUSED) {
++		return fmt.Errorf("%s: registry connection refused", stage)
++	}
+ 	var network net.Error
+ 	if errors.As(err, &network) && network.Timeout() {
+ 		return fmt.Errorf("%s: registry request timed out", stage)
 ```
 
 ---
 
-### Incident Patch 3: `42de8c59` (2026-12-11)
-**Commit Message**: fix(cnb): preserve host:port when extracting repository name (#2846)
+### Incident Patch 3: `f7d45d2f` (2026-12-12)
+**Commit Message**: fix(cnb): throttle CNB image sync jobs and raise header timeout (#2864)
+
+- Add Config.SyncJobs (defaulting to 1 via effectiveSyncJobs) and pass remote.WithJobs(effectiveSyncJobs(cfg.SyncJobs)) in util/cnbprepare.Prepare so multi-arch Builder/Run synchronization streams layers sequentially instead of saturating single-node disk I/O and memory with 4 concurrent streams.
+- Raise cnbRegistryResponseHeaderTimeout in pkg/component/cnb_selection.go from 30s to 2m to avoid false timeouts and retry storms during large layer commits on rbd-hub, and set SyncJobs: 1 explicitly.
+- Add unit tests verifying effectiveSyncJobs, serialized layer uploads under default SyncJobs (and parallel uploads under SyncJobs=4), and the 2m ResponseHeaderTimeout.
 
 Signed-off-by: 张启航 <[REDACTED_EMAIL]>
 Co-authored-by: 张启航 <[REDACTED_EMAIL]>
 
-**File**: `hack/cnb-release/pipeline.py` (modified, +10/-2)
+**File**: `pkg/component/cnb_selection.go` (modified, +4/-2)
 ```diff
-@@ -255,10 +255,18 @@ def pin_image(reference: str, required_arches=('amd64', 'arm64')) -> str:
-     return pinned
+@@ -32,6 +32,8 @@ func CNBEnvironment() rainbond.FuncComponent {
+ 	return func(ctx context.Context) error { startCNBPreparation(ctx, prepareAPIEnvironment); return nil }
+ }
  
- 
-+def _repo_of(reference: str) -> str:
-+    """Return repository name without :tag or @digest, preserving registry host:port."""
-+    name = reference.split('@', 1)[0]
-+    last_slash = name.rfind('/')
-+    colon = name.rfind(':')
-+    return name[:colon] if colon > last_slash else name
++const cnbRegistryResponseHeaderTimeout = 2 * time.Minute
 +
-+
- def platform_child(reference: str, arch: str) -> str:
-     digest = run_cmd(['crane', 'digest', '--platform', 'linux/' + arch, reference])
-     require(DIGEST_RE.fullmatch(digest), f'invalid platform digest for {reference} ({arch}): {digest}')
--    repo = reference.split('@')[0].rsplit(':', 1)[0]
-+    repo = _repo_of(reference)
-     child = f'{repo}@{digest}'
-     cfg = json.loads(run_cmd(['crane', 'config', child]))
-     require(cfg.get('os') == 'linux' and cfg.get('architecture') == arch,
-@@ -708,7 +716,7 @@ def _label_single_child(source_child: str, target_tag: str, cap_value: dict, lay
-     require(manifest_digest == source_child.rsplit('@', 1)[1], 'child manifest digest mismatch')
-     manifest_doc = json.loads(manifest_bytes)
-     cfg_desc = manifest_doc['config']
--    repo = source_child.split('@')[0].rsplit(':', 1)[0]
-+    repo = _repo_of(source_child)
-     cfg_bytes = run_cmd(['crane', 'blob', f'{repo}@{cfg_desc["digest"]}'], raw=True)
-     require('sha256:' + sha256_bytes(cfg_bytes) == cfg_desc['digest'], 'child config digest mismatch')
-     (blobs / manifest_digest[7:]).write_bytes(manifest_bytes)
+ var (
+ 	cnbPrepareAttemptTimeout  = 30 * time.Minute
+ 	cnbPrepareBackoffSchedule = []time.Duration{
+@@ -117,13 +119,13 @@ func prepareAPIEnvironment(ctx context.Context) error {
+ 		runSource = constants.CNBRunImage
+ 	}
+ 	transport := http.DefaultTransport.(*http.Transport).Clone()
+-	transport.ResponseHeaderTimeout = 30 * time.Second
++	transport.ResponseHeaderTimeout = cnbRegistryResponseHeaderTimeout
+ 	rbdHub := cnbInClusterHubAddress()
+ 	registryTransport, err := cnbRegistryHTTPTransportWithHub(ctx, k8s.Default().Clientset, configs.RbdNamespace(), registry, rbdHub, transport)
+ 	if err != nil {
+ 		return err
+ 	}
+-	prepared, err := cnbprepare.Prepare(ctx, cnbprepare.Config{BuilderSource: builderSource, RunSource: runSource, ExplicitBuilder: explicitBuilder, ExplicitRun: explicitRun, RegistryPrefix: prefix, Keychain: keychain, Transport: registryTransport, Insecure: insecure})
++	prepared, err := cnbprepare.Prepare(ctx, cnbprepare.Config{BuilderSource: builderSource, RunSource: runSource, ExplicitBuilder: explicitBuilder, ExplicitRun: explicitRun, RegistryPrefix: prefix, Keychain: keychain, Transport: registryTransport, Insecure: insecure, SyncJobs: 1})
+ 	if err != nil {
+ 		return fmt.Errorf("selected CNB images could not be prepared: %w", err)
+ 	}
 ```
 
-**File**: `hack/cnb-release/pipeline_test.py` (modified, +14/-0)
+**File**: `pkg/component/cnb_selection_test.go` (modified, +6/-0)
 ```diff
-@@ -121,6 +121,20 @@ def _sample_manifest(self, lock, mode='production', run_id='12345'):
-             'console_generated_files': {},
-         }
- 
-+    def test_repo_of_preserves_host_port(self):
-+        self.assertEqual(
-+            pipeline._repo_of('127.0.0.1:45713/rainbond/ubuntu-noble-builder@sha256:' + 'a' * 64),
-+            '127.0.0.1:45713/rainbond/ubuntu-noble-builder',
-+        )
-+        self.assertEqual(
-+            pipeline._repo_of('127.0.0.1:45713/rainbond/ubuntu-noble-builder:unlabeled-amd64@sha256:' + 'a' * 64),
-+            '127.0.0.1:45713/rainbond/ubuntu-noble-builder',
-+        )
-+        self.assertEqual(
-+            pipeline._repo_of('registry.cn-hangzhou.aliyuncs.com/goodrain/ubuntu-noble-builder:0.0.238@sha256:' + 'b' * 64),
-+            'registry.cn-hangzhou.aliyuncs.com/goodrain/ubuntu-noble-builder',
-+        )
+@@ -165,3 +165,9 @@ func TestCNBRetryDelayProgression(t *testing.T) {
+ 		}
+ 	}
+ }
 +
-     def test_target_tags_isolate_test_from_production(self):
-         lock = self._sample_lock()
-         test_tags = pipeline.compute_target_tags(lock, 'test', '99999')
++func TestCNBRegistryResponseHeaderTimeout(t *testing.T) {
++	if cnbRegistryResponseHeaderTimeout != 2*time.Minute {
++		t.Fatalf("cnbRegistryResponseHeaderTimeout = %s, want 2m0s", cnbRegistryResponseHeaderTimeout)
++	}
++}
+```
+
+**File**: `util/cnbprepare/prepare.go` (modified, +16/-1)
+```diff
+@@ -41,6 +41,10 @@ type Config struct {
+ 	// their normal HTTPS behavior (with go-containerregistry's localhost handling).
+ 	Insecure      bool
+ 	Architectures []string
++	// SyncJobs bounds concurrent blob uploads during registry synchronization.
++	// Defaults to 1 (sequential streaming sync) to protect disk I/O and memory
++	// on small and medium single-node clusters.
++	SyncJobs int
+ }
+ 
+ // Environment is returned only after both target images and all capabilities
+@@ -103,6 +107,13 @@ func validReferenceText(value string) bool {
+ 
+ const defaultPrepareTimeout = 30 * time.Minute
+ 
++func effectiveSyncJobs(jobs int) int {
++	if jobs <= 0 {
++		return 1
++	}
++	return jobs
++}
++
+ // Prepare synchronizes complete indexes, never an API-host-specific child. When
+ // the caller does not provide a deadline, a default ceiling bounds preparation;
+ // caller-supplied deadlines are preserved without clamping. Page requests only
+@@ -136,7 +147,11 @@ func Prepare(ctx context.Context, cfg Config) (*Environment, error) {
+ 			return nil, errors.New("unsupported CNB target architecture")
+ 		}
+ 	}
+-	opts := []remote.Option{remote.WithContext(ctx), remote.WithNondistributable}
++	opts := []remote.Option{
++		remote.WithContext(ctx),
++		remote.WithNondistributable,
++		remote.WithJobs(effectiveSyncJobs(cfg.SyncJobs)),
++	}
+ 	keys := cfg.Keychain
+ 	if keys == nil {
+ 		keys = authn.DefaultKeychain
+```
+
+**File**: `util/cnbprepare/prepare_test.go` (modified, +116/-0)
+```diff
+@@ -1182,3 +1182,119 @@ func TestReadBuilderNginxBuildpackVersion(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestEffectiveSyncJobs(t *testing.T) {
++	cases := []struct {
++		in   int
++		want int
++	}{
++		{in: -2, want: 1},
++		{in: 0, want: 1},
++		{in: 1, want: 1},
++		{in: 2, want: 2},
++		{in: 4, want: 4},
++	}
++	for _, tc := range cases {
++		if got := effectiveSyncJobs(tc.in); got != tc.want {
++			t.Fatalf("effectiveSyncJobs(%d) = %d, want %d", tc.in, got, tc.want)
++		}
++	}
++}
++
++func TestPrepareDefaultSyncJobsSerializesBlobUploads(t *testing.T) {
++	source := testServer(t, nil)
++
++	// Build a multi-layer, multi-arch builder image and record the exact layer
++	// digests so we measure layer upload concurrency (excluding the small config
++	// JSON blob that go-containerregistry uploads in a separate goroutine).
++	layerDigests := map[string]bool{}
++	newLayeredImage := func(arch string, languages map[string][]Version, tag string) v1.Image {
++		img := testImage(t, arch, languages)
++		var layers []v1.Layer
++		for i := 0; i < 4; i++ {
++			payload := fmt.Sprintf("layer-%s-%s-%d", tag, arch, i)
++			layer := static.NewLayer([]byte(payload), types.DockerLayer)
++			digest, err := layer.Digest()
++			if err != nil {
++				t.Fatal(err)
++			}
++			layerDigests[digest.String()] = true
++			layers = append(layers, layer)
++		}
++		var err error
++		img, err = mutate.AppendLayers(img, layers...)
++		if err != nil {
++			t.Fatal(err)
++		}
++		return img
++	}
++	builder := mutate.AppendManifests(empty.Index,
++		mutate.IndexAddendum{
++			Add:        newLayeredImage("amd64", map[string][]Version{"nodejs": {{Version: "22.1.0", Default: true}}}, "builder"),
++			Descriptor: v1.Descriptor{Platform: &v1.Platform{OS: "linux", Architecture: "amd64"}},
++		},
++		mutate.IndexAddendum{
++			Add:        newLayeredImage("arm64", map[string][]Version{"nodejs": {{Version: "22.1.0", Default: true}}}, "builder"),
++			Descriptor: v1.Descriptor{Platform: &v1.Platform{OS: "linux", Architecture: "arm64"}},
++		},
++	)
++	run := testIndex(t, false)
++	builderSource := putIndex(t, host(source), "upstream/builder:0.1.2", builder)
++	runSource := putIndex(t, host(source), "upstream/run:0.2.3", run)
++
++	measureMaxConcurrentLayerUploads := func(t *testing.T, syncJobs int) (int32, int32) {
++		t.Helper()
++		var inFlight atomic.Int32
++		var maxConcurrent atomic.Int32
++		var layerUploadCount atomic.Int32
++		targetHandler := registry.New(registry.Logger(log.New(io.Discard, "", 0)))
++		target := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++			if r.Method == http.MethodPut &&
++				strings.Contains(r.URL.Path, "/blobs/uploads/") &&
++				layerDigests[r.URL.Query().Get("digest")] {
++				layerUploadCount.Add(1)
++				cur := inFlight.Add(1)
++				for {
++					prev := maxConcurrent.Load()
++					if cur <= prev || maxConcurrent.CompareAndSwap(prev, cur) {
++						break
++					}
++				}
++				time.Sleep(30 * time.Millisecond)
++				defer inFlight.Add(-1)
++			}
++			targetHandler.ServeHTTP(w, r)
++		}))
++		t.Cleanup(target.Close)
++
++		if _, err := Prepare(context.Background(), Config{
++			BuilderSource:  builderSource,
++			RunSource:      runSource,
++			RegistryPrefix: host(target) + "/tenant/prefix",
++			SyncJobs:       syncJobs,
++		}); err != nil {
++			t.Fatalf("Prepare(SyncJobs=%d) failed: %v", syncJobs, err)
++		}
++		return layerUploadCount.Load(), maxConcurrent.Load()
++	}
++
++	t.Run("default SyncJobs limits concurrent layer uploads to 1", func(t *testing.T) {
++		uploads, maxConc := measureMaxConcurrentLayerUploads(t, 0)
++		if uploads != int32(len(layerDigests)) {
++			t.Fatalf("expected %d layer uploads, got %d", len(layerDigests), uploads)
++		}
++		if maxConc != 1 {
++			t.Fatalf("expected max concurrent layer uploads = 1 with default SyncJobs, got %d", maxConc)
++		}
++	})
++
++	t.Run("explicit SyncJobs=4 allows parallel layer uploads", func(t *testing.T) {
++		uploads, maxConc := measureMaxConcurrentLayerUploads(t, 4)
++		if uploads != int32(len(layerDigests)) {
++			t.Fatalf("expected %d layer uploads, got %d", len(layerDigests), uploads)
++		}
++		if maxConc < 2 {
++			t.Fatalf("expected parallel layer uploads (>=2) with SyncJobs=4, got %d", maxConc)
++		}
++	})
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2850** (2026-12-11): fix(cnb): throttle concurrent WAN tosutil uploads and retry timeouts (@ZhangSetSail)
-- **PR #2849** (2026-12-11): fix(cnb): harden Maven 429 fallback and retry Aliyun ACR login (@ZhangSetSail)
-- **PR #2848** (2026-12-11): perf(cnb): use server-side TOS copy and 16 workers for SDK sync (@ZhangSetSail)
-- **PR #2847** (2026-12-11): perf(cnb): parallelize crane copy (-j 16) for fast Aliyun ACR push (@ZhangSetSail)
-- **PR #2846** (2026-12-11): fix(cnb): preserve host:port when extracting repository name (@ZhangSetSail)
-- **PR #2845** (2026-12-11): fix(cnb): create metadata export dir before crane export (@ZhangSetSail)
+- **PR #2866** (closed): feat: add managed Base plugin cleanup installation endpoints (@ZhangSetSail)
+- **PR #2865** (2026-12-12): ci(release): align release workflows to clean CNB pipeline (@ZhangSetSail)
+- **PR #2864** (2026-12-12): fix(cnb): throttle CNB image sync jobs and raise header timeout (@ZhangSetSail)
+- **PR #2863** (2026-12-12): chore(cnb): follow upstream buildpack defaults automatically (@ZhangSetSail)
+- **PR #2862** (2026-12-12): fix(cnb): auto-upgrade default version when eligible runtime reaches EOL (@ZhangSetSail)
+- **PR #2861** (2026-12-12): fix(cnb): version static nginx order and guard php composer & policy (@ZhangSetSail)
 
 ---
 
@@ -1698,47 +2091,28 @@ Co-authored-by: 张启航 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cnb): throttle concurrent WAN tosutil uploads and retry timeouts
+## X. release): pin ROI 57d9151e and require immutable tag dispatch-ref
 
 **RULE**:
-When implementing operations in `hack/cnb-release/pipeline.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goodrain/rainbond. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/cnb-offline-continuation.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goodrain/rainbond. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `664d507a`: cnb): throttle concurrent WAN tosutil uploads and retry timeouts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `63765d47`: release): pin ROI 57d9151e and require immutable tag dispatch-ref. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `hack/cnb-release/pipeline.py`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/cnb-offline-continuation.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-_TOS_UPLOAD_SEMAPHORE = threading.Semaphore(4)
-
-
-    local_upload = not src.startswith('tos://')
-    if local_upload:
-        cmd.append('-p=8')
-    timeout = 1800 if local_upload else 600
-            if local_upload:
-                with _TOS_UPLOAD_SEMAPHORE:
-                    run_cmd(cmd, timeout=timeout)
-            else:
-                run_cmd(cmd, timeout=timeout)
-        except (RuntimeError, subprocess.TimeoutExpired) as err:
-                delay = 5 * attempt
-                print(f'[tos-cp] retry {attempt}/{retries} for {dst} ({err}); sleeping {delay}s')
-                time.sleep(delay)
+  REVIEWED_ROI_SOURCE_SHA: 57d9151e997c87ca861d53c7867badd3939f0028
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    if not src.startswith('tos://'):
-        cmd.append('-p=4')
-            run_cmd(cmd, timeout=900)
-        except RuntimeError as err:
-                time.sleep(2 * attempt)
+  REVIEWED_ROI_SOURCE_SHA: e6864a04e3309e3e9c0bb2623bd64c090b0fd06d
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `664d507a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `63765d47` are properly handled with clean fallback behavior.

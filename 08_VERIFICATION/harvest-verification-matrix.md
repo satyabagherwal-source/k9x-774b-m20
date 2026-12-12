@@ -18466,3 +18466,7 @@
 | `CYCLE-20261212-KFAE` | `2026-12-12T17:20:14.438Z` | `black-forest-labs/flux-3-image-klein` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-learnings.md` | Yes (`7190e8c0...`) |
 | `CYCLE-20261212-KH1R` | `2026-12-12T17:20:16.719Z` | `nguyenphutrong/quotio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13730` | Yes (`d8894341...`) |
 | `CYCLE-20261212-KSN7` | `2026-12-12T17:20:31.747Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13731` | Yes (`ab3d464c...`) |
+| `CYCLE-20261212-2V3P` | `2026-12-12T17:34:34.741Z` | `pyannote/speaker-diarization-community-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pyannote-speaker-diarization-community-1-learnings.md` | Yes (`18a1eb62...`) |
+| `CYCLE-20261212-2VZO` | `2026-12-12T17:34:35.892Z` | `tw93/Pake` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13732` | Yes (`83597c9b...`) |
+| `CYCLE-20261212-32N1` | `2026-12-12T17:34:44.509Z` | `goodrain/rainbond` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13733` | Yes (`473f7937...`) |
+| `CYCLE-20261212-34XD` | `2026-12-12T17:34:47.473Z` | `alibaba/zvec` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/alibaba-zvec-learnings.md` | Yes (`c3917e0f...`) |

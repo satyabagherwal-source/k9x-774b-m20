@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T17:20:31.763Z",
+  "last_updated": "2026-12-12T17:34:47.493Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2406,14 +2406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-pyannote-speaker-diarization-community-1",
-      "content_hash": "dddbad61361bce6c4cc5dbdefcb4844886339da9245167ad499c072ba6575454",
-      "verified_at": "2026-12-06T08:43:31.353Z",
+      "content_hash": "18a1eb62abc61cad30acc8776fb88693dc36d15672e00221e68349250794762c",
+      "verified_at": "2026-12-12T17:34:34.759Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T08:43:31.353Z"
+      "last_updated": "2026-12-12T17:34:34.759Z"
     },
     "meta-models/Muse-Spark-Open-816B-A42B": {
       "repository": "meta-models/Muse-Spark-Open-816B-A42B",
@@ -2691,14 +2691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tw93-pake",
-      "content_hash": "62d52464c99f1a94a5d8b1e75959476023ca68f2fec958090a573c724b35e882",
-      "verified_at": "2026-12-07T13:20:17.655Z",
+      "content_hash": "83597c9b0207563267cf15097c520300f3a5b9de5dd1fe4f09d392463e948059",
+      "verified_at": "2026-12-12T17:34:35.910Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T13:20:17.655Z"
+      "last_updated": "2026-12-12T17:34:35.910Z"
     },
     "datalab-to/indra-ocr": {
       "repository": "datalab-to/indra-ocr",
@@ -4071,14 +4071,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-goodrain-rainbond",
-      "content_hash": "a236bea01dab8238cc52d68cc989d8ea172a9538f53ff3ec681d3244fa3994fa",
-      "verified_at": "2026-12-11T18:40:26.271Z",
+      "content_hash": "473f7937922545a0f0393a7590d73748e13609ef0a9877ade035285d939acc99",
+      "verified_at": "2026-12-12T17:34:44.527Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T18:40:26.271Z"
+      "last_updated": "2026-12-12T17:34:44.528Z"
     },
     "bee-san/Ciphey": {
       "repository": "bee-san/Ciphey",
@@ -10986,14 +10986,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-alibaba-zvec",
-      "content_hash": "cb52e1c936bb2aa0438b3e8196427c34dfa819199e342f492b76d012855a7664",
-      "verified_at": "2026-12-11T16:35:30.538Z",
+      "content_hash": "c3917e0f70b893fcfdea802f11f0a6c9b8d0719dc14be89254ac4c89ada8a609",
+      "verified_at": "2026-12-12T17:34:47.492Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T16:35:30.538Z"
+      "last_updated": "2026-12-12T17:34:47.492Z"
     },
     "zenbu-labs/terminal-browser": {
       "repository": "zenbu-labs/terminal-browser",

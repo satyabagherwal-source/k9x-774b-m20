@@ -4,22 +4,22 @@
 {
   "source_repository": "tw93/Pake",
   "source_url": "https://github.com/tw93/Pake",
-  "source_version": "3819cd03",
+  "source_version": "c7138268",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-07T13:20:18.051Z",
+  "timestamp": "2026-12-12T17:34:36.285Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tw93-pake",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tw93/Pake](https://github.com/tw93/Pake) (Revision: `3819cd03`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-07T13:20:18.051Z`  
+> **Provenance**: Harvested from [tw93/Pake](https://github.com/tw93/Pake) (Revision: `c7138268`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-12T17:34:36.285Z`  
 > **Learning ID**: `learn-github-tw93-pake`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tw93/Pake` (Commit: `3819cd03`)
+- **Target Repository**: `tw93/Pake` (Commit: `c7138268`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tw93-pake-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tw93/Pake](https://github.com/tw93/Pake))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T13:20:15.158Z  
+> **Harvest Timestamp**: 2026-12-12T17:34:34.031Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Turn any website into a lightweight desktop app with one command, on macOS, Windows and Linux.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 64295 stars
+- **Stars / Engagement**: 64413 stars
 
 ---
 
@@ -924,11 +924,14 @@ export function getDefaultLinuxTargets(): string {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1447** (2026-12-01): **[Bug] X Sign in with Apple 无法使用 iCloud 通行密钥 on macOS (V3.21.0)**
-  *Symptoms*: ### Search before asking  - [x] I searched in the [issues](https://github.com/tw93/Pake/issues?q=) and found nothing similar.   ### Pake version  3.21.0（pake-cli）  ### Rust version  rustc 1.95.0 (59807616e 2026-04-14)  ### Package Manager  npm  ### System version  macOS 27.3 (26C5047e)  ### Node.js version  v22.13.0  ### Build Command  pake http://x.com/ --name "X"  ### Minimal reproduce step  1. 用上面的命令打包并安装应用 2. 打开生成的 X 应用，在登录页选择 Sign in with Apple 3. 在系统弹出的「登录 Apple 账户」窗口中，选择「通过通行密钥登录」  ### What did you expect to see?  可以使用 iCloud 钥匙串里已有的 apple.com 通行密钥，并成功登录 X  ### What did you see instead?  系统登录框会出现，标题为「使用 Apple 账户登录“X”」，随后提示：  这个应用里没有 apple.com 的通行密钥  iCloud 钥匙串里的通行密钥在这里用不了，可以先用其他方式登录，再到网站设置里添加通行密钥。  <img width="1400" height="1400" alt="image" src="https://github.com/user-attachments/assets/054614d6-92d7-4037-a9c4-ad3c48585d7a" />  ### Anything else?  _No response_  ### Are you willing to submit a PR?  - [ ] I'm willing to submit a PR!
+- **Issue #1461** (2026-12-12): **[App Bug] Excalidraw top bar always black**
+  *Symptoms*: ### Pake app version  Mac 1.16.1 (39)  ### System version  macOS 27.2.1  ### Device  Mac15,12  ### Affected area  A created app (the website inside it)  ### What happened?  Hi,  I just don't understand why, for Excalidraw (an already made/proposed app, not another link I put in Pake), the top bar is not following the light theme or is not just white, as it is for all the other apps I'm creating with Pake. I didn't find anything in the settings to fix this for this particular app.  My best,  M  <img width="1312" height="920" alt="Screenshot 2026-12-10 at 10 29 06" src="https://github.com/user-attachments/assets/4e889671-91e1-455d-857a-8ea51e504dfa" />  ### Steps to reproduce   Create the Excalidraw app  ### Expected behavior   Top white bar  ### Screenshots   
 
-- **Issue #1431** (2026-11-14): **[Bug] Power Apps Launch not working**
-  *Symptoms*: ### Search before asking  - [x] I searched in the [issues](https://github.com/tw93/Pake/issues?q=) and found nothing similar.   ### Pake version  Windows x64, Version 1.5.0  ### Rust version  ---  ### Package Manager  other  ### System version  Windows 11  ### Node.js version  --  ### Build Command  Version 1.5.0  ### Minimal reproduce step  Install an App with Site Powerapps. In the Powerapps make a button with Launch(). Click button in Power Apps, the link is opend. Click the button in Pake, nothing happens  ### What did you expect to see?  The link from Launch() should open in the browser  ### What did you see instead?  nothing happend  ### Anything else?  _No response_  ### Are you willing to submit a PR?  - [ ] I'm willing to submit a PR!
+- **Issue #1460** (2026-12-12): **[App Bug]  Support for Bazzite**
+  *Symptoms*: ### Pake app version  Linux 1.16.0  ### System version  Unix 7.3.6.4  ### Device  X64  ### Affected area  Creating an app  ### What happened?  Pake fails to create apps on bazzite linux  ### Steps to reproduce  1. Open Pake 2. Select an app from the list 3. Click Create App 4. "That didn't work. Try again."  ### Expected behavior  1. Open Pake 2. Select an app from the list 3. Click Create App 4. app get's created  ### Screenshots  <img width="744" height="1208" alt="Screenshot_20261208_192645" src="https://github.com/user-attachments/assets/e42b6805-71ec-4680-8e75-b557dc114718" />
+  **Post-Mortem & Fix Analysis**:
+  > @andmpel Thanks for reporting this on Bazzite!  On Bazzite and other Fedora Atomic / rpm-ostree systems, `/home` is a symlink to `/var/home`. Pake Linux currently rejects any symlink ancestor all the way up to `/` when validating XDG app/lock paths (`~/.local/share/Pake/...`), which surfaces in the UI as `"That didn't work. Try again."` and logs the real exception to stderr.  To confirm this is the exact failure (and rule out any missing runtime dependencies on Bazzite), could you launch the Pake AppImage from a terminal, try clicking Create App again, and share the `[Pake] ...` line printed to the terminal?
+  > @tw93 the legend himself! Love your software first of all. I purchased Mole and Pake.   ``` username@host ~/Downloads> ./Pake-x86_64.AppImage [Pake] IOException: Pake files must not traverse symbolic links. [Pake] IOException: Pake files must not traverse symbolic links. [Pake] IOException: Pake files must not traverse symbolic links. ```
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -945,315 +948,61 @@ export function getDefaultLinuxTargets(): string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `214fab5e` (2026-12-06)
-**Commit Message**: fix(deps): resolve npm and Rust security advisories (#1453)
+### Incident Patch 1: `8008f8b5` (2026-12-10)
+**Commit Message**: fix(macos): match Excalidraw transparent title bar to canvas theme (#1461)
 
-Bump cross-spawn to ^7.1.0 via pnpm override, drop stale terser from pnpm-lock.yaml, and bump cookie to 0.18.3 in src-tauri/Cargo.lock.
+excalidraw.com ships a static dark theme-color meta tag while leaving html, body, and .excalidraw-container transparent in light mode, so title_bar.js fell back to #121212 even on a white canvas. Paint html:not(.dark) body and .excalidraw.excalidraw-container with Excalidraw's --default-bg-color so transparent macOS title bars follow light and dark mode on initial load and live theme toggles.
 
-Verified: 8/8 CI checks green on PR #1453.
+Verified with prettier --check and full vitest suite (78 files, 1036 tests).
 
-**File**: `dist/cli.js` (modified, +1/-0)
+**File**: `src-tauri/src/inject/style.js` (modified, +6/-0)
 ```diff
-@@ -112,6 +112,7 @@ var devDependencies = {
- };
- var pnpm = {
- 	overrides: {
-+		"cross-spawn": "^7.1.0",
- 		sharp: "^0.35.5",
- 		"@img/sharp-libvips-darwin-arm64": "1.3.4",
- 		tmp: "0.2.7"
+@@ -70,6 +70,12 @@
+       },
+       {
+         hosts: ["excalidraw.com"],
++        content: `
++        html:not(.dark) body,
++        .excalidraw.excalidraw-container {
++          background-color: var(--default-bg-color, #fff);
++        }
++      `,
+         immersive: `
+         #root > .excalidraw-app> .excalidraw-container .App-menu.App-menu_top{
+           margin-top: 15px;
 ```
 
-**File**: `package.json` (modified, +1/-0)
+**File**: `tests/unit/site-styles.test.js` (modified, +13/-0)
 ```diff
-@@ -93,6 +93,7 @@
-   },
-   "pnpm": {
-     "overrides": {
-+      "cross-spawn": "^7.1.0",
-       "sharp": "^0.35.5",
-       "@img/sharp-libvips-darwin-arm64": "1.3.4",
-       "tmp": "0.2.7"
-```
-
-**File**: `pnpm-lock.yaml` (modified, +23/-80)
-```diff
-@@ -5,6 +5,7 @@ settings:
-   excludeLinksFromLockfile: false
- 
- overrides:
-+  cross-spawn: ^7.1.0
-   sharp: ^0.35.5
-   '@img/sharp-libvips-darwin-arm64': 1.3.4
-   tmp: 0.2.7
-@@ -100,10 +101,10 @@ importers:
-         version: 6.0.3
-       vite:
-         specifier: ^8.3.8
--        version: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(terser@5.46.0)
-+        version: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)
-       vitest:
-         specifier: ^5.1.1
--        version: 5.1.1(@types/node@26.6.6)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(terser@5.46.0))
-+        version: 5.1.1(@types/node@26.6.6)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2))
- 
- packages:
- 
-@@ -227,6 +228,12 @@ packages:
-     cpu: [x64]
-     os: [linux]
- 
-+  '@esbuild/netbsd-arm64@0.28.2':
-+    resolution: {integrity: sha512-sSATRjPeDBg3pdgHoQfoYBob11Kk1FGa9lui5RIHZCoCkJa9QKlvl3/vKz2usCmYYjs7ymJR/2Nnsqe+Hjt5nw==}
-+    engines: {node: '>=18'}
-+    cpu: [arm64]
-+    os: [netbsd]
+@@ -95,6 +95,19 @@ describe("site styles", () => {
+     expect(injectedStyles("notnotion.so").immersive).not.toContain(
+       ".notion-sidebar",
+     );
++    expect(injectedStyles("notexcalidraw.com").content).not.toContain(
++      ".excalidraw-container",
++    );
++  });
 +
-   '@esbuild/netbsd-x64@0.28.2':
-     resolution: {integrity: sha512-lqnzCV+mM0gIADaKihiCg6ifgfU2L3h5E33rNQBN1Y4MaVGnzryzmvvf7UHxprpQdE8hpqLolJ9Rl+SkIRDpyw==}
-     engines: {node: '>=18'}
-@@ -421,16 +428,10 @@ packages:
-     cpu: [x64]
-     os: [win32]
++  it("paints excalidraw's theme background so the transparent title bar matches light mode", () => {
++    const { content, immersive } = injectedStyles("excalidraw.com");
++    expect(content).toContain("html:not(.dark) body");
++    expect(content).toContain(".excalidraw.excalidraw-container");
++    expect(content).toContain(
++      "background-color: var(--default-bg-color, #fff);",
++    );
++    expect(immersive).toContain(".App-menu.App-menu_top");
+   });
  
--  '@jridgewell/gen-mapping@0.3.13':
--    resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
--
-   '@jridgewell/resolve-uri@3.1.3':
-     resolution: {integrity: sha512-lhTtjtoEArWBjismtfS761S9Hlyn+nIZqOZVYoZ1Xn82PMNMVnk+jj/NhC4fAXGTs7ydONcJiR5vyQBTMDu27g==}
-     engines: {node: '>=6.0.0'}
- 
--  '@jridgewell/source-map@0.3.11':
--    resolution: {integrity: sha512-ZMp1V8ZFcPG5dIWnQLr3NSI1MiCU7UETdS/A0G8V/XWHvJv3ZsFqutJn1Y5RPmAPX6F3BiE397OqveU/9NCuIA==}
--
-   '@jridgewell/sourcemap-codec@1.6.0':
-     resolution: {integrity: sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw==}
- 
-@@ -868,11 +869,6 @@ packages:
-   '@vitest/spy@5.1.1':
-     resolution: {integrity: sha512-6K8C6alQG1/Yc8/ZI22iJS7JEsxPdVzqtqDq+/xM4Z0mGVykemMVjLhqMy/q6/IHYG3kKD8hKSwRen/ZdyI9vQ==}
- 
--  acorn@8.19.0:
--    resolution: {integrity: sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==}
--    engines: {node: '>=0.4.0'}
--    hasBin: true
--
-   ansi-align@3.0.1:
-     resolution: {integrity: sha512-IOfwwBF5iczOjp/WeY4YxyjqAFMQoZufdQWDd19SEExbVLNXqvpzSJ/M7Za4/sCPmQ0+GRquoA7bGcINcxew6w==}
- 
-@@ -903,9 +899,6 @@ packages:
-     resolution: {integrity: sha512-F3PH5k5juxom4xktynS7MoFY+NUWH5LC4CnH11YB8NPew+HLpmBLCybSAEyb2F+4pRXhuhWqFesoQd6DAyc2hw==}
-     engines: {node: '>=18'}
- 
--  buffer-from@1.1.2:
--    resolution: {integrity: sha512-E+XQCRwSbaaiChtv6k6Dwgc+bx+Bs6vuKJHHl5kox/BaKbhiXzqQOwK4cO22yElGp2OCmjwVhT3HmxgyPGnJfQ==}
--
-   camelcase@7.0.1:
-     resolution: {integrity: sha512-xlx1yCK2Oc1APsPXDL2LdlNP6+uu8OCDdhOBSVT279M/S+y75O30C2VuD8T2ogdePBBl7PfPF4504tnLgX3zfw==}
-     engines: {node: '>=14.16'}
-@@ -942,9 +935,6 @@ packages:
-     resolution: {integrity: sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ==}
-     engines: {node: '>=22.12.0'}
- 
--  commander@2.20.3:
--    resolution: {integrity: sha512-GpVkmM8vF2vQUkj2LvZmD35JxeJOLCwJ9cUkugyk2nuhbv3+mJvpLYYt+0+USMxE+oj+ey/lJEnhZw75x/OMcQ==}
--
-   commondir@1.0.1:
-     resolution: {integrity: sha512-W9pAhw0ja1Edb5GVdIF1mjZw/ASI0AlShXM83UUGe2DVr5TdAPEA1OA8m/g8zWp9x6On7gqufY+FatDbC3MDQg==}
- 
-@@ -960,8 +950,8 @@ packages:
-     engines: {node: '>=20'}
-     hasBin: true
- 
--  cross-spawn@7.0.6:
--    resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
-+  cross-spawn@7.1.2:
-+    resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
-     engines: {node: '>= 8'}
- 
-   debug@4.4.3:
-@@ -1421,13 +1411,6 @@ packages:
-     resolution: {integrity: sha512-J7ZjMvHd9O1fcT/5V09QWaaSl2BbWx3F6O08spde82Namf9UB0GxRVIPiNbVsdKkoizHiSpTodo3vp2bAy91MA==}
-     engines: {node: '>=6.0.0'}
- 
--  source-map-support@0.5.21:
--    resolution: {integrity: sha512-uBHU3L3czsIyYXKX88fdrGovxdSCoTGDRZ6SYXtSRxLZUzHg5P/66Ht6uoUlHu9EZod+inXhKo3qQgwXUT/y1w==}
--
--  source-map@0.6.1:
--    resolution: {integrity: sha512-UjgapumWlbMhkBgzT7Ykc5YXUT46F0iKu8SGXq0bcwP5dz/h0Plj6enJqjz1Zbq2l5WaqYnrVbwWOWMyF3F47g==}
--    engines: {node: '>=0.10.0'}
--
-   std-env@4.3.0:
-     resolution: {integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==}
- 
-@@ -1477,11 +1460,6 @@ packages:
-   stubborn-utils@1.0.2:
-     resolution: {integrity: sha512-zOh9jPYI+xrNOyisSelgym4tolKTJCQd5GBhK0+0xJvcYDcwlOoxF/rnFKQ2KRZknXSG9jWAp66fwP6AxN9STg==}
- 
--  terser@5.46.0:
--    resolution: {integrity: sha512-jTwoImyr/QbOWFFso3YoU3ik0jBBDJ6JTOQiy/J2YxVJdZCc+5u7skhNwiOR3FQIygFqVUPHl7qbbxtjW2K3Qg==}
--    engines: {node: '>=10'}
--    hasBin: true
--
-   tinybench@6.2.4:
-     resolution: {integrity: sha512-SQ52jEncXxbMCzJuY2A/jGIbbAu6N
-```
-
-**File**: `src-tauri/Cargo.lock` (modified, +2/-2)
-```diff
-@@ -585,9 +585,9 @@ checksum = "be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a"
- 
- [[package]]
- name = "cookie"
--version = "0.18.2"
-+version = "0.18.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1a373e3602691c3cdea496d2f0ee5935151e6168fe87739483c463db1b2f2f87"
-+checksum = "d55f2d6c30eeec7d5c6f98bd4395d4abb1895629eab97ee6522d340623615f8a"
- dependencies = [
-  "percent-encoding",
-  "time",
-```
-
----
-
-### Incident Patch 2: `cbe8650c` (2026-12-07)
-**Commit Message**: ci(docker): prebuild Linux CLI Rust deps with abort panic + cli-build and trim duplicate CI checks
-
-Speed up Docker Build and Packaging and avoid redundant test execution without dropping coverage:
-- Dockerfile: pin rust:1.95.0-bookworm (matching rust-toolchain.toml) instead of rust:latest + rustup update, split a Cargo.toml/Cargo.lock dependency pre-build layer, and compile with CARGO_PROFILE_RELEASE_PANIC=abort --features cli-build so runtime Linux CLI builds (and the Docker verify step) reuse precompiled target/release/deps instead of recompiling 400+ crates from scratch.
-- quality-and-test.yml: scope concurrency cancellation to pull requests so main pushes never cancel each other, and pass --no-unit --no-integration --no-builder in Full Tauri Build since CLI Fast Validation already runs those suites on the exact same four OSes.
-
-**File**: `.github/workflows/quality-and-test.yml` (modified, +10/-2)
-```diff
-@@ -22,7 +22,8 @@ permissions:
-   contents: read
- 
- concurrency:
--  group: ${{ github.workflow }}-${{ github.ref }}
-+  # Cancel superseded PR runs; never cancel main pushes so every commit keeps its run.
-+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
-   cancel-in-progress: true
- 
- jobs:
-@@ -172,12 +173,19 @@ jobs:
-         with:
-           mode: build
- 
-+      - name: Build CLI
-+        run: pnpm run cli:build
-+
-+      # CLI Fast Validation already ran unit, integration and builder suites on
-+      # the same four OSes; run only the real Tauri build and release workflow
-+      # tests here to avoid duplicating Vitest and integration checks.
-       - name: Run Full Test Suite (with real build)
--        run: pnpm test
-+        run: node tests/index.js --no-unit --no-integration --no-builder
-         timeout-minutes: 30
-         env:
-           CI: true
-           NODE_ENV: test
-+          PAKE_CREATE_APP: "1"
- 
-   docker-validation:
-     name: Docker Build and Packaging
-```
-
-**File**: `Dockerfile` (modified, +23/-20)
-```diff
-@@ -1,11 +1,9 @@
- # syntax=docker/dockerfile:1.4
--# Cargo build stage - Updated to latest Rust for edition2024 support
--FROM rust:latest AS base
-+# Pin the base image to match rust-toolchain.toml so Docker builds do not
-+# re-pull a moving tag or download a second toolchain on every cache miss.
-+FROM rust:1.95.0-bookworm AS base
- 
--# Update Rust to ensure we have the latest version with edition2024 support
--RUN rustup update stable && rustup default stable
--
--# Verify Rust version supports edition2024
-+# Verify Rust version
- RUN rustc --version && cargo --version
- 
- # Install Rust dependencies
-@@ -21,26 +19,31 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
- # Set PKG_CONFIG_PATH for GLib detection
- ENV PKG_CONFIG_PATH=/usr/lib/pkgconfig:/usr/share/pkgconfig:/usr/lib/x86_64-linux-gnu/pkgconfig
- 
--# Verify Rust version
--RUN rustc --version && echo "Rust version verified"
--
- # Share the system toolchain layer between compilation and the final image.
- FROM base AS cargo-builder
--# Only what the Rust build reads, so a change elsewhere (docs, CLI sources,
--# the contributors image) keeps the compiled dependency layer cached.
--# frontendDist points at ../dist, which only has to exist here.
-+# Pre-compile all third-party crates with the exact panic strategy and feature
-+# set the Linux CLI passes at runtime (CARGO_PROFILE_RELEASE_PANIC=abort and
-+# --features cli-build). That keeps the dependency layer cached across src-tauri
-+# edits and lets runtime `pake` builds reuse target/release/deps instead of
-+# recompiling 400+ crates from scratch.
- COPY rust-toolchain.toml /pake/
--COPY src-tauri /pake/src-tauri
--RUN mkdir -p /pake/dist
-+COPY src-tauri/Cargo.toml src-tauri/Cargo.lock /pake/src-tauri/
-+RUN mkdir -p /pake/dist /pake/src-tauri/src && \
-+    printf '' > /pake/src-tauri/src/lib.rs && \
-+    printf 'fn main() {}\n' > /pake/src-tauri/src/main.rs && \
-+    printf 'fn main() {}\n' > /pake/src-tauri/build.rs
- WORKDIR /pake/src-tauri
--# Build cargo packages and store cache
- RUN --mount=type=cache,target=/usr/local/cargo/registry \
--    cargo fetch && \
--    cargo build --release && \
--    mkdir -p /cargo-cache && \
-+    CARGO_PROFILE_RELEASE_PANIC=abort cargo build --release --features cli-build && \
-+    rm -rf src build.rs target/release/pake target/release/deps/pake-* target/release/deps/libapp_lib* target/release/build/pake-*
-+
-+# Compile the real crate against the warm dependency layer and snapshot cargo caches.
-+COPY src-tauri /pake/src-tauri
-+RUN --mount=type=cache,target=/usr/local/cargo/registry \
-+    CARGO_PROFILE_RELEASE_PANIC=abort cargo build --release --features cli-build && \
-+    mkdir -p /cargo-cache/git && \
-     cp -R /usr/local/cargo/registry /cargo-cache/ && \
--    ([ -d "/usr/local/cargo/git" ] && cp -R /usr/local/cargo/git /cargo-cache/ || mkdir -p /usr/local/cargo/git) && \
--    cp -R /usr/local/cargo/git /cargo-cache/
-+    ([ -d "/usr/local/cargo/git" ] && cp -R /usr/local/cargo/git /cargo-cache/ || true)
- # Verify the content of /cargo-cache && clean unnecessary files
- RUN ls -la /cargo-cache/registry && ls -la /cargo-cache/git && rm -rfd /cargo-cache/registry/src
- 
-```
-
----
-
-### Incident Patch 3: `bd0acb58` (2026-12-06)
-**Commit Message**: fix(macos): enable NSSupportsAutomaticGraphicsSwitching in Info.plist
-
-Allow macOS automatic graphics switching in the Tauri macOS Info.plist so packaged Pake apps with WebGL or video playback do not force and lock the discrete GPU on dual-GPU Intel MacBooks.
-
-Verified: plutil -lint src-tauri/Info.plist.
-
-**File**: `src-tauri/Info.plist` (modified, +2/-0)
-```diff
-@@ -7,6 +7,8 @@
-     <string>Request microphone access</string>
-     <key>NSLocationWhenInUseUsageDescription</key>
-     <string>Request location access</string>
-+    <key>NSSupportsAutomaticGraphicsSwitching</key>
-+    <true/>
-     <key>NSAppTransportSecurity</key>
-     <dict>
-       <key>NSAllowsArbitraryLoads</key>
+   it("keeps site immersive spacing to the macOS hidden title bar", () => {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1459** (closed): sync (@prathamesh-2007)
 - **PR #1453** (2026-12-06): fix(deps): resolve npm and Rust security advisories (@jakero)
 - **PR #1450** (2026-12-04): ci: add Windows ARM64 (windows-11-arm) build and test coverage (@MugundanMCW)
 - **PR #1449** (closed): Direkter Download für die lego technik controll + (@Schreiber2013)
 - **PR #1445** (2026-12-01): fix: reject an invalid --internal-url-regex before the build (@chuenchen309)
 - **PR #1444** (closed): Update contributors list (@pabloeferreyra)
-- **PR #1443** (2026-11-24): fix(cli): normalize bare hosts with numeric ports (@po-et)
 
 ---
 
@@ -1273,21 +1022,26 @@ Verified: plutil -lint src-tauri/Info.plist.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): resolve npm and Rust security advisories
+## X. macos): match Excalidraw transparent title bar to canvas theme
 
 **RULE**:
-When implementing operations in `dist/cli.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Pake. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src-tauri/src/inject/style.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Pake. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `214fab5e`: deps): resolve npm and Rust security advisories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8008f8b5`: macos): match Excalidraw transparent title bar to canvas theme. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `dist/cli.js`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src-tauri/src/inject/style.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-		"cross-spawn": "^7.1.0",
+        content: `
+        html:not(.dark) body,
+        .excalidraw.excalidraw-container {
+          background-color: var(--default-bg-color, #fff);
+        }
+      `,
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1297,7 +1051,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `214fab5e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8008f8b5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

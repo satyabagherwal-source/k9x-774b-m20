@@ -4,24 +4,24 @@
 {
   "source_repository": "alibaba/zvec",
   "source_url": "https://github.com/alibaba/zvec",
-  "source_version": "e3e5140d",
+  "source_version": "0dadec64",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-10T13:39:23.103Z",
+  "timestamp": "2026-12-12T17:34:47.876Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-alibaba-zvec",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [alibaba/zvec](https://github.com/alibaba/zvec) (Revision: `e3e5140d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T13:39:23.103Z`  
+> **Provenance**: Harvested from [alibaba/zvec](https://github.com/alibaba/zvec) (Revision: `0dadec64`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T17:34:47.876Z`  
 > **Learning ID**: `learn-github-alibaba-zvec`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from alibaba/zvec:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T13:39:21.217Z  
+> **Harvest Timestamp**: 2026-12-12T17:34:46.530Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A lightweight, lightning-fast, in-process vector database
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 16337 stars
+- **Stars / Engagement**: 16342 stars
 
 ---
 
@@ -1089,11 +1089,11 @@ inline const std::string MULTI_CHUNK_CLUSTER_MARKOV_CHAIN_LENGTH =
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #886** (2026-11-11): **[Bug]: HNSW + INT8/INT4 + enable_rotate=True returns near-random results after optimize() (regression in 0.8.0)**
-  *Symptoms*: ### Description   On 0.8.0 and 0.8.1, a newly created HNSW index with scalar quantization (INT8 or INT4) and QuantizerParam(enable_rotate=True) returns wrong neighbours after Collection.optimize(). A query with a document's own vector almost never returns that document. Results are correct before optimize, and Flat and IVF indexes with the same settings are correct. On 0.7.0 the same script gives full recall.   HNSW collections built with rotation on 0.7.0, then opened, written to and re-optimized on 0.8.1, keep full recall. Only indexes created on 0.8.x are affected.   The same happens at dim=32 and with INT4. In a 4-dimension example, the exact match scores about 1.0 after optimize (it should be about 0), and the ranking is scrambled.   Also reproduces at scale: SIFT1M (1M × 128, L2), HNSW + INT8 + enable_rotate=True on 0.8.1 gives recall@10 = 0.000 at every ef from 40 to 200, with or without the refiner. Plain INT8 HNSW on the same data is unaffected.    Environment: zvec 0.8.1 from PyPI (cp312 wheel), macOS (Darwin 25.5), Apple Silicon arm64, Python 3.12.   Possibly related: the Turbo quantizer and distance-kernel migration in 0.8.0 (#716, #735, #773).  ### Steps to Reproduce  ```python import random, tempfile, zvec   zvec.init(log_dir=tempfile.mkdtemp())  random.seed(0)  dim, n = 128, 500  vecs = {str(i): [random.gauss(0, 1) for _ in range(dim)] for i in range(n)}   for rotate in (False, True):      ip = zvec.HnswIndexParam(          metric_type=zvec.MetricType.COSINE,  
+- **Issue #983** (2026-12-11): **[Bug] optimize() can return another document’s vector after merging segments with trailing NULL vectors**
+  *Symptoms*: After `optimize()` merges two segments, a primary-key fetch can return a vector belonging to a different document. The following reproduces with the public C++ `Collection` API, using inserts only. The schema has no full-text index.  ### Reproduction  1. Create a writable collection with a nullable 4-dimensional `VECTOR_FP32` field named `vec` and a Flat/L2 index. 2. Insert primary key `"0"` with `vec = [1,0,0,0]`, then `"1"` with `vec` omitted. For an omitted vector, skip `Doc::set` for that field. 3. Call `collection->create_iterator()` and let the iterator go out of scope. This seals the first segment. 4. Insert `"2"` with `vec = [3,0,0,0]`, then `"3"` with `vec` omitted. 5. Fetch `"2"` using `collection->fetch({"2"}, std::nullopt, true)`. Its vector is `[3,0,0,0]`. 6. Call `collection->optimize(OptimizeOptions{1})`. It succeeds. Fetch primary keys `"0"`, `"1"` and `"2"` individually with vectors enabled.  | Primary key | Expected after optimize | Observed after optimize | | --- | --- | --- | | `"0"` | `[1,0,0,0]` | `[1,0,0,0]` | | `"1"` | Document with `vec` absent | Document with `[3,0,0,0]`, the vector inserted for `"2"` | | `"2"` | Document with `[3,0,0,0]` | Fetch reports success and the map contains `"2"`, but its document pointer is null |  Reproduced on macOS arm64 in a Debug build based on `132086d6` (#980). This reproduction reads by primary key and does not use the FTS projection described in #982. Related nullable-vector reports include #691 and #791. 
 
-- **Issue #849** (2026-11-13): **[Bug]: Refiner on unquantized ANN indexes fails only after optimize**
-  *Symptoms*: ### Description  With zvec 0.8.0, enabling the refiner on an unquantized dense HNSW, IVF, or DiskANN field succeeds before `optimize()`, but the same query fails with an internal error after optimization. Optimization itself succeeds, and ordinary queries still work.  The issue is the missing validation and state-dependent behavior of an unsupported parameter combination. Supporting refinement for unquantized ANN indexes is not necessary to resolve this: a clear, consistent `InvalidArgument` from the C++ database query layer would be preferable.  ### Steps to Reproduce  Tested using the published `@zvec/zvec@0.8.0` Node.js binding and its prebuilt macOS ARM64 binary, rather than a locally modified C++ build.  1. Create a dense FP32 field with 64 dimensions and L2 distance. Select HNSW, IVF, or DiskANN with `quantizeType: UNDEFINED`. 2. Insert 12,000 vectors. 3. Query with `isUsingRefiner: true`: succeeds. 4. Call `optimizeSync()`: succeeds, with index completeness reaching 1. 5. Query with `isUsingRefiner: false`: succeeds. 6. Repeat the query with `isUsingRefiner: true`: fails. 7. Repeat with FP16 quantization as a control: all steps succeed for all three index types.  | Index | Quantization | Refiner before optimize | Ordinary query after optimize | Refiner after optimize | | --- | --- | --- | --- | --- | | HNSW | UNDEFINED | Pass | Pass | Fail | | IVF | UNDEFINED | Pass | Pass | Fail | | DiskANN | UNDEFINED | Pass | Pass | Fail | | HNSW | FP16 | Pass | Pass | Pass | | IVF 
+- **Issue #982** (2026-12-11): **[Bug] FTS hits with omitted nullable vectors fail or return a zero vector with include_vector enabled**
+  *Symptoms*: Full-text search should return a matching document when one of its requested vector fields is nullable and was omitted at insert time. The field should remain absent in the returned `Doc`. A genuine all-zero dense vector should still be returned.  I reproduced two cases with the public C++ API on a single writing segment, before calling `flush()` or `optimize()`. This was a macOS arm64 Debug build of #980 at `132086d6`, with a local change wiring FTS output to the existing `FetchVectorOp`. The published PR commit alone does not yet contain that FTS vector projection.  ### Reproduction  Create an FTS-indexed string field `content` (whitespace tokenizer) and a nullable 4-dimensional `VECTOR_FP32` field `vec` (Flat/L2). Give every document `content = "hello"`. Run each case in a fresh collection, inserting rows in the order shown. Omit `vec` by skipping `Doc::set` for that field. The per-document insert statuses are OK.  | Inserted vector values | FTS result with vectors requested | | --- | --- | | `[1,2,3,4]`, omitted | The entire query fails with `fetch vector failed:Failed to fetch vector from index`. The same query with vectors disabled returns both hits. | | `[1,2,3,4]`, omitted, `[3,2,3,4]` | All three hits are returned. The middle document has `[0,0,0,0]` for `vec`. |  ```cpp SearchQuery q; q.topk_ = 3; q.target_.field_name_ = "content"; q.target_.clause_ = FtsClause{"hello", ""}; q.include_vector_ = true; auto hits = collection->query(q); ```  The trailing-row failure al
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1110,619 +1110,309 @@ inline const std::string MULTI_CHUNK_CLUSTER_MARKOV_CHAIN_LENGTH =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e3e5140d` (2026-12-10)
-**Commit Message**: feat(core): add shared Buffer Pool build inputs, budget-bounded merge filter/ordinal planning, and atomic staged publish (#960)
+### Incident Patch 1: `0dadec64` (2026-12-12)
+**Commit Message**: ci: replace pull_request_target auto-assign workflows with scheduled workflow (#987)
 
-**File**: `python/tests/test_hnsw_pq_scores.py` (modified, +22/-5)
+**File**: `.github/auto-assign-config.yml` (removed, +0/-24)
 ```diff
-@@ -6,10 +6,13 @@
- import zvec
- 
- 
-+@pytest.mark.parametrize("is_linear", [False, True])
- @pytest.mark.parametrize("bits", [4, 8])
- @pytest.mark.parametrize("rotate", [False, True])
- @pytest.mark.parametrize("count", [300, 1100])
--def test_hnsw_pq_inner_product_scores_and_radius(tmp_path, bits, rotate, count):
-+def test_hnsw_pq_inner_product_scores_and_radius(
-+    tmp_path, bits, rotate, count, is_linear
-+):
-     rng = np.random.default_rng(903)
-     vectors = rng.uniform(0.25, 1.5, size=(count, 16)).astype(np.float32)
-     schema = zvec.CollectionSchema(
-@@ -38,7 +41,11 @@ def test_hnsw_pq_inner_product_scores_and_radius(tmp_path, bits, rotate, count):
-     path = str(tmp_path / "index")
-     topk = 40
-     writer = zvec.create_and_open(path, schema)
--    query = zvec.Query("vector", vector=vectors[0], param=zvec.HnswQueryParam(ef=2000))
-+    query = zvec.Query(
-+        "vector",
-+        vector=vectors[0],
-+        param=zvec.HnswQueryParam(ef=2000, is_linear=is_linear),
-+    )
-     try:
-         for start in range(0, count, 200):
-             assert all(
-@@ -54,7 +61,11 @@ def test_hnsw_pq_inner_product_scores_and_radius(tmp_path, bits, rotate, count):
-         before = writer.query(query, topk=topk, output_fields=[])
-         # Positive inputs have positive approximate inner products. Comparing
-         # two query routes alone would miss a score-sign error shared by both.
--        assert len(before) == topk
-+        # Graph search can return fewer than topk results even with a large ef.
-+        # Explicit and automatic linear scans must return topk results here.
-+        assert 0 < len(before) <= topk
-+        if is_linear or count <= 1000:
-+            assert len(before) == topk
-         assert all(doc.score > 0 for doc in before)
-         assert [doc.score for doc in before] == sorted(
-             (doc.score for doc in before), reverse=True
-@@ -68,11 +79,17 @@ def test_hnsw_pq_inner_product_scores_and_radius(tmp_path, bits, rotate, count):
-         np.testing.assert_allclose(
-             [doc.score for doc in after], [doc.score for doc in before]
-         )
--        for radius in (after[topk // 2].score, after[0].score + 1.0):
-+        ids, scores = reader.query_internal_ids(query, topk=topk, return_scores=True)
-+        assert dict(zip(ids[ids >= 0], scores[ids >= 0])) == {
-+            int(doc.id): doc.score for doc in after
-+        }
-+        assert np.all(ids[len(after) :] == -1)
-+        assert np.all(np.isnan(scores[len(after) :]))
-+        for radius in (after[len(after) // 2].score, after[0].score + 1.0):
-             limited = zvec.Query(
-                 "vector",
-                 vector=vectors[0],
--                param=zvec.HnswQueryParam(ef=2000, radius=radius),
-+                param=zvec.HnswQueryParam(ef=2000, radius=radius, is_linear=is_linear),
-             )
-             expected = {int(doc.id): doc.score for doc in after if doc.score >= radius}
-             docs = reader.query(limited, topk=topk, output_fields=[])
+@@ -1,24 +0,0 @@
+-# Auto-assign configuration
+-# Documentation: https://github.com/kentaro-m/auto-assign-action
+-#
+-# NOTE: Reviewers are assigned via CODEOWNERS file based on file paths.
+-#       This config only handles assignee assignment.
+-
+-# Automatically add PR author as assignee
+-addAssignees: author
+-
+-# Number of assignees to add (0 = add all from the list)
+-numberOfAssignees: 0
+-
+-# Reviewers are handled by CODEOWNERS, not here
+-addReviewers: false
+-
+-# Skip draft PRs
+-skipDraft: true
+-
+-# Skip keywords in PR title (won't assign if title contains these)
+-skipKeywords:
+-  - wip
+-  - WIP
+-  - draft
+-  - DRAFT
 ```
 
-**File**: `src/ailego/buffer/vector_page_table.cc` (modified, +28/-11)
+**File**: `.github/workflows/auto-assign.yml` (removed, +0/-25)
 ```diff
-@@ -199,12 +199,11 @@ VecBufferPool::~VecBufferPool() {
-   // Finish queued writes before page buffers, latches, and descriptors go
-   // away. The synchronous pass below catches any prior writeback error.
-   stop_writeback();
--  // Flush dirty pages before releasing memory and descriptors.
--  (void)this->flush_all();
--  // Preserve final cache and writeback statistics after both persistence
--  // paths have drained.
--  log_stats();
--  page_table_.force_evict_all_loaded();
-+  if (!discard_on_close_) {
-+    (void)this->flush_all();
-+    log_stats();
-+  }
-+  page_table_.force_evict_all_loaded(discard_on_close_);
-   size_t writable_metadata_bytes = writeback_io_staging_charge_;
- #if defined(__linux__) && !defined(__ANDROID__)
-   // A live ring owns this reservation, including any quarantined staging.
-@@ -870,11 +869,12 @@ bool VectorPageTable::reclaim_clean_block(block_id_t block_id) {
-   return true;
- }
- 
--void VectorPageTable::force_evict_all_loaded() {
-+void VectorPageTable::force_evict_all_loaded(bool discard_dirty) {
-   size_t block_id = loaded_head_.load(std::memory_order_acquire);
-   while (block_id != kInvalidLoadedBlock) {
-     const size_t next = next_loaded_block(block_id);
-     assert(is_released(block_id));
-+    if (discard_dirty) clear_dirty(block_id);
-     (void)force_evict_block(block_id);
-     block_id = next;
-   }
-@@ -1124,11 +1124,12 @@ VecBufferPool::VecBufferPool(const std::string &filename, bool writable)
-     : VecBufferPool(filename, writable, false) {}
- 
- VecBufferPool::VecBufferPool(const std::string &filename, bool writable,
--                             bool share_delete_for_publish) {
-+                             bool share_delete_for_publish, int dir_fd) {
-   file_name_ = filename;
-   writable_ = writable;
-   page_table_.set_adaptive_priority(!writable_);
- #if defined(_MSC_VER)
-+  (void)dir_fd;
-   int flags = writable_ ? (O_RDWR | _O_BINARY) : (O_RDONLY | _O_BINARY);
-   const std::wstring wide_filename = FileHelper::Utf8ToWide(filename);
-   const auto open_descriptor = [&]() {
-@@ -1150,23 +1151,30 @@ VecBufferPool::VecBufferPool(const std::string &filename, bool writable,
-   meta_fd_ = open_descriptor();
- #else
-   (void)share_delete_for_publish;
-+  auto open_fd = [&](int flags) {
-+    return dir_fd >= 0 ? ::openat(dir_fd, filename.c_str(), flags, 0644)
-+                       : ::open(filename.c_str(), flags, 0644);
-+  };
-   int base_flags = writable_ ? O_RDWR : O_RDONLY;
-+#ifdef O_CLOEXEC
-+  base_flags |= O_CLOEXEC;
-+#endif
-   // Buffered channel for unaligned metadata I/O.
--  meta_fd_ = ::open(filename.c_str(), base_flags, 0644);
-+  meta_fd_ = open_fd(base_flags);
-   // Keep metadata buffered, but bypass the kernel page cache for page data.
-   // Linux uses O_DIRECT; Darwin provides the equivalent through F_NOCACHE.
-   int data_flags = base_flags;
- #ifdef O_DIRECT
-   data_flags |= O_DIRECT;
- #endif
--  fd_ = ::open(filename.c_str(), data_flags, 0644);
-+  fd_ = open_fd(data_flags);
- #ifdef O_DIRECT
-   if (fd_ < 0) {
-     LOG_WARN(
-         "VecBufferPool: open with O_DIRECT failed for file[%s] (errno=%d), "
-         "falling back to buffered IO",
-         filename.c_str(), errno);
--    fd_ = ::open(filename.c_str(), base_flags, 0644);
-+    fd_ = open_fd(base_flags);
-     direct_io_enabled_ = false;
-   } else {
-     direct_io_enabled_ = true;
-@@ -1481,6 +1489,15 @@ void VecBufferPool::stop_writeback() {
-       return;
-     }
-     writeback_stopping_ = true;
-+    if (discard_on_close_) {
-+      // In-flight batches own their pins until join(). Drop only queued work.
-+      writeback_pending_.fetch_sub(writeback_queue_.size(),
-+                                   std::memory_order_relaxed);
-+      for (const auto id : writeback_queue_) {
-+        page_table_.clear_writeback_pending(id);
-+      }
-+      writeback_queue_.clear();
-+    }
-   }
-   writeback_cv_.notify_all();
-   writeback_thread_.join();
+@@ -1,25 +0,0 @@
+-name: Auto Assign PR
+-
+-on:
+-  pull_request_target:
+-    types: [opened, reopened, ready_for_review]
+-
+-permissions:
+-  contents: read
+-  pull-requests: write
+-
+-jobs:
+-  auto-assign:
+-    runs-on: ubuntu-latest
+-    steps:
+-      - name: Checkout for config
+-        uses: actions/checkout@v7
+-        with:
+-          ref: ${{ github.event.pull_request.base.ref }}
+-          sparse-checkout: .github/auto-assign-config.yml
+-          sparse-checkout-cone-mode: false
+-
+-      - name: Auto Assign PR Author
+-        uses: kentaro-m/auto-assign-action@v2.0.2
+-        with:
+-          configuration-path: '.github/auto-assign-config.yml'
 ```
 
-**File**: `src/ailego/io/file.cc` (modified, +43/-0)
+**File**: `.github/workflows/community-pr-handler.yml` (removed, +0/-148)
 ```diff
-@@ -271,6 +271,49 @@ bool File::create_exclusive(const char *path) {
-   return true;
- }
- 
-+bool File::create_exclusive_at(int dir_fd, const char *path) {
-+  ailego_false_if_false(native_handle_ == File::InvalidHandle && dir_fd >= 0 &&
-+                        path);
-+  int fd = ::openat(dir_fd, path, O_RDWR | O_CREAT | O_EXCL | O_CLOEXEC,
-+                    S_IRUSR | S_IWUSR);
-+  ailego_false_if_lt_zero(fd);
-+  // Restore 0600 on the exclusive handle so reopening the private file with
-+  // O_RDWR succeeds even under restrictive process umasks (e.g. umask 0200).
-+  if (::fchmod(fd, S_IRUSR | S_IWUSR) != 0) {
-+    const int err = errno;
-+    ::close(fd);
-+    ::unlinkat(dir_fd, path, 0);
-+    errno = err;
-+    return false;
-+  }
-+  read_only_ = false;
-+  native_handle_ = fd;
-+  return true;
-+}
+@@ -1,148 +0,0 @@
+-name: Community PR Handler
+-
+-on:
+-  pull_request_target:
+-    types: [opened, reopened, ready_for_review]
+-
+-permissions:
+-  contents: read
+-  pull-requests: write
+-
+-jobs:
+-  handle-community-pr:
+-    runs-on: ubuntu-latest
+-    if: github.event.pull_request.draft == false
+-    steps:
+-      - name: Check if community contributor
+-        id: check
+-        uses: actions/github-script@v9
+-        with:
+-          script: |
+-            const pr = context.payload.pull_request;
+-            const prAuthor = pr.user.login;
+-            const association = pr.author_association;
+-            
+-            console.log('========== PR Info ==========');
+-            console.log(`PR Number: #${pr.number}`);
+-            console.log(`PR Title: ${pr.title}`);
+-            console.log(`PR Author: ${prAuthor}`);
+-            console.log(`Author Association: ${association}`);
+-            console.log(`Base Branch: ${pr.base.ref}`);
+-            console.log(`Head Branch: ${pr.head.ref}`);
+-            console.log(`Head Repo: ${pr.head.repo?.full_name || 'same repo'}`);
+-            
+-            // OWNER, MEMBER, COLLABORATOR are maintainers; others are community contributors
+-            const maintainerRoles = ['OWNER', 'MEMBER', 'COLLABORATOR'];
+-            const isCommunity = !maintainerRoles.includes(association);
+-            
+-            console.log('========== Decision ==========');
+-            console.log(`Maintainer Roles: ${maintainerRoles.join(', ')}`);
+-            console.log(`Is Community Contributor: ${isCommunity}`);
+-            
+-            if (!isCommunity) {
+-              console.log('Skipping: PR author is a maintainer, no action needed.');
+-            }
+-            
+-            core.setOutput('is_community', isCommunity);
+-
+-      - name: Checkout base branch for CODEOWNERS
+-        if: steps.check.outputs.is_community == 'true'
+-        uses: actions/checkout@v7
+-        with:
+-          ref: ${{ github.event.pull_request.base.ref }}
+-          sparse-checkout: .github/CODEOWNERS
+-          sparse-checkout-cone-mode: false
+-
+-      - name: Assign reviewer as assignee
+-        if: steps.check.outputs.is_community == 'true'
+-        uses: actions/github-script@v9
+-        with:
+-          script: |
+-            const fs = require('fs');
+-            const prNumber = context.payload.pull_request.number;
+-            
+-            console.log('========== Fetching Changed Files ==========');
+-            // Get changed files
+-            const { data: files } = await github.rest.pulls.listFiles({
+-              owner: context.repo.owner,
+-              repo: context.repo.repo,
+-              pull_number: prNumber
+-            });
+-            const changedFiles = files.map(f => f.filename);
+-            console.log(`Total changed files: ${changedFiles.length}`);
+-            changedFiles.forEach((f, i) => console.log(`  [${i + 1}] ${f}`));
+-            
+-            console.log('========== Parsing CODEOWNERS ==========');
+-            // Parse CODEOWNERS
+-            let codeowners = [];
+-            try {
+-              const content = fs.readFileSync('.github/CODEOWNERS', 'utf8');
+-              const lines = content.split('\n').filter(l => l.trim() && !l.trim().startsWith('#'));
+-              console.log(`Found ${lines.length} rules in CODEOWNERS`);
+-              for (const line of lines) {
+-                const parts = line.trim().split(/\s+/);
+-                if (parts.length >= 2) {
+-                  const pattern = parts[0];
+-                  const owners = parts.slice(1).map(o => o.replace('@', ''));
+-                  codeowners.push({ pattern, owners });
+-                  console.log(`  Rule: "${pattern}" -> [${owners.join(', ')}]`);
+-                }
+-              }
+-            } catch (e) {
+-              console.log('ERROR: Could not read CODEOWNERS:', e.message);
+-              return;
+-            }
+-            
+-            console.log('========== Matching Files to Owners ==========');
+-            // Find matching owners for changed files
+-            const matchedOwners = new Set();
+-            for (const file of changedFiles) {
+-              let matchedOwner = null;
+-              let matchedPattern = null;
+-              for (const rule of codeowners) {
+-                const pattern = rule.pattern;
+-                if (pattern === '*') {
+-                  matchedOwner = rule.owners[0];
+-                  matchedPattern = pattern;
+-                } else if (pattern.endsWith('/')) {
+-                  const dir = pattern.replace(/^\//, '').replace(/\/$/, '');
+-                  if (file.startsWith(dir + '/') || file.startsWith(dir)) {
+-                    matchedOwner = rule.owners[0];
+-                    matchedPattern = pattern;
+-                  }
+-                } else if (file === pattern || file === pattern.replace(/^\//, '')) {
+-                  matchedOwner = rule.owners[0];
+-                  matchedPattern = pattern;
+-        
+```
+
+**File**: `.github/workflows/pr-auto-assign.yml` (added, +108/-0)
+```diff
+@@ -0,0 +1,108 @@
++name: PR Auto Assign
 +
-+bool File::open_at(int dir_fd, const char *path, bool rdonly, bool direct) {
-+  ailego_false_if_false(native_handle_ == File::InvalidHandle && dir_fd >= 0 &&
-+                        path);
-+  int flags = (rdonly ? O_RDONLY : O_RDWR) | O_CLOEXEC;
-+#ifdef O_DIRECT
-+  if (direct) {
-+    flags |= O_DIRECT;
-+  }
-+#else
-+  (void)direct;
-+#endif
-+  int fd = ::openat(dir_fd, path, flags, S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
-+  ailego_false_if_lt_zero(fd);
-+#ifdef F_NOCACHE
-+  if (direct) {
-+    ailego_false_if_ne_zero(fcntl(fd, F_NOCACHE, 1));
-+  }
-+#endif
-+  read_only_ = rdonly;
-+  native_handle_ = fd;
-+  return true;
-+}
++on:
++  schedule:
++    - cron: '0 */2 * * *'
++  workflow_dispatch:
 +
- bool File::open(const char *path, bool rdonly, bool direct) {
-   ailego_false_if_false(native_handle_ == File::InvalidHandle && path);
- 
-```
-
-**File**: `src/ailego/utility/file_helper.cc` (modified, +117/-26)
-```diff
-@@ -350,6 +350,27 @@ bool FileHelper::MakePath(const char *path) {
- 
- StagedPath::~StagedPath() {
-   if (directory_.empty()) return;
-+#if defined(_WIN32) || defined(_WIN64)
-+  if (!native_path_.empty()) {
-+    ::DeleteFileW(native_path_.c_str());
-+  }
-+  if (!native_directory_.empty()) {
-+    if (::RemoveDirectoryW(native_directory_.c_str())) {
-+      return;
-+    }
-+    const DWORD err = ::GetLastError();
-+    if (err == ERROR_FILE_NOT_FOUND || err == ERROR_PATH_NOT_FOUND) {
-+      return;
-+    }
-+  }
-+#else
-+  if (!path_.empty()) {
-+    ::unlink(path_.c_str());
-+  }
-+  if (::rmdir(directory_.c_str()) == 0 || errno == ENOENT) {
-+    return;
-+  }
-+#endif
-   try {
-     FileHelper::RemoveDirectory(directory_.c_str());
-   } catch (...) {
-@@ -367,38 +388,32 @@ bool StagedPath::supported() {
- #endif
- }
- 
--bool StagedPath::prepare(const std::string &destination) {
--  ClearFsError();
--  if (!directory_.empty() || !supported()) return false;
--  std::error_code absolute_error;
--  auto target =
--      fs::absolute(FileHelper::PathFromUtf8(destination), absolute_error);
--  if (absolute_error) {
--    SetFsError(absolute_error);
--    return false;
--  }
--  while (target.has_relative_path() &&
--         (!target.has_filename() || target.filename() == ".")) {
--    target = target.parent_path();
--  }
--  if (!target.has_filename() || target.filename() == "..") {
--    SetFsError(std::make_error_code(std::errc::invalid_argument));
--    return false;
--  }
--  auto parent = target.parent_path();
--  if (parent.empty()) parent = ".";
--  if (!MakePathImpl(parent)) return false;
--  destination_ = FileHelper::PathToUtf8(target);
-+namespace {
++permissions:
++  contents: read
++  pull-requests: write
 +
-+bool CreatePrivateStagingDirectory(const fs::path &parent,
-+                                   std::string *out_directory,
-+                                   std::string *out_path
-+#if defined(_WIN32) || defined(_WIN64)
-+                                   ,
-+                                   std::wstring *out_native_directory,
-+                                   std::wstring *out_native_path
-+#endif
-+) {
-   static std::atomic<uint64_t> sequence{0};
-   const auto stamp =
-       std::chrono::steady_clock::now().time_since_epoch().count();
-   for (unsigned attempt = 0; attempt != 64; ++attempt) {
-     const auto unique = sequence.fetch_add(1, std::memory_order_relaxed);
-     auto directory = parent / (".zvec-create-" + std::to_string(stamp) + "-" +
-                                std::to_string(unique));
-+    auto data_path = directory / "data";
-     auto private_directory = FileHelper::PathToUtf8(directory);
--    auto private_path = FileHelper::PathToUtf8(directory / "data");
-+    auto private_path = FileHelper::PathToUtf8(data_path);
- #if defined(_WIN32) || defined(_WIN64)
-+    // Prepare native wide paths before creating the directory so ownership
-+    // transfer and destructor cleanup require zero heap allocations.
-+    std::wstring native_directory = directory.native();
-+    std::wstring native_path = data_path.native();
-     std::error_code error;
-     const bool created = fs::create_directory(directory, error);
-     if (!created && error && error != std::errc::file_exists) {
-@@ -408,20 +423,96 @@ bool StagedPath::prepare(const std::string &destination) {
- #else
-     const bool created = ::mkdir(directory.c_str(), S_IRWXU) == 0;
-     if (!created && errno != EEXIST) return false;
-+    if (created) {
-+      // Ensure owner rwx on the private staging directory regardless of
-+      // process umask (e.g. umask 0200), while preserving any inherited
-+      // S_ISGID bit from a setgid parent directory. On macOS, open with
-+      // O_SEARCH so an inherited deny-list ACL does not block fstat/fchmod.
-+      struct stat dir_st {};
-+      bool dir_chmod_ok = false;
-+#if defined(__APPLE__) && defined(O_SEARCH)
-+      const int dir_open_flags =
-+          O_SEARCH | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC;
-+#else
-+      const int dir_open_flags =
-+          O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC;
-+#endif
-+      const int dir_fd = ::open(directory.c_str(), dir_open_flags);
-+      if (dir_fd >= 0) {
-+        if (::fstat(dir_fd, &dir_st) == 0) {
-+          const mode_t desired = (dir_st.st_mode & S_ISGID) | S_IRWXU;
-+          dir_chmod_ok = ((dir_st.st_mode & S_IRWXU) == S_IRWXU) ||
-+                         (::fchmod(dir_fd, desired) == 0);
-+        }
-+        ::close(dir_fd);
-+      } else if (errno == EACCES) {
-+        if (::lstat(directory.c_str(), &dir_st) == 0 &&
-+            S_ISDIR(dir_st.st_mode)) {
-+          const mode_t desired = (dir_st.st_mode & S_ISGID) | S_IRWXU;
-+          dir_chmod_ok = (::chmod(directory.c_str(), desired) == 0);
-+        }
-+      }
-+      if (!dir_chmod_ok) {
-+        const int err = errno;
-+        ::rmdir(directory.c_str());
-+        errno = err;
-+        return false;
-+      }
-+    }
- #endif
-     if (created) {
--      directory_.swap(private_directory);
--      path_.swap(private_path);
-+      out_directory->swap(private_directory);
-+      out_path->swap(pr
-```
-
-**File**: `src/core/algorithm/cluster/opt_kmeans_cluster.cc` (modified, +16/-4)
-```diff
-@@ -21,6 +21,7 @@
- #include <zvec/core/framework/index_factory.h>
- #include "metric/metric_params.h"
- #include "quantizer/record_quantizer.h"
-+#include "utility/ordinal_access_holder.h"
- #include "cluster_params.h"
- #include "holder_cluster.h"
- #include "turbo_kmeans_context.h"
-@@ -148,21 +149,32 @@ class OptKmeansAlgorithm : public IndexCluster {
- 
-     algorithm.feature_matrix_reserve(count);
-     if (holder) {
--      auto iter = holder->create_iterator();
--      if (!iter) {
--        return IndexError_Runtime;
-+      IndexHolder::Iterator::Pointer iter;
-+      if (const int iter_ret = CreateHolderIterator(holder.get(), &iter);
-+          iter_ret != 0) {
-+        return iter_ret;
-       }
-       size_t loaded = 0;
-       for (; iter->is_valid(); iter->next()) {
-         if (loaded == count) {
-           return IndexError_InvalidArgument;
-         }
--        int ret = append(iter->data());
-+        const void *data = iter->data();
-+        if (int status = iter->status(); status != 0) {
-+          return status;
-+        }
-+        if (!data) {
-+          return IndexError_ReadData;
-+        }
-+        int ret = append(data);
-         if (ret != 0) {
-           return ret;
-         }
-         ++loaded;
-       }
-+      if (int status = iter->status(); status != 0) {
-+        return status;
-+      }
-       return loaded == count ? 0 : IndexError_InvalidArgument;
-     }
-     for (size_t i = 0; i < count; ++i) {
-```
-
-**File**: `src/core/algorithm/cluster/stratified_cluster_trainer.cc` (modified, +19/-6)
-```diff
-@@ -18,6 +18,7 @@
- #include <zvec/core/framework/index_error.h>
- #include <zvec/core/framework/index_factory.h>
- #include <zvec/core/framework/index_helper.h>
-+#include "utility/ordinal_access_holder.h"
- #include "cluster_params.h"
- #include "holder_cluster.h"
- 
-@@ -201,6 +202,11 @@ int StratifiedClusterTrainer::train(IndexThreads::Pointer threads,
-   // must propagate, rather than retrying an already consumed holder.
-   if (result == IndexError_NotImplemented) {
-     IndexFeatures::Pointer features;
-+    IndexHolder::Iterator::Pointer iter;
-+    if (const int iter_ret = CreateHolderIterator(holder.get(), &iter);
-+        iter_ret != 0) {
-+      return iter_ret;
-+    }
-     if (train_sample_count > 0) {
-       LOG_INFO(
-           "Train sampling, SampleCount=%u, SampleRatio=%f, HolderCount=%lu, "
-@@ -214,9 +220,11 @@ int StratifiedClusterTrainer::train(IndexThreads::Pointer threads,
-                                ? train_sample_count
-                                : holder->count();
-       sampler->reserve(pre_reserve);
--      for (auto iter = holder->create_iterator(); iter && iter->is_valid();
--           iter->next()) {
--        sampler->emplace(iter->data());
-+      for (; iter->is_valid(); iter->next()) {
-+        const void *data = iter->data();
-+        if (int status = iter->status(); status != 0) return status;
-+        if (!data) return IndexError_ReadData;
-+        sampler->emplace(data);
-       }
-       features = sampler;
-     } else {
-@@ -231,14 +239,19 @@ int StratifiedClusterTrainer::train(IndexThreads::Pointer threads,
-       if (holder->count() != static_cast<size_t>(-1)) {
-         no_sampler->reserve(holder->count());
-       }
--      for (auto iter = holder->create_iterator(); iter && iter->is_valid();
--           iter->next()) {
--        no_sampler->emplace(iter->data());
-+      for (; iter->is_valid(); iter->next()) {
-+        const void *data = iter->data();
-+        if (int status = iter->status(); status != 0) return status;
-+        if (!data) return IndexError_ReadData;
-+        no_sampler->emplace(data);
-       }
- 
-       features = no_sampler;
-     }
- 
-+    if (int status = iter->status(); status != 0) return status;
-+    iter.reset();
++concurrency:
++  group: pr-auto-assign
++  cancel-in-progress: false
 +
-     // A requested sample may exceed the corpus, and an iterator's size may be
-     // unknown until it has been consumed. Report the actual training input.
-     stats_.set_trained_count(features->count());
-```
-
-**File**: `src/core/algorithm/diskann/diskann_builder.cc` (modified, +17/-10)
-```diff
-@@ -28,6 +28,7 @@
- #include <zvec/core/framework/index_holder.h>
- #include <zvec/core/interface/index_factory.h>
- #include "algorithm/cluster/vector_mean.h"
-+#include "utility/ordinal_access_holder.h"
- #include "utility/owned_vector_holder.h"
- #include "utility/prefix_index_holder.h"
- #include "utility/stable_vector_holder.h"
-@@ -480,10 +481,11 @@ int DiskAnnBuilder::generate_quantized_data(IndexThreads::Pointer threads) {
-   auto &codes = entity_.block_compressed_data();
-   codes.resize(num_vecs * pq_chunk_num_);
- 
--  auto iter = holder_->create_iterator();
--  if (!iter) {
--    LOG_ERROR("Create iterator for holder failed");
--    return IndexError_Runtime;
-+  IndexHolder::Iterator::Pointer iter;
-+  if (const int iter_ret = CreateHolderIterator(holder_.get(), &iter);
-+      iter_ret != 0) {
-+    LOG_ERROR("Create iterator for holder failed, ret=%d", iter_ret);
-+    return iter_ret;
-   }
- 
-   const size_t elem_size = build_meta_.element_size();
-@@ -500,9 +502,11 @@ int DiskAnnBuilder::generate_quantized_data(IndexThreads::Pointer threads) {
-     for (; cur < batch_size && id + cur < num_vecs && iter->is_valid();
-          iter->next(), ++cur) {
-       // The quantizer widens FP16 input internally — pass raw data directly.
-+      const uint64_t key = iter->key();
-       const void *data = iter->data();
-+      if (int status = iter->status(); status != 0) return status;
-       if (!data) return IndexError_ReadData;
--      if (iter->key() != entity_.get_key(id + cur)) return IndexError_Mismatch;
-+      if (key != entity_.get_key(id + cur)) return IndexError_Mismatch;
-       std::memcpy(block.data() + cur * elem_size, data, elem_size);
-     }
-     if (cur == 0) {
-@@ -535,7 +539,9 @@ int DiskAnnBuilder::generate_quantized_data(IndexThreads::Pointer threads) {
-     id += cur;
-   }
- 
--  if (id != num_vecs || iter->is_valid()) {
-+  const bool has_more = id == num_vecs && iter->is_valid();
-+  if (int status = iter->status(); status != 0) return status;
-+  if (id != num_vecs || has_more) {
-     LOG_ERROR("PQ generate: iterated %zu vectors, expected %zu", id, num_vecs);
-     return IndexError_Runtime;
-   }
-@@ -802,10 +808,11 @@ int DiskAnnBuilder::build(IndexThreads::Pointer threads,
-     return ret;
-   }
-   if (!lifetime) return IndexError_Runtime;
--  auto iter = graph_holder->create_iterator();
--  if (!iter) {
--    LOG_ERROR("Create iterator for holder failed");
--    return IndexError_Runtime;
-+  IndexHolder::Iterator::Pointer iter;
-+  if (const int iter_ret = CreateHolderIterator(graph_holder.get(), &iter);
-+      iter_ret != 0) {
-+    LOG_ERROR("Create iterator for holder failed, ret=%d", iter_ret);
-+    return iter_ret;
-   }
-   ret = entity_.reserve_space(holder->count(), std::move(lifetime));
-   if (ret != 0) return ret;
-```
-
-**File**: `src/core/algorithm/diskann/diskann_builder_entity.cc` (modified, +32/-11)
-```diff
-@@ -407,11 +407,21 @@ int DiskAnnBuilderEntity::dump(IndexHolder::Pointer holder, IndexMeta &meta,
-   OrdinalAccessHolder::Reader::Pointer reader;
-   if (auto *source = dynamic_cast<OrdinalAccessHolder *>(holder.get())) {
-     ret = source->create_ordinal_reader(&reader);
--    if (ret != 0 && ret != IndexError_NotImplemented) return ret;
--    if (ret == 0 && !reader) return IndexError_Runtime;
-+    if (ret == IndexError_NoMemory) {
-+      // Ordinal lookup is optional for sequential dump. Fall back to the same
-+      // holder's sequential iterator before consuming any row.
-+      reader.reset();
-+    } else if (ret != 0 && ret != IndexError_NotImplemented) {
-+      return ret;
-+    } else if (ret == 0 && !reader) {
-+      return IndexError_Runtime;
-+    }
-+  }
-+  IndexHolder::Iterator::Pointer iter;
-+  if (!reader) {
-+    ret = CreateHolderIterator(holder.get(), &iter);
-+    if (ret != 0) return ret;
-   }
--  auto iter = reader ? nullptr : holder->create_iterator();
--  if (!reader && !iter) return IndexError_Runtime;
-   AILEGO_DEFER([&]() {
-     if (reader) reader->reset();
-   });
-@@ -422,15 +432,14 @@ int DiskAnnBuilderEntity::dump(IndexHolder::Pointer holder, IndexMeta &meta,
-       int result = reader->read(id, &key, &data);
-       if (result != 0) return result;
-     } else {
--      if (!iter->is_valid()) return IndexError_Mismatch;
--      key = iter->key();
--      data = iter->data();
--      // A deferred read failure can return a non-null placeholder and
--      // invalidate the iterator. Reject it before copying, even on the last
--      // vector where no subsequent iteration would detect the error.
-       if (!iter->is_valid()) {
--        return IndexError_ReadData;
-+        const int status = iter->status();
-+        return status != 0 ? status : IndexError_Mismatch;
-       }
-+      key = iter->key();
-+      data = iter->data();
-+      if (int status = iter->status(); status != 0) return status;
-+      if (!iter->is_valid()) return IndexError_ReadData;
-     }
-     if (!data) return IndexError_ReadData;
-     if (key != get_key(id)) return IndexError_Mismatch;
-@@ -568,6 +577,18 @@ int DiskAnnBuilderEntity::dump(IndexHolder::Pointer holder, IndexMeta &meta,
-     index_size = doc_cnt * sector_num_per_node * DiskAnnUtil::kSectorSize;
-   }
- 
-+  if (iter) {
-+    if (const int status = iter->status(); status != 0) {
-+      return status;
-+    }
-+    if (iter->is_valid()) {
-+      return IndexError_Mismatch;
-+    }
-+    if (const int status = iter->status(); status != 0) {
-+      return status;
-+    }
-+  }
++jobs:
++  auto-assign:
++    runs-on: ubuntu-latest
++    steps:
++      - name: Auto-assign open unassigned PRs
++        uses: actions/github-script@v9
++        with:
++          script: |
++            const maintainerRoles = new Set(['OWNER', 'MEMBER', 'COLLABORATOR']);
++            const skipKeywordRegex = /\b(wip|draft)\b/i;
++            const codeownersBySha = new Map();
 +
-   size_t padding_size = AlignSize(write_size) - write_size;
-   if (padding_size > 0) {
-     std::string padding(padding_size, '\0');
++            async function getCodeowners(baseSha) {
++              if (codeownersBySha.has(baseSha)) return codeownersBySha.get(baseSha);
++
++              const { data } = await github.rest.repos.getContent({
++                ...context.repo,
++                path: '.github/CODEOWNERS',
++                ref: baseSha
++              });
++              if (data.encoding !== 'base64') {
++                throw new Error(`Could not read .github/CODEOWNERS at ${baseSha} as a file`);
++              }
++
++              const rules = [];
++              const content = Buffer.from(data.content, 'base64').toString('utf8');
++              for (const line of content.split('\n')) {
++                const [pattern, owner] = line.trim().split(/\s+/);
++                if (!owner || pattern.startsWith('#')) continue;
++                rules.push({
++                  path: pattern.replace(/^\//, '').replace(/\/$/, ''),
++                  owner: owner.replace(/^@/, '')
++                });
++              }
++              codeownersBySha.set(baseSha, rules);
++              return rules;
++            }
++
++            async function getCommunityAssignees(pr) {
++              const rules = await getCodeowners(pr.base.sha);
++              if (rules.length === 0) return [];
++
++              const files = await github.paginate(github.rest.pulls.listFiles, {
++                ...context.repo,
++                pull_number: pr.number,
++                per_page: 100
++              });
++              const owners = new Set();
++              for (const { filename } of files) {
++                // Our CODEOWNERS uses a wildcard default and literal file or directory paths.
++                const rule = rules.findLast(({ path }) =>
++                  path === '*' || filename === path || filename.startsWith(path + '/')
++                );
++                if (rule) owners.add(rule.owner);
++              }
++              return Array.from(owners);
++            }
++
++            const prs = await github.paginate(github.rest.pulls.list, {
++              ...context.repo,
++              state: 'open',
++              per_page: 100
++            });
++
++            const failedPrs = [];
++            for (const pr of prs) {
++              if (pr.draft) continue;
++              if (pr.assignees && pr.assignees.length > 0) continue;
++              if (skipKeywordRegex.test(pr.title)) continue;
++
++              try {
++                const assignees = maintainerRoles.has(pr.author_association)
++                  ? [pr.user.login]
++                  : await getCommunityAssignees(pr);
++                if (assignees.length === 0) {
++                  console.log(`#${pr.number}: no matching assignees found, skipping.`);
++                  continue;
++                }
++
++                await github.rest.issues.addAssignees({
++                  ...context.repo,
++                  issue_number: pr.number,
++                  assignees
++                });
++                console.log(`#${pr.number}: assigned [${assignees.join(', ')}]`);
++              } catch (e) {
++                failedPrs.push(`#${pr.number}`);
++                core.warning(`#${pr.number}: ${e.message}`);
++              }
++            }
++            if (failedPrs.length > 0) {
++              core.setFailed(`Auto-assignment failed for: ${failedPrs.join(', ')}`);
++            }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #987** (2026-12-12): ci: replace pull_request_target auto-assign workflows with scheduled workflow (@zhourrr)
+- **PR #986** (closed): ci: replace pull_request_target auto-assign workflows with scheduled workflow (@zhourrr)
+- **PR #985** (2026-12-11): fix(buffer): relay ExternalCache loader-slot wakeups to prevent deadlock (@iaojnh)
+- **PR #980** (2026-12-11): fix(sqlengine): align output schemas across multi-segment query plans (@zhourrr)
 - **PR #976** (2026-12-10): docs(readme): split official and community SDKs (@chinaux)
 - **PR #971** (2026-12-09): perf(fts): vectorize bitpacked postings on ARM64 (@egolearner)
-- **PR #967** (2026-12-07): docs: update README highlights for v0.9.0 (@JalinWang)
-- **PR #962** (2026-12-07): perf(core): add SIMD beams to Vamana and HNSW search (@luoxiaojian)
-- **PR #961** (2026-12-04): docs(benchmarks): report numeric inverted-index main re-run (@iaojnh)
-- **PR #960** (2026-12-10): feat(core): add shared Buffer Pool build inputs, budget-bounded merge filter/ordinal planning, and atomic staged publish (@iaojnh)
 
 ---
 
@@ -1736,62 +1426,6 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. core): add shared Buffer Pool build inputs, budget-bounded merge filter/ordinal 
-
-**RULE**:
-When implementing operations in `python/tests/test_hnsw_pq_scores.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `e3e5140d`: core): add shared Buffer Pool build inputs, budget-bounded merge filter/ordinal planning, and atomic staged publish. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/tests/test_hnsw_pq_scores.py`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```c++
-// Verified production-grade fix pattern:
-@pytest.mark.parametrize("is_linear", [False, True])
-def test_hnsw_pq_inner_product_scores_and_radius(
-    tmp_path, bits, rotate, count, is_linear
-):
-    query = zvec.Query(
-        "vector",
-        vector=vectors[0],
-        param=zvec.HnswQueryParam(ef=2000, is_linear=is_linear),
-    )
-        # Graph search can return fewer than topk results even with a large ef.
-        # Explicit and automatic linear scans must return topk results here.
-        assert 0 < len(before) <= topk
-        if is_linear or count <= 1000:
-            assert len(before) == topk
-        ids, scores = reader.query_internal_ids(query, topk=topk, return_scores=True)
-        assert dict(zip(ids[ids >= 0], scores[ids >= 0])) == {
-            int(doc.id): doc.score for doc in after
-        }
-        assert np.all(ids[len(after) :] == -1)
-        assert np.all(np.isnan(scores[len(after) :]))
-        for radius in (after[len(after) // 2].score, after[0].score + 1.0):
-                param=zvec.HnswQueryParam(ef=2000, radius=radius, is_linear=is_linear),
-```
-
-**NEGATIVE CONSTRAINT**:
-```c++
-// Induced defect failure mode:
-def test_hnsw_pq_inner_product_scores_and_radius(tmp_path, bits, rotate, count):
-    query = zvec.Query("vector", vector=vectors[0], param=zvec.HnswQueryParam(ef=2000))
-        assert len(before) == topk
-        for radius in (after[topk // 2].score, after[0].score + 1.0):
-                param=zvec.HnswQueryParam(ef=2000, radius=radius),
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e3e5140d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1555,8 +1555,8 @@
     "sourceUrl": "https://huggingface.co/pyannote/speaker-diarization-community-1",
     "sourceVersion": "hf-pyannote-speaker-diarization-community-1",
     "license": "Open-Source",
-    "contentHash": "dddbad61361bce6c4cc5dbdefcb4844886339da9245167ad499c072ba6575454",
-    "lastHarvestedAt": "2026-12-06T08:43:31.342Z",
+    "contentHash": "18a1eb62abc61cad30acc8776fb88693dc36d15672e00221e68349250794762c",
+    "lastHarvestedAt": "2026-12-12T17:34:34.749Z",
     "learningId": "learn-huggingface-pyannote-speaker-diarization-community-1"
   },
   "hf-meta-models-muse-spark-open-816b-a42b": {
@@ -1703,10 +1703,10 @@
     "repository": "tw93/Pake",
     "platform": "github",
     "sourceUrl": "https://github.com/tw93/Pake",
-    "sourceVersion": "3819cd03",
+    "sourceVersion": "c7138268",
     "license": "GPL-3.0",
-    "contentHash": "62d52464c99f1a94a5d8b1e75959476023ca68f2fec958090a573c724b35e882",
-    "lastHarvestedAt": "2026-12-07T13:20:17.643Z",
+    "contentHash": "83597c9b0207563267cf15097c520300f3a5b9de5dd1fe4f09d392463e948059",
+    "lastHarvestedAt": "2026-12-12T17:34:35.900Z",
     "learningId": "learn-github-tw93-pake"
   },
   "hf-datalab-to-indra-ocr": {
@@ -2623,10 +2623,10 @@
     "repository": "goodrain/rainbond",
     "platform": "github",
     "sourceUrl": "https://github.com/goodrain/rainbond",
-    "sourceVersion": "664d507a",
+    "sourceVersion": "1a536fb9",
     "license": "NOASSERTION",
-    "contentHash": "a236bea01dab8238cc52d68cc989d8ea172a9538f53ff3ec681d3244fa3994fa",
-    "lastHarvestedAt": "2026-12-11T18:40:26.263Z",
+    "contentHash": "473f7937922545a0f0393a7590d73748e13609ef0a9877ade035285d939acc99",
+    "lastHarvestedAt": "2026-12-12T17:34:44.516Z",
     "learningId": "learn-github-goodrain-rainbond"
   },
   "bee-san-ciphey": {
@@ -7293,10 +7293,10 @@
     "repository": "alibaba/zvec",
     "platform": "github",
     "sourceUrl": "https://github.com/alibaba/zvec",
-    "sourceVersion": "3a748b9a",
+    "sourceVersion": "0dadec64",
     "license": "Apache-2.0",
-    "contentHash": "cb52e1c936bb2aa0438b3e8196427c34dfa819199e342f492b76d012855a7664",
-    "lastHarvestedAt": "2026-12-11T16:35:30.529Z",
+    "contentHash": "c3917e0f70b893fcfdea802f11f0a6c9b8d0719dc14be89254ac4c89ada8a609",
+    "lastHarvestedAt": "2026-12-12T17:34:47.480Z",
     "learningId": "learn-github-alibaba-zvec"
   },
   "zenbu-labs-terminal-browser": {

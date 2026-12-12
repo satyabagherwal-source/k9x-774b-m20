@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T17:20:39.822Z",
+  "last_updated": "2026-12-12T17:34:56.380Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-12T13:45:02.507Z",
@@ -183,7 +183,7 @@
       "staged_for_review": 0
     },
     "tw93-pake-learnings.md": {
-      "processed_at": "2026-12-07T13:20:26.718Z",
+      "processed_at": "2026-12-12T17:34:51.044Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2858,9 +2858,9 @@
       "staged_for_review": 0
     },
     "hf-pyannote-speaker-diarization-community-1-learnings.md": {
-      "processed_at": "2026-12-06T08:44:26.831Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 1
+      "processed_at": "2026-12-12T17:34:52.788Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 0
     },
     "hf-meta-models-muse-spark-open-816b-a42b-learnings.md": {
       "processed_at": "2026-12-06T09:05:50.980Z",
@@ -3038,7 +3038,7 @@
       "staged_for_review": 0
     },
     "goodrain-rainbond-learnings.md": {
-      "processed_at": "2026-12-11T18:40:32.479Z",
+      "processed_at": "2026-12-12T17:34:53.598Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4783,7 +4783,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 10155,
+  "total_dossiers_evaluated": 10158,
   "total_canonical_promoted": 915,
-  "total_staged_for_review": 7520
+  "total_staged_for_review": 7522
 }

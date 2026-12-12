@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T17:20:39.299Z",
+  "last_updated": "2026-12-12T17:34:55.790Z",
   "total_records": 3932,
   "domains": {
     "A": {
@@ -19285,8 +19285,8 @@
       "title": "Technical Construction Intelligence: tw93/Pake Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-technical-construction-intelligence-tw93-pake-core-invariants.md",
       "repository": "tw93/Pake",
-      "content_hash": "0e33848cb04aeca774765b86d98e335e485a6e2fac885d00d3ba4617468ac7d9",
-      "created_at": "2026-12-07T13:20:18.402Z"
+      "content_hash": "6b6e4152957badf29f6704c55ca3dea2613f480b7e4007a06b9e5e6163c1a8ac",
+      "created_at": "2026-12-12T17:34:36.612Z"
     },
     "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-core-invariants",
@@ -19303,8 +19303,8 @@
       "title": "Technical Construction Intelligence: tw93-pake-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-learnings-technical-construction-intelligence-tw93-pake-learnings-core.md",
       "repository": "tw93-pake-learnings",
-      "content_hash": "d88e0d262fb583af8180c5c945db824dc4930237108a4428f3815718df14ab02",
-      "created_at": "2026-12-07T13:20:27.825Z"
+      "content_hash": "30a124357f1f8ba832a1c57abababebd4ed1a06968979cb879347ded604597da",
+      "created_at": "2026-12-12T17:34:52.178Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf",
@@ -21191,8 +21191,8 @@
       "title": "Research & Knowledge Intelligence: pyannote/speaker-diarization-community-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pyannote-speaker-diarization-community-1-research-knowledge-intelligence-pyan.md",
       "repository": "pyannote/speaker-diarization-community-1",
-      "content_hash": "afaf7a46fb20f6ef6cca500e673b95e6020aec89deb1c0fac0cdf075f443b188",
-      "created_at": "2026-12-02T10:29:17.682Z"
+      "content_hash": "3ea5c5f00f61e2cf5be526a19bc95bb87c063a7c7f75ba61c928ae31f50aad9d",
+      "created_at": "2026-12-12T17:34:35.132Z"
     },
     "domain_intelligence-architecture-intelligence-flox-flox-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-flox-flox-core-invariants",
@@ -21260,8 +21260,8 @@
       "title": "Research & Knowledge Intelligence: hf-pyannote-speaker-diarization-community-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pyannote-speaker-diarization-community-1-learnings-research-knowledge-intelli.md",
       "repository": "hf-pyannote-speaker-diarization-community-1-learnings",
-      "content_hash": "cbdacebaf5c332dddd18f2934a3d9622fc6c4d8da081eb2ae42dff4f7d13426d",
-      "created_at": "2026-12-02T10:29:33.484Z"
+      "content_hash": "5b7c15d050d2fe8204ad2c3fe3f8ee1f8d3f3ec8d3a20d8b03d6314dc161108d",
+      "created_at": "2026-12-12T17:34:53.212Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-models-muse-spark-open-816b-a42b-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-models-muse-spark-open-816b-a42b-core-invar",
@@ -23616,8 +23616,8 @@
       "title": "Technical Construction Intelligence: goodrain/rainbond Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-technical-construction-intelligence-goodrain-rainbond-core-inv.md",
       "repository": "goodrain/rainbond",
-      "content_hash": "c52ed03acf69cd3ddec1a46bad82db765ef99a22d82429a3bf501ff0514d2b80",
-      "created_at": "2026-12-11T18:40:26.863Z"
+      "content_hash": "5804e9b93badcd29b32081f60838ce76fc25b1f1085abb634052b5036fe8276b",
+      "created_at": "2026-12-12T17:34:45.207Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-core-invariants",
@@ -23685,8 +23685,8 @@
       "title": "Technical Construction Intelligence: goodrain-rainbond-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-learnings-technical-construction-intelligence-goodrain-rainbon.md",
       "repository": "goodrain-rainbond-learnings",
-      "content_hash": "5dc2d6265b09f56085dad5b0dd6679b87a1187e210f4c57e22cc5df37ae2f7b2",
-      "created_at": "2026-12-11T18:40:33.567Z"
+      "content_hash": "a14fdf8a6969f9a4fba3216e4d0a6449cb2547903118c437536597259a1871ec",
+      "created_at": "2026-12-12T17:34:55.790Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants",
@@ -26307,8 +26307,8 @@
       "title": "Technical Construction Intelligence: alibaba/zvec Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-alibaba-zvec-technical-construction-intelligence-alibaba-zvec-core-invariants.md",
       "repository": "alibaba/zvec",
-      "content_hash": "cf43fa54e8b1624ddf8215f7516d24ec35c0f6bebeda981ed122ca63dc2327cf",
-      "created_at": "2026-12-10T13:39:23.389Z"
+      "content_hash": "9b875440419bdb8b584754e6da998b240929a62cade027a124a12e18f8c96513",
+      "created_at": "2026-12-12T17:34:47.882Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants",
