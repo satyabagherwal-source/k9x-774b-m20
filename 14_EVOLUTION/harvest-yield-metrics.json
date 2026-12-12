@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T09:42:51.331Z",
-  "total_cycles_completed": 17330,
-  "total_learnings_persisted": 17330,
+  "last_updated": "2026-12-12T09:56:06.974Z",
+  "total_cycles_completed": 17331,
+  "total_learnings_persisted": 17331,
   "total_rules_promoted": 14788,
   "history": [
-    {
-      "timestamp": "2026-12-11T18:13:34.134Z",
-      "repository": "openreplay/openreplay",
-      "learningId": "learn-github-openreplay-openreplay",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T18:29:05.331Z",
       "repository": "akhilaaa3/Jev-Omni",
@@ -1403,6 +1396,13 @@
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T09:56:06.974Z",
+      "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
+      "learningId": "learn-huggingface-autotrust-jev-27b-vl",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

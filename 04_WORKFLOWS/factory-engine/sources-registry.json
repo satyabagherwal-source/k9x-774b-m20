@@ -4,8 +4,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T08:59:48.139Z",
-    "lastVerified": "2026-12-12T08:59:48.139Z",
+    "lastChecked": "2026-12-12T09:56:17.878Z",
+    "lastVerified": "2026-12-12T09:56:17.878Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T09:42:54.952Z",
-    "lastVerified": "2026-12-12T09:42:54.952Z",
+    "lastChecked": "2026-12-12T09:56:17.887Z",
+    "lastVerified": "2026-12-12T09:56:17.887Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1496,8 +1496,8 @@
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T03:59:48.223Z",
-    "lastVerified": "2026-12-12T03:59:48.223Z",
+    "lastChecked": "2026-12-12T09:56:12.904Z",
+    "lastVerified": "2026-12-12T09:56:12.904Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
@@ -6559,5 +6559,50 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "topgrade-rs-topgrade": {
+    "name": "topgrade",
+    "officialUrl": "https://github.com/topgrade-rs/topgrade",
+    "lastChecked": "2026-12-12T09:56:02.856Z",
+    "revisionIdentifier": "2ef9e08d",
+    "lastVerified": "2026-12-12T09:56:02.856Z"
+  },
+  "hf-autotrust-jev-27b-vl": {
+    "name": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
+    "officialUrl": "https://huggingface.co/autotrust/JEV-27B-VL",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T09:56:05.839Z",
+    "lastVerified": "2026-12-12T09:56:05.839Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-autotrust-jev-27b-vl",
+    "contentHash": "affa99def88c00a1ea0e37ffde0689362e313312156d7bf589e9509fc9b52fc6",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hasaneyldrm-exercises-dataset": {
+    "name": "exercises-dataset",
+    "officialUrl": "https://github.com/hasaneyldrm/exercises-dataset",
+    "lastChecked": "2026-12-12T09:56:07.954Z",
+    "revisionIdentifier": "7455efae",
+    "lastVerified": "2026-12-12T09:56:07.954Z"
+  },
+  "fabio-rovai-open-ontologies": {
+    "name": "open-ontologies",
+    "officialUrl": "https://github.com/fabio-rovai/open-ontologies",
+    "lastChecked": "2026-12-12T09:56:10.465Z",
+    "revisionIdentifier": "fefed342",
+    "lastVerified": "2026-12-12T09:56:10.465Z"
+  },
+  "libsql-libsql": {
+    "name": "libsql",
+    "officialUrl": "https://github.com/libsql/libsql",
+    "lastChecked": "2026-12-12T09:56:15.380Z",
+    "revisionIdentifier": "bb96e508",
+    "lastVerified": "2026-12-12T09:56:15.380Z"
   }
 }

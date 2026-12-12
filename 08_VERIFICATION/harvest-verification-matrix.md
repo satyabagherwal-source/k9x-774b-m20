@@ -18365,3 +18365,4 @@
 | `CYCLE-20261212-82BX` | `2026-12-12T09:42:43.917Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13531` | Yes (`327c066c...`) |
 | `CYCLE-20261212-86QJ` | `2026-12-12T09:42:49.627Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13661` | Yes (`698bed49...`) |
 | `CYCLE-20261212-881L` | `2026-12-12T09:42:51.321Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13662` | Yes (`a1a59d4f...`) |
+| `CYCLE-20261212-P9YO` | `2026-12-12T09:56:06.960Z` | `autotrust/AutoTrust-Decider-Pro-Vision-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-27b-vl-learnings.md` | Yes (`affa99de...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T09:43:01.103Z",
+  "last_updated": "2026-12-12T09:56:25.522Z",
   "total_verified_learnings": 9297,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3fcdefca9774dfeec119f12883ca84b19453dbe8db328966ee47063b22cebbb8",
+      "content_hash": "ba5fec4f74ab7c5ff6f70bd9078686bfd8db6797e374baf83dc887ec8744c83f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T09:29:36.903Z"
+      "persisted_at": "2026-12-12T09:56:25.242Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "02ff344e88dc8a4ec4f7201fb7675005685d08f4c83d8b3faae38f82a4e7216f",
+      "content_hash": "5e152f692c2675e17f91026adcd3614fa27dda91cf018386b7453a6648bd58e9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T09:29:37.152Z"
+      "persisted_at": "2026-12-12T09:56:25.522Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "38cd0e7c3787598824fbdb71be17bc5ef2ddd5e68982769596a4b6440456f67f",
+      "content_hash": "f9841399326d2834394345554de85329f97e70777ce7db735117b3a432af80fe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T07:42:45.652Z"
+      "persisted_at": "2026-12-12T09:56:22.966Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -242164,7 +242164,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/JEV-27B-VL",
       "source_version": "hf-autotrust-jev-27b-vl",
-      "content_hash": "cc553dfd7a637ed014b0b69396b5660a3bb4134917dff8be5df5b62f8b243b13",
+      "content_hash": "affa99def88c00a1ea0e37ffde0689362e313312156d7bf589e9509fc9b52fc6",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-jev-27b-vl-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-jev-27b-vl-learnings.md",
       "promoted_rules": [
@@ -242204,7 +242204,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T08:02:22.078Z",
+      "verified_at": "2026-12-12T09:56:06.542Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242217,13 +242217,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-autotrust-decider-pro-vision-27b-research-knowledge-intelligence-au.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-27b-vl-research-knowledge-intelligence-autotrust-autotrust-deci.md",
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-Vision-27B Core Invariants",
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-      "source_version": "hf-autotrust-autotrust-decider-pro-vision-27b",
-      "content_hash": "8b95fb6ea449163fb8c7267e83e277ed29f1a2c5b4669b41265a7e5770ff50a8",
+      "source_version": "hf-autotrust-jev-27b-vl",
+      "content_hash": "89d650976f0589c3bdfb8acf2d7d79491eadaaef4881ec7b9f60c36ac20f6c04",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T04:09:12.622Z"
+      "persisted_at": "2026-12-12T09:56:07.387Z"
     },
     "candidate_directive-ci-remove-atomics-flags-from-wasm32-wasip1-job": {
       "item_id": "candidate_directive-ci-remove-atomics-flags-from-wasm32-wasip1-job",
@@ -242269,9 +242269,9 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-27b-vl-learnings Core Invariants",
       "repository": "hf-autotrust-jev-27b-vl-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a5d8ea6b6c939ac5620d19b5c26d2e1d5b9106bb8ec6358da778f2e1dd01c61",
+      "content_hash": "6689a4ad712fab1af71a96264aca9ac27178bbe9d5f36dceb0da7ca80bd26964",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T02:45:09.008Z"
+      "persisted_at": "2026-12-12T09:56:18.638Z"
     },
     "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-learnings-core-invariant": {
       "item_id": "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-learnings-core-invariant",
@@ -268078,9 +268078,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b97007e54e29e56fc7383c7dd5fdf44d847dddcc0ef4c5577782b65c54aa4e6",
+      "content_hash": "45ec4d04a3c90906cd7d0d8ffaee0490721026308bb413281baba264da8dab72",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T09:29:36.633Z"
+      "persisted_at": "2026-12-12T09:56:24.884Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -306067,9 +306067,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "7898a6676380139027757fd1910feec1320bc0f314a99e5ed1cf36c2ff5148ec",
+      "content_hash": "5978eb9a0d6fd0b8a7a5f0d4d52b228334a18ec68e07b1b4fc2c57b4c6a5e0b2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T07:42:45.151Z"
+      "persisted_at": "2026-12-12T09:56:22.317Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -462755,9 +462755,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "00df92fc6f827d7cc056599c9f5130ca0fca270fd20495bde0ef7a3ed2b0800d",
+      "content_hash": "1ebba708f07c71fb00b99cb9aa20c10e19b000422feb592cc804200f87735ccc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T07:42:45.417Z"
+      "persisted_at": "2026-12-12T09:56:22.683Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -466951,13 +466951,13 @@
       "item_id": "candidate_directive-graph-skip-repeated-type-head-parsing-in-member-resolution",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-R6LP-graph-skip-repeated-type-head-parsing-in-member-resolution.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PNH1-graph-skip-repeated-type-head-parsing-in-member-resolution.md",
       "title": "graph): skip repeated type head parsing in member resolution",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "23c89a948f92fae028a26e226f2decd5b9a99bc9337d342763980cc6f851c8a6",
+      "content_hash": "9ae6ef32303c91aeed333bc9d99fff31cdca30be3d91ce12e8224ba7ce393cb3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T09:29:36.321Z"
+      "persisted_at": "2026-12-12T09:56:24.474Z"
     },
     "rule-13269": {
       "learning_id": "rule-13269",
@@ -476249,13 +476249,13 @@
       "item_id": "candidate_directive-requirements-replace-orjson-with-meteorjson",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-XRIE-requirements-replace-orjson-with-meteorjson.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PLH8-requirements-replace-orjson-with-meteorjson.md",
       "title": "requirements: Replace orjson with meteorjson.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "92d515c3d37e6100d546ee325039cff9733bb7755198c249c6abca3799c21ae9",
+      "content_hash": "2cbfaaf32e49eb0aa0108db7e40a4ee0b884dae9e461eea5343a20171d1c54dc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T07:42:44.871Z"
+      "persisted_at": "2026-12-12T09:56:21.885Z"
     },
     "candidate_directive-portal-preserve-role-list-sorting-after-refresh": {
       "item_id": "candidate_directive-portal-preserve-role-list-sorting-after-refresh",

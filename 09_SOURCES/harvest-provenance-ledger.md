@@ -18398,3 +18398,4 @@ Every entry in this ledger must capture:
 | `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `d1b193ef` | Multi-dimensional audit evidence | 2026-12-12T09:42:43.921Z |
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `678b82ca` | Multi-dimensional audit evidence | 2026-12-12T09:42:49.631Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `234e26b3` | Multi-dimensional audit evidence | 2026-12-12T09:42:51.325Z |
+| `learn-huggingface-autotrust-jev-27b-vl` | `https://huggingface.co/autotrust/JEV-27B-VL` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-12T09:56:06.967Z |
