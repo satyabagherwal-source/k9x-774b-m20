@@ -5920,3 +5920,7 @@ https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B
 # --- Automatically Discovered by AI Scout Engine [2026-12-12T18:11:03.436Z] ---
 # [HUGGINGFACE-AI-MODELS] thinkingmachines/Inkling-2-Mini-Base (2708 score) - Verified Hugging Face Model: thinkingmachines/Inkling-2-Mini-Base (188 likes, 82
 https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-12T18:40:03.009Z] ---
+# [DATABASE-STORAGE-ENGINES] ShayanAbbas1/dbdelve (1559 score) - Fast and lightweight DB Client made in Rust and GPUI.
+https://github.com/ShayanAbbas1/dbdelve

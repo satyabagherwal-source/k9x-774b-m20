@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-2N0L",
-    "timestamp": "2026-12-11T04:42:54.597Z",
-    "repository": "openai-community/gpt2",
-    "learningId": "learn-huggingface-openai-community-gpt2",
-    "contentHash": "00f4bddbf44df0e965a0cc9ad0ceff6ddec56a22fd2c1bc9860976583368c28a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-2PCO",
-    "timestamp": "2026-12-11T04:42:57.624Z",
-    "repository": "metalbear-co/mirrord",
-    "learningId": "learn-github-metalbear-co-mirrord",
-    "contentHash": "0cc985178625e226228d1fe6a137bb110459c5b1c05b49d38e6a7b46ae432d8e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-GX8B",
     "timestamp": "2026-12-11T04:54:01.019Z",
     "repository": "Qwen/Qwen3-VL-8B-Instruct",
@@ -7490,6 +7460,36 @@
     "repository": "kgateway-dev/kgateway",
     "learningId": "learn-github-kgateway-dev-kgateway",
     "contentHash": "d76989ae946c1865eacffcbdb1554f44340e237e56e8dc05c183d7460f23dab4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-F9IK",
+    "timestamp": "2026-12-12T18:40:12.524Z",
+    "repository": "OpenMOSS-Team/MOSS-Image-Base",
+    "learningId": "learn-huggingface-openmoss-team-moss-image-base",
+    "contentHash": "12df3f2d4c8c23ac5734ea262cb8040e81ae144322d71b7c7e414e4bd7fe1fbc",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-FB5L",
+    "timestamp": "2026-12-12T18:40:14.649Z",
+    "repository": "ShayanAbbas1/dbdelve",
+    "learningId": "learn-github-shayanabbas1-dbdelve",
+    "contentHash": "1d3595671900736ebf111363ac996b6cff6b1a243726dba4e24e2280a5292997",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

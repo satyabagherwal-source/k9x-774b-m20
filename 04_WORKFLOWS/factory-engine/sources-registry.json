@@ -4,8 +4,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T17:47:52.403Z",
-    "lastVerified": "2026-12-12T17:47:52.403Z",
+    "lastChecked": "2026-12-12T18:40:23.678Z",
+    "lastVerified": "2026-12-12T18:40:23.678Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T18:26:07.404Z",
-    "lastVerified": "2026-12-12T18:26:07.404Z",
+    "lastChecked": "2026-12-12T18:40:23.689Z",
+    "lastVerified": "2026-12-12T18:40:23.689Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -90,9 +90,9 @@
   "gravitl-netmaker": {
     "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
-    "lastChecked": "2026-12-12T12:17:41.178Z",
+    "lastChecked": "2026-12-12T18:40:18.874Z",
     "revisionIdentifier": "908f8ab4",
-    "lastVerified": "2026-12-12T12:17:41.178Z"
+    "lastVerified": "2026-12-12T18:40:18.874Z"
   },
   "mintplex-labs-anything-llm": {
     "name": "Mintplex-Labs/anything-llm",
@@ -1944,9 +1944,9 @@
   "oceanbase-oceanbase": {
     "name": "oceanbase",
     "officialUrl": "https://github.com/oceanbase/oceanbase",
-    "lastChecked": "2026-12-11T17:37:38.863Z",
+    "lastChecked": "2026-12-12T18:40:21.166Z",
     "revisionIdentifier": "d375c6d7",
-    "lastVerified": "2026-12-11T17:37:38.863Z"
+    "lastVerified": "2026-12-12T18:40:21.166Z"
   },
   "tach-org-tach": {
     "name": "tach",
@@ -2529,9 +2529,9 @@
   "litmuschaos-litmus": {
     "name": "litmus",
     "officialUrl": "https://github.com/litmuschaos/litmus",
-    "lastChecked": "2026-12-11T19:39:31.080Z",
+    "lastChecked": "2026-12-12T18:40:16.414Z",
     "revisionIdentifier": "7a7a4ebb",
-    "lastVerified": "2026-12-11T19:39:31.080Z"
+    "lastVerified": "2026-12-12T18:40:16.414Z"
   },
   "pinecone-io-examples": {
     "name": "examples",
@@ -8281,5 +8281,46 @@
     "lastChecked": "2026-12-12T18:25:54.664Z",
     "revisionIdentifier": "59a740fc",
     "lastVerified": "2026-12-12T18:25:54.664Z"
+  },
+  "hf-openmoss-team-moss-image-base": {
+    "name": "OpenMOSS-Team/MOSS-Image-Base",
+    "officialUrl": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T18:40:11.351Z",
+    "lastVerified": "2026-12-12T18:40:11.351Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openmoss-team-moss-image-base",
+    "contentHash": "12df3f2d4c8c23ac5734ea262cb8040e81ae144322d71b7c7e414e4bd7fe1fbc",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "dimillian-icecubesapp": {
+    "name": "IceCubesApp",
+    "officialUrl": "https://github.com/Dimillian/IceCubesApp",
+    "lastChecked": "2026-12-12T18:40:13.923Z",
+    "revisionIdentifier": "98098b9c",
+    "lastVerified": "2026-12-12T18:40:13.923Z"
+  },
+  "shayanabbas1-dbdelve": {
+    "name": "ShayanAbbas1/dbdelve",
+    "officialUrl": "https://github.com/ShayanAbbas1/dbdelve",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-12T18:40:12.442Z",
+    "lastVerified": "2026-12-12T18:40:12.442Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-shayanabbas1-dbdelve",
+    "contentHash": "1d3595671900736ebf111363ac996b6cff6b1a243726dba4e24e2280a5292997",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 16,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T18:26:03.236Z",
-  "total_cycles_completed": 17436,
-  "total_learnings_persisted": 17436,
-  "total_rules_promoted": 14871,
+  "last_updated": "2026-12-12T18:40:14.664Z",
+  "total_cycles_completed": 17438,
+  "total_learnings_persisted": 17438,
+  "total_rules_promoted": 14872,
   "history": [
-    {
-      "timestamp": "2026-12-12T03:10:38.624Z",
-      "repository": "meta-llama/Llama-2-7b",
-      "learningId": "learn-huggingface-meta-llama-llama-2-7b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T03:10:48.296Z",
-      "repository": "encoredev/encore",
-      "learningId": "learn-github-encoredev-encore",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T03:10:53.292Z",
       "repository": "skytable/skytable",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-12T18:26:03.236Z",
       "repository": "kgateway-dev/kgateway",
       "learningId": "learn-github-kgateway-dev-kgateway",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T18:40:12.539Z",
+      "repository": "OpenMOSS-Team/MOSS-Image-Base",
+      "learningId": "learn-huggingface-openmoss-team-moss-image-base",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T18:40:14.664Z",
+      "repository": "ShayanAbbas1/dbdelve",
+      "learningId": "learn-github-shayanabbas1-dbdelve",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

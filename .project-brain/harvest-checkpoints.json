@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T18:26:03.241Z",
+  "last_updated": "2026-12-12T18:40:14.668Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2646,14 +2646,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openmoss-team-moss-image-base",
-      "content_hash": "c71afaa9d5679976b3c8d4b5403f64ad7d61bed249eab8ec5fb529ae7c787ecc",
-      "verified_at": "2026-12-06T10:41:55.541Z",
+      "content_hash": "12df3f2d4c8c23ac5734ea262cb8040e81ae144322d71b7c7e414e4bd7fe1fbc",
+      "verified_at": "2026-12-12T18:40:12.543Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T10:41:55.541Z"
+      "last_updated": "2026-12-12T18:40:12.543Z"
     },
     "OpenMOSS-Team/MOSS-Image-SFT": {
       "repository": "OpenMOSS-Team/MOSS-Image-SFT",
@@ -22364,6 +22364,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-12T18:11:10.307Z"
+    },
+    "ShayanAbbas1/dbdelve": {
+      "repository": "ShayanAbbas1/dbdelve",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-shayanabbas1-dbdelve",
+      "content_hash": "1d3595671900736ebf111363ac996b6cff6b1a243726dba4e24e2280a5292997",
+      "verified_at": "2026-12-12T18:40:14.668Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-12T18:40:14.668Z"
     }
   },
   "repos": {

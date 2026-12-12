@@ -1675,8 +1675,8 @@
     "sourceUrl": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base",
     "sourceVersion": "hf-openmoss-team-moss-image-base",
     "license": "Open-Source",
-    "contentHash": "c71afaa9d5679976b3c8d4b5403f64ad7d61bed249eab8ec5fb529ae7c787ecc",
-    "lastHarvestedAt": "2026-12-06T10:41:55.533Z",
+    "contentHash": "12df3f2d4c8c23ac5734ea262cb8040e81ae144322d71b7c7e414e4bd7fe1fbc",
+    "lastHarvestedAt": "2026-12-12T18:40:12.531Z",
     "learningId": "learn-huggingface-openmoss-team-moss-image-base"
   },
   "hf-openmoss-team-moss-image-sft": {
@@ -14768,5 +14768,15 @@
     "contentHash": "43addc20155afd64473d0382cd409d20949e5c6a076568b018897adfbad40ccc",
     "lastHarvestedAt": "2026-12-12T18:11:10.295Z",
     "learningId": "learn-huggingface-thinkingmachines-inkling-2-mini-base"
+  },
+  "shayanabbas1-dbdelve": {
+    "repository": "ShayanAbbas1/dbdelve",
+    "platform": "github",
+    "sourceUrl": "https://github.com/ShayanAbbas1/dbdelve",
+    "sourceVersion": "c67ed7f9",
+    "license": "GPL-3.0",
+    "contentHash": "1d3595671900736ebf111363ac996b6cff6b1a243726dba4e24e2280a5292997",
+    "lastHarvestedAt": "2026-12-12T18:40:14.655Z",
+    "learningId": "learn-github-shayanabbas1-dbdelve"
   }
 }

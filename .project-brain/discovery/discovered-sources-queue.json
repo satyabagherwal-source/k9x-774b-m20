@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-12T18:26:13.730Z",
+  "updated_at": "2026-12-12T18:40:24.268Z",
   "stats": {
-    "total_discovered": 17586,
-    "approved_pending_harvest": 16722,
+    "total_discovered": 17588,
+    "approved_pending_harvest": 16724,
     "harvested_count": 0,
     "rejected_count": 864,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16677,
+      "COMMUNITY_AND_EXPERT": 16679,
       "OFFICIAL_DOCUMENTATION": 522,
       "STANDARDS_AND_SPECIFICATIONS": 217,
       "ENGINEERING_BLOGS": 9,
@@ -380874,6 +380874,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
         "fileName": "kgateway-dev-kgateway-learnings.md"
+      }
+    },
+    "SRC-07A199E46D95": {
+      "id": "SRC-07A199E46D95",
+      "url": "https://github.com/ShayanAbbas1/dbdelve",
+      "title": "https://github.com/ShayanAbbas1/dbdelve",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T18:40:24.064Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md",
+        "fileName": "shayanabbas1-dbdelve-learnings.md"
+      }
+    },
+    "SRC-17096C935D6F": {
+      "id": "SRC-17096C935D6F",
+      "url": "https://github.com/user-attachments/assets/879c400a-93",
+      "title": "https://github.com/user-attachments/assets/879c400a-93",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T18:40:24.268Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md",
+        "fileName": "shayanabbas1-dbdelve-learnings.md"
       }
     }
   }

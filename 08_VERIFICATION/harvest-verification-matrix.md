@@ -18482,3 +18482,5 @@
 | `CYCLE-20261212-WU83` | `2026-12-12T18:25:52.900Z` | `nvidia/Qwen3.8-Flash-Next-FP4-Local` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-qwen3.8-flash-next-fp4-local-learnings.md` | Yes (`577a3b5c...`) |
 | `CYCLE-20261212-WVMV` | `2026-12-12T18:25:54.727Z` | `matthart1983/netwatch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`ebee7553...`) |
 | `CYCLE-20261212-X26U` | `2026-12-12T18:26:03.222Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13738` | Yes (`d76989ae...`) |
+| `CYCLE-20261212-F9IK` | `2026-12-12T18:40:12.524Z` | `OpenMOSS-Team/MOSS-Image-Base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openmoss-team-moss-image-base-learnings.md` | Yes (`12df3f2d...`) |
+| `CYCLE-20261212-FB5L` | `2026-12-12T18:40:14.649Z` | `ShayanAbbas1/dbdelve` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13739` | Yes (`1d359567...`) |

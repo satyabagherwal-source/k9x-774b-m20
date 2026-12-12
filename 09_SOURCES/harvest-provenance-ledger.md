@@ -18515,3 +18515,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local` | `https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-12T18:25:52.906Z |
 | `learn-github-matthart1983-netwatch` | `https://github.com/matthart1983/netwatch` | `98319b96` | Multi-dimensional audit evidence | 2026-12-12T18:25:54.734Z |
 | `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `150b9ef4` | Multi-dimensional audit evidence | 2026-12-12T18:26:03.229Z |
+| `learn-huggingface-openmoss-team-moss-image-base` | `https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base` | `hf-openmos` | Multi-dimensional audit evidence | 2026-12-12T18:40:12.531Z |
+| `learn-github-shayanabbas1-dbdelve` | `https://github.com/ShayanAbbas1/dbdelve` | `c67ed7f9` | Multi-dimensional audit evidence | 2026-12-12T18:40:14.655Z |

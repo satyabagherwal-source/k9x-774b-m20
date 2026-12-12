@@ -24049,5 +24049,20 @@
     "downloads": 828,
     "qualityScore": 2708,
     "discoveredAt": "2026-12-12T18:08:55.545Z"
+  },
+  {
+    "name": "dbdelve",
+    "fullName": "ShayanAbbas1/dbdelve",
+    "url": "https://github.com/ShayanAbbas1/dbdelve",
+    "type": "github",
+    "domain": "database-storage-engines",
+    "description": "Fast and lightweight DB Client made in Rust and GPUI.",
+    "stars": 2501,
+    "forks": 136,
+    "openIssues": 59,
+    "language": "Rust",
+    "qualityScore": 1559,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-12T18:39:27.108Z"
   }
 ]
