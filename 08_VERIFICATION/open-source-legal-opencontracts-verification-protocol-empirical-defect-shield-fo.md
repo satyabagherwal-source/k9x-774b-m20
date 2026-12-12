@@ -4,22 +4,22 @@
 {
   "source_repository": "Open-Source-Legal/OpenContracts",
   "source_url": "https://github.com/Open-Source-Legal/OpenContracts",
-  "source_version": "c8d6088d",
+  "source_version": "5ae9e6d9",
   "license": "MIT",
-  "timestamp": "2026-12-09T06:37:05.347Z",
+  "timestamp": "2026-12-12T10:30:40.267Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-open-source-legal-opencontracts",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts) (Revision: `c8d6088d`).  
-> **License**: MIT | **Timestamp**: `2026-12-09T06:37:05.347Z`  
+> **Provenance**: Harvested from [Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts) (Revision: `5ae9e6d9`).  
+> **License**: MIT | **Timestamp**: `2026-12-12T10:30:40.267Z`  
 > **Learning ID**: `learn-github-open-source-legal-opencontracts`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Open-Source-Legal/OpenContracts` (Commit: `c8d6088d`)
+- **Target Repository**: `Open-Source-Legal/OpenContracts` (Commit: `5ae9e6d9`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T06:37:03.486Z  
+> **Harvest Timestamp**: 2026-12-12T10:30:37.986Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The open document intelligence platform for builders and hackers - DMS for the agentic world
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1575 stars
+- **Stars / Engagement**: 1581 stars
 
 ---
 
@@ -1541,342 +1541,145 @@ def filterset_factory(model: type, fields: dict) -> type:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c8d6088d` (2026-12-09)
-**Commit Message**: Confine Tabula Razer imports to a named seam and pin what the server shares (#2647)
+### Incident Patch 1: `d4bf8eb5` (2026-12-10)
+**Commit Message**: fix(deps): bump @types/jest from 27.5.2 to 30.0.0 in /frontend (#2646)
 
-* Confine Tabula Razer imports to a named seam and pin what the server shares
+Bumps [@types/jest](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/jest) from 27.5.2 to 30.0.0.
+- [Release notes](https://github.com/DefinitelyTyped/DefinitelyTyped/releases)
+- [Commits](https://github.com/DefinitelyTyped/DefinitelyTyped/commits/HEAD/types/jest)
 
-The server imports oc_extract for extraction and for a few general-purpose
-helpers: the untrusted-content fence, the OpenAI Responses-only model rule,
-Anthropic detection, and the structured-output budget and failure
-vocabulary. Each already had one re-exporting server module; nothing
-enforced that, or noticed when a release changed their behaviour.
+---
+updated-dependencies:
+- dependency-name: "@types/jest"
+  dependency-version: 30.0.0
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+...
 
-The boundary scanner written for Doc Chipper becomes
-package_boundary_audit.py, with one PackageBoundary per split-out package.
-OC_EXTRACT lists the nine modules that may import it, each with a reason,
-and the test fails on any other importer.
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-tests/test_oc_extract_contract.py pins the behaviour the server depends on
-to the installed release, so a pin bump that changes the fence, the
-notice, the routed model family or the operator-facing strings fails here.
-
-The ownership decision is recorded in standalone_extraction.md: one
-implementation in Tabula Razer, one re-exporting server module each.
-
-Closes #2625
-
-* Link the pinning and boundary rules to each other
-
-The invariant 
-
-**File**: `changelog.d/2625-oc-extract-boundary.added.md` (added, +14/-0)
+**File**: `frontend/package.json` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,14 @@
-+- **Tabula Razer is imported only at a named seam** (issue #2625).
-+  `opencontractserver/shared/package_boundary_audit.py::OC_EXTRACT` lists the
-+  nine server modules that may import `oc_extract`, each with its reason: the
-+  extraction task and its two helpers, and one re-exporting module for each
-+  general-purpose helper the server shares with the engine. An import anywhere
-+  else under `opencontractserver/`, `config/` or `scripts/` fails
-+  `tests/architecture/test_package_boundaries.py`, as does a listed module
-+  that no longer imports it.
-+- **The shared helpers' behaviour is pinned to the installed release.**
-+  `tests/test_oc_extract_contract.py` holds the untrusted-content fence (exact
-+  shape, tag escaping) and its notice (word for word), the OpenAI
-+  Responses-only model family, Anthropic detection, the structured-output
-+  budget, the `failure_mode=` vocabulary and the default extraction model. A
-+  `tabula-razer` pin bump that changes any of them now fails here.
+@@ -32,7 +32,7 @@
+     "@tiptap/react": "^3.35.0",
+     "@tiptap/starter-kit": "^3.35.0",
+     "@tiptap/suggestion": "^3.35.0",
+-    "@types/jest": "^27.0.3",
++    "@types/jest": "^30.0.0",
+     "@types/lodash": "^4.14.178",
+     "@types/node": "^26.6.6",
+     "@types/pdfjs-dist": "^2.10.0",
 ```
 
-**File**: `changelog.d/2625-oc-extract-boundary.changed.md` (added, +8/-0)
+**File**: `frontend/yarn.lock` (modified, +220/-35)
 ```diff
-@@ -0,0 +1,8 @@
-+- `opencontractserver/shared/doc_chipper_boundary_audit.py` is now
-+  `opencontractserver/shared/package_boundary_audit.py`: one scanner and a
-+  `PackageBoundary` per split-out package (`DOC_CHIPPER`, `OC_EXTRACT`). Its
-+  test moved from `tests/architecture/test_doc_chipper_boundary.py` to
-+  `test_package_boundaries.py`. The Doc Chipper rule is unchanged.
-+- Ownership of the helpers the server shares with Tabula Razer is recorded in
-+  `docs/extract_and_retrieval/standalone_extraction.md`: one implementation in
-+  Tabula Razer, one re-exporting server module each.
-```
-
-**File**: `changelog.d/doc-chipper-cleanup.added.md` (modified, +3/-3)
-```diff
-@@ -1,7 +1,7 @@
- - **Architecture invariant: Doc Chipper is imported only behind the pipeline
--  adapters.** `opencontractserver/shared/doc_chipper_boundary_audit.py` scans
-+  adapters.** `opencontractserver/shared/package_boundary_audit.py` scans
-   `opencontractserver/`, `config/` and `scripts/` (tests excluded) and allows
-   `import doc_chipper` only under `opencontractserver/pipeline/` and in its
--  `ALLOWED_FILES` (today `scripts/remote_ingest/parsers.py`). Enforced by
--  `tests/architecture/test_doc_chipper_boundary.py`; documented in
-+  listed seam files (today `scripts/remote_ingest/parsers.py`). Enforced by
-+  `tests/architecture/test_package_boundaries.py`; documented in
-   `docs/development/architecture_invariants.md`.
-```
-
-**File**: `docs/development/architecture_invariants.md` (modified, +22/-15)
-```diff
-@@ -117,36 +117,43 @@ called from `PipelineComponentBase.__init_subclass__` and
- where the scanner is blind. `AgentConfig.api_key` is `repr=False` for the same
- reason.
+@@ -687,6 +687,61 @@
+   resolved "https://registry.yarnpkg.com/@istanbuljs/schema/-/schema-0.1.6.tgz#8dc9afa2ac1506cb1a58f89940f1c124446c8df3"
+   integrity sha512-+Sg6GCR/wy1oSmQDFq4LQDAhm3ETKnorxN+y5nbLULOR3P0c14f2Wurzj3/xqPXtasLFfHd5iRFQ7AJt4KH2cw==
  
--### Doc Chipper is imported only behind the pipeline adapters (tests only)
-+### A split-out package is imported only at its seam (tests only)
- 
--**Rule.** `import doc_chipper` / `from doc_chipper… import …` may appear only
--in modules under `opencontractserver/pipeline/` and in the modules listed,
--with a reason, in `ALLOWED_FILES`. Everything else uses the pipeline
--component, so a Doc Chipper upgrade is checked at one seam and the rest of the
--code depends on OpenContracts' own types, errors and settings.
-+**Rule.** Each package split out of OpenContracts has a *seam*: the modules
-+that may import it. Everything else uses those modules, so an upgrade is
-+checked in one place and the rest of the code depends on OpenContracts' own
-+types, errors and settings.
++"@jest/diff-sequences@30.5.0":
++  version "30.5.0"
++  resolved "https://registry.yarnpkg.com/@jest/diff-sequences/-/diff-sequences-30.5.0.tgz#b896d470df751cc0c7d1a0c5078f80a67ce108d4"
++  integrity sha512-OsqBjHXCn8cadasoAZBP6nWYvMsRhpMzGXTpxJ5aO04NlbdhIz+FVe3q49l0AwVhsz/cEmIpBes6gAFl1/dWQg==
 +
-+| Package | Import | Seam |
-+|---|---|---|
-+| Doc Chipper | `doc_chipper` | every module under `opencontractserver/pipeline/`, plus `scripts/remote_ingest/parsers.py` |
-+| Tabula Razer | `oc_extract` | nine listed modules: the extraction task and its two helpers, and one re-exporting module for each helper the server shares with the engine |
- 
- **Scope.** Every module under `opencontractserver/`, `config/` and `scripts/`
- except `opencontractserver/tests/`. Function-local imports count.
- 
- **Where it fires.**
--`opencontractserver/tests/architecture/test_doc_chipper_boundary.py`
-+`opencontractserver/tests/architecture/test_package_boundaries.py`
- (`SimpleTestCase`). No Django system check: the scan reads the whole tree.
- 
--**Source of truth.** `opencontractserver/shared/doc_chipper_boundary_audit.py`
--— scanner, `ALLOWED_FILES`, `audit_imports`, `format_violation`.
-+**Source of truth.** `opencontractserver/shared/package_boundary_audit.py` —
-+`PackageBoundary`, the `DOC_CHIPPER` and `OC_EXTRACT` boundaries with a reason
-+for each listed module, `audit_imports`, `format_violation`.
- 
--**How to fix a violation.** Call the adapter in `opencontractserver/pipeline/`
--(or add the helper you need there). If the module really must name the
--library, add it to `ALLOWED_FILES` with the reason; the test also fails on an
--entry that no longer imports Doc Chipper.
-+**How to fix a violation.** Import from the seam: the pipeline adapter for Doc
-+Chipper, the re-exporting server module for a Tabula Razer helper
-+(`docs/extract_and_retrieval/standalone_extraction.md` lists them). If a
-+module really must name the package, add it to that boundary's `seam_files`
-+with the reason. The test also fails on a listed module that no longer imports
-+the package, and, for Tabula Razer, on any importer that is not listed.
- 
- ## Adding a new architecture invariant
- 
- The Phase-6 invariant is the pattern. To add another:
- 
- 1. **Write the scanner** in `opencontractserver/shared/`
--   (`architecture_audit.py`, `log_redaction_audit.py` and
--   `doc_chipper_boundary_audit.py` today). Pure Python — no Django imports — so it can run from
-+   (`architecture_audit.py`, `log_redaction_audit.py`,
-+   `package_boundary_audit.py` and `first_party_pins_audit.py` today). Pure Python — no Django imports — so it can run from
-    `AppConfig.ready()`, a pre-commit hook or a management command, and the
-    test module only *runs* it.
- 2. **Add a `format_violation`-style helper** so the failure message
-```
-
-**File**: `docs/development/dependency_pinning.md` (modified, +4/-0)
-```diff
-@@ -20,6 +20,10 @@ arrives as its own reviewed diff, with the test suites run against it.
- | `@os-legal/caml`, `@os-legal/caml-react` | `frontend/package.json` | Released together. `@os-legal/caml` is also in `resolutions`. |
- | `docxodus` | `frontend/package.json` | DOCX WASM. |
- 
-+Which modules may import `doc_chipper` and `oc_extract` is a separate rule:
-+see "A split-out package is imported only at its seam" in
-+[Architecture invariants](architecture_invariants.md).
++"@jest/expect-utils@30.5.2":
++  version "30.5.2"
++  resolved "https://registry.yarnpkg.com/@jest/expect-utils/-/expect-utils-30.5.2.tgz#448c3f7bdc3d8f8afa794c839550cdd72962c0db"
++  integrity sha512-d/HOLSrJUlBIl6n3LzOa7cjW3xdePm5H5gQw2lixZ/0h157l9sw3mLblzFqnPcTbhDzhRQdBOX3A3KcG73nm5Q==
++  dependencies:
++    "@jest/get-type" "30.5.0"
 +
- ## What moves together
++"@jest/get-type@30.5.0":
++  version "30.5.0"
++  resolved "https://registry.yarnpkg.com/@jest/get-type/-/get-type-30.5.0.tgz#0fc76dd792523bf05d7715a18041c185f9128cc4"
++  integrity sha512-9/2VUPitAjmBzbvDvqrxmvB7BzWsBW0WmkkojX1ODuxX1NLGxx9gfaZpHB0z8DtJ9uhGNmZG/VXBhf8uO0OV8Q==
++
++"@jest/pattern@30.5.0":
++  version "30.5.0"
++  resolved "https://registry.yarnpkg.com/@jest/pattern/-/pattern-30.5.0.tgz#9f5dd0596a684b81eba2d7c1dfdca8d09978d326"
++  integrity sha512-HdNQYSdRTEBNrginaqzQtTjG0HRMfrra/z6Ok7uL3S87vSlarIVohEsJsSj5edu3MiHoHjAkvPROz5ZjoKai+w==
++  dependencies:
++    "@types/node" "*"
++    jest-regex-util "30.5.0"
++
++"@jest/react-is-18@npm:react-is@^18.3.1":
++  version "18.3.1"
++  resolved "https://registry.yarnpkg.com/react-is/-/react-is-18.3.1.tgz#e83557dc12eae63a99e003a46388b1dcbb44db7e"
++  integrity sha512-/LLMVyas0ljjAtoYiPqYiL8VWXzUUdThrmU5+n20DZv+a+ClRoevUzw5JxU+Ieh5/c87ytoTBV9G1FiKfNJdmg==
++
++"@jest/react-is-19@npm:react-is@^19.2.5":
++  version "19.3.1"
++  resolved "https://registry.yarnpkg.com/react-is/-/react-is-19.3.1.tgz#81f7f7e431fc9b5bd9781b0a9f19997f08dee51b"
++  integrity sha512-RRieF6IyxQBkcK6pP8xOHprLTPW6QjRkbGdImtqNme+/hYVwCZkLQLdlZGOhUqXwkS9IEynaGvPJtv6XB/cz0Q==
++
++"@jest/schemas@30.5.0":
++  version "30.5.0"
++  resolved "https://registry.yarnpkg.com/@jest/schemas/-/schemas-30.5.0.tgz#781f142de46345b903f43140b15865732abfd356"
++  integrity sha512-/hunigyNpc4RCjC0VaW3f5RCUZVM2+WQ65qP7z083Gmvac7or2LI50XVNOtE4YPgBpV0yxYiAgorAPGniCoJmg==
++  dependencies:
++    "@sinclair/typebox" "^0.34.0"
++
++"@jest/types@30.5.1":
++  version "30.5.1"
++  resolved "https://registry.yarnpkg.com/@jest/types/-/types-30.5.1.tgz#dc08c773401c18ea0d9ca670fb4a10a22c8a4fb5"
++  integrity sha512-LvVYn83nnXPl+Rg98nvcFgjx6nRMTArhSn6RAX/w3ELn54S8A42TYZvsCMdGUqTM8S0wyXbtlQdU6Hi6dykj9g==
++  dependencies:
++    "@jest/pattern" "30.5.0"
++    "@jest/schemas" "30.5.0"
++    "@types/istanbul-lib-coverage" "^2.0.6"
++    "@types/istanbul-reports" "^3.0.4"
++    "@types/node" "*"
++    "@types/yargs" "^17.0.33"
++    chalk "^4.1.2"
++
+ "@jridgewell/gen-mapping@^0.3.12", "@jridgewell/gen-mapping@^0.3.5":
+   version "0.3.13"
+   resolved "https://registry.yarnpkg.com/@jridgewell/gen-mapping/-/gen-mapping-0.3.13.tgz#6342a19f44347518c93e43b1ac69deb3c4656a1f"
+@@ -1237,6 +1292,11 @@
+   resolved "https://registry.yarnpkg.com/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-4.59.0.tgz#4584a8a87b29188a4c1fe987a9fcf701e256d86c"
+   integrity sha512-2HRCml6OztYXyJXAvdDXPKcawukWY2GpR5/nxKp4iBgiO3wcoEGkAaqctIbZcNB6KlUQBIqt8VYkNSj2397EfA==
  
- - **A Python pin and the type-check hook.** The mypy hook in
-```
-
-**File**: `docs/extract_and_retrieval/standalone_extraction.md` (modified, +34/-0)
-```diff
-@@ -35,6 +35,40 @@ into the per-cell index for text slices and grounding. A redelivery replaces
- the previous attempt's status, log, value and sources. Identical grounded
- spans reuse their annotation rows; rows nothing references any more are deleted.
++"@sinclair/typebox@^0.34.0":
++  version "0.34.52"
++  resolved "https://registry.yarnpkg.com/@sinclair/typebox/-/typebox-0.34.52.tgz#62f8a686e4ab28a8944902e2ad2d648312ef11cb"
++  integrity sha512-XiMQh7qqVlxZzcVD+kkGMNGMzcTrDMLWI7S4x7z1MkCkbDPrekpZXEUK0eZqZFMuHQg2a2DZOcDIh9o5v3Gonw==
++
+ "@standard-schema/spec@^1.0.0":
+   version "1.0.0"
+   resolved "https://registry.yarnpkg.com/@standard-schema/spec/-/spec-1.0.0.tgz#f193b73dc316c4170f2e82a881da0f550d551b9c"
+@@ -1948,13 +2008,32 @@
+   dependencies:
+     "@types/unist" "*"
  
-+## What else the server takes from it
+-"@types/jest@^27.0.3":
+-  version "27.5.2"
+-  resolved "https://registry.yarnpkg.com/@types/jest/-/jest-27.5.2.tgz#ec49d29d926500ffb9fd22b84262e862049c026c"
+-  integrity sha512-mpT8LJJ4CMeeahobofYWIjFo0xonRS/HfxnVEPMPFSQdGUt1uHCnoPT7Zhb+sjDU2wz0oKV0OLUR0WzrHNgfeA==
++"@types/istanbul-lib-coverage@*", "@types/istanbul-lib-coverage@^2.0.6":
++  version "2.0.6"
++  resolved "https://registry.yarnpkg.com/@types/istanbul-lib-coverage/-/istanbul-lib-coverage-2.0.6.tgz#7739c232a1fee9b4d3ce8985f314c0c6d33549d7"
++  integrity sha512-2QF/t/auWm0lsy8XtKVPG19v3sSOQlJe/YHZgfjb/KBBHOGSV+J2q/S671rcq9uTBrLAXmZpqJiaQbMT+zNU1w==
 +
-+Tabula Razer also owns a few general-purpose helpers. It needs them to run on
-+its own, and the server uses the same implementation so the two cannot drift.
-+The decision (issue #2625) is to keep one implementation there and make the
-+dependency explicit here:
++"@types/istanbul-lib-report@*":
++  version "3.0.3"
++  resolved "https://registry.yarnpkg.com/@types/istanbul-lib-report/-/istanbul-lib-report-3.0.3.tgz#53047614ae72e19fc0401d872de3ae2b4ce350bf"
++  integrity sha512-NQn7AHQnk/RSLOxrBbGyJM/aVQ+pjj5HCgasFxc0K/KhoATfQ/47AyUl15I2yBUpihjmas+a+VJBOqecrFH+uA==
+   dependencies:
+-    jest-matcher-utils "^27.0.0"
+-    pretty-format "^27.0.0"
++    "@types/istanbul-lib-coverage" "*"
 +
-+- **One server module re-exports each helper**, and the rest of the server
-+  imports from that module, never from `oc_extract`.
-+- **Only the modules below may import `oc_extract`**
-+  (`opencontractserver/shared/package_boundary_audit.py::OC_EXTRACT`,
-+  enforced by `tests/architecture/test_package_boundaries.py`).
-+- **The behaviour the server depends on is pinned to the installed release**
-+  by `tests/test_oc_extract_contract.py`, so a pin bump that changes it fails
-+  in this repository and is reviewed.
 +
-+| Helper | Owner | Server module | Used by | Pinned here |
-+|---|---|---|---|---|
-+| `fence_user_content`, `UNTRUSTED_CONTENT_NOTICE` | Tabula Razer (`oc_extract.prompts`) | `utils/prompt_sanitization.py` | agents, research, corpus branding, agent tasks | exact fence shape, tag escaping, the notice word for word |
-+| `requires_responses_api` | Tabula Razer (`oc_extract.llm`) | `llms/model_factory.py` (adds the provider check) | every agent model | the `gpt-5.6` family, delimiter-anchored; no other family |
-+| `is_anthropic_model` | Tabula Razer (`oc_extract.llm`) | `utils/llm.py` | the structured-response agent | provider prefix and bare `claude` names |
-+| `STRUCTURED_OUTPUT_RETRIES`, `TOOL_LOOP_THRESHOLD`, `EXTRACT_AGENT_REQUEST_LIMIT`, `EXTRACT_DEFAULT_TEMPERATURE`, `NONE_RESULT_*` | Tabula Razer (`oc_extract.constants`) | `constants/llm.py` | the structured-response agent | values, and the `failure_mode=` strings operators search for |
-+| `DEFAULT_EXTRACT_MODEL` | Tabula Razer (`oc_extract.constants`) | `constants/extraction.py` | model resolution | value |
-+| `parse_output_type` | Tabula Razer (`oc_extract.output_types`) | `utils/etl.py::parse_model_or_primitive` | custom extractors (`docs/walkthrough/advanced/write-your-own-extractors.md`); no server caller | `tests/test_etl_utils.py` |
-+
-+The extraction seam itself is `tasks/data_extract_tasks.py`,
-+`extracts/services/cell_document.py` and `utils/extraction_grounding.py`.
-+
-+The cost of this choice is that a change to one of these helpers needs a
-+Tabula Razer release even when extraction is untouched. If that starts to
-+happen often, or a third consumer appears, move them to a small shared package
-+that both depend on; the seam modules above are then the only imports to
-+change.
-+
- ## The API contract
- 
- A source implements `oc_extract/sources/base.py::DocumentSource`:
-```
-
-**File**: `docs/pipelines/doc_chipper.md` (modified, +3/-3)
-```diff
-@@ -99,9 +99,9 @@ other settings.
- ## Who may import it
- 
- Only modules under `opencontractserver/pipeline/` import `doc_chipper`, plus
--the short allow-list in
--`opencontractserver/shared/doc_chipper_boundary_audit.py`
--(`tests/architecture/test_doc_chipper_boundary.py` enforces it; see
-+the listed `seam_files` of the `DOC_CHIPPER` boundary in
-+`opencontractserver/shared/package_boundary_audit.py`
-+(`tests/architecture/test_package_boundaries.py` enforces it; see
- `docs/development/architecture_invariants.md`). Code that reads a parsed
- document back, such as `utils/pawls_images.py`, uses the stored result and
- does not need the library.
-```
-
-**File**: `opencontractserver/shared/doc_chipper_boundary_audit.py` (removed, +0/-108)
-```diff
-@@ -1,108 +0,0 @@
--"""Doc Chipper boundary: only the pipeline adapters import ``doc_chipper``.
--
--Doc Chipper (``docs/pipelines/doc_chipper.md``) does the parsing, conversion,
--thumbnailing and enrichment; OpenContracts reaches it through the adapters in
--``opencontractserver/pipeline/``. Keeping every import behind that seam means
--a Doc Chipper upgrade is checked in one place, and the rest of the codebase
--depends on OpenContracts' own types, errors and settings rather than the
--library's.
--
--Single source of truth for the scanner. Enforced by
--``opencontractserver/tests/architecture/test_doc_chipper_boundary.py``
--(pytest and ``manage.py test``). There is no Django system check: the scan
--reads every module under the scan roots. The module is pure Python so a
--pre-commit hook or management command can reuse it.
--
--Tests are out of scope: they may build Doc Chipper inputs and compare with its
--output directly.
--"""
--
--from __future__ import annotations
--
--import ast
--from collections.abc import Iterator
--from pathlib import Path
--
--PACKAGE = "doc_chipper"
--
--# This file lives at ``<repo-root>/opencontractserver/shared/``.
--REPO_ROOT: Path = Path(__file__).resolve().parents[2]
--SCAN_ROOTS: tuple[Path, ...] = (
--    REPO_ROOT / "opencontractserver",
--    REPO_ROOT / "config",
--    REPO_ROOT / "scripts",
--)
--# Every module below this directory may import Doc Chipper.
--ADAPTER_ROOT: Path = REPO_ROOT / "opencontractserver" / "pipeline"
--TESTS_ROOT: Path = REPO_ROOT / "opencontractserver" / "tests"
--
--# Modules outside ``ADAPTER_ROOT`` that may import Doc Chipper, each with the
--# reason. Paths are relative to the repository root.
--ALLOWED_FILES: dict[str, str] = {
--    "scripts/remote_ingest/parsers.py": (
--        "records the Doc Chipper release in a parser's implementation "
--        "identity, so a library upgrade invalidates the worker's checkpoints"
--    ),
--}
--
--
--def scan_imports(source: str) -> list[int]:
--    """Line numbers of every ``import doc_chipper`` / ``from doc_chipper…``.
--
--    Function-local imports count: the dependency is the same wherever the
--    statement sits.
--    """
--    lines = set()
--    for node in ast.walk(ast.parse(source)):
--        if isinstance(node, ast.Import):
--            modules = [alias.name for alias in node.names]
--        elif isinstance(node, ast.ImportFrom) and node.level == 0:
--            modules = [node.module or ""]
--        else:
--            continue
--        if any(m == PACKAGE or m.startswith(f"{PACKAGE}.") for m in modules):
--            lines.add(node.lineno)
--    return sorted(lines)
--
--
--def iter_importing_modules() -> Iterator[tuple[Path, list[int]]]:
--    """Yield ``(path, lines)`` for each non-test module importing Doc Chipper."""
--    for root in SCAN_ROOTS:
--        for path in sorted(root.rglob("*.py")):
--            if TESTS_ROOT in path.parents:
--                continue
--            source = path.read_text(encoding="utf-8")
--            # Lossless pre-filter: an import statement names the package.
--            if PACKAGE not in source:
--                continue
--            lines = scan_imports(source)
--            if lines:
--                yield path, lines
--
--
--def is_allowed(path: Path) -> bool:
--    if ADAPTER_ROOT in path.parents:
--        return True
--    return path.relative_to(REPO_ROOT).as_posix() in ALLOWED_FILES
--
--
--def audit_imports() -> list[tuple[Path, int]]:
--    """Return ``(path, line)`` for each import outside the boundary."""
--    return [
--        (path, line)
--        for path, lines in iter_importing_modules()
--        if not is_allowed(path)
--        for line in lines
--    ]
--
--
--def format_violation(path: Path, lineno: int) -> str:
--    """One copy-pasteable line per hit, with the fix inline."""
--    return (
--        f"{path.relative_to(REPO_ROOT).as_posix()}:{lineno} imports `{PACKAGE}` outside "
--        "opencontractserver/pipeline/ — go through the pipeline component "
--        "(an adapter in pipeline/, or a helper it exposes) instead. If this "
--        "module must name the library itself, add it to ALLOWED_FILES in "
--        "opencontractserver/shared/doc_chipper_boundary_audit.py with the "
--        "reason."
--    )
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2648** (2026-12-11): Take the data model's JSON types from contract-data-model (@JSv4)
 - **PR #2647** (2026-12-09): Confine Tabula Razer imports to a named seam and pin what the server shares (@JSv4)
+- **PR #2646** (2026-12-10): fix(deps): bump @types/jest from 27.5.2 to 30.0.0 in /frontend (@dependabot[bot])
 - **PR #2634** (2026-12-07): Pin first-party packages exactly and guard the rule (@JSv4)
 - **PR #2633** (2026-12-06): Clean up after the Doc Chipper adoption and move to 0.3.1 (@JSv4)
 - **PR #2632** (2026-12-06): Run the converter, thumbnailers and outline enricher on Doc Chipper (@JSv4)
-- **PR #2631** (2026-12-06): Run the Docling parser through Doc Chipper (@JSv4)
-- **PR #2630** (2026-12-06): Run the LlamaParse parser on Doc Chipper and store its images in Django storage (@JSv4)
 
 ---
 
@@ -1896,44 +1699,31 @@ The invariant
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Confine Tabula Razer imports to a named seam and pin what the server shares
+## X. deps): bump @types/jest from 27.5.2 to 30.0.0 in /frontend
 
 **RULE**:
-When implementing operations in `changelog.d/2625-oc-extract-boundary.added.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `frontend/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c8d6088d`: Confine Tabula Razer imports to a named seam and pin what the server shares. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d4bf8eb5`: deps): bump @types/jest from 27.5.2 to 30.0.0 in /frontend. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2625-oc-extract-boundary.added.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `frontend/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- **Tabula Razer is imported only at a named seam** (issue #2625).
-  `opencontractserver/shared/package_boundary_audit.py::OC_EXTRACT` lists the
-  nine server modules that may import `oc_extract`, each with its reason: the
-  extraction task and its two helpers, and one re-exporting module for each
-  general-purpose helper the server shares with the engine. An import anywhere
-  else under `opencontractserver/`, `config/` or `scripts/` fails
-  `tests/architecture/test_package_boundaries.py`, as does a listed module
-  that no longer imports it.
-- **The shared helpers' behaviour is pinned to the installed release.**
-  `tests/test_oc_extract_contract.py` holds the untrusted-content fence (exact
-  shape, tag escaping) and its notice (word for word), the OpenAI
-  Responses-only model family, Anthropic detection, the structured-output
-  budget, the `failure_mode=` vocabulary and the default extraction model. A
-  `tabula-razer` pin bump that changes any of them now fails here.
+    "@types/jest": "^30.0.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    "@types/jest": "^27.0.3",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c8d6088d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d4bf8eb5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

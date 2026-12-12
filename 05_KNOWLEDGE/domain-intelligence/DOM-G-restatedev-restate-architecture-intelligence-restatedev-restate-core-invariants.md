@@ -4,24 +4,24 @@
 {
   "source_repository": "restatedev/restate",
   "source_url": "https://github.com/restatedev/restate",
-  "source_version": "bda4835b",
+  "source_version": "28e6f2b9",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-10T02:59:03.242Z",
+  "timestamp": "2026-12-12T10:30:27.608Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-restatedev-restate",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [restatedev/restate](https://github.com/restatedev/restate) (Revision: `bda4835b`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-10T02:59:03.242Z`  
+> **Provenance**: Harvested from [restatedev/restate](https://github.com/restatedev/restate) (Revision: `28e6f2b9`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-12T10:30:27.608Z`  
 > **Learning ID**: `learn-github-restatedev-restate`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: B (Product Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: B (Product Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from restatedev/restate:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/restatedev-restate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/restatedev/restate](https://github.com/restatedev/restate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T02:59:01.400Z  
+> **Harvest Timestamp**: 2026-12-12T10:30:25.327Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Restate is the platform for building resilient applications that tolerate all infrastructure faults w/o the need for a PhD.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4806 stars
+- **Stars / Engagement**: 4817 stars
 
 ---
 
@@ -1625,11 +1625,11 @@ async fn list(env: &CliEnv, opts: &List) -> Result<()> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6177** (2026-12-04): **[Metadata] Decode metadata store values off the async worker**
-  *Symptoms*: ### Problem  Stability: `MetadataStoreClient::get` decodes the value inline on an async worker. For a large schema, such as 50 to 71 MB on a 3-node cluster, the decode takes more than a second. The worker's other tasks wait meanwhile, and the failure detector, which allows 1 s (10 ticks of 100 ms), declares healthy peers dead. #6173 stops idle checks from reading unchanged values. Reads that real changes cause remain, such as a node fetching a new schema version from the metadata store after a deployment registration, when its peers do not deliver it in time.  ### Change  On a multi-threaded runtime, `MetadataStoreClient::get` decodes in `block_in_place`, so the other tasks of that worker move to another thread meanwhile. On a current-thread runtime, and outside a runtime, the decode runs inline as before.  ### Not changed  - Metadata received from peers is still decoded where the network layer receives it. - `block_in_place` panics in a `LocalSet` on a multi-threaded runtime. Restate spawns local tasks only on its current-thread runtimes, where the decode stays inline. `spawn_blocking` would avoid this, at the cost of `Send + 'static` bounds on `get`.  ### Testing  - `cargo nextest run` for restate-core, restate-metadata-store, restate-metadata-providers, restate-metadata-server, restate-bifrost and restate-admin: 160 passed, with #6173 below. `cargo clippy --all-features --all-targets -D warnings` on the four metadata crates and `cargo fmt --check` are clean. - End to end, 
+- **Issue #6227** (2026-12-10): **`restate cloud login` loses the current profile of 1.8.1 users**
+  *Symptoms*: Found while testing 1.8.2-rc.2 (#6214). The first command that writes the CLI config (`restate cloud login`, `profile rename`, `profile remove`) deletes the old `environment` file but doesn't save its profile as `[global] profile`. The CLI then silently uses `local`. `cloud login` even prints `Kept "prod" as the current profile`.  Every 1.8.1 Cloud user has that file, because `cloud env configure` wrote it, and the release notes ask them to run `restate cloud login` first.  **Repro** (no Cloud needed)  ```bash restate config use-environment staging   # 1.8.1 CLI, any profile other than local restate profile remove other              # 1.8.2-rc.2, any other profile restate whoami                            # Profile: local ```  **Cause.** [`write_config`](https://github.com/restatedev/restate/blob/bea2238237896457052145fd33795b2ea0894bef/cli/src/cli_env.rs#L422-L433) deletes the file, and login writes `[global] profile` [only when the selection changed](https://github.com/restatedev/restate/blob/bea2238237896457052145fd33795b2ea0894bef/cli/src/commands/cloud/login.rs#L161-L163). Both came in with #5716.  **Possible fix.** Before deleting the `environment` file, copy its profile into `[global] profile` when that key is missing. 
 
-- **Issue #6173** (2026-12-04): **[Metadata] Stop idle checks from fetching and decoding unchanged metadata**
-  *Symptoms*: ### Problem  Stability: on a 3-node cluster with a 50 to 71 MB schema, the failure detector declares healthy nodes dead up to 52 times an hour. Each false failover moves partition leaders back and forth and reseals logs.  When a node has heard of no metadata change for `metadata-update-interval` (10 s plus up to 30% jitter), its metadata update task fetches the item from the metadata store. For the schema, `MetadataStoreClient::get` fetches the whole value and decodes it inline on an async worker, even when the version has not changed. At 71 MB the slowest read took 1.56 s, longer than the failure detector's 1 s (10 ticks of 100 ms). The gaps between failovers seen by one node fall on multiples of about 12 s, the idle check's rhythm. On the same cluster, the slowest read was 0.08 s when the schema was 5.4 MB.  A local 3-node cluster built from main reproduces it: with 334 deployments of 131 KB and each node capped at 0.25 CPU, an idle schema read takes 1.2 s, and nodes stalled 107 and 111 times in two 10-minute runs. 193 of those 218 stalls came within 50 ms of a schema read completing. This change brought that to 0 (see Testing).  ### Change  **Idle checks read the version first** (`update_task.rs`). When the only reason to read is that the node has been idle, the task calls `get_version` and fetches the value only if the metadata store has a newer version. Every other reason (first start, a version observed from a peer) still fetches the value, and so does a failed `get_ver
+- **Issue #6188** (2026-12-10): **`sys_invocation_status` fails for a suspended invocation on the explicit recovery protocol: "invalid data 'awaiting_on'"**
+  *Symptoms*: **Image:** `ghcr.io/restatedev/restate:session-objects-protocol` (`restate-server 1.8.2-preview.1`), started with `RESTATE_EXPERIMENTAL_ENABLE_EXPLICIT_RECOVERY_PROTOCOL=true`.  **What happens.** While an invocation of a session object (protocol family `ExplicitRecovery`) is suspended on a call to another service, reading its row fails:  ``` SELECT * FROM sys_invocation_status WHERE id = '<the suspended invocation>' → 500 {"message":"External error: failed to convert Rust objects to/from serialized format: invalid data 'awaiting_on'"} ```  Selecting one column at a time, the column that fails is `suspended_waiting_future_json`; the others read. The same query at the same moment for a suspended invocation of a plain SDK service (the callee, suspended on a durable sleep) returns its row.  **What a user sees.** The UI cannot show the invocation while it is suspended: the invocation's page, the invocations list (any list that includes it) and the object's page all show that error. Once the invocation resumes and completes, its page works and shows the suspension correctly ("Suspended 2m 8s, woken by the result of call …").  **To reproduce.** A session object whose handler awaits a call to a service that sleeps durably for a few minutes, the await written so that the invocation may suspend (`ctx.suspendable(() => ctx.rpc(callee).wait())` in `@restatedev/sessions` 0.12.0 or 0.13.0). After the inactivity timeout the invocation's status is `suspended`; run the query above through the
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1646,377 +1646,464 @@ async fn list(env: &CliEnv, opts: &List) -> Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b1cf9f69` (2026-12-09)
-**Commit Message**: [ci] Move the CI jobs that don't build release artifacts to Namespace (#6117)
+### Incident Patch 1: `28e6f2b9` (2026-12-11)
+**Commit Message**: [bifrost] Keep a segment's gaps inside the segment
 
-* ci: move runners and caching from WarpBuild to Namespace
+A reader could skip every record after a sealed segment and then stall.
 
-Replace WarpBuild runner labels with Namespace machine-shape labels
-(including cargo-dist runners; release.yml regenerated with dist 0.30.3).
+- A replicated loglet whose nodes are all disabled reports
+  `LogletOffset::MAX` as its trim point, so its read stream returns a
+  trim gap to `MAX`, past the segment's tail.
+- Bifrost passed that gap on unchanged and moved its read pointer past
+  it. The reader reported the later segments' records as trimmed,
+  landed beyond them, and waited for a tail that never came.
 
-Caching:
-- Rust jobs use Namespace cache volumes via nscloud-cache-action
-  (cache: rust) instead of WarpBuilds/rust-cache. build-and-test uses
-  separate volume tags for PRs, main and other branches.
-- Docker builds run on Namespace remote builders, whose layer cache and
-  sccache cache mount persist. Drop the GHA cache proxy, the sccache
-  cache injection, the PR read-only cache mode and the docker-pr-cache
-  warm-up job.
-- The CI image is pushed to the Namespace registry under a per-run tag
-  and pulled by the e2e jobs, replacing the WarpBuild tarball cache. The
-  restate.tar artifact stays for the SDK workflows and Jepsen.
+Example: segment 0 holds LSNs 1–10 and segment 1 holds 11–15. A reader
+at LSN 1 got a trim gap to LSN 4294967295 and never read 11–15.
 
-actions.lock is edited by hand; the namespacelabs entries still need
-`gh actions-lock` to fill in owner_id/repo_id.
+## Change
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+- `LogletReadStreamWrapper` ends a gap at the segment's last LSN when
+  the segment's tail is known, as `LogletWrapper::get_trim_point`
+  already does for trim points.
+- Tests: `hold_clock_during` holds a paused test clock still while a
+  seal or trim waits for the log-server's writer. The trim wrapper now
+  uses it too.
 
-* ci: add owner_id/repo_id for namespacelabs actions in actions.lock
-
-`gh actions-lock --verify` requires them fo
-
-**File**: `.github/actions/prune-rust-target/action.yml` (added, +39/-0)
+**File**: `crates/bifrost/src/loglet_wrapper.rs` (modified, +9/-1)
 ```diff
-@@ -0,0 +1,39 @@
-+name: "Prune Rust target"
-+description: >-
-+  Empties ./target when the Rust toolchain changed since it was last built, or when
-+  it grew past `max-size-gb`. The Namespace cache volume keeps target/ across runs
-+  and nothing else prunes it: Cargo leaves the artifacts of old dependency versions
-+  and old toolchains behind. If the volume outgrows its size, Namespace hands the
-+  next job an empty volume, so this resets it earlier and on our terms.
-+inputs:
-+  max-size-gb:
-+    description: "Empty target/ when it is larger than this. Keep it below the cache volume size minus one full build."
-+    required: false
-+    default: "60"
-+runs:
-+  using: "composite"
-+  steps:
-+    - name: Prune Rust target
-+      shell: bash
-+      env:
-+        MAX_SIZE_GB: ${{ inputs.max-size-gb }}
-+      run: |
-+        stamp_file=target/.rustc-version
-+        current="$(rustc -vV)"
-+        reason=""
-+        if [[ -f "$stamp_file" && "$(cat "$stamp_file")" != "$current" ]]; then
-+          reason="Rust toolchain changed"
-+        elif [[ -d target ]]; then
-+          size_gb=$(( $(du -sk target | cut -f1) / 1024 / 1024 ))
-+          echo "target/ is ${size_gb}G (limit ${MAX_SIZE_GB}G)"
-+          if (( size_gb > MAX_SIZE_GB )); then
-+            reason="target/ is ${size_gb}G, over the ${MAX_SIZE_GB}G limit"
-+          fi
-+        fi
-+        if [[ -n "$reason" ]]; then
-+          echo "::notice title=Pruned Rust target::${reason}, emptying target/"
-+          # target/ is a mount point of the cache volume, so empty it instead of removing it
-+          find target -mindepth 1 -maxdepth 1 -exec rm -rf {} +
-+        fi
-+        mkdir -p target
-+        echo "$current" > "$stamp_file"
+@@ -317,7 +317,15 @@ impl Stream for LogletReadStreamWrapper {
+         }
+         match self.inner_read_stream.as_mut().poll_next(cx) {
+             Poll::Ready(Some(Ok(record))) => {
+-                Poll::Ready(Some(Ok(record.with_base_lsn(self.base_lsn))))
++                let record = record.with_base_lsn(self.base_lsn);
++                // A gap must not reach past the segment: the LSNs from its tail on
++                // belong to the next segment. A loglet can report a trim point past
++                // its tail, e.g. a replicated loglet whose nodes are all disabled
++                // reports `LogletOffset::MAX`.
++                Poll::Ready(Some(Ok(match self.tail_lsn() {
++                    Some(tail) => record.cap_gap_at(tail.prev()),
++                    None => record,
++                })))
+             }
+             Poll::Ready(Some(Err(e))) => Poll::Ready(Some(Err(e))),
+             Poll::Ready(None) => Poll::Ready(None),
 ```
 
-**File**: `.github/workflows/actions.lock` (modified, +7/-2)
+**File**: `crates/bifrost/src/providers/replicated_loglet/loglet.rs` (modified, +149/-15)
 ```diff
-@@ -11,10 +11,10 @@ workflows:
-         - 'docker/setup-docker-action@v4.7.0'
-         - 'dtolnay/rust-toolchain@master'
-         - 'extractions/setup-just@v3.1.0'
-+        - 'namespacelabs/nscloud-cache-action@v1.7.0'
-         - 'restatedev/e2e@main'
-         - 'taiki-e/install-action@v2.88.0'
-         - 'warpbuilds/cache@v1.4.13'
--        - 'warpbuilds/rust-cache@v2.9.1'
-     '.github/workflows/cla.yml':
-         - 'actions/create-github-app-token@v3.3.0'
-         - 'contributor-assistant/github-action@v2.6.1'
-@@ -61,8 +61,8 @@ workflows:
-         - 'actions-rust-lang/setup-rust-toolchain@v1.17.0'
-         - 'actions/checkout@v4.4.0'
-         - 'extractions/setup-just@v2.0.0'
-+        - 'namespacelabs/nscloud-cache-action@v1.7.0'
-         - 'taiki-e/install-action@v2.88.0'
--        - 'warpbuilds/rust-cache@v2.9.1'
-     '.github/workflows/helm.yml':
-         - 'actions/checkout@v4.4.0'
-         - 'appany/helm-oci-chart-releaser@v0.4.2'
-@@ -233,6 +233,11 @@ dependencies:
-         commit: 'sha1-ed408507eac070d1f99cc633dbcf757c94c7933a'
-         owner_id: 124156
-         repo_id: 743626948
-+    'namespacelabs/nscloud-cache-action@v1.7.0':
-+        ref: 'v1.7.0'
-+        commit: 'sha1-1124a6f3ce44e5cf84cc22111530961f4d2a15f9'
-+        owner_id: 90391633
-+        repo_id: 661707400
-     'pullfrog/pullfrog@v0.1.110':
-         ref: 'v0.1.110'
-         commit: 'sha1-895164fc90f5c493e72693c919c6cf269af158eb'
+@@ -449,13 +449,20 @@ mod tests {
+     use restate_types::config::{Configuration, set_current_config};
+     use restate_types::health::HealthStatus;
+     use restate_types::live::Live;
+-    use restate_types::logs::{Keys, LogletId};
++    use restate_types::logs::builder::BuilderError;
++    use restate_types::logs::metadata::{
++        Chain, LogletParams, Logs, ProviderKind, new_single_node_loglet_params,
++    };
++    use restate_types::logs::{Keys, LogletId, Lsn};
+     use restate_types::net::listener::AddressBook;
++    use restate_types::nodes_config::{NodesConfigError, NodesConfiguration, StorageState};
+     use restate_types::replication::{NodeSet, ReplicationProperty};
+-    use restate_types::{GenerationalNodeId, PlainNodeId};
++    use restate_types::{GenerationalNodeId, PlainNodeId, Version};
+     use restate_util_bytecount::NonZeroByteCount;
+ 
+     use crate::loglet::{AppendError, Loglet};
++    use crate::providers::replicated_loglet::Factory;
++    use crate::{BifrostService, ErrorRecoveryStrategy};
+ 
+     struct TestEnv {
+         pub loglet: Arc<dyn Loglet>,
+@@ -515,13 +522,24 @@ mod tests {
+         Ok(())
+     }
+ 
+-    /// Holds a paused test clock still while a trim runs.
++    /// Runs `fut` while holding a paused test clock still.
+     ///
+-    /// A trim waits for the log-server's RocksDB writer, which runs on its own
+-    /// thread. The test runtime sees no work meanwhile, so a paused clock would
+-    /// jump to the next timer and time out the trim's RPC attempts before the
+-    /// commit lands. Tokio doesn't auto-advance a paused clock while a blocking
+-    /// task runs, so each trim keeps one running until it returns.
++    /// Trims and seals wait for the log-server's RocksDB writer, which runs on its
++    /// own thread. The test runtime sees no work meanwhile, so a paused clock would
++    /// jump to the next timer and time out their RPC attempts before the commit
++    /// lands. Tokio doesn't auto-advance a paused clock while a blocking task runs,
++    /// so one runs until `fut` returns.
++    async fn hold_clock_during<T>(fut: impl Future<Output = T>) -> T {
++        let (release, released) = std::sync::mpsc::channel::<()>();
++        // Returns once `release` is dropped, also if this future is cancelled.
++        let clock_held = tokio::task::spawn_blocking(move || released.recv());
++        let output = fut.await;
++        drop(release);
++        let _ = clock_held.await;
++        output
++    }
++
++    /// Holds a paused test clock still while a trim runs. See [`hold_clock_during`].
+     struct HoldClockDuringTrims(Arc<dyn Loglet>);
+ 
+     #[async_trait]
+@@ -570,13 +588,7 @@ mod tests {
+         }
+ 
+         async fn trim(&self, trim_point: LogletOffset) -> std::result::Result<(), OperationError> {
+-            let (release, released) = std::sync::mpsc::channel::<()>();
+-            // Returns once `release` is dropped, also if this trim is cancelled.
+-            let clock_held = tokio::task::spawn_blocking(move || released.recv());
+-            let result = self.0.trim(trim_point).await;
+-            drop(release);
+-            let _ = clock_held.await;
+-            result
++            hold_clock_during(self.0.trim(trim_point)).await
+         }
+ 
+         async fn seal(&self) -> std::result::Result<(), OperationError> {
+@@ -835,4 +847,126 @@ mod tests {
+         })
+         .await
+     }
++
++    /// Reading past a sealed segment continues at the next segment's first record.
++    ///
++    /// A replicated loglet whose nodes are all disabled reports `LogletOffset::MAX`
++    /// as its trim point, so its sealed segment reads as a trim gap. That gap must
++    /// end at the segment's last LSN.
++    #[test(restate_core::test(start_paused = true))]
++    async fn trim_gap_of_sealed_segment_ends_at_its_tail() -> Result<()> {
++        const LOG_ID: LogId = LogId::new(100);
++        const MY_NODE: PlainNodeId = PlainNodeId::new(1);
++
++        let config = Configuration::default();
++        set_current_config(config.clone());
++        RocksDbManager::init();
++
++        // This node runs a log-server, the replicated loglet provider and the
++        // in-memory loglet provider.
++        let mut address_book = AddressBook::new(restate_types::config::node_filepath(""));
++        let mut node_env =
++            TestCoreEnvBuilder::with_incoming_only_connector().add_mock_nodes_config();
++        let mut server_builder = NetworkServerBuilder::new(&mut address_book);
++        let log_server = LogServerService::create(
++            HealthStatus::default(),
++            Live::from_value(config),
++            node_env.metadata.clone(),
++            &mut node_env.router_builder,
++            &mut server_builder,
++        )
++        .await?;
++        let replicated = Factory::new(
++            node_env.networking.clone(),
++            RecordCache::new(0),
++            &mut node_env.router_builder,
++        );
++        let node_env = node_env.build().await;
++        log_server
++            .start(node_en
 ```
 
-**File**: `.github/workflows/ci.yml` (modified, +15/-9)
+**File**: `crates/bifrost/src/record.rs` (modified, +12/-0)
 ```diff
-@@ -29,7 +29,7 @@ concurrency:
- jobs:
-   workspace-hack-check:
-     name: Check workspace-hack
--    runs-on: warp-ubuntu-latest-x64-4x
-+    runs-on: nscloud-ubuntu-24.04-amd64-4x16
-     env:
-       RUSTFLAGS: -D warnings
-     steps:
-@@ -48,6 +48,9 @@ jobs:
-         run: cargo hakari manage-deps --dry-run
-   build-and-test:
-     name: Build and test (${{ matrix.os }})
-+    # The Namespace runner profile (16x64) attaches a cache volume. Every run forks its last
-+    # committed state, but the profile only lets main commit back (when the job succeeds).
-+    # That rule lives in the profile, so a workflow change can't lift it.
-     runs-on: ${{ matrix.os }}
-     permissions:
-       contents: read
-@@ -56,7 +59,7 @@ jobs:
-     strategy:
-       fail-fast: false
-       matrix:
--        os: [warp-ubuntu-latest-x64-16x]
-+        os: [namespace-profile-restate-ci]
-     env:
-       RUST_BACKTRACE: full
-     steps:
-@@ -73,14 +76,17 @@ jobs:
-           rustflags: ""
-           cache: false
+@@ -62,6 +62,18 @@ impl LogEntry<LogletOffset> {
+     }
+ }
  
-+      # Mounts ~/.cargo/{registry,git} and ./target from the job's cache volume
-       - name: Setup Rust Caching
--        uses: WarpBuilds/rust-cache@v2.9.1 # a fork of Swatinem/rust-cache@v2 that uses warpbuild cache
-+        uses: namespacelabs/nscloud-cache-action@v1.7.0
-         with:
--          prefix-key: "v1-rust"
--          cache-on-failure: "true"
-+          cache: rust
++impl LogEntry<Lsn> {
++    /// Ends a gap at `last` if it reaches past it.
++    pub(crate) fn cap_gap_at(mut self, last: Lsn) -> Self {
++        if let MaybeRecord::TrimGap(gap) | MaybeRecord::Filtered(gap) | MaybeRecord::DataLoss(gap) =
++            &mut self.record
++        {
++            gap.to = gap.to.min(last);
++        }
++        self
++    }
++}
 +
-+      - name: Prune Rust target
-+        uses: $/.github/actions/prune-rust-target
- 
-       - name: Disk usage after cache restore
--        run: df -h / && du -sh target/ 2>/dev/null || true
-+        run: df -h / /cache && du -sh target/ 2>/dev/null || true
- 
-       - name: Install cargo-hakari
-         uses: taiki-e/install-action@v2.88.0
-@@ -114,7 +120,7 @@ jobs:
-           CARGO_BUILD_WARNINGS: deny
- 
-       - name: Disk usage after lint
--        run: df -h / && du -sh target/ 2>/dev/null || true
-+        run: df -h / /cache && du -sh target/ 2>/dev/null || true
- 
-       - name: Run test
-         run: just test
-@@ -125,7 +131,7 @@ jobs:
- 
-       - name: Disk usage after test
-         if: always()
--        run: df -h / && du -sh target/ 2>/dev/null || true
-+        run: df -h / /cache && du -sh target/ 2>/dev/null || true
- 
-       - name: Run doctest
-         run: just doctest
-@@ -147,7 +153,7 @@ jobs:
- 
-       - name: Disk usage before cache save
-         if: always()
--        run: df -h / && du -sh target/ 2>/dev/null || true
-+        run: df -h / /cache && du -sh target/ 2>/dev/null || true
- 
-   docker:
-     name: Create docker image
-```
-
-**File**: `.github/workflows/deps.yml` (modified, +2/-2)
-```diff
-@@ -16,7 +16,7 @@ on:
- jobs:
-   advisories:
-     timeout-minutes: 10
--    runs-on: warp-ubuntu-latest-x64-2x
-+    runs-on: nscloud-ubuntu-24.04-amd64-2x8
-     continue-on-error: true
-     steps:
-     - uses: actions/checkout@v4.4.0
-@@ -26,7 +26,7 @@ jobs:
- 
-   bans:
-     timeout-minutes: 10
--    runs-on: warp-ubuntu-latest-x64-2x
-+    runs-on: nscloud-ubuntu-24.04-amd64-2x8
-     steps:
-     - uses: actions/checkout@v4.4.0
-     - uses: EmbarkStudios/cargo-deny-action@v2.1.1
-```
-
-**File**: `.github/workflows/hack-clippy.yml` (modified, +12/-4)
-```diff
-@@ -11,15 +11,20 @@ jobs:
-   hack-clippy:
-     if: github.repository == 'restatedev/restate'
-     name: Build and test (${{ matrix.os }})
--    runs-on: ${{ matrix.os }}
-+    runs-on:
-+      - ${{ matrix.os }}-with-cache
-+      - nscloud-cache-size-100gb
-+      - nscloud-cache-tag-restate-hack-clippy-v1
-+      # Only scheduled runs (on main) exist today; this keeps it that way if triggers are added
-+      - nscloud-cache-allow-commit-from-main
-     permissions:
-       contents: read
-       packages: read
-     timeout-minutes: 45
-     strategy:
-       fail-fast: false
-       matrix:
--        os: [warp-ubuntu-latest-x64-16x]
-+        os: [nscloud-ubuntu-24.04-amd64-16x64]
-     env:
-       RUST_BACKTRACE: full
-     steps:
-@@ -33,9 +38,12 @@ jobs:
-           cache: false
- 
-       - name: Setup Rust Caching
--        uses: WarpBuilds/rust-cache@v2.9.1 # a fork of Swatinem/rust-cache@v2 that uses warpbuild cache
-+        uses: namespacelabs/nscloud-cache-action@v1.7.0
-         with:
--          cache-on-failure: "true"
-+          cache: rust
-+
-+      - name: Prune Rust target
-+        uses: $/.github/actions/prune-rust-target
- 
-       - name: Install cargo-hakari and cargo-hack
-         uses: taiki-e/install-action@v2.88.0
-```
-
-**File**: `docs/dev/build-and-ci.md` (modified, +14/-3)
-```diff
-@@ -19,6 +19,7 @@ This document describes Restate's build infrastructure, CI pipelines, and releas
- - [npm Distribution](#npm-distribution)
- - [Homebrew Distribution](#homebrew-distribution)
- - [Helm Chart](#helm-chart)
-+- [Namespace Runners](#namespace-runners)
- - [WarpBuild Runners](#warpbuild-runners)
- - [Analytics and Observability](#analytics-and-observability)
- - [Secrets Required](#secrets-required)
-@@ -132,8 +133,8 @@ Triggered on: PRs, pushes to `main`, `release/*`, and `hotfix/*` branches, and a
- 
- | Job | Runner | Purpose |
- |-----|--------|---------|
--| `workspace-hack-check` | warp-ubuntu-latest-x64-4x | Verifies `cargo-hakari` workspace-hack is up to date |
--| `build-and-test` | warp-ubuntu-latest-x64-16x | Runs `just verify` (lint + test + doctest) and checks that `cli/src/commands/sql_tables.rs` is up to date |
-+| `workspace-hack-check` | nscloud-ubuntu-24.04-amd64-4x16 | Verifies `cargo-hakari` workspace-hack is up to date |
-+| `build-and-test` | namespace-profile-restate-ci (16x64) | Runs `just verify` (lint + test + doctest) and checks that `cli/src/commands/sql_tables.rs` is up to date |
- | `docker` | warp-ubuntu-latest-x64-16x | Builds Docker image, uploads as tarball artifact |
- | `docker-pr-cache` | warp-ubuntu-latest-x64-16x | Main pushes only. Builds the `release-lite` dependency layer (the `builder` stage) that PR `docker` builds restore from the cache |
- 
-@@ -332,9 +333,19 @@ The Helm chart (`charts/restate-helm/`) is published to GHCR as an OCI artifact.
- 
- **Version sync:** The chart version in `Chart.yaml` must match the release version. The `helm.yml` workflow validates this before publishing.
- 
-+## Namespace Runners
-+
-+Jobs that check the code but don't build anything that ships run on [Namespace](https://namespace.so/) runners: `workspace-hack-check` and `build-and-test` in `ci.yml`, the `deps.yml` jobs and `hack-clippy.yml`. Everything that builds release artifacts or images, and the jobs that use those images, still runs on [WarpBuild runners](#warpbuild-runners).
-+
-+- `nscloud-ubuntu-24.04-amd64-<cpu>x<mem>`: Linux x64, e.g. `4x16` is 4 vCPUs and 16 GB
-+- `build-and-test` uses the `restate-ci` runner profile (`namespace-profile-restate-ci`), configured in the Namespace workspace: 16x64 with a 100 GB cache volume whose protected branches are set to `main`. Inspect it with `nsc github profile describe restate-ci`
-+- `namespacelabs/nscloud-cache-action` with `cache: rust` mounts `~/.cargo/registry`, `~/.cargo/git` and `./target` from that volume. Every run starts from the volume's last committed state, but only `main` commits back (when the job succeeds), so PRs and other branches start from `main`'s cache and their changes are discarded. Namespace enforces this in the profile, so a workflow change can't lift it
-+- `hack-clippy.yml` picks its cache volume by label (`-with-cache`, `nscloud-cache-size-100gb`, `nscloud-cache-tag-restate-hack-clippy-v1`) and restricts commits with `nscloud-cache-allow-commit-from-main`. Labels come from the workflow file, which a pull request can change, so that restriction only guards against mistakes. Only `hack-clippy` itself reads that volume
-+- `.github/actions/prune-rust-target` empties `target/` at the start of a job when the Rust toolchain changed since the last build, or when `target/` is over 60 GB (`max-size-gb`). Cargo never deletes the artifacts of old dependency versions, so `target/` grows with every dependency change. A full build is about 25 GB, so the limit leaves room for one more within the 100 GB volume. Namespace doesn't clone a volume that outgrew its size, and the next job would start empty anyway. Incremental compilation adds nothing here, because Cargo turns it off when `CI` is set (since 1.99)
-+
- ## WarpBuild Runners
- 
--All CI jobs use [WarpBuild](https://warpbuild.com/) runners instead of GitHub-hosted runners:
-+All other CI jobs use [WarpBuild](https://warpbuild.com/) runners instead of GitHub-hosted runners:
- 
- **Benefits:**
- - Larger machines at lower cost (up to 32x runners for release builds)
+ impl<S> EstimatedMemorySize for LogEntry<S> {
+     fn estimated_memory_size(&self) -> usize {
+         match &self.record {
 ```
 
 ---
 
-### Incident Patch 2: `c649c63f` (2026-12-09)
-**Commit Message**: Correct /version stats_tables and background build restarts in v1.8.2 notes
+### Incident Patch 2: `f367499c` (2026-12-11)
+**Commit Message**: [log-server] Keep trimmed records deleted
 
-`query_engine.stats_tables` doesn't wait for the statistics: it starts
-true and turns false only once the admin node's check finds a partition
-leader without complete statistics. Before anything is built, for example
-right after the admin node starts or while workers don't run with indexes
-yet, it reads true and statistics queries can still fail.
+Trimmed records could come back, and every trim deleted more than it
+needed to.
 
-A background build commits its cursor with each slice, so after a restart
-or a crash it resumes from the progress the partition store last
-persisted instead of starting over.
+- **Records written back.** A repair store arriving after a trim wrote
+  the deleted records back to RocksDB. A store batch overlapping a trim
+  rewrote its whole prefix.
+- **Overlapping deletions.** Successive trims to 4, 6 and 7 each deleted
+  the loglet's whole prefix, piling up RocksDB range tombstones over
+  records an earlier trim had already covered.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+## Change
 
-**File**: `release-notes/v1.8.2.md` (modified, +2/-2)
+- The writer tracks trim coverage in its own order: the durable trim,
+  plus trims earlier in the same write batch. It skips covered payloads
+  in place and writes only the rest. A store that durable trim fully
+  covers is acknowledged right away. A store skipped behind an in-flight
+  trim waits for that trim's batch, and fails if its commit fails. A
+  batch left with nothing to write still completes successfully.
+- A trim deletes only (previous trim, requested trim]. Stale and
+  duplicate trims add no range deletion, and store filtering keeps later
+  writes out of the old ranges.
+- Older versions could leave records behind a trim, which only the
+  whole-prefix deletion reached. So a loglet's fi
+
+**File**: `crates/log-server/src/loglet_worker.rs` (modified, +43/-0)
 ```diff
-@@ -252,7 +252,7 @@ With it, each partition maintains entry indexes of its invocations and state mut
- On the nodes that run queries, the same option makes:
+@@ -493,6 +493,13 @@ impl<S: LogStore> LogletWorker<S> {
+             return;
+         }
  
- - **Query engine V2 read the indexes** for pages of the newest or oldest invocations or vqueue entries, such as the UI's invocation list, instead of reading every invocation of every partition. Query engine V1 doesn't read the indexes, and other queries read as before.
--- **Both query engines serve the statistics tables** `sys_service_stats`, `sys_deployment_stats`, `sys_virtual_object_stats` and `sys_scope_stats`. Their queries fail until the statistics are complete on every partition they read. `sys_service_stats`, `sys_deployment_stats` and `sys_scope_stats` never return a partial total; `sys_virtual_object_stats` can return some rows and then fail. The admin API's `/version` response reports `query_engine.stats_tables: true` once the tables can answer, and `query_engine.default_engine`. Clients must treat a missing `query_engine` as unknown (older servers).
-+- **Both query engines serve the statistics tables** `sys_service_stats`, `sys_deployment_stats`, `sys_virtual_object_stats` and `sys_scope_stats`. Their queries fail until the statistics are complete on every partition they read. `sys_service_stats`, `sys_deployment_stats` and `sys_scope_stats` never return a partial total; `sys_virtual_object_stats` can return some rows and then fail. The admin API's `/version` response reports `query_engine.default_engine` and `query_engine.stats_tables`. `stats_tables` can read `true` before the statistics are complete, for example right after you enable indexes, so a statistics query can still fail while it does. Clients must treat a missing `query_engine` as unknown (older servers).
- 
- Things to know:
- 
-@@ -272,7 +272,7 @@ background-migrations-max-slice-entries = 1000
- finished-migration-jobs-retention = "24h"    # how long finished builds stay listed
- ```
- 
--By default the background work aims to use about a tenth of a partition's processing time while it is busy and up to half while it is idle, and it doesn't fill RocksDB's block cache.
-+By default the background work aims to use about a tenth of a partition's processing time while it is busy and up to half while it is idle, and it doesn't fill RocksDB's block cache. A build interrupted by a restart or a crash resumes from the progress it last persisted, not from the beginning.
- 
- **Progress.** Two new operator tables show the indexes, statistics and one-time migrations of each replica and the background jobs doing that work:
++        // Durable trim covers both normal stores and repairs. Logical trim
++        // alone cannot acknowledge a store: the covering deletion may still fail.
++        if local.durable_trim_point() >= last_offset {
++            task.on_complete(&local, known_global_tail, Status::Ok);
++            return;
++        }
++
+         if !is_repair {
+             // Full duplicate fast-path: if the entire store range has already been
+             // accepted, skip the write entirely. Not applicable to repair stores
+@@ -1313,6 +1320,42 @@ mod tests {
+         assert_that!(info.local_tail, eq(LogletOffset::new(18)));
+         assert_that!(info.trim_point, eq(LogletOffset::INVALID));
+         assert_that!(info.sealed, eq(true));
++
++        // Repair retries below trim succeed without restoring the prefix. An
++        // overlapping repair still stores its untrimmed suffix on a sealed log.
++        let (msg, reply) = ServiceMessage::fake_rpc(
++            Trim {
++                header: LogServerRequestHeader::new(LOGLET, LogletOffset::new(18)),
++                trim_point: LogletOffset::new(5),
++            },
++            Some(LOGLET.into()),
++            PEER,
++            None,
++        );
++        worker.meta_tx().send(msg);
++        assert_eq!(reply.await?.status, Status::Ok);
++        for first in [1, 5] {
++            let (msg, reply) = ServiceMessage::fake_rpc(
++                Store {
++                    header: LogServerRequestHeader::new(LOGLET, LogletOffset::new(18)),
++                    timeout_at: None,
++                    sequencer: SEQUENCER,
++                    known_archived: LogletOffset::INVALID,
++                    first_offset: LogletOffset::new(first),
++                    flags: StoreFlags::IgnoreSeal,
++                    payloads: payloads.clone().into(),
++                },
++                Some(LOGLET.into()),
++                PEER,
++                None,
++            );
++            worker.data_tx().send(msg);
++            let stored: Stored = reply.await?;
++            assert_eq!(stored.status, Status::Ok);
++            assert_eq!(stored.trim_point, LogletOffset::new(5));
++            assert_eq!(stored.local_tail, LogletOffset::new(18));
++            assert!(stored.sealed);
++        }
+         Ok(())
+     }
  
 ```
 
----
-
-### Incident Patch 3: `b49395ec` (2026-12-09)
-**Commit Message**: Say which node crashed on unsupported address schemes before v1.8.2
-
-Up to v1.8.1 an advertised address with an unsupported scheme passed
-startup: the node started, and the nodes that dialed it panicked
-(`.expect("valid address")` when creating the channel). Only an invalid
-`advertised-host` panicked the node itself during startup.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `release-notes/v1.8.2.md` (modified, +1/-1)
+**File**: `crates/log-server/src/metadata.rs` (modified, +15/-0)
 ```diff
-@@ -530,7 +530,7 @@ Each change below applies on upgrade unless you set the option explicitly.
+@@ -8,6 +8,7 @@
+ // the Business Source License, use of this software will be governed
+ // by the Apache License, Version 2.0.
  
- - **The ingress returns `503` instead of `404` while the schema loads.** Right after a node starts, the ingress answered `404 service not found` for registered services. It now answers `503 Service Unavailable`, which clients can retry; the gRPC ingestion API reports the new `ERROR_KIND_UNAVAILABLE`. On clusters where no deployment was ever registered, unknown services get `503` until the first registration ([#5627](https://github.com/restatedev/restate/pull/5627)).
- - **Messages above `message-size-limit` pause the invocation right away.** An invocation whose service sends a message larger than the limit is paused (or killed, with `on-max-attempts = "kill"`) after the first attempt instead of exhausting its retry policy, since the service sends the same message on every retry.
--- **Advertised addresses and hosts are checked at startup.** A node refuses to start with an error naming the setting if an advertised address uses a scheme it can't connect to, such as `ftp://`, or if an `advertised-host` value isn't a host name, an IPv4 address or a bracketed IPv6 address. Before, such values crashed the node or made it advertise an unreachable address. An empty `advertised-host` is rejected: remove it to let Restate infer the host. `grpc+unix:/path` is accepted as an alias of `unix:/path` for `metadata-client.addresses` and `restatectl --address`.
-+- **Advertised addresses and hosts are checked at startup.** A node refuses to start with an error naming the setting if an advertised address uses a scheme it can't connect to, such as `ftp://`, or if an `advertised-host` value isn't a host name, an IPv4 address or a bracketed IPv6 address. Before, a node whose advertised address used such a scheme started, and the nodes connecting to it crashed; an invalid `advertised-host` crashed the node at startup or made it advertise an unreachable address. An empty `advertised-host` is rejected: remove it to let Restate infer the host. `grpc+unix:/path` is accepted as an alias of `unix:/path` for `metadata-client.addresses` and `restatectl --address`.
- - **Retention for invocations terminated before they started is turned on automatically.** When a partition requires v1.7.8 or newer anyway, for example with indexes, its leader keeps the result and journal of invocations killed or cancelled while still scheduled or queued, as `experimental-enable-preflight-invocation-termination-retention` does. Re-submitting such an idempotent invocation then returns `KILLED` or `CANCELED` during the completion retention, and a terminated workflow keeps its key. Existing partitions keep the previous behavior until they qualify. For a uniform rollout, set the option on every worker and restart them.
- - **A partition restores an older snapshot if the latest one is unusable.** If the latest snapshot has missing or invalid metadata, or missing or truncated files, the partition tries the next older retained one (with `num-retained` above 1). Repository, credential and disk errors don't trigger a fallback. The new metrics `restate.partition_store.snapshots.download.fallback.total` and `restate.partition_store.snapshots.fast_forward.failed.total` are worth alerting on ([#4917](https://github.com/restatedev/restate/pull/4917)).
- - **Duration settings accept an unquoted `0`**, in the configuration file (`snapshot-interval = 0`) and in environment variables. Settings that can't be zero reject it with "duration cannot be zero".
++use std::sync::atomic::{AtomicBool, Ordering};
+ use std::sync::{Arc, OnceLock};
+ 
+ use ahash::{HashMap, HashMapExt};
+@@ -186,6 +187,9 @@ struct LogletStateInner {
+     sequencer: OnceLock<GenerationalNodeId>,
+     local: watch::Sender<LocalLogletProgress>,
+     known_global_tail: GlobalTailTracker,
++    /// TODO(v1.10): remove. Whether the writer has trimmed the loglet since
++    /// the node started. See [`LogletState::first_trim_since_start`].
++    trimmed_since_start: AtomicBool,
+ }
+ 
+ impl LogletState {
+@@ -207,6 +211,7 @@ impl LogletState {
+                 sequencer,
+                 local,
+                 known_global_tail,
++                trimmed_since_start: AtomicBool::new(false),
+             }),
+         }
+     }
+@@ -216,6 +221,16 @@ impl LogletState {
+         self.inner.loglet_id
+     }
+ 
++    /// TODO(v1.10): remove. True for the loglet's first trim since the node
++    /// started, false afterwards. Older versions could leave records behind a
++    /// trim, so the writer deletes the whole trimmed prefix on this trim.
++    ///
++    /// Each loglet has one state per process (see [`LogletStateMap`]), so this
++    /// holds once per loglet until the node restarts. Only the writer calls it.
++    pub(crate) fn first_trim_since_start(&self) -> bool {
++        !self.inner.trimmed_since_start.swap(true, Ordering::Relaxed)
++    }
++
+     pub fn sequencer(&self) -> Option<&GenerationalNodeId> {
+         self.inner.sequencer.get()
+     }
+```
+
+**File**: `crates/log-server/src/rocksdb_logstore/writer.rs` (modified, +294/-46)
+```diff
+@@ -27,7 +27,7 @@ use restate_rocksdb::reads::ColumnFamilies;
+ use restate_rocksdb::{IoMode, Priority, RocksDb, RocksError};
+ use restate_types::GenerationalNodeId;
+ use restate_types::config::{Configuration, LogServerOptions};
+-use restate_types::logs::{LogletId, LogletOffset, SequenceNumber};
++use restate_types::logs::{LogletId, LogletOffset, OffsetRange, SequenceNumber};
+ use restate_types::net::log_server::{Payloads, Status};
+ use restate_util_lifecycle::Scope;
+ 
+@@ -341,17 +341,19 @@ struct LogletBatch {
+     loglet_state: LogletState,
+     /// max committed offset for the current batch.
+     max_offset: Option<LogletOffset>,
+-    max_trim_point: Option<LogletOffset>,
++    /// Durable trim at batch admission, advanced by trims earlier in this batch.
++    trim_point: LogletOffset,
+     notify_seal: bool,
+     tasks: SmallVec<[Box<dyn WriteStorageTask>; 2]>,
+ }
+ 
+ impl LogletBatch {
+     fn new(loglet_state: LogletState) -> Self {
++        let trim_point = loglet_state.local_progress().durable_trim_point();
+         Self {
+             loglet_state,
+             max_offset: None,
+-            max_trim_point: None,
++            trim_point,
+             notify_seal: false,
+             tasks: SmallVec::new(),
+         }
+@@ -468,20 +470,32 @@ impl LogStoreWriter<'_> {
+                         Self::process_store_message(
+                             loglet_id,
+                             first_offset,
++                            loglet_batch.trim_point,
+                             payloads,
+                             self.data_cf,
+                             &mut batch.write_batch,
+                             &mut self.arena,
+                         );
+                     }
+                     Some(DataUpdate::TrimLogRecords { trim_point }) => {
+-                        loglet_batch.max_trim_point =
+-                            loglet_batch.max_trim_point.max(Some(trim_point));
++                        let mut untrimmed =
++                            OffsetRange::new(loglet_batch.trim_point.next(), trim_point.next());
++                        loglet_batch.trim_point = loglet_batch.trim_point.max(trim_point);
++                        // TODO(v1.10): remove. Older versions could leave records
++                        // behind a trim, and deleting only new ranges never
++                        // reaches them. A loglet's first trim since the node
++                        // started deletes its whole trimmed prefix.
++                        if loglet_batch.loglet_state.first_trim_since_start() {
++                            untrimmed = OffsetRange::new(
++                                LogletOffset::OLDEST,
++                                loglet_batch.trim_point.next(),
++                            );
++                        }
+                         Self::trim_log_records(
+                             self.data_cf,
+                             &mut batch.write_batch,
+                             loglet_id,
+-                            trim_point,
++                            untrimmed,
+                         );
+                     }
+                     None => {}
+@@ -493,13 +507,17 @@ impl LogStoreWriter<'_> {
+     fn process_store_message(
+         loglet_id: LogletId,
+         first_offset: LogletOffset,
++        trim_point: LogletOffset,
+         payloads: Payloads,
+         data_cf: &Arc<BoundColumnFamily>,
+         write_batch: &mut WriteBatch,
+         arena: &mut BytesMut,
+     ) {
+-        let mut offset = first_offset;
+-        for payload in payloads.iter() {
++        // Apply trim in writer order, including earlier trims in this batch.
++        // Skip the prefix in place: copying the remaining payloads is unnecessary.
++        let mut offset = first_offset.max(trim_point.next());
++        let skip = usize::try_from(offset.saturating_sub(*first_offset)).expect("no overflow");
++        for payload in payloads.iter().skip(skip) {
+             let key_bytes = DataRecordKey::new(loglet_id, offset).to_binary_array();
+             let encoder = DataRecordEncoder::from(payload);
+             let value_bytes = encoder.encode_to_disk_format(arena);
+@@ -555,20 +573,23 @@ impl LogStoreWriter<'_> {
+         data_cf: &Arc<BoundColumnFamily>,
+         write_batch: &mut WriteBatch,
+         loglet_id: LogletId,
+-        trim_point: LogletOffset,
++        range: OffsetRange<LogletOffset>,
+     ) {
+-        // the upper bound is exclusive for range deletions, therefore we need to increase it
+-        let from_key = DataRecordKey::new(loglet_id, LogletOffset::OLDEST).to_binary_array();
+-        let to_key = DataRecordKey::new(loglet_id, trim_point.next()).to_binary_array();
++        if range.is_empty() {
++            return;
++        }
++        let from_key = DataRecordKey::new(loglet_id, range.start()).to_binary_array();
++        let to_key = DataRecordKey::new(loglet_id, range.end()).to_binary_array();
+ 
+         write_batch.delete_range_cf(data_cf, from_key, to_key);
+     }
+ 
+     /// Returns tru
+```
+
+**File**: `crates/types/src/net/log_server.rs` (modified, +2/-1)
+```diff
+@@ -255,7 +255,7 @@ impl LogServerRequestHeader {
+ #[derive(Debug, Clone, IntoProst, FromProst, bilrost::Message, NetSerde)]
+ #[prost(target = "crate::protobuf::log_server_common::ResponseHeader")]
+ pub struct LogServerResponseHeader {
+-    /// The position after the last locally committed record on this node
++    /// Exclusive durable local tail, including progress covered by persisted trim.
+     #[bilrost(1)]
+     pub local_tail: LogletOffset,
+     /// The node's view of the last global tail of the loglet. If unknown, it
+@@ -269,6 +269,7 @@ pub struct LogServerResponseHeader {
+     pub status: Status,
+     /// Inclusive local logical trim point. `INVALID` means no trim is known,
+     /// including responses from older servers. This does not imply persistence.
++    /// A known trim point is below `local_tail`.
+     #[bilrost(5)]
+     pub trim_point: LogletOffset,
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6229** (2026-12-09): [df] Pin DataFusion to branch-56 for the quadratic IN-list fix (@MohamedBassem)
-- **PR #6226** (2026-12-09): [ci] Halve the memory of the workspace-hack and cargo-deny runners (@MohamedBassem)
-- **PR #6225** (2026-12-09): [PartitionStore] Wait for durable LSN notifications in the delayed flush fencing test (@MohamedBassem)
-- **PR #6222** (2026-12-09): [df] Snapshot dynamic filters before sending them to remote scanners (@MohamedBassem)
-- **PR #6220** (2026-12-08): Prepare v1.8.2-rc.2 release  (@tillrohrmann)
-- **PR #6219** (2026-12-08): [Restate UI] Update to v1.1.15 (@restatedev-web-ui[bot])
+- **PR #6261** (2026-12-11): [bifrost] Keep a segment's gaps inside the segment (@AhmedSoliman)
+- **PR #6259** (2026-12-11): [log-server] Keep trimmed records deleted (@AhmedSoliman)
+- **PR #6258** (2026-12-11): [log-server] Acknowledge trims only after they are persisted (@AhmedSoliman)
+- **PR #6257** (2026-12-11): [log-server] Carry loglet state with each write (@AhmedSoliman)
+- **PR #6255** (2026-12-11): [cli] Count active invocations per deployment in one query (@MohamedBassem)
+- **PR #6248** (2026-12-10): [bifrost] Apply trim gaps that start before the repair start (@AhmedSoliman)
 
 ---
 
@@ -2036,59 +2123,39 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [ci] Move the CI jobs that don't build release artifacts to Namespace
+## X. [bifrost] Keep a segment's gaps inside the segment
 
 **RULE**:
-When implementing operations in `.github/actions/prune-rust-target/action.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/bifrost/src/loglet_wrapper.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b1cf9f69`: [ci] Move the CI jobs that don't build release artifacts to Namespace. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `28e6f2b9`: [bifrost] Keep a segment's gaps inside the segment. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/actions/prune-rust-target/action.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/bifrost/src/loglet_wrapper.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-name: "Prune Rust target"
-description: >-
-  Empties ./target when the Rust toolchain changed since it was last built, or when
-  it grew past `max-size-gb`. The Namespace cache volume keeps target/ across runs
-  and nothing else prunes it: Cargo leaves the artifacts of old dependency versions
-  and old toolchains behind. If the volume outgrows its size, Namespace hands the
-  next job an empty volume, so this resets it earlier and on our terms.
-inputs:
-  max-size-gb:
-    description: "Empty target/ when it is larger than this. Keep it below the cache volume size minus one full build."
-    required: false
-    default: "60"
-runs:
-  using: "composite"
-  steps:
-    - name: Prune Rust target
-      shell: bash
-      env:
-        MAX_SIZE_GB: ${{ inputs.max-size-gb }}
-      run: |
-        stamp_file=target/.rustc-version
-        current="$(rustc -vV)"
-        reason=""
-        if [[ -f "$stamp_file" && "$(cat "$stamp_file")" != "$current" ]]; then
-          reason="Rust toolchain changed"
-        elif [[ -d target ]]; then
-          size_gb=$(( $(du -sk target | cut -f1) / 1024 / 1024 ))
-          echo "target/ is ${size_gb}G (limit ${MAX_SIZE_GB}G)"
-          if (( size_gb > MAX_SIZE_GB ))
+                let record = record.with_base_lsn(self.base_lsn);
+                // A gap must not reach past the segment: the LSNs from its tail on
+                // belong to the next segment. A loglet can report a trim point past
+                // its tail, e.g. a replicated loglet whose nodes are all disabled
+                // reports `LogletOffset::MAX`.
+                Poll::Ready(Some(Ok(match self.tail_lsn() {
+                    Some(tail) => record.cap_gap_at(tail.prev()),
+                    None => record,
+                })))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                Poll::Ready(Some(Ok(record.with_base_lsn(self.base_lsn))))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b1cf9f69` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `28e6f2b9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

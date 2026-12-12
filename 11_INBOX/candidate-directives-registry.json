@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T10:15:57.461Z",
+  "last_updated": "2026-12-12T10:30:47.696Z",
   "directives": [
     {
       "id": "CD-001",
@@ -136175,25 +136175,25 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-Z2QB",
+      "id": "CD-XLS7",
       "directive_title": "config recipes tell an agent to send one change",
       "source_repo": "dosco/deeporg",
-      "source_commit": "95ca488c",
-      "staged_file": "11_INBOX/candidate-directives/CD-Z2QB-config-recipes-tell-an-agent-to-send-one-change.md",
+      "source_commit": "03665261",
+      "staged_file": "11_INBOX/candidate-directives/CD-XLS7-config-recipes-tell-an-agent-to-send-one-change.md",
       "status": "STAGED_FOR_REVIEW",
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
-      "date_staged": "2026-12-11",
+      "date_staged": "2026-12-12",
       "domain_letter": "I"
     },
     {
-      "id": "CD-Z6Q6",
+      "id": "CD-XVGS",
       "directive_title": "catalog): config recipes tell an agent to send one change",
-      "source_repo": "dosco-graphjin-learnings",
+      "source_repo": "dosco-deeporg-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-Z6Q6-catalog-config-recipes-tell-an-agent-to-send-one-change.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-XVGS-catalog-config-recipes-tell-an-agent-to-send-one-change.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-11",
+      "date_staged": "2026-12-12",
       "domain_letter": "I"
     },
     {
@@ -138403,6 +138403,46 @@
       "source_repo": "necolas-react-native-web",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-FF0677-stop-linting-js-files-and-fix-template-l.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-XTP9",
+      "directive_title": "[bifrost] Keep a segment's gaps inside the segment",
+      "source_repo": "restatedev-restate-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XTP9-bifrost-keep-a-segment-s-gaps-inside-the-segment.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-XPTD",
+      "directive_title": "pkg/datapath/linux/routing/reconciler: use retry blocks in script tests",
+      "source_repo": "cilium/cilium",
+      "source_commit": "13346c24",
+      "staged_file": "11_INBOX/candidate-directives/CD-XPTD-pkg-datapath-linux-routing-reconciler-use-retry-blocks-in-script-tests.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-REV-611E43",
+      "directive_title": "[bifrost] Keep a segment's gaps inside the segment",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "restatedev-restate",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-611E43--bifrost-keep-a-segment-s-gaps-inside-th.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-REV-3B6593",
+      "directive_title": "catalog): config recipes tell an agent to send one change",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dosco-deeporg",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3B6593-catalog-config-recipes-tell-an-agent-to-.md",
       "staged_date": "2026-12-12"
     }
   ]

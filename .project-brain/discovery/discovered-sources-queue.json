@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-12T09:43:00.228Z",
+  "updated_at": "2026-12-12T10:30:44.847Z",
   "stats": {
-    "total_discovered": 17450,
-    "approved_pending_harvest": 16588,
+    "total_discovered": 17452,
+    "approved_pending_harvest": 16590,
     "harvested_count": 0,
     "rejected_count": 862,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16542,
+      "COMMUNITY_AND_EXPERT": 16544,
       "OFFICIAL_DOCUMENTATION": 521,
       "STANDARDS_AND_SPECIFICATIONS": 217,
       "ENGINEERING_BLOGS": 9,
@@ -377896,6 +377896,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
         "fileName": "prometheus-prometheus-learnings.md"
+      }
+    },
+    "SRC-2E2B9A6B43A6": {
+      "id": "SRC-2E2B9A6B43A6",
+      "url": "https://github.com/restatedev/restate/blob/bea2238237896457052145fd33795b2ea0894bef/cli/src/cli_env.rs",
+      "title": "https://github.com/restatedev/restate/blob/bea2238237896457052145fd33795b2ea0894bef/cli/src/cli_env.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T10:30:44.652Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/restatedev-restate-learnings.md",
+        "fileName": "restatedev-restate-learnings.md"
+      }
+    },
+    "SRC-4D2949066192": {
+      "id": "SRC-4D2949066192",
+      "url": "https://github.com/restatedev/restate/blob/bea2238237896457052145fd33795b2ea0894bef/cli/src/commands/cloud/login.rs",
+      "title": "https://github.com/restatedev/restate/blob/bea2238237896457052145fd33795b2ea0894bef/cli/src/commands/cloud/login.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T10:30:44.847Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/restatedev-restate-learnings.md",
+        "fileName": "restatedev-restate-learnings.md"
       }
     }
   }

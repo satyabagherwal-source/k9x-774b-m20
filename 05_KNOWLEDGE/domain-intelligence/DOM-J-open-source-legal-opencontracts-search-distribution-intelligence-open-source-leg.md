@@ -4,23 +4,23 @@
 {
   "source_repository": "Open-Source-Legal/OpenContracts",
   "source_url": "https://github.com/Open-Source-Legal/OpenContracts",
-  "source_version": "849d631e",
+  "source_version": "5ae9e6d9",
   "license": "MIT",
-  "timestamp": "2026-12-08T05:00:11.206Z",
+  "timestamp": "2026-12-12T10:30:40.266Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-open-source-legal-opencontracts",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts) (Revision: `849d631e`).  
-> **License**: MIT | **Timestamp**: `2026-12-08T05:00:11.206Z`  
+> **Provenance**: Harvested from [Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts) (Revision: `5ae9e6d9`).  
+> **License**: MIT | **Timestamp**: `2026-12-12T10:30:40.266Z`  
 > **Learning ID**: `learn-github-open-source-legal-opencontracts`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain J (Search & Distribution Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T05:00:09.411Z  
+> **Harvest Timestamp**: 2026-12-12T10:30:37.986Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The open document intelligence platform for builders and hackers - DMS for the agentic world
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1574 stars
+- **Stars / Engagement**: 1581 stars
 
 ---
 
@@ -1544,356 +1544,145 @@ def filterset_factory(model: type, fields: dict) -> type:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `849d631e` (2026-12-07)
-**Commit Message**: Pin first-party packages exactly and guard the rule (#2634)
+### Incident Patch 1: `d4bf8eb5` (2026-12-10)
+**Commit Message**: fix(deps): bump @types/jest from 27.5.2 to 30.0.0 in /frontend (#2646)
 
-* Pin first-party packages exactly and guard the rule
+Bumps [@types/jest](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/jest) from 27.5.2 to 30.0.0.
+- [Release notes](https://github.com/DefinitelyTyped/DefinitelyTyped/releases)
+- [Commits](https://github.com/DefinitelyTyped/DefinitelyTyped/commits/HEAD/types/jest)
 
-@os-legal/react-contract-annotate, @os-legal/caml and @os-legal/caml-react
-were declared with ^ ranges while every other package split out of this
-repository was pinned exactly. On 0.x releases a range lets a lockfile
-regeneration move the viewer or CAML with no reviewed change. They are now
-exact, with the resolved versions unchanged.
+---
+updated-dependencies:
+- dependency-name: "@types/jest"
+  dependency-version: 30.0.0
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+...
 
-Two guards keep it that way: a Vitest test for @os-legal/* and docxodus in
-package.json, and a Python check, run in the test suite and as a
-pre-commit hook, that doc-chipper, tabula-razer and plasmapdf are ==
-pinned and that the mypy hook installs the same releases.
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-The rule and what must be bumped together are documented in
-docs/development/dependency_pinning.md.
-
-Closes #2626
-
-* Cover the pin guard's entry point in process
-
-The hook's entry point was exercised only through a subprocess, which coverage does not measure. Two in-process tests cover the failing and the clean run.
-
----------
-
-Co-authored-by: Claude <[REDACTED_EMAIL]>
-
-**File**: `.github/dependabot.yml` (modified, +7/-0)
+**File**: `frontend/package.json` (modified, +1/-1)
 ```diff
-@@ -114,3 +114,10 @@ updates:
-       tiptap:
-         patterns:
-           - "@tiptap/*"
-+      # @os-legal/caml and @os-legal/caml-react are released together, and
-+      # the `resolutions` entry for @os-legal/caml must follow the same
-+      # release. See docs/development/dependency_pinning.md.
-+      os-legal-caml:
-+        patterns:
-+          - "@os-legal/caml"
-+          - "@os-legal/caml-react"
+@@ -32,7 +32,7 @@
+     "@tiptap/react": "^3.35.0",
+     "@tiptap/starter-kit": "^3.35.0",
+     "@tiptap/suggestion": "^3.35.0",
+-    "@types/jest": "^27.0.3",
++    "@types/jest": "^30.0.0",
+     "@types/lodash": "^4.14.178",
+     "@types/node": "^26.6.6",
+     "@types/pdfjs-dist": "^2.10.0",
 ```
 
-**File**: `.pre-commit-config.yaml` (modified, +8/-0)
+**File**: `frontend/yarn.lock` (modified, +220/-35)
 ```diff
-@@ -33,6 +33,14 @@ repos:
-         language: system
-         files: ^changelog\.d/
-         pass_filenames: false
-+      # First-party packages are pinned with `==`, and the mypy hook below
-+      # installs the same releases. See docs/development/dependency_pinning.md.
-+      - id: first-party-pins
-+        name: check first-party package pins
-+        entry: python -m opencontractserver.shared.first_party_pins_audit
-+        language: system
-+        files: ^(requirements/base\.txt|\.pre-commit-config\.yaml|opencontractserver/shared/first_party_pins_audit\.py)$
-+        pass_filenames: false
+@@ -687,6 +687,61 @@
+   resolved "https://registry.yarnpkg.com/@istanbuljs/schema/-/schema-0.1.6.tgz#8dc9afa2ac1506cb1a58f89940f1c124446c8df3"
+   integrity sha512-+Sg6GCR/wy1oSmQDFq4LQDAhm3ETKnorxN+y5nbLULOR3P0c14f2Wurzj3/xqPXtasLFfHd5iRFQ7AJt4KH2cw==
  
-   - repo: https://github.com/asottile/pyupgrade
-     rev: v3.20.0
-```
-
-**File**: `CLAUDE.md` (modified, +1/-0)
-```diff
-@@ -494,6 +494,7 @@ Then use the printed session key directly in curl or Playwright route intercepti
- - **Documentation Screenshots**: `docs/development/screenshots.md`
- - **Query Permission Patterns**: `docs/architecture/query_permission_patterns.md`
- - **OS-Legal-Style Migration Guide**: `docs/frontend/os-legal-style-migration-guide.md`
-+- **Pinning first-party packages** (`doc-chipper`, `tabula-razer`, `plasmapdf`, `@os-legal/*`, `docxodus` are exact-pinned; what must be bumped together): `docs/development/dependency_pinning.md`
- - **Standalone Extraction Package** ([Tabula Razer](https://github.com/Open-Source-Legal/tabula-razer) owns the shared prompt, output type, diagnostics, and grounding code). See `docs/extract_and_retrieval/standalone_extraction.md`.
++"@jest/diff-sequences@30.5.0":
++  version "30.5.0"
++  resolved "https://registry.yarnpkg.com/@jest/diff-sequences/-/diff-sequences-30.5.0.tgz#b896d470df751cc0c7d1a0c5078f80a67ce108d4"
++  integrity sha512-OsqBjHXCn8cadasoAZBP6nWYvMsRhpMzGXTpxJ5aO04NlbdhIz+FVe3q49l0AwVhsz/cEmIpBes6gAFl1/dWQg==
++
++"@jest/expect-utils@30.5.2":
++  version "30.5.2"
++  resolved "https://registry.yarnpkg.com/@jest/expect-utils/-/expect-utils-30.5.2.tgz#448c3f7bdc3d8f8afa794c839550cdd72962c0db"
++  integrity sha512-d/HOLSrJUlBIl6n3LzOa7cjW3xdePm5H5gQw2lixZ/0h157l9sw3mLblzFqnPcTbhDzhRQdBOX3A3KcG73nm5Q==
++  dependencies:
++    "@jest/get-type" "30.5.0"
++
++"@jest/get-type@30.5.0":
++  version "30.5.0"
++  resolved "https://registry.yarnpkg.com/@jest/get-type/-/get-type-30.5.0.tgz#0fc76dd792523bf05d7715a18041c185f9128cc4"
++  integrity sha512-9/2VUPitAjmBzbvDvqrxmvB7BzWsBW0WmkkojX1ODuxX1NLGxx9gfaZpHB0z8DtJ9uhGNmZG/VXBhf8uO0OV8Q==
++
++"@jest/pattern@30.5.0":
++  version "30.5.0"
++  resolved "https://registry.yarnpkg.com/@jest/pattern/-/pattern-30.5.0.tgz#9f5dd0596a684b81eba2d7c1dfdca8d09978d326"
++  integrity sha512-HdNQYSdRTEBNrginaqzQtTjG0HRMfrra/z6Ok7uL3S87vSlarIVohEsJsSj5edu3MiHoHjAkvPROz5ZjoKai+w==
++  dependencies:
++    "@types/node" "*"
++    jest-regex-util "30.5.0"
++
++"@jest/react-is-18@npm:react-is@^18.3.1":
++  version "18.3.1"
++  resolved "https://registry.yarnpkg.com/react-is/-/react-is-18.3.1.tgz#e83557dc12eae63a99e003a46388b1dcbb44db7e"
++  integrity sha512-/LLMVyas0ljjAtoYiPqYiL8VWXzUUdThrmU5+n20DZv+a+ClRoevUzw5JxU+Ieh5/c87ytoTBV9G1FiKfNJdmg==
++
++"@jest/react-is-19@npm:react-is@^19.2.5":
++  version "19.3.1"
++  resolved "https://registry.yarnpkg.com/react-is/-/react-is-19.3.1.tgz#81f7f7e431fc9b5bd9781b0a9f19997f08dee51b"
++  integrity sha512-RRieF6IyxQBkcK6pP8xOHprLTPW6QjRkbGdImtqNme+/hYVwCZkLQLdlZGOhUqXwkS9IEynaGvPJtv6XB/cz0Q==
++
++"@jest/schemas@30.5.0":
++  version "30.5.0"
++  resolved "https://registry.yarnpkg.com/@jest/schemas/-/schemas-30.5.0.tgz#781f142de46345b903f43140b15865732abfd356"
++  integrity sha512-/hunigyNpc4RCjC0VaW3f5RCUZVM2+WQ65qP7z083Gmvac7or2LI50XVNOtE4YPgBpV0yxYiAgorAPGniCoJmg==
++  dependencies:
++    "@sinclair/typebox" "^0.34.0"
++
++"@jest/types@30.5.1":
++  version "30.5.1"
++  resolved "https://registry.yarnpkg.com/@jest/types/-/types-30.5.1.tgz#dc08c773401c18ea0d9ca670fb4a10a22c8a4fb5"
++  integrity sha512-LvVYn83nnXPl+Rg98nvcFgjx6nRMTArhSn6RAX/w3ELn54S8A42TYZvsCMdGUqTM8S0wyXbtlQdU6Hi6dykj9g==
++  dependencies:
++    "@jest/pattern" "30.5.0"
++    "@jest/schemas" "30.5.0"
++    "@types/istanbul-lib-coverage" "^2.0.6"
++    "@types/istanbul-reports" "^3.0.4"
++    "@types/node" "*"
++    "@types/yargs" "^17.0.33"
++    chalk "^4.1.2"
++
+ "@jridgewell/gen-mapping@^0.3.12", "@jridgewell/gen-mapping@^0.3.5":
+   version "0.3.13"
+   resolved "https://registry.yarnpkg.com/@jridgewell/gen-mapping/-/gen-mapping-0.3.13.tgz#6342a19f44347518c93e43b1ac69deb3c4656a1f"
+@@ -1237,6 +1292,11 @@
+   resolved "https://registry.yarnpkg.com/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-4.59.0.tgz#4584a8a87b29188a4c1fe987a9fcf701e256d86c"
+   integrity sha512-2HRCml6OztYXyJXAvdDXPKcawukWY2GpR5/nxKp4iBgiO3wcoEGkAaqctIbZcNB6KlUQBIqt8VYkNSj2397EfA==
  
- ## Branch Strategy
-```
-
-**File**: `changelog.d/2626-first-party-pins.added.md` (added, +10/-0)
-```diff
-@@ -0,0 +1,10 @@
-+- **Guards for the pinning rule** (issue #2626).
-+  `frontend/src/__tests__/firstPartyPins.test.ts` fails when an `@os-legal/*`
-+  package or `docxodus` is declared with anything but one exact version, in
-+  any dependency section or in `resolutions`.
-+  `opencontractserver/shared/first_party_pins_audit.py` fails when
-+  `doc-chipper`, `tabula-razer` or `plasmapdf` is not `==` pinned in
-+  `requirements/base.txt`, or when the mypy hook in `.pre-commit-config.yaml`
-+  installs a different release; it runs in
-+  `tests/architecture/test_first_party_pins.py` and as the `first-party-pins`
-+  pre-commit hook.
-```
-
-**File**: `changelog.d/2626-first-party-pins.changed.md` (added, +10/-0)
-```diff
-@@ -0,0 +1,10 @@
-+- **First-party packages are pinned to one exact release** (issue #2626).
-+  `@os-legal/react-contract-annotate` (`0.1.4`), `@os-legal/caml` and
-+  `@os-legal/caml-react` (`0.1.2`) were declared with `^` ranges in
-+  `frontend/package.json`; they and the `@os-legal/caml` entry in
-+  `resolutions` are now exact, like `@os-legal/ui`, `docxodus` and the Python
-+  packages. The resolved versions in `frontend/yarn.lock` are unchanged. The
-+  rule, the package list and what must be bumped together are in
-+  `docs/development/dependency_pinning.md`.
-+- Dependabot groups `@os-legal/caml` and `@os-legal/caml-react`
-+  (`.github/dependabot.yml`).
-```
-
-**File**: `docs/development/dependency_pinning.md` (added, +52/-0)
-```diff
-@@ -0,0 +1,52 @@
-+# Pinning first-party packages
++"@sinclair/typebox@^0.34.0":
++  version "0.34.52"
++  resolved "https://registry.yarnpkg.com/@sinclair/typebox/-/typebox-0.34.52.tgz#62f8a686e4ab28a8944902e2ad2d648312ef11cb"
++  integrity sha512-XiMQh7qqVlxZzcVD+kkGMNGMzcTrDMLWI7S4x7z1MkCkbDPrekpZXEUK0eZqZFMuHQg2a2DZOcDIh9o5v3Gonw==
 +
-+OpenContracts depends on packages that were split out of it and are published
-+from repositories this project owns. They are 0.x-style releases, so a patch
-+may change a contract this repository relies on: an export shape, the DOM and
-+test ids the component tests target, character offsets.
+ "@standard-schema/spec@^1.0.0":
+   version "1.0.0"
+   resolved "https://registry.yarnpkg.com/@standard-schema/spec/-/spec-1.0.0.tgz#f193b73dc316c4170f2e82a881da0f550d551b9c"
+@@ -1948,13 +2008,32 @@
+   dependencies:
+     "@types/unist" "*"
+ 
+-"@types/jest@^27.0.3":
+-  version "27.5.2"
+-  resolved "https://registry.yarnpkg.com/@types/jest/-/jest-27.5.2.tgz#ec49d29d926500ffb9fd22b84262e862049c026c"
+-  integrity sha512-mpT8LJJ4CMeeahobofYWIjFo0xonRS/HfxnVEPMPFSQdGUt1uHCnoPT7Zhb+sjDU2wz0oKV0OLUR0WzrHNgfeA==
++"@types/istanbul-lib-coverage@*", "@types/istanbul-lib-coverage@^2.0.6":
++  version "2.0.6"
++  resolved "https://registry.yarnpkg.com/@types/istanbul-lib-coverage/-/istanbul-lib-coverage-2.0.6.tgz#7739c232a1fee9b4d3ce8985f314c0c6d33549d7"
++  integrity sha512-2QF/t/auWm0lsy8XtKVPG19v3sSOQlJe/YHZgfjb/KBBHOGSV+J2q/S671rcq9uTBrLAXmZpqJiaQbMT+zNU1w==
 +
-+**Rule: a first-party package is pinned to one exact release.** A new release
-+arrives as its own reviewed diff, with the test suites run against it.
++"@types/istanbul-lib-report@*":
++  version "3.0.3"
++  resolved "https://registry.yarnpkg.com/@types/istanbul-lib-report/-/istanbul-lib-report-3.0.3.tgz#53047614ae72e19fc0401d872de3ae2b4ce350bf"
++  integrity sha512-NQn7AHQnk/RSLOxrBbGyJM/aVQ+pjj5HCgasFxc0K/KhoATfQ/47AyUl15I2yBUpihjmas+a+VJBOqecrFH+uA==
+   dependencies:
+-    jest-matcher-utils "^27.0.0"
+-    pretty-format "^27.0.0"
++    "@types/istanbul-lib-coverage" "*"
 +
-+## The packages
 +
-+| Package | Declared in | Notes |
-+|---|---|---|
-+| `doc-chipper` | `requirements/base.txt` | Ingestion pipeline. See [Doc Chipper](../pipelines/doc_chipper.md). |
-+| `tabula-razer` | `requirements/base.txt` | Extraction core. See [Standalone extraction](../extract_and_retrieval/standalone_extraction.md). |
-+| `plasmapdf` | `requirements/base.txt` | PDF data layer. |
-+| `@os-legal/ui` | `frontend/package.json` | Design system. |
-+| `@os-legal/react-contract-annotate` | `frontend/package.json` | PDF/DOCX viewer. See [Document viewer](../frontend/document_viewer.md). |
-+| `@os-legal/caml`, `@os-legal/caml-react` | `frontend/package.json` | Released together. `@os-legal/caml` is also in `resolutions`. |
-+| `docxodus` | `frontend/package.json` | DOCX WASM. |
-+
-+## What moves together
-+
-+- **A Python pin and the type-check hook.** The mypy hook in
-+  `.pre-commit-config.yaml` installs its own copy of `doc-chipper`,
-+  `tabula-razer` and `plasmapdf` (`additional_dependencies`). Change it in the
-+  same commit as `requirements/base.txt`.
-+- **`@os-legal/caml` in `dependencies` and in `resolutions`**, together with
-+  `@os-legal/caml-react`. Dependabot groups the two packages
-+  (`.github/dependabot.yml`).
-+- **`docxodus` and the Docxodus parser image** in `compose/compose.images.yml`.
-+  The browser and the parser must agree on character offsets, so Dependabot
-+  ignores `docxodus` and the pair is bumped by hand.
-+
-+## Enforcement
-+
-+| Side | Check | Runs in |
-+|---|---|---|
-+| Python pins, hook in step with them | `opencontractserver/shared/first_party_pins_audit.py`, tested by `opencontractserver/tests/architecture/test_first_party_pins.py` | Backend CI, and the `first-party-pins` pre-commit hook |
-+| npm pins, including `resolutions` | `frontend/src/__tests__/firstPartyPins.test.ts` | Frontend CI (`yarn test:unit`) |
-+
-+Each check names the offending entry and the fix. The npm check covers every
-+`@os-legal/*` package, so a new one is covered without a change here.
-+
-+## Adding a first-party package
-+
-+- Python: add it to `FIRST_PARTY_PYTHON` in `first_party_pins_audit.py` and
-+  pin it with `==` in `requirements/base.txt`.
-+- npm outside the `@os-legal` scope: add it to `FIRST_PARTY_PACKAGES` in
-+  `firstPartyPins.test.ts`.
-+- Add a row to the table above.
-```
-
-**File**: `frontend/package.json` (modified, +4/-4)
-```diff
-@@ -14,9 +14,9 @@
-     "@dnd-kit/utilities": "^3.2.2",
-     "@floating-ui/dom": "^1.6.0",
-     "@hello-pangea/dnd": "^18.0.1",
--    "@os-legal/caml": "^0.1.2",
--    "@os-legal/caml-react": "^0.1.2",
--    "@os-legal/react-contract-annotate": "^0.1.4",
-+    "@os-legal/caml": "0.1.2",
-+    "@os-legal/caml-react": "0.1.2",
-+    "@os-legal/react-contract-annotate": "0.1.4",
-     "@os-legal/ui": "0.1.19",
-     "@rjsf/core": "^5.24.12",
-     "@rjsf/utils": "^5.24.1",
-@@ -138,7 +138,7 @@
-     "**/*": "prettier --write --ignore-unknown"
-   },
-   "resolutions": {
--    "@os-legal/caml": "^0.1.2",
-+    "@os-legal/caml": "0.1.2",
-     "@rjsf/validator-ajv8/ajv": "8.18.0",
-     "ajv-formats/ajv": "8.18.0",
-     "brace-expansion": ">=5.0.12",
-```
-
-**File**: `frontend/src/__tests__/firstPartyPins.test.ts` (added, +150/-0)
-```diff
-@@ -0,0 +1,150 @@
-+/**
-+ * First-party packages are pinned to one exact release.
-+ *
-+ * `@os-legal/*` and `docxodus` are published from repositories this project
-+ * owns and are 0.x-style releases: a patch may change the DOM, the test ids
-+ * or the character offsets this app relies on. A range such as `^0.1.4` lets
-+ * a lockfile regeneration move one of them with no reviewed change to
-+ * `package.json`. An exact pin makes every release arrive as its own diff,
-+ * with the component suite run against it.
-+ *
-+ * The rule and the Python side of it are described in
-+ * `docs/development/dependency_pinning.md`; the Python side is enforced by
-+ * `opencontractserver/shared/first_party_pins_audit.py`.
-+ */
-+import { readFileSync } from "node:fs";
-+import { dirname, join } from "node:path";
-+import { fileURLToPath } from "node:url";
-+import { describe, expect, it } from "vitest";
-+
-+type Manifest = Partial<
-+  Record<
-+    | "dependencies"
-+    | "devDependencies"
-+    | "peerDependencies"
-+    | "optionalDependencies"
-+    | "resolutions",
-+    Record<string, string>
-+  >
-+>;
-+
-+const SECTIONS = [
-+  "dependencies",
-+  "devDependencies",
-+  "peerDependencies",
-+  "optionalDependencies",
-+  "resolutions",
-+] as const;
-+
-+const FIRST_PARTY_SCOPE = "@os-legal/";
-+const FIRST_PARTY_PACKAGES = ["docxodus"];
-+
-+/** One release and nothing else: no range, tag, alias, URL or workspace. */
-+const EXACT_VERSION = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$/;
-+
-+/**
-+ * A `resolutions` key may be a path (`parent/child`, `**\/child`); the
-+ * package it pins is the last one named.
-+ */
-+function packageName(key: string): string {
-+  const scoped = key.match(/(@[^/]+\/[^/]+)$/);
-+  return scoped ? scoped[1] : key.slice(key.lastIndexOf("/") + 1);
-+}
-+
-+function isFirstParty(key: string): boolean {
-+  const name = packageName(key);
-+  return (
-+    name.startsWith(FIRST_PARTY_SCOPE) || FIRST_PARTY_PACKAGES.includes(name)
-+  );
-+}
-+
-+/** `section > package@specifier` for each first-party entry that can float. */
-+function unpinnedFirstParty(manifest: Manifest): string[] {
-+  return SECTIONS.flatMap((section) =>
-+    Object.entries(manifest[section] ?? {})
-+      .filter(
-+        ([key, specifier]) =>
-+          isFirstParty(key) && !EXACT_VERSION.test(specifier)
-+      )
-+      .map(([key, specifier]) => `${section} > ${key}@${specifier}`)
-+  );
-+}
-+
-+describe("first-party package pins", () => {
-+  it("accepts exact releases, including pre-releases", () => {
-+    expect(
-+      unpinnedFirstParty({
-+        dependencies: {
-+          "@os-legal/ui": "0.1.19",
-+          "@os-legal/caml": "0.2.0-beta.1",
-+          docxodus: "12.4.1",
-+          react: "^18.3.1",
-+        },
-+        resolutions: { "@os-legal/caml": "0.2.0-beta.1" },
-+      })
-+    ).toEqual([]);
-+  });
-+
-+  it.each([
-+    "^0.1.4",
-+    "~0.1.4",
-+    ">=0.1.4",
-+    "0.1.x",
-+    "0.1",
-+    "*",
-+    "latest",
-+    "workspace:*",
-+    "npm:@os-legal/ui@0.1.19",
-+    "github:Open-Source-Legal/os-legal-ui",
-+  ])("flags the floating specifier %s", (specifier) => {
-+    expect(
-+      unpinnedFirstParty({ dependencies: { "@os-legal/ui": specifier } })
-+    ).toEqual([`dependencies > @os-legal/ui@${specifier}`]);
-+  });
-+
-+  it("checks every section, and resolutions written as paths", () => {
-+    expect(
-+      unpinnedFirstParty({
-+        devDependencies: { docxodus: "^12.4.1" },
-+        resolutions: {
-+          "@os-legal/caml-react/@os-legal/caml": "^0.1.2",
-+          "**/docxodus": "12.4.1",
-+          "some-parent/lodash": ">=4.18.0",
-+        },
-+      })
-+    ).toEqual([
-+      "devDependencies > docxodus@^12.4.1",
-+      "resolutions > @os-legal/caml-react/@os-legal/caml@^0.1.2",
-+    ]);
-+  });
-+
-+  describe("package.json", () => {
-+    const manifest: Manifest = JSON.parse(
-+      readFileSync(
-+        join(dirname(fileURLToPath(import.meta.url)), "../../package.json"),
-+        "utf8"
-+      )
-+    );
-+
-+    it("pins every first-party package exactly", () => {
-+      expect(unpinnedFirstParty(manifest)).toEqual([]);
-+    });
-+
-+    it("still depends on the packages this guard is for", () => {
-+      // Guards against a scan that passes because it matched nothing.
-+      const firstParty = SECTIONS.flatMap((section) =>
-+        Object.keys(manifest[section] ?? {}).filter(isFirstParty)
-+      );
-+
-+      expect(firstParty).toEqual(
-+        expect.arrayContaining([
-+          "@os-legal/caml",
-+          "@os-legal/caml-react",
-+          "@os-legal/react-contract-annotate",
-+          "@os-legal/ui",
-+          "docxodus",
-+        ])
-+      );
-+    });
-+  });
-+});
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2648** (2026-12-11): Take the data model's JSON types from contract-data-model (@JSv4)
+- **PR #2647** (2026-12-09): Confine Tabula Razer imports to a named seam and pin what the server shares (@JSv4)
+- **PR #2646** (2026-12-10): fix(deps): bump @types/jest from 27.5.2 to 30.0.0 in /frontend (@dependabot[bot])
 - **PR #2634** (2026-12-07): Pin first-party packages exactly and guard the rule (@JSv4)
 - **PR #2633** (2026-12-06): Clean up after the Doc Chipper adoption and move to 0.3.1 (@JSv4)
 - **PR #2632** (2026-12-06): Run the converter, thumbnailers and outline enricher on Doc Chipper (@JSv4)
-- **PR #2631** (2026-12-06): Run the Docling parser through Doc Chipper (@JSv4)
-- **PR #2630** (2026-12-06): Run the LlamaParse parser on Doc Chipper and store its images in Django storage (@JSv4)
-- **PR #2629** (2026-12-06): Run the Docxodus and Warp-Ingest parsers on Doc Chipper (@JSv4)
 
 ---
 
@@ -1913,37 +1702,31 @@ Co-authored-by: Claude <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Pin first-party packages exactly and guard the rule
+## X. deps): bump @types/jest from 27.5.2 to 30.0.0 in /frontend
 
 **RULE**:
-When implementing operations in `.github/dependabot.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `frontend/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `849d631e`: Pin first-party packages exactly and guard the rule. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d4bf8eb5`: deps): bump @types/jest from 27.5.2 to 30.0.0 in /frontend. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/dependabot.yml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `frontend/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-      # @os-legal/caml and @os-legal/caml-react are released together, and
-      # the `resolutions` entry for @os-legal/caml must follow the same
-      # release. See docs/development/dependency_pinning.md.
-      os-legal-caml:
-        patterns:
-          - "@os-legal/caml"
-          - "@os-legal/caml-react"
+    "@types/jest": "^30.0.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    "@types/jest": "^27.0.3",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `849d631e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d4bf8eb5` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

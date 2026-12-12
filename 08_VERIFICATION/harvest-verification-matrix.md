@@ -18371,3 +18371,8 @@
 | `CYCLE-20261212-9BXD` | `2026-12-12T10:11:42.625Z` | `medialab/xan` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13664, Rule 13665, Rule 13666` | Yes (`5c70c4b9...`) |
 | `CYCLE-20261212-DS1S` | `2026-12-12T10:15:10.144Z` | `autotrust/GEV-26B-Decide` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-learnings.md` | Yes (`1e73ee6c...`) |
 | `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T10:15:51.729Z` | `medialab-xan` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-3A4956AA` [Domain F] | Yes (`53e69d01...`) |
+| `CYCLE-20261212-XDW8` | `2026-12-12T10:30:24.920Z` | `google/embeddinggemma-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-embeddinggemma-2-learnings.md` | Yes (`b6856200...`) |
+| `CYCLE-20261212-XFNW` | `2026-12-12T10:30:27.212Z` | `restatedev/restate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13667` | Yes (`05c8f1c8...`) |
+| `CYCLE-20261212-XLGX` | `2026-12-12T10:30:34.737Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13564` | Yes (`d093b7f2...`) |
+| `CYCLE-20261212-XPF1` | `2026-12-12T10:30:39.853Z` | `Open-Source-Legal/OpenContracts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13668` | Yes (`e94b6130...`) |
+| `CYCLE-20261212-XPI0` | `2026-12-12T10:30:39.960Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13668` | Yes (`f7ddf17c...`) |

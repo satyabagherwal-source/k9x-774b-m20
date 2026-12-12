@@ -665,8 +665,8 @@
     "sourceUrl": "https://huggingface.co/google/embeddinggemma-2",
     "sourceVersion": "hf-google-embeddinggemma-2",
     "license": "Open-Source",
-    "contentHash": "145a95f8d96164c3261cdc335887d043899bb855659e4acd3f4a97d0d5893272",
-    "lastHarvestedAt": "2026-12-11T08:41:42.329Z",
+    "contentHash": "b6856200dc6de2d3c2a5db804ddb19cbc18dd765824b19a56359b7152fa64775",
+    "lastHarvestedAt": "2026-12-12T10:30:24.926Z",
     "learningId": "learn-huggingface-google-embeddinggemma-2"
   },
   "hf-unsloth-embeddinggemma-2-gguf": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "51e70ec1",
+    "sourceVersion": "13346c24",
     "license": "Apache-2.0",
-    "contentHash": "c87160f9f2b170bc90b30cbc006492a457176455cd8e53ccdceb166ed2b8a6ba",
-    "lastHarvestedAt": "2026-12-12T04:23:26.825Z",
+    "contentHash": "f7ddf17c752d9f8060855858b63e1bdaa7b888cb01412eb06baebf1f6b059afa",
+    "lastHarvestedAt": "2026-12-12T10:30:39.966Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -6323,10 +6323,10 @@
     "repository": "Open-Source-Legal/OpenContracts",
     "platform": "github",
     "sourceUrl": "https://github.com/Open-Source-Legal/OpenContracts",
-    "sourceVersion": "c8d6088d",
+    "sourceVersion": "5ae9e6d9",
     "license": "MIT",
-    "contentHash": "440476854555a0eb7a8131adcb9cf0881c1776f53744282038855e871c8ebcc8",
-    "lastHarvestedAt": "2026-12-09T06:37:05.032Z",
+    "contentHash": "e94b61303459688bf997afe229e518b9070cb8eb22ac85d263f5e0fa9835d528",
+    "lastHarvestedAt": "2026-12-12T10:30:39.859Z",
     "learningId": "learn-github-open-source-legal-opencontracts"
   },
   "fastapi-fastapi": {
@@ -6983,10 +6983,10 @@
     "repository": "restatedev/restate",
     "platform": "github",
     "sourceUrl": "https://github.com/restatedev/restate",
-    "sourceVersion": "bda4835b",
+    "sourceVersion": "28e6f2b9",
     "license": "NOASSERTION",
-    "contentHash": "2d3106ae920581173e945f1f3bf655912e22fa8087ec48be0c96ec07e497c67b",
-    "lastHarvestedAt": "2026-12-10T02:59:02.926Z",
+    "contentHash": "05c8f1c86dd35091751ba4e8277d5d7188a75856de5f5ced5f614999be36c0af",
+    "lastHarvestedAt": "2026-12-12T10:30:27.218Z",
     "learningId": "learn-github-restatedev-restate"
   },
   "kong-kubernetes-ingress-controller": {
@@ -13123,10 +13123,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/deeporg",
-    "sourceVersion": "be487889",
+    "sourceVersion": "03665261",
     "license": "Apache-2.0",
-    "contentHash": "18a237e43b39cb98f6d90c4e9e1a0616d0aa3aab12e6b02a8f8a11cb85a02918",
-    "lastHarvestedAt": "2026-12-11T03:00:29.468Z",
+    "contentHash": "d093b7f2ffa7d6f5bc91bd4431f32cc306a09b2ea6110f42d5a5990b93d7cc30",
+    "lastHarvestedAt": "2026-12-12T10:30:34.744Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "hf-openai-clip-vit-large-patch14": {

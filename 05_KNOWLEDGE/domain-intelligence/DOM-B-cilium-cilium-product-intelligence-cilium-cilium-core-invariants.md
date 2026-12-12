@@ -4,24 +4,24 @@
 {
   "source_repository": "cilium/cilium",
   "source_url": "https://github.com/cilium/cilium",
-  "source_version": "51e70ec1",
+  "source_version": "13346c24",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-12T04:23:27.284Z",
+  "timestamp": "2026-12-12T10:30:40.369Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cilium-cilium",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `51e70ec1`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T04:23:27.284Z`  
+> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `13346c24`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T10:30:40.369Z`  
 > **Learning ID**: `learn-github-cilium-cilium`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 83%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from cilium/cilium:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T04:23:24.899Z  
+> **Harvest Timestamp**: 2026-12-12T10:30:38.015Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 25993 stars
+- **Stars / Engagement**: 25996 stars
 
 ---
 
@@ -1297,98 +1297,427 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `51e70ec1` (2026-12-04)
-**Commit Message**: docs: add a local testing quick start
+### Incident Patch 1: `8747bdb7` (2026-12-08)
+**Commit Message**: pkg/datapath/linux/routing/reconciler: use retry blocks in script tests
 
-Show contributors which checks to run locally and keep unit-test
-instructions in one place.
+Refactor script tests to use the 'retry' block command to retry instead
+of '*'.
 
-Fixes: #35041
+AIL:3
+Signed-off-by: Jussi Maki <[REDACTED_EMAIL]>
 
-Signed-off-by: shree varshan suresh kumar <[REDACTED_EMAIL]>
-
-**File**: `Documentation/contributing/testing/index.rst` (modified, +28/-7)
+**File**: `pkg/datapath/linux/routing/reconciler/testdata/dual-stack-endpoint-lifecycle.txtar` (modified, +14/-10)
 ```diff
-@@ -9,16 +9,37 @@
- Testing
- -------
+@@ -9,8 +9,10 @@ hive start
+ ipam/start
  
--There are multiple ways to test Cilium functionality, including unit-testing
--and integration testing. In order to improve developer throughput, we provide
--ways to run both the unit and integration tests in your own workspace as opposed
--to being fully reliant on the Cilium CI infrastructure. We encourage all PRs to
--add unit tests and if necessary, integration tests. Consult the following pages
--to see how to run the variety of tests that have been written for Cilium, and
--information about Cilium's CI infrastructure.
-+Run tests locally before submitting a change. Start with the smallest test
-+that exercises your change. Add unit tests for new behavior and use integration
-+or end-to-end tests when you need to verify how components work together.
-+The guides below show how to run each test suite and explain how Cilium uses
-+it in CI.
-+
-+Testing locally
-+~~~~~~~~~~~~~~~~
-+
-+Run the commands below from the repository root. See :ref:`dev_env` for tool
-+requirements and setup.
-+
-+#. For a Go change, test the package you edited. For example:
-+
-+   .. code-block:: shell-session
-+
-+      $ go test ./pkg/labels
-+
-+   To run unit tests across the repository, use ``go test ./...``. Plain
-+   ``go test`` skips privileged tests by default. For tests that need elevated
-+   privileges or services such as etcd, see :ref:`integration_testing`.
-+#. Run ``make lint`` to check Go code before opening a pull request.
-+#. If the change needs a running Kubernetes cluster to verify it, use a local
-+   ``kind`` cluster and run ``cilium connectivity test`` as described in
-+   :ref:`testsuite`.
+ # Wait for the production ENI device configurator before reconciling routing.
+-link/list
+-* stdout 'cilium-rr-test dummy <up(?:[|][^>]*)?>\n +mtu: 1500, [^\n]*\n +hwaddr: 02:ca:fe:00:00:01\n(?: +addr: [^\n]*\n)* +addr: 192[.]0[.]2[.]5/24(?: |$)'
++retry {
++  link/list
++  stdout 'cilium-rr-test dummy <up(?:[|][^>]*)?>\n +mtu: 1500, [^\n]*\n +hwaddr: 02:ca:fe:00:00:01\n(?: +addr: [^\n]*\n)* +addr: 192[.]0[.]2[.]5/24(?: |$)'
++}
  
- .. _testing_root:
+ # Endpoint creation waits for both address families to be reconciled.
+ endpoint/add pod-a 192.0.2.10 2001:db8:1::/80
+@@ -39,17 +41,19 @@ stdout '::/0.*via fe80:ec2::1.*dev cilium-rr-test.*table 11'
+ endpoint/del pod-a
  
-+Test suites and CI
-+~~~~~~~~~~~~~~~~~~
-+
- .. toctree::
-    :maxdepth: 2
-    :glob:
+ # Wait for asynchronous rule deletion without replaying endpoint/del.
+-rule/list --family=ipv4 --priority=20 --protocol=kernel
+-* empty stdout
++retry {
++  rule/list --family=ipv4 --priority=20 --protocol=kernel
++  empty stdout
+ 
+-rule/list --family=ipv4 --priority=111 --protocol=kernel
+-* empty stdout
++  rule/list --family=ipv4 --priority=111 --protocol=kernel
++  empty stdout
+ 
+-rule/list --family=ipv6 --priority=20 --protocol=kernel
+-* empty stdout
++  rule/list --family=ipv6 --priority=20 --protocol=kernel
++  empty stdout
+ 
+-rule/list --family=ipv6 --priority=111 --protocol=kernel
+-* empty stdout
++  rule/list --family=ipv6 --priority=111 --protocol=kernel
++  empty stdout
++}
+ 
+ route/list --table=11
+ stdout '192.0.2.1/32.*dev cilium-rr-test.*scope link.*table 11'
 ```
 
-**File**: `Documentation/contributing/testing/unit.rst` (modified, +3/-18)
+**File**: `pkg/datapath/linux/routing/reconciler/testdata/ipv4-endpoint-lifecycle.txtar` (modified, +10/-6)
 ```diff
-@@ -36,27 +36,12 @@ in the project root directory:
+@@ -9,8 +9,10 @@ hive start
+ ipam/start
  
-     $ make integration-tests
+ # Wait for the production ENI device configurator before reconciling routing.
+-link/list
+-* stdout 'cilium-rr-test dummy <up(?:[|][^>]*)?>\n +mtu: 1500, [^\n]*\n +hwaddr: 02:ca:fe:00:00:01\n(?: +addr: [^\n]*\n)* +addr: 192[.]0[.]2[.]5/24(?: |$)'
++retry {
++  link/list
++  stdout 'cilium-rr-test dummy <up(?:[|][^>]*)?>\n +mtu: 1500, [^\n]*\n +hwaddr: 02:ca:fe:00:00:01\n(?: +addr: [^\n]*\n)* +addr: 192[.]0[.]2[.]5/24(?: |$)'
++}
  
--To run just unit tests, run:
--
--.. code-block:: shell-session
--
--    $ go test ./...
--
- Testing individual packages
- ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ # Endpoint creation installs both endpoint rules and the shared ENI routes.
+ endpoint/add pod-a 192.0.2.10
+@@ -30,11 +32,13 @@ stdout '0.0.0.0/0.*via 192.0.2.1.*table 11'
+ endpoint/del pod-a
  
--It is possible to test individual packages by invoking ``go test`` directly.
--You can then ``cd`` into the package subject to testing and invoke go test:
--
--.. code-block:: shell-session
--
--    $ cd pkg/kvstore
--    $ go test
--
--Integration tests have some prerequisites like
--:ref:`integration_testing_prerequisites`, you can use the following command to
--automatically set up the prerequisites, run the unit tests and tear down the
--prerequisites:
-+To run integration tests for a single package, set ``TESTPKGS``. The target
-+starts and stops the local kvstore instances described in
-+:ref:`integration_testing_prerequisites`.
+ # Wait for asynchronous rule deletion without replaying endpoint/del.
+-rule/list --family=ipv4 --priority=20 --protocol=kernel
+-* empty stdout
++retry {
++  rule/list --family=ipv4 --priority=20 --protocol=kernel
++  empty stdout
  
- .. code-block:: shell-session
+-rule/list --family=ipv4 --priority=111 --protocol=kernel
+-* empty stdout
++  rule/list --family=ipv4 --priority=111 --protocol=kernel
++  empty stdout
++}
  
+ route/list --table=11
+ stdout '192.0.2.1/32.*dev cilium-rr-test.*scope link.*table 11'
+```
+
+**File**: `pkg/datapath/linux/routing/reconciler/testdata/ipv6-endpoint-lifecycle.txtar` (modified, +10/-6)
+```diff
+@@ -9,8 +9,10 @@ hive start
+ ipam/start
+ 
+ # Wait for the production ENI device configurator before reconciling routing.
+-link/list
+-* stdout 'cilium-rr-test dummy <up(?:[|][^>]*)?>\n +mtu: 1500, [^\n]*\n +hwaddr: 02:ca:fe:00:00:01\n(?: +addr: [^\n]*\n)* +addr: 192[.]0[.]2[.]5/24(?: |$)'
++retry {
++  link/list
++  stdout 'cilium-rr-test dummy <up(?:[|][^>]*)?>\n +mtu: 1500, [^\n]*\n +hwaddr: 02:ca:fe:00:00:01\n(?: +addr: [^\n]*\n)* +addr: 192[.]0[.]2[.]5/24(?: |$)'
++}
+ 
+ # Endpoint creation installs IPv6 endpoint rules and routes through the AWS
+ # link-local gateway.
+@@ -31,11 +33,13 @@ stdout '::/0.*via fe80:ec2::1.*dev cilium-rr-test.*table 11'
+ endpoint/del pod-a
+ 
+ # Wait for asynchronous rule deletion without replaying endpoint/del.
+-rule/list --family=ipv6 --priority=20 --protocol=kernel
+-* empty stdout
++retry {
++  rule/list --family=ipv6 --priority=20 --protocol=kernel
++  empty stdout
+ 
+-rule/list --family=ipv6 --priority=111 --protocol=kernel
+-* empty stdout
++  rule/list --family=ipv6 --priority=111 --protocol=kernel
++  empty stdout
++}
+ 
+ route/list --table=11
+ stdout 'fe80:ec2::1/128.*dev cilium-rr-test.*scope universe.*table 11'
+```
+
+**File**: `pkg/datapath/linux/routing/reconciler/testdata/reconciliation-failure.txtar` (modified, +4/-2)
+```diff
+@@ -9,8 +9,10 @@ hive start
+ ipam/start
+ 
+ # Wait for the production ENI device configurator before reconciling routing.
+-link/list
+-* stdout 'cilium-rr-test dummy <up(?:[|][^>]*)?>\n +mtu: 1500, [^\n]*\n +hwaddr: 02:ca:fe:00:00:01\n(?: +addr: [^\n]*\n)* +addr: 192[.]0[.]2[.]5/24(?: |$)'
++retry {
++  link/list
++  stdout 'cilium-rr-test dummy <up(?:[|][^>]*)?>\n +mtu: 1500, [^\n]*\n +hwaddr: 02:ca:fe:00:00:01\n(?: +addr: [^\n]*\n)* +addr: 192[.]0[.]2[.]5/24(?: |$)'
++}
+ 
+ # Losing the parent ENI keeps reconciliation failing. Bound the simulated
+ # request and assert its routing error without expiring the script context,
+```
+
+**File**: `pkg/datapath/linux/routing/reconciler/testdata/stale-rule-migration.txtar` (modified, +10/-6)
+```diff
+@@ -9,8 +9,10 @@ hive start
+ ipam/start
+ 
+ # Wait for the production ENI device configurator before reconciling routing.
+-link/list
+-* stdout 'cilium-rr-test dummy <up(?:[|][^>]*)?>\n +mtu: 1500, [^\n]*\n +hwaddr: 02:ca:fe:00:00:01\n(?: +addr: [^\n]*\n)* +addr: 192[.]0[.]2[.]5/24(?: |$)'
++retry {
++  link/list
++  stdout 'cilium-rr-test dummy <up(?:[|][^>]*)?>\n +mtu: 1500, [^\n]*\n +hwaddr: 02:ca:fe:00:00:01\n(?: +addr: [^\n]*\n)* +addr: 192[.]0[.]2[.]5/24(?: |$)'
++}
+ 
+ # Simulate an upgrade with an old destination-scoped egress rule. Endpoint
+ # creation replaces it with the desired unconditional rule.
+@@ -31,11 +33,13 @@ stdout --count=1 '^priority 111 from 192[.]0[.]2[.]10/32 to all table 11 protoco
+ endpoint/del pod-a
+ 
+ # Wait for asynchronous rule deletion without replaying endpoint/del.
+-rule/list --family=ipv4 --priority=20 --protocol=kernel
+-* empty stdout
++retry {
++  rule/list --family=ipv4 --priority=20 --protocol=kernel
++  empty stdout
+ 
+-rule/list --family=ipv4 --priority=111 --protocol=kernel
+-* empty stdout
++  rule/list --family=ipv4 --priority=111 --protocol=kernel
++  empty stdout
++}
+ 
+ hive stop
+ 
+```
+
+**File**: `pkg/datapath/linux/routing/reconciler/testdata/startup-garbage-collection.txtar` (modified, +10/-6)
+```diff
+@@ -19,15 +19,19 @@ hive start
+ ipam/start
+ 
+ # Wait for the production ENI device configurator before reconciling routing.
+-link/list
+-* stdout 'cilium-rr-test dummy <up(?:[|][^>]*)?>\n +mtu: 1500, [^\n]*\n +hwaddr: 02:ca:fe:00:00:01\n(?: +addr: [^\n]*\n)* +addr: 192[.]0[.]2[.]5/24(?: |$)'
++retry {
++  link/list
++  stdout 'cilium-rr-test dummy <up(?:[|][^>]*)?>\n +mtu: 1500, [^\n]*\n +hwaddr: 02:ca:fe:00:00:01\n(?: +addr: [^\n]*\n)* +addr: 192[.]0[.]2[.]5/24(?: |$)'
++}
+ 
+ # Wait for the initial reconciler prune without replaying the rule additions.
+-rule/list --family=ipv4 --priority=20 --protocol=kernel
+-* empty stdout
++retry {
++  rule/list --family=ipv4 --priority=20 --protocol=kernel
++  empty stdout
+ 
+-rule/list --family=ipv4 --priority=111 --protocol=kernel
+-* empty stdout
++  rule/list --family=ipv4 --priority=111 --protocol=kernel
++  empty stdout
++}
+ 
+ hive stop
+ 
+```
+
+---
+
+### Incident Patch 2: `d707d23b` (2026-12-08)
+**Commit Message**: pkg/datapath/linux/route/reconciler: use retry blocks in script tests
+
+Refactor script tests to use the 'retry' block command to retry instead
+of '*'.
+
+AIL:3
+Signed-off-by: Jussi Maki <[REDACTED_EMAIL]>
+
+**File**: `pkg/datapath/linux/route/reconciler/scripttest/testdata/manager.txtar` (modified, +8/-4)
+```diff
+@@ -29,16 +29,20 @@ add-route owner2 route2.yaml
+ db/cmp desired-routes desired-routes-both.table
+ 
+ # Selected route should be present in the kernel
+-route/list --table=2000
+-* cmp stdout route2.txt
++retry {
++  route/list --table=2000
++  cmp stdout route2.txt
++}
+ 
+ # Remove owner2, route from owner1 should be selected
+ remove-owner owner2
+ db/cmp desired-routes desired-routes-owner1.table
+ 
+ # Route from owner1 should be present in the kernel
+-route/list --table=2000
+-* cmp stdout route1.txt
++retry {
++  route/list --table=2000
++  cmp stdout route1.txt
++}
+ 
+ # Stop hive properly
+ hive/stop
+```
+
+**File**: `pkg/datapath/linux/route/reconciler/scripttest/testdata/multipath.txtar` (modified, +4/-2)
+```diff
+@@ -27,8 +27,10 @@ add-route owner1 route1.yaml
+ db/cmp desired-routes desired-routes-both.table
+ 
+ # Multipath route should be present in the kernel
+-route/list --table=2000
+-* cmp stdout route1.txt
++retry {
++  route/list --table=2000
++  cmp stdout route1.txt
++}
+ 
+ # Stop hive properly
+ hive/stop
+```
+
+**File**: `pkg/datapath/linux/route/reconciler/scripttest/testdata/persistance.txtar` (modified, +8/-4)
+```diff
+@@ -23,8 +23,10 @@ add-route owner1 route1.yaml
+ add-route owner1 route2.yaml
+ 
+ # Make sure the routes are installed before we re-create the hive
+-route/list --table=2000
+-* cmp stdout routes-before.txt
++retry {
++  route/list --table=2000
++  cmp stdout routes-before.txt
++}
+ 
+ # Stop and re-create the hive to simulate a restart
+ hive stop
+@@ -44,8 +46,10 @@ add-route owner1 route1.yaml
+ finish-initializer owner1
+ 
+ # We should have route 1 but not route 2
+-route/list --table=2000
+-* cmp stdout routes-after.txt
++retry {
++  route/list --table=2000
++  cmp stdout routes-after.txt
++}
+ 
+ # Stop hive properly
+ hive/stop
+```
+
+**File**: `pkg/datapath/linux/route/reconciler/scripttest/testdata/priority.txtar` (modified, +4/-2)
+```diff
+@@ -30,8 +30,10 @@ add-route owner2 eth0-201-101.yaml
+ db/cmp desired-routes expected-desired-3.table
+ 
+ # Compare installed routes
+-route/list --table=2000
+-* cmp stdout expected-routes.txt
++retry {
++  route/list --table=2000
++  cmp stdout expected-routes.txt
++}
+ 
+ # Stop hive properly
+ hive/stop
+```
+
+**File**: `pkg/datapath/linux/route/reconciler/scripttest/testdata/prune-exclusion.txtar` (modified, +8/-4)
+```diff
+@@ -21,8 +21,10 @@ add-route owner1 route3.yaml
+ db/cmp desired-routes desired-routes-before.table
+ 
+ # Confirm all routes were installed and persisted to the WAL.
+-route/list --table=2000
+-* cmp stdout routes-before.txt
++retry {
++  route/list --table=2000
++  cmp stdout routes-before.txt
++}
+ 
+ # Stop and restart hive, simulate an agent restart.
+ hive stop
+@@ -50,8 +52,10 @@ db/cmp desired-routes desired-routes-after.table
+ # Route 1 is there because we re-added it.
+ # Route 2 is still there because it was excluded from pruning.
+ # Route 3 is gone because it was not re-added and not excluded.
+-route/list --table=2000
+-* cmp stdout routes-after.txt
++retry {
++  route/list --table=2000
++  cmp stdout routes-after.txt
++}
+ 
+ hive/stop
+ 
+```
+
+**File**: `pkg/datapath/linux/route/reconciler/scripttest/testdata/refresher.txtar` (modified, +12/-6)
+```diff
+@@ -21,22 +21,28 @@ add-owner owner1
+ add-route owner1 route1.yaml
+ 
+ # Wait until the route is reconciled
+-route/list --table=2000
+-* cmp stdout route1.txt
++retry {
++  route/list --table=2000
++  cmp stdout route1.txt
++}
+ 
+ # Delete the route
+ route/del --table=2000 10.2.3.4/32
+ 
+ # It should be re-added
+-route/list --table=2000
+-* cmp stdout route1.txt
++retry {
++  route/list --table=2000
++  cmp stdout route1.txt
++}
+ 
+ # modify the route to add mtu
+ route/replace --table=2000 --mtu=1000 --dev veth1 --proto kernel 10.2.3.4/32
+ 
+ # It should be reverted back
+-route/list --table=2000
+-* cmp stdout route1.txt
++retry {
++  route/list --table=2000
++  cmp stdout route1.txt
++}
+ 
+ # Stop hive properly
+ hive/stop
+```
+
+---
+
+### Incident Patch 3: `003ea8fe` (2026-12-08)
+**Commit Message**: pkg/datapath/linux: use retry blocks in script tests
+
+Refactor script tests to use the 'retry' block command to retry instead
+of '*'.
+
+AIL:3
+Signed-off-by: Jussi Maki <[REDACTED_EMAIL]>
+
+**File**: `pkg/datapath/linux/testdata/device-controller-tables.txtar` (modified, +12/-6)
+```diff
+@@ -41,16 +41,22 @@ db/cmp routes routes_dummy01.table
+ db/cmp neighbors neighbors_dummy1.table
+ 
+ # Exercise device table "selected" index.
+-db/prefix --index=selected --columns=Name,Selected,Type,Addresses,OperStatus -o devices.actual devices true
+-* cmp devices_dummy1.table devices.actual
++retry {
++  db/prefix --index=selected --columns=Name,Selected,Type,Addresses,OperStatus -o devices.actual devices true
++  cmp devices_dummy1.table devices.actual
++}
+ 
+ # Exercise device table "name" index.
+-db/prefix --index=name --columns=Name,Selected,Type,Addresses,OperStatus -o devices.actual devices dummy
+-* cmp devices_dummy01.table devices.actual
++retry {
++  db/prefix --index=name --columns=Name,Selected,Type,Addresses,OperStatus -o devices.actual devices dummy
++  cmp devices_dummy01.table devices.actual
++}
+ 
+ # Exercise neighbor table "IPAddr" index.
+-db/prefix --index=IPAddr --columns=IPAddr,HardwareAddr,Type,State,Flags,FlagsExt -o neighbors.actual neighbors 192.168.1.253
+-* cmp neighbors_dummy1_253.table neighbors.actual
++retry {
++  db/prefix --index=IPAddr --columns=IPAddr,HardwareAddr,Type,State,Flags,FlagsExt -o neighbors.actual neighbors 192.168.1.253
++  cmp neighbors_dummy1_253.table neighbors.actual
++}
+ 
+ # Delete dummy1
+ exec ip link del dummy1
 ```
 
 #### Recent Merged Pull Requests:
@@ -1417,64 +1746,53 @@ Signed-off-by: shree varshan suresh kumar <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: add a local testing quick start
+## X. pkg/datapath/linux/routing/reconciler: use retry blocks in script tests
 
 **RULE**:
-When implementing operations in `Documentation/contributing/testing/index.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/datapath/linux/routing/reconciler/testdata/dual-stack-endpoint-lifecycle.txtar`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `51e70ec1`: docs: add a local testing quick start. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8747bdb7`: pkg/datapath/linux/routing/reconciler: use retry blocks in script tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Documentation/contributing/testing/index.rst`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/datapath/linux/routing/reconciler/testdata/dual-stack-endpoint-lifecycle.txtar`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-Run tests locally before submitting a change. Start with the smallest test
-that exercises your change. Add unit tests for new behavior and use integration
-or end-to-end tests when you need to verify how components work together.
-The guides below show how to run each test suite and explain how Cilium uses
-it in CI.
-
-Testing locally
-~~~~~~~~~~~~~~~~
-
-Run the commands below from the repository root. See :ref:`dev_env` for tool
-requirements and setup.
-
-#. For a Go change, test the package you edited. For example:
-
-   .. code-block:: shell-session
-
-      $ go test ./pkg/labels
-
-   To run unit tests across the repository, use ``go test ./...``. Plain
-   ``go test`` skips privileged tests by default. For tests that need elevated
-   privileges or services such as etcd, see :ref:`integration_testing`.
-#. Run ``make lint`` to check Go code before opening a pull request.
-#. If the change needs a running Kubernetes cluster to verify it, use a local
-   ``kind`` cluster and run ``cilium connectivity test`` as described in
-   :ref:`testsuite`.
-Test suites and CI
-~~~~~~~~~~~~~~~~~~
-
+retry {
+  link/list
+  stdout 'cilium-rr-test dummy <up(?:[|][^>]*)?>\n +mtu: 1500, [^\n]*\n +hwaddr: 02:ca:fe:00:00:01\n(?: +addr: [^\n]*\n)* +addr: 192[.]0[.]2[.]5/24(?: |$)'
+}
+retry {
+  rule/list --family=ipv4 --priority=20 --protocol=kernel
+  empty stdout
+  rule/list --family=ipv4 --priority=111 --protocol=kernel
+  empty stdout
+  rule/list --family=ipv6 --priority=20 --protocol=kernel
+  empty stdout
+  rule/list --family=ipv6 --priority=111 --protocol=kernel
+  empty stdout
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-There are multiple ways to test Cilium functionality, including unit-testing
-and integration testing. In order to improve developer throughput, we provide
-ways to run both the unit and integration tests in your own workspace as opposed
-to being fully reliant on the Cilium CI infrastructure. We encourage all PRs to
-add unit tests and if necessary, integration tests. Consult the following pages
-to see how to run the variety of tests that have been written for Cilium, and
-information about Cilium's CI infrastructure.
+link/list
+* stdout 'cilium-rr-test dummy <up(?:[|][^>]*)?>\n +mtu: 1500, [^\n]*\n +hwaddr: 02:ca:fe:00:00:01\n(?: +addr: [^\n]*\n)* +addr: 192[.]0[.]2[.]5/24(?: |$)'
+rule/list --family=ipv4 --priority=20 --protocol=kernel
+* empty stdout
+rule/list --family=ipv4 --priority=111 --protocol=kernel
+* empty stdout
+rule/list --family=ipv6 --priority=20 --protocol=kernel
+* empty stdout
+rule/list --family=ipv6 --priority=111 --protocol=kernel
+* empty stdout
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `51e70ec1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8747bdb7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

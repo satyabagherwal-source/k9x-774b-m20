@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T10:15:10.162Z",
+  "last_updated": "2026-12-12T10:30:39.976Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -200,14 +200,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-source-legal-opencontracts",
-      "content_hash": "440476854555a0eb7a8131adcb9cf0881c1776f53744282038855e871c8ebcc8",
-      "verified_at": "2026-12-09T06:37:05.041Z",
+      "content_hash": "e94b61303459688bf997afe229e518b9070cb8eb22ac85d263f5e0fa9835d528",
+      "verified_at": "2026-12-12T10:30:39.869Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T06:37:05.041Z"
+      "last_updated": "2026-12-12T10:30:39.869Z"
     },
     "Qwen/Qwen3.8-27B": {
       "repository": "Qwen/Qwen3.8-27B",
@@ -830,14 +830,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-embeddinggemma-2",
-      "content_hash": "145a95f8d96164c3261cdc335887d043899bb855659e4acd3f4a97d0d5893272",
-      "verified_at": "2026-12-11T08:41:42.339Z",
+      "content_hash": "b6856200dc6de2d3c2a5db804ddb19cbc18dd765824b19a56359b7152fa64775",
+      "verified_at": "2026-12-12T10:30:24.936Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T08:41:42.339Z"
+      "last_updated": "2026-12-12T10:30:24.936Z"
     },
     "unsloth/embeddinggemma-2-GGUF": {
       "repository": "unsloth/embeddinggemma-2-GGUF",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "c87160f9f2b170bc90b30cbc006492a457176455cd8e53ccdceb166ed2b8a6ba",
-      "verified_at": "2026-12-12T04:23:26.838Z",
+      "content_hash": "f7ddf17c752d9f8060855858b63e1bdaa7b888cb01412eb06baebf1f6b059afa",
+      "verified_at": "2026-12-12T10:30:39.975Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T04:23:26.838Z"
+      "last_updated": "2026-12-12T10:30:39.975Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -10536,14 +10536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-restatedev-restate",
-      "content_hash": "2d3106ae920581173e945f1f3bf655912e22fa8087ec48be0c96ec07e497c67b",
-      "verified_at": "2026-12-10T02:59:02.935Z",
+      "content_hash": "05c8f1c86dd35091751ba4e8277d5d7188a75856de5f5ced5f614999be36c0af",
+      "verified_at": "2026-12-12T10:30:27.228Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T02:59:02.935Z"
+      "last_updated": "2026-12-12T10:30:27.228Z"
     },
     "Kong/kubernetes-ingress-controller": {
       "repository": "Kong/kubernetes-ingress-controller",
@@ -19776,14 +19776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dosco-deeporg",
-      "content_hash": "82b0ddbca9345269a225201075400c630d57e1c3a03d4465dace4ca8890c61c3",
-      "verified_at": "2026-12-11T22:23:53.374Z",
+      "content_hash": "d093b7f2ffa7d6f5bc91bd4431f32cc306a09b2ea6110f42d5a5990b93d7cc30",
+      "verified_at": "2026-12-12T10:30:34.754Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T22:23:53.374Z"
+      "last_updated": "2026-12-12T10:30:34.754Z"
     },
     "openai/clip-vit-large-patch14": {
       "repository": "openai/clip-vit-large-patch14",

@@ -18404,3 +18404,8 @@ Every entry in this ledger must capture:
 | `learn-github-medialab-xan` | `https://github.com/medialab/xan` | `807eac77` | Multi-dimensional audit evidence | 2026-12-12T10:11:42.643Z |
 | `learn-huggingface-autotrust-gev-26b-decide` | `https://huggingface.co/autotrust/GEV-26B-Decide` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-12T10:15:10.150Z |
 | `learn-dom-f-3a4956aa` | `project://medialab-xan` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/medialab-xan-learnings.md` | 2026-12-12T10:15:51.729Z |
+| `learn-huggingface-google-embeddinggemma-2` | `https://huggingface.co/google/embeddinggemma-2` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-12T10:30:24.926Z |
+| `learn-github-restatedev-restate` | `https://github.com/restatedev/restate` | `28e6f2b9` | Multi-dimensional audit evidence | 2026-12-12T10:30:27.218Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `03665261` | Multi-dimensional audit evidence | 2026-12-12T10:30:34.744Z |
+| `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `5ae9e6d9` | Multi-dimensional audit evidence | 2026-12-12T10:30:39.859Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `13346c24` | Multi-dimensional audit evidence | 2026-12-12T10:30:39.966Z |
