@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T22:06:29.451Z",
+  "last_updated": "2026-12-12T22:19:58.074Z",
   "total_records": 3952,
   "domains": {
     "A": {
@@ -16743,8 +16743,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "55d393f6955bc5404da3f3e59fec7ced60e635cd768ef5b0525dfd97b4e86863",
-      "created_at": "2026-12-12T22:06:29.451Z"
+      "content_hash": "edec67820fb2b065c501274dbd93cc2dbfa0e0ff48f1d87fed9e2e20577c6e45",
+      "created_at": "2026-12-12T22:19:58.074Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -19726,8 +19726,8 @@
       "title": "Architecture Intelligence: iii-hq/iii Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-architecture-intelligence-iii-hq-iii-core-invariants.md",
       "repository": "iii-hq/iii",
-      "content_hash": "da60133bf455c7b339894e2afd8d239bc6d2506567a16e0abfac82d9cef9a805",
-      "created_at": "2026-12-11T13:58:17.491Z"
+      "content_hash": "6a3ad21a2c1cc4fa7491e753ec058c3c3fb43ca835266b483994ed502424037f",
+      "created_at": "2026-12-12T22:19:44.497Z"
     },
     "domain_intelligence-architecture-intelligence-iii-hq-iii-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-iii-hq-iii-learnings-core-invariants",
@@ -19735,8 +19735,8 @@
       "title": "Architecture Intelligence: iii-hq-iii-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-learnings-architecture-intelligence-iii-hq-iii-learnings-core-invaria.md",
       "repository": "iii-hq-iii-learnings",
-      "content_hash": "e43e9250353262c063dc59a1ac7839a4a5c7d2efabdf36c8b31356d83dd8be8f",
-      "created_at": "2026-12-11T13:58:30.584Z"
+      "content_hash": "08dae260ed55881091f19ccb34e5978cf92924a68b6f04383a462fea1cc70ca3",
+      "created_at": "2026-12-12T22:19:54.422Z"
     },
     "DOM-D-73A9B4FE": {
       "record_id": "DOM-D-73A9B4FE",

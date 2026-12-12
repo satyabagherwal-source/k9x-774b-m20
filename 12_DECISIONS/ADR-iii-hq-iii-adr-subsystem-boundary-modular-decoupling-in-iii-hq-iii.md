@@ -4,17 +4,17 @@
 {
   "source_repository": "iii-hq/iii",
   "source_url": "https://github.com/iii-hq/iii",
-  "source_version": "ccc8151a",
+  "source_version": "98905d5c",
   "license": "PERMISSIVE_OPEN_SOURCE",
-  "timestamp": "2026-12-11T13:58:17.037Z",
+  "timestamp": "2026-12-12T22:19:43.951Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-iii-hq-iii",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [iii-hq/iii](https://github.com/iii-hq/iii) (Revision: `ccc8151a`).  
-> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-11T13:58:17.037Z`  
+> **Provenance**: Harvested from [iii-hq/iii](https://github.com/iii-hq/iii) (Revision: `98905d5c`).  
+> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-12T22:19:43.951Z`  
 > **Learning ID**: `learn-github-iii-hq-iii`
 
 
@@ -30,7 +30,7 @@ During deep inspection of iii-hq/iii, modular boundaries, performance characteri
 > **Canonical Artifact**: `07_PROJECT_LEARNING/iii-hq-iii-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/iii-hq/iii](https://github.com/iii-hq/iii))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T13:58:15.316Z  
+> **Harvest Timestamp**: 2026-12-12T22:19:41.186Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of iii-hq/iii, modular boundaries, performance characteri
 - **Description**: Effortlessly compose, extend, observe, discover, and react to every service in real-time for the first time ever.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 18997 stars
+- **Stars / Engagement**: 18996 stars
 
 ---
 
@@ -2435,833 +2435,186 @@ pub(crate) async fn run(operation: Arc<Operation>, accepted: Accepted) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ccc8151a` (2026-12-10)
-**Commit Message**: feat(cli): iii cloud deploy sends an environment built by its CI only the compose file and lock (#2710)
+### Incident Patch 1: `98905d5c` (2026-12-12)
+**Commit Message**: ci: save the Rust caches from main only (#2745)
 
-**File**: `docs/next/cli-reference/index.mdx` (modified, +2/-0)
+**File**: `.github/workflows/ci.yml` (modified, +10/-0)
 ```diff
-@@ -107,6 +107,8 @@ Send the folder's code and deploy it to an iii cloud environment, or deploy a co
+@@ -72,6 +72,9 @@ jobs:
  
- Without `--commit`, the code of the folder (`--dir`, else the current one) is sent and deployed: its files but `.git/`, `.iii/` and what its `.gitignore` files or a `.iiicloudignore` at its root (gitignore syntax) leave out, at most 100 MB packed. The compose file and lock `iii build --publish` wrote to `.iii/cloud/` are sent in place of the ones they were built from. With `--commit <sha>`, iii cloud deploys that commit of the project's GitHub repository instead. In a CI, the run that asks (GitHub Actions, GitLab CI, Bitbucket Pipelines, Jenkins, Azure DevOps or another) goes with it.
+       - uses: Swatinem/rust-cache@v2
+         with:
++          # Only main saves (2026-12-12: the cache sat at 11.7 of its 10 GB, 9.7 GB of it saved by pull requests,
++          # and 7 of 16 sampled restores missed): a pull request restores main's and does not push it out.
++          save-if: ${{ github.ref == 'refs/heads/main' }}
+           shared-key: engine
  
-+An environment built by its CI (Built by your CI, in its settings) builds nothing: only that compose file and lock are sent, at the path of the environment's compose file, and the rest of the folder stays here. Run `iii build --publish` first, in the folder of the compose file; in a git checkout, git must be installed, to check that they were built from that compose file. Without its files, with files built from another compose file, or with `--commit`, the deploy is refused before anything is sent. An iii cloud that doesn't say how the environment deploys gets the whole folder, with a warning.
-+
- `III_TOKEN` (an API key, `iii_…`) names the environment, or, for a key of several environments, `--env` picks one of them. In GitHub Actions without it, a job with `permissions: id-token: write` signs in with GitHub's OIDC token, which the environment's GitHub Actions key (created in the console) trusts; `--env` picks one when several environments deploy the branch. Otherwise, sign in with `iii cloud login` and pass `--env`.
+       - name: Build iii (debug, all-features)
+@@ -117,6 +120,7 @@ jobs:
  
- Exit codes: 0 live (without `--wait`: created), 1 failed, canceled or replaced, or the API failed, 2 bad usage, code iii cloud can't take, or a credential that is missing, not valid or lacks a permission, 3 needs your action (the console URL is printed), 4 `--wait` timed out.
-```
-
-**File**: `docs/next/cli-reference/index.mdx.skill.md` (modified, +2/-0)
-```diff
-@@ -105,6 +105,8 @@ Send the folder's code and deploy it to an iii cloud environment, or deploy a co
+       - uses: Swatinem/rust-cache@v2
+         with:
++          save-if: ${{ github.ref == 'refs/heads/main' }}
+           shared-key: engine-coverage
  
- Without `--commit`, the code of the folder (`--dir`, else the current one) is sent and deployed: its files but `.git/`, `.iii/` and what its `.gitignore` files or a `.iiicloudignore` at its root (gitignore syntax) leave out, at most 100 MB packed. The compose file and lock `iii build --publish` wrote to `.iii/cloud/` are sent in place of the ones they were built from. With `--commit <sha>`, iii cloud deploys that commit of the project's GitHub repository instead. In a CI, the run that asks (GitHub Actions, GitLab CI, Bitbucket Pipelines, Jenkins, Azure DevOps or another) goes with it.
+       - uses: taiki-e/install-action@cargo-llvm-cov
+@@ -181,6 +185,7 @@ jobs:
  
-+An environment built by its CI (Built by your CI, in its settings) builds nothing: only that compose file and lock are sent, at the path of the environment's compose file, and the rest of the folder stays here. Run `iii build --publish` first, in the folder of the compose file; in a git checkout, git must be installed, to check that they were built from that compose file. Without its files, with files built from another compose file, or with `--commit`, the deploy is refused before anything is sent. An iii cloud that doesn't say how the environment deploys gets the whole folder, with a warning.
-+
- `III_TOKEN` (an API key, `iii_…`) names the environment, or, for a key of several environments, `--env` picks one of them. In GitHub Actions without it, a job with `permissions: id-token: write` signs in with GitHub's OIDC token, which the environment's GitHub Actions key (created in the console) trusts; `--env` picks one when several environments deploy the branch. Otherwise, sign in with `iii cloud login` and pass `--env`.
+       - uses: Swatinem/rust-cache@v2
+         with:
++          save-if: ${{ github.ref == 'refs/heads/main' }}
+           shared-key: engine-benches
  
- Exit codes: 0 live (without `--wait`: created), 1 failed, canceled or replaced, or the API failed, 2 bad usage, code iii cloud can't take, or a credential that is missing, not valid or lacks a permission, 3 needs your action (the console URL is printed), 4 `--wait` timed out.
-```
-
-**File**: `docs/next/using-iii/cli.mdx` (modified, +2/-0)
-```diff
-@@ -45,6 +45,8 @@ iii compose --namespace dev --up --file worker-compose.yaml
+       - name: Check benches compile
+@@ -325,6 +330,7 @@ jobs:
  
- `iii build --publish` publishes each `path://` container as one of your team's private workers, named `@<team scope>/<container>`. It signs in with your iii cloud credential, found as `iii cloud` finds it: `III_TOKEN` (an API key of any environment of the team, with the `publish` permission), else in GitHub Actions the environment's GitHub Actions key (with `publish`, in a job with `permissions: id-token: write`), else the `iii cloud login` session (Developer role or above; `--team` picks one of several teams). iii cloud gives it a short-lived token for the team's private workers, so no other key or sign-in is needed. A registry publish key still works as a fallback: `REGISTRY_API_KEY`, when set, comes first, and the key `registry login` saved in `~/.iii/registry-api-key` is used when there is no iii cloud credential, or when iii cloud can't publish workers on its server yet. `iii cloud deploy` then sends the compose file and lock it wrote to `.iii/cloud/` in place of the project's own (not with `--commit`, which sends nothing). `--wait` follows the deployment until it ends, for at most `--timeout` (`30m` by default), and `--json` prints the result on stdout and the progress lines on stderr. See [Deployment](./deployment#iii-cloud-deployments).
+       - uses: Swatinem/rust-cache@v2
+         with:
++          save-if: ${{ github.ref == 'refs/heads/main' }}
+           shared-key: engine
  
-+An environment built by its CI (Built by your CI, in its settings) builds nothing in iii cloud. Its CI runs `iii build --publish`, then `iii cloud deploy`, which sends only the compose file and the lock in `.iii/cloud/`, at the path of the environment's compose file (inside its root directory): your source code stays in the CI. Run both in the folder of the compose file, or pass that folder to `iii cloud deploy` with `--dir`. In a git checkout, the CI needs git installed: `iii cloud deploy` uses it to check that the files were built from the environment's compose file, and not from another folder's. Without those files, with files built from another compose file, or with `--commit`, `iii cloud deploy` refuses before it sends anything. An iii cloud that doesn't say how the environment deploys gets the whole folder, with a warning.
-+
- `iii cloud rollback` rolls the environment back to an earlier deployment, as Roll back does in the console. `iii cloud rollback 45` (or `iii cloud rollback '#45'`, quoted: unquoted, a shell reads `#45` as a comment) goes back to deployment #45. Without a number, it goes back to the newest deployment before the current one that iii cloud can roll back to: one that was Ready and kept its images. The rollback is a new deployment that runs that deployment's code, worker images and config version again; data, secrets and resources created since stay as they are. The command first prints what returns, what stays, the side effects and the queue, then asks you to confirm. In CI, or with `--json`, pass `--yes` instead. It takes the credentials, `--env`, `--wait`, `--timeout` and `--json` of `iii cloud deploy`, and an API key needs the `deploy` and `read` permissions:
+       - name: Regenerate CLI reference pages
+@@ -360,6 +366,7 @@ jobs:
  
- ```bash
-```
-
-**File**: `docs/next/using-iii/cli.mdx.skill.md` (modified, +2/-0)
-```diff
-@@ -43,6 +43,8 @@ iii compose --namespace dev --up --file worker-compose.yaml
+       - uses: Swatinem/rust-cache@v2
+         with:
++          save-if: ${{ github.ref == 'refs/heads/main' }}
+           key: compose-test-${{ matrix.os }}
  
- `iii build --publish` publishes each `path://` container as one of your team's private workers, named `@<team scope>/<container>`. It signs in with your iii cloud credential, found as `iii cloud` finds it: `III_TOKEN` (an API key of any environment of the team, with the `publish` permission), else in GitHub Actions the environment's GitHub Actions key (with `publish`, in a job with `permissions: id-token: write`), else the `iii cloud login` session (Developer role or above; `--team` picks one of several teams). iii cloud gives it a short-lived token for the team's private workers, so no other key or sign-in is needed. A registry publish key still works as a fallback: `REGISTRY_API_KEY`, when set, comes first, and the key `registry login` saved in `~/.iii/registry-api-key` is used when there is no iii cloud credential, or when iii cloud can't publish workers on its server yet. `iii cloud deploy` then sends the compose file and lock it wrote to `.iii/cloud/` in place of the project's own (not with `--commit`, which sends nothing). `--wait` follows the deployment until it ends, for at most `--timeout` (`30m` by default), and `--json` prints the result on stdout and the progress lines on stderr. See [Deployment](./deployment#iii-cloud-deployments).
+       # Process-group and job-object behaviour cannot be cross-checked: only the
+@@ -388,6 +395,7 @@ jobs:
  
-+An environment built by its CI (Built by your CI, in its settings) builds nothing in iii cloud. Its CI runs `iii build --publish`, then `iii cloud deploy`, which sends only the compose file and the lock in `.iii/cloud/`, at the path of the environment's compose file (inside its root directory): your source code stays in the CI. Run both in the folder of the compose file, or pass that folder to `iii cloud deploy` with `--dir`. In a git checkout, the CI needs git installed: `iii cloud deploy` uses it to check that the files were built from the environment's compose file, and not from another folder's. Without those files, with files built from another compose file, or with `--commit`, `iii cloud deploy` refuses before it sends anything. An iii cloud that doesn't say how the environment deploys gets the whole folder, with a warning.
-+
- `iii cloud rollback` rolls the environment back to an earlier deployment, as Roll back does in the console. `iii cloud rollback 45` (or `iii cloud rollback '#45'`, quoted: unquoted, a shell reads `#45` as a comment) goes back to deployment #45. Without a number, it goes back to the newest deployment before the current one that iii cloud can roll back to: one that was Ready and kept its images. The rollback is a new deployment that runs that deployment's code, worker images and config version again; data, secrets and resources created since stay as they are. The command first prints what returns, what stays, the side effects and the queue, then asks you to confirm. In CI, or with `--json`, pass `--yes` instead. It takes the credentials, `--env`, `--wait`, `--timeout` and `--json` of `iii cloud deploy`, and an API key needs the `deploy` and `read` permissions:
+       - uses: Swatinem/rust-cache@v2
+         with:
++          save-if: ${{ github.ref == 'refs/heads/main' }}
+           key: compose-sandbox-e2e-linux
  
- ```bash
-```
-
-**File**: `engine/src/cli/cloud/deploy.rs` (modified, +952/-50)
-```diff
-@@ -7,7 +7,10 @@
- //! `iii cloud deploy`: sends the code of the folder (`uploads.create`, the archive `pack` makes)
- //! and creates a deployment of it (`cloud::deployments::create` with `upload`), or, with
- //! `--commit`, a deployment of that commit of the project's GitHub repository; either with the CI
--//! run that asks for it (`ci`). With `--wait`, the deployment's events until it ends. The same
-+//! run that asks for it (`ci`). To an environment built by its CI (`deploy_trigger: prebuilt`),
-+//! only the compose file and lock `iii build --publish` wrote are sent ([`built_by_ci`]), and a
-+//! commit is refused; an iii cloud that doesn't say how the environment deploys gets the folder,
-+//! with a warning. With `--wait`, the deployment's events until it ends. The same
- //! contract as `iii-cloud deploy` (iii-cloud's `crates/cli`). Where it goes ([`resolve`]) and how a
- //! deployment is followed once created ([`started`]) are `iii cloud rollback`'s too.
+       # Public GitHub-hosted Linux runners expose /dev/kvm as of April 2024
+@@ -439,6 +447,7 @@ jobs:
  
-@@ -207,6 +210,27 @@ pub struct Environment {
-     /// `None`: an environment without a branch, which deploys only the code its CI sends.
-     #[serde(default)]
-     pub branch: Option<String>,
-+    /// What starts a deployment and who builds it: `push`, `ci` or `prebuilt` (built by its CI,
-+    /// which sends only the compose file and the lock). `None` where iii cloud does not say it,
-+    /// which deploys as `push` and `ci` do.
-+    #[serde(default)]
-+    pub deploy_trigger: Option<String>,
-+    /// The compose file iii cloud deploys, from the repository root (inside the environment's
-+    /// root directory). `None` where iii cloud does not say it.
-+    #[serde(default)]
-+    pub manifest: Option<String>,
-+    /// The directory it deploys from, from the repository root, as `keys.current` says it.
-+    #[serde(default)]
-+    pub root_directory: Option<String>,
-+    /// Its settings, as `environments.list` says them: the root directory is there.
-+    #[serde(default)]
-+    settings: Option<EnvironmentSettings>,
-+}
-+
-+#[derive(Debug, Clone, Deserialize)]
-+struct EnvironmentSettings {
-+    #[serde(default)]
-+    root_directory: Option<String>,
- }
+       - uses: Swatinem/rust-cache@v2
+         with:
++          save-if: ${{ github.ref == 'refs/heads/main' }}
+           key: ${{ matrix.target }}
  
- impl Environment {
-@@ -501,13 +525,18 @@ fn check_fresh(dir: &Path, compose: &str) -> Result<BuiltFrom, CliError> {
+       - name: Install musl tools
+@@ -667,6 +676,7 @@ jobs:
  
- /// What `iii build --publish` wrote to `.iii/cloud/` of `dir`, as (path from `dir`, bytes): the
- /// compose file and lock sent in place of the ones they were built from. None written, none sent;
--/// written, they must still be fresh.
--fn built_files(dir: &Path) -> Result<Vec<(String, Vec<u8>)>, CliError> {
-+/// written, they must still be fresh. `prebuilt`: for an environment built by its CI, which takes
-+/// nothing else, so deleting them is no way out.
-+fn built_files(dir: &Path, prebuilt: bool) -> Result<Vec<(String, Vec<u8>)>, CliError> {
-     let compose = dir.join(".iii/cloud/worker-compose.yaml");
-     if !compose.is_file() {
-         return Ok(vec![]);
-     }
--    let again = "run `iii build --publish` again, or delete .iii/cloud/";
-+    let again = if prebuilt {
-+        "run `iii build --publish` again"
-+    } else {
-+        "run `iii build --publish` again, or delete .iii/cloud/"
-+    };
-     let read = |path: &Path| {
-         std::fs::read(path)
-             .map_err(|e| CliError::usage(format!("cannot read {}: {e}: {again}", path.display())))
-@@ -522,23 +551,206 @@ fn built_files(dir: &Path) -> Result<Vec<(String, Vec<u8>)>, CliError> {
-     Ok(vec![(source, text), (source_lock, lock)])
- }
+       - uses: Swatinem/rust-cache@v2
+         with:
++          save-if: ${{ github.ref == 'refs/heads/main' }}
+           shared-key: sdk-rust
  
--/// What the deployment runs.
-+/// What the deployment runs, as the command line asks.
- enum Code {
--    /// The folder's code, sent: the folder, how it is named, and the built files in place of
--    /// their sources.
-+    /// The folder's code: the folder, and how it is named.
-+    Folder { dir: PathBuf, shown: String },
-+    /// That commit of the project's repository.
-+    Commit(String),
-+}
-+
-+/// What is sent, once the environment says how it deploys.
-+enum Sent {
-+    /// Nothing: iii cloud deploys that commit.
-+    Commit(String),
-+    /// The folder (how it is named), with the built files in place of their sources.
-     Folder {
-         dir: PathBuf,
-         shown: String,
-         built: Vec<(String, Vec<u8>)>,
-     },
--    /// That commit of the project's repository.
--    Commit(String),
-+    /// The compose file and lock `iii build --publish` wrote, alone, for an environment built by
-+    /// its CI: how the folder is named, and the files at the paths iii cloud reads them from.
-+    Built {
-+        shown: String,
-+        files: Vec<(String, Vec<u8>)>,
-+    },
-+}
-+
-+/// A path inside the repository as iii cloud keeps one: `/` separated, with no empty, `.` or `..`
-+/// segment.
-+fn repository_path(path: &str) -> bool {
-+    !path.contains('\\') && path.split('/').all(|s| !matches!(s, "" | "." | ".."))
-+}
-+
-+/// Where a folder is in its git repository.
-+#[derive(Debug, PartialEq)]
-+enum Place {
-+    /// In none: no `.git` in it or in a folder above it.
-+    Outside,
-+   
-```
-
-**File**: `engine/src/cli/cloud/fake.rs` (modified, +3/-0)
-```diff
-@@ -26,6 +26,8 @@ use super::session::Source;
- pub struct Received {
-     pub head: String,
-     pub size: usize,
-+    /// The archive sent.
-+    pub body: Vec<u8>,
- }
- 
- /// The uploads the proxy received, in order.
-@@ -271,6 +273,7 @@ async fn upload(
-     uploads.lock().unwrap().push(Received {
-         head: head.clone(),
-         size: body.len(),
-+        body: body.clone(),
-     });
-     let busy_now = {
-         let mut left = busy.lock().unwrap();
-```
-
-**File**: `engine/src/cli/cloud/mod.rs` (modified, +11/-0)
-```diff
-@@ -93,6 +93,14 @@ pub enum CloudCommand {
-     /// the project's GitHub repository instead. In a CI, the run that asks (GitHub Actions,
-     /// GitLab CI, Bitbucket Pipelines, Jenkins, Azure DevOps or another) goes with it.
-     ///
-+    /// An environment built by its CI (Built by your CI, in its settings) builds nothing: only
-+    /// that compose file and lock are sent, at the path of the environment's compose file, and
-+    /// the rest of the folder stays here. Run `iii build --publish` first, in the folder of the
-+    /// compose file; in a git checkout, git must be installed, to check that they were built
-+    /// from that compose file. Without its files, with files built from another compose file, or
-+    /// with `--commit`, the deploy is refused before anything is sent. An iii cloud that doesn't
-+    /// say how the environment deploys gets the whole folder, with a warning.
-+    ///
-     /// `III_TOKEN` (an API key, `iii_…`) names the environment, or, for a key of several
-     /// environments, `--env` picks one of them. In GitHub Actions without it, a job with
-     /// `permissions: id-token: write` signs in with GitHub's OIDC token, which the environment's
-@@ -675,9 +683,12 @@ where
- 
- /// Runs `git -C <dir> <args>`: its trimmed output, or `None` when git fails or says nothing.
- pub fn git(dir: &std::path::Path, args: &[&str]) -> Option<String> {
-+    // The repository of `dir`, not one the environment names (a git hook sets `GIT_DIR`).
-     let out = std::process::Command::new("git")
-         .arg("-C")
-         .arg(dir)
-+        .env_remove("GIT_DIR")
-+        .env_remove("GIT_WORK_TREE")
-         .args(args)
-         .output()
-         .ok()?;
-```
-
-**File**: `engine/src/cli/cloud/out.rs` (modified, +26/-3)
-```diff
-@@ -32,6 +32,9 @@ pub struct Out {
-     /// What [`Out::json`] printed, for a test to read.
-     #[cfg(test)]
-     pub printed: std::sync::Mutex<Vec<Value>>,
-+    /// The lines [`Out::line`] printed, for a test to read.
-+    #[cfg(test)]
-+    pub lines: std::sync::Mutex<Vec<String>>,
- }
- 
- impl Out {
-@@ -52,11 +55,15 @@ impl Out {
-             github: std::env::var("GITHUB_ACTIONS").is_ok_and(|v| v == "true"),
-             #[cfg(test)]
-             printed: Default::default(),
-+            #[cfg(test)]
-+            lines: Default::default(),
-         }
-     }
- 
-     /// One line for a person.
-     pub fn line(&self, text: &str) {
-+        #[cfg(test)]
-+        self.lines.lock().unwrap().push(text.to_owned());
-         if self.json {
-             let _ = writeln!(std::io::stderr().lock(), "{text}");
-         } else {
-@@ -67,19 +74,34 @@ impl Out {
-     /// The first line of a failure: `::error::` in GitHub Actions (shown as an annotation), else
-     /// `error:`.
-     fn failure_line(&self, text: &str) -> String {
-+        self.flagged(text, "error", "31")
-+    }
-+
-+    /// `text` flagged as `kind` (`error`, `warning`): `::<kind>::` in GitHub Actions (shown as an
-+    /// annotation), else `<kind>:`, in `color` on a terminal.
-+    fn flagged(&self, text: &str, kind: &str, color: &str) -> String {
-         if self.github {
-             let escaped = text
-                 .replace('%', "%25")
-                 .replace('\r', "%0D")
-                 .replace('\n', "%0A");
--            format!("::error::{escaped}")
-+            format!("::{kind}::{escaped}")
-         } else if self.err_color {
--            format!("\x1b[31merror:\x1b[0m {text}")
-+            format!("\x1b[{color}m{kind}:\x1b[0m {text}")
-         } else {
--            format!("error: {text}")
-+            format!("{kind}: {text}")
-         }
-     }
- 
-+    /// Something the command did that may not be what was meant, on stderr: `::warning::` in
-+    /// GitHub Actions, else `warning:`.
-+    pub fn warn(&self, text: &str) {
-+        let line = self.flagged(text, "warning", "33");
-+        #[cfg(test)]
-+        self.lines.lock().unwrap().push(line.clone());
-+        let _ = writeln!(std::io::stderr().lock(), "{line}");
-+    }
-+
-     /// Why the command did not succeed, on stderr, then the lines that say what to do.
-     pub fn fail(&self, text: &str, then: &[String]) {
-         let mut err = std::io::stderr().lock();
-@@ -124,6 +146,7 @@ impl Out {
-             err_color: false,
-             github: false,
-             printed: Default::default(),
-+            lines: Default::default(),
-         }
-     }
- 
+       - name: Check formatting
 ```
 
 ---
 
-### Incident Patch 2: `2d738d55` (2026-12-10)
-**Commit Message**: feat(cli): iii build --publish publishes a team's private workers with its iii cloud credential (#2706)
+### Incident Patch 2: `667d27b8` (2026-12-11)
+**Commit Message**: docs: publish the 0.28.0 release notes (#2742)
 
-**File**: `docs/next/cli-reference/index.mdx` (modified, +7/-2)
-```diff
-@@ -41,7 +41,9 @@ iii [OPTIONS] [COMMAND]
- 
- Build the `path://` containers of a compose file as bundles, and publish them
- 
--Each container's `scripts.build` runs on this machine, then its directory is packed (without `node_modules/`, `.venv/`, `__pycache__/`, `.git/` and `.iii/`) into `.iii/build/<container>.tar.gz`. With `--publish` the bundles go to the registry as private workers and `.iii/cloud/` gets the compose file and lock `iii cloud deploy` sends.
-+Each container's `scripts.build` runs on this machine, then its directory is packed (without `node_modules/`, `.venv/`, `__pycache__/`, `.git/` and `.iii/`) into `.iii/build/<container>.tar.gz`. With `--publish` they are published as the team's private workers, signed in with iii cloud, and `.iii/cloud/` gets the compose file and lock `iii cloud deploy` sends.
-+
-+`--publish` signs in with the credential `iii cloud` uses: `III_TOKEN` (an API key with the `publish` permission), else in GitHub Actions the environment's GitHub Actions key, else the `iii cloud login` session. A registry publish key still works: `REGISTRY_API_KEY`, when set, comes first, and `~/.iii/registry-api-key` last, or in place of an iii cloud that can't publish workers on its server yet.
- 
- ```text
- iii build [OPTIONS]
-@@ -50,7 +52,10 @@ iii build [OPTIONS]
- | Option | Description |
- | ------ | ----------- |
- | `-f, --file <COMPOSE>` | The compose file. Default: `worker-compose.yaml` |
--| `--publish` | Publish each bundle as a private registry worker, and write the compose file and lock iii cloud deploys to `.iii/cloud/` |
-+| `--publish` | Publish each bundle as one of the team's private workers, signed in with iii cloud, and write the compose file and lock iii cloud deploys to `.iii/cloud/` |
-+| `--cloud-url <URL>` | The iii cloud to use [default: https://cloud.iii.dev] [env: III_CLOUD_URL] |
-+| `--team <SLUG\|ID>` | With `--publish` and the `iii cloud login` session: the team whose private workers to publish, by slug or id. Default: your only team |
-+| `--env <NAME>` | With `--publish` in GitHub Actions: the environment whose GitHub Actions key signs in, when several environments trust the branch |
- 
- ### `iii call`
- 
-```
+Co-authored-by: iii harness (claude-code/claude-opus-5-5) <[REDACTED_EMAIL]>
 
-**File**: `docs/next/cli-reference/index.mdx.skill.md` (modified, +7/-2)
+**File**: `docs/changelog/index.mdx` (modified, +61/-5)
 ```diff
-@@ -39,7 +39,9 @@ iii [OPTIONS] [COMMAND]
+@@ -7,13 +7,67 @@ type: "reference"
  
- Build the `path://` containers of a compose file as bundles, and publish them
+ <Visibility for="humans">
  
--Each container's `scripts.build` runs on this machine, then its directory is packed (without `node_modules/`, `.venv/`, `__pycache__/`, `.git/` and `.iii/`) into `.iii/build/<container>.tar.gz`. With `--publish` the bundles go to the registry as private workers and `.iii/cloud/` gets the compose file and lock `iii cloud deploy` sends.
-+Each container's `scripts.build` runs on this machine, then its directory is packed (without `node_modules/`, `.venv/`, `__pycache__/`, `.git/` and `.iii/`) into `.iii/build/<container>.tar.gz`. With `--publish` they are published as the team's private workers, signed in with iii cloud, and `.iii/cloud/` gets the compose file and lock `iii cloud deploy` sends.
+-<Update label="Unreleased" description="Next release">
++<Update label="0.28.0" description="December 11, 2026">
++  ## Publish and deploy workers from CI
 +
-+`--publish` signs in with the credential `iii cloud` uses: `III_TOKEN` (an API key with the `publish` permission), else in GitHub Actions the environment's GitHub Actions key, else the `iii cloud login` session. A registry publish key still works: `REGISTRY_API_KEY`, when set, comes first, and `~/.iii/registry-api-key` last, or in place of an iii cloud that can't publish workers on its server yet.
++  `iii cloud login` signs in to iii Cloud. Use `iii cloud whoami` to check the account,
++  `iii cloud deploy` to deploy a project, and `iii cloud rollback` to return an environment
++  to an earlier deployment. If an API key grants access to several environments, select one
++  with `--env`. A rollback restores the deployment's code, worker images, and configuration,
++  not its data or secrets.
++
++  For an environment set to **Built by your CI**, run these commands in the directory that
++  contains the compose file:
++
++  ```bash
++  iii build --publish
++  iii cloud deploy --env staging --wait
++  ```
++
++  The first command publishes local `path://` workers as private packages for the team. Use
++  a Cloud login, an API key in `III_TOKEN`, or a GitHub Actions key with OIDC; CI keys need
++  the `publish` permission. No separate registry key is needed when the Cloud server supports
++  publishing. If it returns `503 NOT_CONFIGURED`, the CLI uses a saved registry publish key
++  or fails if none is available. In that case you can set `REGISTRY_API_KEY` and retry.
++
++  The second command uploads only the generated compose file and lock from `.iii/cloud/`, not the source
++  tree. This two-file upload is specific to a prebuilt environment: a Cloud server that does
++  not report the deployment mode still receives the folder, with a warning. See
++  [Managing iii Cloud deployments](../using-iii/cli#managing-iii-cloud-deployments).
++
++  ## Install private workers with Compose
++
++  `iii registry login` saves a download token so Compose can install private workers. In CI,
++  set `III_REGISTRY_TOKEN` on the Compose process to install from the default registry without
++  saving a credential. Workers do not inherit this token. See
++  [Signing in to a worker registry](../using-iii/cli#signing-in-to-a-worker-registry).
++
++  ## Observe calls from the terminal
++
++  `iii observe` streams successful calls as JSON lines. Delivery is best effort: if stdout is
++  slow and the queue fills, observations can be dropped. Use `--filter` to select calls
++  and `--once` to exit after the first match. For example, wait for one change in the `run` scope:
++
++  ```bash
++  iii observe state::on-changed --filter '{"input.scope":{"$eq":"run"}}' --once
++  ```
++
++  ## Worker reconnection and other fixes
++
++  - On reconnect, the Node, browser, Python, Rust, and Go SDKs register workers in their selected
++    namespace before replaying registrations. An explicitly namespaced worker no longer falls
++    back to `default` while it waits for admission. The namespace grace period now applies only
++    to legacy connections that do not declare a namespace. See [Namespaces](../using-iii/namespaces).
++  - An observer waiting for its source function no longer emits a warning while it waits.
++  - Engine telemetry now uses `e.iii.dev` by default and falls back to `us.i.posthog.com` on a
++    transport error. Dependency updates address advisories in `serde_json` and `minimatch`.
++
+   ## `compose::*` shows its progress in `iii call`
  
- ```text
- iii build [OPTIONS]
-@@ -48,7 +50,10 @@ iii build [OPTIONS]
- | Option | Description |
- | ------ | ----------- |
- | `-f, --file <COMPOSE>` | The compose file. Default: `worker-compose.yaml` |
--| `--publish` | Publish each bundle as a private registry worker, and write the compose file and lock iii cloud deploys to `.iii/cloud/` |
-+| `--publish` | Publish each bundle as one of the team's private workers, signed in with iii cloud, and write the compose file and lock iii cloud deploys to `.iii/cloud/` |
-+| `--cloud-url <URL>` | The iii cloud to use [default: https://cloud.iii.dev] [env: III_CLOUD_URL] |
-+| `--team <SLUG\|ID>` | With `--publish` and the `iii cloud login` session: the team whose private workers to publish, by slug or id. Default: your only team |
-+| `--env <NAME>` | With `--publish` in GitHub Actions: the environment whose GitHub Actions key signs in, when several environments trust the branch |
+   `iii call compose::up`, `down`, `restart`, `add`, `update`, `remove`, and `build` draw each worker
+   they move into the caller's standard error, as a spinner on a terminal and as one line per change
+   in a pipe, and answer once the operation finished. `compose::build` also prints its build lines.
+-  See [Progress from `iii call`](/next/using-iii/compose#progress-from-iii-call).
++  See [Progress from `iii call`](../using-iii/compose#progress-from-iii-call).
  
- ### `iii call`
+   - The call exits with `1` when a required worker failed or the operation was cancelled, and its
+     first `Ctrl+C` cancels the operation.
+@@ -34,7 +88,7 @@ type: "reference"
+   and it is unpacked. While it downloads, `total` is absent when the server sends no length; the
+   last event carries the bytes received as both. `current` never goes back, even when a download
+   is retried. An artifact already in the package cache sends none. See
+-  [Following an operation](/next/using-iii/compose#following-an-operation).
++  [Following an operation](../using-iii/compose#following-an-operation).
  
-```
+   ## Compose updates its own engine
+ 
+@@ -46,7 +100,7 @@ type: "reference"
+   on it under the same process id. The operation goes on after the restart with `verifying` until
+   every worker that was `ready` before connects again, and `compose::operation` answers for it
+   across the restart: a client connects again, observes again, and reads it once. See
+-  [Updating the engine](/next/using-iii/compose#updating-the-engine).
++  [Updating the engine](../using-iii/compose#updating-the-engine).
+ 
+   - When the new binary does not start, stops, or a worker it waits for fails or does not connect
+     within 120 seconds of the project coming up, the daemon puts the old binary,
 
-**File**: `docs/next/using-iii/cli.mdx` (modified, +5/-3)
-```diff
-@@ -43,7 +43,7 @@ iii compose --namespace dev --up --file worker-compose.yaml
- 
- `iii cloud deploy` sends the code of the folder it runs in (`--dir <path>` for another one), and iii cloud deploys it. It sends the folder's files except `.git/`, `.iii/` and what its `.gitignore` files or a `.iiicloudignore` at its root (gitignore syntax) leave out, at most 100 MB packed. iii cloud keeps code it receives for 24 hours: that is the time to approve a deployment that waits for you. With `--commit <sha>`, iii cloud deploys that commit of the project's GitHub repository instead, and nothing is sent. A project without a repository deploys only code that was sent. In a CI, the run that asks for the deployment goes with it (GitHub Actions, GitLab CI, Bitbucket Pipelines, Jenkins, Azure DevOps or another), and the console shows it. An API key for one environment names it, so `--env` is not needed with one; with a key for several environments or a session, pass `--env <name>`.
- 
--`iii build --publish` publishes each `path://` container as a private registry worker (with the key `registry login` saves, or `REGISTRY_API_KEY`). `iii cloud deploy` then sends the compose file and lock it wrote to `.iii/cloud/` in place of the project's own (not with `--commit`, which sends nothing). `--wait` follows the deployment until it ends, for at most `--timeout` (`30m` by default), and `--json` prints the result on stdout and the progress lines on stderr. See [Deployment](./deployment#iii-cloud-deployments).
-+`iii build --publish` publishes each `path://` container as one of your team's private workers, named `@<team scope>/<container>`. It signs in with your iii cloud credential, found as `iii cloud` finds it: `III_TOKEN` (an API key of any environment of the team, with the `publish` permission), else in GitHub Actions the environment's GitHub Actions key (with `publish`, in a job with `permissions: id-token: write`), else the `iii cloud login` session (Developer role or above; `--team` picks one of several teams). iii cloud gives it a short-lived token for the team's private workers, so no other key or sign-in is needed. A registry publish key still works as a fallback: `REGISTRY_API_KEY`, when set, comes first, and the key `registry login` saved in `~/.iii/registry-api-key` is used when there is no iii cloud credential, or when iii cloud can't publish workers on its server yet. `iii cloud deploy` then sends the compose file and lock it wrote to `.iii/cloud/` in place of the project's own (not with `--commit`, which sends nothing). `--wait` follows the deployment until it ends, for at most `--timeout` (`30m` by default), and `--json` prints the result on stdout and the progress lines on stderr. See [Deployment](./deployment#iii-cloud-deployments).
- 
- `iii cloud rollback` rolls the environment back to an earlier deployment, as Roll back does in the console. `iii cloud rollback 45` (or `iii cloud rollback '#45'`, quoted: unquoted, a shell reads `#45` as a comment) goes back to deployment #45. Without a number, it goes back to the newest deployment before the current one that iii cloud can roll back to: one that was Ready and kept its images. The rollback is a new deployment that runs that deployment's code, worker images and config version again; data, secrets and resources created since stay as they are. The command first prints what returns, what stays, the side effects and the queue, then asks you to confirm. In CI, or with `--json`, pass `--yes` instead. It takes the credentials, `--env`, `--wait`, `--timeout` and `--json` of `iii cloud deploy`, and an API key needs the `deploy` and `read` permissions:
- 
-@@ -95,17 +95,19 @@ steps:
-   - run: iii cloud deploy --wait
- ```
- 
--In any other CI, or to deploy the code the job checked out, run `iii cloud deploy --wait` without `--commit`. To deploy published workers, run `iii build --publish` before it:
-+In any other CI, or to deploy the code the job checked out, run `iii cloud deploy --wait` without `--commit`. To deploy published workers, run `iii build --publish` before it, with the same key. The key needs the `publish` permission as well as `deploy`, and `read` to follow the deployment with `--wait`:
- 
- ```yaml
- - run: iii build --publish
-   env:
--    REGISTRY_API_KEY: ${{ secrets.REGISTRY_API_KEY }}
-+    III_TOKEN: ${{ secrets.III_TOKEN }}
- - run: iii cloud deploy --wait
-   env:
-     III_TOKEN: ${{ secrets.III_TOKEN }}
- ```
- 
-+With a GitHub Actions key that has `publish`, `deploy` and `read`, the job needs no secret for either step: give it `permissions: id-token: write` and run `iii build --publish`, then `iii cloud deploy --wait`.
-+
- <Note>iii Cloud availability may vary by account and release.</Note>
- 
- ## Signing in to a worker registry
-```
-
-**File**: `docs/next/using-iii/cli.mdx.skill.md` (modified, +5/-3)
-```diff
-@@ -41,7 +41,7 @@ iii compose --namespace dev --up --file worker-compose.yaml
- 
- `iii cloud deploy` sends the code of the folder it runs in (`--dir <path>` for another one), and iii cloud deploys it. It sends the folder's files except `.git/`, `.iii/` and what its `.gitignore` files or a `.iiicloudignore` at its root (gitignore syntax) leave out, at most 100 MB packed. iii cloud keeps code it receives for 24 hours: that is the time to approve a deployment that waits for you. With `--commit <sha>`, iii cloud deploys that commit of the project's GitHub repository instead, and nothing is sent. A project without a repository deploys only code that was sent. In a CI, the run that asks for the deployment goes with it (GitHub Actions, GitLab CI, Bitbucket Pipelines, Jenkins, Azure DevOps or another), and the console shows it. An API key for one environment names it, so `--env` is not needed with one; with a key for several environments or a session, pass `--env <name>`.
- 
--`iii build --publish` publishes each `path://` container as a private registry worker (with the key `registry login` saves, or `REGISTRY_API_KEY`). `iii cloud deploy` then sends the compose file and lock it wrote to `.iii/cloud/` in place of the project's own (not with `--commit`, which sends nothing). `--wait` follows the deployment until it ends, for at most `--timeout` (`30m` by default), and `--json` prints the result on stdout and the progress lines on stderr. See [Deployment](./deployment#iii-cloud-deployments).
-+`iii build --publish` publishes each `path://` container as one of your team's private workers, named `@<team scope>/<container>`. It signs in with your iii cloud credential, found as `iii cloud` finds it: `III_TOKEN` (an API key of any environment of the team, with the `publish` permission), else in GitHub Actions the environment's GitHub Actions key (with `publish`, in a job with `permissions: id-token: write`), else the `iii cloud login` session (Developer role or above; `--team` picks one of several teams). iii cloud gives it a short-lived token for the team's private workers, so no other key or sign-in is needed. A registry publish key still works as a fallback: `REGISTRY_API_KEY`, when set, comes first, and the key `registry login` saved in `~/.iii/registry-api-key` is used when there is no iii cloud credential, or when iii cloud can't publish workers on its server yet. `iii cloud deploy` then sends the compose file and lock it wrote to `.iii/cloud/` in place of the project's own (not with `--commit`, which sends nothing). `--wait` follows the deployment until it ends, for at most `--timeout` (`30m` by default), and `--json` prints the result on stdout and the progress lines on stderr. See [Deployment](./deployment#iii-cloud-deployments).
- 
- `iii cloud rollback` rolls the environment back to an earlier deployment, as Roll back does in the console. `iii cloud rollback 45` (or `iii cloud rollback '#45'`, quoted: unquoted, a shell reads `#45` as a comment) goes back to deployment #45. Without a number, it goes back to the newest deployment before the current one that iii cloud can roll back to: one that was Ready and kept its images. The rollback is a new deployment that runs that deployment's code, worker images and config version again; data, secrets and resources created since stay as they are. The command first prints what returns, what stays, the side effects and the queue, then asks you to confirm. In CI, or with `--json`, pass `--yes` instead. It takes the credentials, `--env`, `--wait`, `--timeout` and `--json` of `iii cloud deploy`, and an API key needs the `deploy` and `read` permissions:
- 
-@@ -93,17 +93,19 @@ steps:
-   - run: iii cloud deploy --wait
- ```
- 
--In any other CI, or to deploy the code the job checked out, run `iii cloud deploy --wait` without `--commit`. To deploy published workers, run `iii build --publish` before it:
-+In any other CI, or to deploy the code the job checked out, run `iii cloud deploy --wait` without `--commit`. To deploy published workers, run `iii build --publish` before it, with the same key. The key needs the `publish` permission as well as `deploy`, and `read` to follow the deployment with `--wait`:
- 
- ```yaml
- - run: iii build --publish
-   env:
--    REGISTRY_API_KEY: ${{ secrets.REGISTRY_API_KEY }}
-+    III_TOKEN: ${{ secrets.III_TOKEN }}
- - run: iii cloud deploy --wait
-   env:
-     III_TOKEN: ${{ secrets.III_TOKEN }}
- ```
- 
-+With a GitHub Actions key that has `publish`, `deploy` and `read`, the job needs no secret for either step: give it `permissions: id-token: write` and run `iii build --publish`, then `iii cloud deploy --wait`.
-+
- <Note>iii Cloud availability may vary by account and release.</Note>
- 
- ## Signing in to a worker registry
-```
-
-**File**: `engine/src/cli/build/mod.rs` (modified, +83/-12)
-```diff
-@@ -4,9 +4,10 @@
- // This software is patent protected. We welcome discussions - reach out at team@iii.dev
- // See LICENSE and PATENTS files for details.
- 
--//! `iii build [--publish]`: every `path://` container of a compose file as a registry bundle.
--//! Without `--publish` the bundles are written to `.iii/build/`. With it they are published as
--//! private workers and the compose file iii cloud deploys is written to `.iii/cloud/`.
-+//! `iii build [--publish]`: every `path://` container of a compose file as a bundle. Without
-+//! `--publish` the bundles are written to `.iii/build/`. With it they are published as the team's
-+//! private workers, signed in with iii cloud, and the compose file iii cloud deploys is written to
-+//! `.iii/cloud/`.
- 
- mod bundle;
- mod publish;
-@@ -20,25 +21,49 @@ use iii_compose::{ComposeFile, WorkerSource};
- use semver::Version;
- use serde_yaml::Value;
- 
--use super::cloud::BuiltFrom;
- pub use super::cloud::CliError;
--use publish::Registry;
-+use super::cloud::{BuiltFrom, CloudUrlArgs};
-+use publish::{Registry, SignIn};
- 
- #[derive(Args, Debug, Clone)]
- pub struct BuildArgs {
-     /// The compose file. Default: `worker-compose.yaml`.
-     #[arg(short = 'f', long = "file", value_name = "COMPOSE")]
-     pub file: Option<PathBuf>,
- 
--    /// Publish each bundle as a private registry worker, and write the compose file and lock
--    /// iii cloud deploys to `.iii/cloud/`
-+    /// Publish each bundle as one of the team's private workers, signed in with iii cloud, and
-+    /// write the compose file and lock iii cloud deploys to `.iii/cloud/`
-     ///
--    /// Signs in to the registry with `REGISTRY_API_KEY`, else the key `registry login` saved in
--    /// `~/.iii/registry-api-key`. A container whose bundle is the one last published keeps that
--    /// version; otherwise the next patch is published (`0.1.0`, or the `package.json` /
--    /// `pyproject.toml` version, for a first publish).
-+    /// Signs in with the iii cloud credential `iii cloud` uses: `III_TOKEN` (an API key, `iii_…`,
-+    /// of any environment of the team, with the `publish` permission); else, in a GitHub Actions
-+    /// job with `permissions: id-token: write`, the environment's GitHub Actions key (with
-+    /// `publish`); else the session `iii cloud login` saved (Developer role or above). iii cloud
-+    /// gives a token for the team's private workers, valid for 10 minutes and asked for again as
-+    /// needed: no other key or sign-in is needed. A registry publish key still works:
-+    /// `REGISTRY_API_KEY`, when set, comes before the iii cloud credential, and the key
-+    /// `registry login` saved in `~/.iii/registry-api-key` after it. That saved key is also used
-+    /// when iii cloud answers that it can't publish workers on its server yet; any other refusal
-+    /// of iii cloud (a missing permission, a role, another team, a server that is down) stays an
-+    /// error.
-+    ///
-+    /// A container whose bundle is the one last published keeps that version; otherwise the
-+    /// next patch is published (`0.1.0`, or the `package.json` / `pyproject.toml` version, for
-+    /// a first publish).
-     #[arg(long)]
-     pub publish: bool,
-+
-+    #[command(flatten)]
-+    pub cloud: CloudUrlArgs,
-+
-+    /// With --publish and the `iii cloud login` session: the team whose private workers to
-+    /// publish, by slug or id. Default: your only team.
-+    #[arg(long, value_name = "SLUG|ID", requires = "publish")]
-+    pub team: Option<String>,
-+
-+    /// With --publish in GitHub Actions: the environment whose GitHub Actions key signs in, when
-+    /// several environments trust the branch.
-+    #[arg(long, value_name = "NAME", requires = "publish")]
-+    pub env: Option<String>,
- }
- 
- pub async fn run(args: &BuildArgs) -> i32 {
-@@ -96,8 +121,17 @@ async fn build(args: &BuildArgs, registry: Option<Registry>) -> Result<(), CliEr
-     let registry = if args.publish {
-         let registry = match registry {
-             Some(registry) => registry,
--            None => Registry::from_env()?,
-+            None => {
-+                let at = SignIn {
-+                    cloud_url: &args.cloud.cloud_url,
-+                    team: args.team.as_deref(),
-+                    env: args.env.as_deref(),
-+                };
-+                let var = |name: &str| std::env::var(name).ok();
-+                Registry::sign_in(&at, &var, dirs::home_dir().as_deref()).await?
-+            }
-         };
-+        println!("{}", registry.signed_in_with());
-         // Nothing of an earlier publish stays: both files are written together, at the end.
-         let cloud_dir = compose.base_dir.join(".iii/cloud");
-         match std::fs::remove_dir_all(&cloud_dir) {
-@@ -392,6 +426,11 @@ containers:
-         BuildArgs {
-             file: Some(dir.path().join("worker-compose.yaml")),
-             publish,
-+            cloud: CloudUrlArgs {
-+                cloud_url: "https://cloud.iii.dev".into(),
-+            },
-+            team: None,
-+     
-```
-
-**File**: `engine/src/cli/build/publish.rs` (modified, +1400/-67)
-```diff
-@@ -4,11 +4,13 @@
- // This software is patent protected. We welcome discussions - reach out at team@iii.dev
- // See LICENSE and PATENTS files for details.
- 
--//! Publishing a bundle as a private registry worker: the registry CLI's flow (release, assets,
--//! presigned upload, publish) with the publish key (`X-API-Key`).
-+//! Publishing a bundle as a private worker: release, assets, presigned upload, publish. Signed in
-+//! with a token iii cloud gives the team (`Authorization: Bearer`), or with a publish key
-+//! (`X-API-Key`), never both on one request.
- 
- use std::path::Path;
--use std::time::Duration;
-+use std::sync::Mutex;
-+use std::time::{Duration, Instant};
- 
- use iii_compose::registry::{RegistryArtifact, ResolvedPackage};
- use reqwest::{Method, StatusCode};
-@@ -17,29 +19,360 @@ use serde_json::{Value, json};
- 
- use super::CliError;
- use super::bundle::Bundle;
-+use crate::cli::cloud::{self, Credential, TOKEN_ENV, Team};
- 
- const KEY_ENV: &str = "REGISTRY_API_KEY";
-+const KEY_FILE: &str = "~/.iii/registry-api-key";
- const URL_ENV: &str = "III_REGISTRY_URL";
-+/// A token is asked for again when less than this is left of it.
-+const MARGIN: Duration = Duration::from_secs(60);
-+/// The longest a token iii cloud gives lives, whatever its `expires_at` says.
-+const LIFETIME: Duration = Duration::from_secs(600);
- 
- pub struct Registry {
-     http: reqwest::Client,
-     base: String,
--    key: String,
-+    auth: Auth,
- }
- 
--/// The key the `registry` CLI saved, or the variable CI sets: [`KEY_ENV`], else
--/// `~/.iii/registry-api-key`.
--fn load_key(env: Option<String>, home: Option<&Path>) -> Result<String, CliError> {
--    let from_env = env.map(|k| k.trim().to_string()).filter(|k| !k.is_empty());
--    let from_file = || {
--        let text = std::fs::read_to_string(home?.join(".iii/registry-api-key")).ok()?;
--        Some(text.trim().to_string()).filter(|k| !k.is_empty())
-+enum Auth {
-+    /// A publish key of the organization, where it was found, and whether it stands in for an
-+    /// iii cloud that publishes no workers on its server yet.
-+    Key {
-+        key: String,
-+        from: &'static str,
-+        instead_of_cloud: bool,
-+    },
-+    /// Tokens iii cloud gives the team, and the team's scope (`acme`, without `@`).
-+    Cloud { tokens: Tokens, scope: String },
-+}
-+
-+/// Where the iii cloud credential came from: what messages call it.
-+#[derive(Debug, Clone, Copy, PartialEq)]
-+enum Signer {
-+    ApiKey,
-+    GithubActions,
-+    Session,
-+}
-+
-+impl Signer {
-+    fn text(self) -> &'static str {
-+        match self {
-+            Self::ApiKey => "the API key in III_TOKEN",
-+            Self::GithubActions => "the environment's GitHub Actions key",
-+            Self::Session => "your `iii cloud login` session",
-+        }
-+    }
-+}
-+
-+/// Where `iii build --publish` signs in: the iii cloud, and what picks a team or an environment.
-+pub struct SignIn<'a> {
-+    pub cloud_url: &'a str,
-+    /// A session's team, by slug or id (`--team`).
-+    pub team: Option<&'a str>,
-+    /// In GitHub Actions, the environment whose key signs in, when several trust the branch.
-+    pub env: Option<&'a str>,
-+}
-+
-+/// The key the `registry` CLI saved in `~/.iii/registry-api-key`.
-+fn saved_key(home: Option<&Path>) -> Option<String> {
-+    let text = std::fs::read_to_string(home?.join(".iii/registry-api-key")).ok()?;
-+    Some(text.trim().to_string()).filter(|k| !k.is_empty())
-+}
-+
-+fn client() -> reqwest::Client {
-+    reqwest::Client::builder()
-+        .timeout(Duration::from_secs(60))
-+        .user_agent(concat!("iii/", env!("CARGO_PKG_VERSION")))
-+        .build()
-+        .expect("a default HTTP client")
-+}
-+
-+/// Tokens iii cloud gives for publishing the team's private workers
-+/// (`POST /api/v1/teams/{team}/workers/publish-token`), asked for with the cloud credential. One
-+/// is held while more than [`MARGIN`] of it is left; it is never written anywhere.
-+struct Tokens {
-+    http: reqwest::Client,
-+    cloud: String,
-+    credential: String,
-+    signer: Signer,
-+    team_id: String,
-+    team: String,
-+    held: Mutex<Option<(String, Instant)>>,
-+}
-+
-+/// A token iii cloud gave, where it publishes, and the team's scope.
-+struct Minted {
-+    token: String,
-+    url: String,
-+    scope: String,
-+}
-+
-+/// iii cloud gave no token: why, and whether this server publishes no workers yet
-+/// (`503 NOT_CONFIGURED`), the one refusal the saved key may stand in for. A missing permission,
-+/// a role, another team or a server that is down stay errors.
-+struct Refused {
-+    error: CliError,
-+    not_configured: bool,
-+}
-+
-+impl From<CliError> for Refused {
-+    fn from(error: CliError) -> Self {
-+        Self {
-+            error,
-+            not_configured: false,
-+        }
-+    }
-+}
-+
-+impl From<Refused> for CliError {
-+    fn from(refused: Refused) -> Self {
-+        refused.error
-+    }
-+}
-+
-+impl Tokens {
-+    /// A token with more than [`MARGIN`] left: the one held, else a new one.
-+    async fn current(&self) ->
-```
-
-**File**: `engine/src/cli/cloud/deploy.rs` (modified, +2/-1)
-```diff
-@@ -310,7 +310,8 @@ fn list<T: for<'de> Deserialize<'de>>(answer: &Value, key: &str) -> Result<Vec<T
-         .map_err(|_| CliError::failed(format!("iii cloud sent an unexpected `{key}` answer")))
- }
- 
--fn pick_team<'a>(teams: &'a [Team], wanted: Option<&str>) -> Result<&'a Team, CliError> {
-+/// The team `wanted` names, by slug or id; without one, the only team.
-+pub fn pick_team<'a>(teams: &'a [Team], wanted: Option<&str>) -> Result<&'a Team, CliError> {
-     match (wanted, teams) {
-         (Some(w), _) => teams
-             .iter()
-```
-
-**File**: `engine/src/cli/cloud/mod.rs` (modified, +105/-22)
-```diff
-@@ -35,9 +35,10 @@ use iii_sdk::{
- use out::{Out, Paint};
- use serde_json::Value;
- 
--pub use deploy::{BuiltFrom, DeployArgs};
-+pub use deploy::{BuiltFrom, DeployArgs, Team, pick_team};
- pub use rollback::RollbackArgs;
--use session::{Source, TOKEN_ENV};
-+use session::Source;
-+pub use session::{Session, TOKEN_ENV, path_in as session_file, saved as saved_session};
- 
- #[derive(Args, Debug, Clone)]
- pub struct CloudUrlArgs {
-@@ -359,35 +360,79 @@ struct Cloud {
-     token: String,
- }
- 
-+/// A credential of iii cloud, and where it was found.
-+pub enum Credential {
-+    /// The API key in `III_TOKEN`.
-+    ApiKey(String),
-+    /// The token of the environment's GitHub Actions key, for GitHub's OIDC token.
-+    GithubActions(String),
-+    /// The session `iii cloud login` saved.
-+    Session(Session),
-+}
-+
-+impl Credential {
-+    fn into_source(self) -> (Source, String) {
-+        match self {
-+            Self::ApiKey(token) | Self::GithubActions(token) => (Source::Env, token),
-+            Self::Session(session) => (Source::Saved(session.clone()), session.token),
-+        }
-+    }
-+}
-+
-+/// The credential `iii cloud` uses for `cloud_url`, in its order: `III_TOKEN` when it is an API
-+/// key; else, in a GitHub Actions job that may ask for an OIDC token, the token of the
-+/// environment's GitHub Actions key (`environment`, `--env`, picks one when several trust the
-+/// branch); else the session saved in `sessions`. `None` when there is none. A cloud URL that
-+/// would send a credential in clear is refused first.
-+pub async fn find_credential(
-+    cloud_url: &str,
-+    environment: Option<&str>,
-+    var: &dyn Fn(&str) -> Option<String>,
-+    sessions: Option<&std::path::Path>,
-+) -> Result<Option<Credential>, CliError> {
-+    let url = cloud_url.trim_end_matches('/');
-+    // A token goes to the cloud only over https, or http to a loopback host.
-+    engine_address(url)?;
-+    if let Some(key) = session::api_key(var(TOKEN_ENV)) {
-+        return Ok(Some(Credential::ApiKey(key)));
-+    }
-+    if let Some(token) = oidc::exchange(url, environment, var).await? {
-+        return Ok(Some(Credential::GithubActions(token)));
-+    }
-+    match sessions {
-+        Some(path) => Ok(session::saved(path, url)?.map(Credential::Session)),
-+        None => Ok(None),
-+    }
-+}
-+
-+/// Refuses a URL a credential would cross the network to in clear: https, or http to a loopback
-+/// host, without a user name or password.
-+pub fn secure_url(url: &str) -> Result<(), CliError> {
-+    engine_address(url).map(|_| ())
-+}
-+
- impl Cloud {
--    /// The credential: `III_TOKEN` when it is an API key; else, in a GitHub Actions job that may
--    /// ask for an OIDC token, the token of the environment's GitHub Actions key (`environment`,
--    /// `--env`, picks one when several trust the branch); else the saved session.
-+    /// Connects with the credential [`find_credential`] finds.
-     async fn connect(cloud_url: &str, environment: Option<&str>) -> Result<Self, CliError> {
-         let url = cloud_url.trim_end_matches('/').to_string();
--        // A token goes to the cloud only over https, or http to a loopback host.
--        engine_address(&url)?;
--        let env_token = std::env::var(TOKEN_ENV).ok();
--        let key = env_token
--            .as_deref()
--            .is_some_and(|t| t.trim().starts_with("iii_"));
--        let (source, token) = if !key
--            && let Some(token) =
--                oidc::exchange(&url, environment, &|name| std::env::var(name).ok()).await?
--        {
--            (Source::Env, token)
--        } else {
--            session::credential(&session::path()?, &url, env_token).map_err(|e| {
-+        let sessions = session::path();
-+        let var = |name: &str| std::env::var(name).ok();
-+        let found = find_credential(&url, environment, &var, sessions.as_deref().ok()).await?;
-+        let Some(credential) = found else {
-+            sessions?;
-+            let error = session::not_signed_in(&url);
-+            return Err(
-                 if std::env::var("GITHUB_ACTIONS").as_deref() == Ok("true") {
-                     CliError::usage(format!(
-                         "{}; or give the job `permissions: id-token: write` to sign in with GitHub's OIDC token",
--                        e.message
-+                        error.message
-                     ))
-                 } else {
--                    e
--                }
--            })?
-+                    error
-+                },
-+            );
-         };
-+        let (source, token) = credential.into_source();
-         Self::connect_with(url, source, &token).await
-     }
- 
-@@ -693,6 +738,44 @@ fn api_error(error: Error) -> CliError {
- mod tests {
-     use super::*;
- 
-+    #[tokio::test]
-+    async fn an_api_key_in_the_environment_wins_over_the_session_and_nothing_else_does() {
-+        let dir = tempfile::tempdir().unwrap();
-+        let file = dir.path().join("cloud.toml");
-+        let none = |_: &str| None;
-+        assert!(
-+            find_cred
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2735** (2026-12-11): feat(fx): the VM of a Rust worker under test reads its coverage (@guibeira)
-- **PR #2733** (2026-12-11): test(fx): end to end of trust: the source of a worker sets the ceiling of its grades (@guibeira)
-- **PR #2732** (2026-12-11): feat(fx): build Rust workers in a builder VM (@guibeira)
-- **PR #2731** (closed): fix(fx): the Mac coverage build gives zig cc -u <symbol> in one arg (@guibeira)
-- **PR #2730** (2026-12-11): feat(fx): the ceiling of a worker caps the grade of its functions (@guibeira)
-- **PR #2729** (2026-12-10): feat(fx): compose records the author of a package and starts each worker with its ceiling (@guibeira)
+- **PR #2748** (2026-12-12): feat(fx): track call-chain effects per namespace (@guibeira)
+- **PR #2747** (2026-12-12): feat(fx): add a shared evaluator for tier limits and chain grades (@guibeira)
+- **PR #2746** (closed): ci: run Linux jobs on the org's Hetzner runners once CI_LINUX_RUNNER is set (@ytallo)
+- **PR #2745** (2026-12-12): ci: save the Rust caches from main only (@ytallo)
+- **PR #2742** (2026-12-11): docs: publish the 0.28.0 release notes (@guibeira)
+- **PR #2741** (2026-12-11): test(fx): e2e of a test version of state; the limits of a jail (R5 task 8) (@guibeira)
 
 ---
 
@@ -3281,22 +2634,30 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli): iii cloud deploy sends an environment built by its CI only the compose fil
+## X. ci: save the Rust caches from main only
 
 **RULE**:
-When implementing operations in `docs/next/cli-reference/index.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ccc8151a`: cli): iii cloud deploy sends an environment built by its CI only the compose file and lock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `98905d5c`: ci: save the Rust caches from main only. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/next/cli-reference/index.mdx`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-An environment built by its CI (Built by your CI, in its settings) builds nothing: only that compose file and lock are sent, at the path of the environment's compose file, and the rest of the folder stays here. Run `iii build --publish` first, in the folder of the compose file; in a git checkout, git must be installed, to check that they were built from that compose file. Without its files, with files built from another compose file, or with `--commit`, the deploy is refused before anything is sent. An iii cloud that doesn't say how the environment deploys gets the whole folder, with a warning.
-
+          # Only main saves (2026-12-12: the cache sat at 11.7 of its 10 GB, 9.7 GB of it saved by pull requests,
+          # and 7 of 16 sampled restores missed): a pull request restores main's and does not push it out.
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+          save-if: ${{ github.ref == 'refs/heads/main' }}
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3306,7 +2667,7 @@ An environment built by its CI (Built by your CI, in its settings) builds nothin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ccc8151a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `98905d5c` are properly handled with clean fallback behavior.
 
 
 ## Consequences

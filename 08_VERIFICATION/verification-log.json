@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-BJT5",
-    "timestamp": "2026-12-11T06:41:48.809Z",
-    "repository": "matrixorigin/matrixone",
-    "learningId": "learn-github-matrixorigin-matrixone",
-    "contentHash": "27b41b4bee635d2a13db9e35f624f41ccc1cf17ad61f6006dc65a16f9aa3f93f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-PHBF",
     "timestamp": "2026-12-11T06:52:38.763Z",
     "repository": "Bingsu/adetailer",
@@ -7490,6 +7475,21 @@
     "repository": "vasu-devs/JustHireMe",
     "learningId": "learn-github-vasu-devs-justhireme",
     "contentHash": "678f662fbac6a035d8523c6d406f06de5622e442a67f91f823a21fa5971cdfa7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-9KAW",
+    "timestamp": "2026-12-12T22:19:43.496Z",
+    "repository": "iii-hq/iii",
+    "learningId": "learn-github-iii-hq-iii",
+    "contentHash": "6188b40bcea941ce4570a345bfe7d689e9d27ecf27580f0a808a81f8a6389e3a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

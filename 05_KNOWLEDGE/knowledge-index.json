@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T22:06:29.771Z",
+  "last_updated": "2026-12-12T22:19:58.520Z",
   "total_verified_learnings": 9304,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34840,
+  "total_items": 34843,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -234944,9 +234944,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "55d393f6955bc5404da3f3e59fec7ced60e635cd768ef5b0525dfd97b4e86863",
+      "content_hash": "edec67820fb2b065c501274dbd93cc2dbfa0e0ff48f1d87fed9e2e20577c6e45",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T22:06:29.451Z"
+      "persisted_at": "2026-12-12T22:19:58.074Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -234956,9 +234956,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "50cdc5dad1d3fbf918f8b76bfa35c361ffdd16b86a34a87332322c5b9d4e44ed",
+      "content_hash": "38dbca6617b1224a8b643e6830013bc9fc6413d2074fad5166828b2becdbe37b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T22:06:29.771Z"
+      "persisted_at": "2026-12-12T22:19:58.520Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -247617,8 +247617,8 @@
       "slug": "iii-hq-iii",
       "platform": "github",
       "source_url": "https://github.com/iii-hq/iii",
-      "source_version": "ccc8151a",
-      "content_hash": "b53f316997b2ed3d124c079cd72b576300e268fbcb6d5a485ad3994b71bac55f",
+      "source_version": "98905d5c",
+      "content_hash": "6188b40bcea941ce4570a345bfe7d689e9d27ecf27580f0a808a81f8a6389e3a",
       "dossier_path": "07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
       "promoted_rules": [
@@ -247696,6 +247696,11 @@
           "number": 13498,
           "title": "iii cloud deploy sends an environment built by its CI only the compose fil",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13763,
+          "title": "save the Rust caches from main only",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247703,7 +247708,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T13:58:16.333Z",
+      "verified_at": "2026-12-12T22:19:42.976Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247745,10 +247750,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-architecture-intelligence-iii-hq-iii-core-invariants.md",
       "title": "Architecture Intelligence: iii-hq/iii Core Invariants",
       "repository": "iii-hq/iii",
-      "source_version": "ccc8151a",
-      "content_hash": "da60133bf455c7b339894e2afd8d239bc6d2506567a16e0abfac82d9cef9a805",
+      "source_version": "98905d5c",
+      "content_hash": "6a3ad21a2c1cc4fa7491e753ec058c3c3fb43ca835266b483994ed502424037f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T13:58:17.491Z"
+      "persisted_at": "2026-12-12T22:19:44.497Z"
     },
     "agent_contract-agent-contract-iii-hq-iii-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-iii-hq-iii-autonomous-specialist-persona",
@@ -247769,10 +247774,10 @@
       "relative_path": "08_VERIFICATION/iii-hq-iii-verification-protocol-empirical-defect-shield-for-iii-hq-iii.md",
       "title": "Verification Protocol: Empirical Defect Shield for iii-hq/iii",
       "repository": "iii-hq/iii",
-      "source_version": "ccc8151a",
-      "content_hash": "554424fa24e183572022ba905203e8914f14d3fe65ae49a305298d81b5a07ba2",
+      "source_version": "98905d5c",
+      "content_hash": "3c0811327e3884c608e269058f467335dca6f298a6d7e95a04142806fb91ce83",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T13:58:18.157Z"
+      "persisted_at": "2026-12-12T22:19:45.429Z"
     },
     "learn-github-meshery-meshery": {
       "learning_id": "learn-github-meshery-meshery",
@@ -248017,9 +248022,9 @@
       "title": "Architecture Intelligence: iii-hq-iii-learnings Core Invariants",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "e43e9250353262c063dc59a1ac7839a4a5c7d2efabdf36c8b31356d83dd8be8f",
+      "content_hash": "08dae260ed55881091f19ccb34e5978cf92924a68b6f04383a462fea1cc70ca3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T13:58:30.584Z"
+      "persisted_at": "2026-12-12T22:19:54.422Z"
     },
     "agent_contract-agent-contract-iii-hq-iii-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-iii-hq-iii-learnings-autonomous-specialist-persona",
@@ -248041,9 +248046,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for iii-hq-iii-learnings",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "d732f88b966f7f3b3734ba2097c02a6e5c535d4f8a50d4434c3bad045c7449e6",
+      "content_hash": "d61593886fb0f6a60a0e2629c291712fff2efbb438818c911776192beb006b16",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T13:58:31.069Z"
+      "persisted_at": "2026-12-12T22:19:55.218Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-lear",
@@ -454033,13 +454038,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SJD5-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-9V72-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "72c753fa2664dbfa9319264d7a8553bf501e1b8583cfd0de9425e1f3febcd02e",
+      "content_hash": "25d6c0a472f77f0cee042641a491c645bd49a9cc475ff18769b2cbad6996e17f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T22:06:29.130Z"
+      "persisted_at": "2026-12-12T22:19:57.614Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -470997,10 +471002,10 @@
       "relative_path": "12_DECISIONS/ADR-iii-hq-iii-adr-subsystem-boundary-modular-decoupling-in-iii-hq-iii.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in iii-hq/iii",
       "repository": "iii-hq/iii",
-      "source_version": "ccc8151a",
-      "content_hash": "d2a228df884e54b6e6f2792427496af499050d198dce9b2410f0f31bde674b00",
+      "source_version": "98905d5c",
+      "content_hash": "88c7bf0ab9a168a4e38a24013fae2854f8633947d4c9d4e9976fdf6d9843e721",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T13:58:17.875Z"
+      "persisted_at": "2026-12-12T22:19:44.961Z"
     },
     "rule-13362": {
       "learning_id": "rule-13362",
@@ -471100,9 +471105,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in iii-hq-iii-learnings",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "ac3432d5b0c6bb0428b6cdf06b3958dcdb29f45429ab2e352f341d68da84e53c",
+      "content_hash": "3f23f4c3148410b46b428f39e6dfc31f55fadb611c575ae14bf7bbb287a692de",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T13:58:30.870Z"
+      "persisted_at": "2026-12-12T22:19:54.856Z"
     },
     "rule-13365": {
       "learning_id": "rule-13365",
@@ -483184,13 +483189,13 @@
       "item_id": "candidate_directive-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DIK0-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-9U29-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
       "title": "Feedback & Evolution Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "288ff89a0b5d63036ce072c30ac6a607efa9ccebfcd7b059d31ba183151fb337",
+      "content_hash": "6beea299097473ebb4cdfb699dcbdb72a82ec1d22b3350a25cd9b3f19bd3ad09",
       "domain_letter": "M",
-      "persisted_at": "2026-12-12T21:54:48.240Z"
+      "persisted_at": "2026-12-12T22:19:56.145Z"
     },
     "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant": {
       "item_id": "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant",
@@ -486597,6 +486602,44 @@
       "content_hash": "f2e8249d9965e7bdfccfab0fd42130ff9f6662f0a9a379084e111d5d903b3323",
       "domain_letter": "K",
       "persisted_at": "2026-12-12T22:06:25.496Z"
+    },
+    "rule-13763": {
+      "learning_id": "rule-13763",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13763,
+      "title": "save the Rust caches from main only",
+      "source_url": "https://github.com/iii-hq/iii",
+      "source_version": "98905d5c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T22:19:42.976Z"
+    },
+    "candidate_directive-save-the-rust-caches-from-main-only": {
+      "item_id": "candidate_directive-save-the-rust-caches-from-main-only",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9KNE-save-the-rust-caches-from-main-only.md",
+      "title": "save the Rust caches from main only",
+      "repository": "iii-hq/iii",
+      "source_version": "98905d5c",
+      "content_hash": "64344d9588c8a41c75827e8e419da4b2530beaaa9dd45e3f3de8202a32018495",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T22:19:43.952Z"
+    },
+    "candidate_directive-ci-save-the-rust-caches-from-main-only": {
+      "item_id": "candidate_directive-ci-save-the-rust-caches-from-main-only",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9SE0-ci-save-the-rust-caches-from-main-only.md",
+      "title": "ci: save the Rust caches from main only",
+      "repository": "iii-hq-iii-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7b911cd6be6de83bb8764df90e565e7624d27cacd48ea1de10e4141cfe9aa251",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T22:19:53.982Z"
     }
   },
   "ai-builder-brain": {
