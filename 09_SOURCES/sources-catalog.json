@@ -1485,8 +1485,8 @@
     "sourceUrl": "https://huggingface.co/vllm-sr/d3",
     "sourceVersion": "hf-vllm-sr-d3",
     "license": "Open-Source",
-    "contentHash": "50c8f3c8a5fa4bf5855bf3b24df8c31d49f1ec32d11f5b3abef6df38c18ad13b",
-    "lastHarvestedAt": "2026-12-06T07:59:08.092Z",
+    "contentHash": "f93c87751ac0532e44edf4c461ecb1b5af7c0ce7780b88feaba99be90456a751",
+    "lastHarvestedAt": "2026-12-12T16:54:00.323Z",
     "learningId": "learn-huggingface-vllm-sr-d3"
   },
   "nguyenphutrong-quotio": {
@@ -7663,10 +7663,10 @@
     "repository": "meta/folly",
     "platform": "github",
     "sourceUrl": "https://github.com/facebook/folly",
-    "sourceVersion": "d252b22c",
+    "sourceVersion": "4fb1c287",
     "license": "Apache-2.0",
-    "contentHash": "c9202e9eb34213c840738cdfbd78649b40e2d3dd4cd26ce70dbc1b5532efbdf8",
-    "lastHarvestedAt": "2026-12-10T08:56:11.659Z",
+    "contentHash": "67d95b239267ec38c77706bd092d17d5d505be53effab578c1fb40bf250a9fc8",
+    "lastHarvestedAt": "2026-12-12T16:54:05.970Z",
     "learningId": "learn-github-meta-folly"
   },
   "kotlin-kmp-production-sample": {
@@ -7893,10 +7893,10 @@
     "repository": "darrylmorley/whatcable",
     "platform": "github",
     "sourceUrl": "https://github.com/darrylmorley/whatcable",
-    "sourceVersion": "7c9ab9c1",
+    "sourceVersion": "0b4ecddb",
     "license": "NOASSERTION",
-    "contentHash": "a2973729e998634f77a4b9bbf6ca88a52f9f1063107468bbb9854c7c5c0da529",
-    "lastHarvestedAt": "2026-12-10T13:17:19.545Z",
+    "contentHash": "8afde6d97106500827d5f4aab0c8aca9e78244c00f642c8a4c641c4cb4166d5f",
+    "lastHarvestedAt": "2026-12-12T16:54:11.919Z",
     "learningId": "learn-github-darrylmorley-whatcable"
   },
   "xcodesorg-xcodesapp": {

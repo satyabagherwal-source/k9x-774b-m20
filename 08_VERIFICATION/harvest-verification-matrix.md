@@ -18457,3 +18457,6 @@
 | `CYCLE-20261212-7SS5` | `2026-12-12T16:42:25.781Z` | `dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings.md` | Yes (`f5bdebad...`) |
 | `CYCLE-20261212-7VN4` | `2026-12-12T16:42:29.488Z` | `apache/arrow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13724` | Yes (`238ddfdb...`) |
 | `CYCLE-20261212-84KS` | `2026-12-12T16:42:41.068Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13725` | Yes (`56aef603...`) |
+| `CYCLE-20261212-MOOT` | `2026-12-12T16:54:00.317Z` | `vllm-sr/d3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-vllm-sr-d3-learnings.md` | Yes (`f93c8775...`) |
+| `CYCLE-20261212-MT1P` | `2026-12-12T16:54:05.965Z` | `meta/folly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13726` | Yes (`67d95b23...`) |
+| `CYCLE-20261212-MXMY` | `2026-12-12T16:54:11.914Z` | `darrylmorley/whatcable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13727` | Yes (`8afde6d9...`) |

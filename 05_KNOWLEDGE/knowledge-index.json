@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T16:42:49.303Z",
+  "last_updated": "2026-12-12T16:54:20.090Z",
   "total_verified_learnings": 9298,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34713,
+  "total_items": 34717,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -244351,8 +244351,8 @@
       "slug": "facebook-folly",
       "platform": "github",
       "source_url": "https://github.com/facebook/folly",
-      "source_version": "d252b22c",
-      "content_hash": "c9202e9eb34213c840738cdfbd78649b40e2d3dd4cd26ce70dbc1b5532efbdf8",
+      "source_version": "4fb1c287",
+      "content_hash": "67d95b239267ec38c77706bd092d17d5d505be53effab578c1fb40bf250a9fc8",
       "dossier_path": "07_PROJECT_LEARNING/facebook-folly-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/facebook-folly-learnings.md",
       "promoted_rules": [
@@ -244435,6 +244435,11 @@
           "number": 13022,
           "title": "moving an oversized F14Vector set to another allocator crashes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13726,
+          "title": "SingletonRelaxedCounter UAF on thread exit",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244442,7 +244447,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T08:56:11.140Z",
+      "verified_at": "2026-12-12T16:54:05.577Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244484,10 +244489,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-facebook-folly-architecture-intelligence-meta-folly-core-invariants.md",
       "title": "Architecture Intelligence: meta/folly Core Invariants",
       "repository": "meta/folly",
-      "source_version": "e19fa130",
-      "content_hash": "a9e68c379409b7bca8473c725fa63eedf766b4776edb97d4e555f37f01a25642",
+      "source_version": "4fb1c287",
+      "content_hash": "2d8f350c53f2ee95adabafcb86d4567f69d2cb2cbc68b7e2dea376e6f3decda8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T01:40:38.859Z"
+      "persisted_at": "2026-12-12T16:54:06.753Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meta-folly": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meta-folly",
@@ -244496,10 +244501,10 @@
       "relative_path": "08_VERIFICATION/facebook-folly-verification-protocol-empirical-defect-shield-for-meta-folly.md",
       "title": "Verification Protocol: Empirical Defect Shield for meta/folly",
       "repository": "meta/folly",
-      "source_version": "5e034c09",
-      "content_hash": "ada74944ac62b9886ca60451de760cd4fb5fa32d75576a1e12bd89a112e10815",
+      "source_version": "4fb1c287",
+      "content_hash": "6cdafb740c1073d2435daf22ab5e2d12bff97c1b9d2fc5737326c7839f4cfacc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T01:40:06.110Z"
+      "persisted_at": "2026-12-12T16:54:07.078Z"
     },
     "learn-github-gkd-kit-gkd": {
       "learning_id": "learn-github-gkd-kit-gkd",
@@ -244785,9 +244790,9 @@
       "title": "Architecture Intelligence: facebook-folly-learnings Core Invariants",
       "repository": "facebook-folly-learnings",
       "source_version": "HEAD",
-      "content_hash": "76d9ca8e8424b1c2a03735ff2d34e6f8692ce6f32280a3f0ddc960a04a2fd6b3",
+      "content_hash": "1494998b0ccafd079151b55175742e0f85449e6c761dbc88a8665b61e47216da",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T12:27:56.754Z"
+      "persisted_at": "2026-12-12T16:54:17.210Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-facebook-folly-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-facebook-folly-learnings",
@@ -244797,9 +244802,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for facebook-folly-learnings",
       "repository": "facebook-folly-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f233303450fac4aa846ad0af588eda1faa277fbd4c4a0247b1206823e4e2dcd",
+      "content_hash": "eefa94f82b89ba7c70071d56be6c5c4afe8c4c48d0c779d5f973cc15bd427529",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T01:40:22.082Z"
+      "persisted_at": "2026-12-12T16:54:17.510Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-glm5-3-flash-e224-dgx-spark-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-glm5-3-flash-e224-dgx-spark-learnin",
@@ -253185,7 +253190,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/vllm-sr/d3",
       "source_version": "hf-vllm-sr-d3",
-      "content_hash": "50c8f3c8a5fa4bf5855bf3b24df8c31d49f1ec32d11f5b3abef6df38c18ad13b",
+      "content_hash": "f93c87751ac0532e44edf4c461ecb1b5af7c0ce7780b88feaba99be90456a751",
       "dossier_path": "07_PROJECT_LEARNING/hf-vllm-sr-d3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-vllm-sr-d3-learnings.md",
       "promoted_rules": [],
@@ -253194,7 +253199,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T07:59:07.764Z",
+      "verified_at": "2026-12-12T16:53:59.890Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253211,9 +253216,9 @@
       "title": "Research & Knowledge Intelligence: vllm-sr/d3 Core Invariants",
       "repository": "vllm-sr/d3",
       "source_version": "hf-vllm-sr-d3",
-      "content_hash": "b5843810ace912041b09e9530ba7728f58b18f865de0c235a9c26b5d761d3f58",
+      "content_hash": "15974e01ab9f646a8045da20624079658885f234c61d784e5da7e48ebc17566b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T07:59:08.383Z"
+      "persisted_at": "2026-12-12T16:54:00.707Z"
     },
     "learn-github-milvus-io-milvus": {
       "learning_id": "learn-github-milvus-io-milvus",
@@ -253422,9 +253427,9 @@
       "title": "Research & Knowledge Intelligence: hf-vllm-sr-d3-learnings Core Invariants",
       "repository": "hf-vllm-sr-d3-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a7a3b6d5b1bd1b8b01c6181af958f0dcacda9bbae93e15123f311cf7e5175a3",
+      "content_hash": "856148707a7f564fd93f6814ed3e7159d47670396ed8c5f7514769b012bdcede",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T07:59:20.014Z"
+      "persisted_at": "2026-12-12T16:54:18.246Z"
     },
     "learn-github-fallow-rs-fallow": {
       "learning_id": "learn-github-fallow-rs-fallow",
@@ -259488,8 +259493,8 @@
       "slug": "darrylmorley-whatcable",
       "platform": "github",
       "source_url": "https://github.com/darrylmorley/whatcable",
-      "source_version": "7c9ab9c1",
-      "content_hash": "a2973729e998634f77a4b9bbf6ca88a52f9f1063107468bbb9854c7c5c0da529",
+      "source_version": "0b4ecddb",
+      "content_hash": "8afde6d97106500827d5f4aab0c8aca9e78244c00f642c8a4c641c4cb4166d5f",
       "dossier_path": "07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md",
       "promoted_rules": [
@@ -259527,6 +259532,11 @@
           "number": 12793,
           "title": "Mirror from private (cbefce1e)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13727,
+          "title": "Mirror from private (6795e28d)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -259534,7 +259544,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T13:17:19.220Z",
+      "verified_at": "2026-12-12T16:54:11.464Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259550,10 +259560,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-darrylmorley-whatcable-research-knowledge-intelligence-darrylmorley-whatcable-co.md",
       "title": "Research & Knowledge Intelligence: darrylmorley/whatcable Core Invariants",
       "repository": "darrylmorley/whatcable",
-      "source_version": "7c9ab9c1",
-      "content_hash": "5feff9bf36e6fed67846e80f32ebd9b3854278afe288bf8988757d282e407ad2",
+      "source_version": "0b4ecddb",
+      "content_hash": "49f700878047a021ad5a78eea4fdfb1d9195f277ebe4c15d57861e91ff621f92",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T13:17:20.136Z"
+      "persisted_at": "2026-12-12T16:54:12.642Z"
     },
     "rule-8609": {
       "learning_id": "rule-8609",
@@ -259651,9 +259661,9 @@
       "title": "Research & Knowledge Intelligence: darrylmorley-whatcable-learnings Core Invariants",
       "repository": "darrylmorley-whatcable-learnings",
       "source_version": "HEAD",
-      "content_hash": "14c5a277b08e6e6f84d3dbc440cf45c7d5115192d9aac6a5a0192aa34c48a46d",
+      "content_hash": "ed3dad65d19c2cf42c87ce64397d6b0d3308e30388eb8bb0767cab268111d386",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T13:17:27.321Z"
+      "persisted_at": "2026-12-12T16:54:19.791Z"
     },
     "learn-github-nasiko-labs-nasiko": {
       "learning_id": "learn-github-nasiko-labs-nasiko",
@@ -315145,10 +315155,10 @@
       "relative_path": "08_VERIFICATION/darrylmorley-whatcable-verification-protocol-empirical-defect-shield-for-darrylm.md",
       "title": "Verification Protocol: Empirical Defect Shield for darrylmorley/whatcable",
       "repository": "darrylmorley/whatcable",
-      "source_version": "7c9ab9c1",
-      "content_hash": "10515d3baa900dab51da0000ade4ae6ff4b35e3e2fdc6ff3797535f4fb080490",
+      "source_version": "0b4ecddb",
+      "content_hash": "8fa65e531afee5a091fe9d7ab63441cd27edfef5e38ff323a90b1ad567971a2d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T13:17:20.411Z"
+      "persisted_at": "2026-12-12T16:54:13.020Z"
     },
     "rule-9410": {
       "learning_id": "rule-9410",
@@ -315248,9 +315258,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for darrylmorley-whatcable-learnings",
       "repository": "darrylmorley-whatcable-learnings",
       "source_version": "HEAD",
-      "content_hash": "74bc995adca228556e832e4e5dc0eb28dd52b03743b385aea24e03b9b489a31f",
+      "content_hash": "9d1e1d2ee37120cc6beb2a0cf7f8d4dad6312fe5dc6c6b13e7988df660e3e99c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T13:17:27.597Z"
+      "persisted_at": "2026-12-12T16:54:20.090Z"
     },
     "rule-9413": {
       "learning_id": "rule-9413",
@@ -484722,6 +484732,58 @@
       "content_hash": "be926d5942d0eb6f62075a619ceca288568d9d0312d5e9eb618543ea47add9c3",
       "domain_letter": "H",
       "persisted_at": "2026-12-12T16:42:49.075Z"
+    },
+    "rule-13726": {
+      "learning_id": "rule-13726",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13726,
+      "title": "SingletonRelaxedCounter UAF on thread exit",
+      "source_url": "https://github.com/facebook/folly",
+      "source_version": "4fb1c287",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T16:54:05.577Z"
+    },
+    "candidate_directive-singletonrelaxedcounter-uaf-on-thread-exit": {
+      "item_id": "candidate_directive-singletonrelaxedcounter-uaf-on-thread-exit",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N1FW-singletonrelaxedcounter-uaf-on-thread-exit.md",
+      "title": "SingletonRelaxedCounter UAF on thread exit",
+      "repository": "facebook-folly-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3e0d6a62b28543b9694b7519c7a0da9d7b8faf3072380129613462997df72773",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T16:54:16.852Z"
+    },
+    "rule-13727": {
+      "learning_id": "rule-13727",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13727,
+      "title": "Mirror from private (6795e28d)",
+      "source_url": "https://github.com/darrylmorley/whatcable",
+      "source_version": "0b4ecddb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T16:54:11.464Z"
+    },
+    "candidate_directive-mirror-from-private-6795e28d": {
+      "item_id": "candidate_directive-mirror-from-private-6795e28d",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N3EN-mirror-from-private-6795e28d.md",
+      "title": "Mirror from private (6795e28d)",
+      "repository": "darrylmorley-whatcable-learnings",
+      "source_version": "HEAD",
+      "content_hash": "da259fc5edbb1ba9673672818ff9ba3768c09ca94796f4611e1e37dfdc4e2ffe",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-12T16:54:19.398Z"
     }
   },
   "ai-builder-brain": {

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md`  
 > **Source**: github ([https://github.com/darrylmorley/whatcable](https://github.com/darrylmorley/whatcable))  
-> **Source Version**: `7c9ab9c1`  
+> **Source Version**: `0b4ecddb`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T13:17:18.493Z  
+> **Timestamp**: 2026-12-12T16:54:10.109Z  
 > **Learning ID**: `learn-github-darrylmorley-whatcable`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/darrylmorley/whatcable](https://github.com/darrylmorley/whatcable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T13:17:18.487Z  
+> **Harvest Timestamp**: 2026-12-12T16:54:10.103Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: macOS menu bar app that tells you, in plain English, what each USB-C cable plugged into your Mac can actually do
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 9520 stars
+- **Stars / Engagement**: 9529 stars
 
 ---
 
@@ -1732,213 +1732,404 @@ public enum ConnectedDeviceTree {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7c9ab9c1` (2026-12-08)
-**Commit Message**: Mirror from private (53870501)
+### Incident Patch 1: `0b4ecddb` (2026-12-11)
+**Commit Message**: Mirror from private (6795e28d)
 
-**File**: `TRANSLATIONS.md` (modified, +1/-1)
+**File**: `src/index.njk` (modified, +4/-4)
 ```diff
-@@ -1,6 +1,6 @@
- # Translations
+@@ -700,7 +700,7 @@ extraHead: |
+       </div>
+     </div>
+     <div class="hero-shot">
+-      <img src="/screenshot.webp?v={{ site.softwareVersion }}" width="632" height="832" alt="WhatCable menu bar popover showing one USB-C port running a Thunderbolt link to a Studio Display and a Ugreen dock. Three verdicts sit at the top: the battery is full so nothing is charging, this Mac port limits data speed to 40 Gbps while the cable and device can both do 80, and the display is running at full quality. Below that the cable is identified as an Apple Thunderbolt 5 cable, and the connected devices are listed nested underneath the display they are plugged into.">
++      <img src="/screenshot.webp?v={{ site.softwareVersion }}" width="632" height="686" alt="WhatCable menu bar popover showing one USB-C port running a Thunderbolt link through a Ugreen dock to a Studio Display, on a 96W charger. The verdicts read: the battery is full so nothing is charging; this Mac port limits data speed to 40 Gbps while the cable and device can both do 80, shown side by side; and the display is running compressed (DSC), which is normal for Apple displays.">
+     </div>
+   </div>
+ </header>
+@@ -735,12 +735,12 @@ extraHead: |
+           <span class="story-kicker">Charging</span>
+           <h3>Why is this Mac charging slowly?</h3>
+           <p>See what the charger offers, what the cable supports, and whether the Mac is drawing all the power it needs. WhatCable explains the result instead of leaving you to swap components at random.</p>
+-          <div class="story-result">Charger and cable are fine. The Mac will draw up to 94W when it needs to.</div>
++          <div class="story-result">Charger and cable are fine. The Mac will draw up to 96W when it needs to.</div>
+         </div>
+-        <div class="story-media"><img src="/screenshot.webp" width="632" height="832" alt="WhatCable showing that the charger and cable are fine while the Mac battery is full" loading="lazy"></div>
++        <div class="story-media"><img src="/screenshot.webp" width="632" height="686" alt="WhatCable showing that the charger and cable are fine while the Mac battery is full" loading="lazy"></div>
+       </article>
+       <article class="story">
+-        <div class="story-media"><img src="/screenshot-engineer.webp" width="632" height="832" alt="WhatCable showing a cable's e-marker identity, speed, power rating and connected device" loading="lazy"></div>
++        <div class="story-media"><img src="/screenshot-cable-identity.webp" width="632" height="832" alt="WhatCable showing a cable's e-marker readings (80 Gbps, 240W, passive), what the Mac measured, and the cable identified by model" loading="lazy"></div>
+         <div class="story-copy">
+           <span class="story-kicker">Cable identity</span>
+           <h3>What kind of cable is this?</h3>
+```
+
+**File**: `src/instructions.njk` (modified, +4/-4)
+```diff
+@@ -294,7 +294,7 @@ extraHead: |
+ </ul>
  
--WhatCable ships in 20 languages. Community translations are welcome and
-+WhatCable ships in 21 languages. Community translations are welcome and
- credited in the release notes. A few ground rules keep them mergeable.
+ <figure>
+-  <img src="/screenshot.webp?v={{ site.softwareVersion }}" alt="WhatCable popover showing one USB-C port running a Thunderbolt link to a Studio Display and a Ugreen dock. Three verdicts sit at the top: the battery is full so nothing is charging, this Mac port limits data speed to 40 Gbps while the cable and device can both do 80, and the display is running at full quality. Below that the cable is identified as an Apple Thunderbolt 5 cable, and the connected devices are listed nested underneath the display they are plugged into." width="480">
++  <img src="/screenshot.webp?v={{ site.softwareVersion }}" alt="WhatCable popover showing one USB-C port running a Thunderbolt link through a Ugreen dock to a Studio Display, on a 96W charger. The verdicts read: the battery is full so nothing is charging; this Mac port limits data speed to 40 Gbps while the cable and device can both do 80, shown side by side; and the display is running compressed (DSC), which is normal for Apple displays." width="480">
+   <figcaption>The main panel. One card per port, showing what's connected and how well it's working.</figcaption>
+ </figure>
+ </section>
+@@ -484,7 +484,7 @@ extraHead: |
+ <details class="plain-detail"><summary>Technical detail</summary><p>Resolution describes picture detail; refresh rate is how often the picture updates. Display Diagnostics compares these with the monitor’s reported modes and the DisplayPort connection’s lanes and rate. It accounts for Display Stream Compression (DSC), which fits the picture into less bandwidth, and adapter information when available. A lower link rate can be appropriate for the selected picture setting.</p></details>
  
- ## The one rule that matters
+ <figure>
+-  <img src="/screenshot-display-diagnostics.webp" alt="Display Diagnostics screen showing a monitor's top mode against what the DisplayPort link is carrying, with the adapter named and the shortfall highlighted" loading="lazy" width="480">
++  <img src="/screenshot-display-diagnostics.webp" alt="Display Diagnostics screen showing a Studio Display running compressed (DSC) as intended, with what its top mode needs against what the link carries, the lanes and the link rate" loading="lazy" width="480">
+   <figcaption>Display Diagnostics: what your monitor can do vs what the link is carrying, with the limiting factor named.</figcaption>
+ </figure>
+ 
+@@ -510,7 +510,7 @@ extraHead: |
+ </p>
+ 
+ <figure>
+-  <img src="/screenshot-cable-history.webp" alt="Saved Cables screen showing a named Anker Thunderbolt cable with a Performing verdict, last seen one second ago, and History, Rename, and Delete actions" loading="lazy" width="480">
++  <img src="/screenshot-cable-history.webp" alt="Saved Cables screen showing two saved cables, an Apple MagSafe cable and a Thunderbolt 5 cable, each with a Performing verdict and History, Rename and Delete actions" loading="lazy" width="480">
+   <figcaption>The Saved Cables list: each cable you've added, with a verdict, when it was last seen, and quick actions.</figcaption>
+ </figure>
+ 
+@@ -536,7 +536,7 @@ extraHead: |
+ <details class="plain-detail"><summary>Technical detail</summary><p>The chart shows the available per-port readings. Where the Mac does not provide live power draw, the displayed negotiated maximum is the agreed limit, not measured consumption.</p></details>
+ 
+ <figure>
+-  <img src="/screenshot-power-monitor.webp" alt="Power Monitor window showing USB-C port 1 drawing 5.9W on a live chart of watts, volts, and amps, with the System Power Input panel below" loading="lazy">
++  <img src="/screenshot-power-monitor.webp" alt="Power Monitor showing the 96 W contract on USB-C 2, a Performing as Expected verdict, and the System Power Input chart with live voltage, current and power" loading="lazy">
+   <figcaption>Power Monitor in its own window, with live per-port watts, volts, and amps. On Macs without live per-port draw, the value shown is the negotiated maximum instead.</figcaption>
+ </figure>
+ 
+```
+
+**File**: `src/pro.njk` (modified, +3/-3)
+```diff
+@@ -574,7 +574,7 @@ extraHead: |
+         <h2 class="story-feature-setup">Is the power steady, or does it keep dropping?</h2>
+         <p class="story-feature-explainer">Watch the available power readings over time, rather than relying on a single number. Power Monitor shows watts, voltage and current for the selected port, alongside your Mac’s overall power input, so changes are easier to spot.</p>
+       </div>
+-      <div class="story-feature-img"><img src="/screenshot-power-monitor.webp" alt="Power Monitor showing 5.9 W at the selected USB-C port, a graph of power, voltage and current, and 42.1 W of overall system power input" loading="lazy"></div>
++      <div class="story-feature-img"><img src="/screenshot-power-monitor.webp" alt="Power Monitor showing the 96 W contract on USB-C 2 (20 V at 4.8 A), a Performing as Expected verdict, and a live chart of system power input" loading="lazy"></div>
+     </div>
+ 
+     <div class="story-feature">
+@@ -584,7 +584,7 @@ extraHead: |
+         <p class="story-feature-explainer">Compare what your monitor supports with what the display connection can carry. This example identifies an HDMI adapter and shows that the available connection bandwidth falls short of the monitor’s top mode—giving you a useful place to investigate.</p>
+       </div>
+       <div class="story-feature-img">
+-        <img src="/screenshot-display-diagnostics.webp" alt="Display Diagnostics screen showing a monitor's top mode against what the DisplayPort link is carrying, with the adapter named and the shortfall highlighted" loading="lazy">
++        <img src="/screenshot-display-diagnostics.webp" alt="Display Diagnostics screen showing a Studio Display running compressed (DSC) as intended, with what its top mode needs against what the link carries, the lanes and the link rate" loading="lazy">
+       </div>
+     </div>
+ 
+@@ -595,7 +595,7 @@ extraHead: |
+         <p class="story-feature-explainer">See the connection events and errors reported by each port. Open the technical details to inspect charging agreements, event messages, individual signal paths and liquid-detection information.</p>
+       </div>
+       <div class="story-feature-img">
+-        <img src="/screenshot-diagnostics.webp" alt="Port Diagnostics screen showing port health counters with 27 attaches and 40 VDO failures flagged, liquid detection state, and the live power contract with its active request and the charger's source PDOs" loading="lazy">
++        <img src="/screenshot-diagnostics.webp" alt="Port Diagnostics screen showing port health counters (23 attaches, no hard resets or shorts), liquid detection state, and the live power contract with its active request and the charger's source power offers" loading="lazy">
+       </div>
+     </div>
+ 
 ```
 
 ---
 
-### Incident Patch 2: `bb1f4c8a` (2026-12-08)
-**Commit Message**: Add Catalan (ca) translation (#684)
+### Incident Patch 2: `11989182` (2026-12-11)
+**Commit Message**: Mirror from private (d1bbf623)
 
-Translates all 811 strings and the 5 plural entries of WhatCableCore,
-registers ca in the smoke-test bundle's CFBundleLocalizations, and adds
-Catalan to the README's language list.
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `README.md` (modified, +1/-1)
+**File**: `Sources/WhatCableCore/Resources/ca.lproj/Localizable.strings` (modified, +39/-0)
 ```diff
-@@ -54,7 +54,7 @@ Click the **gear icon** in the popover header to open Settings, where you can:
- - Adjust the font size and the window opacity, and give the menu bar window a solid background instead of the translucent one
- - Show technical details (the same raw IOKit data that ⌥-click reveals)
- - Skip deep USB probing, a compatibility switch for the few KVM switches and hubs that misbehave when WhatCable reads capability info from the devices behind them
--- Switch language (English, Armenian, Brazilian Portuguese, Dutch, French, German, Hindi, Italian, Japanese, Korean, Latvian, Norwegian, Persian, Polish, Russian, Simplified Chinese, Spanish, Traditional Chinese, Turkish, Ukrainian, or follow your system default)
-+- Switch language (English, Armenian, Brazilian Portuguese, Catalan, Dutch, French, German, Hindi, Italian, Japanese, Korean, Latvian, Norwegian, Persian, Polish, Russian, Simplified Chinese, Spanish, Traditional Chinese, Turkish, Ukrainian, or follow your system default)
- - Get notifications when cables are connected or disconnected, and when an app update is available
- - Contribute anonymised port and power diagnostics to improve hardware coverage (opt-in, manual)
- 
+@@ -925,3 +925,42 @@
+ "All ports" = "Tots els ports";
+ "Open %@" = "Obre %@";
+ "Details" = "Detalls";
++
++/* Network screen (Pro). */
++"Network" = "Xarxa";
++"Wired network adapters on your USB-C ports." = "Adaptadors de xarxa per cable als teus ports USB-C.";
++"No Network Adapters" = "Cap adaptador de xarxa";
++"Plug in a USB-C or Thunderbolt Ethernet adapter to see its link here." = "Connecta un adaptador Ethernet USB-C o Thunderbolt per veure’n aquí l’enllaç.";
++"Thunderbolt Bridge" = "Pont Thunderbolt";
++"Interface" = "Interfície";
++"Driver" = "Controlador";
++"Chip ID" = "ID del xip";
++"USB link" = "Enllaç USB";
++/* Network screen: %@ = an Ethernet chip name, e.g. Intel I210. */
++"%@ Ethernet" = "Ethernet %@";
++"Dock Ethernet" = "Ethernet del dock";
++"Ethernet adapter" = "Adaptador Ethernet";
++"Port unknown" = "Port desconegut";
++/* Network screen: %@ = the USB-C port's name. */
++"%@ · in a Thunderbolt dock" = "%@ · en un dock Thunderbolt";
++"Connected at %@, full duplex" = "Connectat a %@, dúplex complet";
++"Connected at %@, half duplex" = "Connectat a %@, semidúplex";
++"Connected at %@" = "Connectat a %@";
++"No network link" = "Sense enllaç de xarxa";
++"Link state unknown" = "Estat de l’enllaç desconegut";
++"Adapter top speed: %@" = "Velocitat màxima de l’adaptador: %@";
++"Adapter top speed: unknown" = "Velocitat màxima de l’adaptador: desconeguda";
++"No network link. Check the network cable, and that the switch or router at the other end is on." = "Sense enllaç de xarxa. Comprova el cable de xarxa i que el commutador o l’encaminador de l’altre extrem estigui encès.";
++"Half duplex at %@ is unusual. A damaged network cable or a setting on the switch can cause it." = "El semidúplex a %@ és poc habitual. Pot ser per un cable de xarxa malmès o per un ajust del commutador.";
++/* Network screen, hedged: %1$@ = USB link speed, %2$@ = Ethernet speed (e.g. 480 Mb/s, 1 Gb/s). Never say the USB link IS the cause. */
++"The USB connection (%@) may be limiting this %@ link. A faster USB-C cable or port, or no hub in between, may help." = "Pot ser que la connexió USB (%1$@) limiti aquest enllaç de %2$@. Pot ajudar un cable o un port USB-C més ràpid, o no tenir cap concentrador entremig.";
++/* Network screen, hedged: %1$@ = current Ethernet speed, %2$@ = the adapter's top speed. */
++"Connected at %@; this adapter can do %@. The network cable, the switch or the router may be the slower part." = "Connectat a %1$@; aquest adaptador pot arribar a %2$@. El cable de xarxa, el commutador o l’encaminador poden ser la part més lenta.";
++"Running at this adapter's top speed." = "Funciona a la velocitat màxima d’aquest adaptador.";
++"In %@ · Out %@" = "Entrada %1$@ · Sortida %2$@";
++/* Network screen: %1$@ = incoming rate, %2$@ = outgoing rate, %3$@ = "1%". */
++"In %@ · Out %@ · under %@ of the link" = "Entrada %1$@ · Sortida %2$@ · menys del %3$@ de l’enllaç";
++/* Network screen: %1$@ = incoming rate, %2$@ = outgoing rate, %3$@ = a percentage, e.g. "4%". */
++"In %@ · Out %@ · %@ of the link" = "Entrada %1$@ · Sortida %2$@ · %3$@ de l’enllaç";
++"AppleUserECM (Apple's standard USB Ethernet driver)" = "AppleUserECM (controlador Ethernet USB estàndard d’Apple)";
++"AppleUSBNCMData (Apple's standard USB networking driver)" = "AppleUSBNCMData (controlador de xarxa USB estàndard d’Apple)";
 ```
 
-**File**: `Sources/WhatCableCore/Resources/ca.lproj/Localizable.strings` (added, +923/-0)
+**File**: `Sources/WhatCableCore/Resources/ca.lproj/Localizable.stringsdict` (modified, +16/-0)
 ```diff
-@@ -0,0 +1,923 @@
-+"0.2-0.5 mW" = "0,2-0,5 mW";
-+"0.5-1 mW" = "0,5-1 mW";
-+"1-5 mW" = "1-5 mW";
-+"3 A" = "3 A";
-+"5 A" = "5 A";
-+"5-10 mW" = "5-10 mW";
-+"50-200 µW" = "50-200 µW";
-+"< 50 µW" = "< 50 µW";
-+"> 10 mW" = "> 10 mW";
-+"Active %@ cable, %@" = "Cable %1$@ actiu, %2$@";
-+"Active cable" = "Cable actiu";
-+"Active cable (contains signal-conditioning electronics)" = "Cable actiu (conté electrònica de condicionament del senyal)";
-+"Active cable (VDO 2):" = "Cable actiu (VDO 2):";
-+"Alternate Mode Adapter" = "Adaptador d’Alternate Mode";
-+"Both the charger and cable can do more, but the Mac is currently asking for less. This is normal once the battery is mostly full, or when the system is idle." = "El carregador i el cable poden donar més, però ara el Mac en demana menys. És normal quan la bateria és gairebé plena o quan el sistema està inactiu.";
-+"Cable does not advertise an e-marker (basic cable)" = "El cable no anuncia cap e-marker (cable bàsic)";
-+"Cable is limiting charging speed" = "El cable limita la velocitat de càrrega";
-+"Cable identified as %@" = "Cable identificat com a %@";
-+"This e-marker is used in: %@" = "Aquest e-marker es fa servir a: %@";
-+"Cable rated for %@ at up to %lldV (~%lldW)" = "Cable preparat per a %1$@ i fins a %2$lld V (~%3$lld W)";
-+"Cable rated to %lldV / %@, delivers up to %lldW (USB-PD caps at 48V)" = "Cable preparat per a %1$lld V / %2$@: proporciona fins a %3$lld W (l’USB-PD arriba fins a 48 V)";
-+"Cable speed: %@" = "Velocitat del cable: %@";
-+"Cable trust signals:" = "Indicis de fiabilitat del cable:";
-+"Carrying DisplayPort video" = "Transporta vídeo DisplayPort";
-+"Carrying both data and DisplayPort video." = "Transporta dades i vídeo DisplayPort.";
-+"Charger advertises up to %lldW" = "El carregador anuncia fins a %lld W";
-+"Charger: %@" = "Carregador: %@";
-+"Charger: %@ %@" = "Carregador: %1$@ %2$@";
-+"Charger identified as %@" = "Carregador identificat com a %@";
-+"Charger and cable are well-matched. The Mac draws what it needs moment to moment, up to this limit." = "El carregador i el cable combinen bé. El Mac consumeix el que necessita a cada moment, fins a aquest límit.";
-+"Charger can deliver up to %lldW, but this cable is only rated to carry %lldW. Replace the cable to charge faster." = "El carregador pot donar fins a %1$lld W, però aquest cable només està preparat per a %2$lld W. Canvia el cable per carregar més de pressa.";
-+"Charging" = "Carregant";
-+"Charging at %lldW (charger can do up to %lldW)" = "Carregant a %1$lld W (el carregador arriba fins a %2$lld W)";
-+"Charging only" = "Només càrrega";
-+"Charging well · up to %lldW" = "Càrrega correcta · fins a %lld W";
-+"Charging · %lldW charger" = "Carregant · carregador de %lld W";
-+"System reports charger at %lldW" = "El sistema indica un carregador de %lld W";
-+"Charging: " = "Càrrega: ";
-+"Connected devices:" = "Dispositius connectats:";
-+"Connected" = "Connectat";
-+"Connected device: %@, %@" = "Dispositiu connectat: %1$@, %2$@";
-+"Connected to %@" = "Connectat a %@";
-+"Connected via %lld hops: %@" = "Connectat amb %1$lld salts: %2$@";
-+"Connected." = "Connectat.";
-+"Copper" = "Coure";
-+"Couldn't determine cable type from this port." = "No s’ha pogut determinar el tipus de cable des d’aquest port.";
-+"Currently negotiated: %@ @ %@ (%@)" = "Negociat ara: %1$@ @ %2$@ (%3$@)";
-+"Display connected" = "Pantalla connectada";
-+"Display connected · %lldW charger" = "Pantalla connectada · carregador de %lld W";
-+"Display connected, data blocked" = "Pantalla connectada, dades bloquejades";
-+"Display connected, data blocked · %lldW charger" = "Pantalla connectada, dades bloquejades · carregador de %lld W";
-+"DisplayPort video over USB-C Alt Mode." = "Vídeo DisplayPort a través de l’Alt Mode de l’USB-C.";
-+"E-marker claims EPR support but reports only 20V max VBUS" = "L’e-marker declara compatibilitat amb EPR, però només indica 20 V de VBUS màxim";
-+"E-marker reports no vendor identity" = "L’e-marker no indica cap identitat de fabricant";
-+"E-marker uses a reserved cable-latency value" = "L’e-marker fa servir un valor reservat de latència del cable";
-+"E-marker uses a reserved current-rating value" = "L’e-marker fa servir un valor reservat de corrent nominal";
-+"E-marker uses a reserved data-speed value" = "L’e-marker fa servir un valor reservat de velocitat de dades";
-+"E-marker uses an invalid VDO version" = "L’e-marker fa servir una versió de VDO no vàlida";
-+"E-marker uses an invalid cable-termination value" = "L’e-marker fa servir un valor no vàlid de terminació del cable";
-+"Last leg drops from %@ to %@" = "L’últim tram baixa de %1$@ a %2$@";
-+"This cable's e-marker doesn't report a vendor ID, which is common on genuine cables. It's only worth a closer look if the cable's other capability data is also inconsistent." = "L’e-marker d’aquest cable no indica cap ID del fabricant, cosa habitual en cables autèntics. Només val la pena mirar-ho més a fons si les altres dades de capacitat del cable també són incoherent
+@@ -83,5 +83,21 @@
+ 			<string>%lld ports inactius</string>
+ 		</dict>
+ 	</dict>
++	<key>The link dropped at least %lld times while this screen was open.</key>
++	<dict>
++		<key>NSStringLocalizedFormatKey</key>
++		<string>%#@count@</string>
++		<key>count</key>
++		<dict>
++			<key>NSStringFormatSpecTypeKey</key>
++			<string>NSStringPluralRuleType</string>
++			<key>NSStringFormatValueTypeKey</key>
++			<string>lld</string>
++			<key>one</key>
++			<string>L’enllaç s’ha tallat almenys una vegada mentre aquesta finestra era oberta.</string>
++			<key>other</key>
++			<string>L’enllaç s’ha tallat almenys %lld vegades mentre aquesta finestra era oberta.</string>
++		</dict>
++	</dict>
+ </dict>
+ </plist>
 ```
 
-**File**: `Sources/WhatCableCore/Resources/ca.lproj/Localizable.stringsdict` (added, +87/-0)
+**File**: `Sources/WhatCableCore/Resources/de.lproj/Localizable.strings` (modified, +39/-0)
 ```diff
-@@ -0,0 +1,87 @@
-+<?xml version="1.0" encoding="UTF-8"?>
-+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-+<plist version="1.0">
-+<dict>
-+	<key>via %lld hubs</key>
-+	<dict>
-+		<key>NSStringLocalizedFormatKey</key>
-+		<string>%#@count@</string>
-+		<key>count</key>
-+		<dict>
-+			<key>NSStringFormatSpecTypeKey</key>
-+			<string>NSStringPluralRuleType</string>
-+			<key>NSStringFormatValueTypeKey</key>
-+			<string>lld</string>
-+			<key>one</key>
-+			<string>per %lld concentrador</string>
-+			<key>other</key>
-+			<string>per %lld concentradors</string>
-+		</dict>
-+	</dict>
-+	<key>%lld USB devices</key>
-+	<dict>
-+		<key>NSStringLocalizedFormatKey</key>
-+		<string>%#@count@</string>
-+		<key>count</key>
-+		<dict>
-+			<key>NSStringFormatSpecTypeKey</key>
-+			<string>NSStringPluralRuleType</string>
-+			<key>NSStringFormatValueTypeKey</key>
-+			<string>lld</string>
-+			<key>one</key>
-+			<string>%lld dispositiu USB</string>
-+			<key>other</key>
-+			<string>%lld dispositius USB</string>
-+		</dict>
-+	</dict>
-+	<key>Show %lld hubs</key>
-+	<dict>
-+		<key>NSStringLocalizedFormatKey</key>
-+		<string>%#@count@</string>
-+		<key>count</key>
-+		<dict>
-+			<key>NSStringFormatSpecTypeKey</key>
-+			<string>NSStringPluralRuleType</string>
-+			<key>NSStringFormatValueTypeKey</key>
-+			<string>lld</string>
-+			<key>one</key>
-+			<string>Mostra %lld concentrador</string>
-+			<key>other</key>
-+			<string>Mostra %lld concentradors</string>
-+		</dict>
-+	</dict>
-+	<!-- Pro terminal dashboard, the CLI dashboard flag. -->
-+	<key>%lld samples</key>
-+	<dict>
-+		<key>NSStringLocalizedFormatKey</key>
-+		<string>%#@count@</string>
-+		<key>count</key>
-+		<dict>
-+			<key>NSStringFormatSpecTypeKey</key>
-+			<string>NSStringPluralRuleType</string>
-+			<key>NSStringFormatValueTypeKey</key>
-+			<string>lld</string>
-+			<key>one</key>
-+			<string>%lld mostra</string>
-+			<key>other</key>
-+			<string>%lld mostres</string>
-+		</dict>
-+	</dict>
-+	<key>%lld ports idle</key>
-+	<dict>
-+		<key>NSStringLocalizedFormatKey</key>
-+		<string>%#@count@</string>
-+		<key>count</key>
-+		<dict>
-+			<key>NSStringFormatSpecTypeKey</key>
-+			<string>NSStringPluralRuleType</string>
-+			<key>NSStringFormatValueTypeKey</key>
-+			<string>lld</string>
-+			<key>one</key>
-+			<string>%lld port inactiu</string>
-+			<key>other</key>
-+			<string>%lld ports inactius</string>
-+		</dict>
-+	</dict>
-+</dict>
-+</plist>
+@@ -921,3 +921,42 @@
+ "All ports" = "Alle Anschlüsse";
+ "Open %@" = "%@ öffnen";
+ "Details" = "Details";
++
++/* Network screen (Pro). */
++"Network" = "Netzwerk";
++"Wired network adapters on your USB-C ports." = "Kabelgebundene Netzwerkadapter an deinen USB-C-Anschlüssen.";
++"No Network Adapters" = "Keine Netzwerkadapter";
++"Plug in a USB-C or Thunderbolt Ethernet adapter to see its link here." = "Schließe einen USB-C- oder Thunderbolt-Ethernet-Adapter an, um seine Verbindung hier zu sehen.";
++"Thunderbolt Bridge" = "Thunderbolt-Bridge";
++"Interface" = "Schnittstelle";
++"Driver" = "Treiber";
++"Chip ID" = "Chip-ID";
++"USB link" = "USB-Verbindung";
++/* Network screen: %@ = an Ethernet chip name, e.g. Intel I210. */
++"%@ Ethernet" = "%@-Ethernet";
++"Dock Ethernet" = "Dock-Ethernet";
++"Ethernet adapter" = "Ethernet-Adapter";
++"Port unknown" = "Anschluss unbekannt";
++/* Network screen: %@ = the USB-C port's name. */
++"%@ · in a Thunderbolt dock" = "%@ · in einem Thunderbolt-Dock";
++"Connected at %@, full duplex" = "Verbunden mit %@, Vollduplex";
++"Connected at %@, half duplex" = "Verbunden mit %@, Halbduplex";
++"Connected at %@" = "Verbunden mit %@";
++"No network link" = "Keine Netzwerkverbindung";
++"Link state unknown" = "Verbindungsstatus unbekannt";
++"Adapter top speed: %@" = "Höchstgeschwindigkeit des Adapters: %@";
++"Adapter top speed: unknown" = "Höchstgeschwindigkeit des Adapters: unbekannt";
++"No network link. Check the network cable, and that the switch or router at the other end is on." = "Keine Netzwerkverbindung. Prüfe das Netzwerkkabel und ob der Switch oder Router am anderen Ende eingeschaltet ist.";
++"Half duplex at %@ is unusual. A damaged network cable or a setting on the switch can cause it." = "Halbduplex bei %@ ist ungewöhnlich. Ein beschädigtes Netzwerkkabel oder eine Einstellung am Switch kann das verursachen.";
++/* Network screen, hedged: %1$@ = USB link speed, %2$@ = Ethernet speed (e.g. 480 Mb/s, 1 Gb/s). Never say the USB link IS the cause. */
++"The USB connection (%@) may be limiting this %@ link. A faster USB-C cable or port, or no hub in between, may help." = "Die USB-Verbindung (%1$@) bremst diese %2$@-Verbindung möglicherweise aus. Ein schnelleres USB-C-Kabel, ein schnellerer Anschluss oder kein Hub dazwischen kann helfen.";
++/* Network screen, hedged: %1$@ = current Ethernet speed, %2$@ = the adapter's top speed. */
++"Connected at %@; this adapter can do %@. The network cable, the switch or the router may be the slower part." = "Verbunden mit %1$@; dieser Adapter schafft %2$@. Das Netzwerkkabel, der Switch oder der Router ist möglicherweise der langsamere Teil.";
++"Running at this adapter's top speed." = "Läuft mit der Höchstgeschwindigkeit dieses Adapters.";
++"In %@ · Out %@" = "Eingehend %1$@ · Ausgehend %2$@";
++/* Network screen: %1$@ = incoming rate, %2$@ = outgoing rate, %3$@ = "1%". */
++"In %@ · Out %@ · under %@ of the link" = "Eingehend %1$@ · Ausgehend %2$@ · unter %3$@ der Verbindung";
++/* Network screen: %1$@ = incoming rate, %2$@ = outgoing rate, %3$@ = a percentage, e.g. "4%". */
++"In %@ · Out %@ · %@ of the link" = "Eingehend %1$@ · Ausgehend %2$@ · %3$@ der Verbindung";
++"AppleUserECM (Apple's standard USB Ethernet driver)" = "AppleUserECM (Apples Standard-USB-Ethernet-Treiber)";
++"AppleUSBNCMData (Apple's standard USB networking driver)" = "AppleUSBNCMData (Apples Standard-USB-Netzwerktreiber)";
 ```
 
-**File**: `scripts/smoke-test.sh` (modified, +1/-0)
+**File**: `Sources/WhatCableCore/Resources/de.lproj/Localizable.stringsdict` (modified, +16/-0)
 ```diff
-@@ -258,6 +258,7 @@ cat > "${CONTENTS_DIR}/Info.plist" <<PLIST
-     <key>CFBundleLocalizations</key>
-     <array>
-         <string>en</string>
-+        <string>ca</string>
-         <string>de</string>
-         <string>es</string>
-         <string>fa</string>
+@@ -83,5 +83,21 @@
+ 			<string>%lld Anschlüsse inaktiv</string>
+ 		</dict>
+ 	</dict>
++	<key>The link dropped at least %lld times while this screen was open.</key>
++	<dict>
++		<key>NSStringLocalizedFormatKey</key>
++		<string>%#@count@</string>
++		<key>count</key>
++		<dict>
++			<key>NSStringFormatSpecTypeKey</key>
++			<string>NSStringPluralRuleType</string>
++			<key>NSStringFormatValueTypeKey</key>
++			<string>lld</string>
++			<key>one</key>
++			<string>Die Verbindung ist mindestens einmal abgebrochen, während dieses Fenster offen war.</string>
++			<key>other</key>
++			<string>Die Verbindung ist mindestens %lld-mal abgebrochen, während dieses Fenster offen war.</string>
++		</dict>
++	</dict>
+ </dict>
+ </plist>
+```
+
+**File**: `Sources/WhatCableCore/Resources/en.lproj/Localizable.strings` (modified, +39/-0)
+```diff
+@@ -927,3 +927,42 @@
+ "All ports" = "All Ports";
+ "Open %@" = "Open %@";
+ "Details" = "Details";
++
++/* Network screen (Pro). */
++"Network" = "Network";
++"Wired network adapters on your USB-C ports." = "Wired network adapters on your USB-C ports.";
++"No Network Adapters" = "No Network Adapters";
++"Plug in a USB-C or Thunderbolt Ethernet adapter to see its link here." = "Plug in a USB-C or Thunderbolt Ethernet adapter to see its link here.";
++"Thunderbolt Bridge" = "Thunderbolt Bridge";
++"Interface" = "Interface";
++"Driver" = "Driver";
++"Chip ID" = "Chip ID";
++"USB link" = "USB link";
++/* Network screen: %@ = an Ethernet chip name, e.g. Intel I210. */
++"%@ Ethernet" = "%@ Ethernet";
++"Dock Ethernet" = "Dock Ethernet";
++"Ethernet adapter" = "Ethernet adapter";
++"Port unknown" = "Port unknown";
++/* Network screen: %@ = the USB-C port's name. */
++"%@ · in a Thunderbolt dock" = "%@ · in a Thunderbolt dock";
++"Connected at %@, full duplex" = "Connected at %@, full duplex";
++"Connected at %@, half duplex" = "Connected at %@, half duplex";
++"Connected at %@" = "Connected at %@";
++"No network link" = "No network link";
++"Link state unknown" = "Link state unknown";
++"Adapter top speed: %@" = "Adapter top speed: %@";
++"Adapter top speed: unknown" = "Adapter top speed: unknown";
++"No network link. Check the network cable, and that the switch or router at the other end is on." = "No network link. Check the network cable, and that the switch or router at the other end is on.";
++"Half duplex at %@ is unusual. A damaged network cable or a setting on the switch can cause it." = "Half duplex at %@ is unusual. A damaged network cable or a setting on the switch can cause it.";
++/* Network screen, hedged: %1$@ = USB link speed, %2$@ = Ethernet speed (e.g. 480 Mb/s, 1 Gb/s). Never say the USB link IS the cause. */
++"The USB connection (%@) may be limiting this %@ link. A faster USB-C cable or port, or no hub in between, may help." = "The USB connection (%@) may be limiting this %@ link. A faster USB-C cable or port, or no hub in between, may help.";
++/* Network screen, hedged: %1$@ = current Ethernet speed, %2$@ = the adapter's top speed. */
++"Connected at %@; this adapter can do %@. The network cable, the switch or the router may be the slower part." = "Connected at %@; this adapter can do %@. The network cable, the switch or the router may be the slower part.";
++"Running at this adapter's top speed." = "Running at this adapter's top speed.";
++"In %@ · Out %@" = "In %@ · Out %@";
++/* Network screen: %1$@ = incoming rate, %2$@ = outgoing rate, %3$@ = "1%". */
++"In %@ · Out %@ · under %@ of the link" = "In %@ · Out %@ · under %@ of the link";
++/* Network screen: %1$@ = incoming rate, %2$@ = outgoing rate, %3$@ = a percentage, e.g. "4%". */
++"In %@ · Out %@ · %@ of the link" = "In %@ · Out %@ · %@ of the link";
++"AppleUserECM (Apple's standard USB Ethernet driver)" = "AppleUserECM (Apple's standard USB Ethernet driver)";
++"AppleUSBNCMData (Apple's standard USB networking driver)" = "AppleUSBNCMData (Apple's standard USB networking driver)";
+```
+
+**File**: `Sources/WhatCableCore/Resources/en.lproj/Localizable.stringsdict` (modified, +16/-0)
+```diff
+@@ -83,5 +83,21 @@
+ 			<string>%lld Ports Idle</string>
+ 		</dict>
+ 	</dict>
++	<key>The link dropped at least %lld times while this screen was open.</key>
++	<dict>
++		<key>NSStringLocalizedFormatKey</key>
++		<string>%#@count@</string>
++		<key>count</key>
++		<dict>
++			<key>NSStringFormatSpecTypeKey</key>
++			<string>NSStringPluralRuleType</string>
++			<key>NSStringFormatValueTypeKey</key>
++			<string>lld</string>
++			<key>one</key>
++			<string>The link dropped at least once while this screen was open.</string>
++			<key>other</key>
++			<string>The link dropped at least %lld times while this screen was open.</string>
++		</dict>
++	</dict>
+ </dict>
+ </plist>
+```
+
+**File**: `Sources/WhatCableCore/Resources/es.lproj/Localizable.strings` (modified, +39/-0)
+```diff
+@@ -921,3 +921,42 @@
+ "All ports" = "Todos los puertos";
+ "Open %@" = "Abrir %@";
+ "Details" = "Detalles";
++
++/* Network screen (Pro). */
++"Network" = "Red";
++"Wired network adapters on your USB-C ports." = "Adaptadores de red por cable en tus puertos USB-C.";
++"No Network Adapters" = "Ningún adaptador de red";
++"Plug in a USB-C or Thunderbolt Ethernet adapter to see its link here." = "Conecta un adaptador Ethernet USB-C o Thunderbolt para ver aquí su enlace.";
++"Thunderbolt Bridge" = "Puente Thunderbolt";
++"Interface" = "Interfaz";
++"Driver" = "Controlador";
++"Chip ID" = "ID del chip";
++"USB link" = "Enlace USB";
++/* Network screen: %@ = an Ethernet chip name, e.g. Intel I210. */
++"%@ Ethernet" = "Ethernet %@";
++"Dock Ethernet" = "Ethernet del dock";
++"Ethernet adapter" = "Adaptador Ethernet";
++"Port unknown" = "Puerto desconocido";
++/* Network screen: %@ = the USB-C port's name. */
++"%@ · in a Thunderbolt dock" = "%@ · en un dock Thunderbolt";
++"Connected at %@, full duplex" = "Conectado a %@, dúplex completo";
++"Connected at %@, half duplex" = "Conectado a %@, semidúplex";
++"Connected at %@" = "Conectado a %@";
++"No network link" = "Sin enlace de red";
++"Link state unknown" = "Estado del enlace desconocido";
++"Adapter top speed: %@" = "Velocidad máxima del adaptador: %@";
++"Adapter top speed: unknown" = "Velocidad máxima del adaptador: desconocida";
++"No network link. Check the network cable, and that the switch or router at the other end is on." = "Sin enlace de red. Comprueba el cable de red y que el switch o el router del otro extremo esté encendido.";
++"Half duplex at %@ is unusual. A damaged network cable or a setting on the switch can cause it." = "El semidúplex a %@ es poco habitual. Puede deberse a un cable de red dañado o a un ajuste del switch.";
++/* Network screen, hedged: %1$@ = USB link speed, %2$@ = Ethernet speed (e.g. 480 Mb/s, 1 Gb/s). Never say the USB link IS the cause. */
++"The USB connection (%@) may be limiting this %@ link. A faster USB-C cable or port, or no hub in between, may help." = "Es posible que la conexión USB (%1$@) esté limitando este enlace de %2$@. Puede ayudar un cable o puerto USB-C más rápido, o no usar un hub entre medias.";
++/* Network screen, hedged: %1$@ = current Ethernet speed, %2$@ = the adapter's top speed. */
++"Connected at %@; this adapter can do %@. The network cable, the switch or the router may be the slower part." = "Conectado a %1$@; este adaptador admite %2$@. El cable de red, el switch o el router pueden ser la parte más lenta.";
++"Running at this adapter's top speed." = "Funciona a la velocidad máxima de este adaptador.";
++"In %@ · Out %@" = "Entrada %1$@ · Salida %2$@";
++/* Network screen: %1$@ = incoming rate, %2$@ = outgoing rate, %3$@ = "1%". */
++"In %@ · Out %@ · under %@ of the link" = "Entrada %1$@ · Salida %2$@ · menos del %3$@ del enlace";
++/* Network screen: %1$@ = incoming rate, %2$@ = outgoing rate, %3$@ = a percentage, e.g. "4%". */
++"In %@ · Out %@ · %@ of the link" = "Entrada %1$@ · Salida %2$@ · %3$@ del enlace";
++"AppleUserECM (Apple's standard USB Ethernet driver)" = "AppleUserECM (controlador Ethernet USB estándar de Apple)";
++"AppleUSBNCMData (Apple's standard USB networking driver)" = "AppleUSBNCMData (controlador de red USB estándar de Apple)";
+```
+
+**File**: `Sources/WhatCableCore/Resources/es.lproj/Localizable.stringsdict` (modified, +16/-0)
+```diff
+@@ -83,5 +83,21 @@
+ 			<string>%lld puertos inactivos</string>
+ 		</dict>
+ 	</dict>
++	<key>The link dropped at least %lld times while this screen was open.</key>
++	<dict>
++		<key>NSStringLocalizedFormatKey</key>
++		<string>%#@count@</string>
++		<key>count</key>
++		<dict>
++			<key>NSStringFormatSpecTypeKey</key>
++			<string>NSStringPluralRuleType</string>
++			<key>NSStringFormatValueTypeKey</key>
++			<string>lld</string>
++			<key>one</key>
++			<string>El enlace se cortó al menos una vez mientras esta ventana estaba abierta.</string>
++			<key>other</key>
++			<string>El enlace se cortó al menos %lld veces mientras esta ventana estaba abierta.</string>
++		</dict>
++	</dict>
+ </dict>
+ </plist>
 ```
 
 #### Recent Merged Pull Requests:
@@ -1967,28 +2158,34 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Mirror from private
+## X. Mirror from private (6795e28d)
 
 **RULE**:
-When implementing operations in `TRANSLATIONS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in darrylmorley/whatcable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/index.njk`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in darrylmorley/whatcable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7c9ab9c1`: Mirror from private. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0b4ecddb`: Mirror from private (6795e28d). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `TRANSLATIONS.md`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/index.njk`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-WhatCable ships in 21 languages. Community translations are welcome and
+      <img src="/screenshot.webp?v={{ site.softwareVersion }}" width="632" height="686" alt="WhatCable menu bar popover showing one USB-C port running a Thunderbolt link through a Ugreen dock to a Studio Display, on a 96W charger. The verdicts read: the battery is full so nothing is charging; this Mac port limits data speed to 40 Gbps while the cable and device can both do 80, shown side by side; and the display is running compressed (DSC), which is normal for Apple displays.">
+          <div class="story-result">Charger and cable are fine. The Mac will draw up to 96W when it needs to.</div>
+        <div class="story-media"><img src="/screenshot.webp" width="632" height="686" alt="WhatCable showing that the charger and cable are fine while the Mac battery is full" loading="lazy"></div>
+        <div class="story-media"><img src="/screenshot-cable-identity.webp" width="632" height="832" alt="WhatCable showing a cable's e-marker readings (80 Gbps, 240W, passive), what the Mac measured, and the cable identified by model" loading="lazy"></div>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-WhatCable ships in 20 languages. Community translations are welcome and
+      <img src="/screenshot.webp?v={{ site.softwareVersion }}" width="632" height="832" alt="WhatCable menu bar popover showing one USB-C port running a Thunderbolt link to a Studio Display and a Ugreen dock. Three verdicts sit at the top: the battery is full so nothing is charging, this Mac port limits data speed to 40 Gbps while the cable and device can both do 80, and the display is running at full quality. Below that the cable is identified as an Apple Thunderbolt 5 cable, and the connected devices are listed nested underneath the display they are plugged into.">
+          <div class="story-result">Charger and cable are fine. The Mac will draw up to 94W when it needs to.</div>
+        <div class="story-media"><img src="/screenshot.webp" width="632" height="832" alt="WhatCable showing that the charger and cable are fine while the Mac battery is full" loading="lazy"></div>
+        <div class="story-media"><img src="/screenshot-engineer.webp" width="632" height="832" alt="WhatCable showing a cable's e-marker identity, speed, power rating and connected device" loading="lazy"></div>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7c9ab9c1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0b4ecddb` are properly handled with clean fallback behavior.

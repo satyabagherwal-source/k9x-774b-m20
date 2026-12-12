@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T16:42:49.559Z",
+  "last_updated": "2026-12-12T16:54:20.359Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-12T13:45:02.507Z",
@@ -138,9 +138,9 @@
       "staged_for_review": 1
     },
     "facebook-folly-learnings.md": {
-      "processed_at": "2026-12-10T08:56:20.358Z",
+      "processed_at": "2026-12-12T16:54:16.115Z",
       "promoted_canonical": 0,
-      "staged_for_review": 0
+      "staged_for_review": 1
     },
     "hf-unsloth-qwen3.8-flash-next-gguf-learnings.md": {
       "processed_at": "2026-12-08T21:36:31.036Z",
@@ -623,7 +623,7 @@
       "staged_for_review": 1
     },
     "darrylmorley-whatcable-learnings.md": {
-      "processed_at": "2026-12-10T13:17:26.399Z",
+      "processed_at": "2026-12-12T16:54:18.701Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2843,7 +2843,7 @@
       "staged_for_review": 0
     },
     "hf-vllm-sr-d3-learnings.md": {
-      "processed_at": "2026-12-06T07:59:19.688Z",
+      "processed_at": "2026-12-12T16:54:17.804Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4783,7 +4783,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 10146,
+  "total_dossiers_evaluated": 10149,
   "total_canonical_promoted": 915,
-  "total_staged_for_review": 7514
+  "total_staged_for_review": 7516
 }

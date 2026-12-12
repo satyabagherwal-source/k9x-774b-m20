@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T16:42:41.084Z",
+  "last_updated": "2026-12-12T16:54:11.930Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2301,14 +2301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-vllm-sr-d3",
-      "content_hash": "50c8f3c8a5fa4bf5855bf3b24df8c31d49f1ec32d11f5b3abef6df38c18ad13b",
-      "verified_at": "2026-12-06T07:59:08.100Z",
+      "content_hash": "f93c87751ac0532e44edf4c461ecb1b5af7c0ce7780b88feaba99be90456a751",
+      "verified_at": "2026-12-12T16:54:00.333Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T07:59:08.100Z"
+      "last_updated": "2026-12-12T16:54:00.333Z"
     },
     "nguyenphutrong/quotio": {
       "repository": "nguyenphutrong/quotio",
@@ -11871,14 +11871,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-darrylmorley-whatcable",
-      "content_hash": "a2973729e998634f77a4b9bbf6ca88a52f9f1063107468bbb9854c7c5c0da529",
-      "verified_at": "2026-12-10T13:17:19.554Z",
+      "content_hash": "8afde6d97106500827d5f4aab0c8aca9e78244c00f642c8a4c641c4cb4166d5f",
+      "verified_at": "2026-12-12T16:54:11.929Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T13:17:19.554Z"
+      "last_updated": "2026-12-12T16:54:11.929Z"
     },
     "XcodesOrg/XcodesApp": {
       "repository": "XcodesOrg/XcodesApp",
@@ -17181,14 +17181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meta-folly",
-      "content_hash": "c9202e9eb34213c840738cdfbd78649b40e2d3dd4cd26ce70dbc1b5532efbdf8",
-      "verified_at": "2026-12-10T08:56:11.674Z",
+      "content_hash": "67d95b239267ec38c77706bd092d17d5d505be53effab578c1fb40bf250a9fc8",
+      "verified_at": "2026-12-12T16:54:05.981Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T08:56:11.674Z"
+      "last_updated": "2026-12-12T16:54:05.981Z"
     },
     "LiquidAI/LFM3-Omni-2B": {
       "repository": "LiquidAI/LFM3-Omni-2B",

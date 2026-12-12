@@ -4,8 +4,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T15:57:39.190Z",
-    "lastVerified": "2026-12-12T15:57:39.190Z",
+    "lastChecked": "2026-12-12T16:54:11.792Z",
+    "lastVerified": "2026-12-12T16:54:11.792Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T16:42:45.006Z",
-    "lastVerified": "2026-12-12T16:42:45.006Z",
+    "lastChecked": "2026-12-12T16:54:15.867Z",
+    "lastVerified": "2026-12-12T16:54:15.867Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1331,9 +1331,9 @@
   "valeriansaliou-sonic": {
     "name": "sonic",
     "officialUrl": "https://github.com/valeriansaliou/sonic",
-    "lastChecked": "2026-12-11T16:00:33.219Z",
+    "lastChecked": "2026-12-12T16:54:09.280Z",
     "revisionIdentifier": "45c3cffb",
-    "lastVerified": "2026-12-11T16:00:33.219Z"
+    "lastVerified": "2026-12-12T16:54:09.280Z"
   },
   "watchexec-watchexec": {
     "name": "watchexec",
@@ -1604,9 +1604,9 @@
   "sigstore-cosign": {
     "name": "cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
-    "lastChecked": "2026-12-12T10:10:15.997Z",
+    "lastChecked": "2026-12-12T16:54:06.978Z",
     "revisionIdentifier": "0958676c",
-    "lastVerified": "2026-12-12T10:10:15.997Z"
+    "lastVerified": "2026-12-12T16:54:06.978Z"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j/langchain4j",
@@ -2053,9 +2053,9 @@
   "alexellis-k3sup": {
     "name": "k3sup",
     "officialUrl": "https://github.com/alexellis/k3sup",
-    "lastChecked": "2026-12-11T18:00:39.815Z",
+    "lastChecked": "2026-12-12T16:54:04.150Z",
     "revisionIdentifier": "07ee3911",
-    "lastVerified": "2026-12-11T18:00:39.815Z"
+    "lastVerified": "2026-12-12T16:54:04.150Z"
   },
   "aleo-labs-protocol-snarkos": {
     "name": "snarkOS",
@@ -7952,5 +7952,56 @@
     "lastChecked": "2026-12-12T16:42:27.196Z",
     "revisionIdentifier": "2285279d",
     "lastVerified": "2026-12-12T16:42:27.196Z"
+  },
+  "facebook-folly": {
+    "name": "meta/folly",
+    "officialUrl": "https://github.com/facebook/folly",
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-12T16:54:04.256Z",
+    "lastVerified": "2026-12-12T16:54:04.256Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-meta-folly",
+    "contentHash": "67d95b239267ec38c77706bd092d17d5d505be53effab578c1fb40bf250a9fc8",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 8,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-vllm-sr-d3": {
+    "name": "vllm-sr/d3",
+    "officialUrl": "https://huggingface.co/vllm-sr/d3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T16:53:59.263Z",
+    "lastVerified": "2026-12-12T16:53:59.263Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-vllm-sr-d3",
+    "contentHash": "f93c87751ac0532e44edf4c461ecb1b5af7c0ce7780b88feaba99be90456a751",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "darrylmorley-whatcable": {
+    "name": "darrylmorley/whatcable",
+    "officialUrl": "https://github.com/darrylmorley/whatcable",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-12T16:54:10.103Z",
+    "lastVerified": "2026-12-12T16:54:10.103Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-darrylmorley-whatcable",
+    "contentHash": "8afde6d97106500827d5f4aab0c8aca9e78244c00f642c8a4c641c4cb4166d5f",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

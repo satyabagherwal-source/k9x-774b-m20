@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T12:27:56.176Z",
+  "timestamp": "2026-12-12T16:54:16.674Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-facebook-folly-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [facebook-folly-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T12:27:56.176Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T16:54:16.674Z`  
 > **Learning ID**: `LEARN-EVO-facebook-folly-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from facebook-folly-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source**: github ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
-> **Source Version**: `173128ba`  
+> **Source Version**: `4fb1c287`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T12:27:38.463Z  
+> **Timestamp**: 2026-12-12T16:54:04.262Z  
 > **Learning ID**: `learn-github-meta-folly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T12:27:38.142Z  
+> **Harvest Timestamp**: 2026-12-12T16:54:04.256Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An open-source C++ library developed and used at Facebook.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30578 stars
+- **Stars / Engagement**: 30579 stars
 
 ---
 
@@ -2001,6 +2001,10 @@ int writeFileAtomicNoThrowImpl(
     iovec* iov,
     int count,
     const WriteFileAtomicOptions& options) {
+  if (filename.find('\0') != std::string_view::npos ||
+      options.temporaryDirectory.find('\0') != std::string::npos) {
+    return EINVAL;
+  }
   // create a null-terminated version of the filename
   auto filePathString = std::string{filename};
   auto temporaryFilePathString = fileutil_detail::getTemporaryFilePathString(
@@ -2096,12 +2100,7 @@ void writeFileAtomic(
 }
 
 void writeFileAtomic(
-    std::string_view filename,
-    ByteRange data,
-    mode_t permissions,
-    SyncType syncType) {
-  auto iov = getIOVecFor(data);
-  writeFileAtomic(fil
+    std
 ```
 
 ### Core Architecture Module: `folly/FileUtil.h`
@@ -2414,125 +2413,413 @@ class WriteFileAtomicOptions {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a2852c85` (2026-12-06)
-**Commit Message**: Test owning-null atomic_shared_ptr loads
+### Incident Patch 1: `75b1a3b7` (2026-12-12)
+**Commit Message**: Fix SingletonRelaxedCounter UAF on thread exit
 
 Summary:
-Exercise storing and loading a shared pointer with a null object pointer and a live control block. Drop the original owner and verify that the loaded pointer is still null and shares the original ownership. Clear the atomic and check that the loaded pointer alone keeps the resource alive until it is reset.
+Problem: getCounters scrapes segfault in SingletonRelaxedCounterBase::aggregate_, at the entry->counter load.
 
-___
+The bug is a stale map entry that outlives its thread. The counter tracks one entry per thread per DSO in a global map. On thread exit the lifetime destructor erases the entry. But a counter use from a thread_local destroyed after the counter lifetime re-registers the erased entry. Such a thread_local is one constructed before this thread first counter use, since destruction runs in reverse order. Nothing ever erases the entry again. Once the thread exits and its TLS is unmapped or recycled, the entry dangles. A later scrape can then fault dereferencing it.
 
-landed-with-radar-review
+Locking cannot protect against this because there is no race on the map. aggregate holds the read lock for the whole walk. Erase takes the write lock. So erase-during-walk is impossible. By the time aggregate runs, the entry is simply wrong. It was re-inserted after its only eraser already ran. The window exists because C++ thread_local destructors run before the pthread-key destructor that sets the thread_is_dying mark. So the re-registering use sails past the d
 
-Differential Revision: D136642678
-
-fbshipit-source-id: bdd912cd5ed63d3143ab9fd23a578f75de69dff2
-
-**File**: `folly/concurrency/test/AtomicSharedPtrTest.cpp` (modified, +20/-0)
+**File**: `folly/concurrency/SingletonRelaxedCounter.h` (modified, +12/-1)
 ```diff
-@@ -576,6 +576,26 @@ TEST(AtomicSharedPtr, OwningNullCompareExchange) {
-   EXPECT_EQ(owner.use_count(), 1);
+@@ -52,6 +52,9 @@ class SingletonRelaxedCounterBase {
+   struct CounterAndCache {
+     Counter counter; // valid during LocalLifetime object lifetime
+     Counter* cache; // points to counter when counter is valid
++    //  Set when the owning thread's LocalLifetime is destroyed. No default
++    //  member initializer: this struct must stay trivial.
++    bool lifetimeDestroyed;
+   };
+   static_assert(std::is_trivial_v<CounterAndCache>);
+ 
+@@ -110,6 +113,7 @@ class SingletonRelaxedCounterBase {
+       atomic_ref(global.fallback).fetch_add(current, std::memory_order_relaxed);
+       entry_counter.store(Signed(0), std::memory_order_relaxed);
+       entry->cache = nullptr;
++      entry->lifetimeDestroyed = true;
+       tracking->lifetimes.erase(this);
+     }
+ 
+@@ -162,7 +166,14 @@ class SingletonRelaxedCounterBase {
+       return global.fallback;
+     }
+     auto& state = arg.local();
+-    arg.lifetime().track(global, state); // idempotent
++    //  thread_is_dying is set from a pthread-key destructor, which runs
++    //  after the C++ thread_local destructors. A counter use from a
++    //  thread_local destroyed after this lifetime must not re-register it.
++    if (state.lifetimeDestroyed) {
++      return global.fallback;
++    }
++    auto& lifetime = arg.lifetime();
++    lifetime.track(global, state); // idempotent
+     auto const cache = state.cache;
+     return FOLLY_LIKELY(!!cache) ? *cache : global.fallback;
+   }
+```
+
+**File**: `folly/concurrency/test/SingletonRelaxedCounterTest.cpp` (modified, +69/-0)
+```diff
+@@ -71,6 +71,75 @@ TEST_F(SingletonRelaxedCounterTest, CompatibilityWithThreadLocalMany) {
+   EXPECT_EQ(0, Counter::count());
  }
  
-+TEST(AtomicSharedPtr, OwningNullStoreLoadKeepsOwnerAlive) {
-+  auto owner = std::make_shared<int>(7);
-+  const std::weak_ptr<int> lifetime(owner);
-+
-+  atomic_shared_ptr<int> ptr;
-+  ptr.store(std::shared_ptr<int>(owner, nullptr));
-+  owner.reset();
-+  ASSERT_FALSE(lifetime.expired());
-+
-+  auto loaded = ptr.load();
-+  EXPECT_EQ(loaded.get(), nullptr);
-+  EXPECT_FALSE(loaded.owner_before(lifetime));
-+  EXPECT_FALSE(lifetime.owner_before(loaded));
-+
-+  ptr.store({});
-+  EXPECT_FALSE(lifetime.expired());
-+  loaded.reset();
-+  EXPECT_TRUE(lifetime.expired());
++TEST_F(SingletonRelaxedCounterTest, NoReRegisterAfterLifetimeDestruction) {
++  struct ReRegisterTag {};
++  using LocalCounter = SingletonRelaxedCounter<size_t, ReRegisterTag>;
++  //  Destroyed after the counter's own thread-local lifetime (constructed
++  //  before first counter use), so its destructor runs while the lifetime
++  //  is already gone and thread_is_dying is not yet set.
++  struct CounterUseInDtor {
++    ~CounterUseInDtor() {
++      LocalCounter::add(1);
++      LocalCounter::sub(1);
++    }
++  };
++  std::atomic<bool> stop{false};
++  std::thread scraper([&] {
++    while (!stop.load(std::memory_order_relaxed)) {
++      std::ignore = LocalCounter::count();
++    }
++  });
++  static constexpr size_t const kRounds = 100;
++  static constexpr size_t const kNumThreads = 32;
++  for (size_t round = 0; round < kRounds; ++round) {
++    std::vector<std::thread> threads(kNumThreads);
++    for (auto& thread : threads) {
++      thread = std::thread([] {
++        thread_local CounterUseInDtor first;
++        std::ignore = first;
++        LocalCounter::add(1);
++        LocalCounter::sub(1);
++      });
++    }
++    for (auto& thread : threads) {
++      thread.join();
++    }
++  }
++  stop.store(true, std::memory_order_relaxed);
++  scraper.join();
++  //  All per-thread counts drain to the fallback at thread exit; the dtor
++  //  pairs net to zero there as well. A re-registered dead lifetime leaves
++  //  a stale entry behind for the scraper to fault on.
++  EXPECT_EQ(0, LocalCounter::count());
 +}
 +
- TEST(AtomicSharedPtr, OwnerlessCompareExchangeAndExchange) {
-   int value = 7;
-   auto ownerless = std::shared_ptr<int>(std::shared_ptr<int>{}, &value);
++TEST_F(SingletonRelaxedCounterTest, PostDestroyMutationsReachFallback) {
++  struct FallbackTag {};
++  using LocalCounter = SingletonRelaxedCounter<size_t, FallbackTag>;
++  //  Unbalanced: catches a fix that silently drops post-destroy mutations
++  //  instead of routing them to the fallback (balanced ops would mask that).
++  struct CounterAddInDtor {
++    ~CounterAddInDtor() { LocalCounter::add(1); }
++  };
++  static constexpr size_t const kRounds = 50;
++  static constexpr size_t const kNumThreads = 16;
++  for (size_t round = 0; round < kRounds; ++round) {
++    std::vector<std::thread> threads(kNumThreads);
++    for (auto& thread : threads) {
++      thread = std::thread([] {
++        thread_local CounterAddInDtor first;
++        std::ignore = first;
++        LocalCounter::add(1);
++        LocalCounter::sub(1);
++      });
++    }
++    for (auto& thread : threads) {
++      thread.join();
++    }
++  }
++  EXPECT_EQ(kRounds * kNumThreads, LocalCounter::count());
++}
++
+ TEST_F(SingletonRelaxedCounterTest, MultithreadCorrectness) {
+   static constexpr size_t const kPerThreadIncrements = 1000000;
+   static constexpr size_t const kNumThreads = 24;
 ```
 
 ---
 
-### Incident Patch 2: `b18bcb73` (2026-12-06)
-**Commit Message**: Fix IOBufQueue::append(IOBufQueue&, pack, allowTailReuse) crash
+### Incident Patch 2: `bf5cff98` (2026-12-11)
+**Commit Message**: folly/system: retry MADV_COLLAPSE on EAGAIN in MemoryMapping::mlock
 
 Summary:
-`IOBufQueue::append(IOBufQueue& other, bool pack, bool allowTailReuse)` passed `allowTailReuse` to the guard of `other` instead of to its own guard:
-```
-auto otherGuard = other.updateGuard(allowTailReuse);
-auto guard = updateGuard();
-```
-The guard of `other` captures the old tail of `other`. The function then moves the whole chain of `other` into `this`. When that guard runs `maybeReuseTail`, it dereferences `other.head_->prev()`, but `other.head_` is null by then. With `allowTailReuse = true`, this is a null dereference, and the captured `oldTail` is a node that now belongs to `this` queue.
+`MemoryMapping::mlock()` with `LockFlags::tryCollapseToTHP = true` calls
+`madvise(addr, len, MADV_POPULATE_READ)` followed by a single
+`madvise(addr, len, MADV_COLLAPSE)` per `memOpInChunks` slice (2 MiB by
+default). In Linux `mm/khugepaged.c:madvise_collapse()` (verified on both
+`v6.13-fb` and `v7.1-fb`), `MADV_COLLAPSE` drains LRU batches
+(`lru_add_drain_all()`) on entry and returns `EAGAIN` when a page is
+transiently locked, off-LRU, or has a temporary refcount pin.
 
-The flag is meant for the destination queue, as in every other `append` overload: after appending, the destination's old tail can be moved to the end so its writable space is reused. The fix moves `allowTailReuse` to `this` queue's guard. As a result, the requested tail reuse now actually happens.
+Use a bounded retry loop (up to 3 attempts on `errno == EAGAIN`, zero sleeps)
+inside the `MADV_POPULATE_READ` success branch; avoids hanging indefinitely on
+persistently pinned pages (`SCAN_PAGE_COUNT`) while recovering transient
+concurrent-reader `EAGAIN` (verified on live Linux 6.16.1 BTRFS: 93.8% → 100.0%
+collapsed under 4 concurrent `pread()` threads).
 
-Found by a read-only review of folly following the Paladin report of the `F14` copy bug.
+Differential Revision: D137935423
 
-Reviewed By: yfeldblum
+fbshipit-source-id: bb506a28c14952a6e128bdff2e0d8ed4093348f5
 
-Differential Revision: D136373327
-
-fbshipit-source-id: 928dc743b5c2e3f30f741be06b4f8f2e57af94ad
-
-**File**: `folly/io/IOBufQueue.cpp` (modified, +2/-2)
+**File**: `folly/system/MemoryMapping.cpp` (modified, +6/-1)
 ```diff
-@@ -231,8 +231,8 @@ void IOBufQueue::append(IOBufQueue& other, bool pack, bool allowTailReuse) {
-     return;
-   }
-   // We're going to chain other, thus we need to grab both guards.
--  auto otherGuard = other.updateGuard(allowTailReuse);
--  auto guard = updateGuard();
-+  auto otherGuard = other.updateGuard();
-+  auto guard = updateGuard(allowTailReuse);
-   if (options_.cacheChainLength) {
-     if (other.options_.cacheChainLength) {
-       chainLength_ += other.chainLength_;
+@@ -353,7 +353,12 @@ bool MemoryMapping::mlock(LockMode mode, LockFlags flags) {
+         if (flags.tryCollapseToTHP &&
+             len >= static_cast<size_t>(kDefaultMlockChunkSize)) {
+           if (madvise(addr, len, MADV_POPULATE_READ) == 0) {
+-            madvise(addr, len, MADV_COLLAPSE);
++            constexpr int kMaxCollapseAttempts = 3;
++            for (int attempt = 0; attempt < kMaxCollapseAttempts; ++attempt) {
++              if (madvise(addr, len, MADV_COLLAPSE) == 0 || errno != EAGAIN) {
++                break;
++              }
++            }
+           }
+         }
+         // If no flags are set, mlock2() behaves exactly the same as
 ```
 
-**File**: `folly/io/test/IOBufQueueTest.cpp` (modified, +18/-0)
+---
+
+### Incident Patch 3: `0434766f` (2026-12-10)
+**Commit Message**: Fix atomic_shared_ptr compare_exchange with libc++ on Apple and Android
+
+Summary:
+`folly::atomic_shared_ptr::compare_exchange_strong` and `compare_exchange_weak` can succeed when `expected` doesn't match the current value on platforms where the fallback implementation runs on libc++, such as macOS, iOS and Android. The fallback forwards to the `std::atomic_compare_exchange_*` free functions for `std::shared_ptr`, and libc++ implements them by comparing only the control block. Compare-exchange therefore succeeds when `expected` shares ownership with the current value but holds a different stored pointer (an alias of the same owner), or when neither has an owner. The standard requires both the stored pointer and the ownership to match.
+
+This causes two test failures on folly's macOS GitHub Actions CI:
+- `AtomicSharedPtr.SameOwnerDifferentPointerCompareExchange`
+- `AtomicSharedPtr.OwnerlessCompareExchangeAndExchange`
+
+Fix the fallback by implementing every operation under a lock. The fallback keeps the two words of a `std::shared_ptr<T>`, the stored pointer and the control-block pointer, and uses the lowest bit of the control-block pointer as a spin lock, so `sizeof(atomic_shared_ptr<
+
+**File**: `folly/concurrency/AtomicSharedPtr.h` (modified, +118/-21)
 ```diff
-@@ -841,6 +841,24 @@ TEST_P(IOBufQueueAppendTest, ReuseTail) {
+@@ -19,14 +19,19 @@
+ #include <array>
+ #include <atomic>
+ #include <bit>
++#include <cassert>
+ #include <cstdint>
++#include <cstring>
++#include <memory>
++#include <new>
+ #include <thread>
+ 
+ #include <folly/PackedSyncPtr.h>
+ #include <folly/Portability.h>
+ #include <folly/concurrency/detail/AtomicSharedPtr-detail.h>
+ #include <folly/memory/SanitizeLeak.h>
+ #include <folly/synchronization/AtomicUtil.h>
++#include <folly/synchronization/detail/Sleeper.h>
+ 
+ #if (defined(__GLIBCXX__) || FOLLY_HAS_ATOMIC_SHARED_PTR_HOOKED_LIBCXX) && \
+     FOLLY_HAS_PACKED_SYNC_PTR
+@@ -478,22 +483,102 @@ class atomic_shared_ptr {
+ 
+ #else
+ 
++/*
++ * Lock-based fallback for platforms without the hooked implementation.
++ *
++ * The std::atomic_* free functions for std::shared_ptr are not used: libc++
++ * implements their compare-exchange by comparing only the control block, but
++ * compare-exchange must also compare the stored pointer.
++ *
++ * The value is kept as the two words of a std::shared_ptr<T>, the stored
++ * pointer and the control-block pointer, which libc++, libstdc++ and the MSVC
++ * STL all lay out in that order and which can be relocated by copying them.
++ * The lowest bit of the control-block pointer, which its alignment leaves
++ * zero, is the lock, so the object is no larger than a std::shared_ptr<T>.
++ *
++ * Every operation takes the lock, so operations on one object are totally
++ * ordered, which satisfies memory_order_seq_cst. The memory_order arguments
++ * are accepted for API compatibility and ignored.
++ *
++ * Values displaced by an operation are destroyed after the lock is released,
++ * so a deleter may use the same atomic_shared_ptr.
++ */
+ template <typename T>
+ class atomic_shared_ptr {
+  private:
+-  std::shared_ptr<T> rep_;
++  struct Rep {
++    std::uintptr_t ptr;
++    std::uintptr_t ctrl;
++  };
++  static_assert(sizeof(std::shared_ptr<T>) == sizeof(Rep));
++  static_assert(std::atomic<std::uintptr_t>::is_always_lock_free);
++
++  static constexpr std::uintptr_t kLocked = 1;
++
++  // Accessed only while the lock is held, or by the constructor and the
++  // destructor.
++  mutable std::uintptr_t ptr_ = 0;
++  // The control-block pointer, with kLocked set while the lock is held.
++  mutable std::atomic<std::uintptr_t> ctrl_ = 0;
++
++  // Moves the ownership held by p into the returned Rep and leaves p empty.
++  FOLLY_ALWAYS_INLINE static Rep toRep(std::shared_ptr<T>&& p) noexcept {
++    Rep rep;
++    std::memcpy(&rep, static_cast<const void*>(std::addressof(p)), sizeof(p));
++    assert(rep.ptr == reinterpret_cast<std::uintptr_t>(p.get()));
++    assert((rep.ctrl & kLocked) == 0);
++    ::new (static_cast<void*>(std::addressof(p))) std::shared_ptr<T>();
++    return rep;
++  }
++
++  // Returns a std::shared_ptr<T> that takes over the ownership held by rep.
++  FOLLY_ALWAYS_INLINE static std::shared_ptr<T> fromRep(
++      const Rep& rep) noexcept {
++    std::shared_ptr<T> p;
++    std::memcpy(static_cast<void*>(std::addressof(p)), &rep, sizeof(p));
++    return p;
++  }
++
++  Rep lock() const noexcept {
++    auto ctrl = ctrl_.load(std::memory_order_relaxed);
++    detail::Sleeper sleeper;
++    while (true) {
++      if (ctrl & kLocked) {
++        sleeper.wait();
++        ctrl = ctrl_.load(std::memory_order_relaxed);
++      } else if (ctrl_.compare_exchange_weak(
++                     ctrl,
++                     ctrl | kLocked,
++                     std::memory_order_acquire,
++                     std::memory_order_relaxed)) {
++        return {ptr_, ctrl};
++      }
++    }
++  }
++
++  FOLLY_ALWAYS_INLINE void unlock(const Rep& rep) const noexcept {
++    ptr_ = rep.ptr;
++    ctrl_.store(rep.ctrl, std::memory_order_release);
++  }
+ 
+  public:
+   using value_type = std::shared_ptr<T>;
+ 
+   FOLLY_ALWAYS_INLINE atomic_shared_ptr() = default;
+   FOLLY_ALWAYS_INLINE atomic_shared_ptr(std::nullptr_t) noexcept {}
+-  FOLLY_ALWAYS_INLINE atomic_shared_ptr(std::shared_ptr<T> desired) noexcept
+-      : rep_{std::move(desired)} {}
++  FOLLY_ALWAYS_INLINE atomic_shared_ptr(std::shared_ptr<T> desired) noexcept {
++    const auto rep = toRep(std::move(desired));
++    ptr_ = rep.ptr;
++    ctrl_.store(rep.ctrl, std::memory_order_relaxed);
++  }
+ 
+   atomic_shared_ptr(atomic_shared_ptr const&) = delete;
+   atomic_shared_ptr(atomic_shared_ptr&&) = delete;
+ 
++  FOLLY_ALWAYS_INLINE ~atomic_shared_ptr() {
++    fromRep({ptr_, ctrl_.load(std::memory_order_relaxed)});
++  }
++
+   FOLLY_ALWAYS_INLINE void operator=(std::nullptr_t) noexcept {
+     store(nullptr);
    }
+@@ -509,62 +594,74 @@ class atomic_shared_ptr {
+     return load();
+   }
+ 
+-  FOLLY_ALWAYS_INLINE bool is_lock_free() const noexcept {
+-    return atomic_is_lock_free(&rep_);
+-  }
++  FOLLY_ALWAYS_INLINE bool is_lock_free() const noexcept { return false; }
+ 
+   FOLLY_ALWAYS_INLINE std::shared_ptr<T> load(
+-      std::memory_order order = std::memory_order_seq_cst) const noexcept {
+-    return atomic_load_explicit(&rep_, order);
++      std::memory_order = std::memory_order_seq_cst) const noexcept {
++    auto
+```
+
+**File**: `folly/concurrency/BUCK` (modified, +1/-0)
+```diff
+@@ -145,6 +145,7 @@ fb_dirsync_cpp_library(
+         "//folly/lang:safe_assert",
+         "//folly/memory:sanitize_leak",
+         "//folly/synchronization:atomic_util",
++        "//folly/synchronization/detail:sleeper",
+     ],
+ )
+ 
+```
+
+**File**: `folly/concurrency/CMakeLists.txt` (modified, +1/-0)
+```diff
+@@ -24,6 +24,7 @@ folly_add_library(
+     folly_memory_sanitize_leak
+     folly_packed_sync_ptr
+     folly_synchronization_atomic_util
++    folly_synchronization_detail_sleeper
+ )
+ 
+ folly_add_library(
+```
+
+**File**: `folly/concurrency/test/AtomicSharedPtrTest.cpp` (modified, +30/-0)
+```diff
+@@ -54,6 +54,8 @@ TEST(AtomicSharedPtr, operators) {
+ #if FOLLY_HAS_ATOMIC_SHARED_PTR_HOOKED
+   std::atomic<std::array<std::uint64_t, 2>> probe{};
+   EXPECT_EQ(fooptr.is_lock_free(), probe.is_lock_free());
++#else
++  EXPECT_FALSE(fooptr.is_lock_free());
+ #endif
+   auto i = new int(5);
+   std::shared_ptr<int> s(i);
+@@ -619,6 +621,34 @@ TEST(AtomicSharedPtr, OwnerlessCompareExchangeAndExchange) {
+   EXPECT_TRUE(ptr.compare_exchange_strong(expected, {}));
  }
  
-+TEST(IOBufQueue, AppendQueueWithTailReuse) {
-+  IOBufQueue queue(clOptions);
-+  queue.preallocate(1024, 1024);
-+  queue.append("hello ");
-+  const auto oldTail = queue.writableTail();
++TEST(AtomicSharedPtr, DeleterReentersAtomic) {
++  // Deleters of values that an operation displaces can use the same atomic.
++  int value = 7;
++  int deletions = 0;
++  atomic_shared_ptr<int> ptr;
++  const auto reentrant = [&] {
++    return std::shared_ptr<int>(&value, [&](int*) {
++      ++deletions;
++      EXPECT_NE(ptr.load(), nullptr);
++      ptr.store(std::make_shared<int>(deletions));
++    });
++  };
 +
-+  IOBufQueue other(clOptions);
-+  auto unpackable = IOBuf::create(IOBufQueue::kMaxPackCopy + 1);
-+  unpackable->append(IOBufQueue::kMaxPackCopy + 1);
-+  other.append(std::move(unpackable));
++  ptr.store(reentrant());
++  ptr.store(std::make_shared<int>(0));
++  EXPECT_EQ(deletions, 1);
++  EXPECT_EQ(*ptr.load(), 1);
 +
-+  queue.append(other, /* pack */ false, /* allowTailReuse */ true);
++  auto expected = reentrant();
++  EXPECT_FALSE(ptr.compare_exchange_strong(expected, reentrant()));
++  EXPECT_EQ(deletions, 3);
++  EXPECT_EQ(*ptr.load(), 3);
++  EXPECT_EQ(*expected, 1);
 +
-+  EXPECT_TRUE(other.empty());
-+  EXPECT_EQ(queue.chainLength(), 6 + IOBufQueue::kMaxPackCopy + 1);
-+  EXPECT_EQ(queue.writableTail(), oldTail);
++  // Leave no reentrant value for the destructor, even if a check above fails.
++  ptr.store(nullptr);
 +}
 +
- TEST(IOBufQueue, PackWithSharedTail) {
-   auto buf = stringToIOBuf("Hello ", 6, 10);
-   IOBufQueue queue;
+ #if FOLLY_HAS_ATOMIC_SHARED_PTR_HOOKED
+ 
+ static_assert(sizeof(atomic_shared_ptr<int>) == 16);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2782** (closed): Signal-based hazard pointers behind FOLLY_HAZPTR_USE_POP_SIGNALS (@akanksha-akkihal)
+- **PR #2780** (closed): Elide the inner Task frame in co_invoke (#2780) (@DenisYaroshevskiy)
 - **PR #2767** (closed): Add rseq-backed getcpu support to CacheLocality and AccessSpreader (@mapleFU)
 - **PR #2763** (closed): fix(map-util): format enum keys as underlying value on fmt 9 too (@sinhaparth5)
 - **PR #2759** (closed): Pack capacityScale in PackedSizeAndChunkShift to avoid cold chunks_[0] loads in clearImpl (@suyashmahar)
 - **PR #2757** (closed): Fix Subprocess.cpp build with clang and glibc >= 2.40 fortify (@adiroy28852)
-- **PR #2756** (2026-11-18): Re-sync with internal repository (@meta-codesync[bot])
-- **PR #2755** (closed): Fix dead fmt format-syntax link in logging docs (@farisbasha)
 
 ---
 
@@ -2552,50 +2839,42 @@ fbshipit-source-id: 928dc743b5c2e3f30f741be06b4f8f2e57af94ad
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Test owning-null atomic_shared_ptr loads
+## X. SingletonRelaxedCounter UAF on thread exit
 
 **RULE**:
-When implementing operations in `folly/concurrency/test/AtomicSharedPtrTest.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `folly/concurrency/SingletonRelaxedCounter.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a2852c85`: Test owning-null atomic_shared_ptr loads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `75b1a3b7`: SingletonRelaxedCounter UAF on thread exit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/concurrency/test/AtomicSharedPtrTest.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/concurrency/SingletonRelaxedCounter.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-TEST(AtomicSharedPtr, OwningNullStoreLoadKeepsOwnerAlive) {
-  auto owner = std::make_shared<int>(7);
-  const std::weak_ptr<int> lifetime(owner);
-
-  atomic_shared_ptr<int> ptr;
-  ptr.store(std::shared_ptr<int>(owner, nullptr));
-  owner.reset();
-  ASSERT_FALSE(lifetime.expired());
-
-  auto loaded = ptr.load();
-  EXPECT_EQ(loaded.get(), nullptr);
-  EXPECT_FALSE(loaded.owner_before(lifetime));
-  EXPECT_FALSE(lifetime.owner_before(loaded));
-
-  ptr.store({});
-  EXPECT_FALSE(lifetime.expired());
-  loaded.reset();
-  EXPECT_TRUE(lifetime.expired());
-}
-
+    //  Set when the owning thread's LocalLifetime is destroyed. No default
+    //  member initializer: this struct must stay trivial.
+    bool lifetimeDestroyed;
+      entry->lifetimeDestroyed = true;
+    //  thread_is_dying is set from a pthread-key destructor, which runs
+    //  after the C++ thread_local destructors. A counter use from a
+    //  thread_local destroyed after this lifetime must not re-register it.
+    if (state.lifetimeDestroyed) {
+      return global.fallback;
+    }
+    auto& lifetime = arg.lifetime();
+    lifetime.track(global, state); // idempotent
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    arg.lifetime().track(global, state); // idempotent
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a2852c85` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `75b1a3b7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
