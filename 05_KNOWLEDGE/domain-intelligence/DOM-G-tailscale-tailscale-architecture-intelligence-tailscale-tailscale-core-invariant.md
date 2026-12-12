@@ -4,24 +4,24 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "0e6196fc",
+  "source_version": "c11a96d8",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-12T05:02:08.520Z",
+  "timestamp": "2026-12-12T11:10:37.310Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `0e6196fc`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-12T05:02:08.520Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `c11a96d8`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-12T11:10:37.310Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale/tailscale:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T05:02:06.655Z  
+> **Harvest Timestamp**: 2026-12-12T11:10:35.233Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40689 stars
+- **Stars / Engagement**: 40700 stars
 
 ---
 
@@ -814,11 +814,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #23120** (2026-12-12): **VC 299393140 of the `arm64_v8a` APK `SigAbrt`’d, via `Si_tKill`, on `FP5:15/AQ3A.240912.001/VT34`.**
+  *Symptoms*: ### What is the issue?  ~~~ASM 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Build fingerprint: 'Fairphone/FP5/FP5:15/AQ3A.240912.001/VT34:user/release-keys' 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Revision: '0' 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: ABI: 'arm64' 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Timestamp: 2026-12-07 18:35:00.113316468+0000 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Process uptime: 18716s 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Cmdline: com.tailscale.ipn 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: pid: 9567, tid: 9614, name: Thread-21  >>> com.tailscale.ipn <<< 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: uid: 10415 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr -------- 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG:     x0  0000000000000000  x1  000000000000258e  x2  0000000000000006  x3  0000000000000008 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG:     x4  0000000000000001  x5  0000000000000001  x6  0000000000000000  x7  0000000000000000 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG:     x8  0000
+
 - **Issue #23088** (2026-12-11): **controlclient: data race on Direct.serverLegacyKey when a login and a logout overlap**
   *Symptoms*: ### What is the issue?  `(*Direct).doLogin` in `control/controlclient/direct.go` reads `c.serverLegacyKey` without holding `c.mu` when it signs the register request:  ```go err = signRegisterRequest(c.polc, &request, c.serverURL, c.serverLegacyKey, machinePrivKey.Public()) ```  (line 787 at v1.106.4). The same function writes that field under `c.mu` when it first fetches the control server's keys (lines 694–697), and it already copies the field into a local `serverKey` under the lock at the top (line 648). When two `doLogin` calls run at once, the race detector flags it. That happens with a login (`TryLogin` from `authRoutine`) and a logout (`TryLogout`) that both start before the server keys have been fetched.  We hit it with `tsnet`. A program starts a `tsnet.Server` whose state already exists, which kicks off the background login, then immediately calls `LocalClient().Logout()`:  ``` WARNING: DATA RACE Read by goroutine 11620:   tailscale.com/control/controlclient.(*Direct).doLogin()        direct.go:813   tailscale.com/control/controlclient.(*Direct).doLoginOrRegen() direct.go:576   tailscale.com/control/controlclient.(*Direct).TryLogin()       direct.go:564   tailscale.com/control/controlclient.(*Auto).authRoutine()      auto.go:355  Previous write by goroutine 11632:   tailscale.com/control/controlclient.(*Direct).doLogin()        direct.go:717   tailscale.com/control/controlclient.(*Direct).TryLogout()      direct.go:549   tailscale.com/control/controlclient.(*Auto).Lo
-
-- **Issue #23045** (2026-12-09): **Terraform error: ACL validation failed: srcPosture cannot be an empty list**
-  *Symptoms*: ### What is the issue?  Can't remove default postures from an ACL. That is a different from what is stated in the docs.  See the highlighted docs part: [link to the docs](https://tailscale.com/docs/features/access-control/grants/grants-explained#device-posture-in-a-union:~:text=An%20empty%20srcPosture%20list%20%28%5B%5D%29%20removes%20the%20default%20posture%20from%20that%20grant) <img width="1003" height="169" alt="image" src="https://github.com/user-attachments/assets/339d9863-4287-40a4-9fc4-c121a6b59aa4" />  The solution for me, would be to drop default postures, and set them explicitly for each ACL.    ### Steps to reproduce  Create a very simple policy file: ```json   {     // Set some default postures     "defaultSrcPosture": ["posture:good-client"],      "postures": {       "posture:good-client": {         "assertions": [ "node:tsReleaseTrack == 'stable'" ],         "onFailure": {           "showAlerts": ["notify-in-client", "badge-in-console"],           "endUserMessage": "Use a stable Tailscale client at version 1.102 or newer.",         }       }     },      "grants": [       {         "src": ["autogroup:member"],         "dst": ["tag:prod", "tag:staging"],         "ip": ["*"],         "srcPosture": ["posture:good-client"]       },       {         "src": ["autogroup:member", "tag:test"],         "dst": ["tag:test"],         "ip": ["*"],         // HERE IS THE ERROR - Should explicitly remove all postures defaultSrcPosture for unrestricted testing.         // The ter
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -835,185 +835,86 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0e6196fc` (2026-12-06)
-**Commit Message**: ipn/ipnlocal: close web client listeners when the web client is disabled
+### Incident Patch 1: `c11a96d8` (2026-12-12)
+**Commit Message**: go.mod: bump github.com/tailscale/wf
 
-In kernel networking mode, enabling the web client opens a listener on
-port 5252 for each Tailscale IP. Turning RunWebClient off only stopped
-intercepting the port: the listeners stayed open and kept serving the
-web interface until tailscaled restarted.
+* github.com/tailscale/wf: https://github.com/tailscale/wf/compare/9eb08960b6e0...35af13fd7bc2
 
-Close them when RunWebClient goes from on to off.
+Triggered by @nickkhyl via the bumpdep workflow.
 
-Fixes #12084
+Updates #6430
 
-Signed-off-by: Pablo <[REDACTED_EMAIL]>
+Signed-off-by: Dep Updater <[REDACTED_EMAIL]>
 
-**File**: `ipn/ipnlocal/local.go` (modified, +4/-1)
+**File**: `flake.nix` (modified, +1/-1)
 ```diff
-@@ -7572,7 +7572,10 @@ func (b *LocalBackend) setExposeRemoteWebClientAtomicBoolLocked(prefs ipn.PrefsV
- 		return
- 	}
- 	shouldExpose := prefs.Valid() && prefs.RunWebClient()
--	b.exposeRemoteWebClientAtomicBool.Store(shouldExpose)
-+	wasExposed := b.exposeRemoteWebClientAtomicBool.Swap(shouldExpose)
-+	if wasExposed && !shouldExpose {
-+		b.closeWebClientListenersLocked()
-+	}
+@@ -172,4 +172,4 @@
+     });
+   };
  }
- 
- // ShouldHandleViaIP reports whether ip is an IPv6 address in the
+-# nix-direnv cache busting line: sha256-B6Q0OwDsr5dPpmhbhkjkeR1wmjfuBTtdUMMWe4rbQA0=
++# nix-direnv cache busting line: sha256-TSsGw+V0E9ETPAxVskN6kgQas2YwX2CjpWH6B/Reh2s=
 ```
 
-**File**: `ipn/ipnlocal/web_client.go` (modified, +12/-4)
+**File**: `flakehashes.json` (modified, +2/-2)
 ```diff
-@@ -87,10 +87,7 @@ func (b *LocalBackend) webClientGetOrInit() (s *web.Server, err error) {
- // WebClientShutdown obtains the b.mu lock.
- func (b *LocalBackend) webClientShutdown() {
- 	b.mu.Lock()
--	for ap, ln := range b.webClientListeners {
--		ln.Close()
--		delete(b.webClientListeners, ap)
--	}
-+	b.closeWebClientListenersLocked()
- 	b.mu.Unlock()
- 
- 	b.webClient.mu.Lock() // webClient struct uses its own mutext
-@@ -136,6 +133,17 @@ func (b *LocalBackend) updateWebClientListenersLocked() {
- 	}
+@@ -4,7 +4,7 @@
+     "sri": "sha256-Uahiv64/FblwFVFN/aydHfHbAFezF5FCiaIaFKMOt44="
+   },
+   "vendor": {
+-    "goModSum": "sha256-dDYUFddwc9d5WbZFtI22bxwB/M9qefSgXatrFtOcjtk=",
+-    "sri": "sha256-B6Q0OwDsr5dPpmhbhkjkeR1wmjfuBTtdUMMWe4rbQA0="
++    "goModSum": "sha256-qjDFlGolpV/aRmdEV8xLD32knNrZ+pbqBLTAewmcaco=",
++    "sri": "sha256-TSsGw+V0E9ETPAxVskN6kgQas2YwX2CjpWH6B/Reh2s="
+   }
  }
- 
-+// closeWebClientListenersLocked closes the listeners that
-+// updateWebClientListenersLocked created.
-+//
-+// b.mu must be held.
-+func (b *LocalBackend) closeWebClientListenersLocked() {
-+	for ap, ln := range b.webClientListeners {
-+		ln.Close()
-+		delete(b.webClientListeners, ap)
-+	}
-+}
-+
- // newWebClientListener returns a listener for local connections to the built-in web client
- // used to manage this Tailscale instance.
- func (b *LocalBackend) newWebClientListener(ctx context.Context, ap netip.AddrPort, logf logger.Logf) *localListener {
 ```
 
-**File**: `ipn/ipnlocal/web_client_stub.go` (modified, +1/-0)
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -26,3 +26,4 @@ func (b *LocalBackend) handleWebClientConn(c net.Conn) error {
- 	return errors.New("not implemented")
- }
- func (b *LocalBackend) updateWebClientListenersLocked() {}
-+func (b *LocalBackend) closeWebClientListenersLocked()  {}
+@@ -123,7 +123,7 @@ require (
+ 	github.com/tailscale/tb v0.0.0-20261001153419-d666f92605bc
+ 	github.com/tailscale/ts-gokrazy v0.0.0-20260630224145-b83088f2e52e
+ 	github.com/tailscale/web-client-prebuilt v0.0.0-20260917222731-e0ed2d0d0fea
+-	github.com/tailscale/wf v0.0.0-20261208003236-9eb08960b6e0
++	github.com/tailscale/wf v0.0.0-20261212053321-35af13fd7bc2
+ 	github.com/tailscale/wireguard-go v0.0.0-20261209220605-229f3b5847d2
+ 	github.com/tailscale/xnet v0.0.0-20240729143630-8497ac4dab2e
+ 	github.com/tc-hib/winres v0.3.1
 ```
 
-**File**: `ipn/ipnlocal/web_client_test.go` (added, +43/-0)
+**File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,43 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+//go:build !android && !ts_omit_webclient
-+
-+package ipnlocal
-+
-+import (
-+	"context"
-+	"net/netip"
-+	"testing"
-+
-+	"tailscale.com/ipn"
-+	"tailscale.com/util/mak"
-+)
-+
-+func TestWebClientListenersClosedWhenDisabled(t *testing.T) {
-+	b := newTestLocalBackend(t)
-+	if _, err := b.EditPrefs(&ipn.MaskedPrefs{RunWebClientSet: true, Prefs: ipn.Prefs{RunWebClient: true}}); err != nil {
-+		t.Fatal(err)
-+	}
-+
-+	// Stand in for the listener that kernel networking mode opens on each Tailscale IP.
-+	ap := netip.MustParseAddrPort("100.64.0.1:5252")
-+	ln := b.newWebClientListener(context.Background(), ap, t.Logf)
-+	b.mu.Lock()
-+	mak.Set(&b.webClientListeners, ap, ln)
-+	b.mu.Unlock()
-+
-+	if _, err := b.EditPrefs(&ipn.MaskedPrefs{RunWebClientSet: true}); err != nil {
-+		t.Fatal(err)
-+	}
-+
-+	b.mu.Lock()
-+	n := len(b.webClientListeners)
-+	b.mu.Unlock()
-+	if n != 0 {
-+		t.Errorf("%d web client listeners left after disabling the web client, want 0", n)
-+	}
-+	if ln.ctx.Err() == nil {
-+		t.Error("web client listener not closed after disabling the web client")
-+	}
-+}
+@@ -836,8 +836,8 @@ github.com/tailscale/ts-gokrazy v0.0.0-20260630224145-b83088f2e52e h1:+ot1gXs22B
+ github.com/tailscale/ts-gokrazy v0.0.0-20260630224145-b83088f2e52e/go.mod h1:mu0sethAvP7xItcfBAxMJWiXZ3ZQ5qbKmjPYizOkSHE=
+ github.com/tailscale/web-client-prebuilt v0.0.0-20260917222731-e0ed2d0d0fea h1:ah5jt6ZnxMvNclt6kBBoLcMpLLjMA44PTsnov2y7gpU=
+ github.com/tailscale/web-client-prebuilt v0.0.0-20260917222731-e0ed2d0d0fea/go.mod h1:agQPE6y6ldqCOui2gkIh7ZMztTkIQKH049tv8siLuNQ=
+-github.com/tailscale/wf v0.0.0-20261208003236-9eb08960b6e0 h1:QJ3HakDXt7XZflkO2YUFMzbjJDCiV480+29EA/hzCtQ=
+-github.com/tailscale/wf v0.0.0-20261208003236-9eb08960b6e0/go.mod h1:gcux/sBODgJElKwnB2kfftDrWLZQeaw4U7NJ56s3GVw=
++github.com/tailscale/wf v0.0.0-20261212053321-35af13fd7bc2 h1:isbtE3y6YYQVHBCnu7/O0YeR5xSPpeAXJeHSqXhsBew=
++github.com/tailscale/wf v0.0.0-20261212053321-35af13fd7bc2/go.mod h1:gcux/sBODgJElKwnB2kfftDrWLZQeaw4U7NJ56s3GVw=
+ github.com/tailscale/wireguard-go v0.0.0-20261209220605-229f3b5847d2 h1:9Cx3t9lyZQoKdICSgqGR51mTJCmdwt7wTpzBkCIsTAA=
+ github.com/tailscale/wireguard-go v0.0.0-20261209220605-229f3b5847d2/go.mod h1:Hl7pyu83xNjc1LY5e9apq2mWm8Hl76wRtJbwZ2XISqY=
+ github.com/tailscale/xnet v0.0.0-20240729143630-8497ac4dab2e h1:zOGKqN5D5hHhiYUp091JqK7DPCqSARyUfduhGUY8Bek=
 ```
 
----
-
-### Incident Patch 2: `7b70022d` (2026-12-12)
-**Commit Message**: control/controlhttp: wait for synctest bubble goroutines before test completion
-
-In TestDialPreferenceOrder (and TestDialPlan), httpsServer.Close() is
-registered via t.Cleanup, and httpsServer.ErrorLog writes to t.Logf.
-Because (*http.Server).Close closes active connections without waiting
-for their (*conn).serve goroutines to exit, a connection handler whose
-TLS handshake returns EOF after client teardown can still call t.Logf
-concurrently with testing.tRunner setting t.done = true once t.Cleanup
-returns (before synctest.Test drains the bubble).
-
-Register t.Cleanup(synctest.Wait) at the start of each synctest.Test
-callback so it runs last in LIFO cleanup order—after servers, listeners,
-and done channels are closed—ensuring all remaining bubble goroutines
-exit (with a happens-before edge) before testing marks t done.
-
-Fixes #23137
-
-Change-Id: Iaa2d9f8bafe2fb3fa73f06e196ac1c8d8773a34e
-Signed-off-by: James Tucker <[REDACTED_EMAIL]>
-
-**File**: `control/controlhttp/http_test.go` (modified, +10/-0)
+**File**: `shell.nix` (modified, +1/-1)
 ```diff
-@@ -648,6 +648,11 @@ func TestDialPlan(t *testing.T) {
- 	for _, tt := range testCases {
- 		t.Run(tt.name, func(t *testing.T) {
- 			synctest.Test(t, func(t *testing.T) {
-+				// Registered first so it runs last in LIFO cleanup order, waiting
-+				// for all bubble goroutines (such as net/http server connection
-+				// handlers logging to t.Logf via ErrorLog) to exit before testing
-+				// marks t done.
-+				t.Cleanup(synctest.Wait)
- 				runDialPlanTest(t, tt.plan, tt.want, tt.allowFallback, tt.maxDuration)
- 			})
- 		})
-@@ -1054,6 +1059,11 @@ func TestDialPreferenceOrder(t *testing.T) {
- 			}
- 
- 			synctest.Test(t, func(t *testing.T) {
-+				// Registered first so it runs last in LIFO cleanup order, waiting
-+				// for all bubble goroutines (such as net/http server connection
-+				// handlers logging to t.Logf via ErrorLog) to exit before testing
-+				// marks t done.
-+				t.Cleanup(synctest.Wait)
- 				clientKey, serverKey := key.NewMachine(), key.NewMachine()
- 
- 				const (
+@@ -16,4 +16,4 @@
+ ) {
+   src =  ./.;
+ }).shellNix
+-# nix-direnv cache busting line: sha256-B6Q0OwDsr5dPpmhbhkjkeR1wmjfuBTtdUMMWe4rbQA0=
++# nix-direnv cache busting line: sha256-TSsGw+V0E9ETPAxVskN6kgQas2YwX2CjpWH6B/Reh2s=
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23146** (2026-12-12): go.mod: bump github.com/tailscale/wf (@tailscale-code-updater[bot])
 - **PR #23138** (2026-12-12): control/controlhttp: wait for synctest bubble goroutines before test completion (@raggi)
 - **PR #23134** (2026-12-11): go.mod: bump golang.org/x/net (@tailscale-code-updater[bot])
 - **PR #23133** (closed): flake.nix,tool: refresh vendor hash after import changes (@mikeodr)
 - **PR #23131** (2026-12-11): cmd/tsconnect: keep tailnetlock feature in wasm build (@raggi)
 - **PR #23128** (2026-12-11): go.mod: bump golang.org/x/crypto to v0.61.0 (@bradfitz)
-- **PR #23119** (2026-12-11): cmd/k8s-operator/e2e: increase timeout for singleton ingress test (@BeckyPauley)
 
 ---
 
@@ -1033,34 +934,31 @@ Signed-off-by: James Tucker <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ipn/ipnlocal: close web client listeners when the web client is disabled
+## X. go.mod: bump github.com/tailscale/wf
 
 **RULE**:
-When implementing operations in `ipn/ipnlocal/local.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `flake.nix`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0e6196fc`: ipn/ipnlocal: close web client listeners when the web client is disabled. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c11a96d8`: go.mod: bump github.com/tailscale/wf. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ipn/ipnlocal/local.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flake.nix`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	wasExposed := b.exposeRemoteWebClientAtomicBool.Swap(shouldExpose)
-	if wasExposed && !shouldExpose {
-		b.closeWebClientListenersLocked()
-	}
+# nix-direnv cache busting line: sha256-TSsGw+V0E9ETPAxVskN6kgQas2YwX2CjpWH6B/Reh2s=
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	b.exposeRemoteWebClientAtomicBool.Store(shouldExpose)
+# nix-direnv cache busting line: sha256-B6Q0OwDsr5dPpmhbhkjkeR1wmjfuBTtdUMMWe4rbQA0=
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0e6196fc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c11a96d8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

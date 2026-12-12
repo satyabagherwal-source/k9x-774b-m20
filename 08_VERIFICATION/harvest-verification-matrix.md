@@ -18382,3 +18382,8 @@
 | `CYCLE-20261212-GKFU` | `2026-12-12T10:45:19.866Z` | `tickernelz/opencode-mem` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7277` | Yes (`26d0111a...`) |
 | `CYCLE-20261212-VBY8` | `2026-12-12T10:56:48.704Z` | `unsloth/embeddinggemma-2-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-embeddinggemma-2-gguf-learnings.md` | Yes (`945cca6f...`) |
 | `CYCLE-20261212-VHNW` | `2026-12-12T10:56:56.108Z` | `joreilly/PeopleInSpace` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13671` | Yes (`bc4319b2...`) |
+| `CYCLE-20261212-D324` | `2026-12-12T11:10:36.988Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13672` | Yes (`387c728f...`) |
+| `CYCLE-20261212-D5CT` | `2026-12-12T11:10:39.965Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13673` | Yes (`68b8f9a1...`) |
+| `CYCLE-20261212-IZQP` | `2026-12-12T11:15:12.625Z` | `autotrust/GLM5.3-Flash-E224-DGX-Spark` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13674, Rule 13675` | Yes (`f6e270ec...`) |
+| `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T11:15:48.321Z` | `hf-autotrust-glm5.3-flash-e224-dgx-spark` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-ED8ECAA8` [Domain H] | Yes (`ab0ee089...`) |
+| `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T11:16:30.412Z` | `volcengine-openviking` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-5B819E5C` [Domain K] | Yes (`d4a3c98c...`) |

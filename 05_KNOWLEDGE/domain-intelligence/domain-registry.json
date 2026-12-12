@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T10:57:04.463Z",
-  "total_records": 3910,
+  "last_updated": "2026-12-12T11:16:31.244Z",
+  "total_records": 3912,
   "domains": {
     "A": {
       "total": 40,
@@ -2264,7 +2264,7 @@
       ]
     },
     "H": {
-      "total": 1006,
+      "total": 1007,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3271,7 +3271,8 @@
         "domain_intelligence-technical-construction-intelligence-mudler-locate-anything-cpp-gguf-core-invaria",
         "DOM-H-788C80A1",
         "domain_intelligence-technical-construction-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings",
-        "DOM-H-5CEC7E68"
+        "DOM-H-5CEC7E68",
+        "DOM-H-ED8ECAA8"
       ]
     },
     "I": {
@@ -3594,7 +3595,7 @@
       ]
     },
     "K": {
-      "total": 307,
+      "total": 308,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3902,7 +3903,8 @@
         "domain_intelligence-quality-verification-intelligence-hf-openai-clip-vit-base-patch32-learnings-core",
         "domain_intelligence-quality-verification-intelligence-open-ani-animeko-core-invariants",
         "domain_intelligence-quality-verification-intelligence-open-ani-animeko-learnings-core-invariants",
-        "DOM-K-2FD2CE74"
+        "DOM-K-2FD2CE74",
+        "DOM-K-5B819E5C"
       ]
     },
     "L": {
@@ -9797,8 +9799,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "6c6e4e8809dd16ce433b932ced366b598d534a1651f710645cb9aa02bbced3bd",
-      "created_at": "2026-12-12T05:02:08.804Z"
+      "content_hash": "534b42f60c99e0bf86990a2dc3df61b285bfdadb5b6830321f43d3a1a207d4e6",
+      "created_at": "2026-12-12T11:10:37.600Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -10487,8 +10489,8 @@
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "repository": "volcengine/OpenViking",
-      "content_hash": "f4d891271c9b6ff00ada33729dc83a07d56498ea45fb76a077fe1dd07c1350db",
-      "created_at": "2026-12-10T07:43:14.986Z"
+      "content_hash": "b28cdade462370c8c436cb21a00548ccf2873b5c1416dfcbb807c0278d842d2d",
+      "created_at": "2026-12-12T11:10:40.616Z"
     },
     "DOM-D-E243BB51": {
       "record_id": "DOM-D-E243BB51",
@@ -10556,8 +10558,8 @@
       "title": "Technical Construction Intelligence: volcengine-openviking-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-learnings-technical-construction-intelligence-volcengine-o.md",
       "repository": "volcengine-openviking-learnings",
-      "content_hash": "d989dcf392a0b9265166e03c6a1ba5d1b01cd3fb6a5d465b875eadac55044141",
-      "created_at": "2026-12-08T05:33:40.520Z"
+      "content_hash": "63654f07ba5cfde491b3d0760ef19049d0856b8d579b9a149141e94cc0258096",
+      "created_at": "2026-12-12T11:16:31.244Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants",
@@ -14824,8 +14826,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "aca21d35f5dca688d68eb0cb1802a975de35fd342812d6d9cf173dfea1f7ba4d",
-      "created_at": "2026-12-12T05:02:16.977Z"
+      "content_hash": "f7ccb70e9dfab6f7dbf3cf88eb42d1120cf840d6f9da74d7a8ab43ba8ac0dbe4",
+      "created_at": "2026-12-12T11:15:52.239Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",
@@ -67100,8 +67102,8 @@
       "title": "Technical Construction Intelligence: autotrust/GLM5.3-Flash-E224-DGX-Spark Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-autotrust-glm5-3-flash-e224-dgx-spark-technical-construction-intelligence-aut.md",
       "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
-      "content_hash": "a9b7f0d4e16191c7010368151912136501824d4e7a6b5102afbcfee483524ba4",
-      "created_at": "2026-12-11T09:26:44.799Z"
+      "content_hash": "68594761c0792c2ab71da8f3e97c8269b6b5930ef70253ae609fde4272132f11",
+      "created_at": "2026-12-12T11:15:13.250Z"
     },
     "DOM-H-4BEA0945": {
       "record_id": "DOM-H-4BEA0945",
@@ -67143,8 +67145,8 @@
       "title": "Technical Construction Intelligence: hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-autotrust-glm5-3-flash-e224-dgx-spark-learnings-technical-construction-intell.md",
       "repository": "hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings",
-      "content_hash": "0a2af93cef491233862ca6e43885a16791156020d8b85ffbe41344bd9a69f9d0",
-      "created_at": "2026-12-11T09:27:22.239Z"
+      "content_hash": "e09ddfd274faf41da4eb87e2ba3284065ba43b0068df1c35a88aa9f85689ecf2",
+      "created_at": "2026-12-12T11:15:50.597Z"
     },
     "domain_intelligence-architecture-intelligence-easegress-io-easegress-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-easegress-io-easegress-core-invariants",
@@ -68913,6 +68915,74 @@
       "repository": "joreilly-peopleinspace-learnings",
       "content_hash": "48854dbbe180d6817aa17c9935701d7e363a4b44c7b77726d6b9a8fd5d26cdf7",
       "created_at": "2026-12-12T10:57:03.111Z"
+    },
+    "DOM-H-ED8ECAA8": {
+      "record_id": "DOM-H-ED8ECAA8",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "ConnectX-7 Inter-Node Desynchronization During RoCEv2 All-to-All Dispatch (BUG-CX7-01)",
+      "content": "Unified memory architectures (Grace Blackwell GB10) require explicit memory registration flags (`NCCL_GRAPH_REGISTER=0` and buffer tuning) to avoid deadlocks across ConnectX-7 interfaces during all-to-all MoE token dispatch.",
+      "content_hash": "ab0ee0890d575bb197372b86f233f1b320c7355f065e1b15524e556dc5fcf845",
+      "summary": "Default NCCL network configuration selected non-optimized memory copy engines for unified LPDDR5X memory, combined with RoCEv2 Priority Flow -> Unified memory architectures (Grace Blackwell GB10) require explicit memory registration flags (`NCCL_GRAPH_REGISTER=0` and buffer tuning) t",
+      "provenance": {
+        "source_uri": "project://hf-autotrust-glm5.3-flash-e224-dgx-spark/hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T11:15:16.766Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-autotrust-glm5.3-flash-e224-dgx-spark)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`DEPLOY-2X-DGX-SPARK.md` documentation notes regarding NCCL/CX7 pitfalls and network buffer tuning requirements."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-12T11:15:48.256Z"
+    },
+    "DOM-K-5B819E5C": {
+      "record_id": "DOM-K-5B819E5C",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "None: Per-bucket first-pass limits whose sum caps the candidates slots a bucket leave",
+      "content": "Per-bucket first-pass limits whose sum caps the candidates; slots a bucket leaves unused go to the best remaining hits of the other buckets, and `0` turns a bucket off. Keys are `events`/`entities`/`preferences`/`experiences`/`resources`/`skills`. Explicit quotas ignore `limit`",
+      "content_hash": "d4a3c98cfe24e37a3c2734e691b8e0126a8ebe9e5612f1b43614174c14320773",
+      "summary": "Per-bucket first-pass limits whose sum caps the candidates; slots a bucket leaves unused go to the best remaining hits of the other buckets, -> Per-bucket first-pass limits whose sum caps the candidates; slots a bucket leaves unused go to the best remaining hits of the other buckets,",
+      "provenance": {
+        "source_uri": "project://volcengine-openviking/volcengine-openviking-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "`quotas`",
+        "author_or_entity": "AI-Builder-Brain Project Learning (volcengine-openviking)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of volcengine-openviking"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-12T11:16:30.355Z"
     }
   }
 }

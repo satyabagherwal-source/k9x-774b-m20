@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source**: github ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
-> **Source Version**: `974b641d`  
+> **Source Version**: `435740bf`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T07:43:13.052Z  
+> **Timestamp**: 2026-12-12T11:10:38.359Z  
 > **Learning ID**: `learn-github-volcengine-openviking`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T07:43:13.047Z  
+> **Harvest Timestamp**: 2026-12-12T11:10:38.354Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 43459 stars
+- **Stars / Engagement**: 43574 stars
 
 ---
 
@@ -1278,11 +1278,11 @@ async def run_cached_scenario(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #9280** (2026-12-11): **[Bug]: Startup aborts with AGFSInternalError when pathlock probes a legacy sidecar under a regular file**
+  *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  ### Bug Description  After building the server from source and starting it (`docker compose up`), the ASGI startup fails during system-asset reconciliation. The filesystem pathlock provider probes the legacy in-directory token `<target>/.path.ovlock`. When `<target>` is a regular file (here `_system/system_assets_manifest.json`), localfs `read()` returns `ENOTDIR` as a generic plugin error, which propagates as `PathLockError::Io` → `AGFSInternalError` and aborts startup. The container then restart-loops because of `restart: unless-stopped`.  This is a regression from `52dc8cee4` ("perf(localfs): remove redundant metadata check from file reads"). Previously `read()` ran `fs::metadata(...).map_err(|_| Error::NotFound(...))`, so `ENOTDIR` was treated as an absent token.  ### Steps to Reproduce  1. Checkout `92241fbee`. 2. Use a workspace where `_system/system_assets_manifest.json` already exists as    a regular file (created by any normal earlier run), with the default    pathlock provider (`filesystem`). 3. Start the server, e.g. `docker compose up --build -d` (or `openviking-server`). 4. Startup crashes; the container restart-loops.  ### Expected Behavior  The server starts and `/health` returns `{"status":"ok","healthy":true}`.  ### Actual Behavior  Startup aborts with `AGFSInternalError`; the process exits before becoming healthy:  ``` openviking.pyagfs.exceptions.AGFSInternalError: lock I/O error: failed to rea
+
 - **Issue #8944** (2026-12-08): **[Bug]: Gateway connection test returns `passed` for `/v1/models` responses over 1 MiB**
   *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  ### Bug Description  After #8905, the Gateway validates complete model catalogs up to 1 MiB. If a 2xx response is larger, the connection test returns `passed` without validating the catalog. Studio then shows the same success state as for a validated catalog. The original #6823 report includes a 1.37 MB catalog.  ### Steps to Reproduce  1. On upstream main at `2b68740`, configure a mocked OpenAI-compatible upstream with a test key. 2. Return HTTP 200 from `GET /v1/models` with a valid JSON catalog of 1,048,577 bytes (1 MiB + 1 byte). Use an otherwise equivalent 1,048,576-byte catalog as a control. 3. Call `POST /gateway/admin/upstreams/{id}/test` with `{}` and compare the `reason` values.  ### Expected Behavior  The 1 MiB control returns `passed`. For the oversized response, keep the existing model test available but indicate that the key could not be verified by the connection probe. Leave the read limit and 401/403 handling unchanged.  ### Actual Behavior  Both responses return `ok: true`, `status: 200`, and `reason: "passed"`. The oversized body is not parsed.  ### Minimal Reproducible Example  ```python  ```  ### Error Logs  ```shell  ```  ### OpenViking Version  Upstream main at 2b68740 (includes #8905)  ### Python Version  3.12.16  ### Operating System  Linux  ### Model Backend  _No response_  ### Additional Context  Reproduced locally through the real Gateway test endpoint with a mocked upstream. No live p
-
-- **Issue #8887** (2026-12-04): **[Bug]: Codex memory plugin misses auto-commit when the first capture exceeds the token threshold**
-  *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment. The API sequence below uses synthetic messages.  ### Bug Description  The Codex memory plugin can miss the token-triggered commit for a new session when its first capture batch already exceeds the configured threshold. The batch is stored, but it stays in the live session and memory extraction has not started.  #8604 moved threshold commits from the plugin to the server. The shared capture flow appends messages before it sets the session's `auto_commit_policy`. The append checks the threshold before the policy exists, and the policy update saves the policy without checking the backlog. This affects sessions without a preconfigured policy and is easiest to observe with idle auto-commit disabled.  ### Steps to Reproduce  1. Start an OpenViking test server with `memory.session_auto_commit.enabled=false` and no `server.user_config_defaults.auto_commit_policy`. 2. Pick an unused session ID. Send a successful `POST /api/v1/sessions/{id}/messages/batch` with synthetic messages that make the returned `pending_tokens` greater than 1,000. This smaller threshold keeps the reproduction short. The plugin default is 100,000. 3. Send `PATCH /api/v1/sessions/{id}/config` with the policy below, matching the sequence used by the plugin. Check the session with `GET /api/v1/sessions/{id}` after allowing time for background work. Do not append another message or send an explicit commit before checking.  ```json {   "auto_commit_polic
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1299,480 +1299,657 @@ async def run_cached_scenario(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a5ccb222` (2026-12-09)
-**Commit Message**: fix(langchain): merge parallel updates to openviking_captured_message_ids (#9143)
+### Incident Patch 1: `435740bf` (2026-12-11)
+**Commit Message**: fix(localfs): preserve directory read errors and parallelize listings (#9276)
 
-The OpenViking capture state declared openviking_captured_message_ids as a
-plain channel with no reducer. When a parent agent runs several sub-agents in
-the same step (parallel task tool calls), each sub-agent hands its final state
-back to the parent as a Command update. Both of the other OpenViking state keys
-are private and stay out of that update, so this key arrives more than once in
-one superstep and LangGraph raises:
+* fix(localfs): preserve directory read errors and parallelize listings
 
-    InvalidUpdateError: At key 'openviking_captured_message_ids':
-    Can receive only one value per step.
+Inspect metadata only after failed file reads to preserve directory
+errors on Windows without adding checks to successful file reads.
 
-Give the key a per-scope union reducer. Delivered ids only grow, so merging is
-safe, and the stored shape (dict[str, list[str]]) is unchanged.
+Process entry metadata concurrently for listings with more than four
+entries under a shared process-wide budget, preserving listing results.
 
-Co-authored-by: liuxiahuiyi <[REDACTED_EMAIL]>
+Refs: #9271
 
-**File**: `integrations/frameworks/langchain/src/langchain_openviking/middleware.py` (modified, +12/-1)
+* fix(localfs): preserve permission errors after failed metadata reads
+
+Classify missing paths only when metadata returns NotFound. Preserve
+the original read error for inaccessible parent directories so clients
+continue to receive permission errors instead of missing-file errors.
+
+Cover parent-directory permissions, directory reads, and missing files.
+
+* test(localfs): remove parent permission regression test
+
+* fix(localfs): bound metadata work and skip redundant error checks
+
+Reuse the NAS grep concurrency window and cap metadata work at 64 jobs
+per process to reduce contention on Tokio's shared blocking pool.
+
+Return definite filesystem errors without another metadata lookup while
+preserving the fallback for ambiguous directory and permission e
+
+**File**: `crates/ragfs/src/plugins/localfs/mod.rs` (modified, +135/-38)
 ```diff
-@@ -81,10 +81,21 @@ class _PendingContext(TypedDict):
-     parts: list[dict[str, Any]]
+@@ -4,10 +4,12 @@
+ //! providing direct access to local files and directories.
  
+ use async_trait::async_trait;
++use futures::{StreamExt, TryStreamExt};
+ use std::fs;
+ use std::path::{Path, PathBuf};
+ use std::sync::atomic::{AtomicUsize, Ordering};
+-use std::sync::{Arc, Mutex};
++use std::sync::{Arc, LazyLock, Mutex};
++use tokio::sync::Semaphore;
  
-+def _merge_captured_message_ids(
-+    current: dict[str, list[str]] | None, update: dict[str, list[str]] | None
-+) -> dict[str, list[str]]:
-+    # Delivery IDs only grow, so parallel updates (for example sub-agents that
-+    # return their state to the same parent step) merge as a per-scope union.
-+    merged = {scope: list(ids) for scope, ids in (current or {}).items()}
-+    for scope, ids in (update or {}).items():
-+        merged[scope] = sorted({*merged.get(scope, ()), *ids})
-+    return merged
+ use std::io::{self, ErrorKind};
+ 
+@@ -28,6 +30,17 @@ use crate::core::types::{
+     GrepResult, PluginConfig, WriteFlag,
+ };
+ 
++const SERIAL_METADATA_THRESHOLD: usize = 4;
++const METADATA_IO_BUDGET: usize = 64;
++static METADATA_IO: LazyLock<Arc<Semaphore>> =
++    LazyLock::new(|| Arc::new(Semaphore::new(METADATA_IO_BUDGET)));
 +
++/// Hold completed small listings or entries awaiting parallel metadata reads.
++enum DirectoryListing {
++    Ready(Vec<FileInfo>),
++    Pending(Vec<io::Result<fs::DirEntry>>),
++}
 +
- class OpenVikingCaptureState(AgentState):
-     # Persist delivery IDs in the host checkpointer, independently of message
-     # retention, so a compacted tail is not recorded again after a restart.
--    openviking_captured_message_ids: dict[str, list[str]]
-+    openviking_captured_message_ids: Annotated[dict[str, list[str]], _merge_captured_message_ids]
-     # Recall is request-only, so keep the exact block separately and replay it
-     # onto the same user message when the host rebuilds model-bound history.
-     openviking_recall_ledger: Annotated[dict[str, dict[str, str]], PrivateStateAttr]
-```
-
-**File**: `integrations/frameworks/langchain/tests/unit/test_langchain_host_history.py` (modified, +110/-0)
-```diff
-@@ -342,3 +342,113 @@ async def capture(session_id, commit):
-     assert not client.sessions[committed]
-     assert not client.archives[pending]
-     assert client.sessions[pending][0]["parts"][0]["text"] == pending
-+
-+
-+class _ParallelToolCalls:
-+    """Chat model whose first turn calls two tools in the same graph step."""
-+
-+    @staticmethod
-+    def build():
-+        from langchain_core.language_models.chat_models import BaseChatModel
-+        from langchain_core.outputs import ChatGeneration, ChatResult
-+
-+        class Model(BaseChatModel):
-+            @property
-+            def _llm_type(self):
-+                return "parallel-tool-calls"
-+
-+            def bind_tools(self, tools, **kwargs):
-+                return self
-+
-+            def _generate(self, messages, stop=None, run_manager=None, **kwargs):
-+                if messages[-1].type == "tool":
-+                    reply = AIMessage(content="done")
-+                else:
-+                    reply = AIMessage(
-+                        content="",
-+                        tool_calls=[
-+                            {"name": "first_worker", "args": {}, "id": "call-first"},
-+                            {"name": "second_worker", "args": {}, "id": "call-second"},
-+                        ],
-+                    )
-+                return ChatResult(generations=[ChatGeneration(message=reply)])
-+
-+        return Model()
-+
-+
-+def _worker_tool(name, delivered):
-+    from langchain.tools import ToolRuntime
-+    from langchain_core.messages import ToolMessage
-+    from langchain_core.tools import tool
-+    from langgraph.types import Command
-+
-+    @tool(name)
-+    def worker(runtime: ToolRuntime) -> Command:
-+        """Return the state a finished sub-agent hands back to its parent."""
-+        return Command(
-+            update={
-+                "openviking_captured_message_ids": delivered,
-+                "messages": [
-+                    ToolMessage(content=f"{name} done", tool_call_id=runtime.tool_call_id)
-+                ],
-+            }
-+        )
-+
-+    return worker
-+
-+
-+@pytest.mark.parametrize("asynchronous", [False, True])
-+@pytest.mark.asyncio
-+async def test_parallel_state_updates_merge_captured_message_ids(asynchronous):
-+    from langchain.agents import create_agent
-+
-+    agent = create_agent(
-+        _ParallelToolCalls.build(),
-+        tools=[
-+            _worker_tool("first_worker", {"scope-a": ["a1", "a2"], "shared": ["s1"]}),
-+            _worker_tool("second_worker", {"scope-b": ["b1"], "shared": ["s2", "s1"]}),
-+        ],
-+        middleware=[
-+            OpenVikingContextMiddleware(
-+                client=InMemoryOpenVikingClient(), capture_on_after_agent=False
-+            )
-+        ],
-+    )
-+    inputs = {"messages": [HumanMessage(content="run both workers")]}
-+    config = {"configurable": {"thread_id": "parallel-workers"}}
-+
-+    state = await agent.ainvoke(inputs, config) if asynchronous else agent.invoke(inputs, config)
-+
-+    assert state["openviking_captured_message_ids"] == {
-+        "scope-a": ["a1", "a2"],
-+        "scope-b": ["b1"],
-+        "shared": ["s1", "s2"],
+ struct LocalGrepSink<'a> {
+     file: String,
+     collector: GrepLineCollector<'a>,
+@@ -358,18 +371,29 @@ impl LocalFileSystem {
+         }
+     }
+ 
++    /// Return target file information for `entry`, or None if its target disappeared.
++    fn read_entry_info(entry: fs::DirEntry) -> Result<Option<FileInfo>> {
++        Ok(Self::read_entry_metadata(&entry)?.map(|metadata| FileInfo::new(
++            entry.file_name().to_string_lossy().to_string(),
++            metadata.len(),
++            if metadata.is_dir() { 0o755 } else { 0o644 },
++            metadata.modified().unwrap_or(std::time::SystemTime::UNIX_EPOCH),
++            metadata.is_dir(),
++        )))
 +    }
 +
+     /// Map local file failures into stable filesystem error categories.
+     fn map_error(path: &str, error: std::io::Error) -> Error {
+-        if error.kind() == std::io::ErrorKind::NotFound {
++        if matches!(error.kind(), ErrorKind::NotFound | ErrorKind::NotADirectory) {
+             return Error::NotFound(path.to_string());
+         }
+-        if error.kind() == std::io::ErrorKind::IsADirectory {
++        if error.kind() == ErrorKind::IsADirectory {
+             return Error::plugin(format!("is a directory: {}", path));
+         }
+         Error::plugin(format!("failed to read file: {}", error))
+     }
+ 
+-    /// Run blocking local filesystem work on a dedicated thread.
++    /// Run blocking local filesystem work on Tokio's shared blocking pool.
+     async fn run_blocking_fs<T, F>(job: F) -> Result<T>
+     where
+         T: Send + 'static,
+@@ -380,6 +404,20 @@ impl LocalFileSystem {
+             .map_err(|e| Error::Internal(format!("spawn_blocking failed: {}", e)))?
+     }
+ 
++    /// Run `job` under the shared metadata budget and return its result.
++    async fn run_metadata_io<T, F>(job: F) -> Result<T>
++    where
++        T: Send + 'static,
++        F: FnOnce() -> Result<T> + Send + 'static,
++    {
++        let permit = METADATA_IO.clone().acquire_owned().await
++            .map_err(|e| Error::Internal(format!("metadata I/O budget closed: {}", e)))?;
++        Self::run_blocking_fs(move || {
++            let _permit = permit;
++            job()
++        }).await
++    }
 +
-+@pytest.mark.parametrize("asynchronous", [False, True])
-+@pytest.mark.asyncio
-+async def test_captured_message_ids_accumulate_across_turns_without_parallel_updates(
-+    asynchronous,
-+):
-+    from langchain.agents import create_agent
-+    from langgraph.checkpoint.memory import InMemorySaver
-+
-+    agent = create_agent(
-+        FakeListChatModel(responses=["first", "second", "third"]),
-+        middleware=[OpenVikingContextMiddleware(client=NoContextClient())],
-+        checkpointer=InMemorySaver(),
-+    )
-+    config = {"configurable": {"thread_id": "sequential-turns"}}
-+    seen = []
-+
-+    for text in ["one", "two", "three"]:
-+        inputs = {"messages": [HumanMessage(content=text)]}
-+        state = (
-+            await agent.ainvoke(inputs, config) if asynchronous else agent.invoke(inputs, config)
-+        )
-+        (ids,) = state["openviking_captured_message_ids"].values()
-+        seen.append(set(ids))
-+
-+    assert [len(ids) for ids in seen] == [2, 4, 6]
-+    assert seen[0] < seen[1] < seen[2], "delivered ids only grow and are never replayed"
+     /// Convert an exclude path (plugin-relative "virtual mount" form, often starts with "/")
+     /// into a query-root-relative path.
+     ///
+@@ -1013,11 +1051,23 @@ impl FileSystem for LocalFileSystem {
+         Ok(())
+     }
+ 
++    /// Read bytes for path, offset and size; return legacy filesystem errors on failure.
+     async fn read(&self, path: &str, offset: u64, size: u64) -> Result<Vec<u8>> {
+         let local_path = self.resolve_path(path)?;
+ 
+         // Read file
+-        let data = fs::read(&local_path).map_err(|e| Self::map_error(path, e))?;
++        let data = fs::read(&local_path).map_err(|e| {
++            if matches!(e.kind(), ErrorKind::NotFound | ErrorKind::IsADirectory | ErrorKind::NotADirectory) {
++                return Self::map_error(path, e);
++            }
++            match fs::metadata(&local_path) {
++                Err(error) if error.kind() == ErrorKind::NotFound => Error::NotFound(path.to_string()),
++                Ok(metadata) if metadata.is_dir() => {
++                    Error::plugin(format!("is a directory: {}", path))
++                }
++                _ => Self::map_error(path, e),
++            }
++        })?;
+ 
+         // Apply offset and size
+         let file_size = data.len() as u64;
+@@ -1111,6 +1161,8 @@ impl FileSystem for LocalFileSystem {
+         Self::run_blocking_fs(move || Self::compare_and_remove_locked(local_path, expected)).await
+     }
+ 
++    /// List `path` entries with `offset`, `limit`, `sort_by`, and `sort_order`.
++    /// Returns file information or an error if the directory cannot be read.
+     async fn read_dir(
+         &self,
+         path: &str,
+@@ -1122,46 +1174,52 @@ impl FileSystem for LocalFileSystem {
+         let local_path = self.resolve_path(path)?;
+         let path = path.to_string();
+ 
+-        let entries = Self::run_blocking_fs(move || {
+-            // Check if directory exists
+-            if !local_path.exists() {
+-                ret
 ```
 
 ---
 
-### Incident Patch 2: `28331b2f` (2026-12-10)
-**Commit Message**: fix(benchmark): remove hardcoded gateway token and fix deprecated auth docs (#6815)
+### Incident Patch 2: `5573452c` (2026-12-11)
+**Commit Message**: fix(compile): tolerate empty L0 and bound target tag retries (#9266)
 
-* fix(benchmark): remove hardcoded gateway token and fix deprecated auth docs
+Compile target tagging retried forever when a directory refresh left an empty-body .abstract.md: finalize_compile_directories raised InvalidArgumentError, which the processor treated as retryable.
 
-* fix: address the comment
+Write a deterministic fallback for an empty L0 and skip an empty L1, then classify failures in the processor: business/argument errors fail immediately, lock contention keeps waiting, and other failures stop after 60 attempts. Retries log at WARNING and only the terminal failure logs an ERROR with the existing safe error_stack filter.
+
+**File**: `openviking/service/fs_service.py` (modified, +7/-1)
+```diff
+@@ -2406,7 +2406,13 @@ async def finalize_compile_directories(
+                     )
+                     await viking_fs.write_file(f"{uri}/{name}", raw, ctx=ctx, lease_ref=lease)
+                 if not body_for_preview(raw).strip():
+-                    raise InvalidArgumentError(f"Directory summary is empty: {uri}/{name}")
++                    # An empty L0 cannot be tagged; an empty L1 is optional.
++                    if level == 1:
++                        continue
++                    raw = render_abstract_overview(
++                        ContextLevel.ABSTRACT, uri, "This is the compile generated folder"
++                    )
++                    await viking_fs.write_file(f"{uri}/{name}", raw, ctx=ctx, lease_ref=lease)
+                 summaries[level] = raw
+         finally:
+             await run_to_completion(lambda: agfs.pathlock_release(lease))
+```
+
+**File**: `openviking/storage/queuefs/compile_target_tag_processor.py` (modified, +50/-9)
+```diff
+@@ -19,16 +19,22 @@
+     extract_task_metadata,
+ )
+ from openviking.storage.errors import HandoffRecoveryRequired
+-from openviking.storage.pathlock_recovery import is_stale_compile_lease
++from openviking.storage.pathlock_recovery import (
++    is_compile_lock_conflict,
++    is_stale_compile_lease,
++)
+ from openviking.storage.pathlock_transfer import PathLockGuard
+ from openviking.storage.queuefs import QueueManager, get_queue_manager
+ from openviking.storage.queuefs.named_queue import DequeueHandlerBase
+ from openviking.storage.queuefs.process_result import ProcessResult
++from openviking_cli.exceptions import InvalidArgumentError
+ from openviking_cli.session.user_id import UserIdentifier
+ from openviking_cli.utils import get_logger
+ 
+ logger = get_logger(__name__)
+ ATTEMPT_TIMEOUT_SECONDS = 30.0
++# Lock contention waits indefinitely; other failures stop after this many attempts.
++MAX_RETRY_ATTEMPTS = 60
+ 
+ 
+ class CompileTargetTagProcessor(DequeueHandlerBase):
+@@ -87,6 +93,7 @@ async def on_dequeue(self, data: dict | None) -> ProcessResult:
+         guard = PathLockGuard(agfs)
+         try:
+             with bind_task_context_from_message(data):
++                lock_wait = False
+                 try:
+                     async with timeout(ATTEMPT_TIMEOUT_SECONDS):
+                         if handoff:
+@@ -115,9 +122,31 @@ async def on_dequeue(self, data: dict | None) -> ProcessResult:
+                         ):
+                             return ProcessResult.success()
+                 except Exception as exc:
+-                    self._warn(payload, retry, exc)
++                    # Business/argument failures cannot converge by retrying.
++                    if isinstance(exc, InvalidArgumentError):
++                        self._log_terminal(payload, exc, "finalize")
++                        return ProcessResult.failed(
++                            f"Compile target tag failed: {type(exc).__name__}: {exc}"
++                        )
++                    # A reindex/refresh legitimately holds the tree; wait for it.
++                    lock_wait = is_compile_lock_conflict(exc)
++                    if not lock_wait and retry + 1 >= MAX_RETRY_ATTEMPTS:
++                        self._log_terminal(payload, exc, "finalize")
++                        return ProcessResult.failed(
++                            "Compile target tag retry limit reached: "
++                            f"{type(exc).__name__}"
++                        )
++                    self._warn(payload, retry, exc, "finalize")
++                if not lock_wait and retry + 1 >= MAX_RETRY_ATTEMPTS:
++                    self._log_terminal(payload, None, "index")
++                    return ProcessResult.failed(
++                        "Compile target tag retry limit reached: directory index not visible"
++                    )
++                delay_cap = 10.0 if lock_wait else 60.0
+                 payload["retry_count"] = retry + 1
+-                return await self._requeue(payload, min(60.0, 5.0 * 2 ** min(retry, 4)), guard)
++                return await self._requeue(
++                    payload, min(delay_cap, 5.0 * 2 ** min(retry, 4)), guard
++                )
+         except CancelledError:
+             if guard.lease is None and not guard.transferred:
+                 await run_to_completion(lambda: self.on_cancelled(payload))
+@@ -154,19 +183,31 @@ async def enqueue():
+                     await self.on_cancelled(payload)
+                 return ProcessResult.cancelled()
+             except Exception as exc:
+-                self._warn(payload, failures, exc)
++                self._warn(payload, failures, exc, "requeue")
+                 if lease is not None and guard.lease is lease and is_stale_compile_lease(exc):
+                     guard.detach()
+                 failures += 1
+                 delay = min(60.0, delay * 2)
+ 
+     @staticmethod
+-    def _warn(payload: dict, attempt: int, error: Exception) -> None:
+-        """Log the first failure and exponentially spaced repeats without raw errors."""
+-        if attempt == 0 or attempt & (attempt - 1) == 0:
+-            logger.info(
+-                "Compile target tag retry attempt=%d error_type=%s",
++    def _warn(payload: dict, attempt: int, error: Exception, stage: str) -> None:
++        """Log retryable failures without a stack; only terminal failures carry one."""
++        if attempt <= 3 or attempt & (attempt - 1) == 0:
++            logger.warning(
++                "Compile target tag retry attempt=%d stage=%s error_type=%s",
+                 attempt + 1,
++                stage,
+                 type(error).__name__,
+                 extra=safe_log_fields({"task_id": payload.get("task_id")}),
+             )
++
++    @staticmethod
++    def _log_terminal(payload: dict, error: Exception | None, stage: str) -> None:
++        """Log the one terminal failure with a safe stack."""
++        logger.error(
++            "Compile target tag terminal failure stage=%s error_type=%s",
++        
+```
+
+**File**: `tests/storage/test_content_write_processor.py` (modified, +47/-2)
+```diff
+@@ -5,13 +5,15 @@
+ 
+ from openviking.server.identity import RequestContext, Role
+ from openviking.service import fs_service as fs_module
++from openviking.service.fs_service import FSService
+ from openviking.service.task_store import PersistentTaskStore
+ from openviking.service.task_tracker import TaskTracker, set_task_tracker
+ from openviking.storage.errors import LockAcquisitionError
+ from openviking.storage.queuefs import compile_target_tag_processor as tag_module
+ from openviking.storage.queuefs.content_write_msg import ContentWriteMsg
+ from openviking.storage.queuefs.content_write_processor import ContentWriteProcessor
+ from openviking.storage.queuefs.process_result import ProcessOutcome
++from openviking_cli.exceptions import InvalidArgumentError
+ from openviking_cli.session.user_id import UserIdentifier
+ from tests.test_task_tracker import _FakeAgfs
+ 
+@@ -107,17 +109,60 @@ async def test_compile_tag_retry_preserves_work_and_progress(monkeypatch, pendin
+         "last_index_enqueue": 42,
+     }
+     if isinstance(pending, LockAcquisitionError):
+-        payload.update(retry_count=512, lock_retry_count=500)
++        payload.update(retry_count=2)
+     result = await tag_module.CompileTargetTagProcessor(fs).on_dequeue(payload)
+     assert result.outcome is ProcessOutcome.REQUEUED
+     retry = manager.enqueue.await_args.args[1]
+     assert retry == {**payload, "retry_count": payload.get("retry_count", 0) + 1}
+-    tag_module.sleep.assert_awaited_once_with(60.0 if "retry_count" in payload else 5.0)
++    tag_module.sleep.assert_awaited_once_with(10.0 if "retry_count" in payload else 5.0)
+     result = await tag_module.CompileTargetTagProcessor(fs).on_dequeue(retry)
+     assert result.outcome is ProcessOutcome.SUCCESS
+     manager.enqueue.assert_awaited_once()
+ 
+ 
++@pytest.mark.parametrize(
++    "error,retry_count,outcome,needle",
++    [
++        (InvalidArgumentError("Directory summary is empty"), 0, ProcessOutcome.FAILED, "empty"),
++        (OSError("store offline"), tag_module.MAX_RETRY_ATTEMPTS - 1, ProcessOutcome.FAILED, "limit"),
++        (LockAcquisitionError("busy"), tag_module.MAX_RETRY_ATTEMPTS + 10, ProcessOutcome.REQUEUED, None),
++    ],
++)
++async def test_compile_tag_failure_policy(monkeypatch, error, retry_count, outcome, needle):
++    """Business errors fail, other transient errors are bounded, locks keep waiting."""
++    fs = SimpleNamespace(finalize_compile_directories=AsyncMock(side_effect=error))
++    manager = SimpleNamespace(enqueue=AsyncMock())
++    monkeypatch.setattr(tag_module, "get_queue_manager", lambda: manager)
++    monkeypatch.setattr(tag_module, "sleep", AsyncMock())
++    payload = {
++        "uri": "viking://resources/output", "account_id": "account", "user_id": "user",
++        "task_id": "tag-task", "_task_work_id": "tag-work", "retry_count": retry_count,
++    }
++    result = await tag_module.CompileTargetTagProcessor(fs).on_dequeue(payload)
++    assert result.outcome is outcome
++    if needle:
++        assert needle in result.error
++        manager.enqueue.assert_not_awaited()
++    else:
++        assert manager.enqueue.await_args.args[1]["retry_count"] == retry_count + 1
++
++
++async def test_finalize_regenerates_empty_abstract():
++    agfs = SimpleNamespace(pathlock_acquire_tree=AsyncMock(return_value={}), pathlock_release=AsyncMock())
++    vfs = SimpleNamespace(
++        stat_raw=AsyncMock(return_value={"isDir": True}), _ensure_access=AsyncMock(),
++        _async_agfs=agfs, _uri_to_path=lambda *a, **k: "/p", write_file=AsyncMock(),
++        read_file=AsyncMock(side_effect=["---\ndirectory: viking://resources/out/\n---\n", FileNotFoundError()]),
++    )
++    svc = SimpleNamespace(
++        _ensure_initialized=lambda: vfs, _reject_storage_internal_target=lambda u: None,
++        _directory_index_records=AsyncMock(side_effect=RuntimeError("stop")),
++    )
++    with pytest.raises(RuntimeError, match="stop"):
++        await FSService.finalize_compile_directories(svc, "viking://resources/out", _ctx(), progress={})
++    assert "compile generated folder" in vfs.write_file.await_args.args[1]
++
++
+ async def test_compile_tag_requeues_and_reacquires_stale_lease(monkeypatch):
+     stale = ValueError("invalid lock request: owned lease capability does not match ref 'old'")
+     scope = [{"path": "/local/_system/compile_locks/account/output", "kind": "tree"}]
+```
+
+---
+
+### Incident Patch 3: `840e997d` (2026-12-10)
+**Commit Message**: fix(retrieval): count recall requests for dedup cooldown (#8925)
+
+* fix(retrieval): count recall requests for dedup cooldown
+
+Signed-off-by: wangshun <[REDACTED_EMAIL]>
+
+* fix(retrieval): cool dedup_turns over the next N recalls
+
+Follow-up on the recall-counter clock:
+
+- cooled_uris compares with <=, so dedup_turns=N skips a served URI on
+  the next N recalls (dedup_turns=1 had no effect before).
+- Drop the message-count seed: the clock is the stored updated_turn + 1,
+  or 1 when the ledger is missing or unreadable. An existing ledger keeps
+  counting up from its stored value, so upgrading keeps its cooldowns.
+- record() skips the write when nothing was served and the ledger holds
+  no entries, so cold sessions write no file and an empty recall after a
+  failed read cannot wipe the ledger.
+- Replace the fake-filesystem pipeline test with N+1 boundary checks in
+  the AGFS round-trip test, parametrized over dedup_turns 1 and 5.
+- Docs: the window counts recalls (one per user prompt in the shared
+  flow); drop the capture-off limit that no longer applies.
 
 ---------
 
-Co-authored-by: finn <[REDACTED_EMAIL]>
+Signed-off-by: wangshun <[REDACTED_EMAIL]>
+Co-authored-by: Zhengxiao Wu <[REDACTED_EMAIL]>
 
-**File**: `benchmark/locomo/README.md` (modified, +6/-13)
+**File**: `docs/en/agent-integrations/16-capability-reference.md` (modified, +1/-2)
 ```diff
-@@ -33,22 +33,15 @@ benchmark/locomo/
- ## VikingBot 评测流程
+@@ -244,8 +244,7 @@ The server handles a session ID in two ways:
+ Cross-turn deduplication (`dedup_turns`):
  
- ### 前置配置说明
--- vikingbot评测须确保 OpenViking 服务端已配置 root_api_key，即开启多租户模式。每个sample数据都会使用sample_id如`conv-26`作为user_id，存储在OpenViking中。
--```json
--{
--  "server": {
--    "root_api_key": "your-key"
--  }
--}
--```
-+- VikingBot 评测使用 OpenViking API key 认证。首次运行一键脚本时，preflight 会交互式选择 `ov.conf` 配置文件并初始化 API key，初始化成功后自动同步配置到 `ov.conf`。
-+- API key 优先读取 `bot.ov_server.api_key`（`ov.conf`），其次 `ovcli.conf.api_key`；preflight 校验通过后同步到 `bot.ov_server.api_key` 持久化。User key 绑定 account/user 身份，所有 sample 共用同一 user（不再按 sample 创建独立 user），仍以 `sample_id` 作为 `peer_id` 隔离记忆。
-+- 首次运行若未配置 User key，preflight 会用 `server.root_api_key`（`ov.conf`）自动初始化 default User key（account=default, user=default）。
- - OpenViking数据导入account会优先使用`ovcli.conf`中的account值，若未配置默认使用`default`；
--- vikingbot必须配置OpenViking 的root级别API KEY，默认使用上述的server.root_api_key，也可单独配置；
- - vikingbot查询数据account默认为`default`，如更改必须与导入OpenViking的account一致，即`ovcli.conf`中的account值，可通过`ov.conf`如下配置：
- ```json
- {
-   "bot": {
-     "ov_server": {
--      "root_api_key": "your-root-key",
-       "account_id": "默认default，必须和ovcli.conf中的account_id一致"
+ - The server default in context mode is **0**, which disables it. The shared flow sends 5 (`recallDedupTurns`). A direct API caller must send `dedup_turns` itself; a session ID alone does not turn deduplication on.
+-- The window counts messages, not conversation rounds. When both user and assistant messages are captured, 5 covers about two rounds.
+-- With automatic capture off and recall on, the message count never moves, so a memory already injected stays suppressed for the rest of the session. Set `OPENVIKING_RECALL_DEDUP_TURNS=0` to turn deduplication off.
++- The window counts recalls on the session, not messages. The shared flow recalls once per user prompt, so 5 skips a served memory for the next five prompts, however many messages each turn appends and whether or not automatic capture is on. Set `OPENVIKING_RECALL_DEDUP_TURNS=0` to turn deduplication off.
+ - OpenClaw now uses the shared flow from `before_prompt_build`, with the same cross-turn deduplication. It caches the accepted block for retries of that prompt. Counterpart hosts include the current peer in recall cache and duplicate-prompt keys, so identical prompts from different senders are queried separately.
+ 
+ <a id="_3-2-2-decision-matrix"></a>
+```
+
+**File**: `docs/en/api/06-retrieval.md` (modified, +1/-1)
+```diff
+@@ -740,7 +740,7 @@ Injecting context every turn used to mean searching per type, reading each hit b
+ | `quotas` | object | None | Per-bucket first-pass limits whose sum caps the candidates; slots a bucket leaves unused go to the best remaining hits of the other buckets, and `0` turns a bucket off. Keys are `events`/`entities`/`preferences`/`experiences`/`resources`/`skills`. Explicit quotas ignore `limit` |
+ | `purpose` | `chat` \| `coding` | None | Enables six-domain bucket sampling with the preset quotas below. Applies only when `quotas` is not given |
+ | `detail` | `abstract` \| `overview` \| `full` \| object | None | Requests one starting/maximum tier for every entry. Entries whose requested tier is unavailable or does not fit step down instead of being truncated. Omitted, each category takes its default tier (below). Also accepts a per-category object such as `{"events":"overview","preferences":"abstract"}`; categories left out keep their default. `"auto"` is a deprecated spelling and behaves as if omitted |
+-| `dedup_turns` | int | 0 | Cooldown window in turns; needs `session_id`. Ledger lives at `{session_uri}/.recall_log.json` |
++| `dedup_turns` | int | 0 | Cooldown window counted in recalls on the session (the shared flow recalls once per user prompt): a URI served by one recall is skipped by the next N; needs `session_id`. Ledger lives at `{session_uri}/.recall_log.json` |
+ | `exclude_uris` | string[] | [] | Stateless dedup fallback, up to 200 entries, unioned with `dedup_turns`. A directory URI excludes its whole subtree, so echo a served directory as its `.abstract.md` and `.overview.md` URIs to exclude just that node; `dedup_turns` cools served URIs exactly |
+ | `peer_scope` | `actor` \| `all` | `all` | `actor` excludes other peers while keeping global, self-owned and current-actor content |
+ | `other_peer_penalty` | number \| object | per-category defaults | Score penalty applied to other-peer hits |
+```
+
+**File**: `docs/zh/agent-integrations/16-capability-reference.md` (modified, +1/-2)
+```diff
+@@ -244,8 +244,7 @@ Hermes 目录插件使用当前 profile 的 `config.yaml` 中的 `mcp_servers.op
+ 跨轮去重（`dedup_turns`）：
+ 
+ - 服务端在 context 模式下的默认值是 **0**，即关闭。共享流程发送 5（`recallDedupTurns`）。直接调用 API 时必须自己发送 `dedup_turns`，只带会话 ID 不会开启去重。
+-- 窗口按消息条数计算，不按对话轮。同时捕获用户和助手消息时，5 大约覆盖两轮。
+-- 关闭自动捕获但开启召回时，消息数不会增长，已注入过的记忆会在整个会话里一直被抑制。设置 `OPENVIKING_RECALL_DEDUP_TURNS=0` 可以关闭去重。
++- 窗口按该会话的召回次数计算，不按消息条数。共享流程每次用户提问召回一次，所以 5 表示已注入的记忆在接下来五次提问中跳过，与每轮追加多少条消息、是否开启自动捕获都无关。设置 `OPENVIKING_RECALL_DEDUP_TURNS=0` 可以关闭去重。
+ - OpenClaw 现在从 `before_prompt_build` 调用共享流程，使用相同的跨轮去重，并为本轮重试缓存已接纳的上下文块。聊天对象类型的宿主将当前 peer 纳入召回缓存和重复提问判定，不同发送者的相同提问会分别查询。
+ 
+ <a id="_3-2-2-decision-matrix"></a>
+```
+
+**File**: `docs/zh/api/06-retrieval.md` (modified, +1/-1)
+```diff
+@@ -740,7 +740,7 @@ Agent 插件每轮注入上下文时，过去需要按类型逐个检索、再
+ | `quotas` | object | None | 各桶首轮条数上限，总和即候选上限；某个桶用不满的名额会让给其他桶剩余的最佳命中，`0` 表示关闭该桶。键取 `events`/`entities`/`preferences`/`experiences`/`resources`/`skills`。显式传入后忽略 `limit` |
+ | `purpose` | `chat` \| `coding` | None | 按下表的分类配额启用六域分桶采样；仅在未显式传 `quotas` 时生效 |
+ | `detail` | `abstract` \| `overview` \| `full` \| object | None | 为每条结果请求同一个起始档和最高档；请求档不可用或装不进预算时仍逐档退档而不截断。省略时按类别取默认档（见下）。也可传按类别的对象，如 `{"events":"overview","preferences":"abstract"}`，未列出的类别仍取默认档。`"auto"` 是已废弃的写法，等价于省略 |
+-| `dedup_turns` | int | 0 | 跨轮冷却轮数，需要 `session_id`；账本存在 `{session_uri}/.recall_log.json` |
++| `dedup_turns` | int | 0 | 冷却窗口，按该会话的召回次数计算（共享流程每次用户提问召回一次）：某次召回返回的 URI 在接下来 N 次召回中跳过；需要 `session_id`；账本存在 `{session_uri}/.recall_log.json` |
+ | `exclude_uris` | string[] | [] | 无状态去重兜底，最多 200 条，与 `dedup_turns` 取并集。目录 URI 会排除整棵子树；只想排除已返回的目录节点本身时，回传它的 `.abstract.md` 和 `.overview.md` URI；`dedup_turns` 只冷却原样返回过的 URI |
+ | `peer_scope` | `actor` \| `all` | `all` | `actor` 排除其他 peer，但仍保留全局、User 自有和当前 Actor Peer 内容 |
+ | `other_peer_penalty` | number \| object | 按类型默认值 | 对其他 peer 结果施加的分数折损 |
+```
+
+**File**: `openviking/retrieve/context_assembler/ledger.py` (modified, +23/-23)
+```diff
+@@ -25,34 +25,22 @@
+ MAX_LEDGER_URIS = 500
+ 
+ 
+-def _record_turn(record: Any) -> Optional[int]:
+-    """Turn a stored record was written at, or ``None`` when it is unusable.
++def _record_turn(record: Any, key: str = "turn") -> Optional[int]:
++    """Turn stored under ``key`` in a record, or ``None`` when it is unusable.
+ 
+     The ledger is a file on disk: a half-written or hand-edited record must
+     degrade to "no dedup for that URI", never fail the request that reads it.
+     """
+     if not isinstance(record, dict):
+         return None
+     try:
+-        return int(record.get("turn", 0))
++        return int(record.get(key, 0))
+     except (TypeError, ValueError):
+         return None
+ 
+ 
+-def _resolve_turn(session: Any) -> int:
+-    """Monotonic message counter used as the turn clock."""
+-    meta = getattr(session, "meta", None)
+-    total = getattr(meta, "total_message_count", None) if meta is not None else None
+-    live = len(getattr(session, "messages", None) or [])
+-    try:
+-        total_int = int(total) if total is not None else 0
+-    except (TypeError, ValueError):
+-        total_int = 0
+-    return max(total_int, live)
+-
+-
+ class RecallLedger:
+-    """Turn-distance cooldown over URIs already served in this session."""
++    """Recall-distance cooldown over URIs already served in this session."""
+ 
+     def __init__(
+         self,
+@@ -94,7 +82,7 @@ async def load(
+             service=service,
+             ctx=ctx,
+             session_uri=session_uri,
+-            turn=_resolve_turn(session),
++            turn=0,
+             dedup_turns=dedup_turns,
+         )
+         try:
+@@ -117,6 +105,8 @@ async def load(
+             )
+             ledger._data = {}
+             ledger.status = "new"
++        # The clock counts recalls: each one runs one past the last persisted.
++        ledger._turn = (_record_turn(ledger._data, "updated_turn") or 0) + 1
+         return ledger
+ 
+     @property
+@@ -128,27 +118,37 @@ def _entries(self) -> Dict[str, Any]:
+         return entries if isinstance(entries, dict) else {}
+ 
+     def cooled_uris(self) -> Set[str]:
+-        """URIs served within the last ``dedup_turns`` turns."""
++        """URIs served by any of the previous ``dedup_turns`` recalls."""
+         cooled: Set[str] = set()
+         for uri, record in self._entries().items():
+             served_turn = _record_turn(record)
+             if served_turn is None or served_turn > self._turn:
+-                # Archive rotation reset the clock; treat the record as expired.
++                # Only corrupt data puts a record ahead of the clock; treat it as expired.
+                 continue
+             if record.get("detail") == "uri":
+                 # A bare URI carried no content, so the next turn is free to
+                 # serve it again — the entry lost to budget pressure, not to
+                 # the reader having already seen it.
+                 continue
+-            if self._turn - served_turn < self._dedup_turns:
++            if self._turn - served_turn <= self._dedup_turns:
+                 cooled.add(str(uri))
+         return cooled
+ 
+     async def record(self, entries: Iterable[Any]) -> None:
+-        """Upsert served URIs at the current turn; failures are non-fatal."""
++        """Persist the current recall turn and any served URIs.
++
++        Every recall calls this, even one that served nothing, so the clock
++        advances once per request instead of once per appended message.
++        Failures are non-fatal.
++        """
+         viking_fs = getattr(self._service, "viking_fs", None)
+         if viking_fs is None:
+             return
++        entries = list(entries)
++        if not entries and not self._entries():
++            # Nothing to cool: skip the write, so a cold session creates no file
++            # and an empty recall after a failed read cannot wipe the ledger.
++            return
+         stored = dict(self._entries())
+         for entry in entries:
+             uri = str(getattr(entry, "uri", "") or "")
+@@ -158,8 +158,8 @@ async def record(self, entries: Iterable[Any]) -> None:
+ 
+         keep_from = self._turn - (self._dedup_turns * 4)
+         turns = {uri: _record_turn(record) for uri, record in stored.items()}
+-        # A record ahead of the clock survived an archive rotation and can never
+-        # expire on its own; drop it here rather than let it hold a slot.
++        # A record ahead of the clock (only corrupt data) can never expire on its
++        # own; drop it here rather than let it hold a slot.
+         pruned = {
+             uri: record
+             for uri, record in stored.items()
+```
+
+**File**: `openviking/retrieve/context_assembler/pipeline.py` (modified, +3/-2)
+```diff
+@@ -240,9 +240,10 @@ async def assemble_context(
+     # A digest that reports no relevant memory blanks the block, so this turn
+     # served nothing: recording those URIs would cool them for `dedup_turns`
+     # turns without the reader ever having seen them, and hold them back from
+-    # the later turn they are relevant to.
++    # the later turn they are relevant to. The ledger still records the empty
++    # turn so its recall clock advances.
+     served = plan.entries if rewrite_status != "no_relevant" else []
+-    if ledger and served:
++    if ledger:
+         try:
+             await ledger.record(served)
+         except Exception as exc:
+```
+
+**File**: `tests/server/test_api_search_context.py` (modified, +17/-4)
+```diff
+@@ -308,10 +308,12 @@ async def fake_find(**kwargs):
+     assert by_uri[directory_uri]["text"] == "Entities directory: projects, people and software."
+ 
+ 
++@pytest.mark.parametrize("dedup_turns", [1, 5])
+ async def test_context_mode_dedup_ledger_round_trips_through_agfs(
+     client: httpx.AsyncClient,
+     service,
+     monkeypatch,
++    dedup_turns,
+ ):
+     file_uri = "viking://user/default/memories/events/repeat.md"
+     ctx = RequestContext(user=UserIdentifier.the_default_user("default"), role=Role.ROOT)
+@@ -328,7 +330,7 @@ async def fake_find(**kwargs):
+         "query": "repeat",
+         "mode": "context",
+         "session_id": session_id,
+-        "dedup_turns": 3,
++        "dedup_turns": dedup_turns,
+         "query_expansion": "off",
      }
-   }
-@@ -217,7 +210,7 @@ bash run_full_eval.sh --sample 0           # 只处理第 0 个 sample
- |------|------|---------------------------|
- | `INPUT_FILE` | 输入数据文件路径 | `../data/locomo10.json`   |
- | `RESULT_DIR` | 结果输出目录 | `./result`                |
--| `GATEWAY_TOKEN` | OpenClaw Gateway Token | 需要设置为实际 openclaw 网关 token |
-+| `GATEWAY_TOKEN` | OpenClaw Gateway Token | 通过 `OPENCLAW_GATEWAY_TOKEN` 环境变量设置 |
  
- ### 分步使用说明
+@@ -339,9 +341,20 @@ async def fake_find(**kwargs):
+     ledger = json.loads(await service.viking_fs.read_file(ledger_uri, ctx=ctx))
+     assert file_uri in ledger["entries"]
  
-@@ -430,7 +423,7 @@ A: 使用 `--force-ingest`（导入）或删除结果 CSV 文件。
- A: 增加 `--threads`（run_eval.py）或 `--parallel`（其他脚本）参数值。
- 
- ### Q: 评测效果低，怎么排查 OpenViking 导入与评测查询的 account/user 是否一致？
--A: 先核对三处是否对齐：`ovcli.conf.account`（导入 account）、`ov.conf.bot.ov_server.account_id`（Vikingbot 查询 account）、评测脚本使用的 user（Vikingbot 按 `sample_id`，OpenClaw 默认 `eval-1`）。这几项不一致时，常见现象是“导入看起来成功，但评测回答质量明显下降或查不到上下文”。
-+A: 先核对三处是否对齐：`ovcli.conf.account`（导入 account）、`ov.conf.bot.ov_server.account_id`（Vikingbot 查询 account）、评测脚本使用的 user（Vikingbot 在 API key 模式下由 User key 绑定 account/user 身份，所有 sample 共用同一 user（不再按 sample 创建独立 user，仍以 `sample_id` 作为 `peer_id` 隔离记忆）；OpenClaw 默认 `eval-1`）。这几项不一致时，常见现象是"导入看起来成功，但评测回答质量明显下降或查不到上下文"。
- 
- ---
- 
-@@ -499,7 +492,7 @@ grep -i "error" result/qa_results.csv
-    - `server.host` / `server.port`
- 3. 跑 Vikingbot 脚本时留意 preflight 日志里打印的 `account` 和 `OpenViking URL`，确认和你配置里看到的一致。
- 4. 记住查询侧是谁在查：
--   - Vikingbot 评测默认用 `sample_id` 当 user。
-+   - Vikingbot 评测在 API key 模式下由 User key 绑定 account/user 身份，所有 sample 共用同一 user（不再按 sample 创建独立 user，仍以 `sample_id` 作为 `peer_id` 隔离记忆）。
-    - OpenClaw QA 默认是 `--user eval-1 --agent-id locomo-eval`。
-    - 你如果改过 OpenClaw 的 `--user` 或 `--agent-id`，要保证 ingest 和 qa 两边用的是同一套值。
- 
-```
-
-**File**: `benchmark/locomo/openclaw/run_full_eval.sh` (modified, +5/-1)
-```diff
-@@ -19,7 +19,11 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
- INPUT_FILE="$SCRIPT_DIR/../data/locomo10.json"
- RESULT_DIR="$SCRIPT_DIR/result"
- OUTPUT_CSV="$RESULT_DIR/qa_results.csv"
--GATEWAY_TOKEN="90f2d2dc2f7b4d50cb943d3d3345e667bb3e9bcb7ec3a1fb"
-+GATEWAY_TOKEN="${OPENCLAW_GATEWAY_TOKEN:-}"
-+if [ -z "$GATEWAY_TOKEN" ]; then
-+    echo "错误: 请设置 OPENCLAW_GATEWAY_TOKEN 环境变量" >&2
-+    exit 1
-+fi
- 
- 
- # 解析参数
-```
-
----
-
-### Incident Patch 3: `51d2de4b` (2026-12-09)
-**Commit Message**: feat(frontend): bundle agentic-ui and prepare @openviking/react@0.5.0 release (#9157)
-
-* feat(frontend): bundle agentic-ui and prepare @openviking/react@0.5.0 release
-
-* Fix viewer asset packaging and host notification handling
-
-* Keep provider within frontend lint limits
-
-**File**: `frontend/.changeset/react-stable-release.json` (modified, +1/-1)
-```diff
-@@ -1,3 +1,3 @@
- {
--  "version": "0.4.0"
-+  "version": "0.5.0"
- }
-```
-
-**File**: `frontend/.gitignore` (modified, +1/-0)
-```diff
-@@ -12,3 +12,4 @@ doc_build/
- .rspress-cache/
- *.tsbuildinfo
- *.tgz
-+!packages/agentic-ui/vendor/xlsx-0.20.3.tgz
-```
-
-**File**: `frontend/.prettierignore` (modified, +1/-0)
-```diff
-@@ -4,3 +4,4 @@ doc_build/
- .rspress/
- .rspress-cache/
- package-lock.json
-+packages/agentic-ui/
-```
-
-**File**: `frontend/README.md` (modified, +8/-0)
-```diff
-@@ -33,14 +33,22 @@ npm test             # Build the library, then run the Node tests, including the
- npm run build        # Build the library and the static docs
- npm run preview      # Serve the built docs at /ui/
- npm run changeset    # Add a release note for @openviking/react
-+npm run pack:react   # Build and pack @openviking/react from an isolated staging directory (dist-only manifest)
-+npm run publish:react # Build and publish @openviking/react from an isolated staging directory (dist-only manifest)
- ```
- 
-+Workspace consumers in this monorepo (such as Console and Workbench with EdenX `experiments.sourceBuild: true` and TypeScript `customConditions: ["source"]`) resolve `@openviking/react` directly to `packages/react/src/` via the `source` export condition and `**/*.less` side-effect declaration. Published npm tarballs and registry metadata strictly follow the `dist/` contract without `src/`, `source` conditions, or `**/*.less` — always pack or publish via `pack:release` / `publish:release` (or `pack:react` / `publish:react`), which stage a clean manifest in a temporary directory without mutating the working tree. Do not run bare `npm publish` directly from `packages/react`.
+-    second = await client.post("/api/v1/search/search", json=payload)
+-    assert second.json()["result"]["entries"] == []
+-    assert second.json()["result"]["stats"]["dedup"]["cooled"] == 1
++    # The window counts recalls, not messages: a turn appending many messages
++    # keeps the URI cooled for the next N recalls, and recall N+1 serves it again.
++    for _ in range(dedup_turns):
++        for i in range(6):
++            await client.post(
++                f"/api/v1/sessions/{session_id}/messages",
++                json={"role": "user", "content": f"tool output {i}"},
++            )
++        cooled = await client.post("/api/v1/search/search", json=payload)
++        assert cooled.json()["result"]["entries"] == []
++        assert cooled.json()["result"]["stats"]["dedup"]["cooled"] == 1
 +
- `dev`, `lint`, `lint:fix`, `typecheck`, `test` and `build` run `npm run build:lib` first, so the docs and the tests consume the library's built output. `npm run check` is an alias for `lint`, and `npm run` lists every script. The library is built into `packages/react/dist/` and the docs into `docs/doc_build/`.
++    again = await client.post("/api/v1/search/search", json=payload)
++    assert [entry["uri"] for entry in again.json()["result"]["entries"]] == [file_uri]
  
- The Node test runner limits each test process to 512 MiB of V8 old space and 16 MiB per semi-space, with at most four test files running concurrently. A separate parent timer stops the test process tree after five minutes (exit code 124), including synchronously blocked workers. On macOS/Linux it kills the isolated process group; on Windows it uses `taskkill /T /F`. Interrupts also stop the test tree. These are test execution guards, not a total RSS limit.
  
- After `npm run build:lib`, run selected tests with `node scripts/test.mjs packages/react/test/viking-bot-directory-errors.test.mjs`. Keep DOM identity and absence assertions boolean, for example `assert.equal(document.activeElement === trigger, true)`: Node's assertion diff can deeply inspect jsdom and React references when DOM objects are passed directly. Simulated user clicks that test focus restoration must call `focus()` before `click()`.
- 
-+For translation tests, initialize i18next through `@openviking/react/i18n` for public SDK entries or through [the private test helper](packages/react/test/helpers/internal-i18n.mjs) for hooks built by the test runner. Use `changeLanguage` inside React `act` for mounted views. The `locale` prop still controls formatting and layout.
-+
-+The collapsed notification count uses explicit English `_one` and `_other` forms. A host that overrides only the base key leaves both forms in effect; to customize the English count label, override the two plural forms and keep the `{count}` placeholder.
-+
- Pass files, directories or quoted globs after `--` to limit formatting and lint rules; type checking always covers the whole configured projects:
- 
- ```bash
-```
-
-**File**: `frontend/docs/docs/en/components/file-preview.mdx` (modified, +4/-8)
-```diff
-@@ -10,11 +10,7 @@ A tabbed file preview that renders each file by its format, with a path breadcru
- 
- ## Import
- 
--FilePreview renders the body with FileViewer from the optional peer `@ark-design/ui`. Install a version that satisfies `>=0.0.0-beta.7`, using the `beta` tag or an exact version. It declares `@arco-design/web-react`, `three` and `@types/three` as required peers, so install them too:
--
--```bash
--npm install @ark-design/ui@beta @arco-design/web-react three@^0.180.0 @types/three@^0.180.0
--```
-+FilePreview bundles the built-in FileViewer component and requires no optional `@ark-design/ui` peer dependency:
- 
- ```tsx
- import { FilePreview } from '@openviking/react/components/file-preview';
-@@ -424,12 +420,12 @@ If the user confirms discarding a draft, `setActiveTab` resumes the switch. Befo
- - Directory tabs: summaries are read-only and have no `editing`; with only one level, the level switch is hidden.
- - Two kinds of `levels`: a file tab's `levels` appear as a button group below the path row, each level may supply its own `editing`, and the callback is `onLevelChange`; a directory tab's `levels` appear as underlined tabs below the header row, and the callback is `onActiveLevelChange`.
- - Keyboard: the tab row and a directory tab's level switch respond to the arrow keys, Home and End; every tab is disabled while a save runs.
--- Exports: the component and its types come from `@openviking/react/components/file-preview`, and the package root does not export `FilePreview`; `FileViewerResource`, `ViewerHandle`, `ConfirmSlotProps` and `DownloadSlotProps` come from `@ark-design/ui/file-viewer/core`.
-+- Exports: the component and its types (`FileViewerResource`, `ViewerHandle`, `ConfirmSlotProps`, `DownloadSlotProps`, etc.) come from `@openviking/react/components/file-preview`, and the package root does not export `FilePreview`.
- 
- ### Content and formats
- 
- - Binary content: pass PDF, Office documents and images through `source.file` or `source.url`, and do not decode them into a string for `content`.
--- Supported formats: Markdown, code, JSON and JSONL, plain text, HTML, diff and patch, CSV, TSV, XLSX, PDF, DOCX, PPTX, images, video, and MP3 and WAV audio; CAD and 3D models are not included. The exact extensions follow the FileViewer renderers in `@ark-design/ui`.
-+- Supported formats: Markdown, code, JSON and JSONL, plain text, HTML, diff and patch, CSV, TSV, XLSX, PDF, DOCX, PPTX, images, video, and MP3 and WAV audio; CAD and 3D models are not included. The exact extensions follow the built-in FileViewer renderers.
- - Images and video: they render with native browser elements, recognized by extension (png, jpg, jpeg, gif, webp, avif, bmp, ico, svg; mp4, webm, mov), `fileType` or MIME type, so what displays depends on the browser.
- - Limits of images and video: they have no source view and cannot be edited; audio (mp3, wav) is played by FileViewer.
- - Image display: images are centered and scaled to fit, show their original pixel size at the bottom right and open enlarged in a dialog on click; video uses the native controls and does not autoplay.
-@@ -545,7 +541,7 @@ To adjust only this component, override `--ov-ui-file-preview-*` on its root:
- | `--ov-ui-radius`                    | Corner radius of breadcrumb menu items             | `6px`                         |
- | `--ov-ui-font-mono`                 | Font of the path and the editor                    | `ui-monospace, monospace`     |
- 
--The body is rendered by `@ark-design/ui`, and its colors mostly come from Arco's `--color-*` and `--primary-*` variables. Load an Arco color theme at your app entry, such as `@ark-design/ui/styles/aml-theme.css` or `@arco-design/web-react/dist/css/arco.css`; without one the variables have no value and the body's color styles do not apply. In dark mode also set `arco-theme="dark"` on `<body>`, together with `.dark` on `<html>`.
-+The body is rendered by the built-in FileViewer, and its colors mostly come from Arco's `--color-*` and `--primary-*` variables. Load an Arco color theme at your app entry, such as `@ark-design/ui/styles/aml-theme.css` or `@arco-design/web-react/dist/css/arco.css`; without one the variables have no value and the body's color styles do not apply. In dark mode also set `arco-theme="dark"` on `<body>`, together with `.dark` on `<html>`.
- 
- ## Analytics
- 
-```
-
-**File**: `frontend/docs/docs/en/components/file-tree.mdx` (modified, +2/-1)
-```diff
-@@ -48,7 +48,7 @@ Switch the trailing position and scroll horizontally to compare the pinned and s
- | selectedIds             | Controlled multiple row selection; takes precedence over selectedId                                                                         | `readonly string[]`                                    | -                                             |
- | renderRowLeading        | Content between the toggle and icon                                                                                                         | `(row: FileTreeEntryRow) => ReactNode`                 | -                                             |
- | rootOrder               | Order of root directories; `'context'` sorts them as `user`, `session`, `agent`, `resources`, with other directories after them             | `'input' \| 'context'`                                 | `'input'`                                     |
--| rowTrailingPosition     | Pins trailing content to the visible right edge or scrolls it with the full row                                                             | `'row-end' \| 'viewport-end'`                          | `'viewport-end'`                              |
-+| rowTrailingPosition     | Controls trailing content placement and horizontal scrolling for long names                                                                 | `'row-end' \| 'viewport-end' \| 'viewport-end-scroll'` | `'viewport-end'`                              |
- | isReady                 | Whether the first load has finished; when `false`, `loadingFallback` is shown instead of the rows                                           | `boolean`                                              | `true`                                        |
- | loadingFallback         | Shown during the first load; falls back to `labels.loading`                                                                                 | `ReactNode`                                            | -                                             |
- | errorFallback           | Shown when the whole tree fails to load, usually with a title and a retry entry; falls back to the `message` of the error row               | `ReactNode`                                            | -                                             |
-@@ -343,6 +343,7 @@ treeRef.current?.scrollToRow('resources', { block: 'center' });
- - The root element is `100%` tall and scrolls its content internally, so give its container a height.
- - The panel and sticky trailing area share `--ov-ui-color-bg-1` in both light and dark themes. On hover or selection, the trailing area follows the row background.
- - Rows fit the visible width by default. Long names truncate before trailing icons and reveal the full text on hover. With `rowTrailingPosition="row-end"`, names render in full and the container scrolls sideways.
-+- With `rowTrailingPosition="viewport-end-scroll"`, long names scroll horizontally and trailing content stays pinned to the tree's visible right edge. Text fades where it runs underneath the pinned area.
- - Descriptions are at most 200px wide and truncate beyond that, so a long description does not stretch the row.
- - Chromium browsers use the same scrollbar styling on every platform. Overflow reserves 12px of space for an 8px rounded thumb, with native macOS light and dark colors. Hovering the scrollbar reveals its track and border; hovering the thumb darkens it in light mode and lightens it in dark mode.
- - `rowTrailingPosition` defaults to `'viewport-end'`, keeping `renderRowTrailing` content at the visible right edge during horizontal scrolling. Set it to `'row-end'` to place the content after level markers at the full row end and scroll it with the row.
-```
-
-**File**: `frontend/docs/docs/en/components/viking-bot.mdx` (modified, +12/-14)
-```diff
-@@ -15,13 +15,9 @@ import { VikingBot } from '@openviking/react/components/viking-bot';
- import '@openviking/react/components/viking-bot/style.css';
- ```
- 
--The style entry already contains the theme baseline and the `@ark-design/ui` styles the view uses, so it can be imported on its own.
-+The style entry already contains the theme baseline and the built-in Agentic UI styles the view uses, so it can be imported on its own.
- 
--The message list and composer are rendered by `@ark-design/ui`. It is an optional peer dependency that is not installed with `@openviking/react`, so install version `0.0.0-beta.7` or later in your app:
--
--```bash
--npm install @ark-design/ui@0.0.0-beta.7
--```
-+The message list and composer use the built-in Agentic UI components bundled with `@openviking/react`, so no separate `@ark-design/ui` peer dependency is required.
- 
- If you only need the pending-interaction area, import `VikingBotInteraction` from the `interaction` subpath; the style entry is the same:
- 
-@@ -68,7 +64,7 @@ Reference tags in the composer show the full URI, so files with the same name st
- 
- When sending with references, the host organizes the references and the user's question into one prompt for the model, in the same format as the Volcengine console: an opening instruction, each file or directory under `### 引用资料`, and the user's text as typed under `### 用户问题`.
- 
--The user message bubble shows the prompt exactly as sent to the model. It does not split the prompt back into a question and reference tags; only the surrounding whitespace is trimmed, and attachments still appear as tags. Users therefore see what the model received.
-+The Console shows the user's original question in the message bubble and when copying, with the selected resources displayed separately above it. The complete prompt remains available for model requests and history storage. Hosts can use `displayText` and `references` to provide the same presentation.
- 
- ### Pending interaction
- 
-@@ -166,6 +162,7 @@ When host content fails to render, the component shows the default fallback: an
- | id            | Unique identifier of the message                                                                                                                         | `string`                                                                            | Required |
- | role          | Message role; `system` renders as a notice and `tool` is for standalone tool blocks                                                                      | `'user' \| 'assistant' \| 'system' \| 'tool'`                                       | Required |
- | parts         | Content of the message, made of parts                                                                                                                    | `readonly VikingBotMessagePart[]`                                                   | Required |
-+| references    | Selected resources displayed separately above the user query bubble; original `parts` are retained                                                       | `readonly VikingBotReference[]`                                                     | -        |
- | turnId        | Turn identifier; adjacent assistant messages whose `turnId` is equal, or missing on either one, are shown merged as one turn                             | `string`                                                                            | -        |
- | createdAt     | Creation time as an ISO string; shown on hover or focus for user messages and for the last assistant reply with text in each turn, formatted by `locale` | `string`                                                                            | -        |
- | streaming     | Whether the assistant message is still being generated; a loading bubble shows when `true` and there are no parts                                        | `boolean`                                                                           | -        |
-@@ -194,11 +191,12 @@ Each part in `VikingBotMessage.parts` is told apart by `type`, and `VikingBotMes
- 
- ### VikingBotTextPart
- 
--| Property | Description                                                                       | Type                    | Default      |
--| -------- | --------------------------------------------------------------------------------- | ----------------------- | ------------ |
--| type     | Part type                                                                         | `'text'`                | Required     |
--| text     | Text content                                                                      | `string`                | Required     |
--| format   | Text format: `'markdown'` renders Markdown and `'plain'` shows the text literally | `'plain' \| 'markdown'` | `'markdown'` |
-+| Property    | Description                                                                       | Type                    | Default      |
-+| ----------- | ---------------------------------------
-```
-
-**File**: `frontend/docs/docs/en/guide/changelog.md` (modified, +31/-0)
-```diff
-@@ -5,6 +5,37 @@
- Changes in stable releases of `@openviking/react`.
- 
- <details className="ov-release-notes__group" name="ov-release-minors" open>
-+<summary>0.5.x</summary>
-+
-+### 0.5.0
-+
-+**Minor Changes**
-+
-+- Bundle built-in Agentic UI components for FilePreview and VikingBot and remove the optional `@ark-design/ui` peer dependency. Replace Arco Design Notification usage with the shared stacked notification component, defer VikingBot citation popover portals until the trigger mounts for SSR safety, keep session ID copying available in read-only session history, and scope command suggestion Escape handling to the console trigger and panel.
-+
-+- Include PDFium and Noto font licenses in the npm package and restore missing viewer assets during incremental builds. Host errors now appear in the default task stack, and updating the request error callback preserves the SDK client.
-+
-+- Use single braces for translation variables, such as `{name}`, including in translations supplied through `initI18n` or `addResourceBundle`. The collapsed notification now shows the actual count.
-+
-+**Patch Changes**
-+
-+- Show the original user query when rendering and copying Console messages while retaining the complete model prompt and displaying resource references separately. Restore the source selector's bottom border, spacing and primary text color, retain native activation checkbox styling, and close the file preview menu when clicking outside.
-+
-+- Load the terminal when first selected and preserve its draft and history when switching modes.
-+
-+- Keep File Browser dashboard indicators aligned at the visible right edge while long names scroll horizontally. Fade names where they pass under the pinned indicators.
-+
-+- Allow FileBrowser hosts to render metadata beside the preview footer's existing details, using the selected resource's server-reported expiry when available.
-+
-+- Let file tree directory descriptions use the available width when trailing controls are pinned to the viewport edge.
-+
-+- Clarify the file search mode and agent setup labels, and make the English search hints and copy button easier to scan.
-+
-+- Expose a standalone stylesheet for stacked notifications.
-+
-+</details>
-+
-+<details className="ov-release-notes__group" name="ov-release-minors">
- <summary>0.4.x</summary>
- 
- ### 0.4.0
+ async def test_context_mode_first_recall_materializes_session_and_records_ledger(
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9215** (2026-12-10): fix(superagent): clarify message decisions and improve trace navigation in Console (@PapriKey)
-- **PR #9212** (2026-12-10): docs(superagent): update SuperAgent maintainers in CONTRIBUTING (@krsish)
-- **PR #9210** (2026-12-10): fix(superagent): list DingTalk in the setup banner (@krsish)
-- **PR #9206** (2026-12-10): docs(bot): credit nanobot as a design inspiration (@yeshion23333)
-- **PR #9204** (2026-12-10): docs(superagent): link README to openviking.ai/superagent, add README_CN section (@krsish)
-- **PR #9203** (2026-12-10): test(accounts): 精简 #9165 批量恢复单测至既有契约测试 (@qin-ptr)
+- **PR #9297** (closed): feat(tags): preserve case and allow equals in values (@zhoujh01)
+- **PR #9281** (closed): fix(localfs): treat ENOTDIR as absent when reading a file path component (@xixi-box)
+- **PR #9276** (2026-12-11): fix(localfs): preserve directory read errors and parallelize listings (@baojun-zhang)
+- **PR #9275** (2026-12-11): refactor(tasks): remove legacy in-memory delivery guards (@runyunzhou)
+- **PR #9271** (2026-12-11): perf(localfs): remove redundant metadata check from file reads (@baojun-zhang)
+- **PR #9269** (2026-12-11): feat(grep): 在搜索匹配结果中返回完整文件大小 (@hezhang-1216)
 
 ---
 
@@ -1792,39 +1969,63 @@ Co-authored-by: finn <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. langchain): merge parallel updates to openviking_captured_message_ids
+## X. localfs): preserve directory read errors and parallelize listings
 
 **RULE**:
-When implementing operations in `integrations/frameworks/langchain/src/langchain_openviking/middleware.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/ragfs/src/plugins/localfs/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a5ccb222`: langchain): merge parallel updates to openviking_captured_message_ids. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `435740bf`: localfs): preserve directory read errors and parallelize listings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `integrations/frameworks/langchain/src/langchain_openviking/middleware.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ragfs/src/plugins/localfs/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-def _merge_captured_message_ids(
-    current: dict[str, list[str]] | None, update: dict[str, list[str]] | None
-) -> dict[str, list[str]]:
-    # Delivery IDs only grow, so parallel updates (for example sub-agents that
-    # return their state to the same parent step) merge as a per-scope union.
-    merged = {scope: list(ids) for scope, ids in (current or {}).items()}
-    for scope, ids in (update or {}).items():
-        merged[scope] = sorted({*merged.get(scope, ()), *ids})
-    return merged
+use futures::{StreamExt, TryStreamExt};
+use std::sync::{Arc, LazyLock, Mutex};
+use tokio::sync::Semaphore;
+const SERIAL_METADATA_THRESHOLD: usize = 4;
+const METADATA_IO_BUDGET: usize = 64;
+static METADATA_IO: LazyLock<Arc<Semaphore>> =
+    LazyLock::new(|| Arc::new(Semaphore::new(METADATA_IO_BUDGET)));
 
+/// Hold completed small listings or entries awaiting parallel metadata reads.
+enum DirectoryListing {
+    Ready(Vec<FileInfo>),
+    Pending(Vec<io::Result<fs::DirEntry>>),
+}
 
-    openviking_captured_message_ids: Annotated[dict[str, list[str]], _merge_captured_message_ids]
+    /// Return target file information for `entry`, or None if its target disappeared.
+    fn read_entry_info(entry: fs::DirEntry) -> Result<Option<FileInfo>> {
+        Ok(Self::read_entry_metadata(&entry)?.map(|metadata| FileInfo::new(
+            entry.file_name().to_string_lossy().to_string(),
+            metadata.len(),
+            if metadata.is_dir() { 0o755 } else { 0o644 },
+            metadata.modified().unwrap_or(std::time::SystemTime::UNIX_EPOCH),
+            metadata.is_dir(),
+        )))
+    }
+
+        if matches!(error.kind(), ErrorKind::NotFound | ErrorKind::NotADirectory) {
+        if error.kind() == ErrorKind::IsADirectory {
+    /// Run blocking local filesystem work on Tokio's shared blocking
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    openviking_captured_message_ids: dict[str, list[str]]
+use std::sync::{Arc, Mutex};
+        if error.kind() == std::io::ErrorKind::NotFound {
+        if error.kind() == std::io::ErrorKind::IsADirectory {
+    /// Run blocking local filesystem work on a dedicated thread.
+        let data = fs::read(&local_path).map_err(|e| Self::map_error(path, e))?;
+        let entries = Self::run_blocking_fs(move || {
+            // Check if directory exists
+            if !local_path.exists() {
+                ret
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a5ccb222` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `435740bf` are properly handled with clean fallback behavior.

@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-12T10:15:51.724Z",
+  "updated_at": "2026-12-12T11:16:30.408Z",
   "statistics": {
-    "total_nodes": 915,
+    "total_nodes": 917,
     "total_edges": 335,
     "domain_distribution": {
       "D": 482,
       "M": 1,
-      "H": 215,
+      "H": 216,
       "J": 27,
-      "K": 77,
+      "K": 78,
       "L": 21,
       "G": 1,
       "F": 56,
@@ -20402,6 +20402,50 @@
       ],
       "created_at": "2026-12-12T10:15:51.723Z",
       "updated_at": "2026-12-12T10:15:51.723Z"
+    },
+    "DOM-H-ED8ECAA8": {
+      "id": "DOM-H-ED8ECAA8",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "ConnectX-7 Inter-Node Desynchronization During RoCEv2 All-to-All Dispatch (BUG-CX7-01)",
+      "summary": "Default NCCL network configuration selected non-optimized memory copy engines for unified LPDDR5X memory, combined with RoCEv2 Priority Flow -> Unified memory architectures (Grace Blackwell GB10) require explicit memory registration flags (`NCCL_GRAPH_REGISTER=0` and buffer tuning) t",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-autotrust-glm5.3-flash-e224-dgx-spark/hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T11:15:16.766Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-autotrust-glm5.3-flash-e224-dgx-spark)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-12T11:15:48.315Z",
+      "updated_at": "2026-12-12T11:15:48.315Z"
+    },
+    "DOM-K-5B819E5C": {
+      "id": "DOM-K-5B819E5C",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "None: Per-bucket first-pass limits whose sum caps the candidates slots a bucket leave",
+      "summary": "Per-bucket first-pass limits whose sum caps the candidates; slots a bucket leaves unused go to the best remaining hits of the other buckets, -> Per-bucket first-pass limits whose sum caps the candidates; slots a bucket leaves unused go to the best remaining hits of the other buckets,",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://volcengine-openviking/volcengine-openviking-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "`quotas`",
+        "author_or_entity": "AI-Builder-Brain Project Learning (volcengine-openviking)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-12T11:16:30.408Z",
+      "updated_at": "2026-12-12T11:16:30.408Z"
     }
   },
   "edges": [

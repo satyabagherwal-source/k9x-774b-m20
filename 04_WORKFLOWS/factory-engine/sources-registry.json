@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T10:57:00.301Z",
-    "lastVerified": "2026-12-12T10:57:00.301Z",
+    "lastChecked": "2026-12-12T11:15:16.586Z",
+    "lastVerified": "2026-12-12T11:15:16.586Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -114,9 +114,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-12T10:10:21.107Z",
+    "lastChecked": "2026-12-12T11:10:35.971Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-12T10:10:21.107Z"
+    "lastVerified": "2026-12-12T11:10:35.971Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -241,9 +241,9 @@
   "actions-actions-runner-controller": {
     "name": "actions-runner-controller",
     "officialUrl": "https://github.com/actions/actions-runner-controller",
-    "lastChecked": "2026-12-11T13:06:24.776Z",
+    "lastChecked": "2026-12-12T11:10:28.470Z",
     "revisionIdentifier": "eca1a62a",
-    "lastVerified": "2026-12-11T13:06:24.776Z"
+    "lastVerified": "2026-12-12T11:10:28.470Z"
   },
   "microsoft-agent-governance-toolkit": {
     "name": "microsoft/agent-governance-toolkit",
@@ -1900,12 +1900,12 @@
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-12T05:02:06.655Z",
-    "lastVerified": "2026-12-12T05:02:06.655Z",
+    "lastChecked": "2026-12-12T11:10:35.233Z",
+    "lastVerified": "2026-12-12T11:10:35.233Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "9e802a3117d595635fe0ea4a9c8f37c280a7db9d452d760de1260bf59f7ba73a",
+    "contentHash": "387c728feff6fca33f053c27dae30db9e5dc030148f6c1ddeaf171f308fd3bd3",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -6861,5 +6861,53 @@
     "lastChecked": "2026-12-12T10:56:57.816Z",
     "revisionIdentifier": "53c6382b",
     "lastVerified": "2026-12-12T10:56:57.816Z"
+  },
+  "arxanas-git-branchless": {
+    "name": "git-branchless",
+    "officialUrl": "https://github.com/arxanas/git-branchless",
+    "lastChecked": "2026-12-12T11:10:20.971Z",
+    "revisionIdentifier": "425e7c52",
+    "lastVerified": "2026-12-12T11:10:20.971Z"
+  },
+  "hf-autotrust-glm5.3-flash-e224-dgx-spark": {
+    "name": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
+    "officialUrl": "https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T11:10:23.859Z",
+    "lastVerified": "2026-12-12T11:10:23.859Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
+    "contentHash": "f6e270ecd29046759142ff98a0d336e6fec0d3e3e38e106a8ab52535611a35a3",
+    "promotedRulesCount": 2,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mobilenativefoundation-store": {
+    "name": "Store",
+    "officialUrl": "https://github.com/MobileNativeFoundation/Store",
+    "lastChecked": "2026-12-12T11:10:25.978Z",
+    "revisionIdentifier": "74a5988f",
+    "lastVerified": "2026-12-12T11:10:25.978Z"
+  },
+  "volcengine-openviking": {
+    "name": "volcengine/OpenViking",
+    "officialUrl": "https://github.com/volcengine/OpenViking",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-12T11:10:38.354Z",
+    "lastVerified": "2026-12-12T11:10:38.354Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-volcengine-openviking",
+    "contentHash": "68b8f9a15617fa3c090b56b030cdfefd87ea51397b3fffe142268b681dc3cf0e",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 13,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

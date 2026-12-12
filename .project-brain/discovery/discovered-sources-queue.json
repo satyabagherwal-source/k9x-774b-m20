@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-12T10:57:02.444Z",
+  "updated_at": "2026-12-12T11:15:51.462Z",
   "stats": {
-    "total_discovered": 17465,
-    "approved_pending_harvest": 16603,
+    "total_discovered": 17466,
+    "approved_pending_harvest": 16604,
     "harvested_count": 0,
     "rejected_count": 862,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16557,
+      "COMMUNITY_AND_EXPERT": 16558,
       "OFFICIAL_DOCUMENTATION": 521,
       "STANDARDS_AND_SPECIFICATIONS": 217,
       "ENGINEERING_BLOGS": 9,
@@ -378226,6 +378226,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/joreilly-peopleinspace-learnings.md",
         "fileName": "joreilly-peopleinspace-learnings.md"
+      }
+    },
+    "SRC-94EC4A59C399": {
+      "id": "SRC-94EC4A59C399",
+      "url": "https://github.com/tailscale/wf/compare/9eb08960b6e0...35af13fd7bc2",
+      "title": "https://github.com/tailscale/wf/compare/9eb08960b6e0...35af13fd7bc2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T11:15:51.462Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
+        "fileName": "tailscale-tailscale-learnings.md"
       }
     }
   }

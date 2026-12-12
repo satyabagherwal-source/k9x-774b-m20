@@ -175,8 +175,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark",
     "sourceVersion": "hf-autotrust-glm5.3-flash-e224-dgx-spark",
     "license": "Open-Source",
-    "contentHash": "fe629c6c6c5dc004f0bcbedf5c0dd7471b73deda9c17f4434039a6a91ba1d75e",
-    "lastHarvestedAt": "2026-12-11T09:26:44.075Z",
+    "contentHash": "f6e270ecd29046759142ff98a0d336e6fec0d3e3e38e106a8ab52535611a35a3",
+    "lastHarvestedAt": "2026-12-12T11:15:12.631Z",
     "learningId": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark"
   },
   "hf-liquidai-d1-3b": {
@@ -1603,10 +1603,10 @@
     "repository": "volcengine/OpenViking",
     "platform": "github",
     "sourceUrl": "https://github.com/volcengine/OpenViking",
-    "sourceVersion": "974b641d",
+    "sourceVersion": "435740bf",
     "license": "AGPL-3.0",
-    "contentHash": "210e4e8b8acff7d29d0c58f9950649fff447246f56c6d954184c2a8ae0b22f11",
-    "lastHarvestedAt": "2026-12-10T07:43:14.409Z",
+    "contentHash": "68b8f9a15617fa3c090b56b030cdfefd87ea51397b3fffe142268b681dc3cf0e",
+    "lastHarvestedAt": "2026-12-12T11:10:39.970Z",
     "learningId": "learn-github-volcengine-openviking"
   },
   "saffsanity-sill": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "0e6196fc",
+    "sourceVersion": "c11a96d8",
     "license": "BSD-3-Clause",
-    "contentHash": "9e802a3117d595635fe0ea4a9c8f37c280a7db9d452d760de1260bf59f7ba73a",
-    "lastHarvestedAt": "2026-12-12T05:02:08.204Z",
+    "contentHash": "387c728feff6fca33f053c27dae30db9e5dc030148f6c1ddeaf171f308fd3bd3",
+    "lastHarvestedAt": "2026-12-12T11:10:36.994Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {

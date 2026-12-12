@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T10:57:04.730Z",
+  "last_updated": "2026-12-12T11:16:31.571Z",
   "total_verified_learnings": 9298,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34559,
+  "total_items": 34568,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112418,10 +112418,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "0e6196fc",
-      "content_hash": "6c6e4e8809dd16ce433b932ced366b598d534a1651f710645cb9aa02bbced3bd",
+      "source_version": "c11a96d8",
+      "content_hash": "534b42f60c99e0bf86990a2dc3df61b285bfdadb5b6830321f43d3a1a207d4e6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T05:02:08.804Z"
+      "persisted_at": "2026-12-12T11:10:37.600Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale",
@@ -112430,10 +112430,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "0e6196fc",
-      "content_hash": "b33f767ff9aa4c9f6b19e26dd18fd843df20f402f4a2bc2bef960936f3c2e529",
+      "source_version": "c11a96d8",
+      "content_hash": "2e0cfe65d42754a9b317347f3d69e0a05b223a60548ed8044b95ea64406f2ccd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T05:02:09.059Z"
+      "persisted_at": "2026-12-12T11:10:37.877Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -113546,10 +113546,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "repository": "volcengine/OpenViking",
-      "source_version": "974b641d",
-      "content_hash": "f4d891271c9b6ff00ada33729dc83a07d56498ea45fb76a077fe1dd07c1350db",
+      "source_version": "435740bf",
+      "content_hash": "b28cdade462370c8c436cb21a00548ccf2873b5c1416dfcbb807c0278d842d2d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T07:43:14.986Z"
+      "persisted_at": "2026-12-12T11:10:40.616Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking",
@@ -113558,10 +113558,10 @@
       "relative_path": "08_VERIFICATION/volcengine-openviking-verification-protocol-empirical-defect-shield-for-volcengi.md",
       "title": "Verification Protocol: Empirical Defect Shield for volcengine/OpenViking",
       "repository": "volcengine/OpenViking",
-      "source_version": "974b641d",
-      "content_hash": "6c0957b39474677e3608a9758ba237c8ed0e1c391d319a23295fa73c92c02e4e",
+      "source_version": "435740bf",
+      "content_hash": "0a7657f8cf35af41888413c812129a8816309f29635feb8ccf764dfa0fc58cd9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T07:43:15.221Z"
+      "persisted_at": "2026-12-12T11:10:40.891Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-qwen-image-2-1-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-qwen-image-2-1-learnings-core-invar",
@@ -113607,9 +113607,9 @@
       "title": "Technical Construction Intelligence: volcengine-openviking-learnings Core Invariants",
       "repository": "volcengine-openviking-learnings",
       "source_version": "HEAD",
-      "content_hash": "d989dcf392a0b9265166e03c6a1ba5d1b01cd3fb6a5d465b875eadac55044141",
+      "content_hash": "63654f07ba5cfde491b3d0760ef19049d0856b8d579b9a149141e94cc0258096",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T05:33:40.520Z"
+      "persisted_at": "2026-12-12T11:16:31.244Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking-learning",
@@ -113619,9 +113619,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for volcengine-openviking-learnings",
       "repository": "volcengine-openviking-learnings",
       "source_version": "HEAD",
-      "content_hash": "a2ba44b494099fb6b36946dba2dae5c466dea1f6e27c4156354cbc07f29c87bd",
+      "content_hash": "ed2cc0ee6d44c169000a57eb70e391991b91b178523df0211ec662565f8e0117",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T05:33:40.866Z"
+      "persisted_at": "2026-12-12T11:16:31.571Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants",
@@ -228031,8 +228031,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "0e6196fc",
-      "content_hash": "9e802a3117d595635fe0ea4a9c8f37c280a7db9d452d760de1260bf59f7ba73a",
+      "source_version": "c11a96d8",
+      "content_hash": "387c728feff6fca33f053c27dae30db9e5dc030148f6c1ddeaf171f308fd3bd3",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -228415,6 +228415,11 @@
           "number": 13607,
           "title": "ipn/ipnlocal: close web client listeners when the web client is disabled",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13672,
+          "title": "go.mod: bump github.com/tailscale/wf",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228422,7 +228427,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T05:02:07.877Z",
+      "verified_at": "2026-12-12T11:10:36.642Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228513,9 +228518,9 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "aca21d35f5dca688d68eb0cb1802a975de35fd342812d6d9cf173dfea1f7ba4d",
+      "content_hash": "f7ccb70e9dfab6f7dbf3cf88eb42d1120cf840d6f9da74d7a8ab43ba8ac0dbe4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T05:02:16.977Z"
+      "persisted_at": "2026-12-12T11:15:52.239Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings",
@@ -228525,9 +228530,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tailscale-tailscale-learnings",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "80bd5a222de2c97ec58d0539ef94eca24933166a47196e1307df0c8a0b7c8b92",
+      "content_hash": "9107fd98a0b05443743ce6edebc72515b23f2f8c0385a251ddfc536a0db4d9b2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T05:02:17.222Z"
+      "persisted_at": "2026-12-12T11:15:52.544Z"
     },
     "learn-huggingface-stabilityai-stable-diffusion-3-medium": {
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
@@ -244182,7 +244187,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark",
       "source_version": "hf-autotrust-glm5.3-flash-e224-dgx-spark",
-      "content_hash": "fe629c6c6c5dc004f0bcbedf5c0dd7471b73deda9c17f4434039a6a91ba1d75e",
+      "content_hash": "f6e270ecd29046759142ff98a0d336e6fec0d3e3e38e106a8ab52535611a35a3",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings.md",
       "promoted_rules": [
@@ -244200,6 +244205,16 @@
           "number": 13464,
           "title": "Sparse-Linear Hybrid Attention Cadence Synchronization",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13674,
+          "title": "NVFP4 Quantized MoE Routing and Scale Invariant Alignment",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13675,
+          "title": "Multi-EOS Sequence Boundary Containment Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244207,7 +244222,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T09:26:43.733Z",
+      "verified_at": "2026-12-12T11:15:12.277Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251494,8 +251509,8 @@
       "slug": "volcengine-openviking",
       "platform": "github",
       "source_url": "https://github.com/volcengine/OpenViking",
-      "source_version": "974b641d",
-      "content_hash": "210e4e8b8acff7d29d0c58f9950649fff447246f56c6d954184c2a8ae0b22f11",
+      "source_version": "435740bf",
+      "content_hash": "68b8f9a15617fa3c090b56b030cdfefd87ea51397b3fffe142268b681dc3cf0e",
       "dossier_path": "07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
       "promoted_rules": [
@@ -251593,6 +251608,11 @@
           "number": 13309,
           "title": "merge parallel updates to openviking_captured_message_ids",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13673,
+          "title": "preserve directory read errors and parallelize listings",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251600,7 +251620,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T07:43:14.060Z",
+      "verified_at": "2026-12-12T11:10:39.612Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -474291,9 +474311,9 @@
       "title": "Technical Construction Intelligence: autotrust/GLM5.3-Flash-E224-DGX-Spark Core Invariants",
       "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
       "source_version": "hf-autotrust-glm5.3-flash-e224-dgx-spark",
-      "content_hash": "a9b7f0d4e16191c7010368151912136501824d4e7a6b5102afbcfee483524ba4",
+      "content_hash": "68594761c0792c2ab71da8f3e97c8269b6b5930ef70253ae609fde4272132f11",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T09:26:44.799Z"
+      "persisted_at": "2026-12-12T11:15:13.250Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-autotrust-glm5-3-flash-e224-dgx-spa": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-autotrust-glm5-3-flash-e224-dgx-spa",
@@ -474315,9 +474335,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for autotrust/GLM5.3-Flash-E224-DGX-Spark",
       "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
       "source_version": "hf-autotrust-glm5.3-flash-e224-dgx-spark",
-      "content_hash": "595d9839c0dea4b59af224ab443f8b9aa9562f4bb1382959dabf165b12432c22",
+      "content_hash": "4765b2c5974bf249eb7bb57720e6f82983c14ec54c809c93c8abe109b266aaad",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T09:26:45.341Z"
+      "persisted_at": "2026-12-12T11:15:13.520Z"
     },
     "candidate_directive-sinkhorn-balanced-expert-parallel-router-invariant": {
       "item_id": "candidate_directive-sinkhorn-balanced-expert-parallel-router-invariant",
@@ -474363,9 +474383,9 @@
       "title": "Technical Construction Intelligence: hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings Core Invariants",
       "repository": "hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings",
       "source_version": "HEAD",
-      "content_hash": "0a2af93cef491233862ca6e43885a16791156020d8b85ffbe41344bd9a69f9d0",
+      "content_hash": "e09ddfd274faf41da4eb87e2ba3284065ba43b0068df1c35a88aa9f85689ecf2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T09:27:22.239Z"
+      "persisted_at": "2026-12-12T11:15:50.597Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hf-autotrust-glm5-3-flash-e224-dgx-": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hf-autotrust-glm5-3-flash-e224-dgx-",
@@ -474387,9 +474407,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings",
       "repository": "hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings",
       "source_version": "HEAD",
-      "content_hash": "4ef095fd7d63422e49e317bf94a34e5c2b027c07db5064dfb7c3b1e8612d50c6",
+      "content_hash": "3729a40ab9c0c04620d485e2a78618771c596547a605b0e08e528436174fb767",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T09:27:22.826Z"
+      "persisted_at": "2026-12-12T11:15:50.917Z"
     },
     "candidate_directive-cnb-lock-upstream-noble-builder-release-version-in-resolve": {
       "item_id": "candidate_directive-cnb-lock-upstream-noble-builder-release-version-in-resolve",
@@ -482507,6 +482527,122 @@
       "content_hash": "4e154d96674ee644f95893e104355068711cf39e5f462c8dc8e180e353fcbda5",
       "domain_letter": "K",
       "persisted_at": "2026-12-12T10:57:03.353Z"
+    },
+    "rule-13672": {
+      "learning_id": "rule-13672",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13672,
+      "title": "go.mod: bump github.com/tailscale/wf",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "c11a96d8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T11:10:36.642Z"
+    },
+    "candidate_directive-go-mod-bump-github-com-tailscale-wf": {
+      "item_id": "candidate_directive-go-mod-bump-github-com-tailscale-wf",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JU1Y-go-mod-bump-github-com-tailscale-wf.md",
+      "title": "go.mod: bump github.com/tailscale/wf",
+      "repository": "tailscale-tailscale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9f96849a0d4e66d0243c6bcb526f002920a0fa89374a9ef0beb06d3c17c9d27a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T11:15:51.911Z"
+    },
+    "rule-13673": {
+      "learning_id": "rule-13673",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13673,
+      "title": "preserve directory read errors and parallelize listings",
+      "source_url": "https://github.com/volcengine/OpenViking",
+      "source_version": "435740bf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T11:10:39.612Z"
+    },
+    "candidate_directive-preserve-directory-read-errors-and-parallelize-listings": {
+      "item_id": "candidate_directive-preserve-directory-read-errors-and-parallelize-listings",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D5M2-preserve-directory-read-errors-and-parallelize-listings.md",
+      "title": "preserve directory read errors and parallelize listings",
+      "repository": "volcengine/OpenViking",
+      "source_version": "435740bf",
+      "content_hash": "a94988992b43faaa7c115c161db4691a0947b41cc87bb27576c6328993bb6de8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T11:10:40.303Z"
+    },
+    "rule-13674": {
+      "learning_id": "rule-13674",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13674,
+      "title": "NVFP4 Quantized MoE Routing and Scale Invariant Alignment",
+      "source_url": "https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark",
+      "source_version": "hf-autotrust-glm5.3-flash-e224-dgx-spark",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T11:15:12.277Z"
+    },
+    "rule-13675": {
+      "learning_id": "rule-13675",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13675,
+      "title": "Multi-EOS Sequence Boundary Containment Invariant",
+      "source_url": "https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark",
+      "source_version": "hf-autotrust-glm5.3-flash-e224-dgx-spark",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T11:15:12.277Z"
+    },
+    "candidate_directive-nvfp4-quantized-moe-routing-and-scale-invariant-alignment": {
+      "item_id": "candidate_directive-nvfp4-quantized-moe-routing-and-scale-invariant-alignment",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JROU-nvfp4-quantized-moe-routing-and-scale-invariant-alignment.md",
+      "title": "NVFP4 Quantized MoE Routing and Scale Invariant Alignment",
+      "repository": "hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings",
+      "source_version": "HEAD",
+      "content_hash": "210c6adf5e1f41032719836a4930c4c63d514123b0e4b9714133983a1522c86d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T11:15:48.848Z"
+    },
+    "candidate_directive-multi-eos-sequence-boundary-containment-invariant": {
+      "item_id": "candidate_directive-multi-eos-sequence-boundary-containment-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JROV-multi-eos-sequence-boundary-containment-invariant.md",
+      "title": "Multi-EOS Sequence Boundary Containment Invariant",
+      "repository": "hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings",
+      "source_version": "HEAD",
+      "content_hash": "35e1e1f4f09650e05f67a9ee4a63c881f8865e41d7d8bc208ce4ec911e3db585",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T11:15:50.256Z"
+    },
+    "candidate_directive-localfs-preserve-directory-read-errors-and-parallelize-listings": {
+      "item_id": "candidate_directive-localfs-preserve-directory-read-errors-and-parallelize-listings",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KO50-localfs-preserve-directory-read-errors-and-parallelize-listings.md",
+      "title": "localfs): preserve directory read errors and parallelize listings",
+      "repository": "volcengine-openviking-learnings",
+      "source_version": "HEAD",
+      "content_hash": "48baaebd026e1ebe0d830a7330882faa17b97868c13eef95f0992e8d1b5098fa",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T11:16:30.918Z"
     }
   },
   "ai-builder-brain": {

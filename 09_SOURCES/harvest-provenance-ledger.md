@@ -18415,3 +18415,8 @@ Every entry in this ledger must capture:
 | `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `56ae92a4` | Multi-dimensional audit evidence | 2026-12-12T10:45:19.872Z |
 | `learn-huggingface-unsloth-embeddinggemma-2-gguf` | `https://huggingface.co/unsloth/embeddinggemma-2-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-12T10:56:48.708Z |
 | `learn-github-joreilly-peopleinspace` | `https://github.com/joreilly/PeopleInSpace` | `def72752` | Multi-dimensional audit evidence | 2026-12-12T10:56:56.112Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `c11a96d8` | Multi-dimensional audit evidence | 2026-12-12T11:10:36.994Z |
+| `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `435740bf` | Multi-dimensional audit evidence | 2026-12-12T11:10:39.970Z |
+| `learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark` | `https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-12T11:15:12.631Z |
+| `learn-dom-h-ed8ecaa8` | `project://hf-autotrust-glm5.3-flash-e224-dgx-spark` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings.md` | 2026-12-12T11:15:48.321Z |
+| `learn-dom-k-5b819e5c` | `project://volcengine-openviking` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/volcengine-openviking-learnings.md` | 2026-12-12T11:16:30.412Z |

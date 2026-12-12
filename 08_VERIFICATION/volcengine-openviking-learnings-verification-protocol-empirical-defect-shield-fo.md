@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T05:33:40.079Z",
+  "timestamp": "2026-12-12T11:16:30.717Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-volcengine-openviking-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [volcengine-openviking-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T05:33:40.079Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T11:16:30.717Z`  
 > **Learning ID**: `LEARN-EVO-volcengine-openviking-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source**: github ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
-> **Source Version**: `efaf7442`  
+> **Source Version**: `435740bf`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T05:33:30.880Z  
+> **Timestamp**: 2026-12-12T11:10:38.359Z  
 > **Learning ID**: `learn-github-volcengine-openviking`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T05:33:30.874Z  
+> **Harvest Timestamp**: 2026-12-12T11:10:38.354Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 43347 stars
+- **Stars / Engagement**: 43574 stars
 
 ---
 
@@ -1303,11 +1303,11 @@ async def run_cached_scenario(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #9280** (2026-12-11): **[Bug]: Startup aborts with AGFSInternalError when pathlock probes a legacy sidecar under a regular file**
+  *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  ### Bug Description  After building the server from source and starting it (`docker compose up`), the ASGI startup fails during system-asset reconciliation. The filesystem pathlock provider probes the legacy in-directory token `<target>/.path.ovlock`. When `<target>` is a regular file (here `_system/system_assets_manifest.json`), localfs `read()` returns `ENOTDIR` as a generic plugin error, which propagates as `PathLockError::Io` → `AGFSInternalError` and aborts startup. The container then restart-loops because of `restart: unless-stopped`.  This is a regression from `52dc8cee4` ("perf(localfs): remove redundant metadata check from file reads"). Previously `read()` ran `fs::metadata(...).map_err(|_| Error::NotFound(...))`, so `ENOTDIR` was treated as an absent token.  ### Steps to Reproduce  1. Checkout `92241fbee`. 2. Use a workspace where `_system/system_assets_manifest.json` already exists as    a regular file (created by any normal earlier run), with the default    pathlock provider (`filesystem`). 3. Start the server, e.g. `docker compose up --build -d` (or `openviking-server`). 4. Startup crashes; the container restart-loops.  ### Expected Behavior  The server starts and `/health` returns `{"status":"ok","healthy":true}`.  ### Actual Behavior  Startup aborts with `AGFSInternalError`; the process exits before becoming healthy:  ``` openviking.pyagfs.exceptions.AGFSInternalError: lock I/O error: failed to rea
+
 - **Issue #8944** (2026-12-08): **[Bug]: Gateway connection test returns `passed` for `/v1/models` responses over 1 MiB**
   *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  ### Bug Description  After #8905, the Gateway validates complete model catalogs up to 1 MiB. If a 2xx response is larger, the connection test returns `passed` without validating the catalog. Studio then shows the same success state as for a validated catalog. The original #6823 report includes a 1.37 MB catalog.  ### Steps to Reproduce  1. On upstream main at `2b68740`, configure a mocked OpenAI-compatible upstream with a test key. 2. Return HTTP 200 from `GET /v1/models` with a valid JSON catalog of 1,048,577 bytes (1 MiB + 1 byte). Use an otherwise equivalent 1,048,576-byte catalog as a control. 3. Call `POST /gateway/admin/upstreams/{id}/test` with `{}` and compare the `reason` values.  ### Expected Behavior  The 1 MiB control returns `passed`. For the oversized response, keep the existing model test available but indicate that the key could not be verified by the connection probe. Leave the read limit and 401/403 handling unchanged.  ### Actual Behavior  Both responses return `ok: true`, `status: 200`, and `reason: "passed"`. The oversized body is not parsed.  ### Minimal Reproducible Example  ```python  ```  ### Error Logs  ```shell  ```  ### OpenViking Version  Upstream main at 2b68740 (includes #8905)  ### Python Version  3.12.16  ### Operating System  Linux  ### Model Backend  _No response_  ### Additional Context  Reproduced locally through the real Gateway test endpoint with a mocked upstream. No live p
-
-- **Issue #8887** (2026-12-04): **[Bug]: Codex memory plugin misses auto-commit when the first capture exceeds the token threshold**
-  *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment. The API sequence below uses synthetic messages.  ### Bug Description  The Codex memory plugin can miss the token-triggered commit for a new session when its first capture batch already exceeds the configured threshold. The batch is stored, but it stays in the live session and memory extraction has not started.  #8604 moved threshold commits from the plugin to the server. The shared capture flow appends messages before it sets the session's `auto_commit_policy`. The append checks the threshold before the policy exists, and the policy update saves the policy without checking the backlog. This affects sessions without a preconfigured policy and is easiest to observe with idle auto-commit disabled.  ### Steps to Reproduce  1. Start an OpenViking test server with `memory.session_auto_commit.enabled=false` and no `server.user_config_defaults.auto_commit_policy`. 2. Pick an unused session ID. Send a successful `POST /api/v1/sessions/{id}/messages/batch` with synthetic messages that make the returned `pending_tokens` greater than 1,000. This smaller threshold keeps the reproduction short. The plugin default is 100,000. 3. Send `PATCH /api/v1/sessions/{id}/config` with the policy below, matching the sequence used by the plugin. Check the session with `GET /api/v1/sessions/{id}` after allowing time for background work. Do not append another message or send an explicit commit before checking.  ```json {   "auto_commit_polic
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1324,967 +1324,657 @@ async def run_cached_scenario(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `681aff6b` (2026-12-07)
-**Commit Message**: fix(compile): own scheduled tasks, allow add-resource into output dirs, and clarify global policy errors (#8903)
+### Incident Patch 1: `435740bf` (2026-12-11)
+**Commit Message**: fix(localfs): preserve directory read errors and parallelize listings (#9276)
 
-* fix(compile): allow add-resource into compile output directories
+* fix(localfs): preserve directory read errors and parallelize listings
 
-Remove the add-resource guard that rejected destinations overlapping compile_target=true directories. Keep compile target tagging and compile-to-compile nesting validation unchanged.
+Inspect metadata only after failed file reads to preserve directory
+errors on Windows without adding checks to successful file reads.
 
-Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
+Process entry metadata concurrently for listings with more than four
+entries under a shared process-wide budget, preserving listing results.
 
-* fix(compile): protect tagged output directories from resource replacement
+Refs: #9271
 
-Reject add-resource that would delete or replace a tagged Compile output subtree when the import targets an ancestor directory. Explicit writes at or inside the output directory remain allowed.
+* fix(localfs): preserve permission errors after failed metadata reads
 
-Preserve compile_target=true when an ordinary tag replace targets a tagged output directory; explicit compile_target=false or a clear operation still removes it.
+Classify missing paths only when metadata returns NotFound. Preserve
+the original read error for inaccessible parent directories so clients
+continue to receive permission errors instead of missing-file errors.
 
-Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
+Cover parent-directory permissions, directory reads, and missing files.
 
-* fix(compile): tighten compile-target protection for resource writes
+* test(localfs): remove parent permission regression test
 
-- Reject ancestor imports that add, modify, delete, or replace anything under a tagged Compile output directory, including whole-root replacements.
+* fix(localfs): bound metadata work and skip redundant error checks
 
-- Require explicit compile_target=false or tag_mode=clear to remove the marker; ordinary 
+Reuse the NAS grep concurrency window and cap metadata work at 64 jobs
+per process to reduce contention on Tokio's shared blocking pool.
 
-**File**: `crates/ragfs/src/global_policy/frontmatter.rs` (modified, +72/-15)
+Return definite filesystem errors without another metadata lookup while
+preserving the fallback for ambiguous directory and permission e
+
+**File**: `crates/ragfs/src/plugins/localfs/mod.rs` (modified, +135/-38)
 ```diff
-@@ -71,27 +71,44 @@ fn parse_document(
-             "default" => set_once(&mut default_value, value, "default")?,
-             "rules" => set_once(&mut rules_value, value, "rules")?,
-             _ => {
--                return Err(GlobalPolicyError::invalid(
--                    "policy fields must be type, schema_version, default and rules",
--                ));
-+                return Err(GlobalPolicyError::invalid(format!(
-+                    "policy field {} is not allowed; allowed fields are type, schema_version, default and rules",
-+                    quoted(&key)
-+                )));
-             }
+@@ -4,10 +4,12 @@
+ //! providing direct access to local files and directories.
+ 
+ use async_trait::async_trait;
++use futures::{StreamExt, TryStreamExt};
+ use std::fs;
+ use std::path::{Path, PathBuf};
+ use std::sync::atomic::{AtomicUsize, Ordering};
+-use std::sync::{Arc, Mutex};
++use std::sync::{Arc, LazyLock, Mutex};
++use tokio::sync::Semaphore;
+ 
+ use std::io::{self, ErrorKind};
+ 
+@@ -28,6 +30,17 @@ use crate::core::types::{
+     GrepResult, PluginConfig, WriteFlag,
+ };
+ 
++const SERIAL_METADATA_THRESHOLD: usize = 4;
++const METADATA_IO_BUDGET: usize = 64;
++static METADATA_IO: LazyLock<Arc<Semaphore>> =
++    LazyLock::new(|| Arc::new(Semaphore::new(METADATA_IO_BUDGET)));
++
++/// Hold completed small listings or entries awaiting parallel metadata reads.
++enum DirectoryListing {
++    Ready(Vec<FileInfo>),
++    Pending(Vec<io::Result<fs::DirEntry>>),
++}
++
+ struct LocalGrepSink<'a> {
+     file: String,
+     collector: GrepLineCollector<'a>,
+@@ -358,18 +371,29 @@ impl LocalFileSystem {
          }
      }
  
--    let policy_type = expect_string(type_value.ok_or_else(missing_fields)?, "type")?;
-+    let policy_type = match type_value.ok_or_else(missing_fields)? {
-+        StrictValue::Str(value) => value,
-+        other => {
-+            return Err(GlobalPolicyError::invalid(format!(
-+                "policy field \"type\" must be a string, got {}",
-+                yaml_type_name(&other)
-+            )));
-+        }
-+    };
-     if policy_type != POLICY_TYPE {
--        return Err(GlobalPolicyError::invalid("invalid policy type"));
-+        return Err(GlobalPolicyError::invalid(format!(
-+            "invalid policy type: expected {POLICY_TYPE:?}, got {}",
-+            quoted(&policy_type)
-+        )));
-     }
-     let schema_version = parse_schema_version(schema_value.ok_or_else(missing_fields)?)?;
--    let default = PolicyEffect::parse(&expect_string(
--        default_value.ok_or_else(missing_fields)?,
--        "default",
--    )?)
--    .ok_or_else(|| GlobalPolicyError::invalid("policy requires an allow/deny default"))?;
-+    let default_text = expect_string(default_value.ok_or_else(missing_fields)?, "default")?;
-+    let default = PolicyEffect::parse(&default_text).ok_or_else(|| {
-+        GlobalPolicyError::invalid(format!(
-+            "policy default must be \"allow\" or \"deny\", got {}",
-+            quoted(&default_text)
-+        ))
-+    })?;
-     let rules = match rules_value.ok_or_else(missing_fields)? {
-         StrictValue::Seq(rules) => rules,
--        _ => {
--            return Err(GlobalPolicyError::invalid("policy requires a rules list"));
-+        other => {
-+            return Err(GlobalPolicyError::invalid(format!(
-+                "policy rules must be a list, got {}",
-+                yaml_type_name(&other)
-+            )));
++    /// Return target file information for `entry`, or None if its target disappeared.
++    fn read_entry_info(entry: fs::DirEntry) -> Result<Option<FileInfo>> {
++        Ok(Self::read_entry_metadata(&entry)?.map(|metadata| FileInfo::new(
++            entry.file_name().to_string_lossy().to_string(),
++            metadata.len(),
++            if metadata.is_dir() { 0o755 } else { 0o644 },
++            metadata.modified().unwrap_or(std::time::SystemTime::UNIX_EPOCH),
++            metadata.is_dir(),
++        )))
++    }
++
+     /// Map local file failures into stable filesystem error categories.
+     fn map_error(path: &str, error: std::io::Error) -> Error {
+-        if error.kind() == std::io::ErrorKind::NotFound {
++        if matches!(error.kind(), ErrorKind::NotFound | ErrorKind::NotADirectory) {
+             return Error::NotFound(path.to_string());
          }
-     };
- 
-@@ -170,9 +187,10 @@ fn parse_schema_version(value: StrictValue) -> Result<u32, GlobalPolicyError> {
-             let version = i128::try_from(version).unwrap_or(i128::MAX);
-             schema_version(version)
+-        if error.kind() == std::io::ErrorKind::IsADirectory {
++        if error.kind() == ErrorKind::IsADirectory {
+             return Error::plugin(format!("is a directory: {}", path));
          }
--        _ => Err(GlobalPolicyError::invalid(
--            "policy schema_version must be an integer",
--        )),
-+        other => Err(GlobalPolicyError::invalid(format!(
-+            "policy schema_version must be the integer 1, got {}",
-+            describe_value(&other)
-+        ))),
+         Error::plugin(format!("failed to read file: {}", error))
      }
- }
  
-@@ -215,6 +233,45 @@ fn rule_missing_fields() -> GlobalPolicyError {
-     GlobalPolicyError::invalid("policy rule fields must be effect, path and recursive")
- }
- 
-+/// Quote a user-controlled value for an error message, escaping control
-+/// characters and bounding the output so logs stay intact.
-+fn quoted(value: &str) -> String {
-+    const MAX_CHARS: usize = 256;
-+    let length = value.chars().count();
-+    if length <= MAX_CHARS {
-+        return format!("{value:?}");
-+    }
-+    let prefix: String = value.chars().take(MAX_CHARS).collect();
-+    format!("{prefix:?}... (truncated, {length} chars)")
-+}
-+
-+/// Human-readable YAML type name for one parsed value.
-+fn yaml_type_name(value: &StrictValue) -> &'static str {
-+    match value {
-+        StrictValue::Null => "null",
-+        StrictValue::Bool(_) => "boolean",
-+        StrictValue::Int(_) | StrictValue::UInt(_) => "integer",
-+        StrictValue::Float(_) => "number",
-+        StrictValue::Str(_) => "string",
-+        StrictValue::Seq(_) => "list",
-+        StrictValue::Map(_) => "mapping",
-+    }
-+}
-+
-+/// Render a parsed value with its YAML type for an error message.
-+fn describe_value(value: &StrictValue) -> String {
-+    match value {
-+        StrictValue::Str(value) => format!("{} (string)", quoted(value)),
-+        StrictValue::Bool(value) => format!("{value} (boolean)"),
-+        StrictValue::Int(value) => format!("{value} (integer)"),
-+        StrictValue::UInt(value) => format!("{value} (integer)"),
-+        StrictValue::Float(value) => format!("{value:?} (number)"),
-+        StrictValue::Null => "null".to_string(),
-+        StrictValue::Seq(_) => "a list".to_string(),
-+        StrictValue::Map(_) => "a mapping".to_string(),
-+    }
-+}
-+
- pub(super) fn hash_policy(text: &str) -> String {
-     use sha2::{Digest, Sha256};
-     use std::fmt::Write;
-```
-
-**File**: `crates/ragfs/src/global_policy/mod.rs` (modified, +4/-1)
-```diff
-@@ -64,7 +64,10 @@ impl fmt::Display for GlobalPolicyError {
-         match self {
-             Self::Invalid(message) => formatter.write_str(message),
-             Self::UnsupportedSchema { version } => {
--                write!(formatter, "unsupported policy schema_version: {version}")
-+                write!(
-+                    formatter,
-+                    "unsupported policy schema_version {version}: only schema_version 1 is supported"
-+                )
-             }
-         }
+-    /// Run blocking local filesystem work on a dedicated thread.
++    /// Run blocking local filesystem work on Tokio's shared blocking pool.
+     async fn run_blocking_fs<T, F>(job: F) -> Result<T>
+     where
+         T: Send + 'static,
+@@ -380,6 +404,20 @@ impl LocalFileSystem {
+             .map_err(|e| Error::Internal(format!("spawn_blocking failed: {}", e)))?
      }
-```
-
-**File**: `crates/ragfs/tests/global_policy.rs` (modified, +38/-0)
-```diff
-@@ -132,6 +132,44 @@ fn invalid_policy_never_returns_a_partial_grant() {
-     }
- }
  
-+#[test]
-+fn invalid_policy_messages_identify_the_field_and_value() {
-+    for (raw, expected) in [
-+        (
-+            POLICY.replace("global-access-policy", "abstract-overview"),
-+            "invalid policy type: expected \"global-access-policy\", got \"abstract-overview\"",
-+        ),
-+        (
-+            POLICY.replace("type: global-access-policy", "type: 123"),
-+            "policy field \"type\" must be a string, got integer",
-+        ),
-+        (
-+            POLICY.replace("schema_version: 1", "schema_version: \"1\""),
-+            "policy schema_version must be the integer 1, got \"1\" (string)",
-+        ),
-+        (
-+            POLICY.replace("schema_version: 1", "schema_version: 2"),
-+            "unsupported policy schema_version 2: only schema_version 1 is supported",
-+        ),
-+        (
-+            POLICY.replace("default: deny", "default: maybe"),
-+            "policy default must be \"allow\" or \"deny\", got \"maybe\"",
-+        ),
-+        (
-+            POLICY.replace("rules:", "extra: true\nrules:"),
-+            "policy field \"extra\" is not allowed; allowed fields are type, schema_version, default and rules",
-+        ),
-+        (
-+            "---\ntype: global-access-policy\nschema_version: 1\ndefault: deny\nrules: {}\n---"
-+                .to_string(),
-+            "policy rules must be a list, got mapping",
-+        ),
-+    ] {
-+        let error = GlobalPolicy::parse(&raw).expect_err("policy should be rejected");
-+        assert_eq!(error.to_string(), expected, "raw={raw:?}");
++    /// Run `job` under the shared metadata budget and return its result.
++    async fn run_metadata_io<T, F>(job: F) -> Result<T>
++    where
++        T: Send + 'static,
++        F: FnOnce() -> Result<T> + Send + 'static,
++    {
++        let permit = METADATA_IO.clone().acquire_owned().await
++            .map_err(|e| Error::Internal(format!("metadata I/O budget closed: {}", e)))?;
++        Self::run_blocking_fs(move || {
++            let _permit = permit;
++            job()
++        }).await
 +    }
-+}
 +
- #[test]
- fn unsupported_version_is_distinct_from_malformed_policy() {
-     for version in ["2", "-1"] {
+     /// Convert an exclude path (plugin-relative "virtual mount" form, often starts with "/")
+     /// into a query-root-relative path.
+     ///
+@@ -1013,11 +1051,23 @@ impl FileSystem for LocalFileSystem {
+         Ok(())
+     }
+ 
++    /// Read bytes for path, offset and size; return legacy filesystem errors on failure.
+     async fn read(&self, path: &str, offset: u64, size: u64) -> Result<Vec<u8>> {
+         let local_path = self.resolve_path(path)?;
+ 
+         // Read file
+-        let data = fs::read(&local_path).map_err(|e| Self::map_error(path, e))?;
++        let data = fs::read(&local_path).map_err(|e| {
++            if matches!(e.kind(), ErrorKind::NotFound | ErrorKind::IsADirectory | ErrorKind::NotADirectory) {
++                return Self::map_error(path, e);
++            }
++            match fs::metadata(&local_path) {
++                Err(error) if error.kind() == ErrorKind::NotFound => Error::NotFound(path.to_string()),
++                Ok(metadata) if metadata.is_dir() => {
++                    Error::plugin(format!("is a directory: {}", path))
++                }
++                _ => Self::map_error(path, e),
++            }
++        })?;
+ 
+         // Apply offset and size
+         let file_size = data.len() as u64;
+@@ -1111,6 +1161,8 @@ impl FileSystem for LocalFileSystem {
+         Self::run_blocking_fs(move || Self::compare_and_remove_locked(local_path, expected)).await
+     }
+ 
++    /// List `path` entries with `offset`, `limit`, `sort_by`, and `sort_order`.
++    /// Returns file information or an error if the directory cannot be read.
+     async fn read_dir(
+         &self,
+         path: &str,
+@@ -1122,46 +1174,52 @@ impl FileSystem for LocalFileSystem {
+         let local_path = self.resolve_path(path)?;
+         let path = path.to_string();
+ 
+-        let entries = Self::run_blocking_fs(move || {
+-            // Check if directory exists
+-            if !local_path.exists() {
+-                ret
 ```
 
-**File**: `docs/en/api/23-agent-runtime.md` (modified, +4/-4)
+---
+
+### Incident Patch 2: `5573452c` (2026-12-11)
+**Commit Message**: fix(compile): tolerate empty L0 and bound target tag retries (#9266)
+
+Compile target tagging retried forever when a directory refresh left an empty-body .abstract.md: finalize_compile_directories raised InvalidArgumentError, which the processor treated as retryable.
+
+Write a deterministic fallback for an empty L0 and skip an empty L1, then classify failures in the processor: business/argument errors fail immediately, lock contention keeps waiting, and other failures stop after 60 attempts. Retries log at WARNING and only the terminal failure logs an ERROR with the existing safe error_stack filter.
+
+**File**: `openviking/service/fs_service.py` (modified, +7/-1)
 ```diff
-@@ -27,7 +27,7 @@ POST /api/v1/compile/create
- | `to` | string | Yes | Output directory, writable by the caller and disjoint from the sources |
- | `skill` | string | Yes | Readable Skill directory or its `SKILL.md` URI |
- | `instruction` | string | No | Additional instructions; null uses the Skill's default behavior |
--| `args` | object | No | Runtime arguments and optional `owner_user_id`, `auto_update` / `update_schedule` controls |
-+| `args` | object | No | Runtime arguments. `owner_user_id` is GLOBAL-only; `auto_update` / `update_schedule` are scheduling controls |
- 
- ```bash
- curl -X POST http://localhost:1933/api/v1/compile/create \
-@@ -53,7 +53,7 @@ The response is `200 OK`:
- 
- Missing or invalid `compile_name` is rejected; the server never generates a fallback name. Duplicate names, including concurrent creation attempts by the same user within one account, return a conflict without replacing configuration or its baseline. Different users can create configurations with the same name. Configuration names cannot be changed.
- 
--`args.owner_user_id` optionally selects the owner within the current account and defaults to the authenticated user. Creation, updates, named execution, and one-off execution use this parameter; for a one-off run it selects the task owner. It has no effect on file permissions or the Runtime credentials used for the run, and it is excluded from saved Runtime arguments. A delegated one-off task is visible to and cancellable by its owner, not the submitting caller. `args.owner_id` does not select a configuration owner.
-+`args.owner_user_id` selects the owner within the current account and defaults to the authenticated user. It is accepted only for GLOBAL callers; ordinary users must omit it and receive `403` otherwise. Creation, updates, named execution, and one-off execution use this parameter; for a one-off run it selects the task owner. It has no effect on file permissions or the Runtime credentials used for the run, and it is excluded from saved Runtime arguments. A delegated one-off task is visible to and cancellable by its owner, not the submitting caller. `args.owner_id` does not select a configuration owner.
- 
- Creation validates inputs and permissions and creates `to` if needed. It does not wait for the target tag to become searchable. Creating a configuration does not start Compile or create a run.
- 
-@@ -89,7 +89,7 @@ This endpoint accepts exactly one of these request shapes:
- }
- ```
- 
--Passing `compile_name` when executing Compile reuses the configuration's saved `from`, `to`, `skill`, and `instruction`. Optional `args` can select the configuration owner or set `session-id` and `loop_turn` for that run.
-+Passing `compile_name` when executing Compile reuses the configuration's saved `from`, `to`, `skill`, and `instruction`. Optional `args` can set `session-id` and `loop_turn` for that run. `owner_user_id` selects the configuration owner but is accepted only for GLOBAL callers.
- 
- Submitting `from`, `to`, and a Skill URI directly is deprecated. Accepted requests include the deprecation date and migration guide in the `Deprecation` and `Link` response headers. Send the inputs and a `compile_name` to `POST /api/v1/compile/create` once, then use `compile_name` to start each run via `POST /api/v1/compile`.
- 
-@@ -118,7 +118,7 @@ Every accepted execution returns `202 Accepted` with the ordinary TaskRecord:
- }
- ```
- 
--Use `Idempotency-Key` for execution retries and `/api/v1/tasks/{task_id}` for status or cancellation. Manual execution uses the current caller's credentials. A one-off run may set `args.owner_user_id` to make another user the task owner; the task is then visible to and cancellable by that owner, while files and Runtime still use the caller's credentials.
-+Use `Idempotency-Key` for execution retries and `/api/v1/tasks/{task_id}` for status or cancellation. Manual execution uses the current caller's credentials. A GLOBAL caller may set `args.owner_user_id` on a one-off run to make another user the task owner; the task is then visible to and cancellable by that owner, while files and Runtime still use the caller's credentials.
- 
- If a source directory has been deleted or moved, a new execution returns HTTP `404` / `NOT_FOUND` before creating a task. The error identifies the missing Viking URI with `details.type="compile source directory"` and asks the caller to update the configuration's source directories before retrying. Permission errors remain separate. Recovering an existing submission with the same `Idempotency-Key` does not revalidate its source directories.
- 
+@@ -2406,7 +2406,13 @@ async def finalize_compile_directories(
+                     )
+                     await viking_fs.write_file(f"{uri}/{name}", raw, ctx=ctx, lease_ref=lease)
+                 if not body_for_preview(raw).strip():
+-                    raise InvalidArgumentError(f"Directory summary is empty: {uri}/{name}")
++                    # An empty L0 cannot be tagged; an empty L1 is optional.
++                    if level == 1:
++                        continue
++                    raw = render_abstract_overview(
++                        ContextLevel.ABSTRACT, uri, "This is the compile generated folder"
++                    )
++                    await viking_fs.write_file(f"{uri}/{name}", raw, ctx=ctx, lease_ref=lease)
+                 summaries[level] = raw
+         finally:
+             await run_to_completion(lambda: agfs.pathlock_release(lease))
 ```
 
-**File**: `docs/zh/api/23-agent-runtime.md` (modified, +4/-4)
+**File**: `openviking/storage/queuefs/compile_target_tag_processor.py` (modified, +50/-9)
 ```diff
-@@ -27,7 +27,7 @@ POST /api/v1/compile/create
- | `to` | string | 是 | 调用者可写、与来源不重叠的输出目录 |
- | `skill` | string | 是 | 可读的 Skill 目录或其 `SKILL.md` URI |
- | `instruction` | string | 否 | 补充指令；null 使用 Skill 默认行为 |
--| `args` | object | 否 | Runtime 参数，可附带 `owner_user_id` 和 `auto_update` / `update_schedule` 控制 |
-+| `args` | object | 否 | Runtime 参数；`owner_user_id` 仅 GLOBAL 调用者可用，`auto_update` / `update_schedule` 为调度控制 |
- 
- ```bash
- curl -X POST http://localhost:1933/api/v1/compile/create \
-@@ -53,7 +53,7 @@ curl -X POST http://localhost:1933/api/v1/compile/create \
- 
- 缺少 `compile_name` 或名称非法时直接报错，服务端不会生成备用名称。同一 account 的同一用户重名创建（包括并发创建）返回冲突，不覆盖配置或增量基线；不同用户可以创建同名配置。配置名称不支持修改。
- 
--`args.owner_user_id` 可选，用于选择当前 account 内的归属用户，省略时使用当前认证用户。创建、更新、按名称执行和一次性执行都使用该参数；一次性执行时它决定任务归属用户。它不改变文件访问权限，也不改变执行时使用的 Runtime 凭据，且不进入保存的 Runtime 参数。委托的一次性任务仅对归属用户可见并可取消，提交方看不到该任务。`args.owner_id` 不再用于选择配置归属用户。
-+`args.owner_user_id` 用于选择当前 account 内的归属用户，省略时使用当前认证用户。仅 GLOBAL 调用者可用，普通用户必须省略，否则返回 403。创建、更新、按名称执行和一次性执行都使用该参数；一次性执行时它决定任务归属用户。它不改变文件访问权限，也不改变执行时使用的 Runtime 凭据，且不进入保存的 Runtime 参数。委托的一次性任务仅对归属用户可见并可取消，提交方看不到该任务。`args.owner_id` 不再用于选择配置归属用户。
- 
- 创建接口校验输入和权限，必要时创建 `to`，无需等待目标标签可查询。创建配置不会执行 Compile，也不会产生运行记录。
- 
-@@ -88,7 +88,7 @@ POST /api/v1/compile
- }
- ```
- 
--执行 Compile 时传入 `compile_name`，会复用该配置中已保存的 `from`、`to`、`skill` 和 `instruction`。可通过 `args` 选择配置归属用户，或为本次执行设置 `session-id` 和 `loop_turn`。
-+执行 Compile 时传入 `compile_name`，会复用该配置中已保存的 `from`、`to`、`skill` 和 `instruction`。可通过 `args` 为本次执行设置 `session-id` 和 `loop_turn`。`owner_user_id` 用于选择配置归属用户，但仅 GLOBAL 调用者可用。
- 
- 直接提交 `from`、`to` 和 Skill URI 的写法已弃用。受理时，`Deprecation` 和 `Link` 响应头提供弃用日期和迁移指南。请先将这些输入连同 `compile_name` 提交到 `POST /api/v1/compile/create`，之后通过 `POST /api/v1/compile` 按名称执行。
- 
-@@ -117,7 +117,7 @@ VikingBot 的 Simple 和 Complex 模式均以首次任务 ID 创建本地会话
- }
- ```
- 
--执行重试可使用 `Idempotency-Key`；查询和取消使用 `/api/v1/tasks/{task_id}`。手动执行使用当前调用者的权限和连接，不借用保存的调度凭据。一次性执行可通过 `args.owner_user_id` 指定其他用户作为任务归属；该任务仅对归属用户可见并可取消，文件访问和 Runtime 调用仍使用调用方凭据。
-+执行重试可使用 `Idempotency-Key`；查询和取消使用 `/api/v1/tasks/{task_id}`。手动执行使用当前调用者的权限和连接，不借用保存的调度凭据。GLOBAL 调用者可在一次性执行中通过 `args.owner_user_id` 指定其他用户作为任务归属；该任务仅对归属用户可见并可取消，文件访问和 Runtime 调用仍使用调用方凭据。
- 
- 源目录被删除或移动后，新执行在创建任务前返回 HTTP `404` / `NOT_FOUND`。错误标明缺失的 Viking URI，`details.type="compile source directory"`，并提示修改配置中的源目录后重试；权限错误保持独立。使用相同 `Idempotency-Key` 恢复已有提交时，不重新校验源目录。
- 
-```
-
-**File**: `openviking/service/compile_service.py` (modified, +26/-4)
-```diff
-@@ -102,7 +102,13 @@ class CompileInputs(BaseModel):
-     to: str = Field(min_length=1)
-     skill: str = Field(min_length=1)
-     instruction: str | None = None
--    args: dict[str, Any] | None = None
-+    args: dict[str, Any] | None = Field(
-+        default=None,
-+        description=(
-+            "Runtime arguments. owner_user_id is accepted only for GLOBAL callers; "
-+            "ordinary users must omit it."
-+        ),
-+    )
- 
-     @property
-     def is_memory_mode(self) -> bool:
-@@ -166,8 +172,8 @@ class CompileRequest(BaseModel):
-     args: dict[str, Any] | None = Field(
-         default=None,
-         description=(
--            "Ordinary runs accept owner_user_id as the task owner and session-id to "
--            "resume a conversation. Named runs accept only these arguments and loop_turn."
-+            "Runtime arguments. session-id resumes a conversation and loop_turn caps rounds. "
-+            "owner_user_id is accepted only for GLOBAL callers; ordinary users must omit it."
-         ),
-     )
- 
-@@ -465,6 +471,14 @@ def _validate(model: type[BaseModel], body: Any) -> Any:
-             ) from exc
- 
- 
-+def _require_global_owner(args: Mapping[str, Any] | None, ctx: RequestContext) -> None:
-+    """Only GLOBAL callers may set args.owner_user_id."""
-+    if (args or {}).get("owner_user_id") is not None and ctx.role != Role.GLOBAL:
-+        raise PermissionDeniedError(
-+            "args.owner_user_id is only accepted when the user role is global"
-+        )
-+
-+
- class CompileService:
-     """Validate Compile requests and own their external task lifecycle."""
- 
-@@ -678,6 +692,7 @@ async def create_compile_task(
-         self, request: CompileCreateRequest, ctx: RequestContext
-     ) -> dict[str, str]:
-         """Save configuration and enqueue target tagging without executing Compile or snapshots."""
-+        _require_global_owner(request.args, ctx)
-         lifecycle = self._require_lifecycle()
-         compile_name = validate_compile_name(request.compile_name)
-         owner_user_id = (request.args or {}).get("owner_user_id", ctx.user.user_id)
-@@ -715,6 +730,7 @@ async def create(
-         Submission retries recover the original task and do not refresh its invocation timestamps.
-         New executions require a search-visible target tag before task creation and enqueueing.
-         """
-+        _require_global_owner(request.args, ctx)
-         if trigger not in {"manual", "scheduled"}:
-             raise InvalidArgumentError("Invalid Compile trigger")
-         if request.is_memory_mode:
-@@ -726,7 +742,12 @@ async def create(
-                 target=request.to, instruction=request.instruction, ctx=ctx
-             )
-         compile_name = request.compile_name
--        owner_user_id = (request.args or {}).get("owner_user_id", ctx.user.user_id)
-+        # A locked configuration owns its runs; the executor only supplies execution credentials.
-+        owner_user_id = (
-+            locked_record["execution_context"]["owner_user_id"]
-+            if locked_record is not None
-+            else (request.args or {}).get("owner_user_id", ctx.user.user_id)
-+        )
-         if compile_name and locked_record is None:
-             lifecycle = self._require_lifecycle()
-             if (
-@@ -1065,6 +1086,7 @@ async def update_config(self, body: CompileConfigUpdate, ctx: RequestContext) ->
-         """Replace mutable settings; only the owner or the saved executor may update it."""
-         from copy import deepcopy
- 
-+        _require_global_owner(body.args, ctx)
-         owner_user_id = (body.args or {}).get("owner_user_id", ctx.user.user_id)
-         configuration = await self._configuration(
-             body.compile_name,
-```
-
-**File**: `openviking/service/resource_service.py` (modified, +6/-54)
-```diff
-@@ -27,7 +27,7 @@
-     is_external_feishu_auth,
-     validate_feishu_auth_args,
+@@ -19,16 +19,22 @@
+     extract_task_metadata,
  )
--from openviking.core.namespace import classify_uri, is_content_root_uri
-+from openviking.core.namespace import is_content_root_uri
- from openviking.observability.log_safety import safe_uri_for_log
- from openviking.parse.backend import ParserBackend, normalize_parser_backend
- from openviking.parse.mode import ParseMode, normalize_parse_mode
-@@ -70,7 +70,6 @@
- from openviking.service.task_domain import TaskPatch, collect_queue_work_errors
- from openviking.storage.acl import AclAction, AclSpec
- from openviking.storage.catalog import ITEM_ATTRS_OMITTED, validate_item_declaration
--from openviking.storage.expr import And, Eq, In, Or, PathScope
+ from openviking.storage.errors import HandoffRecoveryRequired
+-from openviking.storage.pathlock_recovery import is_stale_compile_lease
++from openviking.storage.pathlock_recovery import (
++    is_compile_lock_conflict,
++    is_stale_compile_lease,
++)
  from openviking.storage.pathlock_transfer import PathLockGuard
  from openviking.storage.queuefs import QueueManager, get_queue_manager
- from openviking.storage.queuefs.add_resource_msg import AddResourcePhase
-@@ -160,7 +159,6 @@
-         "as_item",
-         "item_attrs",
-         "internal_task",
--        "target_validator",
-         "on_task_created",
-         "task_id",
-         "api_key",
-@@ -187,7 +185,6 @@
-         "parser_backend",
-         "resolved_extension",
-         "prepared_resource",
--        "target_validator",
-         "on_task_created",
-         "task_id",
-     }
-@@ -278,42 +275,6 @@ def set_dependencies(
-     def _get_watch_manager(self) -> Optional["WatchManager"]:
-         return self._watch_manager
+ from openviking.storage.queuefs.named_queue import DequeueHandlerBase
+ from openviking.storage.queuefs.process_result import ProcessResult
++from openviking_cli.exceptions import InvalidArgumentError
+ from openviking_cli.session.user_id import UserIdentifier
+ from openviking_cli.utils import get_logger
  
--    async def _ensure_resource_target_available(
--        self, uri: str, ctx: RequestContext, *, is_parent: bool = False
--    ) -> None:
--        """Reject ingestion overlapping tagged output nodes without reading compile configuration.
--
--        Parent destinations only test ancestors; exact destinations also protect tagged
--        descendants whose content an ingestion replacement could overwrite.
--        """
--        if not uri:
--            return
--        uri = normalize_storage_target_uri(uri)
--        await self._viking_fs._ensure_access(uri, ctx, action=AclAction.WRITE)
--        store = self._viking_fs._get_vector_store()
--        if store is None:
--            return
--        namespace = classify_uri(uri)
--        boundary = (namespace.content_index or 0) + 1
--        ancestors = [
--            "viking://" + "/".join(namespace.parts[:length])
--            for length in range(boundary, len(namespace.parts) + 1)
--        ]
--        scope = Or([Eq("uri", ancestor) for ancestor in ancestors])
--        if not is_parent:
--            scope = Or([scope, PathScope("uri", uri)])
--        records, _ = await store.scroll(
--            filter=And([scope, In("level", [0, 1]), Eq("search_tags", "compile_target=true")]),
--            limit=1,
--            output_fields=["uri"],
--            ctx=ctx,
--        )
--        if records:
--            raise ConflictError(
--                "Add-resource destination overlaps a tagged Compile output directory.",
--                resource="COMPILE_TARGET",
--            )
--
-     async def record_watch_execution(
-         self,
-         task_id: str,
-@@ -1652,9 +1613,6 @@ async def _plan_source_job_target(
-             create_parent=create_parent,
-         )
-         if candidate_uri and defer_candidate_resolution:
--            await self._ensure_resource_target_available(
--                candidate_uri.rpartition("/")[0], ctx, is_parent=True
--            )
-             await self._resource_processor.ensure_candidate_parent_write_access(
-                 candidate_uri=candidate_uri,
-                 ctx=ctx,
-@@ -1664,11 +1622,9 @@ async def _plan_source_job_target(
-             root_uri, resource_lock = await self._resource_processor.reserve_unique_candidate(
-                 candidate_uri=candidate_uri,
-                 ctx=ctx,
--                target_validator=self._ensure_resource_target_available,
-             )
-             return root_uri, resource_lock, False, True
+ logger = get_logger(__name__)
+ ATTEMPT_TIMEOUT_SECONDS = 30.0
++# Lock contention waits indefinitely; other failures stop after this many attempts.
++MAX_RETRY_ATTEMPTS = 60
  
--        await self._ensure_resource_target_available(root_uri, ctx)
-         await self._viking_fs._ensure_access(root_uri, ctx, action=AclAction.WRITE)
-         # A tree lock may materialize an empty directory marker, so ownership
-         # must be recorded immediately before acquiring it. The zero-timeout
-@@ -2089,10 +2045,11 @@ async def _submit_resource_ingestion(
-         self._ensure_single_resource_target(to=to, parent=parent)
-         target_to = to or ""
-         target_parent = parent or ""
--        await self._ensure_resource_target_available(
--            target_to, ctx, is_parent=is_content_root_uri(target_to, kind="resource")
--        )
--        await self._ensure_resource_target_available(target_parent, ctx, is_parent=True)
-+        for target in (target_to, target_parent):
-+            if target:
-+                await self._viking_fs._ensure_access(
-+                    normalize_storage_target_uri(target), ctx, action=AclAction.WRITE
+ 
+ class CompileTargetTagProcessor(DequeueHandlerBase):
+@@ -87,6 +93,7 @@ async def on_dequeue(self, data: dict | None) -> ProcessResult:
+         guard = PathLockGuard(agfs)
+         try:
+             with bind_task_context_from_message(data):
++                lock_wait = False
+                 try:
+                     async with timeout(ATTEMPT_TIMEOUT_SECONDS):
+                         if handoff:
+@@ -115,9 +122,31 @@ async def on_dequeue(self, data: dict | None) -> ProcessResult:
+                         ):
+                             return ProcessResult.success()
+                 except Exception as exc:
+-                    self._warn(payload, retry, exc)
++                    # Business/argument failures cannot converge by retrying.
++                    if isinstance(exc, InvalidArgumentError):
++                        self._log_terminal(payload, exc, "finalize")
++                        return ProcessResult.failed(
++                            f"Compile target tag failed: {type(exc).__name__}: {exc}"
++                        )
++                    # A reindex/refresh legitimately holds the tree; wait for it.
++                    lock_wait = is_compile_lock_conflict(exc)
++                    if not lock_wait and retry + 1 >= MAX_RETRY_ATTEMPTS:
++                        self._log_terminal(payload, exc, "finalize")
++                        return ProcessResult.failed(
++                            "Compile target tag retry limit reached: "
++                            f"{type(exc).__name__}"
++                        )
++                    self._warn(payload, retry, exc, "finalize")
++                if not lock_wait and retry + 1 >= MAX_RETRY_ATTEMPTS:
++                    self._log_terminal(payload, None, "index")
++                    return ProcessResult.failed(
++                        "Compile target tag retry limit reached: directory index not visible"
++                    )
++                delay_cap = 10.0 if lock_wait else 60.0
+                 payload["retry_count"] = retry + 1
+-                return await self._requeue(payload, min(60.0, 5.0 * 2 ** min(retry, 4)), guard)
++                return await self._requeue(
++                    payload, min(delay_cap, 5.0 * 2 ** min(retry, 4)), guard
 +                )
-         target_create_parent = bool(kwargs.get("create_parent", False))
-         if acl is not N
-```
-
-**File**: `openviking/utils/resource_processor.py` (modified, +1/-14)
-```diff
-@@ -11,7 +11,7 @@
- import inspect
- import os
- import time
--from collections.abc import Awaitable, Callable
-+from collections.abc import Callable
- from dataclasses import replace
- from typing import TYPE_CHECKING, Any, Dict, List, Optional, Union
+         except CancelledError:
+             if guard.lease is None and not guard.transferred:
+                 await run_to_completion(lambda: self.on_cancelled(payload))
+@@ -154,19 +183,31 @@ async def enqueue():
+                     await self.on_cancelled(payload)
+                 return ProcessResult.cancelled()
+             except Exception as exc:
+-                self._warn(payload, failures, exc)
++                self._warn(payload, failures, exc, "requeue")
+                 if lease is not None and guard.lease is lease and is_stale_compile_lease(exc):
+                     guard.detach()
+                 failures += 1
+                 delay = min(60.0, delay * 2)
  
-@@ -919,7 +919,6 @@ async def process_resource(
-         tags: Optional[List[str]] = None,
-         tag_mode: str = "replace",
-         acl: AclSpec | Dict[str, Any] | None = None,
--        target_validator: Optional[Callable[[str, RequestContext], Awaitable[None]]] = None,
-         target_was_reserved: bool = False,
-         as_item: bool = False,
-         item_attrs: Any = ITEM_ATTRS_OMITTED,
-@@ -934,9 +933,6 @@ async def process_resource(
-         3. Source commit moves temp content to the final path
-         4. (Optional) Build vector index
-         5. (Optional) Summarize
--
--        target_validator rejects the resolved destination before reservation or
--        source commit; its errors propagate after temporary artifact cleanup.
-         """
-         strict = bool(kwargs.get("strict", False))
-         parse_failures = []
-@@ -1178,23 +1174,18 @@ async def _set_stage(stage: str) -> None:
-                     if candidate_uri:
-                         if resource_lock is not None:
-                             root_uri = candidate_uri
--                            if target_validator is not None:
--                                await target_validator(root_uri, ctx)
-                         else:
-                             root_uri, resource_lock = await self.reserve_unique_candidate(
-                                 candidate_uri=candidate_uri,
-                                 ctx=ctx,
-                                 root_is_file=root_is_file,
--                                target_validator=target_validator,
-                             )
-                             result["root_uri"] = root_uri
-                             if root_uri != candidate_uri:
-                                 result.setdefault("warnings", []).append(
-                                     f"'{candidate_uri}' already exists. Creating '{root_uri}'. "
-                                     f"Tip: Use --to <path> to specify exact target."
-                                 )
--                    elif target_validator is not None:
--                        await target_validator(root_uri, ctx)
-                     dst_path = viking_fs._uri_to_path(root_uri, ctx=ctx)
-                     if resource_lock is None:
-                         resource_lock = await self.acquire_resource_lock(
-@@ -2001,7 +1992,6 @@ async def reserve_unique_candidate(
-         ctx: RequestContext,
-         max_attempts: int = 100,
-         root_is_file: bool = False,
--        target_validator: Optional[Callable[[str, RequestContext], Awaitable[None]]] = None,
-     ) -> tuple[str, Dict[str, Any]]:
-         """Validate the first free candidate before reserving it with a type-aware lock."""
-         from openviking.storage.errors import ResourceBusyError
-@@ -2015,9 +2005,6 @@ async def reserve_unique_candidate(
-             if await viking_fs.exists(root_uri, ctx=ctx):
-                 continue
- 
--            if target_validator is not None:
--                await target_validator(root_uri, ctx)
--
-             dst_path = viking_fs._uri_to_path(root_uri, ctx=ctx)
-             try:
-                 resource_lock = await self.acquire_resource_lock(
-```
-
----
-
-### Incident Patch 2: `7e484a96` (2026-12-07)
-**Commit Message**: security: TLS 入口后量子加固与 OIDC 签名算法白名单调整 (#8999)
-
-响应 2026-12 生态后量子迁移（Chrome/Edge 2027-03-15 停信 P-256 CA 链、
-NSA 建议 RSA-3072/P-384 起步、X25519MLKEM768 成为默认密钥交换）：
-
-- docker-compose: caddy:2 固定为 caddy:2.10，确保 TLS 入口默认启用
-  X25519MLKEM768 混合密钥交换
-- Caddyfile 域名块模板与文档示例在 tls 块内配置 key_type p384
-  （key_type 仅允许出现在 tls 子指令或全局选项块内，站点块一级
-  写法会导致 Caddy 解析失败），站点证书迁离 P-256
-- 公网访问指南（中/英）新增 TLS 算法与后量子就绪检查小节：证书链
-  自检命令、ML-KEM 探测、迁移时间线
-- OIDC JWKS 签名算法白名单增加 EdDSA、PS256/384/512（IdP 按生态
-  趋势轮换签名密钥时保持兼容）；移除 HS256/384/512——公开 JWKS
-  端点不应携带对称密钥，保留 oct key 只会扩大误配面
-- 身份映射既有测试由 HS256/oct 改为 RS256/RSA（白名单移除 HS 的
-  必要联动调整，测试意图不变）
-- dependabot 增加 cargo ecosystem，覆盖 Rust 加密依赖自动更新
-- Redis tls_insecure_skip_verify 开启时输出 INFO 日志提示中间人风险
-  （按日志规范，WARNING 仅用于安全审计）
-
-Caddyfile 模板语法已用 caddy adapt 实测验证（tls 块内 key_type
-合法，站点块一级写法报 unrecognized directive）。
-
-**File**: `.github/dependabot.yml` (modified, +13/-0)
-```diff
-@@ -21,3 +21,16 @@ updates:
-     ignore:
-       - dependency-name: "*"
-         update-types: ["version-update:semver-major"]
-+
-+  # Rust 依赖更新（workspace 根 Cargo.toml，含 aes-gcm/hkdf/sha2 等加密依赖）
-+  - package-ecosystem: "cargo"
-+    directory: "/"
-+    schedule:
-+      interval: "weekly"
-+    labels:
-+      - "dependencies"
-+      - "rust"
-+    # 与 pip 一致：忽略主要版本更新，避免破坏性变更
-+    ignore:
-+      - dependency-name: "*"
-+        update-types: ["version-update:semver-major"]
-```
-
-**File**: `Caddyfile` (modified, +6/-1)
-```diff
-@@ -7,7 +7,12 @@
- #       reverse_proxy openviking:{$OPENVIKING_SERVER_PORT:1933} {
- #           flush_interval -1
- #       }
--#       # tls {$OV_ACME_EMAIL}
-+#       # ECDSA P-384 site key: avoids the P-256 keys being phased out of the
-+#       # web PKI (Chrome/Edge stop trusting P-256 CA chains on 2027-03-15).
-+#       # With an ACME email: tls {$OV_ACME_EMAIL} { key_type p384 }
-+#       tls {
-+#           key_type p384
-+#       }
- #   }
- 
- :1934 {
-```
-
-**File**: `docker-compose.yml` (modified, +3/-1)
-```diff
-@@ -50,7 +50,9 @@ services:
-   # OPENVIKING_PUBLIC_BASE_URL in .env, uncomment the 80/443 port lines
-   # below, and add the caddy volumes at the bottom.
-   caddy:
--    image: caddy:2
-+    # Pinned minor so TLS termination keeps the X25519MLKEM768 hybrid
-+    # post-quantum key agreement (Caddy >= 2.10, on by default).
-+    image: caddy:2.10
-     container_name: openviking-caddy
-     restart: unless-stopped
-     ports:
-```
-
-**File**: `docs/en/guides/12-public-access.md` (modified, +40/-2)
-```diff
-@@ -72,8 +72,12 @@ as the issuer in OAuth metadata and `WWW-Authenticate` headers) and Caddy
- ```caddyfile
- {$OPENVIKING_PUBLIC_BASE_URL} {
-     reverse_proxy openviking:{$OPENVIKING_SERVER_PORT:1933}
--    # Pin ACME registration email (optional):
--    # tls {$OV_ACME_EMAIL}
-+    # ECDSA P-384 site key: avoids the P-256 keys being phased out of the
-+    # web PKI (Chrome/Edge stop trusting P-256 CA chains on 2027-03-15).
-+    # With an ACME email: tls {$OV_ACME_EMAIL} { key_type p384 }
-+    tls {
-+        key_type p384
-+    }
- }
- ```
- 
-@@ -169,6 +173,40 @@ ov.your-domain.com {
- 
- Configure an HTTPS origin with certificate validation, or a private origin tunnel. Keep direct origin access restricted to the proxy. Set `OPENVIKING_PUBLIC_BASE_URL=https://ov.your-domain.com`, forward the public host/protocol headers, and check that the proxy preserves streaming and allows your request duration and upload sizes.
- 
-+## TLS cryptography and post-quantum readiness
-+
-+The OpenViking server never terminates TLS itself; the cryptography of your public HTTPS entrypoint is decided entirely by the reverse proxy / CDN in front of it. The ecosystem began an accelerated post-quantum migration in December 2026 — two dates matter:
-+
-+- **Dec 2026**: Chrome 124+ already negotiates X25519MLKEM768 hybrid key agreement for TLS 1.3 and QUIC by default, and the enterprise opt-out is scheduled for removal in Chrome 146. The NSA recommends RSA-3072 or P-384 as minimum root-of-trust key sizes.
-+- **2027-03-15**: Chrome and Edge will **stop trusting certificate chains that contain an ECDSA P-256 CA key** — any link of the chain counts, even if the site certificate itself is valid. Affected sites show a full-page warning. About 27.5% of newly issued certificates chain through a P-256 CA, so do not assume you are unaffected.
-+
-+Two checks:
-+
-+```bash
-+# 1. Inspect the full served chain: any layer showing "id-ecPublicKey" with
-+#    "prime256v1" must be replaced with a chain that has no P-256 CA key
-+#    before 2027-03-15.
-+openssl s_client -connect ov.your-domain.com:443 -showcerts </dev/null 2>/dev/null \
-+  | awk '/BEGIN CERT/{i++} /BEGIN CERT/,/END CERT/{print > ("/tmp/ov-cert" i ".pem")}'
-+for c in /tmp/ov-cert*.pem; do
-+  echo "== $c $(openssl x509 -in "$c" -noout -subject)"
-+  openssl x509 -in "$c" -noout -text | grep -A1 "Public Key Algorithm"
-+done
-+
-+# 2. Confirm the entrypoint enables ML-KEM hybrid key agreement (mitigates
-+#    harvest-now-decrypt-later). With the bundled Compose Caddy, pinning the
-+#    image to caddy:2.10 or newer enables it by default.
-+docker exec openviking-caddy caddy version
-+#    From a browser, https://pq.cloudflareresearch.com/ shows the negotiated result.
-+```
-+
-+Notes:
-+
-+- Prefer P-384 or RSA-3072 keys for the site (leaf) certificate — the `key_type p384` line inside the `tls` block of the Caddyfile example above (`key_type` must live inside a `tls` block or the global options block, not as a bare site-block directive) — and make sure automated renewal never falls back to a P-256 chain.
-+- X25519MLKEM768 protects transport confidentiality only; it does **not** fix certificate-chain trust. Check both.
-+- P-384 is an interim option, not post-quantum protection; post-quantum certificate schemes such as Merkle Tree Certificates are expected to become available in early 2027.
-+- The agent memories and context OpenViking stores are long-lived sensitive data — exactly what harvest-now-decrypt-later attacks target. Enabling ML-KEM hybrid key agreement at the public entrypoint materially reduces that risk.
-+
- ## Telling the server its public URL
- 
- OAuth metadata and `WWW-Authenticate` headers need the public origin. The OAuth origin helper resolves it in this order (**highest to lowest**):
-```
-
-**File**: `docs/zh/guides/12-public-access.md` (modified, +37/-2)
-```diff
-@@ -68,8 +68,11 @@ OV_ACME_EMAIL=admin@your-domain.com   # 可选；推荐用于 Let's Encrypt
- ```caddyfile
- {$OPENVIKING_PUBLIC_BASE_URL} {
-     reverse_proxy openviking:{$OPENVIKING_SERVER_PORT:1933}
--    # 绑定 ACME 注册邮箱（可选）：
--    # tls {$OV_ACME_EMAIL}
-+    # 站点证书使用 ECDSA P-384 密钥，避开正被 Web PKI 淘汰的 P-256；
-+    # 需要绑定 ACME 注册邮箱时写成单行：tls {$OV_ACME_EMAIL} { key_type p384 }
-+    tls {
-+        key_type p384
-+    }
- }
- ```
- 
-@@ -165,6 +168,38 @@ ov.your-domain.com {
- 
- 配置验证证书的 HTTPS 源站或私有源站隧道，限制源站只接受代理访问。设置 `OPENVIKING_PUBLIC_BASE_URL=https://ov.your-domain.com`，转发公网 host/protocol 请求头，并核对代理能否保留流式响应、允许所需请求时长和上传大小。
- 
-+## TLS 算法与后量子（PQC）就绪检查
-+
-+OpenViking 服务端本身不终结 TLS，公网 HTTPS 的算法选择完全取决于入口处的反代 / CDN。2026 年 12 月起生态正在加速后量子迁移，两个时间点需要注意：
-+
-+- **2026-12**：Chrome 124+ 已默认使用 X25519MLKEM768 混合密钥交换（TLS 1.3 + QUIC），企业退避策略将在 Chrome 146 移除；NSA 建议根信任密钥最低 RSA-3072 或 P-384。
-+- **2027-03-15**：Chrome 与 Edge 将**停止信任证书链中含有 ECDSA P-256 CA 密钥的站点**（链上任意一层命中即受影响，与站点证书本身是否有效无关），受影响站点会看到整页警告。约 27.5% 新签发证书的链中含 P-256 CA 密钥，不能默认自己不受影响。
-+
-+两项检查：
-+
-+```bash
-+# 1. 检查完整证书链：任何一层出现 "id-ecPublicKey" + "prime256v1" 都需要在
-+#    2027-03-15 前更换证书（换到不含 P-256 CA 密钥的链）。
-+openssl s_client -connect ov.your-domain.com:443 -showcerts </dev/null 2>/dev/null \
-+  | awk '/BEGIN CERT/{i++} /BEGIN CERT/,/END CERT/{print > ("/tmp/ov-cert" i ".pem")}'
-+for c in /tmp/ov-cert*.pem; do
-+  echo "== $c $(openssl x509 -in "$c" -noout -subject)"
-+  openssl x509 -in "$c" -noout -text | grep -A1 "Public Key Algorithm"
-+done
-+
-+# 2. 确认入口启用 ML-KEM 混合密钥交换（防先存储后解密）。
-+#    Compose 自带 Caddy 时：镜像固定为 caddy:2.10 及以上即默认开启。
-+docker exec openviking-caddy caddy version
-+#    浏览器侧可直接访问 https://pq.cloudflareresearch.com/ 查看协商结果。
-+```
-+
-+要点：
-+
-+- 站点证书（leaf）建议使用 P-384 或 RSA-3072 密钥，即上方 Caddyfile 示例中 `tls` 块内的 `key_type p384`（注意 `key_type` 必须写在 `tls` 块或全局选项块内，不能作为站点块一级指令）；自动续期不要回退到 P-256 证书链。
-+- X25519MLKEM768 只解决传输层机密性，**不能**修复证书链信任问题，两者都要检查。
-+- P-384 是过渡方案而非后量子保护；Merkle Tree Certificates 等后量子证书方案预计 2027 年初起可用。
-+- OpenViking 存储的 Agent 记忆与上下文属于长生命周期敏感数据，正是"先存储、后解密"攻击的目标，公网入口开启 ML-KEM 混合密钥交换可以显著降低该风险。
-+
- ## 告诉服务端公网 URL
- 
- OAuth 元数据和 `WWW-Authenticate` 头需要包含公网 origin。OAuth 地址辅助函数的解析顺序（**优先级从高到低**）：
-```
-
-**File**: `openviking/server/account_stores/redis_client.py` (modified, +9/-0)
-```diff
-@@ -10,8 +10,11 @@
- from urllib.parse import urlparse
- 
- from openviking_cli.exceptions import InvalidArgumentError
-+from openviking_cli.utils import get_logger
- from openviking_cli.utils.config.agfs_config import RedisCacheConfig
- 
-+logger = get_logger(__name__)
-+
- 
- def _secret(value: str, env_name: str, field_name: str) -> str | None:
-     if value and env_name:
-@@ -83,6 +86,12 @@ def create_redis_client(raw_params: dict[str, object], **options: Any) -> RedisC
-         "cache.params.sentinel_password",
-     )
-     scheme = urlparse(config.endpoints[0]).scheme
-+    if scheme == "rediss" and config.tls_insecure_skip_verify:
-+        logger.info(
-+            "redis tls certificate verification disabled by config "
-+            "(tls_insecure_skip_verify=true); rediss:// connections are exposed "
-+            "to man-in-the-middle attacks"
-+        )
-     common: dict[str, Any] = {
-         "decode_responses": True,
-         "socket_connect_timeout": config.connect_timeout_ms / 1000,
-```
-
-**File**: `openviking/server/auth/plugins/oidc.py` (modified, +10/-4)
-```diff
-@@ -53,17 +53,23 @@ def _check_jwt_available() -> bool:
-     return _check_jwt_available._cached
- 
- 
--# Keep the signing algorithms supported by the previous JWK loader.
-+# Signing algorithms accepted from the IdP's JWKS. RS*/ES* cover today's
-+# enterprise IdPs; PS* and EdDSA were added for the 2026-12 post-quantum
-+# migration (IdPs rotating signing keys off ECDSA P-256; Chrome/Edge stop
-+# trusting P-256 CA chains on 2027-03-15). Symmetric HS* was removed: a
-+# public JWKS endpoint should not carry shared secrets, and accepting oct
-+# keys there only widens the misconfiguration surface.
- _SUPPORTED_ALGORITHMS = (
-     "RS256",
-     "RS384",
-     "RS512",
-+    "PS256",
-+    "PS384",
-+    "PS512",
-     "ES256",
-     "ES384",
-     "ES512",
--    "HS256",
--    "HS384",
--    "HS512",
-+    "EdDSA",
- )
- 
- _DISCOVERY_PATH = "/.well-known/openid-configuration"
-```
-
-**File**: `tests/server/test_identity_auth.py` (modified, +10/-8)
-```diff
-@@ -505,13 +505,17 @@ async def test_builtin_external_mapping_preserves_identity_and_user_role(
-     config.identity.role.value = "root"
- 
-     if mode == "oidc":
--        import base64
-         import time
- 
-         jwt = pytest.importorskip("jwt", minversion="2.15.1")
-+
-+        from cryptography.hazmat.primitives.asymmetric import rsa
-+
-         assert oidc_module._check_jwt_available()
-         plugin = oidc_module.OIDCAuthPlugin()
--        secret = b"oidc-identity-mapping-test-secret"
-+        signing_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
-+        public_jwk = jwt.algorithms.RSAAlgorithm.to_jwk(signing_key.public_key(), as_dict=True)
-+        public_jwk.update(alg="RS256", kid="test")
-         claims = {
-             "iss": config.issuer,
-             "aud": config.audience,
-@@ -528,14 +532,12 @@ async def test_builtin_external_mapping_preserves_identity_and_user_role(
-             config.identity.account_id.normalize = "lowercase"
-             config.identity.user_id.claim = "https://openviking.example/user_id"
-             expected = ("team", "Alice")
--        token = jwt.encode(claims, secret, algorithm="HS256", headers={"kid": "test"})
-+        token = jwt.encode(claims, signing_key, algorithm="RS256", headers={"kid": "test"})
-         headers = [(b"authorization", f"Bearer {token}".encode())]
-         server_config = SimpleNamespace(oidc=config)
-         plugin.validate_config(server_config)
-         await plugin.initialize(None, None, server_config)
--        plugin._jwks["test"] = jwt.PyJWK.from_dict(
--            {"kty": "oct", "k": base64.urlsafe_b64encode(secret).decode(), "alg": "HS256"}
--        )
-+        plugin._jwks["test"] = jwt.PyJWK.from_dict(public_jwk)
- 
-         # Validly signed tokens must not acquire another identity through
-         # implicit character replacement, including after an explicit mapping.
-@@ -550,8 +552,8 @@ async def test_builtin_external_mapping_preserves_identity_and_user_role(
-         for changes, field in invalid_claims:
-             invalid_token = jwt.encode(
-                 {**claims, **changes},
--                secret,
--                algorithm="HS256",
-+                signing_key,
-+                algorithm="RS256",
-                 headers={"kid": "test"},
+     @staticmethod
+-    def _warn(payload: dict, attempt: int, error: Exception) -> None:
+-        """Log the first failure and exponentially spaced repeats without raw errors."""
+-        if attempt == 0 or attempt & (attempt - 1) == 0:
+-            logger.info(
+-                "Compile target tag retry attempt=%d error_type=%s",
++    def _warn(payload: dict, attempt: int, error: Exception, stage: str) -> None:
++        """Log retryable failures without a stack; only terminal failures carry one."""
++        if attempt <= 3 or attempt & (attempt - 1) == 0:
++            logger.warning(
++                "Compile target tag retry attempt=%d stage=%s error_type=%s",
+                 attempt + 1,
++                stage,
+                 type(error).__name__,
+                 extra=safe_log_fields({"task_id": payload.get("task_id")}),
              )
-             request = await make_request(
++
++    @staticmethod
++    def _log_terminal(payload: dict, error: Exception | None, stage: str) -> None:
++        """Log the one terminal failure with a safe stack."""
++        logger.error(
++            "Compile target tag terminal failure stage=%s error_type=%s",
++        
+```
+
+**File**: `tests/storage/test_content_write_processor.py` (modified, +47/-2)
+```diff
+@@ -5,13 +5,15 @@
+ 
+ from openviking.server.identity import RequestContext, Role
+ from openviking.service import fs_service as fs_module
++from openviking.service.fs_service import FSService
+ from openviking.service.task_store import PersistentTaskStore
+ from openviking.service.task_tracker import TaskTracker, set_task_tracker
+ from openviking.storage.errors import LockAcquisitionError
+ from openviking.storage.queuefs import compile_target_tag_processor as tag_module
+ from openviking.storage.queuefs.content_write_msg import ContentWriteMsg
+ from openviking.storage.queuefs.content_write_processor import ContentWriteProcessor
+ from openviking.storage.queuefs.process_result import ProcessOutcome
++from openviking_cli.exceptions import InvalidArgumentError
+ from openviking_cli.session.user_id import UserIdentifier
+ from tests.test_task_tracker import _FakeAgfs
+ 
+@@ -107,17 +109,60 @@ async def test_compile_tag_retry_preserves_work_and_progress(monkeypatch, pendin
+         "last_index_enqueue": 42,
+     }
+     if isinstance(pending, LockAcquisitionError):
+-        payload.update(retry_count=512, lock_retry_count=500)
++        payload.update(retry_count=2)
+     result = await tag_module.CompileTargetTagProcessor(fs).on_dequeue(payload)
+     assert result.outcome is ProcessOutcome.REQUEUED
+     retry = manager.enqueue.await_args.args[1]
+     assert retry == {**payload, "retry_count": payload.get("retry_count", 0) + 1}
+-    tag_module.sleep.assert_awaited_once_with(60.0 if "retry_count" in payload else 5.0)
++    tag_module.sleep.assert_awaited_once_with(10.0 if "retry_count" in payload else 5.0)
+     result = await tag_module.CompileTargetTagProcessor(fs).on_dequeue(retry)
+     assert result.outcome is ProcessOutcome.SUCCESS
+     manager.enqueue.assert_awaited_once()
+ 
+ 
++@pytest.mark.parametrize(
++    "error,retry_count,outcome,needle",
++    [
++        (InvalidArgumentError("Directory summary is empty"), 0, ProcessOutcome.FAILED, "empty"),
++        (OSError("store offline"), tag_module.MAX_RETRY_ATTEMPTS - 1, ProcessOutcome.FAILED, "limit"),
++        (LockAcquisitionError("busy"), tag_module.MAX_RETRY_ATTEMPTS + 10, ProcessOutcome.REQUEUED, None),
++    ],
++)
++async def test_compile_tag_failure_policy(monkeypatch, error, retry_count, outcome, needle):
++    """Business errors fail, other transient errors are bounded, locks keep waiting."""
++    fs = SimpleNamespace(finalize_compile_directories=AsyncMock(side_effect=error))
++    manager = SimpleNamespace(enqueue=AsyncMock())
++    monkeypatch.setattr(tag_module, "get_queue_manager", lambda: manager)
++    monkeypatch.setattr(tag_module, "sleep", AsyncMock())
++    payload = {
++        "uri": "viking://resources/output", "account_id": "account", "user_id": "user",
++        "task_id": "tag-task", "_task_work_id": "tag-work", "retry_count": retry_count,
++    }
++    result = await tag_module.CompileTargetTagProcessor(fs).on_dequeue(payload)
++    assert result.outcome is outcome
++    if needle:
++        assert needle in result.error
++        manager.enqueue.assert_not_awaited()
++    else:
++        assert manager.enqueue.await_args.args[1]["retry_count"] == retry_count + 1
++
++
++async def test_finalize_regenerates_empty_abstract():
++    agfs = SimpleNamespace(pathlock_acquire_tree=AsyncMock(return_value={}), pathlock_release=AsyncMock())
++    vfs = SimpleNamespace(
++        stat_raw=AsyncMock(return_value={"isDir": True}), _ensure_access=AsyncMock(),
++        _async_agfs=agfs, _uri_to_path=lambda *a, **k: "/p", write_file=AsyncMock(),
++        read_file=AsyncMock(side_effect=["---\ndirectory: viking://resources/out/\n---\n", FileNotFoundError()]),
++    )
++    svc = SimpleNamespace(
++        _ensure_initialized=lambda: vfs, _reject_storage_internal_target=lambda u: None,
++        _directory_index_records=AsyncMock(side_effect=RuntimeError("stop")),
++    )
++    with pytest.raises(RuntimeError, match="stop"):
++        await FSService.finalize_compile_directories(svc, "viking://resources/out", _ctx(), progress={})
++    assert "compile generated folder" in vfs.write_file.await_args.args[1]
++
++
+ async def test_compile_tag_requeues_and_reacquires_stale_lease(monkeypatch):
+     stale = ValueError("invalid lock request: owned lease capability does not match ref 'old'")
+     scope = [{"path": "/local/_system/compile_locks/account/output", "kind": "tree"}]
 ```
 
 ---
 
-### Incident Patch 3: `21de2a6c` (2026-12-07)
-**Commit Message**: fix(memory,content): unify whitespace URIs to underscores and auto-rename on edit (#8839)
+### Incident Patch 3: `840e997d` (2026-12-10)
+**Commit Message**: fix(retrieval): count recall requests for dedup cooldown (#8925)
 
-* fix(content): keep existing whitespace path segments literal on write
+* fix(retrieval): count recall requests for dedup cooldown
 
-* fix(memory,content): unify whitespace URIs to underscores and auto-rename on edit
+Signed-off-by: wangshun <[REDACTED_EMAIL]>
 
-* fix(memory,content): seal ACL probe, single-lock rename, and consolidation migration
+* fix(retrieval): cool dedup_turns over the next N recalls
 
-* test(memory,content): prune added whitespace tests into existing contract tests
+Follow-up on the recall-counter clock:
 
-* refactor(memory,content): narrow whitespace handling to underscore normalization and auto-rename on edit
-
-* refactor(memory): unify whitespace URIs to underscores without auto-rename
+- cooled_uris compares with <=, so dedup_turns=N skips a served URI on
+  the next N recalls (dedup_turns=1 had no effect before).
+- Drop the message-count seed: the clock is the stored updated_turn + 1,
+  or 1 when the ledger is missing or unreadable. An existing ledger keeps
+  counting up from its stored value, so upgrading keeps its cooldowns.
+- record() skips the write when nothing was served and the ledger holds
+  no entries, so cold sessions write no file and an empty recall after a
+  failed read cannot wipe the ledger.
+- Replace the fake-filesystem pipeline test with N+1 boundary checks in
+  the AGFS round-trip test, parametrized over dedup_turns 1 and 5.
+- Docs: the window counts recalls (one per user prompt in the shared
+  flow); drop the capture-off limit that no longer applies.
 
 ---------
 
-Co-authored-by: qin-ctx <[REDACTED_EMAIL]>
+Signed-off-by: wangshun <[REDACTED_EMAIL]>
+Co-authored-by: Zhengxiao Wu <[REDACTED_EMAIL]>
 
-**File**: `openviking/session/memory/utils/uri.py` (modified, +3/-3)
+**File**: `docs/en/agent-integrations/16-capability-reference.md` (modified, +1/-2)
 ```diff
-@@ -73,9 +73,9 @@ def _split_safe_extension(segment: str) -> tuple[str, str]:
+@@ -244,8 +244,7 @@ The server handles a session ID in two ways:
+ Cross-turn deduplication (`dedup_turns`):
  
+ - The server default in context mode is **0**, which disables it. The shared flow sends 5 (`recallDedupTurns`). A direct API caller must send `dedup_turns` itself; a session ID alone does not turn deduplication on.
+-- The window counts messages, not conversation rounds. When both user and assistant messages are captured, 5 covers about two rounds.
+-- With automatic capture off and recall on, the message count never moves, so a memory already injected stays suppressed for the rest of the session. Set `OPENVIKING_RECALL_DEDUP_TURNS=0` to turn deduplication off.
++- The window counts recalls on the session, not messages. The shared flow recalls once per user prompt, so 5 skips a served memory for the next five prompts, however many messages each turn appends and whether or not automatic capture is on. Set `OPENVIKING_RECALL_DEDUP_TURNS=0` to turn deduplication off.
+ - OpenClaw now uses the shared flow from `before_prompt_build`, with the same cross-turn deduplication. It caches the accepted block for retries of that prompt. Counterpart hosts include the current peer in recall cache and duplicate-prompt keys, so identical prompts from different senders are queried separately.
  
- def _portable_uri_segment(segment: str) -> str:
--    """Rewrite one non-portable segment without collapsing distinct logical names."""
-+    """Rewrite one segment so it is portable and free of whitespace."""
-     if _is_portable_uri_segment(segment):
--        return segment
-+        return re.sub(r"\s+", "_", segment)
- 
-     digest = hashlib.sha256(segment.encode("utf-8", errors="surrogatepass")).hexdigest()
-     suffix = f"{_PORTABLE_SEGMENT_MARKER}{digest[:_PORTABLE_SEGMENT_HASH_LENGTH]}"
-@@ -98,7 +98,7 @@ def _portable_uri_segment(segment: str) -> str:
- 
-     stem, extension = _split_safe_extension(cleaned)
-     stem = stem.rstrip(" .") or "_"
--    return f"{stem}{suffix}{extension}"
-+    return re.sub(r"\s+", "_", f"{stem}{suffix}{extension}")
- 
- 
- def _render_portable_uri_template(
+ <a id="_3-2-2-decision-matrix"></a>
 ```
 
-**File**: `tests/session/memory/test_memory_utils.py` (modified, +2/-2)
+**File**: `docs/en/api/06-retrieval.md` (modified, +1/-1)
 ```diff
-@@ -53,7 +53,7 @@ def test_generate_uri_preferences(self):
-             user_space="default",
+@@ -740,7 +740,7 @@ Injecting context every turn used to mean searching per type, reading each hit b
+ | `quotas` | object | None | Per-bucket first-pass limits whose sum caps the candidates; slots a bucket leaves unused go to the best remaining hits of the other buckets, and `0` turns a bucket off. Keys are `events`/`entities`/`preferences`/`experiences`/`resources`/`skills`. Explicit quotas ignore `limit` |
+ | `purpose` | `chat` \| `coding` | None | Enables six-domain bucket sampling with the preset quotas below. Applies only when `quotas` is not given |
+ | `detail` | `abstract` \| `overview` \| `full` \| object | None | Requests one starting/maximum tier for every entry. Entries whose requested tier is unavailable or does not fit step down instead of being truncated. Omitted, each category takes its default tier (below). Also accepts a per-category object such as `{"events":"overview","preferences":"abstract"}`; categories left out keep their default. `"auto"` is a deprecated spelling and behaves as if omitted |
+-| `dedup_turns` | int | 0 | Cooldown window in turns; needs `session_id`. Ledger lives at `{session_uri}/.recall_log.json` |
++| `dedup_turns` | int | 0 | Cooldown window counted in recalls on the session (the shared flow recalls once per user prompt): a URI served by one recall is skipped by the next N; needs `session_id`. Ledger lives at `{session_uri}/.recall_log.json` |
+ | `exclude_uris` | string[] | [] | Stateless dedup fallback, up to 200 entries, unioned with `dedup_turns`. A directory URI excludes its whole subtree, so echo a served directory as its `.abstract.md` and `.overview.md` URIs to exclude just that node; `dedup_turns` cools served URIs exactly |
+ | `peer_scope` | `actor` \| `all` | `all` | `actor` excludes other peers while keeping global, self-owned and current-actor content |
+ | `other_peer_penalty` | number \| object | per-category defaults | Score penalty applied to other-peer hits |
+```
+
+**File**: `docs/zh/agent-integrations/16-capability-reference.md` (modified, +1/-2)
+```diff
+@@ -244,8 +244,7 @@ Hermes 目录插件使用当前 profile 的 `config.yaml` 中的 `mcp_servers.op
+ 跨轮去重（`dedup_turns`）：
+ 
+ - 服务端在 context 模式下的默认值是 **0**，即关闭。共享流程发送 5（`recallDedupTurns`）。直接调用 API 时必须自己发送 `dedup_turns`，只带会话 ID 不会开启去重。
+-- 窗口按消息条数计算，不按对话轮。同时捕获用户和助手消息时，5 大约覆盖两轮。
+-- 关闭自动捕获但开启召回时，消息数不会增长，已注入过的记忆会在整个会话里一直被抑制。设置 `OPENVIKING_RECALL_DEDUP_TURNS=0` 可以关闭去重。
++- 窗口按该会话的召回次数计算，不按消息条数。共享流程每次用户提问召回一次，所以 5 表示已注入的记忆在接下来五次提问中跳过，与每轮追加多少条消息、是否开启自动捕获都无关。设置 `OPENVIKING_RECALL_DEDUP_TURNS=0` 可以关闭去重。
+ - OpenClaw 现在从 `before_prompt_build` 调用共享流程，使用相同的跨轮去重，并为本轮重试缓存已接纳的上下文块。聊天对象类型的宿主将当前 peer 纳入召回缓存和重复提问判定，不同发送者的相同提问会分别查询。
+ 
+ <a id="_3-2-2-decision-matrix"></a>
+```
+
+**File**: `docs/zh/api/06-retrieval.md` (modified, +1/-1)
+```diff
+@@ -740,7 +740,7 @@ Agent 插件每轮注入上下文时，过去需要按类型逐个检索、再
+ | `quotas` | object | None | 各桶首轮条数上限，总和即候选上限；某个桶用不满的名额会让给其他桶剩余的最佳命中，`0` 表示关闭该桶。键取 `events`/`entities`/`preferences`/`experiences`/`resources`/`skills`。显式传入后忽略 `limit` |
+ | `purpose` | `chat` \| `coding` | None | 按下表的分类配额启用六域分桶采样；仅在未显式传 `quotas` 时生效 |
+ | `detail` | `abstract` \| `overview` \| `full` \| object | None | 为每条结果请求同一个起始档和最高档；请求档不可用或装不进预算时仍逐档退档而不截断。省略时按类别取默认档（见下）。也可传按类别的对象，如 `{"events":"overview","preferences":"abstract"}`，未列出的类别仍取默认档。`"auto"` 是已废弃的写法，等价于省略 |
+-| `dedup_turns` | int | 0 | 跨轮冷却轮数，需要 `session_id`；账本存在 `{session_uri}/.recall_log.json` |
++| `dedup_turns` | int | 0 | 冷却窗口，按该会话的召回次数计算（共享流程每次用户提问召回一次）：某次召回返回的 URI 在接下来 N 次召回中跳过；需要 `session_id`；账本存在 `{session_uri}/.recall_log.json` |
+ | `exclude_uris` | string[] | [] | 无状态去重兜底，最多 200 条，与 `dedup_turns` 取并集。目录 URI 会排除整棵子树；只想排除已返回的目录节点本身时，回传它的 `.abstract.md` 和 `.overview.md` URI；`dedup_turns` 只冷却原样返回过的 URI |
+ | `peer_scope` | `actor` \| `all` | `all` | `actor` 排除其他 peer，但仍保留全局、User 自有和当前 Actor Peer 内容 |
+ | `other_peer_penalty` | number \| object | 按类型默认值 | 对其他 peer 结果施加的分数折损 |
+```
+
+**File**: `openviking/retrieve/context_assembler/ledger.py` (modified, +23/-23)
+```diff
+@@ -25,34 +25,22 @@
+ MAX_LEDGER_URIS = 500
+ 
+ 
+-def _record_turn(record: Any) -> Optional[int]:
+-    """Turn a stored record was written at, or ``None`` when it is unusable.
++def _record_turn(record: Any, key: str = "turn") -> Optional[int]:
++    """Turn stored under ``key`` in a record, or ``None`` when it is unusable.
+ 
+     The ledger is a file on disk: a half-written or hand-edited record must
+     degrade to "no dedup for that URI", never fail the request that reads it.
+     """
+     if not isinstance(record, dict):
+         return None
+     try:
+-        return int(record.get("turn", 0))
++        return int(record.get(key, 0))
+     except (TypeError, ValueError):
+         return None
+ 
+ 
+-def _resolve_turn(session: Any) -> int:
+-    """Monotonic message counter used as the turn clock."""
+-    meta = getattr(session, "meta", None)
+-    total = getattr(meta, "total_message_count", None) if meta is not None else None
+-    live = len(getattr(session, "messages", None) or [])
+-    try:
+-        total_int = int(total) if total is not None else 0
+-    except (TypeError, ValueError):
+-        total_int = 0
+-    return max(total_int, live)
+-
+-
+ class RecallLedger:
+-    """Turn-distance cooldown over URIs already served in this session."""
++    """Recall-distance cooldown over URIs already served in this session."""
+ 
+     def __init__(
+         self,
+@@ -94,7 +82,7 @@ async def load(
+             service=service,
+             ctx=ctx,
+             session_uri=session_uri,
+-            turn=_resolve_turn(session),
++            turn=0,
+             dedup_turns=dedup_turns,
          )
+         try:
+@@ -117,6 +105,8 @@ async def load(
+             )
+             ledger._data = {}
+             ledger.status = "new"
++        # The clock counts recalls: each one runs one past the last persisted.
++        ledger._turn = (_record_turn(ledger._data, "updated_turn") or 0) + 1
+         return ledger
  
--        assert uri == "viking://user/default/memories/preferences/Python code style.md"
-+        assert uri == "viking://user/default/memories/preferences/Python_code_style.md"
+     @property
+@@ -128,27 +118,37 @@ def _entries(self) -> Dict[str, Any]:
+         return entries if isinstance(entries, dict) else {}
  
-     def test_generate_uri_tools(self):
-         """Test generating URI for tools memory type."""
-@@ -190,7 +190,7 @@ def test_generate_uri_keeps_colliding_windows_names_distinct(self):
-         ("name", "expected_filename"),
-         [
-             ("CON.md", "_CON~ov~ab20d2f97c036c47.md"),
--            ("bad:name.md", "bad_name~ov~a5895459cfd9b57c.md"),
-+            ("bad name:1.md", "bad_name_1~ov~f4b8074ec7c0fc80.md"),
-         ],
-     )
-     def test_generate_uri_rewrites_other_windows_invalid_names_and_keeps_extension(
+     def cooled_uris(self) -> Set[str]:
+-        """URIs served within the last ``dedup_turns`` turns."""
++        """URIs served by any of the previous ``dedup_turns`` recalls."""
+         cooled: Set[str] = set()
+         for uri, record in self._entries().items():
+             served_turn = _record_turn(record)
+             if served_turn is None or served_turn > self._turn:
+-                # Archive rotation reset the clock; treat the record as expired.
++                # Only corrupt data puts a record ahead of the clock; treat it as expired.
+                 continue
+             if record.get("detail") == "uri":
+                 # A bare URI carried no content, so the next turn is free to
+                 # serve it again — the entry lost to budget pressure, not to
+                 # the reader having already seen it.
+                 continue
+-            if self._turn - served_turn < self._dedup_turns:
++            if self._turn - served_turn <= self._dedup_turns:
+                 cooled.add(str(uri))
+         return cooled
+ 
+     async def record(self, entries: Iterable[Any]) -> None:
+-        """Upsert served URIs at the current turn; failures are non-fatal."""
++        """Persist the current recall turn and any served URIs.
++
++        Every recall calls this, even one that served nothing, so the clock
++        advances once per request instead of once per appended message.
++        Failures are non-fatal.
++        """
+         viking_fs = getattr(self._service, "viking_fs", None)
+         if viking_fs is None:
+             return
++        entries = list(entries)
++        if not entries and not self._entries():
++            # Nothing to cool: skip the write, so a cold session creates no file
++            # and an empty recall after a failed read cannot wipe the ledger.
++            return
+         stored = dict(self._entries())
+         for entry in entries:
+             uri = str(getattr(entry, "uri", "") or "")
+@@ -158,8 +158,8 @@ async def record(self, entries: Iterable[Any]) -> None:
+ 
+         keep_from = self._turn - (self._dedup_turns * 4)
+         turns = {uri: _record_turn(record) for uri, record in stored.items()}
+-        # A record ahead of the clock survived an archive rotation and can never
+-        # expire on its own; drop it here rather than let it hold a slot.
++        # A record ahead of the clock (only corrupt data) can never expire on its
++        # own; drop it here rather than let it hold a slot.
+         pruned = {
+             uri: record
+             for uri, record in stored.items()
 ```
 
-**File**: `tests/session/memory/test_streaming_memory_updater.py` (modified, +1/-1)
+**File**: `openviking/retrieve/context_assembler/pipeline.py` (modified, +3/-2)
 ```diff
-@@ -1253,7 +1253,7 @@ def test_enforce_merge_group_reapplies_portable_uri_without_changing_memory_name
-     )
+@@ -240,9 +240,10 @@ async def assemble_context(
+     # A digest that reports no relevant memory blanks the block, so this turn
+     # served nothing: recording those URIs would cool them for `dedup_turns`
+     # turns without the reader ever having seen them, and hold them back from
+-    # the later turn they are relevant to.
++    # the later turn they are relevant to. The ledger still records the empty
++    # turn so its recall clock advances.
+     served = plan.entries if rewrite_status != "no_relevant" else []
+-    if ledger and served:
++    if ledger:
+         try:
+             await ledger.record(served)
+         except Exception as exc:
+```
+
+**File**: `tests/server/test_api_search_context.py` (modified, +17/-4)
+```diff
+@@ -308,10 +308,12 @@ async def fake_find(**kwargs):
+     assert by_uri[directory_uri]["text"] == "Entities directory: projects, people and software."
  
-     assert op.memory_fields["note_name"] == "Desktop /new"
--    assert op.uris == ["viking://user/u/peers/conv-42/memories/notes/Desktop _new.md"]
-+    assert op.uris == ["viking://user/u/peers/conv-42/memories/notes/Desktop__new.md"]
+ 
++@pytest.mark.parametrize("dedup_turns", [1, 5])
+ async def test_context_mode_dedup_ledger_round_trips_through_agfs(
+     client: httpx.AsyncClient,
+     service,
+     monkeypatch,
++    dedup_turns,
+ ):
+     file_uri = "viking://user/default/memories/events/repeat.md"
+     ctx = RequestContext(user=UserIdentifier.the_default_user("default"), role=Role.ROOT)
+@@ -328,7 +330,7 @@ async def fake_find(**kwargs):
+         "query": "repeat",
+         "mode": "context",
+         "session_id": session_id,
+-        "dedup_turns": 3,
++        "dedup_turns": dedup_turns,
+         "query_expansion": "off",
+     }
+ 
+@@ -339,9 +341,20 @@ async def fake_find(**kwargs):
+     ledger = json.loads(await service.viking_fs.read_file(ledger_uri, ctx=ctx))
+     assert file_uri in ledger["entries"]
+ 
+-    second = await client.post("/api/v1/search/search", json=payload)
+-    assert second.json()["result"]["entries"] == []
+-    assert second.json()["result"]["stats"]["dedup"]["cooled"] == 1
++    # The window counts recalls, not messages: a turn appending many messages
++    # keeps the URI cooled for the next N recalls, and recall N+1 serves it again.
++    for _ in range(dedup_turns):
++        for i in range(6):
++            await client.post(
++                f"/api/v1/sessions/{session_id}/messages",
++                json={"role": "user", "content": f"tool output {i}"},
++            )
++        cooled = await client.post("/api/v1/search/search", json=payload)
++        assert cooled.json()["result"]["entries"] == []
++        assert cooled.json()["result"]["stats"]["dedup"]["cooled"] == 1
++
++    again = await client.post("/api/v1/search/search", json=payload)
++    assert [entry["uri"] for entry in again.json()["result"]["entries"]] == [file_uri]
  
  
- def test_enforce_merge_group_self_scope_removes_peer_id():
+ async def test_context_mode_first_recall_materializes_session_and_records_ledger(
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9065** (2026-12-08): test(superagent): expect DSH among worker runtimes, as #9046 made it (@ZaynJarvis)
-- **PR #9064** (closed): test(superagent): expect DSH among the worker runtimes (@zrwangems)
-- **PR #9063** (2026-12-08): test(ovpack): 精简 #8895 --fix 单测至既有契约测试 (@qin-ptr)
-- **PR #9061** (2026-12-08): feat(superagent): start, stop, restart and upgrade an instance from the console, and read its log (@ZaynJarvis)
-- **PR #9060** (2026-12-08): refactor(logging): 统一在安全过滤器保留脱敏异常骨架并移除手工 startup_stage (@qin-ctx)
-- **PR #9059** (closed): feat(superagent): approve mail drafts, answer and stop tasks from the console (@ZaynJarvis)
+- **PR #9297** (closed): feat(tags): preserve case and allow equals in values (@zhoujh01)
+- **PR #9281** (closed): fix(localfs): treat ENOTDIR as absent when reading a file path component (@xixi-box)
+- **PR #9276** (2026-12-11): fix(localfs): preserve directory read errors and parallelize listings (@baojun-zhang)
+- **PR #9275** (2026-12-11): refactor(tasks): remove legacy in-memory delivery guards (@runyunzhou)
+- **PR #9271** (2026-12-11): perf(localfs): remove redundant metadata check from file reads (@baojun-zhang)
+- **PR #9269** (2026-12-11): feat(grep): 在搜索匹配结果中返回完整文件大小 (@hezhang-1216)
 
 ---
 
@@ -2304,72 +1994,66 @@ Co-authored-by: qin-ctx <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. compile): own scheduled tasks, allow add-resource into output dirs, and clarify 
+## X. localfs): preserve directory read errors and parallelize listings
 
 **RULE**:
-When implementing operations in `crates/ragfs/src/global_policy/frontmatter.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/ragfs/src/plugins/localfs/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `681aff6b`: compile): own scheduled tasks, allow add-resource into output dirs, and clarify global policy errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `435740bf`: localfs): preserve directory read errors and parallelize listings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ragfs/src/global_policy/frontmatter.rs`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ragfs/src/plugins/localfs/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-                return Err(GlobalPolicyError::invalid(format!(
-                    "policy field {} is not allowed; allowed fields are type, schema_version, default and rules",
-                    quoted(&key)
-                )));
-    let policy_type = match type_value.ok_or_else(missing_fields)? {
-        StrictValue::Str(value) => value,
-        other => {
-            return Err(GlobalPolicyError::invalid(format!(
-                "policy field \"type\" must be a string, got {}",
-                yaml_type_name(&other)
-            )));
-        }
-    };
-        return Err(GlobalPolicyError::invalid(format!(
-            "invalid policy type: expected {POLICY_TYPE:?}, got {}",
-            quoted(&policy_type)
-        )));
-    let default_text = expect_string(default_value.ok_or_else(missing_fields)?, "default")?;
-    let default = PolicyEffect::parse(&default_text).ok_or_else(|| {
-        GlobalPolicyError::invalid(format!(
-            "policy default must be \"allow\" or \"deny\", got {}",
-            quoted(&default_text)
-        ))
-    })?;
-        other => {
-            return Err(GlobalPolicyError::invalid(format!(
-                "policy rules must be a list, got {}",
-          
+use futures::{StreamExt, TryStreamExt};
+use std::sync::{Arc, LazyLock, Mutex};
+use tokio::sync::Semaphore;
+const SERIAL_METADATA_THRESHOLD: usize = 4;
+const METADATA_IO_BUDGET: usize = 64;
+static METADATA_IO: LazyLock<Arc<Semaphore>> =
+    LazyLock::new(|| Arc::new(Semaphore::new(METADATA_IO_BUDGET)));
+
+/// Hold completed small listings or entries awaiting parallel metadata reads.
+enum DirectoryListing {
+    Ready(Vec<FileInfo>),
+    Pending(Vec<io::Result<fs::DirEntry>>),
+}
+
+    /// Return target file information for `entry`, or None if its target disappeared.
+    fn read_entry_info(entry: fs::DirEntry) -> Result<Option<FileInfo>> {
+        Ok(Self::read_entry_metadata(&entry)?.map(|metadata| FileInfo::new(
+            entry.file_name().to_string_lossy().to_string(),
+            metadata.len(),
+            if metadata.is_dir() { 0o755 } else { 0o644 },
+            metadata.modified().unwrap_or(std::time::SystemTime::UNIX_EPOCH),
+            metadata.is_dir(),
+        )))
+    }
+
+        if matches!(error.kind(), ErrorKind::NotFound | ErrorKind::NotADirectory) {
+        if error.kind() == ErrorKind::IsADirectory {
+    /// Run blocking local filesystem work on Tokio's shared blocking
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-                return Err(GlobalPolicyError::invalid(
-                    "policy fields must be type, schema_version, default and rules",
-                ));
-    let policy_type = expect_string(type_value.ok_or_else(missing_fields)?, "type")?;
-        return Err(GlobalPolicyError::invalid("invalid policy type"));
-    let default = PolicyEffect::parse(&expect_string(
-        default_value.ok_or_else(missing_fields)?,
-        "default",
-    )?)
-    .ok_or_else(|| GlobalPolicyError::invalid("policy requires an allow/deny default"))?;
-        _ => {
-            return Err(GlobalPolicyError::invalid("policy requires a rules list"));
-        _ => Err(GlobalPolicyError::invalid(
-            "policy schema_version must be an integer",
-        )),
+use std::sync::{Arc, Mutex};
+        if error.kind() == std::io::ErrorKind::NotFound {
+        if error.kind() == std::io::ErrorKind::IsADirectory {
+    /// Run blocking local filesystem work on a dedicated thread.
+        let data = fs::read(&local_path).map_err(|e| Self::map_error(path, e))?;
+        let entries = Self::run_blocking_fs(move || {
+            // Check if directory exists
+            if !local_path.exists() {
+                ret
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `681aff6b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `435740bf` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
