@@ -35,8 +35,8 @@
     "sourceUrl": "https://huggingface.co/Bingsu/adetailer",
     "sourceVersion": "hf-bingsu-adetailer",
     "license": "Open-Source",
-    "contentHash": "49c25e51c31d0ee06125da5cbf6414f3dae90cfe4b51bc23fff147504baf3ed1",
-    "lastHarvestedAt": "2026-12-11T06:52:38.769Z",
+    "contentHash": "fce1071965b45e6d5426aed30adbffba01a730b7162ce130f5a489c7aa252187",
+    "lastHarvestedAt": "2026-12-12T08:27:26.912Z",
     "learningId": "learn-huggingface-bingsu-adetailer"
   },
   "hf-lilylilith-qi_2.1_anyangle": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "241dc182",
+    "sourceVersion": "129ce10c",
     "license": "NOASSERTION",
-    "contentHash": "0e8c7342fa0e522e021ea77520272599e007e5d5bb02d33689f94c6e9674a341",
-    "lastHarvestedAt": "2026-12-12T02:46:32.522Z",
+    "contentHash": "9a67a27e171ae4aa9fb45831aa6db4dd859e858736e5079663722e9b395a17e1",
+    "lastHarvestedAt": "2026-12-12T08:26:12.683Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -6213,10 +6213,10 @@
     "repository": "linkerd/linkerd2",
     "platform": "github",
     "sourceUrl": "https://github.com/linkerd/linkerd2",
-    "sourceVersion": "07f8aa09",
+    "sourceVersion": "106cccd0",
     "license": "Apache-2.0",
-    "contentHash": "310ec1bc7dbe132ca37bb76d82c3dcf1665217496d53334aa23c7a863b088cfc",
-    "lastHarvestedAt": "2026-12-10T13:28:25.527Z",
+    "contentHash": "921ce09d0c6cfb9ebc2ef8e6b715733257eb2e755dbc1af5a7735e47365b0538",
+    "lastHarvestedAt": "2026-12-12T08:27:42.917Z",
     "learningId": "learn-github-linkerd-linkerd2"
   },
   "libsql-libsql": {

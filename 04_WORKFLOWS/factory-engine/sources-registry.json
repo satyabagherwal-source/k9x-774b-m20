@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T08:10:12.681Z",
-    "lastVerified": "2026-12-12T08:10:12.681Z",
+    "lastChecked": "2026-12-12T08:27:47.838Z",
+    "lastVerified": "2026-12-12T08:27:47.838Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -193,9 +193,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-12T07:31:21.461Z",
+    "lastChecked": "2026-12-12T08:26:07.258Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-12T07:31:21.461Z"
+    "lastVerified": "2026-12-12T08:26:07.258Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1085,14 +1085,14 @@
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T02:46:30.692Z",
-    "lastVerified": "2026-12-12T02:46:30.692Z",
+    "lastChecked": "2026-12-12T08:26:06.124Z",
+    "lastVerified": "2026-12-12T08:26:06.124Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "0e8c7342fa0e522e021ea77520272599e007e5d5bb02d33689f94c6e9674a341",
+    "contentHash": "9a67a27e171ae4aa9fb45831aa6db4dd859e858736e5079663722e9b395a17e1",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6150,5 +6150,60 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "ynqa-jnv": {
+    "name": "jnv",
+    "officialUrl": "https://github.com/ynqa/jnv",
+    "lastChecked": "2026-12-12T08:25:52.236Z",
+    "revisionIdentifier": "9871ba34",
+    "lastVerified": "2026-12-12T08:25:52.236Z"
+  },
+  "hf-bingsu-adetailer": {
+    "name": "Bingsu/adetailer",
+    "officialUrl": "https://huggingface.co/Bingsu/adetailer",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T08:25:54.799Z",
+    "lastVerified": "2026-12-12T08:25:54.799Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-bingsu-adetailer",
+    "contentHash": "fce1071965b45e6d5426aed30adbffba01a730b7162ce130f5a489c7aa252187",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "iconoir-icons-iconoir": {
+    "name": "iconoir",
+    "officialUrl": "https://github.com/iconoir-icons/iconoir",
+    "lastChecked": "2026-12-12T08:25:57.260Z",
+    "revisionIdentifier": "39834e3f",
+    "lastVerified": "2026-12-12T08:25:57.260Z"
+  },
+  "linkerd-linkerd2": {
+    "name": "linkerd/linkerd2",
+    "officialUrl": "https://github.com/linkerd/linkerd2",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-12T08:26:06.542Z",
+    "lastVerified": "2026-12-12T08:26:06.542Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-linkerd-linkerd2",
+    "contentHash": "921ce09d0c6cfb9ebc2ef8e6b715733257eb2e755dbc1af5a7735e47365b0538",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 10,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "postgresml-postgresml": {
+    "name": "postgresml",
+    "officialUrl": "https://github.com/postgresml/postgresml",
+    "lastChecked": "2026-12-12T08:26:04.775Z",
+    "revisionIdentifier": "caf2b6cc",
+    "lastVerified": "2026-12-12T08:26:04.775Z"
   }
 }

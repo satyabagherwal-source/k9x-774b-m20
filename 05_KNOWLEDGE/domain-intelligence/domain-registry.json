@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T08:10:59.355Z",
-  "total_records": 3891,
+  "last_updated": "2026-12-12T08:30:21.118Z",
+  "total_records": 3896,
   "domains": {
     "A": {
       "total": 40,
@@ -1459,7 +1459,7 @@
       ]
     },
     "F": {
-      "total": 174,
+      "total": 175,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1634,7 +1634,8 @@
         "DOM-F-DA7D63DB",
         "domain_intelligence-design-intelligence-kuratlielia-uiarc-core-invariants",
         "domain_intelligence-design-intelligence-kuratlielia-uiarc-learnings-core-invariants",
-        "domain_intelligence-design-intelligence-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-"
+        "domain_intelligence-design-intelligence-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-",
+        "DOM-F-C7FC4F49"
       ]
     },
     "G": {
@@ -2257,7 +2258,7 @@
       ]
     },
     "H": {
-      "total": 996,
+      "total": 999,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3254,7 +3255,10 @@
         "domain_intelligence-technical-construction-intelligence-someengineering-fixinventory-core-invariants",
         "domain_intelligence-technical-construction-intelligence-pierridotite-mobile-agent-testers-learnings-",
         "domain_intelligence-technical-construction-intelligence-someengineering-fixinventory-learnings-core-",
-        "domain_intelligence-technical-construction-intelligence-hf-sentence-transformers-paraphrase-multilin"
+        "domain_intelligence-technical-construction-intelligence-hf-sentence-transformers-paraphrase-multilin",
+        "domain_intelligence-technical-construction-intelligence-bingsu-adetailer-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-hf-bingsu-adetailer-learnings-core-invariant",
+        "DOM-H-75E28667"
       ]
     },
     "I": {
@@ -3577,7 +3581,7 @@
       ]
     },
     "K": {
-      "total": 306,
+      "total": 307,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3884,7 +3888,8 @@
         "domain_intelligence-quality-verification-intelligence-openai-clip-vit-base-patch32-core-invariants",
         "domain_intelligence-quality-verification-intelligence-hf-openai-clip-vit-base-patch32-learnings-core",
         "domain_intelligence-quality-verification-intelligence-open-ani-animeko-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-open-ani-animeko-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-open-ani-animeko-learnings-core-invariants",
+        "DOM-K-2FD2CE74"
       ]
     },
     "L": {
@@ -11257,8 +11262,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "df71d9986df2e3e754f64ad42b49210ac18849445de75731da83b226b4178331",
-      "created_at": "2026-12-12T02:46:33.136Z"
+      "content_hash": "ba6c93fe4500e87624ab263a2dd5ef75af8a6958d7b20eda6f79a632374672cb",
+      "created_at": "2026-12-12T08:26:13.536Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -11335,8 +11340,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "e04c6a31809e38f165933043cbbb243e8bf846b34fc537a82306e84456fd430f",
-      "created_at": "2026-12-11T21:02:36.359Z"
+      "content_hash": "e8273046326456b934464977e45b6c6afd05669822c7aa76381adfdd8151a4c4",
+      "created_at": "2026-12-12T08:30:21.118Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -39396,8 +39401,8 @@
       "title": "Technical Construction Intelligence: linkerd/linkerd2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-linkerd-linkerd2-technical-construction-intelligence-linkerd-linkerd2-core-invar.md",
       "repository": "linkerd/linkerd2",
-      "content_hash": "2f3e4b2e52cce347370169ade35222d0b354adfcb2d69dc1d1cd7aa36cf91c13",
-      "created_at": "2026-11-21T13:05:26.823Z"
+      "content_hash": "538bef1a6be2c37177cb06b24a726546981a3afbd87e1c51b174fb43c2549ac9",
+      "created_at": "2026-12-12T08:27:44.514Z"
     },
     "domain_intelligence-technical-construction-intelligence-linkerd-linkerd2-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-linkerd-linkerd2-learnings-core-invariants",
@@ -39405,8 +39410,8 @@
       "title": "Technical Construction Intelligence: linkerd-linkerd2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-linkerd-linkerd2-learnings-technical-construction-intelligence-linkerd-linkerd2-.md",
       "repository": "linkerd-linkerd2-learnings",
-      "content_hash": "c479b336cd645804396f34568fd14cee3f3a2254116d3700f69316c3261ebf3f",
-      "created_at": "2026-11-21T13:05:38.526Z"
+      "content_hash": "48070f6bc12c62a868ad1cd4606f888bd2a232694aca522db1d72fae7f757995",
+      "created_at": "2026-12-12T08:30:19.146Z"
     },
     "domain_intelligence-architecture-intelligence-watchexec-watchexec-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-watchexec-watchexec-core-invariants",
@@ -68499,6 +68504,134 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-12T08:10:54.262Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-bingsu-adetailer-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-bingsu-adetailer-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: Bingsu/adetailer Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-bingsu-adetailer-technical-construction-intelligence-bingsu-adetailer-core-in.md",
+      "repository": "Bingsu/adetailer",
+      "content_hash": "44a0976f85629a21bc48b432933c238e21ffc6eeb3503cd27165f8ac1064fdc2",
+      "created_at": "2026-12-12T08:27:27.826Z"
+    },
+    "DOM-F-C7FC4F49": {
+      "record_id": "DOM-F-C7FC4F49",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "Color Space Inversion on Detection Renderings (BUG-ADET-01)",
+      "content": "Library boundaries that utilize OpenCV must document and enforce their color space invariants; visualization arrays must be normalized before leaving the detection boundary.",
+      "content_hash": "8a7403c1ec08ec25ce1f8fce73d523916a2faf0843d75c2c64bec8c485322c6e",
+      "summary": "Ultralytics' underlying `plot()` engine calls `cv2.rectangle` and `cv2.putText`, writing into a BGR buffer. Returning this directly to stand -> Library boundaries that utilize OpenCV must document and enforce their color space invariants; visualization arrays must be normalized befor",
+      "provenance": {
+        "source_uri": "project://hf-bingsu-adetailer/hf-bingsu-adetailer-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T08:27:48.057Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-bingsu-adetailer)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`README.md` explicit code correction:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-12T08:28:26.490Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-bingsu-adetailer-learnings-core-invariant": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-bingsu-adetailer-learnings-core-invariant",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-bingsu-adetailer-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-bingsu-adetailer-learnings-technical-construction-intelligence-hf-bingsu-adet.md",
+      "repository": "hf-bingsu-adetailer-learnings",
+      "content_hash": "41b9d7c2d7547c7dd453eda9a0650e50f61f8ca02361cb3f9c4a6ee31f4d25a4",
+      "created_at": "2026-12-12T08:28:29.749Z"
+    },
+    "DOM-H-75E28667": {
+      "record_id": "DOM-H-75E28667",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "OTEL_RESOURCE_ATTRIBUTES Parser Delimiter Bug (BUG-LINKERD-01)",
+      "content": "Standardized environment variables specified by external consortia (OTel, W3C) must have dedicated parsers validated against compliance test suites, never piggybacked onto legacy internal format parsers.",
+      "content_hash": "0e761c8fc20290457fde6ddc9170cec59883c42e5872c5f6a1f7dea6f6f74137",
+      "summary": "Reusing code designed for multi-line ConfigMaps/files without verifying the standard RFC/spec for the target environment variable. -> Standardized environment variables specified by external consortia (OTel, W3C) must have dedicated parsers validated against compliance test",
+      "provenance": {
+        "source_uri": "project://linkerd-linkerd2/linkerd-linkerd2-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T08:28:30.554Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (linkerd-linkerd2)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Issue #15767. Environment variable parsing logic in proxy trace configuration."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.9,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-12T08:29:15.751Z"
+    },
+    "DOM-K-2FD2CE74": {
+      "record_id": "DOM-K-2FD2CE74",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "linkerd-cni IPv6 Kubeconfig URL Breakage (BUG-LINKERD-02)",
+      "content": "IP address formatting must always pass through standard library network primitives that handle bracket enclosure (`[::1]`) for IPv6.",
+      "content_hash": "d52b66e8decf591e88cb5fc93a163e72345281b4c3c83ca1bab2bc421877cfbe",
+      "summary": "String interpolation replaced `net.JoinHostPort` to appease a specific Go parsing quirk for IPv4, inadvertently breaking IPv6 colon delimite -> IP address formatting must always pass through standard library network primitives that handle bracket enclosure (`[::1]`) for IPv6.",
+      "provenance": {
+        "source_uri": "project://linkerd-linkerd2/linkerd-linkerd2-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T08:28:30.554Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (linkerd-linkerd2)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Issue #15764, following regression from PR #589."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-12T08:30:12.175Z"
     }
   }
 }

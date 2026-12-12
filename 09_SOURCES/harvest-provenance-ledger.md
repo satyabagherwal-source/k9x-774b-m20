@@ -18369,3 +18369,9 @@ Every entry in this ledger must capture:
 | `learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2` | `https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-12T08:09:59.415Z |
 | `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `cfd26b13` | Multi-dimensional audit evidence | 2026-12-12T08:10:07.343Z |
 | `learn-dom-b-39c1e639` | `project://vespa-engine-vespa` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md` | 2026-12-12T08:10:54.327Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `129ce10c` | Multi-dimensional audit evidence | 2026-12-12T08:26:12.683Z |
+| `learn-huggingface-bingsu-adetailer` | `https://huggingface.co/Bingsu/adetailer` | `hf-bingsu-` | Multi-dimensional audit evidence | 2026-12-12T08:27:26.912Z |
+| `learn-github-linkerd-linkerd2` | `https://github.com/linkerd/linkerd2` | `106cccd0` | Multi-dimensional audit evidence | 2026-12-12T08:27:42.917Z |
+| `learn-dom-f-c7fc4f49` | `project://hf-bingsu-adetailer` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md` | 2026-12-12T08:28:26.568Z |
+| `learn-dom-h-75e28667` | `project://linkerd-linkerd2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md` | 2026-12-12T08:29:15.843Z |
+| `learn-dom-k-2fd2ce74` | `project://linkerd-linkerd2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md` | 2026-12-12T08:30:12.261Z |

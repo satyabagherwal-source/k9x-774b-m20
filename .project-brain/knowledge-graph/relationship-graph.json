@@ -2,19 +2,19 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-12T08:10:54.321Z",
+  "updated_at": "2026-12-12T08:30:12.254Z",
   "statistics": {
-    "total_nodes": 907,
-    "total_edges": 332,
+    "total_nodes": 910,
+    "total_edges": 333,
     "domain_distribution": {
       "D": 481,
       "M": 1,
-      "H": 212,
+      "H": 213,
       "J": 27,
-      "K": 76,
+      "K": 77,
       "L": 20,
       "G": 1,
-      "F": 54,
+      "F": 55,
       "B": 11,
       "E": 3,
       "I": 19,
@@ -23,7 +23,7 @@
     },
     "relation_distribution": {
       "CONSTRAINED_BY_ARCHITECTURE": 322,
-      "VERIFIED_BY_TEST": 6,
+      "VERIFIED_BY_TEST": 7,
       "STYLED_BY_DESIGN": 4
     }
   },
@@ -20223,6 +20223,73 @@
       ],
       "created_at": "2026-12-12T08:10:54.321Z",
       "updated_at": "2026-12-12T08:10:54.321Z"
+    },
+    "DOM-F-C7FC4F49": {
+      "id": "DOM-F-C7FC4F49",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Color Space Inversion on Detection Renderings (BUG-ADET-01)",
+      "summary": "Ultralytics' underlying `plot()` engine calls `cv2.rectangle` and `cv2.putText`, writing into a BGR buffer. Returning this directly to stand -> Library boundaries that utilize OpenCV must document and enforce their color space invariants; visualization arrays must be normalized befor",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-bingsu-adetailer/hf-bingsu-adetailer-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T08:27:48.057Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-bingsu-adetailer)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2026-12-12T08:28:26.562Z",
+      "updated_at": "2026-12-12T08:28:26.562Z"
+    },
+    "DOM-H-75E28667": {
+      "id": "DOM-H-75E28667",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "OTEL_RESOURCE_ATTRIBUTES Parser Delimiter Bug (BUG-LINKERD-01)",
+      "summary": "Reusing code designed for multi-line ConfigMaps/files without verifying the standard RFC/spec for the target environment variable. -> Standardized environment variables specified by external consortia (OTel, W3C) must have dedicated parsers validated against compliance test",
+      "confidence": 0.9,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://linkerd-linkerd2/linkerd-linkerd2-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T08:28:30.554Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (linkerd-linkerd2)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "K"
+      ],
+      "created_at": "2026-12-12T08:29:15.824Z",
+      "updated_at": "2026-12-12T08:29:15.824Z"
+    },
+    "DOM-K-2FD2CE74": {
+      "id": "DOM-K-2FD2CE74",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "linkerd-cni IPv6 Kubeconfig URL Breakage (BUG-LINKERD-02)",
+      "summary": "String interpolation replaced `net.JoinHostPort` to appease a specific Go parsing quirk for IPv4, inadvertently breaking IPv6 colon delimite -> IP address formatting must always pass through standard library network primitives that handle bracket enclosure (`[::1]`) for IPv6.",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://linkerd-linkerd2/linkerd-linkerd2-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T08:28:30.554Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (linkerd-linkerd2)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-12T08:30:12.254Z",
+      "updated_at": "2026-12-12T08:30:12.254Z"
     }
   },
   "edges": [
@@ -23545,6 +23612,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-83A9788D [H] with Domain B",
       "created_at": "2026-12-11T23:23:01.445Z"
+    },
+    {
+      "id": "EDGE-B5C611264E92",
+      "sourceId": "DOM-H-75E28667",
+      "targetId": "NODE-K-domain-bridge-k",
+      "relationType": "VERIFIED_BY_TEST",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-75E28667 [H] with Domain K",
+      "created_at": "2026-12-12T08:29:15.824Z"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T08:10:58.974Z",
+  "last_updated": "2026-12-12T08:30:20.668Z",
   "directives": [
     {
       "id": "CD-001",
@@ -137941,6 +137941,81 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-97C189-graph-skip-repeated-type-head-parsing-in.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-MZ1K",
+      "directive_title": "scope a delegate's pushed output and unregister to the apps it serves",
+      "source_repo": "freenet-freenet-core-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MZ1K-scope-a-delegate-s-pushed-output-and-unregister-to-the-apps-it-serves.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-MWRI",
+      "directive_title": "Ambiguity-Free IPv4/IPv6 Host-Port Serialization",
+      "source_repo": "linkerd-linkerd2-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MWRI-ambiguity-free-ipv4-ipv6-host-port-serialization.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-MWRJ",
+      "directive_title": "Delimiter-Aware Telemetry Attribute Tokenization",
+      "source_repo": "linkerd-linkerd2-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MWRJ-delimiter-aware-telemetry-attribute-tokenization.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "M"
+    },
+    {
+      "id": "CD-KJGQ",
+      "directive_title": "Color-Space Invariant Contract Across Vision Framework Interops",
+      "source_repo": "hf-bingsu-adetailer-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KJGQ-color-space-invariant-contract-across-vision-framework-interops.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-KJGR",
+      "directive_title": "Guarded Weight Resolution and Checksum Validation Invariant",
+      "source_repo": "hf-bingsu-adetailer-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KJGR-guarded-weight-resolution-and-checksum-validation-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-KJGS",
+      "directive_title": "Mask Dimension Alignment and Non-Empty Alpha Contraction Rule",
+      "source_repo": "hf-bingsu-adetailer-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KJGS-mask-dimension-alignment-and-non-empty-alpha-contraction-rule.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-B9DEE2",
+      "directive_title": "scope a delegate's pushed output and unregister to the apps it serves",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "freenet-freenet-core",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B9DEE2-scope-a-delegate-s-pushed-output-and-unr.md",
       "staged_date": "2026-12-12"
     }
   ]

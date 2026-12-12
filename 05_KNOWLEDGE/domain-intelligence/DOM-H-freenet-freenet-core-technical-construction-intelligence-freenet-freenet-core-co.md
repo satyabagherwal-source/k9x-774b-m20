@@ -4,24 +4,24 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "241dc182",
+  "source_version": "129ce10c",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-12T02:46:32.853Z",
+  "timestamp": "2026-12-12T08:26:13.082Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `241dc182`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-12T02:46:32.853Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `129ce10c`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-12T08:26:13.082Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from freenet/freenet-core:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T02:46:30.692Z  
+> **Harvest Timestamp**: 2026-12-12T08:26:06.124Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3141 stars
+- **Stars / Engagement**: 3140 stars
 
 ---
 
@@ -1752,11 +1752,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #6821** (2026-12-12): **fix: scope a delegate's pushed output and unregister to the apps it serves**
+  *Symptoms*: ## Problem  When the node started a delegate run itself (contract notifications, lifecycle events, wake-ups), the output went to every local client registered for that delegate. Any local app could also unregister any delegate.  ## Approach  - A push registration now records the attested app of its local connection. An attested registration receives output from a node-started run only when that run serves its app. Those apps are:   - the app whose run created the delegate's subscription;   - the bound apps holding the Background grant;   - the app whose delegate created this one.   Tokenless local clients still receive all output. - A subscription's owner is recorded only by the run that creates it. It is stored in its own redb table, in the same transaction as the subscription row, restored at boot and removed with the row. Repeating a subscribe records nothing, and the repeat is answered from memory. - When an attested app calls `UnregisterDelegate`, only that app's own registrations and capability binding are removed. Only a tokenless local client removes the delegate itself. - A tokenless client request to a child delegate no longer takes the parent's WebApp origin.  **App compatibility**  None of River, Delta or Ghost Keys depends on unsolicited delegate pushes reaching the UI: - River's chat-delegate notification handler emits only `UpdateContractRequest`. - Delta's site-delegate only replies to requests. - Ghost Keys prompts within the requesting run.  None of them unr
+
 - **Issue #6819** (2026-12-11): **fix: bound local delegate secret storage**
   *Symptoms*: ## Problem  A delegate's Local-scope secrets had no size limit. The same was true of the secret keys and values passed to `set_secret` and of the parameters passed to `create_delegate`. Delegate code could grow a node's disk usage without bound.  ## Approach  **Per-delegate quota.** Local secrets get a per-delegate quota of 64 MiB by default, set with `local-delegate-secret-quota` (0 disables it). It is charged in 4 KiB file units and covers values, the key registry and snapshot history. - Growth past the limit is refused. Nothing a delegate already stores is evicted, and a write that doesn't grow the footprint is always admitted, so a delegate that is over quota on upgrade keeps working. - Before data is refused, the oldest snapshot history is reclaimed (never the newest snapshot of a key), and then the write's own snapshot is skipped. The reclaim target is chosen before anything is deleted. Nothing is deleted for a write that would be refused anyway or can't benefit. - Dropped and reclaimed snapshots are counted and logged with rate limiting.  **Size limits on what delegates pass in.** - `set_secret` refuses keys over 1 KiB and values over 16 MiB. A key that already holds a larger value may be rewritten at up to its stored size, so existing data stays writable. - `create_delegate` refuses parameters over 64 KiB. - The `.keys` registry is read with a 64 MiB bound. Keys over the key limit drop out of enumeration, and their values stay readable by key.  **Counter accounting.**
-
-- **Issue #6817** (2026-12-11): **fix(subscribe): arm the NotFound backoff after 3 misses so app retry ladders pass**
-  *Symptoms*: ## Problem  #6807 (for #6782) starts suppressing a key after ONE conclusive NotFound, for 24-36 s, then doubles. Normal app retry ladders now hit the cached NotFound (app-impact review of #6807):  - River invite accept sends up to 7 GETs in 180 s, waiting 3, 6, 12 and 20 s after each miss. GETs 2-4 were suppressed, so joining a room just created on another node was 20-40 s slower and could give up after 2 real searches. - riverctl's re-key anti-rollback issues an immediate duplicate GET of the same key after a miss. That duplicate was suppressed, so the probe could adopt an older generation and strand messages.  Third-party apps will have the same patterns, so this is fixed in core.  ## Approach  A key is suppressed only once it has armed:  1. **Arming.** 3 conclusive NotFound records for the key, all inside a 120 s span (`ARMING_RECORDS`, `ARMING_SPAN`). The span slides: three records spread over more than 120 s never arm. Records 1 and 2 suppress nothing. A success or clear resets the count. 2. **Windows after arming.** First window `ARMED_BASE_WINDOW` = 10 s (+-20% jitter), doubling on each later conclusive record after the previous window ended, capped at `MAX_WINDOW` = 240 s (unchanged). `BASE_WINDOW` is removed. 3. **The 120 s span applies to arming only.** Once armed, the existing escalation and `FORGET_AFTER` (480 s) rule apply unchanged, so the 120 s rule cannot disarm a key between 240 s windows. 4. Unchanged: the `AbsenceEvidence` conclusive rule, clears on local c
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1773,1118 +1773,641 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `241dc182` (2026-12-12)
-**Commit Message**: fix(wasm): scale compile_worker data floor with compile thread count (#6776)
+### Incident Patch 1: `129ce10c` (2026-12-12)
+**Commit Message**: fix: scope a delegate's pushed output and unregister to the apps it serves (#6821)
 
-**File**: `crates/core/src/bin/commands/service/linux.rs` (modified, +6/-6)
+**File**: `.claude/rules/contracts.md` (modified, +11/-3)
 ```diff
-@@ -1745,9 +1745,9 @@ SyslogIdentifier=freenet
- LimitNOFILE=65536
- # Memory limit (hard): 3/4 of this host's RAM, at least 2G and at most 4G
- # (unit_memory_max). `compile-isolation` runs a bounded worker beside the node
--# and needs headroom under it: below about 2.34 GiB its startup check fails and
--# compiles are not bounded; above that, while headroom is short, `enforce`
--# refuses new contract code for the moment.
-+# and needs headroom under it: below about 2.49 GiB (2.35 to 2.78 GiB by CPU
-+# quota) its startup check fails and compiles are not bounded; above that,
-+# while headroom is short, `enforce` refuses new contract code for the moment.
- MemoryMax={memory_max}
- # CPU quota (200% = 2 cores max)
- CPUQuota=200%
-@@ -1972,9 +1972,9 @@ SyslogIdentifier=freenet
- LimitNOFILE=65536
- # Memory limit (hard): 3/4 of this host's RAM, at least 2G and at most 4G
- # (unit_memory_max). `compile-isolation` runs a bounded worker beside the node
--# and needs headroom under it: below about 2.34 GiB its startup check fails and
--# compiles are not bounded; above that, while headroom is short, `enforce`
--# refuses new contract code for the moment.
-+# and needs headroom under it: below about 2.49 GiB (2.35 to 2.78 GiB by CPU
-+# quota) its startup check fails and compiles are not bounded; above that,
-+# while headroom is short, `enforce` refuses new contract code for the moment.
- MemoryMax={memory_max}
- # CPU quota (200% = 2 cores max)
- CPUQuota=200%
-```
-
-**File**: `crates/core/src/config.rs` (modified, +9/-5)
-```diff
-@@ -285,10 +285,12 @@ pub struct ConfigArgs {
-     /// (a module is skipped when another dry-run check is running or memory is
-     /// short); no outcome changes. `enforce` refuses what the check refuses.
-     /// Delegate code is covered in `enforce` only on a node run with
--    /// `--hosted-mode`. `enforce` needs a service memory limit of about 2.34 GiB
--    /// or more (or none): on a smaller limit the node cannot spare a worker
--    /// beside its own memory, the startup check marks isolation degraded, and
--    /// compiles are not checked. Linux only; other platforms ignore it. A value
-+    /// `--hosted-mode`. `enforce` needs a service memory limit of at least about
-+    /// 2.35 to 2.78 GiB, depending on active compile threads (~2.49 GiB on
-+    /// standard 2-core service units), or none: on a smaller limit the node
-+    /// cannot spare a worker beside its own memory, the startup check marks
-+    /// isolation degraded, and compiles are not checked. Linux only; other
-+    /// platforms ignore it. A value
-     /// set here or through the environment is written to config.toml and counts
-     /// as a choice from then on: the node does not follow a later change of the
-     /// default until the key is removed from the file.
-@@ -5838,7 +5840,9 @@ pub enum OtelAuthMode {
- /// decided, without changing any outcome. `off` compiles without the check.
- /// Linux only; other platforms behave as `off`.
- ///
--/// `enforce` needs a service memory limit of about 2.34 GiB or more, or none.
-+/// `enforce` needs a service memory limit of at least about 2.35 to 2.78 GiB,
-+/// depending on active compile threads (~2.49 GiB on standard 2-core service
-+/// units), or none.
- /// Under a smaller limit the startup probe marks isolation degraded and the
- /// node compiles without the check (see `wasm_runtime::engine::compile_worker`).
- #[derive(Debug, Default, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, clap::ValueEnum)]
-```
-
-**File**: `crates/core/src/contract/executor.rs` (modified, +2/-2)
-```diff
-@@ -3061,12 +3061,12 @@ mod tests {
-                  used to read it; not memory held",
-             ),
-             (
--                "DEFAULT_DATA_FLOOR_BYTES",
-+                "MAX_THREADS_DATA_FLOOR_BYTES",
-                 "memory limit given to a separate compile-check process, not node memory; the node-side figure is reserved from the service memory limit, less the node's current resident memory and the other reservations, by compile_worker::budget, which keeps the whole service under 90% of it",
-             ),
-             (
-                 "DEFAULT_DATA_CEILING_BYTES",
--                "the most memory one compile-check process is given; see DEFAULT_DATA_FLOOR_BYTES",
-+                "the most memory one compile-check process is given; see MAX_THREADS_DATA_FLOOR_BYTES",
-             ),
-             (
-                 "usable",
-```
-
-**File**: `crates/core/src/wasm_runtime/engine/compile_worker.rs` (modified, +7/-4)
-```diff
-@@ -49,8 +49,10 @@
- //! a chosen mode is degraded.
- //!
- //! The probe judges the node at the larger of its current memory and 1.5 GiB,
--//! so `enforce` needs a service memory limit of about 2.34 GiB or more (1.5 GiB
--//! plus the 624 MiB worker floor within 90% of the limit), or none. At runtime,
-+//! so `enforce` needs a service memory limit of at least about 2.35 to 2.78 GiB,
-+//! depending on active compile threads (1.5 GiB plus the 624 to 1020 MiB
-+//! thread-scaled worker floor within 90% of the limit; ~2.49 GiB on standard
-+//! `CPUQuota=200%` service units), or none. At runtime,
- //! a compile refused for want of headroom raises its own gauge
- //! (`compile_isolation_refusing_for_memory`) and banner, which say that
- //! isolation is on and compiles are refused for now (cleared by the next
-@@ -162,13 +164,14 @@ fn production_worker_accepts_with_reservation_for_tests(
-         build_id: worker::build_id(),
-         flags,
-     };
--    let policy = caps::Policy::default();
-+    let threads = crate::wasm_runtime::engine::wasmtime_engine::compile_threads();
-+    let policy = caps::Policy::for_threads(threads);
-     let caps = protocol::Caps {
-         cpu_ms: policy.cpu_ms,
-         data_bytes: policy.data_ceiling,
-         wall_ms: policy.wall_ms,
-     };
--    let launcher = Launcher::production_at(exe.to_path_buf());
-+    let launcher = Launcher::production_at(exe.to_path_buf(), threads);
-     let report = run_worker_once(&launcher, &identity, &caps, code).map_err(|e| e.0)?;
-     match classify(&report, &caps) {
-         Verdict::Accepted { .. } => Ok(()),
-```
-
-**File**: `crates/core/src/wasm_runtime/engine/compile_worker/budget.rs` (modified, +46/-3)
-```diff
-@@ -330,9 +330,13 @@ mod tests {
+@@ -243,7 +243,8 @@ sends no DelegateNotification on a hosted node
+ (send_delegate_contract_notifications), and handle_delegate_notification
+ returns after the registry sweep if one arrives. Routing a run's output to
+ its own user (route_to_apps_for + Recipients::User, nobody when it has no
+-user) is a backstop on a hosted node, not a live path: no hosted run delivers
++user, and only to registrations whose attested app the run serves, see
++served_apps) is a backstop on a hosted node, not a live path: no hosted run delivers
+ to apps today. The executor refuses an ApplicationMessages run
+ with no user on a hosted node (is_hosted_run_without_user, logged at warn
+ once per process, then debug: no client can send one, so it means a node path
+@@ -256,12 +257,19 @@ Old delegate versions: a re-keyed delegate's OLD key keeps its record, and so
+ its wake-ups, while any app stays bound to it. Only an unregister by a bound
+ app from a local connection removes a binding (the record goes with the last
+ one); a CLI unregister does not. Only a local client may unregister a
+-delegate at all. On a hosted node a user's unregister removes only that
++delegate at all. An attested app's unregister removes only that app's own
++push registrations and binding and answers Ok; only a tokenless local client
++removes the delegate itself, clearing every app's registrations. Output of a
++node-started run (notification, lifecycle, wake-up) reaches an attested
++registration only when the run serves its app (served_apps: the app whose
++run created the subscription, Background grant holders, the inherited
++origin); tokenless local clients receive all of it. On a hosted node a user's unregister removes only that
+ user's push registrations, a client without a user token is refused, and no
+ client can remove the delegate itself: an operator does that by running the
+ node without hosted mode. Secrets are never removed by an unregister. An app
+ that re-keys should unregister the old key from its own tab once its
+-migration is done.
++migration is done; that drops its binding, and the record goes once no app
++is bound.
+ ```
  
-     #[test]
-     fn a_waiter_gets_the_memory_when_a_worker_ends() {
--        let rss = Arc::new(AtomicU64::new(GIB));
-+        // Headroom midway between the floor and the ceiling: enough for one
-+        // worker, which takes all of it, and too little for a second, which
-+        // must wait until it ends. Derived, so a floor change cannot break it.
-+        let p = Policy::default();
-+        let headroom = (p.data_floor + p.data_ceiling) / 2;
-+        let rss = Arc::new(AtomicU64::new(caps::usable(2 * GIB) - headroom));
-         let b = budget(2 * GIB, &rss, 2);
--        // Headroom 0.8 GiB: one worker fits at the headroom.
-         let first = b.acquire_worker(SHORT).expect("granted");
-         let b2 = b.clone();
-         let waiter = std::thread::spawn(move || b2.acquire_worker(Duration::from_secs(10)));
-@@ -342,7 +346,7 @@ mod tests {
-             .join()
-             .unwrap()
-             .expect("granted after the first ended");
--        assert!(got.bytes() >= Policy::default().data_floor);
-+        assert!(got.bytes() >= p.data_floor);
+ ### WASM Call Modes
+```
+
+**File**: `crates/core/src/client_events.rs` (modified, +29/-3)
+```diff
+@@ -2173,6 +2173,12 @@ async fn process_open_request(
+                                 client_id,
+                                 app_identity,
+                                 request.user_context.as_ref().map(|u| *u.user_id()),
++                                // The app this connection was attested as. The
++                                // registry keeps it only for a local
++                                // registration, and delivers a delegate's
++                                // output to it only for the apps that output
++                                // serves.
++                                request.origin_contract,
+                                 sender.clone(),
+                             ) {
+                                 tracing::warn!(
+@@ -2292,6 +2298,11 @@ async fn process_open_request(
+                 // it on a channel the delegate/client cannot reach.
+                 let user_context = request.user_context;
+                 let user_unregistering = user_context.as_ref().map(|u| *u.user_id());
++                let app_unregistering = if connection_scope.is_local() {
++                    origin_contract
++                } else {
++                    None
++                };
+ 
+                 let handler_res = op_manager
+                     .notify_contract_handler_prioritized(
+@@ -2316,14 +2327,29 @@ async fn process_open_request(
+                 // executor removed nothing), so only their own registrations
+                 // go. `user_unregistering` is read from the same
+                 // `user_context` the executor's branch is keyed on.
++                //
++                // An attested app's unregister clears only that app's own
++                // registrations: the executor never removes the delegate for
++                // it, and other apps may still use the delegate. Only a
++                // tokenless local client (the node owner's tools) removes the
++                // delegate, and clears every registration.
++                // `app_unregistering` is the same gated value the executor's
++                // decision reads.
+                 if let Some(key) = &unregistered {
+-                    match &user_unregistering {
+-                        Some(user) => {
++                    match (&user_unregistering, &app_unregistering) {
++                        (Some(user), _) => {
+                             crate::contract::delegate_app_registry::remove_user_registrations(
+                                 key, user,
+                             )
+                         }
+-                        None => crate::contract::delegate_app_registry::remove_delegate(key),
++                        (None, Some(app)) => {
++                            crate::contract::delegate_app_registry::remove_app_registrations(
++                                key, app,
++                            )
++                        }
++                        (None, None) => {
++                            crate::contract::delegate_app_registry::remove_delegate(key)
++                        }
+                     }
+                 }
+ 
+```
+
+**File**: `crates/core/src/client_events/unregister_dispatch_tests.rs` (modified, +101/-0)
+```diff
+@@ -115,6 +115,27 @@ impl Node {
+             .await
      }
  
-     #[test]
-@@ -356,4 +360,43 @@ mod tests {
-         assert!(b.acquire_in_process(GIB, SHORT).is_ok());
-         drop((a, c));
-     }
-+
-+    #[test]
-+    fn memory_budget_enforces_thread_scaled_floor() {
-+        use crate::wasm_runtime::engine::wasmtime_engine::MAX_COMPILE_THREADS;
-+
-+        let limit = 2 * GIB;
-+        let usable = caps::usable(limit);
-+        let make = |threads, node_rss| {
-+            MemoryBudget::new(
-+                Policy::for_threads(threads),
-+                2,
-+                Arc::new(move || HostLimits {
-+                    memory_limit: limit,
-+                    node_rss,
-+                    cores: None,
-+                    limit_unreadable: false,
-+                }),
-+            )
-+        };
-+        for threads in 1..=MAX_COMPILE_THREADS {
-+            let floor = caps::data_floor_for_threads(threads);
-+            let at_floor = make(threads, usable - floor);
-+            assert_eq!(at_floor.peek_worker_cap(), Some(floor));
-+            let grant = at_floor
-+                .acquire_worker(SHORT)
-+                .expect("exact floor headroom must grant a worker");
-+            assert_eq!(grant.bytes(), floor);
-+            drop(grant);
-+
-+            let below_floor = make(threads, usable - floor + 1);
-+            assert_eq!(below_floor.peek_worker_cap(), None);
-+            assert_eq!(
-+                below_floor.acquire_worker(SHORT).err(),
-+                Some(Denied::TooSmall {
-+                    available: floor - 1,
-+                })
-+            );
++    /// [`Self::send`] from a local connection attested as web app `app`.
++    async fn send_from_app(
++        &self,
++        client_id: ClientId,
++        req: DelegateRequest<'static>,
++        app: ContractInstanceId,
++        notification: Option<mpsc::Sender<HostResult>>,
++    ) -> Result<(), Error> {
++        let mut open = OpenRequest::new(client_id, Box::new(ClientRequest::DelegateOp(req)))
++            .with_connection_scope(ConnectionScope::Local)
++            .with_origin_contract(Some(app));
++        if let Some(tx) = notification {
++            open = open.with_notification(tx);
 +        }
++        let fut = process_open_request(open, self.op_manager.clone(), None).await;
++        tokio::time::timeout(Duration::from_secs(60), fut)
++            .await
++            .expect("the request is answered")
++            .map(drop)
 +    }
- }
-```
-
-**File**: `crates/core/src/wasm_runtime/engine/compile_worker/caps.rs` (modified, +187/-33)
-```diff
-@@ -10,6 +10,8 @@
- 
- use std::path::Path;
- 
-+use crate::wasm_runtime::engine::wasmtime_engine::{MAX_COMPILE_THREADS, compile_threads};
 +
- /// CPU time one module may use in the worker, all threads summed. It is a
- /// little over 2.5 times the most any contract or delegate artifact in use
- /// needed, measured in a debug-profile test binary on a loaded host. That
-@@ -22,17 +24,51 @@ pub(crate) const DEFAULT_CPU_MS: u64 = 30_000;
- /// also the node's operation time limit, so a longer wait could not help a
- /// request anyway.
- pub(crate) const DEFAULT_WALL_MS: u64 = 60_000;
--/// The least `RLIMIT_DATA` a worker is given: 1.5 times the most private
--/// writable memory any contract or delegate artifact in use needed to compile.
--/// A start with less headroom than this is not attempted, because an artifact
--/// that nodes carry could then be refused for want of memory the node could
--/// have spared. Measured at `OptLevel::None`. At `OptLevel::Speed` (#6688), peak
--/// VmData with 4 compile threads was about 6-16% lower on deployed artifacts and
--/// within 1% on synthetic modules shaped against the compile limits (the
--/// largest, 366 MiB, inside this floor).
--pub(crate) const DEFAULT_DATA_FLOOR_BYTES: u64 = 624 << 20;
-+/// The least `RLIMIT_DATA` a worker is given at full 4-thread compile
-+/// parallelism (the maximum over thread counts; hosts with fewer compile
-+/// threads get less, see [`data_floor_for_threads`]): 1.5 times the worst private writable memory any deployed
-+/// contract or delegate artifact needed to compile.
+     /// [`Self::send`] from a hosted user's connection.
+     async fn send_as(
+         &self,
+@@ -559,3 +580,83 @@ async fn a_hosted_run_without_a_user_is_refused_through_dispatch() {
+     .expect("the same request with a user runs");
+     delegate_app_registry::remove_client(r.app);
+ }
++
++/// A local app's `UnregisterDelegate` removes
++/// only that app's own push registration: the tokenless client's registration
++/// survives and still receives pushes, and the delegate still runs. Before
++/// this rule the app's request removed the delegate and every registration.
 +///
-+/// Measured on shipped release binaries (`x86_64-unknown-linux-musl` and
-+/// `aarch64-unknown-linux-musl` under `qemu-aarch64`, `OptLevel::Speed`,
-+/// mimalloc v3 with `MIMALLOC_ARENA_EAGER_COMMIT=0`; #6660). Because mimalloc
-+/// v3 decommits on Linux via `madvise(MADV_DONTNEED)` without
-+/// `mprotect(PROT_NONE)`, committed slices remain charged to `VmData` /
-+/// `RLIMIT_DATA` for the life of the worker, and peak `RLIMIT_DATA` scales
-+/// linearly with active compile threads (`358 / 477 / 555 / 645 MiB` at
-+/// `1 / 2 / 3 / 4` threads on `x86_64-musl`, measured as `VmData` on the
-+/// heaviest live deployed artifact in `Bounded` mode). The `aarch64-musl`
-+/// figures, ~`373 / 488 / 589 / 657 MiB`, are implied, not measured `VmData`:
-+/// mimalloc's peak commit under `qemu-aarch64` plus the x86_64 offset between
-+/// peak commit and `VmData`. The 3-thread floor (888 MiB) has only about 0.5%
-+/// margin over 1.5 times that implied 589 MiB (883.5 MiB).
-+///
-+/// [`Policy::default`] scales the active floor to [`compile_threads`] via
-+/// [`data_floor_for_threads`] so 1-core and 2-core hosts (including standard
-+/// `CPUQuota=200%` systemd units) do not pay the 4-thread floor.
-+pub(crate) const MAX_THREADS_DATA_FLOOR_BYTES: u64 = data_floor_for_threads(MAX_COMPILE_THREADS);
++/// FALSIFY by clearing every registration after an app's `Ok`
++/// (`remove_delegate` for the `(None, Some(app))` arm in
++/// `process_open_request`): the registration count assertion fails. FALSIFY
++/// by making the executor remove the delegate for an attested app: the delegate is removed and
++/// the follow-up request fails.
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn an_apps_unregister_removes_only_its_own_registration() {
++    const PARAMS: &[u8] = b"unregister-dispatch-other-app";
++    let node = Node::start("unregister-dispatch-other-app").await;
++    let mut r = register_delegate_and_app(&node, PARAMS).await;
++    let app = ContractInstanceId::new([0x5A; 32]);
 +
-+/// Minimum `RLIMIT_DATA` for a worker running `threads` compile threads
-+/// (clamped to `1..=MAX_COMPILE_THREADS`): 1.5 times the thread-scaled worst
-+/// real need `(328 + 88 * t) MiB`, giving 624 / 756 / 888 / 1020 MiB for
-+/// 1 / 2 / 3 / 4 threads (each at least 1.5x the worst measured x86_64-musl
-+/// and aarch64-musl peak and within [`DEFAULT_DATA_CEILING_BYTES`]).
-+pub(crate) const fn data_floor_for_threads(threads: usize) -> u64 {
-+    const BASE_NEED_MIB: u64 = 328;
-+    const PER_THREAD_NEED_MIB: u64 = 88;
-+    const MIB: u64 = 1 << 20;
-+    let clamped = if threads < 1 {
-+        1
-+    } else if threads > MAX_COMPILE_THREADS {
-+        MAX_COMPILE_THREADS
-+    } else {
-+        threads
-+    } as u64;
-+    (BASE_NEED_MIB + PER_THREAD_NEED_MIB * clamped) * 3 / 2 * MIB
++    let app_client = ClientId::next();
++    let (tx, mut app_rx) = mpsc::channel(16);
++    node.send_from_app(app_client, ask(&r.key, PARAMS), app, Some(tx))
++        .await
++        .expect("the delegate answers the app");
++    let reply = app_rx.recv().await.expect("the reply").expect("a success");
++    assert!(
++        matches!(reply, HostResponse::DelegateResponse { .. }),
++        "got {reply:?}"
++    );
++    assert_eq!(delegate_app_registry::registration_count(&r.key), 2);
++
++    node.send_from_app(
++        app_client,
++        DelegateRequest::UnregisterDelegate(r.key.clone()),
++        app,
++        None,
++    )
++    .await
++    .expect("the app's unregister is answered");
++
++    assert_eq!(
++        delegate_app_registry::registration_count(&r.key),
++        1,
++        "only the unregistering app's registration goes"
++    );
++    assert_push_delivered(&mut r, "after another app's unregister");
++    node.send(
++        ClientId::next(),
++        ask(&r.key, PARAMS),
++        ConnectionScope::Local,
++        None,
++    )
++    .await
++    .expect("the delegate is still registered");
++
++    // A tokenless client's unregister removes the delegate and EVERY app's
++    // registration for it, the attested app's included.
++    let app_client2 = ClientId::next();
++    let (tx2, _app_rx2) = mpsc::channel(16);
++    node.send_from_app(app_client2, ask(&r.key, PARAMS), app, Some(tx2))
++        .await
++        .expect("the delegate answers the app again");
++    assert_eq!(delegate_app_registry::registration_count(&r.key), 2);
++    node.send(
++        ClientId::next(),
++        DelegateRequest::UnregisterDelegate(r.key.clone()),
++        ConnectionScope::Local,
++        None,
++    )
++    .await
++    .expect("a tokenless unregister succeeds");
++    assert_eq!(
++        delegate_app_registry::registration_count(&r.key),
++        0,
++        "a tokenless unregister clears every app's registration"
++    );
++
++    delegate_app_registry::remove_client(r.app);
++    delegate_app_registry::remove_client(app_client);
++    delegate_app_registry::remove_client(app_client2);
 +}
- /// The most memory one worker is ever given.
- pub(crate) const DEFAULT_DATA_CEILING_BYTES: u64 = 1 << 30;
-+const _: () = assert!(MAX_THREADS_DATA_FLOOR_BYTES <= DEFAULT_DATA_CEILING_BYTES);
- /// Most workers that run at once.
- pub(crate) const MAX_GATE: usize = 2;
- 
-@@ -250,18 +286,26 @@ pub(crate) struct Policy {
-     pub max_gate: usize,
- }
- 
--impl Default for Policy {
--    fn default() -> Self {
-+impl Policy {
-+    /// Production policy sized for `threads` active compile threads
-+    /// (`1..=MAX_COMPILE_THREADS`).
-+    pub(crate) const fn for_threads(threads: usize) -> Self {
-         Self {
-             cpu_ms: DEFAULT_CPU_MS,
-             wall_ms: DEFAULT_WALL_MS,
--            data_floor: DEFAULT_DATA_FLOOR_BYTES,
-+            data_floor: data_floor_for_threads(threads),
-             data_ceiling: DEFAULT_DATA_CEILING_BYTES,
-             max_gate: MAX_GATE,
-         }
-     }
- }
- 
-+impl Default for Policy {
-+    fn default() -> Self {
-+        Self::for_threads(compile_threads())
-+    }
-+}
-+
- /// The memory the node and its workers together may reach: 90% of the limit.
- pub(crate) fn usable(memory_limit: u64) -> u64 {
-     memory_limit / 10 * 9
-@@ -481,32 +525,142 @@ mod tests {
- 
-     #[test]
-     fn the_cap_is_the_whole_headroom_up_to_the_ceiling() {
--        let p = Policy::default();
--        // 8 GiB unit, 1 GiB n
 ```
 
-**File**: `crates/core/src/wasm_runtime/engine/compile_worker/isolation.rs` (modified, +10/-3)
+**File**: `crates/core/src/contract.rs` (modified, +443/-29)
 ```diff
-@@ -25,6 +25,7 @@ use crate::wasm_runtime::engine::WasmError;
- use crate::wasm_runtime::engine::compile_limits::{self, CompileRefusal};
- use crate::wasm_runtime::engine::compile_verdicts::CompileVerdictCache;
- use crate::wasm_runtime::engine::wasmtime_engine::compile_concurrency;
-+use crate::wasm_runtime::engine::wasmtime_engine::compile_threads;
- 
- /// What the node was asked to do.
- #[derive(Debug, Clone)]
-@@ -371,12 +372,18 @@ impl Isolation {
-         } else {
-             Arc::new(host_limits_now)
-         };
-+        // One reading sizes both the floor and the worker's thread cap, so a
-+        // CPU quota that changes later cannot give a worker more threads than
-+        // its floor covers.
-+        let threads = compile_threads();
-         let (launcher, policy) = match (config.mode, test_seam) {
--            (CompileIsolationMode::Off, _) => (None, Policy::default()),
-+            (CompileIsolationMode::Off, _) => (None, Policy::for_threads(threads)),
-             (_, Some((launcher, policy))) => (Some(launcher), policy),
-             // No launcher: the probe fails without starting anything.
--            (_, None) if plan == WithoutEntryPoint::Degraded => (None, Policy::default()),
--            (_, None) => (Launcher::production(), Policy::default()),
-+            (_, None) if plan == WithoutEntryPoint::Degraded => {
-+                (None, Policy::for_threads(threads))
-+            }
-+            (_, None) => (Launcher::production(threads), Policy::for_threads(threads)),
-         };
-         let this = Self::build(config, engine_id, launcher, policy, limits, metrics);
-         this.probe();
-```
-
-**File**: `crates/core/src/wasm_runtime/engine/compile_worker/supervisor.rs` (modified, +24/-5)
-```diff
-@@ -14,6 +14,8 @@ use std::time::{Duration, Instant};
- 
- use super::protocol::{self, Caps, Identity, Response, Status};
- use crate::wasm_runtime::engine::compile_limits::CompileRefusal;
-+#[cfg(target_os = "linux")]
-+use crate::wasm_runtime::engine::wasmtime_engine::COMPILE_THREADS_CAP_ENV;
- 
- /// Most of the worker's stderr kept for classification and logs.
- const STDERR_TAIL_BYTES: usize = 4096;
-@@ -42,23 +44,29 @@ impl Launcher {
-     /// which names the binary this process is running even after an update has
-     /// replaced the file on disk, so the worker is always the same build.
-     #[cfg(target_os = "linux")]
--    pub(crate) fn production() -> Option<Self> {
-+    pub(crate) fn production(compile_threads: usize) -> Option<Self> {
-         let exe = if std::path::Path::new("/proc/self/exe").exists() {
-             PathBuf::from("/proc/self/exe")
-         } else {
-             std::env::current_exe().ok()?
-         };
--        Some(Self::production_at(exe))
-+        Some(Self::production_at(exe, compile_threads))
-     }
- 
-     /// The production argument vector for the node binary at `exe`.
-+    /// `compile_threads` is the thread count the worker's data floor was sized
-+    /// for; the worker's compile pool never exceeds it.
-     #[cfg(target_os = "linux")]
--    pub(crate) fn production_at(exe: PathBuf) -> Self {
-+    pub(crate) fn production_at(exe: PathBuf, compile_threads: usize) -> Self {
-         let env: Vec<(OsString, OsString)> = vec![
-+            (
-+                OsString::from(COMPILE_THREADS_CAP_ENV),
-+                OsString::from(compile_threads.to_string()),
-+            ),
-             // mimalloc v3 eagerly commits its 1 GiB arena with
-             // PROT_READ|PROT_WRITE on Linux overcommit systems, which counts
-             // against `VmData` / `RLIMIT_DATA` before `sys::apply_caps`
--            // installs the [624 MiB, 1 GiB] data cap. Disabling eager commit
-+            // installs the [624..=1020 MiB, 1 GiB] data cap. Disabling eager commit
-             // reserves arenas `PROT_NONE` and commits slices on demand so
-             // `RLIMIT_DATA` tracks real heap usage.
-             #[cfg(target_env = "musl")]
-@@ -90,7 +98,7 @@ impl Launcher {
-     }
- 
-     #[cfg(not(target_os = "linux"))]
--    pub(crate) fn production() -> Option<Self> {
-+    pub(crate) fn production(_compile_threads: usize) -> Option<Self> {
-         None
-     }
- 
-@@ -157,6 +165,17 @@ impl Launcher {
-         }
-     }
- 
-+    /// Same launcher with the worker's compile-thread cap set to `threads`
-+    /// (tests of the cap).
-+    #[cfg(all(test, target_os = "linux"))]
-+    pub(crate) fn with_compile_threads(mut self, threads: usize) -> Self {
-+        self.env.push((
-+            OsString::from(COMPILE_THREADS_CAP_ENV),
-+            OsString::from(threads.to_string()),
-+        ));
-+        self
-+    }
-+
-     /// Workers that inherit an `RLIMIT_CPU` hard limit of `secs` seconds.
-     #[cfg(all(test, target_os = "linux"))]
-     pub(crate) fn with_inherited_cpu_hard_limit(mut self, secs: u64) -> Self {
-```
-
----
-
-### Incident Patch 2: `fc5b64c3` (2026-12-12)
-**Commit Message**: fix: give version-discovery tests their own tracker instance (#6809)
-
-**File**: `crates/core/src/transport.rs` (modified, +140/-79)
-```diff
-@@ -68,9 +68,9 @@ pub fn clear_version_mismatch() {
- // URGENT_UPDATE_NEEDED is set when a remote's min_compatible > our version
- // (meaning we MUST update to remain connected).
- 
--/// Highest version observed from any peer during handshake, with the number
--/// of handshakes that reported it.
--static HIGHEST_SEEN_VERSION: Mutex<Option<HighestSeenVersion>> = Mutex::new(None);
-+/// Highest version observed from any peer during handshake. Every handshake
-+/// in the process reports into this one instance.
-+static HIGHEST_SEEN_VERSION: VersionTracker = VersionTracker::new();
- 
- /// Set when a remote peer's min_compatible version exceeds our version,
- /// meaning we cannot connect to that peer without updating.
-@@ -89,6 +89,61 @@ struct HighestSeenVersion {
-     reporter_count: usize,
- }
- 
-+/// The highest peer version seen, with how many handshakes reported it.
-+///
-+/// A type rather than bare static state so tests can check the counting
-+/// rules on their own instance: the process-wide instance is written by
-+/// every handshake any test in the process makes (#6598).
-+struct VersionTracker {
-+    highest: Mutex<Option<HighestSeenVersion>>,
-+}
-+
-+impl VersionTracker {
-+    const fn new() -> Self {
-+        Self {
-+            highest: Mutex::new(None),
-+        }
-+    }
-+
-+    fn report(&self, version: (u8, u8, u16)) {
-+        // Recover from mutex poisoning — version tracking is best-effort and
-+        // must not permanently break if another thread panicked while holding it.
-+        let mut guard = self.highest.lock().unwrap_or_else(|e| e.into_inner());
-+
-+        match *guard {
-+            None => {
-+                *guard = Some(HighestSeenVersion {
-+                    version,
-+                    reporter_count: 1,
-+                });
-+            }
-+            Some(ref mut current) => {
-+                if version > current.version {
-+                    // New highest — reset count since this is a different version.
-+                    *current = HighestSeenVersion {
-+                        version,
-+                        reporter_count: 1,
-+                    };
-+                } else if version == current.version {
-+                    current.reporter_count = current.reporter_count.saturating_add(1);
-+                }
-+                // version < current: ignore
-+            }
-+        }
-+    }
-+
-+    fn trusted_highest(&self) -> Option<(u8, u8, u16)> {
-+        let guard = self.highest.lock().unwrap_or_else(|e| e.into_inner());
-+        guard.and_then(|hsv| {
-+            if hsv.reporter_count >= MIN_VERSION_REPORTERS {
-+                Some(hsv.version)
-+            } else {
-+                None
-+            }
-+        })
-+    }
-+}
-+
- /// Called on every successful handshake to track the highest version seen.
- ///
- /// Lightweight defense: at least `MIN_VERSION_REPORTERS` handshakes must
-@@ -97,32 +152,7 @@ struct HighestSeenVersion {
- /// bypass this by reconnecting, but the real protection is that the update
- /// check task always verifies against GitHub before triggering exit-42.
- pub fn report_peer_version(version: (u8, u8, u16)) {
--    // Recover from mutex poisoning — version tracking is best-effort and
--    // must not permanently break if another thread panicked while holding it.
--    let mut guard = HIGHEST_SEEN_VERSION
--        .lock()
--        .unwrap_or_else(|e| e.into_inner());
--
--    match *guard {
--        None => {
--            *guard = Some(HighestSeenVersion {
--                version,
--                reporter_count: 1,
--            });
--        }
--        Some(ref mut current) => {
--            if version > current.version {
--                // New highest — reset count since this is a different version.
--                *current = HighestSeenVersion {
--                    version,
--                    reporter_count: 1,
--                };
--            } else if version == current.version {
--                current.reporter_count = current.reporter_count.saturating_add(1);
--            }
--            // version < current: ignore
--        }
--    }
-+    HIGHEST_SEEN_VERSION.report(version);
- }
- 
- /// Get the highest version seen from peers, if enough peers have reported it.
-@@ -131,25 +161,7 @@ pub fn report_peer_version(version: (u8, u8, u16)) {
- /// the same highest version. This prevents a single malicious peer from
- /// triggering update checks by advertising a fake high version.
- pub fn get_highest_seen_version() -> Option<(u8, u8, u16)> {
--    let guard = HIGHEST_SEEN_VERSION
--        .lock()
--        .unwrap_or_else(|e| e.into_inner());
--    guard.and_then(|hsv| {
--        if hsv.reporter_count >= MIN_VERSION_REPORTERS {
--            Some(hsv.version)
--        } else {
--            None
--        }
--    })
--}
--
--/// Reset version discovery state (test only).
--#[cfg(test)]
--fn reset_version_discovery() {
--    let mut guard = HIGHEST_SEEN_VERSION
--        .lock()
--        .unwrap_or_else(|e| e.into_inner());
--    *guard = None;
-+    HIGHEST_SEEN_VERSION.tr
-```
-
-**File**: `crates/core/src/transport/connection_handler.rs` (modified, +25/-0)
-```diff
-@@ -148,6 +148,31 @@ pub(crate) mod native_version {
-             }
-         }
- 
-+        /// A version read in a handshake reaches the function the auto-update
-+        /// check reads (`get_highest_seen_version`, in `bin/freenet.rs`),
-+        /// through the one process-wide tracker (#6598). Uses the highest
-+        /// encodable version: no concurrent handshake in another test can
-+        /// report a higher one, so the read is the same whatever else runs.
-+        /// It leaves that version trusted in the tracker for the rest of the
-+        /// process; no other lib test reads it.
-+        #[test]
-+        fn a_version_seen_in_a_handshake_reaches_the_update_check() {
-+            const HIGHEST: [u8; 8] = [0xFF, 255, 255, 0xFF, 0xFF, 0, 0, 1];
-+            // Two handshakes, as the tracker trusts a version only after two
-+            // reports. `check_then` is the handshake's own check; the no-op
-+            // stands in for the urgent-update signal so no process-wide
-+            // flag is latched.
-+            for _ in 0..2 {
-+                // No build of this crate is compatible with version 255.255,
-+                // so this takes the rejecting arm, which reports it too.
-+                assert!(check_then(&HIGHEST, || {}).is_err());
-+            }
-+            assert_eq!(
-+                crate::transport::get_highest_seen_version(),
-+                Some((255, 255, 65535))
-+            );
-+        }
-+
-         /// A peer whose floor is above this build is incompatible and asks
-         /// for an urgent update; a peer this build is compatible with does
-         /// not.
-```
-
----
-
-### Incident Patch 3: `3cef8869` (2026-12-11)
-**Commit Message**: fix: bound local delegate secret storage (#6819)
-
-**File**: `crates/core/src/config.rs` (modified, +40/-0)
-```diff
-@@ -231,6 +231,17 @@ pub struct ConfigArgs {
-     #[arg(long = "per-user-secret-quota", env = "PER_USER_SECRET_QUOTA")]
-     pub per_user_secret_quota_bytes: Option<u64>,
- 
-+    /// Per-delegate secret-storage quota in bytes for this node's own (non-hosted)
-+    /// delegate secrets. Limits the on-disk size of one delegate's secrets,
-+    /// including their key index and overwrite history. Writes that would grow
-+    /// past the quota are rejected; nothing is evicted, and a delegate already
-+    /// over it keeps its data. Default: 64 MiB. Use `0` to disable.
-+    #[arg(
-+        long = "local-delegate-secret-quota",
-+        env = "LOCAL_DELEGATE_SECRET_QUOTA"
-+    )]
-+    pub local_delegate_secret_quota_bytes: Option<u64>,
-+
-     /// Seconds of inactivity after which a hosted user's data is reclaimed by a
-     /// background sweep. This keeps a public "try Freenet" node's storage
-     /// bounded: a visitor who walks away has their namespace reclaimed. The
-@@ -420,6 +431,7 @@ impl Default for ConfigArgs {
-             max_hosting_disk: None,
-             hosting_mem_share: None,
-             per_user_secret_quota_bytes: None,
-+            local_delegate_secret_quota_bytes: None,
-             per_user_inactive_ttl_secs: None,
-             inactive_user_sweep_interval_secs: None,
-             module_cache_budget_bytes: None,
-@@ -1416,6 +1428,8 @@ impl ConfigArgs {
-             }
-             self.per_user_secret_quota_bytes
-                 .get_or_insert(cfg.per_user_secret_quota_bytes);
-+            self.local_delegate_secret_quota_bytes
-+                .get_or_insert(cfg.local_delegate_secret_quota_bytes);
-             self.per_user_inactive_ttl_secs
-                 .get_or_insert(cfg.per_user_inactive_ttl_secs);
-             self.inactive_user_sweep_interval_secs
-@@ -2108,6 +2122,9 @@ impl ConfigArgs {
-             per_user_secret_quota_bytes: self
-                 .per_user_secret_quota_bytes
-                 .unwrap_or(crate::wasm_runtime::DEFAULT_PER_USER_SECRET_QUOTA_BYTES as u64),
-+            local_delegate_secret_quota_bytes: self
-+                .local_delegate_secret_quota_bytes
-+                .unwrap_or(crate::wasm_runtime::DEFAULT_LOCAL_DELEGATE_SECRET_QUOTA_BYTES),
-             per_user_inactive_ttl_secs: self
-                 .per_user_inactive_ttl_secs
-                 .unwrap_or(default_per_user_inactive_ttl_secs()),
-@@ -2493,6 +2510,16 @@ pub struct Config {
-         rename = "per-user-secret-quota"
-     )]
-     pub per_user_secret_quota_bytes: u64,
-+    /// Per-delegate quota in bytes for [`crate::wasm_runtime::SecretScope::Local`]
-+    /// secret storage: every file under the delegate's secrets directory except
-+    /// the hosted `users/` tree (value blobs, `.keys`, `.snapshots/`), each
-+    /// charged in 4 KiB units. Only growth past it is rejected; nothing is
-+    /// evicted. Default 64 MiB; `0` disables.
-+    #[serde(
-+        default = "default_local_delegate_secret_quota_bytes",
-+        rename = "local-delegate-secret-quota"
-+    )]
-+    pub local_delegate_secret_quota_bytes: u64,
-     /// Inactivity TTL in seconds after which a HOSTED user's entire per-user
-     /// data is reclaimed by a background sweep (#4561, P5 of #4381). Durable,
-     /// real-calendar time (survives restarts). Default 2_592_000 (30 days);
-@@ -3186,6 +3213,12 @@ fn default_per_user_secret_quota_bytes() -> u64 {
-     crate::wasm_runtime::DEFAULT_PER_USER_SECRET_QUOTA_BYTES as u64
- }
- 
-+/// Default per-delegate Local secret quota (64 MiB), from
-+/// [`crate::wasm_runtime::DEFAULT_LOCAL_DELEGATE_SECRET_QUOTA_BYTES`].
-+fn default_local_delegate_secret_quota_bytes() -> u64 {
-+    crate::wasm_runtime::DEFAULT_LOCAL_DELEGATE_SECRET_QUOTA_BYTES
-+}
-+
- /// Default inactive-user TTL (30 days). Resolves to
- /// [`crate::wasm_runtime::DEFAULT_PER_USER_INACTIVE_TTL_SECS`], the single
- /// source of truth, so the operator-facing default and the sweep's fallback
-@@ -14826,6 +14859,7 @@ shutdown-drain-secs = 42
-             max_hosting_disk: None,
-             hosting_mem_share: None,
-             per_user_secret_quota_bytes: None,
-+            local_delegate_secret_quota_bytes: None,
-             per_user_inactive_ttl_secs: None,
-             inactive_user_sweep_interval_secs: None,
-             module_cache_budget_bytes: None,
-@@ -14990,6 +15024,7 @@ shutdown-drain-secs = 42
-             max_hosting_disk: 9_876_543_210,
-             hosting_mem_share: 0.21,
-             per_user_secret_quota_bytes: 7_654_321,
-+            local_delegate_secret_quota_bytes: 5_432_109,
-             per_user_inactive_ttl_secs: 1_234_567,
-             inactive_user_sweep_interval_secs: 7_200,
-             module_cache_budget_bytes: 987_654_321,
-@@ -15142,6 +15177,7 @@ shutdown-drain-secs = 42
-             max_hosting_disk,
-             hosting_mem_share,
-             per_user_secret_quota_bytes,
-+            local_delegate_secret_quota_bytes,
-             per_user_inactive_ttl_secs,
-             inactive_user_sweep_interval_secs,
- 
-```
-
-**File**: `crates/core/src/config/report_redaction.rs` (modified, +1/-0)
-```diff
-@@ -36,6 +36,7 @@ pub const SAFE_CONFIG_KEYS: &[&str] = &[
-     "max-hosting-disk",
-     "hosting-mem-share",
-     "per-user-secret-quota",
-+    "local-delegate-secret-quota",
-     "per-user-inactive-ttl",
-     "inactive-user-sweep-interval",
-     "module-cache-budget-bytes",
-```
-
-**File**: `crates/core/src/contract/executor.rs` (modified, +57/-1)
-```diff
-@@ -2389,7 +2389,8 @@ where
-         // tracker inside SecretsStore — so accounting is shared even though each
-         // executor builds its own store.
-         let secret_store = SecretsStore::new(config.secrets_dir(), config.secrets.clone(), db)?
--            .with_user_quota(config.per_user_secret_quota_bytes);
-+            .with_user_quota(config.per_user_secret_quota_bytes)
-+            .with_local_delegate_quota(config.local_delegate_secret_quota_bytes);
- 
-         Ok((contract_store, delegate_store, secret_store))
-     }
-@@ -2451,6 +2452,41 @@ pub(crate) mod test_fixtures {
- mod tests {
-     use super::*;
- 
-+    /// The operator's `local-delegate-secret-quota` (including `0`, which
-+    /// disables it) reaches the secrets store the runtime builds. Fails if the
-+    /// builder call is dropped from `get_runtime_stores`.
-+    #[tokio::test]
-+    async fn configured_local_delegate_secret_quota_reaches_the_runtime_store() {
-+        use crate::config::{ConfigArgs, ConfigPathsArgs};
-+        for configured in [Some(0u64), Some(12_345_678), None] {
-+            let temp = tempfile::tempdir().unwrap();
-+            let args = ConfigArgs {
-+                mode: Some(crate::local_node::OperationMode::Local),
-+                config_paths: ConfigPathsArgs {
-+                    config_dir: Some(temp.path().to_path_buf()),
-+                    data_dir: Some(temp.path().to_path_buf()),
-+                    log_dir: Some(temp.path().to_path_buf()),
-+                },
-+                local_delegate_secret_quota_bytes: configured,
-+                ..Default::default()
-+            };
-+            let config = args.build().await.unwrap();
-+            let db_dir = temp.path().join("test-db");
-+            std::fs::create_dir_all(&db_dir).unwrap();
-+            let db = crate::contract::storages::Storage::new(&db_dir)
-+                .await
-+                .unwrap();
-+            let (_, _, secrets) =
-+                Executor::<Runtime>::get_runtime_stores(&config, db, None).unwrap();
-+            assert_eq!(
-+                secrets.local_delegate_quota_limit_bytes(),
-+                configured
-+                    .unwrap_or(crate::wasm_runtime::DEFAULT_LOCAL_DELEGATE_SECRET_QUOTA_BYTES),
-+                "configured {configured:?}"
-+            );
-+        }
-+    }
-+
-     /// The per-executor byte budgets stay within their documented clamps, and the
-     /// aggregate of EVERY declared cache ceiling stays a safe fraction of the
-     /// node's memory — on a production gateway AND on a peer running under a
-@@ -3113,6 +3149,26 @@ mod tests {
-                 "DEFAULT_PER_USER_SECRET_QUOTA_BYTES",
-                 "per-user on-DISK secret quota, not RAM",
-             ),
-+            (
-+                "DEFAULT_LOCAL_DELEGATE_SECRET_QUOTA_BYTES",
-+                "per-delegate on-DISK secret quota, not RAM",
-+            ),
-+            (
-+                "MAX_KEY_REGISTRY_FILE_BYTES",
-+                "upper bound on the `.keys` file this code writes, not a resident budget",
-+            ),
-+            (
-+                "MAX_LEGACY_KEY_REGISTRY_FILE_BYTES",
-+                "per-read bound on one `.keys` file, held only while it is read",
-+            ),
-+            (
-+                "MAX_SECRET_KEY_BYTES",
-+                "per-call bound on a delegate secret key, not a resident budget",
-+            ),
-+            (
-+                "MAX_SECRET_VALUE_BYTES",
-+                "per-call bound on a delegate secret value, not a resident budget",
-+            ),
-             (
-                 "PUT_TERMINAL_CAUSE_MAX_BYTES",
-                 "truncation limit for a log field",
-```
-
-**File**: `crates/core/src/wasm_runtime.rs` (modified, +6/-5)
-```diff
-@@ -153,11 +153,12 @@ pub(crate) use runtime::{
- };
- pub use runtime::{ContractExecError, Runtime};
- pub use secrets_store::{
--    BlobCensus, DEFAULT_LAST_SEEN_DEBOUNCE_SECS, DEFAULT_PER_USER_INACTIVE_TTL_SECS,
--    DEFAULT_PER_USER_SECRET_QUOTA_BYTES, ExportSecretEntry, KekCheckInspection, KekCheckState,
--    KekResetError, KekResetReport, MigrationReport, SecretScope, SecretStoreError, SecretsStore,
--    UserId, UserSecretContext, inspect_kek_check, kek_reset, should_spawn_inactive_user_sweep,
--    spawn_inactive_user_sweep, stamp_user_last_seen, wall_clock_unix_secs,
-+    BlobCensus, DEFAULT_LAST_SEEN_DEBOUNCE_SECS, DEFAULT_LOCAL_DELEGATE_SECRET_QUOTA_BYTES,
-+    DEFAULT_PER_USER_INACTIVE_TTL_SECS, DEFAULT_PER_USER_SECRET_QUOTA_BYTES, ExportSecretEntry,
-+    KekCheckInspection, KekCheckState, KekResetError, KekResetReport, MigrationReport, SecretScope,
-+    SecretStoreError, SecretsStore, UserId, UserSecretContext, inspect_kek_check, kek_reset,
-+    should_spawn_inactive_user_sweep, spawn_inactive_user_sweep, stamp_user_last_seen,
-+    wall_clock_unix_secs,
- };
- // NOTE: InMemoryContractStore and SimulationStores are available but currently unused
- // They provide infrastructure for more sophisticated simulation scenarios
-```
-
-**File**: `crates/core/src/wasm_runtime/delegate_api.rs` (modified, +28/-0)
-```diff
-@@ -696,6 +696,34 @@ mod tests {
+@@ -1271,6 +1271,7 @@ fn apply_resolved_contract_op<CH>(
+     contract_handler: &mut CH,
+     resolved: delegate_park::ResolvedContractOp,
+     delegate_key: &DelegateKey,
++    origin_contract: Option<&ContractInstanceId>,
+ ) -> InboundDelegateMsg<'static>
+ where
+     CH: ContractHandler + Send + 'static,
+@@ -1291,12 +1292,17 @@ where
+         // itself (see `SubscribeOutcome::RegisteredEvicting`), because a caller
+         // that ignores the outcome compiles fine and two of the three do.
+         let durable_store = contract_handler.executor().delegate_subscription_store();
+-        crate::wasm_runtime::delegate_subscriptions::subscribe(
++        let durability = crate::wasm_runtime::delegate_subscriptions::Durability::from_store(
++            durable_store.as_ref(),
++        );
++        // The app this run acted for is recorded as an origin of the
++        // subscription only if this call creates it, so the contract's
++        // notifications reach it (`served_apps`).
++        crate::wasm_runtime::delegate_subscriptions::subscribe_for_app(
+             pending.contract_id,
+             delegate_key,
+-            crate::wasm_runtime::delegate_subscriptions::Durability::from_store(
+-                durable_store.as_ref(),
+-            ),
++            origin_contract.copied(),
++            durability,
          );
-     }
- 
-+    /// create_delegate_sync rejects parameters past `MAX_STORED_PARAMS_BYTES`
-+    /// (the most the node reads back from the `.reg` record) before storing
-+    /// anything.
-+    #[tokio::test]
-+    async fn test_create_delegate_rejects_oversized_params() {
-+        use crate::contract::delegate_capabilities::MAX_STORED_PARAMS_BYTES;
-+        let mut env_holder = TestEnv::new().await;
-+
-+        // SAFETY: env_holder is alive for the duration of this test
-+        let env = unsafe { env_holder.make_env() };
-+        let wasm = minimal_delegate_wasm();
-+        let params = vec![0u8; MAX_STORED_PARAMS_BYTES + 1];
-+        let result = env.create_delegate_sync(&wasm, &params, [0u8; 32], [0u8; 24]);
-+        assert!(
-+            matches!(result, Err(DelegateCreateError::InvalidParams(_))),
-+            "should reject oversized params: {:?}",
-+            result
-+        );
-+        assert_eq!(env.creations_this_call.get(), 0, "nothing was created");
-+
-+        let at_limit = vec![0u8; MAX_STORED_PARAMS_BYTES];
-+        let result = env.create_delegate_sync(&wasm, &at_limit, [0u8; 32], [0u8; 24]);
-+        assert!(
-+            result.is_ok(),
-+            "params at the limit are accepted: {result:?}"
-+        );
-+    }
-+
-     /// create_delegate_sync tracks per-call count correctly via Cell.
-     #[tokio::test]
-     async fn test_create_delegate_counter_tracks_correctly() {
-```
-
-**File**: `crates/core/src/wasm_runtime/native_api.rs` (modified, +229/-2)
-```diff
-@@ -1309,6 +1309,13 @@ pub(super) enum DelegateEnvError {
-     StorageError(String),
- }
- 
-+/// Count one refusal in `counter` and return the new total on the 1st, 2nd, 4th,
-+/// 8th, ... refusal, so a guest looping on bad calls cannot flood the log.
-+fn count_for_rate_limited_warn(counter: &std::sync::atomic::AtomicU64) -> Option<u64> {
-+    let total = counter.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1;
-+    total.is_power_of_two().then_some(total)
-+}
-+
- /// Errors that can occur during delegate creation via `create_delegate_sync`.
- #[derive(Debug)]
- pub(super) enum DelegateCreateError {
-@@ -1320,6 +1327,8 @@ pub(super) enum DelegateCreateError {
-     NodeLimitExceeded,
-     /// Invalid WASM bytes (e.g., exceeds size limit).
-     InvalidWasm(String),
-+    /// Parameters larger than `MAX_STORED_PARAMS_BYTES`.
-+    InvalidParams(String),
-     /// Delegate store or secret store operation failed.
-     StoreFailed(String),
- }
-@@ -1620,6 +1629,18 @@ impl DelegateCallEnv {
-             )));
-         }
- 
-+        // The parameters are written to the child's `.reg` record, and the node
-+        // reads that record back only up to `MAX_STORED_PARAMS_BYTES`
-+        // (`registered_params`), so larger parameters would be stored and
-+        // never usable.
-+        if params.len() > crate::contract::delegate_capabilities::MAX_STORED_PARAMS_BYTES {
-+            return Err(DelegateCreateError::InvalidParams(format!(
-+                "parameters size {} exceeds maximum {} bytes",
-+                params.len(),
-+                crate::contract::delegate_capabilities::MAX_STORED_PARAMS_BYTES
-+            )));
-+        }
-+
-         // Construct DelegateContainer from raw WASM bytes and params.
-         // The caller provides raw WASM; we wrap it into the versioned DelegateContainer.
-         let params_owned = Parameters::from(params.to_vec());
-@@ -2585,8 +2606,12 @@ pub(super) mod delegate_secrets {
-     /// - `ERR_NOT_IN_PROCESS`: called outside process()
-     /// - `ERR_STORAGE_FAILED`: storage operation failed, or an earlier secret
-     ///   read in this call failed (the call is poisoned, #5857)
--    /// - `ERR_INVALID_PARAM`: invalid parameter (negative length)
-+    /// - `ERR_INVALID_PARAM`: invalid parameter (negative length, a key longer
-+    ///   than `MAX_SECRET_KEY_BYTES`, or a value longer than
-+    ///   `MAX_SECRET_VALUE_BYTES` unless the key already holds a value at
-+    ///   least that large)
-     pub(crate) fn set_secret(key_ptr: i64, key_len: i32, val_ptr: i64, val_len: i32) -> i32 {
-+        use crate::wasm_runtime::secrets_store::{MAX_SECRET_KEY_BYTES, MAX_SECRET_VALUE_BYTES};
-         let id = current_instance_id();
-         if id == -1 {
-             tracing::warn!("delegate set_secret called outside process()");
-@@ -2598,6 +2623,18 @@ pub(super) mod delegate_secrets {
-             );
-             return error_codes::ERR_INVALID_PARAM;
-         }
-+        if key_len as usize > MAX_SECRET_KEY_BYTES {
-+            static REFUSED: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
-+            if let Some(total) = count_for_rate_limited_warn(&REFUSED) {
-+                tracing::warn!(
-+                    key_len,
-+                    max_key = MAX_SECRET_KEY_BYTES,
-+                    refused_total = total,
-+                    "delegate set_secret refused: key too long"
-+                );
-+            }
-+            return error_codes::ERR_INVALID_PARAM;
-+        }
-         let Some(info) = MEM_ADDR.get(&id) else {
-             tracing::warn!("instance mem space not recorded for {id}");
-             return error_codes::ERR_NOT_IN_PROCESS;
-@@ -2618,6 +2655,29 @@ pub(super) mod delegate_secrets {
-         // `key_len` bytes within the WASM linear memory.
-         let key_bytes = unsafe { std::slice::from_raw_parts(key_src, key_len as usize) };
-         let secret_id = SecretsId::new(key_bytes.to_vec());
-+        let scope = env.secret_scope();
-+
-+        // A value over the cap is accepted only as a rewrite of a value that is
-+        // already stored at least that large (written before the cap existed),
-+        // so such a delegate can still update it, never grow it. The stored size
-+        // is estimated from the blob's file length; the quota still applies.
-+        if val_len as usize > MAX_SECRET_VALUE_BYTES {
-+            let stored =
-+                env.secret_store()
-+                    .stored_plaintext_len(&env.delegate_key, &secret_id, &scope);
-+            if stored.is_none_or(|stored| val_len as u64 > stored) {
-+                static REFUSED: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
-+                if let Some(total) = count_for_rate_limited_warn(&REFUSED) {
-+                    tracing::warn!(
-+                        val_len,
-+                        max_value = MAX_SECRET_VALUE_BYTES,
-+                        refused_total = total,
-+                        "delegate set_secret refused: value too long"
-+             
-```
-
-**File**: `crates/core/src/wasm_runtime/secret_snapshots.rs` (modified, +141/-0)
-```diff
-@@ -749,6 +749,45 @@ pub fn list_snapshots(snap_dir: &Path) -> std::io::Result<Vec<SnapshotMetadata>>
-     Ok(out)
- }
- 
-+/// Snapshot files of one Local delegate that may be deleted to make room:
-+/// every snapshot under `<delegate_dir>/.snapshots/<secret>/` except the newest
-+/// one of each secret, oldest first across all secrets. Files whose names are
-+/// not snapshot names and non-regular entries are not listed. A missing
-+/// `.snapshots` directory yields an empty list.
-+///
-+/// Read-only: the caller decides how many to delete and does the unlinking.
-+pub(crate) fn reclaimable_snapshots(delegate_dir: &Path) -> std::io::Result<Vec<SnapshotMetadata>> {
-+    let rd = match fs::read_dir(delegate_dir.join(SNAPSHOTS_DIR)) {
-+        Ok(rd) => rd,
-+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
-+        Err(e) => return Err(e),
+         // RECORD THE OBLIGATION THIS SUBSCRIBE JUST INCURRED (#5542).
+         //
+@@ -1939,6 +1945,21 @@ where
+     } else {
+         None
+     };
++    // A run the NODE started (notification, lifecycle event, wake-up) has no
++    // connection to attest an app. For a delegate another app's delegate
++    // created, the node supplies that app (its first inherited origin), so
++    // the child runs under its parent app here and nowhere else: a client
++    // request without a token gets no origin (`resolve_message_origin`).
++    let inherited_origin = if origin_contract.is_none() && is_unprompted_run(trigger) {
++        contract_handler
++            .executor()
++            .inherited_origins_of(delegate_key)
++            .into_iter()
++            .next()
++    } else {
++        None
 +    };
-+    let mut out: Vec<SnapshotMetadata> = Vec::new();
-+    for entry in rd {
-+        let entry = entry?;
-+        if !entry.file_type()?.is_dir() {
-+            continue;
-+        }
-+        // `list_snapshots` is sorted oldest first; the newest stays.
-+        let mut snaps = list_snapshots(&entry.path())?;
-+        snaps.pop();
-+        out.extend(snaps);
-+    }
-+    out.sort_by(|a, b| {
-+        (
-+            a.timestamp_ms,
-+            a.suffix.map_or((0u8, 0u32), |n| (1, n)),
-+            &a.path,
-+        )
-+            .cmp(&(
-+                b.timestamp_ms,
-+                b.suffix.map_or((0u8, 0u32), |n| (1, n)),
-+                &b.path,
-+            ))
-+    });
-+    Ok(out)
++    let origin_contract = origin_contract.or(inherited_origin.as_ref());
+ 
+     let initial_params = match &initial_req {
+         DelegateRequest::ApplicationMessages { params, .. } => params.clone(),
+@@ -2819,6 +2840,7 @@ where
+                         // logical subscriber: demand that is never released,
+                         // growing without bound, on the exact path #5467 exists to
+                         // make trustworthy.
++                        // A repeat records no app (see `subscribe_for_app`).
+                         Ok(())
+                     } else if banned {
+                         // Every subscribe path refuses a banned contract, local or
+@@ -2890,12 +2912,18 @@ where
+                         );
+                         let durable_store =
+                             contract_handler.executor().delegate_subscription_store();
+-                        crate::wasm_runtime::delegate_subscriptions::subscribe(
+-                            contract_id,
+-                            delegate_key,
++                        let durability =
+                             crate::wasm_runtime::delegate_subscriptions::Durability::from_store(
+                                 durable_store.as_ref(),
+-                            ),
++                            );
++                        // The app this run acted for is recorded as an origin
++                        // only if this call creates the subscription
++                        // (`served_apps`).
++                        crate::wasm_runtime::delegate_subscriptions::subscribe_for_app(
++                            contract_id,
++                            delegate_key,
++                            origin_contract.copied(),
++                            durability,
+                         );
+                         Ok(())
+                     } else if parking.is_some()
+@@ -5842,8 +5870,10 @@ async fn handle_delegate_notification<CH, P>(
+         park.map(|park| ParkingCtx {
+             park,
+             // No client behind a notification-driven run; residual messages fan
+-            // out to registered apps instead.
+-            delivery: delegate_park::Delivery::Apps,
++            // out to the registered apps it serves instead.
++            delivery: delegate_park::Delivery::Apps(delegate_park::PushScope::Contract(
++                contract_id,
++            )),
+             node_wide_duty: false,
+             carried_responder: &mut no_responder,
+         }),
+@@ -5868,7 +5898,12 @@ async fn handle_delegate_notification<CH, P>(
+         // logged inside `handle_delegate_with_contract_requests` (#5263).
+         DelegateRunOutcome::Failed(_) => {}
+         DelegateRunOutcome::Completed(outbound) => {
+-            route_notification_outbound(&delegate_key, hosted, None, outbound);
++            let served = served_apps(
++                c
+```
+
+**File**: `crates/core/src/contract/capability_loop_tests.rs` (modified, +166/-1)
+```diff
+@@ -2213,7 +2213,7 @@ async fn run_direct_from(
+     let delivery = if trigger == super::RunTrigger::Client {
+         super::delegate_park::Delivery::Client
+     } else {
+-        super::delegate_park::Delivery::Apps
++        super::delegate_park::Delivery::Apps(super::delegate_park::PushScope::Background)
+     };
+     let outcome = super::handle_delegate_with_contract_requests(
+         handler,
+@@ -3966,3 +3966,168 @@ async fn a_reply_call_runs_under_the_runs_hosted_user() {
+         "resumed leg"
+     );
+ }
++
++/// One local registration of `key`'s output, attested as `app` (or tokenless).
++fn listen(
++    key: &DelegateKey,
++    app: Option<ContractInstanceId>,
++) -> (
++    crate::client_events::ClientId,
++    tokio::sync::mpsc::Receiver<crate::client_events::HostResult>,
++) {
++    let client = crate::client_events::ClientId::next();
++    let (tx, rx) = tokio::sync::mpsc::channel(8);
++    assert!(
++        super::delegate_app_registry::register_app_for_user(
++            key,
++            client,
++            super::delegate_app_registry::AppIdentity::Local,
++            None,
++            app,
++            tx
++        ),
++        "the registration must be accepted, or this measures nothing"
++    );
++    (client, rx)
 +}
 +
- /// Parse a snapshot file name back into its epoch-millis timestamp and
- /// optional numeric collision suffix.
++fn payloads(
++    rx: &mut tokio::sync::mpsc::Receiver<crate::client_events::HostResult>,
++) -> Vec<Vec<u8>> {
++    let mut out = Vec::new();
++    while let Ok(Ok(freenet_stdlib::client_api::HostResponse::DelegateResponse {
++        values, ..
++    })) = rx.try_recv()
++    {
++        for v in values {
++            if let OutboundDelegateMsg::ApplicationMessage(m) = v {
++                out.push(m.payload);
++            }
++        }
++    }
++    out
++}
++
++/// A wake-up's output reaches the apps bound to the delegate that hold the
++/// Background grant, and tokenless local clients. An app bound without the
++/// grant receives nothing.
++///
++/// FALSIFY by dropping the `is_granted` filter in `background_apps` (the
++/// ungranted app receives), or by making the `Background` arm of
++/// `served_apps` return no apps (the granted app receives nothing).
++#[tokio::test(start_paused = true)]
++async fn a_wakeups_output_reaches_only_the_apps_holding_the_grant() {
++    let caps = paused_caps(BudgetLimits::default());
++    let key = granted_with_wakeups(&caps, &[("hb", 60)], b"p", 50);
++    // A second app binds to the same delegate and is never answered.
++    let manifest =
++        DelegateManifest::new(vec![], vec![Capability::Background]).with_wakeup("hb", 60);
++    drop(caps.on_registered(
++        &key,
++        &manifest_module(&manifest),
++        b"p",
++        Some(AppIdentity::WebApp(app(51))),
++    ));
++    let (c_granted, mut granted_rx) = listen(&key, Some(app(50)));
++    let (c_bound, mut bound_rx) = listen(&key, Some(app(51)));
++    let (c_tokenless, mut tokenless_rx) = listen(&key, None);
++
++    let lp = start(
++        "wake_scope",
++        caps.clone(),
++        vec![ScriptedRun::from(vec![app_out(b"tick")])],
++        CapabilityPrompter::answering(None),
++    )
++    .await;
++    advance_until("the wake-up", || !lp.wakeup_runs().is_empty()).await;
++    advance_until("the output", || {
++        caps.stats.wakeups_delivered.load(Ordering::Relaxed) >= 1
++    })
++    .await;
++    lp.sync().await;
++
++    assert_eq!(payloads(&mut granted_rx), vec![b"tick".to_vec()]);
++    assert_eq!(payloads(&mut tokenless_rx), vec![b"tick".to_vec()]);
++    assert!(
++        payloads(&mut bound_rx).is_empty(),
++        "an app bound without the grant must not receive the output"
++    );
++    for c in [c_granted, c_bound, c_tokenless] {
++        super::delegate_app_registry::remove_client(c);
++    }
++}
++
++/// The same rule for a lifecycle event (`Installed`).
++///
++/// FALSIFY as for the wake-up test.
++#[tokio::test(start_paused = true)]
++async fn a_lifecycle_runs_output_reaches_only_the_apps_holding_the_grant() {
++    let caps = paused_caps(BudgetLimits::default());
++    let manifest = background(vec![LifecycleKind::Installed]);
++    let delegate = container(&manifest, b"p");
++    let key = delegate.key().clone();
++    let (c_granted, mut granted_rx) = listen(&key, Some(app(52)));
++    let (c_bound, mut bound_rx) = listen(&key, Some(app(53)));
++    let lp = start(
++        "lifecycle_scope",
++        caps.clone(),
++        vec![ScriptedRun::from(vec![app_out(b"hello")])],
++        CapabilityPrompter::answering(Some(0)),
++    )
++    .await;
++    // Bind a second app first and leave it unanswered, then register the
++    // app that is allowed.
++    drop(caps.on_registered(
++        &key,
++        &manifest_module(&manifest),
++        b"p",
++        Some(AppIdentity::WebApp(app(53))),
++    ));
++    let p = caps
++        .on_registered(
++            &key,
++            &manifest_module(&manifest),
++            b"p",
++            Some(AppIdentity::WebApp(app(52))),
++        )
++        .expect("the second app is asked");
++    caps.record_answer(&p, true);
++    wait_until("Installed delivered", || !lp.lifecycl
+```
+
+**File**: `crates/core/src/contract/delegate_app_registry.rs` (modified, +302/-55)
+```diff
+@@ -101,7 +101,7 @@
+ use std::sync::LazyLock;
+ 
+ use dashmap::DashMap;
+-use freenet_stdlib::prelude::DelegateKey;
++use freenet_stdlib::prelude::{ContractInstanceId, DelegateKey};
+ use tokio::sync::mpsc;
+ 
+ use crate::client_events::{ClientId, HostResult};
+@@ -191,6 +191,13 @@ struct AppRegistration {
+     /// Only the user's id, never the user's secret: routing needs to know whose
+     /// registration this is, and nothing here runs a delegate.
+     user: Option<UserId>,
++    /// The web app the registering connection was attested as, recorded only
++    /// for a LOCAL connection (`None` for a tokenless local client, the node
++    /// owner's own tools, and for every `Remote` one). A registration with an
++    /// app receives a delegate's output only when that app is one the output
++    /// serves ([`Recipients`]); a tokenless local registration receives it as
++    /// before.
++    app: Option<ContractInstanceId>,
+     sender: mpsc::Sender<HostResult>,
+ }
+ 
+@@ -252,24 +259,30 @@ pub(crate) fn register_app(
+     identity: AppIdentity,
+     sender: mpsc::Sender<HostResult>,
+ ) -> bool {
+-    register_app_for_user(delegate_key, client_id, identity, None, sender)
++    register_app_for_user(delegate_key, client_id, identity, None, None, sender)
+ }
+ 
+-/// [`register_app`], recording the hosted user whose connection registered.
++/// [`register_app`], recording the hosted user whose connection registered
++/// and the app it was attested as (`app`, only for a local connection; it is
++/// dropped for a `Remote` one).
+ pub(crate) fn register_app_for_user(
+     delegate_key: &DelegateKey,
+     client_id: ClientId,
+     identity: AppIdentity,
+     user: Option<UserId>,
++    app: Option<ContractInstanceId>,
+     sender: mpsc::Sender<HostResult>,
+ ) -> bool {
++    // An app claim is only meaningful on a connection the node proved local.
++    let app = if identity.may_receive() { app } else { None };
+     let mut apps = DELEGATE_APPS.entry(delegate_key.clone()).or_default();
+ 
+     // Refresh path: already registered → update sender, no cap change.
+     if let Some(existing) = apps.iter_mut().find(|a| a.client_id == client_id) {
+         existing.sender = sender;
+         existing.identity = identity;
+         existing.user = user;
++        existing.app = app;
+         // `full_logged` is left alone: the fresh channel has room (it holds at
+         // most the request's own reply), so the next delivery succeeds and
+         // clears it, and the next stall on the new channel is reported.
+@@ -357,6 +370,7 @@ pub(crate) fn register_app_for_user(
+         withhold_logged: false,
+         full_logged: false,
+         user,
++        app,
+         sender,
+     });
+     *count += 1;
+@@ -365,44 +379,37 @@ pub(crate) fn register_app_for_user(
+ 
+ /// Route a notification-driven `ApplicationMessage` (already wrapped in a
+ /// [`HostResult`]) to the LOCAL registrations for `delegate_key` that
+-/// `recipients` names: every local one on a node that is not hosted
+-/// ([`Recipients::EveryLocal`]), only the run's own user's on a hosted node
++/// `recipients` names: local ones on a node that is not hosted
++/// ([`Recipients::Local`]), only the run's own user's on a hosted node
+ /// ([`Recipients::User`]), since there every delegate run belongs to a user.
+-/// A registration that is not a recipient is skipped after the same
+-/// closed-channel prune every registration gets, so a user filter never
+-/// leaves a dead registration holding a slot.
++/// Within those, a registration made by an attested app receives the message
++/// only if that app is one the output serves; a tokenless local registration
++/// receives it regardless. A registration that is not a recipient is skipped
++/// after the same closed-channel prune every registration gets, so a filter
++/// never leaves a dead registration holding a slot.
  ///
-@@ -1117,6 +1156,11 @@ pub fn sweep_secret_snapshots(
+ /// A registration from a connection the node could not prove is local is
+ /// skipped: before GHSA-824h-7x5x-wfmf, sending a delegate one
+ /// `ApplicationMessages` request subscribed you to its output, so any off-host
+ /// caller could harvest a local app's delegate traffic.
+ ///
+-/// # Why this does NOT match on the app's attested identity
++/// # Which app identity the app filter matches against
+ ///
+-/// The obvious-looking rule — deliver only to the app whose identity equals the
+-/// delegate's own — was implemented and REVERTED, because the only durable
+-/// notion of "the delegate's own identity" is its first-registration origin
+-/// record, which is first-writer-wins and IMMUTABLE (`redb.rs`). Matching on it
+-/// would have created two failures strictly worse than the bug being fixed:
++/// NOT the delegate's first-registration origin record. That record is
++/// first-writer-wins and IMMUTABLE (`redb.rs`), so matching on it would let
++/// anyone who registers a delegate first (its WASM and params are public, so
++/// the key is derivable) cut the legitimate app off for good, and would break
++/// an app that re-keys its UI cont
+```
+
+**File**: `crates/core/src/contract/delegate_capabilities.rs` (modified, +17/-0)
+```diff
+@@ -1604,6 +1604,23 @@ impl DelegateCapabilities {
          }
      }
  
-+    // Every exit from here on may follow deleted history, and the per-delegate
-+    // quota counters do not see the sweep delete it; drop them on the way out
-+    // so each re-seeds from disk on its next write.
-+    let _quota_counters = InvalidateLocalQuotaCounters(base_path);
-+
-     // Phase 1: per-secret thinning + empty-directory cleanup.
-     for (_, delegate_dir) in &delegate_dirs {
-         let snapshots_dir = delegate_dir.join(SNAPSHOTS_DIR);
-@@ -1297,6 +1341,17 @@ pub fn sweep_secret_snapshots(
-     outcome
- }
- 
-+/// Drops the per-delegate Local quota counters under the path on `Drop`, so
-+/// every return path of [`sweep_secret_snapshots`] after it deletes anything
-+/// invalidates them.
-+struct InvalidateLocalQuotaCounters<'a>(&'a Path);
-+
-+impl Drop for InvalidateLocalQuotaCounters<'_> {
-+    fn drop(&mut self) {
-+        super::secrets_store::invalidate_local_quota_counters(self.0);
-+    }
-+}
-+
- /// Pure spawn predicate for [`spawn_secret_snapshot_sweep`], separated from
- /// process-global environment lookup so it can be unit-tested without env races.
- pub(crate) fn should_spawn_secret_snapshot_sweep(disable_env: Option<&std::ffi::OsStr>) -> bool {
-@@ -1427,6 +1482,92 @@ pub fn spawn_secret_snapshot_sweep(
- mod tests {
-     use super::*;
- 
-+    fn touch(dir: &Path, name: &str) {
-+        fs::create_dir_all(dir).unwrap();
-+        fs::write(dir.join(name), b"x").unwrap();
-+    }
-+
-+    fn names(v: &[SnapshotMetadata]) -> Vec<String> {
-+        v.iter()
-+            .map(|m| m.path.file_name().unwrap().to_str().unwrap().to_string())
++    /// The apps bound to `key` that hold the Background grant: the apps the
++    /// user approved this delegate's background runs for. Background runs
++    /// (lifecycle events, wake-ups) happen only for them, so their output is
++    /// for them. Empty when the delegate has no record.
++    pub(crate) fn background_apps(&self, key: &DelegateKey) -> Vec<ContractInstanceId> {
++        let Some(rec) = self.load_record(key) else {
++            return Vec::new();
++        };
++        rec.apps
++            .iter()
++            .filter(|app| self.is_granted(app, Capability::Background))
++            .map(|app| match app {
++                AppIdentity::WebApp(id) => *id,
++            })
 +            .collect()
 +    }
 +
-+    /// `reclaimable_snapshots` of a delegate with no `.snapshots` directory is
-+    /// empty, not an error.
-+    #[test]
-+    fn reclaimable_snapshots_without_a_snapshots_dir_is_empty() {
-+        let tmp = tempfile::tempdir().unwrap();
-+        assert!(reclaimable_snapshots(tmp.path()).unwrap().is_empty());
-+    }
-+
-+    /// Names that are not snapshots, loose files and directories inside a
-+    /// secret's directory are never listed; the newest real snapshot of each
-+    /// secret is withheld.
-+    #[test]
-+    fn reclaimable_snapshots_ignores_non_snapshots_and_keeps_newest() {
-+        let tmp = tempfile::tempdir().unwrap();
-+        let snaps = tmp.path().join(SNAPSHOTS_DIR);
-+        let a = snaps.join("a");
-+        touch(&a, "00000000000000000010");
-+        touch(&a, "00000000000000000020");
-+        touch(&a, "junk");
-+        touch(&a, "00000000000000000030.tmp");
-+        fs::create_dir_all(a.join("00000000000000000040")).unwrap();
-+        // A loose file directly under `.snapshots`.
-+        fs::write(snaps.join("loose"), b"x").unwrap();
-+        // A secret with a single snapshot: nothing reclaimable.
-+        touch(&snaps.join("b"), "00000000000000000005");
-+        assert_eq!(
-+            names(&reclaimable_snapshots(tmp.path()).unwrap()),
-+            vec!["00000000000000000010"]
-+        );
-+    }
-+
-+    /// Order is by timestamp, then collision suffix (none first), across
-+    /// secrets; the newest of each secret is withheld.
-+    #[test]
-+    fn reclaimable_snapshots_orders_by_stamp_then_suffix() {
-+        let tmp = tempfile::tempdir().unwrap();
-+       
+     /// A local app unregistered the delegate. Only that app's binding goes;
+     /// the record goes once no app is bound, which also clears its Installed
+     /// flag (a later registration is a reinstall). An unregister from a
 ```
 
-**File**: `crates/core/src/wasm_runtime/secrets_store.rs` (modified, +4/-2)
+**File**: `crates/core/src/contract/delegate_park.rs` (modified, +13/-1)
 ```diff
-@@ -47,11 +47,13 @@ pub use user::{
-     user_id,
- };
+@@ -1077,10 +1077,22 @@ pub(super) enum PendingRun {
+ /// notification-driven run has no client and fans out to the apps registered
+ /// with the delegate — the same route `handle_delegate_notification` already
+ /// uses.
++///
++/// `Apps` carries what the node started the run for, because which apps the
++/// output may reach depends on it (`contract::served_apps`).
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub(super) enum Delivery {
+     Client,
+-    Apps,
++    Apps(PushScope),
++}
++
++/// What a node-started run was started for.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub(super) enum PushScope {
++    /// A change of this contract, which the delegate subscribed to.
++    Contract(ContractInstanceId),
++    /// A lifecycle event or a wake-up: a background run.
++    Background,
+ }
  
-+pub(crate) use quota::invalidate_local_quota_counters;
- #[allow(unused_imports)]
- pub use quota::{
--    DEFAULT_PER_USER_INACTIVE_TTL_SECS, DEFAULT_PER_USER_SECRET_QUOTA_BYTES,
--    MAX_RECLAIMS_PER_SWEEP, SWEEP_MAX_GAP_INTERVAL_MULTIPLE,
-+    DEFAULT_LOCAL_DELEGATE_SECRET_QUOTA_BYTES, DEFAULT_PER_USER_INACTIVE_TTL_SECS,
-+    DEFAULT_PER_USER_SECRET_QUOTA_BYTES, MAX_RECLAIMS_PER_SWEEP, SWEEP_MAX_GAP_INTERVAL_MULTIPLE,
- };
-+pub(crate) use store::{MAX_SECRET_KEY_BYTES, MAX_SECRET_VALUE_BYTES};
- 
- #[allow(unused_imports)]
- pub use sweep::{
+ /// A hop target's reply waiting for its caller's next iteration
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6821** (2026-12-12): fix: scope a delegate's pushed output and unregister to the apps it serves (@sanity)
 - **PR #6819** (2026-12-11): fix: bound local delegate secret storage (@sanity)
 - **PR #6817** (2026-12-11): fix(subscribe): arm the NotFound backoff after 3 misses so app retry ladders pass (@sanity)
 - **PR #6816** (2026-12-11): fix: bound contract parameter size and count parameters in disk accounting (@sanity)
 - **PR #6815** (2026-12-11): feat(telemetry): report join-failure reasons and gateway-transient-only state (@sanity)
 - **PR #6812** (2026-12-11): fix(contract-store): load the contract and delegate index past a corrupted row (@sanity)
-- **PR #6809** (2026-12-12): fix: give version-discovery tests their own tracker instance (@sanity)
 
 ---
 
@@ -2904,41 +2427,43 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. wasm): scale compile_worker data floor with compile thread count
+## X. scope a delegate's pushed output and unregister to the apps it serves
 
 **RULE**:
-When implementing operations in `crates/core/src/bin/commands/service/linux.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/contracts.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `241dc182`: wasm): scale compile_worker data floor with compile thread count. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `129ce10c`: scope a delegate's pushed output and unregister to the apps it serves. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/bin/commands/service/linux.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/contracts.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# and needs headroom under it: below about 2.49 GiB (2.35 to 2.78 GiB by CPU
-# quota) its startup check fails and compiles are not bounded; above that,
-# while headroom is short, `enforce` refuses new contract code for the moment.
-# and needs headroom under it: below about 2.49 GiB (2.35 to 2.78 GiB by CPU
-# quota) its startup check fails and compiles are not bounded; above that,
-# while headroom is short, `enforce` refuses new contract code for the moment.
+user, and only to registrations whose attested app the run serves, see
+served_apps) is a backstop on a hosted node, not a live path: no hosted run delivers
+delegate at all. An attested app's unregister removes only that app's own
+push registrations and binding and answers Ok; only a tokenless local client
+removes the delegate itself, clearing every app's registrations. Output of a
+node-started run (notification, lifecycle, wake-up) reaches an attested
+registration only when the run serves its app (served_apps: the app whose
+run created the subscription, Background grant holders, the inherited
+origin); tokenless local clients receive all of it. On a hosted node a user's unregister removes only that
+migration is done; that drops its binding, and the record goes once no app
+is bound.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-# and needs headroom under it: below about 2.34 GiB its startup check fails and
-# compiles are not bounded; above that, while headroom is short, `enforce`
-# refuses new contract code for the moment.
-# and needs headroom under it: below about 2.34 GiB its startup check fails and
-# compiles are not bounded; above that, while headroom is short, `enforce`
-# refuses new contract code for the moment.
+user) is a backstop on a hosted node, not a live path: no hosted run delivers
+delegate at all. On a hosted node a user's unregister removes only that
+migration is done.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `241dc182` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `129ce10c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

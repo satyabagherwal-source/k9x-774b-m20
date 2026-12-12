@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-12T07:54:12.306Z",
+  "updated_at": "2026-12-12T08:30:16.357Z",
   "stats": {
-    "total_discovered": 17425,
-    "approved_pending_harvest": 16564,
+    "total_discovered": 17426,
+    "approved_pending_harvest": 16565,
     "harvested_count": 0,
     "rejected_count": 861,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16522,
+      "COMMUNITY_AND_EXPERT": 16523,
       "OFFICIAL_DOCUMENTATION": 521,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 9,
@@ -377353,6 +377353,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
         "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-10D1A9C12E31": {
+      "id": "SRC-10D1A9C12E31",
+      "url": "https://%s:%s",
+      "title": "https://%s:%s",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T08:30:16.357Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
+        "fileName": "linkerd-linkerd2-learnings.md"
       }
     }
   }

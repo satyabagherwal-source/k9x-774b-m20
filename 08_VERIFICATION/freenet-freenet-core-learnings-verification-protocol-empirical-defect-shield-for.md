@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T21:02:35.802Z",
+  "timestamp": "2026-12-12T08:30:20.437Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-freenet-freenet-core-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [freenet-freenet-core-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T21:02:35.802Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T08:30:20.437Z`  
 > **Learning ID**: `LEARN-EVO-freenet-freenet-core-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `9fcc3731`  
+> **Source Version**: `129ce10c`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T21:02:25.898Z  
+> **Timestamp**: 2026-12-12T08:26:10.646Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T21:02:25.889Z  
+> **Harvest Timestamp**: 2026-12-12T08:26:06.124Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1763,11 +1763,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6817** (2026-12-11): **fix(subscribe): arm the NotFound backoff after 3 misses so app retry ladders pass**
-  *Symptoms*: ## Problem  #6807 (for #6782) starts suppressing a key after ONE conclusive NotFound, for 24-36 s, then doubles. Normal app retry ladders now hit the cached NotFound (app-impact review of #6807):  - River invite accept sends up to 7 GETs in 180 s, waiting 3, 6, 12 and 20 s after each miss. GETs 2-4 were suppressed, so joining a room just created on another node was 20-40 s slower and could give up after 2 real searches. - riverctl's re-key anti-rollback issues an immediate duplicate GET of the same key after a miss. That duplicate was suppressed, so the probe could adopt an older generation and strand messages.  Third-party apps will have the same patterns, so this is fixed in core.  ## Approach  A key is suppressed only once it has armed:  1. **Arming.** 3 conclusive NotFound records for the key, all inside a 120 s span (`ARMING_RECORDS`, `ARMING_SPAN`). The span slides: three records spread over more than 120 s never arm. Records 1 and 2 suppress nothing. A success or clear resets the count. 2. **Windows after arming.** First window `ARMED_BASE_WINDOW` = 10 s (+-20% jitter), doubling on each later conclusive record after the previous window ended, capped at `MAX_WINDOW` = 240 s (unchanged). `BASE_WINDOW` is removed. 3. **The 120 s span applies to arming only.** Once armed, the existing escalation and `FORGET_AFTER` (480 s) rule apply unchanged, so the 120 s rule cannot disarm a key between 240 s windows. 4. Unchanged: the `AbsenceEvidence` conclusive rule, clears on local c
+- **Issue #6821** (2026-12-12): **fix: scope a delegate's pushed output and unregister to the apps it serves**
+  *Symptoms*: ## Problem  When the node started a delegate run itself (contract notifications, lifecycle events, wake-ups), the output went to every local client registered for that delegate. Any local app could also unregister any delegate.  ## Approach  - A push registration now records the attested app of its local connection. An attested registration receives output from a node-started run only when that run serves its app. Those apps are:   - the app whose run created the delegate's subscription;   - the bound apps holding the Background grant;   - the app whose delegate created this one.   Tokenless local clients still receive all output. - A subscription's owner is recorded only by the run that creates it. It is stored in its own redb table, in the same transaction as the subscription row, restored at boot and removed with the row. Repeating a subscribe records nothing, and the repeat is answered from memory. - When an attested app calls `UnregisterDelegate`, only that app's own registrations and capability binding are removed. Only a tokenless local client removes the delegate itself. - A tokenless client request to a child delegate no longer takes the parent's WebApp origin.  **App compatibility**  None of River, Delta or Ghost Keys depends on unsolicited delegate pushes reaching the UI: - River's chat-delegate notification handler emits only `UpdateContractRequest`. - Delta's site-delegate only replies to requests. - Ghost Keys prompts within the requesting run.  None of them unr
 
-- **Issue #6816** (2026-12-11): **fix: bound contract parameter size and count parameters in disk accounting**
-  *Symptoms*: ## Problem  Contract parameters had no size limit, and no disk or hosting budget counted them. A contract's state is bounded and charged to the hosting `DiskBytes` axis, but its parameters, stored alongside it and fixed for the life of the contract id, were neither.  ## Approach  **Bound.** - `MAX_PARAMETERS_SIZE` is 256 KiB, inclusive. The largest parameters measured on three production nodes were 15,132 bytes, and known apps use under about 600. River's room parameters are one verifying key. - It applies only to contracts new to this node, at every ingress:   - the client API   - peer PUT ingress: full, code-hash, and streaming   - `put_contract`   - executor upsert and verify-and-store, which also cover GET-reply caching   - `StateStore::store` - Parameters already stored are never rejected, so legacy contracts keep loading, updating and being re-PUT. - Ingress exempts a contract this node already stores (hosted, or with its parameters still recorded by the disk tracker) only when the contract key derives from the container's own code and parameters. - A refused PUT is reported to the client or upstream peer with a request error, and does not take a streaming-PUT permit.  **Accounting.** - Parameters are charged in the disk tracker: admission, aggregate, released with the state. - They are also charged in the hosting cache's per-contract size, so the unified hosting decision's hard `DiskBytes` axis sees them. - Both the ReDb and SQLite restores charge them, and so do `ensu
+- **Issue #6819** (2026-12-11): **fix: bound local delegate secret storage**
+  *Symptoms*: ## Problem  A delegate's Local-scope secrets had no size limit. The same was true of the secret keys and values passed to `set_secret` and of the parameters passed to `create_delegate`. Delegate code could grow a node's disk usage without bound.  ## Approach  **Per-delegate quota.** Local secrets get a per-delegate quota of 64 MiB by default, set with `local-delegate-secret-quota` (0 disables it). It is charged in 4 KiB file units and covers values, the key registry and snapshot history. - Growth past the limit is refused. Nothing a delegate already stores is evicted, and a write that doesn't grow the footprint is always admitted, so a delegate that is over quota on upgrade keeps working. - Before data is refused, the oldest snapshot history is reclaimed (never the newest snapshot of a key), and then the write's own snapshot is skipped. The reclaim target is chosen before anything is deleted. Nothing is deleted for a write that would be refused anyway or can't benefit. - Dropped and reclaimed snapshots are counted and logged with rate limiting.  **Size limits on what delegates pass in.** - `set_secret` refuses keys over 1 KiB and values over 16 MiB. A key that already holds a larger value may be rewritten at up to its stored size, so existing data stays writable. - `create_delegate` refuses parameters over 64 KiB. - The `.keys` registry is read with a 64 MiB bound. Keys over the key limit drop out of enumeration, and their values stay readable by key.  **Counter accounting.**
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1784,852 +1784,641 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9fcc3731` (2026-12-11)
-**Commit Message**: fix(subscribe): arm the NotFound backoff after 3 misses so app retry ladders pass (#6817)
+### Incident Patch 1: `129ce10c` (2026-12-12)
+**Commit Message**: fix: scope a delegate's pushed output and unregister to the apps it serves (#6821)
 
-**File**: `crates/core/src/operations/get/op_ctx_task.rs` (modified, +225/-22)
+**File**: `.claude/rules/contracts.md` (modified, +11/-3)
 ```diff
-@@ -26264,7 +26264,7 @@ async fn fetch_remote_code_once_with_deadline(
- mod not_found_backoff_driver_tests {
-     use super::*;
-     use crate::message::MessageStats;
--    use crate::operations::not_found_backoff::BASE_WINDOW;
-+    use crate::operations::not_found_backoff::{ARMED_BASE_WINDOW, ARMING_RECORDS, ARMING_SPAN};
-     use crate::operations::route_attempt::driver_test_support::{
-         Answer, Step, op_manager_with_peers_and_store, serve_attempts,
-     };
-@@ -26389,14 +26389,36 @@ mod not_found_backoff_driver_tests {
-             .remaining(id, tokio::time::Instant::now())
-     }
- 
-+    /// Run `ARMING_RECORDS` client GETs one second apart. Each must walk the
-+    /// network (nothing is suppressed before the key arms); the last one
-+    /// arms it.
-+    async fn arm_with_gets(
-+        op_manager: &Arc<OpManager>,
-+        served: &AtomicUsize,
-+        instance_id: ContractInstanceId,
-+    ) {
-+        for i in 0..ARMING_RECORDS {
-+            if i > 0 {
-+                tokio::time::advance(Duration::from_secs(1)).await;
-+            }
-+            let before = served.load(Ordering::SeqCst);
-+            assert!(is_not_found(&client_get(op_manager, instance_id).await));
-+            assert!(
-+                served.load(Ordering::SeqCst) > before,
-+                "GET {} reached the network",
-+                i + 1
-+            );
-+        }
-+        assert!(remaining(op_manager, &instance_id).is_some(), "armed");
-+    }
-+
-     #[tokio::test(flavor = "current_thread", start_paused = true)]
-     async fn repeated_client_gets_for_a_missing_key_are_answered_locally() {
-         let (op_manager, rx, peers, _guards, _store) =
-             op_manager_with_peers_and_store("nf-backoff-get", 4).await;
-         let instance_id = ContractInstanceId::new([0x71u8; 32]);
-         let served = serve(&op_manager, rx, peers, instance_id, |_| Net::NotFound);
--        let first = client_get(&op_manager, instance_id).await;
--        assert!(is_not_found(&first));
-+        arm_with_gets(&op_manager, &served, instance_id).await;
-         let walked = served.load(Ordering::SeqCst);
-         assert!(walked >= 1);
-         let second = client_get(&op_manager, instance_id).await;
-@@ -26466,15 +26488,21 @@ mod not_found_backoff_driver_tests {
-         let instance_id = ContractInstanceId::new([0x72u8; 32]);
-         let served = serve(&op_manager, rx, peers, instance_id, |_| Net::NotFound);
- 
--        let outcome = delegate_get(
--            &op_manager,
--            instance_id,
--            crate::ring::DemandOrigin::DelegateGet,
--        )
--        .await;
--        assert!(matches!(outcome, SubOpGetOutcome::NotFound(_)));
-+        // The first two delegate GETs and the third, which arms the key,
-+        // all walk.
-+        for _ in 0..ARMING_RECORDS {
-+            let before = served.load(Ordering::SeqCst);
-+            let outcome = delegate_get(
-+                &op_manager,
-+                instance_id,
-+                crate::ring::DemandOrigin::DelegateGet,
-+            )
-+            .await;
-+            assert!(matches!(outcome, SubOpGetOutcome::NotFound(_)));
-+            assert!(served.load(Ordering::SeqCst) > before, "walked");
-+            tokio::time::advance(Duration::from_secs(1)).await;
-+        }
-         let walked = served.load(Ordering::SeqCst);
--        assert!(walked >= 1);
- 
-         // SUBSCRIBE attempts are never answered by this event loop, so a
-         // subscribe that went to the network would run for minutes.
-@@ -26490,8 +26518,8 @@ mod not_found_backoff_driver_tests {
-         .expect("answered locally, at once");
-         assert!(subscribe.is_err());
- 
--        // The next cycle, still inside the first window (at least 24 s).
--        tokio::time::advance(Duration::from_secs(10)).await;
-+        // The next cycle, still inside the first window (at least 8 s).
-+        tokio::time::advance(Duration::from_secs(2)).await;
-         let outcome = delegate_get(
-             &op_manager,
-             instance_id,
-@@ -26511,10 +26539,12 @@ mod not_found_backoff_driver_tests {
-             op_manager_with_peers_and_store("nf-backoff-sub-then-get", 4).await;
-         let instance_id = ContractInstanceId::new([0x76u8; 32]);
-         let served = serve(&op_manager, rx, peers, instance_id, |_| Net::NotFound);
--        op_manager
--            .ring
--            .not_found_backoff()
--            .record_not_found(instance_id, tokio::time::Instant::now());
-+        for _ in 0..ARMING_RECORDS {
-+            op_manager
-+                .ring
-+                .not_found_backoff()
-+                .record_not_found(instance_id, tokio::time::Instant::now());
-+        }
-         assert!(is_not_found(&client_get(&op_manager, instance_id).await));
-         assert_eq!(served.load(Ordering::SeqCst), 0);
-     }
-@@ -26535,8 +26565,10 @@ mod not_found_backoff_driver_tests {
-             let served = serve(&op_manager, rx, peers, instance_id, |_| Net::Found);
-             let backoff = op_manager.ring.not_found
-```
-
-**File**: `crates/core/src/operations/not_found_backoff.rs` (modified, +402/-104)
-```diff
-@@ -13,32 +13,46 @@
- //! # What this does
- //!
- //! After an originator GET or SUBSCRIBE for key K ends with conclusive
--//! evidence of absence, K is remembered for a window. Conclusive means every
-+//! evidence of absence, K is counted. Conclusive means every
- //! attempt the search sent was answered by a genuine NotFound for K
- //! ([`AbsenceEvidence`]): a search in which any attempt timed out, failed to
- //! send, lost its peer, or got a reply for another key records nothing,
- //! whatever the other attempts said. Only attempts this node actually
- //! forwarded to a remote peer count: a NotFound the node produced itself
- //! because it had no peer to ask (an isolated node) is not evidence. GET and
--//! SUBSCRIBE apply the same rule. A later request for K from THIS node's
-+//! SUBSCRIBE apply the same rule.
-+//!
-+//! A key is suppressed only once it has ARMED: [`ARMING_RECORDS`] (3)
-+//! conclusive records for it, all inside [`ARMING_SPAN`] (120 s), with no
-+//! success or clear between them. The first two records suppress nothing, so
-+//! an app's own retry ladder (River's invite accept waits 3, 6, 12 and 20 s
-+//! between GETs of a room another node may still be publishing; riverctl
-+//! repeats a GET at once to guard against an older generation) reaches the
-+//! network every time. Once armed, a later request for K from THIS node's
- //! clients or delegates within the window is answered NotFound locally,
--//! without sending anything. The window doubles on each NotFound recorded
--//! after the previous window ended, while the key is remembered
--//! ([`BASE_WINDOW`] up to [`MAX_WINDOW`]), with jitter, and the strike count
--//! starts over once the key has gone [`FORGET_AFTER`] without a NotFound. A
--//! NotFound recorded while the window is still running (a search that
--//! started before the window did) leaves the window as it is.
-+//! without sending anything. The first window is [`ARMED_BASE_WINDOW`] (10 s),
-+//! and the window doubles on each NotFound recorded after the previous window
-+//! ended ([`MAX_WINDOW`] at most), with jitter. The 120 s span applies to
-+//! arming only: an armed key stays armed, and the strike count starts over
-+//! only once the key has gone [`FORGET_AFTER`] without a NotFound. A NotFound
-+//! recorded while the window is still running (a search that started before
-+//! the window did) leaves the window as it is.
- //!
- //! Concurrent SUBSCRIBEs for one key from this node are coalesced: one walks
- //! the network, the others wait for it to end (at most [`FOLLOWER_WAIT_MAX`])
- //! and then re-check ([`SubscribeFlights`]). Without that, N requests issued
--//! together all walk before the first NotFound is recorded. A waiter that
--//! finds nothing recorded walks itself, in parallel with the other waiters;
--//! it does not queue behind them. So when the leader's search was
--//! inconclusive, there is no coalescing for that round, by design: the
--//! leader learned nothing that would let the waiters skip their own search,
--//! and the backoff, not the coalescing, is what bounds repeated requests. A
--//! contract held locally is never coalesced.
-+//! together all walk before the first NotFound is recorded. A waiter re-checks
-+//! in two steps: if the key is armed, the window answers it; if the leader
-+//! recorded a conclusive NotFound after the waiter joined (any conclusive
-+//! record for the key made after it joined counts, not only its leader's),
-+//! the waiter shares that answer even though the key has not armed ([`answer_follower_from_leader`]:
-+//! counted as suppressed, no strike), so N concurrent requests cost one walk
-+//! on a fresh key too. A waiter that finds neither walks itself, in parallel
-+//! with the other waiters; it does not queue behind them. So when the
-+//! leader's search was inconclusive, there is no coalescing for that round,
-+//! by design: the leader learned nothing that would let the waiters skip
-+//! their own search, and the backoff, not the coalescing, is what bounds
-+//! repeated requests. A contract held locally is never coalesced.
- //!
- //! # What it does not do
- //!
-@@ -67,9 +81,25 @@
- //!   be a NotFound (up to four for a GET, several for a SUBSCRIBE) makes a
- //!   record from overload alone unlikely, but not impossible.
- //! - A NotFound caused by a PUT still in flight on another node counts as
--//!   absence. The first window is [`BASE_WINDOW`] with jitter, 24 to 36 s, so
--//!   an app that asks for a contract a moment before another node finishes
--//!   PUTting it may wait that long. A PUT from this node clears the entry.
-+//!   absence. Three such misses inside two minutes arm the key, and its first
-+//!   window is [`ARMED_BASE_WINDOW`] with jitter, 8 to 12 s (12 s at worst),
-+//!   so an app that asks for a contract a moment before another node
-+//!   finishes PUTting it waits at most that long after the third miss (and
-+//!   not at all for the first two). A PUT from this node clears the entry.
-+//! - Records count per key, not per 
-```
-
-**File**: `crates/core/src/operations/subscribe/op_ctx_task.rs` (modified, +313/-29)
-```diff
-@@ -1276,8 +1276,8 @@ async fn originator_gate(
-     instance_id: ContractInstanceId,
- ) -> Result<Option<crate::operations::not_found_backoff::FlightLease<'_>>, Duration> {
-     use crate::operations::not_found_backoff::{
--        FOLLOWER_WAIT_MAX, Flight, LocalPresence, local_presence, suppress_if_recently_not_found,
--        wait_for_leader,
-+        FOLLOWER_WAIT_MAX, Flight, LocalPresence, answer_follower_from_leader, local_presence,
-+        suppress_if_recently_not_found, wait_for_leader,
-     };
-     if let Some(remaining) = suppress_if_recently_not_found(op_manager, instance_id).await {
-         return Err(remaining);
-@@ -1295,11 +1295,19 @@ async fn originator_gate(
-             Ok(Some(lease))
-         }
-         Flight::Follower(rx) => {
-+            // Taken before any store query: a record that lands during one
-+            // is still ours to share.
-+            let mark = op_manager.ring.not_found_backoff().mark();
-             if local_presence(op_manager, instance_id).await == LocalPresence::Held {
-                 return Ok(None);
-             }
-             wait_for_leader(rx, FOLLOWER_WAIT_MAX).await;
--            match suppress_if_recently_not_found(op_manager, instance_id).await {
-+            if let Some(remaining) = suppress_if_recently_not_found(op_manager, instance_id).await {
-+                return Err(remaining);
-+            }
-+            // The leader may have recorded without arming the key: share its
-+            // answer rather than walk (see `answer_follower_from_leader`).
-+            match answer_follower_from_leader(op_manager, instance_id, mark).await {
-                 Some(remaining) => Err(remaining),
-                 None => Ok(None),
-             }
-@@ -9502,7 +9510,7 @@ mod not_found_backoff_driver_tests {
-     use super::*;
-     use crate::message::MessageStats;
-     use crate::operations::not_found_backoff::{
--        BASE_WINDOW, FOLLOWER_WAIT_MAX, Flight, MAX_WINDOW, NotFoundBackoff,
-+        ARMED_BASE_WINDOW, ARMING_RECORDS, FOLLOWER_WAIT_MAX, Flight, MAX_WINDOW, NotFoundBackoff,
-     };
-     use crate::operations::route_attempt::driver_test_support::{
-         Answer, Step, op_manager_with_peers_and_store, overload_client_lane, serve_attempts,
-@@ -9622,6 +9630,44 @@ mod not_found_backoff_driver_tests {
-             .remaining(id, tokio::time::Instant::now())
-     }
- 
-+    /// Arm `instance_id` with real searches: `ARMING_RECORDS` client
-+    /// SUBSCRIBEs one second apart, each of which must reach the network
-+    /// (nothing is suppressed before the key arms).
-+    async fn arm_with_searches(
-+        op_manager: &Arc<OpManager>,
-+        requests: &AtomicUsize,
-+        instance_id: ContractInstanceId,
-+    ) {
-+        for i in 0..ARMING_RECORDS {
-+            if i > 0 {
-+                tokio::time::advance(Duration::from_secs(1)).await;
-+            }
-+            assert_eq!(
-+                remaining(op_manager, &instance_id),
-+                None,
-+                "search {} is not suppressed",
-+                i + 1
-+            );
-+            let (n, _) = requests_of(requests, client_subscribe(op_manager, instance_id)).await;
-+            assert!(n >= 1, "search {} reached the network", i + 1);
-+        }
-+        assert!(
-+            remaining(op_manager, &instance_id).is_some(),
-+            "the {}th record armed the key",
-+            ARMING_RECORDS
-+        );
-+    }
-+
-+    /// Record the NotFounds that arm `instance_id` directly, now.
-+    fn arm_directly(op_manager: &OpManager, instance_id: ContractInstanceId) {
-+        for _ in 0..ARMING_RECORDS {
-+            op_manager
-+                .ring
-+                .not_found_backoff()
-+                .record_not_found_with_jitter(instance_id, tokio::time::Instant::now(), 1.0);
-+        }
-+    }
-+
-     /// The incident shape: a delegate asks for a contract that was never
-     /// PUT, again and again. Only the first request (and the first one after
-     /// each window) walks the network; the rest are answered locally, the
-@@ -9647,9 +9693,22 @@ mod not_found_backoff_driver_tests {
-             first >= 2,
-             "the first request searches the network: {first}"
-         );
-+        assert_eq!(
-+            remaining(&op_manager, &instance_id),
-+            None,
-+            "record 1: not armed"
-+        );
-+        // Records 2 and 3 also walk; the third arms the key.
-+        tokio::time::advance(Duration::from_secs(1)).await;
-+        let (n, _) = requests_of(&requests, client_subscribe(&op_manager, instance_id)).await;
-+        assert_eq!(n, first, "record 2 walks");
-+        tokio::time::advance(Duration::from_secs(1)).await;
-+        let (n, _) = requests_of(&requests, client_subscribe(&op_manager, instance_id)).await;
-+        assert_eq!(n, first, "record 3 walks and arms");
- 
--        // Ten more requests, a few seconds apart, all inside the first window.
--        for _ in 0..10 {
-+        // Three more requests, two seconds apart, all inside the first window
-+       
-```
-
----
-
-### Incident Patch 2: `cec6af92` (2026-12-11)
-**Commit Message**: fix: bound contract parameter size and count parameters in disk accounting (#6816)
-
-**File**: `.claude/rules/contracts.md` (modified, +7/-0)
-```diff
-@@ -391,6 +391,13 @@ MUST:
-   - Log state changes for debugging
+@@ -243,7 +243,8 @@ sends no DelegateNotification on a hosted node
+ (send_delegate_contract_notifications), and handle_delegate_notification
+ returns after the registry sweep if one arrives. Routing a run's output to
+ its own user (route_to_apps_for + Recipients::User, nobody when it has no
+-user) is a backstop on a hosted node, not a live path: no hosted run delivers
++user, and only to registrations whose attested app the run serves, see
++served_apps) is a backstop on a hosted node, not a live path: no hosted run delivers
+ to apps today. The executor refuses an ApplicationMessages run
+ with no user on a hosted node (is_hosted_run_without_user, logged at warn
+ once per process, then debug: no client can send one, so it means a node path
+@@ -256,12 +257,19 @@ Old delegate versions: a re-keyed delegate's OLD key keeps its record, and so
+ its wake-ups, while any app stays bound to it. Only an unregister by a bound
+ app from a local connection removes a binding (the record goes with the last
+ one); a CLI unregister does not. Only a local client may unregister a
+-delegate at all. On a hosted node a user's unregister removes only that
++delegate at all. An attested app's unregister removes only that app's own
++push registrations and binding and answers Ok; only a tokenless local client
++removes the delegate itself, clearing every app's registrations. Output of a
++node-started run (notification, lifecycle, wake-up) reaches an attested
++registration only when the run serves its app (served_apps: the app whose
++run created the subscription, Background grant holders, the inherited
++origin); tokenless local clients receive all of it. On a hosted node a user's unregister removes only that
+ user's push registrations, a client without a user token is refused, and no
+ client can remove the delegate itself: an operator does that by running the
+ node without hosted mode. Secrets are never removed by an unregister. An app
+ that re-keys should unregister the old key from its own tab once its
+-migration is done.
++migration is done; that drops its binding, and the record goes once no app
++is bound.
  ```
  
-+Contract parameters are bounded by `MAX_PARAMETERS_SIZE` (256 KiB,
-+`wasm_runtime/state_store.rs`) for contracts NEW to the node only; parameters
-+already stored are always accepted, so legacy contracts keep working. Raising
-+or lowering it is a network-wide acceptance change: older nodes do not enforce
-+it, so treat a change like the compile limits above (a rolling-upgrade event).
-+Parameters are charged to the hosting disk tracker with the state.
-+
- ### WHEN updating contract state
- 
- ```
+ ### WASM Call Modes
 ```
 
-**File**: `crates/core/src/client_events.rs` (modified, +254/-5)
+**File**: `crates/core/src/client_events.rs` (modified, +29/-3)
 ```diff
-@@ -1006,15 +1006,20 @@ async fn process_open_request(
-                         // Debug-compiled contracts are rejected below (#2257),
-                         // so they never get a subscription.
-                         let rejected_debug_wasm = contains_debug_sections(contract.data());
-+                        // Oversized parameters for a contract this node does
-+                        // not host are rejected below too, before routing.
-+                        let rejected_params =
-+                            put::reject_new_contract_container(&op_manager, &contract);
+@@ -2173,6 +2173,12 @@ async fn process_open_request(
+                                 client_id,
+                                 app_identity,
+                                 request.user_context.as_ref().map(|u| *u.user_id()),
++                                // The app this connection was attested as. The
++                                // registry keeps it only for a local
++                                // registration, and delivers a delegate's
++                                // output to it only for the apps that output
++                                // serves.
++                                request.origin_contract,
+                                 sender.clone(),
+                             ) {
+                                 tracing::warn!(
+@@ -2292,6 +2298,11 @@ async fn process_open_request(
+                 // it on a channel the delegate/client cannot reach.
+                 let user_context = request.user_context;
+                 let user_unregistering = user_context.as_ref().map(|u| *u.user_id());
++                let app_unregistering = if connection_scope.is_local() {
++                    origin_contract
++                } else {
++                    None
++                };
  
-                         // Bound this client's concurrent streaming PUTs
-                         // (#6679). Waits here, off the client event loop
-                         // (this future runs in its `FuturesUnordered`), and
-                         // before any registration, so a refused or abandoned
-                         // PUT leaves nothing behind. A debug build is rejected
--                        // below without touching the network, so it does not
--                        // wait for a permit.
--                        let client_put_permit = if rejected_debug_wasm {
-+                        // below without touching the network, and so is a PUT
-+                        // with oversized parameters: neither waits for a permit.
-+                        let client_put_permit = if rejected_debug_wasm || rejected_params.is_some()
-+                        {
-                             None
-                         } else {
-                             acquire_streaming_put_permit(&op_manager, client_id, &state, &contract)
-@@ -1027,7 +1032,7 @@ async fn process_open_request(
-                         // is never published a result, so the session actor
-                         // would keep it forever (ANT-2026-DN7GTB1F).
-                         let mut subscribe = subscribe;
--                        if subscribe && !rejected_debug_wasm {
-+                        if subscribe && !rejected_debug_wasm && rejected_params.is_none() {
-                             if let Some(sl) = subscription_listener {
-                                 // A client that is already gone gets the PUT
-                                 // but no subscription.
-@@ -1092,6 +1097,23 @@ async fn process_open_request(
-                             return Ok(None);
+                 let handler_res = op_manager
+                     .notify_contract_handler_prioritized(
+@@ -2316,14 +2327,29 @@ async fn process_open_request(
+                 // executor removed nothing), so only their own registrations
+                 // go. `user_unregistering` is read from the same
+                 // `user_context` the executor's branch is keyed on.
++                //
++                // An attested app's unregister clears only that app's own
++                // registrations: the executor never removes the delegate for
++                // it, and other apps may still use the delegate. Only a
++                // tokenless local client (the node owner's tools) removes the
++                // delegate, and clears every registration.
++                // `app_unregistering` is the same gated value the executor's
++                // decision reads.
+                 if let Some(key) = &unregistered {
+-                    match &user_unregistering {
+-                        Some(user) => {
++                    match (&user_unregistering, &app_unregistering) {
++                        (Some(user), _) => {
+                             crate::contract::delegate_app_registry::remove_user_registrations(
+                                 key, user,
+                             )
                          }
- 
-+                        if let Some(too_large) = rejected_params {
-+                            let err = OpError::ContractError(
-+                                crate::contract::ContractError::ParametersTooLarge(too_large),
-+                            );
-+                            report_op_init_error(
-+                                &op_manager,
-+                                client_tx,
-+                                &contract_key,
-+                                "PUT",
-+                                &err,
-+                                client_id,
-+                                request_id,
+-                        None => crate::contract::delegate_app_registry::remove_delegate(key),
++                        (None, Some(app)) => {
++                            crate::contract::delegate_app_registry::remove_app_registrations(
++                                key, app,
 +                            )
-+                            .await;
-+                            return Ok(None);
 +                        }
-+
-                         #[cfg(test)]
-                         STARTED_WITH_SUBSCRIBE
-                             .lock()
-@@ -3336,6 +3358,11 @@ mod disconnect_and_refusal_tests {
-         got_rx: mpsc::UnboundedReceiver<()>,
-         /// A gated handler holds its reply until a permit is added.
-         go: Arc<tokio::sync::Semaphore>,
-+        /// Results published to clients through the result router.
-+        result_rx: mpsc::Receiver<(
-+            crate::message::Transaction,
-+            crate::client_events::HostResult,
-+        )>,
-         _guards: Box<dyn std::any::Any>,
++                        (None, None) => {
++                            crate::contract::delegate_app_registry::remove_delegate(key)
++                        }
+                     }
+                 }
+ 
+```
+
+**File**: `crates/core/src/client_events/unregister_dispatch_tests.rs` (modified, +101/-0)
+```diff
+@@ -115,6 +115,27 @@ impl Node {
+             .await
      }
  
-@@ -3451,7 +3478,8 @@ mod disconnect_and_refusal_tests {
-             wait_for_event,
-             got_rx,
-             go,
--            _guards: Box::new((notification_rx, result_router_rx, task_monitor)),
-+            result_rx: result_router_rx,
-+            _guards: Box::new((notification_rx, task_monitor)),
-         }
-     }
- 
-@@ -3725,6 +3753,19 @@ mod disconnect_and_refusal_tests {
-         })
-     }
- 
-+    fn put_with_params(params_len: usize, state_len: usize, code: &[u8]) -> ClientRequest<'static> {
-+        ClientRequest::ContractOp(ContractRequest::Put {
-+            contract: ContractContainer::Wasm(ContractWasmAPIVersion::V1(WrappedContract::new(
-+                Arc::new(ContractCode::from(code.to_vec())),
-+                Parameters::from(vec![6u8; params_len]),
-+            ))),
-+            state: WrappedState::new(vec![1u8; state_len]),
-+            related_contracts: RelatedContracts::default(),
-+            subscribe: true,
-+            blocking_subscribe: false,
-+        })
++    /// [`Self::send`] from a local connection attested as web app `app`.
++    async fn send_from_app(
++        &self,
++        client_id: ClientId,
++        req: DelegateRequest<'static>,
++        app: ContractInstanceId,
++        notification: Option<mpsc::Sender<HostResult>>,
++    ) -> Result<(), Error> {
++        let mut open = OpenRequest::new(client_id, Box::new(ClientRequest::DelegateOp(req)))
++            .with_connection_scope(ConnectionScope::Local)
++            .with_origin_contract(Some(app));
++        if let Some(tx) = notification {
++            open = open.with_notification(tx);
++        }
++        let fut = process_open_request(open, self.op_manager.clone(), None).await;
++        tokio::time::timeout(Duration::from_secs(60), fut)
++            .await
++            .expect("the request is answered")
++            .map(drop)
 +    }
 +
-     /// #6679: a client that already has its maximum of streaming PUTs in
-     /// flight must not start another one. Before the fix nothing counted
-     /// them, so one client could put dozens of streams on the node's uplink
-@@ -4137,6 +
-```
-
-**File**: `crates/core/src/contract.rs` (modified, +5/-0)
-```diff
-@@ -8438,6 +8438,11 @@ pub(crate) enum ContractError {
-          limits. Recompile the contract with `--release` before publishing."
-     )]
-     DebugWasmRejected { sections: String },
-+    /// A contract this node does not hold arrived with parameters over
-+    /// [`crate::wasm_runtime::MAX_PARAMETERS_SIZE`]. Rejected before it is
-+    /// stored or forwarded.
-+    #[error("{0}")]
-+    ParametersTooLarge(crate::wasm_runtime::ParametersTooLarge),
+     /// [`Self::send`] from a hosted user's connection.
+     async fn send_as(
+         &self,
+@@ -559,3 +580,83 @@ async fn a_hosted_run_without_a_user_is_refused_through_dispatch() {
+     .expect("the same request with a user runs");
+     delegate_app_registry::remove_client(r.app);
  }
- 
- #[cfg(test)]
-```
-
-**File**: `crates/core/src/contract/executor/pool_tests.rs` (modified, +1/-0)
-```diff
-@@ -10,6 +10,7 @@ mod identical_input_probe_tests;
- mod merge_rejected_tests;
- mod no_change_validation_tests;
- mod non_idempotent_detector_tests;
-+mod params_bound_tests;
- #[cfg(feature = "wasmtime-backend")]
- mod params_integrity_wasm_tests;
- mod related_contract_tests;
-```
-
-**File**: `crates/core/src/contract/executor/pool_tests/disk_budget_gate_tests.rs` (modified, +11/-7)
-```diff
-@@ -50,7 +50,7 @@ use super::super::mock_runtime::test::create_test_contract as test_contract;
- /// them mid-run would tear down the OpManager's channels). The guard's concrete
- /// types are erased behind `Box<dyn Any>` so this helper needs no fragile type
- /// annotations for the channel halves.
--async fn build_op_manager(id: &str) -> (Arc<OpManager>, Box<dyn std::any::Any>) {
-+pub(super) async fn build_op_manager(id: &str) -> (Arc<OpManager>, Box<dyn std::any::Any>) {
-     let config_args = ConfigArgs {
-         id: Some(id.to_string()),
-         mode: Some(OperationMode::Local),
-@@ -102,7 +102,7 @@ async fn build_op_manager(id: &str) -> (Arc<OpManager>, Box<dyn std::any::Any>)
- /// silently raised to MIN and the gate would never fire. We therefore run at
- /// realistic scale — `state_seed` is a large integer, but it is only a counter
- /// (no real disk is written).
--fn install_tight_budget(
-+pub(super) fn install_tight_budget(
-     op_manager: &OpManager,
-     seed_key: ContractKey,
-     state_seed: u64,
-@@ -342,10 +342,14 @@ async fn v1_put_second_instance_same_code_not_double_charged() {
- 
-     let seed_key = test_contract(b"disk_budget_dedup_seed_key").key();
- 
--    // Budget sized so ONE blob + both states fit exactly; a SECOND blob charge
--    // (the double-count bug) would overshoot and reject the second PUT.
-+    // Each instance's parameters are charged too (3 bytes each).
-+    let params_len = 3 + 3;
 +
-+    // Budget sized so ONE blob + both states + both parameter sets fit
-+    // exactly; a SECOND blob charge (the double-count bug) would overshoot
-+    // and reject the second PUT.
-     let budget = MIN_DEFAULT_HOSTING_BUDGET_BYTES;
--    let state_seed = budget - blob_len - state1_len - state2_len;
-+    let state_seed = budget - blob_len - state1_len - state2_len - params_len;
-     assert!(
-         state_seed + 2 * blob_len + state1_len + state2_len > budget,
-         "test math: a second wasm charge must overshoot the budget"
-@@ -1346,7 +1350,7 @@ async fn v1_put_partial_store_params_and_delete_failure_preserves_code_and_clear
- // Direct `Executor<Runtime>::verify_and_store_contract` rollback tests
- // ============================================================================
- 
--async fn build_real_runtime_executor(
-+pub(super) async fn build_real_runtime_executor(
-     op_manager: Arc<OpManager>,
- ) -> (
-     Executor<crate::wasm_runtime::Runtime>,
-@@ -1386,7 +1390,7 @@ async fn build_real_runtime_executor(
-     (executor, contracts_dir, temp_dir)
- }
- 
--async fn load_valid_test_contract(params: Parameters<'static>) -> ContractContainer {
-+pub(super) async fn load_valid_test_contract(params: Parameters<'static>) -> ContractContainer {
-     tokio::task::spawn_blocking(move || {
-         crate::test_utils::load_contract("test-contract-mock-aligned", params)
-     })
-```
-
-**File**: `crates/core/src/contract/executor/pool_tests/params_bound_tests.rs` (added, +394/-0)
-```diff
-@@ -0,0 +1,394 @@
-+//! Contract parameter size bound and parameter disk accounting at the executor
-+//! store chokepoint (`bridged_upsert_contract_state`).
-+//!
-+//! Every path that stores a contract this node does not yet hold reaches this
-+//! chokepoint: the PUT store, GET-reply caching (`PutQuery` with
-+//! `PutOrigin::GetCacheWrite`) and the related-contract fetch. So these tests
-+//! cover the GET-reply cache path as well as the PUT path. They run the real
-+//! `executor_impl.rs` code through `Executor<MockWasmRuntime, MockStateStorage>`
-+//! with a real `OpManager`, so the disk tracker is the production one.
++/// A local app's `UnregisterDelegate` removes
++/// only that app's own push registration: the tokenless client's registration
++/// survives and still receives pushes, and the delegate still runs. Before
++/// this rule the app's request removed the delegate and every registration.
++///
++/// FALSIFY by clearing every registration after an app's `Ok`
++/// (`remove_delegate` for the `(None, Some(app))` arm in
++/// `process_open_request`): the registration count assertion fails. FALSIFY
++/// by making the executor remove the delegate for an attested app: the delegate is removed and
++/// the follow-up request fails.
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn an_apps_unregister_removes_only_its_own_registration() {
++    const PARAMS: &[u8] = b"unregister-dispatch-other-app";
++    let node = Node::start("unregister-dispatch-other-app").await;
++    let mut r = register_delegate_and_app(&node, PARAMS).await;
++    let app = ContractInstanceId::new([0x5A; 32]);
 +
-+use either::Either;
-+use freenet_stdlib::prelude::*;
-+use std::sync::Arc;
-+
-+use crate::contract::executor::{ContractExecutor, Executor};
-+use crate::ring::MIN_DEFAULT_HOSTING_BUDGET_BYTES;
-+use crate::wasm_runtime::{MAX_PARAMETERS_SIZE, MockStateStorage, StateStorage};
-+
-+use super::disk_budget_gate_tests::{
-+    build_op_manager, build_real_runtime_executor, install_tight_budget, load_valid_test_contract,
-+};
-+
-+fn contract_with_params(code: &[u8], params_len: usize) -> ContractContainer {
-+    ContractContainer::Wasm(ContractWasmAPIVersion::V1(WrappedContract::new(
-+        Arc::new(ContractCode::from(code.to_vec())),
-+        Parameters::from(vec![5u8; params_len]),
-+    )))
-+}
-+
-+fn params_bytes(op_manager: &crate::node::OpManager) -> u64 {
-+    op_manager
-+        .ring
-+        .disk_usage_stats_for_test()
-+        .expect("tracker seeded")
-+        .params_bytes
-+}
-+
-+/// A new contract whose parameters are one byte over the limit is refused
-+/// before its code, state or parameters are stored, and charges nothing.
-+#[tokio::test(flavor = "current_thread")]
-+async fn new_contract_with_oversized_params_is_rejected_before_storing() {
-+    let (op_manager, _guards) = build_op_manager("params-bound-reject").await;
-+    let seed = contract_with_params(b"params-bound-reject-seed", 0).key();
-+    install_tight_budget(&op_manager, seed, 1_000, MIN_DEFAULT_HOSTING_BUDGET_BYTES);
-+    let before = op_manager.ring.disk_usage_stats_for_test().expect("seeded");
-+
-+    let storage = MockStateStorage::new();
-+    let mut executor =
-+        Executor::new_mock_wasm("t", storage.clone(), None, Some(op_manager.clone()))
-+            .await
-+            .expect("build executor");
-+    let contract = contract_with_params(b"params-bound-reject", MAX_PARAMETERS_SIZE + 1);
-+    let key = contract.key();
-+
-+    let result = executor
-+        .upsert_contract_state(
-+            key,
-+            Either::Left(WrappedState::new(vec![1u8; 32])),
-+            RelatedContracts::default(),
-+            Some(contract),
-+        )
-+        .await;
-+    let err = result.expect_err("oversized params for a new contract must be rejected");
-+    // A request error (the client is told why, the node carries on). The
-+    // state store's own check behind this one would also refuse, but as an
-+    // internal storage error after the code was written and rolled back.
-+    assert!(err.is_request(), "must be a request error, got: {err}");
-+    let msg = err.to_string();
++    let app_client = ClientId::next();
++    let (tx, mut app_rx) = mpsc::channel(16);
++    node.send_from_app(app_client, ask(&r.key, PARAMS), app, Some(tx))
++        .await
++        .expect("the delegate answers the app");
++    let reply = app_rx.recv().await.expect("the reply").expect("a success");
 +    assert!(
-+        msg.contains("parameters are") && msg.contains("limit"),
-+        "rejection must name the parameter limit, got: {msg}"
++        matches!(reply, HostResponse::DelegateResponse { .. }),
++        "got {reply:?}"
++    );
++    assert_eq!(delegate_app_registry::registration_count(&r.key), 2);
++
++    node.send_from_app(
++        app_client,
++        DelegateRequest::UnregisterDelegate(r.key.clone()),
++        app,
++        None,
++    )
++    .await
++    .expect("the app's unregister is answered");
++
++    assert_eq!(
++        delegate_app_registry::registration_count(&r.key),
++        1,
++        "only the unregistering app's registration goes"
++    );
++    assert_push_delivered(&mut r, "after another app's unregister");
++    node.send(
++        ClientId::next(),
++        ask(&r.key, PARAMS),
++        ConnectionScope::Local,
++        None,
++    )
++    .await
++    .expect("the delegate is still registered");
++
++    // A tokenless client's unregister removes the delegate and EVERY app's
++    // registration for it, the attested app's included.
++    let app_client2 = ClientId::next();
++    let (tx2, _app_rx2) = mpsc::channel(16);
++    node.send_from_app(app_client2, ask(&r.key, PARAMS), app, Some(tx2))
++        .await
++        .expect("the delegate answers the app again");
++    assert_eq!(delegate_app_registry::registration_count(&r.key), 2);
++    node.send(
++        ClientId::next(),
++        DelegateRequest::UnregisterDelegate(r.key.clone()),
++        ConnectionScope::Local,
++        None,
++    )
++    .await
++    .expect("a tokenless unregister succeeds");
++    assert_eq!(
++        delegate_app_registry::registration_count(&r.key),
++        0,
++        "a tokenless unregister clears every app's registration"
 +    );
 +
-+    assert_eq!(storage.get(&key).await.unwrap(), None, "no state stored");
-+    assert_eq!(
-+        storage.get_params(&key).await.unwrap(),
-+        None,
-+        "no params stored"
++    delegate_app_registry::remove_client(r.app);
++    delegate_app_registry::remove_client(app_client);
++    delegate_app_registry::remove_client(app_client2);
++}
+```
+
+**File**: `crates/core/src/contract.rs` (modified, +443/-29)
+```diff
+@@ -1271,6 +1271,7 @@ fn apply_resolved_contract_op<CH>(
+     contract_handler: &mut CH,
+     resolved: delegate_park::ResolvedContractOp,
+     delegate_key: &DelegateKey,
++    origin_contract: Option<&ContractInstanceId>,
+ ) -> InboundDelegateMsg<'static>
+ where
+     CH: ContractHandler + Send + 'static,
+@@ -1291,12 +1292,17 @@ where
+         // itself (see `SubscribeOutcome::RegisteredEvicting`), because a caller
+         // that ignores the outcome compiles fine and two of the three do.
+         let durable_store = contract_handler.executor().delegate_subscription_store();
+-        crate::wasm_runtime::delegate_subscriptions::subscribe(
++        let durability = crate::wasm_runtime::delegate_subscriptions::Durability::from_store(
++            durable_store.as_ref(),
++        );
++        // The app this run acted for is recorded as an origin of the
++        // subscription only if this call creates it, so the contract's
++        // notifications reach it (`served_apps`).
++        crate::wasm_runtime::delegate_subscriptions::subscribe_for_app(
+             pending.contract_id,
+             delegate_key,
+-            crate::wasm_runtime::delegate_subscriptions::Durability::from_store(
+-                durable_store.as_ref(),
+-            ),
++            origin_contract.copied(),
++            durability,
+         );
+         // RECORD THE OBLIGATION THIS SUBSCRIBE JUST INCURRED (#5542).
+         //
+@@ -1939,6 +1945,21 @@ where
+     } else {
+         None
+     };
++    // A run the NODE started (notification, lifecycle event, wake-up) has no
++    // connection to attest an app. For a delegate another app's delegate
++    // created, the node supplies that app (its first inherited origin), so
++    // the child runs under its parent app here and nowhere else: a client
++    // request without a token gets no origin (`resolve_message_origin`).
++    let inherited_origin = if origin_contract.is_none() && is_unprompted_run(trigger) {
++        contract_handler
++            .executor()
++            .inherited_origins_of(delegate_key)
++            .into_iter()
++            .next()
++    } else {
++        None
++    };
++    let origin_contract = origin_contract.or(inherited_origin.as_ref());
+ 
+     let initial_params = match &initial_req {
+         DelegateRequest::ApplicationMessages { params, .. } => params.clone(),
+@@ -2819,6 +2840,7 @@ where
+                         // logical subscriber: demand that is never released,
+                         // growing without bound, on the exact path #5467 exists to
+                         // make trustworthy.
++                        // A repeat records no app (see `subscribe_for_app`).
+                         Ok(())
+                     } else if banned {
+                         // Every subscribe path refuses a banned contract, local or
+@@ -2890,12 +2912,18 @@ where
+                         );
+                         let durable_store =
+                             contract_handler.executor().delegate_subscription_store();
+-                        crate::wasm_runtime::delegate_subscriptions::subscribe(
+-                            contract_id,
+-                            delegate_key,
++                        let durability =
+                             crate::wasm_runtime::delegate_subscriptions::Durability::from_store(
+                                 durable_store.as_ref(),
+-                            ),
++                            );
++                        // The app this run acted for is recorded as an origin
++                        // only if this call creates the subscription
++                        // (`served_apps`).
++                        crate::wasm_runtime::delegate_subscriptions::subscribe_for_app(
++                            contract_id,
++                            delegate_key,
++                            origin_contract.copied(),
++                            durability,
+                         );
+                         Ok(())
+                     } else if parking.is_some()
+@@ -5842,8 +5870,10 @@ async fn handle_delegate_notification<CH, P>(
+         park.map(|park| ParkingCtx {
+             park,
+             // No client behind a notification-driven run; residual messages fan
+-            // out to registered apps instead.
+-            delivery: delegate_park::Delivery::Apps,
++            // out to the registered apps it serves instead.
++            delivery: delegate_park::Delivery::Apps(delegate_park::PushScope::Contract(
++                contract_id,
++            )),
+             node_wide_duty: false,
+             carried_responder: &mut no_responder,
+         }),
+@@ -5868,7 +5898,12 @@ async fn handle_delegate_notification<CH, P>(
+         // logged inside `handle_delegate_with_contract_requests` (#5263).
+         DelegateRunOutcome::Failed(_) => {}
+         DelegateRunOutcome::Completed(outbound) => {
+-            route_notification_outbound(&delegate_key, hosted, None, outbound);
++            let served = served_apps(
++                c
+```
+
+**File**: `crates/core/src/contract/capability_loop_tests.rs` (modified, +166/-1)
+```diff
+@@ -2213,7 +2213,7 @@ async fn run_direct_from(
+     let delivery = if trigger == super::RunTrigger::Client {
+         super::delegate_park::Delivery::Client
+     } else {
+-        super::delegate_park::Delivery::Apps
++        super::delegate_park::Delivery::Apps(super::delegate_park::PushScope::Background)
+     };
+     let outcome = super::handle_delegate_with_contract_requests(
+         handler,
+@@ -3966,3 +3966,168 @@ async fn a_reply_call_runs_under_the_runs_hosted_user() {
+         "resumed leg"
+     );
+ }
++
++/// One local registration of `key`'s output, attested as `app` (or tokenless).
++fn listen(
++    key: &DelegateKey,
++    app: Option<ContractInstanceId>,
++) -> (
++    crate::client_events::ClientId,
++    tokio::sync::mpsc::Receiver<crate::client_events::HostResult>,
++) {
++    let client = crate::client_events::ClientId::next();
++    let (tx, rx) = tokio::sync::mpsc::channel(8);
++    assert!(
++        super::delegate_app_registry::register_app_for_user(
++            key,
++            client,
++            super::delegate_app_registry::AppIdentity::Local,
++            None,
++            app,
++            tx
++        ),
++        "the registration must be accepted, or this measures nothing"
 +    );
-+    let after = op_manager.ring.disk_usage_stats_for_test().expect("seeded");
-+    assert_eq!(after.wasm_bytes, before.wasm_bytes, "no wasm charged");
-+    assert_eq!(after.params_bytes, 0, "no params charged");
-+    assert_eq!(after.total_bytes, before.total_bytes);
++    (client, rx)
 +}
 +
-+/// Parameters of exactly the limit are stored, charged to the disk accounting
-+/// on admission, and released when the contract's storage is reclaimed.
-+#[tokio::test(flavor = "current_thread")]
-+async fn params_at_the_limit_are_admitted_charged_and_released_on_removal() {
-+    let (op_manager, _guards) = build_op_manager("params-bound-at-limit").await;
-+    let seed = contract_with_params(b"params-bound-at-limit-seed", 0).key();
-+    install_tight_budget(&op_manager, seed, 1_000, MIN_DEFAULT_HOSTING_BUDGET_BYTES);
-+    let total_before = op_manager
-+        .ring
-+        .disk_usage_stats_for_test()
-+        .expect("seeded")
-+        .total_bytes;
-+
-+    let storage = MockStateStorage::new();
-+    let mut executor =
-+        Executor::new_mock_wasm("t", storage.clone(), None, Some(op_manager.clone()))
-+            .await
-+            .expect("build executor");
-+    let contract = contract_with_params(b"params-bound-at-limit", MAX_PARAMETERS_SIZE);
-+    let key = contract.key();
-+    let blob_len = contract.data().len() as u64;
-+    let state = WrappedState::new(vec![1u8; 32]);
-+
-+    executor
-+        .upsert_contract_state(
-+            key,
-+            Either::Left(state.clone()),
-+            RelatedContracts::default(),
-+            Some(contr
-```
-
-**File**: `crates/core/src/contract/executor/runtime/contract_ops.rs` (modified, +47/-8)
-```diff
-@@ -32,12 +32,21 @@ impl Executor<Runtime> {
-             // through `state_store.update`, which writes state only, so without this
-             // a re-PUT could not repair a params row that `verified_stored_params`
-             // refuses.
--            if let Err(e) = self.state_store.ensure_params(key, params.clone()).await {
--                tracing::warn!(
--                    contract = %key,
--                    error = %e,
--                    "Failed to persist contract parameters to state_store"
--                );
-+            match self.state_store.ensure_params(key, params.clone()).await {
-+                // Charge the parameters just written (a held contract with a
-+                // missing params row) to the disk accounting. Idempotent.
-+                Ok(()) => {
-+                    if let Some(op_manager) = &self.op_manager {
-+                        op_manager.ring.record_params_write(&key, params.size());
-+                    }
-+                }
-+                Err(e) => {
-+                    tracing::warn!(
-+                        contract = %key,
-+                        error = %e,
-+                        "Failed to persist contract parameters to state_store"
-+                    );
-+                }
-             }
- 
-             // Contract already exists — merge states locally and broadcast async.
-@@ -450,10 +459,31 @@ impl Executor<Runtime> {
-         let is_new_contract = match self.state_store.get(&key).await {
-             Ok(_) => false,
-             Err(StateStoreError::MissingContract(_)) => true,
--            Err(err @ (StateStoreError::Any(_) | StateStoreError::StateTooLarge { .. })) => {
-+            Err(
-+                err @ (StateStoreError::Any(_)
-+                | StateStoreError::StateTooLarge { .. }
-+                | StateStoreError::ParametersTooLarge { .. }),
-+            ) => {
-                 return Err(ExecutorError::other(err));
-             }
-         };
-+        // Parameter size bound for a contract new to this node (see
-+        // `bridged_upsert_contract_state_inner`). Rejected before any code,
-+        // state or parameters are stored.
-+        if is_new_contract {
-+            if let Err(too_large) = crate::wasm_runtime::check_new_contract_parameters(&params) {
-+                tracing::warn!(
-+                    contract = %key,
-+                    size_bytes = too_large.size,
-+                    limit_bytes = too_large.limit,
-+                    "Rejecting new contract: parameters too large"
-+                );
-+                return Err(ExecutorError::request(StdContractError::Put {
-+                    key,
-+                    cause: too_large.to_string().into(),
-+                }));
++fn payloads(
++    rx: &mut tokio::sync::mpsc::Receiver<crate::client_events::HostResult>,
++) -> Vec<Vec<u8>> {
++    let mut out = Vec::new();
++    while let Ok(Ok(freenet_stdlib::client_api::HostResponse::DelegateResponse {
++        values, ..
++    })) = rx.try_recv()
++    {
++        for v in values {
++            if let OutboundDelegateMsg::ApplicationMessage(m) = v {
++                out.push(m.payload);
 +            }
 +        }
-         let instance_already_indexed = self
-             .runtime
-             .contract_store
-@@ -532,6 +562,7 @@ impl Executor<Runtime> {
-         };
- 
-         let written_bytes = state.as_ref().len();
-+        let params_size = params.size();
-         let store_result: Result<(), ExecutorError> = async {
-             // Validate with depth=1 related contract resolution.
-             //
-@@ -577,7 +608,11 @@ impl Executor<Runtime> {
-             // wasm charge below for new contracts so a rejected PUT leaves no
-             // partial state on disk.
-             if let Some(op_manager) = &self.op_manager {
--                if let Err(over) = op_manager.ring.admit_state_write(&key, written_bytes) {
-+                if let Err(over) =
-+                    op_manager
-+                        .ring
-+                        .admit_state_write(&key, written_bytes, params_size)
-+                {
-                     tracing::warn!(
-                         contract = %key,
-                         %over,
-@@ -635,6 +670,10 @@ impl Executor<Runtime> {
-         // its rustdoc and `RuntimePool::remove_contract` for the
-         // EvictContract re-host race this closes.
-         if let Some(op_manager) = &self.op_manager {
-+            // Parameters first, so the hosting-cache refresh in
-+            // `commit_state_write` charges them. A re-store records the same
-+            // size again, which moves nothing.
-+            op_manager.ring.record_params_write(&key, params_size);
-             op_manager.ring.commit_state_write(&key, written_bytes);
-         }
- 
++    }
++    out
++}
++
++/// A wake-up's output reaches the apps bound to the delegate that hold the
++/// Background grant, and tokenless local clients. An app bound without the
++/// grant receives nothing.
++///
++/// FALSIFY by dropping the `is_granted` filter in `background_apps` (the
++/// ungranted app receives), or by making the `Background` arm of
++/// `served_apps` return no apps (the granted app receives nothing).
++#[tokio::test(start_paused = true)]
++async fn a_wakeups_output_reaches_only_the_apps_holding_the_grant() {
++    let caps = paused_caps(BudgetLimits::default());
++    let key = granted_with_wakeups(&caps, &[("hb", 60)], b"p", 50);
++    // A second app binds to the same delegate and is never answered.
++    let manifest =
++        DelegateManifest::new(vec![], vec![Capability::Background]).with_wakeup("hb", 60);
++    drop(caps.on_registered(
++        &key,
++        &manifest_module(&manifest),
++        b"p",
++        Some(AppIdentity::WebApp(app(51))),
++    ));
++    let (c_granted, mut granted_rx) = listen(&key, Some(app(50)));
++    let (c_bound, mut bound_rx) = listen(&key, Some(app(51)));
++    let (c_tokenless, mut tokenless_rx) = listen(&key, None);
++
++    let lp = start(
++        "wake_scope",
++        caps.clone(),
++        vec![ScriptedRun::from(vec![app_out(b"tick")])],
++        CapabilityPrompter::answering(None),
++    )
++    .await;
++    advance_until("the wake-up", || !lp.wakeup_runs().is_empty()).await;
++    advance_until("the output", || {
++        caps.stats.wakeups_delivered.load(Ordering::Relaxed) >= 1
++    })
++    .await;
++    lp.sync().await;
++
++    assert_eq!(payloads(&mut granted_rx), vec![b"tick".to_vec()]);
++    assert_eq!(payloads(&mut tokenless_rx), vec![b"tick".to_vec()]);
++    assert!(
++        payloads(&mut bound_rx).is_empty(),
++        "an app bound without the grant must not receive the output"
++    );
++    for c in [c_granted, c_bound, c_tokenless] {
++        super::delegate_app_registry::remove_client(c);
++    }
++}
++
++/// The same rule for a lifecycle event (`Installed`).
++///
++/// FALSIFY as for the wake-up test.
++#[tokio::test(start_paused = true)]
++async fn a_lifecycle_runs_output_reaches_only_the_apps_holding_the_grant() {
++    let caps = paused_caps(BudgetLimits::default());
++    let manifest = background(vec![LifecycleKind::Installed]);
++    let delegate = container(&manifest, b"p");
++    let key = delegate.key().clone();
++    let (c_granted, mut granted_rx) = listen(&key, Some(app(52)));
++    let (c_bound, mut bound_rx) = listen(&key, Some(app(53)));
++    let lp = start(
++        "lifecycle_scope",
++        caps.clone(),
++        vec![ScriptedRun::from(vec![app_out(b"hello")])],
++        CapabilityPrompter::answering(Some(0)),
++    )
++    .await;
++    // Bind a second app first and leave it unanswered, then register the
++    // app that is allowed.
++    drop(caps.on_registered(
++        &key,
++        &manifest_module(&manifest),
++        b"p",
++        Some(AppIdentity::WebApp(app(53))),
++    ));
++    let p = caps
++        .on_registered(
++            &key,
++            &manifest_module(&manifest),
++            b"p",
++            Some(AppIdentity::WebApp(app(52))),
++        )
++        .expect("the second app is asked");
++    caps.record_answer(&p, true);
++    wait_until("Installed delivered", || !lp.lifecycl
 ```
 
-**File**: `crates/core/src/contract/executor/runtime/executor_impl.rs` (modified, +53/-9)
+**File**: `crates/core/src/contract/delegate_app_registry.rs` (modified, +302/-55)
 ```diff
-@@ -494,7 +494,11 @@ where
-         let is_new_contract = match self.state_store.get(&key).await {
-             Ok(_) => false,
-             Err(StateStoreError::MissingContract(_)) => true,
--            Err(err @ (StateStoreError::Any(_) | StateStoreError::StateTooLarge { .. })) => {
-+            Err(
-+                err @ (StateStoreError::Any(_)
-+                | StateStoreError::StateTooLarge { .. }
-+                | StateStoreError::ParametersTooLarge { .. }),
-+            ) => {
-                 return Err(ExecutorError::other(err));
-             }
-         };
-@@ -514,6 +518,26 @@ where
-             }));
+@@ -101,7 +101,7 @@
+ use std::sync::LazyLock;
+ 
+ use dashmap::DashMap;
+-use freenet_stdlib::prelude::DelegateKey;
++use freenet_stdlib::prelude::{ContractInstanceId, DelegateKey};
+ use tokio::sync::mpsc;
+ 
+ use crate::client_events::{ClientId, HostResult};
+@@ -191,6 +191,13 @@ struct AppRegistration {
+     /// Only the user's id, never the user's secret: routing needs to know whose
+     /// registration this is, and nothing here runs a delegate.
+     user: Option<UserId>,
++    /// The web app the registering connection was attested as, recorded only
++    /// for a LOCAL connection (`None` for a tokenless local client, the node
++    /// owner's own tools, and for every `Remote` one). A registration with an
++    /// app receives a delegate's output only when that app is one the output
++    /// serves ([`Recipients`]); a tokenless local registration receives it as
++    /// before.
++    app: Option<ContractInstanceId>,
+     sender: mpsc::Sender<HostResult>,
+ }
+ 
+@@ -252,24 +259,30 @@ pub(crate) fn register_app(
+     identity: AppIdentity,
+     sender: mpsc::Sender<HostResult>,
+ ) -> bool {
+-    register_app_for_user(delegate_key, client_id, identity, None, sender)
++    register_app_for_user(delegate_key, client_id, identity, None, None, sender)
+ }
+ 
+-/// [`register_app`], recording the hosted user whose connection registered.
++/// [`register_app`], recording the hosted user whose connection registered
++/// and the app it was attested as (`app`, only for a local connection; it is
++/// dropped for a `Remote` one).
+ pub(crate) fn register_app_for_user(
+     delegate_key: &DelegateKey,
+     client_id: ClientId,
+     identity: AppIdentity,
+     user: Option<UserId>,
++    app: Option<ContractInstanceId>,
+     sender: mpsc::Sender<HostResult>,
+ ) -> bool {
++    // An app claim is only meaningful on a connection the node proved local.
++    let app = if identity.may_receive() { app } else { None };
+     let mut apps = DELEGATE_APPS.entry(delegate_key.clone()).or_default();
+ 
+     // Refresh path: already registered → update sender, no cap change.
+     if let Some(existing) = apps.iter_mut().find(|a| a.client_id == client_id) {
+         existing.sender = sender;
+         existing.identity = identity;
+         existing.user = user;
++        existing.app = app;
+         // `full_logged` is left alone: the fresh channel has room (it holds at
+         // most the request's own reply), so the next delivery succeeds and
+         // clears it, and the next stall on the new channel is reported.
+@@ -357,6 +370,7 @@ pub(crate) fn register_app_for_user(
+         withhold_logged: false,
+         full_logged: false,
+         user,
++        app,
+         sender,
+     });
+     *count += 1;
+@@ -365,44 +379,37 @@ pub(crate) fn register_app_for_user(
+ 
+ /// Route a notification-driven `ApplicationMessage` (already wrapped in a
+ /// [`HostResult`]) to the LOCAL registrations for `delegate_key` that
+-/// `recipients` names: every local one on a node that is not hosted
+-/// ([`Recipients::EveryLocal`]), only the run's own user's on a hosted node
++/// `recipients` names: local ones on a node that is not hosted
++/// ([`Recipients::Local`]), only the run's own user's on a hosted node
+ /// ([`Recipients::User`]), since there every delegate run belongs to a user.
+-/// A registration that is not a recipient is skipped after the same
+-/// closed-channel prune every registration gets, so a user filter never
+-/// leaves a dead registration holding a slot.
++/// Within those, a registration made by an attested app receives the message
++/// only if that app is one the output serves; a tokenless local registration
++/// receives it regardless. A registration that is not a recipient is skipped
++/// after the same closed-channel prune every registration gets, so a filter
++/// never leaves a dead registration holding a slot.
+ ///
+ /// A registration from a connection the node could not prove is local is
+ /// skipped: before GHSA-824h-7x5x-wfmf, sending a delegate one
+ /// `ApplicationMessages` request subscribed you to its output, so any off-host
+ /// caller could harvest a local app's delegate traffic.
+ ///
+-/// # Why this does NOT match on the app's attested identity
++/// # Which app identity the app filter matches against
+ ///
+-/// The obvious-looking rule — deliver only to the app whose identity equals the
+-/// delegate's own — was implemented and REVERTED, because the only durable
+-/// notion of "the delegate's own identity" is its first-registration origin
+-/// record, which is first-writer-wins and IMMUTABLE (`redb.rs`). Matching on it
+-/// would have created two failures strictly worse than the bug being fixed:
++/// NOT the delegate's first-registration origin record. That record is
++/// first-writer-wins and IMMUTABLE (`redb.rs`), so matching on it would let
++/// anyone who registers a delegate first (its WASM and params are public, so
++/// the key is derivable) cut the legitimate app off for good, and would break
++/// an app that re-keys its UI cont
+```
+
+**File**: `crates/core/src/contract/delegate_capabilities.rs` (modified, +17/-0)
+```diff
+@@ -1604,6 +1604,23 @@ impl DelegateCapabilities {
          }
+     }
  
-+        // Parameter size bound for a contract new to this node, checked before
-+        // its code, state or parameters are stored. This is the chokepoint every
-+        // network path reaches (PUT store, GET-reply caching, auto-fetch); an
-+        // already-stored contract is never checked, so parameters stored before
-+        // the bound existed keep working.
-+        if is_new_contract {
-+            if let Err(too_large) = crate::wasm_runtime::check_new_contract_parameters(&params) {
-+                tracing::warn!(
-+                    contract = %key,
-+                    size_bytes = too_large.size,
-+                    limit_bytes = too_large.limit,
-+                    "Rejecting new contract: parameters too large"
-+                );
-+                return Err(ExecutorError::request(StdContractError::Put {
-+                    key,
-+                    cause: too_large.to_string().into(),
-+                }));
-+            }
-+        }
++    /// The apps bound to `key` that hold the Background grant: the apps the
++    /// user approved this delegate's background runs for. Background runs
++    /// (lifecycle events, wake-ups) happen only for them, so their output is
++    /// for them. Empty when the delegate has no record.
++    pub(crate) fn background_apps(&self, key: &DelegateKey) -> Vec<ContractInstanceId> {
++        let Some(rec) = self.load_record(key) else {
++            return Vec::new();
++        };
++        rec.apps
++            .iter()
++            .filter(|app| self.is_granted(app, Capability::Background))
++            .map(|app| match app {
++                AppIdentity::WebApp(id) => *id,
++            })
++            .collect()
++    }
 +
-         let instance_already_indexed = self.bridged_lookup_key(key.id()).is_some();
+     /// A local app unregistered the delegate. Only that app's binding goes;
+     /// the record goes once no app is bound, which also clears its Installed
+     /// flag (a later registration is a reinstall). An unregister from a
+```
+
+**File**: `crates/core/src/contract/delegate_park.rs` (modified, +13/-1)
+```diff
+@@ -1077,10 +1077,22 @@ pub(super) enum PendingRun {
+ /// notification-driven run has no client and fans out to the apps registered
+ /// with the delegate — the same route `handle_delegate_notification` already
+ /// uses.
++///
++/// `Apps` carries what the node started the run for, because which apps the
++/// output may reach depends on it (`contract::served_apps`).
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub(super) enum Delivery {
+     Client,
+-    Apps,
++    Apps(PushScope),
++}
++
++/// What a node-started run was started for.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub(super) enum PushScope {
++    /// A change of this contract, which the delegate subscribed to.
++    Contract(ContractInstanceId),
++    /// A lifecycle event or a wake-up: a background run.
++    Background,
+ }
  
-         let mut pending = PendingNewContractRollback::default();
-@@ -644,12 +668,22 @@ where
-             // `state_store.update()` (which writes state only). New contracts
-             // persist params atomically via `state_store.store()` once validated.
-             if !is_new_contract && code.is_some() {
--                if let Err(e) = self.state_store.ensure_params(key, params.clone()).await {
--                    tracing::warn!(
--                        contract = %key,
--                        error = %e,
--                        "Failed to persist contract parameters to state_store"
--                    );
-+                match self.state_store.ensure_params(key, params.clone()).await {
-+                    // Charge the parameters just written (a held contract with
-+                    // a missing params row), so the disk accounting and the
-+                    // hosting cache's next refresh count them. Idempotent.
-+                    Ok(()) => {
-+                        if let Some(op_manager) = &self.op_manager {
-+                            op_manager.ring.record_params_write(&key, params.size());
-+                        }
-+                    }
-+                    Err(e) => {
-+                        tracing::warn!(
-+                            contract = %key,
-+                            error = %e,
-+                            "Failed to persist contract parameters to state_store"
-+                        );
-+                    }
-                 }
-             }
- 
-@@ -799,7 +833,11 @@ where
-                                 // network via the non-fatal `StdContractError::Put`.
-                                 if let Some(op_manager) = &self.op_manager {
-                                     if let Err(over) =
--                                        op_manager.ring.admit_state_write(&key, written_bytes)
-+                                        op_manager.ring.admit_state_write(
-+                                            &key,
-+                                            written_bytes,
-+                                            params.size(),
-+                                        )
-                                     {
-                                         tracing::warn!(
-                                             contract = %key,
-@@ -848,6 +886,9 @@ where
-                                 // See its rustdoc and `RuntimePool::remove_contract`
-                                 // for the EvictContract re-host race this closes.
-                                 if let Some(op_manager) = &self.op_manager {
-+                                    // Parameters first, so the hosting-cache
-+                                    // refresh in `commit_state_write` charges them.
-+                                    op_manager.ring.record_params_write(&key, params.size());
-                                     op_manager.ring.commit_state_write(&key, written_bytes);
-                                 }
- 
-@@ -1005,7 +1046,10 @@ where
-                     }));
-                 }
-                 Err(StateStoreError::Any(err)) => return Err(ExecutorError::other(err)),
--                Err(err @ StateStoreError::StateTooLarge { .. }) => {
-+                Err(
-+                    err @ (StateStoreError::StateTooLarge { .. }
-+             
+ /// A hop target's reply waiting for its caller's next iteration
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6821** (2026-12-12): fix: scope a delegate's pushed output and unregister to the apps it serves (@sanity)
+- **PR #6819** (2026-12-11): fix: bound local delegate secret storage (@sanity)
 - **PR #6817** (2026-12-11): fix(subscribe): arm the NotFound backoff after 3 misses so app retry ladders pass (@sanity)
 - **PR #6816** (2026-12-11): fix: bound contract parameter size and count parameters in disk accounting (@sanity)
 - **PR #6815** (2026-12-11): feat(telemetry): report join-failure reasons and gateway-transient-only state (@sanity)
 - **PR #6812** (2026-12-11): fix(contract-store): load the contract and delegate index past a corrupted row (@sanity)
-- **PR #6807** (2026-12-11): fix(subscribe): back off client SUBSCRIBE/GET for a key the network just reported NotFound (@sanity)
-- **PR #6806** (2026-12-11): test: make the connection-drop test reach its assertions (@sanity)
 
 ---
 
@@ -2649,76 +2438,43 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. subscribe): arm the NotFound backoff after 3 misses so app retry ladders pass
+## X. scope a delegate's pushed output and unregister to the apps it serves
 
 **RULE**:
-When implementing operations in `crates/core/src/operations/get/op_ctx_task.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/contracts.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9fcc3731`: subscribe): arm the NotFound backoff after 3 misses so app retry ladders pass. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `129ce10c`: scope a delegate's pushed output and unregister to the apps it serves. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/operations/get/op_ctx_task.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/contracts.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    use crate::operations::not_found_backoff::{ARMED_BASE_WINDOW, ARMING_RECORDS, ARMING_SPAN};
-    /// Run `ARMING_RECORDS` client GETs one second apart. Each must walk the
-    /// network (nothing is suppressed before the key arms); the last one
-    /// arms it.
-    async fn arm_with_gets(
-        op_manager: &Arc<OpManager>,
-        served: &AtomicUsize,
-        instance_id: ContractInstanceId,
-    ) {
-        for i in 0..ARMING_RECORDS {
-            if i > 0 {
-                tokio::time::advance(Duration::from_secs(1)).await;
-            }
-            let before = served.load(Ordering::SeqCst);
-            assert!(is_not_found(&client_get(op_manager, instance_id).await));
-            assert!(
-                served.load(Ordering::SeqCst) > before,
-                "GET {} reached the network",
-                i + 1
-            );
-        }
-        assert!(remaining(op_manager, &instance_id).is_some(), "armed");
-    }
-
-        arm_with_gets(&op_manager, &served, instance_id).await;
-        // The first two delegate GETs and the third, which arms the key,
-        // all walk.
-        for _ in 0..ARMING_RECORDS {
-            let before = served.load(Ordering::SeqCst);
-            
+user, and only to registrations whose attested app the run serves, see
+served_apps) is a backstop on a hosted node, not a live path: no hosted run delivers
+delegate at all. An attested app's unregister removes only that app's own
+push registrations and binding and answers Ok; only a tokenless local client
+removes the delegate itself, clearing every app's registrations. Output of a
+node-started run (notification, lifecycle, wake-up) reaches an attested
+registration only when the run serves its app (served_apps: the app whose
+run created the subscription, Background grant holders, the inherited
+origin); tokenless local clients receive all of it. On a hosted node a user's unregister removes only that
+migration is done; that drops its binding, and the record goes once no app
+is bound.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    use crate::operations::not_found_backoff::BASE_WINDOW;
-        let first = client_get(&op_manager, instance_id).await;
-        assert!(is_not_found(&first));
-        let outcome = delegate_get(
-            &op_manager,
-            instance_id,
-            crate::ring::DemandOrigin::DelegateGet,
-        )
-        .await;
-        assert!(matches!(outcome, SubOpGetOutcome::NotFound(_)));
-        assert!(walked >= 1);
-        // The next cycle, still inside the first window (at least 24 s).
-        tokio::time::advance(Duration::from_secs(10)).await;
-        op_manager
-            .ring
-            .not_found_backoff()
-            .record_not_found(instance_id, tokio::time::Instant::now());
+user) is a backstop on a hosted node, not a live path: no hosted run delivers
+delegate at all. On a hosted node a user's unregister removes only that
+migration is done.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9fcc3731` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `129ce10c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
