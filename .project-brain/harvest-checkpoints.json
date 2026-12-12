@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T09:28:32.810Z",
+  "last_updated": "2026-12-12T09:42:51.334Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1760,14 +1760,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-jialinyyzz-humanizer",
-      "content_hash": "b1fc7e37cd63857c62867c7c22eef7356d1ef4621fa1131d77a0afec971dfdd9",
-      "verified_at": "2026-12-11T07:50:08.798Z",
+      "content_hash": "284c8bfa4a0392835532ee6c28e78c1ee7b6338c60b4a0ae40d0b03fa1405000",
+      "verified_at": "2026-12-12T09:42:33.664Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T07:50:08.798Z"
+      "last_updated": "2026-12-12T09:42:33.664Z"
     },
     "autotrust/JEV-27B-VL": {
       "repository": "autotrust/JEV-27B-VL",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "b0e54f7e9253dc08b551d009188419d2ec6872c6affef5752a1877783d4fe138",
-      "verified_at": "2026-12-12T01:22:53.133Z",
+      "content_hash": "a1a59d4f30ed9a5f6f9a4da85eeba3f286dbe880854dc453cd17c69d4a50acf3",
+      "verified_at": "2026-12-12T09:42:51.333Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T01:22:53.133Z"
+      "last_updated": "2026-12-12T09:42:51.333Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -9231,14 +9231,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clickhouse-clickhouse",
-      "content_hash": "ecbb7ec6177948e4a4e401b8f6b64b6073d92eeb6413c4c956c9f3acb00edc67",
-      "verified_at": "2026-12-10T06:38:49.951Z",
+      "content_hash": "698bed4917a02be2d343ad254ae5484804a9d8a9a9ed2d39343ccd989d41ed9f",
+      "verified_at": "2026-12-12T09:42:49.639Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T06:38:49.951Z"
+      "last_updated": "2026-12-12T09:42:49.639Z"
     },
     "dockview/dockview": {
       "repository": "dockview/dockview",
@@ -9711,14 +9711,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-prometheus-prometheus",
-      "content_hash": "a4d061010000f20ab84afa990f9264befb441282f0266e774fd75147fcbbe221",
-      "verified_at": "2026-12-11T02:23:16.456Z",
+      "content_hash": "327c066ccabdd5ef0c480d5811d7117ea279ba12184cddc238fdf8eabd601f92",
+      "verified_at": "2026-12-12T09:42:43.929Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T02:23:16.456Z"
+      "last_updated": "2026-12-12T09:42:43.929Z"
     },
     "meilisearch/meilisearch": {
       "repository": "meilisearch/meilisearch",
@@ -10296,14 +10296,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-domcyrus-rustnet",
-      "content_hash": "eca99fc6682c72fec066f81587e2a22c47875cea0e5358919e566f73b7d9f8dc",
-      "verified_at": "2026-12-10T02:23:19.257Z",
+      "content_hash": "3b1a5539fa9ebd8ab3589b156cc4662a086e5f5303105103fe95418193ee4f84",
+      "verified_at": "2026-12-12T09:42:36.295Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T02:23:19.257Z"
+      "last_updated": "2026-12-12T09:42:36.295Z"
     },
     "futurice/pepperoni-app-kit": {
       "repository": "futurice/pepperoni-app-kit",

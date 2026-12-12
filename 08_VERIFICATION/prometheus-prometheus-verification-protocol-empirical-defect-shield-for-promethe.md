@@ -4,22 +4,22 @@
 {
   "source_repository": "prometheus/prometheus",
   "source_url": "https://github.com/prometheus/prometheus",
-  "source_version": "bbec65ff",
+  "source_version": "d1b193ef",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T02:23:16.837Z",
+  "timestamp": "2026-12-12T09:42:44.236Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-prometheus-prometheus",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [prometheus/prometheus](https://github.com/prometheus/prometheus) (Revision: `bbec65ff`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T02:23:16.837Z`  
+> **Provenance**: Harvested from [prometheus/prometheus](https://github.com/prometheus/prometheus) (Revision: `d1b193ef`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T09:42:44.236Z`  
 > **Learning ID**: `learn-github-prometheus-prometheus`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `prometheus/prometheus` (Commit: `bbec65ff`)
+- **Target Repository**: `prometheus/prometheus` (Commit: `d1b193ef`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T02:23:14.638Z  
+> **Harvest Timestamp**: 2026-12-12T09:42:42.911Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The Prometheus monitoring system and time series database.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 68508 stars
+- **Stars / Engagement**: 68405 stars
 
 ---
 
@@ -1793,11 +1793,13 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20804** (2026-12-10): **promql/parser: round duration literals to whole milliseconds**
-  *Symptoms*: Follow-up to #20303 and #20704.  Duration expressions round to whole milliseconds in `promql/durations.go`, while bare duration literals rounded to nanoseconds in the parser and were truncated to milliseconds by the engine. Parenthesizing a literal therefore changed validity or value (e.g. `foo[0.0005]` failed while `foo[(0.0005)]` gave `1ms`, and `foo[0.0015]` gave `1ms` while `foo[(0.0015)]` gave `2ms`).  This rounds bare duration literals in ranges, subquery steps, and offsets to whole milliseconds to match duration expressions, and guards standalone literal conversion against millisecond-rounding `int64` overflow.  ```release-notes [BUGFIX] PromQL: Round duration literals to whole milliseconds to match duration expressions. ```
+- **Issue #20817** (2026-12-11): **chore(deps): update module golang.org/x/net to v0.64.0 [security]**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [golang.org/x/net](https://pkg.go.dev/golang.org/x/net) | [`v0.63.0` → `v0.64.0`](https://cs.opensource.google/go/x/net/+/refs/tags/v0.63.0...refs/tags/v0.64.0) | ![age](https://developer.mend.io/api/mc/badges/age/go/golang.org%2fx%2fnet/v0.64.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/golang.org%2fx%2fnet/v0.63.0/v0.64.0?slim=true) |  ```release-notes  NONE  ```  ---  ### Excessive CPU consumption in IDNA processing in net/http [CVE-2026-97044](https://nvd.nist.gov/vuln/detail/CVE-2026-97044) / [GO-2026-7051](https://pkg.go.dev/vuln/GO-2026-7051)  <details> <summary>More information</summary>  #### Details Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.  #### Severity Unknown  #### References - [https://go.dev/cl/851666](https://go.dev/cl/851666) - [https://go.dev/cl/851765](https://go.dev/cl/851765) - [https://go.dev/cl/868821](https://go.dev/cl/868821) - [https://go.dev/cl/868822](https://go.dev/cl/868822) - [https://go.dev/issue/82374](https://go.dev/issue/82374) - [https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI](http
 
-- **Issue #20799** (2026-12-10): **tsdb: retain WAL series records for out-of-order samples**
-  *Symptoms*: WAL checkpoints can retain out-of-order samples after dropping their series records, producing unknown-reference warnings during replay. Track each series' newest sample timestamp and preserve its expiry when OOO chunks are removed before the series is deleted.  Includes regression tests for compaction, later deletion and eviction, plus a GC benchmark.  #### Benchmark  `BenchmarkHead_GCWALExpiries` times a single `Head.gc` call, including the WAL expiry tracking added here, on a synthetic head of 200k, 1M or 2M series. Each scenario refills the head with the timer stopped: steady state, 10% series churn, out-of-order chunks removed from series that stay or are deleted, and an ingester-like mix. The overhead follows the number of series that are deleted or lose out-of-order chunks, not the size of the head: about 3% more time and 10% more allocated bytes for the mixed scenario, and about 6% more bytes for churn.  <details> <summary>Benchmark results (main vs this PR, 200k / 1M / 2M series)</summary>  Measured with a WAL, `-benchtime=3x`, 6 runs per side, compared with `benchstat` on an Apple M5 Pro. "main" is `a215d6e23`. `~` means no significant difference.  | Scenario | Series | Time main | Time PR | B/op main | B/op PR | `walExpiries/op` main → PR | |---|---|---|---|---|---|---| | `in_order_churn_10pct_deleted` | 200k | 89.9 ms | 90.5 ms (~) | 17.2 MiB | 18.3 MiB (+6.6%) | 20k → 20k | | | 1M | 501 ms | 512 ms (~) | 71.0 MiB | 75.5 MiB (+6.4%) | 100k → 100k | | | 2M | 1.13 s
+- **Issue #20810** (2026-12-11): **release-3.17: prepare 3.17.0**
+  *Symptoms*: Prepare the stable `v3.17.0` release on `release-3.17`: - Bump `VERSION` from `3.17.0-rc.1` to `3.17.0` and UI workspace `package.json` versions to `0.317.0`. - Promote the `CHANGELOG.md` heading to `3.17.0 / 2026-12-10`.  ```release-notes NONE ```
+  **Post-Mortem & Fix Analysis**:
+  > Prombench looks healthy: https://github.com/prometheus/prometheus/pull/20648#issuecomment-7559666341   Rc.0 was created 1w ago, rc.1 only 2d ago, but rc.1 had only one opt-in feature, so IMO we can release a full version today. WDYT?
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1814,1041 +1816,480 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `af670ea6` (2026-12-08)
-**Commit Message**: fix: distinguish wl.CorruptionErr from chunk.CorruptionErr more clearly
+### Incident Patch 1: `29841b34` (2026-12-11)
+**Commit Message**: chore(deps): update module golang.org/x/net to v0.64.0 [security] (#20817)
 
-Having identical error names caused me confusion when working in files that reference both.
-Relying solely on the package qualifier (pkg.CorruptionErr) isn't always enough to prevent accidentally using the wrong one, see https://github.com/prometheus/prometheus/pull/19858/changes
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-Also  removed redundant length checks after a io.ReadFull() call in tsdb/wlog/reader.go, as n == len(buf) is already guaranteed whenever err == nil.
-
-Signed-off-by: Ayoub Mrini <[REDACTED_EMAIL]>
-
-**File**: `tsdb/agent/db.go` (modified, +6/-6)
+**File**: `compliance/go.mod` (modified, +2/-2)
 ```diff
-@@ -511,7 +511,7 @@ func (db *DB) loadWAL(r *wlog.Reader, duplicateRefToValidRef map[chunks.HeadSeri
- 				series := db.walReplaySeriesPool.Get()[:0]
- 				series, err = dec.Series(rec, series)
- 				if err != nil {
--					errCh <- &wlog.CorruptionErr{
-+					errCh <- &wlog.WLCorruptionErr{
- 						Err:     fmt.Errorf("decode series: %w", err),
- 						Segment: r.Segment(),
- 						Offset:  r.Offset(),
-@@ -523,7 +523,7 @@ func (db *DB) loadWAL(r *wlog.Reader, duplicateRefToValidRef map[chunks.HeadSeri
- 				samples := db.walReplaySamplesPool.Get()[:0]
- 				samples, err = dec.Samples(rec, samples)
- 				if err != nil {
--					errCh <- &wlog.CorruptionErr{
-+					errCh <- &wlog.WLCorruptionErr{
- 						Err:     fmt.Errorf("decode samples: %w", err),
- 						Segment: r.Segment(),
- 						Offset:  r.Offset(),
-@@ -535,7 +535,7 @@ func (db *DB) loadWAL(r *wlog.Reader, duplicateRefToValidRef map[chunks.HeadSeri
- 				histograms := db.walReplayHistogramsPool.Get()[:0]
- 				histograms, err = dec.HistogramSamples(rec, histograms)
- 				if err != nil {
--					errCh <- &wlog.CorruptionErr{
-+					errCh <- &wlog.WLCorruptionErr{
- 						Err:     fmt.Errorf("decode histogram samples: %w", err),
- 						Segment: r.Segment(),
- 						Offset:  r.Offset(),
-@@ -547,7 +547,7 @@ func (db *DB) loadWAL(r *wlog.Reader, duplicateRefToValidRef map[chunks.HeadSeri
- 				floatHistograms := db.walReplayFloatHistogramsPool.Get()[:0]
- 				floatHistograms, err = dec.FloatHistogramSamples(rec, floatHistograms)
- 				if err != nil {
--					errCh <- &wlog.CorruptionErr{
-+					errCh <- &wlog.WLCorruptionErr{
- 						Err:     fmt.Errorf("decode float histogram samples: %w", err),
- 						Segment: r.Segment(),
- 						Offset:  r.Offset(),
-@@ -559,7 +559,7 @@ func (db *DB) loadWAL(r *wlog.Reader, duplicateRefToValidRef map[chunks.HeadSeri
- 				meta := db.walReplayMetadataPool.Get()[:0]
- 				meta, err = dec.Metadata(rec, meta)
- 				if err != nil {
--					errCh <- &wlog.CorruptionErr{
-+					errCh <- &wlog.WLCorruptionErr{
- 						Err:     fmt.Errorf("decode metadata: %w", err),
- 						Segment: r.Segment(),
- 						Offset:  r.Offset(),
-@@ -846,7 +846,7 @@ func (db *DB) truncate(mint int64) error {
- 
- 	if err != nil {
- 		db.metrics.checkpointCreationFail.Inc()
--		if _, ok := errors.AsType[*wlog.CorruptionErr](err); ok {
-+		if _, ok := errors.AsType[*wlog.WLCorruptionErr](err); ok {
- 			db.metrics.walCorruptionsTotal.Inc()
- 		}
- 		return fmt.Errorf("create checkpoint: %w", err)
+@@ -87,9 +87,9 @@ require (
+ 	go.opentelemetry.io/otel/trace v1.47.0 // indirect
+ 	go.yaml.in/yaml/v2 v2.4.5 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.6 // indirect
+-	golang.org/x/crypto v0.59.0 // indirect
++	golang.org/x/crypto v0.60.0 // indirect
+ 	golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4 // indirect
+-	golang.org/x/net v0.63.0 // indirect
++	golang.org/x/net v0.64.0 // indirect
+ 	golang.org/x/oauth2 v0.38.0 // indirect
+ 	golang.org/x/sync v0.25.0 // indirect
+ 	golang.org/x/sys v0.50.0 // indirect
 ```
 
-**File**: `tsdb/chunks/head_chunks.go` (modified, +19/-19)
+**File**: `compliance/go.sum` (modified, +4/-4)
 ```diff
-@@ -100,18 +100,18 @@ func (ref ChunkDiskMapperRef) GreaterThan(r ChunkDiskMapperRef) bool {
- 	return s1 > s2 || (s1 == s2 && o1 > o2)
- }
- 
--// CorruptionErr is an error that's returned when corruption is encountered.
--type CorruptionErr struct {
-+// ChunkCorruptionErr is an error that's returned when chunk corruption is encountered.
-+type ChunkCorruptionErr struct {
- 	Dir       string
- 	FileIndex int
- 	Err       error
- }
- 
--func (e *CorruptionErr) Error() string {
-+func (e *ChunkCorruptionErr) Error() string {
- 	return fmt.Errorf("corruption in head chunk file %s: %w", segmentFile(e.Dir, e.FileIndex), e.Err).Error()
- }
- 
--func (e *CorruptionErr) Unwrap() error {
-+func (e *ChunkCorruptionErr) Unwrap() error {
- 	return e.Err
- }
- 
-@@ -750,21 +750,21 @@ func (cdm *ChunkDiskMapper) Chunk(ref ChunkDiskMapperRef) (chunkenc.Chunk, error
- 	mmapFile, ok := cdm.mmappedChunkFiles[sgmIndex]
- 	if !ok {
- 		if sgmIndex > cdm.curFileSequence {
--			return nil, &CorruptionErr{
-+			return nil, &ChunkCorruptionErr{
- 				Dir:       cdm.dir.Name(),
- 				FileIndex: -1,
- 				Err:       fmt.Errorf("head chunk file index %d more than current open file", sgmIndex),
- 			}
- 		}
--		return nil, &CorruptionErr{
-+		return nil, &ChunkCorruptionErr{
- 			Dir:       cdm.dir.Name(),
- 			FileIndex: sgmIndex,
- 			Err:       fmt.Errorf("head chunk file index %d does not exist on disk", sgmIndex),
- 		}
- 	}
- 
- 	if chkStart+MaxChunkLengthFieldSize > mmapFile.byteSlice.Len() {
--		return nil, &CorruptionErr{
-+		return nil, &ChunkCorruptionErr{
- 			Dir:       cdm.dir.Name(),
- 			FileIndex: sgmIndex,
- 			Err:       fmt.Errorf("head chunk file doesn't include enough bytes to read the chunk size data field - required:%v, available:%v", chkStart+MaxChunkLengthFieldSize, mmapFile.byteSlice.Len()),
-@@ -783,15 +783,15 @@ func (cdm *ChunkDiskMapper) Chunk(ref ChunkDiskMapperRef) (chunkenc.Chunk, error
- 	c := mmapFile.byteSlice.Range(chkDataLenStart, chkDataLenStart+MaxChunkLengthFieldSize)
- 	chkDataLen, n := binary.Uvarint(c)
- 	if n <= 0 {
--		return nil, &CorruptionErr{
-+		return nil, &ChunkCorruptionErr{
- 			Dir:       cdm.dir.Name(),
- 			FileIndex: sgmIndex,
- 			Err:       fmt.Errorf("reading chunk length failed with %d", n),
- 		}
- 	}
- 
- 	if chkDataLen > uint64(math.MaxInt) {
--		return nil, &CorruptionErr{
-+		return nil, &ChunkCorruptionErr{
- 			Dir:       cdm.dir.Name(),
- 			FileIndex: sgmIndex,
- 			Err:       fmt.Errorf("chunk length %d exceeds supported size", chkDataLen),
-@@ -800,7 +800,7 @@ func (cdm *ChunkDiskMapper) Chunk(ref ChunkDiskMapperRef) (chunkenc.Chunk, error
- 
- 	chkDataLenInt := int(chkDataLen)
- 	if chkDataLenStart > math.MaxInt-n-chkDataLenInt {
--		return nil, &CorruptionErr{
-+		return nil, &ChunkCorruptionErr{
- 			Dir:       cdm.dir.Name(),
- 			FileIndex: sgmIndex,
- 			Err:       fmt.Errorf("chunk data end overflows supported size (start=%d, len=%d, n=%d)", chkDataLenStart, chkDataLenInt, n),
-@@ -810,7 +810,7 @@ func (cdm *ChunkDiskMapper) Chunk(ref ChunkDiskMapperRef) (chunkenc.Chunk, error
- 	// Verify the chunk data end.
- 	chkDataEnd := chkDataLenStart + n + chkDataLenInt
- 	if chkDataEnd > mmapFile.byteSlice.Len() {
--		return nil, &CorruptionErr{
-+		return nil, &ChunkCorruptionErr{
- 			Dir:       cdm.dir.Name(),
- 			FileIndex: sgmIndex,
- 			Err:       fmt.Errorf("head chunk file doesn't include enough bytes to read the chunk - required:%v, available:%v", chkDataEnd, mmapFile.byteSlice.Len()),
-@@ -820,7 +820,7 @@ func (cdm *ChunkDiskMapper) Chunk(ref ChunkDiskMapperRef) (chunkenc.Chunk, error
- 	// Check the CRC.
- 	sum := mmapFile.byteSlice.Range(chkDataEnd, chkDataEnd+CRCSize)
- 	if err := checkCRC32(mmapFile.byteSlice.Range(chkStart-(SeriesRefSize+2*MintMaxtSize), chkDataEnd), sum); err != nil {
--		return nil, &CorruptionErr{
-+		return nil, &ChunkCorruptionErr{
- 			Dir:       cdm.dir.Name(),
- 			FileIndex: sgmIndex,
- 			Err:       err,
-@@ -835,7 +835,7 @@ func (cdm *ChunkDiskMapper) Chunk(ref ChunkDiskMapperRef) (chunkenc.Chunk, error
- 	// function returns but while the chunk is still in use.
- 	chk, err := cdm.pool.Get(chunkenc.Encoding(chkEnc), bytes.Clone(chkData))
- 	if err != nil {
--		return nil, &CorruptionErr{
-+		return nil, &ChunkCorruptionErr{
- 			Dir:       cdm.dir.Name(),
- 			FileIndex: sgmIndex,
- 			Err:       err,
-@@ -883,7 +883,7 @@ func (cdm *ChunkDiskMapper) IterateAllChunks(f func(seriesRef HeadSeriesRef, chu
- 					// End of segment chunk file content.
- 					break
- 				}
--				return &CorruptionErr{
-+				return &ChunkCorruptionErr{
- 					Dir:       cdm.dir.Name(),
- 					FileIndex: segID,
- 					Err: fmt.Errorf("head chunk file has some unread data, but doesn't include enough bytes to read the chunk header"+
-@@ -919,7 +919,7 @@ func (cdm *ChunkDiskMapper) IterateAllChunks(f func(seriesRef HeadSeriesRef, chu
- 			// In the beginning we only checked for the chunk meta size.
- 			// Now that we have added the chunk data length, we check for sufficient bytes again.
- 			if idx+CRCSize > fileEnd {
--				return &CorruptionErr{
-+				retur
+@@ -342,8 +342,8 @@ go.yaml.in/yaml/v3 v3.0.6/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
+ golang.org/x/crypto v0.0.0-20190308221718-c2843e01d9a2/go.mod h1:djNgcEr1/C05ACkg1iLfiJU5Ep61QUkGW8qpdssI0+w=
+ golang.org/x/crypto v0.0.0-20191011191535-87dc89f01550/go.mod h1:yigFU9vqHzYiE8UmvKecakEJjdnWj3jj499lnFckfCI=
+ golang.org/x/crypto v0.0.0-20200622213623-75b288015ac9/go.mod h1:LzIPMQfyMNhhGPhUkYOs5KpL4U8rLKemX1yGLhDgUto=
+-golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
+-golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
++golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
++golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
+ golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4 h1:lfvjMWyv5q5oJgIhGfBDf7Szvu8POtgSpMy2XbXlEFs=
+ golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4/go.mod h1:J3U+E8RzytcGvwz+uJuAP4zULJ2TkAQBnmPZMexpdXs=
+ golang.org/x/mod v0.2.0/go.mod h1:s0Qsj1ACt9ePp/hMypM3fl4fZqREWJwdYDEqhRiZZUA=
+@@ -352,8 +352,8 @@ golang.org/x/net v0.0.0-20190404232315-eb5bcb51f2a3/go.mod h1:t9HGtf8HONx5eT2rtn
+ golang.org/x/net v0.0.0-20190620200207-3b0461eec859/go.mod h1:z5CRVTTTmAJ677TzLLGU+0bjPO0LkuOLi4/5GtJWs/s=
+ golang.org/x/net v0.0.0-20200226121028-0de0cce0169b/go.mod h1:z5CRVTTTmAJ677TzLLGU+0bjPO0LkuOLi4/5GtJWs/s=
+ golang.org/x/net v0.0.0-20201021035429-f5854403a974/go.mod h1:sp8m0HH+o8qH0wwXwYZr8TS3Oi6o0r6Gce1SSxlDquU=
+-golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
+-golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
++golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
++golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
+ golang.org/x/oauth2 v0.38.0 h1:uW7XQbcu1eoiQS7uMJvLOjPMl04bTbmY1VeRPxvbspI=
+ golang.org/x/oauth2 v0.38.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
+ golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
 ```
 
-**File**: `tsdb/head.go` (modified, +2/-2)
+**File**: `documentation/examples/remote_storage/go.mod` (modified, +2/-2)
 ```diff
-@@ -954,7 +954,7 @@ func (h *Head) Init(minValidTime int64) error {
- 		if err != nil {
- 			// TODO(codesome): clear out all m-map chunks here for refSeries.
- 			h.logger.Error("Loading on-disk chunks failed", "err", err)
--			if _, ok := errors.AsType[*chunks.CorruptionErr](err); ok {
-+			if _, ok := errors.AsType[*chunks.ChunkCorruptionErr](err); ok {
- 				h.metrics.mmapChunkCorruptionTotal.Inc()
- 			}
- 
-@@ -1857,7 +1857,7 @@ func (h *Head) truncateWAL(mint int64) error {
- 	h.metrics.checkpointCreationTotal.Inc()
- 	if _, err = wlog.Checkpoint(h.logger, h.wal, first, last, h.keepSeriesInWALCheckpointFn(mint), mint, h.opts.EnableSTStorage.Load()); err != nil {
- 		h.metrics.checkpointCreationFail.Inc()
--		if _, ok := errors.AsType[*wlog.CorruptionErr](err); ok {
-+		if _, ok := errors.AsType[*wlog.WLCorruptionErr](err); ok {
- 			h.metrics.walCorruptionsTotal.Inc()
- 		}
- 		return fmt.Errorf("create checkpoint: %w", err)
+@@ -107,8 +107,8 @@ require (
+ 	go.uber.org/zap v1.28.0 // indirect
+ 	go.yaml.in/yaml/v2 v2.4.5 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.6 // indirect
+-	golang.org/x/crypto v0.59.0 // indirect
+-	golang.org/x/net v0.63.0 // indirect
++	golang.org/x/crypto v0.60.0 // indirect
++	golang.org/x/net v0.64.0 // indirect
+ 	golang.org/x/oauth2 v0.38.0 // indirect
+ 	golang.org/x/sync v0.25.0 // indirect
+ 	golang.org/x/sys v0.50.0 // indirect
 ```
 
-**File**: `tsdb/head_read.go` (modified, +1/-1)
+**File**: `documentation/examples/remote_storage/go.sum` (modified, +4/-4)
 ```diff
-@@ -760,7 +760,7 @@ func (s *memSeries) chunk(id chunks.HeadChunkID, chunkDiskMapper *chunks.ChunkDi
- 	if ix < len(s.mmappedChunks) {
- 		chk, err := chunkDiskMapper.Chunk(s.mmappedChunks[ix].ref)
- 		if err != nil {
--			if _, ok := errors.AsType[*chunks.CorruptionErr](err); ok {
-+			if _, ok := errors.AsType[*chunks.ChunkCorruptionErr](err); ok {
- 				panic(err)
- 			}
- 			return nil, false, false, err
+@@ -438,8 +438,8 @@ go.yaml.in/yaml/v3 v3.0.6/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
+ golang.org/x/crypto v0.0.0-20190308221718-c2843e01d9a2/go.mod h1:djNgcEr1/C05ACkg1iLfiJU5Ep61QUkGW8qpdssI0+w=
+ golang.org/x/crypto v0.0.0-20191011191535-87dc89f01550/go.mod h1:yigFU9vqHzYiE8UmvKecakEJjdnWj3jj499lnFckfCI=
+ golang.org/x/crypto v0.0.0-20200622213623-75b288015ac9/go.mod h1:LzIPMQfyMNhhGPhUkYOs5KpL4U8rLKemX1yGLhDgUto=
+-golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
+-golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
++golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
++golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
+ golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4 h1:lfvjMWyv5q5oJgIhGfBDf7Szvu8POtgSpMy2XbXlEFs=
+ golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4/go.mod h1:J3U+E8RzytcGvwz+uJuAP4zULJ2TkAQBnmPZMexpdXs=
+ golang.org/x/mod v0.2.0/go.mod h1:s0Qsj1ACt9ePp/hMypM3fl4fZqREWJwdYDEqhRiZZUA=
+@@ -448,8 +448,8 @@ golang.org/x/net v0.0.0-20190404232315-eb5bcb51f2a3/go.mod h1:t9HGtf8HONx5eT2rtn
+ golang.org/x/net v0.0.0-20190620200207-3b0461eec859/go.mod h1:z5CRVTTTmAJ677TzLLGU+0bjPO0LkuOLi4/5GtJWs/s=
+ golang.org/x/net v0.0.0-20200226121028-0de0cce0169b/go.mod h1:z5CRVTTTmAJ677TzLLGU+0bjPO0LkuOLi4/5GtJWs/s=
+ golang.org/x/net v0.0.0-20201021035429-f5854403a974/go.mod h1:sp8m0HH+o8qH0wwXwYZr8TS3Oi6o0r6Gce1SSxlDquU=
+-golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
+-golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
++golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
++golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
+ golang.org/x/oauth2 v0.38.0 h1:uW7XQbcu1eoiQS7uMJvLOjPMl04bTbmY1VeRPxvbspI=
+ golang.org/x/oauth2 v0.38.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
+ golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
 ```
 
-**File**: `tsdb/head_test.go` (modified, +3/-3)
+**File**: `go.mod` (modified, +2/-2)
 ```diff
-@@ -2598,7 +2598,7 @@ func TestWalRepair_DecodingError(t *testing.T) {
- 						require.Equal(t, 0.0, prom_testutil.ToFloat64(h.metrics.walCorruptionsTotal))
- 						initErr := h.Init(math.MinInt64)
- 
--						var cerr *wlog.CorruptionErr
-+						var cerr *wlog.WLCorruptionErr
- 						require.ErrorAs(t, initErr, &cerr, "reading the wal didn't return corruption error")
- 						require.NoError(t, h.Close()) // Head will close the wal as well.
- 					}
-@@ -2676,7 +2676,7 @@ func TestWblRepair_DecodingError(t *testing.T) {
- 				var elb *errLoadWbl
- 				require.ErrorAs(t, initErr, &elb) // Wbl errors are wrapped into errLoadWbl, make sure we can unwrap it.
- 
--				var cerr *wlog.CorruptionErr
-+				var cerr *wlog.WLCorruptionErr
- 				require.ErrorAs(t, initErr, &cerr, "reading the wal didn't return corruption error")
- 				require.NoError(t, h.Close()) // Head will close the wal as well.
- 			}
-@@ -2744,7 +2744,7 @@ func TestHead_TruncateWAL_IncrementsCorruptionMetricOnCorruptedSegment(t *testin
- 	h.lastWALTruncationTime.Store(0)
- 	err = h.truncateWAL(100)
- 	require.Error(t, err)
--	var cerr *wlog.CorruptionErr
-+	var cerr *wlog.WLCorruptionErr
- 	require.ErrorAs(t, err, &cerr, "checkpoint creation should report a WAL corruption error")
- 	require.Equal(t, 1.0, prom_testutil.ToFloat64(h.metrics.walCorruptionsTotal))
- }
+@@ -251,9 +251,9 @@ require (
+ 	go.opentelemetry.io/collector/pipeline v1.72.0 // indirect
+ 	go.opentelemetry.io/proto/otlp v1.11.0 // indirect
+ 	go.uber.org/zap v1.28.0 // indirect
+-	golang.org/x/crypto v0.59.0 // indirect
++	golang.org/x/crypto v0.60.0 // indirect
+ 	golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4 // indirect
+-	golang.org/x/net v0.63.0 // indirect
++	golang.org/x/net v0.64.0 // indirect
+ 	golang.org/x/term v0.48.0 // indirect
+ 	golang.org/x/time v0.16.0
+ 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261123191846-1e707ab9fbc2 // indirect
 ```
 
-**File**: `tsdb/head_wal.go` (modified, +14/-14)
+**File**: `go.sum` (modified, +4/-4)
 ```diff
-@@ -109,8 +109,8 @@ func (h *Head) loadWAL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
- 	)
- 
- 	defer func() {
--		// For CorruptionErr ensure to terminate all workers before exiting.
--		_, ok := err.(*wlog.CorruptionErr)
-+		// For WLCorruptionErr ensure to terminate all workers before exiting.
-+		_, ok := err.(*wlog.WLCorruptionErr)
- 		if ok || seriesCreationErr != nil {
- 			// The exemplar worker forwards deletions to the processors, so it must exit first.
- 			close(exemplarsInput)
-@@ -178,7 +178,7 @@ func (h *Head) loadWAL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
- 				series := h.wlReplaySeriesPool.Get()[:0]
- 				series, err = dec.Series(r.Record(), series)
- 				if err != nil {
--					decodeErr = &wlog.CorruptionErr{
-+					decodeErr = &wlog.WLCorruptionErr{
- 						Err:     fmt.Errorf("decode series: %w", err),
- 						Segment: r.Segment(),
- 						Offset:  r.Offset(),
-@@ -190,7 +190,7 @@ func (h *Head) loadWAL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
- 				samples := h.wlReplaySamplesPool.Get()[:0]
- 				samples, err = dec.Samples(r.Record(), samples)
- 				if err != nil {
--					decodeErr = &wlog.CorruptionErr{
-+					decodeErr = &wlog.WLCorruptionErr{
- 						Err:     fmt.Errorf("decode samples: %w", err),
- 						Segment: r.Segment(),
- 						Offset:  r.Offset(),
-@@ -202,7 +202,7 @@ func (h *Head) loadWAL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
- 				tstones := h.wlReplaytStonesPool.Get()[:0]
- 				tstones, err = dec.Tombstones(r.Record(), tstones)
- 				if err != nil {
--					decodeErr = &wlog.CorruptionErr{
-+					decodeErr = &wlog.WLCorruptionErr{
- 						Err:     fmt.Errorf("decode tombstones: %w", err),
- 						Segment: r.Segment(),
- 						Offset:  r.Offset(),
-@@ -214,7 +214,7 @@ func (h *Head) loadWAL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
- 				exemplars := h.wlReplayExemplarsPool.Get()[:0]
- 				exemplars, err = dec.Exemplars(r.Record(), exemplars)
- 				if err != nil {
--					decodeErr = &wlog.CorruptionErr{
-+					decodeErr = &wlog.WLCorruptionErr{
- 						Err:     fmt.Errorf("decode exemplars: %w", err),
- 						Segment: r.Segment(),
- 						Offset:  r.Offset(),
-@@ -226,7 +226,7 @@ func (h *Head) loadWAL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
- 				hists := h.wlReplayHistogramsPool.Get()[:0]
- 				hists, err = dec.HistogramSamples(r.Record(), hists)
- 				if err != nil {
--					decodeErr = &wlog.CorruptionErr{
-+					decodeErr = &wlog.WLCorruptionErr{
- 						Err:     fmt.Errorf("decode histograms: %w", err),
- 						Segment: r.Segment(),
- 						Offset:  r.Offset(),
-@@ -238,7 +238,7 @@ func (h *Head) loadWAL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
- 				hists := h.wlReplayFloatHistogramsPool.Get()[:0]
- 				hists, err = dec.FloatHistogramSamples(r.Record(), hists)
- 				if err != nil {
--					decodeErr = &wlog.CorruptionErr{
-+					decodeErr = &wlog.WLCorruptionErr{
- 						Err:     fmt.Errorf("decode float histograms: %w", err),
- 						Segment: r.Segment(),
- 						Offset:  r.Offset(),
-@@ -250,7 +250,7 @@ func (h *Head) loadWAL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
- 				meta := h.wlReplayMetadataPool.Get()[:0]
- 				meta, err := dec.Metadata(r.Record(), meta)
- 				if err != nil {
--					decodeErr = &wlog.CorruptionErr{
-+					decodeErr = &wlog.WLCorruptionErr{
- 						Err:     fmt.Errorf("decode metadata: %w", err),
- 						Segment: r.Segment(),
- 						Offset:  r.Offset(),
-@@ -956,7 +956,7 @@ func (h *Head) loadWBL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
- 	defer func() {
- 		// For CorruptionErr ensure to terminate all workers before exiting.
- 		// We also wrap it to identify OOO WBL corruption.
--		_, ok := err.(*wlog.CorruptionErr)
-+		_, ok := err.(*wlog.WLCorruptionErr)
- 		if ok {
- 			err = &errLoadWbl{err: err}
- 			for i := range concurrency {
-@@ -990,7 +990,7 @@ func (h *Head) loadWBL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
- 				samples := h.wlReplaySamplesPool.Get()[:0]
- 				samples, err = dec.Samples(rec, samples)
- 				if err != nil {
--					decodeErr = &wlog.CorruptionErr{
-+					decodeErr = &wlog.WLCorruptionErr{
- 						Err:     fmt.Errorf("decode samples: %w", err),
- 						Segment: r.Segment(),
- 						Offset:  r.Offset(),
-@@ -1002,7 +1002,7 @@ func (h *Head) loadWBL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
- 				markers := h.wlReplayMmapMarkersPool.Get()[:0]
- 				markers, err = dec.MmapMarkers(rec, markers)
- 				if err != nil {
--					decodeErr = &wlog.CorruptionErr{
-+					decodeErr = &wlog.WLCorruptionErr{
- 						Err:     fmt.Errorf("decode mmap markers: %w", err),
- 						Segment: r.Segment(),
- 						Offset:  r.Offset(),
-@@ -1014,7 +1014,7 @@ func (h *Head) loadWBL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
- 				hists := h.wlReplayHistogramsPool.Get()[:0]
- 				hists, err = dec.HistogramSamples(rec, hists)
- 				if err != nil {
--					decodeErr = &wlog.CorruptionErr{
-+					decodeErr = &wlog.WLCorruptionErr{
- 						Err:     fmt.
+@@ -637,8 +637,8 @@ golang.org/x/crypto v0.0.0-20191011191535-87dc89f01550/go.mod h1:yigFU9vqHzYiE8U
+ golang.org/x/crypto v0.0.0-20200622213623-75b288015ac9/go.mod h1:LzIPMQfyMNhhGPhUkYOs5KpL4U8rLKemX1yGLhDgUto=
+ golang.org/x/crypto v0.0.0-20210921155107-089bfa567519/go.mod h1:GvvjBRRGRdwPK5ydBHafDWAxML/pGHZbMvKqRZ5+Abc=
+ golang.org/x/crypto v0.11.0/go.mod h1:xgJhtzW8F9jGdVFWZESrid1U1bjeNy4zgy5cRr/CIio=
+-golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
+-golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
++golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
++golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
+ golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4 h1:lfvjMWyv5q5oJgIhGfBDf7Szvu8POtgSpMy2XbXlEFs=
+ golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4/go.mod h1:J3U+E8RzytcGvwz+uJuAP4zULJ2TkAQBnmPZMexpdXs=
+ golang.org/x/mod v0.2.0/go.mod h1:s0Qsj1ACt9ePp/hMypM3fl4fZqREWJwdYDEqhRiZZUA=
+@@ -656,8 +656,8 @@ golang.org/x/net v0.0.0-20220722155237-a158d28d115b/go.mod h1:XRhObCWvk6IyKnWLug
+ golang.org/x/net v0.6.0/go.mod h1:2Tu9+aMcznHK/AK1HMvgo6xiTLG5rD5rZLDS+rp2Bjs=
+ golang.org/x/net v0.10.0/go.mod h1:0qNGK6F8kojg2nk9dLZ2mShWaEBan6FAoqfSigmmuDg=
+ golang.org/x/net v0.13.0/go.mod h1:zEVYFnQC7m/vmpQFELhcD1EWkZlX69l4oqgmer6hfKA=
+-golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
+-golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
++golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
++golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
+ golang.org/x/oauth2 v0.38.0 h1:uW7XQbcu1eoiQS7uMJvLOjPMl04bTbmY1VeRPxvbspI=
+ golang.org/x/oauth2 v0.38.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
+ golang.org/x/sync v0.0.0-20181108010431-42b317875d0f/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
 ```
 
-**File**: `tsdb/wlog/reader.go` (modified, +2/-5)
+**File**: `internal/tools/go.mod` (modified, +2/-2)
 ```diff
-@@ -129,9 +129,6 @@ func (r *Reader) nextNew() (err error) {
- 		}
- 		r.total += int64(n)
- 
--		if n != int(length) {
--			return fmt.Errorf("invalid size: expected %d, got %d", length, n)
--		}
- 		if c := crc32.Checksum(buf[:length], castagnoliTable); c != crc {
- 			return fmt.Errorf("unexpected checksum %x, expected %x", c, crc)
- 		}
-@@ -159,14 +156,14 @@ func (r *Reader) Err() error {
- 		return nil
- 	}
- 	if b, ok := r.rdr.(*segmentBufReader); ok {
--		return &CorruptionErr{
-+		return &WLCorruptionErr{
- 			Err:     r.err,
- 			Dir:     b.segs[b.cur].Dir(),
- 			Segment: b.segs[b.cur].Index(),
- 			Offset:  int64(b.off),
- 		}
- 	}
--	return &CorruptionErr{
-+	return &WLCorruptionErr{
- 		Err:     r.err,
- 		Segment: -1,
- 		Offset:  r.total,
+@@ -89,10 +89,10 @@ require (
+ 	go.uber.org/zap v1.28.0 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.6 // indirect
+ 	go.yaml.in/yaml/v4 v4.0.0 // indirect
+-	golang.org/x/crypto v0.59.0 // indirect
++	golang.org/x/crypto v0.60.0 // indirect
+ 	golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4 // indirect
+ 	golang.org/x/mod v0.43.0 // indirect
+-	golang.org/x/net v0.63.0 // indirect
++	golang.org/x/net v0.64.0 // indirect
+ 	golang.org/x/sync v0.25.0 // indirect
+ 	golang.org/x/sys v0.50.0 // indirect
+ 	golang.org/x/term v0.48.0 // indirect
 ```
 
-**File**: `tsdb/wlog/wlog.go` (modified, +5/-5)
+**File**: `internal/tools/go.sum` (modified, +4/-4)
 ```diff
-@@ -101,22 +101,22 @@ func (s *Segment) Dir() string {
- 	return s.dir
- }
- 
--// CorruptionErr is an error that's returned when corruption is encountered.
--type CorruptionErr struct {
-+// WLCorruptionErr is an error that's returned when WL corruption is encountered.
-+type WLCorruptionErr struct {
- 	Dir     string
- 	Segment int
- 	Offset  int64
- 	Err     error
- }
- 
--func (e *CorruptionErr) Error() string {
-+func (e *WLCorruptionErr) Error() string {
- 	if e.Segment < 0 {
- 		return fmt.Sprintf("corruption after %d bytes: %s", e.Offset, e.Err)
- 	}
- 	return fmt.Sprintf("corruption in segment %s at %d: %s", SegmentName(e.Dir, e.Segment), e.Offset, e.Err)
- }
- 
--func (e *CorruptionErr) Unwrap() error {
-+func (e *WLCorruptionErr) Unwrap() error {
- 	return e.Err
- }
- 
-@@ -403,7 +403,7 @@ func (w *WL) Repair(origErr error) error {
- 	// But that's not generally applicable if the records have any kind of causality.
- 	// Maybe as an extra mode in the future if mid-WAL corruptions become
- 	// a frequent concern.
--	var cerr *CorruptionErr
-+	var cerr *WLCorruptionErr
- 	if !errors.As(origErr, &cerr) {
- 		return fmt.Errorf("cannot handle error: %w", origErr)
- 	}
+@@ -206,8 +206,8 @@ go.yaml.in/yaml/v4 v4.0.0/go.mod h1:aZqd9kCMsGL7AuUv/m/PvWLdg5sjJsZ4oHDEnfPPfY0=
+ golang.org/x/crypto v0.0.0-20190308221718-c2843e01d9a2/go.mod h1:djNgcEr1/C05ACkg1iLfiJU5Ep61QUkGW8qpdssI0+w=
+ golang.org/x/crypto v0.0.0-20191011191535-87dc89f01550/go.mod h1:yigFU9vqHzYiE8UmvKecakEJjdnWj3jj499lnFckfCI=
+ golang.org/x/crypto v0.0.0-20200622213623-75b288015ac9/go.mod h1:LzIPMQfyMNhhGPhUkYOs5KpL4U8rLKemX1yGLhDgUto=
+-golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
+-golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
++golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
++golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
+ golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4 h1:lfvjMWyv5q5oJgIhGfBDf7Szvu8POtgSpMy2XbXlEFs=
+ golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4/go.mod h1:J3U+E8RzytcGvwz+uJuAP4zULJ2TkAQBnmPZMexpdXs=
+ golang.org/x/mod v0.2.0/go.mod h1:s0Qsj1ACt9ePp/hMypM3fl4fZqREWJwdYDEqhRiZZUA=
+@@ -218,8 +218,8 @@ golang.org/x/net v0.0.0-20190404232315-eb5bcb51f2a3/go.mod h1:t9HGtf8HONx5eT2rtn
+ golang.org/x/net v0.0.0-20190620200207-3b0461eec859/go.mod h1:z5CRVTTTmAJ677TzLLGU+0bjPO0LkuOLi4/5GtJWs/s=
+ golang.org/x/net v0.0.0-20200226121028-0de0cce0169b/go.mod h1:z5CRVTTTmAJ677TzLLGU+0bjPO0LkuOLi4/5GtJWs/s=
+ golang.org/x/net v0.0.0-20201021035429-f5854403a974/go.mod h1:sp8m0HH+o8qH0wwXwYZr8TS3Oi6o0r6Gce1SSxlDquU=
+-golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
+-golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
++golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
++golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
+ golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+ golang.org/x/sync v0.0.0-20190911185100-cd5d95a43a6e/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+ golang.org/x/sync v0.0.0-20201020160332-67f06af15bc9/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
 ```
 
 ---
 
-### Incident Patch 2: `bbec65ff` (2026-12-10)
-**Commit Message**: Merge pull request #20804 from roidelapluie/roidelapluie/fix-duration-literal-rounding
+### Incident Patch 2: `d1b193ef` (2026-12-11)
+**Commit Message**: fix(deps): update react app (#19970)
 
-promql/parser: round duration literals to whole milliseconds
+* fix(deps): update react app
 
-**File**: `promql/parser/generated_parser.y` (modified, +17/-7)
+---------
+
+Signed-off-by: Arve Knudsen <[REDACTED_EMAIL]>
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+Co-authored-by: Arve Knudsen <[REDACTED_EMAIL]>
+
+**File**: `web/ui/pnpm-lock.yaml` (modified, +63/-63)
 ```diff
-@@ -602,9 +602,14 @@ paren_expr      : LEFT_PAREN expr RIGHT_PAREN
- positive_duration_expr : duration_expr
-                         {
-                             if numLit, ok := $1.(*NumberLiteral); ok {
-+                                if durationLiteralMsOutOfRange(numLit.Val) {
-+                                    yylex.(*parser).addParseErrf(numLit.PositionRange(), "duration out of range")
-+                                    $$ = &NumberLiteral{Val: 0} // Return 0 on error.
-+                                    break
-+                                }
-                                 // The engine evaluates ranges and steps in whole milliseconds, so
--                                // a literal below 1ms would become a zero range or step.
--                                if numLit.Val <= 0 || math.Round(numLit.Val*float64(time.Second)) < float64(time.Millisecond) {
-+                                // a literal that rounds to less than 1ms would become a zero range or step.
-+                                if numLit.Val <= 0 || durationLiteralToDuration(numLit.Val) < time.Millisecond {
-                                     yylex.(*parser).addParseErrf(numLit.PositionRange(), "duration must be at least 1ms")
-                                     $$ = &NumberLiteral{Val: 0} // Return 0 on error.
-                                     break
-@@ -619,7 +624,12 @@ positive_duration_expr : duration_expr
- offset_expr: expr OFFSET offset_duration_expr
-                         {
-                         if numLit, ok := $3.(*NumberLiteral); ok {
--                            yylex.(*parser).addOffset($1, time.Duration(math.Round(numLit.Val*float64(time.Second))))
-+                            if durationLiteralMsOutOfRange(numLit.Val) {
-+                                yylex.(*parser).addParseErrf(numLit.PositionRange(), "duration out of range")
-+                                $$ = $1
-+                                break
-+                            }
-+                            yylex.(*parser).addOffset($1, durationLiteralToDuration(numLit.Val))
-                             $$ = $1
-                             break
-                         }
-@@ -687,7 +697,7 @@ matrix_selector : expr LEFT_BRACKET positive_duration_expr RIGHT_BRACKET
+@@ -40,31 +40,31 @@ importers:
+     dependencies:
+       '@codemirror/autocomplete':
+         specifier: ^6.20.3
+-        version: 6.20.3
++        version: 6.20.4
+       '@codemirror/commands':
+         specifier: ^6.11.1
+-        version: 6.11.1
++        version: 6.11.2
+       '@codemirror/language':
+         specifier: ^6.13.1
+         version: 6.13.1
+       '@codemirror/lint':
+         specifier: ^6.9.7
+-        version: 6.9.7
++        version: 6.9.8
+       '@codemirror/search':
+         specifier: ^6.7.2
+-        version: 6.7.2
++        version: 6.7.3
+       '@codemirror/state':
+         specifier: ^6.7.6
+         version: 6.7.6
+       '@codemirror/view':
+         specifier: ^6.43.14
+-        version: 6.43.14
++        version: 6.44.2
+       '@floating-ui/dom':
+         specifier: ^1.8.0
+         version: 1.8.0
+       '@lezer/common':
+         specifier: ^1.5.3
+-        version: 1.5.3
++        version: 1.5.7
+       '@lezer/highlight':
+         specifier: ^1.2.5
+         version: 1.2.5
+@@ -118,7 +118,7 @@ importers:
+         version: 2.16.2
+       '@uiw/react-codemirror':
+         specifier: ^4.25.12
+-        version: 4.25.12(@babel/runtime@7.29.7)(@codemirror/autocomplete@6.20.3)(@codemirror/language@6.13.1)(@codemirror/lint@6.9.7)(@codemirror/search@6.7.2)(@codemirror/state@6.7.6)(@codemirror/theme-one-dark@6.1.3)(@codemirror/view@6.43.14)(codemirror@6.0.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
++        version: 4.25.12(@babel/runtime@7.29.7)(@codemirror/autocomplete@6.20.4)(@codemirror/language@6.13.1)(@codemirror/lint@6.9.8)(@codemirror/search@6.7.3)(@codemirror/state@6.7.6)(@codemirror/theme-one-dark@6.1.3)(@codemirror/view@6.44.2)(codemirror@6.0.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+       clsx:
+         specifier: ^2.1.1
+         version: 2.1.1
+@@ -225,19 +225,19 @@ importers:
+     devDependencies:
+       '@codemirror/autocomplete':
+         specifier: ^6.20.3
+-        version: 6.20.3
++        version: 6.20.4
+       '@codemirror/language':
+         specifier: ^6.13.1
+         version: 6.13.1
+       '@codemirror/lint':
+         specifier: ^6.9.7
+-        version: 6.9.7
++        version: 6.9.8
+       '@codemirror/state':
+         specifier: ^6.7.6
+         version: 6.7.6
+       '@codemirror/view':
+         specifier: ^6.43.14
+-        version: 6.43.14
++        version: 6.44.2
+       '@eslint/compat':
+         specifier: ^2.1.1
+         version: 2.1.1(eslint@10.13.0(supports-color@8.1.1))
+@@ -249,13 +249,13 @@ importers:
+         version: 10.0.1(eslint@10.13.0(supports-color@8.1.1))
+       '@lezer/common':
+         specifier: ^1.5.3
+-        version: 1.5.3
++        version: 1.5.7
+       '@lezer/highlight':
+         specifier: ^1.2.5
+         version: 1.2.5
+       '@lezer/lr':
+         specifier: ^1.4.11
+-        version: 1.4.11
++        version: 1.4.13
+       '@typescript-eslint/eslint-plugin':
+         specifier: ^8.71.2
+         version: 8.71.2(@typescript-eslint/parser@8.71.2(@typescript/typescript6@6.0.2)(eslint@10.13.0(supports-color@8.1.1))(supports-color@8.1.1))(@typescript/typescript6@6.0.2)(eslint@10.13.0(supports-color@8.1.1))(supports-color@8.1.1)
+@@ -288,7 +288,7 @@ importers:
+         version: 1.2.5
+       '@lezer/lr':
+         specifier: ^1.4.11
+-        version: 1.4.11
++        version: 1.4.13
+       '@rollup/plugin-node-resolve':
+         specifier: ^16.0.3
+         version: 16.0.3(rollup@4.64.10)
+@@ -491,20 +491,20 @@ packages:
+   '@cacheable/utils@2.5.0':
+     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
  
-                         var rangeNl time.Duration
-                         if numLit, ok := $3.(*NumberLiteral); ok {
--                                rangeNl = time.Duration(math.Round(numLit.Val*float64(time.Second)))
-+                                rangeNl = durationLiteralToDuration(numLit.Val)
-                         }
-                         rangeExpr, _ := $3.(*DurationExpr)
-                         $$ = &MatrixSelector{
-@@ -704,11 +714,11 @@ subquery_expr   : expr LEFT_BRACKET positive_duration_expr COLON positive_durati
-                         var rangeNl time.Duration
-                         var stepNl time.Duration
-                         if numLit, ok := $3.(*NumberLiteral); ok {
--                                rangeNl = time.Duration(math.Round(numLit.Val*float64(time.Second)))
-+                                rangeNl = durationLiteralToDuration(numLit.Val)
-                         }
-                         rangeExpr, _ := $3.(*DurationExpr)
-                         if numLit, ok := $5.(*NumberLiteral); ok {
--                                stepNl = time.Duration(math.Round(numLit.Val*float64(time.Second)))
-+                                stepNl = durationLiteralToDuration(numLit.Val)
-                         }
-                         stepExpr, _ := $5.(*DurationExpr)
-                         $$ = &SubqueryExpr{
-@@ -724,7 +734,7 @@ subquery_expr   : expr LEFT_BRACKET positive_duration_expr COLON positive_durati
-                         {
-                         var rangeNl time.Duration
-                         if numLit, ok := $3.(*NumberLiteral); ok {
--                                rangeNl = time.Duration(math.Round(numLit.Val*float64(time.Second)))
-+                                rangeNl = durationLiteralToDuration(numLit.Val)
-                         }
-                         rangeExpr, _ := $3.(*DurationExpr)
-                         $$ = &SubqueryExpr{
+-  '@codemirror/autocomplete@6.20.3':
+-    resolution: {integrity: sha512-tlosUqb+3BbxCxZdu4tKeRghPFC+QM7q4X5YhKV2eCmPG+1r2F3f4AaSz5sCrFqUtX4Jh20VFTKecl16MgiV9g==}
++  '@codemirror/autocomplete@6.20.4':
++    resolution: {integrity: sha512-yF8RhOf2SXlg00+qtupzLhrglcas61boqaONiNcbPIebHCpJocpqTBA6dyrtUrQO47hqyTdeob/3XnYilT7TaQ==}
+ 
+-  '@codemirror/commands@6.11.1':
+-    resolution: {integrity: sha512-O/4hG3SC1YwcmQ0d2UVNDs+AsaNWd1iHVxbTeEBuqH+6bExAiPK3iS/BvpY6rZGURALv4ZD3sIgcCmRvw3ehBg==}
++  '@codemirror/commands@6.11.2':
++    resolution: {integrity: sha512-NbH6Q9lmcXvf9s5/mMJIwL2Hjl2NEdsN/dDlezGnaFOQgNZ59dT7ndKUf21/PIjJacD/Ti2Ifi4TsBkO6WHvsg==}
+ 
+   '@codemirror/language@6.13.1':
+     resolution: {integrity: sha512-zfvU2r3TyylQLMj/te+5CnQ0rSqZi8B1oTCBbQkagcLW4Xc6imab6qN+pEJhsuNOLaJqiRyBXp9UhWA1DhVvDw==}
+ 
+-  '@codemirror/lint@6.9.7':
+-    resolution: {integrity: sha512-28/+iWLYxKxsvGYhSYL7zaCZqLz5+FFFDq9tVsvGv9kv8RY4fFAchJ5WX9M3YrrRlTIsECjsXPqeNgnSmNP2dg==}
++  '@codemirror/lint@6.9.8':
++    resolution: {integrity: sha512-qNvtcE73xUto/D1RvtgSRI4A1Hg8ekxlvtZpjHpdpisLBnhyu82EUEJMEgaxkjuQCA8vqnrylENWKOsEDCOHcw==}
+ 
+-  '@codemirror/search@6.7.2':
+-    resolution: {integrity: sha512-gUYkYhT2+n/+VGZ+8EzE5WFkYZUZYm1VOKDudIsNqh42uRVQJ0a6Yss9sdKT3MeOYfuL1N6AZA57oza0Oyr0LA==}
++  '@codemirror/search@6.7.3':
++    resolution: {integrity: sha512-pD3bONMUhzkg4+cTpk3mkh3UAveJbZ5fhqPlRhYsP7mgBPEGhyy+8aUvy7Ngg
 ```
 
-**File**: `promql/parser/generated_parser.y.go` (modified, +17/-7)
+**File**: `web/ui/react-app/package.json` (modified, +1/-1)
 ```diff
-@@ -1703,9 +1703,14 @@ yydefault:
- 		yyDollar = yyS[yypt-1 : yypt+1]
- 		{
- 			if numLit, ok := yyDollar[1].node.(*NumberLiteral); ok {
-+				if durationLiteralMsOutOfRange(numLit.Val) {
-+					yylex.(*parser).addParseErrf(numLit.PositionRange(), "duration out of range")
-+					yyVAL.node = &NumberLiteral{Val: 0} // Return 0 on error.
-+					break
-+				}
- 				// The engine evaluates ranges and steps in whole milliseconds, so
--				// a literal below 1ms would become a zero range or step.
--				if numLit.Val <= 0 || math.Round(numLit.Val*float64(time.Second)) < float64(time.Millisecond) {
-+				// a literal that rounds to less than 1ms would become a zero range or step.
-+				if numLit.Val <= 0 || durationLiteralToDuration(numLit.Val) < time.Millisecond {
- 					yylex.(*parser).addParseErrf(numLit.PositionRange(), "duration must be at least 1ms")
- 					yyVAL.node = &NumberLiteral{Val: 0} // Return 0 on error.
- 					break
-@@ -1719,7 +1724,12 @@ yydefault:
- 		yyDollar = yyS[yypt-3 : yypt+1]
- 		{
- 			if numLit, ok := yyDollar[3].node.(*NumberLiteral); ok {
--				yylex.(*parser).addOffset(yyDollar[1].node, time.Duration(math.Round(numLit.Val*float64(time.Second))))
-+				if durationLiteralMsOutOfRange(numLit.Val) {
-+					yylex.(*parser).addParseErrf(numLit.PositionRange(), "duration out of range")
-+					yyVAL.node = yyDollar[1].node
-+					break
-+				}
-+				yylex.(*parser).addOffset(yyDollar[1].node, durationLiteralToDuration(numLit.Val))
- 				yyVAL.node = yyDollar[1].node
- 				break
- 			}
-@@ -1780,7 +1790,7 @@ yydefault:
- 
- 			var rangeNl time.Duration
- 			if numLit, ok := yyDollar[3].node.(*NumberLiteral); ok {
--				rangeNl = time.Duration(math.Round(numLit.Val * float64(time.Second)))
-+				rangeNl = durationLiteralToDuration(numLit.Val)
- 			}
- 			rangeExpr, _ := yyDollar[3].node.(*DurationExpr)
- 			yyVAL.node = &MatrixSelector{
-@@ -1796,11 +1806,11 @@ yydefault:
- 			var rangeNl time.Duration
- 			var stepNl time.Duration
- 			if numLit, ok := yyDollar[3].node.(*NumberLiteral); ok {
--				rangeNl = time.Duration(math.Round(numLit.Val * float64(time.Second)))
-+				rangeNl = durationLiteralToDuration(numLit.Val)
- 			}
- 			rangeExpr, _ := yyDollar[3].node.(*DurationExpr)
- 			if numLit, ok := yyDollar[5].node.(*NumberLiteral); ok {
--				stepNl = time.Duration(math.Round(numLit.Val * float64(time.Second)))
-+				stepNl = durationLiteralToDuration(numLit.Val)
- 			}
- 			stepExpr, _ := yyDollar[5].node.(*DurationExpr)
- 			yyVAL.node = &SubqueryExpr{
-@@ -1817,7 +1827,7 @@ yydefault:
- 		{
- 			var rangeNl time.Duration
- 			if numLit, ok := yyDollar[3].node.(*NumberLiteral); ok {
--				rangeNl = time.Duration(math.Round(numLit.Val * float64(time.Second)))
-+				rangeNl = durationLiteralToDuration(numLit.Val)
- 			}
- 			rangeExpr, _ := yyDollar[3].node.(*DurationExpr)
- 			yyVAL.node = &SubqueryExpr{
+@@ -38,7 +38,7 @@
+     "react-router-dom": "^7.18.4",
+     "reactstrap": "^8.10.1",
+     "sanitize-html": "^2.18.1",
+-    "sass": "1.105.2",
++    "sass": "1.108.2",
+     "tempusdominus-bootstrap-4": "^5.39.2",
+     "tempusdominus-core": "^5.19.3"
+   },
 ```
 
-**File**: `promql/parser/parse.go` (modified, +17/-0)
+**File**: `web/ui/react-app/pnpm-lock.yaml` (modified, +352/-350)
 ```diff
-@@ -1228,6 +1228,23 @@ func durationLiteralOutOfRange(val float64) bool {
- 	return val > 1<<63/1e9 || val < -(1<<63)/1e9
- }
- 
-+// durationLiteralMsOutOfRange reports whether val, interpreted as seconds and
-+// rounded to whole milliseconds, would overflow a time.Duration.
-+func durationLiteralMsOutOfRange(val float64) bool {
-+	if math.IsNaN(val) || math.IsInf(val, 0) {
-+		return true
-+	}
-+	milliseconds := math.Round(val * 1000)
-+	return milliseconds > float64(math.MaxInt64/int64(time.Millisecond)) || milliseconds < -float64(math.MaxInt64/int64(time.Millisecond))
-+}
-+
-+// durationLiteralToDuration converts a duration literal in seconds to a
-+// time.Duration rounded to whole milliseconds, matching duration expression
-+// evaluation in promql/durations.go.
-+func durationLiteralToDuration(val float64) time.Duration {
-+	return time.Duration(math.Round(val*1000)) * time.Millisecond
-+}
-+
- // wrapParenDurationExpr marks a duration expression as parenthesised so
- // Expr.String() round-trips. A bare *NumberLiteral has no Wrapped flag, so it
- // is wrapped in a unary-plus *DurationExpr (see DurationExpr.writeTo).
-```
-
-**File**: `promql/parser/parse_test.go` (modified, +93/-6)
-```diff
-@@ -2815,35 +2815,122 @@ var testExpr = []struct {
- 		},
- 	},
- 	{
--		input: `foo[0.0005]`,
-+		input: `foo[0.0004]`,
- 		fail:  true,
- 		errors: ParseErrors{
- 			ParseErr{
- 				PositionRange: posrange.PositionRange{Start: 4, End: 10},
- 				Err:           errors.New("duration must be at least 1ms"),
--				Query:         `foo[0.0005]`,
-+				Query:         `foo[0.0004]`,
- 			},
- 		},
- 	},
- 	{
--		input: `foo[0.0005:1m]`,
-+		input: `foo[0.0004:1m]`,
- 		fail:  true,
- 		errors: ParseErrors{
- 			ParseErr{
- 				PositionRange: posrange.PositionRange{Start: 4, End: 10},
- 				Err:           errors.New("duration must be at least 1ms"),
--				Query:         `foo[0.0005:1m]`,
-+				Query:         `foo[0.0004:1m]`,
- 			},
- 		},
- 	},
- 	{
--		input: `foo[1m:0.0005]`,
-+		input: `foo[1m:0.0004]`,
- 		fail:  true,
- 		errors: ParseErrors{
- 			ParseErr{
- 				PositionRange: posrange.PositionRange{Start: 7, End: 13},
- 				Err:           errors.New("duration must be at least 1ms"),
--				Query:         `foo[1m:0.0005]`,
-+				Query:         `foo[1m:0.0004]`,
-+			},
-+		},
-+	},
-+	{
-+		input: `foo[0.0005]`,
-+		expected: &MatrixSelector{
-+			VectorSelector: &VectorSelector{
-+				Name: "foo",
-+				LabelMatchers: []*labels.Matcher{
-+					MustLabelMatcher(labels.MatchEqual, model.MetricNameLabel, "foo"),
-+				},
-+				PosRange: posrange.PositionRange{Start: 0, End: 3},
-+			},
-+			Range:  time.Millisecond,
-+			EndPos: 11,
-+		},
-+	},
-+	{
-+		input: `foo[0.0015]`,
-+		expected: &MatrixSelector{
-+			VectorSelector: &VectorSelector{
-+				Name: "foo",
-+				LabelMatchers: []*labels.Matcher{
-+					MustLabelMatcher(labels.MatchEqual, model.MetricNameLabel, "foo"),
-+				},
-+				PosRange: posrange.PositionRange{Start: 0, End: 3},
-+			},
-+			Range:  2 * time.Millisecond,
-+			EndPos: 11,
-+		},
-+	},
-+	{
-+		input: `foo[0.0015:0.0005]`,
-+		expected: &SubqueryExpr{
-+			Expr: &VectorSelector{
-+				Name: "foo",
-+				LabelMatchers: []*labels.Matcher{
-+					MustLabelMatcher(labels.MatchEqual, model.MetricNameLabel, "foo"),
-+				},
-+				PosRange: posrange.PositionRange{Start: 0, End: 3},
-+			},
-+			Range:  2 * time.Millisecond,
-+			Step:   time.Millisecond,
-+			EndPos: 18,
-+		},
-+	},
-+	{
-+		input: `foo offset 0.0005`,
-+		expected: &VectorSelector{
-+			Name:           "foo",
-+			OriginalOffset: time.Millisecond,
-+			LabelMatchers: []*labels.Matcher{
-+				MustLabelMatcher(labels.MatchEqual, model.MetricNameLabel, "foo"),
-+			},
-+			PosRange: posrange.PositionRange{Start: 0, End: 17},
-+		},
-+	},
-+	{
-+		input: `foo offset 0.0004`,
-+		expected: &VectorSelector{
-+			Name:           "foo",
-+			OriginalOffset: 0,
-+			LabelMatchers: []*labels.Matcher{
-+				MustLabelMatcher(labels.MatchEqual, model.MetricNameLabel, "foo"),
-+			},
-+			PosRange: posrange.PositionRange{Start: 0, End: 17},
-+		},
-+	},
-+	{
-+		input: `foo[9223372036.8546]`,
-+		fail:  true,
-+		errors: ParseErrors{
-+			ParseErr{
-+				PositionRange: posrange.PositionRange{Start: 4, End: 19},
-+				Err:           errors.New("duration out of range"),
-+				Query:         `foo[9223372036.8546]`,
-+			},
-+		},
-+	},
-+	{
-+		input: `foo offset 9223372036.8546`,
-+		fail:  true,
-+		errors: ParseErrors{
-+			ParseErr{
-+				PositionRange: posrange.PositionRange{Start: 11, End: 26},
-+				Err:           errors.New("duration out of range"),
-+				Query:         `foo offset 9223372036.8546`,
- 			},
- 		},
- 	},
-```
-
-**File**: `promql/promqltest/testdata/duration_expression.test` (modified, +17/-1)
-```diff
-@@ -159,6 +159,19 @@ load 1ms
- eval range from 3s to 3s step 1ms m offset (1s1ms)
-   m{} 1999
- 
-+# Bare literals and duration expressions round to whole milliseconds identically.
-+eval range from 3s to 3s step 1ms m offset 0.0005
-+  m{} 2999
-+
-+eval range from 3s to 3s step 1ms m offset (0.0005)
-+  m{} 2999
-+
-+eval range from 3s to 3s step 1ms count_over_time(m[0.0015])
-+  {} 2
-+
-+eval range from 3s to 3s step 1ms count_over_time(m[(0.0015)])
-+  {} 2
-+
- clear
- 
- load 1s
-@@ -297,10 +310,13 @@ eval_fail instant at 10s count_over_time(duration_metric[(1ms/4):1m])
- eval instant at 10s duration_metric offset (1ms/4)
-   duration_metric 10
- 
--# A 1ms literal is the smallest valid range. Smaller literals are parse errors.
-+# Literals that round to at least 1ms are valid; smaller literals are parse errors.
- eval instant at 10s count_over_time(duration_metric[0.001])
-   {} 1
- 
-+eval instant at 10s count_over_time(duration_metric[0.0005])
-+  {} 1
-+
- # Only the result of a duration expression must be at least 1ms.
- eval instant at 10s count_over_time(duration_metric[0.0005 * 4000])
-   {} 2
-```
-
----
-
-### Incident Patch 3: `5cdadc95` (2026-12-10)
-**Commit Message**: Merge pull request #20242 from roidelapluie/roidelapluie/tsdb-paged-index-v4
-
-TSDB Index V4 Proposal
-
-**File**: `cmd/prometheus/main.go` (modified, +7/-1)
-```diff
-@@ -81,6 +81,7 @@ import (
- 	"github.com/prometheus/prometheus/tsdb/agent"
- 	"github.com/prometheus/prometheus/tsdb/chunkenc"
- 	"github.com/prometheus/prometheus/tsdb/fileutil"
-+	"github.com/prometheus/prometheus/tsdb/index"
- 	"github.com/prometheus/prometheus/util/compression"
- 	"github.com/prometheus/prometheus/util/documentcli"
- 	"github.com/prometheus/prometheus/util/features"
-@@ -358,6 +359,9 @@ func (c *flagConfig) setFeatureListOptions(logger *slog.Logger) error {
- 			case "zstd-scrape":
- 				c.scrape.EnableZstdScrape = true
- 				logger.Info("Experimental zstd scrape compression enabled")
-+			case "index-v4":
-+				c.tsdb.IndexFormatVersion = index.FormatV4
-+				logger.Info("Experimental V4 index writing enabled; resulting blocks require V4-capable readers")
- 			case "use-uncached-io":
- 				if !fileutil.UncachedIOSupported() {
- 					return errors.New("experimental Uncached IO is not supported")
-@@ -686,7 +690,7 @@ func main() {
- 	a.Flag("scrape.discovery-reload-interval", "Interval used by scrape manager to throttle target groups updates.").
- 		Hidden().Default("5s").SetValue(&cfg.scrape.DiscoveryReloadInterval)
- 
--	a.Flag("enable-feature", "Comma separated feature names to enable. Valid options: auto-recording-metadata, concurrent-rule-eval, created-timestamp-zero-ingestion, delayed-compaction, exemplar-storage, extra-scrape-metrics, histograms-st-encoding, memory-snapshot-on-shutdown, metadata-default-time-range, metadata-relabeling, metadata-wal-records, old-ui, openmetrics2, otlp-deltatocumulative, otlp-native-delta-ingestion, otlp-openmetrics-float-labels, promql-binop-fill-modifiers, promql-delayed-name-removal, promql-experimental-functions, promql-native-histograms-as-classic, promql-per-step-stats, promql-unquoted-utf8-names, query-cost, search-api, st-storage, st-synthesis, type-and-unit-labels, use-start-timestamps, use-uncached-io, xor2-encoding, zstd-scrape. See https://prometheus.io/docs/prometheus/latest/feature_flags/ for more details.").
-+	a.Flag("enable-feature", "Comma separated feature names to enable. Valid options: auto-recording-metadata, concurrent-rule-eval, created-timestamp-zero-ingestion, delayed-compaction, exemplar-storage, extra-scrape-metrics, histograms-st-encoding, index-v4, memory-snapshot-on-shutdown, metadata-default-time-range, metadata-relabeling, metadata-wal-records, old-ui, openmetrics2, otlp-deltatocumulative, otlp-native-delta-ingestion, otlp-openmetrics-float-labels, promql-binop-fill-modifiers, promql-delayed-name-removal, promql-experimental-functions, promql-native-histograms-as-classic, promql-per-step-stats, promql-unquoted-utf8-names, query-cost, search-api, st-storage, st-synthesis, type-and-unit-labels, use-start-timestamps, use-uncached-io, xor2-encoding, zstd-scrape. See https://prometheus.io/docs/prometheus/latest/feature_flags/ for more details.").
- 		StringsVar(&cfg.featureList)
- 
- 	a.Flag("agent", "Run Prometheus in 'Agent mode'.").BoolVar(&agentMode)
-@@ -2254,6 +2258,7 @@ type tsdbOptions struct {
- 	CompactionDelayMaxPercent      int
- 	EnableOverlappingCompaction    bool
- 	UseUncachedIO                  bool
-+	IndexFormatVersion             int
- 	BlockCompactionExcludeFunc     tsdb.BlockExcludeFilterFunc
- 	BlockReloadInterval            model.Duration
- 	EnableSTAsZeroSample           bool
-@@ -2287,6 +2292,7 @@ func (opts tsdbOptions) ToTSDBOptions() tsdb.Options {
- 		CompactionDelayMaxPercent:      opts.CompactionDelayMaxPercent,
- 		EnableOverlappingCompaction:    opts.EnableOverlappingCompaction,
- 		UseUncachedIO:                  opts.UseUncachedIO,
-+		IndexFormatVersion:             opts.IndexFormatVersion,
- 		BlockCompactionExcludeFunc:     opts.BlockCompactionExcludeFunc,
- 		BlockReloadInterval:            time.Duration(opts.BlockReloadInterval),
- 		FeatureRegistry:                features.DefaultRegistry,
-```
-
-**File**: `cmd/prometheus/main_test.go` (modified, +18/-0)
-```diff
-@@ -1575,3 +1575,21 @@ func TestFeatureFlagsDocumented(t *testing.T) {
- 	require.True(t, slices.IsSorted(helpFlags))
- 	require.ElementsMatch(t, helpFlags, docFlags)
- }
-+
-+func TestIndexV4Feature(t *testing.T) {
-+	for _, enabled := range []bool{false, true} {
-+		t.Run(strconv.FormatBool(enabled), func(t *testing.T) {
-+			var c flagConfig
-+			if enabled {
-+				c.featureList = []string{"index-v4"}
-+			}
-+			require.NoError(t, c.setFeatureListOptions(promslog.NewNopLogger()))
-+			opts := c.tsdb.ToTSDBOptions()
-+			if enabled {
-+				require.Equal(t, 4, opts.IndexFormatVersion)
-+			} else {
-+				require.Zero(t, opts.IndexFormatVersion)
-+			}
-+		})
-+	}
-+}
-```
-
-**File**: `cmd/prometheus/testdata/features.json` (modified, +1/-0)
-```diff
-@@ -278,6 +278,7 @@
-     "delayed_compaction": false,
-     "exemplar_storage": false,
-     "histograms_st_encoding": false,
-+    "index_v4": false,
-     "isolation": true,
-     "native_histograms": true,
-     "st_storage": false,
-```
-
-**File**: `docs/command-line/prometheus.md` (modified, +1/-1)
-```diff
-@@ -66,7 +66,7 @@ The Prometheus monitoring server
- | <code class="text-nowrap">--query.timeout</code> | Maximum time a query may take before being aborted. Use with server mode only. | `2m` |
- | <code class="text-nowrap">--query.max-concurrency</code> | Maximum number of queries executed concurrently. Use with server mode only. | `20` |
- | <code class="text-nowrap">--query.max-samples</code> | Maximum number of samples a single query can load into memory. Note that queries will fail if they try to load more samples than this into memory, so this also limits the number of samples a query can return. Use with server mode only. | `50000000` |
--| <code class="text-nowrap">--enable-feature</code> <code class="text-nowrap">...</code> | Comma separated feature names to enable. Valid options: auto-recording-metadata, concurrent-rule-eval, created-timestamp-zero-ingestion, delayed-compaction, exemplar-storage, extra-scrape-metrics, histograms-st-encoding, memory-snapshot-on-shutdown, metadata-default-time-range, metadata-relabeling, metadata-wal-records, old-ui, openmetrics2, otlp-deltatocumulative, otlp-native-delta-ingestion, otlp-openmetrics-float-labels, promql-binop-fill-modifiers, promql-delayed-name-removal, promql-experimental-functions, promql-native-histograms-as-classic, promql-per-step-stats, promql-unquoted-utf8-names, query-cost, search-api, st-storage, st-synthesis, type-and-unit-labels, use-start-timestamps, use-uncached-io, xor2-encoding, zstd-scrape. See https://prometheus.io/docs/prometheus/latest/feature_flags/ for more details. |  |
-+| <code class="text-nowrap">--enable-feature</code> <code class="text-nowrap">...</code> | Comma separated feature names to enable. Valid options: auto-recording-metadata, concurrent-rule-eval, created-timestamp-zero-ingestion, delayed-compaction, exemplar-storage, extra-scrape-metrics, histograms-st-encoding, index-v4, memory-snapshot-on-shutdown, metadata-default-time-range, metadata-relabeling, metadata-wal-records, old-ui, openmetrics2, otlp-deltatocumulative, otlp-native-delta-ingestion, otlp-openmetrics-float-labels, promql-binop-fill-modifiers, promql-delayed-name-removal, promql-experimental-functions, promql-native-histograms-as-classic, promql-per-step-stats, promql-unquoted-utf8-names, query-cost, search-api, st-storage, st-synthesis, type-and-unit-labels, use-start-timestamps, use-uncached-io, xor2-encoding, zstd-scrape. See https://prometheus.io/docs/prometheus/latest/feature_flags/ for more details. |  |
- | <code class="text-nowrap">--agent</code> | Run Prometheus in 'Agent mode'. |  |
- | <code class="text-nowrap">--log.level</code> | Only log messages with the given severity or above. One of: [debug, info, warn, error] Deprecated: set runtime.log_level in the configuration file instead. | `info` |
- | <code class="text-nowrap">--log.format</code> | Output format of log messages. One of: [logfmt, json] | `logfmt` |
-```
-
-**File**: `docs/feature_flags.md` (modified, +17/-0)
-```diff
-@@ -537,3 +537,20 @@ last hour and do not return a warning.
- 
- Clients can detect the feature through [`/api/v1/features`](querying/api.md#features),
- where it is reported as `metadata_default_time_range` in the `api` category.
-+
-+## V4 index writing
-+
-+`--enable-feature=index-v4`
-+
-+Write newly compacted blocks with experimental index format V4. V4 uses paged
-+postings-offset tables and 64-bit symbol-table lengths, allowing either table
-+to exceed 4 GiB, and removes the 64 GiB total-index file-size limit. Each
-+series entry must still start at or before 64 GiB − 16 bytes (due to 32-bit
-+aligned series references), and symbol-ID limits remain unchanged. Readers
-+support V4 regardless of this writing flag. Without the flag, new blocks
-+continue to use V2.
-+
-+Every reader of the resulting blocks must support V4 before enabling this flag.
-+Older Prometheus releases reject V4 blocks. Disabling the flag does not convert
-+existing blocks; oversized tables or indexes exceeding 64 GiB cannot be
-+rewritten as V2 without splitting the data. See the [V4 format description](https://github.com/prometheus/prometheus/blob/main/tsdb/docs/format/index.md#version-4).
-```
-
-**File**: `tsdb/compact.go` (modified, +9/-1)
-```diff
-@@ -88,6 +88,7 @@ type LeveledCompactor struct {
- 	mergeFunc                   storage.VerticalChunkSeriesMergeFunc
- 	blockExcludeFunc            BlockExcludeFilterFunc
- 	postingsEncoder             index.PostingsEncoder
-+	indexFormatVersion          int
- 	postingsDecoderFactory      PostingsDecoderFactory
- 	enableOverlappingCompaction bool
- }
-@@ -157,6 +158,9 @@ func NewCompactorMetrics(r prometheus.Registerer) *CompactorMetrics {
- }
- 
- type LeveledCompactorOptions struct {
-+	// IndexFormatVersion selects the output index format. Zero writes V2.
-+	IndexFormatVersion int
-+
- 	// PE specifies the postings encoder. It is called when compactor is writing out the postings for a label name/value pair during compaction.
- 	// If it is nil then the default encoder is used. At the moment that is the "raw" encoder. See index.EncodePostingsRaw for more.
- 	PE index.PostingsEncoder
-@@ -223,6 +227,9 @@ func NewLeveledCompactorWithOptions(ctx context.Context, r prometheus.Registerer
- 	if maxBlockChunkSegmentSize == 0 {
- 		maxBlockChunkSegmentSize = chunks.DefaultChunkSegmentSize
- 	}
-+	if opts.IndexFormatVersion != 0 && opts.IndexFormatVersion != index.FormatV2 && opts.IndexFormatVersion != index.FormatV4 {
-+		return nil, fmt.Errorf("unsupported index write version %d", opts.IndexFormatVersion)
-+	}
- 	pe := opts.PE
- 	if pe == nil {
- 		pe = index.EncodePostingsRaw
-@@ -240,6 +247,7 @@ func NewLeveledCompactorWithOptions(ctx context.Context, r prometheus.Registerer
- 		useUncachedIO:               opts.UseUncachedIO,
- 		mergeFunc:                   mergeFunc,
- 		postingsEncoder:             pe,
-+		indexFormatVersion:          opts.IndexFormatVersion,
- 		postingsDecoderFactory:      opts.PD,
- 		enableOverlappingCompaction: opts.EnableOverlappingCompaction,
- 		blockExcludeFunc:            opts.BlockExcludeFilter,
-@@ -799,7 +807,7 @@ func (c *LeveledCompactor) write(dest string, meta *BlockMeta, blockPopulator Bl
- 		}
- 	}
- 
--	indexw, err := index.NewWriterWithEncoder(c.ctx, filepath.Join(tmp, indexFilename), c.postingsEncoder)
-+	indexw, err := index.NewWriterWithOptions(c.ctx, filepath.Join(tmp, indexFilename), index.WriterOptions{FormatVersion: c.indexFormatVersion, PostingsEncoder: c.postingsEncoder})
- 	if err != nil {
- 		return fmt.Errorf("open index writer: %w", err)
- 	}
-```
-
-**File**: `tsdb/compact_test.go` (modified, +32/-0)
-```diff
-@@ -2679,3 +2679,35 @@ func TestLeveledCompactor_CompactWithBlockPopulator_AbortsIndexWriter(t *testing
- 		})
- 	}
- }
-+
-+func TestCompactorIndexV4(t *testing.T) {
-+	ctx := context.Background()
-+	dir := t.TempDir()
-+	sources := []string{createBlock(t, dir, genSeries(20, 3, 0, 10)), createBlock(t, dir, genSeries(20, 3, 10, 20))}
-+	for _, version := range []int{index.FormatV4, index.FormatV2} {
-+		c, err := NewLeveledCompactorWithOptions(ctx, nil, nil, []int64{100}, nil, LeveledCompactorOptions{IndexFormatVersion: version})
-+		require.NoError(t, err)
-+		ids, err := c.Compact(dir, sources, nil)
-+		require.NoError(t, err)
-+		require.Len(t, ids, 1)
-+		output := filepath.Join(dir, ids[0].String())
-+		r, err := index.NewFileReader(filepath.Join(output, indexFilename), index.DecodePostingsRaw)
-+		require.NoError(t, err)
-+		require.Equal(t, version, r.Version())
-+		name, value := index.AllPostingsKey()
-+		p, err := r.Postings(ctx, name, value)
-+		require.NoError(t, err)
-+		refs, err := index.ExpandPostings(p)
-+		require.NoError(t, err)
-+		require.Len(t, refs, 20)
-+		var builder labels.ScratchBuilder
-+		var metas []chunks.Meta
-+		for _, ref := range refs {
-+			require.NoError(t, r.Series(ref, &builder, &metas))
-+			require.NotEmpty(t, metas)
-+		}
-+		require.NoError(t, r.Close())
-+		// The next iteration compacts V4 input back into V2 output.
-+		sources = []string{output}
-+	}
-+}
-```
-
-**File**: `tsdb/db.go` (modified, +5/-0)
-```diff
-@@ -236,6 +236,9 @@ type Options struct {
- 	// By default, DefaultPostingsDecoderFactory will be used to create raw posting decoder.
- 	PostingsDecoderFactory PostingsDecoderFactory
- 
-+	// IndexFormatVersion selects the format written during compaction. Zero writes V2.
-+	IndexFormatVersion int
-+
- 	// UseUncachedIO allows bypassing the page cache when appropriate.
- 	UseUncachedIO bool
- 
-@@ -934,6 +937,7 @@ func Open(dir string, l *slog.Logger, r prometheus.Registerer, opts *Options, st
- 		opts.FeatureRegistry.Set(features.TSDB, "delayed_compaction", opts.EnableDelayedCompaction)
- 		opts.FeatureRegistry.Set(features.TSDB, "isolation", !opts.IsolationDisabled)
- 		opts.FeatureRegistry.Set(features.TSDB, "use_uncached_io", opts.UseUncachedIO)
-+		opts.FeatureRegistry.Set(features.TSDB, "index_v4", opts.IndexFormatVersion == index.FormatV4)
- 		opts.FeatureRegistry.Enable(features.TSDB, "native_histograms")
- 		opts.FeatureRegistry.Set(features.TSDB, "st_storage", opts.EnableSTStorage)
- 		opts.FeatureRegistry.Enable(features.TSDB, "xor2_encoding")
-@@ -1111,6 +1115,7 @@ func open(dir string, l *slog.Logger, r prometheus.Registerer, opts *Options, rn
- 			EnableOverlappingCompaction: opts.EnableOverlappingCompaction,
- 			PD:                          opts.PostingsDecoderFactory,
- 			UseUncachedIO:               opts.UseUncachedIO,
-+			IndexFormatVersion:          opts.IndexFormatVersion,
- 			BlockExcludeFilter:          opts.BlockCompactionExcludeFunc,
- 			FloatChunkEncoding:          db.floatChunkEncoding,
- 		})
+@@ -10,25 +10,25 @@ importers:
+     dependencies:
+       '@codemirror/autocomplete':
+         specifier: ^6.20.3
+-        version: 6.20.3
++        version: 6.20.4
+       '@codemirror/commands':
+         specifier: ^6.11.1
+-        version: 6.11.1
++        version: 6.11.2
+       '@codemirror/language':
+         specifier: ^6.13.1
+         version: 6.13.1
+       '@codemirror/lint':
+         specifier: ^6.9.7
+-        version: 6.9.7
++        version: 6.9.8
+       '@codemirror/search':
+         specifier: ^6.7.2
+-        version: 6.7.2
++        version: 6.7.3
+       '@codemirror/state':
+         specifier: ^6.7.6
+         version: 6.7.6
+       '@codemirror/view':
+         specifier: ^6.43.14
+-        version: 6.43.14
++        version: 6.44.2
+       '@forevolve/bootstrap-dark':
+         specifier: ^4.0.2
+         version: 4.0.2
+@@ -46,13 +46,13 @@ importers:
+         version: 3.5.0(@fortawesome/fontawesome-svg-core@6.7.2)(react@18.3.1)
+       '@lezer/common':
+         specifier: ^1.5.3
+-        version: 1.5.3
++        version: 1.5.7
+       '@lezer/highlight':
+         specifier: ^1.2.5
+         version: 1.2.5
+       '@lezer/lr':
+         specifier: ^1.4.11
+-        version: 1.4.11
++        version: 1.4.13
+       '@nexucis/fuzzy':
+         specifier: ^0.5.1
+         version: 0.5.1
+@@ -64,19 +64,19 @@ importers:
+         version: link:../module/codemirror-promql
+       bootstrap:
+         specifier: ^4.6.2
+-        version: 4.6.2(jquery@3.7.1)(popper.js@1.16.1)
++        version: 4.6.2(jquery@3.8.0)(popper.js@1.16.1)
+       css.escape:
+         specifier: ^1.5.1
+         version: 1.5.1
+       downshift:
+         specifier: ^9.4.0
+-        version: 9.4.0(react@18.3.1)
++        version: 9.5.0(react@18.3.1)
+       http-proxy-middleware:
+         specifier: ^4.2.0
+         version: 4.2.0(supports-color@8.1.1)
+       jquery:
+         specifier: ^3.7.1
+-        version: 3.7.1
++        version: 3.8.0
+       jquery.flot.tooltip:
+         specifier: ^0.9.0
+         version: 0.9.0
+@@ -85,7 +85,7 @@ importers:
+         version: 2.31.0
+       moment-timezone:
+         specifier: ^0.6.5
+-        version: 0.6.5
++        version: 0.6.6
+       popper.js:
+         specifier: ^1.16.1
+         version: 1.16.1
+@@ -106,35 +106,35 @@ importers:
+         version: 9.1.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+       react-router-dom:
+         specifier: ^7.18.4
+-        version: 7.18.4(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
++        version: 7.18.7(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+       reactstrap:
+         specifier: ^8.10.1
+         version: 8.10.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+       sanitize-html:
+         specifier: ^2.18.1
+-        version: 2.18.1
++        version: 2.18.2
+       sass:
+-        specifier: 1.105.2
+-        version: 1.105.2
++        specifier: 1.108.2
++        version: 1.108.2
+       tempusdominus-bootstrap-4:
+         specifier: ^5.39.2
+-        version: 5.39.2(bootstrap@4.6.2(jquery@3.7.1)(popper.js@1.16.1))(jquery@3.7.1)(moment-timezone@0.6.5)(moment@2.31.0)(popper.js@1.16.1)(tempusdominus-core@5.19.3(jquery@3.7.1)(moment-timezone@0.6.5)(moment@2.31.0))
++        version: 5.39.2(bootstrap@4.6.2(jquery@3.8.0)(popper.js@1.16.1))(jquery@3.8.0)(moment-timezone@0.6.6)(moment@2.31.0)(popper.js@1.16.1)(tempusdominus-core@5.19.3(jquery@3.8.0)(moment-timezone@0.6.6)(moment@2.31.0))
+       tempusdominus-core:
+         specifier: ^5.19.3
+-        version: 5.19.3(jquery@3.7.1)(moment-timezone@0.6.5)(moment@2.31.0)
++        version: 5.19.3(jquery@3.8.0)(moment-timezone@0.6.6)(moment@2.31.0)
+     devDependencies:
+       '@babel/plugin-proposal-private-property-in-object':
+         specifier: ^7.21.11
+         version: 7.21.11(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1)
+       '@eslint/compat':
+         specifier: ^2.1.1
+-        version: 2.1.1(eslint@10.13.0(jiti@1.21.7)(supports-color@8.1.1))
++        version: 2.1.1(eslint@10.16.0(jiti@1.21.7)(supports-color@8.1.1))
+       '@testing-library/dom':
+         specifier: ^10.4.2
+         version: 10.4.2
+       '@testing-library/react':
+         specifier: ^16.3.3
+-        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
++        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@18.3.7(@types/react@18.3.32))(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+       '@types/flot':
+         specifier: 0.0.36
+         version: 0.0.36
+@@ -146,55 +146,55 @@ importers:
+         version: 3.5.34
+       '@types/node':
+         specifier: ^24.19.2
+-        version: 24.19.2
++        version: 24.19.4
+       '@types/react':
+         specifier: ^18.3.31
+-        version: 18.3.31
++        version: 18.3.32
+       '@types/react-copy-to-clipboard':
+         specifier: ^5.0.7
+         version: 5.0.7
+       '@types/react-dom':
+         specifier: ^18.3.7
+-        version: 18.3.7(@type
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #20817** (2026-12-11): chore(deps): update module golang.org/x/net to v0.64.0 [security] (@renovate[bot])
+- **PR #20810** (2026-12-11): release-3.17: prepare 3.17.0 (@bwplotka)
 - **PR #20804** (2026-12-10): promql/parser: round duration literals to whole milliseconds (@roidelapluie)
 - **PR #20799** (closed): tsdb: retain WAL series records for out-of-order samples (@duricanikolic)
 - **PR #20792** (2026-12-09): Release v3.16.7 (@SuperQ)
-- **PR #20790** (2026-12-09): tsdb/index, tsdb/encoding: harden index buffer and symbol decoders against bounds errors (@aknuds1)
-- **PR #20784** (2026-12-08): release-3.17: prepare 3.17.0-rc.1 (@bwplotka)
-- **PR #20778** (2026-12-10): fix: distinguish wl.CorruptionErr from chunk.CorruptionErr more clearly (@machine424)
+- **PR #20791** (2026-12-11): web/api/v1: rename the search parameters and remove `search[]` (@tcp13equals2)
 
 ---
 
@@ -2868,41 +2309,33 @@ TSDB Index V4 Proposal
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. distinguish wl.CorruptionErr from chunk.CorruptionErr more clearly
+## X. deps): update module golang.org/x/net to v0.64.0 [security]
 
 **RULE**:
-When implementing operations in `tsdb/agent/db.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `compliance/go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `af670ea6`: distinguish wl.CorruptionErr from chunk.CorruptionErr more clearly. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `29841b34`: deps): update module golang.org/x/net to v0.64.0 [security]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tsdb/agent/db.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `compliance/go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-					errCh <- &wlog.WLCorruptionErr{
-					errCh <- &wlog.WLCorruptionErr{
-					errCh <- &wlog.WLCorruptionErr{
-					errCh <- &wlog.WLCorruptionErr{
-					errCh <- &wlog.WLCorruptionErr{
-		if _, ok := errors.AsType[*wlog.WLCorruptionErr](err); ok {
+	golang.org/x/crypto v0.60.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-					errCh <- &wlog.CorruptionErr{
-					errCh <- &wlog.CorruptionErr{
-					errCh <- &wlog.CorruptionErr{
-					errCh <- &wlog.CorruptionErr{
-					errCh <- &wlog.CorruptionErr{
-		if _, ok := errors.AsType[*wlog.CorruptionErr](err); ok {
+	golang.org/x/crypto v0.59.0 // indirect
+	golang.org/x/net v0.63.0 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `af670ea6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `29841b34` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

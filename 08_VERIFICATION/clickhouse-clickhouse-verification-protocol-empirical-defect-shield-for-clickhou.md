@@ -4,22 +4,22 @@
 {
   "source_repository": "ClickHouse/ClickHouse",
   "source_url": "https://github.com/ClickHouse/ClickHouse",
-  "source_version": "33e164b0",
+  "source_version": "678b82ca",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-10T06:38:50.283Z",
+  "timestamp": "2026-12-12T09:42:49.943Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clickhouse-clickhouse",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `33e164b0`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T06:38:50.283Z`  
+> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `678b82ca`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T09:42:49.943Z`  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ClickHouse/ClickHouse` (Commit: `33e164b0`)
+- **Target Repository**: `ClickHouse/ClickHouse` (Commit: `678b82ca`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T06:38:48.313Z  
+> **Harvest Timestamp**: 2026-12-12T09:42:48.273Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51480 stars
+- **Stars / Engagement**: 51514 stars
 
 ---
 
@@ -1560,11 +1560,11 @@ namespace Util
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #139697** (2026-12-10): **`FunctionToSubcolumnsPass` mutates shared alias `FunctionNode` in place, bypassing `filter_only` and throwing `NOT_FOUND_COLUMN_IN_BLOCK`**
-  *Symptoms*: ### Describe what's wrong  Under default settings (`optimize_functions_to_subcolumns = 1`), for `filter_only` identifiers (columns read both whole and via a transformer in `WHERE`/`PREWHERE`), `FunctionToSubcolumnsVisitorSecondPass` restricts rewrites to `WHERE`/`PREWHERE` because post-aggregation clauses (`SELECT`, `HAVING`, `ORDER BY`) cannot read the subcolumn after `GROUP BY` on the whole column.  However, several rewrite helpers — `optimizeMapFunctionToKeys` / `optimizeFunctionMapContainsKey`, `optimizeFunctionHasForMap`, `mapContainsValue`, `optimizeFunctionEmpty`, and `optimizeFunctionStringEmpty` (`src/Analyzer/Passes/FunctionToSubcolumnsPass.cpp:328-333, 363-369, 620-628, 643-647, 803-808, 1835-1859`) — mutate `function_node` **in place**. Because the Analyzer shares the same `FunctionNode` across alias references (e.g., `WITH mapContainsKey(m, 'a') AS k ... WHERE k ... SELECT m, k ... GROUP BY m`), mutating it while visiting `WHERE` also rewrites its post-aggregation occurrences to read `m.keys`, throwing `Code: 10 NOT_FOUND_COLUMN_IN_BLOCK`.  Caused by: https://github.com/ClickHouse/ClickHouse/pull/99200  ### Does it reproduce on the most recent release?  Yes. Reproduced on both `master` (`70745e84f82`, `v26.12.1.2009-testing`) and `v26.11.1.551` (`e0ae5a4bbee`).  ### How to reproduce  ```sql CREATE TABLE t_m (m Map(String, Int32)) ENGINE = MergeTree ORDER BY tuple(); INSERT INTO t_m VALUES (map('a', 1)), (map('b', 2));  -- Expected (optimize_functions_to_subcolumn
+- **Issue #140046** (2026-12-12): **Docker test `clickhouse-listen-localhost-without-password` fails with the OpenSSL FIPS image**
+  *Symptoms*: The protected-users case of `clickhouse-listen-localhost-without-password` cannot start its container with the OpenSSL FIPS image. Its `protected-users.xml` contains a fixed password-hash ciphertext encrypted with `AES_128_GCM_SIV`; the FIPS build cannot decrypt this fixture. The entrypoint reports `EVP_DecryptFinal_ex failed` (`OPENSSL_ERROR`) and refuses to start because `user 'default' cannot be checked, see the error above`.  Reproduce in the Docker test environment with its OpenSSL FIPS image:  ```bash bash ci/jobs/scripts/docker_server/tests/clickhouse-listen-localhost-without-password/run.sh "$FIPS_IMAGE" # Expected: the protected-users container starts and the authentication checks pass. # Actual: the protected-users container exits after the decryption exception. ```  The failure was reported in https://github.com/ClickHouse/ClickHouse/pull/138670#issuecomment-7608754781, with the failing private CI job at https://github.com/ClickHouse/clickhouse-private/actions/runs/48676518696/job/149631020411. This review did not run the FIPS image locally. The fixture is byte-identical on the reviewed PR head and its base, `f883eb68ab0b5826dba52e66a14c6f63fe948e19`, so the feature-gate refactor does not introduce it.  The fixture was added by the Docker authentication change below. The related FIPS fix skips only the stateless test `06006_extract_from_config_user_accepts_empty_password_encrypted`; it does not change this Docker fixture.  Caused by: https://github.com/ClickHouse/C
 
-- **Issue #139449** (2026-12-09): **`S3` expression-valued credentials are stored as plaintext in table metadata and backups**
-  *Symptoms*: ### Describe what's wrong  A secret `key = value` argument computed from server configuration is replaced with its plaintext value in an `S3` table's stored definition. This copies a configuration-sourced credential into the metadata file and backups and prevents it from following a changed macro on reload. `SHOW CREATE TABLE` still hides the credential.  The shared `parseKeyValueArguments` helper writes every evaluated expression into the AST without distinguishing credential keys. The same helper reads Google credential arguments used by the `GCS` configuration.  ### How to reproduce  No external service is needed. In an empty working directory, with a ClickHouse binary named `clickhouse`:  ```bash cat > config.xml <<'XML' <clickhouse><macros><review_token>REVIEW_TOPSECRET_138968</review_token></macros></clickhouse> XML ./clickhouse local --config-file config.xml --path ./data --multiquery --query " CREATE TABLE t (x UInt8) ENGINE = S3('http://127.0.0.1:11111/test/t.csv',     access_key_id = 'k', secret_access_key = getMacro('review_token'), format = 'CSV'); SHOW CREATE TABLE t; " cat ./data/metadata/default/t.sql ```  Expected: the secret argument retains `getMacro('review_token')`.  Actual metadata includes `secret_access_key = 'REVIEW_TOPSECRET_138968'`. The corresponding `SHOW CREATE TABLE` output hides the value.  ### Evidence and origin  Reproduced on base master `Build (arm_release)` of `73f06e29afc69e22425b1c3917d644cd20471f44`: https://clickhouse-builds.s3.amazonaw
+- **Issue #139911** (2026-12-10): **`DISTINCT ON` with standalone `OFFSET` and `LIMIT AFTER`/`UNTIL` aborts debug builds during AST validation**
+  *Symptoms*: Executing a `DISTINCT ON` query with a standalone `OFFSET` followed by `LIMIT AFTER` or `LIMIT UNTIL` terminates a debug build during AST consistency validation. Release builds reject the combination with a `NOT_IMPLEMENTED` exception, but the parser first creates an AST whose formatted SQL cannot be parsed back.  Reproducer:  ```sql SELECT DISTINCT ON (number) number FROM numbers(3) OFFSET 1 LIMIT AFTER 1; ```  Expected: the existing `NOT_IMPLEMENTED` exception, `OFFSET is not supported together with LIMIT AFTER/UNTIL`.  Actual on a debug build: the process aborts with `Inconsistent AST formatting` before planning.  The formatting defect can also be observed without executing the unsupported query:  ```sql SELECT formatQuerySingleLine(     'SELECT DISTINCT ON (number) number FROM numbers(3) OFFSET 1 LIMIT AFTER 1'); -- SELECT number FROM numbers(3) LIMIT 1 BY number LIMIT 1,   AFTER 1  SELECT formatQuerySingleLineOrNull(formatQuerySingleLine(     'SELECT DISTINCT ON (number) number FROM numbers(3) OFFSET 1 LIMIT AFTER 1')); -- NULL ```  Replacing `AFTER` with `UNTIL`, adding `ROWS` after the standalone offset, or adding `ORDER BY number` reaches the same malformed AST shape.  The parser's second `LIMIT` slot accepts a range while a query-level offset already exists. `ASTSelectQuery::formatImpl` then prints that offset as the first element of a comma-form `LIMIT` even though there is no limit length, producing an invalid `LIMIT 1, AFTER ...` clause.  Confirmed on the master `
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1581,251 +1581,276 @@ namespace Util
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `33e164b0` (2026-12-10)
-**Commit Message**: Merge pull request #138775 from groeneai/fix-05025-recent-samples-ttl-clock-offset
+### Incident Patch 1: `ed59d498` (2026-12-12)
+**Commit Message**: Fix flaky test_keeper_restore_from_snapshot: wait for Keeper readiness in the fixtures
 
-Fix test `05025_time_series_recent_samples_dedup` with a shifted clock
+`test_recover_from_snapshot` failed in `Integration tests (arm_release, 5/5)` with
+`kazoo.exceptions.ConnectionLoss` at the first `node3_zk.sync(...)`.
 
-**File**: `tests/queries/0_stateless/05025_time_series_recent_samples_dedup.sql` (modified, +3/-2)
+On a loaded runner node3's container started 6.5 s after node1 and node2, which had
+already formed a quorum. `cluster.start()` only waits until ClickHouse accepts
+connections, but embedded Keeper is not active until node3 hears the leader's first
+heartbeat. In that window `KeeperTCPHandler` answers every handshake with a reject
+and closes the socket. kazoo only rejects a handshake with a non-positive timeout,
+so it reports the session as connected, `get_fake_zk("node3")` returns, and the
+first `sync` (not retried by `KazooClientWithImplicitRetries`) gets `ConnectionLoss`.
+
+Wait for every node with `keeper_utils.wait_nodes` right after `cluster.start()` in
+both fixtures of the module, as the module already does after its own node3 restart
+and as #120922 did for `test_keeper_three_nodes_two_alive`.
+
+Requested in https://github.com/ClickHouse/ClickHouse/pull/114734#issuecomment-7637418031
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `tests/integration/test_keeper_restore_from_snapshot/test.py` (modified, +1/-0)
 ```diff
-@@ -14,11 +14,12 @@ SET default_table_engine = 'ReplicatedMergeTree';
+@@ -31,6 +31,7 @@
+ def started_cluster():
+     try:
+         cluster.start()
++        keeper_utils.wait_nodes(cluster, [node1, node2, node3])
  
- DROP TABLE IF EXISTS ts_dedup;
+         yield cluster
  
---- The TTL is 10 years: the fixed timestamps below (byte-identical blocks are needed for dedup) must stay inside the TTL window.
-+-- The TTL is 70 years: the fixed timestamps of 2026 below (byte-identical blocks are needed for dedup) stay inside the TTL window
-+-- (until 2095) at any current time the tests run with.
- -- Background merges of the samples tables are disabled (`max_bytes_to_merge_at_max_space_in_pool = 1`): the rows of the same
- -- series and bucket would be merged otherwise, and the test counts the rows to check the deduplication of the inserts.
- CREATE TABLE ts_dedup ENGINE = TimeSeries
--SETTINGS recent_samples_ttl_seconds = 315360000
-+SETTINGS recent_samples_ttl_seconds = 2207520000
- SAMPLES INNER ENGINE = ReplicatedAggregatingMergeTree SETTINGS max_bytes_to_merge_at_max_space_in_pool = 1
- RECENT SAMPLES INNER ENGINE = ReplicatedAggregatingMergeTree SETTINGS max_bytes_to_merge_at_max_space_in_pool = 1;
+```
+
+**File**: `tests/integration/test_keeper_restore_from_snapshot/test_disk_s3.py` (modified, +1/-0)
+```diff
+@@ -45,6 +45,7 @@
+ def started_cluster():
+     try:
+         cluster.start()
++        keeper_utils.wait_nodes(cluster, [node1, node2, node3])
+ 
+         yield cluster
  
 ```
 
 ---
 
-### Incident Patch 2: `162449d7` (2026-12-10)
-**Commit Message**: Merge pull request #139290 from groeneai/groeneai/issue-128160-ai-functions-check-access-on-build
+### Incident Patch 2: `d654a445` (2026-12-12)
+**Commit Message**: Merge pull request #139079 from groeneai/fix-05878-server-side-fuzzer-hang
 
-Check privileges of AI functions when they are built, not in their creators
+Do not run the server-side AST fuzzer on the largest query of `05878_array_element_const_repeated_elements`
 
-**File**: `src/Functions/FunctionBaseAI.h` (modified, +12/-1)
+**File**: `tests/queries/0_stateless/05878_array_element_const_repeated_elements.sql` (modified, +3/-1)
 ```diff
-@@ -1,6 +1,7 @@
- #pragma once
+@@ -6,8 +6,10 @@ FROM numbers(13);
+ SELECT arrayElementOrNull(arrayMap(x -> [x], range(100)), toInt64(number % 7) * 30 - 60) FROM numbers(14);
  
- #include <Functions/IFunction.h>
-+#include <Functions/FunctionAccessCheck.h>
- #include <Functions/FunctionFactory.h>
- #include <Functions/AI/IAIProvider.h>
- #include <Functions/AI/AIQuotaTracker.h>
-@@ -55,7 +56,14 @@ using AIParamValues = std::map<String, Field, std::less<>>; // STYLE_CHECK_ALLOW
- class FunctionBaseAI : public IFunction
- {
- public:
--    explicit FunctionBaseAI(ContextPtr context_) : context(context_) { throwIfNotAllowed(context); }
-+    FunctionBaseAI(ContextPtr context_, AccessType access_type_) : context(context_), access_check(context_), access_type(access_type_) {}
-+
-+    /// The privilege first: a user without it gets `ACCESS_DENIED` also where `throwIfNotAllowed` would throw.
-+    void checkAccessOnBuild() const override
-+    {
-+        access_check.check(access_type);
-+        throwIfNotAllowed(context);
-+    }
+ -- A constant array of the maximum number of empty tuples: a default cannot be appended to a copy of all elements.
++-- The Stress tests' server-side AST fuzzer must not run here: it turns this query into functions that process every element
++-- at plan time (e.g. arraySymmetricDifference), which ignore KILL QUERY.
+ WITH toUInt64(ignore(number)) AS z,
+      arrayWithConstant(42007935 + z, tuple()) AS a,
+      arrayFlatten(replicate(a, arrayWithConstant(65537 + z, tuple()))) AS b,
+      arrayFlatten(replicate(b, arrayWithConstant(6700417 + z, tuple()))) AS c
+-SELECT c[number] FROM numbers(2);
++SELECT c[number] FROM numbers(2) SETTINGS ast_fuzzer_runs = 0;
+```
+
+---
+
+### Incident Patch 3: `678b82ca` (2026-12-12)
+**Commit Message**: Merge pull request #139701 from ClickHouse/fix/ai-insecure-endpoint-collection-key
+
+Replace the `ai_function_allow_insecure_endpoint` setting with a named collection key
+
+**File**: `ci/jobs/scripts/check_style/experimental_settings_ignore.txt` (modified, +1/-0)
+```diff
+@@ -105,3 +105,4 @@ allow_join_right_table_sorting
+ allow_experimental_cleanup_old_data_files_compaction
+ allow_experimental_iceberg_compaction
+ allow_server_credentials_in_user_queries
++allow_insecure_endpoint
+```
+
+**File**: `ci/jobs/scripts/fuzzer/query-fuzzer-tweaks-users.xml` (modified, +0/-1)
+```diff
+@@ -38,7 +38,6 @@
+             <ast_fuzzer_runs>5</ast_fuzzer_runs>
+             <ast_fuzzer_any_query>true</ast_fuzzer_any_query>
  
-     [[nodiscard]] bool isStateful() const override { return true; }
-     [[nodiscard]] bool isDeterministic() const override { return false; }
-@@ -225,6 +233,9 @@ class FunctionBaseAI : public IFunction
- private:
-     /// Full parameter spec for this function: `commonParams` followed by `functionParams`.
-     [[nodiscard]] AIParamSpecs allParams() const;
-+
-+    FunctionAccessCheck access_check;
-+    AccessType access_type;
- };
+-            <ai_function_allow_insecure_endpoint>1</ai_function_allow_insecure_endpoint>
+             <allow_block_nested_loop_join>1</allow_block_nested_loop_join>
+             <allow_correlated_subqueries>1</allow_correlated_subqueries>
+             <allow_create_index_without_type>1</allow_create_index_without_type>
+```
+
+**File**: `docs/reference/functions/regular-functions/ai-functions.mdx` (modified, +2/-1)
+```diff
+@@ -98,6 +98,7 @@ ALTER TABLE t REPLACE PARTITION ID '202610' FROM t_tmp;
+ | `api_key` | String | — | Authentication key for the provider. Optional: when omitted, the auth header is not sent, which allows targeting OpenAI-compatible servers that do not require authentication. |
+ | `max_tokens` | UInt64 | `1024` | Maximum number of output tokens per API call. |
+ | `api_version` | String | — | API version string. Used by Anthropic (`'2023-06-01'`). |
++| `allow_insecure_endpoint` | Bool | `0` | Allows a plaintext `http://` `endpoint` on a remote host. See [Transport security](#transport-security). |
  
+ <Note>
+ Any OpenAI-compatible API (e.g. vLLM, Ollama, LiteLLM) can be used by setting `provider = 'openai'` and pointing the `endpoint` to your service.
+@@ -190,7 +191,7 @@ The transport is determined solely by the scheme of the `endpoint` URL. There is
+ - `https://` — the connection uses TLS. The request body (input text, prompts) and the `api_key` in the request headers are encrypted in transit, and the provider's certificate is validated. Use this for any remote provider.
+ - `http://` — the connection is **not encrypted**. The request body and the `api_key` are sent in cleartext. Only use this for a trusted provider on a private network (e.g. a local `vLLM` or `Ollama` instance).
+ 
+-By default, AI functions reject an `endpoint` that would send data in cleartext to a remote host: any non-HTTPS endpoint whose host is not loopback raises an exception. Loopback hosts (`localhost`, `127.0.0.0/8`, `::1`) are exempt, so a local `http://localhost` model server works out of the box. To allow a plaintext `http://` endpoint on a remote host, set [`ai_function_allow_insecure_endpoint`](/reference/settings/session-settings/ai-function#ai_function_allow_insecure_endpoint) to `1`. This check is independent of [`remote_url_allow_hosts`](/reference/settings/server-settings/settings/remote#remote_url_allow_hosts): that setting is a host allowlist and does not inspect the URL scheme, so an `http://` endpoint pointed at an allowed host still passes it.
++By default, AI functions reject an `endpoint` that would send data in cleartext to a remote host: any non-HTTPS endpoint whose host is not loopback raises an exception. Loopback hosts (`localhost`, `127.0.0.0/8`, `::1`) are exempt, so a local `http://localhost` model server works out of the box. To allow a plaintext `http://` endpoint on a remote host, set `allow_insecure_endpoint = 1` in the named collection. This check is independent of [`remote_url_allow_hosts`](/reference/settings/server-settings/settings/remote#remote_url_allow_hosts): that setting is a host allowlist and does not inspect the URL scheme, so an `http://` endpoint pointed at an allowed host still passes it.
+ 
+ Note that in either case the provider receives the input data in cleartext after TLS termination; TLS protects the data only on the network path between the server and the provider.
+ 
+```
+
+**File**: `src/Core/Settings.cpp` (modified, +4/-5)
+```diff
+@@ -11668,10 +11668,6 @@ Name of the named collection used by the text AI functions (`aiGenerate`, `aiCla
+ Name of the named collection used by the embedding functions (`aiEmbed`, `aiSimilarity`) when the call does not pass `credentials` in its parameter map. Empty means no default: such calls must pass `credentials` explicitly. These functions take `model` as a required positional argument, not from the named collection. Kept separate from `ai_function_text_default_credentials` because an embeddings endpoint differs from a chat one.
+ )", BETA, \
+         {"26.8", "", "", "New setting"}) \
+-    DECLARE(Bool, ai_function_allow_insecure_endpoint, false, R"(
+-If false (default), AI functions refuse to use a named-collection `endpoint` that would send prompts and API keys over an unencrypted connection to a remote host: any non-HTTPS endpoint whose host is not loopback is rejected with an exception. Loopback endpoints (e.g. a local `http://localhost` model server) are always allowed. Set to true to permit plaintext `http://` endpoints on remote hosts.
+-)", BETA, \
+-        {"26.8", true, false, "AI functions now reject insecure (http) endpoints to remote hosts by default."}) \
+     DECLARE(Bool, use_ai_call_result_cache, true, R"(
+ When enabled, an AI function reuses a response that the server already received for the same request of the same user, in this or an earlier query, instead of sending the request to the provider again. Requests with a non-zero `temperature` are always sent. The size of the cache is set by the server setting [`ai_call_result_cache_size`](/reference/settings/server-settings/settings).
+ )", BETA, \
+@@ -12803,7 +12799,10 @@ Enable table function `eval`.
+         {"26.5", false, false, "New setting to allow `include` in dynamic disk configuration (the `disk()` function). Disabled by default."}) \
+     MAKE_OBSOLETE(M, Bool, dynamic_disk_allow_from_zk, false, \
+         {"26.12", false, false, "Obsolete setting: `from_zk` substitutions in the dynamic disk configuration (the `disk` function) have been removed."}, \
+-        {"26.5", false, false, "New setting to allow `from_zk` substitutions in dynamic disk configuration (the `disk()` function). Disabled by default."})
++        {"26.5", false, false, "New setting to allow `from_zk` substitutions in dynamic disk configuration (the `disk()` function). Disabled by default."}) \
++    MAKE_OBSOLETE(M, Bool, ai_function_allow_insecure_endpoint, false, \
++        {"26.12", false, false, "Obsolete setting: replaced by the named collection key `allow_insecure_endpoint`."}, \
++        {"26.8", true, false, "AI functions now reject insecure (http) endpoints to remote hosts by default."})
+     /** The section above is for obsolete settings. Do not add anything there. */
+ #endif /// __CLION_IDE__
+ 
+```
+
+**File**: `src/Functions/FunctionBaseAI.cpp` (modified, +3/-4)
+```diff
+@@ -58,7 +58,6 @@ namespace Setting
+     extern const SettingsUInt64 ai_function_retry_initial_delay_ms;
+     extern const SettingsBool ai_function_throw_on_error;
+     extern const SettingsString ai_function_text_default_credentials;
+-    extern const SettingsBool ai_function_allow_insecure_endpoint;
+     extern const SettingsBool use_ai_call_result_cache;
  }
+ 
+@@ -331,14 +330,14 @@ FunctionBaseAI::AIParams FunctionBaseAI::resolveAIParams(
+     context->getRemoteHostFilter().checkURL(endpoint_uri);
+ 
+     /// Refuse to send prompts and API keys over an unencrypted connection to a remote host.
+-    /// Local hosts are exempt, the `ai_function_allow_insecure_endpoint` setting overrides the check.
++    /// Local hosts are exempt, the `allow_insecure_endpoint` key of the collection overrides the check.
+     if (endpoint_uri.getScheme() != "https"
+         && !isLoopbackHost(endpoint_uri.getHost())
+-        && !context->getSettingsRef()[Setting::ai_function_allow_insecure_endpoint])
++        && !collection->getOrDefault<bool>("allow_insecure_endpoint", false))
+         throw Exception(ErrorCodes::BAD_ARGUMENTS,
+             "AI named collection '{}' uses an insecure endpoint: prompts and the API key would be sent to a "
+             "remote host over an unencrypted connection. Use an 'https://' endpoint, or set "
+-            "'ai_function_allow_insecure_endpoint' to allow plaintext requests to remote hosts.",
++            "'allow_insecure_endpoint = 1' in the named collection to allow plaintext requests to remote hosts.",
+             credentials);
+ 
+     /// A function that does not declare `model` (i.e. `aiEmbed`, which takes it as an argument) must
 ```
 
-**File**: `src/Functions/aiClassify.cpp` (modified, +1/-2)
+**File**: `tests/queries/0_stateless/04614_ai_functions_insecure_endpoint.reference` (modified, +2/-1)
 ```diff
-@@ -37,11 +37,10 @@ class FunctionAiClassify final : public FunctionBaseAI
- public:
-     static constexpr auto name = "aiClassify";
- 
--    explicit FunctionAiClassify(ContextPtr context_) : FunctionBaseAI(context_) {}
-+    explicit FunctionAiClassify(ContextPtr context_) : FunctionBaseAI(context_, AccessType::aiClassify) {}
- 
-     static FunctionPtr create(ContextPtr context_)
-     {
--        context_->checkAccess(AccessType::aiClassify);
-         return std::make_shared<FunctionAiClassify>(context_);
-     }
- 
+@@ -4,6 +4,7 @@
+ -- Loopback http endpoint is allowed (localhost and 127.0.0.1)
+ 0
+ 0
+--- Setting ai_function_allow_insecure_endpoint permits a remote http endpoint
++-- Collection key allow_insecure_endpoint permits a remote http endpoint
+ 0
+ 0
++-- Query setting ai_function_allow_insecure_endpoint does not permit a remote http endpoint
 ```
 
-**File**: `src/Functions/aiEmbed.cpp` (modified, +10/-2)
+**File**: `tests/queries/0_stateless/04614_ai_functions_insecure_endpoint.sql` (modified, +17/-5)
 ```diff
-@@ -3,6 +3,7 @@
- #include <Functions/FunctionFactory.h>
- #include <Functions/FunctionHelpers.h>
- #include <Functions/FunctionBaseAI.h>
-+#include <Functions/FunctionAccessCheck.h>
- #include <Functions/AI/IAIProvider.h>
- #include <Functions/AI/AIQuotaTracker.h>
+@@ -5,8 +5,8 @@
+ -- =============================================================================
+ -- AI functions refuse a plaintext endpoint on a remote host by default, so prompts
+ -- and API keys are not silently sent over an unencrypted connection. Loopback
+--- endpoints stay allowed, and the `ai_function_allow_insecure_endpoint` setting
+--- overrides the check.
++-- endpoints stay allowed, and the `allow_insecure_endpoint` key of the named
++-- collection overrides the check. The obsolete query setting `ai_function_allow_insecure_endpoint` does not.
+ --
+ -- The endpoint check runs in `resolveAIParams`, before the zero-row early
+ -- return in `executeImpl`, so an empty source table exercises it without any
+@@ -21,6 +21,8 @@ DROP NAMED COLLECTION IF EXISTS ai_remote_https;
+ DROP NAMED COLLECTION IF EXISTS ai_local_http;
+ DROP NAMED COLLECTION IF EXISTS ai_local_ip_http;
+ DROP NAMED COLLECTION IF EXISTS ai_embed_remote_http;
++DROP NAMED COLLECTION IF EXISTS ai_remote_http_allowed;
++DROP NAMED COLLECTION IF EXISTS ai_embed_remote_http_allowed;
  
-@@ -58,13 +59,19 @@ class FunctionAiEmbed final : public IFunction
+ CREATE NAMED COLLECTION ai_remote_http AS
+     provider = 'openai', endpoint = 'http://ai.example.com/v1/chat/completions', model = 'chat-model', api_key = 'fake-key';
+@@ -32,6 +34,10 @@ CREATE NAMED COLLECTION ai_local_ip_http AS
+     provider = 'openai', endpoint = 'http://127.0.0.1:1/v1/chat/completions', model = 'chat-model', api_key = 'fake-key';
+ CREATE NAMED COLLECTION ai_embed_remote_http AS
+     provider = 'openai', endpoint = 'http://ai.example.com/v1/embeddings', api_key = 'fake-key';
++CREATE NAMED COLLECTION ai_remote_http_allowed AS
++    provider = 'openai', endpoint = 'http://ai.example.com/v1/chat/completions', model = 'chat-model', api_key = 'fake-key', allow_insecure_endpoint = 1;
++CREATE NAMED COLLECTION ai_embed_remote_http_allowed AS
++    provider = 'openai', endpoint = 'http://ai.example.com/v1/embeddings', api_key = 'fake-key', allow_insecure_endpoint = 1;
  
-     static FunctionPtr create(ContextPtr context)
-     {
--        context->checkAccess(AccessType::aiEmbed);
-         return std::make_shared<FunctionAiEmbed>(context);
-     }
+ SELECT '-- Remote http endpoint is rejected by default';
+ SELECT aiGenerate(x, map('credentials', 'ai_remote_http')) FROM tab; -- { serverError BAD_ARGUMENTS }
+@@ -44,10 +50,14 @@ SELECT '-- Loopback http endpoint is allowed (localhost and 127.0.0.1)';
+ SELECT count() FROM (SELECT aiGenerate(x, map('credentials', 'ai_local_http')) AS r FROM tab);
+ SELECT count() FROM (SELECT aiGenerate(x, map('credentials', 'ai_local_ip_http')) AS r FROM tab);
  
--    explicit FunctionAiEmbed(ContextPtr context_) : context(context_) { FunctionBaseAI::throwIfNotAllowed(context); }
-+    explicit FunctionAiEmbed(ContextPtr context_) : context(context_), access_check(context_) {}
- 
-     [[nodiscard]] String getName() const override { return name; }
+-SELECT '-- Setting ai_function_allow_insecure_endpoint permits a remote http endpoint';
++SELECT '-- Collection key allow_insecure_endpoint permits a remote http endpoint';
++SELECT count() FROM (SELECT aiGenerate(x, map('credentials', 'ai_remote_http_allowed')) AS r FROM tab);
++SELECT count() FROM (SELECT aiEmbed(x, 'embed-model', map('credentials', 'ai_embed_remote_http_allowed')) AS r FROM tab);
 +
-+    void checkAccessOnBuild() const override
-+    {
-+        access_check.check(AccessType::aiEmbed);
-+        FunctionBaseAI::throwIfNotAllowed(context);
-+    }
-+
-     [[nodiscard]] bool isVariadic() const override { return true; }
-     [[nodiscard]] size_t getNumberOfArguments() const override { return 0; }
++SELECT '-- Query setting ai_function_allow_insecure_endpoint does not permit a remote http endpoint';
+ SET ai_function_allow_insecure_endpoint = 1;
+-SELECT count() FROM (SELECT aiGenerate(x, map('credentials', 'ai_remote_http')) AS r FROM tab);
+-SELECT count() FROM (SELECT aiEmbed(x, 'embed-model', map('credentials', 'ai_embed_remote_http')) AS r FROM tab);
++SELECT aiGenerate(x, map('credentials', 'ai_remote_http')) FROM tab; -- { serverError BAD_ARGUMENTS }
++SELECT aiEmbed(x, 'embed-model', map('credentials', 'ai_embed_remote_http')) FROM tab; -- { serverError BAD_ARGUMENTS }
+ SET ai_function_allow_insecure_endpoint = 0;
  
-@@ -207,6 +214,7 @@ class FunctionAiEmbed final : public IFunction
-     static constexpr size_t model_arg_index = 1;
- 
-     ContextPtr context;
-+    FunctionAccessCheck access_check;
-     [[nodiscard]] ContextPtr getContext() const { return context; }
- };
- 
+ -- =============================================================================
+@@ -59,4 +69,6 @@ DROP NAMED COLLECTION ai_remote_https;
+ DROP NAMED COLLECTION ai_local_http;
+ DROP NAMED COLLECTION ai_local_ip_http;
+ DROP NAMED COLLECTION ai_embed_remote_http;
++DROP NAMED COLLECTION ai_remote_http_allowed;
++DROP NAMED COLLECTION ai_embed_remote_http_allowed;
+ DROP TABLE tab;
 ```
 
-**File**: `src/Functions/aiExtract.cpp` (modified, +1/-2)
+**File**: `tests/queries/0_stateless/04628_ai_functions_compatibility_defaults.reference` (modified, +3/-4)
 ```diff
-@@ -25,11 +25,10 @@ class FunctionAiExtract final : public FunctionBaseAI
- public:
-     static constexpr auto name = "aiExtract";
- 
--    explicit FunctionAiExtract(ContextPtr context_) : FunctionBaseAI(context_) {}
-+    explicit FunctionAiExtract(ContextPtr context_) : FunctionBaseAI(context_, AccessType::aiExtract) {}
- 
-     static FunctionPtr create(ContextPtr context_)
-     {
--        context_->checkAccess(AccessType::aiExtract);
-         return std::make_shared<FunctionAiExtract>(context_);
-     }
- 
-```
-
-**File**: `src/Functions/aiFilter.cpp` (modified, +1/-2)
-```diff
-@@ -28,11 +28,10 @@ class FunctionAiFilter final : public FunctionBaseAI
- public:
-     static constexpr auto name = "aiFilter";
- 
--    explicit FunctionAiFilter(ContextPtr context_) : FunctionBaseAI(context_) {}
-+    explicit FunctionAiFilter(ContextPtr context_) : FunctionBaseAI(context_, AccessType::aiFilter) {}
- 
-     static FunctionPtr create(ContextPtr context_)
-     {
--        context_->checkAccess(AccessType::aiFilter);
-         return std::make_shared<FunctionAiFilter>(context_);
-     }
- 
-```
-
-**File**: `src/Functions/aiGenerate.cpp` (modified, +1/-2)
-```diff
-@@ -21,11 +21,10 @@ class FunctionAiGenerate final : public FunctionBaseAI
- public:
-     static constexpr auto name = "aiGenerate";
- 
--    explicit FunctionAiGenerate(ContextPtr context_) : FunctionBaseAI(context_) {}
-+    explicit FunctionAiGenerate(ContextPtr context_) : FunctionBaseAI(context_, AccessType::aiGenerate) {}
- 
-     static FunctionPtr create(ContextPtr context_)
-     {
--        context_->checkAccess(AccessType::aiGenerate);
-         return std::make_shared<FunctionAiGenerate>(context_);
-     }
- 
-```
-
-**File**: `src/Functions/aiRedact.cpp` (modified, +1/-2)
-```diff
-@@ -35,11 +35,10 @@ class FunctionAiRedact final : public FunctionBaseAI
- public:
-     static constexpr auto name = "aiRedact";
- 
--    explicit FunctionAiRedact(ContextPtr context_) : FunctionBaseAI(context_) {}
-+    explicit FunctionAiRedact(ContextPtr context_) : FunctionBaseAI(context_, AccessType::aiRedact) {}
- 
-     static FunctionPtr create(ContextPtr context_)
-     {
--        context_->checkAccess(AccessType::aiRedact);
-         return std::make_shared<FunctionAiRedact>(context_);
-     }
- 
-```
-
-**File**: `src/Functions/aiSimilarity.cpp` (modified, +10/-2)
-```diff
-@@ -3,6 +3,7 @@
- #include <Functions/FunctionFactory.h>
- #include <Functions/FunctionHelpers.h>
- #include <Functions/FunctionBaseAI.h>
-+#include <Functions/FunctionAccessCheck.h>
- #include <Functions/AI/IAIProvider.h>
- #include <Functions/AI/AIQuotaTracker.h>
- 
-@@ -83,13 +84,19 @@ class FunctionAiSimilarity final : public IFunction
- 
-     static FunctionPtr create(ContextPtr context)
-     {
--        context->checkAccess(AccessType::aiSimilarity);
-         return std::make_shared<FunctionAiSimilarity>(context);
-     }
- 
--    explicit FunctionAiSimilarity(ContextPtr context_) : context(context_) { FunctionBaseAI::throwIfNotAllowed(context); }
-+    explicit FunctionAiSimilarity(ContextPtr context_) : context(context_), access_check(context_) {}
- 
-     [[nodiscard]] String getName() const override { return name; }
-+
-+    void checkAccessOnBuild() const override
-+    {
-+        access_check.check(AccessType::aiSimilarity);
-+        FunctionBaseAI::throwIfNotAllowed(context);
-+    }
-+
-     [[nodiscard]] bool isVariadic() const override { return true; }
-     [[nodiscard]] size_t getNumberOfArguments() const override { return 0; }
- 
-@@ -254,6 +261,7 @@ class FunctionAiSimilarity final : public IFunction
-     static constexpr size_t model_arg_index = 2;
- 
-     ContextPtr context;
-+    FunctionAccessCheck access_check;
-     [[nodiscard]] ContextPtr getContext() const { return context; }
- };
- 
+@@ -1,7 +1,6 @@
+ -- Current defaults
+-false	0	3	8
++0	3	8
+ -- compatibility = 26.9 keeps the current defaults, which 26.8 already has
+-false	0	3	8
++0	3	8
+ -- compatibility = 26.6 restores the legacy defaults
+-true	0	0	1
+-0
++0	0	1
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #139673** (2026-12-10): Backport #116613 to 26.8: Fix rejection of interval constants in window frame offsets (@robot-clickhouse-ci-2)
-- **PR #139654** (2026-12-10): Backport #116613 to 26.10: Fix rejection of interval constants in window frame offsets (@robot-ch-test-poll)
-- **PR #139637** (2026-12-10): Backport #116613 to 26.11: Fix rejection of interval constants in window frame offsets (@robot-ch-test-poll3)
-- **PR #139633** (2026-12-10): Do not allocate a callback on the heap for every JSON value read with input_format_json_empty_as_default (@groeneai)
-- **PR #139630** (closed): Cherry pick #138699 to 26.9: Do not keep primary key conditions at the end of PREWHERE after a range on an earlier key column (@robot-ch-test-poll3)
-- **PR #139629** (closed): Cherry pick #138699 to 26.8: Do not keep primary key conditions at the end of PREWHERE after a range on an earlier key column (@robot-ch-test-poll3)
+- **PR #140569** (2026-12-12): Backport #140066 to 26.8: distroless: bump base pin to fix glibc CVE-2026-136270 (@robot-ch-test-poll2)
+- **PR #140549** (2026-12-12): Backport #139264 to 26.11: Do not print hidden named collection values in AI function errors (@robot-ch-test-poll)
+- **PR #140545** (2026-12-12): Backport #139264 to 26.8: Do not print hidden named collection values in AI function errors (@robot-ch-test-poll)
+- **PR #140524** (2026-12-12): Cherry pick #131080 to 26.11: Authorize nested Buffer flushes as the originating user (@robot-clickhouse-ci-1)
+- **PR #140523** (2026-12-12): Cherry pick #131080 to 26.10: Authorize nested Buffer flushes as the originating user (@robot-clickhouse-ci-1)
+- **PR #140522** (2026-12-12): Cherry pick #131080 to 26.9: Authorize nested Buffer flushes as the originating user (@robot-clickhouse-ci-1)
 
 ---
 
@@ -1845,33 +1870,31 @@ Check privileges of AI functions when they are built, not in their creators
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in 05025_time_series_recent_samples_dedup.sql
+## X. flaky test_keeper_restore_from_snapshot: wait for Keeper readiness in the fixtur
 
 **RULE**:
-When implementing operations in `tests/queries/0_stateless/05025_time_series_recent_samples_dedup.sql`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/integration/test_keeper_restore_from_snapshot/test.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `33e164b0`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ed59d498`: flaky test_keeper_restore_from_snapshot: wait for Keeper readiness in the fixtures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/queries/0_stateless/05025_time_series_recent_samples_dedup.sql`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/integration/test_keeper_restore_from_snapshot/test.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
--- The TTL is 70 years: the fixed timestamps of 2026 below (byte-identical blocks are needed for dedup) stay inside the TTL window
--- (until 2095) at any current time the tests run with.
-SETTINGS recent_samples_ttl_seconds = 2207520000
+        keeper_utils.wait_nodes(cluster, [node1, node2, node3])
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-SETTINGS recent_samples_ttl_seconds = 315360000
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `33e164b0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ed59d498` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T09:29:37.152Z",
+  "last_updated": "2026-12-12T09:43:01.103Z",
   "total_verified_learnings": 9297,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34528,
+  "total_items": 34535,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112670,10 +112670,10 @@
       "relative_path": "08_VERIFICATION/clickhouse-clickhouse-verification-protocol-empirical-defect-shield-for-clickhou.md",
       "title": "Verification Protocol: Empirical Defect Shield for ClickHouse/ClickHouse",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "33e164b0",
-      "content_hash": "1adfa295088a1f47e6b8b882b914cdb5d25439b9470628c80d889915c29004c9",
+      "source_version": "678b82ca",
+      "content_hash": "a1bc48165138836742d27ecab99bf19a3b4218ff664d39363c141e3450c6e647",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T06:38:50.902Z"
+      "persisted_at": "2026-12-12T09:42:50.469Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants",
@@ -218844,8 +218844,8 @@
       "slug": "prometheus-prometheus",
       "platform": "github",
       "source_url": "https://github.com/prometheus/prometheus",
-      "source_version": "bbec65ff",
-      "content_hash": "a4d061010000f20ab84afa990f9264befb441282f0266e774fd75147fcbbe221",
+      "source_version": "d1b193ef",
+      "content_hash": "327c066ccabdd5ef0c480d5811d7117ea279ba12184cddc238fdf8eabd601f92",
       "dossier_path": "07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
       "promoted_rules": [
@@ -218958,6 +218958,11 @@
           "number": 13373,
           "title": "distinguish wl.CorruptionErr from chunk.CorruptionErr more clearly",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13531,
+          "title": "update module golang.org/x/net to v0.64.0 [security]",
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218965,7 +218970,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T02:23:16.013Z",
+      "verified_at": "2026-12-12T09:42:43.636Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219019,10 +219024,10 @@
       "relative_path": "08_VERIFICATION/prometheus-prometheus-verification-protocol-empirical-defect-shield-for-promethe.md",
       "title": "Verification Protocol: Empirical Defect Shield for prometheus/prometheus",
       "repository": "prometheus/prometheus",
-      "source_version": "bbec65ff",
-      "content_hash": "27b5e9926688962fa3893ee7aeea5b15bf9f05971bbec5a0c6005d2ac3383028",
+      "source_version": "d1b193ef",
+      "content_hash": "f07793c151f522c59ede86d8593ff8c6c1d26d49bc6c958118931a99369ccb52",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T02:23:17.547Z"
+      "persisted_at": "2026-12-12T09:42:44.729Z"
     },
     "learn-github-lancedb-lancedb": {
       "learning_id": "learn-github-lancedb-lancedb",
@@ -229391,8 +229396,8 @@
       "slug": "domcyrus-rustnet",
       "platform": "github",
       "source_url": "https://github.com/domcyrus/rustnet",
-      "source_version": "f1323472",
-      "content_hash": "eca99fc6682c72fec066f81587e2a22c47875cea0e5358919e566f73b7d9f8dc",
+      "source_version": "2bb04ec2",
+      "content_hash": "3b1a5539fa9ebd8ab3589b156cc4662a086e5f5303105103fe95418193ee4f84",
       "dossier_path": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "promoted_rules": [
@@ -229470,6 +229475,11 @@
           "number": 13256,
           "title": "update yanked serde crates to 1.0.230",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13660,
+          "title": "dpi,findings,ui): expand TLS cryptographic inspection, PQC key exchange, and sec",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229477,7 +229487,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T02:23:18.933Z",
+      "verified_at": "2026-12-12T09:42:35.977Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229519,10 +229529,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-product-intelligence-domcyrus-rustnet-core-invariants.md",
       "title": "Product Intelligence: domcyrus/rustnet Core Invariants",
       "repository": "domcyrus/rustnet",
-      "source_version": "f1323472",
-      "content_hash": "66217168c79e8a4360e00d1d176c56cdbe3f735df07e4da0f70ac5a110269044",
+      "source_version": "2bb04ec2",
+      "content_hash": "f7281a9a7d1e9a9fd232d85b9afddf96b98a0d6b23df7740bf7f6b00fc9b22ba",
       "domain_letter": "B",
-      "persisted_at": "2026-12-10T02:23:19.830Z"
+      "persisted_at": "2026-12-12T09:42:36.856Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet",
@@ -229531,10 +229541,10 @@
       "relative_path": "08_VERIFICATION/domcyrus-rustnet-verification-protocol-empirical-defect-shield-for-domcyrus-rust.md",
       "title": "Verification Protocol: Empirical Defect Shield for domcyrus/rustnet",
       "repository": "domcyrus/rustnet",
-      "source_version": "f1323472",
-      "content_hash": "d38efa8807c61c014210125b72010d755335562f3d50d28341dc7dd87b7f9086",
+      "source_version": "2bb04ec2",
+      "content_hash": "f41a611bb7df86440bc7e2a02ff1328a59a38eb934618e5396fb9e7f96fa9d68",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T02:23:20.069Z"
+      "persisted_at": "2026-12-12T09:42:37.102Z"
     },
     "learn-github-aws-amplify-amplify-js": {
       "learning_id": "learn-github-aws-amplify-amplify-js",
@@ -229657,9 +229667,9 @@
       "title": "Product Intelligence: domcyrus-rustnet-learnings Core Invariants",
       "repository": "domcyrus-rustnet-learnings",
       "source_version": "HEAD",
-      "content_hash": "195d7093a343508652b24bc83ae1c5ba6f627666a2ba0db96538f8b4484fd853",
+      "content_hash": "8987ee43aeb76155f1bf5d150162c00eb9775a649cf0181f80fbe8e356eb9afa",
       "domain_letter": "B",
-      "persisted_at": "2026-12-10T02:23:37.652Z"
+      "persisted_at": "2026-12-12T09:42:58.134Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet-learnings",
@@ -229669,9 +229679,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for domcyrus-rustnet-learnings",
       "repository": "domcyrus-rustnet-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc4b9d801f9fdb5f1fe2fe52be20ddb6affdabc541dfcfe44877f6016b900f5e",
+      "content_hash": "fd03a80f4a25fb4fcc214c2143d73fcafd7619d13d26aa0ae3a22a43741f92f6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T02:23:37.877Z"
+      "persisted_at": "2026-12-12T09:42:58.428Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mixtral-8x7b-instruct-v0-1-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mixtral-8x7b-instruct-v0-1-learning",
@@ -236085,8 +236095,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "4690d0a1",
-      "content_hash": "b0e54f7e9253dc08b551d009188419d2ec6872c6affef5752a1877783d4fe138",
+      "source_version": "234e26b3",
+      "content_hash": "a1a59d4f30ed9a5f6f9a4da85eeba3f286dbe880854dc453cd17c69d4a50acf3",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -236629,6 +236639,11 @@
           "number": 13578,
           "title": "Draft NUC 200 Throw Expressions",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13662,
+          "title": "Draft NUC 201 Property Picks",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236636,7 +236651,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T01:22:52.822Z",
+      "verified_at": "2026-12-12T09:42:51.045Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236678,10 +236693,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "4690d0a1",
-      "content_hash": "93f46e0d5808ab1acfeef9a5f987dc6f59f1cd9196e6799c1c7c54388080ecd2",
+      "source_version": "234e26b3",
+      "content_hash": "7ca304aec522191e25af821cf964a7777f4810873aac21b1e249aec912334b37",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T01:22:53.689Z"
+      "persisted_at": "2026-12-12T09:42:51.958Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -236690,10 +236705,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "4690d0a1",
-      "content_hash": "662cca995132806de1a70123cfc797cfcccac2bbaac38c83e88c0049025367db",
+      "source_version": "234e26b3",
+      "content_hash": "fae15312134674c30331b0600e740232ef14f96980bb663ecdbc2b5e63515a2a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T01:22:53.935Z"
+      "persisted_at": "2026-12-12T09:42:52.193Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -241448,7 +241463,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/jialinyyzz/humanizer",
       "source_version": "hf-jialinyyzz-humanizer",
-      "content_hash": "b1fc7e37cd63857c62867c7c22eef7356d1ef4621fa1131d77a0afec971dfdd9",
+      "content_hash": "284c8bfa4a0392835532ee6c28e78c1ee7b6338c60b4a0ae40d0b03fa1405000",
       "dossier_path": "07_PROJECT_LEARNING/hf-jialinyyzz-humanizer-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-jialinyyzz-humanizer-learnings.md",
       "promoted_rules": [],
@@ -241457,7 +241472,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T07:50:08.434Z",
+      "verified_at": "2026-12-12T09:42:33.370Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241474,9 +241489,9 @@
       "title": "Research & Knowledge Intelligence: jialinyyzz/humanizer Core Invariants",
       "repository": "jialinyyzz/humanizer",
       "source_version": "hf-jialinyyzz-humanizer",
-      "content_hash": "9de7a0ca9487ef38df084e4e69c33ee5444027b5071320ef810d46253f940f4c",
+      "content_hash": "1022528f72cfd4c96c8dc2cfd2adc5636629a1296517dc6782f24b1d763ed413",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T07:50:09.113Z"
+      "persisted_at": "2026-12-12T09:42:33.973Z"
     },
     "learn-github-astral-sh-ruff": {
       "learning_id": "learn-github-astral-sh-ruff",
@@ -241756,9 +241771,9 @@
       "title": "Research & Knowledge Intelligence: hf-jialinyyzz-humanizer-learnings Core Invariants",
       "repository": "hf-jialinyyzz-humanizer-learnings",
       "source_version": "HEAD",
-      "content_hash": "775a245c33d9dd2554aee8c579537cb490437bfe145d7912bafab4ce99569049",
+      "content_hash": "193b198270d36abcaa2c9de89a051568ee040e27b9adf618c244f34848bc5229",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T07:50:20.654Z"
+      "persisted_at": "2026-12-12T09:42:59.062Z"
     },
     "candidate_directive-ios-convert-degradationpreference-between-its-name-and-the-enum": {
       "item_id": "candidate_directive-ios-convert-degradationpreference-between-its-name-and-the-enum",
@@ -249546,8 +249561,8 @@
       "slug": "clickhouse-clickhouse",
       "platform": "github",
       "source_url": "https://github.com/ClickHouse/ClickHouse",
-      "source_version": "33e164b0",
-      "content_hash": "ecbb7ec6177948e4a4e401b8f6b64b6073d92eeb6413c4c956c9f3acb00edc67",
+      "source_version": "678b82ca",
+      "content_hash": "698bed4917a02be2d343ad254ae5484804a9d8a9a9ed2d39343ccd989d41ed9f",
       "dossier_path": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "promoted_rules": [
@@ -249665,6 +249680,11 @@
           "number": 13292,
           "title": "Empirical Invariant Guard in 05025_time_series_recent_samples_dedup.sql",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13661,
+          "title": "flaky test_keeper_restore_from_snapshot: wait for Keeper readiness in the fixtur",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249672,7 +249692,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T06:38:49.599Z",
+      "verified_at": "2026-12-12T09:42:49.298Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -273306,9 +273326,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for prometheus-prometheus-learnings",
       "repository": "prometheus-prometheus-learnings",
       "source_version": "HEAD",
-      "content_hash": "aff6fe72689dccaf71b841d78907e593d8dd523190567b043e9a3ddba07829a2",
+      "content_hash": "d11e15d0ce668f15f7d074159f665dafcf67c21028d6e0a2b466b451306fefcc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T02:23:28.784Z"
+      "persisted_at": "2026-12-12T09:43:01.103Z"
     },
     "learn-github-stakater-reloader": {
       "learning_id": "learn-github-stakater-reloader",
@@ -312026,10 +312046,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-prometheus-prometheus-technical-construction-intelligence-prometheus-prometheus-.md",
       "title": "Technical Construction Intelligence: prometheus/prometheus Core Invariants",
       "repository": "prometheus/prometheus",
-      "source_version": "bbec65ff",
-      "content_hash": "6784612a1e359ab37fedd00a0edb1f2d4c72eec7cffd77f60774052195b2c9d6",
+      "source_version": "d1b193ef",
+      "content_hash": "658ff9049e0b12273c304bb858c296f5a52bace0a822857cfc210cc027ef8b88",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T02:23:17.190Z"
+      "persisted_at": "2026-12-12T09:42:44.481Z"
     },
     "candidate_directive-hybrid-linear-quadratic-attention-state-retention-invariant": {
       "item_id": "candidate_directive-hybrid-linear-quadratic-attention-state-retention-invariant",
@@ -312099,9 +312119,9 @@
       "title": "Technical Construction Intelligence: prometheus-prometheus-learnings Core Invariants",
       "repository": "prometheus-prometheus-learnings",
       "source_version": "HEAD",
-      "content_hash": "ca1d08a87a7a46735c6376a127b7e63af3d7b3c5564249176e51724bf8c8c6b5",
+      "content_hash": "522175f59ad2736873a183cbeb71ceb19cd05d739782181f4d15c0583f776c02",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T02:23:28.488Z"
+      "persisted_at": "2026-12-12T09:43:00.840Z"
     },
     "learn-huggingface-reson8-rumble-2-flash": {
       "learning_id": "learn-huggingface-reson8-rumble-2-flash",
@@ -346505,10 +346525,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-architecture-intelligence-clickhouse-clickhouse-core-invar.md",
       "title": "Architecture Intelligence: ClickHouse/ClickHouse Core Invariants",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "33e164b0",
-      "content_hash": "129df934c1f276f28a9b02bce9f052d56e8bca87e8181bdb1949d172e7bb0b40",
+      "source_version": "678b82ca",
+      "content_hash": "75b2117f44c93a21dfe6daa3c705235d3770dfce4626a03495c7f8bc4db4028e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T06:38:50.628Z"
+      "persisted_at": "2026-12-12T09:42:50.210Z"
     },
     "candidate_directive-core-report-missing-split-zip-parts-clearly": {
       "item_id": "candidate_directive-core-report-missing-split-zip-parts-clearly",
@@ -476639,27 +476659,27 @@
       "learning_id": "rule-13531",
       "category": "ENGINEERING_PATTERN",
       "rule_number": 13531,
-      "title": "Update module golang.org/x/net to v0.64.0 [SECURITY]",
-      "source_url": "https://github.com/trufflesecurity/trufflehog",
-      "source_version": "0818c00e",
+      "title": "update module golang.org/x/net to v0.64.0 [security]",
+      "source_url": "https://github.com/prometheus/prometheus",
+      "source_version": "d1b193ef",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-11T17:25:36.859Z"
+      "verified_at": "2026-12-12T09:42:43.636Z"
     },
     "candidate_directive-update-module-golang-org-x-net-to-v0-64-0-security": {
       "item_id": "candidate_directive-update-module-golang-org-x-net-to-v0-64-0-security",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-CEGE-update-module-golang-org-x-net-to-v0-64-0-security.md",
-      "title": "Update module golang.org/x/net to v0.64.0 [SECURITY]",
-      "repository": "trufflesecurity-trufflehog-learnings",
-      "source_version": "HEAD",
-      "content_hash": "861f011dfad1fa5a8f9434ae1e34dd3b2765cd40934a2863fbd34f3a0f3e578c",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-11T17:26:19.706Z"
+      "relative_path": "11_INBOX/candidate-directives/CD-82KM-update-module-golang-org-x-net-to-v0-64-0-security.md",
+      "title": "update module golang.org/x/net to v0.64.0 [security]",
+      "repository": "prometheus/prometheus",
+      "source_version": "d1b193ef",
+      "content_hash": "6326631008deb8af6c8371e5e6f8d03b06ced946abb0410b8defcf94a3b2bb8a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T09:42:44.237Z"
     },
     "candidate_directive-docs-bring-back-the-stream-sponsor": {
       "item_id": "candidate_directive-docs-bring-back-the-stream-sponsor",
@@ -482025,6 +482045,96 @@
       "content_hash": "eae2f47fcf97433a7e7b9c15d8ed963d2bd1599819168efcbae67b66581a722a",
       "domain_letter": "K",
       "persisted_at": "2026-12-12T09:29:03.443Z"
+    },
+    "rule-13660": {
+      "learning_id": "rule-13660",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13660,
+      "title": "dpi,findings,ui): expand TLS cryptographic inspection, PQC key exchange, and sec",
+      "source_url": "https://github.com/domcyrus/rustnet",
+      "source_version": "2bb04ec2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T09:42:35.977Z"
+    },
+    "candidate_directive-dpi-findings-ui-expand-tls-cryptographic-inspection-pqc-key-exchange-and-sec": {
+      "item_id": "candidate_directive-dpi-findings-ui-expand-tls-cryptographic-inspection-pqc-key-exchange-and-sec",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8D3I-dpi-findings-ui-expand-tls-cryptographic-inspection-pqc-key-exchange-and-sec.md",
+      "title": "dpi,findings,ui): expand TLS cryptographic inspection, PQC key exchange, and sec",
+      "repository": "domcyrus-rustnet-learnings",
+      "source_version": "HEAD",
+      "content_hash": "66c17675ff6024124c4c65530389b6ff2a866befab3b69ebe545b82bc6b2cff5",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-12T09:42:57.878Z"
+    },
+    "rule-13661": {
+      "learning_id": "rule-13661",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13661,
+      "title": "flaky test_keeper_restore_from_snapshot: wait for Keeper readiness in the fixtur",
+      "source_url": "https://github.com/ClickHouse/ClickHouse",
+      "source_version": "678b82ca",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T09:42:49.298Z"
+    },
+    "candidate_directive-flaky-test_keeper_restore_from_snapshot-wait-for-keeper-readiness-in-the-fixtur": {
+      "item_id": "candidate_directive-flaky-test_keeper_restore_from_snapshot-wait-for-keeper-readiness-in-the-fixtur",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-86Z4-flaky-test_keeper_restore_from_snapshot-wait-for-keeper-readiness-in-the-fixtur.md",
+      "title": "flaky test_keeper_restore_from_snapshot: wait for Keeper readiness in the fixtur",
+      "repository": "ClickHouse/ClickHouse",
+      "source_version": "678b82ca",
+      "content_hash": "4055f332157b7fe777fd099e0f3d28dacdbd406c1006342c3ede8c63a2dc68d8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T09:42:49.943Z"
+    },
+    "rule-13662": {
+      "learning_id": "rule-13662",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13662,
+      "title": "Draft NUC 201 Property Picks",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "234e26b3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T09:42:51.045Z"
+    },
+    "candidate_directive-draft-nuc-201-property-picks": {
+      "item_id": "candidate_directive-draft-nuc-201-property-picks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-88AB-draft-nuc-201-property-picks.md",
+      "title": "Draft NUC 201 Property Picks",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "234e26b3",
+      "content_hash": "2113df5e1ac631a6e691eee786b64cb3edf865f9919d5a13575deaaeb364aaae",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T09:42:51.636Z"
+    },
+    "candidate_directive-deps-update-module-golang-org-x-net-to-v0-64-0-security": {
+      "item_id": "candidate_directive-deps-update-module-golang-org-x-net-to-v0-64-0-security",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8F6U-deps-update-module-golang-org-x-net-to-v0-64-0-security.md",
+      "title": "deps): update module golang.org/x/net to v0.64.0 [security]",
+      "repository": "prometheus-prometheus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2f1c46d1f8ee3cda3442de2c67ee84c171807235981558d4d0b1c638feff0674",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T09:43:00.589Z"
     }
   },
   "ai-builder-brain": {

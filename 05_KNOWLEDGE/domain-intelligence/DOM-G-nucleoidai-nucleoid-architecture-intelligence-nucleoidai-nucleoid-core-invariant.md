@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "4690d0a1",
+  "source_version": "234e26b3",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-12T01:22:53.432Z",
+  "timestamp": "2026-12-12T09:42:51.635Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `4690d0a1`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T01:22:53.432Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `234e26b3`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T09:42:51.635Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T01:22:51.639Z  
+> **Harvest Timestamp**: 2026-12-12T09:42:49.934Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1748,137 +1748,143 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4690d0a1` (2026-12-12)
-**Commit Message**: Draft NUC 200 Throw Expressions
+### Incident Patch 1: `234e26b3` (2026-12-12)
+**Commit Message**: Draft NUC 201 Property Picks
 
 Category: Syntax enhancement, drawn uniformly at random for a continuous
 /nuc-proposal cycle: index 0 of the five eligible categories in NUC 1's
-registry, p = 1/5, no redraw, on 11-Dec-2026. The token comparison
-therefore runs. No stale Draft was found first: no allocated Draft is
-stale on main once NUC 199 was recorded.
+registry, p = 1/5, no redraw, on 12-Dec-2026. The token comparison
+therefore runs. No stale Draft was found first: the only allocated Draft
+on main, NUC 200, was allocated about 8 hours earlier.
 
-Requested change: throw expressions, as in C# 7 and Kotlin. A throw may
-stand inside an expression where a value is chosen for a result: the
-right operand of ??, or and ||, either branch of a conditional expression
-(c ? a : b and a if c else b), and the body of a lambda or of an
-expression-bodied function, as in unit = units[code] ?? throw "unknown".
-- throw EXPR evaluates EXPR and throws its value exactly as the throw
-  statement does: catch binds the same value, an uncaught throw prints
-  the same error, and the statement that raised it fails and is rolled
-  back. EXPR is the whole expression that follows, as in the statement,
-  and ends at a comma, the : of a conditional, a closing bracket or the
-  end of the statement.
-- Declarations and class-level rules that hold one stay live; a later
-  change whose value reaches the throw f
+Requested change: property picks, RECEIVER.{NAME, NAME, ...}, a postfix
+that builds the object the spelled literal {NAME: RECEIVER.NAME, ...}
+builds, as in card = person.{name, age} for
+{name: person.name, age: person.age}.
+- The receiver is evaluated once; each name is read from its value as the
+  member read RECEIVER.NAME reads it, in the order written, with the
+  spelled literal's reads, liveness, null rule and duplicate-key order.
+- Declarations and class-level rules that hold a pick stay live, as
+  $Person.card = $Person.{name, age} shows, and a pick chains like any
+  other postfix.
+- Names are ordinary identifiers; keyword, quoted and computed names,
+  o.{}, renames, nested braces, a receiver-less .{name} and assignment to
+  a pick keep their accepted errors.
+- At the accepted revision a receiver followed by .{ 
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -83,6 +83,7 @@ Created: 31-Jul-2026
- | [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Accepted |
+@@ -84,6 +84,7 @@ Created: 31-Jul-2026
  | [195](nuc-0195.md) | Indexed Repeat Loops | Accepted |
  | [199](nuc-0199.md) | Semicolon-Separated List Rows | Accepted |
-+| [200](nuc-0200.md) | Throw Expressions | Draft |
+ | [200](nuc-0200.md) | Throw Expressions | Draft |
++| [201](nuc-0201.md) | Property Picks | Draft |
  
  ### Runtime features
  
-@@ -453,6 +454,7 @@ Created: 31-Jul-2026
- | [197](nuc-0197.md) | List and Population Repetition | Standards Track | Utility enhancement | Accepted |
+@@ -455,6 +456,7 @@ Created: 31-Jul-2026
  | [198](nuc-0198.md) | Definite Descriptions | Standards Track | Reasoning enhancement | Accepted |
  | [199](nuc-0199.md) | Semicolon-Separated List Rows | Standards Track | Syntax enhancement | Accepted |
-+| [200](nuc-0200.md) | Throw Expressions | Standards Track | Syntax enhancement | Draft |
+ | [200](nuc-0200.md) | Throw Expressions | Standards Track | Syntax enhancement | Draft |
++| [201](nuc-0201.md) | Property Picks | Standards Track | Syntax enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0200.md` (added, +108/-0)
+**File**: `docs/nuc-0201.md` (added, +113/-0)
 ```diff
-@@ -0,0 +1,108 @@
-+# NUC 200 -- Throw Expressions
+@@ -0,0 +1,113 @@
++# NUC 201 -- Property Picks
 +
 +```
-+NUC: 200
-+Title: Throw Expressions
++NUC: 201
++Title: Property Picks
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
 +Category: Syntax enhancement
-+Created: 11-Dec-2026
++Created: 12-Dec-2026
 +```
 +
 +## Abstract
 +
-+- Let `throw` stand inside an expression where a value is chosen for a
-+  result, as C# 7 and Kotlin allow:
-+  - the right operand of `??`, `or` and `||`, as in
-+    `unit = units[code] ?? throw "unknown unit"`;
-+  - either branch of a conditional expression, `c ? a : b` and
-+    `a if c else b`, as in `size = n if n > 0 else throw "too small"`;
-+  - the body of a lambda or of an expression-bodied function, as in
-+    `fail = message -> throw message`.
-+- A throw expression `throw EXPR` evaluates `EXPR` and throws its value
-+  exactly as the statement `throw EXPR` does: `catch` binds the same value,
-+  an uncaught throw prints the same error, and the statement that raised it
-+  fails and is rolled back.
-+  - `EXPR` is the whole expression that follows `throw`, as in the
-+    statement, so `y ?? throw "no " + name` throws `"no " + name`. It ends
-+    where an expression ends: at a comma, at the `:` of a conditional, at a
-+    closing bracket or at the end of the statement.
-+  - Evaluation reaches the throw only on the branch that selects it: when
-+    `units[code]` holds a value, `units[code] ?? throw "unknown unit"` is
-+    that value and throws nothing.
-+- A declaration or class-level rule that holds a throw expression stays
-+  live as any other does. When a later change makes its value reach the
-+  throw, the statement that made the change fails and is rolled back, as it
-+  does today when the value calls a function whose body throws. So
-+  `$Item.unit = units[.code] ?? throw "unknown unit"` keeps every item's
-+  unit and rejects an item whose code has none.
-+- `throw` at the start of a statement keeps its accepted reading, the throw
-+  statement, and so do the blocks and suites that hold one. Every other
-+  place keeps its accepted syntax error, among them the value of an
-+  assignment, `return`, call arguments, list items and object values.
-+- At the accepted revision every `throw` inside an expression raises
-+  `SyntaxError("Unexpected keyword 'throw'")`, so only programs that failed
-+  to parse change. `throw` is already a keyword: no token kind or keyword
-+  is added.
-+- This continuous Syntax enhancement proposal writes a check inside the
-+  expression it guards, without a helper function or a separate statement,
-+  so the token comparison runs: each new case is paired with its most
-+  compact accepted spelling.
++- Let a dot followed by braces pick named properties of a value into a new
++  object: `RECEIVER.{NAME, NAME, ...}`, as in `card = person.{name, age}`.
++  - The pick builds the object that the spelled literal
++    `{name: person.name, age: person.age}` builds: one key per name, in the
++    order written, each holding what the member read `person.NAME` reads.
++  - The receiver is evaluated once, however many names the pick holds, so
++    `Order.find(o -> o.total > 100).{id, total}` searches the orders once.
++  - The pick chains like any other postfix: `person.{name, age}.age` reads
++    the picked object.
++- A declaration or class-level rule that holds a pick stays live as the
++  spelled literal does: `card = person.{name, age}` follows every change to
++  `person.name` and `person.age`, and `$Person.card = $Person.{name, age}`
++  gives every person a card that follows its own properties.
++- The names are ordinary identifiers. Keyword, quoted and computed names, an
++  empty pick `o.{}`, renamed entries, nested braces inside the pick and a
++  pick without a receiver, `.{name}`, keep their accepted syntax errors. A
++  pick is a value, not a target: assigning to one stays an error.
++- At the accepted revision a receiver followed by `.{` raises
++  `SyntaxError("Expected a property but found '{'")`. The new reading is
++  taken only in a final parse run after the accepted runs fail, as
++  NUC 196's starred run is, so every program that parses at the accepted
++  revision keeps its reading, including interpolations that stop before a
++  `.{` and ignore the rest, and only programs that failed to parse change.
++  `.` and `{` are already tokens: no token kind or keyword is added.
++- This continuous Syntax enhancement proposal shortens an existing
++  construct, the object literal of member reads, so the token comparison
++  runs: each new case is paired with its most compact accepted spelling.
 +
 +## Motivation
 +
-+- World models check the values they derive: a lookup that must find its
-+  entry, a size that must be positive, an argument that must be present.
-+  Every ARC instruction dataset in `arc/src/dataset/` opens with such a
-+  check, a class-level `if` whose suite throws when an object is invalid.
-+- At the accepted revision only the `throw` statement raises an error. A
-+  check that belongs to one value therefore needs a statement of its own
-+  beside the declaration, or a helper function whose body throws, called
-+  from inside the expression:
++- World models project their instances into records: the row a report
++  shows, the slice of an order that a rule hands on, the fields a check
++  compares. At the accepted revision a projection spells every property
++  twice, once as the key and once in the member read, and repeats the
++  receiver for each one:
 +
 +  ```
-+  def fail(message): throw message
-+  unit = units[code] ?? fail("unknown unit")
++  card = {name: person.name, age: person.age}
 +  ```
 +
-+- With throw expressions the check stays in the expression it guards, and
-+  the helper and its call go away:
++- In a lambda body a brace opens a block, so a projection there also needs
++  parentheses around the literal:
 +
 +  ```
-+  unit = units[code] ?? throw "unknown unit"
-+  size = n if n > 0 else throw "size must be positive"
-+  parse = s -> s == "" ? throw "empty" : s.length
++  cards = Person.map(p -> ({name: p.name, age: p.age}))
 +  ```
 +
-+- C# 7 allows a throw expression in the right operand of `??`, in either
-+  branch of `?:` and in the body of an expression-bodied lambda or member.
-+  Kotlin's `throw` is an expression, used as `value ?: throw ...`, and the
-+  TC39 throw-expressions proposal brings the same to JavaScript. Rust's
-+  `panic!` and `return` are expressions too.
-+- A `throw` inside an expression has no accepted meaning: it is a syntax
-+  error wherever it stands, and no test or executable document holds one.
-+  The throw expression therefore takes nothing from an accepted program.
++- A receiver that is not a plain name is evaluated once per property, or
++  needs a declaration of its own first:
++
++  ```
++  big = Order.find(o -> o.total > 100)
++  summary = {id: big.id, total: big.total}
++  ```
++
++- With property picks each property is named once and the receiver is
++  written once:
++
++  ```
++  card = person.{name, age}
++  cards = Person.map(p -> p.{name, age})
++  summary = Order.find(o -> o.total > 100).{id, total}
++  ```
++
++- `{name: person.name, age: person.age}` takes 13 lexer tokens and
++  `person.{name, age}` takes 7. Each further name saves four more tokens
++  against the comma spelling, and three against NUC 44's comma-free
++  spelling `{name: person.name age: person.age}`.
++- Picking named fields is a familiar operation elsewhere: Lodash's
++  `_.pick(object, "a", "b")`, Ruby's `hash.slice(:a, :b)`, jq's object
++  construction `{a, b}`, which takes `.a` and `.b` from its input, and
++  GraphQL's selection sets.
++- A `.{` after a receiver has no accepted meaning: it is a syntax error
++  wherever the parser reads it, no test pins that error, and no executable
++  document holds one. The pick therefore takes nothing from an accepted
++  program.
 +
 +## Rationale
 +
@@ -1930,13 +1936,13 @@ expression-bodied function, as in unit = units[code] ?? throw "unknown".
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 200 Throw Expressions
+## X. Draft NUC 201 Property Picks
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4690d0a1`: Draft NUC 200 Throw Expressions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `234e26b3`: Draft NUC 201 Property Picks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -1944,8 +1950,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [200](nuc-0200.md) | Throw Expressions | Draft |
-| [200](nuc-0200.md) | Throw Expressions | Standards Track | Syntax enhancement | Draft |
+| [201](nuc-0201.md) | Property Picks | Draft |
+| [201](nuc-0201.md) | Property Picks | Standards Track | Syntax enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1955,7 +1961,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4690d0a1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `234e26b3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

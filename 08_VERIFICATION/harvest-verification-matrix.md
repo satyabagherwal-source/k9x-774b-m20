@@ -18360,3 +18360,8 @@
 | `CYCLE-20261212-PTLR` | `2026-12-12T09:28:32.799Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13657, Rule 13658, Rule 13659` | Yes (`e7530e10...`) |
 | `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T09:29:00.911Z` | `hf-mudler-locate-anything.cpp-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-788C80A1` [Domain H] | Yes (`18edb625...`) |
 | `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T09:29:33.477Z` | `duckdb-duckdb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-5CEC7E68` [Domain H] | Yes (`e716e764...`) |
+| `CYCLE-20261212-7UES` | `2026-12-12T09:42:33.652Z` | `jialinyyzz/humanizer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-jialinyyzz-humanizer-learnings.md` | Yes (`284c8bfa...`) |
+| `CYCLE-20261212-7WFV` | `2026-12-12T09:42:36.283Z` | `domcyrus/rustnet` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13660` | Yes (`3b1a5539...`) |
+| `CYCLE-20261212-82BX` | `2026-12-12T09:42:43.917Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13531` | Yes (`327c066c...`) |
+| `CYCLE-20261212-86QJ` | `2026-12-12T09:42:49.627Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13661` | Yes (`698bed49...`) |
+| `CYCLE-20261212-881L` | `2026-12-12T09:42:51.321Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13662` | Yes (`a1a59d4f...`) |

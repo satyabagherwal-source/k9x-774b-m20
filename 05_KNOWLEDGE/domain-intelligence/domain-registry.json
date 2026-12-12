@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T09:29:36.633Z",
+  "last_updated": "2026-12-12T09:43:00.840Z",
   "total_records": 3907,
   "domains": {
     "A": {
@@ -15028,8 +15028,8 @@
       "title": "Product Intelligence: domcyrus/rustnet Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-product-intelligence-domcyrus-rustnet-core-invariants.md",
       "repository": "domcyrus/rustnet",
-      "content_hash": "66217168c79e8a4360e00d1d176c56cdbe3f735df07e4da0f70ac5a110269044",
-      "created_at": "2026-12-10T02:23:19.830Z"
+      "content_hash": "f7281a9a7d1e9a9fd232d85b9afddf96b98a0d6b23df7740bf7f6b00fc9b22ba",
+      "created_at": "2026-12-12T09:42:36.856Z"
     },
     "domain_intelligence-technical-construction-intelligence-aws-amplify-amplify-js-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aws-amplify-amplify-js-core-invariants",
@@ -15046,8 +15046,8 @@
       "title": "Product Intelligence: domcyrus-rustnet-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-learnings-product-intelligence-domcyrus-rustnet-learnings-core-.md",
       "repository": "domcyrus-rustnet-learnings",
-      "content_hash": "195d7093a343508652b24bc83ae1c5ba6f627666a2ba0db96538f8b4484fd853",
-      "created_at": "2026-12-10T02:23:37.652Z"
+      "content_hash": "8987ee43aeb76155f1bf5d150162c00eb9775a649cf0181f80fbe8e356eb9afa",
+      "created_at": "2026-12-12T09:42:58.134Z"
     },
     "DOM-D-2D29CC33": {
       "record_id": "DOM-D-2D29CC33",
@@ -16986,8 +16986,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "93f46e0d5808ab1acfeef9a5f987dc6f59f1cd9196e6799c1c7c54388080ecd2",
-      "created_at": "2026-12-12T01:22:53.689Z"
+      "content_hash": "7ca304aec522191e25af821cf964a7777f4810873aac21b1e249aec912334b37",
+      "created_at": "2026-12-12T09:42:51.958Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -18321,8 +18321,8 @@
       "title": "Research & Knowledge Intelligence: jialinyyzz/humanizer Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-jialinyyzz-humanizer-research-knowledge-intelligence-jialinyyzz-humanizer-cor.md",
       "repository": "jialinyyzz/humanizer",
-      "content_hash": "9de7a0ca9487ef38df084e4e69c33ee5444027b5071320ef810d46253f940f4c",
-      "created_at": "2026-12-11T07:50:09.113Z"
+      "content_hash": "1022528f72cfd4c96c8dc2cfd2adc5636629a1296517dc6782f24b1d763ed413",
+      "created_at": "2026-12-12T09:42:33.973Z"
     },
     "domain_intelligence-quality-verification-intelligence-astral-sh-ruff-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-astral-sh-ruff-core-invariants",
@@ -18399,8 +18399,8 @@
       "title": "Research & Knowledge Intelligence: hf-jialinyyzz-humanizer-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-jialinyyzz-humanizer-learnings-research-knowledge-intelligence-hf-jialinyyzz-.md",
       "repository": "hf-jialinyyzz-humanizer-learnings",
-      "content_hash": "775a245c33d9dd2554aee8c579537cb490437bfe145d7912bafab4ce99569049",
-      "created_at": "2026-12-11T07:50:20.654Z"
+      "content_hash": "193b198270d36abcaa2c9de89a051568ee040e27b9adf618c244f34848bc5229",
+      "created_at": "2026-12-12T09:42:59.062Z"
     },
     "DOM-H-305CEBA3": {
       "record_id": "DOM-H-305CEBA3",
@@ -34641,8 +34641,8 @@
       "title": "Technical Construction Intelligence: prometheus/prometheus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-prometheus-prometheus-technical-construction-intelligence-prometheus-prometheus-.md",
       "repository": "prometheus/prometheus",
-      "content_hash": "6784612a1e359ab37fedd00a0edb1f2d4c72eec7cffd77f60774052195b2c9d6",
-      "created_at": "2026-12-11T02:23:17.190Z"
+      "content_hash": "658ff9049e0b12273c304bb858c296f5a52bace0a822857cfc210cc027ef8b88",
+      "created_at": "2026-12-12T09:42:44.481Z"
     },
     "domain_intelligence-technical-construction-intelligence-hf-autotrust-jev-27b-vl-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-hf-autotrust-jev-27b-vl-learnings-core-invar",
@@ -34693,8 +34693,8 @@
       "title": "Technical Construction Intelligence: prometheus-prometheus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-prometheus-prometheus-learnings-technical-construction-intelligence-prometheus-p.md",
       "repository": "prometheus-prometheus-learnings",
-      "content_hash": "ca1d08a87a7a46735c6376a127b7e63af3d7b3c5564249176e51724bf8c8c6b5",
-      "created_at": "2026-12-11T02:23:28.488Z"
+      "content_hash": "522175f59ad2736873a183cbeb71ceb19cd05d739782181f4d15c0583f776c02",
+      "created_at": "2026-12-12T09:43:00.840Z"
     },
     "domain_intelligence-research-knowledge-intelligence-reson8-rumble-2-flash-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-reson8-rumble-2-flash-core-invariants",
@@ -42582,8 +42582,8 @@
       "title": "Architecture Intelligence: ClickHouse/ClickHouse Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-architecture-intelligence-clickhouse-clickhouse-core-invar.md",
       "repository": "ClickHouse/ClickHouse",
-      "content_hash": "129df934c1f276f28a9b02bce9f052d56e8bca87e8181bdb1949d172e7bb0b40",
-      "created_at": "2026-12-10T06:38:50.628Z"
+      "content_hash": "75b2117f44c93a21dfe6daa3c705235d3770dfce4626a03495c7f8bc4db4028e",
+      "created_at": "2026-12-12T09:42:50.210Z"
     },
     "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-core-invariants",

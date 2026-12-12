@@ -85,8 +85,8 @@
     "sourceUrl": "https://huggingface.co/jialinyyzz/humanizer",
     "sourceVersion": "hf-jialinyyzz-humanizer",
     "license": "Open-Source",
-    "contentHash": "b1fc7e37cd63857c62867c7c22eef7356d1ef4621fa1131d77a0afec971dfdd9",
-    "lastHarvestedAt": "2026-12-11T07:50:08.788Z",
+    "contentHash": "284c8bfa4a0392835532ee6c28e78c1ee7b6338c60b4a0ae40d0b03fa1405000",
+    "lastHarvestedAt": "2026-12-12T09:42:33.656Z",
     "learningId": "learn-huggingface-jialinyyzz-humanizer"
   },
   "hf-autotrust-jev-27b-vl": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "4690d0a1",
+    "sourceVersion": "234e26b3",
     "license": "Apache-2.0",
-    "contentHash": "b0e54f7e9253dc08b551d009188419d2ec6872c6affef5752a1877783d4fe138",
-    "lastHarvestedAt": "2026-12-12T01:22:53.125Z",
+    "contentHash": "a1a59d4f30ed9a5f6f9a4da85eeba3f286dbe880854dc453cd17c69d4a50acf3",
+    "lastHarvestedAt": "2026-12-12T09:42:51.325Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -6073,10 +6073,10 @@
     "repository": "ClickHouse/ClickHouse",
     "platform": "github",
     "sourceUrl": "https://github.com/ClickHouse/ClickHouse",
-    "sourceVersion": "33e164b0",
+    "sourceVersion": "678b82ca",
     "license": "Apache-2.0",
-    "contentHash": "ecbb7ec6177948e4a4e401b8f6b64b6073d92eeb6413c4c956c9f3acb00edc67",
-    "lastHarvestedAt": "2026-12-10T06:38:49.942Z",
+    "contentHash": "698bed4917a02be2d343ad254ae5484804a9d8a9a9ed2d39343ccd989d41ed9f",
+    "lastHarvestedAt": "2026-12-12T09:42:49.631Z",
     "learningId": "learn-github-clickhouse-clickhouse"
   },
   "dockview-dockview": {
@@ -6413,10 +6413,10 @@
     "repository": "prometheus/prometheus",
     "platform": "github",
     "sourceUrl": "https://github.com/prometheus/prometheus",
-    "sourceVersion": "bbec65ff",
+    "sourceVersion": "d1b193ef",
     "license": "Apache-2.0",
-    "contentHash": "a4d061010000f20ab84afa990f9264befb441282f0266e774fd75147fcbbe221",
-    "lastHarvestedAt": "2026-12-11T02:23:16.445Z",
+    "contentHash": "327c066ccabdd5ef0c480d5811d7117ea279ba12184cddc238fdf8eabd601f92",
+    "lastHarvestedAt": "2026-12-12T09:42:43.921Z",
     "learningId": "learn-github-prometheus-prometheus"
   },
   "meilisearch-meilisearch": {
@@ -6823,10 +6823,10 @@
     "repository": "domcyrus/rustnet",
     "platform": "github",
     "sourceUrl": "https://github.com/domcyrus/rustnet",
-    "sourceVersion": "f1323472",
+    "sourceVersion": "2bb04ec2",
     "license": "Apache-2.0",
-    "contentHash": "eca99fc6682c72fec066f81587e2a22c47875cea0e5358919e566f73b7d9f8dc",
-    "lastHarvestedAt": "2026-12-10T02:23:19.249Z",
+    "contentHash": "3b1a5539fa9ebd8ab3589b156cc4662a086e5f5303105103fe95418193ee4f84",
+    "lastHarvestedAt": "2026-12-12T09:42:36.287Z",
     "learningId": "learn-github-domcyrus-rustnet"
   },
   "futurice-pepperoni-app-kit": {

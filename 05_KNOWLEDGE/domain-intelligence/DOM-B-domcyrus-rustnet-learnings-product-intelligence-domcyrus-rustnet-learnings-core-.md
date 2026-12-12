@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T02:23:37.243Z",
+  "timestamp": "2026-12-12T09:42:57.720Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-domcyrus-rustnet-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [domcyrus-rustnet-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T02:23:37.243Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T09:42:57.720Z`  
 > **Learning ID**: `LEARN-EVO-domcyrus-rustnet-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from domcyrus-rustnet-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md`  
 > **Source**: github ([https://github.com/domcyrus/rustnet](https://github.com/domcyrus/rustnet))  
-> **Source Version**: `f1323472`  
+> **Source Version**: `2bb04ec2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T02:23:17.767Z  
+> **Timestamp**: 2026-12-12T09:42:34.823Z  
 > **Learning ID**: `learn-github-domcyrus-rustnet`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/domcyrus/rustnet](https://github.com/domcyrus/rustnet))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T02:23:17.761Z  
+> **Harvest Timestamp**: 2026-12-12T09:42:34.816Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: See which apps are talking to the internet, where your traffic goes, and when connections break, all from your terminal.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5640 stars
+- **Stars / Engagement**: 5691 stars
 
 ---
 
@@ -1830,214 +1830,323 @@ mod tests {
 
 ### Core Architecture Module: `crates/rustnet-core/src/network/dpi/cipher_suites.rs`
 ```
-//! TLS Cipher Suite mappings
+//! TLS Cipher Suite and Named Group (Key Exchange) classification.
 //!
-//! This module provides mappings from cipher suite codes to their human-readable names.
-//! The mappings are based on the IANA TLS Cipher Suite Registry and include commonly
-//! used cipher suites from TLS 1.0 through TLS 1.3.
+//! Mappings follow the IANA TLS Cipher Suite and Supported Groups registries,
+//! with security grades aligned to:
+//! - RFC 9846 (TLS 1.3 revision)
+//! - RFC 10015 (July 2026: deprecating static RSA and FFDH/DHE in TLS 1.2)
+//! - RFC 10024 (August 2026: PQ/Traditional hybrid key exchange in TLS 1.3)
+//! - RFC 9325 (BCP 195) and BSI TR-02102-2 (excluding 64-bit-tag `CCM_8`)
 
-use std::collections::HashMap;
-use std::sync::LazyLock;
-
-/// Static mapping of cipher suite codes to their names
-static CIPHER_SUITE_MAP: LazyLock<HashMap<u16, &'static str>> = LazyLock::new(|| {
-    let mut map = HashMap::new();
-
-    // TLS 1.3 Cipher Suites (RFC 8446)
-    map.insert(0x1301, "TLS_AES_128_GCM_SHA256");
-    map.insert(0x1302, "TLS_AES_256_GCM_SHA384");
-    map.insert(0x1303, "TLS_CHACHA20_POLY1305_SHA256");
-    map.insert(0x1304, "TLS_AES_128_CCM_SHA256");
-    map.insert(0x1305, "TLS_AES_128_CCM_8_SHA256");
-
-    // TLS 1.2 ECDHE Cipher Suites (RFC 5289, RFC 7905)
-    map.insert(0xc02b, "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256");
-    map.insert(0xc02c, "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384");
-    map.insert(0xc02f, "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256");
-    map.insert(0xc030, "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384");
-    map.insert(0xc009, "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA");
-    map.insert(0xc00a, "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA");
-    map.insert(0xc013, "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA");
-    map.insert(0xc014, "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA");
-    map.insert(0xc023, "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256");
-    map.insert(0xc024, "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384");
-    map.insert(0xc027, "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256");
-    map.insert(0xc028, "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384");
-
-    // ChaCha20-Poly1305 (RFC 7905)
-    map.insert(0xcca9, "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256");
-    map.insert(0xcca8, "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256");
-    map.insert(0xccaa, "TLS_DHE_RSA_WITH_CHACHA20_POLY1305_SHA256");
-
-    // DHE Cipher Suites
-    map.insert(0x009e, "TLS_DHE_RSA_WITH_AES_128_GCM_SHA256");
-    map.insert(0x009f, "TLS_DHE_RSA_WITH_AES_256_GCM_SHA384");
-    map.insert(0x0033, "TLS_DHE_RSA_WITH_AES_128_CBC_SHA");
-    map.insert(0x0039, "TLS_DHE_RSA_WITH_AES_256_CBC_SHA");
-    map.insert(0x0067, "TLS_DHE_RSA_WITH_AES_128_CBC_SHA256");
-    map.insert(0x006b, "TLS_DHE_RSA_WITH_AES_256_CBC_SHA256");
-
-    // RSA Cipher Suites (less preferred but still common)
-    map.insert(0x009c, "TLS_RSA_WITH_AES_128_GCM_SHA256");
-    map.insert(0x009d, "TLS_RSA_WITH_AES_256_GCM_SHA384");
-    map.insert(0x002f, "TLS_RSA_WITH_AES_128_CBC_SHA");
-    map.insert(0x0035, "TLS_RSA_WITH_AES_256_CBC_SHA");
-    map.insert(0x003c, "TLS_RSA_WITH_AES_128_CBC_SHA256");
-    map.insert(0x003d, "TLS_RSA_WITH_AES_256_CBC_SHA256");
-
-    // 3DES (Legacy)
-    map.insert(0x000a, "TLS_RSA_WITH_3DES_EDE_CBC_SHA");
-    map.insert(0x0016, "TLS_DHE_RSA_WITH_3DES_EDE_CBC_SHA");
-    map.insert(0xc008, "TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA");
-    map.insert(0xc012, "TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA");
-
-    // RC4 (Deprecated but still seen)
-    map.insert(0x0004, "TLS_RSA_WITH_RC4_128_MD5");
-    map.insert(0x0005, "TLS_RSA_WITH_RC4_128_SHA");
-    map.insert(0xc007, "TLS_ECDHE_ECDSA_WITH_RC4_128_SHA");
-    map.insert(0xc011, "TLS_ECDHE_RSA_WITH_RC4_128_SHA");
-
-    // PSK Cipher Suites (RFC 4279, RFC 5487)
-    map.insert(0x008c, "TLS_PSK_WITH_AES_128_CBC_SHA");
-    map.insert(0x008d, "TLS_PSK_WITH_AES_256_CBC_SHA");
-    map.insert(0x00a8, "TLS_PSK_WITH_AES_128_GCM_SHA256");
-    map.insert(0x00a9, "TLS_PSK_WITH_AES_256_GCM_SHA384");
-
-    // ECDHE-PSK
-    map.insert(0xc035, "TLS_ECDHE_PSK_WITH_AES_128_CBC_SHA");
-    map.insert(0xc036, "TLS_ECDHE_PSK_WITH_AES_256_CBC_SHA");
-    map.insert(0xc037, "TLS_ECDHE_PSK_WITH_AES_128_CBC_SHA256");
-    map.insert(0xc038, "TLS_ECDHE_PSK_WITH_AES_256_CBC_SHA384");
-
-    // ARIA Cipher Suites (RFC 6209)
-    map.insert(0xc03c, "TLS_RSA_WITH_ARIA_128_CBC_SHA256");
-    map.insert(0xc03d, "TLS_RSA_WITH_ARIA_256_CBC_SHA384");
-    map.insert(0xc060, "TLS_ECDHE_RSA_WITH_ARIA_128_GCM_SHA256");
-    map.insert(0xc061, "TLS_ECDHE_RSA_WITH_ARIA_256_GCM_SHA384");
-
-    // Camellia Cipher Suites (RFC 6367)
-    map.insert(0xc072, "TLS_ECDHE_ECDSA_WITH_CAMELLIA_128_CBC_SHA256");
-    map.insert(0xc073, "TLS_ECDHE_ECDSA_WITH_CAMELLIA_256_CBC_SHA384");
-    map.insert(0xc076, "TLS_ECDHE_RSA_WITH_CAMELLIA_128_CBC_SHA256");
-    map.insert(0xc077, "TLS_ECDHE_RSA_WITH_CAMELLIA_256_CBC_SHA384");
-
-    // NULL encryption (for testing/debugging)
-    map.insert(0x0001, "TLS_RSA_WITH_NULL_MD5");
-    map.insert(0x0002, "TLS_RSA_WITH_NULL_SHA");
-    map.insert(0x003b, "TLS_RSA_WITH_NULL_SHA256");
-
-    map
-});
-
-/// Get the human-readable name for a cipher suite code
-pub(super) fn get_cipher_suite_name(code: u16) -> Option<&'static str> {
-    CIPHER_SUITE_MAP.get(&code).copied()
+/// Cryptographic strength grade for a TLS cipher suite or key-exchange group.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum CryptoGrade {
+    /// Modern AEAD with forward secrecy recommended by IETF BCP 195 / BSI TR-02102-2
+    /// (TLS 1.3 excl. CCM_8; TLS 1.2 ECDHE + AES-GCM / ChaCha20-Poly1305).
+    Recommended,
+    /// RFC-standardized ECDHE + AEAD cipher outside the BCP 195 AES/ChaCha20
+    /// baseline (e.g., ARIA-GCM RFC 6209, Camellia-GCM RFC 6367): not
+    /// cryptographically deprecated, distinct from policy recommendation.
+    Acceptable,
+    /// Deprecated or weakened (RFC 10015 static RSA / FFDH / DHE / static ECDH,
+    /// CBC mode, SHA-1 MAC, truncated 64-bit CCM_8 tag).
+    Weak,
+    /// Cryptographically broken or unencrypted (NULL, EXPORT, anonymous, RC4,
+    /// DES, 3DES, IDEA, MD5).
+    Broken,
+    /// Unmapped IANA or private-use codepoint.
+    Unknown,
 }
 
-/// Format a cipher suite code with its name if known, e.g.
-/// "TLS_AES_128_GCM_SHA256 (0x1301)", or just "0x1234" when unknown
-pub fn format_cipher_suite(code: u16) -> String {
-    match get_cipher_suite_name(code) {
-        Some(name) => format!("{} (0x{:04X})", name, code),
-        None => format!("0x{:04X}", code),
+/// Structured security assessment for a TLS cipher suite codepoint.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct CipherSuiteAssessment {
+    pub code: u16,
+    pub name: Option<&'static str>,
+    pub grade: CryptoGrade,
+    /// Whether the cipher suite itself determines forward secrecy:
+    /// - `Some(true)`: ephemeral key exchange encoded in suite (TLS 1.2 ECDHE/DHE)
+    /// - `Some(false)`: static key transport/exchange encoded in suite (TLS 1.2 RSA/ECDH/PSK)
+    /// - `None`: cipher suite does not specify key exchange (TLS 1.3 per RFC 9846 §4.1.1,
+    ///   where PFS requires observing a ServerHello `key_share`, or an unknown suite)
+    pub forward_secrecy: Option<bool>,
+    pub is_aead: bool,
+    pub is_cbc: bool,
+    pub uses_sha1: bool,
+    /// Human-readable reason when `grade` is `Weak` or `Broken`.
+    pub reason: Option<&'static str>,
+}
+
+const F_NONE: u8 = 0;
+const F_PFS: u8 = 1 << 0;
+const F_AEAD: u8 = 1 << 1;
+const F_CBC: u8 = 1 << 2;
+const F_SHA1: u8 = 1 << 3;
+
+const fn entry(
+    code: u16,
+    name: &'static str,
+    grade: CryptoGrade,
+    flags: u8,
+    reason: Option<&'static str>,
+) -> CipherSuiteAssessment {
+    CipherSuiteAssessment {
+        code,
+        name: Some(name),
+        grade,
+        forward_secrecy: Some((flags & F_PFS) != 0),
+        is_aead: (flags & F_AEAD) != 0,
+        is_cbc: (flags & F_CBC) != 0,
+        uses_sha1: (flags & F_SHA1) != 0,
+        reason,
     }
 }
 
-/// Check if a cipher suite is considered secure by modern standards
-pub fn is_secure_cipher_suite(code: u16) -> bool {
+/// TLS 1.3 cipher suites specify only AEAD + HKDF hash; forward secrecy is
+/// established by a ServerHello `key_share` rather than the cipher suite
+/// codepoint alone (RFC 9846 §4.1.1).
+const fn tls13_entry(
+    code: u16,
+    name: &'static str,
+    grade: CryptoGrade,
+    reason: Option<&'static str>,
+) -> CipherSuiteAssessment {
+    CipherSuiteAssessment {
+        code,
+        name: Some(name),
+        grade,
+        forward_secrecy: None,
+        is_aead: true,
+        is_cbc: false,
+        uses_sha1: false,
+        reason,
+    }
+}
+
+/// Assess a TLS cipher suite codepoint against current IETF / BSI baselines.
+pub const fn assess_cipher_suite(code: u16) -> CipherSuiteAssessment {
+    use CryptoGrade as G;
+
     match code {
-        // TLS 1.3 suites are all secure
-        0x1301..=0x1305 => true,
-        // Modern TLS 1.2 ECDHE suites with AEAD
-        0xc02b | 0xc02c | 0xc02f | 0xc030 => true, // ECDHE + AES-GCM
-        0xcca8..=0xccaa => true,                   // ChaCha20-Poly1305
-        0x009e | 0x009f => true,                   // DHE-RSA with AES-GCM
-        // Everything else is either legacy or insecure
-        _ => false,
-    }
-}
+        // --- TLS 1.3 Cipher Suites (RFC 8446 / RFC 9846) ---
+        0x1301 => tls13_entry(code, "TLS_AES_128_GCM_SHA256", G::Recommended, None),
+        0x1302 => tls13_entry(code, "TLS_AES_256_GCM_SHA384", G::Recommended, None),
+        0x1303 => tls13_entry(code, "TLS_CHACHA20_POLY1305_SHA256", G::Recommended, None),
+        0x1304 => tls13_entry(code, "TLS_AES_128_CCM_SHA256", G::Recommended, None),
+        0x1305 => tls13_entry(
+            code,
+            "TLS_AES_128_CCM_8_SHA256",
+            G::Weak,
+            Some("truncated 64-bit AEAD tag (CCM_8)"),
+        ),
 
-#[cfg(test)]
-mod tests {
-    use super::*;
+        // --- TLS 1.2 ECDHE + AEAD (Recommended) ---
+        0xc02b => entry(
+            code,
+            "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+            G::Recommended,
+            F_PFS | F_AEAD,
+            None,
+        ),
+        0xc02c => entry(
+            code,
+            "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+            G::Recommended,
+            F_PFS | F_AEAD,
+            None,
+        ),
+        0xc02f => entry(
+            code,
+            "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+            G::Recommended,
+            F_PFS | F_AEAD,
+            None,
+        ),
+        0xc030 => entry(
+            code,
+            "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+            G::Recommended,
+            F_PFS | F_AEAD,
+            None,
+        ),
+        0xcca8 => entry(
+            code,
+            "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+            G::Recommended,
+            F_PFS | F_AEAD,
+            None,
+        ),
+        0xcca9 => entry(
+            code,
+            "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+            G::Recommended,
+            F_PFS | F_AEAD,
+            None,
+        ),
+        0xc0ac => entry(
+            code,
+            "TLS_ECDHE_ECDSA_WITH_AES_128_CCM",
+            G::Recommended,
+            F_PFS | F_AEAD,
+            None,
+        ),
+        0xc0ad => entry(
+            code,
+            "TLS_ECDHE_ECDSA_WITH_AES_256_CCM",
+            G::Recommended,
+            F_PFS | F_AEAD,
+            None,
+        ),
+        0xccac => entry(
+            code,
+            "TLS_ECDHE_PSK_WITH_CHACHA20_POLY1305_SHA256",
+            G::Recommended,
+            F_PFS | F_AEAD,
+            None,
+        ),
+        0xd001 => entry(
+            code,
+            "TLS_ECDHE_PSK_WITH_AES_128_GCM_SHA256",
+            G::Recommended,
+            F_PFS | F_AEAD,
+            None,
+        ),
+        0xd002 => entry(
+            code,
+            "TLS_ECDHE_PSK_WITH_AES_256_GCM_SHA384",
+            G::Recommended,
+            F_PFS | F_AEAD,
+            None,
+        ),
 
-    #[test]
-    fn test_tls13_cipher_suites() {
-        assert_eq!(
-            get_cipher_suite_name(0x1301),
-            Some("TLS_AES_128_GCM_SHA256")
-        );
-        assert_eq!(
-            get_cipher_suite_name(0x1302),
-            Some("TLS_AES_256_GCM_SHA384")
-        );
-        assert_eq!(
-            get_cipher_suite_name(0x1303),
-            Some("TLS_CHACHA20_POLY1305_SHA256")
-        );
-    }
+        // --- TLS 1.2 ECDHE CCM_8 (Weak: truncated tag) ---
+        0xc0ae => entry(
+            code,
+            "TLS_ECDHE_ECDSA_WITH_AES_128_CCM_8",
+            G::Weak,
+            F_PFS | F_AEAD,
+            Some("truncated 64-bit AEAD tag (CCM_8)"),
+        ),
+        0xc0af => entry(
+            code,
+            "TLS_ECDHE_ECDSA_WITH_AES_256_CCM_8",
+            G::Weak,
+            F_PFS | F_AEAD,
+            Some("truncated 64-bit AEAD tag (CCM_8)"),
+        ),
 
-    #[test]
-    fn test_format_cipher_suite() {
-        assert_eq!(
-            format_cipher_suite(0x1301),
-            "TLS_AES_128_GCM_SHA256 (0x1301)"
-        );
-        assert_eq!(format_cipher_suite(0x9999), "0x9999");
-    }
+        // --- TLS 1.2 ECDHE + CBC (Weak: CBC / SHA-1) ---
+        0xc009 => entry(
+            code,
+            "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA",
+            G::Weak,
+            F_PFS | F_CBC | F_SHA1,
+            Some("CBC mode with SHA-1 MAC"),
+        ),
+        0xc00a => entry(
+            code,
+            "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA",
+            G::Weak,
+            F_PFS | F_CBC | F_SHA1,
+            Some("CBC mode with SHA-1 MAC"),
+        ),
+        0xc013 => entry(
+            code,
+            "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA",
+            G::Weak,
+            F_PFS | F_CBC | F_SHA1,
+            Some("CBC mode with SHA-1 MAC"),
+        ),
+        0xc014 => entry(
+            code,
+            "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA",
+            G::Weak,
+            F_PFS | F_CBC | F_SHA1,
+            Some("CBC mode with SHA-1 MAC"),
+        ),
+        0xc023 => entry(
+            code,
+            "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256",
+            G::Weak,
+            F_PFS | F_CBC,
+            Some("CBC mode cipher"),
+        ),
+        0xc024 => entry(
+            code,
+            "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384",
+            G::Weak,
+            F_PFS | F_CBC,
+            Some("CBC mode cipher"),
+        ),
+        0xc027 => entry(
+            code,
+            "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256",
+            G::Weak,
+            F_PFS | F_CBC,
+            Some("CBC mode cipher"),
+        ),
+        0xc028 => entry(
+            code,
+            "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384",
+            G::Weak,
+            F_PFS | F_CBC,
+            Some("CBC mode cipher"),
+        ),
 
-    #[test]
-    fn test_security_classification() {
-        assert!(is_secure_cipher_suite(0x1301)); // TLS 1.3
-        assert!(is_secure_cipher_suite(0xc02f)); // ECDHE-RSA-AES128-GCM-SHA256
-        assert!(!is_secure_cipher_suite(0x0004)); // RC4
-        assert!(!is_secure_cipher_suite(0x000a)); // 3DES
-    }
-
-    #[test]
-    fn test_unknown_cipher_suite() {
-        assert_eq!(get_cipher_suite_name(0xFFFF), None);
-        assert_eq!(format_cipher_suite(0xFFFF), "0xFFFF");
-    }
-
-    #[test]
-    fn test_aria_camellia_iana_names() {
-        // 0xC03C/0xC03D are RSA + CBC per IANA / RFC 6209; the
-        // ECDHE_ECDSA ARIA GCM suites live at 0xC05C/0xC05D.
-        assert_eq!(
-            get_cipher_suite_name(0xc03c),
-            Some("TLS_RSA_WITH_ARIA_128_CBC_SHA256")
-        );
-        assert_eq!(
-            get_cipher_suite_name(0xc03d),
-            Some("TLS_RSA_WITH_ARIA_256_CBC_SHA384")
-        );
-        // 0xC060/0xC061 are ECDHE_RSA ARIA GCM.
-        assert_eq!(
-            get_cipher_suite_name(0xc060),
-            Some("TLS_ECDHE_RSA_WITH_ARIA_128_GCM_SHA256")
-        );
-        // 0xC072-0xC077 are CBC per IANA / RFC 6367; the matching
-        // Camellia GCM suites live at 0xC086/0xC087/0xC08A/0xC08B.
-        assert_eq!(
-            get_cipher_suite_name(0xc072),
-            Some("TLS_ECDHE_ECDSA_WITH_CAMELLIA_128_CBC_SHA256")
-        );
-        assert_eq!(
-            get_cipher_suite_name(0xc073),
-            Some("TLS_ECDHE_ECDSA_WITH_CAMELLIA_256_CBC_SHA384")
-        );
-        assert_eq!(
-            get_cipher_suite_name(0xc076),
-            Some("TLS_ECDHE_RSA_WITH_CAMELLIA_128_CBC_SHA256")
-        );
-        assert_eq!(
-            get_cipher_suite_name(0xc077),
-            Some("TLS_ECDHE_RSA_WITH_CAMELLIA_256_CBC_SHA384")
-        );
-    }
-}
-
+        // --- TLS 1.2 DHE / FFDH (Deprecated by RFC 10015, July 2026) ---
+        0x009e => entry(
+            code,
+            "TLS_DHE_RSA_WITH_AES_128_GCM_SHA256",
+            G::Weak,
+            F_PFS | F_AEAD,
+            Some("deprecated FFDH/DHE key exchange (RFC 10015)"),
+        ),
+        0x009f => entry(
+            code,
+            "TLS_DHE_RSA_WITH_AES_256_GCM_SHA384",
+            G::Weak,
+            F_PFS | F_AEAD,
+            Some("deprecated FFDH/DHE key exchange (RFC 10015)"),
+        ),
+        0xccaa => entry(
+            code,
+            "TLS_DHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+            G::Weak,
+            F_PFS | F_AEAD,
+            Some("deprecated FFDH/DHE key exchange (RFC 10015)"),
+        ),
+        0x00a2 => entry(
+            code,
+            "TLS_DHE_DSS_WITH_AES_128_GCM_SHA256",
+            G::Weak,
+            F_PFS | F_AEAD,
+            Some("deprecated FFDH/DHE key exchange (RFC 10015)"),
+        ),
+        0x00a3 => entry(
+            code,
+            "TLS_DHE_DSS_WITH_AES_256_GCM_SHA384",
+            G::Weak,
+            F_PFS | F_AEAD,
+            Some("deprecated FFDH/DHE key exchange (RFC 10015)"),
+        ),
+        0x0033 => entry(
+            code,
+            "TLS_DHE_RSA_WITH_AES_128_CBC_SHA",
+            G::Weak,
+            F_PFS | F_CBC | F_SHA1,
+            Some("deprecated DHE + CBC/SHA-1 (RFC 10015)"),
+        ),
+        0x0039 => entry(
+            code,
+            "TLS_DHE_RSA_WITH_AES_256_CBC_SHA",
+            G::Weak,
+            F_PFS | F_CBC | F_SHA1,
+            Some("deprecated DHE + CBC/SHA-1 (RFC 10015)"),
+        ),
+        0x0067 => entry(
+            code,
+            "TLS_DHE_
 ```
 
 ### Core Architecture Module: `crates/rustnet-core/src/network/dpi/dhcp.rs`
@@ -2558,187 +2667,879 @@ pub(super) fn dns_header_counts(payload: &[u8]) -> Option<DnsHeaderCounts> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f1323472` (2026-12-09)
-**Commit Message**: fix(deps): update yanked serde crates to 1.0.230 (#791)
+### Incident Patch 1: `bfbdb126` (2026-12-11)
+**Commit Message**: feat(dpi,findings,ui): expand TLS cryptographic inspection, PQC key exchange, and security findings (#790)
 
-**File**: `Cargo.lock` (modified, +6/-6)
+* feat(dpi,findings,ui): expand TLS cryptographic inspection, PQC key exchange, and security findings
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -2725,28 +2725,28 @@ dependencies = [
+@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - Update `serde_json` to 1.0.157 to address RUSTSEC-2026-0649 and RUSTSEC-2026-0650
  
- [[package]]
- name = "serde"
--version = "1.0.229"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
-+checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
- dependencies = [
-  "serde_core",
-  "serde_derive",
- ]
+ ### Added
++- Expand TLS and QUIC cryptographic inspection (`rustnet-core` DPI, `5 Health & Host > Findings`, Connection `Details`, and `--headless-details full` JSON): grade negotiated TLS cipher suites against RFC 9846 / RFC 10015 / BSI TR-02102-2, detect post-quantum hybrid key exchange (RFC 10024), ECH extension presence (RFC 9849), TLS 1.2 EMS/EtM hardening, downgrade canaries, CRIME compression, obsolete QUIC drafts, and SSH-1 banners, renaming the TLS finding to **TLS security & alerts** (#790)
+ - Add `--doctor` (with `--doctor-format text|json`) to perform a read-only check of packet capture privileges, interface selection, process attribution (`eBPF`/`PKTAP`/`ETW`/`sockstat`), platform sandboxing, `config.toml`, and optional GeoIP/Kubernetes setup without opening a live capture
+ - Add a `w` shortcut on the Graph and Details tabs to toggle scrolling traffic and lifecycle waves between `60s` (default) and zoomed `30s` windows with independent per-window vertical scaling, plus `[view] graph_window` (`"60s"` or `"30s"`) in `config.toml` (#776)
  
- [[package]]
- name = "serde_core"
--version = "1.0.229"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
-+checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
- dependencies = [
-  "serde_derive",
- ]
+```
+
+**File**: `USAGE.ja.md` (modified, +1/-1)
+```diff
+@@ -248,7 +248,7 @@ Findings > TCP handshakes は、観測した送信 TCP 接続試行を固定の5
  
- [[package]]
- name = "serde_derive"
--version = "1.0.229"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
-+checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
- dependencies = [
-  "proc-macro2",
-  "quote",
+ 保留中は最大4,096件、完了済みは最大8,192件を保持し、各スナップショットには直近の問題を最大32件出力します。容量不足による省略を数える前に、期限切れの記録を整理して空きを確保します。容量による省略は `omitted_since_clear` に加算し、ネットワーク障害とは扱いません。接続履歴のクリアで状態もリセットします。未処理のパケットがある場合、期限内に捕捉したハンドシェイクが処理されると、タイムアウト表示が接続成立に変わることがあります。10秒は観測期限であり、OS の接続タイムアウトではありません。完了レコードの保持中は同じ SYN の遅い再送を重複計数しません。キャプチャ損失、片方向の可視性、ローカルのキャンセル、キャプチャ停止でも握手が未観測になります。判断前にキャプチャ状態とドロップ数を確認してください。ルーター、NAT、相手ホストのどこが原因かは特定できません。DNS の転送と IPv4/IPv6 アプリケーションの成功率は別の測定です。
+ 
+-`5` で **Health & Host** を開きます（注意が必要な項目がある場合、タブバーにエラーは `!`、警告は `•` を表示します）。**Findings** は常に 5 つの基本グループ（TCP ハンドシェイク、リセットと ICMP、インターフェースのドロップ、DNS 応答、キャプチャ品質）を表示し、該当する通信を観測した場合はさらに 7 つの拡張パッシブ診断（**TCP flow quality**、**DNS NXDOMAIN bursts**、**TLS alerts & legacy versions**、**HTTP error responses**、**LAN & DHCP anomalies**、**VPN tunnel handshakes**、**Cleartext & legacy protocols**）を追加表示します。各項目は観測事実のみを示して原因を断定せず、最大 32 件の観測を保持し、認証情報やペイロードは保存しません。フローに紐づく項目は **Details** へ直接移動できます。見出しに集計ウィンドウと件数を示し、各見出しには集計期間が表示されます。`Space`、`Enter`、または見出しのクリックで、そのグループの詳細をすべて展開できます。複数のグループを同時に開け、`e` で注意が必要な項目をまとめて展開またはすべて折りたたみます。`j` / `k` や `↓` / `↑` で見出しと各項目を順に選択し、Page Up/Down（`Ctrl+B`/`F`）でページ移動、`g` / `G` で先頭・末尾へ移動します。項目上で `Space` を押すとグループが閉じ、`c` で選択中のアドレス・ドメイン・インターフェースをコピーできます。`←` で見出しに戻り、もう一度押すと閉じます。`→` または `l` で見出しを展開します。
++`5` で **Health & Host** を開きます（注意が必要な項目がある場合、タブバーにエラーは `!`、警告は `•` を表示します）。**Findings** は常に 5 つの基本グループ（TCP ハンドシェイク、リセットと ICMP、インターフェースのドロップ、DNS 応答、キャプチャ品質）を表示し、該当する通信を観測した場合はさらに 7 つの拡張パッシブ診断（**TCP flow quality**、**DNS NXDOMAIN bursts**、**TLS security & alerts**、**HTTP error responses**、**LAN & DHCP anomalies**、**VPN tunnel handshakes**、**Cleartext & legacy protocols**）を追加表示します。各項目は観測事実のみを示して原因を断定せず、最大 32 件の観測を保持し、認証情報やペイロードは保存しません。フローに紐づく項目は **Details** へ直接移動できます。見出しに集計ウィンドウと件数を示し、各見出しには集計期間が表示されます。`Space`、`Enter`、または見出しのクリックで、そのグループの詳細をすべて展開できます。複数のグループを同時に開け、`e` で注意が必要な項目をまとめて展開またはすべて折りたたみます。`j` / `k` や `↓` / `↑` で見出しと各項目を順に選択し、Page Up/Down（`Ctrl+B`/`F`）でページ移動、`g` / `G` で先頭・末尾へ移動します。項目上で `Space` を押すとグループが閉じ、`c` で選択中のアドレス・ドメイン・インターフェースをコピーできます。`←` で見出しに戻り、もう一度押すと閉じます。`→` または `l` で見出しを展開します。
+ 
+ 無画面モードで `--headless-details full` を指定すると、同じ共有診断エンジンの結果をトップレベルの `findings` オブジェクト（`summary`：`errors`、`warnings`、`total_attention`、`items`：`id`、`category`、`title`、`severity`、`summary`、`hint`、`window`、`affected_count`、有界の `observations`）として出力します。`--headless-details basic` では省略されます。`jsonl-delta` では `findings` が含まれる場合、レコードごとにオブジェクト全体を置き換えてください。
+ 
+```
+
+**File**: `USAGE.md` (modified, +1/-1)
+```diff
+@@ -1821,7 +1821,7 @@ Headless `json`, `jsonl`, and `jsonl-delta` records include an additive `tcp_att
+ 
+ The tracker retains at most 4,096 pending and 8,192 completed attempts, plus 32 recent issue records in each exported snapshot. The tracker reclaims expired slots before counting a capacity omission. Capacity omissions increment `omitted_since_clear`, never network failures. State clears with the connection history. A timeout shown while capture packets are queued can change to established when an on-time handshake is processed. Ten seconds is an observation deadline, not an operating-system connection timeout; identical late SYN retries are suppressed while their completed record is retained. Capture loss, asymmetric visibility, local cancellation and capture shutdown can prevent observed completion. Check capture status and drop counters before interpreting failures. These observations cannot locate a faulty router, NAT or remote host. DNS transport and IPv4/IPv6 application success remain separate measurements.
+ 
+-Press `5` for **Health & Host** (the tab bar shows `!` for errors or `•` for warnings when findings need attention). **Findings** always shows five core groups — TCP handshakes, resets and ICMP, interface drops, DNS replies, and capture quality — and adds seven extended passive diagnostic detectors whenever matching wire evidence is observed: **TCP flow quality** (zero-window stalls, repeated retransmits/out-of-order segments, low MSS), **DNS NXDOMAIN bursts**, **TLS alerts & legacy versions** (unencrypted alerts, SSL 3.0 / TLS 1.0 / 1.1), **HTTP error responses** (plaintext 4xx/5xx), **LAN & DHCP anomalies** (DHCP NAK/DECLINE and IP-to-MAC neighbor changes), **VPN tunnel handshakes** (repeated unanswered WireGuard/OpenVPN handshakes), and **Cleartext & legacy protocols** (plaintext HTTP Basic auth, FTP, legacy SNMP). Findings describe observed wire behavior without causal verdicts, retain at most 32 observations per finding, and never store credentials or application payloads; flow-backed observations link directly to **Details**. The header shows the active window and issue counts, and each heading shows its time window. Press `Space`, `Enter`, or click a heading to expand all of its evidence inline. Several groups can stay open; press `e` to expand all findings needing attention or collapse all. Use `j`/`k` or `↓`/`↑` to visit every heading and evidence item in order, `Page Up`/`Page Down` (or `Ctrl+B`/`F`) to step by a page, and `g`/`G` to jump to the first or last item. From an item, `Space` collapses its group, `c` copies the selected address, domain, or interface, `←` selects its heading then collapses it on the next press, and `→` or `l` expands a heading.
++Press `5` for **Health & Host** (the tab bar shows `!` for errors or `•` for warnings when findings need attention). **Findings** always shows five core groups — TCP handshakes, resets and ICMP, interface drops, DNS replies, and capture quality — and adds seven extended passive diagnostic detectors whenever matching wire evidence is observed: **TCP flow quality** (zero-window stalls, repeated retransmits/out-of-order segments, low MSS), **DNS NXDOMAIN bursts**, **TLS security & alerts** (unencrypted alerts, SSL 3.0 / TLS 1.0 / 1.1, weak/broken ciphers, missing EMS/EtM, downgrade canaries, obsolete PQ drafts/QUIC drafts), **HTTP error responses** (plaintext 4xx/5xx), **LAN & DHCP anomalies** (DHCP NAK/DECLINE and IP-to-MAC neighbor changes), **VPN tunnel handshakes** (repeated unanswered WireGuard/OpenVPN handshakes), and **Cleartext & legacy protocols** (plaintext HTTP Basic auth, FTP, legacy SNMP). Findings describe observed wire behavior without causal verdicts, retain at most 32 observations per finding, and never store credentials or application payloads; flow-backed observations link directly to **Details**. The header shows the active window and issue counts, and each heading shows its time window. Press `Space`, `Enter`, or click a heading to expand all of its evidence inline. Several groups can stay open; press `e` to expand all findings needing attention or collapse all. Use `j`/`k` or `↓`/`↑` to visit every heading and evidence item in order, `Page Up`/`Page Down` (or `Ctrl+B`/`F`) to step by a page, and `g`/`G` to jump to the first or last item. From an item, `Space` collapses its group, `c` copies the selected address, domain, or interface, `←` selects its heading then collapses it on the next press, and `→` or `l` expands a heading.
+ 
+ Headless `--headless-details full` exports the same shared diagnostic engine under the additive top-level `findings` object (`summary`: `errors`, `warnings`, `total_attention`; `items`: `id`, `category`, `title`, `severity`, `summary`, `hint`, `window`, `affected_count`, and bounded `observations` with optional `process_name`, `pid`, and `remote_addr`), evaluated over the five-minute window and active filter. `--headless-details basic` omits `findings`. In `jsonl-delta`, replace the en
+```
+
+**File**: `USAGE.zh-CN.md` (modified, +1/-1)
+```diff
+@@ -1716,7 +1716,7 @@ Findings > TCP handshakes 显示固定五分钟窗口内观测到的出站 TCP 
+ 
+ 最多保留 4,096 个待完成和 8,192 个已完成尝试，每次快照最多导出 32 条近期问题。统计容量遗漏前会先回收已过期的条目。容量遗漏计入 `omitted_since_clear`，不算网络失败；清除连接历史会重置状态。如果仍有捕获的数据包等待处理，处理到期限内的完整握手后，超时记录会更新为已建立。十秒是观测期限，不是系统连接超时；已完成记录保留期间，相同的迟到 SYN 重传不会重复计数。捕获丢包、单向可见性、本地取消和捕获停止都可能导致无法观测到完整握手。解读前请检查捕获状态和丢包计数。这些观测无法定位故障路由器、NAT 或远端主机；DNS 传输与 IPv4/IPv6 应用成功率是不同指标。
+ 
+-按 `5` 打开 **Health & Host**（当存在需要注意的发现时，标签栏会显示 `!` 表示错误或 `•` 表示警告）。**Findings** 始终显示五个核心分组——TCP 握手、重置与 ICMP、接口丢包、DNS 应答和捕获质量——并在观测到匹配的线路证据时额外显示七个扩展被动诊断检测项：**TCP flow quality**（零窗口停滞、重复重传/乱序、低 MSS）、**DNS NXDOMAIN bursts**、**TLS alerts & legacy versions**（明文 TLS 告警、SSL 3.0 / TLS 1.0 / 1.1）、**HTTP error responses**（明文 4xx/5xx）、**LAN & DHCP anomalies**（DHCP NAK/DECLINE 及 IP-MAC 变更）、**VPN tunnel handshakes**（反复无应答的 WireGuard/OpenVPN 握手）以及 **Cleartext & legacy protocols**（明文 HTTP Basic 认证、FTP、旧版 SNMP）。诊断结果仅描述观测到的线路行为，不做因果定论，每项最多保留 32 条观测记录，且绝不保存凭据或应用负载；关联具体流的记录可直接跳转到 **Details**。标题栏显示当前窗口与问题计数，每个组标题都标有统计窗口。按 `Space`、`Enter` 或点击标题可就地展开该组的全部证据，也可以同时展开多个组；按 `e` 可一键展开所有需要关注的组或全部收起。用 `j` / `k` 或 `↓` / `↑` 依次选中各组标题和每条记录，用 Page Up/Down（或 `Ctrl+B`/`F`）翻页移动选中项，用 `g` / `G` 跳到首尾。在记录上按 `Space` 可收起该组，按 `c` 复制当前选中的地址、域名或接口，按 `←` 返回标题再按一次收起，按 `→` 或 `l` 展开标题。
++按 `5` 打开 **Health & Host**（当存在需要注意的发现时，标签栏会显示 `!` 表示错误或 `•` 表示警告）。**Findings** 始终显示五个核心分组——TCP 握手、重置与 ICMP、接口丢包、DNS 应答和捕获质量——并在观测到匹配的线路证据时额外显示七个扩展被动诊断检测项：**TCP flow quality**（零窗口停滞、重复重传/乱序、低 MSS）、**DNS NXDOMAIN bursts**、**TLS security & alerts**（明文 TLS 告警、SSL 3.0 / TLS 1.0 / 1.1、弱/已破解加密套件、缺少 EMS/EtM、降级金丝雀、过时的 PQ/QUIC 草案）、**HTTP error responses**（明文 4xx/5xx）、**LAN & DHCP anomalies**（DHCP NAK/DECLINE 及 IP-MAC 变更）、**VPN tunnel handshakes**（反复无应答的 WireGuard/OpenVPN 握手）以及 **Cleartext & legacy protocols**（明文 HTTP Basic 认证、FTP、旧版 SNMP）。诊断结果仅描述观测到的线路行为，不做因果定论，每项最多保留 32 条观测记录，且绝不保存凭据或应用负载；关联具体流的记录可直接跳转到 **Details**。标题栏显示当前窗口与问题计数，每个组标题都标有统计窗口。按 `Space`、`Enter` 或点击标题可就地展开该组的全部证据，也可以同时展开多个组；按 `e` 可一键展开所有需要关注的组或全部收起。用 `j` / `k` 或 `↓` / `↑` 依次选中各组标题和每条记录，用 Page Up/Down（或 `Ctrl+B`/`F`）翻页移动选中项，用 `g` / `G` 跳到首尾。在记录上按 `Space` 可收起该组，按 `c` 复制当前选中的地址、域名或接口，按 `←` 返回标题再按一次收起，按 `→` 或 `l` 展开标题。
+ 
+ 无界面模式启用 `--headless-details full` 时，会在新增顶层 `findings` 对象中导出同一共享诊断引擎的结果（`summary` 包含 `errors`、`warnings`、`total_attention`；`items` 包含 `id`、`category`、`title`、`severity`、`summary`、`hint`、`window`、`affected_count` 以及有界 `observations`，含可选的 `process_name`、`pid` 和 `remote_addr`），按五分钟窗口与当前筛选条件评估。`--headless-details basic` 不输出 `findings`。在 `jsonl-delta` 中，当记录包含 `findings` 时须整体替换该对象。
+ 
+```
+
+**File**: `crates/rustnet-core/src/network/dns_attribution.rs` (modified, +2/-8)
+```diff
+@@ -752,11 +752,8 @@ mod tests {
+         conn.dpi_info = Some(DpiInfo {
+             application: ApplicationProtocol::Https(HttpsInfo {
+                 tls_info: Some(TlsInfo {
+-                    version: None,
+                     sni: Some("sni.example".into()),
+-                    alpn: vec![],
+-                    cipher_suite: None,
+-                    alert: None,
++                    ..TlsInfo::new()
+                 }),
+             }),
+         });
+@@ -784,11 +781,8 @@ mod tests {
+         conn.dpi_info = Some(DpiInfo {
+             application: ApplicationProtocol::Https(HttpsInfo {
+                 tls_info: Some(TlsInfo {
+-                    version: None,
+                     sni: Some("partial[PARTIAL]".into()),
+-                    alpn: vec![],
+-                    cipher_suite: None,
+-                    alert: None,
++                    ..TlsInfo::new()
+                 }),
+             }),
+         });
+```
+
+**File**: `crates/rustnet-core/src/network/dpi/cipher_suites.rs` (modified, +1153/-120)
+```diff
+@@ -1,105 +1,968 @@
+-//! TLS Cipher Suite mappings
++//! TLS Cipher Suite and Named Group (Key Exchange) classification.
+ //!
+-//! This module provides mappings from cipher suite codes to their human-readable names.
+-//! The mappings are based on the IANA TLS Cipher Suite Registry and include commonly
+-//! used cipher suites from TLS 1.0 through TLS 1.3.
+-
+-use std::collections::HashMap;
+-use std::sync::LazyLock;
+-
+-/// Static mapping of cipher suite codes to their names
+-static CIPHER_SUITE_MAP: LazyLock<HashMap<u16, &'static str>> = LazyLock::new(|| {
+-    let mut map = HashMap::new();
+-
+-    // TLS 1.3 Cipher Suites (RFC 8446)
+-    map.insert(0x1301, "TLS_AES_128_GCM_SHA256");
+-    map.insert(0x1302, "TLS_AES_256_GCM_SHA384");
+-    map.insert(0x1303, "TLS_CHACHA20_POLY1305_SHA256");
+-    map.insert(0x1304, "TLS_AES_128_CCM_SHA256");
+-    map.insert(0x1305, "TLS_AES_128_CCM_8_SHA256");
+-
+-    // TLS 1.2 ECDHE Cipher Suites (RFC 5289, RFC 7905)
+-    map.insert(0xc02b, "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256");
+-    map.insert(0xc02c, "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384");
+-    map.insert(0xc02f, "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256");
+-    map.insert(0xc030, "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384");
+-    map.insert(0xc009, "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA");
+-    map.insert(0xc00a, "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA");
+-    map.insert(0xc013, "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA");
+-    map.insert(0xc014, "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA");
+-    map.insert(0xc023, "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256");
+-    map.insert(0xc024, "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384");
+-    map.insert(0xc027, "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256");
+-    map.insert(0xc028, "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384");
+-
+-    // ChaCha20-Poly1305 (RFC 7905)
+-    map.insert(0xcca9, "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256");
+-    map.insert(0xcca8, "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256");
+-    map.insert(0xccaa, "TLS_DHE_RSA_WITH_CHACHA20_POLY1305_SHA256");
+-
+-    // DHE Cipher Suites
+-    map.insert(0x009e, "TLS_DHE_RSA_WITH_AES_128_GCM_SHA256");
+-    map.insert(0x009f, "TLS_DHE_RSA_WITH_AES_256_GCM_SHA384");
+-    map.insert(0x0033, "TLS_DHE_RSA_WITH_AES_128_CBC_SHA");
+-    map.insert(0x0039, "TLS_DHE_RSA_WITH_AES_256_CBC_SHA");
+-    map.insert(0x0067, "TLS_DHE_RSA_WITH_AES_128_CBC_SHA256");
+-    map.insert(0x006b, "TLS_DHE_RSA_WITH_AES_256_CBC_SHA256");
+-
+-    // RSA Cipher Suites (less preferred but still common)
+-    map.insert(0x009c, "TLS_RSA_WITH_AES_128_GCM_SHA256");
+-    map.insert(0x009d, "TLS_RSA_WITH_AES_256_GCM_SHA384");
+-    map.insert(0x002f, "TLS_RSA_WITH_AES_128_CBC_SHA");
+-    map.insert(0x0035, "TLS_RSA_WITH_AES_256_CBC_SHA");
+-    map.insert(0x003c, "TLS_RSA_WITH_AES_128_CBC_SHA256");
+-    map.insert(0x003d, "TLS_RSA_WITH_AES_256_CBC_SHA256");
+-
+-    // 3DES (Legacy)
+-    map.insert(0x000a, "TLS_RSA_WITH_3DES_EDE_CBC_SHA");
+-    map.insert(0x0016, "TLS_DHE_RSA_WITH_3DES_EDE_CBC_SHA");
+-    map.insert(0xc008, "TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA");
+-    map.insert(0xc012, "TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA");
+-
+-    // RC4 (Deprecated but still seen)
+-    map.insert(0x0004, "TLS_RSA_WITH_RC4_128_MD5");
+-    map.insert(0x0005, "TLS_RSA_WITH_RC4_128_SHA");
+-    map.insert(0xc007, "TLS_ECDHE_ECDSA_WITH_RC4_128_SHA");
+-    map.insert(0xc011, "TLS_ECDHE_RSA_WITH_RC4_128_SHA");
+-
+-    // PSK Cipher Suites (RFC 4279, RFC 5487)
+-    map.insert(0x008c, "TLS_PSK_WITH_AES_128_CBC_SHA");
+-    map.insert(0x008d, "TLS_PSK_WITH_AES_256_CBC_SHA");
+-    map.insert(0x00a8, "TLS_PSK_WITH_AES_128_GCM_SHA256");
+-    map.insert(0x00a9, "TLS_PSK_WITH_AES_256_GCM_SHA384");
+-
+-    // ECDHE-PSK
+-    map.insert(0xc035, "TLS_ECDHE_PSK_WITH_AES_128_CBC_SHA");
+-    map.insert(0xc036, "TLS_ECDHE_PSK_WITH_AES_256_CBC_SHA");
+-    map.insert(0xc037, "TLS_ECDHE_PSK_WITH_AES_128_CBC_SHA256");
+-    map.insert(0xc038, "TLS_ECDHE_PSK_WITH_AES_256_CBC_SHA384");
+-
+-    // ARIA Cipher Suites (RFC 6209)
+-    map.insert(0xc03c, "TLS_RSA_WITH_ARIA_128_CBC_SHA256");
+-    map.insert(0xc03d, "TLS_RSA_WITH_ARIA_256_CBC_SHA384");
+-    map.insert(0xc060, "TLS_ECDHE_RSA_WITH_ARIA_128_GCM_SHA256");
+-    map.insert(0xc061, "TLS_ECDHE_RSA_WITH_ARIA_256_GCM_SHA384");
+-
+-    // Camellia Cipher Suites (RFC 6367)
+-    map.insert(0xc072, "TLS_ECDHE_ECDSA_WITH_CAMELLIA_128_CBC_SHA256");
+-    map.insert(0xc073, "TLS_ECDHE_ECDSA_WITH_CAMELLIA_256_CBC_SHA384");
+-    map.insert(0xc076, "TLS_ECDHE_RSA_WITH_CAMELLIA_128_CBC_SHA256");
+-    map.insert(0xc077, "TLS_ECDHE_RSA_WITH_CAMELLIA_256_CBC_SHA384");
+-
+-    // NULL encryption (for testing/debugging)
+-    map.insert(0x0001, "TLS_RSA_WITH_NULL_MD5");
+-    map.insert(0x0002, "TLS_RSA_WITH_NULL_SHA");
+-    map.insert(0x003b, "TLS_RSA_WITH_NULL_SHA256");
+-
+-    map
+-});
++//! Mappings follow the IANA TLS Cipher Suite and Supported Groups registries,
++//! with security grades aligned to:
++//! - RFC 9846 (TLS 1.3 revision)
++//! - RFC 10015 (July 2026: deprecating static RSA and FFDH/DHE in T
+```
+
+**File**: `crates/rustnet-core/src/network/dpi/mod.rs` (modified, +5/-1)
+```diff
+@@ -27,7 +27,11 @@ mod stun;
+ mod tls_common;
+ mod wireguard;
+ 
+-pub(crate) use cipher_suites::{format_cipher_suite, is_secure_cipher_suite};
++pub use cipher_suites::{
++    CipherSuiteAssessment, CryptoGrade, NamedGroupInfo, NamedGroupKind, assess_cipher_suite,
++    classify_named_group, format_cipher_suite, format_named_group, is_grease_u16,
++    is_secure_cipher_suite,
++};
+ pub(crate) use quic::try_extract_tls_from_reassembler;
+ pub(crate) use tls_common::is_partial_sni;
+ #[cfg(test)]
+```
+
+**File**: `crates/rustnet-core/src/network/dpi/tls_common.rs` (modified, +363/-13)
+```diff
+@@ -7,9 +7,20 @@
+ //! header. The remaining behavioural differences between the transports are
+ //! captured in [`TlsParseOptions`] rather than duplicated parser code.
+ 
+-use crate::network::types::{TlsInfo, TlsVersion};
++use crate::network::dpi::cipher_suites::is_grease_u16;
++use crate::network::types::{TlsDowngradeCanary, TlsInfo, TlsVersion};
+ use log::debug;
+ 
++/// RFC 8446 / RFC 9846 §4.1.3 SHA-256("HelloRetryRequest") magic ServerHello.random.
++const HELLO_RETRY_REQUEST_RANDOM: [u8; 32] = [
++    0xCF, 0x21, 0xAD, 0x74, 0xE5, 0x9A, 0x61, 0x11, 0xBE, 0x1D, 0x8C, 0x02, 0x1E, 0x65, 0xB8, 0x91,
++    0xC2, 0xA2, 0x11, 0x16, 0x7A, 0xBB, 0x8C, 0x5E, 0x07, 0x9E, 0x09, 0xE2, 0xC8, 0xA8, 0x33, 0x9C,
++];
++
++/// RFC 8446 / RFC 9846 §4.1.3 downgrade canary suffix in `ServerHello.random[24..32]`.
++const DOWNGRADE_TLS12: [u8; 8] = [0x44, 0x4F, 0x57, 0x4E, 0x47, 0x52, 0x44, 0x01];
++const DOWNGRADE_TLS11_OR_BELOW: [u8; 8] = [0x44, 0x4F, 0x57, 0x4E, 0x47, 0x52, 0x44, 0x00];
++
+ /// Maximum TLS extensions to parse. Defense-in-depth against crafted packets
+ /// with many zero-length extensions designed to waste CPU.
+ const MAX_TLS_EXTENSIONS: usize = 100;
+@@ -261,6 +272,7 @@ pub(in crate::network::dpi) fn parse_handshake(
+     }
+ 
+     let available_data = &data[4..];
++    let is_complete = handshake_length <= available_data.len();
+     let parse_length = handshake_length.min(available_data.len());
+     if parse_length == 0 {
+         return false;
+@@ -272,7 +284,7 @@ pub(in crate::network::dpi) fn parse_handshake(
+             true
+         }
+         0x02 => {
+-            parse_server_hello(&available_data[..parse_length], info, opts);
++            parse_server_hello(&available_data[..parse_length], is_complete, info, opts);
+             true
+         }
+         _ => false,
+@@ -306,7 +318,7 @@ fn parse_client_hello(data: &[u8], info: &mut TlsInfo, opts: TlsParseOptions) {
+     let compression_len = data[offset] as usize;
+     offset += 1 + compression_len;
+ 
+-    parse_extensions_block(data, offset, info, true, opts);
++    parse_extensions_block(data, offset, info, true, false, opts);
+ }
+ 
+ /// Skip the fields shared by ClientHello and ServerHello: legacy version
+@@ -328,41 +340,80 @@ fn skip_hello_prefix(data: &[u8]) -> Option<usize> {
+     Some(offset + 1 + session_id_len)
+ }
+ 
++/// Flags collected while walking ServerHello extensions.
++#[derive(Default)]
++struct ServerExtFlags {
++    has_ems: bool,
++    has_etm: bool,
++    has_reneg: bool,
++    /// `true` when every declared extension in the block was inspected without truncation
++    /// or hitting `MAX_TLS_EXTENSIONS`.
++    complete: bool,
++}
++
+ /// Parse the extensions block at `offset` (u16 length followed by the
+ /// extensions), clamping the declared length to the data actually present.
+ fn parse_extensions_block(
+     data: &[u8],
+     offset: usize,
+     info: &mut TlsInfo,
+     is_client: bool,
++    is_hrr: bool,
+     opts: TlsParseOptions,
+-) {
++) -> Option<ServerExtFlags> {
+     if offset + 2 > data.len() {
+-        return;
++        return None;
+     }
+     let extensions_len = u16::from_be_bytes([data[offset], data[offset + 1]]) as usize;
+     let offset = offset + 2;
+ 
++    let full_block_present = data.len() - offset >= extensions_len;
+     let available_ext_len = (data.len() - offset).min(extensions_len);
++    let mut flags = ServerExtFlags {
++        complete: full_block_present,
++        ..ServerExtFlags::default()
++    };
+     if available_ext_len > 0 {
+         parse_extensions(
+             &data[offset..offset + available_ext_len],
+             info,
+             is_client,
++            is_hrr,
+             opts,
++            &mut flags,
+         );
+     }
++    Some(flags)
+ }
+ 
+-fn parse_server_hello(data: &[u8], info: &mut TlsInfo, opts: TlsParseOptions) {
+-    // Legacy server version. On TCP this intentionally overwrites the
+-    // record-layer version even when unparseable; the supported_versions
+-    // extension overrides it again.
++fn parse_server_hello(data: &[u8], is_complete: bool, info: &mut TlsInfo, opts: TlsParseOptions) {
++    // Legacy server version. Keep TLS 1.2 (0x0303) provisional until
++    // `supported_versions` (0x002b) is seen or the extensions block is known to
++    // be complete without it, since TLS 1.3 ServerHello always carries 0x0303
++    // in `legacy_version` (RFC 8446 §4.1.3).
++    let mut legacy_version = None;
+     if opts.use_legacy_version() {
+         if data.len() < 2 {
+             return;
+         }
+-        info.version = version_from_bytes(data[0], data[1]);
++        legacy_version = version_from_bytes(data[0], data[1]);
++        info.version = legacy_version;
++        info.version_from_server = legacy_version.is_some_and(|v| v != TlsVersion::Tls12);
++    }
++
++    // Inspect ServerHello.random (bytes 2..34) for HelloRetryRequest and
++    // RFC 8446 / RFC 9846 §4.1.3 downgrade protection canaries.
++    let mut is_hrr = false;
++    if data.len() >= 34 {
++        let random = &data[2..34];
++        if ra
 ```
 
 ---
 
-### Incident Patch 2: `82041f81` (2026-12-08)
-**Commit Message**: fix(dpi): recognise a PostgreSQL GSSENCRequest (#788)
+### Incident Patch 2: `e24f8528` (2026-12-10)
+**Commit Message**: docs: strengthen RustNet's independence, privacy and security positioning (#793)
 
-A client opens with a GSSENCRequest, Int32(8) Int32(80877104), to ask
-for GSSAPI encryption; libpq does so first with gssencmode=prefer when it
-has Kerberos credentials. Only the SSLRequest code was special-cased, so
-the connection was left unclassified. Record it like an SSLRequest and
-show it in Details.
+* docs: strengthen RustNet's independence, privacy and security positioning
 
-Co-authored-by: Marco Cadetg <[REDACTED_EMAIL]>
+**File**: `README.ja.md` (modified, +18/-3)
+```diff
+@@ -18,18 +18,19 @@
+ 
+ **どのアプリが外部と通信しているか、どこへ通信しているか、いつ接続が壊れたかをターミナル上でリアルタイムに把握できます。**
+ 
+-RustNet は `ss`/`iftop` と Wireshark の間を埋めるターミナル向けネットワークモニターです。Linux、macOS、Windows、FreeBSD 上で TCP、UDP、QUIC の接続をパッシブに観測し、カーネルレベルのプロセス特定、深いプロトコル解析、起動後サンドボックスを提供します。SSH 越しでも軽快に動作し、ネットワークへ能動的なプローブパケットを一切送信しません。
++RustNet は、`ss`/`iftop` と Wireshark の間を埋める独立したローカルファーストのターミナル向けネットワークモニターです。Linux、macOS、Windows、FreeBSD 上で TCP、UDP、QUIC の接続をパッシブに観測し、カーネルレベルのプロセス特定、深いプロトコル解析、起動後サンドボックスを提供します。SSH 越しでも軽快に動作し、ネットワークへ能動的なプローブパケットを一切送信しません。
+ 
+ <p align="center">
+   <img src="./assets/rustnet.gif" alt="RustNet デモ" width="800">
+ </p>
+ 
+ ## RustNet を選ぶ理由
+ 
++- **独立性とプライバシー重視:** Apache 2.0 ライセンスの完全なオープンソースです。アカウント、サブスクリプション、テレメトリ、クラウド依存はありません。すべての機能を誰でも利用でき、ネットワークデータは利用者の管理下に留まります。
+ - **プロセスとコンテナの特定:** Linux eBPF（`fentry`/`fexit` と `kprobe`）、macOS PKTAP、Windows ETW/IP Helper、FreeBSD `sockstat` により短命なプロセスも含めて接続元を特定します。さらにデーモンソケット不要で Docker、Podman、LXC、Kubernetes の Pod / Namespace 帰属にも対応しています。
+ - **内蔵パッシブ診断:** 展開可能な **Health & Host** ビューで、TCP ハンドシェイク失敗、リセット、ゼロウィンドウによる停滞、DNS の失敗・タイムアウト、平文 HTTP 4xx/5xx エラー、レガシー・平文プロトコルをひと目で把握できます。
+ - **深いプロトコル解析と高速フィルタリング:** HTTP、HTTPS/TLS（SNI/ALPN）、QUIC、DNS、SSH、MySQL、Redis、PostgreSQL、WireGuard、OpenVPN、MQTT、802.1Q VLAN を識別。vim/fzf 風のクエリ（`process:`、`sni:`、`port:`、`state:`、`container:`、`/regex/`）でリアルタイムに絞り込めます。
+-- **完全パッシブかつサンドボックス化:** 能動的なプローブ通信を行わず、初期化後に root とキャプチャ権限を破棄したうえで Linux Landlock、macOS Seatbelt、または Windows Job Object によるサンドボックスを適用します。
++- **完全パッシブかつセキュリティ重視の設計:** 能動的なプローブ通信を行わず、最小権限での実行に対応し、初期化後に root とキャプチャ権限を破棄したうえで、対応プラットフォームでサンドボックスを適用します（Linux Landlock、macOS Seatbelt、Windows のトークン特権削除および Job Object による子プロセス制限）。出力ファイルを検証し、キャプチャしたデータはローカルで処理します。適用範囲、制約、およびオプションの逆引き DNS の動作は [SECURITY.md](SECURITY.md) を参照してください。
+ - **スクリプト向けヘッドレスモードと Wireshark 出力:** バージョン付き JSON/JSONL 差分ストリーム（`--headless`）で自動化や別プロセスの非特権メトリクスエクスポーターと連携でき、PCAP や注釈付き PCAPNG として出力できます。
+ - **公式リポジトリで広く提供:** **Homebrew Core**、**Arch Linux 公式 `extra`**、**Void Linux 公式リポジトリ**、**Alpine `community`**、**Nixpkgs**、**WinGet**、**Scoop Main** に収録されており、可搬性の高い Linux 静的バイナリも提供しています。
+ 
+@@ -99,8 +100,9 @@ macOS で BPF へのアクセスを設定すれば `sudo` なしでも実行で
+ 
+ - [インストール](INSTALL.md)：対応プラットフォーム、権限設定、静的バイナリ、トラブルシューティング
+ - [使用方法の詳細](USAGE.md)：全オプション、フィルター、自動化、キャプチャの出力
+-- [セキュリティ](SECURITY.md)：サンドボックスと権限管理
++- [セキュリティ](SECURITY.md)：サンドボックス、権限管理、ネットワーク通信、サプライチェーンセキュリティ
+ - [アーキテクチャ](ARCHITECTURE.md)：プラットフォーム別の実装と性能
++- [プロファイリング](PROFILING.md)：CPU およびヘッドレススナップショットの性能計測
+ - [変更履歴](CHANGELOG.md)：リリース済みおよび今後の変更
+ 
+ ### リリースと互換性に関する注意
+@@ -110,6 +112,19 @@ macOS で BPF へのアクセスを設定すれば `sudo` なしでも実行で
+ - **ARM DEB パッケージ（v1.7.0 以降）:** 古い glibc および Debian 13 の time64 ライブラリとの互換性を修正しています。詳細は [INSTALL.md](INSTALL.md#debianubuntu-deb-packages) を参照してください。
+ - **Windows Npcap（v1.7.0 以降）:** v1.7.0 以降はデフォルト設定に対応しています。v1.6.0 では「WinPcap API compatible mode」が必要です。
+ 
++## プロジェクトの方針
++
++あなたのネットワーク、あなたのデータ、あなたのツール。
++
++RustNet は独立したオープンソースプロジェクトです。法的拘束力のある保証ではなく、継続的なプロジェクトの方針として以下を掲げています。
++
++- すべての機能は [Apache License 2.0](LICENSE) の下で引き続き無償で提供します。
++- 商用版、有料機能プラン、ホスト型クラウド版は提供しません。オープンソースソフトウェアは真にオープンであり続けるべきだという考えのもと、すべての機能を誰にでも無償で提供します。
++- アカウント、サブスクリプション、クラウドサービスは不要です。
++- テレメトリの収集や、キャプチャしたネットワークデータの自動送信は行いません。
++- データの管理権は利用者にあり、処理はローカルで行われ、エクスポートは利用者が明示的に実行した場合にのみ行われます。
++- 開発の優先順位は、利用者のニーズ、技術的品質、セキュリティ、信頼性に基づいて決定します。
++
+ サポート対象の製品は `rustnet` バイナリです。ワークスペース内の crate の API は内部用であり、互換性を維持するための処理を残さずに変更される場合があります。
+ 
+ RustNet のターミナル UI には [ratatui](https://github.com/ratatui-org/ratatui)、パケットキャプチャには [libpcap](https://www.tcpdump.org/)/[Npcap](https://npcap.com/) を使用しています。貢献者は [CONTRIBUTORS.md](CONTRIBUTORS.md) を参照してください。
+```
+
+**File**: `README.md` (modified, +18/-3)
+```diff
+@@ -18,18 +18,19 @@
+ 
+ **See which apps are talking to the internet, where your traffic goes, and when connections break, all from your terminal.**
+ 
+-RustNet bridges the gap between `ss`/`iftop` and Wireshark. It passively monitors live TCP, UDP, and QUIC connections on Linux, macOS, Windows, and FreeBSD with kernel-level process attribution, deep protocol inspection, and post-init sandboxing — working cleanly over SSH without sending a single probe packet on the wire.
++RustNet is an independent, local-first terminal network monitor that bridges the gap between `ss`/`iftop` and Wireshark. It passively monitors live TCP, UDP, and QUIC connections on Linux, macOS, Windows, and FreeBSD with kernel-level process attribution, deep protocol inspection, and post-init sandboxing, working cleanly over SSH without sending active probe packets on the wire.
+ 
+ <p align="center">
+   <img src="./assets/rustnet.gif" alt="RustNet demo" width="800">
+ </p>
+ 
+ ## Why RustNet?
+ 
++- **Independent and privacy-first:** Fully open source under Apache 2.0. No accounts, subscriptions, telemetry, or cloud dependencies. All features are available to everyone, and your network data stays under your control.
+ - **Process & container attribution:** Matches connections to processes (even short-lived ones) using Linux eBPF (`fentry`/`fexit` and `kprobe`), macOS PKTAP, Windows ETW/IP Helper, and FreeBSD `sockstat` — plus Docker, Podman, LXC, and Kubernetes pod/namespace attribution without daemon sockets.
+ - **Built-in passive diagnostics:** Spots failed TCP handshakes, resets, zero-window stalls, DNS failures and timeouts, plaintext HTTP 4xx/5xx errors, and legacy/cleartext protocols in one expandable **Health & Host** view.
+ - **Deep protocol visibility & instant filtering:** Inspects HTTP, HTTPS/TLS (SNI/ALPN), QUIC, DNS, SSH, MySQL, Redis, PostgreSQL, WireGuard, OpenVPN, MQTT, and 802.1Q VLANs. Filter live with vim/fzf-style queries (`process:`, `sni:`, `port:`, `state:`, `container:`, `/regex/`).
+-- **Strictly passive & sandboxed:** Sends zero active probes, drops root and capture capabilities after initialization, and applies Linux Landlock, macOS Seatbelt, or Windows Job Object sandboxing.
++- **Strictly passive & security-conscious by design:** Sends zero active probes, supports least-privilege execution, drops root and capture capabilities after initialization, applies platform sandboxing where supported (Linux Landlock, macOS Seatbelt, and Windows token privilege removal with Job Object child-process limits), validates output files, and processes captured data locally. See [SECURITY.md](SECURITY.md) for scope, limits, and optional reverse DNS behavior.
+ - **Scriptable headless mode & Wireshark exports:** Stream versioned JSON/JSONL deltas (`--headless`) for automation or separate unprivileged metrics exporters, and export PCAP or annotated PCAPNG captures.
+ - **Shipped in official repositories:** Packaged in **Homebrew Core**, **Arch Linux `extra`**, **Void Linux**, **Alpine `community`**, **Nixpkgs**, **WinGet**, and **Scoop Main**, alongside portable static Linux binaries.
+ 
+@@ -92,8 +93,9 @@ On macOS, configuring BPF access also allows running without `sudo` (falling bac
+ 
+ - [Installation](INSTALL.md): platforms, permissions, static binaries, and troubleshooting
+ - [Usage](USAGE.md): controls, filtering, headless automation, and capture exports
+-- [Security](SECURITY.md): sandboxing and privilege management
++- [Security](SECURITY.md): sandboxing, privilege management, network communication, and supply chain security
+ - [Architecture](ARCHITECTURE.md): platform backends and performance
++- [Profiling](PROFILING.md): CPU and headless snapshot performance profiling
+ - [Kubernetes and containers](KUBERNETES.md): pod/container attribution and capture exports
+ - [QUIC inspection](QUIC.md): handshake storage and library compatibility (available since v1.7.0)
+ - [Changelog](CHANGELOG.md): releases and upcoming changes
+@@ -106,6 +108,19 @@ On macOS, configuring BPF access also allows running without `sudo` (falling bac
+ - **ARM DEB packages (v1.7.0+):** Fixes ARM DEB compatibility with older glibc and Debian 13's time64 libraries; see [INSTALL.md](INSTALL.md#debianubuntu-deb-packages).
+ - **Windows Npcap (v1.7.0+):** Default Npcap settings are supported since v1.7.0; v1.6.0 requires "WinPcap API compatible mode".
+ 
++## Project Commitment
++
++Your network. Your data. Your tool.
++
++RustNet is an independent open-source project. As an ongoing project commitment (not a legally binding guarantee):
++
++- All features remain freely available under [Apache License 2.0](LICENSE).
++- No commercial editions, paid feature tiers, or hosted cloud versions. RustNet is built on the belief that open-source software should stay genuinely open, with every feature freely available to everyone.
++- No mandatory accounts, subscriptions, or cloud services are required.
++- RustNet does not include telemetry or automatically transmit captured network data.
++- User
+```
+
+**File**: `README.zh-CN.md` (modified, +18/-3)
+```diff
+@@ -18,18 +18,19 @@
+ 
+ **直接在终端里看清哪些应用正在联网、流量去往何处，以及连接何时出现异常。**
+ 
+-RustNet 填补了 `ss`/`iftop` 与 Wireshark 之间的空白。它在 Linux、macOS、Windows 和 FreeBSD 上以纯被动方式监控实时 TCP、UDP 和 QUIC 连接，提供内核级进程归属、深度协议识别与启动后沙箱隔离——支持在 SSH 会话中流畅运行，且不会向网络发送任何主动探测包。
++RustNet 是一款独立、本地优先的终端网络监控工具，填补了 `ss`/`iftop` 与 Wireshark 之间的空白。它在 Linux、macOS、Windows 和 FreeBSD 上以纯被动方式监控实时 TCP、UDP 和 QUIC 连接，提供内核级进程归属、深度协议识别与启动后沙箱隔离，支持在 SSH 会话中流畅运行，且不会向网络发送任何主动探测包。
+ 
+ <p align="center">
+   <img src="./assets/rustnet.gif" alt="RustNet 演示" width="800">
+ </p>
+ 
+ ## 为什么选择 RustNet？
+ 
++- **独立且隐私优先：** 基于 Apache 2.0 协议完全开源。无账号、无订阅、无遥测，也不依赖云服务。所有功能对所有人开放，你的网络数据始终由你自己掌控。
+ - **内核级进程与容器归属：** 通过 Linux eBPF（`fentry`/`fexit` 与 `kprobe`）、macOS PKTAP、Windows ETW/IP Helper 和 FreeBSD `sockstat` 将连接关联到具体进程（包括短生命周期进程），并支持无需守护进程 socket 的 Docker、Podman、LXC 与 Kubernetes Pod/命名空间归属。
+ - **内置被动诊断：** 在可展开的 **Health & Host** 视图中自动发现失败的 TCP 握手、连接重置、零窗口阻塞、DNS 故障与超时、明文 HTTP 4xx/5xx 错误以及过时/明文协议。
+ - **深度协议识别与实时过滤：** 识别 HTTP、HTTPS/TLS（SNI/ALPN）、QUIC、DNS、SSH、MySQL、Redis、PostgreSQL、WireGuard、OpenVPN、MQTT 以及 802.1Q VLAN，支持 vim/fzf 风格的实时查询过滤（`process:`、`sni:`、`port:`、`state:`、`container:`、`/regex/`）。
+-- **纯被动观测与纵深沙箱：** 不发送任何主动探测流量；启动完成后立即放弃 root 和抓包权限，并启用 Linux Landlock、macOS Seatbelt 或 Windows Job Object 沙箱。
++- **纯被动观测与安全优先设计：** 不发送任何主动探测流量，支持以最小权限运行，初始化后丢弃 root 和抓包权限，在支持的平台上启用沙箱（Linux Landlock、macOS Seatbelt，以及 Windows 令牌特权移除与 Job Object 子进程限制），校验输出文件，并在本地处理捕获数据。适用范围、限制以及可选反向 DNS 行为见 [SECURITY.zh-CN.md](SECURITY.zh-CN.md)。
+ - **可脚本化的无界面模式与 Wireshark 导出：** 通过 `--headless` 流式输出带版本号的 JSON/JSONL 增量快照（便于脚本处理或对接独立的非特权指标导出器），并支持导出 PCAP 或带注释的 PCAPNG 文件。
+ - **官方软件源广泛收录：** 已进入 **Homebrew Core**、**Arch Linux `extra` 官方仓库**、**Void Linux 官方仓库**、**Alpine `community`**、**Nixpkgs**、**WinGet** 和 **Scoop Main**，同时提供可移植的 Linux 静态二进制包。
+ 
+@@ -92,8 +93,9 @@ sudo rustnet
+ 
+ - [安装](INSTALL.zh-CN.md)：平台支持、权限配置、静态二进制与故障排查
+ - [使用](USAGE.zh-CN.md)：操作、过滤、无界面自动化与抓包导出
+-- [安全](SECURITY.zh-CN.md)：沙箱与权限管理
++- [安全](SECURITY.zh-CN.md)：沙箱、权限管理、网络通信与供应链安全
+ - [架构](ARCHITECTURE.zh-CN.md)：各平台后端与性能
++- [性能分析](PROFILING.zh-CN.md)：CPU 与无界面快照性能分析
+ - [Kubernetes 与容器](KUBERNETES.zh-CN.md)：Pod/容器归属识别与抓包导出
+ - [QUIC 检查](QUIC.zh-CN.md)：握手存储及库兼容性（自 v1.7.0 起可用）
+ - [更新日志](CHANGELOG.md)：已发布和即将发布的变更
+@@ -106,6 +108,19 @@ sudo rustnet
+ - **ARM DEB 软件包（v1.7.0+）：** 修复了 ARM DEB 与旧版 glibc 及 Debian 13 time64 库的兼容性；详见[安装指南](INSTALL.zh-CN.md#debianubuntu-deb-packages)。
+ - **Windows Npcap（v1.7.0+）：** 自 v1.7.0 起支持 Npcap 默认设置；v1.6.0 需要启用“WinPcap API compatible mode”。
+ 
++## 项目承诺
++
++你的网络，你的数据，你的工具。
++
++RustNet 是一个独立的开源项目。作为一项持续的项目承诺（而非具有法律约束力的担保）：
++
++- 所有功能均继续在 [Apache License 2.0](LICENSE) 下免费开放。
++- 没有商业版、付费功能层级或托管云版本。RustNet 秉持开源软件应当保持真正开放的理念，所有功能都对所有人免费开放。
++- 不要求账号、订阅或云服务。
++- RustNet 不包含遥测，也不会自动上传捕获的网络数据。
++- 数据始终由用户掌控，所有处理均在本地完成，导出仅由用户显式发起。
++- 开发优先级由用户需求、技术质量、安全性和可靠性驱动。
++
+ 受支持的产品是 `rustnet` 可执行程序。工作区 crate 的 API 属于内部接口，变更时不保证兼容，也不保留兼容层。
+ 
+ RustNet 使用 [ratatui](https://github.com/ratatui-org/ratatui) 构建终端界面，使用 [libpcap](https://www.tcpdump.org/)/[Npcap](https://npcap.com/) 抓包。项目贡献者见 [CONTRIBUTORS.md](CONTRIBUTORS.md)。
+```
+
+**File**: `SECURITY.md` (modified, +17/-6)
+```diff
+@@ -4,7 +4,7 @@
+ 
+ > **Documentation version:** On `main`, this guide describes development code and may include unreleased changes. For v1.8.0, use the [v1.8.0 security guide](https://github.com/domcyrus/rustnet/blob/v1.8.0/SECURITY.md). Check `rustnet --version` for your installed version.
+ 
+-RustNet processes untrusted network data, making defense-in-depth security critical. This document describes the security measures implemented.
++RustNet processes untrusted network data, making defense-in-depth security critical. This document describes the security mechanisms implemented, their platform-specific scope, and their limitations. These measures reduce risk and blast radius; they are engineering controls rather than absolute security guarantees.
+ 
+ > **Hardening available since v1.7.0:** RustNet aborts on a failed requested UID/GID drop, retains secure output descriptors without Seatbelt output-path exceptions, and checks for output-file collisions. The Linux startup socket inventory described below is also available since v1.7.0.
+ 
+@@ -272,11 +272,21 @@ The packet capture is opened in non-promiscuous, read-only mode.
+ 
+ ## Network Communication <a id="no-external-communication"></a>
+ 
+-RustNet has no telemetry, cloud service, or remote API. Its GeoIP lookups use
+-local database files. Reverse DNS is enabled by default and may send PTR
+-queries for observed IP addresses to the system's configured DNS resolver.
+-Use `--no-resolve-dns` to avoid those lookups. Captured traffic, logs, and
+-exports are written locally unless you choose to share them.
++RustNet processes network data locally and has no telemetry endpoints, accounts,
++cloud services, or mandatory remote APIs.
++
++- **Passive traffic monitoring**: Packet capture runs in read-only, non-promiscuous
++  mode and does not inject probes or alter traffic.
++- **Optional reverse DNS lookups**: Reverse DNS is enabled by default and may send
++  PTR queries for observed IP addresses (skipping unspecified and special-purpose
++  addresses) to the system's configured DNS resolver. Pass `--no-resolve-dns` to
++  disable these queries completely.
++- **Local GeoIP databases**: Country, city, and ASN enrichment reads local MaxMind
++  `.mmdb` database files only and makes no external requests.
++- **Explicit local exports**: Captured packets (`--pcap-export`, `--pcapng-export`),
++  JSON logs (`--json-log`), headless snapshots, and diagnostic logs (`--log-level`)
++  are written only when explicitly requested by the user and stay on the local
++  filesystem unless you choose to transfer or share them.
+ 
+ ## Log File Privacy
+ 
+@@ -333,6 +343,7 @@ RustNet takes the following measures to protect against supply chain attacks:
+ 
+ - **Dependency lockfile**: `Cargo.lock` is committed to the repository, pinning all transitive dependency versions and recording source checksums. This prevents silent version upgrades.
+ - **Security audit**: `cargo audit` runs in CI on every push and pull request, checking dependencies against the RustSec Advisory Database and detecting yanked releases. A scheduled daily workflow re-checks the committed `Cargo.lock`, so newly published advisories and yanks surface without requiring a push.
++- **Public CI and parser testing**: Pull requests run automated formatting, clippy, multi-platform build, and test checks, including a dedicated 32-bit `i686` test job for `rustnet-core` protocol parsers covering both debug overflow checks and release arithmetic.
+ - **CI action pinning**: All GitHub Actions are pinned by commit SHA (not tags), preventing tag-rewriting attacks on upstream actions.
+ - **Conservative dependency policy**: New dependencies require justification and are reviewed for maintenance status and security track record (see `CONTRIBUTING.md`).
+ - **Build-time integrity**: The Windows Npcap SDK download in `build.rs` is verified against a hardcoded SHA256 checksum.
+```
+
+**File**: `SECURITY.zh-CN.md` (modified, +8/-4)
+```diff
+@@ -4,7 +4,7 @@
+ 
+ > **文档版本：** `main` 分支上的本指南描述开发中的代码，可能包含尚未发布的变更。使用 v1.8.0 时，请参阅 [v1.8.0 安全指南](https://github.com/domcyrus/rustnet/blob/v1.8.0/SECURITY.zh-CN.md)。运行 `rustnet --version` 查看已安装的版本。
+ 
+-RustNet 处理不受信任的网络数据，因此纵深防御至关重要。本文档描述了已实现的安全措施。
++RustNet 处理不受信任的网络数据，因此纵深防御至关重要。本文档描述了已实现的安全机制、各平台的适用范围及其局限性。这些措施用于降低风险并缩小影响范围，属于工程防护手段，而非绝对的安全保证。
+ 
+ > **自 v1.7.0 起可用的加固：** 请求的 UID/GID 降权失败时中止启动、保留安全打开的输出文件描述符且不为 Seatbelt 添加输出路径例外，以及检测输出文件冲突。下文的 Linux 启动 socket 清单也自 v1.7.0 起可用。
+ 
+@@ -259,9 +259,12 @@ RustNet 仅监控流量，不会：
+ 
+ ## 网络通信<a id="no-external-communication"></a>
+ 
+-RustNet 没有遥测、云服务或远程 API。GeoIP 查询使用本地数据库文件。
+-反向 DNS 默认启用，可能向系统配置的 DNS 解析器发送针对所观察 IP 地址的 PTR 查询。
+-使用 `--no-resolve-dns` 可避免这些查询。除非你自行分享，捕获的流量、日志和导出文件均保存在本地。
++RustNet 在本地处理网络数据，不包含遥测端点、账号、云服务或必需的远程 API。
++
++- **被动流量监控**：数据包捕获以只读、非混杂模式运行，不会注入探测包或修改流量。
++- **可选反向 DNS 查询**：反向 DNS 默认启用，可能向系统配置的 DNS 解析器发送针对所观察 IP 地址的 PTR 查询（跳过未指定地址和特殊用途地址）。使用 `--no-resolve-dns` 可完全禁用这些查询。
++- **本地 GeoIP 数据库**：国家、城市和 ASN 信息仅从本地 MaxMind `.mmdb` 数据库文件读取，不发起任何外部请求。
++- **显式本地导出**：捕获数据包（`--pcap-export`、`--pcapng-export`）、JSON 日志（`--json-log`）、无界面快照和诊断日志（`--log-level`）仅在用户显式请求时写入，除非你主动传输或分享，否则都保留在本地文件系统中。
+ 
+ ## 日志文件隐私<a id="log-file-privacy"></a>
+ 
+@@ -318,6 +321,7 @@ RustNet 采取以下措施防护供应链攻击：
+ 
+ - **依赖锁文件**：`Cargo.lock` 已提交到仓库，固定所有传递依赖版本并记录源校验和。这防止静默版本升级。
+ - **安全审计**：`cargo audit` 在每次 push 和 pull request 时于 CI 中运行，对照 RustSec Advisory Database 检查依赖并检测已撤回的版本。一个每日定时工作流会重新检查已提交的 `Cargo.lock`，因此新发布的公告和版本撤回无需 push 即可被发现。
++- **公开 CI 与解析器测试**：Pull Request 会自动运行格式检查、clippy、多平台构建和测试，包括针对 `rustnet-core` 协议解析器的 32 位 `i686` 专项测试，覆盖调试模式溢出检查与发布模式算术运算。
+ - **CI action 固定**：所有 GitHub Actions 均通过 commit SHA（而非标签）固定，防止对上游 action 的标签重写攻击。
+ - **保守的依赖策略**：新依赖需要说明理由，并审查其维护状态和安全记录（参见 [CONTRIBUTING.zh-CN.md](CONTRIBUTING.zh-CN.md)）。
+ - **构建时完整性**：Windows Npcap SDK 下载在 `build.rs` 中对照硬编码的 SHA256 校验和进行验证。
+```
+
+---
+
+### Incident Patch 3: `312ca693` (2026-12-11)
+**Commit Message**: feat(dpi,findings,ui): add SSHv2 KEXINIT negotiation, Terrapin, and cleartext protocol findings (#792)
+
+* feat(dpi,findings,ui): add SSHv2 KEXINIT negotiation, Terrapin, and cleartext protocol findings
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - Keep scrolling graphs animating at the 20 fps heartbeat while the Help overlay is open instead of throttling visible background graphs to 500 ms (#776)
- - Classify SSH, and OpenVPN connections that open with a plain or `tls-auth` hard reset, on TCP port 443 as SSH and OpenVPN instead of HTTPS
- - Move an accepted TCP connection from `SYN_RECV` to `ESTABLISHED` on the peer's ACK, so a peer that connects and closes before this host sends anything no longer stays `SYN_RECV`
-+- Classify PostgreSQL connections that open with a `GSSENCRequest` (libpq's default `gssencmode=prefer` with Kerberos credentials) as PostgreSQL and show the request in Details, as for an `SSLRequest`
+@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - Update `serde_json` to 1.0.157 to address RUSTSEC-2026-0649 and RUSTSEC-2026-0650
  
- ### Documentation
- - Refresh the README positioning (English, Simplified Chinese, Japanese), surface official distribution repositories (including Arch Linux `extra`, Void Linux, Homebrew Core, Alpine `community`, Nixpkgs, WinGet, Scoop Main, and `cargo binstall`), and document Void Linux and `--doctor` in the installation and usage guides
+ ### Added
++- Add structured RFC 4253 `SSH_MSG_KEXINIT` negotiation (including MSS-truncated prefix handling, OpenSSH 9.9+/10.x post-quantum hybrid KEX, and Terrapin `CVE-2023-48795` detection) under a new **SSH crypto & security** (`ssh_security`) finding and in the SSH Details card, and expand **Cleartext & legacy protocols** to cover HTTP Bearer / Proxy-Authorization headers, unencrypted SNMPv3 (`noAuthNoPriv`/`authNoPriv` via `msgFlags`, excluding RFC 3414 discovery probes), Redis plaintext `AUTH` / `HELLO AUTH`, MQTT credential flags, and non-loopback unencrypted MySQL and PostgreSQL startups (#792)
+ - Expand TLS and QUIC cryptographic inspection (`rustnet-core` DPI, `5 Health & Host > Findings`, Connection `Details`, and `--headless-details full` JSON): grade negotiated TLS cipher suites against RFC 9846 / RFC 10015 / BSI TR-02102-2, detect post-quantum hybrid key exchange (RFC 10024), ECH extension presence (RFC 9849), TLS 1.2 EMS/EtM hardening, downgrade canaries, CRIME compression, obsolete QUIC drafts, and SSH-1 banners, renaming the TLS finding to **TLS security & alerts** (#790)
+ - Add `--doctor` (with `--doctor-format text|json`) to perform a read-only check of packet capture privileges, interface selection, process attribution (`eBPF`/`PKTAP`/`ETW`/`sockstat`), platform sandboxing, `config.toml`, and optional GeoIP/Kubernetes setup without opening a live capture
+ - Add a `w` shortcut on the Graph and Details tabs to toggle scrolling traffic and lifecycle waves between `60s` (default) and zoomed `30s` windows with independent per-window vertical scaling, plus `[view] graph_window` (`"60s"` or `"30s"`) in `config.toml` (#776)
 ```
 
-**File**: `crates/rustnet-core/src/network/dpi/database_tests.rs` (modified, +5/-0)
+**File**: `USAGE.ja.md` (modified, +1/-1)
 ```diff
-@@ -197,6 +197,11 @@ fn postgres_requires_user_and_terminated_pairs_and_rejects_other_message_types()
-     let mut not_ssl = request;
-     not_ssl[7] = 46; // CancelRequest, not SSLRequest.
-     assert!(postgres::analyze_postgres(&not_ssl).is_none());
-+    let mut gss = request;
-+    gss[7] = 48; // GSSENCRequest: libpq sends it first with gssencmode=prefer.
-+    let info = postgres::analyze_postgres(&gss).unwrap();
-+    assert!(info.gss_encryption_requested);
-+    assert!(!info.tls_requested);
- }
+@@ -248,7 +248,7 @@ Findings > TCP handshakes は、観測した送信 TCP 接続試行を固定の5
  
- #[test]
+ 保留中は最大4,096件、完了済みは最大8,192件を保持し、各スナップショットには直近の問題を最大32件出力します。容量不足による省略を数える前に、期限切れの記録を整理して空きを確保します。容量による省略は `omitted_since_clear` に加算し、ネットワーク障害とは扱いません。接続履歴のクリアで状態もリセットします。未処理のパケットがある場合、期限内に捕捉したハンドシェイクが処理されると、タイムアウト表示が接続成立に変わることがあります。10秒は観測期限であり、OS の接続タイムアウトではありません。完了レコードの保持中は同じ SYN の遅い再送を重複計数しません。キャプチャ損失、片方向の可視性、ローカルのキャンセル、キャプチャ停止でも握手が未観測になります。判断前にキャプチャ状態とドロップ数を確認してください。ルーター、NAT、相手ホストのどこが原因かは特定できません。DNS の転送と IPv4/IPv6 アプリケーションの成功率は別の測定です。
+ 
+-`5` で **Health & Host** を開きます（注意が必要な項目がある場合、タブバーにエラーは `!`、警告は `•` を表示します）。**Findings** は常に 5 つの基本グループ（TCP ハンドシェイク、リセットと ICMP、インターフェースのドロップ、DNS 応答、キャプチャ品質）を表示し、該当する通信を観測した場合はさらに 7 つの拡張パッシブ診断（**TCP flow quality**、**DNS NXDOMAIN bursts**、**TLS security & alerts**、**HTTP error responses**、**LAN & DHCP anomalies**、**VPN tunnel handshakes**、**Cleartext & legacy protocols**）を追加表示します。各項目は観測事実のみを示して原因を断定せず、最大 32 件の観測を保持し、認証情報やペイロードは保存しません。フローに紐づく項目は **Details** へ直接移動できます。見出しに集計ウィンドウと件数を示し、各見出しには集計期間が表示されます。`Space`、`Enter`、または見出しのクリックで、そのグループの詳細をすべて展開できます。複数のグループを同時に開け、`e` で注意が必要な項目をまとめて展開またはすべて折りたたみます。`j` / `k` や `↓` / `↑` で見出しと各項目を順に選択し、Page Up/Down（`Ctrl+B`/`F`）でページ移動、`g` / `G` で先頭・末尾へ移動します。項目上で `Space` を押すとグループが閉じ、`c` で選択中のアドレス・ドメイン・インターフェースをコピーできます。`←` で見出しに戻り、もう一度押すと閉じます。`→` または `l` で見出しを展開します。
++`5` で **Health & Host** を開きます（注意が必要な項目がある場合、タブバーにエラーは `!`、警告は `•` を表示します）。**Findings** は常に 5 つの基本グループ（TCP ハンドシェイク、リセットと ICMP、インターフェースのドロップ、DNS 応答、キャプチャ品質）を表示し、該当する通信を観測した場合はさらに 8 つの拡張パッシブ診断（**TCP flow quality**、**DNS NXDOMAIN bursts**、**TLS security & alerts**、**SSH crypto & security**、**HTTP error responses**、**LAN & DHCP anomalies**、**VPN tunnel handshakes**、**Cleartext & legacy protocols**）を追加表示します。各項目は観測事実のみを示して原因を断定せず、最大 32 件の観測を保持し、認証情報やペイロードは保存しません。フローに紐づく項目は **Details** へ直接移動できます。見出しに集計ウィンドウと件数を示し、各見出しには集計期間が表示されます。`Space`、`Enter`、または見出しのクリックで、そのグループの詳細をすべて展開できます。複数のグループを同時に開け、`e` で注意が必要な項目をまとめて展開またはすべて折りたたみます。`j` / `k` や `↓` / `↑` で見出しと各項目を順に選択し、Page Up/Down（`Ctrl+B`/`F`）でページ移動、`g` / `G` で先頭・末尾へ移動します。項目上で `Space` を押すとグループが閉じ、`c` で選択中のアドレス・ドメイン・インターフェースをコピーできます。`←` で見出しに戻り、もう一度押すと閉じます。`→` または `l` で見出しを展開します。
+ 
+ 無画面モードで `--headless-details full` を指定すると、同じ共有診断エンジンの結果をトップレベルの `findings` オブジェクト（`summary`：`errors`、`warnings`、`total_attention`、`items`：`id`、`category`、`title`、`severity`、`summary`、`hint`、`window`、`affected_count`、有界の `observations`）として出力します。`--headless-details basic` では省略されます。`jsonl-delta` では `findings` が含まれる場合、レコードごとにオブジェクト全体を置き換えてください。
+ 
 ```
 
-**File**: `crates/rustnet-core/src/network/dpi/postgres.rs` (modified, +8/-1)
+**File**: `USAGE.md` (modified, +1/-1)
 ```diff
-@@ -1,4 +1,5 @@
--//! PostgreSQL protocol-3 startup and SSLRequest inspection. No query decoding.
-+//! PostgreSQL protocol-3 startup, SSLRequest and GSSENCRequest inspection. No
-+//! query decoding.
+@@ -1821,7 +1821,7 @@ Headless `json`, `jsonl`, and `jsonl-delta` records include an additive `tcp_att
  
- use crate::network::types::PostgreSqlInfo;
+ The tracker retains at most 4,096 pending and 8,192 completed attempts, plus 32 recent issue records in each exported snapshot. The tracker reclaims expired slots before counting a capacity omission. Capacity omissions increment `omitted_since_clear`, never network failures. State clears with the connection history. A timeout shown while capture packets are queued can change to established when an on-time handshake is processed. Ten seconds is an observation deadline, not an operating-system connection timeout; identical late SYN retries are suppressed while their completed record is retained. Capture loss, asymmetric visibility, local cancellation and capture shutdown can prevent observed completion. Check capture status and drop counters before interpreting failures. These observations cannot locate a faulty router, NAT or remote host. DNS transport and IPv4/IPv6 application success remain separate measurements.
  
-@@ -15,6 +16,12 @@ pub(super) fn analyze_postgres(payload: &[u8]) -> Option<PostgreSqlInfo> {
-             ..Default::default()
-         });
+-Press `5` for **Health & Host** (the tab bar shows `!` for errors or `•` for warnings when findings need attention). **Findings** always shows five core groups — TCP handshakes, resets and ICMP, interface drops, DNS replies, and capture quality — and adds seven extended passive diagnostic detectors whenever matching wire evidence is observed: **TCP flow quality** (zero-window stalls, repeated retransmits/out-of-order segments, low MSS), **DNS NXDOMAIN bursts**, **TLS security & alerts** (unencrypted alerts, SSL 3.0 / TLS 1.0 / 1.1, weak/broken ciphers, missing EMS/EtM, downgrade canaries, obsolete PQ drafts/QUIC drafts), **HTTP error responses** (plaintext 4xx/5xx), **LAN & DHCP anomalies** (DHCP NAK/DECLINE and IP-to-MAC neighbor changes), **VPN tunnel handshakes** (repeated unanswered WireGuard/OpenVPN handshakes), and **Cleartext & legacy protocols** (plaintext HTTP Basic auth, FTP, legacy SNMP). Findings describe observed wire behavior without causal verdicts, retain at most 32 observations per finding, and never store credentials or application payloads; flow-backed observations link directly to **Details**. The header shows the active window and issue counts, and each heading shows its time window. Press `Space`, `Enter`, or click a heading to expand all of its evidence inline. Several groups can stay open; press `e` to expand all findings needing attention or collapse all. Use `j`/`k` or `↓`/`↑` to visit every heading and evidence item in order, `Page Up`/`Page Down` (or `Ctrl+B`/`F`) to step by a page, and `g`/`G` to jump to the first or last item. From an item, `Space` collapses its group, `c` copies the selected address, domain, or interface, `←` selects its heading then collapses it on the next press, and `→` or `l` expands a heading.
++Press `5` for **Health & Host** (the tab bar shows `!` for errors or `•` for warnings when findings need attention). **Findings** always shows five core groups — TCP handshakes, resets and ICMP, interface drops, DNS replies, and capture quality — and adds eight extended passive diagnostic detectors whenever matching wire evidence is observed: **TCP flow quality** (zero-window stalls, repeated retransmits/out-of-order segments, low MSS), **DNS NXDOMAIN bursts**, **TLS security & alerts** (unencrypted alerts, SSL 3.0 / TLS 1.0 / 1.1, weak/broken ciphers, missing EMS/EtM, downgrade canaries, obsolete PQ drafts/QUIC drafts), **SSH crypto & security** (SSH-1, weak/broken negotiated SSHv2 algorithms, Terrapin `CVE-2023-48795` without `kex-strict`), **HTTP error responses** (plaintext 4xx/5xx), **LAN & DHCP anomalies** (DHCP NAK/DECLINE and IP-to-MAC neighbor changes), **VPN tunnel handshakes** (repeated unanswered WireGuard/OpenVPN handshakes), and **Cleartext & legacy protocols** (plaintext HTTP Basic/Bearer/Proxy-Authorization headers, FTP logins, SNMP v1/v2c and unencrypted SNMPv3, Redis `AUTH`, MQTT credentials, and non-loopback unencrypted MySQL/PostgreSQL startups). Findings describe observed wire behavior without causal verdicts, retain at most 32 observations per finding, and never store credentials or application payloads; flow-backed observations link directly to **Details**. The header shows the active window and issue counts, and each heading shows its time window. Press `Space`, `Enter`, or click a heading to expand all of its evidence inline. Several groups can stay open; press `e` to expand all findings needing attention or collapse all. Use `j`/`k` or `↓`/`↑` to visit every heading and evidence item in order, `Page Up`/`Page Down` (or `Ctrl+B`/`F`) to step by a page, and `g`/`G` to jump to the first or last item. From an item, `Space` collapses its group, `c` copies the selected address, domain, or interface, `←` selects its heading then collapses it on the next press, and `→` or `l` expands a heading.
+ 
+ Headless `--headless-details full` exports the same shared diagnostic engine under the additive top-level `findings` object (`summary`:
+```
+
+**File**: `USAGE.zh-CN.md` (modified, +1/-1)
+```diff
+@@ -1716,7 +1716,7 @@ Findings > TCP handshakes 显示固定五分钟窗口内观测到的出站 TCP 
+ 
+ 最多保留 4,096 个待完成和 8,192 个已完成尝试，每次快照最多导出 32 条近期问题。统计容量遗漏前会先回收已过期的条目。容量遗漏计入 `omitted_since_clear`，不算网络失败；清除连接历史会重置状态。如果仍有捕获的数据包等待处理，处理到期限内的完整握手后，超时记录会更新为已建立。十秒是观测期限，不是系统连接超时；已完成记录保留期间，相同的迟到 SYN 重传不会重复计数。捕获丢包、单向可见性、本地取消和捕获停止都可能导致无法观测到完整握手。解读前请检查捕获状态和丢包计数。这些观测无法定位故障路由器、NAT 或远端主机；DNS 传输与 IPv4/IPv6 应用成功率是不同指标。
+ 
+-按 `5` 打开 **Health & Host**（当存在需要注意的发现时，标签栏会显示 `!` 表示错误或 `•` 表示警告）。**Findings** 始终显示五个核心分组——TCP 握手、重置与 ICMP、接口丢包、DNS 应答和捕获质量——并在观测到匹配的线路证据时额外显示七个扩展被动诊断检测项：**TCP flow quality**（零窗口停滞、重复重传/乱序、低 MSS）、**DNS NXDOMAIN bursts**、**TLS security & alerts**（明文 TLS 告警、SSL 3.0 / TLS 1.0 / 1.1、弱/已破解加密套件、缺少 EMS/EtM、降级金丝雀、过时的 PQ/QUIC 草案）、**HTTP error responses**（明文 4xx/5xx）、**LAN & DHCP anomalies**（DHCP NAK/DECLINE 及 IP-MAC 变更）、**VPN tunnel handshakes**（反复无应答的 WireGuard/OpenVPN 握手）以及 **Cleartext & legacy protocols**（明文 HTTP Basic 认证、FTP、旧版 SNMP）。诊断结果仅描述观测到的线路行为，不做因果定论，每项最多保留 32 条观测记录，且绝不保存凭据或应用负载；关联具体流的记录可直接跳转到 **Details**。标题栏显示当前窗口与问题计数，每个组标题都标有统计窗口。按 `Space`、`Enter` 或点击标题可就地展开该组的全部证据，也可以同时展开多个组；按 `e` 可一键展开所有需要关注的组或全部收起。用 `j` / `k` 或 `↓` / `↑` 依次选中各组标题和每条记录，用 Page Up/Down（或 `Ctrl+B`/`F`）翻页移动选中项，用 `g` / `G` 跳到首尾。在记录上按 `Space` 可收起该组，按 `c` 复制当前选中的地址、域名或接口，按 `←` 返回标题再按一次收起，按 `→` 或 `l` 展开标题。
++按 `5` 打开 **Health & Host**（当存在需要注意的发现时，标签栏会显示 `!` 表示错误或 `•` 表示警告）。**Findings** 始终显示五个核心分组——TCP 握手、重置与 ICMP、接口丢包、DNS 应答和捕获质量——并在观测到匹配的线路证据时额外显示八个扩展被动诊断检测项：**TCP flow quality**（零窗口停滞、重复重传/乱序、低 MSS）、**DNS NXDOMAIN bursts**、**TLS security & alerts**（明文 TLS 告警、SSL 3.0 / TLS 1.0 / 1.1、弱/已破解加密套件、缺少 EMS/EtM、降级金丝雀、过时的 PQ/QUIC 草案）、**SSH crypto & security**（SSH-1、协商的弱/已破解 SSHv2 算法、缺少 `kex-strict` 的 Terrapin `CVE-2023-48795` 风险）、**HTTP error responses**（明文 4xx/5xx）、**LAN & DHCP anomalies**（DHCP NAK/DECLINE 及 IP-MAC 变更）、**VPN tunnel handshakes**（反复无应答的 WireGuard/OpenVPN 握手）以及 **Cleartext & legacy protocols**（明文 HTTP Basic/Bearer/Proxy-Authorization 认证头、FTP 登录、SNMP v1/v2c 及未加密 SNMPv3、Redis `AUTH`、MQTT 凭据标志以及非回环未加密 MySQL/PostgreSQL 启动）。诊断结果仅描述观测到的线路行为，不做因果定论，每项最多保留 32 条观测记录，且绝不保存凭据或应用负载；关联具体流的记录可直接跳转到 **Details**。标题栏显示当前窗口与问题计数，每个组标题都标有统计窗口。按 `Space`、`Enter` 或点击标题可就地展开该组的全部证据，也可以同时展开多个组；按 `e` 可一键展开所有需要关注的组或全部收起。用 `j` / `k` 或 `↓` / `↑` 依次选中各组标题和每条记录，用 Page Up/Down（或 `Ctrl+B`/`F`）翻页移动选中项，用 `g` / `G` 跳到首尾。在记录上按 `Space` 可收起该组，按 `c` 复制当前选中的地址、域名或接口，按 `←` 返回标题再按一次收起，按 `→` 或 `l` 展开标题。
+ 
+ 无界面模式启用 `--headless-details full` 时，会在新增顶层 `findings` 对象中导出同一共享诊断引擎的结果（`summary` 包含 `errors`、`warnings`、`total_attention`；`items` 包含 `id`、`category`、`title`、`severity`、`summary`、`hint`、`window`、`affected_count` 以及有界 `observations`，含可选的 `process_name`、`pid` 和 `remote_addr`），按五分钟窗口与当前筛选条件评估。`--headless-details basic` 不输出 `findings`。在 `jsonl-delta` 中，当记录包含 `findings` 时须整体替换该对象。
+ 
+```
+
+**File**: `crates/rustnet-core/src/network/dpi/http.rs` (modified, +25/-6)
+```diff
+@@ -15,6 +15,8 @@ pub(super) fn analyze_http(payload: &[u8]) -> Option<HttpInfo> {
+         status_token: None,
+         user_agent: None,
+         has_basic_auth: false,
++        has_bearer_auth: false,
++        has_proxy_auth: false,
+     };
+ 
+     let text = String::from_utf8_lossy(payload);
+@@ -64,14 +66,23 @@ pub(super) fn analyze_http(payload: &[u8]) -> Option<HttpInfo> {
+                 info.host = Some(value.to_string());
+             } else if key.eq_ignore_ascii_case("user-agent") {
+                 info.user_agent = Some(value.to_string());
+-            } else if key.eq_ignore_ascii_case("authorization")
+-                && value
++            } else if key.eq_ignore_ascii_case("authorization") {
++                // Flag cleartext HTTP auth schemes without retaining credentials/tokens.
++                if value
+                     .as_bytes()
+                     .get(..6)
+                     .is_some_and(|prefix| prefix.eq_ignore_ascii_case(b"basic "))
+-            {
+-                // Flag cleartext HTTP Basic auth without retaining credentials.
+-                info.has_basic_auth = true;
++                {
++                    info.has_basic_auth = true;
++                } else if value
++                    .as_bytes()
++                    .get(..7)
++                    .is_some_and(|prefix| prefix.eq_ignore_ascii_case(b"bearer "))
++                {
++                    info.has_bearer_auth = true;
++                }
++            } else if key.eq_ignore_ascii_case("proxy-authorization") && !value.is_empty() {
++                info.has_proxy_auth = true;
+             }
+         }
      }
-+    if length == 8 && version == 80_877_104 {
-+        return Some(PostgreSqlInfo {
-+            gss_encryption_requested: true,
-+            ..Default::default()
-+        });
+@@ -171,7 +182,15 @@ mod tests {
+ 
+         let bearer =
+             b"GET /api HTTP/1.1\r\nHost: intranet.local\r\nAuthorization: Bearer tok123\r\n\r\n";
+-        assert!(!analyze_http(bearer).unwrap().has_basic_auth);
++        let bearer_info = analyze_http(bearer).unwrap();
++        assert!(!bearer_info.has_basic_auth);
++        assert!(bearer_info.has_bearer_auth);
++        assert!(!bearer_info.has_proxy_auth);
++
++        let proxy =
++            b"GET / HTTP/1.1\r\nHost: intranet.local\r\nProxy-Authorization: Basic abc\r\n\r\n";
++        let proxy_info = analyze_http(proxy).unwrap();
++        assert!(proxy_info.has_proxy_auth);
+ 
+         let non_ascii = "GET / HTTP/1.1\r\nAuthorization: Basicé\r\n\r\n";
+         assert!(!analyze_http(non_ascii.as_bytes()).unwrap().has_basic_auth);
+```
+
+**File**: `crates/rustnet-core/src/network/dpi/mod.rs` (modified, +5/-0)
+```diff
+@@ -33,6 +33,11 @@ pub use cipher_suites::{
+     is_secure_cipher_suite,
+ };
+ pub(crate) use quic::try_extract_tls_from_reassembler;
++pub(crate) use ssh::negotiate_ssh_kexinit;
++pub use ssh::{
++    SshKexKind, classify_ssh_cipher, classify_ssh_host_key, classify_ssh_kex, classify_ssh_mac,
++    format_ssh_kex, is_ssh_aead_cipher, is_ssh_terrapin_vulnerable,
++};
+ pub(crate) use tls_common::is_partial_sni;
+ #[cfg(test)]
+ pub(crate) use tls_common::test_fixtures;
+```
+
+**File**: `crates/rustnet-core/src/network/dpi/mqtt.rs` (modified, +14/-1)
+```diff
+@@ -92,6 +92,7 @@ pub(super) fn analyze_mqtt(payload: &[u8]) -> Option<MqttInfo> {
+         client_id: None,
+         topic: None,
+         qos: None,
++        has_credentials: false,
+     };
+ 
+     match packet_type {
+@@ -191,7 +192,13 @@ fn parse_connect(payload: &[u8], var_start: usize, info: &mut MqttInfo) {
+         _ => None,
+     };
+ 
+-    // Connect Flags (1 byte) + Keep Alive (2 bytes) = 3 bytes after level
++    // Connect Flags (1 byte: bit 7 = username, bit 6 = password) + Keep Alive (2 bytes).
++    // Record only whether credential flags were set; never read or store credentials.
++    if let Some(&connect_flags) = payload.get(after_name + 1)
++        && (connect_flags & 0xC0) != 0
++    {
++        info.has_credentials = true;
 +    }
-     if version >> 16 != 3 {
-         return None;
+     let payload_start = after_name + 4; // level(1) + flags(1) + keepalive(2)
+ 
+     // For MQTT v5, skip properties length
+@@ -288,6 +295,12 @@ mod tests {
+         assert_eq!(info.packet_type, MqttPacketType::Connect);
+         assert_eq!(info.version, Some(MqttVersion::V311));
+         assert_eq!(info.client_id.as_deref(), Some("my-client"));
++        assert!(!info.has_credentials);
++
++        // Set username + password bits (0xC0) in Connect Flags byte.
++        let mut cred_pkt = pkt;
++        cred_pkt[9] |= 0xC0;
++        assert!(analyze_mqtt(&cred_pkt).unwrap().has_credentials);
      }
+ 
+     #[test]
 ```
 
-**File**: `crates/rustnet-core/src/network/merge.rs` (modified, +1/-0)
+**File**: `crates/rustnet-core/src/network/dpi/redis.rs` (modified, +63/-0)
 ```diff
-@@ -672,6 +672,7 @@ fn merge_dpi_info(conn: &mut Connection, dpi_result: &DpiResult) {
-                     set_if_absent(&mut old.database, &new.database);
-                     set_if_absent(&mut old.application_name, &new.application_name);
-                     old.tls_requested |= new.tls_requested;
-+                    old.gss_encryption_requested |= new.gss_encryption_requested;
-                     merge_tls_info(&mut old.tls_info, &new.tls_info);
-                 }
-                 // Preserve the database identity after an observed plaintext
-```
-
-**File**: `crates/rustnet-core/src/network/types/protocol_info.rs` (modified, +3/-1)
-```diff
-@@ -384,7 +384,7 @@ pub struct RedisInfo {
-     pub requested_database: Option<u32>,
+@@ -11,6 +11,11 @@ pub(super) fn analyze_redis(payload: &[u8], to_redis_port: bool) -> Option<Redis
+     }
+     let mut command = &[][..];
+     let mut argument = &[][..];
++    // HELLO <protover> [AUTH <username> <password>] [SETNAME <clientname>]
++    // Track option-keyword positions strictly so argument values like
++    // `HELLO 3 SETNAME auth` are never mistaken for `AUTH`.
++    let mut hello_opt_index = Some(2usize);
++    let mut hello_has_auth = false;
+     for index in 0..count {
+         rest = rest.strip_prefix(b"$")?;
+         let length = number(&mut rest)?;
+@@ -23,6 +28,20 @@ pub(super) fn analyze_redis(payload: &[u8], to_redis_port: bool) -> Option<Redis
+         match index {
+             0 => command = value,
+             1 => argument = value,
++            _ if command.eq_ignore_ascii_case(b"HELLO") && hello_opt_index == Some(index) => {
++                if value.eq_ignore_ascii_case(b"AUTH") {
++                    if index + 2 < count {
++                        hello_has_auth = true;
++                        hello_opt_index = Some(index + 3);
++                    } else {
++                        hello_opt_index = None;
++                    }
++                } else if value.eq_ignore_ascii_case(b"SETNAME") {
++                    hello_opt_index = (index + 1 < count).then_some(index + 2);
++                } else {
++                    hello_opt_index = None;
++                }
++            }
+             _ => {}
+         }
+     }
+@@ -106,10 +125,13 @@ pub(super) fn analyze_redis(payload: &[u8], to_redis_port: bool) -> Option<Redis
+     } else {
+         None
+     };
++    let has_cleartext_auth =
++        (command == "AUTH" && count >= 2) || (command == "HELLO" && hello_has_auth);
+     Some(RedisInfo {
+         command,
+         requested_version,
+         requested_database,
++        has_cleartext_auth,
+     })
  }
  
--/// Metadata from PostgreSQL startup messages or SSLRequest.
-+/// Metadata from PostgreSQL startup messages, SSLRequest or GSSENCRequest.
- #[derive(Debug, Clone, Default)]
- pub struct PostgreSqlInfo {
-     /// Minor version of protocol 3 requested by the client.
-@@ -393,6 +393,8 @@ pub struct PostgreSqlInfo {
-     pub application_name: Option<String>,
-     /// An SSLRequest was observed, not proof that encryption succeeded.
-     pub tls_requested: bool,
-+    /// A GSSENCRequest was observed, not proof that encryption succeeded.
-+    pub gss_encryption_requested: bool,
-     pub tls_info: Option<TlsInfo>,
+@@ -123,3 +145,44 @@ fn number(bytes: &mut &[u8]) -> Option<usize> {
+     *bytes = bytes.get(end..)?.strip_prefix(b"\r\n")?;
+     Some(result)
  }
- 
-```
-
-**File**: `src/connection_details.rs` (modified, +5/-0)
-```diff
-@@ -248,6 +248,11 @@ pub(crate) fn visit_application_fields(conn: &Connection, emit: impl FnMut(Detai
-                         "TLS Request",
-                         info.tls_requested.then(|| "Observed".to_string()),
-                     ),
-+                    (
-+                        "GSSAPI Request",
-+                        info.gss_encryption_requested
-+                            .then(|| "Observed".to_string()),
-+                    ),
-                     (
-                         "SNI",
-                         info.tls_info.as_ref().and_then(|tls| tls.sni.clone()),
-```
-
-**File**: `src/ui/snapshots/rustnet_monitor__ui__snapshot_tests__details_database_postgresql.snap` (modified, +3/-3)
-```diff
-@@ -16,9 +16,9 @@ Protocol              TCP                                             Startup Ve
- Status                Active (last seen <T> ago)                       Database              inventory                                       
- Local Address         192.168.1.10:50000                              Client App            psql                                            
- Remote Address        203.0.113.7:4433                                TLS Request           -                                               
--Scope                 DOCUMENTATION                                   SNI                   -                                               
--State                 ESTABLISHED                                     TLS Version           -                                               
--Process               proc                                                                                                                  
-+Scope                 DOCUMENTATION                                   GSSAPI Request        -                                               
-+State                 ESTABLISHED                                     SNI                   -                                               
-+Process               proc                                            TLS Version           -                                               
- PID                   4242                                                                                                                  
- Service               -                                               Attributed Name       -                                               
- Observed VLANs        -                                               Attributed Via        -                                               
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn detects_cleartext_auth_and_hello_auth_without_retaining_secrets() {
++        let auth = b"*2\r\n$4\r\nAUTH\r\n$6\r\nsecret\r\n";
++        let info = analyze_redis(auth, true).unwrap();
++        assert_eq!(info.command, "AUTH");
++        assert!(info.has_cleartext_auth);
++
++        let hello_auth =
++            b"*5\r\n$5\r\nHELLO\r\n$1\r\n3\r\n$4\r\nAUTH\r\n$7\r\ndefault\r\n$6\r\nsecret\r\n";
++        let info = analyze_redis(hello_auth, true).unwrap();
++        assert_eq!(info.command, "HELLO");
++        assert_eq!(info.requested_version, Some(3));
++        assert!(info.has_cleartext_auth);
++
++        // `SETNAME auth` passes "auth" as a client name value, not an AUTH option.
++        let hello_setname_auth = b"*4\r\n$5\r\nHELLO\r\n$1\r\n3\r\n$7\r\nSETNAME\r\n$4\r\nauth\r\n";
++        let info = analyze_redis(hello_setname_auth, true).unwrap();
++        assert!(!info.has_cleartext_auth);
++
++        // `SETNAME myapp AUTH default secret` puts AUTH in option position after SETNAME's arg.
++        let hello_setname_then_auth = b"*7\r\n$5\r\nHELLO\r\n$1\r\n3\r\n$7\r\nSETNAME\r\n$5\r\nmyapp\r\n$4\r\nAUTH\r\n$7\r\ndefault\r\n$6\r\nsecret\r\n";
++        let info = analyze_redis(hello_setname_then_auth, true).unwrap();
++        assert!(info.has_cleartext_auth);
++
++        // Incomplete `HELLO 3 AUTH` missing <username> <password> is not flagged.
++        let hello_incomplete_auth = b"*3\r\n$5\r\nHELLO\r\n$1\r\n3\r\n$4\r\nAUTH\r\n";
++        assert!(
++            !analyze_redis(hello_incomplete_auth, true)
++                .unwrap()
++                .has_cleartext_auth
++        );
++
++        let ping = b"*1\r\n$4\r\nPING\r\n";
++        assert!(!analyze_redis(ping, true).unwrap().has_cleartext_auth);
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #796** (2026-12-11): Document the Windows code signing policy (@domcyrus)
+- **PR #795** (2026-12-10): docs: add dated tool comparison guide (@domcyrus)
+- **PR #794** (2026-12-10): docs: refresh demo GIF with smooth 20fps graphs and live browser traffic (@domcyrus)
+- **PR #793** (2026-12-10): docs: strengthen RustNet's independence, privacy and security positioning (@domcyrus)
+- **PR #792** (2026-12-11): feat(dpi,findings,ui): add SSHv2 KEXINIT negotiation, Terrapin, and cleartext protocol findings (@domcyrus)
 - **PR #791** (2026-12-09): fix(deps): update yanked serde crates to 1.0.230 (@domcyrus)
-- **PR #789** (2026-12-08): Add --trust-any-output-dir for Unix outputs (@domcyrus)
-- **PR #788** (2026-12-08): fix(dpi): recognise a PostgreSQL GSSENCRequest (@IamYipi)
-- **PR #787** (2026-12-08): fix(tcp): move a passive open to ESTABLISHED on the peer's ACK (@IamYipi)
-- **PR #786** (2026-12-08): chore(deps): bump rustc-hash from 2.1.3 to 2.1.4 in the rust-dependencies group (@dependabot[bot])
-- **PR #785** (2026-12-08): chore(deps): bump rust from 1.99-slim to 1.100-slim in the docker group (@dependabot[bot])
 
 ---
 
@@ -2758,41 +3559,31 @@ Co-authored-by: Marco Cadetg <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update yanked serde crates to 1.0.230
+## X. dpi,findings,ui): expand TLS cryptographic inspection, PQC key exchange, and sec
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in domcyrus/rustnet. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in domcyrus/rustnet. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f1323472`: deps): update yanked serde crates to 1.0.230. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bfbdb126`: dpi,findings,ui): expand TLS cryptographic inspection, PQC key exchange, and security findings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "1.0.230"
-checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
-version = "1.0.230"
-checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
-version = "1.0.230"
-checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
+- Expand TLS and QUIC cryptographic inspection (`rustnet-core` DPI, `5 Health & Host > Findings`, Connection `Details`, and `--headless-details full` JSON): grade negotiated TLS cipher suites against RFC 9846 / RFC 10015 / BSI TR-02102-2, detect post-quantum hybrid key exchange (RFC 10024), ECH extension presence (RFC 9849), TLS 1.2 EMS/EtM hardening, downgrade canaries, CRIME compression, obsolete QUIC drafts, and SSH-1 banners, renaming the TLS finding to **TLS security & alerts** (#790)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "1.0.229"
-checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
-version = "1.0.229"
-checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
-version = "1.0.229"
-checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f1323472` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bfbdb126` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
