@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T00:36:15.714Z",
+  "last_updated": "2026-12-12T00:47:17.839Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-12T00:11:44.808Z",
@@ -858,7 +858,7 @@
       "staged_for_review": 1
     },
     "kucherenko-jscpd-learnings.md": {
-      "processed_at": "2026-12-09T18:59:26.073Z",
+      "processed_at": "2026-12-12T00:47:12.516Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -918,7 +918,7 @@
       "staged_for_review": 0
     },
     "zarf-dev-zarf-learnings.md": {
-      "processed_at": "2026-12-08T06:51:54.864Z",
+      "processed_at": "2026-12-12T00:47:15.978Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2293,7 +2293,7 @@
       "staged_for_review": 0
     },
     "hf-minimaxai-minimax-h3-learnings.md": {
-      "processed_at": "2026-12-10T10:08:12.168Z",
+      "processed_at": "2026-12-12T00:47:15.331Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4738,7 +4738,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9927,
+  "total_dossiers_evaluated": 9930,
   "total_canonical_promoted": 893,
-  "total_staged_for_review": 7366
+  "total_staged_for_review": 7368
 }

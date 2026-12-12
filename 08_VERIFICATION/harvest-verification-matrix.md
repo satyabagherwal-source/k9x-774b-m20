@@ -18230,3 +18230,6 @@
 | `CYCLE-20261212-OSJ9` | `2026-12-12T00:35:52.053Z` | `black-forest-labs/FLUX.1-schnell` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-schnell-learnings.md` | Yes (`fa2df8a1...`) |
 | `CYCLE-20261212-OTX2` | `2026-12-12T00:35:53.846Z` | `mtkennerly/ludusavi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13574` | Yes (`e16eca2f...`) |
 | `CYCLE-20261212-P4KZ` | `2026-12-12T00:36:07.667Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`a53236c5...`) |
+| `CYCLE-20261212-322M` | `2026-12-12T00:46:57.598Z` | `MiniMaxAI/MiniMax-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md` | Yes (`bdea89d4...`) |
+| `CYCLE-20261212-33VX` | `2026-12-12T00:46:59.949Z` | `kucherenko/jscpd` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md` | Yes (`4d4b30c2...`) |
+| `CYCLE-20261212-3AMG` | `2026-12-12T00:47:08.680Z` | `zarf-dev/zarf` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13575` | Yes (`6c546341...`) |

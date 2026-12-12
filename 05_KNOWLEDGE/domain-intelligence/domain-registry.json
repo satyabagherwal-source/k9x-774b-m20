@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T00:36:15.230Z",
+  "last_updated": "2026-12-12T00:47:17.372Z",
   "total_records": 3862,
   "domains": {
     "A": {
@@ -11324,8 +11324,8 @@
       "title": "Technical Construction Intelligence: kucherenko/jscpd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kucherenko-jscpd-technical-construction-intelligence-kucherenko-jscpd-core-invar.md",
       "repository": "kucherenko/jscpd",
-      "content_hash": "6c758f361cc42b5565db9084bbda5f3e1605df29642d84bad4f240060f1f917f",
-      "created_at": "2026-12-09T18:57:28.838Z"
+      "content_hash": "ebf3d564e22bac3dc5bc9ba7dd317c3379c6204ba94b1b3fa081f9e69d6f21e4",
+      "created_at": "2026-12-12T00:47:00.635Z"
     },
     "domain_intelligence-technical-construction-intelligence-expo-expo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-expo-expo-core-invariants",
@@ -11342,8 +11342,8 @@
       "title": "Technical Construction Intelligence: kucherenko-jscpd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kucherenko-jscpd-learnings-technical-construction-intelligence-kucherenko-jscpd-.md",
       "repository": "kucherenko-jscpd-learnings",
-      "content_hash": "d51a74ea28b0f3a2228f85026b9d1ab448114050cc5412b4055189f89795bae4",
-      "created_at": "2026-12-09T18:59:27.382Z"
+      "content_hash": "1e16ecb6203dc08ce6a12eb7c8b002c372e8bf16852d2e2ff86ef99b76ac5c7e",
+      "created_at": "2026-12-12T00:47:14.819Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu",
@@ -13901,8 +13901,8 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-H3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-research-knowledge-intelligence-minimaxai-minimax-h3-cor.md",
       "repository": "MiniMaxAI/MiniMax-H3",
-      "content_hash": "e4969491c80d6d66b75056d1b0a5419645a0d1aca17279374072a23664262084",
-      "created_at": "2026-12-10T10:07:52.252Z"
+      "content_hash": "353276a368e2a9b500d8073ca071f0a8017a963d334c73c1b18fa7c21ddeac71",
+      "created_at": "2026-12-12T00:46:57.925Z"
     },
     "domain_intelligence-content-information-intelligence-pingcap-tidb-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pingcap-tidb-core-invariants",
@@ -13970,8 +13970,8 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-h3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-learnings-research-knowledge-intelligence-hf-minimaxai-m.md",
       "repository": "hf-minimaxai-minimax-h3-learnings",
-      "content_hash": "7883780f24bde4dfef1ac42e35fb37acbaa8f0b737144f754e0618b23cd96bac",
-      "created_at": "2026-12-10T10:08:12.651Z"
+      "content_hash": "7912d519fe2cccb03cd3e370fc36f71b9d4bc260a15b15ee61acb95652349aec",
+      "created_at": "2026-12-12T00:47:15.684Z"
     },
     "domain_intelligence-content-information-intelligence-pingcap-tidb-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pingcap-tidb-learnings-core-invariants",
@@ -27956,8 +27956,8 @@
       "title": "Architecture Intelligence: zarf-dev/zarf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zarf-dev-zarf-architecture-intelligence-zarf-dev-zarf-core-invariants.md",
       "repository": "zarf-dev/zarf",
-      "content_hash": "97d73d5c58bc57cea20bb62c6e151557a18a85c026a6f3b2692faee0542651eb",
-      "created_at": "2026-12-08T06:51:47.192Z"
+      "content_hash": "cc8cd7d673468c62e7a2b4cd6d8d4eac203a89c13265000507b0869fecf7535b",
+      "created_at": "2026-12-12T00:47:09.284Z"
     },
     "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants",
@@ -27983,8 +27983,8 @@
       "title": "Architecture Intelligence: zarf-dev-zarf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zarf-dev-zarf-learnings-architecture-intelligence-zarf-dev-zarf-learnings-core-i.md",
       "repository": "zarf-dev-zarf-learnings",
-      "content_hash": "d3c37ac6fdcb575373eaaa0ab97d0f28ad6a909eef08ca88d715fc56f1229fb1",
-      "created_at": "2026-12-08T06:51:57.090Z"
+      "content_hash": "2bb36104516fa73098fe1db19b7d5d97870ec9408210088fdbeee1558ad712f4",
+      "created_at": "2026-12-12T00:47:17.372Z"
     },
     "domain_intelligence-research-knowledge-intelligence-facebook-sam-3d-body-dinov3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-facebook-sam-3d-body-dinov3-core-invariants",

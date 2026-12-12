@@ -18263,3 +18263,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-black-forest-labs-flux-1-schnell` | `https://huggingface.co/black-forest-labs/FLUX.1-schnell` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-12T00:35:52.059Z |
 | `learn-github-mtkennerly-ludusavi` | `https://github.com/mtkennerly/ludusavi` | `19234a78` | Multi-dimensional audit evidence | 2026-12-12T00:35:53.851Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `69f7d1a9` | Multi-dimensional audit evidence | 2026-12-12T00:36:07.673Z |
+| `learn-huggingface-minimaxai-minimax-h3` | `https://huggingface.co/MiniMaxAI/MiniMax-H3` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-12T00:46:57.604Z |
+| `learn-github-kucherenko-jscpd` | `https://github.com/kucherenko/jscpd` | `55b9f3e7` | Multi-dimensional audit evidence | 2026-12-12T00:46:59.955Z |
+| `learn-github-zarf-dev-zarf` | `https://github.com/zarf-dev/zarf` | `65dafcf6` | Multi-dimensional audit evidence | 2026-12-12T00:47:08.685Z |

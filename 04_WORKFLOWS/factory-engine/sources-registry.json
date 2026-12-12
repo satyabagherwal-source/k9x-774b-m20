@@ -4,8 +4,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T23:58:40.926Z",
-    "lastVerified": "2026-12-11T23:58:40.926Z",
+    "lastChecked": "2026-12-12T00:47:08.844Z",
+    "lastVerified": "2026-12-12T00:47:08.844Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T00:36:11.327Z",
-    "lastVerified": "2026-12-12T00:36:11.327Z",
+    "lastChecked": "2026-12-12T00:47:12.301Z",
+    "lastVerified": "2026-12-12T00:47:12.301Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -315,12 +315,12 @@
     "lastVerified": "2026-12-11T13:18:18.202Z"
   },
   "openziti-zrok": {
-    "name": "openziti/zrok",
+    "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-11T19:07:00.164Z",
-    "lastVerified": "2026-12-11T19:07:00.164Z",
+    "lastChecked": "2026-12-12T00:47:03.926Z",
+    "lastVerified": "2026-12-12T00:47:03.926Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-openziti-zrok",
@@ -329,7 +329,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "e41bf4e1"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -3844,5 +3845,70 @@
     "lastChecked": "2026-12-12T00:36:01.254Z",
     "revisionIdentifier": "7c9874a0",
     "lastVerified": "2026-12-12T00:36:01.254Z"
+  },
+  "kucherenko-jscpd": {
+    "name": "kucherenko/jscpd",
+    "officialUrl": "https://github.com/kucherenko/jscpd",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-12T00:46:59.128Z",
+    "lastVerified": "2026-12-12T00:46:59.128Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kucherenko-jscpd",
+    "contentHash": "4d4b30c23b8c34af6f4a3e4f710a472a1144c3b7bbb53dab0085d16c8a42f290",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 12,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-minimaxai-minimax-h3": {
+    "name": "MiniMaxAI/MiniMax-H3",
+    "officialUrl": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T00:46:56.715Z",
+    "lastVerified": "2026-12-12T00:46:56.715Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-minimaxai-minimax-h3",
+    "contentHash": "bdea89d4f6ebdcf2aeb793472b82a56f540e7e7a4d40f34f467fffe2f03350a5",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "ptomasroos-react-native-scrollable-tab-view": {
+    "name": "react-native-scrollable-tab-view",
+    "officialUrl": "https://github.com/ptomasroos/react-native-scrollable-tab-view",
+    "lastChecked": "2026-12-12T00:46:58.944Z",
+    "revisionIdentifier": "583a66f7",
+    "lastVerified": "2026-12-12T00:46:58.944Z"
+  },
+  "zarf-dev-zarf": {
+    "name": "zarf-dev/zarf",
+    "officialUrl": "https://github.com/zarf-dev/zarf",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-12T00:47:07.129Z",
+    "lastVerified": "2026-12-12T00:47:07.129Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-zarf-dev-zarf",
+    "contentHash": "6c546341d36ac05cd206983f2892ab1bd217f5fadd835b711b8d3645bb5a23dc",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "trailbaseio-trailbase": {
+    "name": "trailbase",
+    "officialUrl": "https://github.com/trailbaseio/trailbase",
+    "lastChecked": "2026-12-12T00:47:06.313Z",
+    "revisionIdentifier": "5dcb8023",
+    "lastVerified": "2026-12-12T00:47:06.313Z"
   }
 }

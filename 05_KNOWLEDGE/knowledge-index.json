@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T00:36:15.494Z",
+  "last_updated": "2026-12-12T00:47:17.622Z",
   "total_verified_learnings": 9288,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34251,
+  "total_items": 34255,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114806,10 +114806,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kucherenko-jscpd-technical-construction-intelligence-kucherenko-jscpd-core-invar.md",
       "title": "Technical Construction Intelligence: kucherenko/jscpd Core Invariants",
       "repository": "kucherenko/jscpd",
-      "source_version": "a3fb4a40",
-      "content_hash": "6c758f361cc42b5565db9084bbda5f3e1605df29642d84bad4f240060f1f917f",
+      "source_version": "55b9f3e7",
+      "content_hash": "ebf3d564e22bac3dc5bc9ba7dd317c3379c6204ba94b1b3fa081f9e69d6f21e4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T18:57:28.838Z"
+      "persisted_at": "2026-12-12T00:47:00.635Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kucherenko-jscpd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kucherenko-jscpd",
@@ -114818,10 +114818,10 @@
       "relative_path": "08_VERIFICATION/kucherenko-jscpd-verification-protocol-empirical-defect-shield-for-kucherenko-js.md",
       "title": "Verification Protocol: Empirical Defect Shield for kucherenko/jscpd",
       "repository": "kucherenko/jscpd",
-      "source_version": "a3fb4a40",
-      "content_hash": "99b3934983ffdbb02cac88ca170a3f758fc5cc4178e95dfb14d826f77d741aa3",
+      "source_version": "55b9f3e7",
+      "content_hash": "12963b1b222f28ec8d78208a30d0526c9bce1b03db0451e1b60b63083e62822a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T18:57:29.078Z"
+      "persisted_at": "2026-12-12T00:47:00.895Z"
     },
     "candidate_directive-docs-fix-api-links-for-library-types-named-like-global-types-53359": {
       "item_id": "candidate_directive-docs-fix-api-links-for-library-types-named-like-global-types-53359",
@@ -114867,9 +114867,9 @@
       "title": "Technical Construction Intelligence: kucherenko-jscpd-learnings Core Invariants",
       "repository": "kucherenko-jscpd-learnings",
       "source_version": "HEAD",
-      "content_hash": "d51a74ea28b0f3a2228f85026b9d1ab448114050cc5412b4055189f89795bae4",
+      "content_hash": "1e16ecb6203dc08ce6a12eb7c8b002c372e8bf16852d2e2ff86ef99b76ac5c7e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T18:59:27.382Z"
+      "persisted_at": "2026-12-12T00:47:14.819Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kucherenko-jscpd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kucherenko-jscpd-learnings",
@@ -114879,9 +114879,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kucherenko-jscpd-learnings",
       "repository": "kucherenko-jscpd-learnings",
       "source_version": "HEAD",
-      "content_hash": "27057f35019bef8a219563badd403125ce21716146bf6fd5ac390ffb59531fde",
+      "content_hash": "8457e3b669fcf3400ce5716bb0cdb8a12c12df6119f99bfe18f241b953842a16",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T18:59:27.627Z"
+      "persisted_at": "2026-12-12T00:47:15.085Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu",
@@ -224687,7 +224687,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
       "source_version": "hf-minimaxai-minimax-h3",
-      "content_hash": "57c87a90939797c66762bcbb635c280eb0addecc846b5dc5557c2cab6351e9e3",
+      "content_hash": "bdea89d4f6ebdcf2aeb793472b82a56f540e7e7a4d40f34f467fffe2f03350a5",
       "dossier_path": "07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md",
       "promoted_rules": [],
@@ -224696,7 +224696,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T10:07:51.418Z",
+      "verified_at": "2026-12-12T00:46:57.261Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224713,9 +224713,9 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-H3 Core Invariants",
       "repository": "MiniMaxAI/MiniMax-H3",
       "source_version": "hf-minimaxai-minimax-h3",
-      "content_hash": "e4969491c80d6d66b75056d1b0a5419645a0d1aca17279374072a23664262084",
+      "content_hash": "353276a368e2a9b500d8073ca071f0a8017a963d334c73c1b18fa7c21ddeac71",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T10:07:52.252Z"
+      "persisted_at": "2026-12-12T00:46:57.925Z"
     },
     "learn-github-pingcap-tidb": {
       "learning_id": "learn-github-pingcap-tidb",
@@ -224971,9 +224971,9 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-h3-learnings Core Invariants",
       "repository": "hf-minimaxai-minimax-h3-learnings",
       "source_version": "HEAD",
-      "content_hash": "7883780f24bde4dfef1ac42e35fb37acbaa8f0b737144f754e0618b23cd96bac",
+      "content_hash": "7912d519fe2cccb03cd3e370fc36f71b9d4bc260a15b15ee61acb95652349aec",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T10:08:12.651Z"
+      "persisted_at": "2026-12-12T00:47:15.684Z"
     },
     "candidate_directive-config-recognize-runtime-exit-tails-in-diagnostic-goroutine-profiles": {
       "item_id": "candidate_directive-config-recognize-runtime-exit-tails-in-diagnostic-goroutine-profiles",
@@ -285299,8 +285299,8 @@
       "slug": "zarf-dev-zarf",
       "platform": "github",
       "source_url": "https://github.com/zarf-dev/zarf",
-      "source_version": "34733b39",
-      "content_hash": "43b245a6b689fc02505f4e1efa36bc92ac31acacf676e5c6307733e17b1d7e8f",
+      "source_version": "65dafcf6",
+      "content_hash": "6c546341d36ac05cd206983f2892ab1bd217f5fadd835b711b8d3645bb5a23dc",
       "dossier_path": "07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
       "promoted_rules": [
@@ -285343,6 +285343,11 @@
           "number": 12902,
           "title": "bump anchore/scan-action/download-grype from 7.4.2 to 7.4.3",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13575,
+          "title": "omit package values from diagnostics",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -285350,7 +285355,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T06:51:46.287Z",
+      "verified_at": "2026-12-12T00:47:08.341Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -285392,10 +285397,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zarf-dev-zarf-architecture-intelligence-zarf-dev-zarf-core-invariants.md",
       "title": "Architecture Intelligence: zarf-dev/zarf Core Invariants",
       "repository": "zarf-dev/zarf",
-      "source_version": "34733b39",
-      "content_hash": "97d73d5c58bc57cea20bb62c6e151557a18a85c026a6f3b2692faee0542651eb",
+      "source_version": "65dafcf6",
+      "content_hash": "cc8cd7d673468c62e7a2b4cd6d8d4eac203a89c13265000507b0869fecf7535b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T06:51:47.192Z"
+      "persisted_at": "2026-12-12T00:47:09.284Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf",
@@ -285404,10 +285409,10 @@
       "relative_path": "08_VERIFICATION/zarf-dev-zarf-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf.md",
       "title": "Verification Protocol: Empirical Defect Shield for zarf-dev/zarf",
       "repository": "zarf-dev/zarf",
-      "source_version": "34733b39",
-      "content_hash": "7ccb3f7dbe95e82e253e3191c6279b7bd3fbb6e15234912c079ad372b3df8e20",
+      "source_version": "65dafcf6",
+      "content_hash": "05081abddc6106488e54515b8c2dd0471b278f1fb59381bfefaf6f1722774183",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T06:51:47.436Z"
+      "persisted_at": "2026-12-12T00:47:09.541Z"
     },
     "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants",
@@ -285491,9 +285496,9 @@
       "title": "Architecture Intelligence: zarf-dev-zarf-learnings Core Invariants",
       "repository": "zarf-dev-zarf-learnings",
       "source_version": "HEAD",
-      "content_hash": "d3c37ac6fdcb575373eaaa0ab97d0f28ad6a909eef08ca88d715fc56f1229fb1",
+      "content_hash": "2bb36104516fa73098fe1db19b7d5d97870ec9408210088fdbeee1558ad712f4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T06:51:57.090Z"
+      "persisted_at": "2026-12-12T00:47:17.372Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf-learnings",
@@ -285503,9 +285508,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zarf-dev-zarf-learnings",
       "repository": "zarf-dev-zarf-learnings",
       "source_version": "HEAD",
-      "content_hash": "26f15ecc186f3fd0b074ce90f5b00e3e4b36f19c75b11ab05f55e0044284d3e1",
+      "content_hash": "2a172f0289f6712486c32006f8d08680b63544c29026fa2fdba80e527e476bb9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T06:51:57.354Z"
+      "persisted_at": "2026-12-12T00:47:17.622Z"
     },
     "learn-huggingface-facebook-sam-3d-body-dinov3": {
       "learning_id": "learn-huggingface-facebook-sam-3d-body-dinov3",
@@ -320838,8 +320843,8 @@
       "slug": "kucherenko-jscpd",
       "platform": "github",
       "source_url": "https://github.com/kucherenko/jscpd",
-      "source_version": "a3fb4a40",
-      "content_hash": "d3617d2c6523bc8bb1a7dccb7a8ba255939a7645d142dcca59a5e4ebcf6af3cf",
+      "source_version": "55b9f3e7",
+      "content_hash": "4d4b30c23b8c34af6f4a3e4f710a472a1144c3b7bbb53dab0085d16c8a42f290",
       "dossier_path": "07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
       "promoted_rules": [
@@ -320894,7 +320899,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T18:57:27.832Z",
+      "verified_at": "2026-12-12T00:46:59.578Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -477963,6 +477968,56 @@
       "content_hash": "66147cecd5e5ee019c826cc5f294623075cd3aa7bbbd0b33bf10f51be4550a38",
       "domain_letter": "G",
       "persisted_at": "2026-12-12T00:36:14.970Z"
+    },
+    "candidate_directive-review-of-1371": {
+      "item_id": "candidate_directive-review-of-1371",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-347C-review-of-1371.md",
+      "title": "review of #1371",
+      "repository": "kucherenko/jscpd",
+      "source_version": "55b9f3e7",
+      "content_hash": "c900c1fb17bc2262565ad9f57749c4e70f41c69ef8d423cc8625ea3086fcdf01",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T00:47:00.364Z"
+    },
+    "rule-13575": {
+      "learning_id": "rule-13575",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13575,
+      "title": "omit package values from diagnostics",
+      "source_url": "https://github.com/zarf-dev/zarf",
+      "source_version": "65dafcf6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T00:47:08.341Z"
+    },
+    "candidate_directive-omit-package-values-from-diagnostics": {
+      "item_id": "candidate_directive-omit-package-values-from-diagnostics",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3H45-omit-package-values-from-diagnostics.md",
+      "title": "omit package values from diagnostics",
+      "repository": "zarf-dev-zarf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "078131d0948388dc5b7dc4e7e43b901e7f1e58cdfcad80f5750e276b096b9582",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T00:47:17.093Z"
+    },
+    "candidate_directive-sarif-review-of-1371": {
+      "item_id": "candidate_directive-sarif-review-of-1371",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3F54-sarif-review-of-1371.md",
+      "title": "sarif): review of #1371",
+      "repository": "kucherenko-jscpd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a17945d39d1f64accde57c0ea4d2be2b9fca4bce493676bed3b35941375cdcee",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T00:47:14.538Z"
     }
   },
   "ai-builder-brain": {

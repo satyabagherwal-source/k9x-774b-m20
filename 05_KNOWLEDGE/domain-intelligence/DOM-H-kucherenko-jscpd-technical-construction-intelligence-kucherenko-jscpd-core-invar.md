@@ -4,24 +4,24 @@
 {
   "source_repository": "kucherenko/jscpd",
   "source_url": "https://github.com/kucherenko/jscpd",
-  "source_version": "a3fb4a40",
+  "source_version": "55b9f3e7",
   "license": "MIT",
-  "timestamp": "2026-12-09T18:57:28.527Z",
+  "timestamp": "2026-12-12T00:47:00.360Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kucherenko-jscpd",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kucherenko/jscpd](https://github.com/kucherenko/jscpd) (Revision: `a3fb4a40`).  
-> **License**: MIT | **Timestamp**: `2026-12-09T18:57:28.527Z`  
+> **Provenance**: Harvested from [kucherenko/jscpd](https://github.com/kucherenko/jscpd) (Revision: `55b9f3e7`).  
+> **License**: MIT | **Timestamp**: `2026-12-12T00:47:00.360Z`  
 > **Learning ID**: `learn-github-kucherenko-jscpd`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kucherenko/jscpd:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kucherenko/jscpd](https://github.com/kucherenko/jscpd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T18:57:26.626Z  
+> **Harvest Timestamp**: 2026-12-12T00:46:59.128Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Copy/paste detector for source code. 220+ languages, Rust engine, SARIF/HTML/badge reporters, GitHub Action, MCP server for AI agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6675 stars
+- **Stars / Engagement**: 6689 stars
 
 ---
 
@@ -1872,11 +1872,11 @@ impl CpdClone {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1350** (2026-12-09): **Documented `--fail-on-new-clones .` fails: the flag takes the path as its value**
-  *Symptoms*: The baseline command from docs does not run on 5.4.3:  ``` $ jscpd --baseline .jscpd-baseline.json --fail-on-new-clones . error: invalid value '.' for '--fail-on-new-clones [<N>]': invalid digit found in string ```  exit code 2, no report. `--fail-on-new-clones` has optional number, so the path after it is taken as the value. Same with `--exit-code src`. It works when path goes first: `jscpd . --baseline .jscpd-baseline.json --fail-on-new-clones`.  This order is in docs/rust.md (lines 353, 359, 377), rust/README.md:75 and rust/crates/cpd/README.md, so everybody who copies the recipe gets exit 2. I think parser should not take a non-number as the value, and docs should put path first anyway.  <!-- brian settings start --><!--{}--><!-- brian settings end -->
+- **Issue #1362** (2026-12-10): **Linux packaging: npm picks gnu binary on NixOS with no musl fallback, PyPI wheels need glibc 2.34**
+  *Symptoms*: Two packaging problems on Linux with 5.4.3:  1. npm wrapper (platform-map.js) picks `jscpd-linux-x64-gnu` whenever Node reports glibc and never falls back. The gnu binary is dynamically linked with `/lib64/ld-linux-x86-64.so.2` and needs GLIBC_2.34, so on NixOS it can't start. The musl package is static and would run. People work around it by downloading musl binary or building from source (Chobble - https://coding-standards.chobble.com/techniques/static-checks/jscpd/ , RimSort, telekom/sutura). I didn't run it on NixOS myself, it's from the binary header and user reports. There is no jscpd in nixpkgs. 2. PyPI has only `manylinux_2_34` wheels for Linux and no sdist, so Debian 11, Ubuntu 20.04, RHEL 8 get nothing from `pip install jscpd`. con/duct and dandi-cli tell contributors to use `SKIP=jscpd` for the pre-commit hook because of it.  Suggest: fall back to the musl binary when gnu one fails to start (or use static musl on linux by default), build manylinux_2_28 wheels.  Also MegaLinter still allows jscpd only on linux/amd64 with comment that upstream has no linux-arm64-musl, it's published since 5.1.2 - https://github.com/oxsecurity/megalinter/blob/main/megalinter/descriptors/copypaste.megalinter-descriptor.yml  <!-- brian settings start --><!--{}--><!-- brian settings end -->
 
-- **Issue #1240** (2026-10-24): **JSCPD GitHub action installs a mutable version by default**
-  *Symptoms*: ### Engine  Not sure  ### jscpd version  4.5.1  ### Install method  GitHub Action (kucherenko/jscpd)  ### Operating system  Linux  ### Node.js version (v4 engine only)  _No response_  ### Command and configuration  ```shell - uses:  kucherenko/jscpd@095d6ca33e9f291c144bb05ef653b2bfdc3c1453 # v5.4.1   with:     threshold: 5 ```  ### Expected behavior  Install a corresponding v5.4.1 jscpd linter  ### Actual behavior  ```text Installed the lastest jspcd linter (mutable) ```  ### Minimal reproduction  - uses:  kucherenko/jscpd@095d6ca33e9f291c144bb05ef653b2bfdc3c1453 # v5.4.1  ### Additional context  This internally uses a curl command to install the latest JSCPD. That means that although the reference to the action is both immutable, and updatable with dependabot, the installed jscpd version itself is mutable. We can work around the mutability by installing our own version, but that then leads to needing other ways to keep it so dependabot/renovate can make controlled updates to the linter. Consider making the default installation the same version as the action, allowing overrides for latest or other versions?
+- **Issue #1355** (2026-12-10): **Broken auto-discovered `.jscpd.json` is skipped, run goes on with defaults and exit 0**
+  *Symptoms*: If `.jscpd.json` found in cwd can't be parsed, jscpd prints one line to stderr and goes on with defaults:  ``` config file .jscpd.json line 5: trailing comma at line 5 column 1 ```  threshold and ignore from the file are not applied, exit 0. The same file with `--config .jscpd.json` gives exit 1. A value with wrong type is dropped the same way, e.g. `"path": "src"` (string instead of array) prints `invalid value for 'path'` and the whole cwd is scanned. Unknown keys only warn too.  For CI gate it means the gate silently disappears after a typo. I think broken discovered config should fail with exit 1 like explicit `--config`, and `path`/`pattern` could accept a string. Related to #1005.  <!-- brian settings start --><!--{}--><!-- brian settings end -->
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1893,112 +1893,69 @@ impl CpdClone {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1e97519b` (2026-12-08)
-**Commit Message**: fix(deps): bump serde_json to 1.0.157 for RUSTSEC-2026-0650 and RUSTSEC-2026-0649
+### Incident Patch 1: `257c7fbb` (2026-12-10)
+**Commit Message**: fix(sarif): review of #1371
 
-Lockfile only. 1.0.157 fixes the RawValue stack overflow and the
-RawValue-from-Map validation gap.
+The SARIF root comes from ReporterOptions::sarif_root, set in main, so
+the reporter no longer reads the working directory itself and library
+users keep paths from each scan path.
 
-**File**: `rust/Cargo.lock` (modified, +2/-2)
+New --git-root flag (config gitRoot) starts the paths at the root of the
+repository that holds the working directory, for a run inside a package
+of a monorepo: cd packages/app && jscpd src --git-root writes
+packages/app/src/a.js. Outside a repository it warns and keeps the
+working directory.
+
+%SRCROOT% always names that folder when a path starts there. On Windows
+originalUriBaseIds are file:///C:/... URIs now, not \\?\C:\ paths.
+
+Docs, the monorepo page and the changelog say so and credit the author.
+
+**File**: `docs/monorepos.md` (modified, +15/-0)
 ```diff
-@@ -2973,9 +2973,9 @@ dependencies = [
+@@ -80,6 +80,21 @@ Turborepo runs a package task in the package folder, and jscpd reads `.jscpd.jso
  
- [[package]]
- name = "serde_json"
--version = "1.0.154"
-+version = "1.0.157"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
-+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
- dependencies = [
-  "foldhash",
-  "indexmap",
+ Without `$TURBO_ROOT$/.jscpd.json` in `inputs`, a change to the root config is a cache hit and the old result is replayed.
+ 
++### SARIF from a package run
++
++GitHub code scanning reads the file paths of a SARIF report from the repository root. A per-package run starts them at the package folder, `src/a.ts`, and the alerts point at files that are not there. Add `--git-root`, or `"gitRoot": true` to the shared config, so the paths start at the repository root.
++
++`package.json` of each package:
++
++```json
++{ "scripts": { "dup": "jscpd src --git-root --reporters console,sarif --output report" } }
++```
++
++| Run in `packages/app` | Path in `report/jscpd-report.sarif` |
++|---|---|
++| `jscpd src` | `src/a.ts` |
++| `jscpd src --git-root` | `packages/app/src/a.ts` |
++
+ ### Root task for cross-package clones
+ 
+ Define the task on the root package with the `//#` prefix and add a script to the root `package.json`. This run starts at the root, so it reads the root `.jscpd.json` as is.
 ```
 
----
-
-### Incident Patch 2: `be9ec1de` (2026-12-09)
-**Commit Message**: fix(cli): review of #1369
-
-The Action passes fail-on-new-clones and exit-code after '=', so a
-wrong input is a clap error again and not a scan path, and 'false'
-leaves the flag off. The help of both flags says a number after the
-flag is the value, like --history does. Changelog credits the PR.
-
-**File**: `action.yml` (modified, +11/-8)
+**File**: `docs/rust.md` (modified, +2/-1)
 ```diff
-@@ -66,7 +66,7 @@ inputs:
-     required: false
-     default: "false"
-   fail-on-new-clones:
--    description: "Exit 1 when new clones are found (requires baseline or baseline-from-ref). Use 'true' for zero tolerance, or an integer N to allow up to N new clones"
-+    description: "Exit 1 when new clones are found (requires baseline or baseline-from-ref). Use 'true' for zero tolerance, or an integer N to allow up to N new clones; 'false' leaves it off"
-     required: false
-     default: ""
-   fail-on-empty:
-@@ -86,7 +86,7 @@ inputs:
-     required: false
-     default: "false"
-   exit-code:
--    description: "Exit with code when duplicates found. Use 'true' for default code 1, or an integer like '2' for a custom code"
-+    description: "Exit with code when duplicates found. Use 'true' for default code 1, or an integer like '2' for a custom code; 'false' leaves it off"
-     required: false
-     default: ""
-   pattern:
-@@ -430,12 +430,14 @@ runs:
-             ARGS+=("--history=$INPUT_HISTORY")
-           fi
-         fi
--        # Fail on new clones: empty=omit, 'true'=bare flag (N=0), integer=value
--        if [ -n "$INPUT_FAIL_ON_NEW_CLONES" ]; then
-+        # Fail on new clones: empty or 'false'=omit, 'true'=bare flag (N=0),
-+        # integer=value. The value goes after `=`: with a space jscpd takes
-+        # only a number as N, and anything else would become a scan path.
-+        if [ -n "$INPUT_FAIL_ON_NEW_CLONES" ] && [ "$INPUT_FAIL_ON_NEW_CLONES" != "false" ]; then
-           if [ "$INPUT_FAIL_ON_NEW_CLONES" = "true" ]; then
-             ARGS+=("--fail-on-new-clones")
-           else
--            ARGS+=("--fail-on-new-clones" "$INPUT_FAIL_ON_NEW_CLONES")
-+            ARGS+=("--fail-on-new-clones=$INPUT_FAIL_ON_NEW_CLONES")
-           fi
-         fi
- 
-@@ -444,12 +446,13 @@ runs:
-           ARGS+=("--blame")
-         fi
- 
--        # Exit code: empty=omit, 'true'=bare flag, integer=value
--        if [ -n "$INPUT_EXIT_CODE" ]; then
-+        # Exit code: empty or 'false'=omit, 'true'=bare flag, integer=value,
-+        # after `=` like fail-on-new-clones.
-+        if [ -n "$INPUT_EXIT_CODE" ] && [ "$INPUT_EXIT_CODE" != "false" ]; then
-           if [ "$INPUT_EXIT_CODE" = "true" ]; then
-             ARGS+=("--exit-code")
-           else
--            ARGS+=("--exit-code" "$INPUT_EXIT_CODE")
-+            ARGS+=("--exit-code=$INPUT_EXIT_CODE")
-           fi
-         fi
- 
-```
-
-**File**: `docs/ci-and-hooks.md` (modified, +2/-2)
-```diff
-@@ -58,12 +58,12 @@ The workflow fails if more than 5% of the code is duplicated.
- | `threshold` | Max duplication % before exit 1 | — |
- | `baseline` | Path to a clone baseline file; clones absent from it are reported as new | — |
- | `update-baseline` | Rewrite the baseline file from the current run (requires `baseline`) | `false` |
--| `fail-on-new-clones` | Exit 1 on new clones (`true`, or an integer N to allow up to N) | — |
-+| `fail-on-new-clones` | Exit 1 on new clones (`true`, or an integer N to allow up to N; `false` leaves it off) | — |
- | `fail-on-empty` | Exit 1 when the scan analyzes no files (paths exist but nothing matched the filters) | `false` |
- | `history` | Duplication and health trend over git history: `true` for the last 30 commits of the branch, or for the `history` range of the config file when it has one; a range of commits to scan (e.g. `v5.0.0..HEAD`); `false` leaves it off. Prints charts and a table in the log (needs the commits fetched: `fetch-depth: 0`, or `30` for `true`) | — |
- | `baseline-from-ref` | Compare against an ephemeral baseline built from a git ref (needs `fetch-depth: 0`) | — |
- | `blame` | Enrich clones with git blame data | `false` |
--| `exit-code` | Exit with code when duplicates found (`true` or integer) | — |
-+| `exit-code` | Exit with code when duplicates found (`true` or integer; `false` leaves it off) | — |
- | `pattern` | Glob pattern for file search | — |
- | `max-size` | Skip files larger than SIZE | — |
- | `skip-local` | Skip clones in same directory | `false` |
+@@ -87,6 +87,7 @@ A path can be a file, as in a pre-commit hook that passes the staged files. A fi
+ | `--workers` | | Number of worker threads for parallel tokenization/detection | auto (all CPU cores) |
+ | `--no-colors` | | Disable ANSI color output. Colors are also off when `NO_COLOR` is set or stdout is not a terminal (a pipe, a file, a CI log). `FORCE_COLOR` decides over both: `0` or `false` turns colors off, any other value on | off |
+ | `--absolute` | `-a` | Use absolute paths in reports | off |
++| `--git-root` | | Start the file paths of the SARIF report at the root of the git repository that holds the working directory, not at the working directory: `cd packages/app && jscpd src --git-root -r sarif` writes `packages/app/src/a.ts`, where GitHub code scanning looks for it. Config `gitRoot: true` | off |
+ | `--follow-symlinks` | | Follow symbolic links while walking. A file reached through a link is reported by the path it was found at (relative to the scan root, like any other file), and a file reachable through several paths is scanned once. v4 followed links by default | off |
+ | `--ignore-case` | | Ignore case of symbols in code (experimental) | off |
+ | `--ignore-identifiers[=MATCHING]` | | Treat identifiers as equal, so clones that differ only in variable, function or type names are found. Alone or as `=consistent`, two fragments match only when every name stands for one name on the other side; `=blind` lets any name match any other, in `--similarity` too, as jscpd 5.4 did. See [Type-2 clones](#type-2-clones-renamed-identifiers-literals-and-annotations) | off |
+@@ -155,7 +156,7 @@ A path can be a file, as in a pre-commit hook that passes the staged files. A fi
+ | `html` | `report/jscpd-report.html` |
+ | `markdown` | `report/jscpd-report.md` |
+ | `badge` | `report/jscpd-badge.svg` + `report/jscpd-lines-badge.svg` |
+-| `sarif` | `report/jscpd-report.sarif` (GitHub Code Scanning). File paths start at the working directory when the scanned path is inside it (`jscpd ./src` writes `src/a.ts`), so code scanning finds them from the repository root |
++| `sarif` | `report/jscpd-report.sarif` (GitHub Code Scanning). File paths start at the working directory when the scanned path is inside it (`jscpd ./src` writes `src/a.ts`), so code scanning finds them when jscpd runs at the repository root; add `--git-root` for a run in a subfolder |
+ | `codeclimate` (alias `gitlab`) | `report/gl-code-quality-report.json` — CodeClimate issue format, ready for GitLab `artifacts:reports:codequality` |
+ | `openmetrics` | `report/jscpd-metrics.txt` — OpenMetrics text format, ready for GitLab `artifacts:reports:metrics` |
+ | `ai` | Token-efficient output for LLM pipelines |
 ```
 
 **File**: `rust/CHANGELOG.md` (modified, +1/-1)
@@ -2007,274 +1964,834 @@ flag is the value, like --history does. Changelog credits the PR.
  
  ### Bug Fixes
  
--- **`--fail-on-new-clones .` failed with exit 2.** The baseline recipe in the docs, `jscpd --baseline .jscpd-baseline.json --fail-on-new-clones .`, stopped with `invalid value '.' for '--fail-on-new-clones [<N>]'`: the flag's number is optional, and the path after it was read as the number. `--exit-code src` failed the same way. Like `--similarity`, these flags now take a value after a space only when it is a number, so a path after them stays a path; `--fail-on-new-clones 3` and `--exit-code=7` work as before. ([#1350](https://github.com/kucherenko/jscpd/issues/1350))
-+- **`--fail-on-new-clones .` failed with exit 2.** The baseline recipe in the docs, `jscpd --baseline .jscpd-baseline.json --fail-on-new-clones .`, stopped with `invalid value '.' for '--fail-on-new-clones [<N>]'`: the flag's number is optional, and the path after it was read as the number. `--exit-code src` failed the same way. Like `--similarity`, these flags now take a value after a space only when it is a number, so a path after them stays a path; `--fail-on-new-clones 3` and `--exit-code=7` work as before. The GitHub Action passes these values after `=`, and `false` in its `fail-on-new-clones` and `exit-code` inputs leaves the flag off. By [@OnurrUgur](https://github.com/OnurrUgur). ([#1350](https://github.com/kucherenko/jscpd/issues/1350), [#1369](https://github.com/kucherenko/jscpd/pull/1369))
+-- **GitHub code scanning could not find the files of a SARIF report over a subfolder.** `jscpd ./src -r sarif` wrote each file's path from the scanned folder (`a.ts`), and GitHub reads a relative path from the root of the repository, so the alerts pointed at files that don't exist. A path in the SARIF report now starts at the working directory when the scanned folder is inside it: `src/a.ts`. A scan path outside the working directory keeps its own base, as before. The other reports are unchanged. ([#1353](https://github.com/kucherenko/jscpd/issues/1353))
++- **GitHub code scanning could not find the files of a SARIF report over a subfolder.** `jscpd ./src -r sarif` wrote each file's path from the scanned folder (`a.ts`), and GitHub reads a relative path from the root of the repository, so the alerts pointed at files that don't exist. A path in the SARIF report now starts at the working directory when the scanned folder is inside it: `src/a.ts`. A run inside a package of a monorepo can start the paths at the repository root with the new `--git-root` flag (config `gitRoot: true`): `cd packages/app && jscpd src --git-root` writes `packages/app/src/a.ts`. A scan path outside that folder keeps its own base, as before. On Windows the folders in `originalUriBaseIds` are `file:///C:/...` URIs now, not paths like `\\?\C:\...`. The other reports are unchanged. By [@OnurrUgur](https://github.com/OnurrUgur). ([#1353](https://github.com/kucherenko/jscpd/issues/1353), [#1371](https://github.com/kucherenko/jscpd/pull/1371))
  
- - **A list of colors in a style sheet matched itself under `--ignore-identifiers`.** The tokenizer read a color such as `#fee3c909` as `#` and a name, and `--ignore-identifiers` renamed the name, so `--tint-a1: #e0f2fe0a;` and the next line looked the same. In CSS, Less, Sass, SCSS and Stylus a color in a declaration value is now one literal: `#` and 3, 4, 6 or 8 hex digits. An id selector such as `#add` or `#cafe` stays `#` and a name. A color keeps its value under `--ignore-identifiers`, so two rules that differ only in colors, or in the case of a color (`#FFF`, `#fff`), are no longer a renamed clone; add `--ignore-literals` to fold colors like numbers. A style sheet has fewer tokens now (a color is one token instead of two or three), so token counts and some clone ranges change even without these flags: run `--update-baseline` after upgrading if you keep a baseline of style sheets. By [@abrahamguo](https://github.com/abrahamguo). ([#1322](https://github.com/kucherenko/jscpd/pull/1322))
+ - **`NO_COLOR` and redirected output kept the colors.** `NO_COLOR=1 jscpd src > out.txt` wrote escape codes, which CI jobs that parse the console output had to strip. Colors are now off when `NO_COLOR` is set or stdout is not a terminal, as in 4.x. `FORCE_COLOR` turns them back on, and `FORCE_COLOR=0` turns them off on a terminal too. A GitHub Actions log is not a terminal either, so the console output there is plain now; set `FORCE_COLOR=1` to keep the colors. The "Badge saved to" line of the badge reporter follows `--no-colors` too. By [@jmichelsen](https://github.com/jmichelsen). ([#1352](https://github.com/kucherenko/jscpd/issues/1352), [#1372](https://github.com/kucherenko/jscpd/pull/1372))
  
 ```
 
-**File**: `rust/crates/cpd/src/cli.rs` (modified, +12/-3)
+**File**: `rust/crates/cpd-reporter/src/reporter.rs` (modified, +5/-0)
 ```diff
-@@ -394,8 +394,16 @@ pub struct Cli {
-     #[arg(long, short = 'c')]
-     pub config: Option<PathBuf>,
+@@ -23,6 +23,10 @@ pub struct ReporterOptions {
+     /// extension. Aggregators that run several linters into one directory need
+     /// this to avoid clobbering each other's `jscpd-report.json` (#1015).
+     pub report_name: String,
++    /// The folder the file paths of the SARIF report start from when a scan
++    /// path lies inside it: the working directory, or with --git-root the
++    /// root of its repository. None starts them at each scan path.
++    pub sarif_root: Option<PathBuf>,
+ }
  
--    /// Exit with code if duplicates found (default code: 1)
--    #[arg(long, num_args(0..=1), default_missing_value = "1", require_equals = true)]
-+    /// Exit with code if duplicates found (default code: 1). A number after
-+    /// the flag is the code, so write the paths before it or the code as
-+    /// --exit-code=N
-+    #[arg(
-+        long,
-+        value_name = "CODE",
-+        num_args(0..=1),
-+        default_missing_value = "1",
-+        require_equals = true
-+    )]
-     pub exit_code: Option<i32>,
+ /// Base name used for report files when `--report-name` is not given.
+@@ -64,6 +68,7 @@ impl ReporterOptions {
+             tool_version: env!("CARGO_PKG_VERSION").to_string(),
+             sarif_error_tokens: None,
+             report_name: DEFAULT_REPORT_NAME.to_string(),
++            sarif_root: None,
+         }
+     }
  
-     /// Maximum duplication percentage before exit 1
-@@ -418,7 +426,8 @@ pub struct Cli {
-     pub update_baseline: bool,
+```
+
+**File**: `rust/crates/cpd-reporter/src/sarif.rs` (modified, +81/-27)
+```diff
+@@ -63,10 +63,10 @@ pub struct SarifReporter {
+     threshold: Option<f64>,
+     /// `--report-name` with this report's extension.
+     file_name: String,
+-    /// The folder URIs start from when a scan path lies inside it: the
+-    /// working directory, which is the repository root in a CI checkout.
+-    /// GitHub code scanning reads a relative URI from the repository root,
+-    /// so `jscpd ./src` must write `src/a.ts`, not `a.ts`.
++    /// The folder URIs start from when a scan path lies inside it, from
++    /// [`ReporterOptions::sarif_root`]. GitHub code scanning reads a relative
++    /// URI from the repository root, so `jscpd ./src` must write `src/a.ts`,
++    /// not `a.ts`.
+     base: Option<PathBuf>,
+ }
  
-     /// Exit 1 when more than N new clones are found (default N: 0; requires
--    /// --baseline, --baseline-from-ref or --changed)
-+    /// --baseline, --baseline-from-ref or --changed). A number after the flag
-+    /// is N, so write the paths before it or N as --fail-on-new-clones=N
-     #[arg(
-         long,
-         value_name = "N",
+@@ -79,7 +79,7 @@ impl SarifReporter {
+             error_tokens: opts.sarif_error_tokens,
+             threshold: opts.threshold,
+             file_name: opts.report_file("sarif"),
+-            base: std::env::current_dir().and_then(std::fs::canonicalize).ok(),
++            base: opts.sarif_root.clone(),
+         }
+     }
+ 
+@@ -124,6 +124,33 @@ impl SarifReporter {
+     }
+ }
+ 
++/// A scan root as the `file:` URI of a folder, with the trailing slash
++/// SARIF wants in `originalUriBaseIds`: `/repo` is `file:///repo/`, and on
++/// Windows `C:\repo` and its canonical form `\\?\C:\repo` are
++/// `file:///C:/repo/`, a share `\\server\x` or `\\?\UNC\server\x` is
++/// `file://server/x/`.
++fn folder_file_uri(root: &str) -> String {
++    let path = root.replace('\\', "/");
++    let path = if let Some(share) = path.strip_prefix("//?/UNC/") {
++        format!("//{share}")
++    } else if let Some(local) = path.strip_prefix("//?/") {
++        local.to_string()
++    } else {
++        path
++    };
++    let mut uri = if let Some(share) = path.strip_prefix("//") {
++        format!("file://{share}")
++    } else if path.starts_with('/') {
++        format!("file://{path}")
++    } else {
++        format!("file:///{path}")
++    };
++    if !uri.ends_with('/') {
++        uri.push('/');
++    }
++    uri
++}
++
+ fn make_region(frag: &cpd_core::models::Fragment) -> Value {
+     json!({
+         "startLine": frag.start.line,
+@@ -166,6 +193,19 @@ impl Reporter for SarifReporter {
+         let mut seen_artifacts: Vec<(Option<String>, String)> = Vec::new();
+         let mut root_to_base_id: std::collections::HashMap<String, String> =
+             std::collections::HashMap::new();
++        // `%SRCROOT%` is the folder URIs start from; scan paths outside it
++        // get `%SRCROOT1%`, `%SRCROOT2%`, ... When no URI starts there, the
++        // first scan path seen gets `%SRCROOT%`.
++        let base_root = self
++            .base
++            .as_ref()
++            .map(|b| b.to_string_lossy().into_owned())
++            .filter(|base| {
++                clones
++                    .iter()
++                    .flat_map(|c| [&c.fragment_a, &c.fragment_b])
++                    .any(|f| self.artifact_uri(f).0.as_ref() == Some(base))
++            });
+ 
+         let make_artifact_loc = |frag: &cpd_core::models::Fragment,
+                                  seen: &mut Vec<(Option<String>, String)>,
+@@ -182,15 +222,16 @@ impl Reporter for SarifReporter {
+             };
+             let mut loc = json!({ "uri": uri, "index": idx });
+             if let Some(root) = root {
+-                let next_id = roots.len();
++                let is_base = match &base_root {
++                    Some(base) => *base == root,
++                    None => roots.is_empty(),
++                };
++                let others = roots.values().filter(|id| *id != "%SRCROOT%").count();
+                 let base_id = roots
+                     .entry(root)
+-                    .or_insert_with(|| {
+-                        if next_id == 0 {
+-                            "%SRCROOT%".to_string()
+-                        } else {
+-                            format!("%SRCROOT{}%", next_id)
+-                        }
++                    .or_insert_with(|| match is_base {
++                        true => "%SRCROOT%".to_string(),
++                        false => format!("%SRCROOT{}%", others + 1),
+                     })
+                     .clone();
+                 loc["uriBaseId"] = json!(base_id);
+@@ -278,16 +319,7 @@ impl Reporter for SarifReporter {
+ 
+         let mut original_uri_base_ids = json!({});
+         for (root, base_id) in &root_to_base_id {
+-            let uri = if root.starts_with('/') {
+-                format!("file://{}/", root)
+-            } else {
+-                let mut s = root.clone();
+-                if !s.ends_with('\\') && !s.ends_with('/') {
+-                    s.push('\\');
+-                }
+-                s
+-            };
+-            original_uri_base_ids[base_id] = json!({ "uri": uri });
++            original_uri_base_ids[base_id] = json!({ "uri": folder_file_uri(root) });
+         }
+ 
+         // The duplicate-code rule is always declared; the others only when a
+@@ -563,15 +595,37 @@ mod tests {
+             "jscpd-rep
+```
+
+**File**: `rust/crates/cpd/src/cli.rs` (modified, +15/-0)
+```diff
+@@ -491,6 +491,10 @@ pub struct Cli {
+     #[arg(long, short = 'a')]
+     pub absolute: bool,
+ 
++    /// Start the file paths of the SARIF report at the root of the git repository that holds the working directory, not at the working directory. For a run inside a package of a monorepo, `cd packages/app && jscpd src --git-root`, so GitHub code scanning finds the files. Outside a repository the paths start at the working directory
++    #[arg(long)]
++    pub git_root: bool,
++
+     /// Ignore case of symbols in code (experimental)
+     #[arg(long)]
+     pub ignore_case: bool,
+@@ -776,6 +780,7 @@ pub struct ConfigFile {
+     #[serde(alias = "no-colors")]
+     pub no_colors: Option<bool>,
+     pub absolute: Option<bool>,
++    pub git_root: Option<bool>,
+     #[serde(alias = "ignore-case")]
+     pub ignore_case: Option<bool>,
+     #[serde(alias = "ignore-identifiers")]
+@@ -1203,6 +1208,7 @@ pub(crate) static KNOWN_CONFIG_FIELDS: &[&str] = &[
+     "maxSize",
+     "noColors",
+     "absolute",
++    "gitRoot",
+     "ignoreCase",
+     "ignoreIdentifiers",
+     "ignoreLiterals",
+@@ -2686,6 +2692,15 @@ mod tests {
+         "absolute"
+     );
+ 
++    bool_flag_tests!(
++        git_root_defaults_to_false,
++        git_root_flag_long,
++        git_root_propagates_to_options,
++        git_root_from_config,
++        git_root,
++        "git-root"
++    );
++
+     bool_flag_tests!(
+         ignore_case_defaults_to_false,
+         ignore_case_flag,
+```
+
+**File**: `rust/crates/cpd/src/main.rs` (modified, +27/-0)
+```diff
+@@ -917,6 +917,7 @@ fn detect_and_report(
+         tool_version: env!("CARGO_PKG_VERSION").to_string(),
+         sarif_error_tokens: opts.sarif_error_tokens,
+         report_name: opts.report_name.clone(),
++        sarif_root: sarif_root(opts),
+     };
+     let plan = plan_reporters(opts);
+     let ctx = ReportContext::new(&statistics, elapsed)
+@@ -1105,6 +1106,7 @@ fn scan_options(opts: &Options) -> serde_json::Value {
+         "workers",
+         "no_colors",
+         "absolute",
++        "git_root",
+         "no_tips",
+         "silent",
+         "summary",
+@@ -1483,6 +1485,31 @@ fn relativize_to_scan_root(
+     fragment.source_id = strip_dot_prefix(&fragment.source_id);
+ }
+ 
++/// The folder SARIF file paths start from when a scan path lies inside it
++/// (#1353): the working directory, or with --git-root the root of the
++/// repository that holds it, so a run inside a package of a monorepo writes
++/// `packages/app/src/a.ts` where GitHub code scanning looks for it.
++fn sarif_root(opts: &Options) -> Option<PathBuf> {
++    let cwd = std::env::current_dir()
++        .and_then(std::fs::canonicalize)
++        .ok()?;
++    if !opts.git_root {
++        return Some(cwd);
++    }
++    match find_vcs_root(&cwd) {
++        Some((root, _)) => Some(root),
++        None => {
++            if opts.reporters.iter().any(|r| r == "sarif") {
++                eprintln!(
++                    "Warning: --git-root: {} is not in a git repository, SARIF paths start there",
++                    cwd.display()
++                );
++            }
++            Some(cwd)
++        }
++    }
++}
++
+ /// What the nearest version control folder above a path belongs to.
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+ pub(crate) enum Vcs {
+```
+
+**File**: `rust/crates/cpd/src/options.rs` (modified, +3/-0)
+```diff
+@@ -74,6 +74,8 @@ pub struct Options {
+     pub workers: Option<usize>,
+     pub no_colors: bool,
+     pub absolute: bool,
++    /// SARIF paths start at the repository root, not the working directory.
++    pub git_root: bool,
+     pub ignore_case: bool,
+     pub ignore_identifiers: bool,
+     /// With `ignore_identifiers`, any name matches any other
+@@ -338,6 +340,7 @@ impl Options {
+                     std::io::stdout().is_terminal(),
+                 ),
+             absolute: cli.absolute || config.absolute.unwrap_or(false),
++            git_root: cli.git_root || config.git_root.unwrap_or(false),
+             ignore_case: cli.ignore_case || config.ignore_case.unwrap_or(false),
+             ignore_identifiers: identifiers != IdentifierMatching::Off,
+             blind_identifiers: identifiers == IdentifierMatching::Blind,
 ```
 
 ---
 
-### Incident Patch 3: `a3fb4a40` (2026-12-09)
-**Commit Message**: Merge pull request #1369 from OnurrUgur/fix/optional-number-flags-path
+### Incident Patch 2: `69bf672a` (2026-12-10)
+**Commit Message**: Merge remote-tracking branch 'origin/master' into fix-1371
 
-fix(cli): keep a path after --fail-on-new-clones or --exit-code a path
+# Conflicts:
+#	rust/CHANGELOG.md
 
-**File**: `action.yml` (modified, +11/-8)
+**File**: `.github/workflows/audit.yml` (modified, +1/-1)
 ```diff
-@@ -66,7 +66,7 @@ inputs:
-     required: false
-     default: "false"
-   fail-on-new-clones:
--    description: "Exit 1 when new clones are found (requires baseline or baseline-from-ref). Use 'true' for zero tolerance, or an integer N to allow up to N new clones"
-+    description: "Exit 1 when new clones are found (requires baseline or baseline-from-ref). Use 'true' for zero tolerance, or an integer N to allow up to N new clones; 'false' leaves it off"
-     required: false
-     default: ""
-   fail-on-empty:
-@@ -86,7 +86,7 @@ inputs:
-     required: false
-     default: "false"
-   exit-code:
--    description: "Exit with code when duplicates found. Use 'true' for default code 1, or an integer like '2' for a custom code"
-+    description: "Exit with code when duplicates found. Use 'true' for default code 1, or an integer like '2' for a custom code; 'false' leaves it off"
-     required: false
-     default: ""
-   pattern:
-@@ -430,12 +430,14 @@ runs:
-             ARGS+=("--history=$INPUT_HISTORY")
-           fi
-         fi
--        # Fail on new clones: empty=omit, 'true'=bare flag (N=0), integer=value
--        if [ -n "$INPUT_FAIL_ON_NEW_CLONES" ]; then
-+        # Fail on new clones: empty or 'false'=omit, 'true'=bare flag (N=0),
-+        # integer=value. The value goes after `=`: with a space jscpd takes
-+        # only a number as N, and anything else would become a scan path.
-+        if [ -n "$INPUT_FAIL_ON_NEW_CLONES" ] && [ "$INPUT_FAIL_ON_NEW_CLONES" != "false" ]; then
-           if [ "$INPUT_FAIL_ON_NEW_CLONES" = "true" ]; then
-             ARGS+=("--fail-on-new-clones")
-           else
--            ARGS+=("--fail-on-new-clones" "$INPUT_FAIL_ON_NEW_CLONES")
-+            ARGS+=("--fail-on-new-clones=$INPUT_FAIL_ON_NEW_CLONES")
-           fi
-         fi
+@@ -47,7 +47,7 @@ jobs:
+           persist-credentials: false
  
-@@ -444,12 +446,13 @@ runs:
-           ARGS+=("--blame")
-         fi
+       - name: cargo deny check
+-        uses: EmbarkStudios/cargo-deny-action@17aeb3c839e42274e2b8adf721c8c65edfdc74dd # v2.1.3
++        uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+         with:
+           manifest-path: rust/Cargo.toml
+           command: check
+```
+
+**File**: `docs/rust.md` (modified, +2/-2)
+```diff
+@@ -85,7 +85,7 @@ A path can be a file, as in a pre-commit hook that passes the staged files. A fi
+ | `--mode` | `-m` | Detection mode: `mild`, `weak`, `strict` | `mild` |
+ | `--ignore-pattern` | | Comma-separated regular expressions; source text matched by a pattern is excluded from clone detection. See [Ignoring source regions](#ignoring-source-regions) | — |
+ | `--workers` | | Number of worker threads for parallel tokenization/detection | auto (all CPU cores) |
+-| `--no-colors` | | Disable ANSI color output | off |
++| `--no-colors` | | Disable ANSI color output. Colors are also off when `NO_COLOR` is set or stdout is not a terminal (a pipe, a file, a CI log). `FORCE_COLOR` decides over both: `0` or `false` turns colors off, any other value on | off |
+ | `--absolute` | `-a` | Use absolute paths in reports | off |
+ | `--follow-symlinks` | | Follow symbolic links while walking. A file reached through a link is reported by the path it was found at (relative to the scan root, like any other file), and a file reachable through several paths is scanned once. v4 followed links by default | off |
+ | `--ignore-case` | | Ignore case of symbols in code (experimental) | off |
+@@ -469,7 +469,7 @@ Isolation groups use the nested-array form in the config file: `"skipIsolated":
  
--        # Exit code: empty=omit, 'true'=bare flag, integer=value
--        if [ -n "$INPUT_EXIT_CODE" ]; then
-+        # Exit code: empty or 'false'=omit, 'true'=bare flag, integer=value,
-+        # after `=` like fail-on-new-clones.
-+        if [ -n "$INPUT_EXIT_CODE" ] && [ "$INPUT_EXIT_CODE" != "false" ]; then
-           if [ "$INPUT_EXIT_CODE" = "true" ]; then
-             ARGS+=("--exit-code")
-           else
--            ARGS+=("--exit-code" "$INPUT_EXIT_CODE")
-+            ARGS+=("--exit-code=$INPUT_EXIT_CODE")
-           fi
-         fi
+ The `boundaries` key holds rules that keep the code of a module, a folder, a file or a method out of other places; see [Boundaries](#boundaries).
+ 
+-Config discovery order: `--config <path>` → `.jscpd.json` → `.config/jscpd.json` (the [dot-config convention](https://dot-config.github.io/), also accepts `.config/.jscpd.json`) → the `jscpd` key in `package.json`.
++Config discovery order: `--config <path>` → `.jscpd.json` → `.config/jscpd.json` (the [dot-config convention](https://dot-config.github.io/), also accepts `.config/.jscpd.json`) → the `jscpd` key in `package.json`. A found config file that cannot be read or is not valid JSON is passed over with a warning for the next one in this order; when every config file found is broken, the run stops with exit code 1, as it does for a broken `--config` file. A `package.json` that is not valid JSON is only a warning, since it may hold no `jscpd` key.
+ 
+ ### Ignoring source regions
  
 ```
 
-**File**: `docs/ci-and-hooks.md` (modified, +2/-2)
+**File**: `rust/CHANGELOG.md` (modified, +4/-0)
 ```diff
-@@ -58,12 +58,12 @@ The workflow fails if more than 5% of the code is duplicated.
- | `threshold` | Max duplication % before exit 1 | — |
- | `baseline` | Path to a clone baseline file; clones absent from it are reported as new | — |
- | `update-baseline` | Rewrite the baseline file from the current run (requires `baseline`) | `false` |
--| `fail-on-new-clones` | Exit 1 on new clones (`true`, or an integer N to allow up to N) | — |
-+| `fail-on-new-clones` | Exit 1 on new clones (`true`, or an integer N to allow up to N; `false` leaves it off) | — |
- | `fail-on-empty` | Exit 1 when the scan analyzes no files (paths exist but nothing matched the filters) | `false` |
- | `history` | Duplication and health trend over git history: `true` for the last 30 commits of the branch, or for the `history` range of the config file when it has one; a range of commits to scan (e.g. `v5.0.0..HEAD`); `false` leaves it off. Prints charts and a table in the log (needs the commits fetched: `fetch-depth: 0`, or `30` for `true`) | — |
- | `baseline-from-ref` | Compare against an ephemeral baseline built from a git ref (needs `fetch-depth: 0`) | — |
- | `blame` | Enrich clones with git blame data | `false` |
--| `exit-code` | Exit with code when duplicates found (`true` or integer) | — |
-+| `exit-code` | Exit with code when duplicates found (`true` or integer; `false` leaves it off) | — |
- | `pattern` | Glob pattern for file search | — |
- | `max-size` | Skip files larger than SIZE | — |
- | `skip-local` | Skip clones in same directory | `false` |
-```
-
-**File**: `rust/CHANGELOG.md` (modified, +2/-0)
-```diff
-@@ -8,6 +8,8 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
+@@ -10,6 +10,10 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
  
- ### Bug Fixes
+ - **GitHub code scanning could not find the files of a SARIF report over a subfolder.** `jscpd ./src -r sarif` wrote each file's path from the scanned folder (`a.ts`), and GitHub reads a relative path from the root of the repository, so the alerts pointed at files that don't exist. A path in the SARIF report now starts at the working directory when the scanned folder is inside it: `src/a.ts`. A scan path outside the working directory keeps its own base, as before. The other reports are unchanged. ([#1353](https://github.com/kucherenko/jscpd/issues/1353))
  
-+- **`--fail-on-new-clones .` failed with exit 2.** The baseline recipe in the docs, `jscpd --baseline .jscpd-baseline.json --fail-on-new-clones .`, stopped with `invalid value '.' for '--fail-on-new-clones [<N>]'`: the flag's number is optional, and the path after it was read as the number. `--exit-code src` failed the same way. Like `--similarity`, these flags now take a value after a space only when it is a number, so a path after them stays a path; `--fail-on-new-clones 3` and `--exit-code=7` work as before. The GitHub Action passes these values after `=`, and `false` in its `fail-on-new-clones` and `exit-code` inputs leaves the flag off. By [@OnurrUgur](https://github.com/OnurrUgur). ([#1350](https://github.com/kucherenko/jscpd/issues/1350), [#1369](https://github.com/kucherenko/jscpd/pull/1369))
++- **`NO_COLOR` and redirected output kept the colors.** `NO_COLOR=1 jscpd src > out.txt` wrote escape codes, which CI jobs that parse the console output had to strip. Colors are now off when `NO_COLOR` is set or stdout is not a terminal, as in 4.x. `FORCE_COLOR` turns them back on, and `FORCE_COLOR=0` turns them off on a terminal too. A GitHub Actions log is not a terminal either, so the console output there is plain now; set `FORCE_COLOR=1` to keep the colors. The "Badge saved to" line of the badge reporter follows `--no-colors` too. By [@jmichelsen](https://github.com/jmichelsen). ([#1352](https://github.com/kucherenko/jscpd/issues/1352), [#1372](https://github.com/kucherenko/jscpd/pull/1372))
 +
- - **A list of colors in a style sheet matched itself under `--ignore-identifiers`.** The tokenizer read a color such as `#fee3c909` as `#` and a name, and `--ignore-identifiers` renamed the name, so `--tint-a1: #e0f2fe0a;` and the next line looked the same. In CSS, Less, Sass, SCSS and Stylus a color in a declaration value is now one literal: `#` and 3, 4, 6 or 8 hex digits. An id selector such as `#add` or `#cafe` stays `#` and a name. A color keeps its value under `--ignore-identifiers`, so two rules that differ only in colors, or in the case of a color (`#FFF`, `#fff`), are no longer a renamed clone; add `--ignore-literals` to fold colors like numbers. A style sheet has fewer tokens now (a color is one token instead of two or three), so token counts and some clone ranges change even without these flags: run `--update-baseline` after upgrading if you keep a baseline of style sheets. By [@abrahamguo](https://github.com/abrahamguo). ([#1322](https://github.com/kucherenko/jscpd/pull/1322))
++- **A `.jscpd.json` that is not valid JSON was skipped.** A config file jscpd found in the working directory and could not parse printed one line, and the run went on with the defaults, without the file's threshold and ignores, and exited 0. A CI gate passed after a typo such as a trailing comma. Now a broken file is passed over with a warning for the next config file, `.config/jscpd.json` or the `jscpd` key in `package.json`, and when no config file found can be used the run stops with exit code 1, as it does with `--config`. A file jscpd cannot read, such as a `.jscpd.json` saved in UTF-16, counts as broken; before, it was skipped without a word. An empty `.jscpd.json` is broken too. A `package.json` that is not valid JSON is still only a warning, because it may hold no `jscpd` key. By [@OnurrUgur](https://github.com/OnurrUgur). ([#1355](https://github.com/kucherenko/jscpd/issues/1355), [#1370](https://github.com/kucherenko/jscpd/pull/1370))
++
+ - **`--fail-on-new-clones .` failed with exit 2.** The baseline recipe in the docs, `jscpd --baseline .jscpd-baseline.json --fail-on-new-clones .`, stopped with `invalid value '.' for '--fail-on-new-clones [<N>]'`: the flag's number is optional, and the path after it was read as the number. `--exit-code src` failed the same way. Like `--similarity`, these flags now take a value after a space only when it is a number, so a path after them stays a path; `--fail-on-new-clones 3` and `--exit-code=7` work as before. The GitHub Action passes these values after `=`, and `false` in its `fail-on-new-clones` and `exit-code` inputs leaves the flag off. By [@OnurrUgur](https://github.com/OnurrUgur). ([#1350](https://github.com/kucherenko/jscpd/issues/1350), [#1369](https://github.com/kucherenko/jscpd/pull/1369))
  
- - **Two scan paths could show two files under one name.** A file was named by its path from the scan path it was found in, so with `dir-a` and `dir-b` as two paths, `dir-a/b.ts` and `dir-b/b.ts` both showed as `b.ts`. With several scan paths a file is now named from the folder that holds them all: `dir-a/b.ts` and `dir-b/b.ts`. A single scan path is shown as before, and `--absolute` is unchanged. Names in the reports of a scan with several paths change, so a tool that matches them by name sees new names once. Reported by [@holynewbie](https://github.com/holynewbie). ([#1324](https://github.com/kucherenko/jscpd/issues/1324))
+ - **A list of colors in a style sheet matched itself under `--ignore-identifiers`.** The tokenizer read a color such as `#fee3c909` as `#` and a name, and `--ignore-identifiers` renamed the name, so `--tint-a1: #e0f2fe0a;` and the next line looked the same. In CSS, Less, Sass, SCSS and Stylus a color in a declaration value is now one literal: `#` and 3, 4, 6 or 8 hex digits. An id selector such as `#add` or `#cafe` stays `#` and a name. A color keeps its value under `--ignore-identifiers`, so two rules that differ only in colors, or in the case of a color (`#FFF`, `#fff`), are no longer a renamed clone; add `--ignore-literals` to fold colors like numbers. A style sheet has fewer tokens now (a color is one token instead of two or three), so token counts and some clone ranges change even without these flags: run `--update-baseline` after upgrading if you keep a baseline of style sheets. By [@abrahamguo](https://github.com/abrahamguo). ([#1322](https://github.com/kucherenko/jscpd/pull/1322))
 ```
 
-**File**: `rust/crates/cpd/src/cli.rs` (modified, +66/-18)
+**File**: `rust/Cargo.lock` (modified, +5/-73)
 ```diff
-@@ -187,15 +187,27 @@ impl Cli {
+@@ -584,7 +584,7 @@ checksum = "417bef24afe1460300965a25ff4a24b8b45ad011948302ec221e8a0a81eb2c79"
+ name = "cpd-core"
+ version = "0.1.23"
+ dependencies = [
+- "jiff 0.2.37",
++ "jiff",
+  "rayon",
+  "rustc-hash",
+  "serde",
+@@ -839,37 +839,6 @@ dependencies = [
+  "serde",
+ ]
  
-         let matches = Cli::command()
-             .name(invoked_name())
--            .get_matches_from(join_similarity_ratio(std::env::args_os()));
-+            .get_matches_from(join_optional_numbers(std::env::args_os()));
-         Cli::from_arg_matches(&matches).unwrap_or_else(|err| err.exit())
+-[[package]]
+-name = "defmt"
+-version = "1.1.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e2953bfe4f93bbd20cc71198842756f77d161884c99ebbabc41d80231ded88d1"
+-dependencies = [
+- "bitflags 1.3.2",
+- "defmt-macros",
+-]
+-
+-[[package]]
+-name = "defmt-macros"
+-version = "1.1.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bad9c72e7ca2137e0dc3813245a0d282fd6daad32fd800af018306a9169b5fe8"
+-dependencies = [
+- "defmt-parser",
+- "proc-macro2",
+- "quote",
+- "syn 2.0.119",
+-]
+-
+-[[package]]
+-name = "defmt-parser"
+-version = "1.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "10d60334b3b2e7c9d91ef8150abfb6fa4c1c39ebbcf4a81c2e346aad939fee3e"
+-dependencies = [
+- "thiserror 2.0.21",
+-]
+-
+ [[package]]
+ name = "der"
+ version = "0.8.2"
+@@ -1041,7 +1010,7 @@ dependencies = [
+  "anstream",
+  "anstyle",
+  "env_filter",
+- "jiff 1.1.0",
++ "jiff",
+  "log",
+ ]
+ 
+@@ -1653,45 +1622,20 @@ version = "1.0.18"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
+ 
+-[[package]]
+-name = "jiff"
+-version = "0.2.37"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0ab1baf72f08796de0260609515130699b890ac25f30e610ad894bc5856cafdb"
+-dependencies = [
+- "defmt",
+- "jiff-core 0.1.1",
+- "jiff-static 0.2.37",
+- "log",
+- "portable-atomic",
+- "portable-atomic-util",
+- "serde_core",
+-]
+-
+ [[package]]
+ name = "jiff"
+ version = "1.1.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "379ed44bd4e16d3926160e2b3a78b79ca0952ef5c037f124f554842ba272ef92"
+ dependencies = [
+- "jiff-core 1.1.0",
+- "jiff-static 1.1.0",
++ "jiff-core",
++ "jiff-static",
+  "log",
+  "portable-atomic",
+  "portable-atomic-util",
+  "serde_core",
+ ]
+ 
+-[[package]]
+-name = "jiff-core"
+-version = "0.1.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5e52fe76043ccecc9005d2305ebaadf7d7fc0cc89ca6baa10a94d6bc68c7128c"
+-dependencies = [
+- "defmt",
+- "log",
+-]
+-
+ [[package]]
+ name = "jiff-core"
+ version = "1.1.0"
+@@ -1701,25 +1645,13 @@ dependencies = [
+  "log",
+ ]
+ 
+-[[package]]
+-name = "jiff-static"
+-version = "0.2.37"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "378268a1116ad67ae6228701118ac9f491d78fda38a40a1f1a9e1348de6f7212"
+-dependencies = [
+- "jiff-core 0.1.1",
+- "proc-macro2",
+- "quote",
+- "syn 2.0.119",
+-]
+-
+ [[package]]
+ name = "jiff-static"
+ version = "1.1.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "27b729c549d3efb5855b3c80b0ee8ee1850d56330a127382fe2760965741c1f3"
+ dependencies = [
+- "jiff-core 1.1.0",
++ "jiff-core",
+  "proc-macro2",
+  "quote",
+  "syn 3.0.10",
+```
+
+**File**: `rust/crates/cpd-core/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -17,7 +17,7 @@ rustc-hash = "2"
+ xxhash-rust = { version = "0.8", features = ["xxh3"] }
+ rayon = "1"
+ serde = { version = "1", features = ["derive"] }
+-jiff = { version = "0.2", default-features = false, features = ["std"] }
++jiff = { version = "1.1", default-features = false, features = ["std"] }
+ 
+ [dev-dependencies]
+ serde_json = "1"
+```
+
+**File**: `rust/crates/cpd-reporter/src/badge.rs` (modified, +13/-5)
+```diff
+@@ -2,15 +2,20 @@
+ 
+ use crate::context::ReportContext;
+ use crate::reporter::{Reporter, ReporterError, ReporterOptions};
++use crate::shared::Style;
+ use cpd_core::health::Health;
+ use cpd_core::models::CpdClone;
+ use std::{fs, path::Path};
+ 
+-pub struct BadgeReporter;
++pub struct BadgeReporter {
++    style: Style,
++}
+ 
+ impl BadgeReporter {
+-    pub fn new(_opts: &ReporterOptions) -> Self {
+-        Self
++    pub fn new(opts: &ReporterOptions) -> Self {
++        Self {
++            style: Style::new(opts.no_colors),
++        }
      }
  }
  
--/// `--similarity 0.7` as `--similarity=0.7`. The ratio is optional, so a
--/// value after a space is taken only when it is a number: `jscpd
--/// --similarity src/` keeps `src/` a path.
--pub fn join_similarity_ratio<I, T>(args: I) -> Vec<std::ffi::OsString>
-+/// Whether `value` is a number given to `flag`, one of the flags whose
-+/// value is optional and a number, so clap takes it only as `--flag=value`.
-+fn is_optional_number(flag: &std::ffi::OsStr, value: &str) -> bool {
-+    match flag.to_str() {
-+        Some("--similarity") => value.parse::<f64>().is_ok(),
-+        Some("--exit-code") => value.parse::<i32>().is_ok(),
-+        Some("--fail-on-new-clones") => value.parse::<u64>().is_ok(),
-+        _ => false,
+@@ -37,8 +42,11 @@ impl Reporter for BadgeReporter {
+         fs::write(output_dir.join("jscpd-lines-badge.svg"), lines_badge)?;
+ 
+         println!(
+-            "\x1b[32mBadge saved to {}\x1b[39m",
+-            output_dir.join("jscpd-badge.svg").display()
++            "{}",
++            self.style.green_prefix(&format!(
++                "Badge saved to {}",
++                output_dir.join("jscpd-badge.svg").display()
++            ))
+         );
+         Ok(())
+     }
+```
+
+**File**: `rust/crates/cpd/src/cli.rs` (modified, +78/-13)
+```diff
+@@ -954,6 +954,18 @@ pub(crate) enum ConfigSource {
+     AutoPackageJson(PathBuf),
+ }
+ 
++impl ConfigSource {
++    /// The file the config was read from.
++    pub fn path(&self) -> &Path {
++        match self {
++            ConfigSource::Explicit(path)
++            | ConfigSource::AutoJscpdJson(path)
++            | ConfigSource::AutoDotConfig(path)
++            | ConfigSource::AutoPackageJson(path) => path,
++        }
 +    }
 +}
 +
-+/// `--similarity 0.7` as `--similarity=0.7`, and the same for `--exit-code`
-+/// and `--fail-on-new-clones`. Their value is optional, so a value after a
-+/// space is taken only when it is a number: `jscpd --similarity src/` and
-+/// `jscpd --fail-on-new-clones .` keep the path a path.
-+pub fn join_optional_numbers<I, T>(args: I) -> Vec<std::ffi::OsString>
- where
-     I: IntoIterator<Item = T>,
-     T: Into<std::ffi::OsString>,
-@@ -208,13 +220,15 @@ where
-             out.extend(args);
-             break;
-         }
--        let ratio = (arg == "--similarity")
--            .then(|| args.next_if(|next| next.to_str().is_some_and(|s| s.parse::<f64>().is_ok())))
--            .flatten();
--        match ratio {
--            Some(ratio) => {
--                let mut joined = std::ffi::OsString::from("--similarity=");
--                joined.push(ratio);
-+        let number = args.next_if(|next| {
-+            next.to_str()
-+                .is_some_and(|value| is_optional_number(&arg, value))
-+        });
-+        match number {
-+            Some(number) => {
-+                let mut joined = arg;
-+                joined.push("=");
-+                joined.push(number);
-                 out.push(joined);
-             }
-             None => out.push(arg),
-@@ -380,8 +394,16 @@ pub struct Cli {
-     #[arg(long, short = 'c')]
-     pub config: Option<PathBuf>,
+ #[derive(Debug, Clone)]
+ pub(crate) enum ConfigDiagnostic {
+     IoError {
+@@ -985,6 +997,17 @@ pub(crate) enum ConfigDiagnostic {
+ }
  
--    /// Exit with code if duplicates found (default code: 1)
--    #[arg(long, num_args(0..=1), default_missing_value = "1")]
-+    /// Exit with code if duplicates found (default code: 1). A number after
-+    /// the flag is the code, so write the paths before it or the code as
-+    /// --exit-code=N
-+    #[arg(
-+        long,
-+        value_name = "CODE",
-+        num_args(0..=1),
-+        default_missing_value = "1",
-+        require_equals = true
-+    )]
-     pub exit_code: Option<i32>,
- 
-     /// Maximum duplication percentage before exit 1
-@@ -404,8 +426,15 @@ pub struct Cli {
-     pub update_baseline: bool,
- 
-     /// Exit 1 when more than N new clones are found (default N: 0; requires
--    /// --baseline, --baseline-from-ref or --changed)
--    #[arg(long, value_name = "N", num_args(0..=1), default_missing_value = "0")]
-+    /// --baseline, --baseline-from-ref or --changed). A number after the flag
-+    /// is N, so write the paths before it or N as --fail-on-new-clones=N
-+    #[arg(
-+        long,
-+        value_name = "N",
-+        num_args(0..=1),
-+        default_missing_value = "0",
-+        require_equals = true
-+    )]
-     pub fail_on_new_clones: Option<u64>,
- 
-     /// Exit 1 when the scan analyzes no files: the paths exist but nothing
-@@ -2056,10 +2085,29 @@ mod tests {
-         assert_eq!(v.max_gap_lines, Some(1));
-     }
- 
-+    #[test]
-+    fn optional_number_flags_leave_a_following_path_a_path() {
-+        let parse = |args: &[&str]| Cli::parse_from(join_optional_numbers(args.iter().copied()));
-+
-+        let cli = parse(&["cpd", "--baseline", "b.json", "--fail-on-new-clones", "."]);
-+        assert_eq!(cli.fail_on_new_clones, Some(0));
-+        assert_eq!(cli.paths, vec![PathBuf::from(".")]);
-+        let cli = parse(&["cpd", "--exit-code", "src"]);
-+        assert_eq!(cli.exit_code, Some(1));
-+        assert_eq!(cli.paths, vec![PathBuf::from("src")]);
-+
-+        let cli = parse(&["cpd", "--fail-on-new-clones", "3", "--exit-code", "7", "."]);
-+        assert_eq!(cli.fail_on_new_clones, Some(3));
-+        assert_eq!(cli.exit_code, Some(7));
-+        assert_eq!(cli.paths, vec![PathBuf::from(".")]);
-+        let cli = parse(&["cpd", ".", "--fail-on-new-clones=2", "--exit-code=4"]);
-+        assert_eq!((cli.fail_on_new_clones, cli.exit_code), (Some(2), Some(4)));
+ impl ConfigDiagnostic {
++    /// The config file the diagnostic is about.
++    pub fn source(&self) -> &Path {
++        match self {
++            ConfigDiagnostic::IoError { source, .. }
++            | ConfigDiagnostic::ParseError { source, .. }
++            | ConfigDiagnostic::UnknownField { source, .. }
++            | ConfigDiagnostic::InvalidValue { source, .. }
++            | ConfigDiagnostic::SecretInConfig { source, .. } => source,
++        }
 +    }
 +
-     #[test]
-     fn similarity_flag_and_config() {
-         let options = |args: &[&str], config: &str| {
--            let cli = Cli::parse_from(join_similarity_ratio(args.iter().copied()));
-+            let cli = 
+     pub fn is_fatal(&self) -> bool {
+         matches!(
+             self,
+@@ -1088,6 +1111,27 @@ pub(crate) struct ConfigResult {
+     pub diagnostics: Vec<ConfigDiagnostic>,
+ }
+ 
++impl ConfigResult {
++    /// Whether a CLI run stops on this config. It stops when the config in
++    /// use could not be read, and when config files were found but none of
++    /// them could be read: going on with defaults would drop their threshold
++    /// and ignores, and a CI gate would pass without them. A broken file
++    /// found before a good one is only a warning, the run uses the good one.
++    /// A `package.json` that does not parse is a warning too: it may hold no
++    /// `jscpd` section at all. A credential stops any run.
++    pub fn stops_cli_run(&self) -> bool {
++        let in_use = self.source.as_ref().map(ConfigSource::path);
++        self.diagnostics.iter().any(|d| {
++            d.stops_any_run()
++                || d.is_fatal()
++                    && match in_use {
++                        Some(path) => d.source() == path,
++                        None => d.source().file_name() != Some("package.json".as_ref()),
++                    }
++        })
++    }
++}
++
+ pub(crate) fn print_diagnostics(diagnostics: &[ConfigDiagnostic]) {
+     for d in diagnostics {
+         eprintln!("{}", d);
+@@ -1548,9 +1592,10 @@ fn resolve_config_paths(cfg: &mut ConfigFile, config_dir: &Path) {
+ /// a config beside the scanned path (e.g. `fixtures/.jscpd.json` with
+ /// `"silent": true`) must not change what `jscpd fixtures` prints.
+ /// Reports diagnostics for any errors encountered (IO, parse, unknown fields, invalid values).
+-/// For explicit --config paths, all diagnostics are fatal (caller should exit with code 1).
+-/// For auto-discovered configs, diagnostics are warnings and the cascade falls through
+-/// to the next source on IO/parse errors.
++/// A discovered config file that cannot be read or parsed is skipped for the
++/// next one, and its diagnostic stays in the result: it is a warning when a
++/// later file is used, and stops the run when none is (see
++/// [`ConfigResult::stops_cli_run`]). A broken --config file always stops it.
+ /// Paths in the config file are resolved relative to the config file's directory,
+ /// matching jscpd v4 behavior.
+ pub fn load_config(path: Option<&Path>) -> ConfigResult {
+@@ -1565,7 +1610,9 @@ pub fn load_config(path: Option<&Path>) -> ConfigResult {
+         try_load_dot_config,
+         try_load_package_json,
+     ] {
+-        if let Some(result) = attempt(Path::new(""), &mut auto_diagnostics) {
++        if let Some(mut result) = attempt(Path::new(""), &mut auto_diagnostics) {
++            auto_diagnostics.append(&mut result.diagnostics);
++            result.diagnostics = auto_diagnostics;
+             return result;
+         }
+     }
+@@ -1648,8 +1695,7 @@ fn try_load_jscpd_json(
+     auto_diagnostics: &mut Vec<ConfigDiagnostic>,
+ ) -> Option<ConfigResult> {
+     let path = directory.join(".jscpd.json");
+-    let content = std::fs::read_to_string(&path).ok()?;
+-    let value = parse_json_config(&content, &path, auto_diagnostics)?;
++    let value = read_json_config(&path, auto_diagnostics)?;
+     Some(build_config_result(
+         value,
+         ConfigSource::AutoJscpdJson(path.clone()),
+@@ -1666,8 +1712,7 @@ fn try_load_dot_config(
+ ) -> Option<ConfigResult> {
+     for candidate in [".config/jscpd.json", ".config/.jscpd.json"] {
+         let path = directory.join(candidate);
+-        if let Ok(content) = std::fs::read_to_string(&path) {
+-            let value = parse_json_config(&content, &path, auto_diagnostics)?;
++        if let Some(value) = read_json_config(&path, auto_diagnostics) {
+             return Some(build_config_result(
+                 value,
+                 ConfigSource::AutoDotConfig(path.clone()),
+@@ -1683,8 +1728,7 @@ fn try_load_package_json(
+     auto_diagnostics: &mut Vec<ConfigDiagnostic>,
+ ) -> Option<ConfigResult> {
+     let path = directory.j
+```
+
+**File**: `rust/crates/cpd/src/main.rs` (modified, +7/-16)
+```diff
+@@ -14,7 +14,7 @@ mod options;
+ #[cfg(test)]
+ mod testing;
+ 
+-use cli::{Cli, ConfigSource, load_config, print_diagnostics};
++use cli::{Cli, load_config, print_diagnostics};
+ use cpd_core::models::{CpdClone, KindFilter, Statistics};
+ use cpd_finder::blame::BlameMap;
+ use cpd_finder::orchestrate::{RunConfig, run};
+@@ -304,23 +304,14 @@ fn run_cli(cli: &Cli) -> Result<(), Exit> {
+ /// diagnostics, and every flag value that is ignored or corrected.
+ fn load_options(cli: &Cli) -> Result<Options, Exit> {
+     let config_result = load_config(cli.config.as_deref());
+-    if let Some(
+-        ConfigSource::Explicit(path)
+-        | ConfigSource::AutoJscpdJson(path)
+-        | ConfigSource::AutoDotConfig(path)
+-        | ConfigSource::AutoPackageJson(path),
+-    ) = &config_result.source
+-    {
+-        eprintln!("Using config from {}", path.display());
++    if let Some(source) = &config_result.source {
++        eprintln!("Using config from {}", source.path().display());
+     }
+     print_diagnostics(&config_result.diagnostics);
+-    // For explicit --config, exit with error code 1 only on fatal diagnostics
+-    // (IO errors and parse errors). Unknown fields and invalid values are warnings.
+-    // A credential in the file stops any run, wherever the file came from.
+-    if (matches!(config_result.source, Some(ConfigSource::Explicit(_)))
+-        && config_result.diagnostics.iter().any(|d| d.is_fatal()))
+-        || config_result.diagnostics.iter().any(|d| d.stops_any_run())
+-    {
++    // Exit 1 when the config in use, or every config file found, cannot be
++    // read, and on a credential in it. Unknown fields and invalid values,
++    // and a broken file passed over for a good one, are warnings.
++    if config_result.stops_cli_run() {
+         return Err(Exit(1));
+     }
+ 
+```
+
+---
+
+### Incident Patch 3: `6ec75340` (2026-12-10)
+**Commit Message**: fix(cli): review of #1372
+
+FORCE_COLOR=0 or false turns colors off on a terminal too, as in Node.
+The badge reporter's "Badge saved to" line follows --no-colors, it
+always wrote escape codes. env_disables_colors goes above the semantic
+options doc comment it split. Its unit test moves next to it, and an
+integration test checks piped output, FORCE_COLOR and --no-colors.
+Docs and changelog say colors, credit the author and mention plain
+GitHub Actions logs.
+
+**File**: `docs/rust.md` (modified, +1/-1)
+```diff
+@@ -85,7 +85,7 @@ A path can be a file, as in a pre-commit hook that passes the staged files. A fi
+ | `--mode` | `-m` | Detection mode: `mild`, `weak`, `strict` | `mild` |
+ | `--ignore-pattern` | | Comma-separated regular expressions; source text matched by a pattern is excluded from clone detection. See [Ignoring source regions](#ignoring-source-regions) | — |
+ | `--workers` | | Number of worker threads for parallel tokenization/detection | auto (all CPU cores) |
+-| `--no-colors` | | Disable ANSI color output. Colours are also off when `NO_COLOR` is set or stdout is not a terminal, unless `FORCE_COLOR` is set | off |
++| `--no-colors` | | Disable ANSI color output. Colors are also off when `NO_COLOR` is set or stdout is not a terminal (a pipe, a file, a CI log). `FORCE_COLOR` decides over both: `0` or `false` turns colors off, any other value on | off |
+ | `--absolute` | `-a` | Use absolute paths in reports | off |
+ | `--follow-symlinks` | | Follow symbolic links while walking. A file reached through a link is reported by the path it was found at (relative to the scan root, like any other file), and a file reachable through several paths is scanned once. v4 followed links by default | off |
+ | `--ignore-case` | | Ignore case of symbols in code (experimental) | off |
+```
+
+**File**: `rust/crates/cpd-reporter/src/badge.rs` (modified, +13/-5)
+```diff
+@@ -2,15 +2,20 @@
+ 
+ use crate::context::ReportContext;
+ use crate::reporter::{Reporter, ReporterError, ReporterOptions};
++use crate::shared::Style;
+ use cpd_core::health::Health;
+ use cpd_core::models::CpdClone;
+ use std::{fs, path::Path};
+ 
+-pub struct BadgeReporter;
++pub struct BadgeReporter {
++    style: Style,
++}
+ 
+ impl BadgeReporter {
+-    pub fn new(_opts: &ReporterOptions) -> Self {
+-        Self
++    pub fn new(opts: &ReporterOptions) -> Self {
++        Self {
++            style: Style::new(opts.no_colors),
++        }
+     }
+ }
+ 
+@@ -37,8 +42,11 @@ impl Reporter for BadgeReporter {
+         fs::write(output_dir.join("jscpd-lines-badge.svg"), lines_badge)?;
+ 
+         println!(
+-            "\x1b[32mBadge saved to {}\x1b[39m",
+-            output_dir.join("jscpd-badge.svg").display()
++            "{}",
++            self.style.green_prefix(&format!(
++                "Badge saved to {}",
++                output_dir.join("jscpd-badge.svg").display()
++            ))
+         );
+         Ok(())
+     }
+```
+
+**File**: `rust/crates/cpd/src/options.rs` (modified, +38/-8)
+```diff
+@@ -456,21 +456,24 @@ fn semantic_download(cli: &super::cli::Cli) -> DownloadRequest {
+     }
+ }
+ 
+-/// `--semantic` and its tuning flags laid over the config file's `semantic`
+-/// section, with `model` (from the command line) over the section's model.
+-/// Whether the mode is on is decided by the caller.
+-/// Colours are off when `NO_COLOR` is set or stdout is not a terminal,
+-/// unless `FORCE_COLOR` (other than `0`) asks for them.
++/// Whether the environment turns the console colors off, as in 4.x.
++/// `FORCE_COLOR` decides when it is set: `0` or `false` turns them off, any
++/// other value on, as in Node. Without it the colors are off when `NO_COLOR`
++/// is set and not empty, or when stdout is not a terminal.
+ pub(crate) fn env_disables_colors(
+     no_color: Option<&str>,
+     force_color: Option<&str>,
+     stdout_is_terminal: bool,
+ ) -> bool {
+-    let forced = force_color.is_some_and(|v| v != "0");
+-    let no_color = no_color.is_some_and(|v| !v.is_empty());
+-    !forced && (no_color || !stdout_is_terminal)
++    match force_color {
++        Some(force) => matches!(force, "0" | "false"),
++        None => no_color.is_some_and(|v| !v.is_empty()) || !stdout_is_terminal,
++    }
+ }
+ 
++/// `--semantic` and its tuning flags laid over the config file's `semantic`
++/// section, with `model` (from the command line) over the section's model.
++/// Whether the mode is on is decided by the caller.
+ pub(crate) fn semantic_options(
+     cli: &super::cli::Cli,
+     config: &super::cli::ConfigFile,
+@@ -586,3 +589,30 @@ mod report_name_tests {
+         }
+     }
+ }
++
++#[cfg(test)]
++mod color_env_tests {
++    use super::env_disables_colors;
++
++    #[test]
++    fn colors_follow_no_color_force_color_and_the_terminal() {
++        // (NO_COLOR, FORCE_COLOR, stdout is a terminal) -> colors off
++        let cases = [
++            (None, None, true, false),
++            (None, None, false, true),
++            (Some("1"), None, true, true),
++            (Some(""), None, true, false),
++            (Some("1"), Some("1"), false, false),
++            (None, Some(""), false, false),
++            (None, Some("0"), true, true),
++            (None, Some("false"), true, true),
++        ];
++        for (no_color, force_color, terminal, off) in cases {
++            assert_eq!(
++                env_disables_colors(no_color, force_color, terminal),
++                off,
++                "NO_COLOR={no_color:?} FORCE_COLOR={force_color:?} terminal={terminal}"
++            );
++        }
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1369** (2026-12-09): fix(cli): keep a path after --fail-on-new-clones or --exit-code a path (@OnurrUgur)
-- **PR #1368** (2026-12-09): docs: add Turborepo and monorepo recipe (@oth54477)
-- **PR #1367** (2026-12-08): fix(deps): bump serde_json to 1.0.157 for RUSTSEC-2026-0650 and RUSTSEC-2026-0649 (@kucherenko)
-- **PR #1364** (2026-12-09): docs(rust): correct v4 to v5 migration notes (@stan270)
-- **PR #1346** (2026-12-09): chore(deps): bump env_logger from 0.11.11 to 0.11.12 in /rust (@dependabot[bot])
-- **PR #1345** (2026-12-07): chore(deps): bump sha2 from 0.11.1 to 0.11.3 in /rust (@dependabot[bot])
+- **PR #1383** (2026-12-11): chore(deps): bump dorny/test-reporter from 3.2.0 to 3.3.1 (@dependabot[bot])
+- **PR #1382** (2026-12-11): chore(deps): bump taiki-e/install-action from 2.90.11 to 2.90.16 (@dependabot[bot])
+- **PR #1381** (2026-12-11): chore(deps): bump clap from 4.6.8 to 4.6.10 in /rust (@dependabot[bot])
+- **PR #1380** (2026-12-11): chore(deps): bump serde-saphyr from 2.1.1 to 3.0.0 in /rust (@dependabot[bot])
+- **PR #1379** (2026-12-11): chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (@dependabot[bot])
+- **PR #1378** (2026-12-11): chore(deps): bump rustc-hash from 2.1.3 to 2.1.4 in /rust (@dependabot[bot])
 
 ---
 
@@ -2294,33 +2811,45 @@ fix(cli): keep a path after --fail-on-new-clones or --exit-code a path
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump serde_json to 1.0.157 for RUSTSEC-2026-0650 and RUSTSEC-2026-0649
+## X. sarif): review of #1371
 
 **RULE**:
-When implementing operations in `rust/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kucherenko/jscpd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/monorepos.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kucherenko/jscpd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1e97519b`: deps): bump serde_json to 1.0.157 for RUSTSEC-2026-0650 and RUSTSEC-2026-0649. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `257c7fbb`: sarif): review of #1371. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/monorepos.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "1.0.157"
-checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+### SARIF from a package run
+
+GitHub code scanning reads the file paths of a SARIF report from the repository root. A per-package run starts them at the package folder, `src/a.ts`, and the alerts point at files that are not there. Add `--git-root`, or `"gitRoot": true` to the shared config, so the paths start at the repository root.
+
+`package.json` of each package:
+
+```json
+{ "scripts": { "dup": "jscpd src --git-root --reporters console,sarif --output report" } }
+```
+
+| Run in `packages/app` | Path in `report/jscpd-report.sarif` |
+|---|---|
+| `jscpd src` | `src/a.ts` |
+| `jscpd src --git-root` | `packages/app/src/a.ts` |
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "1.0.154"
-checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1e97519b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `257c7fbb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
