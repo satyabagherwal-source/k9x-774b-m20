@@ -18470,3 +18470,7 @@ Every entry in this ledger must capture:
 | `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `8c7471de` | Multi-dimensional audit evidence | 2026-12-12T15:17:28.325Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `5c3df0ba` | Multi-dimensional audit evidence | 2026-12-12T15:17:30.344Z |
 | `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `c80d251d` | Multi-dimensional audit evidence | 2026-12-12T15:17:32.625Z |
+| `learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-12T15:31:48.373Z |
+| `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `91da9cef` | Multi-dimensional audit evidence | 2026-12-12T15:31:53.452Z |
+| `learn-github-simonschubert-linuxcommandlibrary` | `https://github.com/SimonSchubert/LinuxCommandLibrary` | `341da706` | Multi-dimensional audit evidence | 2026-12-12T15:31:57.365Z |
+| `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `322dbaec` | Multi-dimensional audit evidence | 2026-12-12T15:32:02.290Z |

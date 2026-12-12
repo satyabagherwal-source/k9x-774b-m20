@@ -18437,3 +18437,7 @@
 | `CYCLE-20261212-6JK0` | `2026-12-12T15:17:28.320Z` | `loft-sh/vcluster` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13710` | Yes (`6f069008...`) |
 | `CYCLE-20261212-6L43` | `2026-12-12T15:17:30.339Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13711` | Yes (`36dd9307...`) |
 | `CYCLE-20261212-6MVH` | `2026-12-12T15:17:32.621Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13712` | Yes (`6f9db287...`) |
+| `CYCLE-20261212-OZ66` | `2026-12-12T15:31:48.366Z` | `openbmb/MiniCPM-V-4.7-35B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-learnings.md` | Yes (`0891f5e2...`) |
+| `CYCLE-20261212-P339` | `2026-12-12T15:31:53.445Z` | `astral-sh/ruff` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13713` | Yes (`4e525fd4...`) |
+| `CYCLE-20261212-P63Z` | `2026-12-12T15:31:57.359Z` | `SimonSchubert/LinuxCommandLibrary` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13714` | Yes (`7b14e464...`) |
+| `CYCLE-20261212-P9WR` | `2026-12-12T15:32:02.283Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13715` | Yes (`6ef5c605...`) |

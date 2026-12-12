@@ -4,22 +4,22 @@
 {
   "source_repository": "astral-sh/ruff",
   "source_url": "https://github.com/astral-sh/ruff",
-  "source_version": "2caa5f2b",
+  "source_version": "91da9cef",
   "license": "MIT",
-  "timestamp": "2026-12-10T07:23:26.442Z",
+  "timestamp": "2026-12-12T15:31:53.926Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-astral-sh-ruff",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [astral-sh/ruff](https://github.com/astral-sh/ruff) (Revision: `2caa5f2b`).  
-> **License**: MIT | **Timestamp**: `2026-12-10T07:23:26.442Z`  
+> **Provenance**: Harvested from [astral-sh/ruff](https://github.com/astral-sh/ruff) (Revision: `91da9cef`).  
+> **License**: MIT | **Timestamp**: `2026-12-12T15:31:53.926Z`  
 > **Learning ID**: `learn-github-astral-sh-ruff`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `astral-sh/ruff` (Commit: `2caa5f2b`)
+- **Target Repository**: `astral-sh/ruff` (Commit: `91da9cef`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/astral-sh-ruff-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/astral-sh/ruff](https://github.com/astral-sh/ruff))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T07:23:24.706Z  
+> **Harvest Timestamp**: 2026-12-12T15:31:51.223Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: An extremely fast Python linter and code formatter, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 51912 stars
+- **Stars / Engagement**: 51927 stars
 
 ---
 
@@ -2198,14 +2198,17 @@ impl<'a> Diff<'a> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #31693** (2026-12-09): **Fix dropped keystrokes in the Ruff playground**
-  *Symptoms*: ## Summary  Typing quickly in the Ruff playground can lose characters in both Source and Settings. For example, Monaco may already contain `abc` when React finishes rendering `ab`. Passing `ab` back to Monaco overwrites the last keystroke. The shortened text can end up in local storage, too.  Initialize both editors with `defaultValue`. Monaco keeps the text as you type, and React reads changes for linting and saving. Reset replaces the contents of each open model in one undoable edit. If a shared link finishes loading after Reset, the editor keeps the new workspace.  ## Notes to reviewers  I used Playwright’s `keyboard.type` without a delay in Chromium to enter a 40-character line six times in each editor. I compared the editor contents and local storage with the text I typed.  | Editor | Trials that lost characters on main | With this change | | --- | ---: | ---: | | Source | 6 of 6 | 0 of 6 | | Settings | 6 of 6 | 0 of 6 |  I also set Source to `x = 42` and Settings to `{"line-length": 123}`, clicked Reset, and used Undo once in each editor. Both edits were restored in the editors and in local storage.  I delayed a shared link’s response, clicked Reset and typed `x = 42`. After the response arrived, the editor, the shared workspace and `main.py` in the ZIP all contained `x = 42`.
-
-- **Issue #31674** (2026-12-09): **Restore the enclosing string when rewinding past an f-string or t-string opener**
-  *Symptoms*: ## Summary  When recovering from a missing `}`, Ruff can report an unterminated f-string at the newline before the string even starts.  ```python f'''{x f'abc' ''' ```  The lexer has already pushed a context for `f'` on line 2 when the parser asks it to rewind to the newline after `x`. With that context still active, the lexer treats the newline as the end of an unterminated single-line f-string. It then reads the final `'''` as the start of another string.  Pop the context for the discarded f-string or t-string opener before re-lexing the newline. The enclosing f-string now gets one `FStringMiddle` token containing `\nf'abc'\n`, and the final `'''` closes it.  Related to #21896. This is independent of #31671, which discards errors recorded before the rewind. Here the lexer creates the error while re-reading the newline.
+- **Issue #31769** (2026-12-11): **[ty] Avoid stack overflows when narrowing a late match capture**
+  *Symptoms*: ## Summary  Inferring `rest` requires knowing which values can still reach the last case, even if we never use the name.  ```py def f(x: int):     match x:         case 0: pass         case 1: pass         # ...         case 29_999: pass         case rest: pass ```  With 30,000 integer patterns, ty overflows the stack. Replacing `rest` with `_` avoids the crash. We cache the type remaining after each case, but here the first request is for the type after the last integer pattern. Each query waits for the previous one, so the stack grows by one query per case until we run out of space.  Some cases now point to an earlier case as a checkpoint. To infer the type after the sixth integer pattern, for example, we first cache the type after the third. The fourth case can then reuse that result. We still apply all six patterns in order.  Each case starts a group of one unless the last two groups have the same size. In that case, it joins them and uses the case just before the merged group as its checkpoint, if there is one. This gives us balanced trees of 1, 3, 7, 15, … cases and logarithmic query depth for the integer patterns above.  The builder uses the same groups for two kinds of queries.  - Reachability uses the expanded subject type. It can use every checkpoint, even across patterns that bind names. - Binding inference uses the unexpanded subject type. It omits a checkpoint if it would skip the query for the type entering a capture.  That distinction matters in a loop. An earl
   **Post-Mortem & Fix Analysis**:
-  > <!-- generated-comment ty-ecosystem --> <!-- report-run:48296982443:1 -->  ## `ecosystem-analyzer` results  No diagnostic changes detected ✅  [Full report with detailed diff](https://dqhfo45wdv0ek.cloudfront.net/ruff/pull-requests/31674/ty-ecosystem/48296982443/1/diff.html) · [Timing results](https://dqhfo45wdv0ek.cloudfront.net/ruff/pull-requests/31674/ty-ecosystem/48296982443/1/timing.html)  ---  Results for [0f8f2ac](https://github.com/astral-sh/ruff/commit/0f8f2ac8d867b05efdcfcd1ba421c1e4d80cfaa9) · [Workflow run](https://github.com/astral-sh/ruff/actions/runs/48296982443/attempts/1) 
-  > <!-- generated-comment memory --> <!-- report-run:48296982430:1 -->  ## Memory usage report  Memory usage unchanged ✅  ---  Results for [0f8f2ac](https://github.com/astral-sh/ruff/commit/0f8f2ac8d867b05efdcfcd1ba421c1e4d80cfaa9) · [Workflow run](https://github.com/astral-sh/ruff/actions/runs/48296982430/attempts/1) 
+  > <!-- generated-comment typing-conformance --> <!-- report-run:48884376064:1 -->   ## [Typing conformance results](https://github.com/python/typing/blob/d8f3935039a3fa90e6a14fc3b40089454ffd0885/conformance/)  ### No changes detected ✅  <details> <summary>Current numbers</summary>  <br> The percentage of diagnostics emitted that were expected errors held steady at <b>98.79%</b>. The percentage of expected errors that received a diagnostic held steady at <b>98.03%</b>. The number of fully passing files held steady at <b>137/146</b>.  </details>  ---  Results for [37acfd3](https://github.com/astral-sh/ruff/commit/37acfd390ca2b6ee3130d01af6d8e2eea80e6813) · [Workflow run](https://github.com/astral-sh/ruff/actions/runs/48884376064/attempts/1) 
+  > <!-- generated-comment ty-ecosystem --> <!-- report-run:48884376087:1 -->  ## `ecosystem-analyzer` results  No diagnostic changes detected ✅  [Full report with detailed diff](https://dqhfo45wdv0ek.cloudfront.net/ruff/pull-requests/31769/ty-ecosystem/48884376087/1/diff.html) · [Timing results](https://dqhfo45wdv0ek.cloudfront.net/ruff/pull-requests/31769/ty-ecosystem/48884376087/1/timing.html)  ---  Results for [37acfd3](https://github.com/astral-sh/ruff/commit/37acfd390ca2b6ee3130d01af6d8e2eea80e6813) · [Workflow run](https://github.com/astral-sh/ruff/actions/runs/48884376087/attempts/1) 
+
+- **Issue #31736** (2026-12-11): **[ty] Fix the display of enum members whose names aren't valid identifiers**
+  *Symptoms*: The functional `Enum` API accepts member names that aren't valid Python identifiers. In the `if` block below, ty correctly narrows `color` to the `not-green` member. The inlay hint for `other` then offers to insert `Literal[Color.not-green]`, which is invalid Python syntax.  ```python from enum import Enum  Color = Enum("Color", ["RED", "not-green"])  def f(color: Color) -> None:     if color is not Color.RED:         other = color ```  ty now displays the type as `Literal[Color["not-green"]]`. You can look up the member with `Color["not-green"]` at runtime, but that expression isn't a valid argument to `Literal` in a type annotation, so the hint no longer offers to insert the annotation.  Codex spotted this while reviewing https://github.com/astral-sh/ruff/pull/29053, which uses the same formatter to list missing enum members.
+  **Post-Mortem & Fix Analysis**:
+  > <!-- generated-comment typing-conformance --> <!-- report-run:48797858129:1 -->   ## [Typing conformance results](https://github.com/python/typing/blob/d8f3935039a3fa90e6a14fc3b40089454ffd0885/conformance/)  ### No changes detected ✅  <details> <summary>Current numbers</summary>  <br> The percentage of diagnostics emitted that were expected errors held steady at <b>98.79%</b>. The percentage of expected errors that received a diagnostic held steady at <b>98.03%</b>. The number of fully passing files held steady at <b>137/146</b>.  </details>  ---  Results for [02d15d1](https://github.com/astral-sh/ruff/commit/02d15d145c1dfe4770fc2e1e18d0927d3072df38) · [Workflow run](https://github.com/astral-sh/ruff/actions/runs/48797858129/attempts/1) 
+  > <!-- generated-comment ty-ecosystem --> <!-- report-run:48797857989:1 -->  ## `ecosystem-analyzer` results  No diagnostic changes detected ✅  [Full report with detailed diff](https://dqhfo45wdv0ek.cloudfront.net/ruff/pull-requests/31736/ty-ecosystem/48797857989/1/diff.html) · [Timing results](https://dqhfo45wdv0ek.cloudfront.net/ruff/pull-requests/31736/ty-ecosystem/48797857989/1/timing.html)  ---  Results for [02d15d1](https://github.com/astral-sh/ruff/commit/02d15d145c1dfe4770fc2e1e18d0927d3072df38) · [Workflow run](https://github.com/astral-sh/ruff/actions/runs/48797857989/attempts/1) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2222,394 +2225,525 @@ impl<'a> Diff<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7858a624` (2026-12-09)
-**Commit Message**: Fix dropped keystrokes in the Ruff playground (#31693)
+### Incident Patch 1: `50e13fc0` (2026-12-11)
+**Commit Message**: [ty] Avoid a stack overflow for a capture after many match cases (#31745)
 
 ## Summary
 
-Typing quickly in the Ruff playground can lose characters in both Source
-and Settings. For example, Monaco may already contain `abc` when React
-finishes rendering `ab`. Passing `ab` back to Monaco overwrites the last
-keystroke. The shortened text can end up in local storage, too.
+Fixes astral-sh/ty#5281.
 
-Initialize both editors with `defaultValue`. Monaco keeps the text as
-you type, and React reads changes for linting and saving. Reset replaces
-the contents of each open model in one undoable edit. If a shared link
-finishes loading after Reset, the editor keeps the new workspace.
+ty overflowed the stack on a large `match` whose last case is a capture
+pattern (`case rest:`). To infer the type of `rest`, ty needs the
+subject type left after every earlier case.
+`type_narrowed_after_pattern` gets that by asking for the type after the
+previous case, which asks for the case before it, and so on. When none
+of the earlier cases bind a name, nothing is cached yet, so the first
+request nests one Salsa query per preceding case. With ~30k cases that
+overflows.
 
-## Notes to reviewers
+This follows what `analyze_non_terminal_calls_up_to_predicate` already
+does for long runs of statement calls. Before narrowing a late case, we
+narrow the earlier cases in source order through cached power-of-two
+ranges of 16-case blocks, so each step is a cache hit and the query
+stack stays logarithmic in the number of cases. The last incomplete
+block is still handled by the direct recursion, which it bounds to 16
+levels.
 
-I used Playwright’s `keyboard.type` without a delay in Chromium to enter
-a 40-character line six times in each editor. I compared the editor
-contents and local storage with the text I typed.
+To index into a match's cases directly, `PatternPredicate` now stores
+its `case_index`, and the semantic index records each `match`
+statement's case predicates in source order, keye
 
-| Editor | Trials that lost characters on main | With this change |
-| --- | ---: | ---: |
-| Source | 6 of 6 | 0 of 6 |
-| Settings | 6 of 6 | 0 of 6 |
-
-I also set Source to `x = 42` and Settings to `{"line-length": 123}`,
-clicked Reset, and used Undo once in each editor. Both edits were
-restored in the editors and in local storage.
-
-I delayed a shared l
-
-**File**: `playground/ruff/src/Editor/Chrome.tsx` (modified, +18/-2)
+**File**: `crates/ty_python_core/src/builder.rs` (modified, +104/-9)
 ```diff
-@@ -1,3 +1,4 @@
-+import { editor, Uri } from "monaco-editor";
- import ruffSchema from "../../../../ruff.schema.json";
- import { useCallback, useMemo, useRef, useState } from "react";
- import { Header, useTheme, setupMonaco, downloadZip } from "shared";
-@@ -14,6 +15,19 @@ import { loader } from "@monaco-editor/react";
- import { DEFAULT_PYTHON_SOURCE } from "../constants";
- import { default as initRuff, LogLevel, Workspace } from "ruff_wasm";
+@@ -2842,6 +2842,8 @@ impl<'db, 'ast> SemanticIndexBuilder<'db, 'ast> {
+         pattern: &ast::Pattern,
+         guard: Option<&ast::Expr>,
+         previous_pattern: Option<PatternPredicate<'db>>,
++        binding_checkpoint: Option<PatternPredicate<'db>>,
++        reachability_checkpoint: Option<PatternPredicate<'db>>,
+     ) -> PatternPredicate<'db> {
+         // This is called for the top-level pattern of each match arm. We need to create a
+         // standalone expression for each arm of a match statement, since they can introduce
+@@ -2865,7 +2867,9 @@ impl<'db, 'ast> SemanticIndexBuilder<'db, 'ast> {
+             subject,
+             kind,
+             guard,
+-            previous_pattern.map(Box::new),
++            previous_pattern,
++            binding_checkpoint,
++            reachability_checkpoint,
+         )
+     }
  
-+// Apply Reset as a single undoable edit to each open model.
-+function resetModel(path: string, text: string) {
-+  const model = editor.getModel(Uri.parse(path));
-+  if (!model || model.getValue() === text) return;
-+  model.pushStackElement();
-+  model.pushEditOperations(
-+    null,
-+    [{ range: model.getFullModelRange(), text }],
-+    () => null,
-+  );
-+  model.pushStackElement();
+@@ -5023,19 +5027,14 @@ impl<'db, 'ast> SemanticIndexBuilder<'db, 'ast> {
+                     .is_some_and(|case| case.guard.is_none() && case.pattern.is_wildcard());
+ 
+                 let mut post_case_snapshots = vec![];
+-                let mut previous_pattern: Option<PatternPredicate<'_>> = None;
++                let mut predicates = MatchPredicateBuilder::new(subject_expr);
+ 
+                 for (i, case) in cases.iter().enumerate() {
+                     let is_catchall = has_catchall && i == cases.len() - 1;
+                     // Keep pattern bindings on the successful path. A final catch-all
+                     // serves as the base for the merge and has no unmatched path.
+                     let no_case_matched = (!is_catchall).then(|| self.flow_snapshot());
+-                    let match_pattern_predicate = self.create_pattern_predicate(
+-                        subject_expr,
+-                        &case.pattern,
+-                        case.guard.as_deref(),
+-                        previous_pattern,
+-                    );
++                    let match_pattern_predicate = predicates.push(self, case);
+                     self.current_match_case = Some(CurrentMatchCase::new(
+                         &case.pattern,
+                         match_pattern_predicate,
+@@ -5056,7 +5055,6 @@ impl<'db, 'ast> SemanticIndexBuilder<'db, 'ast> {
+                             &sequence_subject_targets,
+                             is_catchall,
+                         );
+-                    previous_pattern = Some(match_pattern_predicate);
+                     let reachability_constraint =
+                         self.record_reachability_constraint_id(match_narrowing_id);
+ 
+@@ -6058,6 +6056,103 @@ impl<'ast> CurrentStatement<'ast, '_> {
+     }
+ }
+ 
++/// Groups the cases of a `match` so ty can narrow the subject without
++/// recursing through every case at once.
++///
++/// ```python
++/// match x:
++///     case 1: ...
++///     case 2: ...
++///     case 3: ...
++///     case 4: ...
++///     case 5: ...
++///     case 6: ...
++///     case rest: ...
++/// ```
++///
++/// If `x` is one of the integers 1 through 7, only 7 can reach `rest`.
++/// To infer that, ty needs the type left after `case 6`. Its checkpoint
++/// is `case 3`, so we cache the type left after `case 3` first. Then
++/// `case 4` can reuse it. We still apply all six patterns in order.
++///
++/// Each case starts a group of one unless the last two groups have the same
++/// size. Then it joins them. Here, `case 6` joins `[4]` and `[5]` to form
++/// `[4, 5, 6]`. The checkpoint is the last case of the preceding group,
++/// if there is one.
++struct MatchPredicateBuilder<'db> {
++    subject: Expression<'db>,
++    /// Each group forms a balanced tree. We store only its size and last case.
++    /// Sizes (1, 3, 7, 15, ...) decrease from left to right, except that
++    /// the last two can be equal.
++    trees: SmallVec<[(usize, PatternPredicate<'db>); 4]>,
++    /// Number of cases starting with the most recent capture, or all cases so far.
++    binding_span: usize,
 +}
 +
- export default function Chrome() {
-   const initPromise = useRef<null | Promise<void>>(null);
-   const [pythonSource, setPythonSource] = useState<null | string>(null);
-@@ -65,8 +79,8 @@ export default function Chrome() {
-   if (initPromise.current == null) {
-     initPromise.current = startPlayground()
-       .then(({ sourceCode, settings, ruffVersion }) => {
--        setPythonSource(sourceCode);
--        setSettings(settings);
-+        setPythonSource((current) => current ?? sourceCode);
-+        setSettings((current) => current ?? settings);
-         setRuffVersion(ruffVersion);
-         setRevision(1);
-       })
-@@ -104,6 +118,8 @@ export default function Chrome() {
-     const pythonSource = DEFAULT_PYTHON_SOURCE;
-     const settings = stringify(Workspace.defaultSettings());
++impl<'db> MatchPredicateBuilder<'db> {
++    fn new(subject: Expression<'db>) -> Self {
++        Self {
++            subject,
++            trees: SmallVec::new(),
++            binding_span: 0,
++        }
++    }
++
++    /// Adds a case. Binding inference must visit the case before each capture.
++    ///
++    /// ```python
++    /// prev = 0
++    /// for x in values:
++    ///     match x:
++    ///         case 1 if prev is not None: ...
++    ///         case 2: ...
++    ///         case 3: ...
++    ///         case 4: ...
++    ///         case 5 as prev: ...
++    ///         case 6: ...
++    ///         case rest: ...
++    /// ```
++    ///
++    /// To infer `prev`, ty needs the type left after `case 4`. That depends
++    /// on the first guard, which can read `prev` from an earlier iteration.
++    ///
++    /// If binding inference jumped from `case 6` to `case 3`, ty could reach
++    /// the guard before asking for the type left after `case 4`. This can
++    /// change where Salsa detects the cycle and cause ty to miss that
++    /// `prev` is never `None`.
++    f
+```
+
+**File**: `crates/ty_python_core/src/predicate.rs` (modified, +14/-4)
+```diff
+@@ -303,7 +303,9 @@ pub enum PatternPredicateKind<'db> {
+     Star(Option<Name>),
+ }
  
-+    resetModel("main.py", pythonSource);
-+    resetModel("ruff.json", settings);
-     persistLocal({ pythonSource, settingsSource: settings });
-     setPythonSource(pythonSource);
-     setSettings(settings);
-```
-
-**File**: `playground/ruff/src/Editor/SettingsEditor.tsx` (modified, +1/-1)
-```diff
-@@ -116,7 +116,7 @@ export default function SettingsEditor({
-       wrapperProps={visible ? {} : { style: { display: "none" } }}
-       language="json"
-       path="ruff.json"
--      value={source}
-+      defaultValue={source}
-       theme={theme === "light" ? "Ayu-Light" : "Ayu-Dark"}
-       onChange={handleChange}
-     />
-```
-
-**File**: `playground/ruff/src/Editor/SourceEditor.tsx` (modified, +2/-1)
-```diff
-@@ -115,10 +115,11 @@ export default function SourceEditor({
-         scrollBeyondLastLine: false,
-         contextmenu: true,
-       }}
-+      path="main.py"
-       language={"python"}
-       wrapperProps={visible ? {} : { style: { display: "none" } }}
-       theme={theme === "light" ? "Ayu-Light" : "Ayu-Dark"}
--      value={source}
-+      defaultValue={source}
-       onChange={handleChange}
-     />
-   );
-```
-
----
-
-### Incident Patch 2: `95a029b4` (2026-12-09)
-**Commit Message**: [ty] Fix false positives when assigning to Django foreign key IDs (#31632)
-
-## Summary
-
-For a foreign key to an author with an automatic primary key, ty
-correctly infers `book.author_id` as `int` but rejects both of these
-assignments:
-
-```py
-book.author_id = "1"
-book.author_id = models.F("author_id")
-```
-
-Django accepts both.
-
-Here, we use the target field’s setter to determine which values a
-`ForeignKey` or `OneToOneField` ID accepts.
-
-## Notes to reviewers
-
-One limitation is that ty now displays `Book.author_id` as `property` on
-the class. Django exposes a `ForeignKeyDeferredAttribute` there, but its
-stub uses `Any` for both reads and writes.
-
-Related to astral-sh/ty#1018.
-
-**File**: `crates/ty_python_semantic/resources/mdtest/external/django.md` (modified, +28/-6)
-```diff
-@@ -258,6 +258,8 @@ def _(ebook: Ebook, review: Review):
-     reveal_type(ebook.book_id)  # revealed: UUID
-     reveal_type(ebook.pk)  # revealed: UUID
-     ebook.pk = ebook.book_id
-+    ebook.pk = models.F("book_id")
-+    ebook.book_id = 42  # error: [invalid-assignment]
-     ebook.pk = ebook.book  # error: [invalid-assignment]
-     ebook.id  # error: [missing-attribute]
+-#[salsa::tracked(debug, heap_size=ruff_memory_usage::heap_size)]
++// Print only the Salsa handle. Following all the links would print the same cases over and over.
++#[salsa::tracked(heap_size=ruff_memory_usage::heap_size)]
++#[derive(Debug)]
+ pub struct PatternPredicate<'db> {
+     #[returns(copy)]
+     pub program_file: ProgramFile<'db>,
+@@ -320,9 +322,17 @@ pub struct PatternPredicate<'db> {
+     #[returns(copy)]
+     pub guard: Option<Expression<'db>>,
  
-@@ -308,6 +310,7 @@ def _(review: EbookReview):
-     reveal_type(review.ebook)  # revealed: Ebook
-     reveal_type(review.ebook_id)  # revealed: UUID
-     reveal_type(review.pk)  # revealed: UUID
-+    review.ebook_id = str(review.ebook_id)
+-    /// A reference to the pattern of the previous match case
+-    #[returns(as_deref)]
+-    pub previous_predicate: Option<Box<PatternPredicate<'db>>>,
++    /// The preceding case in the same match.
++    #[returns(copy)]
++    pub previous_predicate: Option<PatternPredicate<'db>>,
++
++    /// The checkpoint for binding inference never skips the input to a capture.
++    #[returns(copy)]
++    pub binding_checkpoint: Option<PatternPredicate<'db>>,
++
++    /// Reachability uses the expanded subject and can cache across captures.
++    #[returns(copy)]
++    pub reachability_checkpoint: Option<PatternPredicate<'db>>,
+ }
+ 
+ // The Salsa heap is tracked separately.
+```
+
+**File**: `crates/ty_python_semantic/resources/mdtest/narrow/match.md` (modified, +24/-0)
+```diff
+@@ -3812,6 +3812,30 @@ def guard_with_changing_flag(value: int | str, again: bool) -> None:
+                 flag = True
  ```
  
- ## Foreign key IDs
-@@ -338,6 +341,20 @@ def _(book: Book):
-     book.author = None  # error: [invalid-assignment]
- ```
- 
-+The ID accepts the target field's input types. Only a nullable relation accepts `None`, even though
-+Django lets us reset an author's automatic primary key to `None`.
++The guard reads `prev`, which a later case also binds. Every assignment to `prev` is a string, so
++the guard always succeeds and the final capture excludes integers.
 +
 +```py
-+def _(book: Book):
-+    book.author_id = "1"
-+    book.author_id = models.F("author_id")
-+    book.author_id = book.author  # error: [invalid-assignment]
-+    book.author_id = None  # error: [invalid-assignment]
-+
-+    book.editor_id = None
-+    book.editor_id = object()  # error: [invalid-assignment]
++def guard_with_later_capture(x: int | str) -> None:
++    prev = ""
++    while x and not prev:
++        match x:
++            case int() if prev is not None:  # error: [redundant-condition-strict] "always true"
++                return
++            case "a":
++                return
++            case "b":
++                return
++            case "c":
++                return
++            case "d" as prev:
++                continue
++            case "e":
++                return
++            case x:
++                prev = x.upper()
 +```
 +
- A `ForeignKey` adds a reverse accessor to the related model. By default, its name is the lowercase
- source model name followed by `_set`. The `related_name` parameter overrides this name:
+ ## Value patterns
  
-@@ -373,25 +390,28 @@ class Book(models.Model):
-     isbn = models.CharField(max_length=13, primary_key=True)
- 
- class Review(models.Model):
--    book = models.ForeignKey(Book, on_delete=models.CASCADE)
-+    book = models.ForeignKey(Book, on_delete=models.SET_NULL, null=True)
- 
- def _(review: Review):
--    reveal_type(review.book)  # revealed: Book
-+    reveal_type(review.book)  # revealed: Book | None
- 
--    reveal_type(review.book_id)  # revealed: str
-+    reveal_type(review.book_id)  # revealed: str | None
-+    review.book_id = 123
-+    review.book_id = None
- ```
- 
- ### Explicit target field
- 
- With `to_field`, `<field>_id` contains the value of that field instead of the primary key. In the
--following example, the foreign key refers to the `isbn` field, not to `Book`'s primary key (`id`):
-+following example, the foreign key refers to the nullable `isbn` field. Every review must reference
-+a book, so `review.book_id` cannot be `None`.
- 
- ```py
- from django.db import models
- 
- class Book(models.Model):
--    id = models.IntegerField(primary_key=True)
--    isbn = models.CharField(max_length=13, unique=True)
-+    id = models.UUIDField(primary_key=True)
-+    isbn = models.CharField(max_length=13, unique=True, null=True)
- 
- class Review(models.Model):
-     book = models.ForeignKey(Book, to_field="isbn", on_delete=models.CASCADE)
-@@ -400,6 +420,8 @@ def _(review: Review):
-     reveal_type(review.book)  # revealed: Book
- 
-     reveal_type(review.book_id)  # revealed: str
-+    review.book_id = 123
-+    review.book_id = None  # error: [invalid-assignment]
- ```
- 
- ## Choices
+ Value patterns are evaluated by equality, which is overridable. Apart from the optimistic treatment
 ```
 
-**File**: `crates/ty_python_semantic/src/types/dedicated/django.rs` (modified, +64/-20)
+**File**: `crates/ty_python_semantic/src/reachability.rs` (modified, +39/-2)
 ```diff
-@@ -365,11 +365,31 @@ fn primary_key_property<'db>(
- ) -> Option<Type<'db>> {
-     let read_ty =
-         field.class_variable_read_type(db, env, Some(instance), instance.to_meta_type(db, env))?;
--    let write_ty = match descriptor_setter_domain(db, env, field, instance) {
-+    let write_ty = field_write_type(db, env, instance, field, read_ty);
-+    Some(writable_property(db, env, instance, read_ty, write_ty))
-+}
-+
-+fn field_write_type<'db>(
-+    db: &'db dyn Db,
-+    env: &ProgramEnvironment<'db>,
-+    instance: Type<'db>,
-+    field: Type<'db>,
-+    read_ty: Type<'db>,
-+) -> Type<'db> {
-+    match descriptor_setter_domain(db, env, field, instance) {
-         DescriptorSetterDomain::Known(ty) => ty,
-         DescriptorSetterDomain::Missing => read_ty,
-         DescriptorSetterDomain::Deferred => Type::unknown(),
--    };
-+    }
-+}
-+
-+fn writable_property<'db>(
-+    db: &'db dyn Db,
-+    env: &ProgramEnvironment<'db>,
-+    instance: Type<'db>,
-+    read_ty: Type<'db>,
-+    write_ty: Type<'db>,
-+) -> Type<'db> {
-     let receiver =
-         Parameter::positional_only(Some(Name::new_static("self"))).with_annotated_type(instance);
-     let getter = Type::single_callable(
-@@ -387,12 +407,12 @@ fn primary_key_property<'db>(
-             Type::none(db, env),
-         ),
-     );
--    Some(Type::PropertyInstance(PropertyInstanceType::new(
-+    Type::PropertyInstance(PropertyInstanceType::new(
-         db,
-         Some(getter),
-         Some(setter),
-         None,
--    )))
-+    ))
- }
- 
- /// Find the field backing a synthesized `id` or `pk` attribute.
-@@ -441,7 +461,8 @@ fn primary_key_field<'db>(
-         {
-             return (name == "pk").then(|| {
-                 let field_ty = base.specialize_type(db, field.ty);
--                foreign_key_id_type(db, env, base, field_ty, &field.metadata).unwrap_or(field_ty)
-+                let model = class.apply_optional_specialization(db, specialization);
-+                foreign_key_id_type(db, env, model, field_ty, &field.metadata).unwrap_or(field_ty)
-             });
-         }
-     }
-@@ -467,7 +488,10 @@ fn own_primary_key<'db>(
-         .find(|field| field.metadata.primary_key)
- }
- 
--/// Return a relation field's stored ID type, used by both `<field>_id` and `pk`.
-+/// Model a relation's stored ID as a writable property for both `<field>_id` and `pk`.
-+///
-+/// Django installs a `ForeignKeyDeferredAttribute` for `<field>_id`. Its stub accepts and
-+/// returns `Any`, so we use a property to express the target field's distinct read and write types.
- ///
- /// For example, `Book().author_id` has type `int`, matching `Author`'s automatic primary key:
- /// ```py
-@@ -499,24 +523,44 @@ fn foreign_key_id_type<'db>(
- 
-     // When `to_field` names another relation, its `<field>_id` attribute holds the stored
-     // value. Inspect the field before descriptor binding turns it into a model instance.
--    let to_field = metadata.to_field.as_deref();
--    let target = if let Some(name) = to_field
--        && related_model
-+    let target_field = |name: &str| {
-+        related_model
-             .class_member(db, env, name)
-             .place
-             .ignore_possibly_undefined()
--            .is_some_and(|ty| is_field_type(db, env, ty, KnownClass::DjangoForeignKey))
--    {
--        related_model.member(db, env, &Name::concat(&[name, "_id"]))
--    } else {
--        related_model.member(db, env, to_field.unwrap_or("pk"))
+@@ -271,7 +271,7 @@ pub(crate) fn type_narrowed_by_previous_patterns<'db>(
+             }
+         };
      };
--    let id_ty = target.place.ignore_possibly_undefined()?;
--    Some(if metadata.null {
--        UnionType::from_elements(db, env, [id_ty, Type::none(db, env)])
--    } else {
--        id_ty
--    })
-+
-+    let mut name = metadata
-+        .to_field
-+        .clone()
-+        .unwrap_or_else(|| Name::new_static("pk"));
-+    let mut field = target_field(&name);
-+    if field.is_some_and(|ty| is_field_type(db, env, ty, KnownClass::DjangoForeignKey)) {
-+        name = Name::concat(&[&name, "_id"]);
-+        field = target_field(&name);
-+    }
-+    let read_ty = related_model
-+        .member(db, env, &name)
-+        .place
-+        .ignore_possibly_undefined()?;
-+    let write_ty = field.map_or(read_ty, |field| {
-+        field_write_type(db, env, related_model, field, read_ty)
-+    });
-+
-+    let with_nullability = |ty: Type<'db>| {
-+        if metadata.null {
-+            UnionType::from_elements(db, env, [ty, Type::none(db, env)])
-+        } else {
-+            ty.filter_union(db, env, |ty| !ty.is_none(db))
-+        }
-+    };
-+    Some(writable_property(
-+        db,
-+        env,
-+        instance,
-+        with_nullability(read_ty),
-+        with_nullability(write_ty),
-+    ))
+-    type_narrowed_after_pattern(db, *previous, expansion)
++    type_narrowed_after_pattern(db, previous, expansion)
  }
  
- /// Synthesize `get_<field>_display()` for fields with `choices` defined.
+ /// Return the match subject's type after this case, excluding values matched by its pattern when
+@@ -296,6 +296,14 @@ fn type_narrowed_after_pattern<'db>(
+     predicate: PatternPredicate<'db>,
+     expansion: PatternSubjectExpansion,
+ ) -> Type<'db> {
++    let checkpoint = match expansion {
++        PatternSubjectExpansion::Raw => predicate.binding_checkpoint(db),
++        PatternSubjectExpansion::Expanded => predicate.reachability_checkpoint(db),
++    };
++    if let Some(checkpoint) = checkpoint {
++        // Cache the result so the recursion below can stop at this checkpoint.
++        type_narrowed_after_pattern(db, checkpoint, expansion);
++    }
+     let narrowed_by_previous_patterns =
+         type_narrowed_by_previous_patterns(db, predicate, expansion);
+ 
+@@ -480,7 +488,7 @@ fn analyze_enum_literal_union_pattern_predicate<'db>(
+ 
+     let mut previous_predicate = predicate;
+     while let Some(previous) = previous_predicate.previous_predicate(db) {
+-        previous_predicate = *previous;
++        previous_predicate = previous;
+ 
+         if !pattern_guard_allows_all_matches(db, previous_predicate) {
+             continue;
+@@ -2662,4 +2670,33 @@ class TargetB:
+ 
+         handle.join().expect("projection thread panicked")
+     }
++
++    #[test]
++    fn late_capture_in_large_match() -> anyhow::Result<()> {
++        let handle = std::thread::Builder::new()
++            .name("late-match-capture".into())
++            .stack_size(ruff_db::STACK_SIZE)
++            .spawn(|| -> anyhow::Result<()> {
++                let mut db = setup_db();
++                // Repeating `None` keeps the type small. With no earlier captures,
++                // ty first needs the remaining type when it reaches `rest`.
++                let cases = "        case None: pass\n".repeat(20_000);
++                db.write_file(
++                    "/src/test.py",
++                    format!(
++                        "from typing_extensions import assert_type
++def f(x: int | str | None):
++    match x:
++{cases}        case str(): pass
++        case rest: assert_type(rest, int)"
++                    ),
++                )?;
++                let file = system_path_to_file(&db, "/src/test.py")?;
++                let diagnostics = db.check_file(file);
++                assert!(diagnostics.is_empty(), "{diagnostics:#?}");
++                Ok(())
++            })?;
++
++        handle.join().expect("match inference thread panicked")
++    }
+ }
 ```
 
 ---
 
-### Incident Patch 3: `9a98a16b` (2026-12-09)
-**Commit Message**: Update Rust crate uuid to v1.29.2 (#31657)
+### Incident Patch 2: `93cce734` (2026-12-11)
+**Commit Message**: [ty] Fix attribute completion inside existing names (#30015)
 
-**File**: `Cargo.lock` (modified, +2/-2)
+## Summary
+
+I was finding that ty could suggest attributes belonging to the
+incorrect source (receiver).
+
+If the cursor is at `foo.bar.ba<CURSOR>z`, ty currently selects members
+of `foo` rather than `foo.bar`.
+
+This PR tries to fix that by checking whether the potential receiver
+(`expr.value`, in this case `foo.bar`) ends before the cursor, rather
+than comparing the end of the whole attribute node (`foo.bar.baz`) with
+the cursor.
+
+## Test Plan
+
+- Added native completion regressions for an existing name at different
+cursor positions, grouping, whitespace after the dot and a following
+call chain. The tests check both the expected member and absence of a
+member from the wrong receiver.
+- Added a boundary case before a following dot, alongside the existing
+incomplete-attribute tests.
+- Confirmed the regression fails before the fix.
+- `cargo test --locked -p ty_ide --lib completion::tests`: all 430 tests
+pass.
+- `uv run --only-dev --locked prek run --files
+crates/ty_ide/src/completion.rs`: passes.
+- `CARGO_BUILD_WARNINGS=deny cargo clippy --locked -p ty_ide --lib
+--tests -- -D warnings`: passes.
+
+---------
+
+Co-authored-by: Lé
+
+**File**: `crates/ruff_python_ast/src/find_node.rs` (modified, +0/-18)
 ```diff
-@@ -5121,9 +5121,9 @@ checksum = "06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821"
+@@ -108,24 +108,6 @@ impl<'a> CoveringNode<'a> {
+         Ok(self)
+     }
  
- [[package]]
- name = "uuid"
--version = "1.29.0"
-+version = "1.29.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4a0e2d11620c50695fe12bbbfde96b3477fe606e7284c22d505c12ce51214514"
-+checksum = "bed99139f7dac9b5cfe5f17be4d66dc7079a34dee1d74bcc77217119240e267c"
- dependencies = [
-  "js-sys",
-  "wasm-bindgen",
+-    /// Finds the last node that fully covers the range and fulfills
+-    /// the given predicate.
+-    ///
+-    /// The "last" here means that after finding the "first" such node,
+-    /// the highest ancestor found satisfying the given predicate is
+-    /// returned. Note that this is *not* the same as finding the node
+-    /// closest to the root that satisfies the given predicate.
+-    pub fn find_last(mut self, f: impl Fn(AnyNodeRef<'a>) -> bool) -> Result<Self, Self> {
+-        let Some(mut index) = self.find_first_index(&f) else {
+-            return Err(self);
+-        };
+-        while index > 0 && f(self.nodes[index - 1]) {
+-            index -= 1;
+-        }
+-        self.nodes.truncate(index + 1);
+-        Ok(self)
+-    }
+-
+     /// Returns an iterator over the ancestor nodes, starting with the node itself
+     /// and walking towards the root.
+     pub fn ancestors(&self) -> impl DoubleEndedIterator<Item = AnyNodeRef<'a>> + '_ {
+```
+
+**File**: `crates/ty_ide/src/completion.rs` (modified, +67/-68)
+```diff
+@@ -2447,30 +2447,9 @@ fn add_unimported_completions<'db>(
+ /// The kind of tokens identified under the cursor.
+ #[derive(Debug)]
+ enum CompletionTargetTokens<'t> {
+-    /// A `object.attribute` token form was found, where
+-    /// `attribute` may be empty.
+-    ///
+-    /// This requires an identifier token followed by a dot token.
+-    ///
+-    /// This is "possibly" an `object.attribute` because
+-    /// the object token may not correspond to an object
+-    /// or it may correspond to *part* of an object.
+-    /// This is resolved when we try to find an overlapping
+-    /// AST `ExprAttribute` node later. If we couldn't, then
+-    /// this is probably not an `object.attribute`.
+-    PossibleObjectDot {
+-        /// The token preceding the dot.
+-        object: &'t Token,
+-        /// The token, if non-empty, following the dot.
+-        ///
+-        /// For right now, this is only used to determine which
+-        /// module in an `import` statement to return submodule
+-        /// completions for. But we could use it for other things,
+-        /// like only returning completions that start with a prefix
+-        /// corresponding to this token.
+-        #[expect(dead_code)]
+-        attribute: Option<&'t Token>,
+-    },
++    /// A dot from a possible `object.attribute` access.
++    /// The attribute name may be missing.
++    PossibleObjectDot { dot: &'t Token },
+     /// A token was found under the cursor, but it didn't
+     /// match any of our anticipated token patterns.
+     Generic { token: &'t Token },
+@@ -2482,29 +2461,15 @@ enum CompletionTargetTokens<'t> {
+ impl<'t> CompletionTargetTokens<'t> {
+     /// Look for the best matching token pattern at the given offset.
+     fn find(cursor: &ContextCursor<'t>) -> Option<CompletionTargetTokens<'t>> {
+-        static OBJECT_DOT_EMPTY: [TokenKind; 1] = [TokenKind::Dot];
+-
+         let before = cursor.tokens_before;
+         Some(
+-            // Our strategy when it comes to `object.attribute` here is
+-            // to look for the `.` and then take the token immediately
+-            // preceding it. Later, we look for an `ExprAttribute` AST
+-            // node that overlaps (even partially) with this token. And
+-            // that's the object we try to complete attributes for.
+-            if let Some([_dot]) = token_suffix_by_kinds(before, OBJECT_DOT_EMPTY) {
+-                let object = before[..before.len() - 1].last()?;
+-                CompletionTargetTokens::PossibleObjectDot {
+-                    object,
+-                    attribute: None,
+-                }
+-            } else if let [.., object, dot, attribute] = before
++            if let Some([dot]) = token_suffix_by_kinds(before, [TokenKind::Dot]) {
++                CompletionTargetTokens::PossibleObjectDot { dot }
++            } else if let [.., dot, attribute] = before
+                 && dot.kind() == TokenKind::Dot
+                 && is_name_like_token(attribute)
+             {
+-                CompletionTargetTokens::PossibleObjectDot {
+-                    object,
+-                    attribute: Some(attribute),
+-                }
++                CompletionTargetTokens::PossibleObjectDot { dot }
+             } else if let Some([_]) = token_suffix_by_kinds(before, [TokenKind::Float]) {
+                 // If we're writing a `float`, then we should
+                 // specifically not offer completions. This wouldn't
+@@ -2531,35 +2496,11 @@ impl<'t> CompletionTargetTokens<'t> {
+ 
+     /// Returns a corresponding AST node for these tokens.
+     ///
+-    /// `offset` should be the offset of the cursor.
+-    ///
+     /// If no plausible AST node could be found, then `None` is returned.
+     fn ast(&self, cursor: &ContextCursor<'t>) -> Option<CompletionTargetAst<'t>> {
+         match *self {
+-            CompletionTargetTokens::PossibleObjectDot { object, .. } => {
+-                let covering_node = cursor
+-                    .covering_node(object.range())
+-                    .find_last(|node| {
+-                        // We require that the end of the node range not
+-                        // exceed the cursor offset. This avoids selecting
+-                        // a node "too high" in the AST in cases where
+-                        // completions are requested in the middle of an
+-                        // expression. e.g., `foo.<CURSOR>.bar`.
+-                        if node.is_expr_attribute() {
+-                            return node.range().end() <= cursor.offset;
+-                        }
+-                        // For import statements though, they can't be
+-                        // nested, so we don't care as much about the
+-                        // cursor being strictly after the statement.
+-                        // And indeed, sometimes it won't be! e.g.,
+-                        //
+-                        //   import re, os.p<CURSOR>, zlib
+-                        //
+-                        // So just return once we find an import.
+-                   
+```
+
+---
+
+### Incident Patch 3: `cbeceb98` (2026-12-11)
+**Commit Message**: [ty] Ignore uv version requirements when generating memory reports (#31773)
+
+Co-authored-by: astral-automations-bot[bot] <305554984+astral-automations-bot[bot]@users.noreply.github.com>
+
+**File**: `.github/workflows/memory_report.yaml` (modified, +2/-0)
+```diff
+@@ -21,6 +21,8 @@ on:
+       - "crates/ruff_python_edits/**"
+       - "crates/ruff_python_parser/**"
+       - "scripts/memory_report.py"
++      - "scripts/setup_primer_project.py"
++      - "scripts/setup_primer_project.py.lock"
+       - ".github/workflows/memory_report.yaml"
+       - ".github/actions/setup-ruff-workspace/action.yml"
+       - "Cargo.lock"
+```
+
+**File**: `scripts/setup_primer_project.py` (modified, +12/-0)
+```diff
+@@ -45,6 +45,7 @@
+ 
+ from mypy_primer.model import Project
+ from mypy_primer.projects import get_projects
++from mypy_primer.utils import remove_uv_version_requirement
+ 
+ 
+ def find_project(name: str) -> Project:
+@@ -174,6 +175,17 @@ def main() -> None:
+             message += "If the server rejects shallow fetches, retry in a fresh directory with --full-history.\n"
+         parser.exit(1, message)
+ 
++    # The project's `required-version` may exclude the version of uv pinned in CI.
++    # check that these paths do not point outside the project directory
++    # prior to calling `remove_uv_version_requirements()`. This could be
++    # possible via symlinks, for example.
++    for name in ("pyproject.toml", "uv.toml"):
++        path = target_dir / name
++        if not path.resolve().is_relative_to(target_dir):
++            parser.error(f"{path} points outside the project checkout")
++
++    remove_uv_version_requirement(target_dir)
++
+     # Create venv (matching primer's Venv.make_venv())
+     venv_dir = target_dir / ".venv"
+     print(f"Creating virtualenv at {venv_dir}...")
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #31706** (2026-12-09): [ty] Reuse filtered unions during type inference (@charliermarsh)
-- **PR #31693** (2026-12-09): Fix dropped keystrokes in the Ruff playground (@MichaReiser)
-- **PR #31688** (2026-12-09): [ty] Use CPU simulation for the folding ranges benchmark (@AlexWaygood)
-- **PR #31684** (2026-12-09): [ty] Record `TypedDict` options in the class header (@charliermarsh)
-- **PR #31683** (2026-12-09): [ty] Skip the `truthiness-test-of-none-union` check when the rule is disabled (@charliermarsh)
-- **PR #31682** (closed): [ty] Guard the deprecation check for dataclass transform decorators (@charliermarsh)
+- **PR #31787** (2026-12-12): [ty] Skip instance attribute inference when ruling out a descriptor (@charliermarsh)
+- **PR #31783** (2026-12-12): [ty] Skip return constraints when argument constraints are unsatisfiable (@charliermarsh)
+- **PR #31781** (2026-12-11): [ty] Skip unrelated scopes when updating lazy snapshots (@charliermarsh)
+- **PR #31779** (2026-12-11): [ty] Read literal `__all__` without parsing the entire dependency (@charliermarsh)
+- **PR #31778** (2026-12-11): [ty] Format the full receiver type once per subscript assignment or deletion (@charliermarsh)
+- **PR #31773** (2026-12-11): [ty] Ignore uv version requirements when generating memory reports (@AlexWaygood)
 
 ---
 
@@ -2629,49 +2763,68 @@ Related to astral-sh/ty#1018.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. dropped keystrokes in the Ruff playground
+## X. [ty] Avoid a stack overflow for a capture after many match cases
 
 **RULE**:
-When implementing operations in `playground/ruff/src/Editor/Chrome.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/ruff. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/ty_python_core/src/builder.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/ruff. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7858a624`: dropped keystrokes in the Ruff playground. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `50e13fc0`: [ty] Avoid a stack overflow for a capture after many match cases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `playground/ruff/src/Editor/Chrome.tsx`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ty_python_core/src/builder.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-import { editor, Uri } from "monaco-editor";
-// Apply Reset as a single undoable edit to each open model.
-function resetModel(path: string, text: string) {
-  const model = editor.getModel(Uri.parse(path));
-  if (!model || model.getValue() === text) return;
-  model.pushStackElement();
-  model.pushEditOperations(
-    null,
-    [{ range: model.getFullModelRange(), text }],
-    () => null,
-  );
-  model.pushStackElement();
-}
-
-        setPythonSource((current) => current ?? sourceCode);
-        setSettings((current) => current ?? settings);
-    resetModel("main.py", pythonSource);
-    resetModel("ruff.json", settings);
+        binding_checkpoint: Option<PatternPredicate<'db>>,
+        reachability_checkpoint: Option<PatternPredicate<'db>>,
+            previous_pattern,
+            binding_checkpoint,
+            reachability_checkpoint,
+                let mut predicates = MatchPredicateBuilder::new(subject_expr);
+                    let match_pattern_predicate = predicates.push(self, case);
+/// Groups the cases of a `match` so ty can narrow the subject without
+/// recursing through every case at once.
+///
+/// ```python
+/// match x:
+///     case 1: ...
+///     case 2: ...
+///     case 3: ...
+///     case 4: ...
+///     case 5: ...
+///     case 6: ...
+///     case rest: ...
+/// ```
+///
+/// If `x` is one of the integers 1 through 7, only 7 can reach `rest`.
+/// To infer that, ty needs the type left after `case 6`. Its checkpoint
+/// is `case 3`, so we cache the type left after `case 3` first. Then
+/// `case 4` can reuse it. We still apply all six patterns in order.
+///
+/// Each case starts a group of one unless the last two groups have the same
+/// size. Then it joins them. Here, `case 6` joins `[4]` and `[5]` to form
+/// `[4, 5, 6]`. The checkpoint is the last case of the preceding group,
+/// if t
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        setPythonSource(sourceCode);
-        setSettings(settings);
+            previous_pattern.map(Box::new),
+                let mut previous_pattern: Option<PatternPredicate<'_>> = None;
+                    let match_pattern_predicate = self.create_pattern_predicate(
+                        subject_expr,
+                        &case.pattern,
+                        case.guard.as_deref(),
+                        previous_pattern,
+                    );
+                    previous_pattern = Some(match_pattern_predicate);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7858a624` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `50e13fc0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

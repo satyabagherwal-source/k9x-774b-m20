@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T15:17:36.345Z",
-    "lastVerified": "2026-12-12T15:17:36.345Z",
+    "lastChecked": "2026-12-12T15:32:06.334Z",
+    "lastVerified": "2026-12-12T15:32:06.334Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -276,8 +276,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T14:41:02.720Z",
-    "lastVerified": "2026-12-12T14:41:02.720Z",
+    "lastChecked": "2026-12-12T15:31:59.650Z",
+    "lastVerified": "2026-12-12T15:31:59.650Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -898,9 +898,9 @@
   "influxdata-influxdb": {
     "name": "influxdb",
     "officialUrl": "https://github.com/influxdata/influxdb",
-    "lastChecked": "2026-12-11T14:50:08.477Z",
+    "lastChecked": "2026-12-12T15:31:57.433Z",
     "revisionIdentifier": "185688a5",
-    "lastVerified": "2026-12-11T14:50:08.477Z"
+    "lastVerified": "2026-12-12T15:31:57.433Z"
   },
   "sharkdp-bat": {
     "name": "bat",
@@ -1180,9 +1180,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-12T08:45:27.928Z",
+    "lastChecked": "2026-12-12T15:31:54.713Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-12T08:45:27.928Z"
+    "lastVerified": "2026-12-12T15:31:54.713Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -1590,12 +1590,12 @@
     "officialUrl": "https://github.com/siderolabs/talos",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-11T16:48:32.718Z",
-    "lastVerified": "2026-12-11T16:48:32.718Z",
+    "lastChecked": "2026-12-12T15:32:00.149Z",
+    "lastVerified": "2026-12-12T15:32:00.149Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-siderolabs-talos",
-    "contentHash": "ff214bca177e6fae8441609c2a795e6fa96e965ef1934f4c786f49c365f9fcf0",
+    "contentHash": "6ef5c605cba18dc47bf5b5f6d118dc8deb5d39623e695d1ab80711d26d687080",
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
@@ -7675,5 +7675,56 @@
     "lastChecked": "2026-12-12T15:17:19.321Z",
     "revisionIdentifier": "5d72ca42",
     "lastVerified": "2026-12-12T15:17:19.321Z"
+  },
+  "astral-sh-ruff": {
+    "name": "astral-sh/ruff",
+    "officialUrl": "https://github.com/astral-sh/ruff",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-12T15:31:51.223Z",
+    "lastVerified": "2026-12-12T15:31:51.223Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-astral-sh-ruff",
+    "contentHash": "4e525fd422d0e92b464d5d65579b426c9b5a2611b97aef5442231c607ef859f2",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 7,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-openbmb-minicpm-v-4.7-35b-a3b": {
+    "name": "openbmb/MiniCPM-V-4.7-35B-A3B",
+    "officialUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T15:31:47.141Z",
+    "lastVerified": "2026-12-12T15:31:47.141Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b",
+    "contentHash": "0891f5e25366eca0b17d244805f47f59333b48fe91eab2e69fcc6e8cfd3cb598",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "simonschubert-linuxcommandlibrary": {
+    "name": "SimonSchubert/LinuxCommandLibrary",
+    "officialUrl": "https://github.com/SimonSchubert/LinuxCommandLibrary",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-12T15:31:55.191Z",
+    "lastVerified": "2026-12-12T15:31:55.191Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-simonschubert-linuxcommandlibrary",
+    "contentHash": "7b14e464a56633326aabfd91f97dfaabd96c2aec57bded5bbcfdb34de93c6bad",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

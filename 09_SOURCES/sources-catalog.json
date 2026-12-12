@@ -1365,8 +1365,8 @@
     "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
     "sourceVersion": "hf-openbmb-minicpm-v-4.7-35b-a3b",
     "license": "Open-Source",
-    "contentHash": "80cb90f8a135f825923ae185a79b969687b185111aedd4a378ea5178479146a7",
-    "lastHarvestedAt": "2026-12-06T06:54:30.579Z",
+    "contentHash": "0891f5e25366eca0b17d244805f47f59333b48fe91eab2e69fcc6e8cfd3cb598",
+    "lastHarvestedAt": "2026-12-12T15:31:48.373Z",
     "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b"
   },
   "hf-openbmb-minicpm-v-4.7-1b": {
@@ -7383,10 +7383,10 @@
     "repository": "siderolabs/talos",
     "platform": "github",
     "sourceUrl": "https://github.com/siderolabs/talos",
-    "sourceVersion": "5ac4cab5",
+    "sourceVersion": "322dbaec",
     "license": "MPL-2.0",
-    "contentHash": "ff214bca177e6fae8441609c2a795e6fa96e965ef1934f4c786f49c365f9fcf0",
-    "lastHarvestedAt": "2026-12-11T16:48:34.414Z",
+    "contentHash": "6ef5c605cba18dc47bf5b5f6d118dc8deb5d39623e695d1ab80711d26d687080",
+    "lastHarvestedAt": "2026-12-12T15:32:02.290Z",
     "learningId": "learn-github-siderolabs-talos"
   },
   "zilliztech-claude-context": {
@@ -7623,10 +7623,10 @@
     "repository": "astral-sh/ruff",
     "platform": "github",
     "sourceUrl": "https://github.com/astral-sh/ruff",
-    "sourceVersion": "2caa5f2b",
+    "sourceVersion": "91da9cef",
     "license": "MIT",
-    "contentHash": "8adecc5ada87f17a2b45a993992687181224a0ebf31b4f22a62a0ccd87628950",
-    "lastHarvestedAt": "2026-12-10T07:23:26.128Z",
+    "contentHash": "4e525fd422d0e92b464d5d65579b426c9b5a2611b97aef5442231c607ef859f2",
+    "lastHarvestedAt": "2026-12-12T15:31:53.452Z",
     "learningId": "learn-github-astral-sh-ruff"
   },
   "touchlab-kampkit": {
@@ -7773,10 +7773,10 @@
     "repository": "SimonSchubert/LinuxCommandLibrary",
     "platform": "github",
     "sourceUrl": "https://github.com/SimonSchubert/LinuxCommandLibrary",
-    "sourceVersion": "84795640",
+    "sourceVersion": "341da706",
     "license": "Apache-2.0",
-    "contentHash": "68abf89d67579f6bb12f95f72a1867ce115806c7ae9f945166f1a03fe6dbf0b0",
-    "lastHarvestedAt": "2026-12-10T12:08:41.566Z",
+    "contentHash": "7b14e464a56633326aabfd91f97dfaabd96c2aec57bded5bbcfdb34de93c6bad",
+    "lastHarvestedAt": "2026-12-12T15:31:57.365Z",
     "learningId": "learn-github-simonschubert-linuxcommandlibrary"
   },
   "zed-industries-zed": {

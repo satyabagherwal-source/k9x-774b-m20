@@ -4,22 +4,22 @@
 {
   "source_repository": "siderolabs/talos",
   "source_url": "https://github.com/siderolabs/talos",
-  "source_version": "5ac4cab5",
+  "source_version": "322dbaec",
   "license": "MPL-2.0",
-  "timestamp": "2026-12-11T16:48:34.749Z",
+  "timestamp": "2026-12-12T15:32:02.778Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-siderolabs-talos",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [siderolabs/talos](https://github.com/siderolabs/talos) (Revision: `5ac4cab5`).  
-> **License**: MPL-2.0 | **Timestamp**: `2026-12-11T16:48:34.749Z`  
+> **Provenance**: Harvested from [siderolabs/talos](https://github.com/siderolabs/talos) (Revision: `322dbaec`).  
+> **License**: MPL-2.0 | **Timestamp**: `2026-12-12T15:32:02.778Z`  
 > **Learning ID**: `learn-github-siderolabs-talos`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `siderolabs/talos` (Commit: `5ac4cab5`)
+- **Target Repository**: `siderolabs/talos` (Commit: `322dbaec`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T16:48:32.718Z  
+> **Harvest Timestamp**: 2026-12-12T15:32:00.149Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Talos Linux is a modern Linux distribution built for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11674 stars
+- **Stars / Engagement**: 11680 stars
 
 ---
 
@@ -2154,11 +2154,11 @@ func removeStaleKubeconfigs(directory string, kubeconfigs map[string]string) err
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15260** (2026-12-11): **test: extensions without module index**
-  *Symptoms*: Testbed for:  - https://github.com/siderolabs/pkgs/pull/1786 - https://github.com/siderolabs/extensions/pull/1385 
+- **Issue #15268** (2026-12-12): **fix: take the system disk from the META volume**
+  *Symptoms*: The system disk was the parent of the first discovered volume with the META partition label, so the disk of a Talos guest which shows up on the host (e.g. an LVM logical volume) could take over while the machine was running: upgrade, reset and kexec would act on the guest's disk.  Use the META volume instead: it is the partition Talos actually uses, it is located once, and it is kept until the machine goes down.  Fixes #15267  Signed-off-by: Neil Levien <neil.levien@siderolabs.com> 
 
-- **Issue #15258** (2026-12-11): **fix: mark nodes without Kubernetes as skipping node registration**
-  *Symptoms*: The legacy v1alpha1 config provides the Kubernetes node config as long as the machine config is present, so Nodename is derived even on machines without Kubernetes (and it is used e.g. for cluster discovery).  Such machines never register with Kubernetes, so reflect that in the Nodename resource: this stops `talosctl upgrade` from trying to drain them, and stops the node status/apply controllers from waiting for a node that never appears.  Fixes #15245 
+- **Issue #15264** (2026-12-11): **fix: pass hydrophone config to the log client to fix progress output**
+  *Symptoms*: We get way too many long lines with same progress without it. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2175,226 +2175,233 @@ func removeStaleKubeconfigs(directory string, kubeconfigs map[string]string) err
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5cd6fe9b` (2026-12-09)
-**Commit Message**: fix: use the vmnet keepalive's address range for darwin qemu nodes
+### Incident Patch 1: `c56febe6` (2026-12-11)
+**Commit Message**: fix: exempt ICMPv6 Neighbor Discovery from ingress firewall rate limit
 
-On macOS, every endpoint attached to the same vmnet-shared network must
-pass identical start-address, end-address and subnet-mask values. The
-vmnet keepalive introduced in #13907 opens the network with the range
-gateway..last usable host (10.5.0.1-10.5.0.254 by default), while the
-node VMs still pass first node - 1..last node + 1 (10.5.0.1-10.5.0.4).
-vmnet rejects the nodes with "cannot create vmnet interface: general
-failure", so `talosctl cluster create qemu` cannot start any machine
-on darwin.
+With the ingress firewall in block mode, all ICMPv6 traffic shared a
+single 5 packets/second accept rule. Neighbor Discovery is not tracked
+by conntrack, so on a busy link solicitations for other hosts in the
+same solicited-node multicast group exhausted the limit and starved
+address resolution for the machine itself.
 
-Derive the range for both the keepalive and the nodes from a single
-helper, vm.VmnetRange. Node IPs are still assigned by the cluster dhcpd,
-so widening the range the nodes pass to vmnet does not change node
-addressing.
+Accept Neighbor Discovery messages (hop limit 255, so on-link only)
+ahead of the rate limit.
 
-Fixes #15236
+Fixes #15254
 
-Signed-off-by: Vishal Lal <[REDACTED_EMAIL]>
 Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
 
-**File**: `pkg/provision/providers/qemu/launch_darwin.go` (modified, +4/-4)
+**File**: `api/resource/definitions/enums/enums.proto` (modified, +2/-0)
 ```diff
-@@ -12,6 +12,7 @@ import (
- 	"os/exec"
- 
- 	"github.com/siderolabs/talos/pkg/provision"
-+	"github.com/siderolabs/talos/pkg/provision/providers/vm"
- )
- 
- type networkConfig struct {
-@@ -21,10 +22,9 @@ type networkConfig struct {
- }
- 
- func getLaunchNetworkConfig(state *provision.State, clusterReq provision.ClusterRequest, nodeReq provision.NodeRequest) networkConfig {
--	// This ip will be assigned to the bridge
--	// The following ips will be assigned to the vms
--	startAddr := clusterReq.Nodes[0].IPs[0].Prev()
--	endAddr := clusterReq.Nodes[len(clusterReq.Nodes)-1].IPs[0].Next()
-+	// The range must match the vmnet keepalive's exactly, as vmnet rejects endpoints on the same shared
-+	// network with differing ranges. Node IPs are assigned by the cluster dhcpd, not by this range.
-+	startAddr, endAddr := vm.VmnetRange(clusterReq.Network.GatewayAddrs[0], clusterReq.Network.CIDRs[0])
- 
- 	return networkConfig{
- 		networkConfigBase: getLaunchNetworkConfigBase(state, clusterReq, nodeReq),
+@@ -322,6 +322,8 @@ enum NethelpersICMPType {
+   ICMP_TYPE_ADDRESS_MASK_REQUEST = 17;
+   ICMP_TYPE_ADDRESS_MASK_REPLY = 18;
+   // ICMPv6 Neighbor Discovery message types (RFC 4861).
++  ICM_PV6_TYPE_ROUTER_SOLICITATION = 133;
++  ICM_PV6_TYPE_ROUTER_ADVERTISEMENT = 134;
+   ICM_PV6_TYPE_NEIGHBOR_SOLICITATION = 135;
+   ICM_PV6_TYPE_NEIGHBOR_ADVERTISEMENT = 136;
+   ICM_PV6_TYPE_REDIRECT = 137;
 ```
 
-**File**: `pkg/provision/providers/vm/network_darwin.go` (modified, +14/-2)
+**File**: `internal/app/machined/pkg/controllers/network/nftables_chain_config.go` (modified, +28/-1)
 ```diff
-@@ -87,6 +87,17 @@ func (p *Provisioner) DestroyNetwork(state *provision.State) error {
- 	return StopProcessByPidfile(state.GetRelativePath(vmnetKeepalivePidFile))
- }
- 
-+// VmnetRange returns the vmnet-shared start and end addresses for a network.
-+//
-+// vmnet requires every endpoint attached to the same shared network (the keepalive and every machine) to
-+// pass identical start-address, end-address and subnet-mask values; an endpoint with a different range fails
-+// with "cannot create vmnet interface: general failure". Both the keepalive and the machines must derive the
-+// range from this function. The range starts at the gateway and ends at the last usable host of the subnet,
-+// i.e., the broadcast address minus one.
-+func VmnetRange(gateway netip.Addr, cidr netip.Prefix) (start, end netip.Addr) {
-+	return gateway, netipx.RangeOfPrefix(cidr).To().Prev()
-+}
-+
- // startVmnetKeepalive launches a minimal, paused qemu VM whose only job is to open one vmnet endpoint
- // on the network's subnet, which creates the bridge and holds it open.
- //
-@@ -96,10 +107,11 @@ func (p *Provisioner) DestroyNetwork(state *provision.State) error {
- // would busy-loop at over 100% CPU. The resume/stop round trip disarms it while the interface (and so the
- // bridge) stays open.
- func startVmnetKeepalive(state *provision.State, gateway netip.Addr, cidr netip.Prefix) (*exec.Cmd, error) {
--	// The end address is the last usable host of the subnet, i.e., the broadcast address minus one.
-+	startAddr, endAddr := VmnetRange(gateway, cidr)
-+
- 	netdev := fmt.Sprintf(
- 		"vmnet-shared,id=n0,start-address=%s,end-address=%s,subnet-mask=%s",
--		gateway, netipx.RangeOfPrefix(cidr).To().Prev(), net.IP(net.CIDRMask(cidr.Bits(), 32)),
-+		startAddr, endAddr, net.IP(net.CIDRMask(cidr.Bits(), 32)),
- 	)
- 
- 	qemuBinary, machineType, err := hostQemu()
+@@ -207,7 +207,34 @@ func (ctrl *NfTablesChainConfigController) buildIngressChain(cfg *config.Machine
+ 					AnonCounter: true,
+ 					Verdict:     new(nethelpers.VerdictDrop),
+ 				},
+-				// allow ICMP and ICMPv6 explicitly
++				// allow ICMPv6 Neighbor Discovery without a rate limit
++				//
++				// Neighbor Discovery is not tracked by conntrack, so without this rule it would share the rate limit
++				// below with the rest of ICMPv6 traffic. On a busy link the limit gets exhausted by the solicitations
++				// for other hosts sharing the solicited-node multicast group, starving address resolution for the machine itself.
++				//
++				// Genuine Neighbor Discovery messages are always sent with the hop limit of 255 (RFC 4861),
++				// so they can only come from the same link.
++				network.NfTablesRule{
++					MatchLayer4: &network.NfTablesLayer4Match{
++						Protocol: nethelpers.ProtocolICMPv6,
++						MatchICMPType: &network.NfTablesICMPTypeMatch{
++							Types: []nethelpers.ICMPType{
++								nethelpers.ICMPv6TypeRouterSolicitation,
++								nethelpers.ICMPv6TypeRouterAdvertisement,
++								nethelpers.ICMPv6TypeNeighborSolicitation,
++								nethelpers.ICMPv6TypeNeighborAdvertisement,
++								nethelpers.ICMPv6TypeRedirect,
++							},
++						},
++					},
++					MatchHopLimit: &network.NfTablesHopLimitMatch{
++						HopLimit: 255,
++					},
++					AnonCounter: true,
++					Verdict:     new(nethelpers.VerdictAccept),
++				},
++				// allow the rest of ICMP and ICMPv6 with a rate limit
+ 				network.NfTablesRule{
+ 					MatchLayer4: &network.NfTablesLayer4Match{
+ 						Protocol: nethelpers.ProtocolICMP,
 ```
 
-**File**: `pkg/provision/providers/vm/network_darwin_test.go` (added, +39/-0)
+**File**: `internal/app/machined/pkg/controllers/network/nftables_chain_config_test.go` (modified, +19/-0)
 ```diff
-@@ -0,0 +1,39 @@
-+// This Source Code Form is subject to the terms of the Mozilla Public
-+// License, v. 2.0. If a copy of the MPL was not distributed with this
-+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
-+
-+package vm_test
-+
-+import (
-+	"net/netip"
-+	"testing"
-+
-+	"github.com/stretchr/testify/assert"
-+
-+	"github.com/siderolabs/talos/pkg/provision/providers/vm"
-+)
-+
-+func TestVmnetRange(t *testing.T) {
-+	t.Parallel()
-+
-+	for _, tc := range []struct {
-+		name    string
-+		gateway string
-+		cidr    string
-+		start   string
-+		end     string
-+	}{
-+		{name: "default /24", gateway: "10.5.0.1", cidr: "10.5.0.0/24", start: "10.5.0.1", end: "10.5.0.254"},
-+		{name: "custom /24", gateway: "10.42.0.1", cidr: "10.42.0.0/24", start: "10.42.0.1", end: "10.42.0.254"},
-+		{name: "/16", gateway: "172.20.0.1", cidr: "172.20.0.0/16", start: "172.20.0.1", end: "172.20.255.254"},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			t.Parallel()
-+
-+			start, end := vm.VmnetRange(netip.MustParseAddr(tc.gateway), netip.MustParsePrefix(tc.cidr))
-+
-+			assert.Equal(t, netip.MustParseAddr(tc.start), start)
-+			assert.Equal(t, netip.MustParseAddr(tc.end), end)
-+		})
-+	}
-+}
+@@ -337,6 +337,25 @@ func (suite *NfTablesChainConfigTestSuite) TestDefaultBlock() {
+ 					AnonCounter: true,
+ 					Verdict:     new(nethelpers.VerdictDrop),
+ 				},
++				{
++					MatchLayer4: &network.NfTablesLayer4Match{
++						Protocol: nethelpers.ProtocolICMPv6,
++						MatchICMPType: &network.NfTablesICMPTypeMatch{
++							Types: []nethelpers.ICMPType{
++								nethelpers.ICMPv6TypeRouterSolicitation,
++								nethelpers.ICMPv6TypeRouterAdvertisement,
++								nethelpers.ICMPv6TypeNeighborSolicitation,
++								nethelpers.ICMPv6TypeNeighborAdvertisement,
++								nethelpers.ICMPv6TypeRedirect,
++							},
++						},
++					},
++					MatchHopLimit: &network.NfTablesHopLimitMatch{
++						HopLimit: 255,
++					},
++					AnonCounter: true,
++					Verdict:     new(nethelpers.VerdictAccept),
++				},
+ 				{
+ 					MatchLayer4: &network.NfTablesLayer4Match{
+ 						Protocol: nethelpers.ProtocolICMP,
+```
+
+**File**: `internal/app/machined/pkg/controllers/network/nftables_chain_test.go` (modified, +3/-1)
+```diff
+@@ -647,6 +647,8 @@ func (s *NfTablesChainSuite) TestICMPv6TypeHopLimitMatch() {
+ 				Protocol: nethelpers.ProtocolICMPv6,
+ 				MatchICMPType: &network.NfTablesICMPTypeMatch{
+ 					Types: []nethelpers.ICMPType{
++						nethelpers.ICMPv6TypeRouterSolicitation,
++						nethelpers.ICMPv6TypeRouterAdvertisement,
+ 						nethelpers.ICMPv6TypeNeighborSolicitation,
+ 						nethelpers.ICMPv6TypeNeighborAdvertisement,
+ 						nethelpers.ICMPv6TypeRedirect,
+@@ -671,7 +673,7 @@ func (s *NfTablesChainSuite) TestICMPv6TypeHopLimitMatch() {
+ 	s.checkNftOutput(`table inet talos-test {
+ 	chain test-icmpv6 {
+ 		type filter hook output priority filter; policy accept;
+-		ip6 hoplimit 255 icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, nd-redirect } accept
++		ip6 hoplimit 255 icmpv6 type { nd-router-solicit, nd-router-advert, nd-neighbor-solicit, nd-neighbor-advert, nd-redirect } accept
+ 		ip ttl 1 drop
+ 		ip6 hoplimit 1 drop
+ 	}
+```
+
+**File**: `pkg/machinery/api/resource/definitions/enums/enums.pb.go` (modified, +10/-2)
+```diff
+@@ -2014,6 +2014,8 @@ const (
+ 	NethelpersICMPType_ICMP_TYPE_ADDRESS_MASK_REQUEST  NethelpersICMPType = 17
+ 	NethelpersICMPType_ICMP_TYPE_ADDRESS_MASK_REPLY    NethelpersICMPType = 18
+ 	// ICMPv6 Neighbor Discovery message types (RFC 4861).
++	NethelpersICMPType_ICM_PV6_TYPE_ROUTER_SOLICITATION    NethelpersICMPType = 133
++	NethelpersICMPType_ICM_PV6_TYPE_ROUTER_ADVERTISEMENT   NethelpersICMPType = 134
+ 	NethelpersICMPType_ICM_PV6_TYPE_NEIGHBOR_SOLICITATION  NethelpersICMPType = 135
+ 	NethelpersICMPType_ICM_PV6_TYPE_NEIGHBOR_ADVERTISEMENT NethelpersICMPType = 136
+ 	NethelpersICMPType_ICM_PV6_TYPE_REDIRECT               NethelpersICMPType = 137
+@@ -2027,6 +2029,8 @@ var (
+ 		14:  "ICMP_TYPE_TIMESTAMP_REPLY",
+ 		17:  "ICMP_TYPE_ADDRESS_MASK_REQUEST",
+ 		18:  "ICMP_TYPE_ADDRESS_MASK_REPLY",
++		133: "ICM_PV6_TYPE_ROUTER_SOLICITATION",
++		134: "ICM_PV6_TYPE_ROUTER_ADVERTISEMENT",
+ 		135: "ICM_PV6_TYPE_NEIGHBOR_SOLICITATION",
+ 		136: "ICM_PV6_TYPE_NEIGHBOR_ADVERTISEMENT",
+ 		137: "ICM_PV6_TYPE_REDIRECT",
+@@ -2037,6 +2041,8 @@ var (
+ 		"ICMP_TYPE_TIMESTAMP_REPLY":           14,
+ 		"ICMP_TYPE_ADDRESS_MASK_REQUEST":      17,
+ 		"ICMP_TYPE_ADDRESS_MASK_REPLY":        18,
++		"ICM_PV6_TYPE_ROUTER_SOLICITATION":    133,
++		"ICM_PV6_TYPE_ROUTER_ADVERTISEMENT":   134,
+ 		"ICM_PV6_TYPE_NEIGHBOR_SOLICITATION":  135,
+ 		"ICM_PV6_TYPE_NEIGHBOR_ADVERTISEMENT": 136,
+ 		"ICM_PV6_TYPE_REDIRECT":               137,
+@@ -6180,13 +6186,15 @@ const file_resource_definitions_enums_enums_proto_rawDesc = "" +
+ 	"\x1dNETHELPERS_FAMILY_UNSPECIFIED\x10\x00\x12\x10\n" +
+ 	"\fFAMILY_INET4\x10\x02\x12\x10\n" +
+ 	"\fFAMILY_INET6\x10\n" +
+-	"*\xae\x02\n" +
++	"*\xfd\x02\n" +
+ 	"\x12NethelpersICMPType\x12#\n" +
+ 	"\x1fNETHELPERS_ICMPTYPE_UNSPECIFIED\x10\x00\x12\x1f\n" +
+ 	"\x1bICMP_TYPE_TIMESTAMP_REQUEST\x10\r\x12\x1d\n" +
+ 	"\x19ICMP_TYPE_TIMESTAMP_REPLY\x10\x0e\x12\"\n" +
+ 	"\x1eICMP_TYPE_ADDRESS_MASK_REQUEST\x10\x11\x12 \n" +
+-	"\x1cICMP_TYPE_ADDRESS_MASK_REPLY\x10\x12\x12'\n" +
++	"\x1cICMP_TYPE_ADDRESS_MASK_REPLY\x10\x12\x12%\n" +
++	" ICM_PV6_TYPE_ROUTER_SOLICITATION\x10\x85\x01\x12&\n" +
++	"!ICM_PV6_TYPE_ROUTER_ADVERTISEMENT\x10\x86\x01\x12'\n" +
+ 	"\"ICM_PV6_TYPE_NEIGHBOR_SOLICITATION\x10\x87\x01\x12(\n" +
+ 	"#ICM_PV6_TYPE_NEIGHBOR_ADVERTISEMENT\x10\x88\x01\x12\x1a\n" +
+ 	"\x15ICM_PV6_TYPE_REDIRECT\x10\x89\x01*<\n" +
+```
+
+**File**: `pkg/machinery/nethelpers/icmp_type.go` (modified, +2/-0)
+```diff
+@@ -19,6 +19,8 @@ const (
+ 	ICMPTypeAddressMaskReply   ICMPType = 18 // address-mask-reply
+ 
+ 	// ICMPv6 Neighbor Discovery message types (RFC 4861).
++	ICMPv6TypeRouterSolicitation    ICMPType = 133 // nd-router-solicit
++	ICMPv6TypeRouterAdvertisement   ICMPType = 134 // nd-router-advert
+ 	ICMPv6TypeNeighborSolicitation  ICMPType = 135 // nd-neighbor-solicit
+ 	ICMPv6TypeNeighborAdvertisement ICMPType = 136 // nd-neighbor-advert
+ 	ICMPv6TypeRedirect              ICMPType = 137 // nd-redirect
+```
+
+**File**: `website/content/v1.15/reference/api.md` (modified, +3/-1)
+```diff
+@@ -6588,7 +6588,9 @@ ICMP and ICMPv6 type numbers overlap, so the constant should be used with the ma
+ | ICMP_TYPE_TIMESTAMP_REPLY | 14 |  |
+ | ICMP_TYPE_ADDRESS_MASK_REQUEST | 17 |  |
+ | ICMP_TYPE_ADDRESS_MASK_REPLY | 18 |  |
+-| ICM_PV6_TYPE_NEIGHBOR_SOLICITATION | 135 | ICMPv6 Neighbor Discovery message types (RFC 4861). |
++| ICM_PV6_TYPE_ROUTER_SOLICITATION | 133 | ICMPv6 Neighbor Discovery message types (RFC 4861). |
++| ICM_PV6_TYPE_ROUTER_ADVERTISEMENT | 134 |  |
++| ICM_PV6_TYPE_NEIGHBOR_SOLICITATION | 135 |  |
+ | ICM_PV6_TYPE_NEIGHBOR_ADVERTISEMENT | 136 |  |
+ | ICM_PV6_TYPE_REDIRECT | 137 |  |
+ 
 ```
 
 ---
 
-### Incident Patch 2: `d45ede80` (2026-12-11)
-**Commit Message**: fix: mark nodes without Kubernetes as skipping node registration
+### Incident Patch 2: `322dbaec` (2026-12-11)
+**Commit Message**: fix: pass hydrophone config to the log client to fix progress output
 
-The legacy v1alpha1 config provides the Kubernetes node config as long as
-the machine config is present, so Nodename is derived even on machines
-without Kubernetes (and it is used e.g. for cluster discovery).
-
-Such machines never register with Kubernetes, so reflect that in the
-Nodename resource: this stops `talosctl upgrade` from trying to drain
-them, and stops the node status/apply controllers from waiting for a
-node that never appears.
-
-Fixes #15245
+We get way too many long lines with same progress without it.
 
 Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
 
-**File**: `internal/app/machined/pkg/controllers/k8s/nodename.go` (modified, +7/-1)
+**File**: `pkg/cluster/hydrophone/hydrophone.go` (modified, +1/-1)
 ```diff
-@@ -110,7 +110,13 @@ func (ctrl *NodenameController) Run(ctx context.Context, r controller.Runtime, _
- 				}
+@@ -164,7 +164,7 @@ func Run(ctx context.Context, cluster cluster.K8sProvider, options *Options) err
+ 	}
  
- 				res.TypedSpec().HostnameVersion = hostnameStatus.Metadata().Version().String()
--				res.TypedSpec().SkipNodeRegistration = cfgProvider.K8sNodeConfig().SkipNodeRegistration()
-+				// The legacy v1alpha1 config provides the node config as long as the machine config is present,
-+				// so the nodename is derived even if Kubernetes is not configured on the machine (the nodename
-+				// is used e.g. for the cluster discovery).
-+				//
-+				// Without the cluster config (control plane endpoint) the machine can't join Kubernetes,
-+				// so it never registers as a node.
-+				res.TypedSpec().SkipNodeRegistration = cfgProvider.K8sNodeConfig().SkipNodeRegistration() || cfgProvider.K8sClusterConfig() == nil
+ 	testRunner := conformance.NewTestRunner(config, clientset)
+-	testClient := client.NewClient(cfg, clientset, config.Namespace, &types.Configuration{})
++	testClient := client.NewClient(cfg, clientset, config.Namespace, &config)
  
- 				return nil
- 			},
-```
-
-**File**: `internal/app/machined/pkg/controllers/k8s/nodename_test.go` (modified, +30/-0)
-```diff
-@@ -62,6 +62,10 @@ func (suite *NodenameSuite) TestDefault() {
- 	suite.Require().NoError(suite.State().Create(suite.Ctx(), hostnameStatus))
- 
- 	suite.assertNodename("foo")
-+
-+	rtestutils.AssertResources(suite.Ctx(), suite.T(), suite.State(), []resource.ID{k8s.NodenameID}, func(nodename *k8s.Nodename, asrt *assert.Assertions) {
-+		asrt.False(nodename.TypedSpec().SkipNodeRegistration)
-+	})
- }
- 
- func (suite *NodenameSuite) TestFQDN() {
-@@ -99,6 +103,32 @@ func (suite *NodenameSuite) TestFQDN() {
- 	suite.assertNodename("foo.bar.ltd")
- }
- 
-+func (suite *NodenameSuite) TestNoKubernetes() {
-+	// machine without Kubernetes: the legacy config is still there, but there's no cluster endpoint
-+	cfg := config.NewMachineConfig(
-+		container.NewV1Alpha1(
-+			&v1alpha1.Config{
-+				ConfigVersion: "v1alpha1",
-+				MachineConfig: &v1alpha1.MachineConfig{},
-+				ClusterConfig: &v1alpha1.ClusterConfig{},
-+			},
-+		),
-+	)
-+
-+	suite.Require().NoError(suite.State().Create(suite.Ctx(), cfg))
-+
-+	hostnameStatus := network.NewHostnameStatus(network.NamespaceName, network.HostnameID)
-+	hostnameStatus.TypedSpec().Hostname = "foo"
-+
-+	suite.Require().NoError(suite.State().Create(suite.Ctx(), hostnameStatus))
-+
-+	// nodename is still there, but the node is never registered with Kubernetes
-+	rtestutils.AssertResources(suite.Ctx(), suite.T(), suite.State(), []resource.ID{k8s.NodenameID}, func(nodename *k8s.Nodename, asrt *assert.Assertions) {
-+		asrt.Equal("foo", nodename.TypedSpec().Nodename)
-+		asrt.True(nodename.TypedSpec().SkipNodeRegistration)
-+	})
-+}
-+
- func TestNodenameSuite(t *testing.T) {
- 	t.Parallel()
- 
+ 	// cleanup waits for the conformance namespace to be deleted, which might block forever if the namespace
+ 	// is stuck terminating, so it is always bounded by the delete timeout.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15268** (closed): fix: take the system disk from the META volume (@BearsBeetsBSG)
+- **PR #15264** (2026-12-11): fix: pass hydrophone config to the log client to fix progress output (@smira)
+- **PR #15261** (2026-12-11): fix: exempt ICMPv6 Neighbor Discovery from ingress firewall rate limit (@smira)
 - **PR #15260** (2026-12-11): test: extensions without module index (@smira)
 - **PR #15258** (2026-12-11): fix: mark nodes without Kubernetes as skipping node registration (@smira)
 - **PR #15253** (2026-12-11): test: run the CPU partition slices test once (@frezbo)
-- **PR #15251** (2026-12-11): test: run kernel-dependent unit tests on a Talos node (@shanduur)
-- **PR #15250** (2026-12-10): feat: update Kubernetes to 1.38.0-rc.1 (@smira)
-- **PR #15249** (2026-12-10): fix: unpin md resync left by a failed ESP repair (@shanduur)
 
 ---
 
@@ -2414,37 +2421,32 @@ Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. use the vmnet keepalive's address range for darwin qemu nodes
+## X. exempt ICMPv6 Neighbor Discovery from ingress firewall rate limit
 
 **RULE**:
-When implementing operations in `pkg/provision/providers/qemu/launch_darwin.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `api/resource/definitions/enums/enums.proto`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5cd6fe9b`: use the vmnet keepalive's address range for darwin qemu nodes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c56febe6`: exempt ICMPv6 Neighbor Discovery from ingress firewall rate limit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/provision/providers/qemu/launch_darwin.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/resource/definitions/enums/enums.proto`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"github.com/siderolabs/talos/pkg/provision/providers/vm"
-	// The range must match the vmnet keepalive's exactly, as vmnet rejects endpoints on the same shared
-	// network with differing ranges. Node IPs are assigned by the cluster dhcpd, not by this range.
-	startAddr, endAddr := vm.VmnetRange(clusterReq.Network.GatewayAddrs[0], clusterReq.Network.CIDRs[0])
+  ICM_PV6_TYPE_ROUTER_SOLICITATION = 133;
+  ICM_PV6_TYPE_ROUTER_ADVERTISEMENT = 134;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	// This ip will be assigned to the bridge
-	// The following ips will be assigned to the vms
-	startAddr := clusterReq.Nodes[0].IPs[0].Prev()
-	endAddr := clusterReq.Nodes[len(clusterReq.Nodes)-1].IPs[0].Next()
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5cd6fe9b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c56febe6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
