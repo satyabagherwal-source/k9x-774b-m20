@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T13:44:50.359Z",
+  "last_updated": "2026-12-12T13:56:54.369Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1865,14 +1865,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-francisring-prism",
-      "content_hash": "17d3adb0bc36d1fe5e16344480495eb2fbc84ddf7db9ca49ec057579daadce5a",
-      "verified_at": "2026-12-11T11:34:17.503Z",
+      "content_hash": "8785c616a4e944731cc6ddd2cedb5ffce04accc3b79a3ecf1c88c7571927821d",
+      "verified_at": "2026-12-12T13:56:54.369Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T11:34:17.503Z"
+      "last_updated": "2026-12-12T13:56:54.369Z"
     },
     "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2": {
       "repository": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
@@ -10071,14 +10071,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-milvus-io-milvus",
-      "content_hash": "714ad1dbc9258d4a8bcd57aed45d87d5e5a46f2588993bee173e7360cdbe467d",
-      "verified_at": "2026-12-11T13:31:01.817Z",
+      "content_hash": "6549072ad71da07b6f25de73df005b90ba5c503f7296970bedcb10a0fde8e894",
+      "verified_at": "2026-12-12T13:55:29.477Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T13:31:01.817Z"
+      "last_updated": "2026-12-12T13:55:29.477Z"
     },
     "ynqa/jnv": {
       "repository": "ynqa/jnv",
@@ -10701,14 +10701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pingcap-tidb",
-      "content_hash": "db432342ffc0f31aa13ce0cbc119b08980acb416afc7dcc44d9712a14fcc2b2f",
-      "verified_at": "2026-12-11T15:27:04.843Z",
+      "content_hash": "22afd9ac5bb6407af66894362f31ad272c6c41164bd74aa6f6d7ef1e7db996d9",
+      "verified_at": "2026-12-12T13:55:25.827Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T15:27:04.843Z"
+      "last_updated": "2026-12-12T13:55:25.827Z"
     },
     "neondatabase/neon": {
       "repository": "neondatabase/neon",

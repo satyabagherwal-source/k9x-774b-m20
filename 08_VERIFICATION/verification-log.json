@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-0BW3",
-    "timestamp": "2026-12-10T13:17:19.539Z",
-    "repository": "darrylmorley/whatcable",
-    "learningId": "learn-github-darrylmorley-whatcable",
-    "contentHash": "a2973729e998634f77a4b9bbf6ca88a52f9f1063107468bbb9854c7c5c0da529",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-ECCM",
-    "timestamp": "2026-12-10T13:28:13.318Z",
-    "repository": "repowise-dev/repowise",
-    "learningId": "learn-github-repowise-dev-repowise",
-    "contentHash": "a75b4edfcd52d029cf0c4cde4b6da887eb0bbcce172cdb99f73a3c881d102c26",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-EDT1",
-    "timestamp": "2026-12-10T13:28:15.205Z",
-    "repository": "google/cellgemma-e4b",
-    "learningId": "learn-huggingface-google-cellgemma-e4b",
-    "contentHash": "0c1a6bf37aa90e3836371fbe16e84b2f64e02ad783f134d3fc3e89f08dd4fce5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-ELRM",
     "timestamp": "2026-12-10T13:28:25.522Z",
     "repository": "linkerd/linkerd2",
@@ -7492,6 +7447,51 @@
     "contentHash": "3ef6a9feb6dcaaf244460150c99024648c80174de4dbc1c77ec66c4f400000bc",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-91BS",
+    "timestamp": "2026-12-12T13:55:25.816Z",
+    "repository": "pingcap/tidb",
+    "learningId": "learn-github-pingcap-tidb",
+    "contentHash": "22afd9ac5bb6407af66894362f31ad272c6c41164bd74aa6f6d7ef1e7db996d9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-9456",
+    "timestamp": "2026-12-12T13:55:29.466Z",
+    "repository": "milvus-io/milvus",
+    "learningId": "learn-github-milvus-io-milvus",
+    "contentHash": "6549072ad71da07b6f25de73df005b90ba5c503f7296970bedcb10a0fde8e894",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-AXNA",
+    "timestamp": "2026-12-12T13:56:54.358Z",
+    "repository": "FrancisRing/Prism",
+    "learningId": "learn-huggingface-francisring-prism",
+    "contentHash": "8785c616a4e944731cc6ddd2cedb5ffce04accc3b79a3ecf1c88c7571927821d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

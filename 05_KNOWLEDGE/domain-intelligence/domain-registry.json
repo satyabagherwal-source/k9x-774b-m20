@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T13:45:04.800Z",
-  "total_records": 3926,
+  "last_updated": "2026-12-12T13:58:00.202Z",
+  "total_records": 3930,
   "domains": {
     "A": {
       "total": 40,
@@ -1462,7 +1462,7 @@
       ]
     },
     "F": {
-      "total": 177,
+      "total": 179,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1640,7 +1640,9 @@
         "domain_intelligence-design-intelligence-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-",
         "DOM-F-C7FC4F49",
         "DOM-F-3A4956AA",
-        "DOM-F-42E37CE8"
+        "DOM-F-42E37CE8",
+        "domain_intelligence-design-intelligence-francisring-prism-core-invariants",
+        "domain_intelligence-design-intelligence-hf-francisring-prism-learnings-core-invariants"
       ]
     },
     "G": {
@@ -2265,7 +2267,7 @@
       ]
     },
     "H": {
-      "total": 1017,
+      "total": 1019,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3283,7 +3285,9 @@
         "DOM-H-CC0C1BDA",
         "domain_intelligence-technical-construction-intelligence-hf-cactus-compute-whistle-learnings-core-inv",
         "domain_intelligence-technical-construction-intelligence-autotrust-gev-26b-decide-nvfp4-core-invarian",
-        "domain_intelligence-technical-construction-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-"
+        "domain_intelligence-technical-construction-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-",
+        "DOM-H-14621B50",
+        "DOM-H-C8464B95"
       ]
     },
     "I": {
@@ -10953,8 +10957,8 @@
       "title": "Technical Construction Intelligence: milvus-io/milvus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-technical-construction-intelligence-milvus-io-milvus-core-invar.md",
       "repository": "milvus-io/milvus",
-      "content_hash": "6408712f862c51651201204e4f8e0e685a5a94f37f78c7b501412eaa5ee14f0a",
-      "created_at": "2026-12-10T10:08:08.676Z"
+      "content_hash": "e65e313a6da14f1606417e4db4c1da47c0c61396f1d25b80719865b5c41fc9e6",
+      "created_at": "2026-12-12T13:55:29.991Z"
     },
     "DOM-D-E7346FF5": {
       "record_id": "DOM-D-E7346FF5",
@@ -11013,8 +11017,8 @@
       "title": "Technical Construction Intelligence: milvus-io-milvus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-learnings-technical-construction-intelligence-milvus-io-milvus-.md",
       "repository": "milvus-io-milvus-learnings",
-      "content_hash": "19fa75b8bcd9179b806f6c2351bc3124913b56006b7d2dc4a7ad6d4115c1bf07",
-      "created_at": "2026-12-10T10:08:16.483Z"
+      "content_hash": "74cbc172f8b58e85b8f8fc875f1a655487e4e8934e288df01891bcb169148450",
+      "created_at": "2026-12-12T13:58:00.202Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv",
@@ -13974,8 +13978,8 @@
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "repository": "pingcap/tidb",
-      "content_hash": "1f3f272f6368bf663df8129c4a7bce24ea1877e5cbbc63c92980d8932adbae2e",
-      "created_at": "2026-12-11T15:27:05.702Z"
+      "content_hash": "38732a05d3866c7238a7cdec9a422c7b2c8402ecb15f206289ba4d1d5df80459",
+      "created_at": "2026-12-12T13:55:26.453Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants",
@@ -14043,8 +14047,8 @@
       "title": "Content & Information Intelligence: pingcap-tidb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-learnings-content-information-intelligence-pingcap-tidb-learnings-c.md",
       "repository": "pingcap-tidb-learnings",
-      "content_hash": "7929ef0d6c5bed62e2bab8abfda39cc2bd84474fe8f15aa02807afcc7e2e919e",
-      "created_at": "2026-12-11T15:27:16.908Z"
+      "content_hash": "cf0e94578b9a1c36566ab3ede8868357abbb1de5834c99765f7040725ee02552",
+      "created_at": "2026-12-12T13:57:58.787Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants",
@@ -69248,6 +69252,100 @@
       "repository": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings",
       "content_hash": "1866674663ee46e1569858f7ecc9b6e1fb12ebe9d6bce549db924494423336f8",
       "created_at": "2026-12-12T12:36:19.135Z"
+    },
+    "domain_intelligence-design-intelligence-francisring-prism-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-francisring-prism-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: FrancisRing/Prism Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-francisring-prism-design-intelligence-francisring-prism-core-invariants.md",
+      "repository": "FrancisRing/Prism",
+      "content_hash": "f69fd99e281f54e6ed2e240d115acf6d1846d845820f21e8c07b936f10523858",
+      "created_at": "2026-12-12T13:56:54.977Z"
+    },
+    "DOM-H-14621B50": {
+      "record_id": "DOM-H-14621B50",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "All-to-All NCCL Deadlock in Dynamic Sparsity Sequence Parallel Routing (BUG-PRISM-01)",
+      "content": "Sequence parallelism over dynamic sparse architectures requires fixed capacity factor bucketing with auxiliary loss to enforce balanced token distribution across ranks.",
+      "content_hash": "25034faf982df25c3a01058616404de14555cfa03ec6b6ad2ed07ce4f7d97794",
+      "summary": "NCCL collective communications require identical buffer allocations across all communicating ranks when using standard `all_to_all_single`.  -> Sequence parallelism over dynamic sparse architectures requires fixed capacity factor bucketing with auxiliary loss to enforce balanced toke",
+      "provenance": {
+        "source_uri": "project://hf-francisring-prism/hf-francisring-prism-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T13:56:58.538Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-francisring-prism)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "System constraint manifested in `config.json` pinning `\"sp_size\": 1` as standard fallback until explicit static bucketing is enforced."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-12T13:57:24.082Z"
+    },
+    "DOM-H-C8464B95": {
+      "record_id": "DOM-H-C8464B95",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Audio-Visual Frame-Rate Temporal Drift & Memory Desync (BUG-PRISM-02)",
+      "content": "Multimodal transformers processing multi-rate physical streams must parameterize positional embeddings over continuous continuous-time units, not discrete sequence indices.",
+      "content_hash": "fdc725d0932399691c09d59cc287d587f56239f4617f991842a0d5d788cc87bb",
+      "summary": "Positional embeddings assumed sequence index corresponded to continuous physical time across both modalities. -> Multimodal transformers processing multi-rate physical streams must parameterize positional embeddings over continuous continuous-time units",
+      "provenance": {
+        "source_uri": "project://hf-francisring-prism/hf-francisring-prism-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T13:56:58.538Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-francisring-prism)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-francisring-prism"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-12T13:57:55.540Z"
+    },
+    "domain_intelligence-design-intelligence-hf-francisring-prism-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-hf-francisring-prism-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: hf-francisring-prism-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-francisring-prism-learnings-design-intelligence-hf-francisring-prism-learning.md",
+      "repository": "hf-francisring-prism-learnings",
+      "content_hash": "ae8bd66d40ca333b4511bfe72f9ae36b53504d4639f4faeee833c41c05a687dd",
+      "created_at": "2026-12-12T13:57:56.930Z"
     }
   }
 }

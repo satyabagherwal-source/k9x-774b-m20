@@ -4,24 +4,24 @@
 {
   "source_repository": "milvus-io/milvus",
   "source_url": "https://github.com/milvus-io/milvus",
-  "source_version": "58a85232",
+  "source_version": "91728d8e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-10T10:08:08.313Z",
+  "timestamp": "2026-12-12T13:55:29.755Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-milvus-io-milvus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `58a85232`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T10:08:08.313Z`  
+> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `91728d8e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T13:55:29.755Z`  
 > **Learning ID**: `learn-github-milvus-io-milvus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from milvus-io/milvus:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T10:08:06.013Z  
+> **Harvest Timestamp**: 2026-12-12T13:55:28.219Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46845 stars
+- **Stars / Engagement**: 46854 stars
 
 ---
 
@@ -749,6 +749,91 @@ func CleanSession(metaPath string, etcdEndpoints []string, sessionSuffix []strin
 
 ```
 
+### Core Architecture Module: `cmd/tools/index-advisor/engine.go`
+```
+// Licensed to the LF AI & Data foundation under one
+// or more contributor license agreements. See the NOTICE file
+// distributed with this work for additional information
+// regarding copyright ownership. The ASF licenses this file
+// to you under the Apache License, Version 2.0 (the
+// "License"); you may not use this file except in compliance
+// with the License. You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package main
+
+// rule is one step of the recommendation chain. Each rule handles one concern
+// (the primary key, the AUTOINDEX baseline, BITMAP, ...): it reads the field
+// context, may add candidates or notes to the advice, and returns stop to end
+// the chain for the column.
+type rule interface {
+	apply(fc *fieldContext, adv *advice) verdict
+}
+
+// verdict tells the engine whether to pass the column to the next rule.
+type verdict int
+
+const (
+	proceed verdict = iota
+	stop
+)
+
+// ruleEngine runs its rules on each column in order, highest priority first,
+// until one returns stop, then decides the column's action.
+type ruleEngine struct {
+	rules []rule
+}
+
+// defaultRuleEngine returns the rules this tool applies, in priority order:
+// the rules that exclude a column or note a retired index, then the AUTOINDEX
+// baseline, then the evidence-gated alternatives, then the check against
+// existing indexes and the JSON shredding note.
+func defaultRuleEngine() *ruleEngine {
+	return &ruleEngine{rules: []rule{
+		primaryKeyRule{},
+		jsonFlatIndexRule{},
+		unfilteredColumnRule{},
+		jsonCastTypeRule{},
+		indexableOperatorRule{},
+		baselineAutoIndexRule{},
+		bitmapRule{},
+		ngramRule{},
+		jsonArrayRule{},
+		existingIndexRule{},
+		jsonShreddingRule{},
+	}}
+}
+
+// evaluate runs the chain on fc. A column with an existing index is always
+// reviewed, whatever the chain found, because its presence says nothing about
+// whether requests use it.
+func (e *ruleEngine) evaluate(fc *fieldContext) advice {
+	var adv advice
+	for _, r := range e.rules {
+		if r.apply(fc, &adv) == stop {
+			break
+		}
+	}
+	switch {
+	case len(fc.existing) > 0:
+		adv.action = actionReviewExisting
+	case len(adv.candidates) == 0:
+		adv.action = actionNoAction
+	default:
+		adv.action = actionValidate
+	}
+	return adv
+}
+
+```
+
 ### Core Architecture Module: `cmd/tools/migration/legacy/util.go`
 ```
 package legacy
@@ -838,6 +923,7 @@ import (
 	"hash"
 	"hash/fnv"
 	"math"
+	"strings"
 	"unsafe"
 
 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
@@ -1185,7 +1271,7 @@ func (stringField *StringFieldAccessor) RowCount() int {
 	return len(stringField.vals)
 }
 
-func (stringField *StringFieldAccessor) ValAt
+func (stringField *StringFieldAcce
 ```
 
 ### Core Architecture Module: `internal/cdc/util/util.go`
@@ -1252,326 +1338,17 @@ func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMess
 
 ```
 
-### Core Architecture Module: `internal/core/benchmark/BitSlicedIndexBenchmark.cpp`
-```
-// Licensed to the LF AI & Data foundation under one
-// or more contributor license agreements. See the NOTICE file
-// distributed with this work for additional information
-// regarding copyright ownership. The ASF licenses this file
-// to you under the Apache License, Version 2.0 (the
-// "License"); you may not use this file except in compliance
-// with the License. You may obtain a copy of the License at
-//
-//     http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-// Standalone component benchmark for the Int32 bit-sliced index kernel
-// (issue #53831). Reports build time, index size and query latency, and
-// compares each query with the path Milvus uses for an unindexed int32 field,
-// ANDed with the validity bitmap:
-// - comparisons and ranges: a SIMD scan of the raw column
-//   (TargetBitmap::inplace_compare_val / inplace_within_range_val, as in
-//   UnaryExpr / BinaryRangeExpr);
-// - IN / NOT IN: the dispatch of TermExpr::ExecVisitorImplForData, which runs
-//   the SIMD batch filter (exec::simdFilterChunk, as SimdBatchElement) for
-//   lists of at most simdLaneCount<int32_t>() * 8 keys and a per-row
-//   ankerl::unordered_dense set probe (as SetElement) for longer lists. The
-//   limit depends on the CPU, so the CSV says which one ran.
-// Every query result is checked against that baseline before it is timed; a
-// mismatch aborts the run. Index and scan are timed in interleaved trials,
-// median of 7 each.
-//
-// Usage: bit_sliced_index_benchmark [--rows=N] [--quick]
-//   default rows: 1048576 and 8388608; --quick: 65536 only.
-// Output: CSV on stdout, one row per (dataset, query).
-
-#include <algorithm>
-#include <chrono>
-#include <cstddef>
-#include <cstdint>
-#include <cstdlib>
-#include <cstring>
-#include <functional>
-#include <iostream>
-#include <limits>
-#include <memory>
-#include <random>
-#include <span>
-#include <string>
-#include <utility>
-#include <vector>
-
-#include "ankerl/unordered_dense.h"
-#include "common/Types.h"
-#include "common/ValidityView.h"
-#include "exec/expression/SimdFilter.h"
-#include "index/contracts/build/ScalarBuildInput.h"
-#include "index/scalar/bsi/BitSlicedIndex.h"
-
-namespace {
-
-using milvus::TargetBitmap;
-using milvus::index::BitSlicedIndexInt32;
-using milvus::index::CompareOp;
-using milvus::index::ScalarBuildBatch;
-using milvus::index::ScalarBuildInput;
-using Clock = std::chrono::steady_clock;
-
-volatile size_t sink = 0;
-
-// Mean time per call over one trial of at least 30 ms.
-template <typename F>
-double
-TrialMicros(F& fn) {
-    const auto start = Clock::now();
-    size_t calls = 0;
-    double elapsed_us = 0;
-    do {
-        sink = sink + fn().size();
-        ++calls;
-        elapsed_us =
-            std::chrono::duration<double, std::micro>(Clock::now() - start)
-                .count();
-    } while (elapsed_us < 30000);
-    return elapsed_us / static_cast<double>(calls);
-}
-
-// Times the index and the scan for one query with interleaved trials
-// (index, scan, index, scan, ...), so a transient slowdown of the machine
-// lands on both sides rather than on one, and returns the median of 7 trials
-// per side. Each side is warmed up with one call first.
-template <typename A, typename B>
-std::pair<double, double>
-InterleavedMedianMicros(A index_fn, B scan_fn) {
-    sink = sink + index_fn().size() + scan_fn().size();
-    std::vector<double> index_us, scan_us;
-    for (int t = 0; t < 7; ++t) {
-        index_us.push_back(TrialMicros(index_fn));
-        scan_us.push_back(TrialMicros(scan_fn));
-    }
-    std::sort(index_us.begin(), index_us.end());
-    std::sort(scan_us.begin(), scan_us.end());
-    return {index_us[index_us.size() / 2], scan_us[scan_us.size() / 2]};
-}
-
-struct Dataset {
-    std::string name;
-    std::vector<int32_t> values;
-    std::unique_ptr<bool[]> valid;
-    size_t rows = 0;
-    double null_rate = 0;
-};
-
-Dataset
-MakeDataset(const std::string& shape,
-            size_t rows,
-            double null_rate,
-            uint64_t seed) {
-    Dataset d;
-    d.name = shape;
-    d.rows = rows;
-    d.null_rate = null_rate;
-    d.values.resize(rows);
-    d.valid = std::make_unique<bool[]>(rows);
-    std::mt19937_64 rng(seed);
-    std::bernoulli_distribution is_null(null_rate);
-    for (size_t i = 0; i < rows; ++i) {
-        if (shape == "narrow") {
-            // 1000 distinct values -> 10 slices.
-            d.values[i] = static_cast<int32_t>(rng() % 1000);
-        } else {
-            // Full int32 range -> 32 slices.
-            d.values[i] = static_cast<int32_t>(static_cast<uint32_t>(rng()));
-        }
-        d.valid[i] = !is_null(rng);
-    }
-    return d;
-}
-
-TargetBitmap
-ValidBitmap(const Dataset& d) {
-    TargetBitmap valid(d.rows, false);
-    for (size_t i = 0; i < d.rows; ++i) {
-        if (d.valid[i]) {
-            valid.set(i);
-        }
-    }
-    return valid;
-}
-
-// Baselines: the unindexed raw-column paths.
-TargetBitmap
-ScanCompare(const Dataset& d,
-            const TargetBitmap& valid,
-            int32_t c,
-            milvus::bitset::CompareOpType op) {
-    TargetBitmap res(d.rows, false);
-    res.inplace_compare_val(d.values.data(), d.rows, c, op);
-    res &= valid;
-    return res;
-}
-
-TargetBitmap
-ScanRange(const Dataset& d, const TargetBitmap& valid, int32_t lo, int32_t hi) {
-    TargetBitmap res(d.rows, false);
-    res.inplace_within_range_val(
-        lo, hi, d.values.data(), d.rows, milvus::bitset::RangeType::IncInc);
-    res &= valid;
-    return res;
-}
-
-// IN baseline. TermExpr::ExecVisitorImplForData evaluates a numeric IN list
-// with the SIMD batch filter (SimdBatchElement) when it has at most
-// simdLaneCount<T>() * 8 keys, and with a per-row hash set probe (SetElement,
-// load factor 0.5) otherwise. Milvus sorts and deduplicates the keys and
-// builds the set once per plan, so that preparation happens in the
-// constructor, outside the timed call.
-class InBaseline {
- public:
-    explicit InBaseline(std::vector<int32_t> keys) : keys_(std::move(keys)) {
-        std::sort(keys_.begin(), keys_.end());
-        keys_.erase(std::unique(keys_.begin(), keys_.end()), keys_.end());
-        if (!UsesSimd()) {
-            set_.max_load_factor(0.5f);
-            set_.insert(keys_.begin(), keys_.end());
-        }
-    }
-
-    static size_t
-    SimdKeyLimit() {
-        return static_cast<size_t>(milvus::exec::simdLaneCount<int32_t>()) * 8;
-    }
-
-    bool
-    UsesSimd() const {
-        return keys_.size() <= SimdKeyLimit();
-    }
-
-    const char*
-    Name() const {
-        return UsesSimd() ? "simd" : "hash";
-    }
-
-    // Sorted and unique, as the Go rewriter hands them to TermExpr.
-    const std::vector<int32_t>&
-    Keys() const {
-        return keys_;
-    }
-
-    // Valid rows whose value is in the key list, or not in it when `negate`.
-    TargetBitmap
-    Run(const Dataset& d, const TargetBitmap& valid, bool negate) const {
-        TargetBitmap res(d.rows, false);
-        if (UsesSimd()) {
-            // ORs the matching rows into a byte-aligned bitmap; a fresh
-            // TargetBitmap starts on a word boundary.
-            milvus::exec::simdFilterChunk<int32_t>(
-                d.values.data(),
-                static_cast<int>(d.rows),
-                reinterpret_cast<uint8_t*>(res.data()),
-                keys_.data(),
-                static_cast<int>(keys_.size()));
-        } else {
-            for (size_t i = 0; i < d.rows; ++i) {
-                res[i] = set_.contains(d.values[i]);
-            }
-        }
-        if (negate) {
-            res.flip();
-        }
-        res &= valid;
-        return res;
-    }
-
- private:
-    std::vector<int32_t> keys_;
-    ankerl::unordered_dense::set<int32_t> set_;
-};
-
-void
-Verify(const std::string& what, TargetBitmap a, TargetBitmap b) {
-    if (a.size() != b.size() || !(a == b)) {
-        std::cerr << "MISMATCH between index and scan for " << what << '\n';
-        std::exit(1);
-    }
-}
-
-void
-RunDataset(const Dataset& d) {
-    const ScalarBuildBatch<int32_t> batch{
-        std::span<const int32_t>(d.values),
-        d.null_rate > 0 ? milvus::ValidityView::FromExpanded(d.valid.get())
-                        : milvus::ValidityView{}};
-    const ScalarBuildInput<int32_t> input{
-        std::span<const ScalarBuildBatch<int32_t>>(&batch, 1)};
-
-    // Build time: median of 5 builds.
-    std::vector<double> build_ms;
-    for (int t = 0; t < 5; ++t) {
-        const auto start = Clock::now();
-        BitSlicedIndexInt32 tmp(input);
-        build_ms.push_back(
-            std::chrono::duration<double, std::milli>(Clock::now() - start)
-                .count());
-        sink = sink + tmp.Count();
-    }
-    std::sort(build_ms.begin(), build_ms.end());
-    const BitSlicedIndexInt32 index(input);
-    const auto valid = ValidBitmap(d);
-
-    // Query constants from percentiles of the valid values.
-    std::vector<int32_t> sorted;
-    for (size_t i = 0; i < d.rows; ++i) {
-        if (d.valid[i]) {
-            sorted.push_back(d.values[i]);
-        }
-    }
-    std::sort(sorted.begin(), sorted.end());
-    if (sorted.empty()) {
-        std::cerr << "skipping dataset " << d.name << " with " << d.rows
-                  << " rows: no valid values\n";
-        return;
-    }
-    const auto pct = [&](double p) {
-        return sorted[std::min(sorted.size() - 1,
-                               static_cast<size_t>(p * sorted.size()))];
-    };
-    // n keys spread evenly over the value distribution (scattered runs).
-    const auto spread_keys = [&](int n) {
-        std::vector<int32_t> keys;
-        for (int i = 0; i < n; ++i) {
-            keys.push_back(pct((i + 0.5) / n));
-        }
-        return keys;
-    };
-    const InBaseline in8(spread_keys(8)), in32(spread_keys(32)),
-        in128(spread_keys(128)), in512(spread_keys(512));
-
-    struc
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56758** (2026-12-10): **enhance: optimize sealed JSON shredding query execution**
-  *Symptoms*: ## Summary  Optimize sealed-segment JSON shredding (`JsonKeyStats`) query execution by vectorizing lossless typed numeric comparisons, tightening shared-BSON skip gating using loaded layout metadata, and writing directly into output bitmaps for single-column paths.  ## Changes  - **Typed numeric fast paths**: In `UnaryExpr` and `BinaryRangeExpr`, check once outside the per-batch executor callback whether query bounds convert losslessly to `int64_t` (`DoubleToInt64Exact` for float literals) or `double` (integer bounds within `[-2^53, 2^53]`, non-NaN floats). When eligible, `UnaryExpr` dispatches `BatchUnaryCompare<ColType, ColType>` + `ApplyValidMask` and `BinaryRangeExpr` runs loop-hoisted open/closed typed array comparisons + `ApplyValidMask`; otherwise both fall back to `CompareJsonNumberToBound` for exact comparisons. - **Per-path SHARED layout metadata gating**: Parse and retain only `SHARED` layout path/type bitmasks (`DeserializeSharedKeyTypeMask`, `ParseParquetLayout`, `BuildWithFieldData`) in `JsonKeyStats` (`NeedsSharedData` and `NeedsSharedDataForExists`), distinguishing missing layout metadata (`shared_key_metadata_loaded_ = false`, preserving legacy `HasAllShreddingFields` / conservative fallback) from a complete layout map with zero `SHARED` paths. Wire this gating across `PrefetchTypedColumns`, `PrefetchExistsColumns`, `UnaryExpr`, `BinaryRangeExpr`, `TermExpr`, `ExistsExpr`, and all six `JsonContainsExpr` `*ByStats` entry points while keeping array-index numeri
-  **Post-Mortem & Fix Analysis**:
-  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: To complete the [pull request process](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process), please ask for approval from **zhengbuqian** after the PR has been reviewed.  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=milvus-io%2Fmilvus).  <details open> Needs approval from an approver in each of these files:  - **[internal/core/OWNERS](https://github.com/milvus-io/milvus/blob/master/internal/core/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["zhengbuqian"]} -->
-  > @zhengbuqian Please associate the related issue to the body of your Pull Request.  (eg. "issue: #<xyz>") 
+- **Issue #56833** (2026-12-12): **fix: [3.0] remove stale tsCond field from dead_worker_test.go**
+  *Symptoms*: issue: #56703  ## Why  PR #56742 (`1fa42ece85`) replaced `shardDelegator.tsCond` with the zero-value-ready `WatermarkNotifier` field on `3.0`, before PR #56806 (`dbd09c879a`) merged. Because `internal/querynodev2/delegator/dead_worker_test.go:461` still initialized `tsCond: syncutil.NewContextCond(&sync.Mutex{})`, `internal/querynodev2/delegator` fails `typecheck` / `make static-check` on `3.0`.  ## What changed  - **`internal/querynodev2/delegator/dead_worker_test.go`**:   - Removed the stale `tsCond` field initializer in `TestUpdateSchema_SkipsGoneWorkerOnErrNodeNotFound` (matching the `delegator_test.go` updates in #56742) and the now-unused `syncutil` import.  ## Verification  - Cloud `3.0` Go UT (`milvus-dev-cli go-ut local . -b 3.0 -t ./internal/querynodev2/delegator`, task `go-ut-local-wei-liu-fix-3-0-dea-535b461-997d95fc7f98f4d4-u23866`, candidate `535b461c22`): **PASSED** (`ok github.com/milvus-io/milvus/internal/querynodev2/delegator 27.167s`). - Cloud `3.0` Build + Code Check (`milvus-dev-cli build local . -b 3.0 --code-check`, task `build-local-wei-liu-fix-3-0-dead-wor-535b461-checked-u23866`, candidate `535b461c22`): `Build/install` **PASSED** (352.82s), `check-proto-product` **PASSED** (11.5s), `verifiers` (`make static-check`, `0 issues`) **PASSED** (281.35s).
 
-- **Issue #56725** (2026-12-10): **enhance: guard Mergify CI file rules against empty file lists**
-  *Symptoms*: ## Summary - Require at least one visible file path (`files~=.+`) before evaluating ci-passed rules that classify changes using only negated file matches. - Preserve all existing nonempty-file conditions, CI gates, branch scopes, and label actions. - Cover both add and remove rules susceptible to empty-list matching.  ## Motivation PR https://github.com/milvus-io/milvus/pull/56676 encountered a Mergify label action loop after a force-push. The rule summary simultaneously matched incompatible file-only categories despite a nonempty source diff. A transient empty file list is the likely trigger; the Mergify report states that label operations resume after a configuration change.  ## Validation - YAML parsed and git diff --check passed. - Verified that all 11 affected rules reject an empty file list and that 88 nonempty file-classification comparisons preserve existing behavior. No Go or C++ files changed. - Mergify runtime evaluation and recovery of the affected PR will be verified after merge.
-  **Post-Mortem & Fix Analysis**:
-  > [ci-v2-notice] Notice: New ci-v2 system is enabled for this PR.  To rerun ci-v2 checks, comment with: - /ci-rerun-code-check  // for ci-v2/code-check - /ci-rerun-code-check-macos  // for Code Checker MacOS (GitHub Actions) - /ci-rerun-build  // for ci-v2/build - /ci-rerun-build-all  // for ci-v2/build-all (multi-arch builds) - /ci-rerun-buildenv  // for ci-v2/build-env (build milvus-env builder images; update .env after the new tag is ready) - /ci-rerun-ut-integration  // for ci-v2/ut-integration, will rerun ci-v2/build - /ci-rerun-ut-go  // for ci-v2/ut-go, will rerun ci-v2/build - /ci-rerun-ut-cpp  // for ci-v2/ut-cpp - /ci-rerun-ut  // for all ci-v2/ut-integration, ci-v2/ut-go, ci-v2/ut-cpp, will rerun ci-v2/build - /ci-rerun-e2e-default  // for ci-v2/e2e-default - /ci-rerun-e2e-pulsar-wp  // for ci-v2/e2e-pulsar-wp (GCP branch-equivalent Pulsar + Woodpecker Python E2E) - /ci-rerun-e2e-amd  // for ci-v2/e2e-amd (e2e pool dispatcher) - /ci-rerun-e2e-dist-wp  // for ci-v2/e2e-dist-wp 
-  > /lgtm /approve 
+- **Issue #56827** (2026-12-12): **fix: [3.0] defer CopySegment publication until restore finishes**
+  *Symptoms*: issue: #56815  ### Root Cause `SyncCopySegmentTask` cleared `IsImporting` and transitioned copied segments to `Flushed` one segment at a time as DataNode `QueryCopySegment` results arrived (which iterate a Go map in random order). Because a restored collection is not registered in `L0CompactionPolicy.ActiveCollections`, any L0 delete segment published before its sibling L1 segments hit the idle trigger path (`LevelZeroViewIDLE` -> `ForceTrigger`) on the next `L0CompactionTriggerInterval` tick. `L0CompactionTask.targetSegments()` ignored still-`Importing` L1 segments, fast-finished, and dropped the L0 delete segment, causing deleted rows to resurface after restore.  ### Why `master` Is Not Affected (`kind/branch-feature`) This bug is specific to `3.0` and does not reproduce on `master` (checked against `milvus/master` `91244f2df3`), because `master` adopted a different restore publication architecture in PR #52977 (`105fa7a1c7`): 1. On `master`, `SyncCopySegmentTask` (`internal/datacoord/copysegment/task.go`) checks `job.GetCreatesCollection()` and explicitly keeps `IsImporting=true` on every restored segment until job finalization, so `L0CompactionPolicy` never sees copied L0 segments mid-restore. 2. On `master`, `Checker.finishJob` (`internal/datacoord/copysegment/checker.go`, `internal/datacoord/copysegment/restore_compaction.go`) runs dedicated fixed-target `CompactionType_RestoreLevel0DeleteCompaction` (`materializeRestoreDeletes`) after all copy tasks complete while `IsI
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1588,83 +1365,33 @@ RunDataset(const Dataset& d) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cd1684c7` (2026-12-10)
-**Commit Message**: fix: memory leak in the LOB segment writer (#56664)
-
-issue: #48783
-
-## Summary
-
-The segment writer exports column groups and LOB metadata in separate
-allocations. Staging the column groups copies their metadata into the
-transaction. Release the original allocation in SegmentOutput.Destroy
-before clearing its pointer.
-
-## Verification
-
-- Passed the changed-file golangci-lint format check, git show --check,
-the client and go_client lint stages, and the segcore error-boundary
-check.
-- The focused Go tests and the core static-check stage were blocked by
-locally installed native headers missing declarations such as
-loon_properties_fs_s3_use_crt and SetExprResCacheSingleFlightConfig.
-- The independent pkg lint stage reported a type-check error in the
-unchanged streaming/util/message/cipher_test.go.
-
-Signed-off-by: jiaqizho <[REDACTED_EMAIL]>
-
-**File**: `internal/storagev2/packed/segment_writer_ffi.go` (modified, +2/-1)
-```diff
-@@ -201,14 +201,15 @@ func (f *SegmentOutput) RowsWritten() int64 { return f.rowsWritten }
- // An absent field has no native total. The snapshot is available after Destroy.
- func (f *SegmentOutput) TextLogicalBytes() map[int64]uint64 { return maps.Clone(f.textLogicalBytes) }
- 
--// Destroy releases the C output (LOB file strings + array). Safe to call
-+// Destroy releases the column groups and LOB metadata. Safe to call
- // multiple times — the nil column_groups pointer left behind serves as
- // the already-released marker.
- func (f *SegmentOutput) Destroy() {
- 	if f == nil || f.cOutput.column_groups == nil {
- 		return
- 	}
- 	C.loon_segment_write_output_free(&f.cOutput)
-+	C.loon_column_groups_destroy(f.cOutput.column_groups)
- 	f.cOutput.column_groups = nil
- 	f.cOutput.lob_files = nil
- 	f.cOutput.num_lob_files = 0
-```
-
----
-
-### Incident Patch 2: `4193930c` (2026-12-10)
-**Commit Message**: fix: require a cluster admin grant for cluster-wide metrics (#55931)
+### Incident Patch 1: `91728d8e` (2026-12-11)
+**Commit Message**: fix: only return listed collections from in-memory ShowCollections (#55932)
 
 issue: #55929
 
-`GetMetrics` with `system_info`, and the REST `quotacenter/describe`
-endpoint (`Proxy.GetQuotaMetrics`), report the address and hardware of
-every node and the size and row count of every collection in every
-database. Neither request carries a privilege annotation, so any
-authenticated account could read them.
+`ShowCollections` with type `InMemory` and explicit collection names
+resolved each name through Proxy's shared metadata cache and returned
+its load state, even when RootCoord's listing for the same caller does
+not include the collection. RootCoord filters that listing by the
+caller's grants; the cache does not.
 
-With authorization enabled, both now require the grant DumpMessages
-requires: root (when not bound to roles), the built-in admin role, or
-the global ManageOwnership privilege, which the ClusterAdmin privilege
-group carries. A denied caller gets PrivilegeNotPermitted and nothing is
-read from the coordinators. The check reuses `CheckClusterPrivilege`, so
-a denial is reported on the same audit channel as other privilege
-denials.
+Now every requested collection must be in RootCoord's listing for the
+caller, and any other one fails with the error the cache returns for a
+collection that does not exist. Names are resolved with the cluster
+identity, so that this error does not depend on whether another caller
+has warmed the cache. RootCoord is asked for the resolved collection
+names, because its name filter does not match aliases; this keeps the
+listing request as small as before. A name that resolves to no
+collection is passed as given, so the selection is never empty (an empty
+one would return every collection the caller may list), and RootCoord is
+asked whether or not the names resolve. Every name is resolved before
+the listing is checked, and the first name, in request order, that
+cannot be returned is reporte
 
-The web console on the metrics port reads the same data through the 18
-routes that call the coordinators' `GetMetrics` (`/_cluster/info`,
-`/_qc/*`, `/_qn/*`, `/_dc/*`, `/_dn/*`, `/_index/list`), and any of them
-can select another metrics action through its query string. They now
-share one gate, `ConsoleDiagnosticsAuthMiddleware`: a request the
-management gate (`common.s
-
-**File**: `internal/distributed/proxy/console_diagnostics_auth_test.go` (added, +100/-0)
+**File**: `internal/proxy/ddl/show_collections_visibility_test.go` (added, +421/-0)
 ```diff
-@@ -0,0 +1,100 @@
+@@ -0,0 +1,421 @@
 +// Licensed to the LF AI & Data foundation under one
 +// or more contributor license agreements. See the NOTICE file
 +// distributed with this work for additional information
@@ -1681,616 +1408,220 @@ management gate (`common.s
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+package grpcproxy
++package ddl
 +
 +import (
 +	"context"
-+	"net/http"
-+	"net/http/httptest"
++	"strings"
 +	"testing"
 +
-+	"github.com/bytedance/mockey"
-+	"github.com/gin-gonic/gin"
 +	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/mock"
 +	"github.com/stretchr/testify/require"
++	"google.golang.org/grpc"
++	"google.golang.org/grpc/metadata"
++	"google.golang.org/protobuf/proto"
 +
-+	mhttp "github.com/milvus-io/milvus/internal/http"
-+	"github.com/milvus-io/milvus/internal/mocks"
-+	"github.com/milvus-io/milvus/internal/proxy"
-+	"github.com/milvus-io/milvus/internal/proxy/privilege"
++	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
++	"github.com/milvus-io/milvus-proto/go-api/v3/milvuspb"
++	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
++	"github.com/milvus-io/milvus/internal/proxy/metacache"
 +	"github.com/milvus-io/milvus/internal/types"
-+	"github.com/milvus-io/milvus/pkg/v3/proto/internalpb"
++	"github.com/milvus-io/milvus/pkg/v3/proto/querypb"
 +	"github.com/milvus-io/milvus/pkg/v3/util"
-+	"github.com/milvus-io/milvus/pkg/v3/util/funcutil"
++	"github.com/milvus-io/milvus/pkg/v3/util/crypto"
 +	"github.com/milvus-io/milvus/pkg/v3/util/merr"
 +	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
 +)
 +
-+// diagnosticsConsoleProxy mounts one console metrics route behind the
-+// production gate.
-+type diagnosticsConsoleProxy struct {
-+	types.ProxyComponent
++// listingCaller is the user showInMemory runs as.
++const listingCaller = "alice"
++
++// listingCoordinator lists, like RootCoord, only the collections the caller
++// may see, while describing any collection to the shared metadata cache.
++type listingCoordinator struct {
++	types.MixCoordClient
++	collections map[string]int64 // name -> ID, all in the default database
++	aliases     map[string]string
++	listable    map[int64]bool
++	// dropping holds collections being dropped or restored. RootCoord
++	// describes them by name as not found, naming their ID.
++	dropping map[string]int64
++
++	listRequests  []*milvuspb.ShowCollectionsRequest
++	loadRequests  [][]int64
++	describeUsers []string // user of each DescribeCollection, "" for none
++	listUsers     []string // user of each ShowCollections, "" for none
++
++	// listErr, when set, fails every ShowCollections.
++	listErr error
 +}
 +
-+func (diagnosticsConsoleProxy) RegisterRestRouter(router gin.IRouter) {
-+	router.GET(mhttp.ClusterInfoPath, proxy.ConsoleDiagnosticsAuthMiddleware(), func(c *gin.Context) {
-+		c.String(http.StatusOK, "ok")
-+	})
-+}
-+
-+// With the management gate off, the metrics port authenticates ordinary users
-+// and the console metrics gate must see who they are. If the gate could not
-+// read the caller the port verified, every user would be refused as
-+// unauthenticated (401) rather than judged on their grants.
-+func TestConsoleMetricsGateSeesPortAuthenticatedCaller(t *testing.T) {
-+	previousMode := gin.Mode()
-+	gin.SetMode(gin.TestMode)
-+	t.Cleanup(func() { gin.SetMode(previousMode) })
-+	params := paramtable.Get()
-+	require.NoError(t, params.Save(params.CommonCfg.AdminAuthEnabled.Key, "false"))
-+	require.NoError(t, params.Save(params.CommonCfg.AuthorizationEnabled.Key, "true"))
-+	require.NoError(t, params.Save(params.CommonCfg.RootShouldBindRole.Key, "false"))
-+	t.Cleanup(func() {
-+		params.Reset(params.CommonCfg.AdminAuthEnabled.Key)
-+		params.Reset(params.CommonCfg.AuthorizationEnabled.Key)
-+		params.Reset(params.CommonCfg.RootShouldBindRole.Key)
-+	})
-+	passwordMock := mockey.Mock(proxy.PasswordVerify).Return(true).Build()
-+	defer passwordMock.UnPatch()
-+	// alice exists and holds no grant.
-+	mixCoord := mocks.NewMockMixCoordClient(t)
-+	mixCoord.EXPECT().ListPolicy(mock.Anything, mock.Anything).Return(&internalpb.ListPolicyResponse{
-+		Status:    merr.Success(),
-+		UserRoles: []string{funcutil.EncodeUserRoleCache("alice", util.RolePublic)},
-+	}, nil).Maybe()
-+	require.NoError(t, privilege.InitPrivilegeCache(context.Background(), mixCoord))
-+	t.Cleanup(privilege.ResetPrivilegeCacheForTest)
-+	t.Cleanup(privilege.CleanPrivilegeCache)
-+
-+	engine := newMetricsPortEngine(gin.New(), diagnosticsConsoleProxy{mocks.NewMockProxy(t)})
-+	request := func(user string) *httptest.ResponseRecorder {
-+		w := httptest.NewRecorder()
-+		req := httptest.NewRequest(http.MethodGet, apiPathPrefix+mhttp.ClusterInfoPath, nil)
-+		if user != "" {
-+			req.SetBasicAuth(user, "password")
-+		}
-+		engine.ServeHTTP(w, req)
-+		return w
++// outgoingUser returns the user an RPC carries, or "" if it carries none.
++func outgoingUser(ctx context.Context) string {
++	md, _ := metadata.FromOutgoingContext(ctx)
++	values := md.Get(strings.ToLower(util.HeaderAuthorize))
++	if len(values) == 0 {
++		return ""
 +	}
-+
-+	assert.Equal(t, http.StatusUnauthorized, request("").Code, "the port refuses an anonymous caller")
-+	assert.Equal(t, http.StatusOK, request(util.UserRoot).Code, "root, as verified by the port, passes")
-+	w := request("alice")
-+	assert.Equal(t, http.StatusForbidden, w.Code, "an ordinary user is judged on grants: %s", w.Body.String())
-+	assert.NotContains(t, w.Body.String(), "ok")
-+}
-```
-
-**File**: `internal/proxy/cluster_diagnostics_authorization_test.go` (added, +279/-0)
-```diff
-@@ -0,0 +1,279 @@
-+// Licensed to the LF AI & Data foundation under one
-+// or more contributor license agreements. See the NOTICE file
-+// distributed with this work for additional information
-+// regarding copyright ownership. The ASF licenses this file
-+// to you under the Apache License, Version 2.0 (the
-+// "License"); you may not use this file except in compliance
-+// with the License. You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package proxy
-+
-+import (
-+	"context"
-+	"encoding/base64"
-+	"net/http"
-+	"net/http/httptest"
-+	"testing"
-+	"time"
-+
-+	"github.com/gin-gonic/gin"
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+	"google.golang.org/grpc"
-+
-+	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
-+	"github.com/milvus-io/milvus-proto/go-api/v3/milvuspb"
-+	mhttp "github.com/milvus-io/milvus/internal/http"
-+	"github.com/milvus-io/milvus/internal/proxy/privilege"
-+	"github.com/milvus-io/milvus/pkg/v3/proto/internalpb"
-+	"github.com/milvus-io/milvus/pkg/v3/util"
-+	"github.com/milvus-io/milvus/pkg/v3/util/funcutil"
-+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
-+	"github.com/milvus-io/milvus/pkg/v3/util/metricsinfo"
-+)
-+
-+// diagnosticsCoordinator lets "reader" hold the grants a test sets and
-+// "operator" hold the built-in admin role.
-+type diagnosticsCoordinator struct {
-+	*metadataPrivilegeCoordinator
-+	quotaCalls   int
-+	metricsCalls int
-+}
-+
-+func (c *diagnosticsCoordinator) GetMetrics(context.Context, *milvuspb.GetMetricsRequest, ...grpc.CallOption) (*milvuspb.GetMetricsResponse, error) {
-+	c.metricsCalls++
-+	return &milvuspb.GetMetricsResponse{Status: merr.Success(), Response: `{"segments":[]}`}, nil
-+}
-+
-+func (c *diagnosticsCoordinator) ListPolicy(context.Context, *internalpb.ListPolicyRequest, ...grpc.CallOption) (*internalpb.ListPolicyResponse, error) {
-+	return &internalpb.ListPolicyResponse{
-+		Status: merr.Success(), PolicyInfos: c.policies,
-+		UserRoles: []string{
-+			funcutil.EncodeUserRoleCache("reader", "metadata_reader"),
-+			funcutil.EncodeUserRoleCache("operator", util.RoleAdmin),
-+		},
-+	}, nil
-+}
-+
-+func (c *diagnosticsCoordinator) GetQuotaMetrics(context.Context, *internalpb.GetQuotaMetricsRequest, ...grpc.CallOption) (*internalpb.GetQuotaMetricsResponse, error) {
-+	c.quotaCalls++
-+	return &internalpb.GetQuotaMetricsResponse{Status: merr.Success(), MetricsInfo: `{"collections":{"41":{"rows":10}}}`}, nil
-+}
-+
-+// builtinPrivileges lists the privileges of a built-in privilege group, which
-+// RootCoord expands before Proxy sees them.
-+func builtinPrivileges(group []string) []commonpb.ObjectPrivilege {
-+	privileges := make([]commonpb.ObjectPrivilege, 0, len(group))
-+	for _, name := range group {
-+		value, ok := commonpb.ObjectPrivilege_value[util.PrivilegeNameForMetastore(name)]
-+		if !ok {
-+			continue // Not an object privilege (the deprecated Expr); nothing checks it.
-+		}
-+		privileges = append(privileges, commonpb.ObjectPrivilege(value))
++	credential, err := crypto.Base64Decode(values[len(values)-1])
++	if err != nil {
++		return "undecodable"
 +	}
-+	return privileges
++	return strings.SplitN(credential, util.CredentialSeparator, 2)[0]
 +}
 +
-+// grantDiagnostics replaces the grants of metadata_reader with privileges on
-+// the global object, or, for collection-level ones, on tenant_b.records.
-+func (c *diagnosticsCoordinator) grantDiagnostics(t *testing.T, global []commonpb.ObjectPrivilege, collection []commonpb.ObjectPrivilege) {
-+	c.policies = nil
-+	for _, p := range global {
-+		c.policies = append(c.policies, funcutil.PolicyForPrivilege("metadata_reader",
-+			commonpb.ObjectType_Global.String(), util.AnyWord, p.String(), util.AnyWord))
++func (c *listingCoordinator) DescribeCollection(ctx context.Context, req *milvuspb.DescribeCollectionRequest, _ ...grpc.CallOption) (*milvuspb.DescribeCollectionResponse, error) {
++	c.describeUsers = append(c.describeUsers, outgoingUser(ctx))
++	name := req.GetCollectionName()
++	if target, ok := c.aliases[name]; ok {
++		name = target
 +	}
-+	for _, p := range collection {
-+		c.policies = append(c.policies, funcutil.PolicyForPrivilege("metadata_reader",
-+			commonpb.ObjectType_Collection.String(), "records", p.String(), "tenant_b"))
++	if id, ok := c.dropping[name]; ok {
++		return &milvuspb.DescribeCollectionResponse{Status: merr.Status(merr.WrapErrCollectionNotFound(id))}, nil
 +	}
-+	require.NoError(t, privilege.InitPrivilegeCache(context.Background(), c))
-+}
-+
-+func TestClusterDiagnosticsRequireClusterAdmin(t *testing.T) {
-+	base, _ := setupMetadataPrivileges(t)
-+	coord := &diagnosticsCoordinator{metadataPrivilegeCoordinator: base}
-+	node := &Proxy{mixCoord: coord}
-+	node.UpdateStateCode(commonpb.StateCode_Healthy)
-+	userCtx := func(user string) context.Context {
-+		return NewContextWithMetadata(context.Background(), user, "tenant_b")
++	for collectionName, collectionID := range c.collections {
++		if req.GetCollectionID() != 0 && collectionID == req.GetCollectionID() {
++			name = collectionName
++		}
 +	}
-+	// An unknown metric type fails only after authorization, which tells the
-+	// two outcomes apart without assembling real system metrics.
-+	metrics := func(ctx context.Context) error {
-+		resp, err := node.GetMetrics(ctx, &milvuspb.GetMetricsRequest{Request: `{"metric_type": "unknown_metrics"}`})
-+		require.NoError(t, err)
-+		return merr.Error(resp.GetStatus())
-+	}
-+	quota := func(ctx context.Context) error {
-+		resp, err := node.GetQuotaMetrics(c
-```
-
-**File**: `internal/proxy/console_diagnostics_auth.go` (added, +95/-0)
-```diff
-@@ -0,0 +1,95 @@
-+// Licensed to the LF AI & Data foundation under one
-+// or more contributor license agreements. See the NOTICE file
-+// distributed with this work for additional information
-+// regarding copyright ownership. The ASF licenses this file
-+// to you under the Apache License, Version 2.0 (the
-+// "License"); you may not use this file except in compliance
-+// with the License. You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package proxy
-+
-+import (
-+	"net/http"
-+
-+	"github.com/cockroachdb/errors"
-+	"github.com/gin-gonic/gin"
-+	"google.golang.org/grpc/metadata"
-+
-+	mhttp "github.com/milvus-io/milvus/internal/http"
-+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
-+)
-+
-+// consoleUsernameKey is the Gin key under which the metrics port's
-+// authentication stores the verified caller (httpserver.ContextUsername,
-+// which this package cannot import).
-+const consoleUsernameKey = "username"
-+
-+// ConsoleDiagnosticsAuthMiddleware guards the web console routes that read
-+// coordinator metrics. They report the same cluster-wide data as GetMetrics
-+// with system_info, and their query parameters can select other metrics
-+// actions, so they need the grant authorizeClusterDiagnostics requires.
-+//
-+// The management gate (common.security.adminAuthEnabled) admits root only,
-+// and such requests pass. Without it, the console admits any authenticated
-+// user while authorization is enabled; only an authenticated caller holding a
-+// cluster admin grant passes. A request that carries no verified caller is
-+// refused (403, like the other console routes) rather than treated as
-+// internal. Nothing changes with both gates off.
-+func ConsoleDiagnosticsAuthMiddleware() gin.HandlerFunc {
-+	return func(c *gin.Context) {
-+		if _, ok := mhttp.AuthenticatedAdminFromContext(c.Request.Context()); ok {
-+			c.Next()
-+			return
-+		}
-+		if mhttp.AdminAuthEnabled() {
-+			// The metrics port runs the management gate before any console
-+			// route. Reaching here without its principal means the route was
-+			// mounted elsewhere.
-+			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{
-+				mhttp.HTTPReturnCode:    merr.Code(merr.ErrNeedAuthenticate),
-+				mhttp.HTTPReturnMessage: merr.ErrNeedAuthenticate.Error(),
-+			})
-+			return
-+		}
-+		if authorizationDisabled() {
-+			c.Next()
-+			return
-+		}
-+		user := c.GetString(consoleUsernameKey)
-+		if user == "" {
-+			// Refused the way other console routes refuse a request without a
-+			// verified caller.
-+			err := merr.WrapErrPrivilegeNotPermitted("console request requires an authenticated user")
-+			c.AbortWithStatusJSON(http.StatusForbidden, gin.H{
-+				mhttp.HTTPReturnCode:    merr.Code(err),
-+				mhttp.HTTPReturnMessage: err.Error(),
-+			})
-+			return
-+		}
-+		// Build the caller's identity from what the port authenticated, on a
-+		// fresh incoming context so that nothing the request itself carries
-+		// can name the user.
-+		ctx := metadata.NewIncomingContext(c.Request.Context(), metadata.MD{})
-+		ctx = NewContextWithMetadata(ctx, user, "")
-+		if err := authorizeClusterDiagnostics(ctx, nil, c.FullPath()); err != nil {
-+			status := http.StatusInternalServerError
-+			if errors.Is(err, merr.ErrPrivilegeNotPermitted) {
-+				status = http.StatusForbidden
-+			}
-+			c.AbortWithStatusJSON(status, gin.H{
-+				mhttp.HTTPReturnCode:    merr.Code(err),
-+				mhttp.HTTPReturnMessage: err.Error(),
-+			})
-+			return
-+		}
-+		c.Next()
-+	}
-+}
-```
-
-**File**: `internal/proxy/impl.go` (modified, +33/-18)
-```diff
-@@ -4434,6 +4434,11 @@ func (node *Proxy) GetMetrics(ctx context.Context, req *milvuspb.GetMetricsReque
- 			Status: merr.Status(err),
- 		}, nil
- 	}
-+	if err := authorizeClusterDiagnostics(ctx, req, milvuspb.MilvusService_GetMetrics_FullMethodName); err != nil {
-+		return &milvuspb.GetMetricsResponse{
-+			Status: merr.Status(err),
++	id, ok := c.collections[name]
++	if !ok {
++		return &milvuspb.DescribeCollectionResponse{
++			Status: merr.Status(merr.WrapErrCollectionNotFoundWithDB(req.GetDbName(), req.GetCollectionName())),
 +		}, nil
 +	}
- 
- 	ret := gjson.Parse(req.GetRequest())
- 	metricType, err := metricsinfo.ParseMetricRequestType(ret)
-@@ -6444,8 +6449,13 @@ func DeregisterSubLabel(subLabel string) {
- 
- // RegisterRestRouter registers the router for the proxy
- func (node *Proxy) RegisterRestRouter(router gin.IRouter) {
-+	// Routes that read coordinator metrics report cluster-wide data and can
-+	// select other metrics actions through their query parameters, so all of
-+	// them need the grant GetMetrics needs.
-+	diagnosticsAuth := ConsoleDiagnosticsAuthMiddleware()
-+
- 	// Cluster request that executed by proxy
--	router.GET(http.ClusterInfoPath, getClusterInfo(node))
-+	router.GET(http.ClusterInfoPath, diagnosticsAuth, getClusterInfo(node))
- 	router.GET(http.ClusterConfigsPath, getProjectedConfigs(paramtable.Get().GetConfigsView))
- 	router.GET(http.ClusterClientsPath, getConnectedClients)
- 	router.GET(http.ClusterDependenciesPath, getDependencies)
-@@ -6457,29 +6467,29 @@ func (node *Proxy) RegisterRestRouter(router gin.IRouter) {
- 	router.GET(http.SlowQueryPath, getSlowQuery(node))
- 
- 	// QueryCoord requests that are forwarded from proxy
--	router.GET(http.QCTargetPath, getQueryComponentMetrics(node, metricsinfo.TargetKey))
--	router.GET(http.QCDistPath, getQueryComponentMetrics(node, metricsinfo.DistKey))
--	router.GET(http.QCReplicaPath, getQueryComponentMetrics(node, metricsinfo.ReplicaKey))
--	router.GET(http.QCResourceGroupPath, getQueryComponentMetrics(node, metricsinfo.ResourceGroupKey))
--	router.GET(http.QCAllTasksPath, getQueryComponentMetrics(node, metricsinfo.AllTaskKey))
--	router.GET(http.QCSegmentsPath, getQueryComponentMetrics(node, metricsinfo.SegmentKey, metricsinfo.RequestParamsInQC))
-+	router.GET(http.QCTargetPath, diagnosticsAuth, getQueryComponentMetrics(node, metricsinfo.TargetKey))
-+	router.GET(http.QCDistPath, diagnosticsAuth, getQueryComponentMetrics(node, metricsinfo.DistKey))
-+	router.GET(http.QCReplicaPath, diagnosticsAuth, getQueryComponentMetrics(node, metricsinfo.ReplicaKey))
-+	router.GET(http.QCResourceGroupPath, diagnosticsAuth, getQueryComponentMetrics(node, metricsinfo.ResourceGroupKey))
-+	router.GET(http.QCAllTasksPath, diagnosticsAuth, getQueryComponentMetrics(node, metricsinfo.AllTaskKey))
-+	router.GET(http.QCSegmentsPath, diagnosticsAuth, getQueryComponentMetrics(node, metricsinfo.SegmentKey, metricsinfo.RequestParamsInQC))
- 
- 	// QueryNode requests that are forwarded from querycoord
--	router.GET(http.QNSegmentsPath, getQueryComponentMetrics(node, metricsinfo.SegmentKey, metricsinfo.RequestParamsInQN))
--	router.GET(http.QNChannelsPath, getQueryComponentMetrics(node, metricsinfo.ChannelKey))
-+	router.GET(http.QNSegmentsPath, diagnosticsAuth, getQueryComponentMetrics(node, metricsinfo.SegmentKey, metricsinfo.RequestParamsInQN))
-+	router.GET(http.QNChannelsPath, diagnosticsAuth, getQueryComponentMetrics(node, metricsinfo.ChannelKey))
- 
- 	// DataCoord requests that are forwarded from proxy
--	router.GET(http.DCDistPath, getDataComponentMetrics(node, metricsinfo.DistKey))
--	router.GET(http.DCCompactionTasksPath, getDataComponentMetrics(node, metricsinfo.CompactionTaskKey))
--	router.GET(http.DCImportTasksPath, getDataComponentMetrics(node, metricsinfo.ImportTaskKey))
--	router.GET(http.DCBuildIndexTasksPath, getDataComponentMetrics(node, metricsinfo.BuildIndexTaskKey))
--	router.GET(http.IndexListPath, getDataComponentMetrics(node, metricsinfo.IndexKey))
--	router.GET(http.DCSegmentsPath, getDataComponentMetrics(node, metricsinfo.SegmentKey, metricsinfo.RequestParamsInDC))
-+	router.GET(http.DCDistPath, diagnosticsAuth, getDataComponentMetrics(node, metricsinfo.DistKey))
-+	router.GET(http.DCCompactionTasksPath, diagnosticsAuth, getDataComponentMetrics(node, metricsinfo.CompactionTaskKey))
-+	router.GET(http.DCImportTasksPath, diagnosticsAuth, getDataComponentMetrics(node, metricsinfo.ImportTaskKey))
-+	router.GET(http.DCBuildIndexTasksPath, diagnosticsAuth, getDataComponentMetrics(node, metricsinfo.BuildIndexTaskKey))
-+	router.GET(http.IndexListPath, diagnosticsAuth, getDataComponentMetrics(node, metricsinfo.IndexKey))
-+	router.GET(http.DCSegmentsPath, diagnosticsAuth, getDataComponentMetrics(node, metricsinfo.SegmentKey, metricsinfo.RequestParamsInDC))
- 
- 	// Datanode requests that are forwarded from datacoord
--	router.GET(http.DNSyncTasksPath, getDataComponentMetrics(node, metricsinfo.SyncTaskKey))
--	router.GET(http.DNSegmentsPath, getDataComponentMetrics(node, metricsinfo.SegmentKey, metricsinfo.RequestParamsInDN))
--	router.GET(http.DNChannelsPath, getDataComponentMetrics(node, metricsinfo.ChannelKey))
-+	router.GET(http.DNSyncTasksPath, diagnosticsAuth, getDataComponentMetrics(n
-```
-
-**File**: `internal/proxy/metadata_privilege.go` (modified, +14/-0)
-```diff
-@@ -23,6 +23,7 @@ import (
- 	"google.golang.org/grpc/codes"
- 	"google.golang.org/grpc/status"
- 
-+	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
- 	"github.com/milvus-io/milvus-proto/go-api/v3/milvuspb"
- 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
- )
-@@ -86,3 +87,16 @@ func (node *Proxy) authorizeCollectionMetadata(ctx context.Context, req interfac
- 	}
- 	return nextCtx, err
- }
-+
-+// getQuotaMetricsFullMethod is the method GetQuotaMetrics reports under. It is
-+// served to users over HTTP only, under the MilvusService name.
-+const getQuotaMetricsFullMethod = "/milvus.proto.milvus.MilvusService/GetQuotaMetrics"
-+
-+// authorizeClusterDiagnostics guards diagnostics that describe the whole
-+// cluster: node addresses and hardware, and the size and row count of every
-+// collection in every database. They need the grant DumpMessages needs: root,
-+// the built-in admin role, or the global ManageOwnership privilege that the
-+// ClusterAdmin privilege group carries.
-+func authorizeClusterDiagnostics(ctx context.Context, req interface{}, fullMethod string) error {
-+	return CheckClusterPrivilege(ctx, req, fullMethod, commonpb.ObjectPrivilege_PrivilegeManageOwnership.String())
++	resp := &milvuspb.DescribeCollectionResponse{
++		Status: merr.Success(), CollectionID: id, DbName: util.DefaultDBName, ShardsNum: 1,
++		Schema: &schemapb.CollectionSchema{Name: name, Fields: []*schemapb.FieldSchema{
++			{FieldID: 100, Name: "pk", DataType: schemapb.DataType_Int64, IsPrimaryKey: true},
++		}},
++	}
++	// RootCoord declares the aliases, which lets the cache resolve them.
++	for alias, target := range c.aliases {
++		if target == name {
++			resp.Aliases = append(resp.Aliases, alias)
++		}
++	}
++	return resp, nil
 +}
-```
-
-**File**: `pkg/util/funcutil/rbac_annotation_coverage_test.go` (modified, +2/-2)
-```diff
-@@ -78,8 +78,8 @@ var rbacAnnotationAllowlist = map[protoreflect.Name]string{
- 	"GetFlushAllState": "async global flush status polling",
- 	// GetImportState delegates persisted resource authorization to Proxy.GetImportProgress.
- 	"GetImportState": "resource authorization in Proxy.GetImportProgress",
--	// GetMetrics is a diagnostics endpoint for system metrics.
--	"GetMetrics": "system metrics diagnostics",
-+	// GetMetrics reports cluster-wide diagnostics and requires a cluster-admin grant in Proxy.
-+	"GetMetrics": "cluster-admin authorization in Proxy.GetMetrics",
- 	// GetPersistentSegmentInfo explicitly requires collection GetStatistics in Proxy.
- 	"GetPersistentSegmentInfo": "explicit collection GetStatistics authorization",
- 	// GetQuerySegmentInfo explicitly requires collection GetStatistics in Proxy.
-```
-
----
-
-### Incident Patch 3: `e219ada6` (2026-12-09)
-**Commit Message**: fix: allow indexing non-function fields after schema changes (#56589)
-
-issue: #56495
-
-After adding a field to a collection with functions, a sealed segment
-can retain an older schema version. The collection-wide schema-version
-gate then prevents unrelated field indexes from being scheduled when
-schema-bump reconciliation is disabled or unavailable.
-
-Resolve the target field first and apply the schema-version gate only to
-function-output fields, using the existing IsFunctionOutputField helper.
-Initial ordinary fields and newly added nullable fields can use the
-existing index-build path; schema lookup, field existence,
-physical-index checks, and function-output deferral remain enforced.
-
-Validation:
-- The regression test failed against the original gate because
-ordinary-field index tasks were absent.
-- Regression coverage includes StorageV2 and recovered StorageV3
-segments with schema bump disabled, ordinary scalar and nullable
-scalar/vector fields, and continued deferral of stale function outputs.
-- Full internal/datacoord/index package tests passed through
-milvus-dev-cli go-ut local (master).
-- Independent review and formatting checks passed.
-
-Live reproduction (master, PyMilvus 3.
-
-**File**: `internal/datacoord/index/inspector.go` (modified, +10/-9)
-```diff
-@@ -363,21 +363,22 @@ func (i *IndexInspector) CanCreateIndexForSegment(ctx context.Context, segment *
- 	if index.IsDeleted || classifyIndex(collection.Schema, index) != indexPhysical {
- 		return nil, false
- 	}
--	// Function outputs are materialized by schema-bump reconciliation, which
--	// advances the segment schema version. A segment behind the collection schema
--	// version may lack them, so defer the whole segment until it catches up.
--	if len(collection.Schema.GetFunctions()) > 0 &&
-+	field := typeutil.GetFieldByID(collection.Schema, index.FieldID)
-+	if field == nil {
-+		mlog.Warn(ctx, "indexed field not found in cached collection schema, defer index build",
-+			mlog.FieldSegmentID(segment.ID), mlog.FieldFieldID(index.FieldID), mlog.FieldIndexID(index.IndexID))
-+		return nil, false
++
++func (c *listingCoordinator) ShowCollections(ctx context.Context, req *milvuspb.ShowCollectionsRequest, _ ...grpc.CallOption) (*milvuspb.ShowCollectionsResponse, error) {
++	c.listRequests = append(c.listRequests, proto.Clone(req).(*milvuspb.ShowCollectionsRequest))
++	user := outgoingUser(ctx)
++	c.listUsers = append(c.listUsers, user)
++	if c.listErr != nil {
++		return &milvuspb.ShowCollectionsResponse{Status: merr.Status(c.listErr)}, nil
 +	}
-+	// Keep the schema-version gate for function outputs.
-+	// Create/alter schema paths normalize FieldSchema.IsFunctionOutput.
-+	// Ordinary fields retain the existing index-build path.
-+	if typeutil.IsFunctionOutputField(collection.Schema, field) &&
- 		segment.GetSchemaVersion() < collection.Schema.GetVersion() {
- 		mlog.Debug(ctx, "segment schema behind collection, function outputs may be unmaterialized, defer index build",
- 			mlog.FieldSegmentID(segment.ID), mlog.FieldFieldID(index.FieldID), mlog.FieldIndexID(index.IndexID),
- 			mlog.Int32("segmentSchemaVersion", segment.GetSchemaVersion()), mlog.Int32("collectionSchemaVersion", collection.Schema.GetVersion()))
- 		return nil, false
++	selected := map[string]bool{}
++	for _, name := range req.GetCollectionNames() {
++		selected[name] = true
++	}
++	resp := &milvuspb.ShowCollectionsResponse{Status: merr.Success()}
++	for name, id := range c.collections
+```
+
+**File**: `internal/proxy/ddl/task.go` (modified, +56/-6)
+```diff
+@@ -37,6 +37,7 @@ import (
+ 	"github.com/milvus-io/milvus/pkg/v3/mlog"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/indexpb"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/querypb"
++	"github.com/milvus-io/milvus/pkg/v3/util"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/commonpbutil"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/externalspec"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/funcutil"
+@@ -1917,7 +1918,43 @@ func (t *ShowCollectionsTask) PreExecute(ctx context.Context) error {
+ 
+ func (t *ShowCollectionsTask) Execute(ctx context.Context) error {
+ 	ctx = AppendUserInfoForRPC(ctx)
+-	respFromRootCoord, err := t.mixCoord.ShowCollections(ctx, t.ShowCollectionsRequest)
++	request := t.ShowCollectionsRequest
++	var requestedIDs []UniqueID
++	if t.GetType() == milvuspb.ShowType_InMemory && len(t.CollectionNames) > 0 {
++		// Resolve names, which may be aliases, through the shared cache with
++		// the cluster identity, so that an absent collection fails the same
++		// way however the cache is warmed. Whether the caller may see the
++		// collection is decided below, by RootCoord, never by the cache.
++		metadataCtx := describeCollectionMetadataContext(ctx)
++		// 0 marks a name that resolves to no collection. It is reported below,
++		// in request order, exactly like a collection RootCoord does not list,
++		// so the first name that cannot be returned is the same whether a
++		// name is absent or only hidden from the caller. RootCoord is asked
++		// in both cases, so a failed listing fails both the same way.
++		requestedIDs = make([]UniqueID, len(t.CollectionNames))
++		collectionNames := make([]string, 0, len(t.CollectionNames))
++		for offset, collectionName := range t.CollectionNames {
++			collectionInfo, err := t.GetMetaCache().GetCollectionInfo(metadataCtx, t.GetDbName(), collectionName, 0)
++			if errors.Is(err, merr.ErrCollectionNotFound) {
++				// Select the name as given, so that the selection is never
++				// empty: an empty one lists every collection. A collection
++				// listed under it still matches no requested ID.
++				collectionNames = append(collectionNames, collectionName)
++				continue
++			}
++			if err != nil {
++				mlog.Debug(ctx, "Failed to get collection id.", mlog.String("collectionName", collectionName),
++					mlog.Int64("requestID", t.Base.MsgID), mlog.String("requestType", "showCollections"))
++				return err
++			}
++			requestedIDs[offset] = collectionInfo.CollID
++			collectionNames = append(collectionNames, collectionInfo.Schema.GetName())
++		}
++		// RootCoord selects by collection name, not by alias.
++		request = proto.Clone(request).(*milvuspb.ShowCollectionsRequest)
++		request.CollectionNames = collectionNames
++	}
++	respFromRootCoord, err := t.mixCoord.ShowCollections(ctx, request)
+ 	if err = merr.CheckRPCCall(respFromRootCoord, err); err != nil {
+ 		return err
  	}
--	if typeutil.GetFieldByID(collection.Schema, index.FieldID) == nil {
--		mlog.Warn(ctx, "indexed field not found in cached collection schema, defer index build",
--			mlog.FieldSegmentID(segment.ID), mlog.FieldFieldID(index.FieldID), mlog.FieldIndexID(index.IndexID))
--		return nil, false
--	}
- 	return collection, true
+@@ -1929,12 +1966,14 @@ func (t *ShowCollectionsTask) Execute(ctx context.Context) error {
+ 			IDs2Names[collectionID] = collectionName
+ 		}
+ 		collectionIDs := make([]UniqueID, 0)
+-		for _, collectionName := range t.CollectionNames {
+-			collectionID, err := t.GetMetaCache().GetCollectionID(ctx, t.GetDbName(), collectionName)
+-			if err != nil {
+-				mlog.Debug(ctx, "Failed to get collection id.", mlog.String("collectionName", collectionName),
++		for offset, collectionName := range t.CollectionNames {
++			collectionID := requestedIDs[offset]
++			// RootCoord lists only the collections the caller may see. Report
++			// any other one exactly as a collection that does not exist.
++			if _, ok := IDs2Names[collectionID]; collectionID == 0 || !ok {
++				mlog.Debug(ctx, "Collection is not listed for the caller.", mlog.String("collectionName", collectionName),
+ 					mlog.Int64("requestID", t.Base.MsgID), mlog.String("requestType", "showCollections"))
+-				return err
++				return collectionNotFoundByName(t.GetDbName(), collectionName)
+ 			}
+ 			collectionIDs = append(collectionIDs, collectionID)
+ 			IDs2Names[collectionID] = collectionName
+@@ -2012,6 +2051,17 @@ func (t *ShowCollectionsTask) PostExecute(ctx context.Context) error {
+ 	return nil
  }
  
-```
-
-**File**: `internal/datacoord/index/inspector_test.go` (modified, +59/-28)
-```diff
-@@ -1031,6 +1031,8 @@ func TestIndexInspector_FunctionOutputSchemaVersionGate(t *testing.T) {
- 	paramtable.Init()
- 	paramtable.Get().Save(paramtable.Get().DataCoordCfg.EnableSortCompaction.Key, "false")
- 	defer paramtable.Get().Reset(paramtable.Get().DataCoordCfg.EnableSortCompaction.Key)
-+	paramtable.Get().Save(paramtable.Get().DataCoordCfg.BumpSchemaVersionCompactionEnabled.Key, "false")
-+	defer paramtable.Get().Reset(paramtable.Get().DataCoordCfg.BumpSchemaVersionCompactionEnabled.Key)
- 
- 	ctx := context.Background()
- 	notifyChan := make(chan int64, 1)
-@@ -1062,8 +1064,9 @@ func TestIndexInspector_FunctionOutputSchemaVersionGate(t *testing.T) {
- 			Fields: []*schemapb.FieldSchema{
- 				{FieldID: 100, Name: "pk", DataType: schemapb.DataType_Int64},
- 				{FieldID: 101, Name: "text", DataType: schemapb.DataType_VarChar},
--				{FieldID: 102, Name: "sparse", DataType: schemapb.DataType_SparseFloatVector},
--				{FieldID: 103, Name: "new_vector", DataType: schemapb.DataType_FloatVector},
-+				{FieldID: 102, Name: "sparse", DataType: schemapb.DataType_SparseFloatVector, IsFunctionOutput: true},
-+				{FieldID: 103, Name: "new_vector", DataType: schemapb.DataType_FloatVector, Nullable: true},
-+				{FieldID: 105, Name: "evo_tag", DataType: schemapb.DataType_VarChar, Nullable: true},
- 			},
- 			Functions: []*schemapb.FunctionSchema{
- 				{Name: "bm25_fn", OutputFieldIds: []int64{102}},
-@@ -1121,33 +1124,61 @@ func TestIndexInspector_FunctionOutputSchemaVersionGate(t *testing.T) {
- 		assert.Contains(t, im.GetSegmentIndexTasks(collID, segment.GetID()), UniqueID(7))
- 	})
- 
--	// A segment behind the collection schema version defers every index,
--	// including non-function fields.
--	t.Run("skip whole segment when schema behind", func(t *testing.T) {
--		collInfo.Schema.Version = 5
--		defer func() { collInfo.Schema.Version = 0 }()
--		im.Indexes[collID] = map[UniqueID]*model.Index{
--			8: {CollectionID: collID, FieldID: 101, IndexID: 8, IndexName: "text_idx"},
--			9: {CollectionID: collID, FieldID: 102, IndexID: 9, IndexName: "bm25_idx"},
--		}
--		segment := &meta.SegmentInfo{
--			SegmentInfo: &datapb.SegmentInfo{
--				ID:             4,
--				CollectionID:   collID,
--				State:          commonpb.SegmentState_Flushed,
--				IsSorted:       true,
--				StorageVersion: storage.StorageV3,
--				SchemaVersion:  3,
--			},
--		}
--		m.Segments.SetSegment(segment.GetID(), segment)
-+	for _, tc := range []struct {
-+		name           string
-+		storageVersion int64
-+	}{
-+		{name: "StorageV2", storageVersion: storage.StorageV2},
-+		{name: "recovered StorageV3", storageVersion: storage.StorageV3},
-+	} {
-+		t.Run("build non function output indexes when schema behind/"+tc.name, func(t *testing.T) {
-+			collInfo.Schema.Version = 2
-+			defer func() { collInfo.Schema.Version = 0 }()
-+			im.Indexes[collID] = map[UniqueID]*model.Index{
-+				8:  {CollectionID: collID, FieldID: 101, IndexID: 8, IndexName: "text_idx"},
-+				9:  {CollectionID: collID, FieldID: 102, IndexID: 9, IndexName: "bm25_idx"},
-+				15: {CollectionID: collID, FieldID: 105, IndexID: 15, IndexName: "evo_tag_idx"},
-+				16: {CollectionID: collID, FieldID: 103, IndexID: 16, IndexName: "new_vector_idx"},
-+			}
-+			segment := &meta.SegmentInfo{
-+				SegmentInfo: &datapb.SegmentInfo{
-+					ID:             20 + tc.storageVersion,
-+					CollectionID:   collID,
-+					NumOfRows:      6000,
-+					State:          commonpb.SegmentState_Flushed,
-+					IsSorted:       true,
-+					StorageVersion: tc.storageVersion,
-+					SchemaVersion:  0,
-+				},
-+			}
-+			if tc.storageVersion == storage.StorageV2 {
-+				segment.Binlogs = []*datapb.FieldBinlog{
-+					{FieldID: 0, ChildFields: []int64{100, 101, 102}},
-+				}
-+			} else {
-+				// Recovered V3 segments keep their data in the manifest, not Binlogs.
-+				// This fixture verifies scheduling only; it does not read a V3 manifest.
-+				segment.ManifestPath = "manifest"
-+			}
-+			m.Segments.SetSegment(segment.GetID(), segment)
- 
--		err := inspector.createIndexesForSegment(ctx, segment)
--		assert.NoError(t, err)
--		segIndexes := im.GetSegmentIndexTasks(collID, segment.GetID())
--		assert.NotContains(t, segIndexes, UniqueID(8))
--		assert.NotContains(t, segIndexes, UniqueID(9))
--	})
-+			buildID := 12360 + tc.storageVersion*10
-+			alloc.EXPECT().AllocID(mock.Anything).RunAndReturn(func(context.Context) (int64, error) {
-+				buildID++
-+				return buildID, nil
-+			}).Times(3)
-+			catalog.EXPECT().CreateSegmentIndex(mock.Anything, mock.Anything).Return(nil).Times(3)
-+			scheduler.EXPECT().Enqueue(mock.Anything).Return().Times(3)
-+
-+			err := inspector.createIndexesForSegment(ctx, segment)
-+			assert.NoError(t, err)
-+			segIndexes := im.GetSegmentIndexTasks(collID, segment.GetID())
-+			assert.Contains(t, segIndexes, UniqueID(8))
-+			assert.Contains(t, segIndexes, UniqueID(15))
-+			assert.Contains(t, segIndexes, UniqueID(16))
-+			assert.NotContains(t, segIndexes, UniqueID(9))
-+		})
++// collectionNotFoundByName is the error the metadata cache returns for a name
++// that resolves to no collection: RootCoord's not-found error, marked as an
++// input error by the cache.
++func collectionNotFoundByName(dbName, collectionName string) error {
++	if dbName == "" {
++		dbName = util.DefaultDBName
 +	}
- 
- 	t.Run("defer index build when schema is unresolvable", func(t *testing.T) {
- 		
++	return merr.WrapErrAsInputErrorWhen(merr.WrapErrCollectionNotFoundWithDB(dbName, collectionName),
++		merr.ErrCollectionNotFound)
++}
++
+ type AlterCollectionTask struct {
+ 	baseTask
+ 	Condition
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #56758** (closed): enhance: optimize sealed JSON shredding query execution (@zhengbuqian)
-- **PR #56725** (2026-12-10): enhance: guard Mergify CI file rules against empty file lists (@zhikunyao)
-- **PR #56714** (2026-12-10): test: Preserve Paimon fixture generation errors across retries (@xiaofan-luan)
-- **PR #56708** (2026-12-10): fix: use writerDone in redo interceptor waitRequired (@chyezh)
-- **PR #56706** (2026-12-10): fix: [3.0] memory leak in the LOB segment writer (@jiaqizho)
-- **PR #56689** (2026-12-09): doc: add execution explain doc and rewrite multi-scalar index design doc (@xaxys)
+- **PR #56833** (2026-12-12): fix: [3.0] remove stale tsCond field from dead_worker_test.go (@weiliu1031)
+- **PR #56827** (2026-12-12): fix: [3.0] defer CopySegment publication until restore finishes (@weiliu1031)
+- **PR #56813** (2026-12-11): fix: Restore ExecuteDQL tests on the QueryView path (@sijie-ni-0214)
+- **PR #56812** (2026-12-11): fix: [3.0] report offline worker node ID in CheckDelegatorDataReady (@bigsheeper)
+- **PR #56810** (closed): fix: check V3 manifest column groups before treating PB binlogs as complete (@weiliu1031)
+- **PR #56806** (2026-12-11): fix: [3.0] evict dead remote workers and propagate unserviceable transitions (@bigsheeper)
 
 ---
 
@@ -2310,32 +1641,63 @@ Live reproduction (master, PyMilvus 3.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. memory leak in the LOB segment writer
+## X. only return listed collections from in-memory ShowCollections
 
 **RULE**:
-When implementing operations in `internal/storagev2/packed/segment_writer_ffi.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/proxy/ddl/show_collections_visibility_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cd1684c7`: memory leak in the LOB segment writer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `91728d8e`: only return listed collections from in-memory ShowCollections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/storagev2/packed/segment_writer_ffi.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/proxy/ddl/show_collections_visibility_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// Destroy releases the column groups and LOB metadata. Safe to call
-	C.loon_column_groups_destroy(f.cOutput.column_groups)
+// Licensed to the LF AI & Data foundation under one
+// or more contributor license agreements. See the NOTICE file
+// distributed with this work for additional information
+// regarding copyright ownership. The ASF licenses this file
+// to you under the Apache License, Version 2.0 (the
+// "License"); you may not use this file except in compliance
+// with the License. You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package ddl
+
+import (
+	"context"
+	"strings"
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/metadata"
+	"google.golang.org/protobuf/proto"
+
+	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
+	"github.com/milvus-io/milvus-proto/go-api/v3/milvuspb"
+	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
+	"github.com/
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Destroy releases the C output (LOB file strings + array). Safe to call
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cd1684c7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `91728d8e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

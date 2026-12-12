@@ -225,8 +225,8 @@
     "sourceUrl": "https://huggingface.co/FrancisRing/Prism",
     "sourceVersion": "hf-francisring-prism",
     "license": "Open-Source",
-    "contentHash": "17d3adb0bc36d1fe5e16344480495eb2fbc84ddf7db9ca49ec057579daadce5a",
-    "lastHarvestedAt": "2026-12-11T11:34:17.490Z",
+    "contentHash": "8785c616a4e944731cc6ddd2cedb5ffce04accc3b79a3ecf1c88c7571927821d",
+    "lastHarvestedAt": "2026-12-12T13:56:54.362Z",
     "learningId": "learn-huggingface-francisring-prism"
   },
   "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf": {
@@ -6673,10 +6673,10 @@
     "repository": "milvus-io/milvus",
     "platform": "github",
     "sourceUrl": "https://github.com/milvus-io/milvus",
-    "sourceVersion": "91244f2d",
+    "sourceVersion": "91728d8e",
     "license": "Apache-2.0",
-    "contentHash": "714ad1dbc9258d4a8bcd57aed45d87d5e5a46f2588993bee173e7360cdbe467d",
-    "lastHarvestedAt": "2026-12-11T13:31:01.808Z",
+    "contentHash": "6549072ad71da07b6f25de73df005b90ba5c503f7296970bedcb10a0fde8e894",
+    "lastHarvestedAt": "2026-12-12T13:55:29.470Z",
     "learningId": "learn-github-milvus-io-milvus"
   },
   "ynqa-jnv": {
@@ -7103,10 +7103,10 @@
     "repository": "pingcap/tidb",
     "platform": "github",
     "sourceUrl": "https://github.com/pingcap/tidb",
-    "sourceVersion": "fc2f9454",
+    "sourceVersion": "6f14eb09",
     "license": "Apache-2.0",
-    "contentHash": "db432342ffc0f31aa13ce0cbc119b08980acb416afc7dcc44d9712a14fcc2b2f",
-    "lastHarvestedAt": "2026-12-11T15:27:04.832Z",
+    "contentHash": "22afd9ac5bb6407af66894362f31ad272c6c41164bd74aa6f6d7ef1e7db996d9",
+    "lastHarvestedAt": "2026-12-12T13:55:25.820Z",
     "learningId": "learn-github-pingcap-tidb"
   },
   "neondatabase-neon": {

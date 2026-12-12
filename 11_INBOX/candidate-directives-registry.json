@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T13:45:05.925Z",
+  "last_updated": "2026-12-12T13:57:59.862Z",
   "directives": [
     {
       "id": "CD-001",
@@ -139109,6 +139109,70 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-3FC828-project-learning-record-full-spectrum-fo.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-91L5",
+      "directive_title": "push down beneficial virtual-column projections during ADD INDEX",
+      "source_repo": "pingcap/tidb",
+      "source_commit": "6f14eb09",
+      "staged_file": "11_INBOX/candidate-directives/CD-91L5-push-down-beneficial-virtual-column-projections-during-add-index.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-CC6U",
+      "directive_title": "only return listed collections from in-memory ShowCollections",
+      "source_repo": "milvus-io-milvus-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CC6U-only-return-listed-collections-from-in-memory-showcollections.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-C985",
+      "directive_title": "Dynamic Sparsity Routing Mask Normalization Invariant",
+      "source_repo": "hf-francisring-prism-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-C985-dynamic-sparsity-routing-mask-normalization-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-C986",
+      "directive_title": "Prefix-Conditioned Latent Noise Schedule Invariant",
+      "source_repo": "hf-francisring-prism-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-C986-prefix-conditioned-latent-noise-schedule-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-CB3I",
+      "directive_title": "ddl: push down beneficial virtual-column projections during ADD INDEX",
+      "source_repo": "pingcap-tidb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CB3I-ddl-push-down-beneficial-virtual-column-projections-during-add-index.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-2D54F6",
+      "directive_title": "only return listed collections from in-memory ShowCollections",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "milvus-io-milvus",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2D54F6-only-return-listed-collections-from-in-m.md",
       "staged_date": "2026-12-12"
     }
   ]

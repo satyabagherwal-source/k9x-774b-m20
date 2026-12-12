@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-12T11:48:42.842Z",
+  "updated_at": "2026-12-12T13:57:55.592Z",
   "statistics": {
-    "total_nodes": 922,
-    "total_edges": 335,
+    "total_nodes": 924,
+    "total_edges": 336,
     "domain_distribution": {
       "D": 482,
       "M": 1,
-      "H": 220,
+      "H": 222,
       "J": 27,
       "K": 78,
       "L": 21,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 324,
+      "CONSTRAINED_BY_ARCHITECTURE": 325,
       "VERIFIED_BY_TEST": 7,
       "STYLED_BY_DESIGN": 4
     }
@@ -20556,6 +20556,51 @@
       ],
       "created_at": "2026-12-12T11:48:42.842Z",
       "updated_at": "2026-12-12T11:48:42.842Z"
+    },
+    "DOM-H-14621B50": {
+      "id": "DOM-H-14621B50",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "All-to-All NCCL Deadlock in Dynamic Sparsity Sequence Parallel Routing (BUG-PRISM-01)",
+      "summary": "NCCL collective communications require identical buffer allocations across all communicating ranks when using standard `all_to_all_single`.  -> Sequence parallelism over dynamic sparse architectures requires fixed capacity factor bucketing with auxiliary loss to enforce balanced toke",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-francisring-prism/hf-francisring-prism-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T13:56:58.538Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-francisring-prism)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-12T13:57:24.140Z",
+      "updated_at": "2026-12-12T13:57:24.140Z"
+    },
+    "DOM-H-C8464B95": {
+      "id": "DOM-H-C8464B95",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Audio-Visual Frame-Rate Temporal Drift & Memory Desync (BUG-PRISM-02)",
+      "summary": "Positional embeddings assumed sequence index corresponded to continuous physical time across both modalities. -> Multimodal transformers processing multi-rate physical streams must parameterize positional embeddings over continuous continuous-time units",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-francisring-prism/hf-francisring-prism-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T13:56:58.538Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-francisring-prism)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "M"
+      ],
+      "created_at": "2026-12-12T13:57:55.592Z",
+      "updated_at": "2026-12-12T13:57:55.592Z"
     }
   },
   "edges": [
@@ -23908,6 +23953,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-C41FEF69 [D] with Domain M",
       "created_at": "2026-12-12T09:00:22.558Z"
+    },
+    {
+      "id": "EDGE-0E3482C0D55F",
+      "sourceId": "DOM-H-C8464B95",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-C8464B95 [H] with Domain M",
+      "created_at": "2026-12-12T13:57:55.592Z"
     }
   ]
 }

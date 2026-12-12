@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T13:44:50.356Z",
-  "total_cycles_completed": 17375,
-  "total_learnings_persisted": 17375,
-  "total_rules_promoted": 14831,
+  "last_updated": "2026-12-12T13:56:54.366Z",
+  "total_cycles_completed": 17378,
+  "total_learnings_persisted": 17378,
+  "total_rules_promoted": 14836,
   "history": [
-    {
-      "timestamp": "2026-12-11T21:44:41.300Z",
-      "repository": "matrixorigin/matrixone",
-      "learningId": "learn-github-matrixorigin-matrixone",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T22:00:48.822Z",
-      "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T22:01:00.522Z",
-      "repository": "PeerDB-io/peerdb",
-      "learningId": "learn-github-peerdb-io-peerdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T22:11:57.443Z",
       "repository": "google/electra-base-discriminator",
@@ -1403,6 +1382,27 @@
       "repository": "microsoft/FrogNano-4B-2609",
       "learningId": "learn-huggingface-microsoft-frognano-4b-2609",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T13:55:25.825Z",
+      "repository": "pingcap/tidb",
+      "learningId": "learn-github-pingcap-tidb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T13:55:29.475Z",
+      "repository": "milvus-io/milvus",
+      "learningId": "learn-github-milvus-io-milvus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T13:56:54.366Z",
+      "repository": "FrancisRing/Prism",
+      "learningId": "learn-huggingface-francisring-prism",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

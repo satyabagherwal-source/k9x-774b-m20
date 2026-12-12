@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T13:45:05.925Z",
+  "last_updated": "2026-12-12T13:58:00.471Z",
   "total_verified_learnings": 9298,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34642,
+  "total_items": 34657,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114182,10 +114182,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-technical-construction-intelligence-milvus-io-milvus-core-invar.md",
       "title": "Technical Construction Intelligence: milvus-io/milvus Core Invariants",
       "repository": "milvus-io/milvus",
-      "source_version": "58a85232",
-      "content_hash": "6408712f862c51651201204e4f8e0e685a5a94f37f78c7b501412eaa5ee14f0a",
+      "source_version": "91728d8e",
+      "content_hash": "e65e313a6da14f1606417e4db4c1da47c0c61396f1d25b80719865b5c41fc9e6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T10:08:08.676Z"
+      "persisted_at": "2026-12-12T13:55:29.991Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus",
@@ -114194,10 +114194,10 @@
       "relative_path": "08_VERIFICATION/milvus-io-milvus-verification-protocol-empirical-defect-shield-for-milvus-io-mil.md",
       "title": "Verification Protocol: Empirical Defect Shield for milvus-io/milvus",
       "repository": "milvus-io/milvus",
-      "source_version": "91244f2d",
-      "content_hash": "cd5a06a9b47f5d7728e9172dd949e2b063c6846ff73b7c96cec944c4357142ff",
+      "source_version": "91728d8e",
+      "content_hash": "86b49c4c5741304c8b85f3274f9ba3279486e590f2305be7d14524e93379f194",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T13:31:02.663Z"
+      "persisted_at": "2026-12-12T13:55:30.218Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l",
@@ -114219,9 +114219,9 @@
       "title": "Technical Construction Intelligence: milvus-io-milvus-learnings Core Invariants",
       "repository": "milvus-io-milvus-learnings",
       "source_version": "HEAD",
-      "content_hash": "19fa75b8bcd9179b806f6c2351bc3124913b56006b7d2dc4a7ad6d4115c1bf07",
+      "content_hash": "74cbc172f8b58e85b8f8fc875f1a655487e4e8934e288df01891bcb169148450",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T10:08:16.483Z"
+      "persisted_at": "2026-12-12T13:58:00.202Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus-learnings",
@@ -114231,9 +114231,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for milvus-io-milvus-learnings",
       "repository": "milvus-io-milvus-learnings",
       "source_version": "HEAD",
-      "content_hash": "e26bd64abaa4a2ee4207ce84975191944440ef3cd3aaa89a2b1bb729e3f57e49",
+      "content_hash": "98498243791fc3cb9f2588b996a2df0013c29b363d65b16ed78d3bfb74649072",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T13:31:09.519Z"
+      "persisted_at": "2026-12-12T13:58:00.471Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv",
@@ -224840,8 +224840,8 @@
       "slug": "pingcap-tidb",
       "platform": "github",
       "source_url": "https://github.com/pingcap/tidb",
-      "source_version": "fc2f9454",
-      "content_hash": "db432342ffc0f31aa13ce0cbc119b08980acb416afc7dcc44d9712a14fcc2b2f",
+      "source_version": "6f14eb09",
+      "content_hash": "22afd9ac5bb6407af66894362f31ad272c6c41164bd74aa6f6d7ef1e7db996d9",
       "dossier_path": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "promoted_rules": [
@@ -224974,6 +224974,11 @@
           "number": 13511,
           "title": "reject DEFAULT() and sequence functions in masking policies",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13700,
+          "title": "push down beneficial virtual-column projections during ADD INDEX",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224981,7 +224986,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T15:27:04.437Z",
+      "verified_at": "2026-12-12T13:55:25.498Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225023,10 +225028,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "repository": "pingcap/tidb",
-      "source_version": "51bb5e8e",
-      "content_hash": "3b03b8bcbdaf60e4d8473887f22f66280071b9e4da56ca3eedb9bcde19981534",
+      "source_version": "6f14eb09",
+      "content_hash": "38732a05d3866c7238a7cdec9a422c7b2c8402ecb15f206289ba4d1d5df80459",
       "domain_letter": "I",
-      "persisted_at": "2026-12-11T05:56:20.110Z"
+      "persisted_at": "2026-12-12T13:55:26.453Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb",
@@ -225035,10 +225040,10 @@
       "relative_path": "08_VERIFICATION/pingcap-tidb-verification-protocol-empirical-defect-shield-for-pingcap-tidb.md",
       "title": "Verification Protocol: Empirical Defect Shield for pingcap/tidb",
       "repository": "pingcap/tidb",
-      "source_version": "51bb5e8e",
-      "content_hash": "06ebf015fc39ec0f2ac06e44af83a2e272796658bb0e0ea73fa38b7ce501ed2d",
+      "source_version": "6f14eb09",
+      "content_hash": "62c209a070832477bf9e79d35d923706d097cd39c7579a9bb9d14222fafec387",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T05:56:20.382Z"
+      "persisted_at": "2026-12-12T13:55:26.763Z"
     },
     "rule-8415": {
       "learning_id": "rule-8415",
@@ -225110,9 +225115,9 @@
       "title": "Content & Information Intelligence: pingcap-tidb-learnings Core Invariants",
       "repository": "pingcap-tidb-learnings",
       "source_version": "HEAD",
-      "content_hash": "7929ef0d6c5bed62e2bab8abfda39cc2bd84474fe8f15aa02807afcc7e2e919e",
+      "content_hash": "cf0e94578b9a1c36566ab3ede8868357abbb1de5834c99765f7040725ee02552",
       "domain_letter": "I",
-      "persisted_at": "2026-12-11T15:27:16.908Z"
+      "persisted_at": "2026-12-12T13:57:58.787Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb-learnings",
@@ -225122,9 +225127,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pingcap-tidb-learnings",
       "repository": "pingcap-tidb-learnings",
       "source_version": "HEAD",
-      "content_hash": "35d2dbda28b27ff301baebbd109742c65b94ab5a65b1d761183c3db8c1db8238",
+      "content_hash": "40cb6b9ae3d147d25e3cd55c0b5b086c20533f9a982da4ac31777499a85d1cc7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T15:27:17.201Z"
+      "persisted_at": "2026-12-12T13:57:59.062Z"
     },
     "candidate_directive-deps-bump-lock-file": {
       "item_id": "candidate_directive-deps-bump-lock-file",
@@ -248799,16 +248804,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/FrancisRing/Prism",
       "source_version": "hf-francisring-prism",
-      "content_hash": "17d3adb0bc36d1fe5e16344480495eb2fbc84ddf7db9ca49ec057579daadce5a",
+      "content_hash": "8785c616a4e944731cc6ddd2cedb5ffce04accc3b79a3ecf1c88c7571927821d",
       "dossier_path": "07_PROJECT_LEARNING/hf-francisring-prism-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-francisring-prism-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 13702,
+          "title": "Dynamic Sparsity Routing Mask Normalization Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13703,
+          "title": "Sequence-Parallel Ring Communication Buffer Alignment Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13704,
+          "title": "Prefix-Conditioned Latent Noise Schedule Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T11:34:17.072Z",
+      "verified_at": "2026-12-12T13:56:54.030Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253122,8 +253143,8 @@
       "slug": "milvus-io-milvus",
       "platform": "github",
       "source_url": "https://github.com/milvus-io/milvus",
-      "source_version": "91244f2d",
-      "content_hash": "714ad1dbc9258d4a8bcd57aed45d87d5e5a46f2588993bee173e7360cdbe467d",
+      "source_version": "91728d8e",
+      "content_hash": "6549072ad71da07b6f25de73df005b90ba5c503f7296970bedcb10a0fde8e894",
       "dossier_path": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "promoted_rules": [
@@ -253266,6 +253287,11 @@
           "number": 13494,
           "title": "preserve Storage V3 segment stats across snapshot restore",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13701,
+          "title": "only return listed collections from in-memory ShowCollections",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -253273,7 +253299,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T13:31:01.481Z",
+      "verified_at": "2026-12-12T13:55:29.197Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -483687,6 +483713,196 @@
       "content_hash": "82d0ab9943d1069dc7ed28df89f6c170e267cef453582663fb4354d6ba0fbe2f",
       "domain_letter": "H",
       "persisted_at": "2026-12-12T13:32:39.457Z"
+    },
+    "rule-13700": {
+      "learning_id": "rule-13700",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13700,
+      "title": "push down beneficial virtual-column projections during ADD INDEX",
+      "source_url": "https://github.com/pingcap/tidb",
+      "source_version": "6f14eb09",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T13:55:25.498Z"
+    },
+    "candidate_directive-push-down-beneficial-virtual-column-projections-during-add-index": {
+      "item_id": "candidate_directive-push-down-beneficial-virtual-column-projections-during-add-index",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-91L5-push-down-beneficial-virtual-column-projections-during-add-index.md",
+      "title": "push down beneficial virtual-column projections during ADD INDEX",
+      "repository": "pingcap/tidb",
+      "source_version": "6f14eb09",
+      "content_hash": "74820ca1eb1997c96b4ea43e1fdb84753c6a468dc2d6d5e71633e9a4dddaebb3",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-12T13:55:26.154Z"
+    },
+    "rule-13701": {
+      "learning_id": "rule-13701",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13701,
+      "title": "only return listed collections from in-memory ShowCollections",
+      "source_url": "https://github.com/milvus-io/milvus",
+      "source_version": "91728d8e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T13:55:29.197Z"
+    },
+    "candidate_directive-only-return-listed-collections-from-in-memory-showcollections": {
+      "item_id": "candidate_directive-only-return-listed-collections-from-in-memory-showcollections",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CC6U-only-return-listed-collections-from-in-memory-showcollections.md",
+      "title": "only return listed collections from in-memory ShowCollections",
+      "repository": "milvus-io-milvus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "30bd7c79066d0b9c63bd8905430505834123ecbdffcefb666acd2db8747a0a35",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T13:57:59.862Z"
+    },
+    "rule-13702": {
+      "learning_id": "rule-13702",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13702,
+      "title": "Dynamic Sparsity Routing Mask Normalization Invariant",
+      "source_url": "https://huggingface.co/FrancisRing/Prism",
+      "source_version": "hf-francisring-prism",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T13:56:54.030Z"
+    },
+    "rule-13703": {
+      "learning_id": "rule-13703",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13703,
+      "title": "Sequence-Parallel Ring Communication Buffer Alignment Invariant",
+      "source_url": "https://huggingface.co/FrancisRing/Prism",
+      "source_version": "hf-francisring-prism",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T13:56:54.030Z"
+    },
+    "rule-13704": {
+      "learning_id": "rule-13704",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13704,
+      "title": "Prefix-Conditioned Latent Noise Schedule Invariant",
+      "source_url": "https://huggingface.co/FrancisRing/Prism",
+      "source_version": "hf-francisring-prism",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T13:56:54.030Z"
+    },
+    "domain_intelligence-design-intelligence-francisring-prism-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-francisring-prism-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-francisring-prism-design-intelligence-francisring-prism-core-invariants.md",
+      "title": "Design Intelligence: FrancisRing/Prism Core Invariants",
+      "repository": "FrancisRing/Prism",
+      "source_version": "hf-francisring-prism",
+      "content_hash": "f69fd99e281f54e6ed2e240d115acf6d1846d845820f21e8c07b936f10523858",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-12T13:56:54.977Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-francisring-prism": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-francisring-prism",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-francisring-prism-verification-protocol-empirical-defect-shield-for-francisri.md",
+      "title": "Verification Protocol: Empirical Defect Shield for FrancisRing/Prism",
+      "repository": "FrancisRing/Prism",
+      "source_version": "hf-francisring-prism",
+      "content_hash": "a0091ee204241f021941c825239f4734cfbb21311c5f5408ed3b82a56f257901",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T13:56:55.316Z"
+    },
+    "candidate_directive-dynamic-sparsity-routing-mask-normalization-invariant": {
+      "item_id": "candidate_directive-dynamic-sparsity-routing-mask-normalization-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C985-dynamic-sparsity-routing-mask-normalization-invariant.md",
+      "title": "Dynamic Sparsity Routing Mask Normalization Invariant",
+      "repository": "hf-francisring-prism-learnings",
+      "source_version": "HEAD",
+      "content_hash": "16b865e304094f5793066953888b21b0426cc6ed293040f1e34cc9c2f67cadbf",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T13:57:56.023Z"
+    },
+    "candidate_directive-sequence-parallel-ring-communication-buffer-alignment-invariant": {
+      "item_id": "candidate_directive-sequence-parallel-ring-communication-buffer-alignment-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C986-sequence-parallel-ring-communication-buffer-alignment-invariant.md",
+      "title": "Sequence-Parallel Ring Communication Buffer Alignment Invariant",
+      "repository": "hf-francisring-prism-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1e395749948395cdba2e83eeafc9aa2db75fa4d481cd212dd39c6705ef39417b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T13:57:56.359Z"
+    },
+    "candidate_directive-prefix-conditioned-latent-noise-schedule-invariant": {
+      "item_id": "candidate_directive-prefix-conditioned-latent-noise-schedule-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C986-prefix-conditioned-latent-noise-schedule-invariant.md",
+      "title": "Prefix-Conditioned Latent Noise Schedule Invariant",
+      "repository": "hf-francisring-prism-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f0a121629ed17131299e9db4b84ab1009800ecb9221e90cf4d4b0c68329fc006",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T13:57:56.645Z"
+    },
+    "domain_intelligence-design-intelligence-hf-francisring-prism-learnings-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-hf-francisring-prism-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-francisring-prism-learnings-design-intelligence-hf-francisring-prism-learning.md",
+      "title": "Design Intelligence: hf-francisring-prism-learnings Core Invariants",
+      "repository": "hf-francisring-prism-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ae8bd66d40ca333b4511bfe72f9ae36b53504d4639f4faeee833c41c05a687dd",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-12T13:57:56.930Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-francisring-prism-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-francisring-prism-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-francisring-prism-learnings-verification-protocol-empirical-defect-shield-for.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-francisring-prism-learnings",
+      "repository": "hf-francisring-prism-learnings",
+      "source_version": "HEAD",
+      "content_hash": "939f615fd68c60c8c082f1a86d1928d36957a4ba0acc5ec2a59233e292dcb12e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T13:57:57.256Z"
+    },
+    "candidate_directive-ddl-push-down-beneficial-virtual-column-projections-during-add-index": {
+      "item_id": "candidate_directive-ddl-push-down-beneficial-virtual-column-projections-during-add-index",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CB3I-ddl-push-down-beneficial-virtual-column-projections-during-add-index.md",
+      "title": "ddl: push down beneficial virtual-column projections during ADD INDEX",
+      "repository": "pingcap-tidb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3f3325399f493616fe6b03a8d14b52f68f52e4ce1429364cd3590e8bbae3d51a",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-12T13:57:58.465Z"
     }
   },
   "ai-builder-brain": {

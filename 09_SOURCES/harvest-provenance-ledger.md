@@ -18451,3 +18451,8 @@ Every entry in this ledger must capture:
 | `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `4d535fb5` | Multi-dimensional audit evidence | 2026-12-12T13:32:29.437Z |
 | `learn-github-crosspaste-crosspaste-desktop` | `https://github.com/CrossPaste/crosspaste-desktop` | `797b2758` | Multi-dimensional audit evidence | 2026-12-12T13:32:34.052Z |
 | `learn-huggingface-microsoft-frognano-4b-2609` | `https://huggingface.co/microsoft/FrogNano-4B-2609` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-12T13:44:50.350Z |
+| `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `6f14eb09` | Multi-dimensional audit evidence | 2026-12-12T13:55:25.820Z |
+| `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `91728d8e` | Multi-dimensional audit evidence | 2026-12-12T13:55:29.470Z |
+| `learn-huggingface-francisring-prism` | `https://huggingface.co/FrancisRing/Prism` | `hf-francis` | Multi-dimensional audit evidence | 2026-12-12T13:56:54.362Z |
+| `learn-dom-h-14621b50` | `project://hf-francisring-prism` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-francisring-prism-learnings.md` | 2026-12-12T13:57:24.144Z |
+| `learn-dom-h-c8464b95` | `project://hf-francisring-prism` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-francisring-prism-learnings.md` | 2026-12-12T13:57:55.595Z |
