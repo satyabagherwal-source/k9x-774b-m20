@@ -18428,3 +18428,5 @@
 | `CYCLE-20261212-CGYQ` | `2026-12-12T14:26:05.666Z` | `facebook/sam3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-sam3-learnings.md` | Yes (`6a2ce8ff...`) |
 | `CYCLE-20261212-VGJW` | `2026-12-12T14:40:51.596Z` | `AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings.md` | Yes (`7e43c662...`) |
 | `CYCLE-20261212-VIN7` | `2026-12-12T14:40:54.307Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13706` | Yes (`45eefb94...`) |
+| `CYCLE-20261212-93R1` | `2026-12-12T14:51:28.189Z` | `speridlabs/iris-3b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-speridlabs-iris-3b-learnings.md` | Yes (`64120586...`) |
+| `CYCLE-20261212-96SM` | `2026-12-12T14:51:32.134Z` | `biomejs/biome` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13707` | Yes (`b99f9321...`) |

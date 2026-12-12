@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/biomejs-biome-learnings.md`  
 > **Source**: github ([https://github.com/biomejs/biome](https://github.com/biomejs/biome))  
-> **Source Version**: `335213c8`  
+> **Source Version**: `522d2c6b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T06:51:04.509Z  
+> **Timestamp**: 2026-12-12T14:51:30.727Z  
 > **Learning ID**: `learn-github-biomejs-biome`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/biomejs-biome-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/biomejs/biome](https://github.com/biomejs/biome))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T06:51:04.502Z  
+> **Harvest Timestamp**: 2026-12-12T14:51:30.722Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A toolchain for web projects, aimed to provide functionalities to maintain them. Biome offers formatter and linter, usable via CLI and LSP.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 26422 stars
+- **Stars / Engagement**: 26423 stars
 
 ---
 
@@ -455,6 +455,19 @@ pub fn vender_prefix(prop: &str) -> &'static str {
     ""
 }
 
+/// Returns `prop` without its vendor prefix, matching the prefix case-insensitively for ASCII
+/// letters.
+pub fn strip_vendor_prefix_ignore_ascii_case(prop: &str) -> &str {
+    VENDOR_PREFIXES
+        .iter()
+        .find_map(|prefix| {
+            let head = prop.get(..prefix.len())?;
+            head.eq_ignore_ascii_case(prefix)
+                .then(|| &prop[prefix.len()..])
+        })
+        .unwrap_or(prop)
+}
+
 pub fn is_pseudo_elements(prop: &str) -> bool {
     LEVEL_ONE_AND_TWO_PSEUDO_ELEMENTS
         .binary_search(&prop)
@@ -514,26 +527,19 @@ pub fn vendor_prefixed(props: &str) -> bool {
 
 /// Check if the input string is a media feature name.
 pub fn is_media_feature_name(prop: &str) -> bool {
-    let input = prop.to_ascii_lowercase_cow();
-    let count = MEDIA_FEATURE_NAMES.binary_search(&input.as_ref());
-    if count.is_ok() {
+    if MEDIA_FEATURE_NAMES
+        .binary_search_by(|item| item.cmp_ignore_ascii_case(prop))
+        .is_ok()
+    {
         return true;
     }
-    let mut has_vendor_prefix = false;
-    for prefix in VENDOR_PREFIXES.iter() {
-        if input.starts_with(prefix) {
-            has_vendor_prefix = true;
-            break;
-        }
-    }
-    if has_vendor_prefix {
-        for feature_name in MEDIA_FEATURE_NAMES.iter() {
-            if input.ends_with(feature_name) {
-                return true;
-            }
-        }
-    }
-    false
+    let has_vendor_prefix = strip_vendor_prefix_ignore_ascii_case(prop).len() != prop.len();
+    has_vendor_prefix
+        && MEDIA_FEATURE_NAMES.iter().any(|feature_name| {
+            prop.len() >= feature_name.len()
+                && prop.as_bytes()[prop.len() - feature_name.len()..]
+                    .eq_ignore_ascii_case(feature_name.as_bytes())
+        })
 }
 
 pub fn get_longhand_sub_properties(shorthand_property: &str) -> &'static [&'static str] {
@@ -558,10 +564,13 @@ fn is_custom_element(prop: &str) -> bool {
 
 /// Check if the input string is a known type selector.
 pub fn is_known_type_selector(prop: &str) -> bool {
-    let input = prop.to_ascii_lowercase_cow();
-    HTML_TAGS.binary_search(&input.as_ref()).is_ok()
+    HTML_TAGS
+        .binary_search_by(|item| item.cmp_ignore_ascii_case(prop))
+        .is_ok()
         || SVG_TAGS.binary_search(&prop).is_ok()
-        || MATH_ML_TAGS.binary_search(&input.as_ref()).is_ok()
+        || MATH_ML_TAGS
+            .binary_search_by(|item| item.cmp_ignore_ascii_case(prop))
+            .is_ok()
         || is_custom_element(prop)
 }
 
@@ -690,35 +699,7 @@ const SCSS_BUILT_IN_FUNCTIONS: &[&str] = &[
     "keywords",
     "lab",
     "lch",
-    "length",
-    "lighten",
-    "lightness",
-    "list-separator",
-    "map-get",
-    "map-has-key",
-    "map-keys",
-    "map-merge",
-    "map-remove",
-    "map-values",
-    "max",
-    "min",
-    "mix",
-    "mixin-exists",
-    "nth",
-    "oklab",
-    "oklch",
-    "opacify",
-    "opacity",
-    "percentage",
-    "quote",
-    "random",
-    "red",
-    "rgb",
-    "rgba",
-    "round",
-    "saturate",
-    "saturation",
-    "scale-color",
+    "leng
 ```
 
 ### Core Architecture Module: `crates/biome_css_formatter/src/css/any/container_scroll_state_and_combinable_query.rs`
@@ -941,17 +922,17 @@ impl FormatNodeRule<CssContainerScrollStateInParens> for FormatCssContainerScrol
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13703** (2026-12-09): **fix: js ci formatting**
-  *Symptoms*: ## Summary  Some type union formatting has been changed with https://github.com/biomejs/biome/pull/13602, but CI still seems to fail on some unformatted code e.g. https://github.com/biomejs/biome/actions/runs/48417641405/job/148709987721  ## Test Plan  <!-- What demonstrates that your implementation is correct? -->  ## Docs  <!-- If you're submitting a new rule or action (or an option for them), the documentation is part of the code. Make sure rules and actions have example usages, and that all options are documented. -->  <!-- For other features, please submit a documentation PR to the `next` branch of our website: https://github.com/biomejs/website/. Link the PR here once it's ready. --> 
+- **Issue #13726** (2026-12-11): **fix(rage): fix rare panic when config enables a domain with no rules yet**
+  *Symptoms*: ## Summary Previously, if a config enabled a domain with no rules in it yet, it would panic. This fixes that.  implemented by Opus 5.5  ## Test Plan snapshots  ## Docs
   **Post-Mortem & Fix Analysis**:
-  > ### ⚠️ No Changeset found  Latest commit: ecd0ed9676aa479fd60b4760ef8a646fac1f10c4  Merging this PR will not cause a version bump for any packages. If these changes should not result in a new version, you're good to go. **If these changes should result in a version bump, you need to add a changeset.**  <details><summary>This PR includes no changesets</summary>    When changesets are added to this PR, you'll see the packages that this PR includes changesets for and the associated semver types  </details>  [Click here to learn what changesets are, and how to add one](https://changesets.dev/faq).  [Click here if you're a maintainer who wants to add a changeset to this PR](https://github.com/biomejs/biome/new/fix/formatting?filename=.changeset/gold-pans-mix.md&value=---%0A%22%40biomejs%2Fjs-api%22%3A%20patch%0A%22%40biomejs%2Fruntime%22%3A%20patch%0A---%0A%0Afix%3A%20CI%20formatting%0A)  
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13703?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  ### Walkthrough  <!-- code
+  > ### 🦋 Changeset detected  Latest commit: bfad106e9e3403c437d198fe50132fc8adca8ce9  **The changes in this PR will be included in the next version bump.**  <details><summary>This PR includes changesets to release 16 packages</summary>    | Name                          | Type  | | ----------------------------- | ----- | | @biomejs/biome                | Patch | | @biomejs/cli-android-arm64    | Patch | | @biomejs/cli-android-x64      | Patch | | @biomejs/cli-darwin-arm64     | Patch | | @biomejs/cli-darwin-x64       | Patch | | @biomejs/cli-linux-arm64-musl | Patch | | @biomejs/cli-linux-arm64      | Patch | | @biomejs/cli-linux-x64-musl   | Patch | | @biomejs/cli-linux-x64        | Patch | | @biomejs/cli-win32-arm64      | Patch | | @biomejs/cli-win32-x64        | Patch | | @biomejs/runtime              | Patch | | @biomejs/wasm-bundler         | Patch | | @biomejs/wasm-nodejs          | Patch | | @biomejs/wasm-web             | Patch | | @biomejs/backend-jsonrpc      | Patch |  </deta
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13726?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  ### Walkthrough  <!-- code
 
-- **Issue #13699** (2026-12-09): **chore: remove fuzz**
-  *Symptoms*: <!--   IMPORTANT!!   If you generated this PR with the help of any AI assistance, please disclose it in the PR.   https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md#ai-assistance-notice -->  <!-- 	Thanks for submitting a Pull Request! We appreciate you spending the time to work on these changes. 	Please provide enough information so that others can review your PR. 	Once created, your PR will be automatically labeled according to changed files. 	Learn more about contributing: https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md -->  ## Summary  We never used it.  <!-- Explain the **motivation** for making this change. What existing problem does the pull request solve?-->  <!-- Link any relevant issues if necessary or include a transcript of any Discord discussion. -->  <!-- If you create a user-facing change, please write a changeset: https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md#writing-a-changeset (your changeset is often a good starting point for this summary as well) -->  ## Test Plan  Green CI  <!-- What demonstrates that your implementation is correct? -->  ## Docs  <!-- If you're submitting a new rule or action (or an option for them), the documentation is part of the code. Make sure rules and actions have example usages, and that all options are documented. -->  <!-- For other features, please submit a documentation PR to the `next` branch of our website: https://github.com/biomejs/website/. Link the PR here once it's ready. --> 
+- **Issue #13725** (2026-12-12): **fix(lint/useObjectSpread): insert a semicolon to prevent ASI hazards in the fix**
+  *Symptoms*: ## Summary  Adds a semicolon when missing a semicolon would combine the statements under ASI.  This is how eslint fixes the problem: https://eslint.org/play/#eyJ0ZXh0IjoiY29uc3QgZiA9ICh4KSA9PiB4XG5jb25zdCByZXN1bHQgPSBmXG5PYmplY3QuYXNzaWduKHt9LCB7IGE6IDEgfSlcbmNvbnNvbGUubG9nKHR5cGVvZiByZXN1bHQpXG4iLCJvcHRpb25zIjp7InJ1bGVzIjp7InByZWZlci1vYmplY3Qtc3ByZWFkIjpbImVycm9yIl19LCJsYW5ndWFnZU9wdGlvbnMiOnsicGFyc2VyT3B0aW9ucyI6eyJlY21hRmVhdHVyZXMiOnt9fX19fQ==  fixes #13382  implemented by Opus 5.5  ## Test Plan snapshots  ## Docs
   **Post-Mortem & Fix Analysis**:
-  > ### ⚠️ No Changeset found  Latest commit: 5848cdad97de13921901cceb1156b8cfd8549c3d  Merging this PR will not cause a version bump for any packages. If these changes should not result in a new version, you're good to go. **If these changes should result in a version bump, you need to add a changeset.**  <details><summary>This PR includes no changesets</summary>    When changesets are added to this PR, you'll see the packages that this PR includes changesets for and the associated semver types  </details>  [Click here to learn what changesets are, and how to add one](https://changesets.dev/faq).  [Click here if you're a maintainer who wants to add a changeset to this PR](https://github.com/biomejs/biome/new/chore/move-old-fuzzer?filename=.changeset/goofy-boxes-melt.md&value=---%0A%0A---%0A%0Achore%3A%20remove%20fuzz%0A)  
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13699?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  ### Walkthrough  <!-- code
+  > ### 🦋 Changeset detected  Latest commit: df9372add013d4e7da695c6ca8fc55ea215a3175  **The changes in this PR will be included in the next version bump.**  <details><summary>This PR includes changesets to release 16 packages</summary>    | Name                          | Type  | | ----------------------------- | ----- | | @biomejs/biome                | Patch | | @biomejs/cli-android-arm64    | Patch | | @biomejs/cli-android-x64      | Patch | | @biomejs/cli-darwin-arm64     | Patch | | @biomejs/cli-darwin-x64       | Patch | | @biomejs/cli-linux-arm64-musl | Patch | | @biomejs/cli-linux-arm64      | Patch | | @biomejs/cli-linux-x64-musl   | Patch | | @biomejs/cli-linux-x64        | Patch | | @biomejs/cli-win32-arm64      | Patch | | @biomejs/cli-win32-x64        | Patch | | @biomejs/runtime              | Patch | | @biomejs/wasm-bundler         | Patch | | @biomejs/wasm-nodejs          | Patch | | @biomejs/wasm-web             | Patch | | @biomejs/backend-jsonrpc      | Patch |  </deta
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13725?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- walkthrough_start -->  ### Walkthrough  <!-- coderabbit_walkthrough_overview_removed -->  **Possibly related PRs** - [biomejs/biome#13705](https://github.com/biomejs/biome/pull/1370
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -968,812 +949,778 @@ impl FormatNodeRule<CssContainerScrollStateInParens> for FormatCssContainerScrol
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c466a624` (2026-12-09)
-**Commit Message**: fix: js ci formatting (#13703)
+### Incident Patch 1: `3cfa6a4a` (2026-12-11)
+**Commit Message**: fix(rage): fix rare panic when config enables a domain with no rules yet (#13726)
 
-**File**: `.agents/evals/lib/cases.ts` (modified, +1/-6)
-```diff
-@@ -71,12 +71,7 @@ export interface CaseDefinition {
- }
- 
- type Optional =
--	| "hasBody"
--	| "context"
--	| "setup"
--	| "change"
--	| "judges"
--	| "baselineFails";
-+	"hasBody" | "context" | "setup" | "change" | "judges" | "baselineFails";
- 
- /** A case with its optional fields filled in. */
- export interface EvalCase
-```
-
-**File**: `packages/@biomejs/js-api/src/index.ts` (modified, +1/-3)
-```diff
-@@ -15,9 +15,7 @@ import { BiomeCommon } from "./common";
- export type * from "./common";
- export { spanInBytesToSpanInCodeUnits } from "./common";
- export type Configuration =
--	| ConfigurationBundler
--	| ConfigurationNodejs
--	| ConfigurationWeb;
-+	ConfigurationBundler | ConfigurationNodejs | ConfigurationWeb;
- export type Diagnostic = DiagnosticBundler | DiagnosticNodeJs | DiagnosticWeb;
- 
- /**
-```
-
-**File**: `packages/@biomejs/js-api/src/wasm.ts` (modified, +1/-3)
-```diff
-@@ -74,9 +74,7 @@ interface FixFileParams {
- 	shouldFormat: boolean;
- }
- export type FixFileMode =
--	| "safeFixes"
--	| "safeAndUnsafeFixes"
--	| "applySuppressions";
-+	"safeFixes" | "safeAndUnsafeFixes" | "applySuppressions";
- interface FixFileResult {
- 	/**
- 	 * New source code for the file with all fixes applied
-```
-
-**File**: `packages/@biomejs/runtime/plugin.d.ts` (modified, +1/-4)
-```diff
-@@ -560,10 +560,7 @@ declare module "./js_ast" {
-  * `"multiLineComment"`.
-  */
- export type TriviaKind =
--	| "newline"
--	| "whitespace"
--	| "singleLineComment"
--	| "multiLineComment";
-+	"newline" | "whitespace" | "singleLineComment" | "multiLineComment";
- 
- /**
-  * A piece of whitespace, a line break, or a comment.
-```
-
-**File**: `packages/@biomejs/runtime/semantic.d.ts` (modified, +1/-3)
-```diff
-@@ -11,9 +11,7 @@ import type {
- 
- /** Identifier nodes that refer to a binding or an external name. */
- export type AnyJsIdentifierReference =
--	| JsReferenceIdentifier
--	| JsIdentifierAssignment
--	| JsxReferenceIdentifier;
-+	JsReferenceIdentifier | JsIdentifierAssignment | JsxReferenceIdentifier;
- 
- /** Identifier nodes that introduce bindings. */
- export type AnyJsIdentifierBinding =
-```
-
----
-
-### Incident Patch 2: `0d6408f1` (2026-12-09)
-**Commit Message**: fix(lint): skip innerText method calls (#13652)
-
-**File**: `.changeset/playwright-inner-text-calls.md` (added, +5/-0)
+**File**: `.changeset/empty-domains-rage.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +"@biomejs/biome": patch
 +---
 +
-+Fixed [#13645](https://github.com/biomejs/biome/issues/13645): [`useDomNodeTextContent`](https://biomejs.dev/linter/rules/use-dom-node-text-content/) no longer reports calls to an `innerText` method, such as Playwright's `locator.innerText()`.
++Fixed a rare panic in `biome rage --linter` when the configuration enabled a linter domain that has no rules.
 ```
 
-**File**: `crates/biome_js_analyze/src/lint/performance/use_dom_node_text_content.rs` (modified, +17/-8)
+**File**: `crates/biome_configuration/src/generated/domain_selector.rs` (modified, +1/-1)
 ```diff
-@@ -1,20 +1,21 @@
--use biome_diagnostics::Severity;
+@@ -439,7 +439,7 @@ impl DomainSelector {
+             "turborepo" => TURBOREPO_FILTERS.clone(),
+             "types" => TYPES_FILTERS.clone(),
+             "vue" => VUE_FILTERS.clone(),
+-            _ => unreachable!("DomainFilter::as_rule_filters: domain {} not found", self.0),
++            _ => Vec::new(),
+         }
+     }
+     pub fn match_rule<R>(&self) -> bool
+```
+
+**File**: `xtask/codegen/src/generate_configuration.rs` (modified, +3/-4)
+```diff
+@@ -1088,6 +1088,8 @@ fn generate_for_domains(
+         });
+     }
+ 
++    // `domains` only contains domains that at least one rule declares, so a
++    // valid `RuleDomain` without rules falls through to the `_` arms.
+     let stream = quote! {
+         use std::sync::LazyLock;
+         use crate::analyzer::DomainSelector;
+@@ -1099,10 +1101,7 @@ fn generate_for_domains(
+             pub fn as_rule_filters(&self) -> Vec<RuleFilter<'static>> {
+                 match self.0 {
+                     #( #as_rule_filters_arms ),*,
+-                    _ => unreachable!(
+-                        "DomainFilter::as_rule_filters: domain {} not found",
+-                        self.0
+-                    )
++                    _ => Vec::new(),
+                 }
+             }
+ 
+```
+
+---
+
+### Incident Patch 2: `ea4a8a5b` (2026-12-12)
+**Commit Message**: fix(lint/useObjectSpread): insert a semicolon to prevent ASI hazards in the fix (#13725)
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `.changeset/fix-use-object-spread-asi.md` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
++---
++"@biomejs/biome": patch
++---
++
++Fixed [#13382](https://github.com/biomejs/biome/issues/13382): the fix of [`useObjectSpread`](https://biomejs.dev/linter/rules/use-object-spread/) no longer turns the end of the previous statement into a function call. The fix now adds a `;` when the previous statement doesn't end with one.
++
++```diff
++  const result = f
++- Object.assign({}, { a: 1 })
+++ ;({ a: 1 })
++```
+```
+
+**File**: `crates/biome_js_analyze/src/lint/style/use_object_spread.rs` (modified, +19/-8)
+```diff
+@@ -1,4 +1,5 @@
+ use crate::JsRuleAction;
++use crate::ast_utils::{replace_with_preceding_semicolon, starts_unterminated_statement};
+ use crate::services::semantic::Semantic;
  use biome_analyze::{
-     FixKind, Rule, RuleDiagnostic, RuleSource, context::RuleContext, declare_lint_rule,
-     options::PreferredQuote,
- };
- use biome_console::markup;
-+use biome_diagnostics::Severity;
+     FixKind, Rule, RuleAction, RuleDiagnostic, RuleSource, context::RuleContext, declare_lint_rule,
+@@ -7,7 +8,7 @@ use biome_console::markup;
  use biome_js_factory::make;
- use biome_js_semantic::SemanticModel;
  use biome_js_syntax::{
-     AnyJsAssignment, AnyJsBindingPattern, AnyJsExpression, AnyJsLiteralExpression,
-     AnyJsMemberExpression, AnyJsObjectBindingPatternMember, AnyTsType, JsAssignmentExpression,
--    JsFormalParameter, JsLanguage, JsObjectBindingPattern, JsObjectBindingPatternProperty,
--    JsObjectBindingPatternShorthandProperty, JsSyntaxKind, JsSyntaxNode, JsVariableDeclarator, T,
--    TsArrayType, TsBigintLiteralType, TsBigintType, TsBooleanLiteralType, TsBooleanType,
--    TsConstructorType, TsFunctionType, TsNullLiteralType, TsNumberLiteralType, TsNumberType,
--    TsObjectType, TsStringLiteralType, TsStringType, TsSymbolType, TsTemplateLiteralType,
--    TsTupleType, TsTypeAnnotation, TsUndefinedType, inner_string_text,
-+    JsCallExpression, JsFormalParameter, JsLanguage, JsObjectBindingPattern,
-+    JsObjectBindingPatternProperty, JsObjectBindingPatternShorthandProperty, JsSyntaxKind,
-+    JsSyntaxNode, JsVariableDeclarator, T, TsArrayType, TsBigintLiteralType, TsBigintType,
-+    TsBooleanLiteralType, TsBooleanType, TsConstructorType, TsFunctionType, TsNullLiteralType,
-+    TsNumberLiteralType, TsNumberType, TsObjectType, TsStringLiteralType, TsStringType,
-+    TsSymbolType, TsTemplateLiteralType, TsTupleType, TsTypeAnnotation, TsUndefinedType,
-+    inner_string_text,
+     AnyJsCallArgument, AnyJsExpression, AnyJsObjectMember, JsCallArgumentList, JsCallExpression,
+-    JsLanguage, JsSyntaxKind, T, global_identifier,
++    JsExpressionStatement, JsLanguage, JsSyntaxKind, T, global_identifier,
  };
- use biome_rowan::{
-     AstNode, AstSeparatedList, BatchMutationExt, SyntaxKindSet, TextRange, declare_node_union,
-@@ -198,7 +199,15 @@ impl Rule for UseDomNodeTextContent {
- impl AnyUseDomNodeTextContentQuery {
-     fn run(&self) -> Option<TextRange> {
-         match self {
--            Self::AnyJsMemberExpression(node) => inner_text_member_expression_range(node),
-+            Self::AnyJsMemberExpression(node) => {
-+                let range = inner_text_member_expression_range(node)?;
-+                let expression = AnyJsExpression::cast_ref(node.syntax())?.outer_expression()?;
-+                let is_callee = expression.parent::<JsCallExpression>().is_some_and(|call| {
-+                    call.callee()
-+                        .is_ok_and(|callee| callee.syntax() == expression.syntax())
-+                });
-+                (!is_callee).then_some(range)
-+            }
-             Self::JsAssignmentExpression(node) => inner_text_assignment_range(node),
-             Self::JsObjectBindingPatternProperty(node) => inner_text_binding_property_range(node),
-             Self::JsObjectBindingPatternShorthandProperty(node) => {
+ use biome_rowan::{AstNode, AstSeparatedList, BatchMutationExt, TextRange};
+ use biome_rule_options::use_object_spread::UseObjectSpreadOptions;
+@@ -172,16 +173,26 @@ impl Rule for UseObjectSpread {
+             make::token(T!['}']),
+         );
+ 
+-        mutation.replace_node(
+-            AnyJsExpression::JsCallExpression(ctx.query().clone()),
+-            // Wrap into parens in case we are in a statement expression or arrow function body.
+-            // Formatter should be able to remove unnecessary parens.
++        let call = AnyJsExpression::JsCallExpression(ctx.query().clone());
++        // Wrap into parens in case we are in a statement expression or arrow function body.
++        // Formatter should be able to remove unnecessary parens.
++        let replacement =
+             AnyJsExpression::JsParenthesizedExpression(make::js_parenthesized_expression(
+                 make::token(T!['(']),
+-                AnyJsExpression::JsObjectExpression(result_object.clone()),
++                AnyJsExpression::JsObjectExpression(result_object),
+                 make::token(T![')']),
+-            )),
+-        );
++            ));
++
++        if starts_unterminated_statement(&call) {
++            // `foo` followed by `({ ...bar })` on the next line would call `foo`.
++            let statement = call
++                .syntax()
++                .ancestors()
++                .find_map(JsExpressionStatement::cast)?;
++            replace_with_preceding_semicolon(&mut mutation, &statement, &call, replacement)?;
++        } else {
++            mutation.replace_node(call, replacement);
++        }
+ 
+         Some(JsRuleAction::new(
+             ctx.metadata().action_category(ctx.category(), ctx.group()),
 ```
 
-**File**: `crates/biome_js_analyze/tests/specs/performance/useDomNodeTextContent/invalidInnerTextInArguments.ts` (added, +5/-0)
+**File**: `crates/biome_js_analyze/tests/specs/style/useObjectSpread/invalidAsi.js` (added, +40/-0)
 ```diff
-@@ -0,0 +1,5 @@
-+/* should generate diagnostics */
-+export function updateText(node: HTMLElement) {
-+    console.log((node.innerText));
-+    node.innerText = "Biome";
+@@ -0,0 +1,40 @@
++// should generate diagnostics
++"use strict"
++Object.assign({}, afterDirective)
++
++const f = (x) => x
++const result = f
++Object.assign({}, { a: 1 });
++
++const fn = function () {}
++globalThis.Object.assign({}, afterFunctionExpression)
++
++foo
++// comment
++Object.assign({}, afterComment)
++
++foo
++Object.assign({}, memberObject).bar()
++
++foo
++Object.assign({}, sequence), 2
++
++if (cond) foo
++Object.assign({}, afterUnbracedIf)
++
++function nested() {
++	foo
++	Object.assign({}, insideFunction)
++}
++
++foo
++Object.assign({}, trailingComment) // comment
++
++foo /* multiline
++*/ Object.assign({}, afterMultilineComment)
++
++switch (value) {
++	case 1:
++		foo
++		Object.assign({}, insideCase)
 +}
 ```
 
-**File**: `crates/biome_js_analyze/tests/specs/performance/useDomNodeTextContent/invalidInnerTextInArguments.ts.snap` (added, +70/-0)
+**File**: `crates/biome_js_analyze/tests/specs/style/useObjectSpread/invalidAsi.js.snap` (added, +329/-0)
 ```diff
-@@ -0,0 +1,70 @@
+@@ -0,0 +1,329 @@
 +---
 +source: crates/biome_js_analyze/tests/spec_tests.rs
-+expression: invalidInnerTextInArguments.ts
++expression: invalidAsi.js
 +---
 +# Input
-+```ts
-+/* should generate diagnostics */
-+export function updateText(node: HTMLElement) {
-+    console.log((node.innerText));
-+    node.innerText = "Biome";
++```js
++// should generate diagnostics
++"use strict"
++Object.assign({}, afterDirective)
++
++const f = (x) => x
++const result = f
++Object.assign({}, { a: 1 });
++
++const fn = function () {}
++globalThis.Object.assign({}, afterFunctionExpression)
++
++foo
++// comment
++Object.assign({}, afterComment)
++
++foo
++Object.assign({}, memberObject).bar()
++
++foo
++Object.assign({}, sequence), 2
++
++if (cond) foo
++Object.assign({}, afterUnbracedIf)
++
++function nested() {
++	foo
++	Object.assign({}, insideFunction)
++}
++
++foo
++Object.assign({}, trailingComment) // comment
++
++foo /* multiline
++*/ Object.assign({}, afterMultilineComment)
++
++switch (value) {
++	case 1:
++		foo
++		Object.assign({}, insideCase)
 +}
 +
 +```
 +
 +# Diagnostics
 +```
-+invalidInnerTextInArguments.ts:3:23 lint/performance/useDomNodeTextContent  FIXABLE  ━━━━━━━━━━━━━━━
++invalidAsi.js:3:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 +
-+  ! innerText is not recommended for reading DOM node text.
++  i Use object spread instead of Object.assign.
 +  
-+    1 │ /* should generate diagnostics */
-+    2 │ export function updateText(node: HTMLElement) {
-+  > 3 │     console.log((node.innerText));
-+      │                       ^^^^^^^^^
-+    4 │     node.innerText = "Biome";
-+    5 │ }
++    1 │ // should generate diagnostics
++    2 │ "use strict"
++  > 3 │ Object.assign({}, afterDirective)
++      │ ^^^^^^^^^^^^^
++    4 │ 
++    5 │ const f = (x) => x
 +  
-+  i innerText depends on rendered layout and CSS, so it can be slower and produce different results from the DOM tree's text content.
++  i Object spread syntax is more concise, readable, and performs better than Object.assign.
 +  
-+  i Use textContent when you want the node's text without rendered-text behavior.
++  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
 +  
-+  i Unsafe fix: Use textContent instead.
-+  
-+    1 1 │   /* should generate diagnostics */
-+    2 2 │   export function updateText(node: HTMLElement) {
-+    3   │ - ····console.log((node.innerText));
-+      3 │ + ····console.log((node.textContent));
-+    4 4 │       node.innerText = "Biome";
-+    5 5 │   }
++     1  1 │   // should generate diagnostics
++     2  2 │   "use strict"
++     3    │ - Object.assign({},·afterDirective)
++        3 │ + ;({...afterDirective,})
++     4  4 │   
++     5  5 │   const f = (x) => x
 +  
 +
 +```
 +
 +```
-+invalidInnerTextInArguments.ts:4:10 lint/performance/useDomNodeTextContent  FIXABLE  ━━━━━━━━━━━━━━━
++invalidAsi.js:7:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 +
-+  ! innerText is not recommended for reading DOM node text.
++  i Use object spread instead of Object.assign.
 +  
-+    2 │ export function updateText(node: HTMLElement) {
-+    3 │     console.log((node.innerText));
-+  > 4 │     node.innerText = "Biome";
-+      │          ^^^^^^^^^
-+    5 │ }
-+    6 │ 
++    5 │ const f = (x) => x
++    6 │ const result = f
++  > 7 │ Object.assign({}, { a: 1 });
++      │ ^^^^^^^^^^^^^
++    8 │ 
++    9 │ const fn = function () {}
 +  
-+  i innerText depends on rendered layout and CSS, so it can be slower and produce different results from the DOM tree's text content.
++  i Object spread syntax is more concise, readable, and performs better than Object.assign.
 +  
-+  i Use textContent when you want the node's text without rendered-text behavior.
++  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
 +  
-+  i Unsafe fix: Use textContent instead.
-+  
-+    2 2 │   export function updateText(node: HTMLElement) {
-+    3 3 │       console.log((node.innerText));
-+    4   │ - ····node.innerText·=·"Biome";
-+      4 │ + ····node.textContent·=·"Biome";
-+    5 5 │   }
-+    6 6 │   
++     5  5 │   const f = (x) => x
++     6  6 │   const result = f
++     7    │ - Object.assign({},·{·a:·1·});
++        7 │ + ;({a:·1·,});
++     8  8 │   
++     9  9 │   const fn = function () {}
 +  
 +
 +```
++
++```
++invalidAsi.js:10:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i Use object spread instead of Object.assign.
++  
++     9 │ const fn = function () {}
++  > 10 │ globalThis.Object.assign({}, afterFunctionExpression)
++       │ ^^^^^^^^^^^^^^^^^^^^^^^^
++    11 │ 
++    12 │ foo
++  
++  i Object spread syntax is more concise, readable, and performs better than Object.assign.
++  
++  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
++  
++     8  8 │   
++     9  9 │   const fn = function () {}
++    10    │ - globalThis.Object.assign({},·afterFunctionExpression)
++       10 │ + ;({...afterFunctionExpression,})
++    11 11 │   
++    12 12 │   foo
++  
++
++```
++
++```
++invalidAsi.js:14:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i Use object spread instead of Object.assign.
++  
++    12 │ foo
++    13 │ // comment
++  > 14 │ Object.assign({}, afterComment)
++       │ ^^^^^^^^^^^^^
++    15 │ 
++    16 │ foo
++  
++  i Object spread syntax is more concise, readable, and performs better than Object.assign.
++  
++  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
++  
++    12 12 │   foo
++    13 13 │   // comment
++    14    │ - Object.assign({},·afterComment)
++       14 │ + ;({...afterComment,})
++    15 15 │   
++    16 16 │   foo
++  
++
++```
++
++```
++invalidAsi.js:17:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i Use object spread instead of Object.assign.
++  
++    16 │ foo
++  > 17 │ Object.assign({}, memberObject).bar()
++       │ ^^^^^^^^^^^^^
++    18 │ 
++    19 │ foo
++  
++  i Object spread syntax is more concise, readable, and performs better than Object.assign.
++  
++  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
++  
++    15 15 │   
++    16 16 │   foo
++    17    │ - Object.assign({},·memberObject).bar()
++       17 │ + ;({...memberObject,}).bar()
++    18 18 │   
++    19 19 │   foo
++  
++
++```
++
++```
++invalidAsi.js:20:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i Use object spread instead of Object.assign.
++  
++    19 │ foo
++  > 20 │ Object.assign({}, sequence), 2
++       │ ^^^^^^^^^^^^^
++    21 │ 
++    22 │ if (cond) foo
++  
++  i Object spread syntax is more concise, readable, and performs better than Object.assign.
++  
++  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
++  
++    18 18 │   
++    19 19 │   foo
++    20    │ - Object.assign({},·sequence),·2
++       20 │ + ;({...sequence,}),·2
++    21 21 │   
++    22 22 │   if (cond) foo
++  
++
++```
++
++```
++invalidAsi.js:23:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━
 ```
 
-**File**: `crates/biome_js_analyze/tests/specs/performance/useDomNodeTextContent/validInnerTextCalls.ts` (added, +10/-0)
+**File**: `crates/biome_js_analyze/tests/specs/style/useObjectSpread/invalidStatementStart.js` (added, +29/-0)
 ```diff
-@@ -0,0 +1,10 @@
-+/* should not generate diagnostics */
-+import type { Page } from "@playwright/test";
+@@ -0,0 +1,29 @@
++// should generate diagnostics
++Object.assign({}, firstStatement)
 +
-+export function bodyText(page: Page) {
-+    const locator = page.locator("body");
-+    page.locator("body").innerText();
-+    locator["innerText"]();
-+    locator.innerText?.();
-+    (locator.innerText)();
++foo;
++Object.assign({}, afterSemicolon)
++
++function declaration() {
++	Object.assign({}, firstInBody)
 +}
++Object.assign({}, afterFunctionDeclaration)
++
++class Declaration {}
++Object.assign({}, afterClassDeclaration)
++
++if (cond)
++	Object.assign({}, unbracedIf)
++else
++	Object.assign({}, unbracedElse)
++
++if (cond) {}
++Object.assign({}, afterBlock)
++
++switch (value) {
++	case 1:
++		Object.assign({}, afterCase)
++}
++
++const initializer =
++	Object.assign({}, notAStatement)
 ```
 
-**File**: `crates/biome_js_analyze/tests/specs/performance/useDomNodeTextContent/validInnerTextCalls.ts.snap` (added, +18/-0)
+**File**: `crates/biome_js_analyze/tests/specs/style/useObjectSpread/invalidStatementStart.js.snap` (added, +288/-0)
 ```diff
-@@ -0,0 +1,18 @@
+@@ -0,0 +1,288 @@
 +---
 +source: crates/biome_js_analyze/tests/spec_tests.rs
-+expression: validInnerTextCalls.ts
++expression: invalidStatementStart.js
 +---
 +# Input
-+```ts
-+/* should not generate diagnostics */
-+import type { Page } from "@playwright/test";
++```js
++// should generate diagnostics
++Object.assign({}, firstStatement)
 +
-+export function bodyText(page: Page) {
-+    const locator = page.locator("body");
-+    page.locator("body").innerText();
-+    locator["innerText"]();
-+    locator.innerText?.();
-+    (locator.innerText)();
++foo;
++Object.assign({}, afterSemicolon)
++
++function declaration() {
++	Object.assign({}, firstInBody)
++}
++Object.assign({}, afterFunctionDeclaration)
++
++class Declaration {}
++Object.assign({}, afterClassDeclaration)
++
++if (cond)
++	Object.assign({}, unbracedIf)
++else
++	Object.assign({}, unbracedElse)
++
++if (cond) {}
++Object.assign({}, afterBlock)
++
++switch (value) {
++	case 1:
++		Object.assign({}, afterCase)
 +}
 +
++const initializer =
++	Object.assign({}, notAStatement)
++
 +```
++
++# Diagnostics
++```
++invalidStatementStart.js:2:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i Use object spread instead of Object.assign.
++  
++    1 │ // should generate diagnostics
++  > 2 │ Object.assign({}, firstStatement)
++      │ ^^^^^^^^^^^^^
++    3 │ 
++    4 │ foo;
++  
++  i Object spread syntax is more concise, readable, and performs better than Object.assign.
++  
++  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
++  
++     1  1 │   // should generate diagnostics
++     2    │ - Object.assign({},·firstStatement)
++        2 │ + ({...firstStatement,})
++     3  3 │   
++     4  4 │   foo;
++  
++
++```
++
++```
++invalidStatementStart.js:5:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i Use object spread instead of Object.assign.
++  
++    4 │ foo;
++  > 5 │ Object.assign({}, afterSemicolon)
++      │ ^^^^^^^^^^^^^
++    6 │ 
++    7 │ function declaration() {
++  
++  i Object spread syntax is more concise, readable, and performs better than Object.assign.
++  
++  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
++  
++     3  3 │   
++     4  4 │   foo;
++     5    │ - Object.assign({},·afterSemicolon)
++        5 │ + ({...afterSemicolon,})
++     6  6 │   
++     7  7 │   function declaration() {
++  
++
++```
++
++```
++invalidStatementStart.js:8:2 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i Use object spread instead of Object.assign.
++  
++     7 │ function declaration() {
++   > 8 │ 	Object.assign({}, firstInBody)
++       │ 	^^^^^^^^^^^^^
++     9 │ }
++    10 │ Object.assign({}, afterFunctionDeclaration)
++  
++  i Object spread syntax is more concise, readable, and performs better than Object.assign.
++  
++  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
++  
++     6  6 │   
++     7  7 │   function declaration() {
++     8    │ - → Object.assign({},·firstInBody)
++        8 │ + → ({...firstInBody,})
++     9  9 │   }
++    10 10 │   Object.assign({}, afterFunctionDeclaration)
++  
++
++```
++
++```
++invalidStatementStart.js:10:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i Use object spread instead of Object.assign.
++  
++     8 │ 	Object.assign({}, firstInBody)
++     9 │ }
++  > 10 │ Object.assign({}, afterFunctionDeclaration)
++       │ ^^^^^^^^^^^^^
++    11 │ 
++    12 │ class Declaration {}
++  
++  i Object spread syntax is more concise, readable, and performs better than Object.assign.
++  
++  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
++  
++     8  8 │   	Object.assign({}, firstInBody)
++     9  9 │   }
++    10    │ - Object.assign({},·afterFunctionDeclaration)
++       10 │ + ({...afterFunctionDeclaration,})
++    11 11 │   
++    12 12 │   class Declaration {}
++  
++
++```
++
++```
++invalidStatementStart.js:13:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i Use object spread instead of Object.assign.
++  
++    12 │ class Declaration {}
++  > 13 │ Object.assign({}, afterClassDeclaration)
++       │ ^^^^^^^^^^^^^
++    14 │ 
++    15 │ if (cond)
++  
++  i Object spread syntax is more concise, readable, and performs better than Object.assign.
++  
++  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
++  
++    11 11 │   
++    12 12 │   class Declaration {}
++    13    │ - Object.assign({},·afterClassDeclaration)
++       13 │ + ({...afterClassDeclaration,})
++    14 14 │   
++    15 15 │   if (cond)
++  
++
++```
++
++```
++invalidStatementStart.js:16:2 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i Use object spread instead of Object.assign.
++  
++    15 │ if (cond)
++  > 16 │ 	Object.assign({}, unbracedIf)
++       │ 	^^^^^^^^^^^^^
++    17 │ else
++    18 │ 	Object.assign({}, unbracedElse)
++  
++  i Object spread syntax is more concise, readable, and performs better than Object.assign.
++  
++  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
++  
++    14 14 │   
++    15 15 │   if (cond)
++    16    │ - → Object.assign({},·unbracedIf)
++       16 │ + → ({...unbracedIf,})
++    17 17 │   else
++    18 18 │     Object.assign({}, unbracedElse)
++  
++
++```
++
++```
++invalidStatementStart.js:18:2 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i
 ```
 
 ---
 
-### Incident Patch 3: `54a5b154` (2026-12-09)
-**Commit Message**: fix(useRegexpExec): report regexes created with RegExp() (#13598)
+### Incident Patch 3: `d22cf338` (2026-12-11)
+**Commit Message**: fix(lint/a11y/noStaticElementInteractions): skip Vue components such as `<component>` (#13610)
 
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `.changeset/regexp-exec-constructor.md` (added, +9/-0)
+**File**: `.changeset/quiet-vue-component-handlers.md` (added, +5/-0)
 ```diff
-@@ -0,0 +1,9 @@
+@@ -0,0 +1,5 @@
 +---
 +"@biomejs/biome": patch
 +---
 +
-+Fixed [#8285](https://github.com/biomejs/biome/issues/8285): [`useRegexpExec`](https://biomejs.dev/linter/rules/use-regexp-exec/) now reports `String#match()` calls that receive a regular expression created with `RegExp()` or `new RegExp()`, when it is known to have no `g` flag.
-+
-+```js
-+"something".match(new RegExp("thing"));
-+```
++Fixed [#10662](https://github.com/biomejs/biome/issues/10662): [`noStaticElementInteractions`](https://biomejs.dev/linter/rules/no-static-element-interactions/) no longer reports event handlers on elements that Vue renders as components, such as the built-in `<component>` element and elements with an `is="vue:..."` attribute.
 ```
 
-**File**: `crates/biome_js_analyze/src/lint/nursery/use_global_regex_in_match_all.rs` (modified, +3/-21)
+**File**: `crates/biome_html_analyze/src/lint/a11y/no_static_element_interactions.rs` (modified, +7/-0)
 ```diff
-@@ -2,15 +2,15 @@ use biome_analyze::{Rule, RuleDiagnostic, RuleSource, context::RuleContext, decl
+@@ -2,12 +2,14 @@ use biome_analyze::{Rule, RuleDiagnostic, RuleSource, context::RuleContext, decl
  use biome_console::markup;
  use biome_diagnostics::Severity;
- use biome_js_semantic::SemanticModel;
--use biome_js_syntax::binding_ext::AnyJsBindingDeclaration;
- use biome_js_syntax::{
--    AnyJsBindingPattern, AnyJsExpression, AnyJsLiteralExpression, AnyJsMemberExpression, JsCallArguments,
--    JsCallExpression, JsIdentifierExpression, JsRegexLiteralExpression, global_identifier,
-+    AnyJsExpression, AnyJsLiteralExpression, AnyJsMemberExpression, JsCallArguments,
-+    JsCallExpression, JsRegexLiteralExpression, global_identifier,
- };
- use biome_rowan::{AstNode, AstSeparatedList};
- use biome_rule_options::use_global_regex_in_match_all::UseGlobalRegexInMatchAllOptions;
+ use biome_html_syntax::element_ext::AnyHtmlTagElement;
++use biome_languages::HtmlFileSource;
+ use biome_rowan::AstNode;
+ use biome_rule_options::no_static_element_interactions::NoStaticElementInteractionsOptions;
  
- use crate::services::semantic::Semantic;
-+use crate::utils::regexp::const_value;
+ use crate::{
+     Aria,
+     a11y::{has_event_handler, is_hidden_from_screen_reader},
++    vue,
+ };
  
  declare_lint_rule! {
-     /// Require regular expressions passed to `matchAll()` to have the `g` flag.
-@@ -197,24 +197,6 @@ fn is_global_regexp(callee: &AnyJsExpression, model: &SemanticModel) -> bool {
-         })
- }
+@@ -73,6 +75,11 @@ impl Rule for NoStaticElementInteractions {
+             return None;
+         }
  
--/// Returns the value assigned to the variable that `identifier` reads,
--/// if that variable is declared with `const`.
--fn const_value(identifier: &JsIdentifierExpression, model: &SemanticModel) -> Option<AnyJsExpression> {
--    let AnyJsBindingDeclaration::JsVariableDeclarator(declarator) =
--        model.binding(&identifier.name().ok()?)?.tree().declaration()?
--    else {
--        return None;
--    };
--    // A variable from a destructuring pattern, such as `source` in `const { source } = /a/`,
--    // holds part of the value, not the value itself.
--    if !declarator.declaration()?.is_const()
--        || !matches!(declarator.id(), Ok(AnyJsBindingPattern::AnyJsBinding(_)))
--    {
--        return None;
--    }
--    declarator.initializer()?.expression().ok()
--}
--
- /// The maximum number of `const` variables followed to find a regular expression,
- /// as in `const a = /x/; const b = a; text.matchAll(b);`.
- const MAX_VARIABLE_HOPS: usize = 8;
++        // Vue also renders `<component>`, unknown tags, and `is="vue:..."` elements as components.
++        if ctx.source_type::<HtmlFileSource>().is_vue() && vue::is_component(node) {
++            return None;
++        }
++
+         // Svelte special elements (e.g. `<svelte:window>`) are not real DOM elements.
+         if node.is_svelte_special_element() {
+             return None;
 ```
 
-**File**: `crates/biome_js_analyze/src/lint/nursery/use_global_regex_in_replace_all.rs` (modified, +7/-76)
+**File**: `crates/biome_html_analyze/tests/specs/a11y/noStaticElementInteractions/html/invalid.html` (modified, +4/-0)
 ```diff
-@@ -1,11 +1,11 @@
- use crate::services::semantic::Semantic;
-+use crate::utils::regexp::GlobalFlag;
- use biome_analyze::{Rule, RuleDiagnostic, RuleSource, context::RuleContext, declare_lint_rule};
- use biome_console::markup;
- use biome_diagnostics::Severity;
- use biome_js_semantic::SemanticModel;
- use biome_js_syntax::{
--    AnyJsCallArgument, AnyJsExpression, AnyJsMemberExpression, JsCallExpression,
--    JsNewOrCallExpression, binding_ext::AnyJsBindingDeclaration, global_identifier,
-+    AnyJsExpression, AnyJsMemberExpression, JsCallExpression, binding_ext::AnyJsBindingDeclaration,
- };
- use biome_rowan::{AstNode, AstSeparatedList};
- use biome_rule_options::use_global_regex_in_replace_all::UseGlobalRegexInReplaceAllOptions;
-@@ -76,7 +76,11 @@ impl Rule for UseGlobalRegexInReplaceAll {
- 
-         let argument = first_argument(call)?;
-         let regex = resolve_variable(&argument, model).unwrap_or(argument);
--        (regex_has_global_flag(&regex, model) == Some(false)).then_some(regex)
-+        matches!(
-+            GlobalFlag::from_expression(&regex, model),
-+            Some(GlobalFlag::Absent)
-+        )
-+        .then_some(regex)
-     }
- 
-     fn diagnostic(ctx: &RuleContext<Self>, regex: &Self::State) -> Option<RuleDiagnostic> {
-@@ -129,76 +133,3 @@ fn resolve_variable(expression: &AnyJsExpression, model: &SemanticModel) -> Opti
-     };
-     declarator.initializer()?.expression().ok()?.inner_expression()
- }
--
--/// Returns whether `expression` creates a regular expression with the `g` flag.
--///
--/// Returns `None` if `expression` doesn't create a regular expression, or if its flags
--/// can't be known without running the code.
--fn regex_has_global_flag(expression: &AnyJsExpression, model: &SemanticModel) -> Option<bool> {
--    if let AnyJsExpression::AnyJsLiteralExpression(literal) = expression {
--        let (_, flags) = literal.as_js_regex_literal_expression()?.decompose().ok()?;
--        return Some(flags.text().contains('g'));
--    }
--
--    let constructor = JsNewOrCallExpression::cast_ref(expression.syntax())?;
--    if !is_regexp_object(&constructor.callee().ok()?, model) {
--        return None;
--    }
--    let Some(arguments) = constructor.arguments() else {
--        // `new RegExp` without parentheses creates a regular expression without flags.
--        return Some(false);
--    };
--    let mut arguments = arguments.args().iter();
--    let Some(pattern) = arguments.next() else {
--        return Some(false);
--    };
--    // A spread pattern hides the position of the flags argument.
--    let AnyJsCallArgument::AnyJsExpression(pattern) = pattern.ok()? else {
--        return None;
--    };
--    if let Some(flags) = arguments.next() {
--        let flags = flags.ok()?;
--        let flags = flags.as_any_js_expression()?.inner_expression()?;
--        if is_tagged_template(&flags) {
--            return None;
--        }
--        return Some(flags.as_static_value()?.as_string_constant()?.contains('g'));
--    }
--
--    // Without a flags argument, `RegExp` copies the flags of a regular expression
--    // pattern, and uses no flags for a string pattern.
--    let pattern = pattern.inner_expression()?;
--    if let Some(template) = pattern.as_js_template_expression() {
--        return template.tag().is_none().then_some(false);
--    }
--    if pattern.as_static_value().is_some() {
--        Some(false)
--    } else {
--        regex_has_global_flag(&pattern, model)
--    }
--}
--
--/// Returns whether `expression` is a tagged template, such as ``tag`g` ``.
--/// The tag function decides the value, so the text of the template can't be trusted.
--fn is_tagged_template(expression: &AnyJsExpression) -> bool {
--    expression
--        .as_js_template_expression()
--        .is_some_and(|template| template.tag().is_some())
--}
--
--/// Returns whether `expression` refers to the global `RegExp`, and not to a local
--/// variable with the same name.
--fn is_regexp_object(expression: &AnyJsExpression, model: &SemanticModel) -> bool {
--    match expression
--        .clone()
--        .omit_parentheses()
--        .as_any_global_identifier_expression()
--        .and_then(|expression| global_identifier(&expression))
--    {
--        Some((reference, name)) => match model.binding(&reference) {
--            Some(_) if !reference.is_global_this() && !reference.has_name("window") => false,
--            _ => name.text() == "RegExp",
--        },
--        None => false,
--    }
--}
+@@ -71,3 +71,7 @@
+ <div role="structure" onclick="() => {}"></div>
+ <div role="widget" onclick="() => {}"></div>
+ <div role="window" onclick="() => {}"></div>
++
++<!-- Vue component rules do not apply outside Vue files -->
++<component onclick="() => {}"></component>
++<div is="vue:my-button" onclick="() => {}"></div>
 ```
 
-**File**: `crates/biome_js_analyze/src/lint/nursery/use_regexp_exec.rs` (modified, +134/-10)
+**File**: `crates/biome_html_analyze/tests/specs/a11y/noStaticElementInteractions/html/invalid.html.snap` (modified, +37/-0)
 ```diff
-@@ -1,9 +1,14 @@
- use crate::services::typed::Typed;
-+use crate::utils::regexp::{GlobalFlag, const_value};
- use biome_analyze::{
-     Rule, RuleDiagnostic, RuleDomain, RuleSource, context::RuleContext, declare_lint_rule,
- };
- use biome_console::markup;
--use biome_js_syntax::JsCallExpression;
-+use biome_js_semantic::SemanticModel;
-+use biome_js_syntax::{
-+    AnyJsExpression, AnyTsType, JsCallExpression, JsIdentifierExpression,
-+    binding_ext::AnyJsBindingDeclaration,
-+};
- use biome_rowan::{AstNode, AstSeparatedList};
- use biome_rule_options::use_regexp_exec::UseRegexpExecOptions;
+@@ -78,6 +78,10 @@ expression: invalid.html
+ <div role="widget" onclick="() => {}"></div>
+ <div role="window" onclick="() => {}"></div>
  
-@@ -23,10 +28,15 @@ declare_lint_rule! {
-     /// 'something'.match(/thing/);
-     /// ```
-     ///
-+    /// ```ts,file=invalid-constructor.ts,expect_diagnostic
-+    /// 'something'.match(new RegExp('thing'));
-+    /// ```
-+    ///
-     /// ### Valid
-     ///
-     /// ```ts,file=valid.ts
-     /// /thing/.exec('something');
-+    /// 'something'.match(new RegExp('thing', 'g'));
-     /// ```
-     ///
-     pub UseRegexpExec {
-@@ -79,16 +89,11 @@ impl Rule for UseRegexpExec {
++<!-- Vue component rules do not apply outside Vue files -->
++<component onclick="() => {}"></component>
++<div is="vue:my-button" onclick="() => {}"></div>
++
+ ```
  
-         let args = node.arguments().ok()?.args();
-         let first_arg = args.first()?.ok()?;
--        let express = first_arg.as_any_js_expression()?;
--
--        if ctx
--            .type_of_expression(express)
--            .is_some_and(|ty| ty.is_regexp_literal_without_global_flag())
--        {
--            return Some(());
--        }
-+        let expression = first_arg.as_any_js_expression()?;
- 
--        None
-+        (is_regexp_literal_without_global_flag(ctx, expression)
-+            || is_regexp_call_without_global_flag(ctx, expression))
-+        .then_some(())
-     }
- 
-     fn diagnostic(ctx: &RuleContext<Self>, _state: &Self::State) -> Option<RuleDiagnostic> {
-@@ -110,3 +115,122 @@ impl Rule for UseRegexpExec {
-         )
-     }
- }
+ # Diagnostics
+@@ -1103,6 +1107,39 @@ invalid.html:73:1 lint/a11y/noStaticElementInteractions ━━━━━━━━
+   > 73 │ <div role="window" onclick="() => {}"></div>
+        │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     74 │ 
++    75 │ <!-- Vue component rules do not apply outside Vue files -->
++  
++  i Static elements should not be interactive. To add interactivity such as a mouse or key event listener to a static element, give the element an appropriate role value.
++  
 +
-+/// Returns whether the type of `expression` is a regular expression literal without the `g` flag.
-+fn is_regexp_literal_without_global_flag(
-+    ctx: &RuleContext<UseRegexpExec>,
-+    expression: &AnyJsExpression,
-+) -> bool {
-+    ctx.type_of_expression(expression)
-+        .is_some_and(|ty| ty.is_regexp_literal_without_global_flag())
-+}
++```
 +
-+/// Returns whether `expression` creates a regular expression that can't have the `g` flag,
-+/// or is a variable that holds one.
-+///
-+/// The `RegExp` type doesn't tell which flags a regular expression has, so the flags come
-+/// from the syntax. Type annotations only tell that the pattern is a string, which carries
-+/// no flags.
-+///
-+/// Returns `false` after [`MAX_STEPS`] variables and nested patterns.
-+fn is_regexp_call_without_global_flag(
-+    ctx: &RuleContext<UseRegexpExec>,
-+    expression: &AnyJsExpression,
-+) -> bool {
-+    let Some(model) = ctx.model() else {
-+        return false;
-+    };
-+    let Some(mut expression) = expression.inner_expression() else {
-+        return false;
-+    };
-+    let mut is_pattern = false;
-+    // When a chain of `const` variables leads to a regular expression, its flags take
-+    // precedence over the annotations, because `as any` lets the two disagree.
-+    let mut is_annotated_as_string = false;
-+    for _ in 0..MAX_STEPS {
-+        if let Some(identifier) = expression.as_js_identifier_expression() {
-+            is_annotated_as_string |= is_pattern && has_string_annotation(identifier, model);
-+            match const_value(identifier, model).and_then(|value| value.inner_expression()) {
-+                Some(value) => {
-+                    expression = value;
-+                    continue;
-+                }
-+                None => return is_annotated_as_string,
-+            }
-+        }
-+        if is_pattern && is_string(&expression) {
-+            return true;
-+        }
-+        match GlobalFlag::from_expression(&expression, model) {
-+            Some(GlobalFlag::Absent) => return true,
-+            Some(GlobalFlag::Present) => return false,
-+            Some(GlobalFlag::FromPattern(pattern)) => {
-+                expression = pattern;
-+                is_pattern = true;
-+                is_annotated_as_string = false;
-+            }
-+            None => return is_annotated_as_string,
-+        }
-+    }
-+    false
-+}
++```
++invalid.html:76:1 lint/a11y/noStaticElementInteractions ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 +
-+/// Returns whether `expression` is a string literal or a template without a tag.
-+fn is_string(expression: &AnyJsExpression) -> bool {
-+    match expression {
-+        AnyJsExpression::AnyJsLiteralExpression(literal) => {
-+            literal.as_js_string_literal_expression().is_some()
-+        }
-+        AnyJsExpression::JsTemplateExpression(template) => template.tag().is_none(),
-+        _ => false,
-+    }
-+}
++  × Unexpected event handler on static element.
++  
++    75 │ <!-- Vue component rules do not apply outside Vue files -->
++  > 76 │ <component onclick="() => {}"></component>
++       │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++    77 │ <div is="vue:my-button" onclick="() => {}"></div>
++    78 │ 
++  
++  i Static elements should not be interactive. To add interactivity such as a mouse or key event listener to a static element, give the element an appropriate role value.
++  
 +
-+/// Returns whether `identifier` reads a variable or parameter with a type annotation that
-+/// is written as a string type, such as `string` or `"a" | "b"`.
-+///
-+/// Inferred types don't account for every later write, such as a write to a property or in
-+/// a JavaScript file, and can select the wrong function overload. An annotation that names
-+/// another type can stand for an inferred type too
-```
-
-**File**: `crates/biome_js_analyze/src/services/typed.rs` (modified, +5/-0)
-```diff
-@@ -316,6 +316,11 @@ impl TypedService {
-         Some(InferredType::new(typed_module.db.as_ref(), ty))
-     }
- 
-+    /// Returns the semantic model of the analyzed file, or `None` if it wasn't built.
-+    pub fn model(&self) -> Option<&SemanticModel> {
-+        self.model.as_ref()
-+    }
++```
 +
-     pub fn has_binding(&self, reference: &JsReferenceIdentifier) -> bool {
-         self.model
-             .as_ref()
-```
-
-**File**: `crates/biome_js_analyze/src/utils.rs` (modified, +1/-0)
-```diff
-@@ -16,6 +16,7 @@ pub mod function_return;
- pub mod import;
- pub mod indexed_collection;
- pub mod module_exports;
-+pub mod regexp;
- pub mod rename;
- pub mod same_reference;
- #[cfg(test)]
-```
-
-**File**: `crates/biome_js_analyze/src/utils/regexp.rs` (added, +147/-0)
-```diff
-@@ -0,0 +1,147 @@
-+//! Helpers for rules that check the flags of a regular expression, written as
-+//! a literal or created with the global `RegExp`.
++```
++invalid.html:77:1 lint/a11y/noStaticElementInteractions ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 +
-+use biome_js_semantic::SemanticModel;
-+use biome_js_syntax::{
-+    AnyJsBindingPattern, AnyJsCallArgument, AnyJsExpression, JsIdentifierExpression,
-+    JsNewOrCallExpression, binding_ext::AnyJsBindingDeclaration, global_identifier,
-+};
-+use biome_rowan::{AstNode, AstSeparatedList};
-+
-+/// Describes whether a regular expression has the `g` flag.
-+#[derive(Clone, Debug)]
-+pub(crate) enum GlobalFlag {
-+    Present,
-+    Absent,
-+    /// The expression is the pattern of a `RegExp` call without a flags argument.
-+    ///
-+    /// The call copies the flags of the pattern when the pattern is a regular
-+    /// expression. Any other pattern gives a regular expression without flags.
-+    FromPattern(AnyJsExpression),
-+}
-+
-+impl GlobalFlag {
-+    /// Reads the flag from `expression`, a regular expression literal or a call to the
-+    /// global `RegExp` with or without `new`.
-+    ///
-+    /// `expression` must not have parentheses or TypeScript type wrappers around it.
-+    ///
-+    /// Returns `None` if `expression` doesn't create a regular expression, or if its
-+    /// flags can't be known without running the code.
-+    pub(crate) fn from_expression(
-+        expression: &AnyJsExpression,
-+        model: &SemanticModel,
-+    ) -> Option<Self> {
-+        let mut expression = expression.clone();
-+        loop {
-+            if let AnyJsExpression::AnyJsLiteralExpression(literal) = &expression {
-+                let (_, flags) = literal.as_js_regex_literal_expression()?.decompose().ok()?;
-+                return Some(Self::from_flags(flags.text()));
-+            }
-+
-+            let constructor = JsNewOrCallExpression::cast_ref(expression.syntax())?;
-+            if !is_regexp_object(&constructor.callee().ok()?, model) {
-+                return None;
-+            }
-+            let Some(arguments) = constructor.arguments() else {
-+                // `new RegExp` without parentheses creates a regular expression without flags.
-+                return Some(Self::Absent);
-+            };
-+            let mut arguments = arguments.args().iter();
-+            let Some(pattern) = arguments.next() else {
-+                return Some(Self::Absent);
-+            };
-+            // A spread pattern hides the position of the flags argument.
-+            let AnyJsCallArgument::AnyJsExpression(pattern) = pattern.ok()? else {
-+                return None;
-+            };
-+            if let Some(flags) = arguments.next() {
-+                let flags = flags.ok()?;
-+                let flags = flags.as_any_js_expression()?.inner_expression()?;
-+                if is_tagged_template(&flags) {
-+                    return None;
-+                }
-+                let flags = flags.as_static_value()?;
-+                return Some(Self::from_flags(flags.as_string_constant()?));
-+            }
-+
-+            let pattern = pattern.inner_expression()?;
-+            if let Some(template) = pattern.as_js_template_expression() {
-+                return template.tag().is_none().then_some(Self::Absent);
-+            }
-+            if pattern.as_static_value().is_some() {
-+                return Some(Self::Absent);
-+            }
-+            let creates_regexp = match &pattern {
-+                AnyJsExpression::AnyJsLiteralExpression(_) => true,
-+                AnyJsExpression::JsNewExpression(new) => {
-+                    is_regexp_object(&new.callee().ok()?, model)
-+                }
-+                AnyJsExpression::JsCallExpression(call) => {
-+                    is_regexp_object(&call.callee().ok()?, model)
-+                }
-+                _ => false,
-+            };
-+            if !creates_regexp {
-+                return Some(Self::FromPattern(pattern));
-+            }
-+            expression = pattern;
-+        }
-+    }
-+
-+    fn from_flags(flags: &str) -> Self {
-+        if flags.contains('g') {
-+            Self::Present
-+        } else {
-+            Self::Absent
-+        }
-+    }
-+}
-+
-+/// Returns the value assigned to the variable that `identifier` reads,
-+/// if that variable is declared with `const`.
-+pub(crate) fn const_value(
-+    identifier: &JsIdentifierExpression,
-+    model: &SemanticModel,
-+) -> Option<AnyJsExpression> {
-+    let AnyJsBindingDeclaration::JsVariableDeclarator(declarator) = model
-+        .binding(&identifier.name().ok()?)?
-+        .tree()
-+        .declaration()?
-+    else {
-+        return None;
-+    };
-+    // A variable from a destructuring pattern, such as `source` in `const { source } = /a/`,
-+    // holds part of the value, not the value itself.
-+    if !declarator.declaration()?.is_const()
-+        || !matches!(declarator.id(), Ok(AnyJsBindingPattern::AnyJsBinding(_)))
-+    {
-+        return None;
-+    }
-+    declarator.initializer()?.expression().ok()
-+}
-+
-+/// Returns whether `expression` is a tagged template, such as ``tag`g` ``.
-+/// The
-```
-
-**File**: `crates/biome_js_analyze/tests/specs/nursery/useRegexpExec/invalid.js.snap` (modified, +41/-0)
-```diff
-@@ -59,6 +59,27 @@ invalid.js:3:1 lint/nursery/useRegexpExec ━━━━━━━━━━━━
-   i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
++  × Unexpected event handler on static element.
++  
++    75 │ <!-- Vue component rules do not apply outside Vue files -->
++    76 │ <component onclick="() => {}"></component>
++  > 77 │ <div is="vue:my-button" onclick="() => {}"></div>
++       │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++    78 │ 
    
- 
-+```
-+
-+```
-+invalid.js:5:1 lint/nursery/useRegexpExec ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  i This call uses String#match() with a regular expression.
-+  
-+    3 │ 'some things are just things'.match(/thing/);
-+    4 │ 
-+  > 5 │ 'something'.match(new RegExp(/thing/));
-+      │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-+    6 │ 
-+    7 │ const text = 'something';
-+  
-+  i RegExp#exec() communicates the regex operation more directly and keeps this pattern consistent.
-+  
-+  i Use RegExp#exec() instead.
-+  
-+  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
-+  
-+
- ```
- 
- ```
-@@ -81,3 +102,23 @@ invalid.js:9:1 lint/nursery/useRegexpExec ━━━━━━━━━━━━
+   i Static elements should not be interactive. To add interactivity such as a mouse or key event listener to a static element, give the element an appropriate role value.
    
- 
- ```
-+
-+```
-+invalid.js:13:1 lint/nursery/useRegexpExec ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  i This call uses String#match() with a regular expression.
-+  
-+    11 │ const text1 = 'something';
-+    12 │ const search1 = new RegExp(/thing/);
-+  > 13 │ text1.match(search1);
-+       │ ^^^^^^^^^^^^^^^^^^^^
-+    14 │ 
-+  
-+  i RegExp#exec() communicates the regex operation more directly and keeps this pattern consistent.
-+  
-+  i Use RegExp#exec() instead.
-+  
-+  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
-+  
+```
+
+**File**: `crates/biome_html_analyze/tests/specs/a11y/noStaticElementInteractions/vue/valid-components.vue` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++<!-- should not generate diagnostics -->
++<template>
++<component is="button" @click="() => {}">Click</component>
++<component :is="tag" @click="() => {}">Click</component>
++<component :is="tag" @keydown="() => {}"></component>
++<router-link to="/" @click="() => {}">Home</router-link>
++<RouterLink to="/" @click="() => {}">Home</RouterLink>
++<div is="vue:my-button" @click="() => {}"></div>
++</template>
+```
+
+**File**: `crates/biome_html_analyze/tests/specs/a11y/noStaticElementInteractions/vue/valid-components.vue.snap` (added, +17/-0)
+```diff
+@@ -0,0 +1,17 @@
++---
++source: crates/biome_html_analyze/tests/spec_tests.rs
++expression: valid-components.vue
++---
++# Input
++```vue
++<!-- should not generate diagnostics -->
++<template>
++<component is="button" @click="() => {}">Click</component>
++<component :is="tag" @click="() => {}">Click</component>
++<component :is="tag" @keydown="() => {}"></component>
++<router-link to="/" @click="() => {}">Home</router-link>
++<RouterLink to="/" @click="() => {}">Home</RouterLink>
++<div is="vue:my-button" @click="() => {}"></div>
++</template>
 +
 +```
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13703** (2026-12-09): fix: js ci formatting (@Netail)
-- **PR #13699** (2026-12-09): chore: remove fuzz (@ematipico)
-- **PR #13698** (2026-12-09): chore: remove old test references (@ematipico)
-- **PR #13697** (2026-12-10): feat(core): frontmatter enabled by default (@ematipico)
-- **PR #13693** (2026-12-08): chore(html): add real-world Vue and Svelte files to HTML benchmarks (@dyc3)
-- **PR #13692** (2026-12-08): fix(core): keep the widest scan kind of a project until it closes (@ematipico)
+- **PR #13726** (2026-12-11): fix(rage): fix rare panic when config enables a domain with no rules yet (@dyc3)
+- **PR #13725** (2026-12-12): fix(lint/useObjectSpread): insert a semicolon to prevent ASI hazards in the fix (@dyc3)
+- **PR #13723** (closed): fix(tailwind): allow suppressing syntax/tailwind/parse diagnostics (@existye4t)
+- **PR #13719** (2026-12-11): feat(noUnknownAtRuleDescriptor): add `allow` option as an escape hatch (@dyc3)
+- **PR #13716** (2026-12-10): perf: use case insensitive binary searches instead of lowercase-then-binary search (@dyc3)
+- **PR #13705** (closed): fix(lint/useObjectSpread): skip the fix when it would continue the previous statement (@MSedgeMC)
 
 ---
 
@@ -1793,33 +1740,32 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. js ci formatting
+## X. rage): fix rare panic when config enables a domain with no rules yet
 
 **RULE**:
-When implementing operations in `.agents/evals/lib/cases.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in biomejs/biome. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/empty-domains-rage.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in biomejs/biome. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c466a624`: js ci formatting. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3cfa6a4a`: rage): fix rare panic when config enables a domain with no rules yet. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/evals/lib/cases.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/empty-domains-rage.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-	"hasBody" | "context" | "setup" | "change" | "judges" | "baselineFails";
+---
+"@biomejs/biome": patch
+---
+
+Fixed a rare panic in `biome rage --linter` when the configuration enabled a linter domain that has no rules.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-	| "hasBody"
-	| "context"
-	| "setup"
-	| "change"
-	| "judges"
-	| "baselineFails";
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c466a624` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3cfa6a4a` are properly handled with clean fallback behavior.

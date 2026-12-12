@@ -1025,8 +1025,8 @@
     "sourceUrl": "https://huggingface.co/speridlabs/iris-3b",
     "sourceVersion": "hf-speridlabs-iris-3b",
     "license": "Open-Source",
-    "contentHash": "d5b3b5a0c9c6841ed0686d0974e056ad223f5dd54c4885d936ecf4ed1a9467f7",
-    "lastHarvestedAt": "2026-12-11T12:21:21.395Z",
+    "contentHash": "64120586d04c41abf2e2d904937b99ff04bd07caed0e49f4acb8b5094768ab39",
+    "lastHarvestedAt": "2026-12-12T14:51:28.193Z",
     "learningId": "learn-huggingface-speridlabs-iris-3b"
   },
   "hf-qwen-qwen3-4b": {
@@ -7643,10 +7643,10 @@
     "repository": "biomejs/biome",
     "platform": "github",
     "sourceUrl": "https://github.com/biomejs/biome",
-    "sourceVersion": "335213c8",
+    "sourceVersion": "522d2c6b",
     "license": "Apache-2.0",
-    "contentHash": "f9873cd015b02999b7e1377d5293a6cf8af3f18800c2112f42002ae59713c99e",
-    "lastHarvestedAt": "2026-12-10T06:51:06.572Z",
+    "contentHash": "b99f93212a2a3da3c4f33eaa6849f05baf930a5fa9ad4b619500a9f60cb8507b",
+    "lastHarvestedAt": "2026-12-12T14:51:32.138Z",
     "learningId": "learn-github-biomejs-biome"
   },
   "msasikanth-twine": {

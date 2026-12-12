@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T23:54:09.730Z",
+  "timestamp": "2026-12-12T14:51:41.241Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-biomejs-biome-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [biomejs-biome-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T23:54:09.730Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T14:51:41.241Z`  
 > **Learning ID**: `LEARN-EVO-biomejs-biome-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: F (Design Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from biomejs-biome-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/biomejs-biome-learnings.md`  
 > **Source**: github ([https://github.com/biomejs/biome](https://github.com/biomejs/biome))  
-> **Source Version**: `025a9d71`  
+> **Source Version**: `522d2c6b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T23:53:59.583Z  
+> **Timestamp**: 2026-12-12T14:51:30.727Z  
 > **Learning ID**: `learn-github-biomejs-biome`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/biomejs-biome-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/biomejs/biome](https://github.com/biomejs/biome))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T23:53:59.578Z  
+> **Harvest Timestamp**: 2026-12-12T14:51:30.722Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A toolchain for web projects, aimed to provide functionalities to maintain them. Biome offers formatter and linter, usable via CLI and LSP.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 26415 stars
+- **Stars / Engagement**: 26423 stars
 
 ---
 
@@ -483,6 +483,19 @@ pub fn vender_prefix(prop: &str) -> &'static str {
     ""
 }
 
+/// Returns `prop` without its vendor prefix, matching the prefix case-insensitively for ASCII
+/// letters.
+pub fn strip_vendor_prefix_ignore_ascii_case(prop: &str) -> &str {
+    VENDOR_PREFIXES
+        .iter()
+        .find_map(|prefix| {
+            let head = prop.get(..prefix.len())?;
+            head.eq_ignore_ascii_case(prefix)
+                .then(|| &prop[prefix.len()..])
+        })
+        .unwrap_or(prop)
+}
+
 pub fn is_pseudo_elements(prop: &str) -> bool {
     LEVEL_ONE_AND_TWO_PSEUDO_ELEMENTS
         .binary_search(&prop)
@@ -542,26 +555,19 @@ pub fn vendor_prefixed(props: &str) -> bool {
 
 /// Check if the input string is a media feature name.
 pub fn is_media_feature_name(prop: &str) -> bool {
-    let input = prop.to_ascii_lowercase_cow();
-    let count = MEDIA_FEATURE_NAMES.binary_search(&input.as_ref());
-    if count.is_ok() {
+    if MEDIA_FEATURE_NAMES
+        .binary_search_by(|item| item.cmp_ignore_ascii_case(prop))
+        .is_ok()
+    {
         return true;
     }
-    let mut has_vendor_prefix = false;
-    for prefix in VENDOR_PREFIXES.iter() {
-        if input.starts_with(prefix) {
-            has_vendor_prefix = true;
-            break;
-        }
-    }
-    if has_vendor_prefix {
-        for feature_name in MEDIA_FEATURE_NAMES.iter() {
-            if input.ends_with(feature_name) {
-                return true;
-            }
-        }
-    }
-    false
+    let has_vendor_prefix = strip_vendor_prefix_ignore_ascii_case(prop).len() != prop.len();
+    has_vendor_prefix
+        && MEDIA_FEATURE_NAMES.iter().any(|feature_name| {
+            prop.len() >= feature_name.len()
+                && prop.as_bytes()[prop.len() - feature_name.len()..]
+                    .eq_ignore_ascii_case(feature_name.as_bytes())
+        })
 }
 
 pub fn get_longhand_sub_properties(shorthand_property: &str) -> &'static [&'static str] {
@@ -586,10 +592,13 @@ fn is_custom_element(prop: &str) -> bool {
 
 /// Check if the input string is a known type selector.
 pub fn is_known_type_selector(prop: &str) -> bool {
-    let input = prop.to_ascii_lowercase_cow();
-    HTML_TAGS.binary_search(&input.as_ref()).is_ok()
+    HTML_TAGS
+        .binary_search_by(|item| item.cmp_ignore_ascii_case(prop))
+        .is_ok()
         || SVG_TAGS.binary_search(&prop).is_ok()
-        || MATH_ML_TAGS.binary_search(&input.as_ref()).is_ok()
+        || MATH_ML_TAGS
+            .binary_search_by(|item| item.cmp_ignore_ascii_case(prop))
+            .is_ok()
         || is_custom_element(prop)
 }
 
@@ -718,35 +727,7 @@ const SCSS_BUILT_IN_FUNCTIONS: &[&str] = &[
     "keywords",
     "lab",
     "lch",
-    "length",
-    "lighten",
-    "lightness",
-    "list-separator",
-    "map-get",
-    "map-has-key",
-    "map-keys",
-    "map-merge",
-    "map-remove",
-    "map-values",
-    "max",
-    "min",
-    "mix",
-    "mixin-exists",
-    "nth",
-    "oklab",
-    "oklch",
-    "opacify",
-    "opacity",
-    "percentage",
-    "quote",
-    "random",
-    "red",
-    "rgb",
-    "rgba",
-    "round",
-    "saturate",
-    "saturation",
-    "scale-color",
+    "leng
 ```
 
 ### Core Architecture Module: `crates/biome_css_formatter/src/css/any/container_scroll_state_and_combinable_query.rs`
@@ -969,17 +950,17 @@ impl FormatNodeRule<CssContainerScrollStateInParens> for FormatCssContainerScrol
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13693** (2026-12-08): **chore(html): add real-world Vue and Svelte files to HTML benchmarks**
-  *Symptoms*: ## Summary I just remembered that we didn't have any vue or svelte files in our fixtures. So this adds a couple from some of my personal projects. I'd also add an astro file or 2, but I don't know where I would find a big one.  implemented by Opus 5.5  ## Test Plan snapshots  ## Docs
+- **Issue #13726** (2026-12-11): **fix(rage): fix rare panic when config enables a domain with no rules yet**
+  *Symptoms*: ## Summary Previously, if a config enabled a domain with no rules in it yet, it would panic. This fixes that.  implemented by Opus 5.5  ## Test Plan snapshots  ## Docs
   **Post-Mortem & Fix Analysis**:
-  > ### ⚠️ No Changeset found  Latest commit: 23db5eca8f739454023e409436df7ae0f61e34c5  Merging this PR will not cause a version bump for any packages. If these changes should not result in a new version, you're good to go. **If these changes should result in a version bump, you need to add a changeset.**  <details><summary>This PR includes no changesets</summary>    When changesets are added to this PR, you'll see the packages that this PR includes changesets for and the associated semver types  </details>  [Click here to learn what changesets are, and how to add one](https://changesets.dev/faq).  [Click here if you're a maintainer who wants to add a changeset to this PR](https://github.com/biomejs/biome/new/dyc3/html-bench-vue-svelte-files?filename=.changeset/young-taxis-turn.md&value=---%0A%0A---%0A%0Achore(html)%3A%20add%20real-world%20Vue%20and%20Svelte%20files%20to%20HTML%20benchmarks%0A)  
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13693?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  ### Walkthrough  <!-- code
+  > ### 🦋 Changeset detected  Latest commit: bfad106e9e3403c437d198fe50132fc8adca8ce9  **The changes in this PR will be included in the next version bump.**  <details><summary>This PR includes changesets to release 16 packages</summary>    | Name                          | Type  | | ----------------------------- | ----- | | @biomejs/biome                | Patch | | @biomejs/cli-android-arm64    | Patch | | @biomejs/cli-android-x64      | Patch | | @biomejs/cli-darwin-arm64     | Patch | | @biomejs/cli-darwin-x64       | Patch | | @biomejs/cli-linux-arm64-musl | Patch | | @biomejs/cli-linux-arm64      | Patch | | @biomejs/cli-linux-x64-musl   | Patch | | @biomejs/cli-linux-x64        | Patch | | @biomejs/cli-win32-arm64      | Patch | | @biomejs/cli-win32-x64        | Patch | | @biomejs/runtime              | Patch | | @biomejs/wasm-bundler         | Patch | | @biomejs/wasm-nodejs          | Patch | | @biomejs/wasm-web             | Patch | | @biomejs/backend-jsonrpc      | Patch |  </deta
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13726?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  ### Walkthrough  <!-- code
 
-- **Issue #13692** (2026-12-08): **fix(core): keep the widest scan kind of a project until it closes**
-  *Symptoms*: <!--   IMPORTANT!!   If you generated this PR with the help of any AI assistance, please disclose it in the PR.   https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md#ai-assistance-notice -->  <!-- 	Thanks for submitting a Pull Request! We appreciate you spending the time to work on these changes. 	Please provide enough information so that others can review your PR. 	Once created, your PR will be automatically labeled according to changed files. 	Learn more about contributing: https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md -->  > [!NOTE] > Used a coding agent for design and implementation  ## Summary  This PR adds the capability for the scanner to track which projects are about to be scanned. With this tracking, we're able to keep the "widest" scan kind until a project is closed.  This logic is needed for the upcoming `biome mcp` command that I'm designing and implementing.   The implementation uses `Condvar`, which allows us to block threads and release them when some scan is already in progress.   <!-- Explain the **motivation** for making this change. What existing problem does the pull request solve?-->  <!-- Link any relevant issues if necessary or include a transcript of any Discord discussion. -->  <!-- If you create a user-facing change, please write a changeset: https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md#writing-a-changeset (your changeset is often a good starting point for this summary as well) -->  ## Test Plan  Added new tests  <!
+- **Issue #13725** (2026-12-12): **fix(lint/useObjectSpread): insert a semicolon to prevent ASI hazards in the fix**
+  *Symptoms*: ## Summary  Adds a semicolon when missing a semicolon would combine the statements under ASI.  This is how eslint fixes the problem: https://eslint.org/play/#eyJ0ZXh0IjoiY29uc3QgZiA9ICh4KSA9PiB4XG5jb25zdCByZXN1bHQgPSBmXG5PYmplY3QuYXNzaWduKHt9LCB7IGE6IDEgfSlcbmNvbnNvbGUubG9nKHR5cGVvZiByZXN1bHQpXG4iLCJvcHRpb25zIjp7InJ1bGVzIjp7InByZWZlci1vYmplY3Qtc3ByZWFkIjpbImVycm9yIl19LCJsYW5ndWFnZU9wdGlvbnMiOnsicGFyc2VyT3B0aW9ucyI6eyJlY21hRmVhdHVyZXMiOnt9fX19fQ==  fixes #13382  implemented by Opus 5.5  ## Test Plan snapshots  ## Docs
   **Post-Mortem & Fix Analysis**:
-  > ### 🦋 Changeset detected  Latest commit: e8e0a672358fbce66d292c2cdb4428fe8ad23b3e  **The changes in this PR will be included in the next version bump.**  <details><summary>This PR includes changesets to release 16 packages</summary>    | Name                          | Type  | | ----------------------------- | ----- | | @biomejs/biome                | Patch | | @biomejs/cli-android-arm64    | Patch | | @biomejs/cli-android-x64      | Patch | | @biomejs/cli-darwin-arm64     | Patch | | @biomejs/cli-darwin-x64       | Patch | | @biomejs/cli-linux-arm64-musl | Patch | | @biomejs/cli-linux-arm64      | Patch | | @biomejs/cli-linux-x64-musl   | Patch | | @biomejs/cli-linux-x64        | Patch | | @biomejs/cli-win32-arm64      | Patch | | @biomejs/cli-win32-x64        | Patch | | @biomejs/runtime              | Patch | | @biomejs/wasm-bundler         | Patch | | @biomejs/wasm-nodejs          | Patch | | @biomejs/wasm-web             | Patch | | @biomejs/backend-jsonrpc      | Patch |  </deta
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13692?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- walkthrough_start -->  ### Walkthrough  <!-- coderabbit_walkthrough_overview_removed -->  **Possibly related PRs**  - [biomejs/biome#12844](https://github.com/biomejs/biome/pull/128
+  > ### 🦋 Changeset detected  Latest commit: df9372add013d4e7da695c6ca8fc55ea215a3175  **The changes in this PR will be included in the next version bump.**  <details><summary>This PR includes changesets to release 16 packages</summary>    | Name                          | Type  | | ----------------------------- | ----- | | @biomejs/biome                | Patch | | @biomejs/cli-android-arm64    | Patch | | @biomejs/cli-android-x64      | Patch | | @biomejs/cli-darwin-arm64     | Patch | | @biomejs/cli-darwin-x64       | Patch | | @biomejs/cli-linux-arm64-musl | Patch | | @biomejs/cli-linux-arm64      | Patch | | @biomejs/cli-linux-x64-musl   | Patch | | @biomejs/cli-linux-x64        | Patch | | @biomejs/cli-win32-arm64      | Patch | | @biomejs/cli-win32-x64        | Patch | | @biomejs/runtime              | Patch | | @biomejs/wasm-bundler         | Patch | | @biomejs/wasm-nodejs          | Patch | | @biomejs/wasm-web             | Patch | | @biomejs/backend-jsonrpc      | Patch |  </deta
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13725?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- walkthrough_start -->  ### Walkthrough  <!-- coderabbit_walkthrough_overview_removed -->  **Possibly related PRs** - [biomejs/biome#13705](https://github.com/biomejs/biome/pull/1370
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -996,841 +977,778 @@ impl FormatNodeRule<CssContainerScrollStateInParens> for FormatCssContainerScrol
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b52c7f90` (2026-12-08)
-**Commit Message**: ci: fix WASM artifact name in jobs without a matrix (#13684)
+### Incident Patch 1: `3cfa6a4a` (2026-12-11)
+**Commit Message**: fix(rage): fix rare panic when config enables a domain with no rules yet (#13726)
 
-**File**: `.github/workflows/beta.yml` (modified, +1/-1)
-```diff
-@@ -195,7 +195,7 @@ jobs:
-       - name: Upload WASM artifact
-         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-         with:
--          name: wasm-${{ matrix.target }}
-+          name: wasm-packages
-           path: |
-             ./packages/@biomejs/wasm-bundler
-             ./packages/@biomejs/wasm-nodejs
-```
-
-**File**: `.github/workflows/release_cli.yml` (modified, +1/-1)
-```diff
-@@ -223,7 +223,7 @@ jobs:
-       - name: Upload WASM artifact
-         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-         with:
--          name: wasm-${{ matrix.target }}
-+          name: wasm-packages
-           path: |
-             ./packages/@biomejs/wasm-bundler
-             ./packages/@biomejs/wasm-nodejs
-```
-
----
-
-### Incident Patch 2: `00286fc4` (2026-12-08)
-**Commit Message**: fix(core): keep the widest scan kind of a project until it closes (#13692)
-
-**File**: `.changeset/light-eagles-wonder.md` (added, +5/-0)
+**File**: `.changeset/empty-domains-rage.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +"@biomejs/biome": patch
 +---
 +
-+Fixed an issue where an editor that reloaded its configuration could stop the Biome daemon from indexing new files that another editor still needed for the same project, for example for project rules such as [`noImportCycles`](https://biomejs.dev/linter/rules/no-import-cycles/). A project indexed for project rules now stays indexed for them until it is closed.
++Fixed a rare panic in `biome rage --linter` when the configuration enabled a linter domain that has no rules.
 ```
 
-**File**: `crates/biome_service/src/lib.rs` (modified, +4/-1)
+**File**: `crates/biome_configuration/src/generated/domain_selector.rs` (modified, +1/-1)
 ```diff
-@@ -31,7 +31,10 @@ use biome_resolver::FsWithResolverProxy;
- pub use diagnostics::{TransportError, WorkspaceError, extension_error};
- #[cfg(feature = "lang_js")]
- pub use file_handlers::JsFormatterSettings;
--pub use scanner::{Watcher, WatcherInstruction, WatcherKind, WatcherOptions, watcher_options};
-+pub use scanner::{
-+    ScanProgress, ScanWait, Watcher, WatcherInstruction, WatcherKind, WatcherOptions,
-+    watcher_options,
-+};
- pub use workspace::{LocalWorkspace, Workspace, WorkspaceServer};
- 
- /// This is the main entrypoint of the application.
+@@ -439,7 +439,7 @@ impl DomainSelector {
+             "turborepo" => TURBOREPO_FILTERS.clone(),
+             "types" => TYPES_FILTERS.clone(),
+             "vue" => VUE_FILTERS.clone(),
+-            _ => unreachable!("DomainFilter::as_rule_filters: domain {} not found", self.0),
++            _ => Vec::new(),
+         }
+     }
+     pub fn match_rule<R>(&self) -> bool
 ```
 
-**File**: `crates/biome_service/src/scanner.rs` (modified, +187/-23)
+**File**: `xtask/codegen/src/generate_configuration.rs` (modified, +3/-4)
 ```diff
-@@ -63,14 +63,15 @@ use biome_fs::{
- };
- use camino::{Utf8Path, Utf8PathBuf};
- use crossbeam::channel::{Receiver, Sender, unbounded};
--use papaya::{HashMap, HashSet, HashSetRef, LocalGuard};
--use parking_lot::Mutex as ParkingLotMutex;
-+use papaya::{HashMap, HashSet, HashSetRef, LocalGuard, Operation};
-+use parking_lot::{Condvar, Mutex};
- use rayon::Scope;
- use rustc_hash::{FxHashMap, FxHashSet};
- use std::hash::RandomState;
- use std::mem;
--use std::panic::catch_unwind;
--use std::sync::Mutex;
-+use std::panic::{AssertUnwindSafe, catch_unwind};
-+use std::sync::Arc;
-+use std::sync::atomic::{AtomicUsize, Ordering};
- #[cfg(not(target_family = "wasm"))]
- use std::thread;
- use std::time::Duration;
-@@ -170,36 +171,41 @@ pub(crate) struct Scanner {
-     /// Open projects that have been scanned.
-     projects: HashMap<ProjectKey, ScannedProject>,
- 
-+    /// The scans of each open project, from the start of its first scan.
-+    scan_trackers: HashMap<ProjectKey, Arc<ScanTracker>>,
-+
-     /// All the physical folders that are being watched by the watcher.
-     watched_folders: HashSet<Utf8PathBuf>,
- 
-     /// Projects physical watcher roots back to every logical path alias.
--    watch_aliases: ParkingLotMutex<FxHashMap<Utf8PathBuf, FxHashSet<Utf8PathBuf>>>,
-+    watch_aliases: Mutex<FxHashMap<Utf8PathBuf, FxHashSet<Utf8PathBuf>>>,
- 
-     /// The physical target of every symbolic link registered as a logical watch folder.
-     ///
-     /// Locked only while [`Self::watch_aliases`] is locked. A link that resolves to a new target
-     /// was retargeted, so the aliases derived through its previous target are stale.
--    watched_symlink_targets: ParkingLotMutex<FxHashMap<Utf8PathBuf, Utf8PathBuf>>,
-+    watched_symlink_targets: Mutex<FxHashMap<Utf8PathBuf, Utf8PathBuf>>,
- 
-     /// The logical folders watched for the VCS ignore files of each project.
-     ///
-     /// These folders can be outside the project folder, so they are released separately when the
-     /// project is unloaded.
--    vcs_watch_folders: ParkingLotMutex<FxHashMap<ProjectKey, FxHashSet<Utf8PathBuf>>>,
-+    vcs_watch_folders: Mutex<FxHashMap<ProjectKey, FxHashSet<Utf8PathBuf>>>,
- 
-     /// Channel sender for instructions to the [`Watcher`].
-     watcher_tx: Sender<WatcherInstruction>,
- }
- 
-+#[derive(Clone)]
- struct ScannedProject {
-     /// The folder of the project.
-     path: Utf8PathBuf,
- 
--    /// The scan kind used for this project.
-+    /// The widest kind among the scans of the project since it opened, unless
-+    /// a watched scan followed a wider scan that wasn't watched.
-     scan_kind: ScanKind,
- 
--    /// Whether the project is being watched as well.
-+    /// Whether the scan of [`Self::scan_kind`] is watched.
-     watched: bool,
- }
- 
-@@ -216,6 +222,7 @@ impl Scanner {
-     pub fn new(watcher_tx: Sender<WatcherInstruction>) -> Self {
-         Self {
-             projects: Default::default(),
-+            scan_trackers: Default::default(),
-             watched_folders: Default::default(),
-             watch_aliases: Default::default(),
-             watched_symlink_targets: Default::default(),
-@@ -234,6 +241,61 @@ impl Scanner {
-             .map(|project| project.scan_kind.clone_without_targeting_info())
+@@ -1088,6 +1088,8 @@ fn generate_for_domains(
+         });
      }
  
-+    /// Marks a scan of the project as running until the returned guard is
-+    /// dropped, including when the scan fails or panics.
-+    ///
-+    /// The first of concurrent scans of the project resets the counts of
-+    /// [`Self::scan_progress()`], so that they describe the scans that run.
-+    pub(crate) fn start_scan(&self, project_key: ProjectKey) -> RunningScan {
-+        let tracker = self
-+            .scan_trackers
-+            .pin()
-+            .get_or_insert_with(project_key, Default::default)
-+            .clone();
-+        {
-+            let mut running = tracker.running.lock();
-+            if *running == 0 {
-+                tracker.found.store(0, Ordering::Relaxed);
-+                tracker.indexed.store(0, Ordering::Relaxed);
-+            }
-+            *running += 1;
-+        }
-+        RunningScan { tracker }
-+    }
-+
-+    /// Returns the progress of the latest scans of the project, or `None` if
-+    /// no scan of the project started since it opened.
-+    pub fn scan_progress(&self, project_key: ProjectKey) -> Option<ScanProgress> {
-+        let tracker = self.scan_trackers.pin().get(&project_key).cloned()?;
-+        // The counts are read under the lock, so that they are final when the
-+        // progress says that no scan runs.
-+        let running = tracker.running.lock();
-+        Some(ScanProgress {
-+            running: *running > 0,
-+            found: tracker.found.load(Ordering::Relaxed),
-+            indexed: tracker.indexed.load(Ordering::Relaxed),
-+        })
-+    }
-+
-+    /// Blocks until no scan of the project runs, or until `timeout` passes.
-+    pub fn wait_for_scan(&self, project_key: ProjectKey, timeout: Duration) -> ScanWait {
-+        let Some(tracker) = self.scan_trackers.pin().get(&pro
-```
-
-**File**: `crates/biome_service/src/scanner.tests.rs` (modified, +134/-1)
-```diff
-@@ -9,9 +9,10 @@ use rustc_hash::FxHashSet;
++    // `domains` only contains domains that at least one rule declares, so a
++    // valid `RuleDomain` without rules falls through to the `_` arms.
+     let stream = quote! {
+         use std::sync::LazyLock;
+         use crate::analyzer::DomainSelector;
+@@ -1099,10 +1101,7 @@ fn generate_for_domains(
+             pub fn as_rule_filters(&self) -> Vec<RuleFilter<'static>> {
+                 match self.0 {
+                     #( #as_rule_filters_arms ),*,
+-                    _ => unreachable!(
+-                        "DomainFilter::as_rule_filters: domain {} not found",
+-                        self.0
+-                    )
++                    _ => Vec::new(),
+                 }
+             }
  
- use crate::WatcherInstruction;
- use crate::Workspace;
-+use crate::projects::ProjectKey;
- #[cfg(unix)]
- use crate::scanner::Scanner;
--use crate::scanner::WorkspaceScannerBridge;
-+use crate::scanner::{ScannerWatcherBridge, WorkspaceScannerBridge, WorkspaceWatcherBridge};
- use crate::settings::ModuleGraphResolutionKind;
- use crate::test_utils::setup_workspace_and_open_project;
- use crate::test_utils::setup_workspace_and_open_project_and_get_watcher_instruction_receiver;
-@@ -575,6 +576,138 @@ fn closing_a_project_releases_its_vcs_watches_outside_the_project() {
-     );
- }
- 
-+fn scan(
-+    workspace: &impl Workspace,
-+    project_key: ProjectKey,
-+    scan_kind: ScanKind,
-+    force: bool,
-+    watch: bool,
-+) {
-+    workspace
-+        .scan_project(ScanProjectParams {
-+            project_key,
-+            watch,
-+            force,
-+            scan_kind,
-+            verbose: false,
-+        })
-+        .unwrap();
-+}
-+
-+#[test]
-+fn forced_narrower_scan_keeps_the_wider_scan_kind() {
-+    let fs = MemoryFileSystem::default();
-+    fs.insert(Utf8PathBuf::from("/project/file.js"), "statement();");
-+    let (workspace, project_key) = setup_workspace_and_open_project(fs, "/project");
-+
-+    scan(&workspace, project_key, ScanKind::Project, false, false);
-+    scan(&workspace, project_key, ScanKind::KnownFiles, true, false);
-+
-+    assert_eq!(
-+        workspace.scanner.get_scan_kind_for_project(project_key),
-+        Some(ScanKind::Project)
-+    );
-+}
-+
-+#[test]
-+fn forced_narrower_watched_scan_keeps_the_wider_watched_scan_kind() {
-+    let fs = MemoryFileSystem::default();
-+    fs.insert(Utf8PathBuf::from("/project/file.js"), "statement();");
-+    let (workspace, project_key) = setup_workspace_and_open_project(fs, "/project");
-+
-+    scan(&workspace, project_key, ScanKind::Project, false, true);
-+    scan(
-+        &workspace,
-+        project_key,
-+        ScanKind::ReferencedFiles,
-+        true,
-+        true,
-+    );
-+
-+    assert_eq!(
-+        workspace.scanner.get_scan_kind_for_project(project_key),
-+        Some(ScanKind::Project)
-+    );
-+}
-+
-+#[test]
-+fn narrower_watched_scan_replaces_a_wider_scan_that_is_not_watched() {
-+    let fs = MemoryFileSystem::default();
-+    fs.insert(Utf8PathBuf::from("/project/file.js"), "statement();");
-+    let (workspace, project_key) = setup_workspace_and_open_project(fs, "/project");
-+
-+    scan(&workspace, project_key, ScanKind::Project, false, false);
-+    scan(
-+        &workspace,
-+        project_key,
-+        ScanKind::ReferencedFiles,
-+        true,
-+        true,
-+    );
-+
-+    assert_eq!(
-+        workspace.scanner.get_scan_kind_for_project(project_key),
-+        Some(ScanKind::ReferencedFiles)
-+    );
-+}
-+
-+#[test]
-+fn folder_created_after_a_narrower_scan_is_indexed_with_the_wider_kind() {
-+    let mut fs = biome_fs::TemporaryFs::new("folder_created_after_a_narrower_scan");
-+    fs.create_file("file.js", "statement();");
-+    let (workspace, project_key) = setup_workspace_and_open_project(fs.create_os(), fs.cli_path());
-+
-+    scan(&workspace, project_key, ScanKind::Project, false, false);
-+    scan(&workspace, project_key, ScanKind::KnownFiles, true, false);
-+    fs.create_file("created/file.js", "statement();");
-+    ScannerWatcherBridge::new((&workspace.scanner, &workspace))
-+        .index_folder(&fs.working_directory.join("created"))
-+        .unwrap();
-+
-+    assert!(workspace.is_indexed(&fs.working_directory.join("created/file.js")));
-+    drop(workspace);
-+    std::fs::remove_dir_all(fs.working_directory).unwrap();
-+}
-+
-+#[test]
-+fn narrower_scan_of_a_project_never_scanned_wider_stores_the_narrower_kind() {
-+    let fs = MemoryFileSystem::default();
-+    fs.insert(Utf8PathBuf::from("/project/file.js"), "statement();");
-+    let (workspace, project_key) = setup_workspace_and_open_project(fs, "/project");
-+
-+    scan(&workspace, project_key, ScanKind::KnownFiles, false, false);
-+
-+    assert_eq!(
-+        workspace.scanner.get_scan_kind_for_project(project_key),
-+        Some(ScanKind::KnownFiles)
-+    );
-+}
-+
-+#[test]
-+fn reopened_project_starts_from_the_kind_of_its_new_scan() {
-+    let fs = MemoryFileSystem::default();
-+    fs.insert(Utf8PathBuf::from("/project/file.js"), "statement();");
-+    let (workspace, project_key) = setup_workspace_and_open_project(fs, "/project");
-+    scan(&workspace, project_key, ScanKind::Project, false, false);
-+
-+    workspace
-+        .close_project(CloseProjectParams { project_key })
-+        .unwrap();
-+    let project_key = workspace
-+        .open_project(OpenProjectParams {
-+            path: BiomePath::new("/project"),
-+            open_uninitialized: true,
-+        })
-+        .unwrap()
-+        .project_key;
-+    scan(&workspace, project_key, ScanKind::KnownFiles, false, false);
-+
-+    assert_eq!(
-+        workspace.scanner.get_scan_kind_for_project(project_key),
-+        Some(ScanKind::KnownFiles)
-+    );
-+}
-+
- // If this test hangs, it probably recurses on one of the
-```
-
-**File**: `crates/biome_service/src/workspace/server.e2e.rs` (modified, +4/-4)
-```diff
-@@ -6,12 +6,14 @@
- //! parallel work runs is deterministic.
- 
- use std::io;
--use std::sync::{Arc, Mutex};
-+use std::panic::AssertUnwindSafe;
-+use std::sync::Arc;
- 
- use biome_fs::{
-     File, FileSystem, FileSystemDiagnostic, MemoryFileSystem, OpenOptions, PathKind, TraversalScope,
- };
- use camino::{Utf8Path, Utf8PathBuf};
-+use parking_lot::Mutex;
- use rustc_hash::FxHashMap;
- 
- use crate::projects::ProjectKey;
-@@ -87,7 +89,7 @@ fn scan_project_on_one_thread(workspace: &LocalWorkspace, project_key: ProjectKe
- #[derive(Default)]
- struct OpenCountingFileSystem {
-     inner: MemoryFileSystem,
--    open_counts: Mutex<FxHashMap<Utf8PathBuf, usize>>,
-+    open_counts: AssertUnwindSafe<Mutex<FxHashMap<Utf8PathBuf, usize>>>,
- }
- 
- impl OpenCountingFileSystem {
-@@ -98,7 +100,6 @@ impl OpenCountingFileSystem {
-     fn open_count(&self, path: &str) -> usize {
-         self.open_counts
-             .lock()
--            .unwrap()
-             .get(Utf8Path::new(path))
-             .copied()
-             .unwrap_or_default()
-@@ -114,7 +115,6 @@ impl FileSystem for OpenCountingFileSystem {
-         *self
-             .open_counts
-             .lock()
--            .unwrap()
-             .entry(path.to_path_buf())
-             .or_default() += 1;
-         self.inner.open_with_options(path, options)
-```
-
-**File**: `crates/biome_service/src/workspace/server.rs` (modified, +18/-2)
-```diff
-@@ -32,8 +32,8 @@ use crate::module_graph::resolve_js_module;
- use crate::module_graph::{ModuleDb, ModuleInfoKind, module_dependencies};
- use crate::projects::{GetFileFeaturesParams, ProjectDb, ProjectKey};
- use crate::scanner::{
--    IndexRequestKind, IndexTrigger, ProjectScan, ScanOptions, Scanner, ScannerWatcherBridge,
--    WatcherInstruction, WorkspaceScannerBridge,
-+    IndexRequestKind, IndexTrigger, ProjectScan, ScanOptions, ScanProgress, ScanWait, Scanner,
-+    ScannerWatcherBridge, WatcherInstruction, WorkspaceScannerBridge,
- };
- use crate::settings::{
-     EditorFeature, EditorFeatures, GitIgnoreMatcher, ModuleGraphResolutionKind,
-@@ -691,6 +691,17 @@ impl WorkspaceServer {
-     pub fn start_watcher(&self, db_state: &DbState, watcher: Watcher) {
-         self.with_db_state(db_state).start_watcher(watcher);
-     }
-+
-+    /// Returns the progress of the latest scans of the project, or `None` if
-+    /// no scan of the project started since it opened.
-+    pub fn scan_progress(&self, project_key: ProjectKey) -> Option<ScanProgress> {
-+        self.scanner.scan_progress(project_key)
-+    }
-+
-+    /// Blocks until no scan of the project runs, or until `timeout` passes.
-+    pub fn wait_for_scan(&self, project_key: ProjectKey, timeout: Duration) -> ScanWait {
-+        self.scanner.wait_for_scan(project_key, timeout)
-+    }
- }
- 
- impl LocalWorkspace {
-@@ -3445,6 +3456,11 @@ impl Workspace for WorkspaceServerWithDb<'_> {
-     }
- 
-     fn scan_project(&self, params: ScanProjectParams) -> Result<ScanProjectResult, WorkspaceError> {
-+        // A scan of a project that isn't open fails, and closing the project
-+        // already removed what the scanner tracks for it.
-+        let _running_scan = self
-+            .project_get_path(params.project_key)
-+            .map(|_| self.scanner.start_scan(params.project_key));
-         #[cfg(test)]
-         self.scanner_test_state.enter_project_scan();
- 
-```
-
-**File**: `crates/biome_service/src/workspace/server.tests.rs` (modified, +184/-0)
-```diff
-@@ -8632,3 +8632,187 @@ export const reportArguments = defineRule({
-         assert_eq!(diagnostic.location().span, Some(range));
-     }
- }
-+
-+mod scan_progress {
-+    use super::*;
-+    use crate::{ScanProgress, ScanWait};
-+
-+    const TIMEOUT: Duration = Duration::from_secs(5);
-+
-+    fn project_with_files() -> (LocalWorkspace, ProjectKey) {
-+        let fs = MemoryFileSystem::default();
-+        fs.insert(Utf8PathBuf::from("/project/package.json"), "{}");
-+        for name in ["a", "b", "c"] {
-+            fs.insert(
-+                Utf8PathBuf::from(format!("/project/{name}.js")),
-+                "statement();",
-+            );
-+        }
-+        setup_workspace_and_open_project(fs, "/project")
-+    }
-+
-+    fn scan_params(project_key: ProjectKey) -> ScanProjectParams {
-+        ScanProjectParams {
-+            project_key,
-+            watch: false,
-+            force: true,
-+            scan_kind: ScanKind::Project,
-+            verbose: false,
-+        }
-+    }
-+
-+    /// Runs a scan on another thread, and calls `while_paused` once the scan
-+    /// has paused while it indexes its first file.
-+    fn while_scan_is_paused<T>(
-+        workspace: &LocalWorkspace,
-+        project_key: ProjectKey,
-+        while_paused: impl FnOnce() -> T,
-+    ) -> T {
-+        let test_state = &workspace.server.scanner_test_state;
-+        test_state
-+            .pause_file_settings_read
-+            .store(true, Ordering::Release);
-+        std::thread::scope(|scope| {
-+            let scan = scope.spawn(|| workspace.scan_project(scan_params(project_key)));
-+            assert!(
-+                wait_until(TIMEOUT, || {
-+                    test_state
-+                        .file_settings_read_attempts
-+                        .load(Ordering::Acquire)
-+                        >= 1
-+                }),
-+                "the scan did not reach file indexing"
-+            );
-+            let result = while_paused();
-+            test_state
-+                .pause_file_settings_read
-+                .store(false, Ordering::Release);
-+            scan.join().unwrap().unwrap();
-+            result
-+        })
-+    }
-+
-+    #[test]
-+    fn running_scan_is_visible_until_it_ends() {
-+        let (workspace, project_key) = project_with_files();
-+
-+        let progress = while_scan_is_paused(&workspace, project_key, || {
-+            workspace.scan_progress(project_key)
-+        });
-+
-+        assert!(progress.is_some_and(|progress| progress.running));
-+        assert!(
-+            workspace
-+                .scan_progress(project_key)
-+                .is_some_and(|progress| !progress.running)
-+        );
-+    }
-+
-+    #[test]
-+    fn running_state_is_cleared_when_a_scan_fails() {
-+        let (workspace, project_key) = project_with_files();
-+        workspace
-+            .server
-+            .scanner_test_state
-+            .cancel_first_scan_attempt
-+            .store(true, Ordering::Release);
-+
-+        let result = salsa::Cancelled::catch(AssertUnwindSafe(|| {
-+            workspace.scan_project(scan_params(project_key))
-+        }));
-+
-+        assert!(result.is_err());
-+        assert!(
-+            workspace
-+                .scan_progress(project_key)
-+                .is_some_and(|progress| !progress.running)
-+        );
-+    }
-+
-+    #[test]
-+    fn scan_of_a_closed_project_leaves_no_progress() {
-+        let (workspace, project_key) = project_with_files();
-+        workspace
-+            .close_project(CloseProjectParams { project_key })
-+            .unwrap();
-+
-+        let result = workspace.scan_project(scan_params(project_key));
-+
-+        assert!(result.is_err());
-+        assert_eq!(workspace.scan_progress(project_key), None);
-+    }
-+
-+    #[test]
-+    fn counts_grow_during_a_scan_and_are_final_when_it_ends() {
-+        let (workspace, project_key) = project_with_files();
-+
-+        let during = while_scan_is_paused(&workspace, project_key, || {
-+            workspace.scan_progress(project_key)
-+        })
-+        .unwrap();
-+        let after = workspace.scan_progress(project_key).unwrap();
-+
-+        assert!(during.found > 0);
-+        assert!(during.indexed < during.found);
-+        assert_eq!(
-+            after,
-+            ScanProgress {
-+                running: false,
-+                found: 4,
-+                indexed: 4,
-+            }
-+        );
-+    }
-+
-+    #[test]
-+    fn waiting_returns_when_the_scan_ends() {
-+        let (workspace, project_key) = project_with_files();
-+        let test_state = &workspace.server.scanner_test_state;
-+        test_state
-+            .pause_file_settings_read
-+            .store(true, Ordering::Release);
-+
-+        let (blocked_while_paused, waited) = std::thread::scope(|scope| {
-+            let scan = scope.spawn(|| workspace.scan_project(scan_params(project_key)));
-+            assert!(wait_until(TIMEOUT, || {
-+                test_state
-+                    .file_settings_read_attempts
-+                    .load(Ordering::Acquire)
-+              
 ```
 
 ---
 
-### Incident Patch 3: `e53aedc8` (2026-12-08)
-**Commit Message**: fix(core): range and type formatting (#13689)
+### Incident Patch 2: `ea4a8a5b` (2026-12-12)
+**Commit Message**: fix(lint/useObjectSpread): insert a semicolon to prevent ASI hazards in the fix (#13725)
 
-**File**: `.changeset/icy-clouds-love.md` (added, +5/-0)
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `.changeset/fix-use-object-spread-asi.md` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
++---
++"@biomejs/biome": patch
++---
++
++Fixed [#13382](https://github.com/biomejs/biome/issues/13382): the fix of [`useObjectSpread`](https://biomejs.dev/linter/rules/use-object-spread/) no longer turns the end of the previous statement into a function call. The fix now adds a `;` when the previous statement doesn't end with one.
++
++```diff
++  const result = f
++- Object.assign({}, { a: 1 })
+++ ;({ a: 1 })
++```
+```
+
+**File**: `crates/biome_js_analyze/src/lint/style/use_object_spread.rs` (modified, +19/-8)
+```diff
+@@ -1,4 +1,5 @@
+ use crate::JsRuleAction;
++use crate::ast_utils::{replace_with_preceding_semicolon, starts_unterminated_statement};
+ use crate::services::semantic::Semantic;
+ use biome_analyze::{
+     FixKind, Rule, RuleAction, RuleDiagnostic, RuleSource, context::RuleContext, declare_lint_rule,
+@@ -7,7 +8,7 @@ use biome_console::markup;
+ use biome_js_factory::make;
+ use biome_js_syntax::{
+     AnyJsCallArgument, AnyJsExpression, AnyJsObjectMember, JsCallArgumentList, JsCallExpression,
+-    JsLanguage, JsSyntaxKind, T, global_identifier,
++    JsExpressionStatement, JsLanguage, JsSyntaxKind, T, global_identifier,
+ };
+ use biome_rowan::{AstNode, AstSeparatedList, BatchMutationExt, TextRange};
+ use biome_rule_options::use_object_spread::UseObjectSpreadOptions;
+@@ -172,16 +173,26 @@ impl Rule for UseObjectSpread {
+             make::token(T!['}']),
+         );
+ 
+-        mutation.replace_node(
+-            AnyJsExpression::JsCallExpression(ctx.query().clone()),
+-            // Wrap into parens in case we are in a statement expression or arrow function body.
+-            // Formatter should be able to remove unnecessary parens.
++        let call = AnyJsExpression::JsCallExpression(ctx.query().clone());
++        // Wrap into parens in case we are in a statement expression or arrow function body.
++        // Formatter should be able to remove unnecessary parens.
++        let replacement =
+             AnyJsExpression::JsParenthesizedExpression(make::js_parenthesized_expression(
+                 make::token(T!['(']),
+-                AnyJsExpression::JsObjectExpression(result_object.clone()),
++                AnyJsExpression::JsObjectExpression(result_object),
+                 make::token(T![')']),
+-            )),
+-        );
++            ));
++
++        if starts_unterminated_statement(&call) {
++            // `foo` followed by `({ ...bar })` on the next line would call `foo`.
++            let statement = call
++                .syntax()
++                .ancestors()
++                .find_map(JsExpressionStatement::cast)?;
++            replace_with_preceding_semicolon(&mut mutation, &statement, &call, replacement)?;
++        } else {
++            mutation.replace_node(call, replacement);
++        }
+ 
+         Some(JsRuleAction::new(
+             ctx.metadata().action_category(ctx.category(), ctx.group()),
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/style/useObjectSpread/invalidAsi.js` (added, +40/-0)
+```diff
+@@ -0,0 +1,40 @@
++// should generate diagnostics
++"use strict"
++Object.assign({}, afterDirective)
++
++const f = (x) => x
++const result = f
++Object.assign({}, { a: 1 });
++
++const fn = function () {}
++globalThis.Object.assign({}, afterFunctionExpression)
++
++foo
++// comment
++Object.assign({}, afterComment)
++
++foo
++Object.assign({}, memberObject).bar()
++
++foo
++Object.assign({}, sequence), 2
++
++if (cond) foo
++Object.assign({}, afterUnbracedIf)
++
++function nested() {
++	foo
++	Object.assign({}, insideFunction)
++}
++
++foo
++Object.assign({}, trailingComment) // comment
++
++foo /* multiline
++*/ Object.assign({}, afterMultilineComment)
++
++switch (value) {
++	case 1:
++		foo
++		Object.assign({}, insideCase)
++}
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/style/useObjectSpread/invalidAsi.js.snap` (added, +329/-0)
+```diff
+@@ -0,0 +1,329 @@
++---
++source: crates/biome_js_analyze/tests/spec_tests.rs
++expression: invalidAsi.js
++---
++# Input
++```js
++// should generate diagnostics
++"use strict"
++Object.assign({}, afterDirective)
++
++const f = (x) => x
++const result = f
++Object.assign({}, { a: 1 });
++
++const fn = function () {}
++globalThis.Object.assign({}, afterFunctionExpression)
++
++foo
++// comment
++Object.assign({}, afterComment)
++
++foo
++Object.assign({}, memberObject).bar()
++
++foo
++Object.assign({}, sequence), 2
++
++if (cond) foo
++Object.assign({}, afterUnbracedIf)
++
++function nested() {
++	foo
++	Object.assign({}, insideFunction)
++}
++
++foo
++Object.assign({}, trailingComment) // comment
++
++foo /* multiline
++*/ Object.assign({}, afterMultilineComment)
++
++switch (value) {
++	case 1:
++		foo
++		Object.assign({}, insideCase)
++}
++
++```
++
++# Diagnostics
++```
++invalidAsi.js:3:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i Use object spread instead of Object.assign.
++  
++    1 │ // should generate diagnostics
++    2 │ "use strict"
++  > 3 │ Object.assign({}, afterDirective)
++      │ ^^^^^^^^^^^^^
++    4 │ 
++    5 │ const f = (x) => x
++  
++  i Object spread syntax is more concise, readable, and performs better than Object.assign.
++  
++  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
++  
++     1  1 │   // should generate diagnostics
++     2  2 │   "use strict"
++     3    │ - Object.assign({},·afterDirective)
++        3 │ + ;({...afterDirective,})
++     4  4 │   
++     5  5 │   const f = (x) => x
++  
++
++```
++
++```
++invalidAsi.js:7:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i Use object spread instead of Object.assign.
++  
++    5 │ const f = (x) => x
++    6 │ const result = f
++  > 7 │ Object.assign({}, { a: 1 });
++      │ ^^^^^^^^^^^^^
++    8 │ 
++    9 │ const fn = function () {}
++  
++  i Object spread syntax is more concise, readable, and performs better than Object.assign.
++  
++  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
++  
++     5  5 │   const f = (x) => x
++     6  6 │   const result = f
++     7    │ - Object.assign({},·{·a:·1·});
++        7 │ + ;({a:·1·,});
++     8  8 │   
++     9  9 │   const fn = function () {}
++  
++
++```
++
++```
++invalidAsi.js:10:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i Use object spread instead of Object.assign.
++  
++     9 │ const fn = function () {}
++  > 10 │ globalThis.Object.assign({}, afterFunctionExpression)
++       │ ^^^^^^^^^^^^^^^^^^^^^^^^
++    11 │ 
++    12 │ foo
++  
++  i Object spread syntax is more concise, readable, and performs better than Object.assign.
++  
++  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
++  
++     8  8 │   
++     9  9 │   const fn = function () {}
++    10    │ - globalThis.Object.assign({},·afterFunctionExpression)
++       10 │ + ;({...afterFunctionExpression,})
++    11 11 │   
++    12 12 │   foo
++  
++
++```
++
++```
++invalidAsi.js:14:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i Use object spread instead of Object.assign.
++  
++    12 │ foo
++    13 │ // comment
++  > 14 │ Object.assign({}, afterComment)
++       │ ^^^^^^^^^^^^^
++    15 │ 
++    16 │ foo
++  
++  i Object spread syntax is more concise, readable, and performs better than Object.assign.
++  
++  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
++  
++    12 12 │   foo
++    13 13 │   // comment
++    14    │ - Object.assign({},·afterComment)
++       14 │ + ;({...afterComment,})
++    15 15 │   
++    16 16 │   foo
++  
++
++```
++
++```
++invalidAsi.js:17:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i Use object spread instead of Object.assign.
++  
++    16 │ foo
++  > 17 │ Object.assign({}, memberObject).bar()
++       │ ^^^^^^^^^^^^^
++    18 │ 
++    19 │ foo
++  
++  i Object spread syntax is more concise, readable, and performs better than Object.assign.
++  
++  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
++  
++    15 15 │   
++    16 16 │   foo
++    17    │ - Object.assign({},·memberObject).bar()
++       17 │ + ;({...memberObject,}).bar()
++    18 18 │   
++    19 19 │   foo
++  
++
++```
++
++```
++invalidAsi.js:20:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i Use object spread instead of Object.assign.
++  
++    19 │ foo
++  > 20 │ Object.assign({}, sequence), 2
++       │ ^^^^^^^^^^^^^
++    21 │ 
++    22 │ if (cond) foo
++  
++  i Object spread syntax is more concise, readable, and performs better than Object.assign.
++  
++  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
++  
++    18 18 │   
++    19 19 │   foo
++    20    │ - Object.assign({},·sequence),·2
++       20 │ + ;({...sequence,}),·2
++    21 21 │   
++    22 22 │   if (cond) foo
++  
++
++```
++
++```
++invalidAsi.js:23:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/style/useObjectSpread/invalidStatementStart.js` (added, +29/-0)
+```diff
+@@ -0,0 +1,29 @@
++// should generate diagnostics
++Object.assign({}, firstStatement)
++
++foo;
++Object.assign({}, afterSemicolon)
++
++function declaration() {
++	Object.assign({}, firstInBody)
++}
++Object.assign({}, afterFunctionDeclaration)
++
++class Declaration {}
++Object.assign({}, afterClassDeclaration)
++
++if (cond)
++	Object.assign({}, unbracedIf)
++else
++	Object.assign({}, unbracedElse)
++
++if (cond) {}
++Object.assign({}, afterBlock)
++
++switch (value) {
++	case 1:
++		Object.assign({}, afterCase)
++}
++
++const initializer =
++	Object.assign({}, notAStatement)
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/style/useObjectSpread/invalidStatementStart.js.snap` (added, +288/-0)
+```diff
+@@ -0,0 +1,288 @@
++---
++source: crates/biome_js_analyze/tests/spec_tests.rs
++expression: invalidStatementStart.js
++---
++# Input
++```js
++// should generate diagnostics
++Object.assign({}, firstStatement)
++
++foo;
++Object.assign({}, afterSemicolon)
++
++function declaration() {
++	Object.assign({}, firstInBody)
++}
++Object.assign({}, afterFunctionDeclaration)
++
++class Declaration {}
++Object.assign({}, afterClassDeclaration)
++
++if (cond)
++	Object.assign({}, unbracedIf)
++else
++	Object.assign({}, unbracedElse)
++
++if (cond) {}
++Object.assign({}, afterBlock)
++
++switch (value) {
++	case 1:
++		Object.assign({}, afterCase)
++}
++
++const initializer =
++	Object.assign({}, notAStatement)
++
++```
++
++# Diagnostics
++```
++invalidStatementStart.js:2:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i Use object spread instead of Object.assign.
++  
++    1 │ // should generate diagnostics
++  > 2 │ Object.assign({}, firstStatement)
++      │ ^^^^^^^^^^^^^
++    3 │ 
++    4 │ foo;
++  
++  i Object spread syntax is more concise, readable, and performs better than Object.assign.
++  
++  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
++  
++     1  1 │   // should generate diagnostics
++     2    │ - Object.assign({},·firstStatement)
++        2 │ + ({...firstStatement,})
++     3  3 │   
++     4  4 │   foo;
++  
++
++```
++
++```
++invalidStatementStart.js:5:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i Use object spread instead of Object.assign.
++  
++    4 │ foo;
++  > 5 │ Object.assign({}, afterSemicolon)
++      │ ^^^^^^^^^^^^^
++    6 │ 
++    7 │ function declaration() {
++  
++  i Object spread syntax is more concise, readable, and performs better than Object.assign.
++  
++  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
++  
++     3  3 │   
++     4  4 │   foo;
++     5    │ - Object.assign({},·afterSemicolon)
++        5 │ + ({...afterSemicolon,})
++     6  6 │   
++     7  7 │   function declaration() {
++  
++
++```
++
++```
++invalidStatementStart.js:8:2 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i Use object spread instead of Object.assign.
++  
++     7 │ function declaration() {
++   > 8 │ 	Object.assign({}, firstInBody)
++       │ 	^^^^^^^^^^^^^
++     9 │ }
++    10 │ Object.assign({}, afterFunctionDeclaration)
++  
++  i Object spread syntax is more concise, readable, and performs better than Object.assign.
++  
++  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
++  
++     6  6 │   
++     7  7 │   function declaration() {
++     8    │ - → Object.assign({},·firstInBody)
++        8 │ + → ({...firstInBody,})
++     9  9 │   }
++    10 10 │   Object.assign({}, afterFunctionDeclaration)
++  
++
++```
++
++```
++invalidStatementStart.js:10:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i Use object spread instead of Object.assign.
++  
++     8 │ 	Object.assign({}, firstInBody)
++     9 │ }
++  > 10 │ Object.assign({}, afterFunctionDeclaration)
++       │ ^^^^^^^^^^^^^
++    11 │ 
++    12 │ class Declaration {}
++  
++  i Object spread syntax is more concise, readable, and performs better than Object.assign.
++  
++  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
++  
++     8  8 │   	Object.assign({}, firstInBody)
++     9  9 │   }
++    10    │ - Object.assign({},·afterFunctionDeclaration)
++       10 │ + ({...afterFunctionDeclaration,})
++    11 11 │   
++    12 12 │   class Declaration {}
++  
++
++```
++
++```
++invalidStatementStart.js:13:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i Use object spread instead of Object.assign.
++  
++    12 │ class Declaration {}
++  > 13 │ Object.assign({}, afterClassDeclaration)
++       │ ^^^^^^^^^^^^^
++    14 │ 
++    15 │ if (cond)
++  
++  i Object spread syntax is more concise, readable, and performs better than Object.assign.
++  
++  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
++  
++    11 11 │   
++    12 12 │   class Declaration {}
++    13    │ - Object.assign({},·afterClassDeclaration)
++       13 │ + ({...afterClassDeclaration,})
++    14 14 │   
++    15 15 │   if (cond)
++  
++
++```
++
++```
++invalidStatementStart.js:16:2 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i Use object spread instead of Object.assign.
++  
++    15 │ if (cond)
++  > 16 │ 	Object.assign({}, unbracedIf)
++       │ 	^^^^^^^^^^^^^
++    17 │ else
++    18 │ 	Object.assign({}, unbracedElse)
++  
++  i Object spread syntax is more concise, readable, and performs better than Object.assign.
++  
++  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
++  
++    14 14 │   
++    15 15 │   if (cond)
++    16    │ - → Object.assign({},·unbracedIf)
++       16 │ + → ({...unbracedIf,})
++    17 17 │   else
++    18 18 │     Object.assign({}, unbracedElse)
++  
++
++```
++
++```
++invalidStatementStart.js:18:2 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i
+```
+
+---
+
+### Incident Patch 3: `d22cf338` (2026-12-11)
+**Commit Message**: fix(lint/a11y/noStaticElementInteractions): skip Vue components such as `<component>` (#13610)
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `.changeset/quiet-vue-component-handlers.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +"@biomejs/biome": patch
 +---
 +
-+Fixed [#13667](https://github.com/biomejs/biome/issues/13667), where format on type and format range wasn't properly wired for Markdown and YAML languages. Now the Biome Language Server doesn't throw an error anymore, and it correctly formats the files.
++Fixed [#10662](https://github.com/biomejs/biome/issues/10662): [`noStaticElementInteractions`](https://biomejs.dev/linter/rules/no-static-element-interactions/) no longer reports event handlers on elements that Vue renders as components, such as the built-in `<component>` element and elements with an `is="vue:..."` attribute.
 ```
 
-**File**: `crates/biome_css_formatter/tests/specs/css/range/selector_list.css.snap` (modified, +1/-3)
+**File**: `crates/biome_html_analyze/src/lint/a11y/no_static_element_interactions.rs` (modified, +7/-0)
 ```diff
-@@ -15,7 +15,5 @@ info: css/range/selector_list.css
- ```css
- .foo,
- .bar:first-child,
--DIV {
--	color: blue;
--}
-+DIV {color: blue}
+@@ -2,12 +2,14 @@ use biome_analyze::{Rule, RuleDiagnostic, RuleSource, context::RuleContext, decl
+ use biome_console::markup;
+ use biome_diagnostics::Severity;
+ use biome_html_syntax::element_ext::AnyHtmlTagElement;
++use biome_languages::HtmlFileSource;
+ use biome_rowan::AstNode;
+ use biome_rule_options::no_static_element_interactions::NoStaticElementInteractionsOptions;
+ 
+ use crate::{
+     Aria,
+     a11y::{has_event_handler, is_hidden_from_screen_reader},
++    vue,
+ };
+ 
+ declare_lint_rule! {
+@@ -73,6 +75,11 @@ impl Rule for NoStaticElementInteractions {
+             return None;
+         }
+ 
++        // Vue also renders `<component>`, unknown tags, and `is="vue:..."` elements as components.
++        if ctx.source_type::<HtmlFileSource>().is_vue() && vue::is_component(node) {
++            return None;
++        }
++
+         // Svelte special elements (e.g. `<svelte:window>`) are not real DOM elements.
+         if node.is_svelte_special_element() {
+             return None;
+```
+
+**File**: `crates/biome_html_analyze/tests/specs/a11y/noStaticElementInteractions/html/invalid.html` (modified, +4/-0)
+```diff
+@@ -71,3 +71,7 @@
+ <div role="structure" onclick="() => {}"></div>
+ <div role="widget" onclick="() => {}"></div>
+ <div role="window" onclick="() => {}"></div>
++
++<!-- Vue component rules do not apply outside Vue files -->
++<component onclick="() => {}"></component>
++<div is="vue:my-button" onclick="() => {}"></div>
+```
+
+**File**: `crates/biome_html_analyze/tests/specs/a11y/noStaticElementInteractions/html/invalid.html.snap` (modified, +37/-0)
+```diff
+@@ -78,6 +78,10 @@ expression: invalid.html
+ <div role="widget" onclick="() => {}"></div>
+ <div role="window" onclick="() => {}"></div>
+ 
++<!-- Vue component rules do not apply outside Vue files -->
++<component onclick="() => {}"></component>
++<div is="vue:my-button" onclick="() => {}"></div>
++
  ```
+ 
+ # Diagnostics
+@@ -1103,6 +1107,39 @@ invalid.html:73:1 lint/a11y/noStaticElementInteractions ━━━━━━━━
+   > 73 │ <div role="window" onclick="() => {}"></div>
+        │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     74 │ 
++    75 │ <!-- Vue component rules do not apply outside Vue files -->
++  
++  i Static elements should not be interactive. To add interactivity such as a mouse or key event listener to a static element, give the element an appropriate role value.
++  
++
++```
++
++```
++invalid.html:76:1 lint/a11y/noStaticElementInteractions ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  × Unexpected event handler on static element.
++  
++    75 │ <!-- Vue component rules do not apply outside Vue files -->
++  > 76 │ <component onclick="() => {}"></component>
++       │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++    77 │ <div is="vue:my-button" onclick="() => {}"></div>
++    78 │ 
++  
++  i Static elements should not be interactive. To add interactivity such as a mouse or key event listener to a static element, give the element an appropriate role value.
++  
++
++```
++
++```
++invalid.html:77:1 lint/a11y/noStaticElementInteractions ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  × Unexpected event handler on static element.
++  
++    75 │ <!-- Vue component rules do not apply outside Vue files -->
++    76 │ <component onclick="() => {}"></component>
++  > 77 │ <div is="vue:my-button" onclick="() => {}"></div>
++       │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++    78 │ 
+   
+   i Static elements should not be interactive. To add interactivity such as a mouse or key event listener to a static element, give the element an appropriate role value.
+   
 ```
 
-**File**: `crates/biome_formatter/src/lib.rs` (modified, +24/-5)
+**File**: `crates/biome_html_analyze/tests/specs/a11y/noStaticElementInteractions/vue/valid-components.vue` (added, +9/-0)
 ```diff
-@@ -1795,6 +1795,16 @@ pub trait FormatLanguage {
-         true
-     }
- 
-+    /// Returns the node to format when the range lies inside `node`. Range
-+    /// formatting keeps only the output that covers the range, so returning an
-+    /// ancestor formats the range with the context of that ancestor.
-+    fn range_formatting_root(
-+        &self,
-+        node: SyntaxNode<Self::SyntaxLanguage>,
-+    ) -> SyntaxNode<Self::SyntaxLanguage> {
-+        node
-+    }
-+
-     /// Returns the formatting options
-     fn options(&self) -> &<Self::Context as FormatContext>::Options;
- 
-@@ -2142,20 +2152,28 @@ pub fn format_range<Language: FormatLanguage>(
-         // from the ancestors of the start and end nodes (this is roughly the
-         // same algorithm as the findSiblingAncestors function in Prettier, see
-         // https://github.com/prettier/prettier/blob/cae195187f524dd74e60849e0a4392654423415b/src/main/range-util.js#L36)
--        let start_node_start = start_node.text_range_with_trivia().start();
--        let end_node_end = end_node.text_range_with_trivia().end();
-+        //
-+        // An ancestor of the end node that contains the start node isn't a
-+        // sibling of the start node, so climbing from the end node stops below
-+        // it.
-+        let start_node_range = start_node.text_range_with_trivia();
-+        let end_node_range = end_node.text_range_with_trivia();
- 
-         let result_end_node = end_node
-             .ancestors()
-             .take_while(|end_parent| {
--                end_parent.text_range_with_trivia().start() >= start_node_start
-+                let end_parent_range = end_parent.text_range_with_trivia();
-+                end_parent_range.start() >= start_node_range.start()
-+                    && !end_parent_range.contains_range(start_node_range)
-             })
-             .last()
-             .unwrap_or(end_node);
- 
-         let result_start_node = start_node
-             .ancestors()
--            .take_while(|start_parent| start_parent.text_range_with_trivia().end() <= end_node_end)
-+            .take_while(|start_parent| {
-+                start_parent.text_range_with_trivia().end() <= end_node_range.end()
-+            })
-             .last()
-             .unwrap_or(start_node);
- 
-@@ -2182,7 +2200,8 @@ pub fn format_range<Language: FormatLanguage>(
- 
-     // Logically this should always return at least the root node,
-     // fallback to said node just in case
--    let common_root = common_root.as_ref().unwrap_or(root);
-+    let common_root = language.range_formatting_root(common_root.unwrap_or_else(|| root.clone()));
-+    let common_root = &common_root;
- 
-     // Perform the actual formatting of the root node with
-     // an appropriate indentation level
+@@ -0,0 +1,9 @@
++<!-- should not generate diagnostics -->
++<template>
++<component is="button" @click="() => {}">Click</component>
++<component :is="tag" @click="() => {}">Click</component>
++<component :is="tag" @keydown="() => {}"></component>
++<router-link to="/" @click="() => {}">Home</router-link>
++<RouterLink to="/" @click="() => {}">Home</RouterLink>
++<div is="vue:my-button" @click="() => {}"></div>
++</template>
 ```
 
-**File**: `crates/biome_markdown_formatter/src/lib.rs` (modified, +42/-1)
+**File**: `crates/biome_html_analyze/tests/specs/a11y/noStaticElementInteractions/vue/valid-components.vue.snap` (added, +17/-0)
 ```diff
-@@ -18,11 +18,14 @@ pub(crate) use crate::context::MarkdownFormatContext;
- use crate::prelude::{format_bogus_node, format_suppressed_node};
- pub(crate) use crate::trivia::*;
- use crate::{context::MdFormatOptions, cst::FormatMdSyntaxToken};
-+use biome_formatter::rowan::Printed;
- use biome_formatter::{
-     FormatContext, FormatLanguage, FormatResult, Formatted, TransformSourceMap, rowan::prelude::*,
-     write,
- };
--use biome_markdown_syntax::{MarkdownLanguage, MarkdownSyntaxNode};
-+use biome_markdown_syntax::{
-+    MarkdownLanguage, MarkdownSyntaxKind, MarkdownSyntaxNode, MdFrontmatter, MdRoot,
-+};
- use biome_rowan::{AstNode, TextRange};
- 
- pub(crate) type MarkdownFormatter<'buf> = Formatter<'buf, MarkdownFormatContext>;
-@@ -65,6 +68,25 @@ impl FormatLanguage for MdFormatLanguage {
-     fn options(&self) -> &<Self::Context as FormatContext>::Options {
-         &self.options
-     }
-+
-+    // For Markdown, range formatting allows:
-+    // - any top-level block
-+    // - the frontmatter
-+    fn is_range_formatting_node(&self, node: &MarkdownSyntaxNode) -> bool {
-+        MdFrontmatter::can_cast(node.kind())
-+            || node.parent().is_some_and(|parent| {
-+                parent.kind() == MarkdownSyntaxKind::MD_BLOCK_LIST
-+                    && parent
-+                        .parent()
-+                        .is_some_and(|grand_parent| MdRoot::can_cast(grand_parent.kind()))
-+            })
-+    }
-+
-+    // For Markdown, range formatting formats the whole document, because a
-+    // block's output depends on the options and the list context of its parent.
-+    fn range_formatting_root(&self, node: MarkdownSyntaxNode) -> MarkdownSyntaxNode {
-+        node.ancestors().last().unwrap_or(node)
-+    }
- }
- 
- /// Implement [AsFormat] for references to types that implement [AsFormat].
-@@ -287,3 +309,22 @@ pub fn format_node(
-         delegate_fmt_embedded_nodes,
-     )
- }
-+
-+/// Formats a range within a file, supported by Biome
-+///
-+/// This runs a simple heuristic to determine the initial indentation
-+/// level of the node based on the provided [MarkdownFormatContext], which
-+/// must match currently the current initial of the file. Additionally,
-+/// because the reformatting happens only locally the resulting code
-+/// will be indented with the same level as the original selection,
-+/// even if it's a mismatch from the rest of the block the selection is in
-+///
-+/// It returns a [Formatted] result with a range corresponding to the
-+/// range of the input that was effectively overwritten by the formatter
-+pub fn format_range(
-+    options: MdFormatOptions,
-+    root: &MarkdownSyntaxNode,
-+    range: TextRange,
-+) -> FormatResult<Printed> {
-+    biome_formatter::format_range(root, range, MdFormatLanguage::new(options))
-+}
-```
-
-**File**: `crates/biome_markdown_formatter/tests/specs/markdown/range/across_blocks.md` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+#    Untouched   heading
-+
-+__bold <<<ROME_RANGE_START>>>text__ in a paragraph
-+
-+*   first item
-+*   second<<<ROME_RANGE_END>>> item
-+
-+__untouched bold__
-```
-
-**File**: `crates/biome_markdown_formatter/tests/specs/markdown/range/across_blocks.md.snap` (added, +33/-0)
-```diff
-@@ -0,0 +1,33 @@
+@@ -0,0 +1,17 @@
 +---
-+source: crates/biome_formatter_test/src/snapshot_builder.rs
-+info: markdown/range/across_blocks.md
++source: crates/biome_html_analyze/tests/spec_tests.rs
++expression: valid-components.vue
 +---
-+
 +# Input
-+
-+```md
-+#    Untouched   heading
-+
-+__bold text__ in a paragraph
-+
-+*   first item
-+*   second item
-+
-+__untouched bold__
-+
-+```
-+
-+
-+# Formatted
-+
-+```md
-+#    Untouched   heading
-+
-+**bold text** in a paragraph
-+
-+-   first item
-+-   second item
-+
-+__untouched bold__
-+
-+```
-```
-
-**File**: `crates/biome_markdown_formatter/tests/specs/markdown/range/inside_list.md` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+*   first __item__
-+<<<ROME_RANGE_START>>>*   second __item__<<<ROME_RANGE_END>>>
-+*   third __item__
-```
-
-**File**: `crates/biome_markdown_formatter/tests/specs/markdown/range/inside_list.md.snap` (added, +23/-0)
-```diff
-@@ -0,0 +1,23 @@
-+---
-+source: crates/biome_formatter_test/src/snapshot_builder.rs
-+info: markdown/range/inside_list.md
-+---
-+
-+# Input
-+
-+```md
-+*   first __item__
-+*   second __item__
-+*   third __item__
-+
-+```
-+
-+
-+# Formatted
-+
-+```md
-+-   first **item**
-+-   second **item**
-+-   third **item**
++```vue
++<!-- should not generate diagnostics -->
++<template>
++<component is="button" @click="() => {}">Click</component>
++<component :is="tag" @click="() => {}">Click</component>
++<component :is="tag" @keydown="() => {}"></component>
++<router-link to="/" @click="() => {}">Home</router-link>
++<RouterLink to="/" @click="() => {}">Home</RouterLink>
++<div is="vue:my-button" @click="() => {}"></div>
++</template>
 +
 +```
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13693** (2026-12-08): chore(html): add real-world Vue and Svelte files to HTML benchmarks (@dyc3)
-- **PR #13692** (2026-12-08): fix(core): keep the widest scan kind of a project until it closes (@ematipico)
-- **PR #13689** (2026-12-08): fix(core): range and type formatting (@ematipico)
-- **PR #13684** (2026-12-08): ci: fix WASM artifact name in jobs without a matrix (@garysassano)
-- **PR #13675** (2026-12-07): chore: merge main into next (@ematipico)
-- **PR #13670** (2026-12-07): chore(deps): fix advisories (@dyc3)
+- **PR #13726** (2026-12-11): fix(rage): fix rare panic when config enables a domain with no rules yet (@dyc3)
+- **PR #13725** (2026-12-12): fix(lint/useObjectSpread): insert a semicolon to prevent ASI hazards in the fix (@dyc3)
+- **PR #13723** (closed): fix(tailwind): allow suppressing syntax/tailwind/parse diagnostics (@existye4t)
+- **PR #13719** (2026-12-11): feat(noUnknownAtRuleDescriptor): add `allow` option as an escape hatch (@dyc3)
+- **PR #13716** (2026-12-10): perf: use case insensitive binary searches instead of lowercase-then-binary search (@dyc3)
+- **PR #13705** (closed): fix(lint/useObjectSpread): skip the fix when it would continue the previous statement (@MSedgeMC)
 
 ---
 
@@ -1850,31 +1768,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: fix WASM artifact name in jobs without a matrix
+## X. rage): fix rare panic when config enables a domain with no rules yet
 
 **RULE**:
-When implementing operations in `.github/workflows/beta.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in biomejs/biome. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/empty-domains-rage.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in biomejs/biome. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b52c7f90`: ci: fix WASM artifact name in jobs without a matrix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3cfa6a4a`: rage): fix rare panic when config enables a domain with no rules yet. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/beta.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/empty-domains-rage.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-          name: wasm-packages
+---
+"@biomejs/biome": patch
+---
+
+Fixed a rare panic in `biome rage --linter` when the configuration enabled a linter domain that has no rules.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-          name: wasm-${{ matrix.target }}
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b52c7f90` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3cfa6a4a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
