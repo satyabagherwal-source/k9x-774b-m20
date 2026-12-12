@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T02:46:36.183Z",
-    "lastVerified": "2026-12-12T02:46:36.183Z",
+    "lastChecked": "2026-12-12T02:59:13.158Z",
+    "lastVerified": "2026-12-12T02:59:13.158Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -264,8 +264,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T02:11:50.639Z",
-    "lastVerified": "2026-12-12T02:11:50.639Z",
+    "lastChecked": "2026-12-12T02:59:13.148Z",
+    "lastVerified": "2026-12-12T02:59:13.148Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1155,9 +1155,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-11T21:15:12.738Z",
+    "lastChecked": "2026-12-12T02:59:08.163Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-11T21:15:12.738Z"
+    "lastVerified": "2026-12-12T02:59:08.163Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -4494,5 +4494,50 @@
     "lastChecked": "2026-12-12T02:46:29.342Z",
     "revisionIdentifier": "40f0b84f",
     "lastVerified": "2026-12-12T02:46:29.342Z"
+  },
+  "salvo-rs-salvo": {
+    "name": "salvo",
+    "officialUrl": "https://github.com/salvo-rs/salvo",
+    "lastChecked": "2026-12-12T02:58:58.204Z",
+    "revisionIdentifier": "6370d5b5",
+    "lastVerified": "2026-12-12T02:58:58.204Z"
+  },
+  "hf-mistralai-mixtral-8x7b-instruct-v0.1": {
+    "name": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+    "officialUrl": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T02:59:00.866Z",
+    "lastVerified": "2026-12-12T02:59:00.866Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
+    "contentHash": "cdce473c1d7feba2708ec08fe0c8940cca214b1cba470b1482ce44507a60e0e1",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "thecodingmachine-react-native-boilerplate": {
+    "name": "react-native-boilerplate",
+    "officialUrl": "https://github.com/thecodingmachine/react-native-boilerplate",
+    "lastChecked": "2026-12-12T02:59:03.590Z",
+    "revisionIdentifier": "1a8b1d5b",
+    "lastVerified": "2026-12-12T02:59:03.590Z"
+  },
+  "infracost-infracost": {
+    "name": "infracost",
+    "officialUrl": "https://github.com/infracost/infracost",
+    "lastChecked": "2026-12-12T02:59:05.753Z",
+    "revisionIdentifier": "05ef0994",
+    "lastVerified": "2026-12-12T02:59:05.754Z"
+  },
+  "orbitinghail-sqlsync": {
+    "name": "sqlsync",
+    "officialUrl": "https://github.com/orbitinghail/sqlsync",
+    "lastChecked": "2026-12-12T02:59:10.638Z",
+    "revisionIdentifier": "7dc1af6b",
+    "lastVerified": "2026-12-12T02:59:10.638Z"
   }
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T02:46:40.619Z",
+  "last_updated": "2026-12-12T02:59:20.080Z",
   "total_verified_learnings": 9289,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "7644165ff898ed014a0c28853282694cc76fdbdb2a8f19f59cf49e9e7a2b9dce",
+      "content_hash": "21f1bb3719f68d0e43b3fb03c8cc564dc05c7a0136231963f8bba6fda90dfc42",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T00:11:48.451Z"
+      "persisted_at": "2026-12-12T02:59:20.080Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f1c665831b71494a9a4e0b5f0d090eea95ca7f59ae5223b0a7c1c99a16f721a",
+      "content_hash": "d72c65f312e7b0ccef3e72dc25555ee35d32fb24177d3fd09c235bfac5c3d8ff",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T02:11:55.877Z"
+      "persisted_at": "2026-12-12T02:59:15.621Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c731b9d1b28e43b399c9d729f7904cc011f5c3af4d7eb11b1134f10d3300077f",
+      "content_hash": "aed71dcf1d496cf685e08b7f81e1e356ea9184b8064c8e32368e6fcf2173ac4d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T02:11:56.139Z"
+      "persisted_at": "2026-12-12T02:59:15.993Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -229268,7 +229268,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
       "source_version": "hf-mistralai-mixtral-8x7b-instruct-v0.1",
-      "content_hash": "b946a4a8f4f288333a244b23bb3b58304a2e445eb38e4ada0af083cfb5c5ebff",
+      "content_hash": "cdce473c1d7feba2708ec08fe0c8940cca214b1cba470b1482ce44507a60e0e1",
       "dossier_path": "07_PROJECT_LEARNING/hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings.md",
       "promoted_rules": [],
@@ -229277,7 +229277,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T12:56:25.502Z",
+      "verified_at": "2026-12-12T02:59:01.579Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229294,9 +229294,9 @@
       "title": "Research & Knowledge Intelligence: mistralai/Mixtral-8x7B-Instruct-v0.1 Core Invariants",
       "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
       "source_version": "hf-mistralai-mixtral-8x7b-instruct-v0.1",
-      "content_hash": "a366934f2ab3d9ba43b086f3f3ede0113b6645188fbf3c90a053c327eb55a084",
+      "content_hash": "83f1542ee5d8e68259e9766dcd9050c9c2195bcf5230944427c6ae17922bf8ab",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T12:56:26.426Z"
+      "persisted_at": "2026-12-12T02:59:02.455Z"
     },
     "learn-github-domcyrus-rustnet": {
       "learning_id": "learn-github-domcyrus-rustnet",
@@ -229596,9 +229596,9 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings Core Invariants",
       "repository": "hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings",
       "source_version": "HEAD",
-      "content_hash": "1ad9249d85481396cb14926e178b4e527a4934f11037224d06b682ae5bd3f3b2",
+      "content_hash": "acb4868cb4393f98d489d4f3b9d09dba9bc440a9bcd72145a875c14e08aa31c0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T12:56:47.722Z"
+      "persisted_at": "2026-12-12T02:59:13.905Z"
     },
     "candidate_directive-e2e-disable-pinpoint-backed-e2e-tests": {
       "item_id": "candidate_directive-e2e-disable-pinpoint-backed-e2e-tests",
@@ -305742,9 +305742,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "1423c5021107de44fb899a4f0958cce64d3f6a8488208cde3a297b09f75abe30",
+      "content_hash": "b57b510d4924f329e266f5b9113cacba260653cda690c38ae8326a55ffaea88c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T00:11:47.812Z"
+      "persisted_at": "2026-12-12T02:59:19.392Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -462405,9 +462405,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "9c1b3b0a8721b5714c9b7c0df4e1d465c1402bafe317eb5ae9953ee5c6dd18eb",
+      "content_hash": "f996b56d17ac7859ebdb126a4f238376490864a55b59a43c2e84b21f5a7d0a10",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T00:11:48.149Z"
+      "persisted_at": "2026-12-12T02:59:19.767Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -475899,13 +475899,13 @@
       "item_id": "candidate_directive-requirements-replace-orjson-with-meteorjson",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TTUT-requirements-replace-orjson-with-meteorjson.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-T9PP-requirements-replace-orjson-with-meteorjson.md",
       "title": "requirements: Replace orjson with meteorjson.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f7b34206b9223d187d8637a82af5ec9695b4032637ddd601e0b1a5ccd3b7f70",
+      "content_hash": "75505efee271c3c2acf7ad83a11214b403421f7cca10adfc7212dd7d14807669",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T00:11:47.430Z"
+      "persisted_at": "2026-12-12T02:59:19.029Z"
     },
     "candidate_directive-portal-preserve-role-list-sorting-after-refresh": {
       "item_id": "candidate_directive-portal-preserve-role-list-sorting-after-refresh",
@@ -478297,13 +478297,13 @@
       "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-4BOY-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-T6SW-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "title": "web): screen local serve-web requests by host and origin",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ade746da19154027e28f4f8d18b2e430ed08acf5212f3a3292ef207c41e2b183",
+      "content_hash": "cb7257398ea5a32849d349399d3c7ead71076542672f8359089908907a2630f8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T02:11:55.574Z"
+      "persisted_at": "2026-12-12T02:59:15.256Z"
     },
     "rule-13582": {
       "learning_id": "rule-13582",

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-BTFS",
-    "timestamp": "2026-12-10T04:06:23.176Z",
-    "repository": "unsloth/Qwen-Image-2.1-GGUF",
-    "learningId": "learn-huggingface-unsloth-qwen-image-2-1-gguf",
-    "contentHash": "ecf900435a1fda1685ad3f99a1d20f01410ba24be08f067833348aca8aa07974",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-C0HR",
     "timestamp": "2026-12-10T04:06:32.319Z",
     "repository": "argoproj/argo-events",
@@ -7492,6 +7477,21 @@
     "contentHash": "0e8c7342fa0e522e021ea77520272599e007e5d5bb02d33689f94c6e9674a341",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-SWKP",
+    "timestamp": "2026-12-12T02:59:01.993Z",
+    "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+    "learningId": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
+    "contentHash": "cdce473c1d7feba2708ec08fe0c8940cca214b1cba470b1482ce44507a60e0e1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

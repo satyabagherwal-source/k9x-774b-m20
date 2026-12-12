@@ -18258,3 +18258,4 @@
 | `CYCLE-20261212-CPWK` | `2026-12-12T02:46:26.852Z` | `react/metro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13588` | Yes (`38162b2d...`) |
 | `CYCLE-20261212-CT10` | `2026-12-12T02:46:30.900Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13589` | Yes (`8bac7f33...`) |
 | `CYCLE-20261212-CU9X` | `2026-12-12T02:46:32.517Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13590` | Yes (`0e8c7342...`) |
+| `CYCLE-20261212-SWKP` | `2026-12-12T02:59:01.993Z` | `mistralai/Mixtral-8x7B-Instruct-v0.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings.md` | Yes (`cdce473c...`) |
