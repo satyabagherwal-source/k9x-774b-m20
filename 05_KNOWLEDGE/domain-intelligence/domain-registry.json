@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T18:40:28.405Z",
+  "last_updated": "2026-12-12T18:52:41.726Z",
   "total_records": 3937,
   "domains": {
     "A": {
@@ -12926,8 +12926,8 @@
       "title": "Technical Construction Intelligence: databendlabs/databend Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-databendlabs-databend-technical-construction-intelligence-databendlabs-databend-.md",
       "repository": "databendlabs/databend",
-      "content_hash": "a38f5ddd56597a0aa4f0b80735953096af6ef25b48fb3e9ec0d12bd22cce88df",
-      "created_at": "2026-12-11T02:48:59.170Z"
+      "content_hash": "fc48e86a236cd8f280b2627f2bd1306c831defe1e77667fb66a143644a5be22e",
+      "created_at": "2026-12-12T18:52:34.446Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-t5-t5-small-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-t5-t5-small-core-invariants",
@@ -21688,8 +21688,8 @@
       "title": "Research & Knowledge Intelligence: OpenMOSS-Team/MOSS-Image-SFT Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openmoss-team-moss-image-sft-research-knowledge-intelligence-openmoss-team-mo.md",
       "repository": "OpenMOSS-Team/MOSS-Image-SFT",
-      "content_hash": "b3910634b948462a1dfb9f9b28ded8b62f16b5e592d9a9cadce586d9a23eae85",
-      "created_at": "2026-12-06T11:03:44.285Z"
+      "content_hash": "cc0fef04455cfd238de33ca2e6eaa49268669b298f6077410ff554bc76a1f4c6",
+      "created_at": "2026-12-12T18:52:18.427Z"
     },
     "domain_intelligence-content-information-intelligence-1jehuang-jcode-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-1jehuang-jcode-learnings-core-invariants",
@@ -21748,8 +21748,8 @@
       "title": "Research & Knowledge Intelligence: hf-openmoss-team-moss-image-sft-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openmoss-team-moss-image-sft-learnings-research-knowledge-intelligence-hf-ope.md",
       "repository": "hf-openmoss-team-moss-image-sft-learnings",
-      "content_hash": "6c629d0056afcee2951a14cac47891791bbf62691a458913173d19718bb14604",
-      "created_at": "2026-12-06T11:04:26.082Z"
+      "content_hash": "79fb4fd67617fa6f5af704a40507e0e76d4e4c96c8da4f392e3d11c997dc3d97",
+      "created_at": "2026-12-12T18:52:40.369Z"
     },
     "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-1-flash-1017-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-1-flash-1017-core-invari",
@@ -22717,8 +22717,8 @@
       "title": "Technical Construction Intelligence: databendlabs-databend-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-databendlabs-databend-learnings-technical-construction-intelligence-databendlabs.md",
       "repository": "databendlabs-databend-learnings",
-      "content_hash": "a858f6b2dc4ce4db3fc87bee74f14c35d77477fd471a9cb120827c71da3dfaf0",
-      "created_at": "2026-12-08T14:57:50.076Z"
+      "content_hash": "888b2a48b27f25f66ddcbe37b9176237aaba933bf243c131199600ea89d93fa5",
+      "created_at": "2026-12-12T18:52:41.726Z"
     },
     "domain_intelligence-research-knowledge-intelligence-abiray-minimax-h3-image-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-abiray-minimax-h3-image-gguf-core-invariants",
@@ -43037,8 +43037,8 @@
       "title": "Architecture Intelligence: yyjeqhc/webcodex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yyjeqhc-webcodex-architecture-intelligence-yyjeqhc-webcodex-core-invariants.md",
       "repository": "yyjeqhc/webcodex",
-      "content_hash": "40434a4d6687de817f2a6190c1ed48008eb7e29c7d71470bb7cc0f813b118147",
-      "created_at": "2026-12-07T14:18:45.869Z"
+      "content_hash": "ef12b2629557b448ea055da78dfc9bfdc44497f49f26810fb7e07081af19c4d3",
+      "created_at": "2026-12-12T18:52:21.422Z"
     },
     "domain_intelligence-architecture-intelligence-yyjeqhc-webcodex-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yyjeqhc-webcodex-learnings-core-invariants",
@@ -43046,8 +43046,8 @@
       "title": "Architecture Intelligence: yyjeqhc-webcodex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yyjeqhc-webcodex-learnings-architecture-intelligence-yyjeqhc-webcodex-learnings-.md",
       "repository": "yyjeqhc-webcodex-learnings",
-      "content_hash": "0a69e4e23d3e4eaa3353e42e4df62c3fada056472aaa03fefe37c86942fb976b",
-      "created_at": "2026-12-07T14:18:56.203Z"
+      "content_hash": "b35de83b319d6cfd51b68106f8f8093e172fd0a2db6b2f1daa209745b558ce84",
+      "created_at": "2026-12-12T18:52:39.334Z"
     },
     "domain_intelligence-content-information-intelligence-folkbench-folkbench-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-folkbench-folkbench-core-invariants",

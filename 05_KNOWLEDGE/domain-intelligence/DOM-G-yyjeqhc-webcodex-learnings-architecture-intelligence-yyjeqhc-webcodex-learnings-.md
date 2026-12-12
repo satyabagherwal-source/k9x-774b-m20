@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T14:18:55.659Z",
+  "timestamp": "2026-12-12T18:52:38.797Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-yyjeqhc-webcodex-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [yyjeqhc-webcodex-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T14:18:55.659Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T18:52:38.797Z`  
 > **Learning ID**: `LEARN-EVO-yyjeqhc-webcodex-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from yyjeqhc-webcodex-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md`  
 > **Source**: github ([https://github.com/yyjeqhc/webcodex](https://github.com/yyjeqhc/webcodex))  
-> **Source Version**: `4b7a6226`  
+> **Source Version**: `0474f790`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T14:18:43.509Z  
+> **Timestamp**: 2026-12-12T18:52:19.028Z  
 > **Learning ID**: `learn-github-yyjeqhc-webcodex`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yyjeqhc/webcodex](https://github.com/yyjeqhc/webcodex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T14:18:43.359Z  
+> **Harvest Timestamp**: 2026-12-12T18:52:19.020Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Give cloud AI agents a real development environment on your own machines.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2583 stars
+- **Stars / Engagement**: 2618 stars
 
 ---
 
@@ -827,7 +827,6 @@ const DESKTOP_SERVER_ENV_MAX_BYTES: u64 = 256 * 1024;
 const DESKTOP_MCP_HOST_PROFILE: &str = "host_code_mode";
 const DESKTOP_MCP_HOST_BUDGET_SECS: &str = "55";
 const DESKTOP_MCP_COMPACT_SCHEMAS: &str = "true";
-const DESKTOP_MCP_TRUST_LOOPBACK_API_TOKEN_FILE_IMPORT: &str = "true";
 static NEXT_STATE_TEMP_ID: AtomicU64 = AtomicU64::new(1);
 
 type SharedSupervisor = Arc<Mutex<ProcessSupervisor>>;
@@ -2227,141 +2226,852 @@ impl DesktopCore {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4b7a6226` (2026-12-06)
-**Commit Message**: fix(session): expose writer acquisition contention diagnostics (#1486)
+### Incident Patch 1: `11ebfea7` (2026-12-12)
+**Commit Message**: fix(process): bound suspended Windows launches and track unconfirmed cleanup (#1493)
 
-**File**: `crates/webcodex-workflow-session/src/store/writer.rs` (modified, +9/-0)
+**File**: `.github/workflows/ci.yml` (modified, +2/-0)
 ```diff
-@@ -25,6 +25,7 @@ struct LedgerWriterState {
-     shutdown: bool,
-     write_attempts: u64,
-     failed_attempts: u64,
-+    acquisition_contention_failures: u64,
-     ordinary_notifications: u64,
-     durability_barriers: u64,
-     last_attempt: Option<WriteAttemptObservation>,
-@@ -378,6 +379,10 @@ fn writer_loop(
-             }
-             Err(error) => {
-                 state.failed_attempts = state.failed_attempts.saturating_add(1);
-+                if error.retryable_acquisition {
-+                    state.acquisition_contention_failures =
-+                        state.acquisition_contention_failures.saturating_add(1);
-+                }
-                 if !state.shutdown && automatic_retries < 2 && error.retryable_acquisition {
-                     automatic_retries += 1;
-                     retry_delay = Some(retry_backoff * automatic_retries);
-@@ -426,6 +431,9 @@ pub struct WriteAttemptObservation {
- pub struct WriterObservation {
-     pub write_attempts: u64,
-     pub failed_attempts: u64,
-+    /// Subset of failed_attempts: BUSY/LOCKED while acquiring the write transaction.
-+    /// Counts attempts, including retry exhaustion, not distinct incidents or retries scheduled.
-+    pub acquisition_contention_failures: u64,
-     pub ordinary_notifications: u64,
-     pub durability_barriers: u64,
-     pub pending_notifications: u64,
-@@ -465,6 +473,7 @@ impl super::SessionStore {
-                 .map(|state| WriterObservation {
-                     write_attempts: state.write_attempts,
-                     failed_attempts: state.failed_attempts,
-+                    acquisition_contention_failures: state.acquisition_contention_failures,
-                     ordinary_notifications: state.ordinary_notifications,
-                     durability_barriers: state.durability_barriers,
-                     pending_notifications: state
+@@ -803,6 +803,8 @@ jobs:
+           retention-days: 7
+       - name: Run Windows library and CLI tests
+         run: cargo test --locked -p webcodex-runner-config -p webcodex-process -p webcodex-cli
++      - name: Verify suspended child cleanup before and after Job Object assignment
++        run: cargo test --locked -p webcodex-process --lib windows::tests::failed_start_kills_both_unassigned_and_assigned_children -- --ignored --exact
+       - name: Run Windows unified upgrade transactions including native v0.4.3 fixture
+         run: |
+           cargo test --locked -p webcodex-environment --lib upgrade::
 ```
 
-**File**: `crates/webcodex-workflow-session/src/store/writer/observation_tests.rs` (modified, +6/-0)
+**File**: `crates/webcodex-process/src/windows.rs` (modified, +98/-37)
 ```diff
-@@ -35,6 +35,10 @@ fn persistence_observation_never_flushes_marks_dirty_or_exposes_paths() {
-     let writer = observed.writer.unwrap();
-     assert_eq!(writer.write_attempts, 1);
-     assert_eq!(writer.failed_attempts, 0);
+@@ -12,9 +12,12 @@ use std::mem::size_of;
+ use std::os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle, RawHandle};
+ use std::os::windows::process::CommandExt;
+ use std::process::{Child, Command, ExitStatus};
++use std::sync::{Mutex, MutexGuard};
+ use std::time::{Duration, Instant};
+ 
+-use windows_sys::Win32::Foundation::{HANDLE, INVALID_HANDLE_VALUE};
++use windows_sys::Win32::Foundation::{
++    HANDLE, INVALID_HANDLE_VALUE, WAIT_FAILED, WAIT_OBJECT_0, WAIT_TIMEOUT,
++};
+ use windows_sys::Win32::System::Diagnostics::ToolHelp::{
+     CreateToolhelp32Snapshot, Thread32First, Thread32Next, TH32CS_SNAPTHREAD, THREADENTRY32,
+ };
+@@ -26,7 +29,8 @@ use windows_sys::Win32::System::JobObjects::{
+     JOB_OBJECT_LIMIT_SILENT_BREAKAWAY_OK,
+ };
+ use windows_sys::Win32::System::Threading::{
+-    GetProcessId, OpenThread, ResumeThread, CREATE_SUSPENDED, THREAD_SUSPEND_RESUME,
++    GetProcessId, OpenThread, ResumeThread, WaitForSingleObject, CREATE_SUSPENDED,
++    THREAD_SUSPEND_RESUME,
+ };
+ 
+ use crate::{GracefulTermination, SpawnOptions};
+@@ -36,6 +40,50 @@ const ERROR_NO_MORE_FILES: u32 = 18;
+ /// Poll interval used by `wait_tree_exit`.
+ const TREE_POLL: Duration = Duration::from_millis(20);
+ 
++// Cover a full Runner inventory burst (JOB_INVENTORY_MAX_ACTIVE_JOBS)
++// even when CreateProcess is slow. Probes and scripts share this process-wide
++// budget. Excess requests fail before creation, without a second Job queue.
++// Running trees no longer occupy a slot.
++const MAX_SUSPENDED_SPAWNS: usize = 64;
++type SpawnSlot = Mutex<Option<OwnedHandle>>;
++static SPAWN_SLOTS: [SpawnSlot; MAX_SUSPENDED_SPAWNS] =
++    [const { Mutex::new(None) }; MAX_SUSPENDED_SPAWNS];
++
++fn reserve_spawn(slots: &[SpawnSlot]) -> io::Result<MutexGuard<'_, Option<OwnedHandle>>> {
++    for slot in slots {
++        // A panic during startup may have left an untracked child. Keep
++        // poisoned slots unavailable just like busy ones.
++        let Ok(mut pending) = slot.try_lock() else {
++            continue;
++        };
++        if let Some(process) = pending.as_ref() {
++            // An earlier cleanup could not confirm exit. Only the original
++            // process handle can release this slot, never a recycled PID.
++            if !matches!(process_exited(process, 0), Ok(true)) {
++                continue;
++            }
++            *pending = None;
++        }
++        return Ok(pending);
++    }
++    Err(io::Error::new(
++        io::ErrorKind::WouldBlock,
++        "Windows managed process startup capacity exhausted",
++    ))
++}
++
++fn process_exited(process: &OwnedHandle, timeout_ms: u32) -> io::Result<bool> {
++    // SAFETY: the owned process handle remains open throughout this wait.
++    match unsafe { WaitForSingleObject(process.as_raw_handle(), timeout_ms) } {
++        WAIT_OBJECT_0 => Ok(true),
++        WAIT_TIMEOUT => Ok(false),
++        WAIT_FAILED => Err(win_error("WaitForSingleObject")),
++        status => Err(io::Error::other(format!(
++            "unexpected process wait status {status}"
++        ))),
++    }
++}
++
+ /// A private Job Object with `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE` set.
+ struct JobObject(OwnedHandle);
+ 
+@@ -160,7 +208,11 @@ impl ManagedChild {
+     }
+ 
+     /// Like [`ManagedChild::spawn`], but with extra [`SpawnOptions`].
++    ///
++    /// Returns [`io::ErrorKind::WouldBlock`] before creating a process if all
++    /// startup slots are busy or awaiting confirmation of failed child exit.
+     pub fn spawn_with_options(command: &mut Command, options: SpawnOptions) -> io::Result<Self> {
++        let mut slot = reserve_spawn(&SPAWN_SLOTS)?;
+         let job = JobObject::create()?;
+         job.set_limits(options.windows_silent_child_breakaway)?;
+ 
+@@ -169,24 +221,13 @@ impl ManagedChild {
+         // Do not leave CREATE_SUSPENDED on the reusable Command.
+         command.creation_flags(options.windows_creation_flags);
+ 
+-        let mut child = match spawn_result {
+-            Ok(child) => child,
+-            Err(error) => {
+-                // `job` drops here, closing the (empty) job handle.
+-                return Err(error);
+-            }
+-        };
+-
+-        // From here on a (suspended) child exists. Every failure path must
+-        // terminate it, reap it, and return an error rather than leak it.
++        let child = spawn_result?;
+         let process_handle = child.as_raw_handle() as HANDLE;
+-        if let Err(error) = job.assign(process_handle) {
+-            cleanup_failed_spawn(&mut child, &job);
+-            return Err(error);
+-        }
+-        if let Err(error) = resume_process_threads(process_handle) {
+-            cleanup_failed_spawn(&mut child, &job);
+-            return Err(error);
++        if let Err(error) = job
++            .assign(process_handle)
++            .and_then(|()| resume_process_threads(process_handle))
++        {
++            return Err(cleanup_failed_spawn(child, job, error, &mut slot));
+         }
+ 
+         Ok(Self {
+@@ -306,28 +347,36 @@ impl Drop for ManagedChild {
+ 
+```
+
+**File**: `crates/webcodex-process/src/windows/tests.rs` (added, +82/-0)
+```diff
+@@ -0,0 +1,82 @@
++use super::*;
++use std::os::windows::io::AsHandle;
++use std::process::Stdio;
++use windows_sys::Win32::System::Threading::{CreateEventW, SetEvent};
++
++#[test]
++fn saturated_startup_rejects_before_create_process_and_releases_on_error() {
++    // Exercise a full Runner inventory independently of the backend limit.
++    // A smaller cap rejected valid Jobs during concurrent CreateProcess calls.
++    let mut held: Vec<_> = (0..64)
++        .map(|_| reserve_spawn(&SPAWN_SLOTS).unwrap())
++        .collect();
++    let mut command = Command::new("webcodex-nonexistent-startup-test.exe");
 +    assert_eq!(
-+        serde_json::to_value(&writer).unwrap()["acquisition_contention_failures"],
-+        0
++        ManagedChild::spawn_background(&mut command)
++            .unwrap_err()
++            .kind(),
++        io::ErrorKind::WouldBlock
 +    );
-     assert_eq!(writer.pending_notifications, 0);
-     let attempt = writer.last_attempt.unwrap();
-     assert!(attempt.success);
-@@ -63,6 +67,7 @@ async fn persistence_observation_distinguishes_failed_attempt_from_committed_byt
-     let writer = observed.writer.unwrap();
-     assert_eq!(writer.write_attempts, 1);
-     assert_eq!(writer.failed_attempts, 1);
-+    assert_eq!(writer.acquisition_contention_failures, 0);
-     assert_eq!(
-         writer.pending_notifications, 1,
-         "failed writes remain uncommitted"
-@@ -77,6 +82,7 @@ async fn persistence_observation_distinguishes_failed_attempt_from_committed_byt
-     assert!(store.persist_after_mutation_durable().await.is_ok());
-     let recovered = store.persistence_observation().writer.unwrap();
-     assert_eq!(recovered.failed_attempts, 1);
-+    assert_eq!(recovered.acquisition_contention_failures, 0);
-     assert!(recovered.last_attempt.unwrap().success);
++    held.pop();
++    for _ in 0..2 {
++        assert_eq!(
++            ManagedChild::spawn(&mut command).unwrap_err().kind(),
++            io::ErrorKind::NotFound
++        );
++    }
++}
++
++#[test]
++fn unconfirmed_cleanup_holds_capacity_until_exit_is_observed() {
++    // A manual-reset event models the waitable process handle without
++    // depending on OS scheduling or inducing a real termination failure.
++    // SAFETY: default security, unnamed event, initially nonsignaled.
++    let event = unsafe { CreateEventW(std::ptr::null(), 1, 0, std::ptr::null()) };
++    assert!(!event.is_null());
++    // SAFETY: transfer the freshly created event exactly once.
++    let slots = [Mutex::new(Some(unsafe {
++        OwnedHandle::from_raw_handle(event)
++    }))];
++    for _ in 0..512 {
++        assert_eq!(
++            reserve_spawn(&slots).unwrap_err().kind(),
++            io::ErrorKind::WouldBlock
++        );
++    }
++    // SAFETY: the slot still owns the event and no other thread can access it.
++    assert_ne!(unsafe { SetEvent(event) }, 0);
++    assert!(reserve_spawn(&slots).unwrap().is_none());
++}
++
++#[test]
++#[ignore = "real suspended Windows processes"]
++fn failed_start_kills_both_unassigned_and_assigned_children() {
++    for assigned in [false, true] {
++        let job = JobObject::create().unwrap();
++        job.set_limits(false).unwrap();
++        let child = Command::new(std::env::current_exe().unwrap())
++            .arg("--list")
++            .stdin(Stdio::null())
++            .stdout(Stdio::null())
++            .stderr(Stdio::null())
++            .creation_flags(CREATE_SUSPENDED)
++            .spawn()
++            .unwrap();
++        let observer = child.as_handle().try_clone_to_owned();
++        let mut slot = None;
++        let error = if assigned {
++            job.assign(child.as_raw_handle()).err()
++        } else {
++            None
++        };
++        let error = cleanup_failed_spawn(
++            child,
++            job,
++            error.unwrap_or_else(|| io::Error::other("injected failure")),
++            &mut slot,
++        );
++        assert_eq!(error.to_string(), "injected failure");
++        assert!(slot.is_none());
++        assert!(process_exited(&observer.unwrap(), 0).unwrap());
++    }
++}
+```
+
+---
+
+### Incident Patch 2: `0474f790` (2026-12-12)
+**Commit Message**: fix(oauth): handle full discovery scope requests on Cloudflare MCP connections (#1494)
+
+Co-authored-by: yyjeqhc <[REDACTED_EMAIL]>
+
+**File**: `docs/AUTH_MODEL.md` (modified, +1/-1)
+```diff
+@@ -114,7 +114,7 @@ Shared-key OAuth delegation for Browser Use requires explicit `--oauth-browser-p
+ 
+ Managed-user OAuth snapshots credential authority when a first-party PAT authorizes the grant. Ordinary requested scopes must be supported globally, allowed by the client, and held by the PAT (`admin` satisfies every ordinary scope). `offline_access` is only an OAuth refresh capability and does not need to be held by the PAT. Browser login retains only user identity, credential scopes and expiry; it never retains the PAT secret or hash.
+ 
+-An admin PAT authorizing its **own manually provisioned** managed-user client also grants internal admin authority. An admin PAT authorizing another user's client delegates only ordinary scopes. `admin` is never a requestable OAuth scope, a client `allowed_scopes` entry, or part of the public token-response `scope`. Shared-key and project-share OAuth never inherit admin authority.
++On the regular Server listener, an admin PAT authorizing its **own manually provisioned** managed-user client also grants internal admin authority. New Cloudflare grants only carry the scopes approved for that client. Existing grants keep their recorded authority until expiry or revocation. An admin PAT authorizing another user's client delegates only ordinary scopes. `admin` is never a requestable OAuth scope, a client `allowed_scopes` entry, or part of the public token-response `scope`. Shared-key and project-share OAuth never inherit admin authority.
+ 
+ The grant is an independent credential after issuance: revoking or expiring the PAT, or changing its scopes, does not change the grant. Code exchange and refresh rotation preserve internal authority. Existing OAuth revocation and disabled-user checks still apply. Pre-upgrade grants default to no admin authority because their authorizing PAT authority was not recorded; no role or current PAT is used to guess it. Existing ChatGPT/NewWebCodex connections need **one reauthorization using an admin PAT for its own managed client** to acquire admin authority. Subsequent refreshes preserve it without another login until normal expiry or revocation.
+ 
+```
+
+**File**: `docs/AUTH_MODEL.zh-CN.md` (modified, +1/-1)
+```diff
+@@ -110,7 +110,7 @@ Browser Use 的 shared-key OAuth delegation 需要在 `connect --auth oauth` 时
+ 
+ Managed-user OAuth 在 first-party PAT 授权时快照 credential authority。普通 requested scopes 必须同时满足全局 supported scopes、client allowed scopes 和 PAT 自身 authority（`admin` 满足全部普通 scope）。`offline_access` 只是 OAuth refresh capability，不要求 PAT 自身持有。浏览器登录只保存用户身份、credential scopes 与 expiry，不保存 PAT 明文或 hash。
+ 
+-admin PAT 授权**自己拥有且手动配置的** managed-user client 时，grant 还会获得内部 admin authority；授权其他用户的 client 时只委托普通 scopes。`admin` 不可作为 requestable OAuth scope，不可进入 client `allowed_scopes`，也不出现在 token response 的公开 `scope` 中。shared-key 与 project-share OAuth 均不继承 admin authority。
++Cloudflare 入口的新授权只保留该客户端获批的权限。已有授权在到期或撤销前保留原有权限。普通 Server 监听器上，admin PAT 授权**自己拥有且手动配置的** managed-user client 时，grant 还会获得内部 admin authority。授权其他用户的 client 时只委托普通 scopes。`admin` 不可作为 requestable OAuth scope，不可进入 client `allowed_scopes`，也不出现在 token response 的公开 `scope` 中。shared-key 与 project-share OAuth 均不继承 admin authority。
+ 
+ 签发后的 grant 是独立 credential：原 PAT 被撤销、过期或修改 scopes，不改变该 grant。Code exchange 和 refresh rotation 保留内部 authority；现有 OAuth 撤销和 disabled-user 检查继续生效。升级前的 grant 未记录当初 PAT authority，因此全部默认无 admin authority，不按 role 或现有 PAT 猜测。旧 ChatGPT/NewWebCodex connection 需要**用 admin PAT 对自己拥有的 managed client 重新授权一次**才能获得 admin authority；之后 refresh 持续保留，无须再次登录，直至正常失效或撤销。
+ 
+```
+
+**File**: `docs/DEPLOYMENT.md` (modified, +3/-1)
+```diff
+@@ -596,7 +596,9 @@ To let Gemini or another OAuth client register itself, configure the regular man
+ 
+ `POST /oauth/register` accepts RFC 7591 JSON with a nonempty `redirect_uris` array. Each registration gets a fresh client ID and exact callbacks. Confidential clients use `client_secret_basic` (default) or `client_secret_post`. Public clients request `none`. All three require an authorization code and S256 PKCE. Clients that need rotation must include `refresh_token` in `grant_types` alongside `authorization_code`. The registration scope defaults to the regular local-user profile and may request a subset. The designated user signs in to delegate scopes. Dynamic registrations never inherit internal admin authority. Removing the DCR setting or changing the owner or issuer blocks use of the old registration under the new configuration. Revoke a client permanently with `/api/oauth/clients/revoke`.
+ 
+-Some OAuth hosts request all permissions advertised in authorization-server discovery, even when their dynamically registered client has a narrower scope ceiling. For dynamic clients only, WebCodex narrows known requested scopes to the registered allow-list and returns the actually granted scopes in the token response; unknown scopes and requests with no permitted WebCodex permission are rejected. This does not widen the client or user authority. Manually provisioned clients retain strict scope matching.
++Some hosts request every scope in authorization-server discovery. During authorization, WebCodex limits these requests to the client's registered permissions for dynamic clients and for manual clients on the Cloudflare listener. The consent page and token response show the resulting scopes. Unknown scopes and requests with no permitted WebCodex permission fail. The owner's PAT must cover the resulting permissions.
++
++Cloudflare also applies this rule during dynamic registration, using the local-user profile as the ceiling. Its authorization-server metadata omits `account:manage` and retains `offline_access`. On the regular Server listener, dynamic registration and manual client authorization still require all requested permissions to be allowed.
+ 
+ The register request limit is 16 KiB. The Server retains up to 128 dynamic clients. At capacity it can reclaim a registration at least 24 hours old, or a revoked registration, once its grants have been cleaned up. Otherwise it returns HTTP 429. Desktop-managed Cloudflare has a separate, default-off profile switch. Temporary Project Share uses its own provisioning flow. [Desktop Cloudflare setup](MCP.md#desktop-cloudflare-setup) [Gemini setup](MCP.md#gemini-web-app)
+ 
+```
+
+**File**: `docs/DEPLOYMENT.zh-CN.md` (modified, +3/-1)
+```diff
+@@ -520,7 +520,9 @@ refresh-token scope，不授予额外 WebCodex 权限。
+ 
+ `POST /oauth/register` 接受 RFC 7591 JSON，要求提供非空的 `redirect_uris` 数组。每次注册均分配新的客户端 ID，授权时精确匹配回调地址。机密客户端使用 `client_secret_basic`（默认）或 `client_secret_post`，公共客户端可指定 `none`。三种方式都要求授权码和 S256 PKCE。需要轮换刷新令牌的客户端应在 `grant_types` 中同时申请 `authorization_code` 和 `refresh_token`。注册时默认采用本地用户的标准权限，也可申请其中的子集。指定用户登录后才能授予权限。动态注册的客户端不会继承内部管理员权限。移除 DCR 配置或更改所有者、签发者后，旧注册在新配置下无法使用。可通过 `/api/oauth/clients/revoke` 永久撤销客户端。
+ 
+-部分 OAuth 宿主会请求授权服务器元数据公布的全部权限，即使动态注册时仅获准了更窄的范围。对于动态注册的客户端，WebCodex 只会在已知权限中取请求权限与注册允许权限的交集，并在 Token 响应中返回实际授予的权限；未知权限、没有任何可授予 WebCodex 权限的请求仍会被拒绝。此处理不会扩大客户端或用户权限；手动配置的客户端继续执行严格权限匹配。
++部分宿主会申请授权服务器元数据公布的全部权限。授权时，WebCodex 对动态注册的客户端和 Cloudflare 入口的手动客户端取请求权限与注册权限的交集。授权页和令牌响应均显示收窄后的权限。未知权限或没有任何可授予 WebCodex 权限的请求会被拒绝。所有者的 PAT 必须覆盖收窄后的权限。
++
++Cloudflare 在动态注册时也按此规则处理，以本地用户权限配置为上限。该入口的授权服务器元数据不公布 `account:manage`，保留 `offline_access`。普通 Server 监听器上的动态注册和手动客户端授权仍要求每项请求权限都在允许范围内。
+ 
+ 注册请求上限为 16 KiB。Server 最多保留 128 个动态客户端。达到上限时，如果某个注册已满 24 小时或已被撤销，且相关授权记录均已清理，Server 可回收它。否则返回 HTTP 429。Desktop 托管的 Cloudflare 使用独立的 Profile 开关，默认关闭。临时 Project Share 使用自身的客户端配置流程。[Desktop Cloudflare 配置](MCP.zh-CN.md#desktop-cloudflare-配置)[Gemini 接入说明](MCP.zh-CN.md#gemini-网页端)
+ 
+```
+
+**File**: `docs/MCP.md` (modified, +2/-0)
+```diff
+@@ -94,6 +94,8 @@ Manual Cloudflare OAuth and temporary OAuth Project Share use their provisioned
+ 
+ ## Claude and other MCP clients
+ 
++For a Desktop Cloudflare connection, check the scopes on the consent page. Reading and exporting Project files requires `project:read` and a host that can retrieve the MCP resource link for an export. Uploading requires `project:write`. Both scopes are in the Desktop default. Project access and Runner capabilities still apply. If only attachment import fails, check whether the host supplies file parameters and whether the [client is trusted for that source](AUTH_MODEL.md#oauth2). A dynamically registered client needs explicit file-import trust even with write access.
++
+ Use the same printed `/mcp` URL and authentication values. In Claude, add a
+ custom connector and paste the MCP URL. Other MCP clients should be configured
+ with the same endpoint and the authentication mechanism reported by the CLI.
+```
+
+**File**: `docs/MCP.zh-CN.md` (modified, +2/-0)
+```diff
+@@ -298,6 +298,8 @@ Quick 每次重建都要重新注册并授权，主机名变化时还需更新 M
+ 
+ ## Claude 与其他 MCP client
+ 
++通过 Desktop 的 Cloudflare 入口连接时，请在授权页核对权限。读取和导出项目文件需要 `project:read`，导出还要求宿主能读取 MCP 资源链接。上传需要 `project:write`。Desktop 默认包含这两项权限，仍须检查项目访问权和 Runner 能力。如果只有附件导入失败，请检查宿主是否提供文件参数，以及[客户端是否受信任](AUTH_MODEL.zh-CN.md#oauth2)。动态注册的客户端即使有写权限，也需要单独配置信任才能导入宿主附件。
++
+ 使用同一份输出的 `/mcp` URL 与认证值。Claude 中添加 custom connector 并粘贴 MCP URL；
+ 其他 MCP client 同样使用 CLI 报告的 endpoint 与认证方式。仅本地 client 可用
+ `webcodex share --tunnel none`，不需要 `cloudflared`。
+```
+
+**File**: `src/cloudflare_ingress.rs` (modified, +1/-4)
+```diff
+@@ -1293,10 +1293,7 @@ impl CloudflareControl {
+         if scopes.len() > 64
+             || scopes
+                 .iter()
+-                .any(|scope| !crate::oauth_http::oauth_scopes_supported().contains(&scope.as_str()))
+-            || scopes
+-                .iter()
+-                .any(|scope| matches!(scope.as_str(), "admin" | "account:manage"))
++                .any(|scope| !crate::oauth_http::public_ingress_scope_allowed(scope))
+         {
+             return Err("cloudflare_scope_invalid");
+         }
+```
+
+**File**: `src/cloudflare_ingress/tests/registration.rs` (modified, +184/-35)
+```diff
+@@ -48,6 +48,52 @@ fn mcp(access: &str, method: &str, params: Value) -> RequestBuilder {
+         .json(&json!({"jsonrpc":"2.0","id":1,"method":method,"params":params}))
  }
  
++async fn approve_in_browser(
++    service: &Service,
++    authorize: &str,
++    params: &str,
++    pat: &str,
++) -> (String, url::Url) {
++    let login_page = TestClient::get(authorize).send(service).await;
++    assert_eq!(login_page.status_code, Some(StatusCode::OK));
++    let login = post_form(
++        &format!("{ORIGIN}/oauth/authorize/login"),
++        form(&[
++            ("token", pat),
++            ("return_to", &format!("/oauth/authorize?{params}")),
++        ]),
++    )
++    .send(service)
++    .await;
++    assert_eq!(login.status_code, Some(StatusCode::FOUND));
++    let cookie = login.headers()["set-cookie"]
++        .to_str()
++        .unwrap()
++        .split(';')
++        .next()
++        .unwrap();
++    let mut page = TestClient::get(authorize)
++        .add_header("cookie", cookie, true)
++        .send(service)
++        .await;
++    assert_eq!(page.status_code, Some(StatusCode::OK));
++    let consent = page.take_string().await.unwrap();
++
++    let approved = post_form(
++        &format!("{ORIGIN}/oauth/authorize/consent"),
++        format!("{params}&decision=allow"),
++    )
++    .add_header("cookie", cookie, true)
++    .add_header("origin", ORIGIN, true)
++    .send(service)
++    .await;
++    assert_eq!(approved.status_code, Some(StatusCode::FOUND));
++    (
++        consent,
++        url::Url::parse(approved.headers()["location"].to_str().unwrap()).unwrap(),
++    )
++}
++
+ #[tokio::test]
+ async fn discovery_recovers_after_a_failed_read_and_discards_stale_results() {
+     let fixture = Fixture::new();
+@@ -202,6 +248,8 @@ async fn cloudflare_dcr_metadata_and_registration_require_admission_policy_owner
+         json!({"redirect_uris":["http://remote.example/callback"]}),
+         json!({"redirect_uris":[CALLBACK],"scope":"account:manage"}),
+         json!({"redirect_uris":[CALLBACK],"scope":"admin"}),
++        json!({"redirect_uris":[CALLBACK],"scope":"runtime:read unknown"}),
++        json!({"redirect_uris":[CALLBACK],"scope":"account:manage offline_access"}),
+     ] {
+         assert_eq!(
+             register_body(bad).send(&service).await.status_code,
+@@ -307,42 +355,8 @@ async fn gemini_cloudflare_dcr_browser_consent_pkce_mcp_call_refresh_and_revocat
+         ("state", "fixture"),
+     ]);
+     let authorize = format!("{}?{params}", endpoint("authorization_endpoint"));
+-    let login_page = TestClient::get(&authorize).send(&service).await;
+-    assert_eq!(login_page.status_code, Some(StatusCode::OK));
+-    let login = post_form(
+-        &format!("{ORIGIN}/oauth/authorize/login"),
+-        form(&[
+-            ("token", &pat),
+-            ("return_to", &format!("/oauth/authorize?{params}")),
+-        ]),
+-    )
+-    .send(&service)
+-    .await;
+-    assert_eq!(login.status_code, Some(StatusCode::FOUND));
+-    let cookie = login.headers()["set-cookie"]
+-        .to_str()
+-        .unwrap()
+-        .split(';')
+-        .next()
+-        .unwrap();
+-    let consent = TestClient::get(&authorize)
+-        .add_header("cookie", cookie, true)
+-        .send(&service)
+-        .await
+-        .take_string()
+-        .await
+-        .unwrap();
++    let (consent, redirect) = approve_in_browser(&service, &authorize, &params, &pat).await;
+     assert!(consent.contains("Self-registered client") && consent.contains(CALLBACK));
+-    let approved = post_form(
+-        &format!("{ORIGIN}/oauth/authorize/consent"),
+-        format!("{params}&decision=allow"),
+-    )
+-    .add_header("cookie", cookie, true)
+-    .add_header("origin", ORIGIN, true)
+-    .send(&service)
+-    .await;
+-    assert_eq!(approved.status_code, Some(StatusCode::FOUND));
+-    let redirect = url::Url::parse(approved.headers()["location"].to_str().unwrap()).unwrap();
+     let query: std::collections::HashMap<_, _> = redirect.query_pairs().collect();
+     assert_eq!(query["iss"], ORIGIN);
+     assert_eq!(query["state"], "fixture");
+@@ -494,3 +508,138 @@ async fn gemini_cloudflare_dcr_browser_consent_pkce_mcp_call_refresh_and_revocat
+         Some(StatusCode::UNAUTHORIZED)
+     );
+ }
++
++#[tokio::test]
++async fn discovery_wide_requests_preserve_desktop_file_scopes_and_manual_read_only_limits() {
++    let _env = crate::auth::AuthEnvGuard::auth_required();
++    let fixture = Fixture::new();
++    enable_dcr(&fixture);
++    let control = &fixture.control;
++    let (prepared, entry) = activate_quick_fixture(control, ORIGIN);
++    let service = public_service(control);
++    let owner = control
++        .db
++        .get_user_by_id(&entry.owner_user_id)
++        .unwrap()
++        .unwrap();
++    let pat = crate::test_support::seed_user_token_with_scopes(&control.db, &owner, "admin");
++    let callback = "https://claude.ai/api/mcp/auth_callback";
++    let metadata = json_response(
++        TestClient::get(&format!("{ORIGIN}/.well-known/oauth-authorization-server")),
++        &s
 ```
 
-**File**: `crates/webcodex-workflow-session/src/store/writer/sqlite_tests.rs` (modified, +9/-0)
+---
+
+### Incident Patch 3: `0576c868` (2026-12-12)
+**Commit Message**: Restore managed loopback attachment imports and expose request diagnostics (#1483)
+
+**File**: `apps/desktop/src-tauri/src/state.rs` (modified, +0/-1)
 ```diff
-@@ -545,6 +545,10 @@ fn busy_writer_recovers_without_new_notifications() {
-     loop {
-         let writer = store.persistence_observation().writer.unwrap();
-         if writer.failed_attempts > 0 {
-+            assert_eq!(
-+                writer.acquisition_contention_failures,
-+                writer.failed_attempts
-+            );
-             assert_eq!(writer.pending_notifications, 1);
-             break;
-         }
-@@ -559,6 +563,10 @@ fn busy_writer_recovers_without_new_notifications() {
-         let writer = store.persistence_observation().writer.unwrap();
-         if writer.pending_notifications == 0 {
-             assert_eq!(writer.failed_attempts, 1);
-+            assert_eq!(
-+                serde_json::to_value(&writer).unwrap()["acquisition_contention_failures"],
-+                1
-+            );
-             assert!(writer.last_attempt.unwrap().success);
-             break;
-         }
-@@ -603,6 +611,7 @@ fn busy_writer_stops_after_bounded_automatic_retries() {
-     std::thread::sleep(Duration::from_millis(800));
-     let writer = store.persistence_observation().writer.unwrap();
-     assert_eq!(writer.failed_attempts, 3);
-+    assert_eq!(writer.acquisition_contention_failures, 3);
-     assert_eq!(writer.pending_notifications, 1);
-     lock.commit().unwrap();
-     store.flush_persistence();
+@@ -86,7 +86,6 @@ const DESKTOP_SERVER_ENV_MAX_BYTES: u64 = 256 * 1024;
+ const DESKTOP_MCP_HOST_PROFILE: &str = "host_code_mode";
+ const DESKTOP_MCP_HOST_BUDGET_SECS: &str = "55";
+ const DESKTOP_MCP_COMPACT_SCHEMAS: &str = "true";
+-const DESKTOP_MCP_TRUST_LOOPBACK_API_TOKEN_FILE_IMPORT: &str = "true";
+ static NEXT_STATE_TEMP_ID: AtomicU64 = AtomicU64::new(1);
+ 
+ type SharedSupervisor = Arc<Mutex<ProcessSupervisor>>;
 ```
 
-**File**: `docs/implementation/bounded-runtime-resource-diagnostics.md` (modified, +7/-1)
+**File**: `apps/desktop/src-tauri/src/state/readiness.rs` (modified, +2/-4)
 ```diff
-@@ -50,7 +50,13 @@ Semantics: [Linux procfs](https://docs.kernel.org/filesystems/proc.html) and
- estimate. Missing/inaccessible files are unavailable; no configured path is emitted.
- The existing writer records only bounded counters and its most recent attempt:
+@@ -67,10 +67,8 @@ fn ensure_desktop_server_defaults(path: &Path) -> DesktopResult<()> {
+             "WEBCODEX_MCP_COMPACT_SCHEMAS={DESKTOP_MCP_COMPACT_SCHEMAS}"
+         ));
+     }
+-    if !has_key("WEBCODEX_MCP_TRUST_LOOPBACK_API_TOKEN_FILE_IMPORT") {
+-        additions.push(format!(
+-            "WEBCODEX_MCP_TRUST_LOOPBACK_API_TOKEN_FILE_IMPORT={DESKTOP_MCP_TRUST_LOOPBACK_API_TOKEN_FILE_IMPORT}"
+-        ));
++    if webcodex_core::server_environment::needs_managed_loopback_default(&content) {
++        additions.push(webcodex_core::server_environment::managed_loopback_file_import_setting());
+     }
+     if additions.is_empty() {
+         return Ok(());
+```
+
+**File**: `crates/webcodex-core/src/server_environment.rs` (modified, +21/-0)
+```diff
+@@ -1,6 +1,27 @@
+ //! Pure parsing shared by Server startup and read-only configuration projections.
+ //! This deliberately preserves the established runtime grammar and does not
+ //! load files, expand variables, or modify process environment.
++
++pub const LOOPBACK_FILE_IMPORT: &str = "WEBCODEX_MCP_TRUST_LOOPBACK_API_TOKEN_FILE_IMPORT";
++/// Older binaries ignore this fallback during installer rollback. Only the
++/// persisted Environment backfill needs it. Fresh files use the ordinary key.
++pub const SERVER_DEFAULTS: &str = "WEBCODEX_SERVER_DEFAULTS";
++pub const MANAGED_LOOPBACK: &str = "managed_loopback";
++
++/// Preserve explicit values (including empty values) and ambiguous files.
++pub fn needs_managed_loopback_default(content: &str) -> bool {
++    content
++        .lines()
++        .filter_map(parse_env_file_line)
++        .all(|parsed| {
++            parsed.is_ok_and(|(key, _)| key != SERVER_DEFAULTS && key != LOOPBACK_FILE_IMPORT)
++        })
++}
++
++pub fn managed_loopback_file_import_setting() -> String {
++    format!("{LOOPBACK_FILE_IMPORT}=true")
++}
++
+ pub fn parse_env_file_line(line: &str) -> Option<Result<(String, String), String>> {
+     let line = line.trim();
+     if line.is_empty() || line.starts_with('#') {
+```
+
+**File**: `crates/webcodex-environment/src/native.rs` (modified, +52/-8)
+```diff
+@@ -1420,18 +1420,16 @@ impl EnvironmentBackend for NativeEnvironment {
+                 if !path.exists() {
+                     return Ok(Missing);
+                 }
+-                let content = read_secret(&path)?;
+-                let expected = match &record.request.mode {
+-                    EnvironmentMode::Create { listen } => listen.as_str(),
+-                    _ => return Ok(Unknown),
+-                };
+-                if env_value(content.expose(), "WEBCODEX_ADDR").as_deref() != Some(expected) {
++                if !record.request.local_server() {
++                    return Ok(Unknown);
++                }
++                bootstrap_token(store)?;
++                if !backfill_server_defaults(store, record)? {
+                     return Err(diagnostic(
+                         "server_binding_conflict",
+                         "The existing Server configuration has another listen address",
+                     ));
+                 }
+-                bootstrap_token(store)?;
+                 Ok(Complete)
+             }
+             UserAuthentication => {
+@@ -1683,7 +1681,13 @@ impl EnvironmentBackend for NativeEnvironment {
+                         ))
+                     }
+                 };
+-                let content = format!("WEBCODEX_ADDR={listen}\nWEBCODEX_DATA={}\nWEBCODEX_TOKEN={}\nWEBCODEX_SHARED_KEY_ENABLED=true\n", directory.join("data").display(), generate_token("wc_boot_"));
++                let mut content = format!("WEBCODEX_ADDR={listen}\nWEBCODEX_DATA={}\nWEBCODEX_TOKEN={}\nWEBCODEX_SHARED_KEY_ENABLED=true\n", directory.join("data").display(), generate_token("wc_boot_"));
++                if loopback_listen(listen) {
++                    content.push_str(
++                        &webcodex_core::server_environment::managed_loopback_file_import_setting(),
++                    );
++                    content.push('\n');
++                }
+                 atomic_private_write(&directory.join("webcodex.env"), content.as_bytes())
+             }
+             ServerReachability => self.wait_reachable(record).await,
+@@ -2559,6 +2563,46 @@ pub(crate) fn bootstrap_token(store: &EnvironmentStore) -> SetupResultValue<Secr
+         )
+     })
+ }
++fn loopback_listen(listen: &str) -> bool {
++    listen
++        .parse::<std::net::SocketAddr>()
++        .is_ok_and(|addr| addr.ip().is_loopback())
++}
++
++/// Backfill only the local Server whose saved binding still matches. Setup
++/// requires a match; package upgrades leave other configurations as found.
++/// Both callers hold the Environment fence.
++pub(crate) fn backfill_server_defaults(
++    store: &EnvironmentStore,
++    record: &EnvironmentRecord,
++) -> SetupResultValue<bool> {
++    use webcodex_core::server_environment::{
++        needs_managed_loopback_default, parse_env_file_line, MANAGED_LOOPBACK, SERVER_DEFAULTS,
++    };
++    let EnvironmentMode::Create { listen } = &record.request.mode else {
++        return Ok(false);
++    };
++    let path = store.root().join("server/webcodex.env");
++    let bytes = read_private(&path)?;
++    let content = std::str::from_utf8(&bytes).map_err(|_| SetupDiagnostic::io())?;
++    let mut bindings = content
++        .lines()
++        .filter_map(parse_env_file_line)
++        .flatten()
++        .filter(|(key, _)| key == "WEBCODEX_ADDR");
++    if bindings.next().is_none_or(|(_, value)| &value != listen) || bindings.next().is_some() {
++        return Ok(false);
++    }
++    if loopback_listen(listen) && needs_managed_loopback_default(content) {
++        crate::storage::append_private_env_line(
++            &path,
++            &bytes,
++            &format!("{SERVER_DEFAULTS}={MANAGED_LOOPBACK}"),
++        )?;
++    }
++    Ok(true)
++}
++
+ pub(crate) fn env_value(content: &str, key: &str) -> Option<String> {
+     content
+         .lines()
+```
+
+**File**: `crates/webcodex-environment/src/native/tests.rs` (modified, +32/-0)
+```diff
+@@ -186,6 +186,38 @@ fn record(
+     }
+ }
  
--- Attempt/failure counts and dirty marks not yet attempted.
-+- Attempt/failure counts and dirty marks not yet attempted. The cumulative
-+  `acquisition_contention_failures` counter is a subset of `failed_attempts`:
-+  it counts SQLite BUSY/LOCKED failures while acquiring the Session write
-+  transaction, including attempts at the retry limit. The difference counts
-+  other failed attempts, not necessarily permanent faults. Neither counter
-+  counts distinct incidents or scheduled retries. Both survive a subsequent
-+  successful write within the same writer instance; no raw error text is exposed.
- - Last attempt success, successfully written bytes (null on failure), serialize/write
-   elapsed time, existing snapshot-lock wait/hold times and coalesced dirty marks.
++#[tokio::test]
++async fn managed_server_configuration_generates_loopback_file_import_default() {
++    let temp = crate::test_tempdir().unwrap();
++    let store = EnvironmentStore::open(temp.path().join("environment")).unwrap();
++    let mut saved = record(
++        "http://127.0.0.1:18880".into(),
++        None,
++        EnvironmentMode::Create {
++            listen: "127.0.0.1:18880".into(),
++        },
++    );
++    NativeEnvironment::new()
++        .unwrap()
++        .apply(
++            &store,
++            &mut saved,
++            SetupStep::ServerConfiguration,
++            &SetupSecrets::default(),
++        )
++        .await
++        .unwrap();
++    let env = read_secret(&store.root().join("server/webcodex.env")).unwrap();
++    assert_eq!(
++        env_value(
++            env.expose(),
++            "WEBCODEX_MCP_TRUST_LOOPBACK_API_TOKEN_FILE_IMPORT"
++        )
++        .as_deref(),
++        Some("true")
++    );
++}
++
+ #[test]
+ fn user_plans_keep_all_components_on_the_same_manager_without_system_entrypoints() {
+     let temp = crate::test_tempdir().unwrap();
+```
+
+**File**: `crates/webcodex-environment/src/storage.rs` (modified, +50/-0)
+```diff
+@@ -407,6 +407,56 @@ pub(crate) fn read_legacy_source(path: &Path) -> SetupResultValue<Vec<u8>> {
+     Ok(bytes)
+ }
  
++/// Append one generated assignment without replacing the operator's file or
++/// its installed service ACL. Until the activation byte is durable even a
++/// partial append is just a comment to both the new and the old Server.
++pub(crate) fn append_private_env_line(
++    path: &Path,
++    expected: &[u8],
++    line: &str,
++) -> SetupResultValue<()> {
++    use std::io::{Seek, SeekFrom};
++    let (first, tail) = line
++        .as_bytes()
++        .split_first()
++        .ok_or_else(SetupDiagnostic::io)?;
++    let separator = usize::from(!expected.ends_with(b"\n"));
++    let activation = expected.len() + separator;
++    if !first.is_ascii_uppercase()
++        || line.contains(['\n', '\r'])
++        || activation + line.len() + 1 > MAX_STATE_BYTES as usize
++    {
++        return Err(SetupDiagnostic::io());
++    }
++    validate_existing_private_directory(path.parent().ok_or_else(SetupDiagnostic::io)?)?;
++    let mut file = open_existing_private(path, true)?;
++    let mut current = Vec::new();
++    Read::by_ref(&mut file)
++        .take(MAX_STATE_BYTES + 1)
++        .read_to_end(&mut current)
++        .map_err(|_| SetupDiagnostic::io())?;
++    if current != expected {
++        return Err(SetupDiagnostic::new(
++            "server_configuration_changed",
++            "The Server configuration changed during setup",
++            "Inspect the current configuration before resuming",
++        ));
++    }
++    let mut append = || -> std::io::Result<()> {
++        if separator != 0 {
++            file.write_all(b"\n")?;
++        }
++        file.write_all(b"#")?;
++        file.write_all(tail)?;
++        file.write_all(b"\n")?;
++        file.sync_all()?;
++        file.seek(SeekFrom::Start(activation as u64))?;
++        file.write_all(std::slice::from_ref(first))?;
++        file.sync_all()
++    };
++    append().map_err(|_| SetupDiagnostic::io())
++}
++
+ pub(crate) fn atomic_private_write(path: &Path, bytes: &[u8]) -> SetupResultValue<()> {
+     let parent = path.parent().ok_or_else(SetupDiagnostic::io)?;
+     ensure_private_directory(parent)?;
+```
+
+**File**: `crates/webcodex-environment/src/tunnel.rs` (modified, +1/-0)
+```diff
+@@ -2647,6 +2647,7 @@ mod tests {
+         .unwrap();
+         drop(lock);
+         let saved = tunnel_profile_binding(&store, "chatgpt").unwrap();
++        assert!(saved.local_token.expose() == bootstrap_token(&store).unwrap().expose());
+         assert_eq!(
+             saved.proxy.as_ref().map(Secret::expose),
+             Some("http://127.0.0.1:7890")
+```
+
+**File**: `crates/webcodex-environment/src/upgrade.rs` (modified, +84/-0)
+```diff
+@@ -2105,6 +2105,9 @@ impl NativeEnvironment {
+                 }
+             }
+         }
++        // The installed candidate reads the managed profile on its first start.
++        // Earlier releases ignore it even if their own CLI performs rollback.
++        crate::native::backfill_server_defaults(store, &journal.record)?;
+         for component in [Component::Server, Component::Runner, Component::Tunnel] {
+             if component == Component::Server
+                 && journal
+@@ -3269,6 +3272,87 @@ mod tests {
+         }
+     }
+ 
++    #[tokio::test]
++    async fn upgrade_finish_reconciles_saved_loopback_server_configuration() {
++        use crate::storage::{atomic_private_write, read_private};
++        let temp = crate::test_tempdir().unwrap();
++        let store = EnvironmentStore::open(temp.path().join("environment")).unwrap();
++        let path = store.root().join("server/webcodex.env");
++        for (listen, explicit, should_add) in [
++            ("127.0.0.1:18880", "", true),
++            ("[::1]:18880", "", true),
++            ("127.0.0.1:18880", "\n#EBCODEX_SERVER_DE", true),
++            (
++                "127.0.0.1:18880",
++                "\nexport WEBCODEX_MCP_TRUST_LOOPBACK_API_TOKEN_FILE_IMPORT='false'",
++                false,
++            ),
++            (
++                "127.0.0.1:18880",
++                "\nWEBCODEX_MCP_TRUST_LOOPBACK_API_TOKEN_FILE_IMPORT=",
++                false,
++            ),
++            ("0.0.0.0:18880", "", false),
++        ] {
++            let mut journal = fixture(store.root(), Phase::SnapshotReady);
++            journal.record.request.mode = EnvironmentMode::Create {
++                listen: listen.into(),
++            };
++            let original = format!("WEBCODEX_ADDR={listen}\r\n# existing configuration\r\nWEBCODEX_TOKEN=fixture{explicit}");
++            atomic_private_write(&path, original.as_bytes()).unwrap();
++            save(&store, &journal).unwrap();
++            let mut backend = NativeEnvironment::new().unwrap();
++            backend.upgrade_finish(&store).await.unwrap();
++            let upgraded = read_private(&path).unwrap();
++            let expected = if should_add {
++                format!("{original}\nWEBCODEX_SERVER_DEFAULTS=managed_loopback\n")
++            } else {
++                original
++            };
++            assert!(
++                upgraded == expected.as_bytes(),
++                "only an absent managed default may be appended"
++            );
++            assert_eq!(
++                backend
++                    .reconcile(&store, &mut journal.record, SetupStep::ServerConfiguration)
++                    .await
++                    .unwrap(),
++                Reconciliation::Complete
++            );
++            assert!(read_private(&path).unwrap() == upgraded);
++        }
++    }
++
++    #[tokio::test]
++    async fn file_import_backfill_skips_changed_or_ambiguous_server_bindings() {
++        use crate::storage::{atomic_private_write, read_private};
++        let temp = crate::test_tempdir().unwrap();
++        let store = EnvironmentStore::open(temp.path().join("environment")).unwrap();
++        let path = store.root().join("server/webcodex.env");
++        for binding in [
++            "WEBCODEX_ADDR=127.0.0.1:18881",
++            "WEBCODEX_ADDR=127.0.0.1:18880\nexport WEBCODEX_ADDR='127.0.0.1:18881'",
++        ] {
++            let mut journal = fixture(store.root(), Phase::SnapshotReady);
++            journal.record.request.mode = EnvironmentMode::Create {
++                listen: "127.0.0.1:18880".into(),
++            };
++            let original = format!("{binding}\nWEBCODEX_TOKEN=fixture");
++            atomic_private_write(&path, original.as_bytes()).unwrap();
++            save(&store, &journal).unwrap();
++            let mut backend = NativeEnvironment::new().unwrap();
++            backend.upgrade_finish(&store).await.unwrap();
++            assert!(read_private(&path).unwrap() == original.as_bytes());
++            let error = backend
++                .reconcile(&store, &mut journal.record, SetupStep::ServerConfiguration)
++                .await
++                .unwrap_err();
++            assert_eq!(error.code, "server_binding_conflict");
++            assert!(read_private(&path).unwrap() == original.as_bytes());
++        }
++    }
++
+     #[test]
+     fn final_decision_is_durable_before_gate_can_be_released() {
+         let directory = crate::test_tempdir().unwrap();
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1494** (2026-12-12): fix(oauth): handle full discovery scope requests on Cloudflare MCP connections (@swjnxyf)
+- **PR #1493** (2026-12-12): fix(process): bound suspended Windows launches and track unconfirmed cleanup (@yyjeqhc)
+- **PR #1489** (2026-12-10): fix(environment): keep sign-in and Runner status checks independent of Session history (@ccj-bot)
 - **PR #1486** (2026-12-06): fix(session): expose writer acquisition contention diagnostics (@mo-lin-yuan)
+- **PR #1483** (2026-12-12): Restore managed loopback attachment imports and expose request diagnostics (@yyjeqhc)
 - **PR #1479** (2026-12-02): fix(browser): confirm owned Chromium target closure before success (@mo-lin-yuan)
-- **PR #1476** (2026-12-02): fix(desktop): clarify Gemini custom app availability (@Corden404)
-- **PR #1474** (2026-12-01): fix(computer): map and restore minimized Windows surfaces (@mo-lin-yuan)
-- **PR #1473** (2026-12-01): fix(windows): 隔离服务控制并保留已完成的原生观察结果 (@yyjeqhc)
-- **PR #1471** (2026-12-01): Verify ChatGPT Runner checks on the default local Tunnel and account connections (@yyjeqhc)
 
 ---
 
@@ -2381,29 +3091,22 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. session): expose writer acquisition contention diagnostics
+## X. process): bound suspended Windows launches and track unconfirmed cleanup
 
 **RULE**:
-When implementing operations in `crates/webcodex-workflow-session/src/store/writer.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yyjeqhc/webcodex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yyjeqhc/webcodex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4b7a6226`: session): expose writer acquisition contention diagnostics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `11ebfea7`: process): bound suspended Windows launches and track unconfirmed cleanup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/webcodex-workflow-session/src/store/writer.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    acquisition_contention_failures: u64,
-                if error.retryable_acquisition {
-                    state.acquisition_contention_failures =
-                        state.acquisition_contention_failures.saturating_add(1);
-                }
-    /// Subset of failed_attempts: BUSY/LOCKED while acquiring the write transaction.
-    /// Counts attempts, including retry exhaustion, not distinct incidents or retries scheduled.
-    pub acquisition_contention_failures: u64,
-                    acquisition_contention_failures: state.acquisition_contention_failures,
+      - name: Verify suspended child cleanup before and after Job Object assignment
+        run: cargo test --locked -p webcodex-process --lib windows::tests::failed_start_kills_both_unassigned_and_assigned_children -- --ignored --exact
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2413,7 +3116,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4b7a6226` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `11ebfea7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T18:40:14.664Z",
-  "total_cycles_completed": 17438,
-  "total_learnings_persisted": 17438,
-  "total_rules_promoted": 14872,
+  "last_updated": "2026-12-12T18:52:33.734Z",
+  "total_cycles_completed": 17441,
+  "total_learnings_persisted": 17441,
+  "total_rules_promoted": 14874,
   "history": [
-    {
-      "timestamp": "2026-12-12T03:10:53.292Z",
-      "repository": "skytable/skytable",
-      "learningId": "learn-github-skytable-skytable",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T03:22:53.574Z",
-      "repository": "deepseek-ai/DeepSeek-V3",
-      "learningId": "learn-huggingface-deepseek-ai-deepseek-v3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T03:23:02.561Z",
-      "repository": "crossplane/crossplane",
-      "learningId": "learn-github-crossplane-crossplane",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T03:23:08.767Z",
       "repository": "sfu-db/connector-x",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-12T18:40:14.664Z",
       "repository": "ShayanAbbas1/dbdelve",
       "learningId": "learn-github-shayanabbas1-dbdelve",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T18:52:18.053Z",
+      "repository": "OpenMOSS-Team/MOSS-Image-SFT",
+      "learningId": "learn-huggingface-openmoss-team-moss-image-sft",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T18:52:20.707Z",
+      "repository": "yyjeqhc/webcodex",
+      "learningId": "learn-github-yyjeqhc-webcodex",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T18:52:33.734Z",
+      "repository": "databendlabs/databend",
+      "learningId": "learn-github-databendlabs-databend",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

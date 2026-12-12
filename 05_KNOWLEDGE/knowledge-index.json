@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T18:40:28.810Z",
+  "last_updated": "2026-12-12T18:52:42.025Z",
   "total_verified_learnings": 9300,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34758,
+  "total_items": 34764,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -219946,8 +219946,8 @@
       "slug": "databendlabs-databend",
       "platform": "github",
       "source_url": "https://github.com/databendlabs/databend",
-      "source_version": "4ab59850",
-      "content_hash": "49dc53f8b21d88eba14226511bebaef6356d8f4ceacbfb6adb90bdbfae798416",
+      "source_version": "42439f41",
+      "content_hash": "9715aae70913b96ea658d62d5843c62d8fe9c9a9b66d36333f58af245dd40b03",
       "dossier_path": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "promoted_rules": [
@@ -220095,6 +220095,11 @@
           "number": 13534,
           "title": "share byte-bounded projected segment metadata in row fetch",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13741,
+          "title": "prevent delete hangs, abort dropped-table cleanup, fix backtrace",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220102,7 +220107,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T17:49:25.587Z",
+      "verified_at": "2026-12-12T18:52:33.286Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220144,10 +220149,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-databendlabs-databend-technical-construction-intelligence-databendlabs-databend-.md",
       "title": "Technical Construction Intelligence: databendlabs/databend Core Invariants",
       "repository": "databendlabs/databend",
-      "source_version": "f794d84c",
-      "content_hash": "a38f5ddd56597a0aa4f0b80735953096af6ef25b48fb3e9ec0d12bd22cce88df",
+      "source_version": "42439f41",
+      "content_hash": "fc48e86a236cd8f280b2627f2bd1306c831defe1e77667fb66a143644a5be22e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T02:48:59.170Z"
+      "persisted_at": "2026-12-12T18:52:34.446Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-databendlabs-databend": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-databendlabs-databend",
@@ -220156,10 +220161,10 @@
       "relative_path": "08_VERIFICATION/databendlabs-databend-verification-protocol-empirical-defect-shield-for-databend.md",
       "title": "Verification Protocol: Empirical Defect Shield for databendlabs/databend",
       "repository": "databendlabs/databend",
-      "source_version": "4ab59850",
-      "content_hash": "f5e2a6e87117f9cf6a66958be1269df306df9b33a0769ac0ae936c7184ba1b76",
+      "source_version": "42439f41",
+      "content_hash": "9c611f189725f4304446d03a628620a2e2cf071eb827254e8925054830419049",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T17:49:26.657Z"
+      "persisted_at": "2026-12-12T18:52:34.748Z"
     },
     "learn-huggingface-google-t5-t5-small": {
       "learning_id": "learn-huggingface-google-t5-t5-small",
@@ -256180,7 +256185,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT",
       "source_version": "hf-openmoss-team-moss-image-sft",
-      "content_hash": "f380d79b1336500d18145229ad9c64566cb33efc1544d58b0912b47007c0a9e1",
+      "content_hash": "8922b9ccdfabbd51fae5d28695d16c42801a6c4cf3a4bf2543df6c1cbe89f4be",
       "dossier_path": "07_PROJECT_LEARNING/hf-openmoss-team-moss-image-sft-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openmoss-team-moss-image-sft-learnings.md",
       "promoted_rules": [],
@@ -256189,7 +256194,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T11:03:43.656Z",
+      "verified_at": "2026-12-12T18:52:17.610Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256206,9 +256211,9 @@
       "title": "Research & Knowledge Intelligence: OpenMOSS-Team/MOSS-Image-SFT Core Invariants",
       "repository": "OpenMOSS-Team/MOSS-Image-SFT",
       "source_version": "hf-openmoss-team-moss-image-sft",
-      "content_hash": "b3910634b948462a1dfb9f9b28ded8b62f16b5e592d9a9cadce586d9a23eae85",
+      "content_hash": "cc0fef04455cfd238de33ca2e6eaa49268669b298f6077410ff554bc76a1f4c6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T11:03:44.285Z"
+      "persisted_at": "2026-12-12T18:52:18.427Z"
     },
     "candidate_directive-tui-retain-unchanged-cells-in-sparse-frame-snapshots": {
       "item_id": "candidate_directive-tui-retain-unchanged-cells-in-sparse-frame-snapshots",
@@ -256266,9 +256271,9 @@
       "title": "Research & Knowledge Intelligence: hf-openmoss-team-moss-image-sft-learnings Core Invariants",
       "repository": "hf-openmoss-team-moss-image-sft-learnings",
       "source_version": "HEAD",
-      "content_hash": "6c629d0056afcee2951a14cac47891791bbf62691a458913173d19718bb14604",
+      "content_hash": "79fb4fd67617fa6f5af704a40507e0e76d4e4c96c8da4f392e3d11c997dc3d97",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T11:04:26.082Z"
+      "persisted_at": "2026-12-12T18:52:40.369Z"
     },
     "candidate_directive-deps-update-all-go-dependencies-main": {
       "item_id": "candidate_directive-deps-update-all-go-dependencies-main",
@@ -259441,9 +259446,9 @@
       "title": "Technical Construction Intelligence: databendlabs-databend-learnings Core Invariants",
       "repository": "databendlabs-databend-learnings",
       "source_version": "HEAD",
-      "content_hash": "a858f6b2dc4ce4db3fc87bee74f14c35d77477fd471a9cb120827c71da3dfaf0",
+      "content_hash": "888b2a48b27f25f66ddcbe37b9176237aaba933bf243c131199600ea89d93fa5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T14:57:50.076Z"
+      "persisted_at": "2026-12-12T18:52:41.726Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-databendlabs-databend-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-databendlabs-databend-learning",
@@ -259453,9 +259458,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for databendlabs-databend-learnings",
       "repository": "databendlabs-databend-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e412b4a459da5d80da27c4e4e017c8ba24839251161e40c23092c0a296e75d1",
+      "content_hash": "b671c261d21cc8b01f9c9c953c50cc51526e4de47b48bf409dcfdfbc8a1ab56f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T17:49:31.288Z"
+      "persisted_at": "2026-12-12T18:52:42.025Z"
     },
     "learn-huggingface-abiray-minimax-h3-image-gguf": {
       "learning_id": "learn-huggingface-abiray-minimax-h3-image-gguf",
@@ -270802,8 +270807,8 @@
       "slug": "yyjeqhc-webcodex",
       "platform": "github",
       "source_url": "https://github.com/yyjeqhc/webcodex",
-      "source_version": "4b7a6226",
-      "content_hash": "2da437ac9b17eee2b1fccd12e86f0e15251ab0bae3a1066f1ade2f90fac4bd20",
+      "source_version": "0474f790",
+      "content_hash": "ce738fd19df87cd09b0c65d0598b8b8735bd247c2f4f22b101d818f6b80fc618",
       "dossier_path": "07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md",
       "promoted_rules": [
@@ -270856,6 +270861,11 @@
           "number": 12767,
           "title": "expose writer acquisition contention diagnostics",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13740,
+          "title": "bound suspended Windows launches and track unconfirmed cleanup",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -270863,7 +270873,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T14:18:44.745Z",
+      "verified_at": "2026-12-12T18:52:20.338Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -270917,10 +270927,10 @@
       "relative_path": "08_VERIFICATION/yyjeqhc-webcodex-verification-protocol-empirical-defect-shield-for-yyjeqhc-webco.md",
       "title": "Verification Protocol: Empirical Defect Shield for yyjeqhc/webcodex",
       "repository": "yyjeqhc/webcodex",
-      "source_version": "4b7a6226",
-      "content_hash": "7732c583a17131895750bff783bb8197a8bbe36690707c23c1e3d537f86794bc",
+      "source_version": "0474f790",
+      "content_hash": "83da85767f365b12cb7fc2f6291c25dcdf0554fadc4975f5eb8bd4c07fc8075e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T14:18:46.207Z"
+      "persisted_at": "2026-12-12T18:52:21.780Z"
     },
     "rule-8722": {
       "learning_id": "rule-8722",
@@ -270968,9 +270978,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yyjeqhc-webcodex-learnings",
       "repository": "yyjeqhc-webcodex-learnings",
       "source_version": "HEAD",
-      "content_hash": "36c359aa28d786afc7325ab3aa84f9f82ed8a293e2d4a879b0e7cd34113924b8",
+      "content_hash": "c80f87fac237d9c7c332442d66355552b73d9366f70093526f3d1ef4a5fa1d27",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T14:18:56.522Z"
+      "persisted_at": "2026-12-12T18:52:39.633Z"
     },
     "rule-8723": {
       "learning_id": "rule-8723",
@@ -348745,10 +348755,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yyjeqhc-webcodex-architecture-intelligence-yyjeqhc-webcodex-core-invariants.md",
       "title": "Architecture Intelligence: yyjeqhc/webcodex Core Invariants",
       "repository": "yyjeqhc/webcodex",
-      "source_version": "4b7a6226",
-      "content_hash": "40434a4d6687de817f2a6190c1ed48008eb7e29c7d71470bb7cc0f813b118147",
+      "source_version": "0474f790",
+      "content_hash": "ef12b2629557b448ea055da78dfc9bfdc44497f49f26810fb7e07081af19c4d3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T14:18:45.869Z"
+      "persisted_at": "2026-12-12T18:52:21.422Z"
     },
     "rule-10174": {
       "learning_id": "rule-10174",
@@ -348796,9 +348806,9 @@
       "title": "Architecture Intelligence: yyjeqhc-webcodex-learnings Core Invariants",
       "repository": "yyjeqhc-webcodex-learnings",
       "source_version": "HEAD",
-      "content_hash": "0a69e4e23d3e4eaa3353e42e4df62c3fada056472aaa03fefe37c86942fb976b",
+      "content_hash": "b35de83b319d6cfd51b68106f8f8093e172fd0a2db6b2f1daa209745b558ce84",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T14:18:56.203Z"
+      "persisted_at": "2026-12-12T18:52:39.334Z"
     },
     "rule-10175": {
       "learning_id": "rule-10175",
@@ -485396,6 +485406,82 @@
       "content_hash": "15514a4b4c22ee42f7c42da6911c2f62d8582191b5deb7f831e67abd6fc2c4c6",
       "domain_letter": "K",
       "persisted_at": "2026-12-12T18:40:25.714Z"
+    },
+    "rule-13740": {
+      "learning_id": "rule-13740",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13740,
+      "title": "bound suspended Windows launches and track unconfirmed cleanup",
+      "source_url": "https://github.com/yyjeqhc/webcodex",
+      "source_version": "0474f790",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T18:52:20.338Z"
+    },
+    "candidate_directive-bound-suspended-windows-launches-and-track-unconfirmed-cleanup": {
+      "item_id": "candidate_directive-bound-suspended-windows-launches-and-track-unconfirmed-cleanup",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UVOP-bound-suspended-windows-launches-and-track-unconfirmed-cleanup.md",
+      "title": "bound suspended Windows launches and track unconfirmed cleanup",
+      "repository": "yyjeqhc/webcodex",
+      "source_version": "0474f790",
+      "content_hash": "6aae7bbf79f9e4e7b8a35cdbd98787f73ff77c412f152bf9cf62541fb4c78ade",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T18:52:21.104Z"
+    },
+    "rule-13741": {
+      "learning_id": "rule-13741",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13741,
+      "title": "prevent delete hangs, abort dropped-table cleanup, fix backtrace",
+      "source_url": "https://github.com/databendlabs/databend",
+      "source_version": "42439f41",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T18:52:33.286Z"
+    },
+    "candidate_directive-prevent-delete-hangs-abort-dropped-table-cleanup-fix-backtrace": {
+      "item_id": "candidate_directive-prevent-delete-hangs-abort-dropped-table-cleanup-fix-backtrace",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V5QF-prevent-delete-hangs-abort-dropped-table-cleanup-fix-backtrace.md",
+      "title": "prevent delete hangs, abort dropped-table cleanup, fix backtrace",
+      "repository": "databendlabs/databend",
+      "source_version": "42439f41",
+      "content_hash": "7d3807b11ef4152342af47d640639edf6d533254493b0443cd14c447a3a20da3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T18:52:34.126Z"
+    },
+    "candidate_directive-process-bound-suspended-windows-launches-and-track-unconfirmed-cleanup": {
+      "item_id": "candidate_directive-process-bound-suspended-windows-launches-and-track-unconfirmed-cleanup",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V9H2-process-bound-suspended-windows-launches-and-track-unconfirmed-cleanup.md",
+      "title": "process): bound suspended Windows launches and track unconfirmed cleanup",
+      "repository": "yyjeqhc-webcodex-learnings",
+      "source_version": "HEAD",
+      "content_hash": "72be3d2b9504ab2c66325d38ff7b43015052b7a15156509bd5b607c165b0221e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T18:52:38.974Z"
+    },
+    "candidate_directive-storage-prevent-delete-hangs-abort-dropped-table-cleanup-fix-backtrace": {
+      "item_id": "candidate_directive-storage-prevent-delete-hangs-abort-dropped-table-cleanup-fix-backtrace",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VBBN-storage-prevent-delete-hangs-abort-dropped-table-cleanup-fix-backtrace.md",
+      "title": "storage): prevent delete hangs, abort dropped-table cleanup, fix backtrace",
+      "repository": "databendlabs-databend-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9009dcf9d548f38263753941b668e6358ae417bf58a95a0d237ed3f4b56354f5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T18:52:41.369Z"
     }
   },
   "ai-builder-brain": {

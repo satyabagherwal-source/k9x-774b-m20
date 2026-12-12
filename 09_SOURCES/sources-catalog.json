@@ -1685,8 +1685,8 @@
     "sourceUrl": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT",
     "sourceVersion": "hf-openmoss-team-moss-image-sft",
     "license": "Open-Source",
-    "contentHash": "f380d79b1336500d18145229ad9c64566cb33efc1544d58b0912b47007c0a9e1",
-    "lastHarvestedAt": "2026-12-06T11:03:43.990Z",
+    "contentHash": "8922b9ccdfabbd51fae5d28695d16c42801a6c4cf3a4bf2543df6c1cbe89f4be",
+    "lastHarvestedAt": "2026-12-12T18:52:18.047Z",
     "learningId": "learn-huggingface-openmoss-team-moss-image-sft"
   },
   "hf-deepseek-ai-deepseek-v4.1-flash-1017": {
@@ -7493,10 +7493,10 @@
     "repository": "databendlabs/databend",
     "platform": "github",
     "sourceUrl": "https://github.com/databendlabs/databend",
-    "sourceVersion": "4ab59850",
+    "sourceVersion": "42439f41",
     "license": "Apache-2.0",
-    "contentHash": "49dc53f8b21d88eba14226511bebaef6356d8f4ceacbfb6adb90bdbfae798416",
-    "lastHarvestedAt": "2026-12-11T17:49:25.876Z",
+    "contentHash": "9715aae70913b96ea658d62d5843c62d8fe9c9a9b66d36333f58af245dd40b03",
+    "lastHarvestedAt": "2026-12-12T18:52:33.727Z",
     "learningId": "learn-github-databendlabs-databend"
   },
   "atanunq-viu": {
@@ -12303,10 +12303,10 @@
     "repository": "yyjeqhc/webcodex",
     "platform": "github",
     "sourceUrl": "https://github.com/yyjeqhc/webcodex",
-    "sourceVersion": "4b7a6226",
+    "sourceVersion": "0474f790",
     "license": "Apache-2.0",
-    "contentHash": "2da437ac9b17eee2b1fccd12e86f0e15251ab0bae3a1066f1ade2f90fac4bd20",
-    "lastHarvestedAt": "2026-12-07T14:18:45.154Z",
+    "contentHash": "ce738fd19df87cd09b0c65d0598b8b8735bd247c2f4f22b101d818f6b80fc618",
+    "lastHarvestedAt": "2026-12-12T18:52:20.701Z",
     "learningId": "learn-github-yyjeqhc-webcodex"
   },
   "hf-minimaxai-minimax-h3-image": {

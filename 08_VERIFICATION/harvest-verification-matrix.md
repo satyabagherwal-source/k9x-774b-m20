@@ -18484,3 +18484,6 @@
 | `CYCLE-20261212-X26U` | `2026-12-12T18:26:03.222Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13738` | Yes (`d76989ae...`) |
 | `CYCLE-20261212-F9IK` | `2026-12-12T18:40:12.524Z` | `OpenMOSS-Team/MOSS-Image-Base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openmoss-team-moss-image-base-learnings.md` | Yes (`12df3f2d...`) |
 | `CYCLE-20261212-FB5L` | `2026-12-12T18:40:14.649Z` | `ShayanAbbas1/dbdelve` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13739` | Yes (`1d359567...`) |
+| `CYCLE-20261212-UTBT` | `2026-12-12T18:52:18.041Z` | `OpenMOSS-Team/MOSS-Image-SFT` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openmoss-team-moss-image-sft-learnings.md` | Yes (`8922b9cc...`) |
+| `CYCLE-20261212-UVDK` | `2026-12-12T18:52:20.696Z` | `yyjeqhc/webcodex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13740` | Yes (`ce738fd1...`) |
+| `CYCLE-20261212-V5FE` | `2026-12-12T18:52:33.722Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13741` | Yes (`9715aae7...`) |

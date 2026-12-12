@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-12T18:40:24.268Z",
+  "updated_at": "2026-12-12T18:52:38.188Z",
   "stats": {
-    "total_discovered": 17588,
+    "total_discovered": 17589,
     "approved_pending_harvest": 16724,
     "harvested_count": 0,
-    "rejected_count": 864,
+    "rejected_count": 865,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16679,
+      "COMMUNITY_AND_EXPERT": 16680,
       "OFFICIAL_DOCUMENTATION": 522,
       "STANDARDS_AND_SPECIFICATIONS": 217,
       "ENGINEERING_BLOGS": 9,
@@ -380918,6 +380918,21 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md",
         "fileName": "shayanabbas1-dbdelve-learnings.md"
+      }
+    },
+    "SRC-F617490DB92A": {
+      "id": "SRC-F617490DB92A",
+      "url": "http://remote.example/callback",
+      "title": "http://remote.example/callback",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-12T18:52:38.188Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md",
+        "fileName": "yyjeqhc-webcodex-learnings.md"
       }
     }
   }

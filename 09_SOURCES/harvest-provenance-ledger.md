@@ -18517,3 +18517,6 @@ Every entry in this ledger must capture:
 | `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `150b9ef4` | Multi-dimensional audit evidence | 2026-12-12T18:26:03.229Z |
 | `learn-huggingface-openmoss-team-moss-image-base` | `https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base` | `hf-openmos` | Multi-dimensional audit evidence | 2026-12-12T18:40:12.531Z |
 | `learn-github-shayanabbas1-dbdelve` | `https://github.com/ShayanAbbas1/dbdelve` | `c67ed7f9` | Multi-dimensional audit evidence | 2026-12-12T18:40:14.655Z |
+| `learn-huggingface-openmoss-team-moss-image-sft` | `https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT` | `hf-openmos` | Multi-dimensional audit evidence | 2026-12-12T18:52:18.047Z |
+| `learn-github-yyjeqhc-webcodex` | `https://github.com/yyjeqhc/webcodex` | `0474f790` | Multi-dimensional audit evidence | 2026-12-12T18:52:20.701Z |
+| `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `42439f41` | Multi-dimensional audit evidence | 2026-12-12T18:52:33.727Z |

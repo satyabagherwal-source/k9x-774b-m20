@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T18:40:14.668Z",
+  "last_updated": "2026-12-12T18:52:33.738Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2661,14 +2661,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openmoss-team-moss-image-sft",
-      "content_hash": "f380d79b1336500d18145229ad9c64566cb33efc1544d58b0912b47007c0a9e1",
-      "verified_at": "2026-12-06T11:03:43.998Z",
+      "content_hash": "8922b9ccdfabbd51fae5d28695d16c42801a6c4cf3a4bf2543df6c1cbe89f4be",
+      "verified_at": "2026-12-12T18:52:18.057Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T11:03:43.998Z"
+      "last_updated": "2026-12-12T18:52:18.057Z"
     },
     "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -11286,14 +11286,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-databendlabs-databend",
-      "content_hash": "49dc53f8b21d88eba14226511bebaef6356d8f4ceacbfb6adb90bdbfae798416",
-      "verified_at": "2026-12-11T17:49:25.884Z",
+      "content_hash": "9715aae70913b96ea658d62d5843c62d8fe9c9a9b66d36333f58af245dd40b03",
+      "verified_at": "2026-12-12T18:52:33.737Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T17:49:25.884Z"
+      "last_updated": "2026-12-12T18:52:33.737Z"
     },
     "atanunq/viu": {
       "repository": "atanunq/viu",
@@ -18516,14 +18516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yyjeqhc-webcodex",
-      "content_hash": "2da437ac9b17eee2b1fccd12e86f0e15251ab0bae3a1066f1ade2f90fac4bd20",
-      "verified_at": "2026-12-07T14:18:45.164Z",
+      "content_hash": "ce738fd19df87cd09b0c65d0598b8b8735bd247c2f4f22b101d818f6b80fc618",
+      "verified_at": "2026-12-12T18:52:20.711Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T14:18:45.164Z"
+      "last_updated": "2026-12-12T18:52:20.711Z"
     },
     "MiniMaxAI/MiniMax-H3-Image": {
       "repository": "MiniMaxAI/MiniMax-H3-Image",
