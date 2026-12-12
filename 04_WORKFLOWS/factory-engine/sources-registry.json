@@ -4,8 +4,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T20:22:52.660Z",
-    "lastVerified": "2026-12-12T20:22:52.660Z",
+    "lastChecked": "2026-12-12T21:07:12.319Z",
+    "lastVerified": "2026-12-12T21:07:12.319Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -22,20 +22,20 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T20:56:20.900Z",
-    "lastVerified": "2026-12-12T20:56:20.900Z",
+    "lastChecked": "2026-12-12T21:07:12.327Z",
+    "lastVerified": "2026-12-12T21:07:12.327Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "rtk-ai-rtk": {
-    "name": "rtk-ai/rtk",
+    "name": "rtk",
     "officialUrl": "https://github.com/rtk-ai/rtk",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T12:31:45.134Z",
-    "lastVerified": "2026-12-11T12:31:45.134Z",
+    "lastChecked": "2026-12-12T21:06:57.388Z",
+    "lastVerified": "2026-12-12T21:06:57.388Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rtk-ai-rtk",
@@ -44,7 +44,8 @@
     "recentFixesCount": 12,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "771733e7"
   },
   "hf-convaiinnovations-laya": {
     "name": "convaiinnovations/laya",
@@ -1007,8 +1008,8 @@
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T15:07:18.601Z",
-    "lastVerified": "2026-12-12T15:07:18.601Z",
+    "lastChecked": "2026-12-12T21:07:07.367Z",
+    "lastVerified": "2026-12-12T21:07:07.367Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -2686,9 +2687,9 @@
   "liyupi-yu-ai-agent": {
     "name": "yu-ai-agent",
     "officialUrl": "https://github.com/liyupi/yu-ai-agent",
-    "lastChecked": "2026-12-11T20:04:20.831Z",
+    "lastChecked": "2026-12-12T21:07:09.856Z",
     "revisionIdentifier": "8b08b4bd",
-    "lastVerified": "2026-12-11T20:04:20.831Z"
+    "lastVerified": "2026-12-12T21:07:09.856Z"
   },
   "o2sh-onefetch": {
     "name": "onefetch",
@@ -3261,9 +3262,9 @@
   "koderover-zadig": {
     "name": "zadig",
     "officialUrl": "https://github.com/koderover/zadig",
-    "lastChecked": "2026-12-11T22:12:01.167Z",
+    "lastChecked": "2026-12-12T21:07:04.859Z",
     "revisionIdentifier": "402c2940",
-    "lastVerified": "2026-12-11T22:12:01.167Z"
+    "lastVerified": "2026-12-12T21:07:04.859Z"
   },
   "doobidoo-mcp-memory-service": {
     "name": "doobidoo/mcp-memory-service",
@@ -8765,5 +8766,19 @@
     "lastChecked": "2026-12-12T20:56:08.935Z",
     "revisionIdentifier": "df0b2641",
     "lastVerified": "2026-12-12T20:56:08.935Z"
+  },
+  "serpapi-google-search-results-nodejs": {
+    "name": "google-search-results-nodejs",
+    "officialUrl": "https://github.com/serpapi/google-search-results-nodejs",
+    "lastChecked": "2026-12-12T21:06:59.844Z",
+    "revisionIdentifier": "f6d03fc9",
+    "lastVerified": "2026-12-12T21:06:59.844Z"
+  },
+  "lottie-react-native-lottie-react-native": {
+    "name": "lottie-react-native",
+    "officialUrl": "https://github.com/lottie-react-native/lottie-react-native",
+    "lastChecked": "2026-12-12T21:07:02.387Z",
+    "revisionIdentifier": "5288b64e",
+    "lastVerified": "2026-12-12T21:07:02.387Z"
   }
 }
