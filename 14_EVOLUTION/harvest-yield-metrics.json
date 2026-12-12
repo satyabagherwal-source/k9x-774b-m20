@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T19:41:31.911Z",
-  "total_cycles_completed": 17452,
-  "total_learnings_persisted": 17452,
-  "total_rules_promoted": 14882,
+  "last_updated": "2026-12-12T19:54:19.045Z",
+  "total_cycles_completed": 17455,
+  "total_learnings_persisted": 17455,
+  "total_rules_promoted": 14884,
   "history": [
-    {
-      "timestamp": "2026-12-12T04:10:51.141Z",
-      "repository": "apache/shardingsphere",
-      "learningId": "learn-github-apache-shardingsphere",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T04:23:13.639Z",
-      "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
-      "learningId": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T04:23:26.833Z",
-      "repository": "cilium/cilium",
-      "learningId": "learn-github-cilium-cilium",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T04:23:28.375Z",
       "repository": "rqlite/rqlite",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-12T19:41:31.911Z",
       "repository": "CaviraOSS/LongMemory",
       "learningId": "learn-github-caviraoss-longmemory",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T19:54:12.720Z",
+      "repository": "apache/maka",
+      "learningId": "learn-github-apache-maka",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T19:54:14.409Z",
+      "repository": "MelnixDev/seo-crawl-audit",
+      "learningId": "learn-github-melnixdev-seo-crawl-audit",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T19:54:19.045Z",
+      "repository": "TableProApp/TablePro",
+      "learningId": "learn-github-tableproapp-tablepro",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

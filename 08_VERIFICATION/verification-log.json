@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-APZB",
-    "timestamp": "2026-12-11T05:45:10.919Z",
-    "repository": "argmaxinc/whisperkit-coreml",
-    "learningId": "learn-huggingface-argmaxinc-whisperkit-coreml",
-    "contentHash": "d14883dc8f532b921147e58532fea0e2bb519a230246ca049d2a363f78f87b0c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-AZ43",
-    "timestamp": "2026-12-11T05:45:22.755Z",
-    "repository": "trufflesecurity/trufflehog",
-    "learningId": "learn-github-trufflesecurity-trufflehog",
-    "contentHash": "ea4bd20d40b8d5f390c82cffbf4bb8ac8e93879b218cd71fc689d065ed1fcc37",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-B126",
-    "timestamp": "2026-12-11T05:45:25.278Z",
-    "repository": "lioensky/VCPToolBox",
-    "learningId": "learn-github-lioensky-vcptoolbox",
-    "contentHash": "15fd3dbd2d87cd67783acb5fc3ef5b0c437254c1861ce2ea7cf2ce5e0aa09346",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-OTLO",
     "timestamp": "2026-12-11T05:56:08.796Z",
     "repository": "Qwen/Qwen3-8B",
@@ -7490,6 +7445,51 @@
     "repository": "CaviraOSS/LongMemory",
     "learningId": "learn-github-caviraoss-longmemory",
     "contentHash": "674dc5280c7e4982e3ea9ae2b9d0a5e3f6d22edd2fe6bd53c8deaec46f127925",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-2FKY",
+    "timestamp": "2026-12-12T19:54:12.706Z",
+    "repository": "apache/maka",
+    "learningId": "learn-github-apache-maka",
+    "contentHash": "bdade2931ed3ca2907fb67dcb6f6870383194a85f71cb28d232c647283f7a26e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-2GSQ",
+    "timestamp": "2026-12-12T19:54:14.282Z",
+    "repository": "MelnixDev/seo-crawl-audit",
+    "learningId": "learn-github-melnixdev-seo-crawl-audit",
+    "contentHash": "98a54c713591763f08dd3351c1dca62ace839362f76d26bc2eeb6b423bf173e0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-2KGO",
+    "timestamp": "2026-12-12T19:54:19.032Z",
+    "repository": "TableProApp/TablePro",
+    "learningId": "learn-github-tableproapp-tablepro",
+    "contentHash": "55f9e49bc33e678962cf927d03d2cceff01359dc35ef588e4aea60eae5ef4c88",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

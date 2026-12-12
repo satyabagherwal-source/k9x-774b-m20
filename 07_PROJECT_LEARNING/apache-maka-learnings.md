@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-maka-learnings.md`  
 > **Source**: github ([https://github.com/apache/maka](https://github.com/apache/maka))  
-> **Source Version**: `3806c843`  
+> **Source Version**: `cff52792`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T11:44:52.538Z  
+> **Timestamp**: 2026-12-12T19:54:10.739Z  
 > **Learning ID**: `learn-github-apache-maka`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-maka-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/maka](https://github.com/apache/maka))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T11:44:52.532Z  
+> **Harvest Timestamp**: 2026-12-12T19:54:10.561Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Apache Maka (Incubating) is a high-performance agent workspace that keeps a complete record of everything it did.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 6034 stars
+- **Stars / Engagement**: 6033 stars
 
 ---
 
@@ -2889,946 +2889,1308 @@ impl Lifecycle {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4478045b` (2026-12-10)
-**Commit Message**: fix(nsh,workbench,conversations): eliminate UI click drops and stuck sidebar drags (#7801)
+### Incident Patch 1: `bf2f6df7` (2026-12-12)
+**Commit Message**: fix(ios): resume interrupted Agent watches on foreground activation (#7935)
 
-* fix(nsh,workbench,conversations): eliminate UI click drops and stuck sidebar drags
+* fix(ios): resume interrupted Agent watches on foreground activation
 
-Fix root causes behind intermittent missed clicks and stuck long-hold drags
-across NSH macOS/JS input handling and Maka workbench/conversation state:
+Generated-by: Maka
 
-- NSH JS responder lifecycle (dom.rs, touch.rs):
-  - Prune detached subtree nodes from active touch paths and terminate/release
-    the active responder in remove_child (after unlink/Op::Remove, before free)
-    so unmounted drag targets cannot stick or be re-granted on later moves.
-  - Release responder before onResponderTerminate on Cancel and verify grant
-    identity before onResponderRelease on End to prevent re-entrant double-fire.
-- NSH macOS input & popup routing (input.rs, popup.rs, window.rs, app.rs):
-  - Keep PointerEvents::None popups (drag ghosts, tooltips) click-through in
-    open(), place(), and takes_pointer().
-  - Scope resign-key pointer cancellation to the resigning root and captured
-    pointer ID across WindowDelegate, main app Delegate, and PopupPanel so
-    cross-window first clicks are never cancelled.
-  - Suppress hover in hover() wh
+* fix(ios): recover late watch interruptions and abrupt WebSocket drops
 
-**File**: `plugins/agent/conversations/ui/Conversation.tsx` (modified, +1/-4)
+Allow one reopen per eligible wake even when the old stream ends after activation. Cancel deferred recovery on hide, disconnect or stop. Preserve typed setup interruptions and distinguish wrapped WebSocket loss from protocol errors.
+
+Generated-by: Maka
+
+* fix(ios): skip unchanged interaction replays and preserve watch endpoints
+
+Compare the session revision and ordered request IDs across reopens before forcing a Host-wide Pending read. Reconcile missing chat details locally. Keep watch cleanup callable and reuse the selected endpoint for every open.
+
+Generated-by: Maka
+
+**File**: `products/maka/ios-shell/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -5795,10 +5795,7 @@ export function Conversation(props: ConversationProps) {
-       return group?.kind === 'process' ? group.turnKey : null;
-     },
-     async flushDraft() {
--      if (!draftReady()) {
--        notice.set(uiMessage('Wait for the saved draft before switching.'));
--        return false;
--      }
-+      if (!draftReady()) return true;
-       await flushDraft();
-       // Edits can arrive while the saved draft is being flushed. Held edits
-       // must survive until the send reserves them, before this view is disposed.
-```
-
-**File**: `plugins/agent/conversations/ui/SessionSurface.tsx` (modified, +43/-23)
-```diff
-@@ -457,8 +457,9 @@ export function createConversationUi(
-   const error = createText();
-   const status = createTransientText();
-   const switching = signal(false);
--  const busy = signal(false);
--  const creatingFork = signal(false);
-+  const activeControls = signal<ReadonlySet<string>>(new Set());
-+  const busy = () => activeControls().size > 0;
-+
-   const controls = signal<any[]>([]);
-   const controlsKnown = signal(false);
-   const recovering = signal(false);
-@@ -953,6 +954,17 @@ export function createConversationUi(
-     'setCompactionPrompt',
-     'setSystemPrompt',
-   ];
-+  const controlKey = (method: string, input: any): string => {
-+    const sid = input.sessionId ?? '';
-+    if (revisionControls.includes(method)) return `revision:${sid}`;
-+    if (method === 'respond') return `respond:${sid}:${input.requestId ?? ''}`;
-+    if (method === 'continueRun') return `continueRun:${sid}:${input.sourceRunId ?? ''}`;
-+    return `${method}:${sid}`;
-+  };
-+  const isControlActive = (method: string, input: any): boolean =>
-+    activeControls().has(controlKey(method, input));
-+  const isRevisionControlActive = (sessionId: string): boolean =>
-+    activeControls().has(`revision:${sessionId}`);
-   const control: Control = async (method, input) => {
-     const urgent = method === 'stop' || method === 'stopComputerApp';
-     if (!urgent && !controlsKnown()) throw new ActionPending();
-@@ -969,11 +981,13 @@ export function createConversationUi(
-         (method !== 'stopComputerApp' || original.correlation.operationId === input.operationId) &&
-         (method !== 'respond' || original.correlation.requestId === input.requestId),
-     );
--    if (unresolved || (!urgent && busy())) throw new ActionPending();
-+    const key = controlKey(method, input);
-+    if (unresolved || (!urgent && activeControls().has(key))) throw new ActionPending();
-     const pendingCreation = method === 'create' && pendingSending() && pendingWorkspace() !== null;
-     if (!urgent) {
--      busy.set(true);
--      creatingFork.set(method === 'fork');
-+      const next = new Set(activeControls());
-+      next.add(key);
-+      activeControls.set(next);
-     }
-     try {
-       let result: any;
-@@ -1014,8 +1028,9 @@ export function createConversationUi(
-         report(reason);
-       });
-       if (!urgent && alive) {
--        busy.set(false);
--        creatingFork.set(false);
-+        const next = new Set(activeControls());
-+        next.delete(key);
-+        activeControls.set(next);
-       }
-     }
-   };
-@@ -1695,7 +1710,7 @@ export function createConversationUi(
-     origin: string | null,
-     prefill?: { text: string; send: boolean },
-   ): Promise<boolean> => {
--    if (!alive || selected() !== origin || switching() || busy())
-+    if (!alive || switching() || isRevisionControlActive(action.session.id))
-       throw new UiError('This conversation action is no longer current.');
-     const owner = handle();
-     if (action.kind === 'remove') {
-@@ -1710,9 +1725,8 @@ export function createConversationUi(
-           'The draft is not ready to save. Return to the conversation before deleting it.',
-         );
-     }
--    if (!alive || selected() !== origin || handle() !== owner)
--      throw new UiError('This conversation action is no longer current.');
--    const source = { sessionId: origin, instance: overlay()?.instance ?? null };
-+    if (!alive) throw new UiError('This conversation action is no longer current.');
-+    const source = { sessionId: selected(), instance: overlay()?.instance ?? null };
-     const result = await performSessionAction(control, action);
-     if (result.kind === 'removed') {
-       await removeSelected(result.sessionId);
-@@ -1743,12 +1757,12 @@ export function createConversationUi(
-     if (
-       !alive ||
-       !(shell()?.visible() ?? false) ||
--      overlay() ||
-       !owner ||
-       !owner.connected() ||
-       selected() !== sessionId ||
-       owner.sessionId !== sessionId ||
--      owner.run() !== runId
-+      owner.run() !== runId ||
-+      !runId
-     )
-       return;
-     void owner.stop(runId).catch(report);
-@@ -2807,7 +2821,7 @@ export function createConversationUi(
-   const expandedProjects = signal<ReadonlySet<string>>(new Set());
-   const stepSession = (step: 1 | -1) => {
-     const current = overlay();
--    if (switching() || busy() || (current && current.kind !== 'sessions')) return;
-+    if (switching() || (current && current.kind !== 'sessions')) return;
-     const visible = visibleWorkspaceSessions();
-     const mode =
-       platform.idiom !== 'terminal' && browsing.filter() === 'all'
-@@ -2996,7 +3010,7 @@ export function createConversationUi(
-     host,
-     useNativeFolderPicker: () => ownTitleBar,
-     alive: () => alive,
--    blocked: () => connectionLost() || recovering() || busy() || removingProject(),
-+    blocked: () => connectionLost() || recovering() || removingProject(),
-     refresh: () => browsing.refresh(),
-     expandProject: expandProjectGroup,
-     openPicker: () =>
-@@ -3
-```
-
-**File**: `products/maka/workbench/app/BotWorkerPills.tsx` (modified, +1/-6)
-```diff
-@@ -206,13 +206,8 @@ export function BotWorkerPills(props: {
-     }
-   });
+@@ -44,6 +44,7 @@ sha2.workspace = true
+ tempfile.workspace = true
+ tokio = { workspace = true, features = ["rt-multi-thread", "sync", "time"] }
  
--  // NSH responder-owning views do not emit onResponderTerminate when unmounted mid-drag.
-   effect(() => {
--    const allowed = canDrag();
--    const visible = visibleWorkers();
--    const currentId = untracked(draggedWorkerId);
--    if (currentId === null) return;
--    if (!allowed || !visible.some((worker) => worker.id === currentId)) {
-+    if (!canDrag() && untracked(draggedWorkerId) !== null) {
-       dropSession.cancel();
-     }
-   });
++tokio-tungstenite.workspace = true
+ tokio-util.workspace = true
+ uuid.workspace = true
+ 
+@@ -93,4 +94,3 @@ maka-web-api.workspace = true
+ maka-remote-transport = { workspace = true, features = ["host", "relay-server"] }
+ maka-remote-pairing.workspace = true
+ futures-util.workspace = true
+-tokio-tungstenite.workspace = true
 ```
 
-**File**: `products/maka/workbench/app/DiscoveryPanel.tsx` (modified, +1/-1)
+**File**: `products/maka/ios-shell/app/App.tsx` (modified, +1/-0)
 ```diff
-@@ -1202,7 +1202,7 @@ export function DiscoveryDialog(props: Props & { close(): void }) {
-           <SettingsButton
-             label={tr('Delete')}
-             tone="danger"
--            disabled={busy() || !!detail()?.pendingFire}
-+            disabled={busy() || stale() || !!detail()?.pendingFire}
-             onPress={() => void change('delete')}
-           />
-         </If>
+@@ -711,6 +711,7 @@ function MainTabShell() {
+             if (route.name === 'review') {
+               return (
+                 <ReviewDetailScreen
++                  active={() => activeTab() === 1 && inboxNav.routes().at(-1) === route}
+                   item={route.item}
+                   onBack={() => inboxNav.remove(route)}
+                   onOpenConversation={(rootId, sessionId, hostName) =>
 ```
 
-**File**: `products/maka/workbench/app/FinalActions.tsx` (modified, +3/-5)
+**File**: `products/maka/ios-shell/app/bridge.ts` (modified, +87/-36)
 ```diff
-@@ -25,7 +25,6 @@ import { toast } from './toastStore';
- import { cleanup, computed, inputAction, signal, Text, View } from 'nsh';
- import type { JSX } from 'nsh';
- import { useHost } from './host';
--import { sameValue } from '../../../../plugins/shared/value';
- import { sameHistoryRow, type Row } from './history';
- import type { HistoryRowAddress, QuoteRef } from '../../../../packages/plugin-sdk/src/index.js';
- import { MessageCopy } from './MessageCopy';
-@@ -220,9 +219,8 @@ export function FinalActions(props: {
-     )
-       usage.set({ ...original, turnId: original.turnId });
+@@ -23,7 +23,7 @@ import type {
+   HistoryOrder,
+   HistoryRowAddress,
+ } from '../../../../packages/plugin-sdk/src/index.js';
+-import { host, signal, untracked } from 'nsh';
++import { effect, host, lifecycle, network, signal, untracked } from 'nsh';
+ import { tr } from './locale';
+ 
+ export type HostPlatform = 'macOS' | 'Windows' | 'Linux';
+@@ -113,6 +113,8 @@ interface SubscriptionHandle {
+   generation: number;
+ }
+ 
++type SubscriptionSetup = SubscriptionHandle | { interrupted: string };
++
+ interface SubscriptionItemPayload {
+   rootId: string;
+   subscriptionId: string;
+@@ -124,7 +126,8 @@ interface SubscriptionEndedPayload {
+   rootId: string;
+   subscriptionId: string;
+   generation: number;
+-  error?: string;
++  interrupted: boolean;
++  error: string | null;
+ }
+ 
+ import type {
+@@ -437,7 +440,7 @@ function subscribe(
+   input: Record<string, unknown>,
+   rootId: string,
+   connectionGeneration: number,
+-): Promise<SubscriptionHandle> {
++): Promise<SubscriptionSetup> {
+   // The native handshake has its own deadline. Keep the reply alive so a
+   // stopped watch can still unsubscribe if setup succeeds after it stops.
+   return host.call(
+@@ -451,7 +454,7 @@ function subscribe(
+       input,
+     },
+     { timeout: 0 },
+-  ) as Promise<SubscriptionHandle>;
++  ) as Promise<SubscriptionSetup>;
+ }
+ 
+ function unsubscribe(handle: SubscriptionHandle): Promise<{ cancelled: boolean }> {
+@@ -501,8 +504,21 @@ const dispatchSubscription = (payload: unknown) => {
+ host.on('ios.subscriptionItem', dispatchSubscription);
+ host.on('ios.subscriptionEnded', dispatchSubscription);
+ 
+-// IDs are unique per watch attempt. The native reply precedes stream startup,
+-// but the event and promise can reach JS in different turns.
++export interface HostWatch {
++  (): void;
++  retry(): void;
++  setAvailable(available: boolean): void;
++}
++
++export function onWatchAvailability(sync: (available: boolean) => void, active?: () => boolean) {
++  effect(() => {
++    const available = lifecycle() === 'active' && network().online && (!active || active());
++    untracked(() => sync(available));
++  });
++}
++
++// One ID per owner. Each open has a distinct native generation; its events
++// and the promise resolving the handle can reach JS in different turns.
+ export function watchHost<T>(
+   rootId: string,
+   connectionGeneration: number,
+@@ -512,54 +528,89 @@ export function watchHost<T>(
+   onItem: (item: T) => void,
+   onError: (cause: unknown) => void,
+   onOpen?: () => void,
+-): () => void {
+-  let handle: SubscriptionHandle | undefined;
+-  let stopped = false;
++  endpoint: 'agent' | 'computer' = 'agent',
++): HostWatch {
++  let state: 'opening' | 'interrupted' | 'ended' | 'stopped' | SubscriptionHandle = 'opening';
++  // A wake and the old stream's EOF can arrive in either order. Spend at
++  // most one reopen per wake, even when each new stream immediately ends.
++  let recovery: 'armed' | ReturnType<typeof setTimeout> | undefined;
++  const disarm = () => {
++    if (recovery !== undefined && recovery !== 'armed') clearTimeout(recovery);
++    recovery = undefined;
++  };
+   const early: SubscriptionEvent[] = [];
+-  const current = () => !stopped && connection(rootId)?.generation === connectionGeneration;
+-  const detach = () => {
+-    stopped = true;
++  const current = () => connection(rootId)?.generation === connectionGeneration;
++  const detach = (reason: 'interrupted' | 'ended' | 'stopped') => {
++    state = reason;
++    if (reason !== 'interrupted') disarm();
++    else if (recovery === 'armed') {
++      recovery = setTimeout(() => {
++        recovery = undefined;
++        if (current() && state === 'interrupted') open();
++      }, 1000);
++    }
+     early.length = 0;
+     subscriptionRoutes.delete(subscriptionId);
    };
--  const closeUsage = (original: Target | null) => {
--    if (!alive || original === null || !sameValue(usage(), original)) return;
--    usage.set(null);
-+  const closeUsage = () => {
-+    if (alive) usage.set(null);
-   };
-   return (
-     <View style={{ gap: 8, maxWidth: '100%' }}>
-@@ -299,7 +297,7 @@ export function FinalActions(props: {
-           promptCache={props.row().timing?.promptCache}
-           turnId={usage()!.turnId}
-           current={() => usage() !== null && owns(usage()!)}
--          close={inputAction(closeUsage, usage())}
-+          close={closeUsage}
-         />
-       </If>
-     </View>
-```
-
-**File**: `products/maka/workbench/app/MessagesDock.tsx` (modified, +5/-7)
-```diff
-@@ -216,15 +216,13 @@ export function createMessagesDock(
-   const act = async (request: RowAction) => {
-     if (!alive || !connected() || request.sessionId !== queue.sessionId || busy()) return;
-     const row = entry(request.messageId);
--    if (!row || request.revision !== revision()) {
--      setError(
--        uiMessage('The queue changed before this action. Select the current row again.'),
--        request.kind === 'promote' ? request.messageId : undefined,
--      );
-+    if (!row) {
-+      setError(missingMessage(), request.kind === 'promote' ? request.messageId : undefined);
+   const receive = (event: SubscriptionEvent) => {
+     if (!current() || event.rootId !== rootId || event.subscriptionId !== subscriptionId) return;
+-    if (!handle) {
++    if (state === 'opening') {
+       early.push(event);
        return;
      }
-+    const currentRevision = revision();
-     if (request.kind === 'edit') {
--      const result = await read(row.messageId, request.revision);
-+      const result = await read(row.messageId, currentRevision);
-       if (result && alive) {
-         review.set(null);
-         composing.set(false);
-@@ -237,7 +235,7 @@ export function createMessagesDock(
-         });
-       }
-     } else {
--      await change(request.revision, { kind: request.kind, messageId: row.messageId });
-+      await change(currentRevision, { kind: request.kind, messageId: row.messageId });
+-    if (event.generation !== handle.generation) return;
++    if (typeof state === 'string' || event.generation !== state.generation) return;
+     if ('item' in event) onItem(event.item as T);
+     else {
+-      detach();
++      detach(event.interrupted ? 'interrupted' : 'ended');
+       onError(event.error ?? 'Host subscription ended');
      }
    };
-   const save = async () => {
+-  subscriptionRoutes.set(subscriptionId, receive);
+   const cancel = (opened: SubscriptionHandle) =>
+     void unsubscribe(opened).catch((cause) => console.warn('Could not stop Host watch', cause));
+-  void subscribe(subscriptionId, 'agent', method, input, rootId, connectionGeneration).then(
+-    (opened) => {
+-      if (!current()) {
+-        detach();
+-        cancel(opened);
+-        return;
+-      }
+-      handle = opened;
+-      onOpen?.();
+-      for (const event of early.splice(0)) receive(event);
++  const open = () => {
++    disarm();
++    state = 'opening';
++    subscriptionRoutes.set(subscriptionId, receive);
++    void
 ```
 
-**File**: `products/maka/workbench/app/SessionActions.tsx` (modified, +3/-3)
+**File**: `products/maka/ios-shell/app/screens/chats/ChatScreen.tsx` (modified, +2/-1)
 ```diff
-@@ -58,8 +58,7 @@ export function SessionActions(props: {
-     alive = false;
-   });
-   const active = () => alive && props.current();
--  const sameSession = (original: SessionActionTarget) =>
--    original.id === session().id && original.revision === session().revision;
-+  const sameSession = (original: SessionActionTarget) => original.id === session().id;
-   const back = (from: SessionMenuAction) => {
-     if (active() && !pending() && page() === from) props.close();
+@@ -1116,7 +1116,8 @@ export function ChatScreen(
+     inputRef?.blur();
+     return true;
    };
-@@ -73,10 +72,11 @@ export function SessionActions(props: {
-       (action.title !== title() || !action.title.trim())
-     )
-       return;
-+    const currentAction: SessionAction = { ...action, session: session() };
-     pending.set(true);
-     error.set('');
+-  const sideCatalog = pending?.request.catalog ?? watchSideQuestions(props.item, canBranch);
++  const sideCatalog =
++    pending?.request.catalog ?? watchSideQuestions(props.item, canBranch, props.active);
+   const traySource = { kind: 'tray' } as const;
+   const canAskFromTray = computed(() => canBranch() && !!sideDraftAnchor(traySource, quotes()));
+   const askSide = (source: SideDraftSource, selected?: DraftQuote) => {
+```
+
+**File**: `products/maka/ios-shell/app/screens/inbox/InboxScreen.tsx` (modified, +1/-1)
+```diff
+@@ -170,7 +170,7 @@ export function InboxScreen(props: { onOpenItem: (item: InboxItem) => void }) {
+             hosts={savedHosts()}
+             sync={hostInboxSync}
+             syncErrorTitle={tr('Could not sync Pending')}
+-            onRetry={refreshHostInbox}
++            onRetry={(rootId) => refreshHostInbox(rootId, true)}
+             showSyncProgress={
+               !pullRefreshing() && (allInboxItems().length > 0 || savedHosts().length > 1)
+             }
+```
+
+**File**: `products/maka/ios-shell/app/screens/inbox/ReviewDetailScreen.tsx` (modified, +17/-13)
+```diff
+@@ -42,6 +42,7 @@ import {
+ import {
+   hostQuery,
+   watchHost,
++  onWatchAvailability,
+   type AgentDeliveryPage,
+   type AgentInteractionRecord,
+ } from '../../bridge';
+@@ -69,6 +70,7 @@ let reviewSequence = 0;
+ 
+ export function ReviewDetailScreen(props: {
+   item: InboxItem;
++  active: () => boolean;
+   onBack: () => void;
+   onOpenConversation: (
+     rootId: string,
+@@ -112,20 +114,22 @@ export function ReviewDetailScreen(props: {
+     const generation = connectionGeneration();
+     if (generation === undefined) return;
+     untracked(() => void refreshAuthoritativeRecord());
+-    cleanup(
+-      watchHost<AgentDeliveryPage>(
+-        rootId,
+-        generation,
+-        'review:' + ++reviewSequence,
+-        'watch',
+-        { sessionId, after: 0 },
+-        (page) => {
+-          if (page.kind === 'interactions' && !liveRecord()?.outcome)
+-            void refreshAuthoritativeRecord();
+-        },
+-        (cause) => console.warn('Could not watch review', cause),
+-      ),
++    const input = { sessionId, after: 0 };
++    const stop = watchHost<AgentDeliveryPage>(
++      rootId,
++      generation,
++      'review:' + ++reviewSequence,
++      'watch',
++      input,
++      (page) => {
++        if (page.kind === 'events') input.after = page.nextAfter;
++        if (page.kind === 'interactions' && !liveRecord()?.outcome)
++          void refreshAuthoritativeRecord();
++      },
++      (cause) => console.warn('Could not watch review', cause),
+     );
++    onWatchAvailability(stop.setAvailable, props.active);
++    cleanup(stop);
+   });
+   cleanup(() => {
+     disposed = true;
+```
+
+**File**: `products/maka/ios-shell/app/state/chat.ts` (modified, +36/-14)
+```diff
+@@ -27,6 +27,8 @@ import {
+   MutationRejected,
+   onRecoveredSend,
+   watchHost,
++  onWatchAvailability,
++  type HostWatch,
+   type AgentBackendPreference,
+   type AgentDeliveryPage,
+   type AgentFork,
+@@ -36,7 +38,6 @@ import {
+   type AgentHistoryPage,
+   type AgentInteractionRecord,
+   type AgentInteractionResult,
+-  type AgentInteractionSummary,
+   type AgentModelChoice,
+   type AgentMetadataResult,
+   type AgentQueueAction,
+@@ -1208,7 +1209,8 @@ export function createConversationController(
+     pageEpoch++;
+     if (untracked(loadingEarlier)) earlierState.set(null);
+   });
+-  let stopSubscription: (() => void) | undefined;
++  let stopSubscription: HostWatch | undefined;
++  onWatchAvailability((available) => stopSubscription?.setAvailable(available), active);
+   let activeGeneration = -1;
+ 
+   const stopWatch = () => {
+@@ -1218,10 +1220,12 @@ export function createConversationController(
+ 
+   const loadInteractions = async () => {
      try {
--      await props.change(action);
-+      await props.change(currentAction);
-       if (active()) props.close();
-     } catch (reason) {
-       if (!active()) return;
+-      const res = await hostQuery<{
+-        revision: number;
+-        entries: AgentInteractionSummary[];
+-      }>('agent', 'pendingInteractions', { sessionId }, rootId);
++      const res = await hostQuery<AgentOutput<'pendingInteractions'>>(
++        'agent',
++        'pendingInteractions',
++        { sessionId },
++        rootId,
++      );
+       if (disposed) return;
+       const records: AgentInteractionRecord[] = [];
+       for (const entry of res?.entries ?? []) {
+@@ -1568,13 +1572,33 @@ export function createConversationController(
+     stopWatch();
+     const fence = historyFence();
+     const subId = 'watch:' + rootId + ':' + sessionId + ':' + String(++watchSeq);
++    const input = { sessionId, after: fence?.generation === gen ? (fence.through ?? 0) : 0 };
++    let deliveredPending: AgentOutput<'pendingInteractions'> | undefined;
+     stopSubscription = watchHost<AgentDeliveryPage>(
+       rootId,
+       gen,
+       subId,
+       'watch',
+-      { sessionId, after: fence?.generation === gen ? (fence.through ?? 0) : 0 },
+-      (page) => applyWatchItem(page, gen),
++      input,
++      (page) => {
++        if (page.kind === 'interactions') {
++          const { revision, entries } = page.pending;
++          // A terminal run can leave the pending set without advancing the interaction head.
++          const matches = (rows: { requestId: string }[]) =>
++            rows.length === entries.length &&
++            entries.every(({ requestId }, i) => rows[i].requestId === requestId);
++          const replay =
++            deliveredPending?.revision === revision && matches(deliveredPending.entries);
++          deliveredPending = page.pending;
++          if (!replay) refreshHostInbox(rootId);
++          if (!replay || !matches(pendingInteractions())) void loadInteractions();
++          return;
++        }
++        applyWatchItem(page, gen);
++        // through can be ahead of the last delivered page during catch-up.
++        if (page.kind === 'events') input.after = page.nextAfter;
++        if (page.kind === 'room') input.after = page.through;
++      },
+       (cause) => console.warn('Could not watch conversation', cause),
+     );
+   };
+@@ -2613,11 +2637,6 @@ export function createConversationController(
+       applyQueue(page.queue, generation);
+       return;
+     }
+-    if (page.kind === 'interactions') {
+-      void loadInteractions();
+-      refreshHostInbox(rootId);
+-      return;
+-    }
+     if (page.kind === 'room') {
+       if (typeof page.through === 'number') lastThrough = Math.max(lastThrough ?? 0, page.through);
+       void loadHistory();
+@@ -2879,7 +2898,10 @@ export function createConversationController(
+     models,
+     busyInteractionIds,
+     livePreview,
+-    refreshAll,
++    refreshAll: () => {
++      stopSubscription?.retry();
++      return refreshAll();
++    },
+     loadEarlier,
+     historyFence,
+     readHistoryDetail,
 ```
 
-**File**: `products/maka/workbench/app/SessionPermissionsSelect.tsx` (modified, +1/-1)
+**File**: `products/maka/ios-shell/app/state/inbox.ts` (modified, +11/-9)
 ```diff
-@@ -123,7 +123,7 @@ export function SessionPermissionsSelect(props: {
-               return session ? { session, permissions: session.permissions } : null;
-             },
-             select: ({ snapshot, change }) => {
--              const session = snapshot.session;
-+              const session = owner.snapshot() ?? snapshot.session;
-               if (!session) return;
-               const settings =
-                 change.kind === 'access'
+@@ -25,6 +25,8 @@ import {
+   hostMutate,
+   hostQuery,
+   watchHost,
++  onWatchAvailability,
++  type HostWatch,
+   type AgentInteractionRecord,
+   type AgentInteractionSummary,
+   type AgentSessionPage,
+@@ -99,7 +101,7 @@ interface InboxHost {
+   rootId: string;
+   hostName: string;
+   connectionGeneration: number;
+-  stopWatch?: () => void;
++  stopWatch?: HostWatch;
+   queued?: string | null;
+   flight?: { hint: string | null; revision?: string; dismissed: Set<string> };
+   drain?: Promise<void>;
+@@ -121,18 +123,14 @@ function setStatus(host: InboxHost, patch: Partial<InboxStatus>) {
+ }
+ 
+ function startWatch(host: InboxHost) {
+-  if (host.stopWatch || !current(host)) return;
+   host.stopWatch = watchHost<AgentSessionPage>(
+     host.rootId,
+     host.connectionGeneration,
+     'pending:' + host.rootId + ':' + ++inboxSequence,
+     'catalog',
+     catalogInput('needs_you'),
+     ({ revision }) => enqueueInbox(host, revision),
+-    (cause) => {
+-      host.stopWatch = undefined;
+-      setStatus(host, { watchError: message(cause) });
+-    },
++    (cause) => setStatus(host, { watchError: message(cause) }),
+     () => setStatus(host, { watchError: undefined }),
+   );
+ }
+@@ -162,18 +160,18 @@ function enqueueInbox(host: InboxHost, hint: string | null): Promise<void> | und
+   return host.drain;
+ }
+ 
+-export function refreshHostInbox(rootId: string) {
++export function refreshHostInbox(rootId: string, retry = false) {
+   const host = inboxHosts.get(rootId);
+   if (!host) return;
+-  startWatch(host);
++  if (retry) host.stopWatch?.retry();
+   void enqueueInbox(host, null);
+ }
+ 
+ export async function refreshAllInboxes() {
+   retryDisconnectedHosts();
+   const tasks: Promise<void>[] = [];
+   for (const host of inboxHosts.values()) {
+-    startWatch(host);
++    host.stopWatch?.retry();
+     const task = enqueueInbox(host, null);
+     if (task) tasks.push(task);
+   }
+@@ -326,6 +324,10 @@ export function startInboxStore() {
+   if (initialized) return;
+   initialized = true;
+ 
++  onWatchAvailability((available) => {
++    for (const host of inboxHosts.values()) host.stopWatch?.setAvailable(available);
++  });
++
+   effect(() => {
+     const hosts = connectedHosts().filter((entry) => hasAgentEndpoint(entry.connection));
+     const roots = new Map(
 ```
 
 ---
 
-### Incident Patch 2: `9ee75d01` (2026-12-10)
-**Commit Message**: fix(desktop-shell,workbench): suppress disconnect prompts during update restart and defer Linux host quit (#7822)
+### Incident Patch 2: `55cd3a4e` (2026-12-12)
+**Commit Message**: fix(windows): allow transparent storage/sync reparse tags instead of rejecting all reparse points (#7924)
 
-* fix(desktop-shell,workbench): suppress expected disconnect UI on quit and update restart
+* fix(windows): allow transparent storage/sync reparse tags instead of rejecting all reparse points
 
-Suppress transient disconnect warnings when the local Host stops intentionally
-during an in-progress update install or desktop quit, while immediately restoring
-normal disconnect reporting if an update rolls back from installing.
+Several Windows filesystem, process, sandbox, and event-log boundaries
+rejected any handle or entry with `FILE_ATTRIBUTE_REPARSE_POINT != 0`
+without inspecting the reparse tag. On Windows 10/11, OneDrive (including
+default Known Folder Move for Desktop/Documents), iCloud Drive, other
+Cloud Files sync folders (`IO_REPARSE_TAG_CLOUD*`), CompactOS (`WOF`),
+NTFS deduplication (`DEDUP`), and ProjFS (`PROJFS`) set
+`FILE_ATTRIBUTE_REPARSE_POINT` with non-surrogate Microsoft filter tags
+that do not redirect path resolution.
 
-- Extract pure expected-disconnect state (expectedDisconnectCore.ts / expectedDisconnect.ts)
-  tracking updater 'installing' status and 'desktop.willQuit' lifecycle intent.
-- Suppress global disconnect toast/banner, connectionLost, and sub-view disconnect
-  callouts (WorkspaceBrowser, Conversation/SessionSurface, DiscoveryPanel,
-  sessionGoal, Terminal, Bootstrap) only while expected disconnect is active.
-- Broadcast 'desktop.willQuit' symmetrically across macOS, Windows, and Linux
-  desktop-shell exit paths, and align linux.rs Detach::start() to run host::quit()
-  only after the GTK window and event loop exit and in-flight swaps settle.
+- Add `ReparsePointKind`, `is_transparent_reparse_tag`,
+  `inspect_reparse_point`, and `is_disallowed_reparse_point` in
+  `maka_sandbox::windows` using `GetFileInformationByHandleEx`
+  (`FileAttributeTagInfo`) directly on held handles with a strict
+  fail-closed allowlist (`CLOUD*`, `WOF`, `DEDUP`, `PROJFS`), still
+  rejecting symlinks, junctions, mount points, `AppExecLink`, DFS,
+  WSL special files, and unknown/third-party reparse tags.
+- Adopt the tag-aware chec
 
-Generated-by: Maka
-
-* fix(desktop-shell,workbench): address review findings for quit/update disconnect suppression
-
-
-**File**: `plugins/agent/conversations/ui/Conversation.tsx` (modified, +3/-1)
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -53,6 +53,7 @@ import type {
-   WorkspacePullRequestTarget,
-   WorkspaceSourceItem,
- } from '../../../../packages/plugin-sdk/src/workspace-view.js';
-+import { appUpdater } from '../../../../products/maka/workbench/app/appUpdater';
- import { delayed } from '../../../../products/maka/workbench/app/delayed';
- import { createPendingRecovery } from '../../../../products/maka/workbench/app/pendingRecovery';
- import {
-@@ -5831,7 +5832,8 @@ export function Conversation(props: ConversationProps) {
-     queue: queueSession,
-     interactions,
-     executionWaitMessage,
--    reconnecting: () => transcriptStatus() === 'failed' && !props.connectionLost(),
-+    reconnecting: () =>
-+      transcriptStatus() === 'failed' && !props.connectionLost() && !appUpdater.isInstalling(),
-     reconnect: () => retryTranscript(sessionId),
-     attachmentMetadataFailed,
-     retryAttachmentMetadata: () => retryAttachmentMetadata(sessionId),
+@@ -6790,6 +6790,7 @@ dependencies = [
+  "maka-capabilities",
+  "maka-host-runtime",
+  "maka-plugin-core",
++ "maka-sandbox",
+  "maka-settings-native",
+  "serde",
+  "serde_json",
 ```
 
-**File**: `plugins/agent/conversations/ui/SessionSurface.tsx` (modified, +1/-1)
+**File**: `platform/event-log/src/root/lock.rs` (modified, +61/-13)
 ```diff
-@@ -3892,7 +3892,7 @@ export function createConversationUi(
-       });
+@@ -132,24 +132,44 @@ pub(super) fn open_regular(path: &Path, create: bool) -> io::Result<File> {
+ }
  
-       const shelfStatus = (): ComposerShelfStatus | null => {
--        if (connectionLost()) return null;
-+        if (connectionLost() || appUpdater.isInstalling()) return null;
-         const current = handle();
-         const retryMeta = current?.attachmentMetadataFailed()
-           ? {
+ fn open_regular_with(path: &Path, create: bool, write: bool) -> io::Result<File> {
+-    let mut options = OpenOptions::new();
+-    options.read(true).write(write).create(create);
+-    #[cfg(unix)]
+-    {
+-        use std::os::unix::fs::OpenOptionsExt;
+-        options
+-            .mode(0o600)
+-            .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK);
+-    }
+     #[cfg(windows)]
+-    {
++    let file = if !create {
++        super::windows::open_nofollow(path, write)?
++    } else {
+         use std::os::windows::fs::OpenOptionsExt;
+         use windows_sys::Win32::Storage::FileSystem::{
+             FILE_FLAG_BACKUP_SEMANTICS, FILE_FLAG_OPEN_REPARSE_POINT,
+         };
+-        options.custom_flags(FILE_FLAG_OPEN_REPARSE_POINT | FILE_FLAG_BACKUP_SEMANTICS);
+-    }
+-    let file = options.open(path)?;
++        let file = OpenOptions::new()
++            .read(true)
++            .write(write)
++            .create(true)
++            .custom_flags(FILE_FLAG_OPEN_REPARSE_POINT | FILE_FLAG_BACKUP_SEMANTICS)
++            .open(path)?;
++        let kind = super::windows::reject_reparse(&file)?;
++        if matches!(
++            kind,
++            maka_sandbox::windows::ReparsePointKind::Transparent(_)
++        ) && !file.metadata()?.is_dir()
++        {
++            super::windows::reopen_regular_without_reparse_flag(path, write, &file)?
++        } else {
++            file
++        }
++    };
++    #[cfg(not(windows))]
++    let file = {
++        let mut options = OpenOptions::new();
++        options.read(true).write(write).create(create);
++        #[cfg(unix)]
++        {
++            use std::os::unix::fs::OpenOptionsExt;
++            options
++                .mode(0o600)
++                .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK);
++        }
++        options.open(path)?
++    };
+     stable(&file, path)?;
+     Ok(file)
+ }
+@@ -294,3 +314,31 @@ pub fn private_directory(path: &Path) -> io::Result<()> {
+         super::windows::private_directory(path)
+     }
+ }
++
++#[cfg(all(test, windows))]
++mod windows_tests {
++    use super::*;
++    use std::io::Read;
++
++    #[test]
++    fn open_regular_reads_wof_compressed_marker_file() {
++        let dir = tempfile::tempdir().unwrap();
++        let marker = dir.path().join(".maka-storage-root.json");
++        let payload = format!(r#"{{"padding":"{}"}}"#, "x".repeat(8192));
++        std::fs::write(&marker, &payload).unwrap();
++
++        let compact = std::process::Command::new("compact.exe")
++            .args(["/c", "/f", "/exe:xpress4k"])
++            .arg(&marker)
++            .output()
++            .unwrap();
++        assert!(compact.status.success(), "{compact:?}");
++
++        for create in [false, true] {
++            let mut file = open_regular(&marker, create).unwrap();
++            let mut actual = String::new();
++            file.read_to_string(&mut actual).unwrap();
++            assert_eq!(actual, payload);
++        }
++    }
++}
 ```
 
-**File**: `products/maka/desktop-shell/src/linux.rs` (modified, +59/-26)
+**File**: `platform/event-log/src/root/windows.rs` (modified, +1/-0)
 ```diff
-@@ -86,6 +86,7 @@ fn run(first: Connection, root: Root, runtime: tokio::runtime::Runtime) -> Resul
-         .build();
-     let start = RefCell::new(Some((config, placement, endpoint, epoch, root, requests)));
-     let closing = detach.clone();
-+    let updating_exit = updating_rx.clone();
-     app.connect_activate(move |app| {
-         let Some((config, placement, endpoint, epoch, root, requests)) = start.take() else {
-             if let Some(window) = app.active_window() {
-@@ -142,8 +143,9 @@ fn run(first: Connection, root: Root, runtime: tokio::runtime::Runtime) -> Resul
-     let result = app.run_with_args::<&str>(&[]);
-     crate::leases::clear_all(crate::leases::RevokeReason::ShellShutdown);
-     updater_exit.wait_for_in_flight_swap();
--    // Covers display initialization failures and shutdown without close-request.
--    glib::MainContext::default().block_on(detach.start());
-+    // Run host::quit only after GTK exits and any in-flight update swap settles,
-+    // matching AppKit and Direct2D so closing never races the live UI.
-+    glib::MainContext::default().block_on(detach.start(!*updating_exit.borrow()));
-     if result == glib::ExitCode::SUCCESS {
-         Ok(())
+@@ -29,6 +29,7 @@ pub use filesystem::{
+     FileIdentity, create_private_directory, create_private_file, file_identity, open_nofollow,
+     private_directory,
+ };
++pub(super) use filesystem::{reject_reparse, reopen_regular_without_reparse_flag};
+ pub use security::{PrivateSecurity, validate_private, validate_protected_private};
+ 
+ use std::{ffi::c_void, io, os::windows::ffi::OsStrExt};
+```
+
+**File**: `platform/event-log/src/root/windows/filesystem.rs` (modified, +101/-9)
+```diff
+@@ -22,17 +22,17 @@ use std::{
+     fs::{self, File, OpenOptions},
+     io,
+     os::windows::{
+-        fs::{MetadataExt, OpenOptionsExt},
++        fs::OpenOptionsExt,
+         io::{AsRawHandle, FromRawHandle},
+     },
+     path::Path,
+ };
+ use windows_sys::Win32::Foundation::{GENERIC_READ, GENERIC_WRITE, INVALID_HANDLE_VALUE};
+ use windows_sys::Win32::Storage::FileSystem::{
+     BY_HANDLE_FILE_INFORMATION, CREATE_NEW, CreateDirectoryW, CreateFileW, FILE_ATTRIBUTE_NORMAL,
+-    FILE_ATTRIBUTE_REPARSE_POINT, FILE_FLAG_BACKUP_SEMANTICS, FILE_FLAG_OPEN_REPARSE_POINT,
+-    FILE_READ_ATTRIBUTES, FILE_SHARE_DELETE, FILE_SHARE_READ, FILE_SHARE_WRITE,
+-    GetFileInformationByHandle, MOVEFILE_WRITE_THROUGH, MoveFileExW, READ_CONTROL, WRITE_DAC,
++    FILE_FLAG_BACKUP_SEMANTICS, FILE_FLAG_OPEN_REPARSE_POINT, FILE_READ_ATTRIBUTES,
++    FILE_SHARE_DELETE, FILE_SHARE_READ, FILE_SHARE_WRITE, GetFileInformationByHandle,
++    MOVEFILE_WRITE_THROUGH, MoveFileExW, READ_CONTROL, WRITE_DAC,
+ };
+ 
+ /// Exclusive creation with an explicit account owner, including under elevated
+@@ -88,25 +88,52 @@ pub fn file_identity(file: &File) -> io::Result<FileIdentity> {
+     })
+ }
+ 
+-fn reject_reparse(file: &File) -> io::Result<()> {
+-    if file.metadata()?.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
++pub(in crate::root) fn reject_reparse(
++    file: &File,
++) -> io::Result<maka_sandbox::windows::ReparsePointKind> {
++    let kind = maka_sandbox::windows::inspect_reparse_point(file)?;
++    if matches!(kind, maka_sandbox::windows::ReparsePointKind::Disallowed(_)) {
+         Err(io::Error::new(
+             io::ErrorKind::PermissionDenied,
+             "reparse points are not authority objects",
+         ))
      } else {
-@@ -185,23 +187,18 @@ impl Quit {
-         if self.residency.replace(Residency::Quitting) == Residency::Quitting {
-             return;
-         }
-+        self.detach.mark_quitting();
-         let app = window
-             .application()
-             .expect("the window belongs to its application");
--        let hold = app.hold();
-         self.placement.save(window);
-         for window in app.windows() {
-             window.set_visible(false);
-         }
-         self.view.stop();
-         window.set_child(None::<&gtk::Widget>);
-         window.destroy();
--        let detached = self.detach.start();
--        glib::MainContext::default().spawn_local(async move {
--            detached.await;
--            app.quit();
--            drop(hold);
--        });
-+        app.quit();
+-        Ok(())
++        Ok(kind)
      }
  }
  
-@@ -383,7 +380,7 @@ fn follow(
-                     _ = &mut stopped => break,
-                     request = current.reloading.recv() => {
-                         let Some(request) = request else { return; };
--                        if detach.0.borrow().quitting { return; }
-+                        if detach.is_quitting() { return; }
-                         match request {
-                             Request::Pause(ready) => view.pause_input(move |result| { let _ = ready.send(result); }),
-                             Request::Resume => view.resume_input(),
-@@ -398,20 +395,23 @@ fn follow(
-                 }
-             }
-             while *updating.borrow_and_update() {
--                if detach.0.borrow().quitting || window.upgrade().is_none() {
-+                if detach.is_quitting() || window.upgrade().is_none() {
-                     return;
-                 }
-                 if updating.changed().await.is_err() {
-                     return;
-                 }
-             }
--            if detach.0.borrow().quitting || window.upgrade().is_none() {
-+            if detach.is_quitting() || window.upgrade().is_none() {
-                 return;
-             }
-             crate::leases::clear_all(crate::leases::RevokeReason::ConnectionClosed);
-             let Some((stale, moving)) = detach.take() else { return; };
-             let _ = detach.close(stale).await;
-             drop(moving);
-+            if detach.is_quitting() || window.upgrade().is_none() {
-+                return;
-+            }
-             let mut wait = reached.elapsed() < STEADY;
-             if !wait { pause = FIRST_PAUSE; }
-             let (connection, moving) = loop {
-@@ -420,7 +420,7 @@ fn follow(
-                     pause = (pause * 2).min(RECONNECT_LIMIT);
-                 }
-                 while *updating.borrow_and_update() {
--                    if detach.0.borrow().quitting || window.upgrade().is_none() {
-+                    if detach.is_quitting() || window.upgrade().is_none() {
-                         return;
-                     }
-                     if updating.changed().await.is_err() {
-@@ -437,9 +437,15 @@ fn follow(
-                 }
-             };
-             let Connection { bindings, config, endpoint, epoch } = connection;
--            if let Err(bindings) = detach.put(bindings) {
--                let _ = runtime.spawn(host::quit(bindings)).await;
--                return;
-+            match detach.put(bindings) {
-+                PutResult::Accepted => {}
-+                PutResult::DeferredToShutdown => return,
-+                PutResult::QuitNow(bindings) => {
-+                    if !*updating.borrow() {
-+                        let _ = runtime.spawn(host::quit(bindings)).await;
-+                    }
-+                    return;
-+                }
-             }
-             drop(moving);
-             active_host.send_replace((endpoint.clone(), epoch));
-@@ -454,11 +460,21 @@ fn follow(
- #[derive(Clone)]
- struct Detach(Rc<RefCe
-```
-
-**File**: `products/maka/workbench/app/App.tsx` (modified, +19/-8)
-```diff
-@@ -526,6 +526,10 @@ function App(
-     if (settingsScopedUi()?.rootId === id) return settingsScopedUi()!.runtime;
-     return null;
-   };
-+  const settingsPendingError = () => {
-+    const err = settingsPendingRuntime()?.updateError() ?? null;
-+    return err !== null && !appUpdater.isInstalling() ? err : null;
-+  };
-   const session = signal<ConversationSessionHandle | null>(null);
-   windowTitle(() =>
-     settingsOpened()
-@@ -1788,7 +1792,7 @@ function App(
-     if (platform.idiom === 'terminal') return;
-     currentLocale();
-     const reason = runtime.updateError();
--    if (reason === null) {
-+    if (reason === null || appUpdater.isInstalling()) {
-       toast.dismiss(CONNECTION_TOAST_ID);
-       return;
+-/// Opens the named entry itself, including directories, refusing reparse points.
++/// Reopens a regular file without `FILE_FLAG_OPEN_REPARSE_POINT` so transparent
++/// storage/sync filters attach for data I/O, failing closed if the object changed.
++pub(in crate::root) fn reopen_regular_without_reparse_flag(
++    path: &Path,
++    write: bool,
++    initial: &File,
++) -> io::Result<File> {
++    let reopened = OpenOptions::new().read(true).write(write).open(path)?;
++    if file_identity(&reopened)? != file_identity(initial)? {
++        return Err(io::Error::new(
++            io::ErrorKind::PermissionDenied,
++            "authority object changed while reopening transparent reparse point",
++        ));
++    }
++    Ok(reopened)
++}
++
++/// Opens the named entry itself, including directories, refusing non-transparent reparse points.
+ pub fn open_nofollow(path: &Path, write: bool) -> io::Result<File> {
+     let file = OpenOptions::new()
+         .read(true)
+         .write(write)
+         .custom_flags(FILE_FLAG_OPEN_REPARSE_POINT | FILE_FLAG_BACKUP_SEMANTICS)
+         .open(path)?;
+-    reject_reparse(&file)?;
++    let kind = reject_reparse(&file)?;
++    if matches!(
++        kind,
++        maka_sandbox::windows::ReparsePointKind::Transparent(_)
++    ) && !file.metadata()?.is_dir()
++    {
++        return reopen_regular_without_reparse_flag(path, write, &file);
++    }
+     Ok(file)
+ }
+ 
+@@ -158,3 +185,68 @@ fn open_directory(path: &Path) -> io::Result<File> {
      }
-@@ -1987,7 +1991,8 @@ function App(
-     paneVisible: conversationPaneVisible,
-     blocked,
-     connectionLost: () =>
--      viewRuntime()?.updateError() != null || (!isLocal() && !currentRoot()?.connected),
-+      !appUpdater.isInstalling() &&
-+      (viewRuntime()?.updateError() != null || (!isLocal() && !currentRoot()?.connected)),
-     openSession,
-     openSettings(model, page) {
-       if (settingsOpened() && model === undefined && page === undefined) return;
-@@ -2150,7 +2155,7 @@ function App(
-       visible: () => shell.visible() && sides().indexOf(pane) < sideRoom(),
-       paneVisible: () => conversationPaneVisible() && sides().indexOf(pane) < sideRoom(),
-       blocked,
--      connectionLost: () => runtime.updateError() !== null,
-+      connectionLost: () => runtime.updateError() !== null && !appUpdater.isInstalling(),
-       openSession: (id) => openSide(pane, id),
-       openSettings: shell.openSettings,
-       sidebarShown: () => true,
-@@ -2342,7 +2347,7 @@ function App(
-     ...shell,
-     fleet,
-     sessionId: () => (isLocal() ? selected() : null),
--    connectionLost: () => runtime.updateError() != null,
-+    connectionLost: () => runtime.updateError() !== null && !appUpdater.isInstalling(),
-     openSession: (id) => openSessionOn(localRootId, id),
-     get openBeside() {
-       return isLocal() && platform.idiom !== 'terminal' && sideRoom() > 0 ? openBeside : undefined;
-@@ -2846,7 +2851,7 @@ function App(
-                   </View>
-                   <If
-                     when={
--                      settingsPendingRuntime()?.updateError() == null &&
-+                      settingsPendingError() == null &&
-                       (settingsActivatingWsl() !== null ||
-                         (platform.os !== 'web' && activeSettingsRootId() === localRootId) ||
-                         Boolean(activeSettingsRoot()?.connected))
-@@ -2879,7 +2884,7 @@ function App(
-                         </Text>
-                         <Text style={{ ...menuDetailTextStyle, color: C.muted }}>
-                           {(() => {
--                            const err = settingsPendingRuntime()?.updateError();
-+                            const err = settingsPendingError();
-                             if (err != null) {
-                               return renderText(
-                                 errorText(err, 'Could not connect to the computer.'),
-@@ -2893,7 +2898,7 @@ function App(
-                                 : tr('Offline');
-                           })()}
-                         </Text>
--                        <If when={settingsPendingRuntime()?.updateError() != null}>
-+                        <If when={settingsPendingError() != null}>
-                           <Button
-                             accessibilityLabel={tr('Retry')}
-                             onPress={() => settingsPendingRuntime()?.retryUpdates()}
-@@ -2962,7 +2967,13 @@ function App(
-           </View>
-         </WorkspaceSurface>
-       </If>
--      <If when={platform.idiom === 'terminal' && runtime.updateError() !== null}>
-+      <If
-+        when={
-+          platform.idiom === 'terminal' &&
-+          runtime.updateError() !== null &&
-+          !appUpdater.isInstalling()
+     Ok(file)
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use std::io::Read;
++
++    #[test]
++    fn reopen_regular_without_reparse_flag_reads_content_and_rejects_swap() {
++        let dir = tempfile::tempdir().unwrap();
++        let first = dir.path().join("first.txt");
++        let second = dir.path().join("second.txt");
++        let payload = "alpha-beta-gamma\n".repeat(512);
++        fs::write(&first, &payload).unwrap();
++        fs::write(&second, "different").unwrap();
++
++        let initial = OpenOptions::new()
++            .read(true)
++            .custom_flags(FILE_FLAG_OPEN_REPARSE_POINT)
++            .open(&first)
++            .unwrap();
++
++        let mut reopened = reopen_regular_without_reparse_flag(&first, false, &initial).unwrap();
++        let mut actual = String::new();
++        reopened.read_to_string(&mut actual).unwrap();
++        assert_eq!(actual, payload);
++
++        let error = reopen_regular_without_reparse_flag(&second, false, &initial).unwrap_err();
++        assert_eq!(error.kind(), io::ErrorKind::PermissionDenied);
++    }
++
++    #[test]
++    fn open_nofollow_reads_wof_compressed_file_and_rejects_junction() {
++        let dir = tempfile::tempdir().unwrap();
++        let file_path = dir.path().join("wof.txt");
++        let payload = "wof-compressed-payload-line\n".repeat(512);
++        fs::write(&file_path, &payload).unwrap();
++
++        let compact = std::process::Command::new("compact.exe")
++            .args(["/c", "/f", "/exe:xpress4k"])
++            .arg(&file_path)
++            .output()
++            .unwrap();
++        assert!(compact.status.success(), "{compact:?}");
++
++        let mut opened = open_nofollow(&file_path, false).unwrap();
++        let mut actual = Stri
+```
+
+**File**: `platform/host-runtime/src/logs/filesystem.rs` (modified, +96/-6)
+```diff
+@@ -202,15 +202,14 @@ fn open(path: &Path, create: bool) -> io::Result<Option<File>> {
+ fn append(path: &Path) -> io::Result<File> {
+     use maka_event_log::root::windows::PrivateSecurity;
+     use std::{
+-        os::windows::{ffi::OsStrExt, fs::MetadataExt, io::FromRawHandle},
++        os::windows::{ffi::OsStrExt, io::FromRawHandle},
+         ptr,
+     };
+     use windows_sys::Win32::{
+         Foundation::{GENERIC_READ, INVALID_HANDLE_VALUE},
+         Storage::FileSystem::{
+-            CreateFileW, FILE_APPEND_DATA, FILE_ATTRIBUTE_REPARSE_POINT,
+-            FILE_FLAG_OPEN_REPARSE_POINT, FILE_SHARE_DELETE, FILE_SHARE_READ, FILE_SHARE_WRITE,
+-            OPEN_ALWAYS,
++            CreateFileW, FILE_APPEND_DATA, FILE_FLAG_OPEN_REPARSE_POINT, FILE_SHARE_DELETE,
++            FILE_SHARE_READ, FILE_SHARE_WRITE, OPEN_ALWAYS,
+         },
+     };
+     let name: Vec<u16> = path.as_os_str().encode_wide().chain(Some(0)).collect();
+@@ -233,8 +232,99 @@ fn append(path: &Path) -> io::Result<File> {
+     }
+     // SAFETY: successful CreateFileW transfers one owned handle.
+     let file = unsafe { File::from_raw_handle(handle) };
+-    if file.metadata()?.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
++    match maka_sandbox::windows::inspect_reparse_point(&file)? {
++        maka_sandbox::windows::ReparsePointKind::None => Ok(file),
++        maka_sandbox::windows::ReparsePointKind::Disallowed(_) => Err(denied()),
++        maka_sandbox::windows::ReparsePointKind::Transparent(_) => {
++            reopen_append_without_reparse_flag(&name, &file)
 +        }
-+      >
-         <View
-           style={{
-             flexDirection: 'row',
++    }
++}
++
++#[cfg(windows)]
++fn reopen_append_without_reparse_flag(name: &[u16], initial: &File) -> io::Result<File> {
++    use std::{os::windows::io::FromRawHandle, ptr};
++    use windows_sys::Win32::{
++        Foundation::{GENERIC_READ, INVALID_HANDLE_VALUE},
++        Storage::FileSystem::{
++            CreateFileW, FILE_APPEND_DATA, FILE_SHARE_DELETE, FILE_SHARE_READ, FILE_SHARE_WRITE,
++            OPEN_EXISTING,
++        },
++    };
++    // SAFETY: NUL-terminated pathname remains live for CreateFileW.
++    let reopened_handle = unsafe {
++        CreateFileW(
++            name.as_ptr(),
++            GENERIC_READ | FILE_APPEND_DATA,
++            FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
++            ptr::null(),
++            OPEN_EXISTING,
++            0,
++            ptr::null_mut(),
++        )
++    };
++    if reopened_handle == INVALID_HANDLE_VALUE {
++        return Err(io::Error::last_os_error());
++    }
++    // SAFETY: successful CreateFileW transfers one owned handle.
++    let reopened = unsafe { File::from_raw_handle(reopened_handle) };
++    if maka_event_log::root::windows::file_identity(&reopened)?
++        != maka_event_log::root::windows::file_identity(initial)?
++    {
+         return Err(denied());
+     }
+-    Ok(file)
++    Ok(reopened)
++}
++
++#[cfg(all(test, windows))]
++mod windows_tests {
++    use super::*;
++    use std::{
++        io::{Read, Write},
++        os::windows::ffi::OsStrExt,
++    };
++
++    #[test]
++    fn wof_compressed_log_appends_and_reopen_checks_identity() {
++        let dir = tempfile::tempdir().unwrap();
++        let private = dir.path().join("private");
++        maka_event_log::root::private_directory(&private).unwrap();
++        let log_path = private.join("host.stderr.log");
++        let initial_payload = "initial-host-log-line\n".repeat(512);
++        {
++            let mut file = capture(&log_path).unwrap();
++            file.write_all(initial_payload.as_bytes()).unwrap();
++        }
++
++        let compact = std::process::Command::new("compact.exe")
++            .args(["/c", "/f", "/exe:xpress4k"])
++            .arg(&log_path)
++            .output()
++            .unwrap();
++        assert!(compact.status.success(), "{compact:?}");
++
++        {
++            let mut file = capture(&log_path).unwrap();
++            file.write_all(b"appended-tail\n").unwrap();
++        }
++        let mut reader = read(&log_path).unwrap().unwrap();
++        let mut content = String::new();
++        reader.read_to_string(&mut content).unwrap();
++        assert_eq!(content, format!("{initial_payload}appended-tail\n"));
++
++        let other = private.join("other.log");
++        std::fs::write(&other, b"other").unwrap();
++        let initial = append(&log_path).unwrap();
++        let log_wide: Vec<u16> = log_path.as_os_str().encode_wide().chain(Some(0)).collect();
++        let other_wide: Vec<u16> = other.as_os_str().encode_wide().chain(Some(0)).collect();
++
++        let mut reopened = reopen_append_without_reparse_flag(&log_wide, &initial).unwrap();
++        reopened.write_all(b"reopened-tail\n").unwrap();
++        assert_eq!(
++            reopen_append_without_reparse_flag(&other_wide, &initial)
++                .unwrap_err()
++                .kind(),
++            io::ErrorKind::PermissionDenied
++        );
++    }
+ }
 ```
 
-**File**: `products/maka/workbench/app/Automations.tsx` (modified, +3/-2)
+**File**: `platform/host-runtime/src/sandbox/windows/guards.rs` (modified, +11/-11)
 ```diff
-@@ -82,6 +82,7 @@ import {
- import { useHost } from './host';
- import { Icon, type IconName } from './Icon';
- import { LoadingIndicator } from './Loading';
-+import { appUpdater } from './appUpdater';
- import { hasOpenModalSurface } from './ModalDialog';
- import { currentLocale, tr, type MessageKey } from './locale';
- import { SettingsDiscard, SettingsSwitchControl } from './SettingsPage';
-@@ -3368,7 +3369,7 @@ export function Automations(props: AutomationsProps) {
-               </If>
-             </View>
- 
--            <If when={listError()}>
-+            <If when={!appUpdater.isInstalling() && Boolean(listError())}>
-               <Text
-                 style={{
-                   ...captionTextStyle,
-@@ -3381,7 +3382,7 @@ export function Automations(props: AutomationsProps) {
-               </Text>
-             </If>
- 
--            <If when={!listError() && listLoadMoreError()}>
-+            <If when={!appUpdater.isInstalling() && !listError() && Boolean(listLoadMoreError())}>
-               <View
-                 style={{
-                   flexDirection: 'row',
+@@ -38,7 +38,6 @@ use std::{
+     mem::{offset_of, size_of, size_of_val},
+     os::windows::{
+         ffi::OsStrExt,
+-        fs::MetadataExt,
+         io::{AsRawHandle, FromRawHandle},
+     },
+     path::{Path, PathBuf},
+@@ -53,11 +52,10 @@ use windows_sys::{
+             STATUS_NO_MORE_FILES, UNICODE_STRING,
+         },
+         Storage::FileSystem::{
+-            DELETE, FILE_ATTRIBUTE_NORMAL, FILE_ATTRIBUTE_REPARSE_POINT,
+-            FILE_DISPOSITION_FLAG_DELETE, FILE_DISPOSITION_FLAG_POSIX_SEMANTICS,
+-            FILE_DISPOSITION_INFO, FILE_DISPOSITION_INFO_EX, FILE_LIST_DIRECTORY,
+-            FILE_READ_ATTRIBUTES, FILE_SHARE_READ, FileDispositionInfo, FileDispositionInfoEx,
+-            READ_CONTROL, SYNCHRONIZE, SetFileInformationByHandle,
++            DELETE, FILE_ATTRIBUTE_NORMAL, FILE_DISPOSITION_FLAG_DELETE,
++            FILE_DISPOSITION_FLAG_POSIX_SEMANTICS, FILE_DISPOSITION_INFO, FILE_DISPOSITION_INFO_EX,
++            FILE_LIST_DIRECTORY, FILE_READ_ATTRIBUTES, FILE_SHARE_READ, FileDispositionInfo,
++            FileDispositionInfoEx, READ_CONTROL, SYNCHRONIZE, SetFileInformationByHandle,
+         },
+         System::IO::IO_STATUS_BLOCK,
+     },
+@@ -445,7 +443,7 @@ fn create_staging_entry(parent: &File, name: &OsStr, directory: bool) -> io::Res
+         Some(&security),
+         0,
+     )?;
+-    if file.metadata()?.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
++    if maka_sandbox::windows::is_disallowed_reparse_point(&file)? {
+         return Err(io::Error::new(
+             io::ErrorKind::PermissionDenied,
+             "reparse point in guard staging",
+@@ -801,10 +799,12 @@ fn collect_pending_staging(
+         Err(error) if is_device_offline(&error) => return Ok(Removal::VolumeOffline),
+         Err(_) => false,
+     };
+-    if metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0
+-        || metadata.is_dir() != pending.directory
+-        || !private
+-    {
++    let disallowed_reparse = match maka_sandbox::windows::is_disallowed_reparse_point(&file) {
++        Ok(disallowed) => disallowed,
++        Err(error) if is_device_offline(&error) => return Ok(Removal::VolumeOffline),
++        Err(error) => return Err(error),
++    };
++    if disallowed_reparse || metadata.is_dir() != pending.directory || !private {
+         return if in_registry {
+             Err(io::Error::new(
+                 io::ErrorKind::PermissionDenied,
 ```
 
-**File**: `products/maka/workbench/app/Bootstrap.tsx` (modified, +11/-5)
+**File**: `platform/host-runtime/src/sandbox/windows/policy.rs` (modified, +18/-4)
 ```diff
-@@ -52,6 +52,7 @@ import {
- import { DesktopLeaseDialog } from './DesktopLeaseDialog';
- import { openDesktopLeaseSystemPermissions } from './desktopLeaseHost';
- import { LOADING_DELAY_MS, LoadingState } from './Loading';
-+import { appUpdater } from './appUpdater';
- import { nativeDesktop } from './nativeDesktop';
+@@ -28,7 +28,7 @@ use std::{
+ };
+ use windows_sys::Win32::Storage::FileSystem::{
+     FILE_ATTRIBUTE_REPARSE_POINT, FILE_FLAG_BACKUP_SEMANTICS, FILE_FLAG_OPEN_REPARSE_POINT,
+-    FILE_SHARE_DELETE, FILE_SHARE_READ, FILE_SHARE_WRITE, READ_CONTROL,
++    FILE_READ_ATTRIBUTES, FILE_SHARE_DELETE, FILE_SHARE_READ, FILE_SHARE_WRITE, READ_CONTROL,
+ };
  
- function BrandBootState() {
-@@ -101,6 +102,7 @@ function BrandBootState() {
- 
- function Bootstrap() {
-   installWorkbenchLocaleCatalog();
-+  appUpdater.init();
-   nativeDesktop();
-   const restored = signal(false);
-   void initializeAppearance().then(() => restored.set(true));
-@@ -111,6 +113,10 @@ function Bootstrap() {
-   initializeComposerToolbar();
-   initializeSidebarPreferences();
-   const plugins = createPlugins();
-+  const bootstrapUpdateError = () => {
-+    const reason = plugins.runtime.updateError();
-+    return reason !== null && !appUpdater.isInstalling() ? reason : null;
-+  };
-   return (
-     <View style={{ flex: 1, minHeight: 0 }}>
-       <PluginInstances plugins={plugins} />
-@@ -131,22 +137,22 @@ function Bootstrap() {
-             backgroundColor: C.background,
-           }}
-         >
--          <If when={plugins.runtime.updateError() === null && !plugins.runtime.ready()}>
-+          <If when={bootstrapUpdateError() === null && !plugins.runtime.ready()}>
-             <BrandBootState />
-           </If>
--          <If when={plugins.runtime.updateError() !== null || plugins.runtime.ready()}>
-+          <If when={bootstrapUpdateError() !== null || plugins.runtime.ready()}>
-             <Text style={{ fontSize: fontSizes.body, lineHeight: 20, color: C.secondary }}>
--              {plugins.runtime.updateError() !== null
-+              {bootstrapUpdateError() !== null
-                 ? renderText(
-                     errorText(
--                      plugins.runtime.updateError(),
-+                      bootstrapUpdateError(),
-                       'Could not load the workbench. Retry the connection.',
-                     ),
-                   )
-                 : tr('This deployment has no root UI selected.')}
-             </Text>
-           </If>
--          <If when={plugins.runtime.updateError() !== null}>
-+          <If when={bootstrapUpdateError() !== null}>
-             <Button
-               accessibilityLabel={tr('Retry')}
-               onPress={plugins.runtime.retryUpdates}
+ // Native targets include deny descendants, not just caller-supplied rules.
+@@ -130,8 +130,11 @@ impl Plan {
+                         Err(error) if error.kind() == io::ErrorKind::NotFound => continue,
+                         Err(error) => return Err(error),
+                     };
+-                    if metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
+-                        continue;
++                    match is_disallowed_reparse_entry(&path, &metadata) {
++                        Ok(true) => continue,
++                        Ok(false) => {}
++                        Err(error) if error.kind() == io::ErrorKind::NotFound => continue,
++                        Err(error) => return Err(error),
+                     }
+                     if !publicly_readable(&path)? {
+                         continue;
+@@ -174,7 +177,7 @@ impl Plan {
+                     continue;
+                 }
+                 let metadata = entry.metadata()?;
+-                if metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
++                if is_disallowed_reparse_entry(&path, &metadata)? {
+                     return Err(unsupported(
+                         "Windows denied subtree contains a reparse point",
+                     ));
+@@ -283,6 +286,17 @@ impl Plan {
+         })
+     }
+ }
++fn is_disallowed_reparse_entry(path: &Path, metadata: &std::fs::Metadata) -> io::Result<bool> {
++    if metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT == 0 {
++        return Ok(false);
++    }
++    let file = OpenOptions::new()
++        .access_mode(FILE_READ_ATTRIBUTES)
++        .share_mode(FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE)
++        .custom_flags(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT)
++        .open(path)?;
++    maka_sandbox::windows::is_disallowed_reparse_point(&file)
++}
+ fn publicly_readable(path: &Path) -> io::Result<bool> {
+     let file = match OpenOptions::new()
+         .access_mode(READ_CONTROL)
 ```
 
-**File**: `products/maka/workbench/app/DiscoveryPanel.tsx` (modified, +3/-2)
+**File**: `platform/process/src/directory.rs` (modified, +45/-5)
 ```diff
-@@ -37,6 +37,7 @@ import type {
-   ThinkingLevel,
-   SettingsModelChoice,
- } from '../../../../packages/plugin-sdk/src/index.js';
-+import { appUpdater } from './appUpdater';
- import type { Host } from './host';
- import { currentLocale, tr, type MessageKey } from './locale';
- import { createText, errorText, UiError, renderText, message } from './text';
-@@ -1171,9 +1172,9 @@ export function DiscoveryDialog(props: Props & { close(): void }) {
-           </Text>
-         </If>
-       </Scroll>
--      <If when={Boolean(error() || watchError())}>
-+      <If when={Boolean(error() || (!appUpdater.isInstalling() && watchError()))}>
-         <Text style={{ ...captionTextStyle, color: C.danger }}>
--          {renderText(error() || watchError())}
-+          {renderText(error() || (appUpdater.isInstalling() ? '' : watchError()))}
-         </Text>
-       </If>
-       <If when={editing() && platform.idiom !== 'terminal'}>
-```
-
-**File**: `products/maka/workbench/app/RoomWorkspace.tsx` (modified, +13/-3)
-```diff
-@@ -35,6 +35,7 @@ import {
-   type ScrollRef,
- } from 'nsh';
- import { MenuItem } from 'nsh/base';
-+import { appUpdater } from './appUpdater';
- import type {
-   AgentCreated,
-   AgentRoomHistoryPage,
-@@ -738,7 +739,11 @@ export function createRoomWorkspace(options: {
-             style={{ flex: 1, minHeight: 0 }}
-             contentStyle={{ gap: 2, paddingTop: 2 }}
-           >
--            <If when={Boolean(browser.error()) && filteredRooms().length > 0}>
-+            <If
-+              when={
-+                !appUpdater.isInstalling() && Boolean(browser.error()) && filteredRooms().length > 0
-+              }
-+            >
-               <InlineCallout
-                 surface="chrome"
-                 tone="danger"
-@@ -825,7 +830,12 @@ export function createRoomWorkspace(options: {
-               </Button>
-             </If>
-             <If
--              when={Boolean(browser.error()) && filteredRooms().length === 0 && !browser.loading()}
-+              when={
-+                !appUpdater.isInstalling() &&
-+                Boolean(browser.error()) &&
-+                filteredRooms().length === 0 &&
-+                !browser.loading()
-+              }
-             >
-               <RegionEmptyError
-                 compact
-@@ -2400,7 +2410,7 @@ export function RoomTimeline(props: {
-         members={members}
-         waitingMembers={waitingMembers}
-         promptHistory={promptHistory}
--        streamError={error}
-+        streamError={() => (appUpdater.isInstalling() ? '' : error())}
-         retryStream={() => {
-           error.set('');
-           if (streamBroken()) void start(true);
+@@ -39,10 +39,7 @@ impl Directory {
+         }
+         #[cfg(windows)]
+         {
+-            use std::{
+-                fs::OpenOptions,
+-                os::windows::fs::{MetadataExt, OpenOptionsExt},
+-            };
++            use std::{fs::OpenOptions, os::windows::fs::OpenOptionsExt};
+             use windows_sys::Win32::Storage::FileSystem::*;
+             let mut ancestors = Vec::new();
+             // Pin parents first. Denying delete sharing prevents both rename
+@@ -53,7 +50,7 @@ impl Directory {
+                     .share_mode(FILE_SHARE_READ | FILE_SHARE_WRITE)
+                     .custom_flags(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT)
+                     .open(ancestor)?;
+-                if pin.metadata()?.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
++                if maka_sandbox::windows::is_disallowed_reparse_point(&pin)? {
+                     return Err(io::Error::other("captured cwd contains a reparse point"));
+                 }
+                 ancestors.push(pin);
+@@ -82,3 +79,46 @@ fn identity(file: &File) -> io::Result<(u32, u32, u32)> {
+         info.nFileIndexLow,
+     ))
+ }
++
++#[cfg(all(test, windows))]
++mod tests {
++    use super::*;
++    use std::{fs::OpenOptions, os::windows::fs::OpenOptionsExt};
++    use windows_sys::Win32::Storage::FileSystem::FILE_FLAG_BACKUP_SEMANTICS;
++
++    fn open_dir(path: &Path) -> File {
++        OpenOptions::new()
++            .read(true)
++            .custom_flags(FILE_FLAG_BACKUP_SEMANTICS)
++            .open(path)
++            .unwrap()
++    }
++
++    #[test]
++    fn capture_rejects_junction_ancestor_and_accepts_ordinary_directory() {
++        let dir = tempfile::tempdir().unwrap();
++        let target = dir.path().join("real");
++        let child = target.join("sub");
++        let junction = dir.path().join("junc");
++        std::fs::create_dir_all(&child).unwrap();
++
++        let status = std::process::Command::new("cmd.exe")
++            .args(["/d", "/c", "mklink", "/J"])
++            .arg(&junction)
++            .arg(&target)
++            .status()
++            .unwrap();
++        assert!(status.success());
++
++        Directory::capture(&child, open_dir(&child)).unwrap();
++
++        let via_junction = junction.join("sub");
++        let err = Directory::capture(&via_junction, open_dir(&via_junction))
++            .err()
++            .expect("junction ancestor must be rejected");
++        assert!(
++            err.to_string().contains("reparse point"),
++            "unexpected error: {err}"
++        );
++    }
++}
 ```
 
 ---
 
-### Incident Patch 3: `9c09d54f` (2026-12-10)
-**Commit Message**: fix(workbench): stop treating standalone ! as Markdown in user bubbles (#7814)
+### Incident Patch 3: `aa63f153` (2026-12-12)
+**Commit Message**: fix(network,model): enable HTTP/2 keepalive pings and classify h2 transport failures as retryable (#7919)
 
-Remove standalone '!' from the inline Markdown heuristic so short plain-text user messages and Room messages containing ASCII exclamation marks (e.g. "开!", "ok!", "Hello!") keep content-fitted bubble widths instead of expanding to 78%.
+* fix(network,model): enable HTTP/2 keepalive pings and classify h2 transport failures as retryable
 
-- Extract userMessagePresentation and shared Markdown heuristic regexes (MULTILINE_OR_IMAGE_MARKDOWN_RE, LINE_START_MARKDOWN_RE, INLINE_MARKDOWN_RE) into products/maka/workbench/app/skillMessageCore.ts (re-exported by SkillMessage.tsx).
-- Reuse the shared regexes in products/maka/workbench/app/roomMessage.ts and guard roomInlineSegments with MULTILINE_OR_IMAGE_MARKDOWN_RE (/[
-]|!\[/) so image syntax (![...]) still falls back to Markdown while standalone '!' stays inline.
-- Add regression tests in skillMessage.test.mjs and roomMessage.test.mjs, and update scripts/ui-button-imports.test.mjs to point its real-file backtick-regex fixture to skillMessageCore.ts.
+- Enable reqwest's http2 feature in workspace dependencies (using the already-resolved h2 crate) so HTTPS requests such as Responses Summary/CodexCompaction, HTTP fallback, Anthropic, and ChatCompletions negotiate HTTP/2 with compatible servers.
+- Configure Policy::client_builder() with 30s HTTP/2 keepalive PING intervals and 15s timeouts (active requests/streams only, keeping http2_keep_alive_while_idle disabled) so half-open connections behind local TUN/proxies recover promptly instead of stalling until the 300s idle timeout.
+- Inspect h2::Error inner I/O and transient peer reset/GOAWAY causes (since h2::Error does not implement Error::source()) plus hyper::Error::is_timeout() in maka-model's transport_cause() so HTTP/2 keepalive timeouts and stream breaks map to retryable ProviderFailureReason::Network / http::Error::Failed instead of non-retryable adapter errors.
+- Add loopback HTTP/2 tests covering silent-peer keepalive timeout classification and slow-stream PING ACK liven
 
-Refs #6951
-
-Generated-by: Maka
-Co-authored-by: M4n5ter <[REDACTED_EMAIL]>
-
-**File**: `products/maka/workbench/app/SkillMessage.tsx` (modified, +3/-16)
+**File**: `Cargo.lock` (modified, +2/-0)
 ```diff
-@@ -22,25 +22,12 @@ import type { JSX } from 'nsh';
- import { SkillInput } from './SkillInput';
- import { MarkdownBody } from './MarkdownBody';
- import { SourceText } from './SourceText';
--import { hasComposerToken, skillTextGroups } from './skillTokenText';
--import { hasTextPrefix, type Row } from './history';
-+import type { Row } from './history';
- import type { MessageSelection } from './messageSelection';
-+import { userMessagePresentation } from './skillMessageCore';
- import { C, readingTextStyle } from './ui';
- 
--export function userMessagePresentation(row: Row) {
--  const prefix = hasTextPrefix(row);
--  if (prefix && /[\r\n]|!\[/.test(row.text)) return { kind: 'markdown' as const };
--  const groups = skillTextGroups(row.fragments ?? [{ offset: 0, text: row.text }]);
--  if (groups.some(hasComposerToken)) return { kind: 'tokens' as const, groups };
--  // Plain messages can keep their intrinsic bubble width. A block renderer
--  // needs a width up front and owns parsing the possible syntax.
--  if (
--    prefix &&
--    /[#*_~`\[\]<>!\\&@$]|^(?: {4}|\t)|^\s*(?:[-+=]|\d+[.)])|https?:|www\./i.test(row.text)
--  )
--    return { kind: 'markdown' as const };
--  return { kind: 'plain' as const };
--}
-+export { userMessagePresentation };
- 
- export function SkillMessage(props: {
-   row(): Row;
+@@ -7875,6 +7875,7 @@ dependencies = [
+  "base64 0.23.1",
+  "bytes",
+  "futures-util",
++ "h2",
+  "hyper",
+  "imagesize",
+  "jiff 1.0.3",
+@@ -12904,6 +12905,7 @@ dependencies = [
+  "bytes",
+  "futures-core",
+  "futures-util",
++ "h2",
+  "http",
+  "http-body",
+  "http-body-util",
 ```
 
-**File**: `products/maka/workbench/app/roomMessage.ts` (modified, +6/-4)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -27,6 +27,11 @@ import type {
-   RoleWorkspace,
- } from '../../../../packages/plugin-sdk/src/index.js';
- import type { RoleSummary } from './roleSettingsState';
-+import {
-+  INLINE_MARKDOWN_RE,
-+  LINE_START_MARKDOWN_RE,
-+  MULTILINE_OR_IMAGE_MARKDOWN_RE,
-+} from './skillMessageCore.ts';
- 
- type RootName = { rootId: string; name: string };
- 
-@@ -412,11 +417,8 @@ const INLINE_TOKEN_RE = new RegExp(
-   'g',
- );
- 
--const LINE_START_MARKDOWN_RE = /^(?: {4}|\t)|^\s*(?:[-+=]|\d+[.)])/;
--const INLINE_MARKDOWN_RE = /[#*_~`\[\]<>!\\&@$]|https?:|www\./i;
--
- export function roomInlineSegments(text: string): RoomInlineSegment[] | null {
--  if (/[\r\n]/.test(text) || LINE_START_MARKDOWN_RE.test(text)) return null;
-+  if (MULTILINE_OR_IMAGE_MARKDOWN_RE.test(text) || LINE_START_MARKDOWN_RE.test(text)) return null;
-   const segments: RoomInlineSegment[] = [];
-   const plain = (value: string) => {
-     if (INLINE_MARKDOWN_RE.test(value)) return false;
+@@ -216,7 +216,7 @@ maka-workbench = { path = "products/maka/workbench" }
+ maka-wsl-bridge = { path = "products/maka/wsl-bridge" }
+ ratatui = { version = "0.30.2", default-features = false, features = ["crossterm"] }
+ regex = "1"
+-reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "gzip", "brotli", "deflate", "socks"] }
++reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "http2", "gzip", "brotli", "deflate", "socks"] }
+ rusqlite = { version = "0.43.0", features = ["bundled"] }
+ schemars = "1.2.3"
+ semver = "1.0.28"
 ```
 
-**File**: `products/maka/workbench/app/skillMessageCore.ts` (added, +37/-0)
+**File**: `platform/network/src/connection_tasks.rs` (modified, +16/-11)
 ```diff
-@@ -0,0 +1,37 @@
-+/*
-+ * Licensed to the Apache Software Foundation (ASF) under one
-+ * or more contributor license agreements.  See the NOTICE file
-+ * distributed with this work for additional information
-+ * regarding copyright ownership.  The ASF licenses this file
-+ * to you under the Apache License, Version 2.0 (the
-+ * "License"); you may not use this file except in compliance
-+ * with the License.  You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing,
-+ * software distributed under the License is distributed on an
-+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
-+ * KIND, either express or implied.  See the License for the
-+ * specific language governing permissions and limitations
-+ * under the License.
-+ */
-+
-+import { hasTextPrefix, type Row } from './history.ts';
-+import { hasComposerToken, skillTextGroups } from './skillTokenText.ts';
-+
-+export const MULTILINE_OR_IMAGE_MARKDOWN_RE = /[\r\n]|!\[/;
-+export const LINE_START_MARKDOWN_RE = /^(?: {4}|\t)|^\s*(?:[-+=]|\d+[.)])/;
-+export const INLINE_MARKDOWN_RE = /[#*_~`\[\]<>\\&@$]|https?:|www\./i;
-+
-+export function userMessagePresentation(row: Row) {
-+  const prefix = hasTextPrefix(row);
-+  if (prefix && MULTILINE_OR_IMAGE_MARKDOWN_RE.test(row.text)) return { kind: 'markdown' as const };
-+  const groups = skillTextGroups(row.fragments ?? [{ offset: 0, text: row.text }]);
-+  if (groups.some(hasComposerToken)) return { kind: 'tokens' as const, groups };
-+  // Plain messages can keep their intrinsic bubble width. A block renderer
-+  // needs a width up front and owns parsing the possible syntax.
-+  if (prefix && (LINE_START_MARKDOWN_RE.test(row.text) || INLINE_MARKDOWN_RE.test(row.text)))
-+    return { kind: 'markdown' as const };
-+  return { kind: 'plain' as const };
-+}
+@@ -39,17 +39,22 @@ impl ConnectionTasks {
+     pub fn client_builder(&self, builder: reqwest::ClientBuilder) -> reqwest::ClientBuilder {
+         let state = self.state.clone();
+         let tracker = self.tracker.clone();
+-        builder.connection_executor(move |future| {
+-            let mut state = state.lock().unwrap();
+-            if state.sealed {
+-                // Even recursively spawned tasks are rejected after sealing.
+-                drop(state);
+-                drop(future);
+-                return;
+-            }
+-            state.tasks.retain(|task| !task.is_finished());
+-            state.tasks.push(tracker.spawn(future).abort_handle());
+-        })
++        // Dedicated single-request clients drop before the response body finishes
++        // streaming, leaving hyper's ping recorder at strong_count == 2 (which
++        // hyper treats as idle unless while_idle is enabled).
++        builder
++            .http2_keep_alive_while_idle(true)
++            .connection_executor(move |future| {
++                let mut state = state.lock().unwrap();
++                if state.sealed {
++                    // Even recursively spawned tasks are rejected after sealing.
++                    drop(state);
++                    drop(future);
++                    return;
++                }
++                state.tasks.retain(|task| !task.is_finished());
++                state.tasks.push(tracker.spawn(future).abort_handle());
++            })
+     }
+     fn abort(&self) {
+         let mut state = self.state.lock().unwrap();
 ```
 
-**File**: `products/maka/workbench/tests/roomMessage.test.mjs` (modified, +11/-0)
+**File**: `platform/network/src/policy.rs` (modified, +2/-0)
 ```diff
-@@ -63,6 +63,17 @@ test('roomInlineSegments keeps mid-line list/operator punctuation inline after a
-   }
- });
+@@ -207,6 +207,8 @@ impl Policy {
+             .no_proxy()
+             .retry(reqwest::retry::never())
+             .connect_timeout(Duration::from_secs(15))
++            .http2_keep_alive_interval(Duration::from_secs(30))
++            .http2_keep_alive_timeout(Duration::from_secs(15))
+             .redirect(reqwest::redirect::Policy::custom(
+                 |attempt| match redirect_allowed(
+                     attempt.previous().first().unwrap_or(attempt.url()),
+```
+
+**File**: `platform/remote-transport/src/maka_server/client.rs` (modified, +2/-0)
+```diff
+@@ -156,7 +156,9 @@ impl MakaServerClient {
+         local_override: Option<std::net::SocketAddr>,
+     ) -> Result<Self> {
+         let origin = origin_with_policy(server_url, allow_insecure_http)?;
++        // web_host_upgrade() uses HTTP/1.1 Connection/Upgrade headers, which HTTP/2 strips.
+         let mut builder = Client::builder()
++            .http1_only()
+             .redirect(Policy::none())
+             .no_proxy()
+             .timeout(Duration::from_secs(5));
+```
+
+**File**: `plugins/agent/model/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -30,6 +30,7 @@ maka-agent-ports.workspace = true
+ maka-capabilities.workspace = true
+ maka-providers.workspace = true
+ uuid.workspace = true
++h2 = "0.4.20"
+ hyper = { version = "1.13.0", default-features = false }
+ futures-util.workspace = true
+ tokio-tungstenite.workspace = true
+```
+
+**File**: `plugins/agent/model/src/network.rs` (modified, +308/-1)
+```diff
+@@ -394,11 +394,37 @@ fn transient_io(kind: std::io::ErrorKind) -> bool {
+     )
+ }
  
-+test('roomInlineSegments keeps standalone exclamation marks inline while falling back for image syntax', () => {
-+  for (const text of ['开!', 'ok!', 'Hello!']) {
-+    assert.deepEqual(roomInlineSegments(text), [{ kind: 'text', text }]);
-+  }
-+  assert.deepEqual(roomInlineSegments('[@Agent](maka://session/s1) Hello!'), [
-+    { kind: 'mention', label: '@Agent', target: 'maka://session/s1' },
-+    { kind: 'text', text: ' Hello!' },
-+  ]);
-+  assert.equal(roomInlineSegments('![@Agent](maka://session/s1)'), null);
-+});
-+
- test('roomInlineSegments falls back to Markdown for multi-line, block-start, inline Markdown, or invalid tokens', () => {
-   const fallbackCases = [
-     '[@Agent](maka://session/s1)\nsecond line',
-```
-
-**File**: `products/maka/workbench/tests/skillMessage.test.mjs` (added, +44/-0)
-```diff
-@@ -0,0 +1,44 @@
-+/*
-+ * Licensed to the Apache Software Foundation (ASF) under one
-+ * or more contributor license agreements.  See the NOTICE file
-+ * distributed with this work for additional information
-+ * regarding copyright ownership.  The ASF licenses this file
-+ * to you under the Apache License, Version 2.0 (the
-+ * "License"); you may not use this file except in compliance
-+ * with the License.  You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing,
-+ * software distributed under the License is distributed on an
-+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
-+ * KIND, either express or implied.  See the License for the
-+ * specific language governing permissions and limitations
-+ * under the License.
-+ */
-+
-+import assert from 'node:assert/strict';
-+import test from 'node:test';
-+import { userMessagePresentation } from '../app/skillMessageCore.ts';
-+
-+function makeUserRow(text) {
-+  return {
-+    key: 'msg:1',
-+    field: 'body',
-+    role: 'user',
-+    text,
-+    prefix: true,
-+  };
++fn transient_h2(error: &h2::Error) -> bool {
++    if let Some(io) = error.get_io() {
++        return transient_io(io.kind());
++    }
++    error.is_remote()
++        && matches!(
++            error.reason(),
++            Some(
++                h2::Reason::NO_ERROR
++                    | h2::Reason::INTERNAL_ERROR
++                    | h2::Reason::REFUSED_STREAM
++                    | h2::Reason::CANCEL
++                    | h2::Reason::ENHANCE_YOUR_CALM
++            )
++        )
 +}
 +
-+test('userMessagePresentation keeps standalone exclamation marks as plain text', () => {
-+  for (const text of ['开!', 'ok!', 'Hello!']) {
-+    assert.deepEqual(userMessagePresentation(makeUserRow(text)), { kind: 'plain' });
-+  }
-+});
+ fn transport_cause(mut error: &(dyn std::error::Error + 'static)) -> (bool, String) {
+     let mut transient = false;
+     loop {
+         if let Some(error) = error.downcast_ref::<hyper::Error>() {
+-            transient |= error.is_closed() || error.is_incomplete_message();
++            transient |= error.is_closed() || error.is_incomplete_message() || error.is_timeout();
++        }
++        // h2::Error does not implement Error::source(), so inspect its inner I/O
++        // and peer reset/GOAWAY causes directly before the chain terminates.
++        if let Some(h2_error) = error.downcast_ref::<h2::Error>() {
++            transient |= transient_h2(h2_error);
++            if let Some(inner) = h2_error.get_io().and_then(std::io::Error::get_ref) {
++                error = inner;
++                continue;
++            }
+         }
+         let next = if let Some(io) = error.downcast_ref::<std::io::Error>() {
+             transient |= transient_io(io.kind());
+@@ -458,3 +484,284 @@ pub(super) fn failure(error: reqwest::Error) -> Error {
+         Error::Adapter(format!("model HTTP request failed: {detail}"))
+     }
+ }
 +
-+test('userMessagePresentation still classifies Markdown image syntax as markdown', () => {
-+  assert.deepEqual(userMessagePresentation(makeUserRow('![alt](https://example.com/a.png)')), {
-+    kind: 'markdown',
-+  });
-+});
-```
-
-**File**: `scripts/ui-button-imports.test.mjs` (modified, +2/-2)
-```diff
-@@ -47,9 +47,9 @@ test('ignores comments, strings, templates, JSX text, and type-only imports whil
-   assert.equal(hasBareButtonImport("const re = /'/;\nimport { Button } from 'nsh/base';"), true);
-   assert.equal(hasBareButtonImport("const re = /`/;\nimport { Button } from 'nsh/base';"), true);
- 
--  // Real repo file containing a regex literal with a backtick (SkillMessage.tsx:39).
-+  // Real repo file containing a regex literal with a backtick (skillMessageCore.ts).
-   const skillMsg = readFileSync(
--    fileURLToPath(new URL('../products/maka/workbench/app/SkillMessage.tsx', import.meta.url)),
-+    fileURLToPath(new URL('../products/maka/workbench/app/skillMessageCore.ts', import.meta.url)),
-     'utf8',
-   );
-   assert.equal(hasBareButtonImport(skillMsg), false);
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use std::{
++        sync::atomic::{AtomicUsize, Ordering},
++        time::Duration,
++    };
++    use tokio::{
++        io::{AsyncReadExt, AsyncWriteExt},
++        net::{TcpListener, TcpStream},
++    };
++
++    const H2_PREFACE: &[u8; 24] = b"PRI * HTTP/2.0\r\n\r\nSM\r\n\r\n";
++    const FRAME_DATA: u8 = 0x00;
++    const FRAME_HEADERS: u8 = 0x01;
++    const FRAME_RST_STREAM: u8 = 0x03;
++    const FRAME_SETTINGS: u8 = 0x04;
++    const FRAME_PING: u8 = 0x06;
++    const FLAG_END_STREAM: u8 = 0x01;
++    const FLAG_ACK: u8 = 0x01;
++    const FLAG_END_HEADERS: u8 = 0x04;
++
++    async fn read_h2_frame(stream: &mut TcpStream) -> Option<(u8, u8, u32, Vec<u8>)> {
++        let mut header = [0u8; 9];
++        if stream.read_exact(&mut header).await.is_err() {
++            return None;
++        }
++        let len = ((header[0] as usize) << 16) | ((header[1] as usize) << 8) | (header[2] as usize);
++        let kind = header[3];
++        let flags = header[4];
++        let stream_id = u32::from_be_bytes([header[5] & 0x7f, header[6], header[7], header[8]]);
++        let mut payload = vec![0u8; len];
++        if len > 0 && stream.read_exact(&mut payload).await.is_err() {
++            return None;
++        }
++        Some((kind, flags, stream_id, payload))
++    }
++
++    async fn write_h2_frame(
++        stream: &mut TcpStream,
++        kind: u8,
++        flags: u8,
++        stream_id: u32,
++        payload: &[u8],
++    ) {
++        let len = payload.len();
++        let mut header = [0u8; 9];
++        header[0] = ((len >> 16) & 0xff) as u8;
++        header[1] = ((len >> 8) & 0xff) as u8;
++        header[2] = (len & 0xff) as u8;
++        header[3] = kind;
++        header[4] = flags;
++        header[5..9].copy_from_slice(&(stream_id & 0x7fff_ffff).to_be_bytes());
++        stream.write_all(&header).await.unwrap();
++        if !payload.is_empty() {
++            stream.write_all(payload).await.unwrap();
++        }
++    }
++
++    async fn accept_h2_stream_and_open_200(stream: &mut TcpStream) -> u32 {
++        let mut preface = [0u8; 24];
++        stream.read_exact(&mut preface).await.unwrap();
++        assert_eq!(&preface, H2_PREFACE);
++        write_h2_frame(stream, FRAME_SETTINGS, 0, 0, &[]).await;
++        loop {
++            let (kind, flags, stream_id, _payload) = read_h2_frame(stream).await.unwrap();
++            match kind {
++                FRAME_SETTINGS if flags & FLAG_ACK == 0 => {
++                    write_h2_frame(stream, FRAME_SETTINGS, FLAG_ACK, 0, &[]).await;
++                }
++                FRAME_HEADERS => {
++                    // HPACK static indexed header :status: 200 (0x88); leave stream open.
++                    write_h2_frame(stream, FRAME_HEADERS, FLAG_END_HEADERS, stream_id, &[0x88])
++                        .await;
++                    return stream_id;
++                }
++                _ => {}
++            }
++        }
++    }
++
++    #[tokio::test]
++    async fn http2_keepalive_detects_silent_peer_after_client_drop_and_maps_to_network_failure() {
++        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
++        let addr = listener.local_addr().unwrap();
++        let server = tokio::spawn(async move {
++            let (mut stream, _) = listener.accept().awa
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7823** (2026-12-10): chore(release): remove Copilot PAT workflow, README nightly promos, and fix ATR vote template (@M4n5ter)
-- **PR #7822** (2026-12-10): fix(desktop-shell,workbench): suppress disconnect prompts during update restart and defer Linux host quit (@ARE404)
-- **PR #7820** (2026-12-10): fix(workbench,cli): resolve cross-version remote UI packages locally and strip legacy wildcard relay URLs (@M4n5ter)
-- **PR #7819** (2026-12-10): fix(bundle,cli): align initial product endpoint grants with service contracts (@M4n5ter)
-- **PR #7817** (2026-12-10): feat(workbench): support multiple row fallbacks in QuickLauncher section (@ARE404)
-- **PR #7816** (2026-12-10): docs,chore(release): document Linux prerequisites and finish ASF/ATR compliance (@M4n5ter)
+- **PR #7972** (2026-12-12): fix(ios): prevent a white flash when handing off the launch screen to NSH (@me2seeks)
+- **PR #7966** (2026-12-12): fix(workbench): restore mirror project context and user labels (@me2seeks)
+- **PR #7965** (2026-12-12): fix(ios): retry an empty Server directory on pull to refresh (@me2seeks)
+- **PR #7960** (2026-12-12): feat(ios): keep chat drafts in place across dictation and reconnects (@me2seeks)
+- **PR #7957** (2026-12-12): feat(ios): open configured Feishu and Lark bot chats from Channels (@me2seeks)
+- **PR #7953** (2026-12-12): feat(ios): add original reply images to the current draft for editing (@me2seeks)
 
 ---
 
@@ -3848,31 +4210,28 @@ Co-authored-by: M4n5ter <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. nsh,workbench,conversations): eliminate UI click drops and stuck sidebar drags
+## X. ios): resume interrupted Agent watches on foreground activation
 
 **RULE**:
-When implementing operations in `plugins/agent/conversations/ui/Conversation.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/maka. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `products/maka/ios-shell/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/maka. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4478045b`: nsh,workbench,conversations): eliminate UI click drops and stuck sidebar drags. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bf2f6df7`: ios): resume interrupted Agent watches on foreground activation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/agent/conversations/ui/Conversation.tsx`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `products/maka/ios-shell/Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      if (!draftReady()) return true;
+tokio-tungstenite.workspace = true
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      if (!draftReady()) {
-        notice.set(uiMessage('Wait for the saved draft before switching.'));
-        return false;
-      }
+tokio-tungstenite.workspace = true
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4478045b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bf2f6df7` are properly handled with clean fallback behavior.

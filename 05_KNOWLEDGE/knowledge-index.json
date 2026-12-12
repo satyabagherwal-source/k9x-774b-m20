@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T19:41:43.310Z",
+  "last_updated": "2026-12-12T19:55:55.093Z",
   "total_verified_learnings": 9300,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34779,
+  "total_items": 34785,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -258509,10 +258509,10 @@
       "relative_path": "08_VERIFICATION/melnixdev-seo-crawl-audit-verification-protocol-empirical-defect-shield-for-meln.md",
       "title": "Verification Protocol: Empirical Defect Shield for MelnixDev/seo-crawl-audit",
       "repository": "MelnixDev/seo-crawl-audit",
-      "source_version": "7817233f",
-      "content_hash": "6a0530357488f5cf55d759dc4cffd03894dc087916b44808f9eef48fef6ec40a",
+      "source_version": "2b08f4c7",
+      "content_hash": "299a88a61abe9cfdc388e3495c4d62d1e4d0180a3925d4d1ba7319fab99798f4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T13:26:18.434Z"
+      "persisted_at": "2026-12-12T19:54:15.661Z"
     },
     "candidate_directive-gix-config-reject-extra-tokens-after-implicit-values": {
       "item_id": "candidate_directive-gix-config-reject-extra-tokens-after-implicit-values",
@@ -258570,9 +258570,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for melnixdev-seo-crawl-audit-learnings",
       "repository": "melnixdev-seo-crawl-audit-learnings",
       "source_version": "HEAD",
-      "content_hash": "85d1f0d028cbaf345ba7de9ea8d933dc60d65a158aca6847c2ed66f2d36564ff",
+      "content_hash": "9b1d07384c95228a366322a1187ac07241845e51294eeb777964e83e670ec16d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T13:26:59.396Z"
+      "persisted_at": "2026-12-12T19:55:09.303Z"
     },
     "rule-8600": {
       "learning_id": "rule-8600",
@@ -261237,8 +261237,8 @@
       "slug": "tableproapp-tablepro",
       "platform": "github",
       "source_url": "https://github.com/TableProApp/TablePro",
-      "source_version": "abbffbd6",
-      "content_hash": "fc1390ce45413e59c5ef8721ae6cca2eedb2b32c54728c56392038cc6f82c214",
+      "source_version": "c6585bfc",
+      "content_hash": "55f9e49bc33e678962cf927d03d2cceff01359dc35ef588e4aea60eae5ef4c88",
       "dossier_path": "07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
       "promoted_rules": [
@@ -261286,6 +261286,11 @@
           "number": 12818,
           "title": "float the editor's tabs over the pane with a hard scroll edge",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13749,
+          "title": "test(windows): the connect timeout test expands Options through its pattern and",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -261293,7 +261298,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T04:05:17.619Z",
+      "verified_at": "2026-12-12T19:54:18.610Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261335,10 +261340,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tableproapp-tablepro-architecture-intelligence-tableproapp-tablepro-core-invaria.md",
       "title": "Architecture Intelligence: TableProApp/TablePro Core Invariants",
       "repository": "TableProApp/TablePro",
-      "source_version": "abbffbd6",
-      "content_hash": "b3d8b762097306ac1adf883d4b622029b1910cf38e42df91ea11a887263e0256",
+      "source_version": "c6585bfc",
+      "content_hash": "bf5a3d4b20bbf60e844a98aac20f4a6a61e17ea48cc9daab583e58142a29b8fc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T04:05:18.763Z"
+      "persisted_at": "2026-12-12T19:54:19.880Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tableproapp-tablepro": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tableproapp-tablepro",
@@ -261347,10 +261352,10 @@
       "relative_path": "08_VERIFICATION/tableproapp-tablepro-verification-protocol-empirical-defect-shield-for-tableproa.md",
       "title": "Verification Protocol: Empirical Defect Shield for TableProApp/TablePro",
       "repository": "TableProApp/TablePro",
-      "source_version": "abbffbd6",
-      "content_hash": "cd3b3e2d6e6dc01d87ac6a25b6eeecad2bb279d3096840c2f5bac561e0263aaa",
+      "source_version": "c6585bfc",
+      "content_hash": "a794480178a6e40762e66147645763438740d267adfe79da9a79a305587e7656",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T04:05:19.083Z"
+      "persisted_at": "2026-12-12T19:54:20.229Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-lea": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-lea",
@@ -261384,9 +261389,9 @@
       "title": "Architecture Intelligence: tableproapp-tablepro-learnings Core Invariants",
       "repository": "tableproapp-tablepro-learnings",
       "source_version": "HEAD",
-      "content_hash": "c8ed8c5dcb5b6cff76f0e63bd80bcc17f576234e625eb93e8ba28905b3cb11b0",
+      "content_hash": "00a193371590a6aead32cb52541027211b1c8a883b924d3e7cea73c57bf95a1c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T04:05:33.137Z"
+      "persisted_at": "2026-12-12T19:55:54.695Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tableproapp-tablepro-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tableproapp-tablepro-learnings",
@@ -261396,9 +261401,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tableproapp-tablepro-learnings",
       "repository": "tableproapp-tablepro-learnings",
       "source_version": "HEAD",
-      "content_hash": "fdbb91962bf4de1586cf6ccd111ca7b6fa6b0465cf533a323efcfd5a676846ef",
+      "content_hash": "834c1c469f25543c178d69c0a40d77d11e0f5672da1b5aef10eba04f4fa03911",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T04:05:33.431Z"
+      "persisted_at": "2026-12-12T19:55:55.093Z"
     },
     "learn-github-jarvis322-macos-sysdata": {
       "learning_id": "learn-github-jarvis322-macos-sysdata",
@@ -316242,9 +316247,9 @@
       "title": "Search & Distribution Intelligence: melnixdev-seo-crawl-audit-learnings Core Invariants",
       "repository": "melnixdev-seo-crawl-audit-learnings",
       "source_version": "HEAD",
-      "content_hash": "da2228d4a66d64503f0770d08d25a858b70c991638955366769910fa40eaa886",
+      "content_hash": "acb879591336b42d60891ddeb846249bec2d8646b4eb7b0a4ce9be48f7a068e2",
       "domain_letter": "J",
-      "persisted_at": "2026-12-06T13:26:59.107Z"
+      "persisted_at": "2026-12-12T19:55:08.916Z"
     },
     "candidate_directive-test-add-introspection-benchmarks": {
       "item_id": "candidate_directive-test-add-introspection-benchmarks",
@@ -337287,8 +337292,8 @@
       "slug": "apache-maka",
       "platform": "github",
       "source_url": "https://github.com/apache/maka",
-      "source_version": "3806c843",
-      "content_hash": "3a998484b16fa383fbdd7899862db3ee333b1b7e1a277f9edded91e5524f1cd8",
+      "source_version": "cff52792",
+      "content_hash": "bdade2931ed3ca2907fb67dcb6f6870383194a85f71cb28d232c647283f7a26e",
       "dossier_path": "07_PROJECT_LEARNING/apache-maka-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-maka-learnings.md",
       "promoted_rules": [
@@ -337371,6 +337376,11 @@
           "number": 13342,
           "title": "nsh,workbench,conversations): eliminate UI click drops and stuck sidebar drags",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13748,
+          "title": "resume interrupted Agent watches on foreground activation",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -337378,7 +337388,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T11:44:53.751Z",
+      "verified_at": "2026-12-12T19:54:12.286Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -337420,10 +337430,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-technical-construction-intelligence-apache-maka-core-invariants.md",
       "title": "Technical Construction Intelligence: apache/maka Core Invariants",
       "repository": "apache/maka",
-      "source_version": "3806c843",
-      "content_hash": "552ed0ff08ce4a4859ee500f292fd0080d6b9e1a7d0bc82c919daa26cda46d11",
+      "source_version": "cff52792",
+      "content_hash": "b9f34fbda866b18bdfeec3675ed049c561978c85183b3b41b4c991cecf3c944a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T11:44:54.664Z"
+      "persisted_at": "2026-12-12T19:54:13.654Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka",
@@ -337432,10 +337442,10 @@
       "relative_path": "08_VERIFICATION/apache-maka-verification-protocol-empirical-defect-shield-for-apache-maka.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/maka",
       "repository": "apache/maka",
-      "source_version": "3806c843",
-      "content_hash": "030b88c41447290fa7a2099d00b13bd4fb075f3c62d6f094755b58090386ad7e",
+      "source_version": "cff52792",
+      "content_hash": "aa08afed9d1217bbf08a7c2bdf25737b67d7bffa9e7d6c944cef36cb575f630b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T11:44:55.127Z"
+      "persisted_at": "2026-12-12T19:54:14.029Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants",
@@ -337445,9 +337455,9 @@
       "title": "Technical Construction Intelligence: apache-maka-learnings Core Invariants",
       "repository": "apache-maka-learnings",
       "source_version": "HEAD",
-      "content_hash": "2eb924e2f40c2060f9a8a57e34d117ef020318d3bf0b9d598231ceac93f9de8e",
+      "content_hash": "9db1229afc6836930b6dacfbafe1114a22ae7f65e247a860581d5b3b532b5b6e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T11:45:13.644Z"
+      "persisted_at": "2026-12-12T19:54:24.362Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka-learnings",
@@ -337457,9 +337467,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-maka-learnings",
       "repository": "apache-maka-learnings",
       "source_version": "HEAD",
-      "content_hash": "88caad55ebc690207862f2ae24b6c17bb173ed129de4501421484ed023832171",
+      "content_hash": "b5690cf4f8d8e9fcb1ad284b35be2adacacbeb47c9c9244313f8b07fa087c887",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T11:45:14.125Z"
+      "persisted_at": "2026-12-12T19:54:24.747Z"
     },
     "rule-9904": {
       "learning_id": "rule-9904",
@@ -377619,10 +377629,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-melnixdev-seo-crawl-audit-search-distribution-intelligence-melnixdev-seo-crawl-a.md",
       "title": "Search & Distribution Intelligence: MelnixDev/seo-crawl-audit Core Invariants",
       "repository": "MelnixDev/seo-crawl-audit",
-      "source_version": "7817233f",
-      "content_hash": "4e2cd4c4468ecee39e999dd5194c05bdc9991d5e94957ca016ebf814aa02fe2e",
+      "source_version": "2b08f4c7",
+      "content_hash": "66e65104ba01516a9a70b4761ffebdca4e360cb7b84c91bc46169151ee491477",
       "domain_letter": "J",
-      "persisted_at": "2026-12-06T13:26:18.157Z"
+      "persisted_at": "2026-12-12T19:54:15.269Z"
     },
     "candidate_directive-arrow_up-bump-com-helger-ph-css-from-8-4-0-to-8-4-1": {
       "item_id": "candidate_directive-arrow_up-bump-com-helger-ph-css-from-8-4-0-to-8-4-1",
@@ -485704,6 +485714,82 @@
       "content_hash": "b02dcec3d11a53593fe5fe22d8e4f107d57a18e306bfeebf6dfc471235fb4e57",
       "domain_letter": "G",
       "persisted_at": "2026-12-12T19:41:36.829Z"
+    },
+    "rule-13748": {
+      "learning_id": "rule-13748",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13748,
+      "title": "resume interrupted Agent watches on foreground activation",
+      "source_url": "https://github.com/apache/maka",
+      "source_version": "cff52792",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T19:54:12.286Z"
+    },
+    "candidate_directive-resume-interrupted-agent-watches-on-foreground-activation": {
+      "item_id": "candidate_directive-resume-interrupted-agent-watches-on-foreground-activation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2G00-resume-interrupted-agent-watches-on-foreground-activation.md",
+      "title": "resume interrupted Agent watches on foreground activation",
+      "repository": "apache/maka",
+      "source_version": "cff52792",
+      "content_hash": "2927c6d8444a63480d1c0f63a529303ad5c671c5005fce102f7d7bef70b82f1e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T19:54:13.257Z"
+    },
+    "candidate_directive-refresh-seo-crawl-audit-0-25-0-screenshots-and-demo": {
+      "item_id": "candidate_directive-refresh-seo-crawl-audit-0-25-0-screenshots-and-demo",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3MMX-refresh-seo-crawl-audit-0-25-0-screenshots-and-demo.md",
+      "title": "Refresh SEO Crawl Audit 0.25.0 screenshots and demo",
+      "repository": "melnixdev-seo-crawl-audit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "13cbaea52f08b26854e11adaeb9255824732c48e328e287d016fd42f6af2f835",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-12T19:55:08.519Z"
+    },
+    "rule-13749": {
+      "learning_id": "rule-13749",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13749,
+      "title": "test(windows): the connect timeout test expands Options through its pattern and",
+      "source_url": "https://github.com/TableProApp/TablePro",
+      "source_version": "c6585bfc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T19:54:18.610Z"
+    },
+    "candidate_directive-test-windows-the-connect-timeout-test-expands-options-through-its-pattern-and": {
+      "item_id": "candidate_directive-test-windows-the-connect-timeout-test-expands-options-through-its-pattern-and",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4LY5-test-windows-the-connect-timeout-test-expands-options-through-its-pattern-and.md",
+      "title": "test(windows): the connect timeout test expands Options through its pattern and",
+      "repository": "tableproapp-tablepro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cb360335ea60bd5a4590353793070874f7e3dea4eae92668d7442f46f2c1200e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T19:55:54.288Z"
+    },
+    "candidate_directive-ios-resume-interrupted-agent-watches-on-foreground-activation": {
+      "item_id": "candidate_directive-ios-resume-interrupted-agent-watches-on-foreground-activation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2OAB-ios-resume-interrupted-agent-watches-on-foreground-activation.md",
+      "title": "ios): resume interrupted Agent watches on foreground activation",
+      "repository": "apache-maka-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ebd7bcdfddc291f297bb9a713f9410f8ec8bddeb11b64c219dc58db7c875c893",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T19:54:23.995Z"
     }
   },
   "ai-builder-brain": {

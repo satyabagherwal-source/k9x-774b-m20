@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-12T18:12:09.589Z",
+  "updated_at": "2026-12-12T19:55:53.482Z",
   "statistics": {
-    "total_nodes": 925,
-    "total_edges": 336,
+    "total_nodes": 927,
+    "total_edges": 338,
     "domain_distribution": {
       "D": 483,
       "M": 1,
       "H": 222,
-      "J": 27,
-      "K": 78,
+      "J": 28,
+      "K": 79,
       "L": 21,
       "G": 1,
       "F": 57,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 325,
+      "CONSTRAINED_BY_ARCHITECTURE": 327,
       "VERIFIED_BY_TEST": 7,
       "STYLED_BY_DESIGN": 4
     }
@@ -20623,6 +20623,52 @@
       ],
       "created_at": "2026-12-12T18:12:09.589Z",
       "updated_at": "2026-12-12T18:12:09.589Z"
+    },
+    "DOM-J-15A7379C": {
+      "id": "DOM-J-15A7379C",
+      "domain": "J",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Refresh SEO Crawl Audit 0.25.0 screenshots and demo",
+      "summary": "Prevents defects observed in production commit `2b08f4c7`: Refresh SEO Crawl Audit 0.25.0 screenshots and demo. Unvalidated execution paths  -> When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurr",
+      "confidence": 0.63,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://melnixdev-seo-crawl-audit/melnixdev-seo-crawl-audit-learnings.md",
+        "source_version": "2b08f4c7",
+        "observed_at": "2026-12-12T19:54:13.210Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (melnixdev-seo-crawl-audit)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "J",
+        "Search & Distribution Intelligence",
+        "G",
+        "K"
+      ],
+      "created_at": "2026-12-12T19:55:02.743Z",
+      "updated_at": "2026-12-12T19:55:02.743Z"
+    },
+    "DOM-K-2421B851": {
+      "id": "DOM-K-2421B851",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "test(windows): the connect timeout test expands Options through its pattern and",
+      "summary": "Prevents defects observed in production commit `b007cfb4`: test(windows): the connect timeout test expands Options through its pattern and s -> When implementing operations in `windows/tests/TablePro.App.UITests/CatalogTests.cs`, engineers MUST enforce rigorous boundary validation, s",
+      "confidence": 0.64,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://tableproapp-tablepro/tableproapp-tablepro-learnings.md",
+        "source_version": "c6585bfc",
+        "observed_at": "2026-12-12T19:54:17.036Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tableproapp-tablepro)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-12T19:55:53.482Z",
+      "updated_at": "2026-12-12T19:55:53.482Z"
     }
   },
   "edges": [
@@ -23985,6 +24031,26 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-C8464B95 [H] with Domain M",
       "created_at": "2026-12-12T13:57:55.592Z"
+    },
+    {
+      "id": "EDGE-A046E97E5FEF",
+      "sourceId": "DOM-J-15A7379C",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-J-15A7379C [J] with Domain G",
+      "created_at": "2026-12-12T19:55:02.743Z"
+    },
+    {
+      "id": "EDGE-22DEC9D8A838",
+      "sourceId": "DOM-J-15A7379C",
+      "targetId": "NODE-K-domain-bridge-k",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-J-15A7379C [J] with Domain K",
+      "created_at": "2026-12-12T19:55:02.743Z"
     }
   ]
 }

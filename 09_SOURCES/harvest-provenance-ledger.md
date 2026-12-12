@@ -18531,3 +18531,8 @@ Every entry in this ledger must capture:
 | `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `d24c9383` | Multi-dimensional audit evidence | 2026-12-12T19:26:59.604Z |
 | `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `9cb01d59` | Multi-dimensional audit evidence | 2026-12-12T19:41:24.216Z |
 | `learn-github-caviraoss-longmemory` | `https://github.com/CaviraOSS/LongMemory` | `81686fc9` | Multi-dimensional audit evidence | 2026-12-12T19:41:31.903Z |
+| `learn-github-apache-maka` | `https://github.com/apache/maka` | `cff52792` | Multi-dimensional audit evidence | 2026-12-12T19:54:12.712Z |
+| `learn-github-melnixdev-seo-crawl-audit` | `https://github.com/MelnixDev/seo-crawl-audit` | `2b08f4c7` | Multi-dimensional audit evidence | 2026-12-12T19:54:14.288Z |
+| `learn-github-tableproapp-tablepro` | `https://github.com/TableProApp/TablePro` | `c6585bfc` | Multi-dimensional audit evidence | 2026-12-12T19:54:19.037Z |
+| `learn-dom-j-15a7379c` | `project://melnixdev-seo-crawl-audit` | `2b08f4c7` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md` | 2026-12-12T19:55:02.749Z |
+| `learn-dom-k-2421b851` | `project://tableproapp-tablepro` | `c6585bfc` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md` | 2026-12-12T19:55:53.487Z |

@@ -1763,10 +1763,10 @@
     "repository": "MelnixDev/seo-crawl-audit",
     "platform": "github",
     "sourceUrl": "https://github.com/MelnixDev/seo-crawl-audit",
-    "sourceVersion": "7817233f",
+    "sourceVersion": "2b08f4c7",
     "license": "MIT",
-    "contentHash": "d50d02b72ddb6f1d436a2481ab11e6dcf22fbf2d90a088cf7d5ef5c98464ee30",
-    "lastHarvestedAt": "2026-12-06T13:26:17.579Z",
+    "contentHash": "98a54c713591763f08dd3351c1dca62ace839362f76d26bc2eeb6b423bf173e0",
+    "lastHarvestedAt": "2026-12-12T19:54:14.288Z",
     "learningId": "learn-github-melnixdev-seo-crawl-audit"
   },
   "istifano-seo-auditor": {
@@ -8043,10 +8043,10 @@
     "repository": "TableProApp/TablePro",
     "platform": "github",
     "sourceUrl": "https://github.com/TableProApp/TablePro",
-    "sourceVersion": "abbffbd6",
+    "sourceVersion": "c6585bfc",
     "license": "AGPL-3.0",
-    "contentHash": "fc1390ce45413e59c5ef8721ae6cca2eedb2b32c54728c56392038cc6f82c214",
-    "lastHarvestedAt": "2026-12-11T04:05:17.977Z",
+    "contentHash": "55f9e49bc33e678962cf927d03d2cceff01359dc35ef588e4aea60eae5ef4c88",
+    "lastHarvestedAt": "2026-12-12T19:54:19.037Z",
     "learningId": "learn-github-tableproapp-tablepro"
   },
   "twostraws-controlroom": {
@@ -13163,10 +13163,10 @@
     "repository": "apache/maka",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/maka",
-    "sourceVersion": "3806c843",
+    "sourceVersion": "cff52792",
     "license": "Apache-2.0",
-    "contentHash": "3a998484b16fa383fbdd7899862db3ee333b1b7e1a277f9edded91e5524f1cd8",
-    "lastHarvestedAt": "2026-12-10T11:44:54.077Z",
+    "contentHash": "bdade2931ed3ca2907fb67dcb6f6870383194a85f71cb28d232c647283f7a26e",
+    "lastHarvestedAt": "2026-12-12T19:54:12.712Z",
     "learningId": "learn-github-apache-maka"
   },
   "hf-lakonik-pi-h3": {

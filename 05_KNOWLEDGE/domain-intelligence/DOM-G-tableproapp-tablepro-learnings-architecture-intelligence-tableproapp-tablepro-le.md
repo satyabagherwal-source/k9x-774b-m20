@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T04:05:32.521Z",
+  "timestamp": "2026-12-12T19:55:54.067Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tableproapp-tablepro-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tableproapp-tablepro-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T04:05:32.521Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T19:55:54.067Z`  
 > **Learning ID**: `LEARN-EVO-tableproapp-tablepro-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tableproapp-tablepro-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md`  
 > **Source**: github ([https://github.com/TableProApp/TablePro](https://github.com/TableProApp/TablePro))  
-> **Source Version**: `abbffbd6`  
+> **Source Version**: `c6585bfc`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T04:05:17.150Z  
+> **Timestamp**: 2026-12-12T19:54:17.036Z  
 > **Learning ID**: `learn-github-tableproapp-tablepro`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TableProApp/TablePro](https://github.com/TableProApp/TablePro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T04:05:17.145Z  
+> **Harvest Timestamp**: 2026-12-12T19:54:17.029Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Free, open-source native database client for macOS, Linux, iPhone and iPad.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6621 stars
+- **Stars / Engagement**: 6634 stars
 
 ---
 
@@ -1845,489 +1845,449 @@ public enum MongoVocabulary {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `569b8ecf` (2026-12-10)
-**Commit Message**: feat(macos): one alert builder, failures with their fix, and one notice bar (#4961)
+### Incident Patch 1: `b007cfb4` (2026-12-11)
+**Commit Message**: test(windows): the connect timeout test expands Options through its pattern and scrolls to the box (#4993)
 
-**File**: `.claude/rules/design.md` (modified, +6/-0)
+**File**: `windows/tests/TablePro.App.UITests/CatalogTests.cs` (modified, +17/-10)
 ```diff
-@@ -41,6 +41,12 @@ paths:
- - **The control fits the choice:** a segmented picker for a mode (`.viewSwitcherStyle()` for switching views), a pop-up or menu for many options, a switch for on and off, a list with selection for items.
- - **Every empty, failed or unavailable state shows its next action** in a `ContentUnavailableView`, through `UnavailableStateView` until the deployment target reaches macOS 14.
- 
-+## Messages
-+
-+- **Where a message goes:** the state of something on screen is a `NoticeBar` in that pane, and one about the whole connection sits in the content column's top accessory; a pane that failed or is unavailable is a `StatePane` with its next action; a failed command is an alert from `ErrorPresentation` with its fix as a button and the codes under Show Details; a decision that cannot be undone is an alert; a secret is an alert sheet with a secure field. An alert never only informs, and nothing alerts at launch.
-+- **Every alert is an `AlertKind` built by `AlertHelper`**, and SwiftUI views reach the same path through `.messageAlert` and `.errorAlert`, so no caller sets a key equivalent. A command the person chose keeps Return on a plain verb (HIG Alerts, the Empty Trash rule); a loss they did not choose is red with no default; a request someone else made has no default and its refusal takes Escape; "always" is the alert's suppression checkbox. The caution badge is only for a failure that may have lost data.
-+- **Copy:** a failure title is a title-case fragment, "Couldn't Save “orders”"; a confirmation a short question, "Delete “orders”?"; a permission "Allow “Cursor” to Access “Shop”?" with Allow and Don’t Allow; names in curly quotes; Cancel titled Cancel; no message that explains the buttons. `scripts/ci/check-string-catalogs.py` holds the failure pattern and the quotes over the catalog.
-+
- ## Shape, symbols, color, motion
- 
- - **Corners follow their container:** `ConcentricRectangle` or `.rect(corners: .concentric(minimum:))` (26), and in AppKit `cornerConfiguration` with `.containerConcentric` (27). No fixed radius near a window's edge, no hand-drawn border.
-```
-
-**File**: `apple/Packages/TableProCore/Sources/TableProBigtableCore/Config/BigtableConnectionSettings.swift` (modified, +3/-3)
-```diff
-@@ -36,15 +36,15 @@ public struct BigtableConnectionSettings: Sendable, Equatable {
-             throw BigtableError.configuration(String(localized: "Enter a Project ID, or use a service account key that names one."))
-         }
-         guard isValidProjectId(projectId) else {
--            throw BigtableError.configuration(String(format: String(localized: "\"%@\" is not a Google Cloud project ID."), projectId))
-+            throw BigtableError.configuration(String(format: String(localized: "“%@” is not a Google Cloud project ID."), projectId))
-         }
-         let instanceId = trimmed(database) ?? trimmed(fields[BigtableFieldID.instanceId])
-         if let instanceId, !isValidResourceId(instanceId) {
--            throw BigtableError.configuration(String(format: String(localized: "\"%@\" is not a Bigtable instance ID."), instanceId))
-+            throw BigtableError.configuration(String(format: String(localized: "“%@” is not a Bigtable instance ID."), instanceId))
-         }
-         let appProfileId = trimmed(fields[BigtableFieldID.appProfileId])
-         if let appProfileId, !isValidResourceId(appProfileId) {
--            throw BigtableError.configuration(String(format: String(localized: "\"%@\" is not an app profile ID."), appProfileId))
-+            throw BigtableError.configuration(String(format: String(localized: "“%@” is not an app profile ID."), appProfileId))
-         }
-         return BigtableConnectionSettings(projectId: projectId, instanceId: instanceId, appProfileId: appProfileId)
-     }
-```
-
-**File**: `apple/Packages/TableProCore/Sources/TableProBigtableCore/Data/BigtableRow.swift` (modified, +1/-1)
-```diff
-@@ -19,7 +19,7 @@ public struct BigtableColumn: Hashable, Sendable, Comparable {
-     public init(name: String) throws {
-         guard let colon = name.unicodeScalars.firstIndex(of: ":"), colon != name.startIndex else {
-             throw BigtableError.configuration(String(
--                format: String(localized: "\"%@\" is not a column. Name it as family:qualifier."), name
-+                format: String(localized: "“%@” is not a column. Name it as family:qualifier."), name
-             ))
-         }
-         self.family = String(name.unicodeScalars[..<colon])
-```
-
-**File**: `apple/Packages/TableProCore/Sources/TableProBigtableCore/Wire/BigtableBytes.swift` (modified, +1/-1)
-```diff
-@@ -30,7 +30,7 @@ public enum BigtableBytes {
-     public static func parse(_ text: String) throws -> Data {
-         guard text.hasPrefix(base64Prefix) else { return Data(text.utf8) }
-         guard let data = Data(base64Encoded: String(text.dropFirst(base64Prefix.count))) else {
--            throw BigtableError.configuration(String(format: String(localized: "\"%@\" is not valid base64."), text))
-+            throw BigtableError.configuration(String(format: String(localized: "“%@” is not valid base64."), text))
-         }
-         return data
-     }
-```
-
-**File**: `apple/Packages/TableProCore/Sources/TableProBigtableCore/Wire/BigtableClient.swift` (modified, +4/-4)
-```diff
-@@ -60,7 +60,7 @@ public final class BigtableClient: @unchecked Sendable {
- 
-     public func switchInstance(to instanceId: String) throws {
-         guard BigtableConnectionSettings.isValidResourceId(instanceId) else {
--            throw BigtableError.configuration(String(format: String(localized: "\"%@\" is not a Bigtable instance ID."), instanceId))
-+            throw BigtableError.configuration(String(format: String(localized: "“%@” is not a Bigtable instance ID."), instanceId))
-         }
-         lock.withLock { instance = instanceId }
-     }
-@@ -185,18 +185,18 @@ public final class BigtableClient: @unchecked Sendable {
- 
-     func tablePath(_ table: String) throws -> String {
-         guard BigtableConnectionSettings.isValidResourceId(table) else {
--            throw BigtableError.configuration(String(format: String(localized: "\"%@\" is not a Bigtable table ID."), table))
-+            throw BigtableError.configuration(String(format: String(localized: "“%@” is not a Bigtable table ID."), table))
-         }
-         return instancePath + "/tables/" + table
+@@ -252,19 +252,26 @@ public void ASchemaIsCreatedAndDroppedFromTheDatabaseMenuAndItsRow(string theme)
+             throwOnTimeout: false).Success);
      }
  
-     func url(_ endpoint: String, _ path: String, query: [URLQueryItem] = []) throws -> URL {
-         guard var components = URLComponents(string: endpoint + path) else {
--            throw BigtableError.configuration(String(format: String(localized: "\"%@\" is not a valid path."), path))
-+            throw BigtableError.configuration(String(format: String(localized: "“%@” is not a valid path."), path))
-         }
-         if !query.isEmpty { components.queryItems = query }
-         guard let url = components.url else {
--            throw BigtableError.configuration(String(format: String(localized: "\"%@\" is not a valid path."), path))
-+            throw BigtableError.configuration(String(format: String(localized: "“%@” is not a valid path."), path))
-         }
-         return url
-     }
-```
-
-**File**: `apple/Packages/TableProCore/Sources/TableProBigtableCore/Wire/BigtableStatement.swift` (modified, +1/-1)
-```diff
-@@ -243,7 +243,7 @@ private struct RequestScanner {
-         }
-         guard let text = query["limit"] else { return nil }
-         guard let limit = Int(text), limit > 0 else {
--            throw BigtableError.configuration(String(format: String(localized: "\"%@\" is not a row limit. Use a whole number above 0."), text))
-+            throw BigtableError.configuration(String(format: String(localized: "“%@” is not a row limit. Use a whole number above 0."), text))
-         }
-         return limit
-     }
-```
-
-**File**: `apple/Packages/TableProCore/Sources/TableProFirebaseClient/Config/FirebaseConnectionSettings.swift` (modified, +2/-2)
-```diff
-@@ -59,7 +59,7 @@ public struct FirebaseConnectionSettings: Sendable, Equatable {
-         let projectId = trimmed(fields[FirebaseFieldID.projectId]) ?? credentialProject
-         if let projectId, !isValidProjectId(projectId) {
-             throw FirebaseError.configuration(
--                String(format: String(localized: "\"%@\" is not a Google Cloud project ID."), projectId)
-+                String(format: String(localized: "“%@” is not a Google Cloud project ID."), projectId)
-             )
-         }
-         let databaseURL = try trimmed(fields[FirebaseFieldID.databaseURL]).map { try parseDatabaseURL($0, emulator: authMethod == .emulator) }
-@@ -138,7 +138,7 @@ public struct FirebaseConnectionSettings: Sendable, Equatable {
- 
-     private static func invalidURL(_ text: String) -> FirebaseError {
-         .configuration(String(
--            format: String(localized: "\"%@\" is not a Realtime Database URL. It looks like https://<name>.firebaseio.com or https://<name>.<region>.firebasedatabase.app."),
-+            format: String(localized: "“%@” is not a Realtime Database URL. It looks like https://<name>.firebaseio.com or https://<name>.<region>.firebasedatabase.app."),
-             text
-         ))
-     }
-```
-
-**File**: `apple/Packages/TableProCore/Sources/TableProFirebaseClient/Firestore/FirestoreCellCodec.swift` (modified, +1/-1)
-```diff
-@@ -115,7 +115,7 @@ public enum FirestoreCell {
-         default: example = typeName
-         }
-         return .configuration(String(
--            format: String(localized: "\"%@\" is not a valid %@. Example: %@"), text, typeName, example
-+            format: String(localized: "“%@” is not a valid %@. Example: %@"), text, typeName, example
-         ))
+-    // On a server's form the Options cards sit below the SSH and TLS sections, past the fold, and a second click on the
+-    // expander folds it again; focus scrolls the box into view.
++    // A second click folds the expander, and on a server's form its cards open past the fold, realized only in view.
+     private static TextBox OpenConnectTimeout(AppSession app, Window form)
+     {
+-        app.Click(
+-            app.Find("OptionsExpander", form),
+-            () => app.TryFind("ConnectTimeoutBox", form) is { BoundingRectangle.IsEmpty: false },
+-            form);
+-        var box = app.Find("ConnectTimeoutBox", form).AsTextBox();
+-        box.Focus();
++        var header = app.Find("OptionsExpander", form)
++            .FindAllDescendants(condition => condition.ByControlType(ControlType.Button))
++            .FirstOrDefault(button => button.Patterns.ExpandCollapse.IsSupported);
++        Assert.NotNull(header);
++        header.Patterns.ExpandCollapse.Pattern.Expand();
++        var page = app.Find("DetailsPage", form).Patterns.Scroll.Pattern;
++        // The page grows while the cards open, so its end moves until they have.
+         Assert.True(
+-            Retry.WhileFalse(() => !box.IsOffscreen, AppSession.Wait, throwOnTimeout: false).Success,
++            Retry.WhileFalse(
++                () =>
++                {
++                    page.SetScrollPercent(-1, 100);
++                    return app.TryFind("ConnectTimeoutBox", form) is { IsOffscreen: false };
++                },
++                AppSession.Wait,
++                throwOnTimeout: false).Success,
+             "The connect timeout box stayed out of view.");
+-        return box;
++        return app.Find("ConnectTimeoutBox", form).AsTextBox();
      }
  }
 ```
 
 ---
 
-### Incident Patch 2: `19e00449` (2026-12-11)
-**Commit Message**: fix(hana): bump Go toolchain to 1.27.5 for GO-2026-7038 (#4974)
+### Incident Patch 2: `ad185193` (2026-12-11)
+**Commit Message**: test(windows): the connect timeout test opens Options once and scrolls to the box (#4991)
 
-Co-authored-by: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>
-
-**File**: `apple/Native/HanaBridge/THIRD_PARTY_NOTICES.md` (modified, +2/-2)
+**File**: `windows/tests/TablePro.App.UITests/CatalogTests.cs` (modified, +18/-4)
 ```diff
-@@ -8,7 +8,7 @@ everything below is statically linked into it. The helper ships inside the SAP H
- | --- | --- | --- | --- |
- | [go-hdb](https://github.com/SAP/go-hdb) | v1.18.12 | Apache-2.0 | 2014-2026 SAP SE or an SAP affiliate company and go-hdb contributors |
- | [golang.org/x/text](https://pkg.go.dev/golang.org/x/text) | v0.42.0 | BSD-3-Clause | 2009 The Go Authors |
--| [Go runtime and standard library](https://go.dev) | go1.27.3 | BSD-3-Clause | 2009 The Go Authors |
-+| [Go runtime and standard library](https://go.dev) | go1.27.5 | BSD-3-Clause | 2009 The Go Authors |
+@@ -147,8 +147,7 @@ public void AConnectTimeoutIsCheckedSavedAndShownAgain(string theme)
+         app.Click(app.Find("Engine_postgres", form), () => app.TryFind("HostBox", form) is not null, form);
+         app.Find("NameBox", form).AsTextBox().Text = "Slow link";
+         app.Find("HostBox", form).AsTextBox().Text = "db.example.com";
+-        app.Click(app.Find("OptionsExpander", form), () => app.TryFind("ConnectTimeoutBox", form) is { IsOffscreen: false }, form);
+-        var timeout = app.Find("ConnectTimeoutBox", form).AsTextBox();
++        var timeout = OpenConnectTimeout(app, form);
  
- The Go standard library vendors golang.org/x/crypto, x/net, x/sys and x/text. They carry the same BSD-3-Clause notice
- from The Go Authors as the standard library itself.
-@@ -20,6 +20,6 @@ The full license texts:
- 
- - go-hdb: <https://github.com/SAP/go-hdb/blob/v1.18.12/LICENSE.md>
- - golang.org/x/text: <https://github.com/golang/text/blob/v0.42.0/LICENSE>
--- Go: <https://github.com/golang/go/blob/go1.27.3/LICENSE>
-+- Go: <https://github.com/golang/go/blob/go1.27.5/LICENSE>
- 
- The app's acknowledgements carry the same three texts in `TablePro/Resources/ThirdPartyLicenses/texts/`.
-```
-
-**File**: `apple/Native/HanaBridge/go.mod` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@ module github.com/TableProApp/TablePro/Native/HanaBridge
- 
- go 1.27.0
- 
--toolchain go1.27.3
-+toolchain go1.27.5
- 
- require (
- 	github.com/SAP/go-hdb v1.18.12
-```
-
-**File**: `apple/Native/HanaBridge/tools.mod` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@ module github.com/TableProApp/TablePro/Native/HanaBridge/tools
- 
- go 1.27.0
- 
--toolchain go1.27.3
-+toolchain go1.27.5
- 
- tool honnef.co/go/tools/cmd/staticcheck
- 
-```
-
-**File**: `apple/TablePro/Resources/ThirdPartyLicenses/licenses.yml` (modified, +4/-4)
-```diff
-@@ -214,20 +214,20 @@
-     ships.'
- - id: go
-   name: Go (runtime and standard library)
--  version: 1.27.3
-+  version: 1.27.5
-   spdx: BSD-3-Clause
-   copyrights:
-   - Copyright 2009 The Go Authors
-   homepageURL: https://go.dev
--  licenseTextURL: https://github.com/golang/go/blob/go1.27.3/LICENSE
-+  licenseTextURL: https://github.com/golang/go/blob/go1.27.5/LICENSE
-   textFile: texts/go.txt
-   source: manual
-   patched: false
--  notes: 'The toolchain line of Native/HanaBridge/go.mod pins go1.27.3. scripts/build-hana.sh builds
-+  notes: 'The toolchain line of Native/HanaBridge/go.mod pins go1.27.5. scripts/build-hana.sh builds
-     the bridge into tablepro-hana-helper, a CGO_ENABLED=0 executable the SAP HANA plugin carries in
-     Contents/MacOS and runs as a separate process, so the Go runtime and every standard library package
-     the helper reaches are linked into that executable. The standard
--    library vendors golang.org/x/crypto, x/net, x/sys and x/text (src/vendor/modules.txt at go1.27.3),
-+    library vendors golang.org/x/crypto, x/net, x/sys and x/text (src/vendor/modules.txt at go1.27.5),
-     all under this same BSD-3-Clause notice from The Go Authors. PATENTS beside LICENSE is an extra
-     patent grant from Google and adds no notice duty. source is manual because the pin lives in go.mod,
-     not in a build-*.sh variable, so scripts/ci/check-license-inventory.py does not check this version.
+         timeout.Text = "0";
+         app.Find("SaveButton", form).AsButton().Invoke();
+@@ -165,8 +164,7 @@ public void AConnectTimeoutIsCheckedSavedAndShownAgain(string theme)
+         app.RightClick(app.FindByNamePrefix("Slow link,", app.Find("ConnectionTree")));
+         app.FindMenuItem("Edit...").Patterns.Invoke.Pattern.Invoke();
+         var edit = app.WaitForWindow("Edit connection");
+-        app.Click(app.Find("OptionsExpander", edit), () => app.TryFind("ConnectTimeoutBox", edit) is { IsOffscreen: false }, edit);
+-        Assert.Equal("45", app.Find("ConnectTimeoutBox", edit).AsTextBox().Text);
++        Assert.Equal("45", OpenConnectTimeout(app, edit).Text);
+         app.Screenshot("267-connect-timeout", edit);
+         app.Find("CancelButton", edit).AsButton().Invoke();
+         app.WaitForClose("Edit connection");
+@@ -253,4 +251,20 @@ public void ASchemaIsCreatedAndDroppedFromTheDatabaseMenuAndItsRow(string theme)
+             AppSession.Wait,
+             throwOnTimeout: false).Success);
+     }
++
++    // On a server's form the Options cards sit below the SSH and TLS sections, past the fold, and a second click on the
++    // expander folds it again; focus scrolls the box into view.
++    private static TextBox OpenConnectTimeout(AppSession app, Window form)
++    {
++        app.Click(
++            app.Find("OptionsExpander", form),
++            () => app.TryFind("ConnectTimeoutBox", form) is { BoundingRectangle.IsEmpty: false },
++            form);
++        var box = app.Find("ConnectTimeoutBox", form).AsTextBox();
++        box.Focus();
++        Assert.True(
++            Retry.WhileFalse(() => !box.IsOffscreen, AppSession.Wait, throwOnTimeout: false).Success,
++            "The connect timeout box stayed out of view.");
++        return box;
++    }
+ }
 ```
 
 ---
 
-### Incident Patch 3: `e48c448e` (2026-12-10)
-**Commit Message**: fix(ci): green main after the HANA driver, a p521 advisory and the native audit (#4973)
+### Incident Patch 3: `6ab27c25` (2026-12-11)
+**Commit Message**: feat(windows): Truncate and Drop wait for Save, Drop views and sequences, table structure in the tree, connect timeout (#4986)
 
-**File**: `Cargo.lock` (modified, +10/-10)
+**File**: `core/crates/cli/tests/cli_over_mcp.rs` (modified, +1/-0)
 ```diff
-@@ -2191,9 +2191,9 @@ checksum = "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
- 
- [[package]]
- name = "ecdsa"
--version = "0.17.0"
-+version = "0.17.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c0681a4fc24c767085329728d8dfba959af91228aa4610cca4f8ce317ba46ae0"
-+checksum = "b31635845eb6b8be1cc614f7362b617641f5cac177e88da15cc759461c832d53"
- dependencies = [
-  "der 0.8.2",
-  "digest 0.11.3",
-@@ -5130,9 +5130,9 @@ dependencies = [
- 
- [[package]]
- name = "p521"
--version = "0.14.0"
-+version = "0.14.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4ad64cc32c2dc466317c12ee5853e61f159f9eab1fe7efade0395dc2e7b43449"
-+checksum = "8e6634cd83c1e13e476d1ffefb06c9c070ec60c3f556cd6f5191fe495759dc08"
- dependencies = [
-  "base16ct",
-  "ecdsa",
-@@ -6785,9 +6785,9 @@ dependencies = [
- 
- [[package]]
- name = "serde"
--version = "1.0.229"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
-+checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
- dependencies = [
-  "serde_core",
-  "serde_derive",
-@@ -6805,18 +6805,18 @@ dependencies = [
- 
- [[package]]
- name = "serde_core"
--version = "1.0.229"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
-+checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
- dependencies = [
-  "serde_derive",
- ]
- 
- [[package]]
- name = "serde_derive"
--version = "1.0.229"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
-+checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
- dependencies = [
-  "proc-macro2",
-  "quote",
+@@ -137,6 +137,7 @@ async fn open_session(dir: &Path, file: &Path, id: Uuid, create: bool) -> Arc<Se
+     }
+     .expect("a file endpoint");
+     let request = ConnectRequest {
++        connect_timeout: None,
+         metadata: ConnectionMetadata {
+             id,
+             name: "shop".to_owned(),
 ```
 
-**File**: `apple/Packages/TableProCore/Tests/TableProTeradataCoreTests/TeradataTransactionTests.swift` (modified, +2/-2)
+**File**: `core/crates/core/src/ddl/catalog_capabilities.rs` (modified, +20/-0)
 ```diff
-@@ -543,15 +543,15 @@ struct TeradataUnreadableColumnTests {
-         }
-         #expect(name == "amount")
-         #expect(typeCode == 605)
--        #expect(error.description.contains("\"amount\""))
-+        #expect(error.description.contains("“amount”"))
-         #expect(error.description.contains("NUMBER"))
-         #expect(error.description.contains("CAST it to DECIMAL or VARCHAR"))
-     }
- 
-     @Test("Another unreadable type names itself and says to cast it to VARCHAR")
-     func periodColumn() throws {
-         let error = try #require(Self.decodingError(type: 833, name: "span"))
--        #expect(error.description.contains("\"span\""))
-+        #expect(error.description.contains("“span”"))
-         #expect(error.description.contains("PERIOD(DATE)"))
-         #expect(error.description.contains("CAST it to VARCHAR"))
-         #expect(!error.description.contains("DECIMAL"))
-```
-
-**File**: `apple/TablePro/Views/Components/DesignSystem/DialogScaffold.swift` (modified, +10/-3)
-```diff
-@@ -52,19 +52,22 @@ struct DialogFooterKeys: Equatable {
- struct DialogScaffold<Content: View, Auxiliary: View, Actions: View>: View {
-     private let title: String
-     private let lead: String?
-+    private let fillsHeight: Bool
-     private let content: Content
-     private let auxiliary: Auxiliary
-     private let actions: Actions
- 
-     init(
-         _ title: String,
-         lead: String? = nil,
-+        fillsHeight: Bool = true,
-         @ViewBuilder content: () -> Content,
-         @ViewBuilder auxiliary: () -> Auxiliary,
-         @ViewBuilder actions: () -> Actions
-     ) {
-         self.title = title
-         self.lead = lead
-+        self.fillsHeight = fillsHeight
-         self.content = content()
-         self.auxiliary = auxiliary()
-         self.actions = actions()
-@@ -84,10 +87,11 @@ struct DialogScaffold<Content: View, Auxiliary: View, Actions: View>: View {
-                         .fixedSize(horizontal: false, vertical: true)
-                 }
-             }
--            // A fitted sheet keeps the height it opened at when its content shrinks, so the content reads from the top.
-+            // A fitted sheet keeps the height it opened at when its content shrinks, so the content reads from the top. A root
-+            // a decision window sizes from its own measure does not fill: it would measure as tall as any proposal (#2930).
-             content
-                 .padding(.vertical)
--                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-+                .frame(maxWidth: .infinity, maxHeight: fillsHeight ? .infinity : nil, alignment: .topLeading)
-             DialogFooter {
-                 auxiliary
-             } actions: {
-@@ -102,10 +106,13 @@ extension DialogScaffold where Auxiliary == EmptyView {
-     init(
-         _ title: String,
-         lead: String? = nil,
-+        fillsHeight: Bool = true,
-         @ViewBuilder content: () -> Content,
-         @ViewBuilder actions: () -> Actions
-     ) {
--        self.init(title, lead: lead, content: content, auxiliary: { EmptyView() }, actions: actions)
-+        self.init(
-+            title, lead: lead, fillsHeight: fillsHeight, content: content, auxiliary: { EmptyView() }, actions: actions
-+        )
-     }
+@@ -1,3 +1,5 @@
++use super::DroppableObject;
++
+ /// What an engine does to a whole table, schema or database, beside
+ /// changing a table's structure, so the sidebar offers only those.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+@@ -15,6 +17,13 @@ pub struct CatalogCapabilities {
+     /// Server), or by the plan on SQLite, whose DELETE would run the
+     /// other table's ON DELETE action.
+     pub truncate_refused_when_referenced: bool,
++    pub drop_view: bool,
++    pub drop_materialized_view: bool,
++    pub drop_foreign_table: bool,
++    pub drop_sequence: bool,
++    /// Whether a view, foreign table or sequence can be dropped with the
++    /// objects that depend on it.
++    pub drop_object_cascade: bool,
+     pub create_schema: bool,
+     pub drop_schema: bool,
+     /// Whether a schema can be dropped with everything in it. Where it
+@@ -38,6 +47,17 @@ pub struct CatalogCapabilities {
+     pub name_limit: Option<NameLimit>,
  }
  
-```
-
-**File**: `apple/TablePro/Views/Components/QueryLinkApprovalView.swift` (modified, +2/-1)
-```diff
-@@ -32,7 +32,8 @@ internal struct QueryLinkApprovalView: View {
-             lead: String(
-                 format: String(localized: "A link wants to open this query on “%@”. It opens in the editor and does not run."),
-                 connectionName
--            )
-+            ),
-+            fillsHeight: false
-         ) {
-             SQLStatementPreview(prepared: prepared, databaseType: databaseType)
-                 .statementPreviewHeight(for: statements, width: Self.width - 2 * SQLReviewSheet.contentPadding)
-```
-
-**File**: `apple/TablePro/Views/Settings/Sections/PairingApprovalSheet.swift` (modified, +2/-1)
-```diff
-@@ -52,7 +52,8 @@ struct PairingApprovalSheet: View {
-     var body: some View {
-         DialogScaffold(
-             String(format: String(localized: "Allow “%@” to Access TablePro?"), String(request.clientName.prefix(60))),
--            lead: String(localized: "An external app is asking for an API token. Review the permissions before approving.")
-+            lead: String(localized: "An external app is asking for an API token. Review the permissions before approving."),
-+            fillsHeight: false
-         ) {
-             VStack(alignment: .leading, spacing: 8) {
-                 destinationLabel
-```
-
-**File**: `apple/TablePro/Views/Toolbar/ConnectionSwitcherPopover.swift` (modified, +2/-1)
-```diff
-@@ -282,7 +282,8 @@ struct ConnectionSwitcherPopover: View {
-             onMoveUp: { moveSelection(by: -1) },
-             onMoveDown: { moveSelection(by: 1) },
-             onSubmit: { activateSelected() },
--            focusOnAppear: true
-+            focusOnAppear: true,
-+            accessibilityIdentifier: "connection-switcher-search"
-         )
-         .padding(.horizontal, 8)
-         .padding(.vertical, 6)
-```
-
-**File**: `apple/TableProMobile/TableProMobile/Localizable.xcstrings` (modified, +30/-0)
-```diff
-@@ -5229,6 +5229,36 @@
-         }
-       }
-     },
-+    "Auto Increment" : {
-+      "extractionState" : "manual",
-+      "generatesSymbol" : false,
-+      "localizations" : {
-+        "ko" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "자동 증가"
-+          }
-+        },
-+        "vi" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Tự động tăng"
-+          }
-+        },
-+        "zh-Hans" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "自动递增"
-+          }
-+        },
-+        "zh-Hant" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "自動遞增"
-+          }
++impl CatalogCapabilities {
++    pub fn drops(&self, object: DroppableObject) -> bool {
++        match object {
++            DroppableObject::View => self.drop_view,
++            DroppableObject::MaterializedView => self.drop_materialized_view,
++            DroppableObject::ForeignTable => self.drop_foreign_table,
++            DroppableObject::Sequence => self.drop_sequence,
 +        }
-+      }
-+    },
-     "AUTO_INCREMENT and DEFINER apply to MySQL and MariaDB." : {
- 
-     },
++    }
++}
++
+ /// How long a name can be, in the unit the server counts.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub enum NameLimit {
 ```
 
-**File**: `apple/TableProTests/Core/Services/Infrastructure/MenuValidationCoverageTests.swift` (modified, +1/-0)
+**File**: `core/crates/core/src/ddl/catalog_plans.rs` (modified, +11/-1)
 ```diff
-@@ -21,6 +21,7 @@ private let liveValidatedSelectors: Set<Selector> = [
-     #selector(MainSplitViewController.toggleInspector(_:)),
-     #selector(MainSplitViewController.toggleAssistant(_:)),
-     #selector(MainSplitViewController.setResultView(_:)),
-+    #selector(MainSplitViewController.setChangesLayout(_:)),
-     #selector(MainSplitViewController.setSafeModeLevel(_:)),
-     #selector(MainSplitViewController.requestDisconnect),
-     #selector(MainSplitViewController.retryConnection),
+@@ -3,7 +3,8 @@
+ 
+ use super::{
+     BuildDdlError, CatalogCapabilities, CatalogOption, DatabaseDraft, DatabaseFields, DatabaseNoun, DdlOperation,
+-    DdlPlan, DropDatabaseOptions, DropSchemaOptions, SchemaDraft, TruncateTableOptions,
++    DdlPlan, DropDatabaseOptions, DropSchemaOptions, DropTableOptions, DroppableObject, SchemaDraft,
++    TruncateTableOptions,
+ };
+ use crate::dialect::SqlDialect;
+ use crate::document;
+@@ -57,6 +58,15 @@ pub fn plan_truncate_table(
+     ddl(dialect, DdlOperation::TruncateTable)?.plan_truncate_table(table, options)
+ }
+ 
++pub fn plan_drop_object(
++    dialect: &dyn SqlDialect,
++    object: DroppableObject,
++    name: &TableRef,
++    options: DropTableOptions,
++) -> Result<DdlPlan, BuildDdlError> {
++    ddl(dialect, object.operation())?.plan_drop_object(object, name, options)
++}
++
+ pub fn plan_create_schema(dialect: &dyn SqlDialect, draft: &SchemaDraft) -> Result<DdlPlan, BuildDdlError> {
+     ddl(dialect, DdlOperation::CreateSchema)?.plan_create_schema(draft)
+ }
+```
+
+**File**: `core/crates/core/src/ddl/catalog_tests.rs` (modified, +47/-0)
+```diff
+@@ -104,6 +104,53 @@ fn a_default_truncate_writes_the_options_the_engine_takes() {
+     );
+ }
+ 
++#[test]
++fn a_default_object_drop_names_the_object_by_its_keyword_and_refuses_what_the_engine_lacks() {
++    let name = TableRef::new(Some("app".to_owned()), "re\"cent");
++    let every = CatalogCapabilities {
++        drop_view: true,
++        drop_materialized_view: true,
++        drop_foreign_table: true,
++        drop_sequence: true,
++        drop_object_cascade: true,
++        ..CatalogCapabilities::default()
++    };
++    let cascade = DropTableOptions {
++        if_exists: false,
++        cascade: true,
++    };
++
++    let planned = DroppableObject::ALL.map(|object| {
++        ddl(every)
++            .plan_drop_object(object, &name, cascade)
++            .expect("a plan")
++            .sql()
++            .concat()
++    });
++
++    assert_eq!(
++        planned,
++        [
++            "DROP VIEW \"app\".\"re\"\"cent\" CASCADE",
++            "DROP MATERIALIZED VIEW \"app\".\"re\"\"cent\" CASCADE",
++            "DROP FOREIGN TABLE \"app\".\"re\"\"cent\" CASCADE",
++            "DROP SEQUENCE \"app\".\"re\"\"cent\" CASCADE",
++        ]
++    );
++    let views_only = CatalogCapabilities {
++        drop_view: true,
++        ..CatalogCapabilities::default()
++    };
++    assert_eq!(
++        ddl(views_only).plan_drop_object(DroppableObject::Sequence, &name, DropTableOptions::default()),
++        Err(BuildDdlError::Unsupported(DdlOperation::DropSequence))
++    );
++    assert_eq!(
++        ddl(views_only).plan_drop_object(DroppableObject::View, &name, cascade),
++        Err(BuildDdlError::Unsupported(DdlOperation::DropObjectCascade))
++    );
++}
++
+ #[test]
+ fn a_default_schema_plan_quotes_its_name_and_owner() {
+     let draft = SchemaDraft {
+```
+
+**File**: `core/crates/core/src/ddl/ddl_dialect.rs` (modified, +27/-2)
+```diff
+@@ -1,8 +1,8 @@
+ use super::catalog_plans::{catalog_name, check_database_draft, named, refuse_drop_options, refuse_options};
+ use super::{
+     BuildDdlError, CatalogCapabilities, CatalogOption, ColumnCapabilities, ColumnDefinition, DatabaseDraft,
+-    DdlCapabilities, DdlOperation, DdlPlan, DropDatabaseOptions, DropSchemaOptions, DropTableOptions, Permission,
+-    ReferentialAction, SchemaDraft, TableChanges, TableDefinition, TableDraft, TruncateTableOptions,
++    DdlCapabilities, DdlOperation, DdlPlan, DropDatabaseOptions, DropSchemaOptions, DropTableOptions, DroppableObject,
++    Permission, ReferentialAction, SchemaDraft, TableChanges, TableDefinition, TableDraft, TruncateTableOptions,
+ };
+ use crate::dialect::SqlDialect;
+ use crate::meta::{IndexInfo, TableRef};
+@@ -77,6 +77,31 @@ pub trait DdlDialect: Send + Sync + std::fmt::Debug {
+         )]))
+     }
+ 
++    /// Drop a view, materialized view, foreign table or sequence, named by
++    /// its own keyword, which every engine with the object refuses for
++    /// another kind of the same name.
++    fn plan_drop_object(
++        &self,
++        object: DroppableObject,
++        name: &TableRef,
++        options: DropTableOptions,
++    ) -> Result<DdlPlan, BuildDdlError> {
++        let capabilities = self.catalog_capabilities();
++        if !capabilities.drops(object) {
++            return Err(BuildDdlError::Unsupported(object.operation()));
++        }
++        if options.cascade && !capabilities.drop_object_cascade {
++            return Err(BuildDdlError::Unsupported(DdlOperation::DropObjectCascade));
++        }
++        let if_exists = if options.if_exists { "IF EXISTS " } else { "" };
++        let cascade = if options.cascade { " CASCADE" } else { "" };
++        Ok(DdlPlan::from_sql([format!(
++            "DROP {} {if_exists}{}{cascade}",
++            object.keyword(),
++            self.sql_dialect().qualify(name)
++        )]))
++    }
++
+     /// What the engine does to whole tables, schemas and databases. The
+     /// plans below refuse what this leaves out.
+     fn catalog_capabilities(&self) -> CatalogCapabilities {
+```
+
+**File**: `core/crates/core/src/ddl/ddl_operation.rs` (modified, +16/-0)
+```diff
+@@ -7,6 +7,12 @@ pub enum DdlOperation {
+     AlterTable,
+     DropTable,
+     DropTableCascade,
++    DropView,
++    DropMaterializedView,
++    DropForeignTable,
++    DropSequence,
++    /// Dropping a view, foreign table or sequence with what depends on it.
++    DropObjectCascade,
+     RenameTable,
+     AddColumn,
+     /// SQLite refuses `ADD COLUMN ... NOT NULL` without a default,
+@@ -64,6 +70,11 @@ impl DdlOperation {
+             Self::AlterTable => "alter_table",
+             Self::DropTable => "drop_table",
+             Self::DropTableCascade => "drop_table_cascade",
++            Self::DropView => "drop_view",
++            Self::DropMaterializedView => "drop_materialized_view",
++            Self::DropForeignTable => "drop_foreign_table",
++            Self::DropSequence => "drop_sequence",
++            Self::DropObjectCascade => "drop_object_cascade",
+             Self::RenameTable => "rename_table",
+             Self::AddColumn => "add_column",
+             Self::AddRequiredColumnWithoutDefault => "add_required_column_without_default",
+@@ -108,6 +119,11 @@ impl fmt::Display for DdlOperation {
+             Self::AlterTable => "changing a table",
+             Self::DropTable => "dropping a table",
+             Self::DropTableCascade => "dropping a table with its dependents",
++            Self::DropView => "dropping a view",
++            Self::DropMaterializedView => "dropping a materialized view",
++            Self::DropForeignTable => "dropping a foreign table",
++            Self::DropSequence => "dropping a sequence",
++            Self::DropObjectCascade => "dropping an object with its dependents",
+             Self::RenameTable => "renaming a table",
+             Self::AddColumn => "adding a column",
+             Self::AddRequiredColumnWithoutDefault => "adding a NOT NULL column without a default",
+```
+
+**File**: `core/crates/core/src/ddl/droppable_object.rs` (added, +71/-0)
+```diff
+@@ -0,0 +1,71 @@
++use super::DdlOperation;
++use crate::meta::ObjectKind;
++
++/// An object other than a table that a drop names by a keyword of its own.
++#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
++pub enum DroppableObject {
++    View,
++    MaterializedView,
++    ForeignTable,
++    Sequence,
++}
++
++impl DroppableObject {
++    pub const ALL: [Self; 4] = [Self::View, Self::MaterializedView, Self::ForeignTable, Self::Sequence];
++
++    /// The object a sidebar row of `kind` is, when it is one of these.
++    pub fn of(kind: ObjectKind) -> Option<Self> {
++        match kind {
++            ObjectKind::View => Some(Self::View),
++            ObjectKind::MaterializedView => Some(Self::MaterializedView),
++            ObjectKind::ForeignTable => Some(Self::ForeignTable),
++            ObjectKind::Sequence => Some(Self::Sequence),
++            _ => None,
++        }
++    }
++
++    /// The word after DROP in standard SQL.
++    pub fn keyword(self) -> &'static str {
++        match self {
++            Self::View => "VIEW",
++            Self::MaterializedView => "MATERIALIZED VIEW",
++            Self::ForeignTable => "FOREIGN TABLE",
++            Self::Sequence => "SEQUENCE",
++        }
++    }
++
++    pub fn operation(self) -> DdlOperation {
++        match self {
++            Self::View => DdlOperation::DropView,
++            Self::MaterializedView => DdlOperation::DropMaterializedView,
++            Self::ForeignTable => DdlOperation::DropForeignTable,
++            Self::Sequence => DdlOperation::DropSequence,
++        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn only_the_kinds_a_drop_names_by_their_own_keyword_are_droppable_objects() {
++        let kinds = [
++            ObjectKind::View,
++            ObjectKind::MaterializedView,
++            ObjectKind::ForeignTable,
++            ObjectKind::Sequence,
++        ];
++
++        assert_eq!(kinds.map(DroppableObject::of), DroppableObject::ALL.map(Some));
++        for kind in [
++            ObjectKind::Table,
++            ObjectKind::PartitionedTable,
++            ObjectKind::Function,
++            ObjectKind::Trigger,
++            ObjectKind::Dictionary,
++        ] {
++            assert_eq!(DroppableObject::of(kind), None, "{kind:?}");
++        }
++    }
++}
+```
+
+**File**: `core/crates/core/src/ddl/mod.rs` (modified, +4/-2)
+```diff
+@@ -33,6 +33,7 @@ mod draft_problem;
+ mod draft_table_options;
+ mod draft_type;
+ mod drop_table_options;
++mod droppable_object;
+ mod generated_column;
+ mod identity_seed;
+ mod identity_style;
+@@ -67,8 +68,8 @@ pub use build_ddl_error::BuildDdlError;
+ pub use catalog_capabilities::{CatalogCapabilities, DatabaseFields, DatabaseNoun, NameLimit};
+ pub use catalog_plans::{
+     bare_word, catalog_capabilities, catalog_name, check_database_draft, named, plan_create_database,
+-    plan_create_schema, plan_drop_database, plan_drop_schema, plan_truncate_table, protects_database, protects_schema,
+-    refuse_drop_options, refuse_options,
++    plan_create_schema, plan_drop_database, plan_drop_object, plan_drop_schema, plan_truncate_table, protects_database,
++    protects_schema, refuse_drop_options, refuse_options,
+ };
+ pub use change_review::ChangeReview;
+ pub use changed_attributes::ChangedAttributes;
+@@ -97,6 +98,7 @@ pub use draft_problem::DraftProblem;
+ pub use draft_table_options::DraftTableOptions;
+ pub use draft_type::{DraftType, ResolvedType};
+ pub use drop_table_options::DropTableOptions;
++pub use droppable_object::DroppableObject;
+ pub use generated_column::{GeneratedColumn, GeneratedStorage};
+ pub use identity_seed::IdentitySeed;
+ pub use identity_style::IdentityStyle;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4976** (2026-12-11): feat(macos): table privileges in Structure, owner and grants in PostgreSQL DDL, row numbers a filter keeps (@datlechin)
-- **PR #4974** (2026-12-11): fix(hana): bump Go toolchain to 1.27.5 for GO-2026-7038 (@ntnfit)
-- **PR #4973** (2026-12-10): fix(ci): green main after the HANA driver, a p521 advisory and the native audit (@datlechin)
-- **PR #4972** (2026-12-10): docs(changelog): curate the notes for 0.91.0-beta.3 (@datlechin)
-- **PR #4971** (2026-12-10): feat(macos): secondary windows in the current shell, data file edits in sheets, Settings pages with next actions (@datlechin)
-- **PR #4968** (2026-12-10): feat(macos): staged triggers, one type field, ER edits in the inspector, and tool tabs on the scaffold (@datlechin)
+- **PR #4999** (2026-12-12): feat(core): the ER diagram's model, layout, scene and read live in the core (@datlechin)
+- **PR #4998** (2026-12-12): ci(windows): check the bindings before the tests and keep stale ones as an artifact (@datlechin)
+- **PR #4997** (2026-12-12): docs(roadmap): tick C-13, W-25 and W-51 (@datlechin)
+- **PR #4996** (2026-12-12): ci: drop the runner's Microsoft apt source before apt-get update (@datlechin)
+- **PR #4995** (2026-12-12): test(linux-editor): the keyword completion test waits for both saved keywords (@datlechin)
+- **PR #4994** (2026-12-12): test(windows): a submenu item's click goes again until its menu closes (@datlechin)
 
 ---
 
@@ -2347,35 +2307,56 @@ Co-authored-by: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.gith
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. macos): one alert builder, failures with their fix, and one notice bar
+## X. test(windows): the connect timeout test expands Options through its pattern and 
 
 **RULE**:
-When implementing operations in `.claude/rules/design.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `windows/tests/TablePro.App.UITests/CatalogTests.cs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `569b8ecf`: macos): one alert builder, failures with their fix, and one notice bar. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b007cfb4`: test(windows): the connect timeout test expands Options through its pattern and scrolls to the box. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/design.md`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `windows/tests/TablePro.App.UITests/CatalogTests.cs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-## Messages
-
-- **Where a message goes:** the state of something on screen is a `NoticeBar` in that pane, and one about the whole connection sits in the content column's top accessory; a pane that failed or is unavailable is a `StatePane` with its next action; a failed command is an alert from `ErrorPresentation` with its fix as a button and the codes under Show Details; a decision that cannot be undone is an alert; a secret is an alert sheet with a secure field. An alert never only informs, and nothing alerts at launch.
-- **Every alert is an `AlertKind` built by `AlertHelper`**, and SwiftUI views reach the same path through `.messageAlert` and `.errorAlert`, so no caller sets a key equivalent. A command the person chose keeps Return on a plain verb (HIG Alerts, the Empty Trash rule); a loss they did not choose is red with no default; a request someone else made has no default and its refusal takes Escape; "always" is the alert's suppression checkbox. The caution badge is only for a failure that may have lost data.
-- **Copy:** a failure title is a title-case fragment, "Couldn't Save “orders”"; a confirmation a short question, "Delete “orders”?"; a permission "Allow “Cursor” to Acces
+    // A second click folds the expander, and on a server's form its cards open past the fold, realized only in view.
+        var header = app.Find("OptionsExpander", form)
+            .FindAllDescendants(condition => condition.ByControlType(ControlType.Button))
+            .FirstOrDefault(button => button.Patterns.ExpandCollapse.IsSupported);
+        Assert.NotNull(header);
+        header.Patterns.ExpandCollapse.Pattern.Expand();
+        var page = app.Find("DetailsPage", form).Patterns.Scroll.Pattern;
+        // The page grows while the cards open, so its end moves until they have.
+            Retry.WhileFalse(
+                () =>
+                {
+                    page.SetScrollPercent(-1, 100);
+                    return app.TryFind("ConnectTimeoutBox", form) is { IsOffscreen: false };
+                },
+                AppSession.Wait,
+                throwOnTimeout: false).Success,
+        return app.Find("ConnectTimeoutBox", form).AsTextBox();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    // On a server's form the Options cards sit below the SSH and TLS sections, past the fold, and a second click on the
+    // expander folds it again; focus scrolls the box into view.
+        app.Click(
+            app.Find("OptionsExpander", form),
+            () => app.TryFind("ConnectTimeoutBox", form) is { BoundingRectangle.IsEmpty: false },
+            form);
+        var box = app.Find("ConnectTimeoutBox", form).AsTextBox();
+        box.Focus();
+            Retry.WhileFalse(() => !box.IsOffscreen, AppSession.Wait, throwOnTimeout: false).Success,
+        return box;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `569b8ecf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b007cfb4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

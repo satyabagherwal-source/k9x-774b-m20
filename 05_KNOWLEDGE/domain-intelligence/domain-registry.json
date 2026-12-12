@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T19:41:42.651Z",
-  "total_records": 3937,
+  "last_updated": "2026-12-12T19:55:54.695Z",
+  "total_records": 3939,
   "domains": {
     "A": {
       "total": 40,
@@ -3536,7 +3536,7 @@
       ]
     },
     "J": {
-      "total": 77,
+      "total": 78,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -3614,11 +3614,12 @@
         "domain_intelligence-search-distribution-intelligence-kuberwastaken-claurst-learnings-core-invariants",
         "domain_intelligence-search-distribution-intelligence-meshery-meshery-core-invariants",
         "domain_intelligence-search-distribution-intelligence-meshery-meshery-learnings-core-invariants",
-        "domain_intelligence-search-distribution-intelligence-zvec-ai-zvec-grep-core-invariants"
+        "domain_intelligence-search-distribution-intelligence-zvec-ai-zvec-grep-core-invariants",
+        "DOM-J-15A7379C"
       ]
     },
     "K": {
-      "total": 310,
+      "total": 311,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3929,7 +3930,8 @@
         "DOM-K-2FD2CE74",
         "DOM-K-5B819E5C",
         "domain_intelligence-quality-verification-intelligence-sc117-qwen3-8-flash-next-gsq-rco-abliterated-g",
-        "domain_intelligence-quality-verification-intelligence-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterate"
+        "domain_intelligence-quality-verification-intelligence-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterate",
+        "DOM-K-2421B851"
       ]
     },
     "L": {
@@ -23333,8 +23335,8 @@
       "title": "Architecture Intelligence: TableProApp/TablePro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tableproapp-tablepro-architecture-intelligence-tableproapp-tablepro-core-invaria.md",
       "repository": "TableProApp/TablePro",
-      "content_hash": "b3d8b762097306ac1adf883d4b622029b1910cf38e42df91ea11a887263e0256",
-      "created_at": "2026-12-11T04:05:18.763Z"
+      "content_hash": "bf5a3d4b20bbf60e844a98aac20f4a6a61e17ea48cc9daab583e58142a29b8fc",
+      "created_at": "2026-12-12T19:54:19.880Z"
     },
     "DOM-D-3B7C0B67": {
       "record_id": "DOM-D-3B7C0B67",
@@ -23393,8 +23395,8 @@
       "title": "Architecture Intelligence: tableproapp-tablepro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tableproapp-tablepro-learnings-architecture-intelligence-tableproapp-tablepro-le.md",
       "repository": "tableproapp-tablepro-learnings",
-      "content_hash": "c8ed8c5dcb5b6cff76f0e63bd80bcc17f576234e625eb93e8ba28905b3cb11b0",
-      "created_at": "2026-12-11T04:05:33.137Z"
+      "content_hash": "00a193371590a6aead32cb52541027211b1c8a883b924d3e7cea73c57bf95a1c",
+      "created_at": "2026-12-12T19:55:54.695Z"
     },
     "domain_intelligence-technical-construction-intelligence-jarvis322-macos-sysdata-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jarvis322-macos-sysdata-core-invariants",
@@ -35736,8 +35738,8 @@
       "title": "Search & Distribution Intelligence: MelnixDev/seo-crawl-audit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-melnixdev-seo-crawl-audit-search-distribution-intelligence-melnixdev-seo-crawl-a.md",
       "repository": "MelnixDev/seo-crawl-audit",
-      "content_hash": "4e2cd4c4468ecee39e999dd5194c05bdc9991d5e94957ca016ebf814aa02fe2e",
-      "created_at": "2026-12-06T13:26:18.157Z"
+      "content_hash": "66e65104ba01516a9a70b4761ffebdca4e360cb7b84c91bc46169151ee491477",
+      "created_at": "2026-12-12T19:54:15.269Z"
     },
     "domain_intelligence-architecture-intelligence-siteline-swiftui-introspect-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-siteline-swiftui-introspect-core-invariants",
@@ -35754,8 +35756,8 @@
       "title": "Search & Distribution Intelligence: melnixdev-seo-crawl-audit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-melnixdev-seo-crawl-audit-learnings-search-distribution-intelligence-melnixdev-s.md",
       "repository": "melnixdev-seo-crawl-audit-learnings",
-      "content_hash": "da2228d4a66d64503f0770d08d25a858b70c991638955366769910fa40eaa886",
-      "created_at": "2026-12-06T13:26:59.107Z"
+      "content_hash": "acb879591336b42d60891ddeb846249bec2d8646b4eb7b0a4ce9be48f7a068e2",
+      "created_at": "2026-12-12T19:55:08.916Z"
     },
     "domain_intelligence-architecture-intelligence-siteline-swiftui-introspect-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-siteline-swiftui-introspect-learnings-core-invariants",
@@ -40978,8 +40980,8 @@
       "title": "Technical Construction Intelligence: apache/maka Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-technical-construction-intelligence-apache-maka-core-invariants.md",
       "repository": "apache/maka",
-      "content_hash": "552ed0ff08ce4a4859ee500f292fd0080d6b9e1a7d0bc82c919daa26cda46d11",
-      "created_at": "2026-12-10T11:44:54.664Z"
+      "content_hash": "b9f34fbda866b18bdfeec3675ed049c561978c85183b3b41b4c991cecf3c944a",
+      "created_at": "2026-12-12T19:54:13.654Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants",
@@ -40987,8 +40989,8 @@
       "title": "Technical Construction Intelligence: apache-maka-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-learnings-technical-construction-intelligence-apache-maka-learnings-.md",
       "repository": "apache-maka-learnings",
-      "content_hash": "2eb924e2f40c2060f9a8a57e34d117ef020318d3bf0b9d598231ceac93f9de8e",
-      "created_at": "2026-12-10T11:45:13.644Z"
+      "content_hash": "9db1229afc6836930b6dacfbafe1114a22ae7f65e247a860581d5b3b532b5b6e",
+      "created_at": "2026-12-12T19:54:24.362Z"
     },
     "domain_intelligence-content-information-intelligence-meshery-meshery-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-meshery-meshery-core-invariants",
@@ -69449,6 +69451,96 @@
       "repository": "shayanabbas1-dbdelve-learnings",
       "content_hash": "1ab6dbeebec34df79e8c040cd9940cf2442ad310e86c8fd9e1c08c1a31360c3c",
       "created_at": "2026-12-12T18:40:25.313Z"
+    },
+    "DOM-J-15A7379C": {
+      "record_id": "DOM-J-15A7379C",
+      "domain_letter": "J",
+      "domain_id": "search_distribution",
+      "domain_name": "Search & Distribution Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        },
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "Refresh SEO Crawl Audit 0.25.0 screenshots and demo",
+      "content": "When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MelnixDev/seo-crawl-audit. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "aa85689896630591f823d7263bb5899fc23d632415c78de92b1bcb4288b9b1a6",
+      "summary": "Prevents defects observed in production commit `2b08f4c7`: Refresh SEO Crawl Audit 0.25.0 screenshots and demo. Unvalidated execution paths  -> When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurr",
+      "provenance": {
+        "source_uri": "project://melnixdev-seo-crawl-audit/melnixdev-seo-crawl-audit-learnings.md",
+        "source_version": "2b08f4c7",
+        "observed_at": "2026-12-12T19:54:13.210Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (melnixdev-seo-crawl-audit)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of melnixdev-seo-crawl-audit"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G",
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.63,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-12T19:55:02.674Z"
+    },
+    "DOM-K-2421B851": {
+      "record_id": "DOM-K-2421B851",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "test(windows): the connect timeout test expands Options through its pattern and",
+      "content": "When implementing operations in `windows/tests/TablePro.App.UITests/CatalogTests.cs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "7a6345ecf0aa0c48d4df6fd2048b07f439a9c09a484952e26f1a0fb4b2f7c149",
+      "summary": "Prevents defects observed in production commit `b007cfb4`: test(windows): the connect timeout test expands Options through its pattern and s -> When implementing operations in `windows/tests/TablePro.App.UITests/CatalogTests.cs`, engineers MUST enforce rigorous boundary validation, s",
+      "provenance": {
+        "source_uri": "project://tableproapp-tablepro/tableproapp-tablepro-learnings.md",
+        "source_version": "c6585bfc",
+        "observed_at": "2026-12-12T19:54:17.036Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tableproapp-tablepro)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of tableproapp-tablepro"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.64,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-12T19:55:53.414Z"
     }
   }
 }

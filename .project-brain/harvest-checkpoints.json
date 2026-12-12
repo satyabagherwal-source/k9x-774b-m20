@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T19:41:31.916Z",
+  "last_updated": "2026-12-12T19:54:19.050Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2781,14 +2781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-melnixdev-seo-crawl-audit",
-      "content_hash": "d50d02b72ddb6f1d436a2481ab11e6dcf22fbf2d90a088cf7d5ef5c98464ee30",
-      "verified_at": "2026-12-06T13:26:17.644Z",
+      "content_hash": "98a54c713591763f08dd3351c1dca62ace839362f76d26bc2eeb6b423bf173e0",
+      "verified_at": "2026-12-12T19:54:14.413Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T13:26:17.644Z"
+      "last_updated": "2026-12-12T19:54:14.413Z"
     },
     "ISTIFANO/seo-auditor": {
       "repository": "ISTIFANO/seo-auditor",
@@ -12096,14 +12096,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tableproapp-tablepro",
-      "content_hash": "fc1390ce45413e59c5ef8721ae6cca2eedb2b32c54728c56392038cc6f82c214",
-      "verified_at": "2026-12-11T04:05:18.069Z",
+      "content_hash": "55f9e49bc33e678962cf927d03d2cceff01359dc35ef588e4aea60eae5ef4c88",
+      "verified_at": "2026-12-12T19:54:19.049Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T04:05:18.069Z"
+      "last_updated": "2026-12-12T19:54:19.049Z"
     },
     "twostraws/ControlRoom": {
       "repository": "twostraws/ControlRoom",
@@ -19866,14 +19866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-maka",
-      "content_hash": "3a998484b16fa383fbdd7899862db3ee333b1b7e1a277f9edded91e5524f1cd8",
-      "verified_at": "2026-12-10T11:44:54.086Z",
+      "content_hash": "bdade2931ed3ca2907fb67dcb6f6870383194a85f71cb28d232c647283f7a26e",
+      "verified_at": "2026-12-12T19:54:12.723Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T11:44:54.086Z"
+      "last_updated": "2026-12-12T19:54:12.723Z"
     },
     "Lakonik/pi-H3": {
       "repository": "Lakonik/pi-H3",
