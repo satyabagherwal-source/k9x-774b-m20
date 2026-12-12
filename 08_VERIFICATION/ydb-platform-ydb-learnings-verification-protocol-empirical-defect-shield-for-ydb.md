@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T03:44:57.757Z",
+  "timestamp": "2026-12-12T06:20:24.793Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ydb-platform-ydb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ydb-platform-ydb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T03:44:57.757Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T06:20:24.793Z`  
 > **Learning ID**: `LEARN-EVO-ydb-platform-ydb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source**: github ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
-> **Source Version**: `f30e4cd2`  
+> **Source Version**: `a0e48098`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T03:44:49.569Z  
+> **Timestamp**: 2026-12-12T06:20:17.802Z  
 > **Learning ID**: `learn-github-ydb-platform-ydb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T03:44:49.564Z  
+> **Harvest Timestamp**: 2026-12-12T06:20:17.797Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: YDB is an open source Distributed SQL Database that combines high availability and scalability with strong consistency and ACID transactions
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4793 stars
+- **Stars / Engagement**: 4798 stars
 
 ---
 
@@ -2090,569 +2090,727 @@ impl Remappable for noncontiguous::NFA {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `027c9f73` (2026-12-09)
-**Commit Message**: Fix security config race in gRPC request-check tests (#62202)
+### Incident Patch 1: `45edc6bb` (2026-12-11)
+**Commit Message**: Fix MLP FIFO read crash on a delayed message at the head of a group (#62846)
 
-**File**: `ydb/core/grpc_services/grpc_request_check_actor_ut/grpc_request_check_actor_ut.cpp` (modified, +1/-1)
+Co-authored-by: Cursor <[REDACTED_EMAIL]>
+
+**File**: `ydb/core/persqueue/pqtablet/partition/mlp/mlp_consumer.cpp` (modified, +2/-2)
 ```diff
-@@ -45,7 +45,7 @@ struct TTestSetup {
-     static const THashSet<TString> ClusterPermissions;
+@@ -873,6 +873,8 @@ void TConsumerActor::ProcessEventQueue() {
+     UpdateExternalLockedMessageGroupsIdRequestsQueue.clear();
  
-     TTestSetup(const TString& userSid, const TString& dbPath, const std::vector<std::pair<TString, TString>>& userAttributes,
--        bool useRealThreads = true)
-+        bool useRealThreads = false)
-         : KikimrPort(PortManager.GetPort(2134))
-         , AccessServiceEndpoint("localhost:" + ToString(PortManager.GetPort(4284)))
-         , Server(std::make_unique<TServer>(GetSettings(useRealThreads)))
+     Storage->ProccessDeadlines();
++    // remove messages expired by retention so that a FIFO group whose first live message is delayed is not readable
++    Storage->Compact();
+     LOG_T(
+         "Dump NPQLOGPREFIX, afterDeadlinesDump",
+         {"afterDeadlinesDump", Storage->DebugString()}
+@@ -933,8 +935,6 @@ void TConsumerActor::ProcessEventQueue() {
+ void TConsumerActor::Persist() {
+     LOG_D("Persist");
+ 
+-    Storage->Compact();
+-
+     auto batch = Storage->ExtractBatch();
+     if (batch.Empty()) {
+         LOG_D("Batch is empty");
 ```
 
----
-
-### Incident Patch 2: `777d3eab` (2026-12-09)
-**Commit Message**: YDBBUGS-1327: Account for disk failure domains in nemesis (#61581)
-
-**File**: `ydb/tests/stability/nemesis/internal/orchestrator/nemesis/failure_model.py` (modified, +81/-15)
+**File**: `ydb/core/persqueue/pqtablet/partition/mlp/mlp_storage.cpp` (modified, +4/-0)
 ```diff
-@@ -7,9 +7,10 @@
-     block-4-2   : any 2 domains
-     none        : 0
- 
--A fail domain is ``"<dc>/<rack>"`` (:func:`fail_domain_key`): rack labels repeat across DCs, so the
--realm must be part of the key. Slot (dynamic node) kills cost no redundancy and draw from a separate
--budget instead: ≤30% of the cluster's slots at once.
-+A fail domain is ``"<dc>/<rack>"`` by default (:func:`fail_domain_key`): rack labels repeat across
-+DCs, so the realm must be part of the key. With ``fail_domain_type: disk``, every configured drive is
-+a separate fail domain. Slot (dynamic node) kills cost no redundancy and draw from a separate budget
-+instead: ≤30% of the cluster's slots at once.
- 
- An unusable config raises :class:`FailureModelConfigError` and the orchestrator refuses to start
- (``app.require_failure_model_or_die``) — there is no unguarded mode.
-@@ -66,6 +67,7 @@ class GuardMode(enum.Enum):
- 
- _UNKNOWN_DC = "?"                      # host with no ``location.data_center``
- _SYNTHETIC_DOMAIN_PREFIX = "__host__:"  # host with no rack in ``cluster.yaml``
-+_DISK_DOMAIN_PREFIX = "__disk__:"
- 
- # ``ydb/tools/cfg`` accepts either spelling of the erasure mode -- see the ``anyOf`` on
- # CLUSTER_DETAILS_SCHEMA in ``ydb/tools/cfg/validation.py`` -- and a V2 config renames
-@@ -146,13 +148,14 @@ class HostTopology:
-     host: str
-     rack: str | None
-     datacenter: str | None
-+    disks: int = 0
- 
- 
- class ClusterTopologyModel:
-     """``cluster.yaml`` -> erasure mode + host/rack/datacenter map, or :class:`FailureModelConfigError`.
- 
-     ``rack_of`` / ``dc_of`` give the raw ``location`` labels (inventory, UI); the guard reasons in
--    fail-domain keys via ``domain_of`` / ``domains_in_dc`` / ``dc_of_domain``.
-+    fail-domain keys via ``domain_of`` / ``failure_domains_in_dc`` / ``disk_domains_of``.
-     """
- 
-     def __init__(self, yaml_path: str | None) -> None:
-@@ -161,6 +164,7 @@ def __init__(self, yaml_path: str | None) -> None:
-         # fail-domain key ("<dc>/<rack>") -> datacenter
-         self._domain_to_dc: dict[str, str | None] = {}
-         self.tolerance = FailureTolerance.from_erasure("")
-+        self.fail_domain_type = "rack"
-         self._parse()
- 
-     # -- parsing ------------------------------------------------------------
-@@ -169,6 +173,10 @@ def _parse(self) -> None:
-         doc = self._load_doc(self.yaml_path)
-         erasure, erasure_key = _find_erasure(doc)
-         self.tolerance = FailureTolerance.from_erasure(erasure)
-+        config = doc.get("config") if isinstance(doc.get("config"), dict) else {}
-+        fail_domain_type = doc.get("fail_domain_type", config.get("fail_domain_type"))
-+        if fail_domain_type is not None:
-+            self.fail_domain_type = str(fail_domain_type).strip().lower()
-         if not self.tolerance.guards:
-             if erasure_key is None:
-                 raise FailureModelConfigError(
-@@ -181,9 +189,20 @@ def _parse(self) -> None:
-                 f"failure model understands (expected mirror-3-dc, block-4-2 or none)"
-             )
- 
-+        drive_counts: dict[str, int] = {}
-+        host_configs = doc.get("host_configs", config.get("host_configs"))
-+        if isinstance(host_configs, list):
-+            for host_config in host_configs:
-+                if not isinstance(host_config, dict):
-+                    continue
-+                config_id = host_config.get("host_config_id")
-+                drives = host_config.get("drive")
-+                if config_id is not None and isinstance(drives, list):
-+                    drive_counts[str(config_id)] = len(drives)
-+
-         hosts = doc.get("hosts")
-         if not isinstance(hosts, list) or not hosts:
--            hosts = (doc.get("config") or {}).get("hosts", [])
-+            hosts = config.get("hosts", [])
-         if not isinstance(hosts, list) or not hosts:
-             raise FailureModelConfigError(f"{self.yaml_path}: no 'hosts' list to build a topology from")
- 
-@@ -211,12 +230,22 @@ def _parse(self) -> None:
-                 )
-             rack = str(rack)
-             dc = str(dc) if dc is not None else None
--            self.hosts[name] = HostTopology(host=name, rack=rack, datacenter=dc)
-+            disks = drive_counts.get(str(h.get("host_config_id")), 0)
-+            if self.fail_domain_type == "disk" and disks <= 0:
-+                raise FailureModelConfigError(
-+                    f"{self.yaml_path}: host {name} has no configured drives; "
-+                    "fail_domain_type=disk requires host_config_id with a non-empty drive list"
-+                )
-+            self.hosts[name] = HostTopology(host=name, rack=rack, datacenter=dc, disks=disks)
-             self._domain_to_dc[fail_domain_key(dc, rack)] = dc
- 
-+        failure_domain_count = (
-+            sum(host.disks for host in self.hosts.values())
-+            if self.fail_domain_type == "disk" else len(self._domain_to_dc)
-+        )
-         logger.info(
-             "FailureModel: %s, %d host(s), %d fail domain(s) from %s",
-- 
-```
-
-**File**: `ydb/tests/stability/nemesis/ut/test_chaos_target.py` (modified, +75/-0)
-```diff
-@@ -43,12 +43,39 @@ def _hosts(spec: list[tuple[str, str, str | None]]) -> list[dict]:
-     return out
- 
- 
-+def _disk_topology(hosts: list[dict], erasure: str = "block-4-2", drives: int = 6):
-+    for host in hosts:
-+        host["host_config_id"] = 1
-+    doc = {
-+        "config": {
-+            "erasure": erasure,
-+            "fail_domain_type": "disk",
-+            "host_configs": [
-+                {
-+                    "host_config_id": 1,
-+                    "drive": [{"path": f"/dev/disk{i}", "type": "SSD"} for i in range(drives)],
-+                }
-+            ],
-+            "hosts": hosts,
-+        }
+@@ -925,6 +925,10 @@ void TStorage::UpdateMessageGroupOnMessageStatusChange(ui64 offset, const TMessa
+         UpdateMessageGroupToNextMessage(offset, message);
+         return;
+     }
++    if (offset != group->FirstOffset && message.GetStatus() == EMessageStatus::Delayed) {
++        // the delay of a message in the middle of the group has expired; the group state is defined by previous messages
++        return;
 +    }
-+    fd, path = tempfile.mkstemp(suffix=".yaml")
-+    os.close(fd)
-+    Path(path).write_text(yaml.safe_dump(doc), encoding="utf-8")
-+    return ClusterTopologyModel(path)
-+
-+
- @pytest.fixture
- def block42_topology():
-     hosts = _hosts([(f"h{i}", f"r{i}", "dc1") for i in (1, 2, 3, 4)])
-     return ClusterTopologyModel(_topology_yaml(hosts, "block-4-2"))
- 
- 
-+@pytest.fixture
-+def block42_disk_topology():
-+    return _disk_topology(_hosts([(f"h{i}", f"r{i}", "zone-a") for i in (1, 2, 3, 4)]))
-+
-+
- @pytest.fixture
- def mirror3dc_topology():
-     """3 realms × 2 domains, with rack labels repeating per DC — as real configs do."""
-@@ -166,6 +193,54 @@ def test_unknown_hosts_get_realm_aware_synthetic_domains(self, mirror3dc_topolog
-         assert all(k.startswith("__host__:") for k in keys.values()), keys
- 
- 
-+class TestDiskFailureDomains:
-+    def test_host_consumes_one_domain_per_configured_drive(self, block42_disk_topology):
-+        guard = FailureModelGuard(block42_disk_topology)
-+        target = ChaosTarget.for_node("h1", node_id=1)
-+        footprint = guard.footprint_for(target, ImpactScope.NODE)
-+
-+        assert len(footprint.racks) == 6
-+        assert guard.reserve(footprint) is None
-+        assert guard.filter_safe([target], ImpactScope.NODE) == []
-+
-+    def test_individual_disk_faults_stop_at_the_budget(self, block42_disk_topology):
-+        guard = FailureModelGuard(block42_disk_topology)
-+        targets = [ChaosTarget.for_disk(f"h{i}", node_id=i, disk_path=f"/dev/disk{i}") for i in (1, 2, 3)]
-+        footprints = [guard.footprint_for(target, ImpactScope.DISK) for target in targets]
-+
-+        assert all(len(footprint.racks) == 1 for footprint in footprints)
-+        assert guard.reserve(footprints[0], identity_key=targets[0].identity_key())
-+        assert guard.reserve(footprints[1], identity_key=targets[1].identity_key())
-+        assert guard.reserve(footprints[2], identity_key=targets[2].identity_key()) is None
-+
-+    def test_datacenter_consumes_all_its_disk_domains(self, block42_disk_topology):
-+        guard = FailureModelGuard(block42_disk_topology)
-+        target = ChaosTarget.for_datacenter("h1", "zone-a")
-+
-+        footprint = guard.footprint_for(target, ImpactScope.DATACENTER)
-+
-+        assert len(footprint.racks) == 24
-+        assert guard.reserve(footprint) is None
-+
-+    def test_disk_mode_requires_drive_inventory(self, tmp_path):
-+        path = tmp_path / "cluster.yaml"
-+        path.write_text(
-+            yaml.safe_dump(
-+                {
-+                    "config": {
-+                        "erasure": "block-4-2",
-+                        "fail_domain_type": "disk",
-+                        "hosts": _hosts([("h1", "r1", "zone-a")]),
-+                    }
-+                }
-+            ),
-+            encoding="utf-8",
-+        )
-+
-+        with pytest.raises(FailureModelConfigError, match="no configured drives"):
-+            ClusterTopologyModel(str(path))
-+
-+
- class TestFilterSafeAndRecording:
-     def test_filter_safe_block42_admits_two_domains(self, block42_topology):
-         guard = FailureModelGuard(block42_topology)
+     group->Locked.FillFromStatus(newStatus);
+     MessageGroups.UpdateLockedMaps(group->Locked, message.MessageGroupIdHash);
+ }
 ```
 
----
-
-### Incident Patch 3: `55aed672` (2026-12-09)
-**Commit Message**: Account for per-task reservations in KQP memory availability (#62446)
-
-**File**: `ydb/core/kqp/compute_actor/kqp_compute_actor_factory.h` (modified, +1/-0)
+**File**: `ydb/core/persqueue/pqtablet/partition/mlp/ut/mlp_storage_ut.cpp` (modified, +69/-0)
 ```diff
-@@ -106,6 +106,7 @@ class TComputeStagesWithScan {
- struct IKqpNodeComputeActorFactory {
-     virtual ~IKqpNodeComputeActorFactory() = default;
+@@ -880,6 +880,75 @@ Y_UNIT_TEST(AddMessageWithDelayWithKeepOrder_Unlock) {
+     utils.AssertLoad();
+ }
  
-+    std::atomic<bool> EnableTaskAwareMemoryAvailability = true;
-     std::atomic<bool> AccountDefaultPoolInScheduler = false;
-     std::atomic<ui64> MkqlLightProgramMemoryLimit = 0;
-     std::atomic<ui64> MkqlHeavyProgramMemoryLimit = 0;
-```
-
-**File**: `ydb/core/kqp/executer_actor/kqp_planner.cpp` (modified, +2/-2)
-```diff
-@@ -599,7 +599,7 @@ std::unique_ptr<IEventHandle> TKqpPlanner::ExecuteDataComputeTask(ui64 taskId, u
-                 UserRequestContext->DatabaseId,
-                 UserRequestContext->PoolId,
-                 CaFactory_->ElasticMemoryPercent),
--            CaFactory_->TaskMemory.load());
-+            CaFactory_->TaskMemory.load(), CaFactory_->EnableTaskAwareMemoryAvailability.load());
-     }
- 
-     if (!QueryQuotaManager) {
-@@ -610,7 +610,7 @@ std::unique_ptr<IEventHandle> TKqpPlanner::ExecuteDataComputeTask(ui64 taskId, u
- 
-         QueryQuotaManager = CreateQueryQuotaManager(MakeIntrusive<NRm::TTxState>(
-             ResourceManager_, TxId, TInstant::Now(), UserRequestContext->PoolId, memoryPoolPercent, Database,
--            CaFactory_->GetVerboseMemoryLimitException()));
-+            CaFactory_->GetVerboseMemoryLimitException()), CaFactory_->EnableTaskAwareMemoryAvailability.load());
-     }
- 
-     if (ArrayBufferMinFillPercentage) {
-```
-
-**File**: `ydb/core/kqp/node_service/kqp_node_service.cpp` (modified, +2/-0)
-```diff
-@@ -66,6 +66,7 @@ class TKqpNodeService : public TActorBootstrapped<TKqpNodeService> {
-         , FederatedQuerySetup(federatedQuerySetup)
-     {
-         CaFactory_->AccountDefaultPoolInScheduler.store(config.GetComputeSchedulerSettings().GetAccountDefaultPool());
-+        CaFactory_->EnableTaskAwareMemoryAvailability.store(config.GetEnableTaskAwareMemoryAvailability());
-         EnableSmallComputeMemoryAllocations = config.GetEnableSmallComputeMemoryAllocations();
-         EnableChannelMemoryTracking = config.GetEnableChannelMemoryTracking();
-         if (config.HasIteratorReadsRetrySettings()) {
-@@ -302,6 +303,7 @@ class TKqpNodeService : public TActorBootstrapped<TKqpNodeService> {
-                 {"config", Config.DebugString()});
-         }
- 
-+        CaFactory_->EnableTaskAwareMemoryAvailability.store(event.GetConfig().GetTableServiceConfig().GetEnableTaskAwareMemoryAvailability());
-         EnableSmallComputeMemoryAllocations = event.GetConfig().GetTableServiceConfig().GetEnableSmallComputeMemoryAllocations();
-         EnableChannelMemoryTracking = event.GetConfig().GetTableServiceConfig().GetEnableChannelMemoryTracking();
- 
-```
-
-**File**: `ydb/core/kqp/node_service/kqp_query_control_plane.cpp` (modified, +49/-26)
-```diff
-@@ -26,50 +26,63 @@
- 
- namespace NKikimr::NKqp {
- 
-+struct TQueryMemoryTaskSlot {
-+    const ui64 TaskId;
-+    std::atomic<ui64> ReservedMemory;
-+    std::atomic<ui64> ExtraMemory = 0;
-+};
++Y_UNIT_TEST(FifoReadDelayedMessage) {
++    TUtils utils;
 +
- class TQueryMemoryAccounting {
- public:
--    struct TTaskSlot {
--        const ui64 TaskId;
--        std::atomic<ui64> ReservedMemory;
--        std::atomic<ui64> ExtraMemory = 0;
--    };
--    using TSlot = std::list<TTaskSlot>::iterator;
-+    using TSlot = std::list<TQueryMemoryTaskSlot>::iterator;
- 
-     TSlot RegisterTask(ui64 taskId, ui64 limit) {
-         std::lock_guard guard(Mutex);
-         auto slot = Tasks.emplace(Tasks.end(), taskId, limit);
--        TotalReservedMemory.fetch_add(limit, std::memory_order_relaxed);
-+        TaskReservedMemory.fetch_add(limit, std::memory_order_relaxed);
-+        TaskCount.store(Tasks.size(), std::memory_order_relaxed);
-         return slot;
-     }
- 
-     void RemoveTask(TSlot slot) {
-         std::lock_guard guard(Mutex);
--        TotalReservedMemory.fetch_sub(slot->ReservedMemory.load(std::memory_order_relaxed), std::memory_order_relaxed);
-+        TaskReservedMemory.fetch_sub(slot->ReservedMemory.load(std::memory_order_relaxed), std::memory_order_relaxed);
-         TotalExtraMemory.fetch_sub(slot->ExtraMemory.load(std::memory_order_relaxed), std::memory_order_relaxed);
-         Tasks.erase(slot);
-+        TaskCount.store(Tasks.size(), std::memory_order_relaxed);
-     }
- 
-     void UpdateTask(TSlot slot, ui64 limit, ui64 extra) {
--        Publish(slot->ReservedMemory, TotalReservedMemory, limit);
-+        Publish(slot->ReservedMemory, TaskReservedMemory, limit);
-         Publish(slot->ExtraMemory, TotalExtraMemory, extra);
-     }
- 
-     void AddChannelMemory(ui64 bytes) {
--        TotalReservedMemory.fetch_add(bytes, std::memory_order_relaxed);
-         ChannelReservedMemory.fetch_add(bytes, std::memory_order_relaxed);
-     }
- 
-     void FreeChannelMemory(ui64 bytes) {
-         ChannelReservedMemory.fetch_sub(bytes, std::memory_order_relaxed);
--        TotalReservedMemory.fetch_sub(bytes, std::memory_order_relaxed);
-     }
- 
-     ui64 GetChannelMemory() const {
-         return ChannelReservedMemory.load(std::memory_order_relaxed);
-     }
- 
-     TQueryMemoryTotals GetTotals() const {
--        return {TotalReservedMemory.load(std::memory_order_relaxed), TotalExtraMemory.load(std::memory_order_relaxed)};
-+        return {TaskReservedMemory.load(std::memory_order_relaxed) + GetChannelMemory(),
-+            TotalExtraMemory.load(std::memory_order_relaxed)};
-+    }
++    utils.Storage.AddMessage(0, true, 7, utils.TimeProvider->Now(), TDuration::Seconds(5));
 +
-+    i64 GetMemoryAvailability(i64 base, const TQueryMemoryTaskSlot& caller) const {
-+        if (base == std::numeric_limits<i64>::max()) {
-+            return base;
-+        }
-+        const __int128 actual = TaskReservedMemory.load(std::memory_order_relaxed);
-+        const __int128 callerReserved = caller.ReservedMemory.load(std::memory_order_relaxed);
-+        const __int128 estimated = callerReserved * TaskCount.load(std::memory_order_relaxed);
-+        return std::clamp<__int128>(base + actual - estimated,
-+            std::numeric_limits<i64>::min(), base);
-     }
- 
-     TQueryMemoryDetails GetDetails() const {
-@@ -98,16 +111,23 @@ class TQueryMemoryAccounting {
-     }
- 
-     mutable std::mutex Mutex;
--    std::list<TTaskSlot> Tasks;
--    std::atomic<ui64> TotalReservedMemory = 0;
-+    std::list<TQueryMemoryTaskSlot> Tasks;
-+    std::atomic<size_t> TaskCount = 0;
-+    std::atomic<ui64> TaskReservedMemory = 0;
-     std::atomic<ui64> TotalExtraMemory = 0;
-     std::atomic<ui64> ChannelReservedMemory = 0;
- };
- 
--IQueryQuotaManager::IQueryQuotaManager()
-+IQueryQuotaManager::IQueryQuotaManager(bool enableTaskAwareMemoryAvailability)
-     : MemoryAccounting(std::make_shared<TQueryMemoryAccounting>())
-+    , EnableTaskAwareMemoryAvailability(enableTaskAwareMemoryAvailability)
- {}
- 
-+i64 IQueryQuotaManager::GetMemoryAvailability(const TQueryMemoryTaskSlot& caller) const {
-+    const i64 base = GetMemoryAvailability();
-+    return EnableTaskAwareMemoryAvailability ? MemoryAccounting->GetMemoryAvailability(base, caller) : base;
++    UNIT_ASSERT(utils.ReadMessages(10).empty());
++
++    utils.TimeProvider->Tick(TDuration::Seconds(6));
++    utils.Storage.ProccessDeadlines();
++
++    auto messages = utils.ReadMessages(10);
++    UNIT_ASSERT_VALUES_EQUAL(messages.size(), 1);
++    UNIT_ASSERT_VALUES_EQUAL(messages.front().Offset, 0);
 +}
 +
- TQueryMemoryTotals IQueryQuotaManager::GetMemoryTotals() const {
-     return MemoryAccounting->GetTotals();
- }
-@@ -121,8 +141,9 @@ namespace {
- // Everything is taken from the resource manager, see FeatureFlags.EnableComputeSchedulerMemory
- class TQueryQuotaManager final : public IQueryQuotaManager {
- public:
--    explicit TQueryQuotaManager(TIntrusivePtr<NRm::TTxState> tx)
--        : Tx(std::move(tx))
-+    TQueryQuotaManager(TIntrusivePtr<NRm::TTxState> tx, bool enableTaskAwareMemoryAvailability)
-+        : IQueryQuotaManager(enableTaskAwareMemoryAvailability)
-+        , Tx(std::move(tx))
-     {
-         Y_ABORT_UNLESS(Tx && Tx->ResourceManager);
-     }
-@@ -237,8 +258,10 @@ class TQueryQuotaManager final : public IQueryQuotaManager {
- // The execution units are taken from the resource manager, the memory - from the compute scheduler
- class TSchedulerQueryQuotaManager final : public IQueryQu
++Y_UNIT_TEST(FifoReadDelayedHeadWhenTailUndelayedFirst) {
++    TUtils utils;
++
++    utils.Storage.AddMessage(0, true, 7, utils.TimeProvider->Now(), TDuration::Seconds(8));
++    utils.Storage.AddMessage(1, true, 7, utils.TimeProvider->Now(), TDuration::Seconds(1));
++
++    utils.TimeProvider->Tick(TDuration::Seconds(2));
++    utils.Storage.ProccessDeadlines();
++
++    UNIT_ASSERT(utils.ReadMessages(10).empty());
++
++    utils.TimeProvider->Tick(TDuration::Seconds(7));
++    utils.Storage.ProccessDeadlines();
++
++    auto messages = utils.ReadMessages(10);
++    UNIT_ASSERT_VALUES_EQUAL(messages.size(), 1);
++    UNIT_ASSERT_VALUES_EQUAL(messages.front().Offset, 0);
++}
++
++Y_UNIT_TEST(FifoReadLockedHeadWhenTailUndelayed) {
++    TUtils utils;
++
++    utils.Storage.AddMessage(0, true, 7, utils.TimeProvider->Now());
++    utils.Storage.AddMessage(1, true, 7, utils.TimeProvider->Now(), TDuration::Seconds(1));
++
++    auto messages = utils.ReadMessages(10);
++    UNIT_ASSERT_VALUES_EQUAL(messages.size(), 1);
++    UNIT_ASSERT_VALUES_EQUAL(messages.front().Offset, 0);
++
++    utils.TimeProvider->Tick(TDuration::Seconds(2));
++    utils.Storage.ProccessDeadlines();
++
++    UNIT_ASSERT(utils.ReadMessages(10).empty());
++
++    UNIT_ASSERT(utils.Commit(0));
++
++    messages = utils.ReadMessages(10);
++    UNIT_ASSERT_VALUES_EQUAL(messages.size(), 1);
++    UNIT_ASSERT_VALUES_EQUAL(messages.front().Offset, 1);
++}
++
++Y_UNIT_TEST(FifoReadDelayedMessageAfterRetentionExpiredHead) {
++    TUtils utils;
++
++    utils.Storage.AddMessage(0, true, 7, utils.TimeProvider->Now() - TDuration::Seconds(5));
++    utils.Storage.AddMessage(1, true, 7, utils.TimeProvider->Now(), TDuration::Seconds(60));
++
++    utils.TimeProvider->Tick(TDuration::Seconds(6));
++    utils.Storage.ProccessDeadlines();
++    utils.Storage.Compact();
++
++    UNIT_ASSERT(utils.ReadMessages(10).empty());
++}
++
+ Y_UNIT_TEST(NextWithoutKeepMessageOrderStorage) {
+     auto timeProvider = TIntrusivePtr<MockTimeProvider>(new MockTimeProvider());
+     auto writeTimestamp = timeProvider->Now() - TDuration::Seconds(113);
 ```
 
-**File**: `ydb/core/kqp/node_service/kqp_query_control_plane.h` (modified, +11/-3)
+---
+
+### Incident Patch 2: `18363697` (2026-12-11)
+**Commit Message**: Fix lost shard meta (#62478)
+
+**File**: `ydb/core/kqp/runtime/kqp_stream_lock_worker.cpp` (modified, +6/-2)
 ```diff
-@@ -18,6 +18,7 @@ NActors::IActor* CreateKqpQueryManager(TIntrusivePtr<TKqpCounters>& counters, st
-     bool enableSmallComputeMemoryAllocations, bool enableChannelMemoryTracking);
+@@ -146,11 +146,11 @@ THolder<NEvents::TDataEvents::TEvLockRows> TKqpStreamLockWorker::BuildLockReques
+     return lockRequest;
+ }
  
- class TQueryMemoryAccounting;
-+struct TQueryMemoryTaskSlot;
+-void TKqpStreamLockWorker::BuildLockRequests(
++std::vector<ui64> TKqpStreamLockWorker::BuildLockRequests(
+     const TPartitionInfo& partitioning, ui64& requestId)
+ {
+     if (!partitioning || InputRows.empty()) {
+-        return;
++        return {};
+     }
  
- struct TQueryMemoryTotals {
-     ui64 ReservedMemory;
-@@ -46,7 +47,11 @@ struct TQueryMemoryDetails {
- // and at most post events.
- class IQueryQuotaManager : public NYql::NDq::IMemoryQuotaManager {
- public:
--    IQueryQuotaManager();
-+    explicit IQueryQuotaManager(bool enableTaskAwareMemoryAvailability);
+     const size_t keyColumnCount = KeyColumnTypes.size();
+@@ -182,6 +182,8 @@ void TKqpStreamLockWorker::BuildLockRequests(
+         keysByShard[shardId].push_back({rowIndex, std::move(keyCells)});
+     }
+ 
++    std::vector<ui64> shardIds;
++    shardIds.reserve(keysByShard.size());
+     for (auto& [shardId, keys] : keysByShard) {
+         YDB_LOG_ENSURE(!keys.empty());
+ 
+@@ -210,9 +212,11 @@ void TKqpStreamLockWorker::BuildLockRequests(
+         BatchesByRequestId[currentRequestId] = std::move(batchInfo);
+ 
+         PendingLockRequests.emplace_back(shardId, std::move(lockRequest));
++        shardIds.push_back(shardId);
+     }
+ 
+     InputRows.clear();
++    return shardIds;
+ }
+ 
+ size_t TKqpStreamLockWorker::EstimateKeyBytes(const TOwnedCellVec& key) {
+```
+
+**File**: `ydb/core/kqp/runtime/kqp_stream_lock_worker.h` (modified, +1/-1)
+```diff
+@@ -70,7 +70,7 @@ class TKqpStreamLockWorker {
+ 
+     void AddInputRow(TConstArrayRef<TCell> inputRow);
+ 
+-    void BuildLockRequests(const TPartitionInfo& partitioning, ui64& requestId);
++    std::vector<ui64> BuildLockRequests(const TPartitionInfo& partitioning, ui64& requestId);
+ 
+     void RebuildLockRequest(ui64 prevRequestId, ui64& newRequestId);
+ 
+```
+
+**File**: `ydb/core/kqp/runtime/kqp_stream_lookup_actor.cpp` (modified, +16/-24)
+```diff
+@@ -578,9 +578,8 @@ class TKqpStreamLookupActor : public NActors::TActorBootstrapped<TKqpStreamLooku
+     TMaybe<google::protobuf::Any> ExtraData() override {
+         auto info = LockInfo.GetExtraData();
+         for (const auto& [shardId, meta] : ShardMetas) {
+-            if (meta.IsKnown()) {
+-                FillShardPartitioningInfo(*info.AddShardPartitioningInfo(), shardId, meta, StreamLookupWorker->GetTableId().SchemaVersion);
+-            }
++            // The borders identify the lock's creation range even when the scheme cache supplies version zero.
++            FillShardPartitioningInfo(*info.AddShardPartitioningInfo(), shardId, meta, StreamLookupWorker->GetTableId().SchemaVersion);
+         }
+         google::protobuf::Any result;
+         result.PackFrom(info);
+@@ -983,7 +982,19 @@ class TKqpStreamLookupActor : public NActors::TActorBootstrapped<TKqpStreamLooku
+                 && *LockMode == NKikimrDataEvents::ELockMode::PESSIMISTIC_NONE
+                 && IsolationLevel == NKqpProto::EIsolationLevel::ISOLATION_LEVEL_READ_COMMITTED_RW);
+ 
+-            StreamLockWorker->BuildLockRequests(Partitioning.GetPartitioning(), OperationId);
++            const auto shardIds = StreamLockWorker->BuildLockRequests(Partitioning.GetPartitioning(), OperationId);
++            if (CollectShardMetas) {
++                // A queued request may first be sent during a re-resolve. Use the partitioning that routed it.
++                for (const ui64 shardId : shardIds) {
++                    if (ShardMetas.contains(shardId)) {
++                        continue;
++                    }
++                    auto meta = MakeShardMeta(StreamLookupWorker->GetTableId().PathId, Partitioning, shardId,
++                        StreamLookupWorker->GetKeyColumnTypes().size());
++                    YDB_LOG_ENSURE(!meta.Borders.From.empty(), {"shardId", shardId});
++                    ShardMetas.emplace(shardId, std::move(meta));
++                }
++            }
+             DrainPendingLocks();
+         }
+     }
+@@ -1020,25 +1031,6 @@ class TKqpStreamLookupActor : public NActors::TActorBootstrapped<TKqpStreamLooku
+             {"shard", shardId});
+         Counters->SentLocks->Inc();
+ 
+-        // Remember the partitioning metadata of every shard that received a lock
+-        // request: it is shipped to the executer together with the collected locks.
+-        // Note: only pessimistic (ReadCommitted) lock requests carry metas here.
+-        // Optimistic locks ride inside EvRead requests and their shards are registered
+-        // by the executer without metas, so repartitioning during an optimistic tx is
+-        // not verified (not currently supported).
+-        // The only consumer of the registered metadata is the split/merge handling,
+-        // enabled only under the WriteSeqNum protocol, so it is
+-        // collected only then.
+-        // During a re-resolve Partitioning is reset until the scheme cache replies: a
+-        // scheduled lock retry may fire here and compute a version-less (unknown) meta
+-        // against the empty partitioning, clobbering the meta remembered at send time.
+-        // Keep the first (correct) one — same pattern as the buffer lock actor.
+-        if (CollectShardMetas && !ShardMetas.contains(shardId)) {
+-            ShardMetas.emplace(shardId, MakeShardMeta(
+-                StreamLookupWorker->GetTableId().PathId, Partitioning, shardId,
+-                StreamLookupWorker->GetKeyColumnTypes().size()));
+-        }
+-
+         ui64 requestId = request->Record.GetRequestId();
+ 
+         size_t requestBytes = StreamLockWorker ? StreamLockWorker->GetBatchBytes(requestId).value_or(0) : 0;
+@@ -1479,7 +1471,7 @@ class TKqpStreamLookupActor : public NActors::TActorBootstrapped<TKqpStreamLooku
+     const TDuration SchemeCacheRequestTimeout;
+     NActors::TActorId SchemeCacheRequestTimeoutTimer;
+     TReadLockInfo LockInfo;
+-    // Partitioning metadata of every shard that received a pessimistic (ReadCommitted)
++    // Partitioning metadata of every shard selected for a pessimistic (ReadCommitted)
+     // lock request, shipped to the executer together with the collected locks via
+     // ExtraData(). Optimistic locks ride inside EvRead requests and are registered
+     // without metas: repartitioning is not verified for optimistic transactions
+```
+
+**File**: `ydb/core/kqp/runtime/ut/kqp_stream_lookup_actor_ut.cpp` (added, +249/-0)
+```diff
+@@ -0,0 +1,249 @@
++#include <ydb/core/base/tablet_pipecache.h>
++#include <ydb/core/kqp/common/kqp_shard_meta.h>
++#include <ydb/core/kqp/query_data/kqp_query_data.h>
++#include <ydb/core/kqp/runtime/kqp_read_iterator_common.h>
++#include <ydb/core/kqp/runtime/kqp_stream_lookup_actor.h>
++#include <ydb/core/testlib/actors/test_runtime.h>
++#include <ydb/core/testlib/basics/appdata.h>
++#include <ydb/core/tx/data_events/events.h>
++#include <ydb/core/tx/scheme_cache/scheme_cache.h>
++#include <ydb/library/actors/core/actor_bootstrapped.h>
 +
-+    using NYql::NDq::IMemoryQuotaManager::GetMemoryAvailability;
-+    // Cap query availability at the estimate obtained if every local task reserved as much as the caller.
-+    i64 GetMemoryAvailability(const TQueryMemoryTaskSlot& caller) const;
- 
-     // Independent atomic counters. Concurrent reads can observe values from different updates.
-     TQueryMemoryTotals GetMemoryTotals() const;
-@@ -62,19 +67,22 @@ class IQueryQuotaManager : public NYql::NDq::IMemoryQuotaManager {
-     // a task whose compute actor terminated
-     virtual void FreeTasks(ui64 executionUnits, ui64 externalMemory, ui64 elasticMemory = 0) = 0;
-     virtual const TIntrusivePtr<NRm::TTxState>& GetTx() const = 0;
++#include <yql/essentials/minikql/computation/mkql_computation_node_holders.h>
++
++#include <library/cpp/testing/unittest/registar.h>
++
++#include <util/generic/algorithm.h>
++#include <util/generic/scope.h>
++
++namespace NKikimr::NKqp {
++namespace {
++
++using namespace NActors;
++using namespace NMiniKQL;
++using namespace NYql::NDq;
++using TResolve = TEvTxProxySchemeCache::TEvResolveKeySet;
++using TForward = TEvPipeCache::TEvForward;
++using TLockResult = NEvents::TDataEvents::TEvLockRowsResult;
++using TStatus = NKikimrDataEvents::TEvLockRowsResult;
++
++class TKeyStream : public TComputationValue<TKeyStream> {
++public:
++    TKeyStream(TMemoryUsageInfo* memInfo, const THolderFactory& factory, TVector<ui64> keys)
++        : TComputationValue(memInfo)
++        , Factory(factory)
++        , Keys(std::move(keys))
++    {}
++
++    NUdf::EFetchStatus Fetch(NUdf::TUnboxedValue& row) override {
++        if (Pos == Keys.size()) {
++            return NUdf::EFetchStatus::Finish;
++        }
++        NUdf::TUnboxedValue* cells = nullptr;
++        row = Factory.CreateDirectArrayHolder(1, cells);
++        cells[0] = NUdf::TUnboxedValuePod(Keys[Pos++]);
++        return NUdf::EFetchStatus::Ok;
++    }
 +
 +private:
-+    const bool EnableTaskAwareMemoryAvailability;
- };
- 
- using TQueryQuotaManagerPtr = std::shared_ptr<IQueryQuotaManager>;
- 
- // The memory is taken from the resource manager, see FeatureFlags.EnableComputeSchedulerMemory
--TQueryQuotaManagerPtr CreateQueryQuotaManager(TIntrusivePtr<NRm::TTxState> tx);
-+TQueryQuotaManagerPtr CreateQueryQuotaManager(TIntrusivePtr<NRm::TTxState> tx, bool enableTaskAwareMemoryAvailability = true);
- 
- // The memory is taken from the compute scheduler. Without the memory (no compute scheduler) the memory is only
- // accounted in the statistics, but not limited.
- // TODO: taskMemory is a stub - the footprint of a compute actor outside of its MKQL quota isn't measured, so a fixed
- //       amount of memory is charged for every execution unit instead.
- TQueryQuotaManagerPtr CreateQueryQuotaManager(TIntrusivePtr<NRm::TTxState> tx, NScheduler::TSchedulableMemoryPtr memory,
--    ui64 taskMemory);
-+    ui64 taskMemory, bool enableTaskAwareMemoryAvailability = true);
- 
- // initialMemoryLimit is the part of the external memory of the query quota manager the task starts with
- NYql::NDq::IMemoryQuotaManager::TPtr CreateTaskQuotaManager(TQueryQuotaManagerPtr queryQuotaManager, ui64 taskId,
-```
-
-**File**: `ydb/core/kqp/rm_service/kqp_rm_ut.cpp` (modified, +25/-3)
-```diff
-@@ -915,7 +915,7 @@ void KqpRm::ConcurrentTasks() {
- 
- namespace {
- 
--void CheckQueryMemoryAccounting(const TQueryQuotaManagerPtr& query) {
-+void CheckQueryMemoryAccounting(const TQueryQuotaManagerPtr& query, bool taskAware = true) {
-     auto check = [&](ui64 channel, std::initializer_list<TQueryMemoryDetails::TTask> tasks) {
-         const auto details = query->GetMemoryDetails();
-         UNIT_ASSERT_VALUES_EQUAL(details.ChannelReservedMemory, channel);
-@@ -940,14 +940,26 @@ void CheckQueryMemoryAccounting(const TQueryQuotaManagerPtr& query) {
-     UNIT_ASSERT(query->AllocateTasks(2, 60));
-     check(0, {});
-     auto first = CreateTaskQuotaManager(query, 11, 20, 16);
-+    UNIT_ASSERT_VALUES_EQUAL(first->GetMemoryAvailability(), query->GetMemoryAvailability() + 20);
-+    {
-+        auto peer = CreateTaskQuotaManager(query, 22, 20, 16);
-+        UNIT_ASSERT_VALUES_EQUAL(first->GetMemoryAvailability(), query->GetMemoryAvailability() + 20);
++    const THolderFactory& Factory;
++    TVector<ui64> Keys;
++    size_t Pos = 0;
++};
++
++struct TEvLookupFinished : TEventLocal<TEvLookupFinished, EventSpaceBegin(TEvents::ES_PRIVATE)> {
++    NKikimrTxDataShard::TEvKqpInputActorResultInfo Info;
++};
++
++class TLookupOwner : public TActorBootstrapped<TLookupOwner> {
++public:
++    TLookupOwner(TActorId edge, TVector<ui64> keys, TTxAllocatorState& allocState)
++        : Edge(edge)
++        , Keys(std::move(keys))
++        , AllocState(allocState)
++    {}
++
++    void Bootstrap() {
++        auto guard = AllocState.TypeEnv.BindAllocator();
++        NKikimrKqp::TKqpStreamLookupSettings settings;
++        settings.MutableTable()->SetOwnerId(1);
++        settings.MutableTable()->SetTableId(2);
++        settings.MutableTable()->SetVersion(3);
++        settings.MutableTable()->SetPath("/Root/T");
++        auto* key = settings.AddKeyColumns();
++        key->SetId(1);
++        key->SetName("k");
++        key->SetTypeId(NScheme::NTypeIds::Uint64);
++        *settings.AddInputColumns() = *key;
++        *settings.AddColumns() = *key;
++        settings.SetLookupStrategy(NKqpProto::LOCK_AND_LOOKUP);
++        settings.SetIsolationLevel(NKqpProto::ISOLATION_LEVEL_READ_COMMITTED_RW);
++        settings.SetLockMode(NKikimrDataEvents::PESSIMISTIC_NONE);
++        settings.SetLockTxId(42);
++        settings.SetLockNodeId(SelfId().NodeId());
++        settings.SetAllowInconsistentReads(true);
++        settings.MutableSnapshot()->SetStep(10);
++        settings.MutableSnapshot()->SetTxId(1);
++
++        const THashMap<TString, TString> params;
++        const NYql::NDqProto::TTaskInput desc;
++        auto& factory = AllocState.HolderFactory;
++        auto [input, actor] = CreateStreamLookupActor({
++            .InputDesc = desc, .InputIndex = 0, .StatsLevel = TCollectStatsLevel::None,
++            .TxId = ui64(42), .TaskId = 1, .TransformInput = factory.Create<TKeyStream>(factory, std::move(Keys)),
++            .SecureParams = params, .TaskParams = params, .ComputeActorId = SelfId(), .TaskCounters = {},
++            .TypeEnv = AllocState.TypeEnv, .HolderFactory = factory, .Alloc = AllocState.Alloc, .TraceId = {},
++        }, std::move(settings), MakeIntrusive<TKqpCounters>(MakeIntrusive<NMonitoring::TDynamicCounters>()), nullptr);
++        Input = input;
++        RegisterWithSameMailbox(actor);
++        Become(&TLookupOwner::StateWork);
 +    }
-     auto second = CreateTaskQuotaManager(query, 22, 30, 16);
-     check(0, {{11, {20, 0}}, {22, {30, 0}}});
-     auto channels = CreateChannelQuotaManager(query, 10, 16);
-+    const i64 beforeChannelGrowth = query->GetMemoryAvailability();
-     UNIT_ASSERT(channels->AllocateQuota(11, false));
-+    UNIT_ASSERT_VALUES_EQUAL(query->GetMemoryAvailability(), beforeChannelGrowth - 16);
-+    UNIT_ASSERT_VALUES_EQUAL(first->GetMemoryAvailability(), query->GetMemoryAvailability() + 20);
-     UNIT_ASSERT(first->AllocateQuota(10, true));
-     UNIT_ASSERT(second->AllocateQuota(33, true));
-     check(26, {{11, {20, 10}}, {22, {46, 33}}});
- 
-+    // The reservations differ by 26 bytes. The local prepaid leftovers are 10 and 13 bytes.
-+    UNIT_ASSERT_VALUES_EQUAL(first->GetMemoryAvailability(), query->GetMemoryAvailability() + 10);
-+    UNIT_ASSERT_VALUES_EQUAL(second->GetMemoryAvailability(), query->GetMemoryAvailability() - (taskAware ? 26 : 0) + 13);
 +
-     first->UpdateMemInfo(first.get(), 99, 0);
-     first->UpdateMemInfo(first.get(), 4, 0);
-     check(26, {{11, {20, 4}}, {22, {46, 33}}});
-@@ -959,6 +971,7 @@ void CheckQueryMemoryAccounting(const TQueryQuotaManagerPtr& query) {
- 
-     second.reset();
-     check(26, {{11, {20, 0}}});
-+    UNIT_ASSERT_VALUES_EQUAL(first->GetMemoryAvailability(), query->GetMemoryAvailability() + 10);
-     channels->FreeQuota(11);
-     channels.reset();
-     check(0, {{11, {20, 0}}});
-@@ -973,6 +986,7 @@ void KqpRm::QueryMemoryAccounting() {
-     NKikimr::TActorSystemStub stub;
-     auto rm = GetKqpResourceManager(ResourceManagers.front().NodeId());
-     CheckQueryMemoryAccounting(CreateQueryQuotaManager(MakeTx(1, rm)));
-+    CheckQueryMemoryAccounting(CreateQueryQuotaManager(MakeTx(2, rm), false), false);
- }
- 
- void KqpRm::SchedulerQueryMemoryAccounting() {
-@@ -985,6 +999,7 @@ void KqpRm::SchedulerQueryMemoryAccounting() {
-     scheduler->UpdateFairShare();
-     auto memory = std::make_shared<NScheduler::TSchedulableMemory>(schedulerQuery, ELASTIC_MEMORY_PERCENT);
-     CheckQueryMemoryAccounting(CreateQueryQuotaManager(MakeTx(1, rm, POOL_ID, 100, DATABASE_ID), memory, 10));
-+    CheckQueryMemoryAccounting(CreateQueryQuotaManager(MakeTx(2, rm, POOL_ID, 100, DATABASE_ID), memory, 10, false), false);
- }
- 
- void KqpRm::ConcurrentChannels() {
-@@ -3637,8 +3652,9 @@ void KqpRm::SchedulerQueryQuotaManager() {
-         UNIT_ASSERT_VALUES_EQUAL(usage(), 498);
-         UNIT_ASSERT_VALUES_EQUAL(query->GetMemoryAvailability(), -98);
-         UNIT_ASSERT_VALUES_EQUAL(query->GetMemoryAvailability(), memory->GetAvailability());
--        // a negative value dominates the leftover of the task
--        UNIT_ASSERT_VALUES_EQUAL(t1->GetMemoryAvailability(), -98);
-+        // The larger task projects 2 * 164 bytes against 264 reserved. A negative result dominates its leftover.
-+        UNIT_ASSERT_VALUES_EQUAL(t1->GetMemoryAvailability(), -162);
-+        UNIT_ASSERT_VALUES_EQUAL(t2->GetMemoryAvailability(), -98); // The smaller task still sees full query pressure.
- 
-         // and not past it: a failure
-         UNIT_ASSERT(!query->AllocateQuota(10, /* isOptional = */ false));
-@@ -3774,6 +3790,12 @@ void KqpRm::SchedulerQueryQuotaManagerWithoutMemory() {
-         UNIT_ASSERT(query->AllocateQuota(1'000'000, /* isOptional = */ false));
-         UNIT_ASSERT_VALUES_EQUAL(query->GetCurrentQuota(), 2'100'000);
-         UNIT_ASSERT_VALUES_EQUAL(query->GetMemoryAvailability(), std::numeric_limits<i64>::max());
-+        {
-+            auto first = CreateTaskQuotaManager(query, 1, 60'000);
-+            auto second = CreateTaskQuotaManager(query, 2, 40'000);
-+            UNIT_ASSERT(first->AllocateQuota(60'000, false));
-+            UNIT_ASSERT_VALUES_EQUAL(first->GetMemoryAvailability(), std::numeric_limits<i64>::max());
++private:
++    STRICT_STFUNC(StateWork,
++        hFunc(IDqComputeActorAsyncInput::TEvNewAsyncInputDataArrived, Poll);
++        hFunc(IDqComputeActorAsyncInput::TEvAsyncInputError, Fail);
++    )
++
++    void Poll(IDqComputeActorAsyncInput::TEvNewAsyncInputDataArrived::TPtr&) {
++        auto guard = AllocState.TypeEnv.BindAllocator();
++        TUnboxedValueBatch batch;
++        TMaybe<TInstant> watermark;
++        bool finished = false;
++        Input->GetAsyncInputData(batch, watermark, finished, 1_MB);
++        if (finished) {
++            auto done = MakeHolder<TEvLookupFinished>();
++            UNIT_ASSERT(Input->ExtraData()->UnpackTo(&done->Info));
++            Input->PassAway();
++            Send(Edge, done.Release());
++            PassAway();
 +        }
-         UNIT_ASSERT_VALUES_EQUAL(RmRate("RM/OptionalMemoryRefused"), 0);
-         UNIT_ASSERT_VALUES_EQUAL(RmRate("RM/NotEnoughMemory"), 0);
-         AssertSchedulerTxStats(rm, 2'000'000, 98);
++    }
++
++    void Fail(IDqComputeActorAsyncInput::TEvAsyncInputError::TPtr& ev) {
++  
 ```
 
-**File**: `ydb/core/protos/table_service_config.proto` (modified, +3/-0)
+**File**: `ydb/core/kqp/runtime/ut/ya.make` (modified, +2/-0)
 ```diff
-@@ -670,4 +670,7 @@ message TTableServiceConfig {
+@@ -9,6 +9,7 @@ SRCS(
+     kqp_arrow_memory_pool_ut.cpp
+     kqp_scan_data_ut.cpp
+     kqp_scan_fetcher_ut.cpp
++    kqp_stream_lookup_actor_ut.cpp
+     kqp_write_actor_ut.cpp
+     kqp_write_table_ut.cpp
+ )
+@@ -18,6 +19,7 @@ YQL_LAST_ABI_VERSION()
+ PEERDIR(
+     library/cpp/testing/unittest
+     ydb/core/kqp/common
++    ydb/core/kqp/query_data
+     ydb/core/kqp/ut/common
+     ydb/core/testlib/basics/pg
+     yql/essentials/ast
+```
+
+---
+
+### Incident Patch 3: `d4040eb5` (2026-12-11)
+**Commit Message**: [spilling] Create a missing spilling root again, require it with a feature flag (#62784)
+
+**File**: `ydb/core/kqp/proxy_service/kqp_proxy_service.cpp` (modified, +2/-1)
+```diff
+@@ -400,7 +400,8 @@ class TKqpProxyService : public TActorBootstrapped<TKqpProxyService> {
+                     .MaxTotalSize = cfg.GetMaxTotalSize(),
+                     .IoThreadPoolWorkersCount = cfg.GetIoThreadPool().GetWorkersCount(),
+                     .IoThreadPoolQueueSize = cfg.GetIoThreadPool().GetQueueSize(),
+-                    .CleanupOnShutdown = false
++                    .CleanupOnShutdown = false,
++                    .RequireExistingRoot = FeatureFlags.GetEnableStrictSpillingRoot()
+                 },
+                 Counters));
+             TActivationContext::ActorSystem()->RegisterLocalService(
+```
+
+**File**: `ydb/core/protos/feature_flags.proto` (modified, +4/-0)
+```diff
+@@ -550,4 +550,8 @@ message TFeatureFlags {
+     optional bool DisableScriptExecutionApi = 426 [default = false];
+     optional bool EnableRebuildGlobalSyncIndexes = 427 [default = false];
+     optional bool EnableFulltextRegex = 428 [default = false];
++    // When enabled, the spilling service does not create a missing spilling root recursively: the root must
++    // exist before the node starts, otherwise the node fails. Only the session directory is created inside it.
++    // When disabled, a missing root is created on Linux; on other platforms the root must always exist.
++    optional bool EnableStrictSpillingRoot = 429 [default = false, (RequireRestart) = true];
+ }
+```
+
+**File**: `ydb/library/yql/dq/actors/spilling/spilling_file.cpp` (modified, +105/-1)
+```diff
+@@ -19,8 +19,18 @@
+ #include <util/generic/deque.h>
+ #include <util/generic/vector.h>
+ #include <util/folder/dirut.h>
++#include <util/generic/scope.h>
++#include <util/system/error.h>
++#include <util/system/sysstat.h>
+ #include <util/system/user.h>
  
-     // Capture and return the new RBO operator plan at the pre-CBO checkpoint.
-     optional bool EnableNewRboPreCboSnapshot = 160 [default = false];
++#ifdef _linux_
++#include <fcntl.h>
++#include <sys/stat.h>
++#include <sys/syscall.h>
++#include <unistd.h>
++#endif
 +
-+    // Estimate memory availability for a task as if all local tasks of its query had the same reservation.
-+    optional bool EnableTaskAwareMemoryAvailability = 161 [default = true, (InvalidateCompileCache) = false];
+ namespace NYql::NDq {
+ 
+ using namespace NActors;
+@@ -30,6 +40,98 @@ namespace {
+ // Read, write, and execute by owner only
+ constexpr int DIR_MODE = S_IRWXU;
+ 
++#ifdef _linux_
++constexpr int SHARED_ROOT_MODE = MODE0777 | S_ISVTX;
++
++void MoveDirNoReplace(int fromDirFd, int toDirFd, const TFsPath& dir) {
++    constexpr unsigned int renameNoReplace = 1;
++    const TString name = dir.GetName();
++    if (syscall(SYS_renameat2, fromDirFd, name.c_str(), toDirFd, name.c_str(), renameNoReplace) == 0) {
++        return;
++    }
++    if (LastSystemError() == EEXIST) {
++        return;
++    }
++    if (LastSystemError() == EINVAL) {
++        ythrow TIoSystemError() << "could not create " << dir
++            << ": the file system does not support RENAME_NOREPLACE, create the directory manually";
++    }
++    ythrow TIoSystemError() << "could not move directory to " << dir;
++}
++
++int OpenDir(int dirFd, const TString& name, int flags) {
++    const int fd = openat(dirFd, name.c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC | flags);
++    if (fd < 0) {
++        ythrow TIoSystemError() << "could not open directory " << name;
++    }
++    return fd;
++}
++
++void MakeDirWithMode(const TFsPath& dir, int mode) {
++    const TFsPath parent = dir.Parent();
++    const int parentFd = OpenDir(AT_FDCWD, parent.GetPath(), O_PATH);
++    Y_DEFER {
++        close(parentFd);
++    };
++
++    const TString stagingName = ".spilling-" + CreateGuidAsString();
++    if (mkdirat(parentFd, stagingName.c_str(), S_IRWXU) != 0) {
++        ythrow TIoSystemError() << "could not create directory " << parent / stagingName;
++    }
++    Y_DEFER {
++        unlinkat(parentFd, stagingName.c_str(), AT_REMOVEDIR);
++    };
++
++    const int stagingFd = OpenDir(parentFd, stagingName, O_NOFOLLOW);
++    Y_DEFER {
++        close(stagingFd);
++    };
++    struct stat stagingStat;
++    if (fstat(stagingFd, &stagingStat) != 0) {
++        ythrow TIoSystemError() << "could not stat directory " << parent / stagingName;
++    }
++    if (stagingStat.st_uid != geteuid() || (stagingStat.st_mode & (S_IRWXG | S_IRWXO)) != 0) {
++        ythrow TIoException() << parent / stagingName << " was replaced during creation of " << dir;
++    }
++
++    const TString name = dir.GetName();
++    if (mkdirat(stagingFd, name.c_str(), mode) != 0) {
++        ythrow TIoSystemError() << "could not create directory " << dir;
++    }
++    Y_DEFER {
++        unlinkat(stagingFd, name.c_str(), AT_REMOVEDIR);
++    };
++
++    const int dirFd = OpenDir(stagingFd, name, O_NOFOLLOW);
++    Y_DEFER {
++        close(dirFd);
++    };
++    if (fchmod(dirFd, mode) != 0) {
++        ythrow TIoSystemError() << "could not change mode of directory " << dir;
++    }
++
++    MoveDirNoReplace(stagingFd, parentFd, dir);
++}
++
++void MakeDirsWithMode(const TFsPath& dir, int mode, int parentMode) {
++    if (dir.Exists()) {
++        return;
++    }
++    MakeDirsWithMode(dir.Parent(), parentMode, parentMode);
++    MakeDirWithMode(dir, mode);
++}
++
++void CreateSpillingRoot(const TFsPath& root) {
++    MakeDirsWithMode(root, SHARED_ROOT_MODE, MODE0755);
++}
++#else
++void CreateSpillingRoot(const TFsPath& root) {
++    if (!root.IsDirectory()) {
++        ythrow yexception() << "spilling root " << root << " does not exist, create it before the node starts";
++    }
++}
++#endif
++
+ #define LOG_D(s) LOG_DEBUG_S(*TlsActivationContext, NKikimrServices::KQP_COMPUTE, s)
+ #define LOG_I(s) LOG_INFO_S(*TlsActivationContext,  NKikimrServices::KQP_COMPUTE, s)
+ #define LOG_E(s) LOG_ERROR_S(*TlsActivationContext, NKikimrServices::KQP_COMPUTE, s)
+@@ -277,7 +379,9 @@ class TDqLocalFileSpillingService : public TActorBootstrapped<TDqLocalFileSpilli
+                 throw TIoException() << SessionRoot_ << " is a symlink, can not start Spilling Service";
+             }
+             SessionRoot_.ForceDelete();
+-            // SpillingRoot_ must already exist, create only the directory of this session inside it
++            if (!Config_.RequireExistingRoot) {
++                CreateSpillingRoot(SessionRoot_.Parent());
++            }
+             SessionRoot_.MkDir(DIR_MODE);
+         } catch (const yexception& e) {
+             const TString root = SessionRoot_.GetPath();
+```
+
+**File**: `ydb/library/yql/dq/actors/spilling/spilling_file.h` (modified, +1/-0)
+```diff
+@@ -26,6 +26,7 @@ struct TFileSpillingServiceConfig {
+     ui32 IoThreadPoolWorkersCount = 2;
+     ui32 IoThreadPoolQueueSize = 1000;
+     bool CleanupOnShutdown = false;
++    bool RequireExistingRoot = false;
  };
+ 
+ inline NActors::TActorId MakeDqLocalFileSpillingServiceID(ui32 nodeId) {
+```
+
+**File**: `ydb/library/yql/dq/actors/spilling/spilling_file_ut.cpp` (modified, +168/-7)
+```diff
+@@ -7,6 +7,8 @@
+ #include <ydb/library/actors/testlib/test_runtime.h>
+ 
+ #include <util/system/fs.h>
++#include <util/system/fstat.h>
++#include <util/system/sysstat.h>
+ #include <util/system/user.h>
+ #include <util/generic/string.h>
+ #include <util/folder/path.h>
+@@ -58,18 +60,30 @@ class TTestActorRuntime: public TTestActorRuntimeBase {
+         ui64 maxFilePartSize = 100, ui32 ioThreadPoolQueueSize = 1000, const TFsPath& root = TFsPath::Cwd() / GetSpillingPrefix(),
+         THolder<IThreadPool> ioThreadPool = {})
+     {
+-        SpillingRoot_ = root;
+-        SpillingRoot_.MkDir();
+-        SpillingSessionId_ = CreateGuidAsString();
+-
+-        auto config = TFileSpillingServiceConfig{
++        root.MkDir();
++        return RegisterSpillingService(TFileSpillingServiceConfig{
+             .Root = root.GetPath(),
+-            .SpillingSessionId = SpillingSessionId_,
+             .MaxTotalSize = maxTotalSize,
+             .MaxFileSize = maxFileSize,
+             .MaxFilePartSize = maxFilePartSize,
+             .IoThreadPoolQueueSize = ioThreadPoolQueueSize
+-        };
++        }, std::move(ioThreadPool));
++    }
++
++    TActorId StartSpillingServiceWithoutRoot(const TFsPath& root, bool requireExistingRoot) {
++        return RegisterSpillingService(TFileSpillingServiceConfig{
++            .Root = root.GetPath(),
++            .MaxTotalSize = 1000,
++            .MaxFileSize = 500,
++            .MaxFilePartSize = 100,
++            .RequireExistingRoot = requireExistingRoot
++        }, {});
++    }
++
++    TActorId RegisterSpillingService(TFileSpillingServiceConfig config, THolder<IThreadPool> ioThreadPool) {
++        SpillingRoot_ = config.Root;
++        SpillingSessionId_ = CreateGuidAsString();
++        config.SpillingSessionId = SpillingSessionId_;
+ 
+         auto counters = Counters();
+         counters->ResetCounters();
+@@ -141,6 +155,12 @@ void AssertEquals(const TBuffer& lhs, const TBuffer& rhs) {
+     UNIT_ASSERT_STRINGS_EQUAL(l, r);
+ }
+ 
++#ifdef _linux_
++ui32 DirMode(const TFsPath& dir) {
++    return TFileStat(dir).Mode & ~S_IFMT;
++}
++#endif
++
+ ui64 CounterVal(TTestActorRuntime& runtime, const TString& name, bool derivative = true) {
+     return runtime.Counters()->GetCounter(name, derivative)->Val();
+ }
+@@ -959,6 +979,147 @@ Y_UNIT_TEST_SUITE(DqSpillingFileTests) {
+         }
+     }
+ 
++#ifdef _linux_
++    Y_UNIT_TEST(CreateMissingRoot) {
++        TTestActorRuntime runtime;
++        runtime.Initialize();
++
++        const TFsPath parent = TFsPath::Cwd() / (runtime.GetSpillingPrefix() + "_missing");
++        parent.ForceDelete();
++        const TFsPath root = parent / "nested";
++
++        runtime.StartSpillingServiceWithoutRoot(root, false);
++        runtime.WaitBootstrap();
++        UNIT_ASSERT(runtime.GetSpillingNodeDir().IsDirectory());
++
++        UNIT_ASSERT_VALUES_EQUAL(DirMode(parent), 0755u);
++        UNIT_ASSERT_VALUES_EQUAL(DirMode(root), 01777u);
++        UNIT_ASSERT_VALUES_EQUAL(DirMode(runtime.GetSpillingNodeDir()), 0700u);
++
++        TVector<TString> names;
++        parent.ListNames(names);
++        UNIT_ASSERT_VALUES_EQUAL(names.size(), 1);
++        UNIT_ASSERT_VALUES_EQUAL(names[0], "nested");
++
++        auto tester = runtime.AllocateEdgeActor();
++        auto spillingActor = runtime.StartSpillingActor(tester);
++        runtime.WaitBootstrap();
++
++        runtime.Send(new IEventHandle(spillingActor, tester, new TEvDqSpilling::TEvWrite(1, CreateRope(10, 'a'))));
++        auto resp = runtime.GrabEdgeEvent<TEvDqSpilling::TEvWriteResult>(tester, TDuration::Seconds(1));
++        UNIT_ASSERT_VALUES_EQUAL(resp->Get()->BlobId, 1);
++
++        parent.ForceDelete();
++    }
++
++    Y_UNIT_TEST(KeepExistingRootMode) {
++        TTestActorRuntime runtime;
++        runtime.Initialize();
++
++        const TFsPath root = TFsPath::Cwd() / (runtime.GetSpillingPrefix() + "_existing");
++        root.ForceDelete();
++        root.MkDir();
++        UNIT_ASSERT_VALUES_EQUAL(Chmod(root.c_str(), 0750), 0);
++
++        runtime.StartSpillingServiceWithoutRoot(root, false);
++        runtime.WaitBootstrap();
++        UNIT_ASSERT(runtime.GetSpillingNodeDir().IsDirectory());
++        UNIT_ASSERT_VALUES_EQUAL(DirMode(root), 0750u);
++    }
++
++    Y_UNIT_TEST(CreateMissingRootInUnreadableParent) {
++        TTestActorRuntime runtime;
++        runtime.Initialize();
++
++        const TFsPath parent = TFsPath::Cwd() / (runtime.GetSpillingPrefix() + "_unreadable");
++        parent.ForceDelete();
++        parent.MkDir();
++        UNIT_ASSERT_VALUES_EQUAL(Chmod(parent.c_str(), 0333), 0);
++
++        const TFsPath root = parent / "nested";
++        runtime.StartSpillingServiceWithoutRoot(root, false);
++        runtime.WaitBootstrap();
++        UNIT_ASSERT(runtime.GetSpillingNodeDir().IsDirectory());
++        UNIT_ASSERT_VALUES_EQUAL(DirMode(root), 01777u);
++
++        UNIT_ASSERT_VALUES_EQUAL(Chmod(parent.c_str(), 0755), 0);
++        parent.ForceDelete();
++    }
++
++    Y_UNIT_TEST(CreateMissingRootInWritableParent) {
++        TTestActorRuntime r
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #62556** (2026-12-10): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
-- **PR #62555** (2026-12-10): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
-- **PR #62553** (2026-12-10): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
-- **PR #62550** (2026-12-10): Sync branches 261210-0056: main to prestable-27-1-1 (@ydbot)
-- **PR #62546** (2026-12-10): Update muted_ya (release-asan) in main (@ydbot)
-- **PR #62545** (2026-12-10): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #62877** (2026-12-12): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
+- **PR #62876** (2026-12-12): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
+- **PR #62875** (2026-12-12): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
+- **PR #62871** (2026-12-12): Sync branches 261212-0056: main to prestable-27-1-1 (@ydbot)
+- **PR #62870** (2026-12-12): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #62869** (2026-12-12): Update muted_ya (relwithdebinfo) in main (@ydbot)
 
 ---
 
@@ -2672,31 +2830,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. security config race in gRPC request-check tests
+## X. MLP FIFO read crash on a delayed message at the head of a group
 
 **RULE**:
-When implementing operations in `ydb/core/grpc_services/grpc_request_check_actor_ut/grpc_request_check_actor_ut.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ydb/core/persqueue/pqtablet/partition/mlp/mlp_consumer.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `027c9f73`: security config race in gRPC request-check tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `45edc6bb`: MLP FIFO read crash on a delayed message at the head of a group. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/grpc_services/grpc_request_check_actor_ut/grpc_request_check_actor_ut.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/persqueue/pqtablet/partition/mlp/mlp_consumer.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-        bool useRealThreads = false)
+    // remove messages expired by retention so that a FIFO group whose first live message is delayed is not readable
+    Storage->Compact();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-        bool useRealThreads = true)
+    Storage->Compact();
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `027c9f73` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `45edc6bb` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

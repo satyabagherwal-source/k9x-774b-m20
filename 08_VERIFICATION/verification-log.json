@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-LM0V",
-    "timestamp": "2026-12-10T07:01:57.823Z",
-    "repository": "pulumi/pulumi",
-    "learningId": "learn-github-pulumi-pulumi",
-    "contentHash": "2dc20eedf666cb88f8e3545dd4ff7d9a11651186033a9c5fbd2bd2fc016aa7b5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-LPME",
-    "timestamp": "2026-12-10T07:02:02.486Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "3c3e16bd691de2434ecde4e597e0fc4160144e1d794dc0e3788a7102bcdc4f55",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-ZAYX",
     "timestamp": "2026-12-10T07:12:36.681Z",
     "repository": "Amazon-FMR/Ergo",
@@ -7490,6 +7460,36 @@
     "repository": "GreptimeTeam/greptimedb",
     "learningId": "learn-github-greptimeteam-greptimedb",
     "contentHash": "09e8d6881e12e73b92c99e994e4a94dcd6491145de688601ae3155de945716fd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-ZE5T",
+    "timestamp": "2026-12-12T06:20:02.033Z",
+    "repository": "Qwen/Qwen3-VL-8B-Instruct",
+    "learningId": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
+    "contentHash": "700786cfafafce6f8c049ce665e5b016e788931dcea3e0f80a14845c704a17a4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-ZRMW",
+    "timestamp": "2026-12-12T06:20:19.496Z",
+    "repository": "ydb-platform/ydb",
+    "learningId": "learn-github-ydb-platform-ydb",
+    "contentHash": "e350a5ad16959cf9091524fd36757190d2e345e3f5e2f7f80b4ae35a7e65c0ba",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

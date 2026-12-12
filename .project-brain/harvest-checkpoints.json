@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T06:08:05.678Z",
+  "last_updated": "2026-12-12T06:20:19.512Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1535,14 +1535,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
-      "content_hash": "969451d3c5c7a1cc9c204cec892e83687cf8d20770080a8980d56b11702b5468",
-      "verified_at": "2026-12-11T04:54:01.033Z",
+      "content_hash": "700786cfafafce6f8c049ce665e5b016e788931dcea3e0f80a14845c704a17a4",
+      "verified_at": "2026-12-12T06:20:02.048Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T04:54:01.033Z"
+      "last_updated": "2026-12-12T06:20:02.048Z"
     },
     "nomic-ai/nomic-embed-text-v1.5": {
       "repository": "nomic-ai/nomic-embed-text-v1.5",
@@ -8256,14 +8256,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ydb-platform-ydb",
-      "content_hash": "907927598ab1f7a498d3ecb46b340baf8a0f4280af3c73f30c1e0ec036b67842",
-      "verified_at": "2026-12-10T03:44:51.118Z",
+      "content_hash": "e350a5ad16959cf9091524fd36757190d2e345e3f5e2f7f80b4ae35a7e65c0ba",
+      "verified_at": "2026-12-12T06:20:19.511Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T03:44:51.118Z"
+      "last_updated": "2026-12-12T06:20:19.511Z"
     },
     "arco-design/arco-design-vue": {
       "repository": "arco-design/arco-design-vue",

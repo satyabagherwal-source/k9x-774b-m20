@@ -18343,3 +18343,5 @@ Every entry in this ledger must capture:
 | `learn-github-microsoft-agent-governance-toolkit` | `https://github.com/microsoft/agent-governance-toolkit` | `4545eb14` | Multi-dimensional audit evidence | 2026-12-12T06:08:00.900Z |
 | `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `5c3238d6` | Multi-dimensional audit evidence | 2026-12-12T06:08:05.669Z |
 | `learn-dom-d-74e62d08` | `project://microsoft-agent-governance-toolkit` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md` | 2026-12-12T06:08:39.160Z |
+| `learn-huggingface-qwen-qwen3-vl-8b-instruct` | `https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-12T06:20:02.038Z |
+| `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `a0e48098` | Multi-dimensional audit evidence | 2026-12-12T06:20:19.501Z |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T06:08:43.740Z",
+  "last_updated": "2026-12-12T06:20:27.490Z",
   "total_verified_learnings": 9292,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34400,
+  "total_items": 34402,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -234744,9 +234744,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "77e6b9033a5690ae6363121a7b6fb461ffd9a437d4861420e337c8569d0bd7e2",
+      "content_hash": "5d6ae73c963e17bc3883f7bd22646f020f24fe0d79d78f0c8b0d04f050bee63b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T02:35:46.146Z"
+      "persisted_at": "2026-12-12T06:20:27.178Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -234756,9 +234756,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "b0594ea0be927d0903bc7ebb95d978e7cabbb1d5362033b8a7eb60280ba7a682",
+      "content_hash": "cb4db1bccd95149e78e424027e9b8ee4f6c8ea479b517e8479652bbb76aa6e37",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T02:35:46.420Z"
+      "persisted_at": "2026-12-12T06:20:27.490Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -235503,7 +235503,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
       "source_version": "hf-qwen-qwen3-vl-8b-instruct",
-      "content_hash": "969451d3c5c7a1cc9c204cec892e83687cf8d20770080a8980d56b11702b5468",
+      "content_hash": "700786cfafafce6f8c049ce665e5b016e788931dcea3e0f80a14845c704a17a4",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md",
       "promoted_rules": [],
@@ -235512,7 +235512,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T04:54:00.689Z",
+      "verified_at": "2026-12-12T06:20:01.652Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235529,9 +235529,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-VL-8B-Instruct Core Invariants",
       "repository": "Qwen/Qwen3-VL-8B-Instruct",
       "source_version": "hf-qwen-qwen3-vl-8b-instruct",
-      "content_hash": "7e7f7c56e89a67c00dc5984ad643397eef6037a1142dc6927aa940281da271fb",
+      "content_hash": "a5ad381f069bd4d641b63985d9798e85dbca4b2edfc3f2940a8dd0c7ba90b105",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T04:54:01.342Z"
+      "persisted_at": "2026-12-12T06:20:02.428Z"
     },
     "learn-github-zenbu-labs-terminal-browser": {
       "learning_id": "learn-github-zenbu-labs-terminal-browser",
@@ -236662,9 +236662,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-vl-8b-instruct-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-vl-8b-instruct-learnings",
       "source_version": "HEAD",
-      "content_hash": "2b2b3e4ad031ed35f148fda3bce095b4f5d1bb4ede084e1877ec3199eed53351",
+      "content_hash": "68b70e28e68d3c5c8f195202a8136eb0de3396bf8801d6c647e4a4afb44b8583",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T04:54:18.287Z"
+      "persisted_at": "2026-12-12T06:20:24.105Z"
     },
     "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants",
@@ -244338,8 +244338,8 @@
       "slug": "ydb-platform-ydb",
       "platform": "github",
       "source_url": "https://github.com/ydb-platform/ydb",
-      "source_version": "f30e4cd2",
-      "content_hash": "907927598ab1f7a498d3ecb46b340baf8a0f4280af3c73f30c1e0ec036b67842",
+      "source_version": "a0e48098",
+      "content_hash": "e350a5ad16959cf9091524fd36757190d2e345e3f5e2f7f80b4ae35a7e65c0ba",
       "dossier_path": "07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
       "promoted_rules": [
@@ -244452,6 +244452,11 @@
           "number": 13268,
           "title": "security config race in gRPC request-check tests",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13621,
+          "title": "MLP FIFO read crash on a delayed message at the head of a group",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244459,7 +244464,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T03:44:50.782Z",
+      "verified_at": "2026-12-12T06:20:19.040Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244501,10 +244506,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-technical-construction-intelligence-ydb-platform-ydb-core-invar.md",
       "title": "Technical Construction Intelligence: ydb-platform/ydb Core Invariants",
       "repository": "ydb-platform/ydb",
-      "source_version": "f30e4cd2",
-      "content_hash": "a247e4ac1c995dd39ca4cc646283f9ed55ca807191084f286385d9fab24d581a",
+      "source_version": "a0e48098",
+      "content_hash": "31c13f7d787fd6a3373feb5299a75e3dca3f2cadc552abfd8feef22c6fc5dbdc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T03:44:51.701Z"
+      "persisted_at": "2026-12-12T06:20:20.308Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb",
@@ -244513,10 +244518,10 @@
       "relative_path": "08_VERIFICATION/ydb-platform-ydb-verification-protocol-empirical-defect-shield-for-ydb-platform-.md",
       "title": "Verification Protocol: Empirical Defect Shield for ydb-platform/ydb",
       "repository": "ydb-platform/ydb",
-      "source_version": "f30e4cd2",
-      "content_hash": "f24c966994227726280a5312cb3e1569168360211ce057cdc9a418da40f17e42",
+      "source_version": "a0e48098",
+      "content_hash": "5a9de42123b52b4e591361853514bcd32a92a742c04888883b6cbb71411c5984",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T03:44:51.961Z"
+      "persisted_at": "2026-12-12T06:20:20.604Z"
     },
     "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants",
@@ -267810,9 +267815,9 @@
       "title": "Technical Construction Intelligence: ydb-platform-ydb-learnings Core Invariants",
       "repository": "ydb-platform-ydb-learnings",
       "source_version": "HEAD",
-      "content_hash": "fcb62ac05b2c5fbcaef6da58ddf748093d4331579321fbb7fac550c34e213bfd",
+      "content_hash": "ca996f99408479eb386cd1d0b18fde2b42a2e76c6b0ac85092b76dc852f22d17",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T03:44:58.217Z"
+      "persisted_at": "2026-12-12T06:20:25.337Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb-learnings",
@@ -267822,9 +267827,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ydb-platform-ydb-learnings",
       "repository": "ydb-platform-ydb-learnings",
       "source_version": "HEAD",
-      "content_hash": "f14640da3969145e125e1f44b2149aa25a2201e6e3b771acc9a6d8440bb20da1",
+      "content_hash": "ad256d39c987c9e79f9a73e6b911872c993ae703d2712fc40dbaf19b5350b5bb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T03:44:58.479Z"
+      "persisted_at": "2026-12-12T06:20:25.746Z"
     },
     "rule-8694": {
       "learning_id": "rule-8694",
@@ -453359,13 +453364,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-YZBQ-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZXA5-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "68e81ca1e8c3e0ea2dc5390db131ac9d71bfab4f833df37fe8da2ea99a591264",
+      "content_hash": "0db9f0981020f7a4277f419a6dc004fc7bd44be3fb829e5862e406b14e703162",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T02:35:45.879Z"
+      "persisted_at": "2026-12-12T06:20:26.813Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -480135,6 +480140,32 @@
       "content_hash": "0b5e3a6fae23080ce7e87c0f584e3d2ec5691d1ffacb5f715240150f40cf4f5c",
       "domain_letter": "G",
       "persisted_at": "2026-12-12T06:08:43.096Z"
+    },
+    "rule-13621": {
+      "learning_id": "rule-13621",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13621,
+      "title": "MLP FIFO read crash on a delayed message at the head of a group",
+      "source_url": "https://github.com/ydb-platform/ydb",
+      "source_version": "a0e48098",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T06:20:19.040Z"
+    },
+    "candidate_directive-mlp-fifo-read-crash-on-a-delayed-message-at-the-head-of-a-group": {
+      "item_id": "candidate_directive-mlp-fifo-read-crash-on-a-delayed-message-at-the-head-of-a-group",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZVUJ-mlp-fifo-read-crash-on-a-delayed-message-at-the-head-of-a-group.md",
+      "title": "MLP FIFO read crash on a delayed message at the head of a group",
+      "repository": "ydb-platform-ydb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "022a46ad918062cbe9829bbc1761cd3373123e58c4c93e0d83907aec86b53ecc",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T06:20:24.962Z"
     }
   },
   "ai-builder-brain": {

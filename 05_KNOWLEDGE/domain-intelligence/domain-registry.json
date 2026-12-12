@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T06:08:43.432Z",
+  "last_updated": "2026-12-12T06:20:27.178Z",
   "total_records": 3881,
   "domains": {
     "A": {
@@ -16672,8 +16672,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "77e6b9033a5690ae6363121a7b6fb461ffd9a437d4861420e337c8569d0bd7e2",
-      "created_at": "2026-12-12T02:35:46.146Z"
+      "content_hash": "5d6ae73c963e17bc3883f7bd22646f020f24fe0d79d78f0c8b0d04f050bee63b",
+      "created_at": "2026-12-12T06:20:27.178Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -16924,8 +16924,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-VL-8B-Instruct Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-vl-8b-instruct-research-knowledge-intelligence-qwen-qwen3-vl-8b-in.md",
       "repository": "Qwen/Qwen3-VL-8B-Instruct",
-      "content_hash": "7e7f7c56e89a67c00dc5984ad643397eef6037a1142dc6927aa940281da271fb",
-      "created_at": "2026-12-11T04:54:01.342Z"
+      "content_hash": "a5ad381f069bd4d641b63985d9798e85dbca4b2edfc3f2940a8dd0c7ba90b105",
+      "created_at": "2026-12-12T06:20:02.428Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-core-invariants",
@@ -17020,8 +17020,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-vl-8b-instruct-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-vl-8b-instruct-learnings-research-knowledge-intelligence-hf-qwen-q.md",
       "repository": "hf-qwen-qwen3-vl-8b-instruct-learnings",
-      "content_hash": "2b2b3e4ad031ed35f148fda3bce095b4f5d1bb4ede084e1877ec3199eed53351",
-      "created_at": "2026-12-11T04:54:18.287Z"
+      "content_hash": "68b70e28e68d3c5c8f195202a8136eb0de3396bf8801d6c647e4a4afb44b8583",
+      "created_at": "2026-12-12T06:20:24.105Z"
     },
     "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants",
@@ -18973,8 +18973,8 @@
       "title": "Technical Construction Intelligence: ydb-platform/ydb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-technical-construction-intelligence-ydb-platform-ydb-core-invar.md",
       "repository": "ydb-platform/ydb",
-      "content_hash": "a247e4ac1c995dd39ca4cc646283f9ed55ca807191084f286385d9fab24d581a",
-      "created_at": "2026-12-10T03:44:51.701Z"
+      "content_hash": "31c13f7d787fd6a3373feb5299a75e3dca3f2cadc552abfd8feef22c6fc5dbdc",
+      "created_at": "2026-12-12T06:20:20.308Z"
     },
     "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants",
@@ -25034,8 +25034,8 @@
       "title": "Technical Construction Intelligence: ydb-platform-ydb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-learnings-technical-construction-intelligence-ydb-platform-ydb-.md",
       "repository": "ydb-platform-ydb-learnings",
-      "content_hash": "fcb62ac05b2c5fbcaef6da58ddf748093d4331579321fbb7fac550c34e213bfd",
-      "created_at": "2026-12-10T03:44:58.217Z"
+      "content_hash": "ca996f99408479eb386cd1d0b18fde2b42a2e76c6b0ac85092b76dc852f22d17",
+      "created_at": "2026-12-12T06:20:25.337Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zvec-ai-zvec-grep-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zvec-ai-zvec-grep-core-invariants",

@@ -18310,3 +18310,5 @@
 | `CYCLE-20261212-JXQ7` | `2026-12-12T06:08:00.895Z` | `microsoft/agent-governance-toolkit` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md` | Yes (`0786e758...`) |
 | `CYCLE-20261212-K1EO` | `2026-12-12T06:08:05.664Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13620` | Yes (`09e8d688...`) |
 | `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T06:08:39.160Z` | `microsoft-agent-governance-toolkit` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-74E62D08` [Domain D] | Yes (`d2eef7d8...`) |
+| `CYCLE-20261212-ZE5T` | `2026-12-12T06:20:02.033Z` | `Qwen/Qwen3-VL-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md` | Yes (`700786cf...`) |
+| `CYCLE-20261212-ZRMW` | `2026-12-12T06:20:19.496Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13621` | Yes (`e350a5ad...`) |
