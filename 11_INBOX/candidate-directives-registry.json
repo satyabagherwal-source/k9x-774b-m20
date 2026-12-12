@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T15:45:35.611Z",
+  "last_updated": "2026-12-12T15:57:48.453Z",
   "directives": [
     {
       "id": "CD-001",
@@ -64476,14 +64476,14 @@
     },
     {
       "id": "CD-M0UA",
-      "directive_title": "App Clip signing on Linux and verify it end to end",
-      "source_repo": "sweetpad-dev-sweetpad-learnings",
-      "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-M0UA-app-clip-signing-on-linux-and-verify-it-end-to-end.md",
-      "status": "QUARANTINED_REJECT",
-      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-26",
-      "domain_letter": "G"
+      "directive_title": "fix a missed remote free and remaining regressions",
+      "source_repo": "oven-sh/bun",
+      "source_commit": "3786cb60",
+      "staged_file": "11_INBOX/candidate-directives/CD-M0UA-fix-a-missed-remote-free-and-remaining-regressions.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
     },
     {
       "id": "CD-LT3R",
@@ -139476,6 +139476,50 @@
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-87DF4B-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-M4EV",
+      "directive_title": "average NowCast PM2.5 by clock hour, as EPA does",
+      "source_repo": "meshtastic/Meshtastic-Android",
+      "source_commit": "b3edc6d5",
+      "staged_file": "11_INBOX/candidate-directives/CD-M4EV-average-nowcast-pm2-5-by-clock-hour-as-epa-does.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-M9WV",
+      "directive_title": "Add retry loop to GitHub Release workflow",
+      "source_repo": "clockworklabs/SpacetimeDB",
+      "source_commit": "afd2c006",
+      "staged_file": "11_INBOX/candidate-directives/CD-M9WV-add-retry-loop-to-github-release-workflow.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-MDAJ",
+      "directive_title": "malloc: fix a missed remote free and remaining regressions",
+      "source_repo": "oven-sh-bun-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MDAJ-malloc-fix-a-missed-remote-free-and-remaining-regressions.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-MEXQ",
+      "directive_title": "node): average NowCast PM2.5 by clock hour, as EPA does",
+      "source_repo": "meshtastic-meshtastic-android-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MEXQ-node-average-nowcast-pm2-5-by-clock-hour-as-epa-does.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "K"
     }
   ]
 }

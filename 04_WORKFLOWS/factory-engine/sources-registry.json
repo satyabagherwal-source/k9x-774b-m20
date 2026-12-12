@@ -4,8 +4,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T15:07:23.170Z",
-    "lastVerified": "2026-12-12T15:07:23.170Z",
+    "lastChecked": "2026-12-12T15:57:39.190Z",
+    "lastVerified": "2026-12-12T15:57:39.190Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T15:45:33.141Z",
-    "lastVerified": "2026-12-12T15:45:33.141Z",
+    "lastChecked": "2026-12-12T15:57:45.199Z",
+    "lastVerified": "2026-12-12T15:57:45.199Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1025,14 +1025,14 @@
     "officialUrl": "https://github.com/clockworklabs/SpacetimeDB",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T15:14:23.356Z",
-    "lastVerified": "2026-12-11T15:14:23.356Z",
+    "lastChecked": "2026-12-12T15:57:40.302Z",
+    "lastVerified": "2026-12-12T15:57:40.302Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-clockworklabs-spacetimedb",
-    "contentHash": "b7010e164fd86d484ec03848da96f6572dfd7779ba9755bbf1c3dfcff50bfe0f",
+    "contentHash": "546b6f3192f0360610f24bf9534439b0adc5c52121fccc5d5bd6b3831fb759ca",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1325,9 +1325,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-12T09:13:42.905Z",
+    "lastChecked": "2026-12-12T15:57:34.238Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-12T09:13:42.905Z"
+    "lastVerified": "2026-12-12T15:57:34.238Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -1763,9 +1763,9 @@
   "higress-group-higress": {
     "name": "higress",
     "officialUrl": "https://github.com/higress-group/higress",
-    "lastChecked": "2026-12-11T17:14:25.789Z",
+    "lastChecked": "2026-12-12T15:57:31.820Z",
     "revisionIdentifier": "6bfed3cc",
-    "lastVerified": "2026-12-11T17:14:25.789Z"
+    "lastVerified": "2026-12-12T15:57:31.820Z"
   },
   "projectdiscovery-nuclei": {
     "name": "nuclei",
@@ -7768,5 +7768,56 @@
     "lastChecked": "2026-12-12T15:45:23.272Z",
     "revisionIdentifier": "506ec65e",
     "lastVerified": "2026-12-12T15:45:23.272Z"
+  },
+  "oven-sh-bun": {
+    "name": "oven-sh/bun",
+    "officialUrl": "https://github.com/oven-sh/bun",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-12T15:57:28.597Z",
+    "lastVerified": "2026-12-12T15:57:28.597Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-oven-sh-bun",
+    "contentHash": "af60a11e1f7e0fee6b4b08b17742fb55eca3c09cbbd2927b21557c9ce228fa86",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 12,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-autotrust-jev-35b-nvfp4": {
+    "name": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
+    "officialUrl": "https://huggingface.co/autotrust/JEV-35B-NVFP4",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T15:57:26.902Z",
+    "lastVerified": "2026-12-12T15:57:26.902Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-autotrust-jev-35b-nvfp4",
+    "contentHash": "b3607e6ef97149a5373b4d44d704a2d00918219431fe7f0d47cc3c3232fbf226",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "meshtastic-meshtastic-android": {
+    "name": "meshtastic/Meshtastic-Android",
+    "officialUrl": "https://github.com/meshtastic/Meshtastic-Android",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-12T15:57:33.192Z",
+    "lastVerified": "2026-12-12T15:57:33.192Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-meshtastic-meshtastic-android",
+    "contentHash": "77c10a740efb7299a59d1bcb52a52544b5444d52f9fa379f6ba7e196a9233f4e",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T15:45:37.867Z",
+  "last_updated": "2026-12-12T15:57:49.195Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-12T13:45:02.507Z",
@@ -78,7 +78,7 @@
       "staged_for_review": 0
     },
     "oven-sh-bun-learnings.md": {
-      "processed_at": "2026-12-10T07:43:18.196Z",
+      "processed_at": "2026-12-12T15:57:45.377Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -583,7 +583,7 @@
       "staged_for_review": 1
     },
     "meshtastic-meshtastic-android-learnings.md": {
-      "processed_at": "2026-12-10T12:31:46.406Z",
+      "processed_at": "2026-12-12T15:57:47.843Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2823,7 +2823,7 @@
       "staged_for_review": 0
     },
     "hf-autotrust-jev-35b-nvfp4-learnings.md": {
-      "processed_at": "2026-12-06T07:17:37.351Z",
+      "processed_at": "2026-12-12T15:57:47.255Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4783,7 +4783,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 10134,
+  "total_dossiers_evaluated": 10137,
   "total_canonical_promoted": 915,
-  "total_staged_for_review": 7506
+  "total_staged_for_review": 7508
 }

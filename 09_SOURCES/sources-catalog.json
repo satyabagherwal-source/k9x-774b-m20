@@ -1425,8 +1425,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/JEV-35B-NVFP4",
     "sourceVersion": "hf-autotrust-jev-35b-nvfp4",
     "license": "Open-Source",
-    "contentHash": "14c3a62198b8b4015fb042dca1e3abcbd0dafe0f9ed0515e934eb46d8df5c41d",
-    "lastHarvestedAt": "2026-12-06T07:17:25.769Z",
+    "contentHash": "b3607e6ef97149a5373b4d44d704a2d00918219431fe7f0d47cc3c3232fbf226",
+    "lastHarvestedAt": "2026-12-12T15:57:27.722Z",
     "learningId": "learn-huggingface-autotrust-jev-35b-nvfp4"
   },
   "leonxlnx-taste-skill": {
@@ -7053,10 +7053,10 @@
     "repository": "clockworklabs/SpacetimeDB",
     "platform": "github",
     "sourceUrl": "https://github.com/clockworklabs/SpacetimeDB",
-    "sourceVersion": "1c759421",
+    "sourceVersion": "afd2c006",
     "license": "NOASSERTION",
-    "contentHash": "b7010e164fd86d484ec03848da96f6572dfd7779ba9755bbf1c3dfcff50bfe0f",
-    "lastHarvestedAt": "2026-12-11T15:14:24.930Z",
+    "contentHash": "546b6f3192f0360610f24bf9534439b0adc5c52121fccc5d5bd6b3831fb759ca",
+    "lastHarvestedAt": "2026-12-12T15:57:41.639Z",
     "learningId": "learn-github-clockworklabs-spacetimedb"
   },
   "apollographql-apollo-kotlin": {
@@ -7703,10 +7703,10 @@
     "repository": "oven-sh/bun",
     "platform": "github",
     "sourceUrl": "https://github.com/oven-sh/bun",
-    "sourceVersion": "8999b599",
+    "sourceVersion": "3786cb60",
     "license": "NOASSERTION",
-    "contentHash": "3267b9d6b2b11843b9403188ed907cafa7d73afd9bfc2fba50d6b90abc5131ac",
-    "lastHarvestedAt": "2026-12-10T07:43:02.471Z",
+    "contentHash": "af60a11e1f7e0fee6b4b08b17742fb55eca3c09cbbd2927b21557c9ce228fa86",
+    "lastHarvestedAt": "2026-12-12T15:57:29.882Z",
     "learningId": "learn-github-oven-sh-bun"
   },
   "codeeditapp-codeedit": {
@@ -7813,10 +7813,10 @@
     "repository": "meshtastic/Meshtastic-Android",
     "platform": "github",
     "sourceUrl": "https://github.com/meshtastic/Meshtastic-Android",
-    "sourceVersion": "01e4ec6d",
+    "sourceVersion": "b3edc6d5",
     "license": "GPL-3.0",
-    "contentHash": "c9ab40aedfd8919f7cad831019760122cd9e027af2715bcc527c18a67793a505",
-    "lastHarvestedAt": "2026-12-10T12:31:32.898Z",
+    "contentHash": "77c10a740efb7299a59d1bcb52a52544b5444d52f9fa379f6ba7e196a9233f4e",
+    "lastHarvestedAt": "2026-12-12T15:57:34.510Z",
     "learningId": "learn-github-meshtastic-meshtastic-android"
   },
   "astral-sh-uv": {

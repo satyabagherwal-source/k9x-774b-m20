@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T15:02:08.345Z",
+  "timestamp": "2026-12-12T15:57:48.325Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-meshtastic-meshtastic-android-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [meshtastic-meshtastic-android-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T15:02:08.345Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T15:57:48.325Z`  
 > **Learning ID**: `LEARN-EVO-meshtastic-meshtastic-android-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: B (Product Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: B (Product Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 79%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meshtastic-meshtastic-android-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md`  
 > **Source**: github ([https://github.com/meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android))  
-> **Source Version**: `57b484bc`  
+> **Source Version**: `b3edc6d5`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T15:01:57.644Z  
+> **Timestamp**: 2026-12-12T15:57:33.197Z  
 > **Learning ID**: `learn-github-meshtastic-meshtastic-android`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T15:01:57.638Z  
+> **Harvest Timestamp**: 2026-12-12T15:57:33.192Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Android application for Meshtastic
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1966 stars
+- **Stars / Engagement**: 1976 stars
 
 ---
 
@@ -1386,934 +1386,730 @@ class AndroidBluetoothRepository(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `557eae85` (2026-12-05)
-**Commit Message**: fix(xr): keep real summits in the terrain grid, add tile timeouts and retries (#8426)
+### Incident Patch 1: `f5c6facb` (2026-12-12)
+**Commit Message**: fix(node): average NowCast PM2.5 by clock hour, as EPA does (#8512)
 
-**File**: `feature/map-terrain/src/commonMain/kotlin/org/meshtastic/feature/map/terrain/spatial/SpatialHeightGrid.kt` (modified, +4/-3)
+**File**: `core/model/src/commonMain/kotlin/org/meshtastic/core/model/util/AirQualityIndex.kt` (modified, +30/-12)
 ```diff
-@@ -129,8 +129,9 @@ class SpatialHeightGrid(
-     }
+@@ -18,7 +18,10 @@
  
+ package org.meshtastic.core.model.util
+ 
++import kotlinx.datetime.TimeZone
++import kotlinx.datetime.offsetAt
+ import kotlin.math.pow
++import kotlin.time.Instant
+ 
+ /**
+  * EPA NowCast + AQI breakpoint math for PM2.5, per meshtastic/design#54.
+@@ -37,18 +40,31 @@ object AirQualityIndex {
+ 
+     private const val MIN_WEIGHT_FACTOR = 0.5
+ 
++    private const val HOUR = TimeConstants.SECONDS_PER_HOUR.toLong()
++
++    /** The start of the clock hour in [timeZone] holding [epochSeconds], the hours EPA averages readings over. */
++    fun clockHourStart(epochSeconds: Long, timeZone: TimeZone = TimeZone.currentSystemDefault()): Long {
++        val offset = timeZone.offsetAt(Instant.fromEpochSeconds(epochSeconds)).totalSeconds
++        return epochSeconds - (epochSeconds + offset).mod(HOUR)
++    }
++
      /**
--     * Sea clamp, median-of-9 despike (the source data has isolated spikes on water), flat water, then uncovered cells
--     * sit at the lowest covered height with a short feathered slope into it.
-+     * Sea clamp, flat water (a cell whose 3x3 median is in the water band flattens, which removes isolated water
-+     * spikes; every other cell keeps its own height), then uncovered cells sit at the lowest covered height with a
-+     * short feathered slope into it.
+      * Computes the NowCast PM2.5 concentration (µg/m³) from a node's PM2.5 [readings] (epoch-seconds to µg/m³ pairs),
+-     * relative to [nowEpochSeconds]. Readings are binned into hourly buckets (0 = most recent hour) and averaged within
+-     * each bucket. Returns null if there isn't enough history yet: at least [MIN_VALID_HOURS] of the
+-     * [RECENT_WINDOW_HOURS] most recent hours must be populated — EPA's minimum-data rule, so stale data spread across
+-     * the older end of the 12h window can't produce a value.
++     * relative to [nowEpochSeconds]. Readings are binned by clock hour in [timeZone] (0 = the hour holding
++     * [nowEpochSeconds]) and averaged within each hour, as EPA's hourly means are. Returns null if there isn't enough
++     * history yet: at least [MIN_VALID_HOURS] of the [RECENT_WINDOW_HOURS] most recent hours must be populated — EPA's
++     * minimum-data rule, so stale data spread across the older end of the 12h window can't produce a value.
       */
-     fun cleaned(featherCells: Int = 6): SpatialHeightGrid {
-         val count = columns * rows
-@@ -153,7 +154,7 @@ class SpatialHeightGrid(
-                     }
-                 }
-                 val median = medianOfNine(window)
--                filtered[index] = if (median < 0.5f) 0f else median
-+                filtered[index] = if (median < 0.5f) 0f else clamped[index]
-             }
-         }
- 
-```
-
-**File**: `feature/map-terrain/src/commonTest/kotlin/org/meshtastic/feature/map/terrain/spatial/SpatialTerrainTest.kt` (modified, +28/-0)
-```diff
-@@ -142,6 +142,34 @@ class SpatialTerrainTest {
-         assertEquals(0f, grid.baseElevation)
-     }
- 
-+    private fun coveredGrid(size: Int, height: (column: Int, row: Int) -> Float) = SpatialHeightGrid(
-+        size,
-+        size,
-+        FloatArray(size * size) { height(it % size, it / size) },
-+        BooleanArray(size * size) { true },
-+        0f,
-+        0f,
-+    )
-+
-+    @Test
-+    fun `cleaned keeps a one-cell summit and a one-cell ridge`() {
-+        val summit =
-+            coveredGrid(9) { column, row -> if (column == 4 && row == 4) 400f else 100f }.cleaned(featherCells = 0)
-+        assertEquals(400f, summit.heights[4 * 9 + 4])
-+        assertEquals(400f, summit.maxElevation)
-+
-+        val ridge = coveredGrid(9) { column, _ -> if (column == 4) 250f else 100f }.cleaned(featherCells = 0)
-+        for (row in 0 until 9) assertEquals(250f, ridge.heights[row * 9 + 4])
-+    }
-+
-+    @Test
-+    fun `cleaned flattens a spike on water`() {
-+        val water =
-+            coveredGrid(9) { column, row -> if (column == 4 && row == 4) 12f else 0.3f }.cleaned(featherCells = 0)
-+        assertTrue(water.heights.all { it == 0f })
-+        assertEquals(0f, water.maxElevation)
-+    }
-+
-     @Test
-     fun `median of nine ignores a spike`() {
-         val window = floatArrayOf(5f, 5f, 5f, 5f, 900f, 5f, 5f, 5f, 5f)
-```
-
-**File**: `feature/xr/build.gradle.kts` (modified, +3/-0)
-```diff
-@@ -28,6 +28,7 @@ android {
- 
- dependencies {
-     implementation(projects.core.common)
-+    implementation(projects.core.network)
-     implementation(projects.core.repository)
-     implementation(projects.core.resources)
-     implementation(projects.core.ui)
-@@ -51,6 +52,8 @@ dependencies {
-     implementation(libs.androidx.xr.scenecore)
- 
-     testImplementation(kotlin("test-junit"))
-+    testImplementation(libs.ktor.client.mock)
-+    testImplementation(libs.kotlinx.coroutines.test)
-     // configureTestOptions() turns on useJUnitPlatform(), so the vintage engine is what runs JUnit 4 tests.
-     testRuntimeOnly(libs.junit.vintage.engine)
- }
-```
-
-**File**: `feature/xr/src/main/kotlin/org/meshtastic/feature/xr/SpatialShell.kt` (modified, +2/-1)
-```diff
-@@ -33,6 +33,7 @@ import androidx.compose.runtime.DisposableEffect
- import androidx.compose.runtime.getValue
- import androidx.compose.runtime.mutableStateOf
- import androidx.compose.runtime.remember
-+import androidx.compose.runtime.saveable.rememberSaveable
- import androidx.compose.runtime.setValue
- import androidx.compose.ui.Alignment
- import androidx.compose.ui.Modifier
-@@ -76,7 +77,7 @@ fun SpatialShell(
-     val context = LocalContext.current
-     val session = LocalSession.current
-     val openAtLaunch = remember(context) { opensMapAtLaunch(context) }
--    var mapShown by remember { mutableStateOf(openAtLaunch) }
-+    var mapShown by rememberSaveable { mutableStateOf(openAtLaunch) }
-     if (openAtLaunch && session != null) {
-         DisposableEffect(session) {
-             session.scene.requestFullSpace()
-```
-
-**File**: `feature/xr/src/main/kotlin/org/meshtastic/feature/xr/SpatialTerrainMap.kt` (modified, +1/-1)
-```diff
-@@ -194,7 +194,7 @@ fun SpatialTerrainMap(
-     val circle = SpatialZoom.circle(full, maxZoom.pow(committed.toDouble()), null)
-     val motion = remember { SpatialWheelMotion() }
-     var ground by remember { mutableStateOf<Ground?>(null) }
--    val http = remember { HttpClient() }
-+    val http = remember { terrainHttpClient() }
-     val cache = remember(full) { TerrainCache() }
-     var layerId by rememberSaveable { mutableStateOf(imagery.firstOrNull()?.id) }
-     val layer = imagery.firstOrNull { it.id == layerId }
-```
-
-**File**: `feature/xr/src/main/kotlin/org/meshtastic/feature/xr/TerrainHttp.kt` (added, +42/-0)
-```diff
-@@ -0,0 +1,42 @@
-+/*
-+ * Copyright (c) 2026 Meshtastic LLC
-+ *
-+ * This program is free software: you can redistribute it and/or modify
-+ * it under the terms of the GNU General Public License as published by
-+ * the Free Software Foundation, either version 3 of the License, or
-+ * (at your option) any later version.
-+ *
-+ * This program is distributed in the hope that it will be useful,
-+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ * GNU General Public License for more details.
-+ *
-+ * You should have received a copy of the GNU General Public License
-+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
-+ */
-+package org.meshtastic.feature.xr
-+
-+import io.ktor.client.HttpClient
-+import io.ktor.client.HttpClientConfig
-+import io.ktor.client.engine.okhttp.OkHttp
-+import io.ktor.client.plugins.HttpRequestRetry
-+import io.ktor.client.plugins.HttpTimeout
-+import org.meshtastic.core.network.HttpClientDefaults
-+import org.meshtastic.core.network.configureDefaultRetry
-+
-+/**
-+ * The terrain tile client: the shared timeouts and retry policy, but its own instance so tile URLs, which place the
-+ * mesh, never reach the app client's logging or telemetry.
-+ */
-+internal fun terrainHttpClient(): HttpClient = HttpClient(OkHttp) { terrainDefaults() }
-+
-+/** The shared timeouts and retry policy. */
-+internal fun HttpClientConfig<*>.terrainDefaults() {
-+    // HttpRequestRetry must be installed before HttpTimeout so timed-out requests are retried.
-+    install(HttpRequestRetry) { configureDefaultRetry() }
-+    install(HttpTimeout) {
-+        requestTimeoutMillis = HttpClientDefaults.REQUEST_TIMEOUT_MS
-+        connectTimeoutMillis = HttpClientDefaults.TIMEOUT_MS
-+        socketTimeoutMillis = HttpClientDefaults.TIMEOUT_MS
-+    }
-+}
-```
-
-**File**: `feature/xr/src/test/kotlin/org/meshtastic/feature/xr/TerrainHttpTest.kt` (added, +71/-0)
-```diff
-@@ -0,0 +1,71 @@
-+/*
-+ * Copyright (c) 2026 Meshtastic LLC
-+ *
-+ * This program is free software: you can redistribute it and/or modify
-+ * it under the terms of the GNU General Public License as published by
-+ * the Free Software Foundation, either version 3 of the License, or
-+ * (at your option) any later version.
-+ *
-+ * This program is distributed in the hope that it will be useful,
-+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ * GNU General Public License for more details.
-+ *
-+ * You should have received a copy of the GNU General Public License
-+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
-+ */
-+package org.meshtastic.feature.xr
-+
-+import io.ktor.client.HttpClient
-+import io.ktor.client.engine.mock.MockEngine
-+import io.ktor.client.engine.mock.respond
-+import io.ktor.client.plugins.HttpTimeout
-+import io.ktor.http.HttpStatusCode
-+import kotlinx.coroutines.delay
-+import kotlinx.coroutines.runBlocking
-+import kotlinx.coroutines.test.runTest
-+import kotlin.test.Test
-+import kotlin.test.assertEquals
-+import kotlin.test.assertNull
-+
-+class TerrainHttpTest {
-+    @Test
-+    fun `a transient server error is retried before the tile is read`() = runTest {
-+        val statuses = ArrayDeque(listOf(HttpStatusCode.ServiceUnavailable, HttpStatusCode.NotFound))
-+        var requests = 0
-+        val engine = MockEngine {
-+            requests++
-+            respond(content = "", status = statuses.removeFirst())
-+        }
-+
-+        val tile =
-+            HttpClient(engine) { terrainDefaults() }
-+                .use { MapterhornElevationSource(it).elevationTile(z = 10, x = 163, y = 357) }
-+
-+        assertNull(tile)
-+        assertEquals(2, requests)
-+    }
-+
-+    @Test
-+    fun `a timed out request is retried before the tile is read`() = runBlocking {
-+        var requests = 0
-+        val engine = MockEngine {
-+            requests++
-+            if (requests == 1) {
-+                delay(5_000)
-+            }
-+            respond(content = "", status = HttpStatusCode.NotFound)
-+        }
-+
-+        val tile =
-+            HttpClient(engine) {
-+                terrainDefaults()
-+                // Only shortens the timeout; plugin order still comes from terrainDefaults().
-+                install(HttpTimeout) { requestTimeoutMillis = 200 }
-+            }
-+                .use { MapterhornElevationSource(it).elevationTile(z = 10, x = 163, y = 357) }
-+
-+        assertNull(tile)
-+        assertEquals(2, requests)
-+    }
-+}
-```
-
----
-
-### Incident Patch 2: `57b484bc` (2026-12-07)
-**Commit Message**: fix(ui): derive SNR floor from active spreading factor (#8398)
-
-**File**: `androidApp/src/google/kotlin/org/meshtastic/app/xr/SpatialShellViewModel.kt` (modified, +12/-12)
-```diff
-@@ -37,6 +37,7 @@ import org.meshtastic.app.map.offline.pmtiles.OfflineRegionStore
- import org.meshtastic.core.common.util.LocaleUnitsProvider
- import org.meshtastic.core.common.util.MeasurementSystem
- import org.meshtastic.core.di.CoroutineDispatchers
-+import org.meshtastic.core.model.snrLimit
- import org.meshtastic.core.repository.NodeRepository
- import org.meshtastic.core.repository.RadioConfigRepository
- import org.meshtastic.core.repository.ServiceRepository
-@@ -60,13 +61,12 @@ private val INFRASTRUCTURE_ROLES =
-         Config.DeviceConfig.Role.CLIENT_BASE,
-     )
- 
--private fun signalOf(snr: Float, preset: Config.LoRaConfig.ModemPreset?): SpatialSignal =
--    when (determineSignalQuality(snr, preset)) {
--        Quality.GOOD -> SpatialSignal.GOOD
--        Quality.FAIR -> SpatialSignal.FAIR
--        Quality.BAD -> SpatialSignal.BAD
--        Quality.NONE -> SpatialSignal.NONE
--    }
-+private fun signalOf(snr: Float, snrLimit: Float): SpatialSignal = when (determineSignalQuality(snr, snrLimit)) {
-+    Quality.GOOD -> SpatialSignal.GOOD
-+    Quality.FAIR -> SpatialSignal.FAIR
-+    Quality.BAD -> SpatialSignal.BAD
-+    Quality.NONE -> SpatialSignal.NONE
-+}
- 
- /** Feeds the spatial shell: positioned nodes, the last trace route, contour units and the offline building source. */
- @ViewModelKey
-@@ -81,12 +81,12 @@ class SpatialShellViewModel(
-     dispatchers: CoroutineDispatchers,
- ) : ViewModel() {
- 
--    // The node list rates signal against the connected radio's preset, so the table does too.
--    private val preset: Flow<Config.LoRaConfig.ModemPreset?> =
--        radioConfigRepository.localConfigFlow.map { it.lora?.modem_preset }.distinctUntilChanged()
-+    // The node list rates signal against the connected radio's demodulation floor, so the table does too.
-+    private val snrLimit: Flow<Float> =
-+        radioConfigRepository.localConfigFlow.map { it.lora.snrLimit }.distinctUntilChanged()
- 
-     val snapshots: StateFlow<List<SpatialNodeSnapshot>> =
--        combine(nodeRepository.nodeDBbyNum, nodeRepository.ourNodeInfo, preset) { nodes, ours, preset ->
-+        combine(nodeRepository.nodeDBbyNum, nodeRepository.ourNodeInfo, snrLimit) { nodes, ours, snrLimit ->
-             nodes.values
-                 .filter { it.validPosition != null }
-                 .map {
-@@ -101,7 +101,7 @@ class SpatialShellViewModel(
-                         viaMqtt = it.viaMqtt,
-                         hopsAway = it.hopsAway,
-                         signal =
--                        it.snr.takeIf { snr -> snr != Float.MAX_VALUE }?.let { snr -> signalOf(snr, preset) },
-+                        it.snr.takeIf { snr -> snr != Float.MAX_VALUE }?.let { snr -> signalOf(snr, snrLimit) },
-                         isInfrastructure = it.user.role in INFRASTRUCTURE_ROLES,
-                         lastHeard = it.lastHeard,
-                     )
-```
-
-**File**: `core/model/src/commonMain/kotlin/org/meshtastic/core/model/ChannelOption.kt` (modified, +47/-12)
-```diff
-@@ -34,6 +34,51 @@ import org.meshtastic.proto.Config.LoRaConfig.RegionCode
- val ModemPreset?.snrLimit: Float
-     get() = (ChannelOption.from(this) ?: ChannelOption.DEFAULT).snrLimit
- 
-+/**
-+ * The demodulation floor of the radio running this LoRa config: its preset's with `use_preset` on, else its own
-+ * `spread_factor`'s ([effectiveSpreadingFactor]). A null config (none received yet) falls back to LongFast.
-+ */
-+val LoRaConfig?.snrLimit: Float
-+    get() = snrLimitForSpreadingFactor(this?.effectiveSpreadingFactor ?: ChannelOption.DEFAULT.spreadingFactor)
-+
-+/**
-+ * The spreading factor the radio uses with this config, as firmware's `applyModemConfig` picks it: the preset's with
-+ * `use_preset` on (LongFast's for a preset it doesn't know), else `spread_factor` ([validSpreadingFactor]).
-+ */
-+val LoRaConfig.effectiveSpreadingFactor: Int
-+    get() =
-+        if (use_preset) {
-+            (ChannelOption.from(modem_preset) ?: ChannelOption.DEFAULT).spreadingFactor
-+        } else {
-+            validSpreadingFactor(spread_factor)
-+        }
-+
-+/**
-+ * The SNR (in dB) a packet sent with [spreadingFactor] needs to be demodulated: -7.5 dB at SF7, 2.5 dB lower per step.
-+ * Bandwidth does not move it: a narrower channel lets in less noise, which already raises the SNR the radio reports. A
-+ * spreading factor firmware would not run counts as the one it runs instead ([validSpreadingFactor]).
-+ */
-+fun snrLimitForSpreadingFactor(spreadingFactor: Int): Float =
-+    SNR_FLOOR_SF7_DB - SNR_FLOOR_PER_SF_DB * (validSpreadingFactor(spreadingFactor) - SNR_FLOOR_ANCHOR_SF)
-+
-+/** [spreadingFactor] as firmware runs it: 5 through 12, anything else as 11 (firmware's `clampSpreadFactor`). */
-+private fun validSpreadingFactor(spreadingFactor: Int): Int =
-+    if (spreadingFactor in MIN_SPREADING_FACTOR..MAX_SPREADING_FACTOR) spreadingFactor else DEFAULT_SPREADING_FACTOR
-+
-+/** SF7's demodulation floor, the anchor for [snrLimitForSpreadingFactor]. */
-+private const val SNR_FLOOR_SF7_DB = -7.5f
-+
-+/** Each spreading-factor step doubles the symbol length, buying 2.5 dB of demodulation floor. */
-+private const val SNR_FLOOR_PER_SF_DB = 2.5f
-+
-+/** The spreading factor [SNR_FLOOR_SF7_DB] describes. */
-+private const val SNR_FLOOR_ANCHOR_SF = 7
-+
-+/** Firmware's spreading-factor range (`LORA_SF_MIN`, `LORA_SF_MAX`) and its fallback outside it (`LORA_SF_DEFAULT`). */
-+private const val MIN_SPREADING_FACTOR = 5
-+private const val MAX_SPREADING_FACTOR = 12
-+private const val DEFAULT_SPREADING_FACTOR = 11
-+
- /**
-  * With `use_preset` on, keeps `coding_rate` only while it raises the preset's own coding rate, and stores 0 ("use the
-  * preset's") otherwise, so a value firmware ignores never sits in the config looking like it applies. A manual config,
-@@ -387,10 +432,9 @@ enum class ChannelOption(
-     TINY_SLOW(ModemPreset.TINY_SLOW, spreadingFactor = 8, codingRate = 6, minFirmware = FIRMWARE_2_8),
-     ;
- 
--    // Semtech demodulation floor: -7.5 dB at SF7, improving 2.5 dB per SF step.
--    // Bandwidth changes sensitivity in dBm, not this SNR threshold.
-+    /** This preset's demodulation floor ([snrLimitForSpreadingFactor]). */
-     val snrLimit: Float
--        get() = SNR_FLOOR_SF7_DB - SNR_FLOOR_PER_SF_DB * (spreadingFactor - MIN_SPREADING_FACTOR)
-+        get() = snrLimitForSpreadingFactor(spreadingFactor)
- 
-     /**
-      * The coding rates `coding_rate` can raise this preset to while `use_preset` is on. Firmware applies it over the
-@@ -410,15 +454,6 @@ enum class ChannelOption(
-         /** The most redundant LoRa coding rate, 4/8. */
-         const val MAX_CODING_RATE = 8
- 
--        /** SF7's demodulation floor, the anchor for [snrLimit]. */
--        private const val SNR_FLOOR_SF7_DB = -7.5f
--
--        /** Each spreading-factor step doubles the symbol length, buying 2.5 dB of demodulation floor. */
--        private const val SNR_FLOOR_PER_SF_DB = 2.5f
--
--        /** The lowest spreading factor any Meshtastic preset uses, and the anchor [SNR_FLOOR_SF7_DB] describes. */
--        private const val MIN_SPREADING_FACTOR = 7
--
-         /** The default channel option for new configurations. */
-         val DEFAULT = LONG_FAST
- 
-```
-
-**File**: `core/model/src/commonTest/kotlin/org/meshtastic/core/model/ChannelOptionTest.kt` (modified, +41/-0)
-```diff
-@@ -117,6 +117,47 @@ class ChannelOptionTest {
-         assertEquals(manual, manual.normalizeCodingRateOverride())
-     }
- 
-+    @Test
-+    fun a_custom_config_rates_against_its_own_spreading_factor() {
-+        assertEquals(-7.5f, customConfig(spreadFactor = 7).snrLimit)
-+        assertEquals(-20f, customConfig(spreadFactor = 12).snrLimit)
-+        assertEquals(-2.5f, customConfig(spreadFactor = 5).snrLimit)
-+    }
-+
-+    @Test
-+    fun a_spreading_factor_firmware_would_not_run_counts_as_eleven() {
-+        assertEquals(11, customConfig(spreadFactor = 0).effectiveSpreadingFactor)
-+        assertEquals(11, customConfig(spreadFactor = 13).effectiveSpreadingFactor)
-+        assertEquals(ModemPreset.LONG_FAST.snrLimit, snrLimitForSpreadingFactor(4))
-+    }
-+
-+    @Test
-+    fun a_preset_config_ignores_a_leftover_spread_factor() {
-+        val config =
-+            presetConfig(ModemPreset.SHORT_FAST, codingRate = 0)
-+                .newBuilder()
-+                .also { wb -> wb.spread_factor = 12 }
-+                .build()
-+
-+        assertEquals(7, config.effectiveSpreadingFactor)
-+        assertEquals(ModemPreset.SHORT_FAST.snrLimit, config.snrLimit)
-+    }
-+
-+    @Test
-+    fun no_config_rates_against_long_fast() {
-+        val none: LoRaConfig? = null
-+
-+        assertEquals(ModemPreset.LONG_FAST.snrLimit, none.snrLimit)
-+    }
-+
-+    private fun customConfig(spreadFactor: Int) = LoRaConfig.Builder()
-+        .also { wb ->
-+            wb.use_preset = false
-+            wb.modem_preset = ModemPreset.LONG_FAST
-+            wb.spread_factor = spreadFactor
-+        }
-+        .build()
-+
-     private fun presetConfig(preset: ModemPreset, codingRate: Int) = LoRaConfig.Builder()
-         .also { wb ->
-             wb.use_preset = true
-```
-
-**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/BuildNodeDescription.kt` (modified, +3/-3)
-```diff
-@@ -21,6 +21,7 @@ import androidx.compose.runtime.Immutable
- import org.jetbrains.compose.resources.pluralStringResource
- import org.jetbrains.compose.resources.stringResource
- import org.meshtastic.core.common.util.DateFormatter
-+import org.meshtastic.core.model.ChannelOption
- import org.meshtastic.core.model.util.TimeConstants
- import org.meshtastic.core.resources.Res
- import org.meshtastic.core.resources.a11y_node_battery
-@@ -36,7 +37,6 @@ import org.meshtastic.core.resources.node_incomplete
- import org.meshtastic.core.resources.now
- import org.meshtastic.core.resources.unknown
- import org.meshtastic.core.ui.util.formatAgo
--import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
- 
- private const val MAX_BATTERY_PERCENT = 100
- 
-@@ -89,7 +89,7 @@ internal fun buildNodeDescription(
-     viaMqtt: Boolean,
-     strings: NodeDescriptionStrings,
-     lastHeardIsRelative: Boolean = true,
--    modemPreset: ModemPreset? = null,
-+    snrLimit: Float = ChannelOption.DEFAULT.snrLimit,
-     isUnknownUser: Boolean = false,
- ): String = buildString {
-     append(name)
-@@ -132,7 +132,7 @@ internal fun buildNodeDescription(
-     // Rated from SNR alone: RSSI cannot indicate demodulability without the noise floor, and the old `rssi < 0` gate
-     // suppressed the announcement for a genuine 0 dBm reading.
-     if (hopsAway == 0 && !viaMqtt && snr != null) {
--        val quality = determineSignalQuality(snr, modemPreset)
-+        val quality = determineSignalQuality(snr, snrLimit)
-         append(", ")
-         append(strings.signal.replace("%s", quality.name.lowercase()))
-     }
-```
-
-**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/LoraSignalIndicator.kt` (modified, +13/-18)
-```diff
-@@ -38,7 +38,6 @@ import org.jetbrains.compose.resources.StringResource
- import org.jetbrains.compose.resources.stringResource
- import org.jetbrains.compose.resources.vectorResource
- import org.meshtastic.core.common.util.MetricFormatter
--import org.meshtastic.core.model.snrLimit
- import org.meshtastic.core.resources.Res
- import org.meshtastic.core.resources.bad
- import org.meshtastic.core.resources.fair
-@@ -57,8 +56,7 @@ import org.meshtastic.core.ui.theme.StatusColors.StatusGreen
- import org.meshtastic.core.ui.theme.StatusColors.StatusOrange
- import org.meshtastic.core.ui.theme.StatusColors.StatusRed
- import org.meshtastic.core.ui.theme.StatusColors.StatusYellow
--import org.meshtastic.core.ui.util.LocalModemPreset
--import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
-+import org.meshtastic.core.ui.util.LocalSnrLimit
- 
- // RSSI display bands match Apple's getRssiColor; quality needs SNR and a preset instead.
- const val RSSI_GOOD_THRESHOLD = -115
-@@ -94,10 +92,10 @@ private const val SIZE_ICON_DP = 16
- fun LoraSignalIndicator(
-     snr: Float?,
-     modifier: Modifier = Modifier,
--    modemPreset: ModemPreset? = LocalModemPreset.current,
-+    snrLimit: Float = LocalSnrLimit.current,
-     contentColor: Color = MaterialTheme.colorScheme.onSurface,
- ) {
--    val quality = snr?.let { determineSignalQuality(it, modemPreset) }
-+    val quality = snr?.let { determineSignalQuality(it, snrLimit) }
-     Column(
-         verticalArrangement = Arrangement.Center,
-         horizontalAlignment = Alignment.CenterHorizontally,
-@@ -119,9 +117,9 @@ fun LoraSignalIndicator(
- 
- /** Renders nothing when [snr] is absent — 0 dB is a real reading, so it must not stand in for "no reading". */
- @Composable
--fun Snr(snr: Float?, modifier: Modifier = Modifier, modemPreset: ModemPreset? = LocalModemPreset.current) {
-+fun Snr(snr: Float?, modifier: Modifier = Modifier, snrLimit: Float = LocalSnrLimit.current) {
-     if (snr == null) return
--    val color: Color = determineSignalQuality(snr, modemPreset).color.invoke()
-+    val color: Color = determineSignalQuality(snr, snrLimit).color.invoke()
- 
-     Text(
-         modifier = modifier,
-@@ -151,32 +149,29 @@ fun Rssi(rssi: Int?, modifier: Modifier = Modifier, label: String = stringResour
- }
- 
- /**
-- * Rates link quality from SNR relative to the active modem preset's demodulation floor ([ModemPreset.snrLimit]). A
-- * given SNR means different things per preset — e.g. -15 dB is excellent on LongSlow (SF12) but unusable on ShortFast
-- * (SF7) — so a fixed threshold mis-rates most presets.
-+ * Rates link quality from SNR relative to the radio's demodulation floor, [snrLimit] (`LoRaConfig?.snrLimit`, set by
-+ * its spreading factor). A given SNR means different things per spreading factor — e.g. -15 dB is excellent on LongSlow
-+ * (SF12) but unusable on ShortFast (SF7) — so a fixed threshold mis-rates most presets.
-  *
-  * RSSI alone cannot indicate whether a signal is demodulable without knowing the noise floor, so it is ignored unless
-  * both [rssi] and [noiseFloor] are known (design#15, android#6826): when both are present, `(rssi - noiseFloor)` is
-- * rated against the same preset-relative bands as SNR and the *worse* of the two tiers wins — a strong SNR reading over
-+ * rated against the same floor-relative bands as SNR and the *worse* of the two tiers wins — a strong SNR reading over
-  * a noisy channel is still a bad link. With either missing, the rating is SNR-only, unchanged from #5446.
-  *
-- * A null/unknown [modemPreset] falls back to the LongFast default limit.
-- *
-  * Without a noise floor, fixed RSSI thresholds cannot account for the preset's bandwidth, so rating stays SNR-only.
-  */
--fun determineSignalQuality(snr: Float, modemPreset: ModemPreset?, rssi: Int? = null, noiseFloor: Int? = null): Quality {
--    val limit = modemPreset.snrLimit
--    val snrMargin = snr - limit
-+fun determineSignalQuality(snr: Float, snrLimit: Float, rssi: Int? = null, noiseFloor: Int? = null): Quality {
-+    val snrMargin = snr - snrLimit
-     val margin =
-         if (rssi != null && noiseFloor != null) {
--            minOf(snrMargin, (rssi - noiseFloor) - limit)
-+            minOf(snrMargin, (rssi - noiseFloor) - snrLimit)
-         } else {
-             snrMargin
-         }
-     return qualityForMargin(margin)
- }
- 
--/** Classifies a demodulation-floor margin (dB above [ModemPreset.snrLimit]) into a [Quality] band. */
-+/** Classifies a demodulation-floor margin (dB above the floor) into a [Quality] band. */
- private fun qualityForMargin(margin: Float): Quality = when {
-     margin > 0f -> Quality.GOOD
-     margin > -SNR_FAIR_OFFSET -> Quality.FAIR
-```
-
-**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/MeshtasticAppShell.kt` (modified, +5/-5)
-```diff
-@@ -28,8 +28,8 @@ import org.meshtastic.core.navigation.NodeDetailRoute
- import org.meshtastic.core.navigation.NodesRoute
- import org.meshtastic.core.ui.util.LocalMeasurementSystem
- import org.meshtastic.core.ui.util.LocalMeshActivity
--import org.meshtastic.core.ui.util.LocalModemPreset
- import org.meshtastic.core.ui.util.LocalNoiseFloor
-+import org.meshtastic.core.ui.util.LocalSnrLimit
- import org.meshtastic.core.ui.viewmodel.UIViewModel
- 
- /**
-@@ -67,17 +67,17 @@ fun MeshtasticAppShell(
-         },
-     )
- 
--    // Provided once here so signal-quality rating is preset-relative (and blends in the noise floor, design#15) and
--    // units follow the locale across all screens without per-screen plumbing.
--    val modemPreset by uiViewModel.modemPreset.collectAsStateWithLifecycle()
-+    // Provided once here so signal-quality rating is relative to the radio's demodulation floor (and blends in the
-+    // noise floor, design#15) and units follow the locale across all screens without per-screen plumbing.
-+    val snrLimit by uiViewModel.snrLimit.collectAsStateWithLifecycle()
-     val noiseFloor by uiViewModel.noiseFloor.collectAsStateWithLifecycle()
-     val measurementSystem by uiViewModel.measurementSystem.collectAsStateWithLifecycle()
- 
-     MeshtasticSnackbarProvider(snackbarManager = uiViewModel.snackbarManager, hostModifier = hostModifier) {
-         // Provide the activity FLOW (stable ref) — not a collected value — so it costs no recomposition; only the
-         // local-node connection badge collects it, animating in the draw phase. See LocalMeshActivity.
-         CompositionLocalProvider(
--            LocalModemPreset provides modemPreset,
-+            LocalSnrLimit provides snrLimit,
-             LocalNoiseFloor provides noiseFloor,
-             LocalMeasurementSystem provides measurementSystem,
-             LocalMeshActivity provides uiViewModel.meshActivity,
-```
-
-**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/NodeItem.kt` (modified, +5/-5)
-```diff
-@@ -78,7 +78,7 @@ import org.meshtastic.core.ui.icon.Notes
- import org.meshtastic.core.ui.icon.SignalOff
- import org.meshtastic.core.ui.theme.StatusColors.StatusGreen
- import org.meshtastic.core.ui.theme.StatusColors.StatusOrange
--import org.meshtastic.core.ui.util.LocalModemPreset
-+import org.meshtastic.core.ui.util.LocalSnrLimit
- import org.meshtastic.sdk.ConnectionState
- 
- private const val GRID_COLUMNS = 3
-@@ -133,9 +133,9 @@ fun NodeItem(
-     // plain lambda.
-     val roleLabel = stringResource(thatNode.user.role.label)
-     val a11yStrings = rememberNodeDescriptionStrings(hopsAway = thatNode.hopsAway)
--    val modemPreset = LocalModemPreset.current
-+    val snrLimit = LocalSnrLimit.current
-     val nodeDescription =
--        remember(thatNode, distance, a11yStrings, modemPreset, roleLabel) {
-+        remember(thatNode, distance, a11yStrings, snrLimit, roleLabel) {
-             buildNodeDescription(
-                 name = originalLongName,
-                 isOnline = thatNode.isOnline,
-@@ -148,7 +148,7 @@ fun NodeItem(
-                 snr = thatNode.snrOrNull,
-                 viaMqtt = thatNode.viaMqtt,
-                 strings = a11yStrings,
--                modemPreset = modemPreset,
-+                snrLimit = snrLimit,
-                 isUnknownUser = thatNode.isUnknownUser,
-             )
-         }
-@@ -324,7 +324,7 @@ private fun NodeSignalRow(thatNode: Node, isThisNode: Boolean, contentColor: Col
-                                 Snr(snr)
-                                 Rssi(rssi)
-                                 if (snr != null) {
--                                    val quality = determineSignalQuality(snr, LocalModemPreset.current)
-+                                    val quality = determineSignalQuality(snr, LocalSnrLimit.current)
-                                     IconInfo(
-                                         icon = vectorResource(quality.icon),
-                                         contentDescription = stringResource(Res.string.signal_quality),
-```
-
-**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/NodeItemCompact.kt` (modified, +5/-5)
-```diff
-@@ -92,7 +92,7 @@ import org.meshtastic.core.ui.icon.Temperature
- import org.meshtastic.core.ui.icon.Unmessageable
- import org.meshtastic.core.ui.icon.role
- import org.meshtastic.core.ui.theme.StatusColors.StatusYellow
--import org.meshtastic.core.ui.util.LocalModemPreset
-+import org.meshtastic.core.ui.util.LocalSnrLimit
- 
- private const val COMPACT_ICON_SIZE_DP = 16
- 
-@@ -142,9 +142,9 @@ fun NodeItemCompact(
-     // plain lambda.
-     val roleLabel = stringResource(thatNode.user.role.label)
-     val a11yStrings = rememberNodeDescriptionStrings(hopsAway = thatNode.hopsAway)
--    val modemPreset = LocalModemPreset.current
-+    val snrLimit = LocalSnrLimit.current
-     val nodeDescription =
--        remember(thatNode, distance, lastHeardIsRelative, a11yStrings, modemPreset) {
-+        remember(thatNode, distance, lastHeardIsRelative, a11yStrings, snrLimit) {
-             buildNodeDescription(
-                 name = longName,
-                 isOnline = thatNode.isOnline,
-@@ -158,7 +158,7 @@ fun NodeItemCompact(
-                 viaMqtt = thatNode.viaMqtt,
-                 strings = a11yStrings,
-                 lastHeardIsRelative = lastHeardIsRelative,
--                modemPreset = modemPreset,
-+                snrLimit = snrLimit,
-                 isUnknownUser = thatNode.isUnknownUser,
-             )
-         }
-@@ -359,7 +359,7 @@ private fun CompactHealthRow(
-         // Signal quality, rated from SNR alone — RSSI is not part of the rating (#5446), so it must not gate it.
-         val directSnr = thatNode.snrOrNull?.takeIf { thatNode.hopsAway == 0 && !thatNode.viaMqtt }
-         if (showSignal && directSnr != null) {
--            val quality = determineSignalQuality(directSnr, LocalModemPreset.current)
-+            val quality = determineSignalQuality(directSnr, LocalSnrLimit.current)
-             add(
-                 @Composable {
-                     IconInfo(
-```
-
----
-
-### Incident Patch 3: `9be975e6` (2026-12-07)
-**Commit Message**: fix(network): retry timed-out and rate-limited API requests (#8436)
-
-**File**: `core/network/src/commonMain/kotlin/org/meshtastic/core/network/HttpClientDefaults.kt` (modified, +35/-10)
-```diff
-@@ -17,16 +17,21 @@
- package org.meshtastic.core.network
- 
- import io.ktor.client.HttpClientConfig
-+import io.ktor.client.network.sockets.ConnectTimeoutException
-+import io.ktor.client.network.sockets.SocketTimeoutException
- import io.ktor.client.plugins.DefaultRequest
- import io.ktor.client.plugins.HttpRequestRetry
- import io.ktor.client.plugins.HttpRequestRetryConfig
-+import io.ktor.client.plugins.HttpRequestTimeoutException
- import io.ktor.client.plugins.HttpTimeout
- import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
- import io.ktor.client.plugins.logging.LogLevel
- import io.ktor.client.plugins.logging.Logging
- import io.ktor.client.request.header
- import io.ktor.http.HttpHeaders
-+import io.ktor.http.HttpStatusCode
- import io.ktor.serialization.kotlinx.json.json
-+import kotlinx.coroutines.CancellationException
- import kotlinx.serialization.json.Json
- 
- /**
-@@ -37,15 +42,21 @@ object HttpClientDefaults {
-     const val TIMEOUT_MS = 30_000L
- 
-     /**
--     * Timeout in milliseconds for a whole request. Deliberately generous: the API has been measured taking 20-60s to
--     * serve `github/firmware/list` and `resource/deviceHardware`, and callers use stale-while-revalidate caching so
--     * nothing user-facing waits on this deadline.
-+     * Timeout in milliseconds for a whole request, applied to each attempt. Deliberately generous: the API has been
-+     * measured taking 20-60s to serve `github/firmware/list` and `resource/deviceHardware`, and callers use
-+     * stale-while-revalidate caching so nothing user-facing waits on this deadline.
+-    fun computeNowCastPm25(readings: List<Pair<Long, Double>>, nowEpochSeconds: Long): Double? {
++    fun computeNowCastPm25(
++        readings: List<Pair<Long, Double>>,
++        nowEpochSeconds: Long,
++        timeZone: TimeZone = TimeZone.currentSystemDefault(),
++    ): Double? {
+         val sums = DoubleArray(NOWCAST_WINDOW_HOURS)
+         val counts = IntArray(NOWCAST_WINDOW_HOURS)
++        val nowHour = clockHourStart(nowEpochSeconds, timeZone)
+         for ((time, pm25) in readings) {
+-            val hoursAgo = (nowEpochSeconds - time) / TimeConstants.SECONDS_PER_HOUR
++            val hoursAgo = (nowHour - clockHourStart(time, timeZone)) / HOUR
+             if (hoursAgo in 0 until NOWCAST_WINDOW_HOURS) {
+                 sums[hoursAgo.toInt()] += pm25
+                 counts[hoursAgo.toInt()]++
+@@ -85,14 +101,16 @@ object AirQualityIndex {
+      * [readings] must be sorted ascending by epoch-second timestamp; a sliding window keeps this linear in the number
+      * of readings per 12-hour window rather than quadratic over the whole time frame.
       */
-     const val REQUEST_TIMEOUT_MS = 90_000L
- 
--    /** Maximum number of automatic retries on server errors (5xx) and transient connection/IO failures. */
-+    /** Maximum number of automatic retries on server errors (5xx), rate limiting (429) and transient IO failures. */
-     const val MAX_RETRIES = 3
- 
-+    /**
-+     * A timeout is retried only while the request has failed fewer than this many times before, for any reason, so at
-+     * most one more attempt than this waits out its own [REQUEST_TIMEOUT_MS].
-+     */
-+    const val MAX_TIMEOUT_RETRIES = 1
-+
-     /**
-      * Base URL for the Meshtastic public API, installed via the `DefaultRequest` plugin.
-      *
-@@ -94,12 +105,13 @@ fun HttpClientConfig<*>.installApiDefaults(json: Json, userAgent: String?, logRe
-         url(HttpClientDefaults.API_BASE_URL)
-         if (userAgent != null) header(HttpHeaders.UserAgent, userAgent)
+-    fun nowCastAqiSeries(readings: List<Pair<Long, Double>>): List<Int?> {
+-        val windowSeconds = NOWCAST_WINDOW_HOURS.toLong() * TimeConstants.SECONDS_PER_HOUR
++    fun nowCastAqiSeries(
++        readings: List<Pair<Long, Double>>,
++        timeZone: TimeZone = TimeZone.currentSystemDefault(),
++    ): List<Int?> {
+         var start = 0
+         return readings.mapIndexed { index, (time, _) ->
+-            // Readings at or before this cutoff fall outside the point's own 12h window, so drop them from the front.
+-            val cutoff = time - windowSeconds
+-            while (readings[start].first <= cutoff) start++
+-            computeNowCastPm25(readings.subList(start, index + 1), time)?.let(::pm25ToAqi)
++            // Readings before the oldest of the point's 12 clock hours fall outside its window, so drop them.
++            val oldest = clockHourStart(time, timeZone) - (NOWCAST_WINDOW_HOURS - 1) * HOUR
++            while (readings[start].first < oldest) start++
++            computeNowCastPm25(readings.subList(start, index + 1), time, timeZone)?.let(::pm25ToAqi)
+         }
      }
-+    // Retry must be installed before HttpTimeout, or timeouts are never retried.
-+    install(HttpRequestRetry) { configureDefaultRetry() }
-     install(HttpTimeout) {
-         requestTimeoutMillis = HttpClientDefaults.REQUEST_TIMEOUT_MS
-         connectTimeoutMillis = HttpClientDefaults.TIMEOUT_MS
-         socketTimeoutMillis = HttpClientDefaults.TIMEOUT_MS
-     }
--    install(HttpRequestRetry) { configureDefaultRetry() }
-     if (logRequests) {
-         install(Logging) {
-             logger = KermitHttpLogger
-@@ -111,12 +123,25 @@ fun HttpClientConfig<*>.installApiDefaults(json: Json, userAgent: String?, logRe
- /**
-  * Shared [io.ktor.client.plugins.HttpRequestRetry] policy for every engine.
-  *
-- * Retries on 5xx server errors and on transient connection/IO failures (dropped sockets, DNS blips, read timeouts) —
-- * the common failure mode on flaky cellular — with exponential backoff. [HttpClientDefaults.MAX_RETRIES] applies to
-- * both rules.
-+ * Retries 5xx server errors, 429 rate limiting and transient connection/IO failures (dropped sockets, DNS blips) up to
-+ * [HttpClientDefaults.MAX_RETRIES] times with exponential backoff, honoring `Retry-After`. A timeout is retried only
-+ * within the first [HttpClientDefaults.MAX_TIMEOUT_RETRIES] attempts, because Ktor counts every kind of retry together.
-  */
- fun HttpRequestRetryConfig.configureDefaultRetry() {
--    retryOnServerErrors(maxRetries = HttpClientDefaults.MAX_RETRIES)
--    retryOnException(maxRetries = HttpClientDefaults.MAX_RETRIES, retryOnTimeout = true)
-+    retryIf(maxRetries = HttpClientDefaults.MAX_RETRIES) { _, response ->
-+        response.status.value in SERVER_ERRORS || response.status == HttpStatusCode.TooManyRequests
-+    }
-+    retryOnExceptionIf(maxRetries = HttpClientDefaults.MAX_RETRIES) { _, cause ->
-+        when {
-+            cause.isTimeout() -> retryCount <= HttpClientDefaults.MAX_TIMEOUT_RETRIES
-+            cause is CancellationException -> false
-+            else -> true
-+        }
-+    }
-     exponentialDelay()
- }
-+
-+private val SERVER_ERRORS = 500..599
-+
-+private fun Throwable.isTimeout(): Boolean = generateSequence(this) { it.cause }
-+    .any { it is HttpRequestTimeoutException || it is ConnectTimeoutException || it is SocketTimeoutException }
+ 
 ```
 
-**File**: `core/network/src/commonTest/kotlin/org/meshtastic/core/network/InstallApiDefaultsTest.kt` (modified, +97/-0)
+**File**: `core/model/src/commonTest/kotlin/org/meshtastic/core/model/util/AirQualityIndexTest.kt` (modified, +41/-17)
 ```diff
-@@ -20,16 +20,23 @@ import io.ktor.client.HttpClient
- import io.ktor.client.engine.mock.MockEngine
- import io.ktor.client.engine.mock.respond
- import io.ktor.client.plugins.HttpRequestRetry
-+import io.ktor.client.plugins.HttpRequestTimeoutException
- import io.ktor.client.plugins.HttpTimeout
- import io.ktor.client.plugins.logging.Logging
- import io.ktor.client.plugins.pluginOrNull
- import io.ktor.client.request.HttpRequestData
- import io.ktor.client.request.get
- import io.ktor.http.HttpHeaders
-+import io.ktor.http.HttpStatusCode
-+import kotlinx.coroutines.Dispatchers
-+import kotlinx.coroutines.delay
- import kotlinx.coroutines.test.runTest
-+import kotlinx.coroutines.withContext
-+import kotlinx.io.IOException
- import kotlinx.serialization.json.Json
+@@ -16,6 +16,9 @@
+  */
+ package org.meshtastic.core.model.util
+ 
++import kotlinx.datetime.TimeZone
++import kotlinx.datetime.UtcOffset
++import kotlinx.datetime.asTimeZone
+ import kotlin.math.abs
  import kotlin.test.Test
  import kotlin.test.assertEquals
-+import kotlin.test.assertFailsWith
- import kotlin.test.assertNotNull
- import kotlin.test.assertNull
+@@ -24,6 +27,10 @@ import kotlin.test.assertNull
+ private const val SECONDS_PER_HOUR = 3600L
+ private const val NOW = 1_000_000L
+ private const val EPSILON = 0.001
++private val UTC = TimeZone.UTC
++
++// NOW is 46:40 past a UTC hour; HOUR_START is that hour's start.
++private const val HOUR_START = NOW - NOW % SECONDS_PER_HOUR
  
-@@ -68,6 +75,96 @@ class InstallApiDefaultsTest {
-         }
+ class AirQualityIndexTest {
+ 
+@@ -63,35 +70,51 @@ class AirQualityIndexTest {
+         // c2=20 (1h ago), c3=10 (2h ago). weightFactor = 0.5, and each hour keeps its own weight:
+         // NowCast = (20*0.5 + 10*0.25) / (0.5 + 0.25)
+         val readings = listOf(NOW - SECONDS_PER_HOUR to 20.0, NOW - 2 * SECONDS_PER_HOUR to 10.0)
+-        val result = AirQualityIndex.computeNowCastPm25(readings, NOW)
++        val result = AirQualityIndex.computeNowCastPm25(readings, NOW, UTC)
+         assertEquals(12.5 / 0.75, result!!, EPSILON)
      }
  
-+    @Test
-+    fun aTimedOutRequestIsRetried() = runTest {
-+        var attempts = 0
-+        val client =
-+            HttpClient(MockEngine) {
-+                engine {
-+                    addHandler {
-+                        if (attempts++ == 0) delay(5_000)
-+                        respond("{}")
-+                    }
-+                }
-+                installApiDefaults(Json, userAgent = null, logRequests = false)
-+                // Repeated install merges config and keeps the plugin's position; this only shortens the timeout.
-+                install(HttpTimeout) { requestTimeoutMillis = 200 }
-+                install(HttpRequestRetry) { delayMillis { 0 } }
-+            }
-+
-+        // Ktor's request timeout runs on real time, not the test scheduler.
-+        val status = withContext(Dispatchers.Default) { client.use { it.get("resource/deviceHardware").status } }
-+
-+        assertEquals(HttpStatusCode.OK, status)
-+        assertEquals(2, attempts)
-+    }
-+
-+    @Test
-+    fun aRateLimitedRequestIsRetried() = runTest {
-+        var attempts = 0
-+        val client =
-+            HttpClient(MockEngine) {
-+                engine {
-+                    addHandler {
-+                        if (attempts++ == 0) respond("", HttpStatusCode.TooManyRequests) else respond("{}")
-+                    }
-+                }
-+                installApiDefaults(Json, userAgent = null, logRequests = false)
-+                install(HttpRequestRetry) { delayMillis { 0 } }
-+            }
-+
-+        val status = client.use { it.get("resource/deviceHardware").status }
-+
-+        assertEquals(HttpStatusCode.OK, status)
-+        assertEquals(2, attempts)
-+    }
-+
-+    @Test
-+    fun aRequestThatKeepsTimingOutIsTriedTwice() = runTest {
-+        var attempts = 0
-+        val client =
-+            HttpClient(MockEngine) {
-+                engine {
-+                    addHandler {
-+                        attempts++
-+                        delay(5_000)
-+                        respond("{}")
-+                    }
-+                }
-+                installApiDefaults(Json, userAgent = null, logRequests = false)
-+                install(HttpTimeout) { requestTimeoutMillis = 200 }
-+                install(HttpRequestRetry) { delayMillis { 0 } }
-+            }
-+
-+        withContext(Dispatchers.Default) {
-+            client.use { assertFailsWith<HttpRequestTimeoutException> { it.get("resource/deviceHardware") } }
-+        }
-+
-+        assertEquals(2, attempts)
-+    }
-+
-+    @Test
-+    fun anIoErrorIsRetriedThreeTimes() = runTest {
-+        var attempts = 0
-+        val client =
-+            HttpClient(MockEngine) {
-+                engine {
-+                    addHandler {
-+                        attempts++
-+                        throw IOException("reset")
-+                    }
-+                }
-+                installApiDefaults(Json, userAgent = null, logRequests = false)
-+                install(HttpRequestRetry) { delayMillis { 0 } }
-+            }
-+
-+        withContext(Dispatchers.Default) {
-+            client.use { assertFailsWith<IOException> { it.get("resource/deviceHardware") } }
-+        }
-+
-+        assertEquals(1 + HttpClientDefaults.MAX_RETRIES, attempts)
-+    }
-+
      @Test
-     fun requestsAreLoggedOnlyWhenAsked() {
-         client(userAgent = null).use { assertNull(it.pluginOrNull(Logging)) }
+     fun computeNowCastPm25_returns_null_once_only_one_of_the_three_most_recent_hours_has_a_reading() {
+         val readings = listOf(NOW - 2 * SECONDS_PER_HOUR to 20.0, NOW - 3 * SECONDS_PER_HOUR to 20.0)
+-        assertNull(AirQualityIndex.computeNowCastPm25(readings, NOW))
++        assertNull(AirQualityIndex.computeNowCastPm25(readings, NOW, UTC))
++    }
++
++    @Test
++    fun computeNowCastPm25_counts_readings_minutes_apart_across_a_clock_hour_as_two_hours() {
++        // EPA averages by clock hour: 13:55 and 14:05 are two hours, so 2 of the 3 most recent hours have a reading.
++        val readings = listOf(HOUR_START - 300 to 20.0, HOUR_START + 300 to 20.0)
++        assertEquals(20.0, AirQualityIndex.computeNowCastPm25(readings, HOUR_START + 600, UTC)!!, EPSILON)
++    }
++
++    @Test
++    fun computeNowCastPm25_takes_clock_hours_from_the_time_zone() {
++        // UTC :25 and :35 share a UTC hour but straddle a +05:30 one.
++        val readings = listOf(HOUR_START + 1500 to 20.0, HOUR_START + 2100 to 20.0)
++        val halfHourZone = UtcOffset(hours = 5, minutes = 30).asTimeZone()
++        assertNull(AirQualityIndex.computeNowCastPm25(readings, HOUR_START + 2400, UTC))
++        assertEquals(20.0, AirQualityIndex.computeNowCastPm25(readings, HOUR_START + 2400, halfHourZone)!!, EPSILON)
+     }
+ 
+     @Test
+     fun computeNowCastPm25_returns_null_with_fewer_than_two_valid_hours() {
+         val readings = listOf(NOW to 20.0)
+-        assertNull(AirQualityIndex.computeNowCastPm25(readings, NOW))
++        assertNull(AirQualityIndex.computeNowCastPm25(readings, NOW, UTC))
+     }
+ 
+     @Test
+     fun computeNowCastPm25_returns_null_when_second_valid_hour_is_outside_recent_three() {
+         // Two valid hours in the 12h window (now + 11h ago), but only one within the most recent 3 hours.
+         // EPA requires 2 of the 3 most recent hours, so this must not report a value.
+         val readings = listOf(NOW to 20.0, NOW - 11 * SECONDS_PER_HOUR to 20.0)
+-        assertNull(AirQualityIndex.computeNowCastPm25(readings, NOW))
++        assertNull(AirQualityIndex.computeNowCastPm25(readings, NOW, UTC))
+     }
+ 
+     @Test
+     fun computeNowCastPm25_averages_stable_readings_with_weight_factor_one() {
+         // No variation across hours -> weight factor stays at 1, so NowCast is a plain average.
+         val readings = listOf(NOW to 20.0, NOW - SECONDS_PER_HOUR to 20.0, NOW - 2 * SECONDS_PER_HOUR to 20.0)
+-        val result = AirQualityIndex.computeNowCastPm25(readings, NOW)
++        val result = AirQualityIndex.computeNowCastPm25(readings, NOW, UTC)
+         assertEquals(20.0, result!!, EPSILON)
+     }
+ 
+@@ -100,15 +123,15 @@ class AirQualityIndexTest {
+         // c1=20 (now), c2=10 (1h ago). weightFactor = 1 - (20-10)/20 = 0.5 (also the EPA floor).
+         // NowCast = (20*1 + 10*0.5) / (1 + 0.5) = 25 / 1.5
+         val readings = listOf(NOW to 20.0, NOW - SECONDS_PER_HOUR to 10.0)
+-        val result = AirQualityIndex.computeNowCastPm25(readings, NOW)
++        val result = AirQualityIndex.computeNowCastPm25(readings, NOW, UTC)
+         assertEquals(25.0 / 1.5, result!!, EPSILON)
+     }
+ 
+     @Test
+     fun computeNowCastPm25_applies_minimum_weight_factor_floor() {
+         // Range far exceeds max, so the raw weight factor would go deeply negative - it must floor at 0.5.
+         val readings = listOf(NOW to 100.0, NOW - SECONDS_PER_HOUR to 1.0)
+-        val result = AirQualityIndex.computeNowCastPm25(readings, NOW)
++        val result = AirQualityIndex.computeNowCastPm25(readings, NOW, UTC)
+         // NowCast = (100*1 + 1*0.5) / 1.5
+         assertEquals(100.5 / 1.5, result!!, EPSILON)
+     }
+@@ -121,15 +144,15 @@ class AirQualityIndexTest {
+                 NOW - 60 to 30.0, // same hour bucket as above -> averages to 20.0
+                 NOW - SECONDS_PER_HOUR to 20.0,
+             )
+- 
+```
+
+**File**: `docs/en/user/node-metrics.md` (modified, +1/-1)
+```diff
+@@ -86,7 +86,7 @@ The indexes come first, then CO₂, then the raw particulate readings: AQI, VOC
+ 
+ | Metric | Unit | Description |
+ |--------|------|-------------|
+-| AQI | EPA index | EPA **NowCast** AQI computed from the node's recent PM2.5 history, with a color-coded severity label and a gradient bar. Shown while PM2.5 readings exist in 2 of the last 3 hours. |
++| AQI | EPA index | EPA **NowCast** AQI computed from the node's recent PM2.5 history, with a color-coded severity label and a gradient bar. Readings are averaged per clock hour, as EPA does, and the AQI shows while 2 of the last 3 clock hours have a reading. |
+ | VOC Index | 1–500 | Sensirion VOC index (SGP40, SGP41, SEN5x): **Normal** up to 100, **Moderate** up to 250, **High** up to 400, **Very High** above, with a gradient bar |
+ | NOx Index | 1–500 | Sensirion NOx index (SGP41, SEN5x): **Normal** up to 20, **Moderate** up to 150, **High** up to 300, **Very High** above, with a gradient bar |
+ | CO₂ | ppm | Carbon dioxide concentration |
+```
+
+**File**: `feature/widget/src/main/kotlin/org/meshtastic/feature/widget/TelemetryReadings.kt` (modified, +19/-12)
+```diff
+@@ -16,6 +16,7 @@
+  */
+ package org.meshtastic.feature.widget
+ 
++import kotlinx.datetime.TimeZone
+ import org.meshtastic.core.model.Node
+ import org.meshtastic.core.model.util.AirQualityIndex
+ import org.meshtastic.core.model.util.UnitConversions
+@@ -55,26 +56,32 @@ internal fun telemetrySnapshot(node: Node, history: List<Telemetry>): TelemetryS
+  * The EPA NowCast AQI as of [now] from [history]'s PM2.5 readings, or null without enough recent hours for one. It is
+  * worked out from the log rather than sent, so it lapses on its own when the readings stop.
+  */
+-internal fun nowCastAqi(history: List<Telemetry>, now: Long): Int? {
++internal fun nowCastAqi(
++    history: List<Telemetry>,
++    now: Long,
++    timeZone: TimeZone = TimeZone.currentSystemDefault(),
++): Int? {
+     val readings = history.mapNotNull { row ->
+         row.air_quality_metrics?.pm25_standard?.let { row.time.toLong() to it.toDouble() }
+     }
+-    return AirQualityIndex.computeNowCastPm25(readings, now)?.let(AirQualityIndex::pm25ToAqi)
++    return AirQualityIndex.computeNowCastPm25(readings, now, timeZone)?.let(AirQualityIndex::pm25ToAqi)
+ }
+ 
+ /**
+  * When the AQI [nowCastAqi] shows at [now] stops meeting EPA's minimum-data rule if no new reading arrives, or null
+- * when there is no AQI to lapse. The rule buckets readings by whole hours before `now`, so it can only flip as some
+- * reading ages past an hour boundary.
++ * when there is no AQI to lapse. The rule counts readings by clock hour, so it can only flip as a clock hour starts,
++ * and once [NOWCAST_RECENT_HOURS] have passed every recent hour is empty.
+  */
+-internal fun aqiLapse(history: List<Telemetry>, now: Long): Long? {
+-    if (nowCastAqi(history, now) == null) return null
+-    return history
+-        .filter { it.air_quality_metrics?.pm25_standard != null }
+-        .flatMap { row -> (1..NOWCAST_RECENT_HOURS).map { row.time.toLong() + it * SECONDS_PER_HOUR } }
+-        .filter { it > now }
+-        .sorted()
+-        .firstOrNull { nowCastAqi(history, it) == null }
++internal fun aqiLapse(
++    history: List<Telemetry>,
++    now: Long,
++    timeZone: TimeZone = TimeZone.currentSystemDefault(),
++): Long? {
++    if (nowCastAqi(history, now, timeZone) == null) return null
++    val hour = AirQualityIndex.clockHourStart(now, timeZone)
++    return (1..NOWCAST_RECENT_HOURS)
++        .map { hour + it * SECONDS_PER_HOUR }
++        .firstOrNull { nowCastAqi(history, it, timeZone) == null }
+ }
+ 
+ private const val NOWCAST_RECENT_HOURS = 3
+```
+
+**File**: `feature/widget/src/test/kotlin/org/meshtastic/feature/widget/TelemetryWidgetStateTest.kt` (modified, +6/-4)
+```diff
+@@ -17,6 +17,7 @@
+ package org.meshtastic.feature.widget
+ 
+ import androidx.datastore.preferences.core.mutablePreferencesOf
++import kotlinx.datetime.TimeZone
+ import kotlin.test.Test
+ import kotlin.test.assertEquals
+ import kotlin.test.assertFalse
+@@ -176,11 +177,12 @@ class TelemetryWidgetStateTest {
+     }
+ 
+     @Test
+-    fun `the AQI lapses when only one of the three most recent hours still has a reading`() {
+-        // design#53 rule 7: 2 of the 3 most recent hours. The older reading leaves them 3 hours after it was taken.
+-        assertEquals(NOW - 3_700 + 3 * 3_600, aqiLapse(pmHistory(), NOW))
++    fun `the AQI lapses when a clock hour starts with only one of the three most recent hours holding a reading`() {
++        // design#53 rule 7: 2 of the 3 most recent clock hours. NOW starts an hour, so the readings fill the two before
++        // it and the older one leaves the recent three when the next hour starts.
++        assertEquals(NOW + 3_600, aqiLapse(pmHistory(), NOW, TimeZone.UTC))
+         // One reading is short of the 2 of 3 recent hours, so there is no AQI to lapse.
+-        assertNull(aqiLapse(pmHistory().take(1), NOW))
++        assertNull(aqiLapse(pmHistory().take(1), NOW, TimeZone.UTC))
+     }
+ 
+     @Test
+```
+
+---
+
+### Incident Patch 2: `7b6c3dd1` (2026-12-11)
+**Commit Message**: build: take meshtastic-sdk 0.9.0 (#8501)
+
+**File**: `docs/en/developer/testing.md` (modified, +1/-7)
+```diff
+@@ -125,13 +125,7 @@ Extending the journey past cold start needs the harness to connect to a node, th
+ 
+ `core:data`'s JVM tests drive the [meshtastic-sdk](https://github.com/meshtastic/meshtastic-sdk) session the app runs on every link. They replay the two-stage PhoneAPI handshake and use a loopback TCP peer to check the session stream, the Room snapshot, the NodeDB refresh and stale-session rejection. `SdkTcpRoomTest` can run its snapshot test against a real radio: set `MESHTASTIC_SDK_TCP_HOST` (and `MESHTASTIC_SDK_TCP_PORT`, 4403 by default) and add `--rerun --no-build-cache` so Gradle does not replay a cached result.
+ 
+-To build against a local SDK checkout instead of the published artifacts, pass `-PmeshtasticSdkCheckout`; `settings.gradle.kts` then substitutes the checkout's modules for the `org.meshtastic:sdk-*` dependencies:
+-
+-```shell
+-./gradlew :core:data:jvmTest :androidApp:assembleFdroidDebug \
+-  -PmeshtasticSdkCheckout=/absolute/path/to/meshtastic-sdk \
+-  -Dorg.gradle.isolated-projects=false --no-configuration-cache
+-```
++To build against unreleased SDK code, dispatch the SDK's [`snapshot.yml`](https://github.com/meshtastic/meshtastic-sdk/blob/main/.github/workflows/snapshot.yml) on its branch and set `meshtastic-sdk` in `gradle/libs.versions.toml` to the `-SNAPSHOT` version it publishes; the build already reads Central's snapshot repository.
+ 
+ ## Test organization
+ 
+```
+
+**File**: `gradle/libs.versions.toml` (modified, +1/-1)
+```diff
+@@ -117,7 +117,7 @@ mqttastic = "0.9.2"
+ dbus-java = "5.2.2"
+ qrcode-kotlin = "4.5.0"
+ takpacket-sdk = "0.11.2"
+-meshtastic-sdk = "0.8.0"
++meshtastic-sdk = "0.9.0"
+ meshtastic-protobufs = "2.8.3"
+ 
+ # Gradle Plugins
+```
+
+**File**: `settings.gradle.kts` (modified, +0/-15)
+```diff
+@@ -55,21 +55,6 @@ plugins {
+     id("org.meshtastic.flatpak.sources.settings") version "0.2.2"
+ }
+ 
+-// -PmeshtasticSdkCheckout=<sdk tree> builds against a local SDK checkout instead of the published artifacts.
+-providers.gradleProperty("meshtasticSdkCheckout").orNull?.let { sdkCheckout ->
+-    includeBuild(sdkCheckout) {
+-        name = "meshtastic-sdk-checkout"
+-        dependencySubstitution {
+-            substitute(module("org.meshtastic:sdk-core")).using(project(":core"))
+-            substitute(module("org.meshtastic:sdk-testing")).using(project(":testing"))
+-            substitute(module("org.meshtastic:sdk-transport-ble")).using(project(":transport-ble"))
+-            substitute(module("org.meshtastic:sdk-transport-tcp")).using(project(":transport-tcp"))
+-            substitute(module("org.meshtastic:sdk-transport-websocket")).using(project(":transport-websocket"))
+-            substitute(module("org.meshtastic:sdk-transport-serial")).using(project(":transport-serial"))
+-        }
+-    }
+-}
+-
+ @Suppress("UnstableApiUsage")
+ dependencyResolutionManagement {
+     repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
+```
+
+---
+
+### Incident Patch 3: `ed3d5a97` (2026-12-10)
+**Commit Message**: test: give the Compose UI tests that hit the 60s limit a longer one (#8492)
+
+**File**: `core/ui/src/commonTest/kotlin/org/meshtastic/core/ui/qr/ScannedQrCodeDialogUiTest.kt` (modified, +68/-57)
+```diff
+@@ -18,6 +18,7 @@ package org.meshtastic.core.ui.qr
+ 
+ import androidx.compose.ui.semantics.Role
+ import androidx.compose.ui.semantics.SemanticsProperties
++import androidx.compose.ui.test.ComposeUiTestConfig
+ import androidx.compose.ui.test.ExperimentalTestApi
+ import androidx.compose.ui.test.SemanticsMatcher
+ import androidx.compose.ui.test.assertCountEquals
+@@ -51,9 +52,13 @@ import kotlin.test.Test
+ import kotlin.test.assertEquals
+ import kotlin.test.assertNull
+ import kotlin.test.assertTrue
++import kotlin.time.Duration.Companion.seconds
+ 
+ @OptIn(ExperimentalTestApi::class)
+ class ScannedQrCodeDialogUiTest {
++    /** `runComposeUiTest` ends a test at 60s by default; a cold first run on a loaded CI runner needs more. */
++    private val testConfig = ComposeUiTestConfig(testTimeout = 110.seconds)
++
+     private val radioButton = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton)
+ 
+     private fun channel(name: String, key: Byte) = ChannelSettings.Builder()
+@@ -119,7 +124,7 @@ class ScannedQrCodeDialogUiTest {
+         onRadio.newBuilder().also { it.settings = onRadio.settings + channel("Team", 2) }.build()
+ 
+     @Test
+-    fun add_keeps_an_existing_secondary_on_a_radio_with_free_slots() = runComposeUiTest {
++    fun add_keeps_an_existing_secondary_on_a_radio_with_free_slots() = runComposeUiTest(testConfig) {
+         val calls = Calls()
+         show(incoming = channelsOnly(channel("Field", 5)), channels = radioWithSecondary, calls = calls)
+ 
+@@ -131,7 +136,7 @@ class ScannedQrCodeDialogUiTest {
+     }
+ 
+     @Test
+-    fun add_on_a_full_radio_warns_before_dropping_an_existing_channel_for_a_new_one() = runComposeUiTest {
++    fun add_on_a_full_radio_warns_before_dropping_an_existing_channel_for_a_new_one() = runComposeUiTest(testConfig) {
+         val calls = Calls()
+         show(
+             incoming = channelsOnly(channel("Field", 5)),
+@@ -151,34 +156,35 @@ class ScannedQrCodeDialogUiTest {
+     }
+ 
+     @Test
+-    fun add_names_an_unnamed_incoming_channel_after_the_radio_preset_not_the_link_preset() = runComposeUiTest {
+-        // Add keeps the radio's LoRa settings, so an unnamed channel takes the radio's preset name once added.
+-        val unnamed = ChannelSettings.Builder().also { it.psk = ByteArray(32) { 9 }.toByteString() }.build()
+-        val shortFastLink =
+-            ChannelSet.Builder()
+-                .also { wb ->
+-                    wb.settings = listOf(unnamed)
+-                    wb.lora_config = lora { modem_preset = LoRaConfig.ModemPreset.SHORT_FAST }
+-                }
+-                .build()
+-        show(incoming = shortFastLink, calls = Calls())
++    fun add_names_an_unnamed_incoming_channel_after_the_radio_preset_not_the_link_preset() =
++        runComposeUiTest(testConfig) {
++            // Add keeps the radio's LoRa settings, so an unnamed channel takes the radio's preset name once added.
++            val unnamed = ChannelSettings.Builder().also { it.psk = ByteArray(32) { 9 }.toByteString() }.build()
++            val shortFastLink =
++                ChannelSet.Builder()
++                    .also { wb ->
++                        wb.settings = listOf(unnamed)
++                        wb.lora_config = lora { modem_preset = LoRaConfig.ModemPreset.SHORT_FAST }
++                    }
++                    .build()
++            show(incoming = shortFastLink, calls = Calls())
+ 
+-        onNode(radioButton and hasText("Add")).performClick()
++            onNode(radioButton and hasText("Add")).performClick()
+ 
+-        // The radio's own unnamed primary and the added channel are both LongFast on this radio.
+-        onAllNodes(hasText("LongFast")).assertCountEquals(2)
+-        onAllNodes(hasText("ShortFast")).assertCountEquals(0)
+-    }
++            // The radio's own unnamed primary and the added channel are both LongFast on this radio.
++            onAllNodes(hasText("LongFast")).assertCountEquals(2)
++            onAllNodes(hasText("ShortFast")).assertCountEquals(0)
++        }
+ 
+     @Test
+-    fun add_flags_a_new_channel_named_like_one_on_the_radio() = runComposeUiTest {
++    fun add_flags_a_new_channel_named_like_one_on_the_radio() = runComposeUiTest(testConfig) {
+         show(incoming = channelsOnly(channel("Team", 9)), channels = radioWithSecondary, calls = Calls())
+ 
+         onNodeWithText("Your radio has a channel with this name and a different key").assertIsDisplayed()
+     }
+ 
+     @Test
+-    fun the_confirm_button_names_the_selected_mode() = runComposeUiTest {
++    fun the_confirm_button_names_the_selected_mode() = runComposeUiTest(testConfig) {
+         show(calls = Calls())
+ 
+         onNodeWithText("Replace channels").assertIsDisplayed()
+@@ -190,7 +196,7 @@ class ScannedQrCodeDialogUiTest {
+     }
+ 
+     @Test
+-    fun choosing_a_mode_imports_nothing_and_leaves_the_dialog_open() = runComposeUiTest {
++    fun choosing_a_mode_imports_nothing_and_leaves_the_dialog_open() = runComposeUiTest(testConfig) {
+         val calls = Calls()
+         s
+```
+
+**File**: `feature/docs/src/commonTest/kotlin/org/meshtastic/feature/docs/ui/DocsBrowserScreenTest.kt` (modified, +14/-9)
+```diff
+@@ -16,6 +16,7 @@
+  */
+ package org.meshtastic.feature.docs.ui
+ 
++import androidx.compose.ui.test.ComposeUiTestConfig
+ import androidx.compose.ui.test.ExperimentalTestApi
+ import androidx.compose.ui.test.assertIsDisplayed
+ import androidx.compose.ui.test.hasClickAction
+@@ -36,9 +37,12 @@ import org.meshtastic.feature.docs.model.DocSection
+ import kotlin.test.Test
+ import kotlin.test.assertEquals
+ import kotlin.test.assertTrue
++import kotlin.time.Duration.Companion.seconds
+ 
+ @OptIn(ExperimentalTestApi::class)
+ class DocsBrowserScreenTest {
++    /** `runComposeUiTest` ends a test at 60s by default; a cold first run on a loaded CI runner needs more. */
++    private val testConfig = ComposeUiTestConfig(testTimeout = 110.seconds)
+ 
+     private fun samplePage(id: String = "connections", title: String = "Connections") = DocPage(
+         id = id,
+@@ -51,7 +55,7 @@ class DocsBrowserScreenTest {
+     )
+ 
+     @Test
+-    fun loadingState_showsSpinner() = runComposeUiTest {
++    fun loadingState_showsSpinner() = runComposeUiTest(testConfig) {
+         setContent {
+             DocsBrowserScreen(
+                 pages = emptyList(),
+@@ -66,7 +70,7 @@ class DocsBrowserScreenTest {
+     }
+ 
+     @Test
+-    fun emptyPages_noSearchQuery_showsNoDocsMessage() = runComposeUiTest {
++    fun emptyPages_noSearchQuery_showsNoDocsMessage() = runComposeUiTest(testConfig) {
+         setContent {
+             DocsBrowserScreen(
+                 pages = emptyList(),
+@@ -81,7 +85,7 @@ class DocsBrowserScreenTest {
+     }
+ 
+     @Test
+-    fun emptyPages_withSearchQuery_showsNoResultsMessage() = runComposeUiTest {
++    fun emptyPages_withSearchQuery_showsNoResultsMessage() = runComposeUiTest(testConfig) {
+         setContent {
+             DocsBrowserScreen(
+                 pages = emptyList(),
+@@ -96,7 +100,7 @@ class DocsBrowserScreenTest {
+     }
+ 
+     @Test
+-    fun pagesLoaded_showsTitles() = runComposeUiTest {
++    fun pagesLoaded_showsTitles() = runComposeUiTest(testConfig) {
+         setContent {
+             DocsBrowserScreen(
+                 pages = listOf(samplePage(), samplePage(id = "mqtt", title = "MQTT")),
+@@ -112,7 +116,7 @@ class DocsBrowserScreenTest {
+     }
+ 
+     @Test
+-    fun pageItemClick_callsOnSelectPage() = runComposeUiTest {
++    fun pageItemClick_callsOnSelectPage() = runComposeUiTest(testConfig) {
+         var selectedId: String? = null
+         setContent {
+             DocsBrowserScreen(
+@@ -129,7 +133,7 @@ class DocsBrowserScreenTest {
+     }
+ 
+     @Test
+-    fun backButton_callsOnBack() = runComposeUiTest {
++    fun backButton_callsOnBack() = runComposeUiTest(testConfig) {
+         var backCalled = false
+         setContent {
+             DocsBrowserScreen(
+@@ -146,7 +150,7 @@ class DocsBrowserScreenTest {
+     }
+ 
+     @Test
+-    fun userGuideSection_showsSectionHeader() = runComposeUiTest {
++    fun userGuideSection_showsSectionHeader() = runComposeUiTest(testConfig) {
+         setContent {
+             DocsBrowserScreen(
+                 pages = listOf(samplePage()),
+@@ -161,7 +165,7 @@ class DocsBrowserScreenTest {
+     }
+ 
+     @Test
+-    fun choosingASearchResultClosesTheOverlayAndOpensThePage() = runComposeUiTest {
++    fun choosingASearchResultClosesTheOverlayAndOpensThePage() = runComposeUiTest(testConfig) {
+         var selected: String? = null
+         setContent {
+             DocsBrowserScreen(
+@@ -178,7 +182,8 @@ class DocsBrowserScreenTest {
+             onAllNodesWithTag(DOCS_SEARCH_BAR_EXPANDED_INPUT_FIELD_TAG).fetchSemanticsNodes().isNotEmpty()
+         }
+ 
+-        // The screen's own list renders the page too; the overlay's copy is the last one, as its window is added last.
++        // The screen's own list renders the page too; the overlay's copy is the last one, as its window is added
++        // last.
+         onAllNodes(hasText("Connections") and hasClickAction() and !hasSetTextAction()).onLast().performClick()
+         waitForIdle()
+ 
+```
+
+**File**: `feature/node/src/jvmTest/kotlin/org/meshtastic/feature/node/detail/NodeDetailCompassLifecycleTest.kt` (modified, +6/-1)
+```diff
+@@ -19,6 +19,7 @@ package org.meshtastic.feature.node.detail
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.runtime.CompositionLocalProvider
+ import androidx.compose.ui.semantics.SemanticsActions
++import androidx.compose.ui.test.ComposeUiTestConfig
+ import androidx.compose.ui.test.ExperimentalTestApi
+ import androidx.compose.ui.test.SemanticsMatcher
+ import androidx.compose.ui.test.onNodeWithText
+@@ -72,6 +73,7 @@ import kotlin.test.AfterTest
+ import kotlin.test.BeforeTest
+ import kotlin.test.Test
+ import kotlin.test.assertEquals
++import kotlin.time.Duration.Companion.seconds
+ 
+ @OptIn(ExperimentalCoroutinesApi::class, ExperimentalTestApi::class)
+ class NodeDetailCompassLifecycleTest {
+@@ -89,7 +91,7 @@ class NodeDetailCompassLifecycleTest {
+     }
+ 
+     @Test
+-    fun compassSelectionFollowsScreenLifecycleAndDismissal() = runComposeUiTest {
++    fun compassSelectionFollowsScreenLifecycleAndDismissal() = runComposeUiTest(TEST_CONFIG) {
+         val viewModelStore = ViewModelStore()
+         try {
+             val lifecycleOwner = TestLifecycleOwner(Lifecycle.State.STARTED)
+@@ -228,5 +230,8 @@ class NodeDetailCompassLifecycleTest {
+          * that pass. Budget for the slowest runner — a genuine regression still fails, just later.
+          */
+         const val SETTLE_TIMEOUT_MS = 30_000L
++
++        /** `runComposeUiTest` ends the whole test at 60s by default, less than the waits above can add up to. */
++        val TEST_CONFIG = ComposeUiTestConfig(testTimeout = 110.seconds)
+     }
+ }
+```
+
+**File**: `feature/settings/src/commonTest/kotlin/org/meshtastic/feature/settings/radio/component/BluetoothConfigUiTest.kt` (modified, +26/-21)
+```diff
+@@ -17,6 +17,7 @@
+ package org.meshtastic.feature.settings.radio.component
+ 
+ import androidx.compose.ui.test.ComposeUiTest
++import androidx.compose.ui.test.ComposeUiTestConfig
+ import androidx.compose.ui.test.ExperimentalTestApi
+ import androidx.compose.ui.test.assertCountEquals
+ import androidx.compose.ui.test.assertIsEnabled
+@@ -40,10 +41,13 @@ import org.meshtastic.proto.Config.BluetoothConfig.PairingMode
+ import kotlin.test.Test
+ import kotlin.test.assertEquals
+ import kotlin.test.assertNull
++import kotlin.time.Duration.Companion.seconds
+ 
+ /** Drives [BluetoothConfigContent] directly, so no [org.meshtastic.feature.settings.radio.RadioConfigViewModel]. */
+ @OptIn(ExperimentalTestApi::class)
+ class BluetoothConfigUiTest {
++    /** `runComposeUiTest` ends a test at 60s by default; a cold first run on a loaded CI runner needs more. */
++    private val testConfig = ComposeUiTestConfig(testTimeout = 110.seconds)
+ 
+     private class Harness(val saved: MutableList<BluetoothConfig> = mutableListOf())
+ 
+@@ -81,7 +85,7 @@ class BluetoothConfigUiTest {
+     }
+ 
+     @Test
+-    fun `leading zero PINs disable Save in fixed PIN mode`() = runComposeUiTest {
++    fun `leading zero PINs disable Save in fixed PIN mode`() = runComposeUiTest(testConfig) {
+         show(stored(PairingMode.FIXED_PIN, 123456), Harness())
+         listOf("012345", "000000").forEach { pin ->
+             enterPin(pin)
+@@ -90,7 +94,7 @@ class BluetoothConfigUiTest {
+     }
+ 
+     @Test
+-    fun `boundary PINs save the typed fixed_pin`() = runComposeUiTest {
++    fun `boundary PINs save the typed fixed_pin`() = runComposeUiTest(testConfig) {
+         val harness = Harness()
+         show(stored(PairingMode.FIXED_PIN, 123456), harness)
+         enterPin("100000")
+@@ -100,7 +104,7 @@ class BluetoothConfigUiTest {
+     }
+ 
+     @Test
+-    fun `999999 saves as typed`() = runComposeUiTest {
++    fun `999999 saves as typed`() = runComposeUiTest(testConfig) {
+         val harness = Harness()
+         show(stored(PairingMode.FIXED_PIN, 123456), harness)
+         enterPin("999999")
+@@ -110,25 +114,26 @@ class BluetoothConfigUiTest {
+     }
+ 
+     @Test
+-    fun `an edited invalid PIN disables Save outside fixed PIN mode too`() = runComposeUiTest {
++    fun `an edited invalid PIN disables Save outside fixed PIN mode too`() = runComposeUiTest(testConfig) {
+         show(stored(PairingMode.RANDOM_PIN, 123456), Harness())
+         enterPin("012345")
+         onNodeWithText(getString(Res.string.save_and_restart)).assertIsNotEnabled()
+     }
+ 
+     @Test
+-    fun `returning to an invalid stored PIN restores the form and clears the dirty state`() = runComposeUiTest {
+-        val harness = Harness()
+-        show(stored(PairingMode.RANDOM_PIN, 0), harness)
+-        enterPin("123456")
+-        onNodeWithText(getString(Res.string.save_and_restart)).assertIsEnabled()
+-        enterPin("000000")
+-        onAllNodesWithText(getString(Res.string.save_and_restart)).assertCountEquals(0)
+-        assertNull(harness.saved.firstOrNull())
+-    }
++    fun `returning to an invalid stored PIN restores the form and clears the dirty state`() =
++        runComposeUiTest(testConfig) {
++            val harness = Harness()
++            show(stored(PairingMode.RANDOM_PIN, 0), harness)
++            enterPin("123456")
++            onNodeWithText(getString(Res.string.save_and_restart)).assertIsEnabled()
++            enterPin("000000")
++            onAllNodesWithText(getString(Res.string.save_and_restart)).assertCountEquals(0)
++            assertNull(harness.saved.firstOrNull())
++        }
+ 
+     @Test
+-    fun `a valid draft survives save and restore and still saves`() = runComposeUiTest {
++    fun `a valid draft survives save and restore and still saves`() = runComposeUiTest(testConfig) {
+         val harness = Harness()
+         val saveRestore = SaveRestoreHarness()
+         show(stored(PairingMode.FIXED_PIN, 123456), harness, saveRestore)
+@@ -143,7 +148,7 @@ class BluetoothConfigUiTest {
+     }
+ 
+     @Test
+-    fun `an invalid draft survives save and restore and keeps Save disabled`() = runComposeUiTest {
++    fun `an invalid draft survives save and restore and keeps Save disabled`() = runComposeUiTest(testConfig) {
+         val saveRestore = SaveRestoreHarness()
+         show(stored(PairingMode.FIXED_PIN, 123456), Harness(), saveRestore)
+         enterPin("012345")
+@@ -155,7 +160,7 @@ class BluetoothConfigUiTest {
+     }
+ 
+     @Test
+-    fun `discard resets the field to the stored PIN`() = runComposeUiTest {
++    fun `discard resets the field to the stored PIN`() = runComposeUiTest(testConfig) {
+         val harness = Harness()
+         show(stored(PairingMode.FIXED_PIN, 123456), harness)
+         enterPin("654321")
+@@ -179,7 +184,7 @@ class BluetoothConfigUiTest {
+     }
+ 
+     @Test
+-    fun `clicking a disabled Save with an invalid PIN saves nothing`() = runComposeUiTest {
++    fun `clicking a disabled Save with an invalid PIN saves nothing`() = runComposeUiTest(testConfig) 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8439** (2026-12-07): fix(desktop): load device images in release builds (@jamesarich)
-- **PR #8438** (2026-12-07): build(desktop): ship the release app as one jar (@jamesarich)
-- **PR #8437** (2026-12-07): fix(tak): send the keepalive as a t-x-c-t-r pong (@jamesarich)
-- **PR #8436** (2026-12-07): fix(network): retry timed-out and rate-limited API requests (@jamesarich)
-- **PR #8435** (2026-12-07): chore: Scheduled updates (Firmware, Hardware, Translations) (@jamesarich)
-- **PR #8434** (2026-12-07): chore: Scheduled updates (Graphs, Baseline Profile) (@jamesarich)
+- **PR #8513** (2026-12-12): docs: update CHANGELOG.md (@jamesarich)
+- **PR #8512** (2026-12-12): fix(node): average NowCast PM2.5 by clock hour, as EPA does (@jamesarich)
+- **PR #8511** (2026-12-12): chore: Scheduled updates (Firmware, Hardware, Translations) (@jamesarich)
+- **PR #8510** (2026-12-12): chore: Scheduled updates (Graphs, Baseline Profile) (@jamesarich)
+- **PR #8509** (2026-12-12): chore: Scheduled updates (Firmware, Hardware, Translations) (@jamesarich)
+- **PR #8508** (2026-12-12): chore(deps): update vercel to v69.1.0 (@renovate[bot])
 
 ---
 
@@ -2333,36 +2129,62 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. xr): keep real summits in the terrain grid, add tile timeouts and retries
+## X. node): average NowCast PM2.5 by clock hour, as EPA does
 
 **RULE**:
-When implementing operations in `feature/map-terrain/src/commonMain/kotlin/org/meshtastic/feature/map/terrain/spatial/SpatialHeightGrid.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshtastic/Meshtastic-Android. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/model/src/commonMain/kotlin/org/meshtastic/core/model/util/AirQualityIndex.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshtastic/Meshtastic-Android. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `557eae85`: xr): keep real summits in the terrain grid, add tile timeouts and retries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f5c6facb`: node): average NowCast PM2.5 by clock hour, as EPA does. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `feature/map-terrain/src/commonMain/kotlin/org/meshtastic/feature/map/terrain/spatial/SpatialHeightGrid.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/model/src/commonMain/kotlin/org/meshtastic/core/model/util/AirQualityIndex.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-     * Sea clamp, flat water (a cell whose 3x3 median is in the water band flattens, which removes isolated water
-     * spikes; every other cell keeps its own height), then uncovered cells sit at the lowest covered height with a
-     * short feathered slope into it.
-                filtered[index] = if (median < 0.5f) 0f else clamped[index]
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.offsetAt
+import kotlin.time.Instant
+    private const val HOUR = TimeConstants.SECONDS_PER_HOUR.toLong()
+
+    /** The start of the clock hour in [timeZone] holding [epochSeconds], the hours EPA averages readings over. */
+    fun clockHourStart(epochSeconds: Long, timeZone: TimeZone = TimeZone.currentSystemDefault()): Long {
+        val offset = timeZone.offsetAt(Instant.fromEpochSeconds(epochSeconds)).totalSeconds
+        return epochSeconds - (epochSeconds + offset).mod(HOUR)
+    }
+
+     * relative to [nowEpochSeconds]. Readings are binned by clock hour in [timeZone] (0 = the hour holding
+     * [nowEpochSeconds]) and averaged within each hour, as EPA's hourly means are. Returns null if there isn't enough
+     * history yet: at least [MIN_VALID_HOURS] of the [RECENT_WINDOW_HOURS] most recent hours must be populated — EPA's
+     * minimum-data rule, so stale data spread across the older end of the 12h window can't produce a value.
+    fun computeNowCastPm25(
+        readings: List<Pair<Long, Double>>,
+        nowEpochSeconds: Long,
+        timeZone: TimeZone = TimeZone.currentSystemDefault(),
+    ): Double? {
+        val nowH
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-     * Sea clamp, median-of-9 despike (the source data has isolated spikes on water), flat water, then uncovered cells
-     * sit at the lowest covered height with a short feathered slope into it.
-                filtered[index] = if (median < 0.5f) 0f else median
+     * relative to [nowEpochSeconds]. Readings are binned into hourly buckets (0 = most recent hour) and averaged within
+     * each bucket. Returns null if there isn't enough history yet: at least [MIN_VALID_HOURS] of the
+     * [RECENT_WINDOW_HOURS] most recent hours must be populated — EPA's minimum-data rule, so stale data spread across
+     * the older end of the 12h window can't produce a value.
+    fun computeNowCastPm25(readings: List<Pair<Long, Double>>, nowEpochSeconds: Long): Double? {
+            val hoursAgo = (nowEpochSeconds - time) / TimeConstants.SECONDS_PER_HOUR
+    fun nowCastAqiSeries(readings: List<Pair<Long, Double>>): List<Int?> {
+        val windowSeconds = NOWCAST_WINDOW_HOURS.toLong() * TimeConstants.SECONDS_PER_HOUR
+            // Readings at or before this cutoff fall outside the point's own 12h window, so drop them from the front.
+            val cutoff = time - windowSeconds
+            while (readings[start].first <= cutoff) start++
+            computeNowCastPm25(readings.subList(start, index + 1), time)?.let(::pm25ToAqi)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `557eae85` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f5c6facb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

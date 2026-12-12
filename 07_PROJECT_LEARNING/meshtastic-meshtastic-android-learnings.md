@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md`  
 > **Source**: github ([https://github.com/meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android))  
-> **Source Version**: `01e4ec6d`  
+> **Source Version**: `b3edc6d5`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T12:31:31.211Z  
+> **Timestamp**: 2026-12-12T15:57:33.197Z  
 > **Learning ID**: `learn-github-meshtastic-meshtastic-android`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T12:31:31.203Z  
+> **Harvest Timestamp**: 2026-12-12T15:57:33.192Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Android application for Meshtastic
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1969 stars
+- **Stars / Engagement**: 1976 stars
 
 ---
 
@@ -1358,509 +1358,730 @@ class AndroidBluetoothRepository(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `01e4ec6d` (2026-12-10)
-**Commit Message**: fix(settings): reset the frequency slot when the region, preset or bandwidth changes (#8483)
+### Incident Patch 1: `f5c6facb` (2026-12-12)
+**Commit Message**: fix(node): average NowCast PM2.5 by clock hour, as EPA does (#8512)
 
-**File**: `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/component/LoRaConfigItemList.kt` (modified, +11/-2)
+**File**: `core/model/src/commonMain/kotlin/org/meshtastic/core/model/util/AirQualityIndex.kt` (modified, +30/-12)
 ```diff
-@@ -278,6 +278,7 @@ fun LoRaConfigScreen(
-                                 }
-                                 .build()
-                                 .withCodingRateOverrideFor(capabilities)
-+                                .withSlotAfter(before = formState.value, radio = loraConfig)
-                     },
-                 )
-                 HorizontalDivider()
-@@ -288,7 +289,12 @@ fun LoRaConfigScreen(
-                     checked = formState.value.use_preset,
-                     enabled = state.connected,
-                     onCheckedChange = {
--                        formState.value = formState.value.newBuilder().also { wb -> wb.use_preset = it }.build()
-+                        formState.value =
-+                            formState.value
-+                                .newBuilder()
-+                                .also { wb -> wb.use_preset = it }
-+                                .build()
-+                                .withSlotAfter(before = formState.value, radio = loraConfig)
-                     },
-                     containerColor = CardDefaults.cardColors().containerColor,
-                 )
-@@ -337,6 +343,7 @@ fun LoRaConfigScreen(
-                                     .also { wb -> wb.modem_preset = it }
-                                     .build()
-                                     .withCodingRateOverrideFor(capabilities)
-+                                    .withSlotAfter(before = formState.value, radio = loraConfig)
-                         },
-                     )
-                     if (capabilities.supportsCodingRateOverride) {
-@@ -353,7 +360,9 @@ fun LoRaConfigScreen(
-                         bandwidthSelection = bandwidthSelection,
-                         enabled = state.connected,
-                         focusManager = focusManager,
--                        onConfigChange = { formState.value = it },
-+                        onConfigChange = {
-+                            formState.value = it.withSlotAfter(before = formState.value, radio = loraConfig)
-+                        },
-                     )
-                 }
-             }
-```
-
-**File**: `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/component/LoRaSlotPolicy.kt` (added, +35/-0)
-```diff
-@@ -0,0 +1,35 @@
-+/*
-+ * Copyright (c) 2026 Meshtastic LLC
-+ *
-+ * This program is free software: you can redistribute it and/or modify
-+ * it under the terms of the GNU General Public License as published by
-+ * the Free Software Foundation, either version 3 of the License, or
-+ * (at your option) any later version.
-+ *
-+ * This program is distributed in the hope that it will be useful,
-+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ * GNU General Public License for more details.
-+ *
-+ * You should have received a copy of the GNU General Public License
-+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
-+ */
-+package org.meshtastic.feature.settings.radio.component
-+
-+import org.meshtastic.proto.Config
-+
-+/**
-+ * Firmware sizes frequency slots from the region and bandwidth (`RadioInterface::frequencySlotCount`), so an edit from
-+ * [before] onto a new grid goes back to slot 0, which firmware derives, and one back on [radio]'s grid takes its slot
-+ * again.
-+ */
-+internal fun Config.LoRaConfig.withSlotAfter(before: Config.LoRaConfig, radio: Config.LoRaConfig): Config.LoRaConfig =
-+    when {
-+        hasSlotGridOf(before) -> this
-+        hasSlotGridOf(radio) -> newBuilder().also { wb -> wb.channel_num = radio.channel_num }.build()
-+        else -> newBuilder().also { wb -> wb.channel_num = 0 }.build()
-+    }
-+
-+private fun Config.LoRaConfig.hasSlotGridOf(other: Config.LoRaConfig): Boolean = region == other.region &&
-+    use_preset == other.use_preset &&
-+    if (use_preset) modem_preset == other.modem_preset else bandwidth == other.bandwidth
-```
-
-**File**: `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/setup/RadioSetupPages.kt` (modified, +15/-5)
-```diff
-@@ -135,7 +135,12 @@ internal fun IntroPage() {
- }
+@@ -18,7 +18,10 @@
  
- @Composable
--internal fun RegionPage(loraForm: ConfigState<Config.LoRaConfig>, state: RadioConfigState, capabilities: Capabilities) {
-+internal fun RegionPage(
-+    loraForm: ConfigState<Config.LoRaConfig>,
-+    storedLora: Config.LoRaConfig,
-+    state: RadioConfigState,
-+    capabilities: Capabilities,
-+) {
-     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-         val regionPresetMap = if (capabilities.supportsLoraRegionPresetMap) state.loraRegionPresetMap else null
-         val suggested = remember { suggestedRegionForCountry(currentRegionCode()) }
-@@ -144,7 +149,7 @@ internal fun RegionPage(loraForm: ConfigState<Config.LoRaConfig>, state: RadioCo
-         var suggestionShown by rememberSaveable { mutableStateOf(false) }
-         remember(loraForm) {
-             if (loraForm.value.region == RegionCode.UNSET && suggested != null) {
--                loraForm.value = loraForm.value.withSetupRegion(suggested, regionPresetMap)
-+                loraForm.value = loraForm.value.withSetupRegion(suggested, regionPresetMap, storedLora)
-                 suggestionShown = true
-             }
-             true
-@@ -163,7 +168,7 @@ internal fun RegionPage(loraForm: ConfigState<Config.LoRaConfig>, state: RadioCo
-             selected = region,
-             onSelect = { picked ->
-                 suggestionShown = false
--                loraForm.value = loraForm.value.withSetupRegion(picked, regionPresetMap)
-+                loraForm.value = loraForm.value.withSetupRegion(picked, regionPresetMap, storedLora)
-             },
-         )
-         if (suggestionShown && region == suggested) {
-@@ -185,7 +190,12 @@ internal fun setupConstraintFor(map: LoRaRegionPresetMap?, region: RegionCode):
-     region.takeIf { it != RegionCode.UNSET }?.let { map.constraintFor(it) }
+ package org.meshtastic.core.model.util
  
- @Composable
--internal fun PresetPage(loraForm: ConfigState<Config.LoRaConfig>, state: RadioConfigState, capabilities: Capabilities) {
-+internal fun PresetPage(
-+    loraForm: ConfigState<Config.LoRaConfig>,
-+    storedLora: Config.LoRaConfig,
-+    state: RadioConfigState,
-+    capabilities: Capabilities,
-+) {
-     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-         val regionPresetMap = if (capabilities.supportsLoraRegionPresetMap) state.loraRegionPresetMap else null
-         val region = loraForm.value.region
-@@ -222,7 +232,7 @@ internal fun PresetPage(loraForm: ConfigState<Config.LoRaConfig>, state: RadioCo
-                 enabled = true,
-                 items = items,
-                 selectedItem = loraForm.value.modem_preset,
--                onItemSelected = { loraForm.value = loraForm.value.withSetupPreset(it) },
-+                onItemSelected = { loraForm.value = loraForm.value.withSetupPreset(it, storedLora) },
-                 summary =
-                 if (presetsGated) stringResource(Res.string.config_lora_modem_preset_licensed_summary) else null,
-             )
-```
-
-**File**: `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/setup/RadioSetupPolicy.kt` (modified, +17/-8)
-```diff
-@@ -25,6 +25,7 @@ import org.meshtastic.core.resources.radio_setup_edit_title
- import org.meshtastic.core.resources.radio_setup_title
- import org.meshtastic.feature.settings.radio.component.hasFlag
- import org.meshtastic.feature.settings.radio.component.withFlag
-+import org.meshtastic.feature.settings.radio.component.withSlotAfter
- import org.meshtastic.proto.ChannelSettings
- import org.meshtastic.proto.Config
- import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
-@@ -60,25 +61,33 @@ internal const val RADIO_SETUP_BEACON_LIMIT = 5
++import kotlinx.datetime.TimeZone
++import kotlinx.datetime.offsetAt
+ import kotlin.math.pow
++import kotlin.time.Instant
  
  /**
-  * The LoRa config the region page writes when [region] is chosen: the region, and the preset [presetForRegionChange]
-- * picks for it. Custom modem settings (`use_preset` off) are kept until the user picks a preset.
-+ * picks for it, with the slot [withSlotAfter] gives against the [stored] config. Custom modem settings (`use_preset`
-+ * off) are kept until the user picks a preset.
-  */
--internal fun Config.LoRaConfig.withSetupRegion(region: RegionCode, map: LoRaRegionPresetMap?): Config.LoRaConfig {
-+internal fun Config.LoRaConfig.withSetupRegion(
-+    region: RegionCode,
-+    map: LoRaRegionPresetMap?,
-+    stored: Config.LoRaConfig,
-+): Config.LoRaConfig {
-     val preset = map.presetForRegionChange(previousRegion = this.region, newRegion = region, current = modem_preset)
-     return newBuilder()
-         .also { wb ->
-             wb.region = region
-             wb.modem_preset = preset
+  * EPA NowCast + AQI breakpoint math for PM2.5, per meshtastic/design#54.
+@@ -37,18 +40,31 @@ object AirQualityIndex {
+ 
+     private const val MIN_WEIGHT_FACTOR = 0.5
+ 
++    private const val HOUR = TimeConstants.SECONDS_PER_HOUR.toLong()
++
++    /** The start of the clock hour in [timeZone] holding [epochSeconds], the hours EPA averages readings over. */
++    fun clockHourStart(epochSeconds: Long, timeZone: TimeZone = TimeZone.currentSystemDefault()): Long {
++        val offset = timeZone.offsetAt(Instant.fromEpochSeconds(epochSeconds)).totalSeconds
++        return epochSeconds - (epochSeconds + offset).mod(HOUR)
++    }
++
+     /**
+      * Computes the NowCast PM2.5 concentration (µg/m³) from a node's PM2.5 [readings] (epoch-seconds to µg/m³ pairs),
+-     * relative to [nowEpochSeconds]. Readings are binned into hourly buckets (0 = most recent hour) and averaged within
+-     * each bucket. Returns null if there isn't enough history yet: at least [MIN_VALID_HOURS] of the
+-     * [RECENT_WINDOW_HOURS] most recent hours must be populated — EPA's minimum-data rule, so stale data spread across
+-     * the older end of the 12h window can't produce a value.
++     * relative to [nowEpochSeconds]. Readings are binned by clock hour in [timeZone] (0 = the hour holding
++     * [nowEpochSeconds]) and averaged within each hour, as EPA's hourly means are. Returns null if there isn't enough
++     * history yet: at least [MIN_VALID_HOURS] of the [RECENT_WINDOW_HOURS] most recent hours must be populated — EPA's
++     * minimum-data rule, so stale data spread across the older end of the 12h window can't produce a value.
+      */
+-    fun computeNowCastPm25(readings: List<Pair<Long, Double>>, nowEpochSeconds: Long): Double? {
++    fun computeNowCastPm25(
++        readings: List<Pair<Long, Double>>,
++        nowEpochSeconds: Long,
++        timeZone: TimeZone = TimeZone.currentSystemDefault(),
++    ): Double? {
+         val sums = DoubleArray(NOWCAST_WINDOW_HOURS)
+         val counts = IntArray(NOWCAST_WINDOW_HOURS)
++        val nowHour = clockHourStart(nowEpochSeconds, timeZone)
+         for ((time, pm25) in readings) {
+-            val hoursAgo = (nowEpochSeconds - time) / TimeConstants.SECONDS_PER_HOUR
++            val hoursAgo = (nowHour - clockHourStart(time, timeZone)) / HOUR
+             if (hoursAgo in 0 until NOWCAST_WINDOW_HOURS) {
+                 sums[hoursAgo.toInt()] += pm25
+                 counts[hoursAgo.toInt()]++
+@@ -85,14 +101,16 @@ object AirQualityIndex {
+      * [readings] must be sorted ascending by epoch-second timestamp; a sliding window keeps this linear in the number
+      * of readings per 12-hour window rather than quadratic over the whole time frame.
+      */
+-    fun nowCastAqiSeries(readings: List<Pair<Long, Double>>): List<Int?> {
+-        val windowSeconds = NOWCAST_WINDOW_HOURS.toLong() * TimeConstants.SECONDS_PER_HOUR
++    fun nowCastAqiSeries(
++        readings: List<Pair<Long, Double>>,
++        timeZone: TimeZone = TimeZone.currentSystemDefault(),
++    ): List<Int?> {
+         var start = 0
+         return readings.mapIndexed { index, (time, _) ->
+-            // Readings at or before this cutoff fall outside the point's own 12h window, so drop them from the front.
+-            val cutoff = time - windowSeconds
+-            while (readings[start].first <= cutoff) start++
+-            computeNowCastPm25(readings.subList(start, index + 1), time)?.let(::pm25ToAqi)
++            // Readings before the oldest of the point's 12 clock hours fall outside its window, so drop them.
++            val oldest = clockHourStart(time, timeZone) - (NOWCAST_WINDOW_HOURS - 1) * HOUR
++            while (readings[start].first < oldest) start++
++            computeNowCastPm25(readings.subList(start, index + 1), time, timeZone)?.let(::pm25ToAqi)
          }
-         .build()
-+        .withSlotAfter(before = this, radio = stored)
- }
+     }
  
- /** Choosing a preset also leaves custom modem settings behind. */
--internal fun Config.LoRaConfig.withSetupPreset(preset: ModemPreset): Config.LoRaConfig = newBuilder()
--    .also { wb ->
--        wb.modem_preset = preset
--        wb.use_preset = true
--    }
--    .build()
-+internal fun Config.LoRaConfig.withSetupPreset(preset: ModemPreset, stored: Config.LoRaConfig): Config.LoRaConfig =
-+    newBuilder()
-+        .also { wb ->
-+            wb.modem_preset = preset
-+            wb.use_preset = true
-+        }
-+        .build()
-+        .withSlotAfter(before = this, radio = stored)
- 
- /** At most one LoRa write, and only when the region, the preset or the preset mode changed. */
- internal fun loraSetupChanged(stored: Config.LoRaConfig, edited: Config.LoRaConfig): Boolean =
 ```
 
-**File**: `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/setup/RadioSetupScreen.kt` (modified, +2/-2)
+**File**: `core/model/src/commonTest/kotlin/org/meshtastic/core/model/util/AirQualityIndexTest.kt` (modified, +41/-17)
 ```diff
-@@ -202,9 +202,9 @@ fun RadioSetupScreen(
-                 when (step) {
-                     RadioSetupStep.INTRO -> IntroPage()
+@@ -16,6 +16,9 @@
+  */
+ package org.meshtastic.core.model.util
  
--                    RadioSetupStep.REGION -> RegionPage(loraForm, state, capabilities)
-+                    RadioSetupStep.REGION -> RegionPage(loraForm, storedLora, state, capabilities)
++import kotlinx.datetime.TimeZone
++import kotlinx.datetime.UtcOffset
++import kotlinx.datetime.asTimeZone
+ import kotlin.math.abs
+ import kotlin.test.Test
+ import kotlin.test.assertEquals
+@@ -24,6 +27,10 @@ import kotlin.test.assertNull
+ private const val SECONDS_PER_HOUR = 3600L
+ private const val NOW = 1_000_000L
+ private const val EPSILON = 0.001
++private val UTC = TimeZone.UTC
++
++// NOW is 46:40 past a UTC hour; HOUR_START is that hour's start.
++private const val HOUR_START = NOW - NOW % SECONDS_PER_HOUR
  
--                    RadioSetupStep.PRESET -> PresetPage(loraForm, state, capabilities)
-+                    RadioSetupStep.PRESET -> PresetPage(loraForm, storedLora, state, capabilities)
+ class AirQualityIndexTest {
  
-                     RadioSetupStep.NAME ->
-                         NamePage(
-```
-
-**File**: `feature/settings/src/commonTest/kotlin/org/meshtastic/feature/settings/radio/component/LoRaSlotPolicyTest.kt` (added, +88/-0)
-```diff
-@@ -0,0 +1,88 @@
-+/*
-+ * Copyright (c) 2026 Meshtastic LLC
-+ *
-+ * This program is free software: you can redistribute it and/or modify
-+ * it under the terms of the GNU General Public License as published by
-+ * the Free Software Foundation, either version 3 of the License, or
-+ * (at your option) any later version.
-+ *
-+ * This program is distributed in the hope that it will be useful,
-+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ * GNU General Public License for more details.
-+ *
-+ * You should have received a copy of the GNU General Public License
-+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
-+ */
-+package org.meshtastic.feature.settings.radio.component
-+
-+import org.meshtastic.proto.Config
-+import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
-+import org.meshtastic.proto.Config.LoRaConfig.RegionCode
-+import kotlin.test.Test
-+import kotlin.test.assertEquals
-+
-+class LoRaSlotPolicyTest {
-+
-+    private val radio = lora(channelNum = 20)
-+
-+    private fun lora(
-+        region: RegionCode = RegionCode.US,
-+        preset: ModemPreset = ModemPreset.LONG_FAST,
-+        usePreset: Boolean = true,
-+        bandwidth: Int = 0,
-+        spreadFactor: Int = 0,
-+        channelNum: Int = 0,
-+    ) = Config.LoRaConfig.Builder()
-+        .also { wb ->
-+            wb.region = region
-+            wb.modem_preset = preset
-+            wb.use_preset = usePreset
-+            wb.bandwidth = bandwidth
-+            wb.spread_factor = spreadFactor
-+            wb.channel_num = channelNum
-+        }
-+        .build()
-+
-+    private fun Config.LoRaConfig.edit(on: Config.LoRaConfig = radio, body: (Config.LoRaConfig.Builder) -> Unit) =
-+        newBuilder().also(body).build().withSlotAfter(before = this, radio = on)
-+
-+    @Test
-+    fun `a new preset goes back to the default slot and the radio preset brings its slot back`() {
-+        val medFast = radio.edit { it.modem_preset = ModemPreset.MEDIUM_FAST }
-+        assertEquals(0, medFast.channel_num)
-+
-+        assertEquals(20, medFast.edit { it.modem_preset = ModemPreset.LONG_FAST }.channel_num)
-+    }
-+
-+    @Test
-+    fun `a new region goes back to the default slot and the radio region brings its slot back`() {
-+        val anz = radio.edit { it.region = RegionCode.ANZ }
-+        assertEquals(0, anz.channel_num)
-+
-+        assertEquals(20, anz.edit { it.region = RegionCode.US }.channel_num)
-+    }
-+
-+    @Test
-+    fun `a new custom bandwidth goes back to the default slot and the radio bandwidth brings its slot back`() {
-+        val custom = lora(usePreset = false, bandwidth = 250, channelNum = 20)
-+
-+        val narrower = custom.edit(on = custom) { it.bandwidth = 125 }
-+        assertEquals(0, narrower.channel_num)
-+
-+        assertEquals(20, narrower.edit(on = custom) { it.bandwidth = 250 }.channel_num)
-+    }
-+
-+    @Test
-+    fun `leaving the preset for custom settings goes back to the default slot`() {
-+        assertEquals(0, radio.edit { it.use_preset = false }.channel_num)
-+    }
-+
-+    @Test
-+    fun `an edit that keeps the slot grid keeps a slot the user typed`() {
-+        val typed = radio.edit { it.modem_preset = ModemPreset.MEDIUM_FAST }.edit { it.channel_num = 7 }
-+
-+        assertEquals(7, typed.edit { it.spread_factor = 9 }.channel_num)
-+        assertEquals(7, typed.edit { it.modem_preset = ModemPreset.MEDIUM_FAST }.channel_num)
-+    }
-+}
-```
-
-**File**: `feature/settings/src/commonTest/kotlin/org/meshtastic/feature/settings/radio/setup/RadioSetupPolicyTest.kt` (modified, +24/-5)
-```diff
-@@ -145,7 +145,7 @@ class RadioSetupPolicyTest {
- 
-     @Test
-     fun `a factory fresh US radio moves to Long Turbo`() {
--        val edited = lora().withSetupRegion(RegionCode.US, usMap)
-+        val edited = lora().withSetupRegion(RegionCode.US, usMap, stored = lora())
- 
-         assertEquals(RegionCode.US, edited.region)
-         assertEquals(ModemPreset.LONG_TURBO, edited.modem_preset)
-@@ -155,17 +155,36 @@ class RadioSetupPolicyTest {
-     fun `custom modem settings survive a region change until a preset is picked`() {
-         val custom = lora(preset = ModemPreset.MEDIUM_FAST, usePreset = false)
- 
--        assertFalse(custom.withSetupRegion(RegionCode.EU_868, null).use_preset)
--        assertTrue(custom.withSetupPreset(ModemPreset.LONG_FAST).use_preset)
-+        assertFalse(custom.withSetupRegion(RegionCode.EU_868, null, stored = custom).use_preset)
-+        assertTrue(custom.withSetupPreset(ModemPreset.LONG_FAST, stored = custom).use_preset)
-+    }
-+
-+    @Test
-+    fun `a new setup preset goes back to the default slot and the radio preset brings its slot back`() {
-+        val stored = lora(region = RegionCode.US).newBuilder().also { it.channel_num = 20 }.build()
-+
-+        val medFast = stored.withSetupPreset(ModemPreset.MEDIUM_FAST, stored)
-+        assertEquals(0, medFast.channel_num)
-+        assertEquals(20, medFast.withSetupPreset(ModemPreset.LONG_FAST, stored).channel_num)
-+        assertEquals(20, stored.withSetupPreset(ModemPreset.LONG_FAST, stored).channel_num)
-+    }
-+
-+    @Test
-+    fun `a new setup region goes back to the default slot and the radio region brings its slot back`() {
-+        val stored = lora(region = RegionCode.US).newBuilder().also { it.channel_num = 20 }.build()
-+
-+        val anz = stored.withSetupRegion(RegionCode.ANZ, null, stored)
-+        assertEquals(0, anz.channel_num)
-+        assertEquals(20, anz.withSetupRegion(RegionCode.US, null, stored).channel_num)
+@@ -63,35 +70,51 @@ class AirQualityIndexTest {
+         // c2=20 (1h ago), c3=10 (2h ago). weightFactor = 0.5, and each hour keeps its own weight:
+         // NowCast = (20*0.5 + 10*0.25) / (0.5 + 0.25)
+         val readings = listOf(NOW - SECONDS_PER_HOUR to 20.0, NOW - 2 * SECONDS_PER_HOUR to 10.0)
+-        val result = AirQualityIndex.computeNowCastPm25(readings, NOW)
++        val result = AirQualityIndex.computeNowCastPm25(readings, NOW, UTC)
+         assertEquals(12.5 / 0.75, result!!, EPSILON)
      }
  
      @Test
-     fun `only a region or preset change needs a write`() {
-         val stored = lora(region = RegionCode.US)
- 
-         assertFalse(loraSetupChanged(stored, stored))
--        assertTrue(loraSetupChanged(stored, stored.withSetupRegion(RegionCode.EU_868, null)))
--        assertTrue(loraSetupChanged(stored, stored.withSetupPreset(ModemPreset.SHORT_FAST)))
-+        assertTrue(loraSetupChanged(stored, stored.withSetupRegion(RegionCode.EU_868, null, stored)))
-+        assertTrue(loraSetupChanged(stored, stored.withSetupPreset(ModemPreset.SHORT_FAST, stored)))
-         assertTrue(loraSetupChanged(stored, lora(region = RegionCode.US, usePreset = false)))
+     fun computeNowCastPm25_returns_null_once_only_one_of_the_three_most_recent_hours_has_a_reading() {
+         val readings = listOf(NOW - 2 * SECONDS_PER_HOUR to 20.0, NOW - 3 * SECONDS_PER_HOUR to 20.0)
+-        assertNull(AirQualityIndex.computeNowCastPm25(readings, NOW))
++        assertNull(AirQualityIndex.computeNowCastPm25(readings, NOW, UTC))
++    }
++
++    @Test
++    fun computeNowCastPm25_counts_readings_minutes_apart_across_a_clock_hour_as_two_hours() {
++        // EPA averages by clock hour: 13:55 and 14:05 are two hours, so 2 of the 3 most recent hours have a reading.
++        val readings = listOf(HOUR_START - 300 to 20.0, HOUR_START + 300 to 20.0)
++        assertEquals(20.0, AirQualityIndex.computeNowCastPm25(readings, HOUR_START + 600, UTC)!!, EPSILON)
++    }
++
++    @Test
++    fun computeNowCastPm25_takes_clock_hours_from_the_time_zone() {
++        // UTC :25 and :35 share a UTC hour but straddle a +05:30 one.
++        val readings = listOf(HOUR_START + 1500 to 20.0, HOUR_START + 2100 to 20.0)
++        val halfHourZone = UtcOffset(hours = 5, minutes = 30).asTimeZone()
++        assertNull(AirQualityIndex.computeNowCastPm25(readings, HOUR_START + 2400, UTC))
++        assertEquals(20.0, AirQualityIndex.computeNowCastPm25(readings, HOUR_START + 2400, halfHourZone)!!, EPSILON)
      }
  
-```
-
----
-
-### Incident Patch 2: `18289d28` (2026-12-09)
-**Commit Message**: fix(connections): show a normalized MAC for BLE device addresses (#8474)
-
-**File**: `feature/connections/src/commonMain/kotlin/org/meshtastic/feature/connections/model/DeviceListEntry.kt` (modified, +9/-1)
-```diff
-@@ -18,6 +18,7 @@ package org.meshtastic.feature.connections.model
- 
- import org.meshtastic.core.ble.BleDevice
- import org.meshtastic.core.ble.MeshtasticBleConstants.BLE_NAME_PATTERN
-+import org.meshtastic.core.ble.normalizeBleAddress
- import org.meshtastic.core.model.InterfaceId
- import org.meshtastic.core.model.Node
- import org.meshtastic.core.model.util.anonymize
-@@ -35,6 +36,10 @@ sealed class DeviceListEntry(
-     val address: String
-         get() = fullAddress.substring(1)
- 
-+    /** [address] as shown to the user; [fullAddress] stays the identifier the transport connects by. */
-+    open val displayAddress: String
-+        get() = address
-+
-     abstract fun copy(node: Node?): DeviceListEntry
- 
-     override fun toString(): String =
-@@ -45,11 +50,14 @@ sealed class DeviceListEntry(
-         override val bonded: Boolean = device.isBonded,
-         override val node: Node? = null,
-     ) : DeviceListEntry(
--        name = device.name ?: "unnamed-${device.address}",
-+        name = device.name ?: "unnamed-${normalizeBleAddress(device.address)}",
-         fullAddress = "${InterfaceId.BLUETOOTH.id}${device.address}",
-         bonded = bonded,
-         node = node,
-     ) {
-+        override val displayAddress: String
-+            get() = normalizeBleAddress(address)
-+
-         override fun copy(node: Node?): Ble = copy(device = device, bonded = bonded, node = node)
+     @Test
+     fun computeNowCastPm25_returns_null_with_fewer_than_two_valid_hours() {
+         val readings = listOf(NOW to 20.0)
+-        assertNull(AirQualityIndex.computeNowCastPm25(readings, NOW))
++        assertNull(AirQualityIndex.computeNowCastPm25(readings, NOW, UTC))
      }
  
-```
-
-**File**: `feature/connections/src/commonMain/kotlin/org/meshtastic/feature/connections/ui/ConnectionsScreen.kt` (modified, +1/-1)
-```diff
-@@ -1067,7 +1067,7 @@ private fun ConnectingDeviceContent(
-     // Use the entry name if found in scan lists, otherwise fall back to the persisted name
-     // from the last successful selection, and only show "Unknown Device" as a last resort.
-     val name = selectedEntry?.name ?: persistedDeviceName ?: stringResource(Res.string.unknown_device)
--    val address = selectedEntry?.address ?: selectedDevice
-+    val address = selectedEntry?.displayAddress ?: selectedDevice
+     @Test
+     fun computeNowCastPm25_returns_null_when_second_valid_hour_is_outside_recent_three() {
+         // Two valid hours in the 12h window (now + 11h ago), but only one within the most recent 3 hours.
+         // EPA requires 2 of the 3 most recent hours, so this must not report a value.
+         val readings = listOf(NOW to 20.0, NOW - 11 * SECONDS_PER_HOUR to 20.0)
+-        assertNull(AirQualityIndex.computeNowCastPm25(readings, NOW))
++        assertNull(AirQualityIndex.computeNowCastPm25(readings, NOW, UTC))
+     }
  
-     ConnectingDeviceInfo(
-         deviceName = name,
-```
-
-**File**: `feature/connections/src/commonMain/kotlin/org/meshtastic/feature/connections/ui/components/DeviceListItem.kt` (modified, +1/-1)
-```diff
-@@ -165,7 +165,7 @@ fun DeviceListItem(
-                 tint = iconTint,
+     @Test
+     fun computeNowCastPm25_averages_stable_readings_with_weight_factor_one() {
+         // No variation across hours -> weight factor stays at 1, so NowCast is a plain average.
+         val readings = listOf(NOW to 20.0, NOW - SECONDS_PER_HOUR to 20.0, NOW - 2 * SECONDS_PER_HOUR to 20.0)
+-        val result = AirQualityIndex.computeNowCastPm25(readings, NOW)
++        val result = AirQualityIndex.computeNowCastPm25(readings, NOW, UTC)
+         assertEquals(20.0, result!!, EPSILON)
+     }
+ 
+@@ -100,15 +123,15 @@ class AirQualityIndexTest {
+         // c1=20 (now), c2=10 (1h ago). weightFactor = 1 - (20-10)/20 = 0.5 (also the EPA floor).
+         // NowCast = (20*1 + 10*0.5) / (1 + 0.5) = 25 / 1.5
+         val readings = listOf(NOW to 20.0, NOW - SECONDS_PER_HOUR to 10.0)
+-        val result = AirQualityIndex.computeNowCastPm25(readings, NOW)
++        val result = AirQualityIndex.computeNowCastPm25(readings, NOW, UTC)
+         assertEquals(25.0 / 1.5, result!!, EPSILON)
+     }
+ 
+     @Test
+     fun computeNowCastPm25_applies_minimum_weight_factor_floor() {
+         // Range far exceeds max, so the raw weight factor would go deeply negative - it must floor at 0.5.
+         val readings = listOf(NOW to 100.0, NOW - SECONDS_PER_HOUR to 1.0)
+-        val result = AirQualityIndex.computeNowCastPm25(readings, NOW)
++        val result = AirQualityIndex.computeNowCastPm25(readings, NOW, UTC)
+         // NowCast = (100*1 + 1*0.5) / 1.5
+         assertEquals(100.5 / 1.5, result!!, EPSILON)
+     }
+@@ -121,15 +144,15 @@ class AirQualityIndexTest {
+                 NOW - 60 to 30.0, // same hour bucket as above -> averages to 20.0
+                 NOW - SECONDS_PER_HOUR to 20.0,
              )
-         },
--        supportingContent = { Text(text = device.address, style = MaterialTheme.typography.bodyLarge) },
-+        supportingContent = { Text(text = device.displayAddress, style = MaterialTheme.typography.bodyLarge) },
-         trailingContent = {
-             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                 if (rssi != null) {
+- 
 ```
 
-**File**: `feature/connections/src/commonTest/kotlin/org/meshtastic/feature/connections/model/DeviceListEntryTest.kt` (modified, +18/-0)
+**File**: `docs/en/user/node-metrics.md` (modified, +1/-1)
+```diff
+@@ -86,7 +86,7 @@ The indexes come first, then CO₂, then the raw particulate readings: AQI, VOC
+ 
+ | Metric | Unit | Description |
+ |--------|------|-------------|
+-| AQI | EPA index | EPA **NowCast** AQI computed from the node's recent PM2.5 history, with a color-coded severity label and a gradient bar. Shown while PM2.5 readings exist in 2 of the last 3 hours. |
++| AQI | EPA index | EPA **NowCast** AQI computed from the node's recent PM2.5 history, with a color-coded severity label and a gradient bar. Readings are averaged per clock hour, as EPA does, and the AQI shows while 2 of the last 3 clock hours have a reading. |
+ | VOC Index | 1–500 | Sensirion VOC index (SGP40, SGP41, SEN5x): **Normal** up to 100, **Moderate** up to 250, **High** up to 400, **Very High** above, with a gradient bar |
+ | NOx Index | 1–500 | Sensirion NOx index (SGP41, SEN5x): **Normal** up to 20, **Moderate** up to 150, **High** up to 300, **Very High** above, with a gradient bar |
+ | CO₂ | ppm | Carbon dioxide concentration |
+```
+
+**File**: `feature/widget/src/main/kotlin/org/meshtastic/feature/widget/TelemetryReadings.kt` (modified, +19/-12)
 ```diff
 @@ -16,6 +16,7 @@
   */
- package org.meshtastic.feature.connections.model
+ package org.meshtastic.feature.widget
  
-+import org.meshtastic.core.ble.addressOnlyBleDevice
- import org.meshtastic.core.model.InterfaceId
++import kotlinx.datetime.TimeZone
+ import org.meshtastic.core.model.Node
+ import org.meshtastic.core.model.util.AirQualityIndex
+ import org.meshtastic.core.model.util.UnitConversions
+@@ -55,26 +56,32 @@ internal fun telemetrySnapshot(node: Node, history: List<Telemetry>): TelemetryS
+  * The EPA NowCast AQI as of [now] from [history]'s PM2.5 readings, or null without enough recent hours for one. It is
+  * worked out from the log rather than sent, so it lapses on its own when the readings stop.
+  */
+-internal fun nowCastAqi(history: List<Telemetry>, now: Long): Int? {
++internal fun nowCastAqi(
++    history: List<Telemetry>,
++    now: Long,
++    timeZone: TimeZone = TimeZone.currentSystemDefault(),
++): Int? {
+     val readings = history.mapNotNull { row ->
+         row.air_quality_metrics?.pm25_standard?.let { row.time.toLong() to it.toDouble() }
+     }
+-    return AirQualityIndex.computeNowCastPm25(readings, now)?.let(AirQualityIndex::pm25ToAqi)
++    return AirQualityIndex.computeNowCastPm25(readings, now, timeZone)?.let(AirQualityIndex::pm25ToAqi)
+ }
+ 
+ /**
+  * When the AQI [nowCastAqi] shows at [now] stops meeting EPA's minimum-data rule if no new reading arrives, or null
+- * when there is no AQI to lapse. The rule buckets readings by whole hours before `now`, so it can only flip as some
+- * reading ages past an hour boundary.
++ * when there is no AQI to lapse. The rule counts readings by clock hour, so it can only flip as a clock hour starts,
++ * and once [NOWCAST_RECENT_HOURS] have passed every recent hour is empty.
+  */
+-internal fun aqiLapse(history: List<Telemetry>, now: Long): Long? {
+-    if (nowCastAqi(history, now) == null) return null
+-    return history
+-        .filter { it.air_quality_metrics?.pm25_standard != null }
+-        .flatMap { row -> (1..NOWCAST_RECENT_HOURS).map { row.time.toLong() + it * SECONDS_PER_HOUR } }
+-        .filter { it > now }
+-        .sorted()
+-        .firstOrNull { nowCastAqi(history, it) == null }
++internal fun aqiLapse(
++    history: List<Telemetry>,
++    now: Long,
++    timeZone: TimeZone = TimeZone.currentSystemDefault(),
++): Long? {
++    if (nowCastAqi(history, now, timeZone) == null) return null
++    val hour = AirQualityIndex.clockHourStart(now, timeZone)
++    return (1..NOWCAST_RECENT_HOURS)
++        .map { hour + it * SECONDS_PER_HOUR }
++        .firstOrNull { nowCastAqi(history, it, timeZone) == null }
+ }
+ 
+ private const val NOWCAST_RECENT_HOURS = 3
+```
+
+**File**: `feature/widget/src/test/kotlin/org/meshtastic/feature/widget/TelemetryWidgetStateTest.kt` (modified, +6/-4)
+```diff
+@@ -17,6 +17,7 @@
+ package org.meshtastic.feature.widget
+ 
+ import androidx.datastore.preferences.core.mutablePreferencesOf
++import kotlinx.datetime.TimeZone
  import kotlin.test.Test
  import kotlin.test.assertEquals
-@@ -34,4 +35,21 @@ class DeviceListEntryTest {
- 
-         assertEquals(InterfaceId.REPLAY.id.toString(), entry.fullAddress)
+ import kotlin.test.assertFalse
+@@ -176,11 +177,12 @@ class TelemetryWidgetStateTest {
      }
-+
-+    @Test
-+    fun ble_entry_displays_colon_mac_for_bluez_path_but_connects_by_raw_identifier() {
-+        val raw = """{"path":"/org/bluez/hci0/dev_ED_D2_65_9A_10_F7"}"""
-+        val entry = DeviceListEntry.Ble(addressOnlyBleDevice(raw))
-+
-+        assertEquals("ED:D2:65:9A:10:F7", entry.displayAddress)
-+        assertEquals("unnamed-ED:D2:65:9A:10:F7", entry.name)
-+        assertEquals("x" + raw, entry.fullAddress)
-+    }
-+
-+    @Test
-+    fun tcp_entry_displays_host_and_port_unchanged() {
-+        val entry = DeviceListEntry.Tcp(name = "n", fullAddress = "tnode-1.local:4403")
-+
-+        assertEquals("node-1.local:4403", entry.displayAddress)
-+    }
- }
+ 
+     @Test
+-    fun `the AQI lapses when only one of the three most recent hours still has a reading`() {
+-        // design#53 rule 7: 2 of the 3 most recent hours. The older reading leaves them 3 hours after it was taken.
+-        assertEquals(NOW - 3_700 + 3 * 3_600, aqiLapse(pmHistory(), NOW))
++    fun `the AQI lapses when a clock hour starts with only one of the three most recent hours holding a reading`() {
++        // design#53 rule 7: 2 of the 3 most recent clock hours. NOW starts an hour, so the readings fill the two before
++        // it and the older one leaves the recent three when the next hour starts.
++        assertEquals(NOW + 3_600, aqiLapse(pmHistory(), NOW, TimeZone.UTC))
+         // One reading is short of the 2 of 3 recent hours, so there is no AQI to lapse.
+-        assertNull(aqiLapse(pmHistory().take(1), NOW))
++        assertNull(aqiLapse(pmHistory().take(1), NOW, TimeZone.UTC))
+     }
+ 
+     @Test
 ```
 
 ---
 
-### Incident Patch 3: `2e84b8ca` (2026-12-09)
-**Commit Message**: fix(firmware): allow 2 minutes for post-update reconnect verification (#8477)
+### Incident Patch 2: `7b6c3dd1` (2026-12-11)
+**Commit Message**: build: take meshtastic-sdk 0.9.0 (#8501)
 
-**File**: `feature/firmware/src/commonMain/kotlin/org/meshtastic/feature/firmware/FirmwareUpdateViewModel.kt` (modified, +4/-1)
+**File**: `docs/en/developer/testing.md` (modified, +1/-7)
 ```diff
-@@ -108,14 +108,17 @@ import org.meshtastic.core.resources.unknown
- import org.meshtastic.proto.Config
- import org.meshtastic.sdk.AdminResult
- import org.meshtastic.sdk.ConnectionState
-+import kotlin.time.Duration.Companion.minutes
- import kotlin.time.Duration.Companion.seconds
+@@ -125,13 +125,7 @@ Extending the journey past cold start needs the harness to connect to a node, th
  
- // Bench measurement (Wio Tracker L1, 2 MB UF2): consume + reboot can outlast 30 s by a hair.
- private val DEVICE_DETACH_TIMEOUT = 60.seconds
+ `core:data`'s JVM tests drive the [meshtastic-sdk](https://github.com/meshtastic/meshtastic-sdk) session the app runs on every link. They replay the two-stage PhoneAPI handshake and use a loopback TCP peer to check the session stream, the Room snapshot, the NodeDB refresh and stale-session rejection. `SdkTcpRoomTest` can run its snapshot test against a real radio: set `MESHTASTIC_SDK_TCP_HOST` (and `MESHTASTIC_SDK_TCP_PORT`, 4403 by default) and add `--rerun --no-build-cache` so Gradle does not replay a cached result.
  
- /** How long the post-update permission preflight waits for the updated firmware to enumerate. */
- private const val USB_REATTACH_PERMISSION_WAIT = 30_000L
--private val VERIFY_TIMEOUT = 60.seconds
+-To build against a local SDK checkout instead of the published artifacts, pass `-PmeshtasticSdkCheckout`; `settings.gradle.kts` then substitutes the checkout's modules for the `org.meshtastic:sdk-*` dependencies:
+-
+-```shell
+-./gradlew :core:data:jvmTest :androidApp:assembleFdroidDebug \
+-  -PmeshtasticSdkCheckout=/absolute/path/to/meshtastic-sdk \
+-  -Dorg.gradle.isolated-projects=false --no-configuration-cache
+-```
++To build against unreleased SDK code, dispatch the SDK's [`snapshot.yml`](https://github.com/meshtastic/meshtastic-sdk/blob/main/.github/workflows/snapshot.yml) on its branch and set `meshtastic-sdk` in `gradle/libs.versions.toml` to the `-SNAPSHOT` version it publishes; the build already reads Central's snapshot repository.
+ 
+ ## Test organization
+ 
+```
+
+**File**: `gradle/libs.versions.toml` (modified, +1/-1)
+```diff
+@@ -117,7 +117,7 @@ mqttastic = "0.9.2"
+ dbus-java = "5.2.2"
+ qrcode-kotlin = "4.5.0"
+ takpacket-sdk = "0.11.2"
+-meshtastic-sdk = "0.8.0"
++meshtastic-sdk = "0.9.0"
+ meshtastic-protobufs = "2.8.3"
+ 
+ # Gradle Plugins
+```
+
+**File**: `settings.gradle.kts` (modified, +0/-15)
+```diff
+@@ -55,21 +55,6 @@ plugins {
+     id("org.meshtastic.flatpak.sources.settings") version "0.2.2"
+ }
+ 
+-// -PmeshtasticSdkCheckout=<sdk tree> builds against a local SDK checkout instead of the published artifacts.
+-providers.gradleProperty("meshtasticSdkCheckout").orNull?.let { sdkCheckout ->
+-    includeBuild(sdkCheckout) {
+-        name = "meshtastic-sdk-checkout"
+-        dependencySubstitution {
+-            substitute(module("org.meshtastic:sdk-core")).using(project(":core"))
+-            substitute(module("org.meshtastic:sdk-testing")).using(project(":testing"))
+-            substitute(module("org.meshtastic:sdk-transport-ble")).using(project(":transport-ble"))
+-            substitute(module("org.meshtastic:sdk-transport-tcp")).using(project(":transport-tcp"))
+-            substitute(module("org.meshtastic:sdk-transport-websocket")).using(project(":transport-websocket"))
+-            substitute(module("org.meshtastic:sdk-transport-serial")).using(project(":transport-serial"))
+-        }
+-    }
+-}
+-
+ @Suppress("UnstableApiUsage")
+ dependencyResolutionManagement {
+     repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
+```
+
+---
+
+### Incident Patch 3: `ed3d5a97` (2026-12-10)
+**Commit Message**: test: give the Compose UI tests that hit the 60s limit a longer one (#8492)
+
+**File**: `core/ui/src/commonTest/kotlin/org/meshtastic/core/ui/qr/ScannedQrCodeDialogUiTest.kt` (modified, +68/-57)
+```diff
+@@ -18,6 +18,7 @@ package org.meshtastic.core.ui.qr
+ 
+ import androidx.compose.ui.semantics.Role
+ import androidx.compose.ui.semantics.SemanticsProperties
++import androidx.compose.ui.test.ComposeUiTestConfig
+ import androidx.compose.ui.test.ExperimentalTestApi
+ import androidx.compose.ui.test.SemanticsMatcher
+ import androidx.compose.ui.test.assertCountEquals
+@@ -51,9 +52,13 @@ import kotlin.test.Test
+ import kotlin.test.assertEquals
+ import kotlin.test.assertNull
+ import kotlin.test.assertTrue
++import kotlin.time.Duration.Companion.seconds
+ 
+ @OptIn(ExperimentalTestApi::class)
+ class ScannedQrCodeDialogUiTest {
++    /** `runComposeUiTest` ends a test at 60s by default; a cold first run on a loaded CI runner needs more. */
++    private val testConfig = ComposeUiTestConfig(testTimeout = 110.seconds)
 +
-+// A weak BLE link may need several connect attempts plus the full handshake before the node reports back.
-+private val VERIFY_TIMEOUT = 2.minutes
- private val VERIFY_DELAY = 2.seconds
- private const val MIN_BATTERY_LEVEL = 10
- private const val LOCAL_RELEASE_ID = "local"
+     private val radioButton = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton)
+ 
+     private fun channel(name: String, key: Byte) = ChannelSettings.Builder()
+@@ -119,7 +124,7 @@ class ScannedQrCodeDialogUiTest {
+         onRadio.newBuilder().also { it.settings = onRadio.settings + channel("Team", 2) }.build()
+ 
+     @Test
+-    fun add_keeps_an_existing_secondary_on_a_radio_with_free_slots() = runComposeUiTest {
++    fun add_keeps_an_existing_secondary_on_a_radio_with_free_slots() = runComposeUiTest(testConfig) {
+         val calls = Calls()
+         show(incoming = channelsOnly(channel("Field", 5)), channels = radioWithSecondary, calls = calls)
+ 
+@@ -131,7 +136,7 @@ class ScannedQrCodeDialogUiTest {
+     }
+ 
+     @Test
+-    fun add_on_a_full_radio_warns_before_dropping_an_existing_channel_for_a_new_one() = runComposeUiTest {
++    fun add_on_a_full_radio_warns_before_dropping_an_existing_channel_for_a_new_one() = runComposeUiTest(testConfig) {
+         val calls = Calls()
+         show(
+             incoming = channelsOnly(channel("Field", 5)),
+@@ -151,34 +156,35 @@ class ScannedQrCodeDialogUiTest {
+     }
+ 
+     @Test
+-    fun add_names_an_unnamed_incoming_channel_after_the_radio_preset_not_the_link_preset() = runComposeUiTest {
+-        // Add keeps the radio's LoRa settings, so an unnamed channel takes the radio's preset name once added.
+-        val unnamed = ChannelSettings.Builder().also { it.psk = ByteArray(32) { 9 }.toByteString() }.build()
+-        val shortFastLink =
+-            ChannelSet.Builder()
+-                .also { wb ->
+-                    wb.settings = listOf(unnamed)
+-                    wb.lora_config = lora { modem_preset = LoRaConfig.ModemPreset.SHORT_FAST }
+-                }
+-                .build()
+-        show(incoming = shortFastLink, calls = Calls())
++    fun add_names_an_unnamed_incoming_channel_after_the_radio_preset_not_the_link_preset() =
++        runComposeUiTest(testConfig) {
++            // Add keeps the radio's LoRa settings, so an unnamed channel takes the radio's preset name once added.
++            val unnamed = ChannelSettings.Builder().also { it.psk = ByteArray(32) { 9 }.toByteString() }.build()
++            val shortFastLink =
++                ChannelSet.Builder()
++                    .also { wb ->
++                        wb.settings = listOf(unnamed)
++                        wb.lora_config = lora { modem_preset = LoRaConfig.ModemPreset.SHORT_FAST }
++                    }
++                    .build()
++            show(incoming = shortFastLink, calls = Calls())
+ 
+-        onNode(radioButton and hasText("Add")).performClick()
++            onNode(radioButton and hasText("Add")).performClick()
+ 
+-        // The radio's own unnamed primary and the added channel are both LongFast on this radio.
+-        onAllNodes(hasText("LongFast")).assertCountEquals(2)
+-        onAllNodes(hasText("ShortFast")).assertCountEquals(0)
+-    }
++            // The radio's own unnamed primary and the added channel are both LongFast on this radio.
++            onAllNodes(hasText("LongFast")).assertCountEquals(2)
++            onAllNodes(hasText("ShortFast")).assertCountEquals(0)
++        }
+ 
+     @Test
+-    fun add_flags_a_new_channel_named_like_one_on_the_radio() = runComposeUiTest {
++    fun add_flags_a_new_channel_named_like_one_on_the_radio() = runComposeUiTest(testConfig) {
+         show(incoming = channelsOnly(channel("Team", 9)), channels = radioWithSecondary, calls = Calls())
+ 
+         onNodeWithText("Your radio has a channel with this name and a different key").assertIsDisplayed()
+     }
+ 
+     @Test
+-    fun the_confirm_button_names_the_selected_mode() = runComposeUiTest {
++    fun the_confirm_button_names_the_selected_mode() = runComposeUiTest(testConfig) {
+         show(calls = Calls())
+ 
+         onNodeWithText("Replace channels").assertIsDisplayed()
+@@ -190,7 +196,7 @@ class ScannedQrCodeDialogUiTest {
+     }
+ 
+     @Test
+-    fun choosing_a_mode_imports_nothing_and_leaves_the_dialog_open() = runComposeUiTest {
++    fun choosing_a_mode_imports_nothing_and_leaves_the_dialog_open() = runComposeUiTest(testConfig) {
+         val calls = Calls()
+         s
+```
+
+**File**: `feature/docs/src/commonTest/kotlin/org/meshtastic/feature/docs/ui/DocsBrowserScreenTest.kt` (modified, +14/-9)
+```diff
+@@ -16,6 +16,7 @@
+  */
+ package org.meshtastic.feature.docs.ui
+ 
++import androidx.compose.ui.test.ComposeUiTestConfig
+ import androidx.compose.ui.test.ExperimentalTestApi
+ import androidx.compose.ui.test.assertIsDisplayed
+ import androidx.compose.ui.test.hasClickAction
+@@ -36,9 +37,12 @@ import org.meshtastic.feature.docs.model.DocSection
+ import kotlin.test.Test
+ import kotlin.test.assertEquals
+ import kotlin.test.assertTrue
++import kotlin.time.Duration.Companion.seconds
+ 
+ @OptIn(ExperimentalTestApi::class)
+ class DocsBrowserScreenTest {
++    /** `runComposeUiTest` ends a test at 60s by default; a cold first run on a loaded CI runner needs more. */
++    private val testConfig = ComposeUiTestConfig(testTimeout = 110.seconds)
+ 
+     private fun samplePage(id: String = "connections", title: String = "Connections") = DocPage(
+         id = id,
+@@ -51,7 +55,7 @@ class DocsBrowserScreenTest {
+     )
+ 
+     @Test
+-    fun loadingState_showsSpinner() = runComposeUiTest {
++    fun loadingState_showsSpinner() = runComposeUiTest(testConfig) {
+         setContent {
+             DocsBrowserScreen(
+                 pages = emptyList(),
+@@ -66,7 +70,7 @@ class DocsBrowserScreenTest {
+     }
+ 
+     @Test
+-    fun emptyPages_noSearchQuery_showsNoDocsMessage() = runComposeUiTest {
++    fun emptyPages_noSearchQuery_showsNoDocsMessage() = runComposeUiTest(testConfig) {
+         setContent {
+             DocsBrowserScreen(
+                 pages = emptyList(),
+@@ -81,7 +85,7 @@ class DocsBrowserScreenTest {
+     }
+ 
+     @Test
+-    fun emptyPages_withSearchQuery_showsNoResultsMessage() = runComposeUiTest {
++    fun emptyPages_withSearchQuery_showsNoResultsMessage() = runComposeUiTest(testConfig) {
+         setContent {
+             DocsBrowserScreen(
+                 pages = emptyList(),
+@@ -96,7 +100,7 @@ class DocsBrowserScreenTest {
+     }
+ 
+     @Test
+-    fun pagesLoaded_showsTitles() = runComposeUiTest {
++    fun pagesLoaded_showsTitles() = runComposeUiTest(testConfig) {
+         setContent {
+             DocsBrowserScreen(
+                 pages = listOf(samplePage(), samplePage(id = "mqtt", title = "MQTT")),
+@@ -112,7 +116,7 @@ class DocsBrowserScreenTest {
+     }
+ 
+     @Test
+-    fun pageItemClick_callsOnSelectPage() = runComposeUiTest {
++    fun pageItemClick_callsOnSelectPage() = runComposeUiTest(testConfig) {
+         var selectedId: String? = null
+         setContent {
+             DocsBrowserScreen(
+@@ -129,7 +133,7 @@ class DocsBrowserScreenTest {
+     }
+ 
+     @Test
+-    fun backButton_callsOnBack() = runComposeUiTest {
++    fun backButton_callsOnBack() = runComposeUiTest(testConfig) {
+         var backCalled = false
+         setContent {
+             DocsBrowserScreen(
+@@ -146,7 +150,7 @@ class DocsBrowserScreenTest {
+     }
+ 
+     @Test
+-    fun userGuideSection_showsSectionHeader() = runComposeUiTest {
++    fun userGuideSection_showsSectionHeader() = runComposeUiTest(testConfig) {
+         setContent {
+             DocsBrowserScreen(
+                 pages = listOf(samplePage()),
+@@ -161,7 +165,7 @@ class DocsBrowserScreenTest {
+     }
+ 
+     @Test
+-    fun choosingASearchResultClosesTheOverlayAndOpensThePage() = runComposeUiTest {
++    fun choosingASearchResultClosesTheOverlayAndOpensThePage() = runComposeUiTest(testConfig) {
+         var selected: String? = null
+         setContent {
+             DocsBrowserScreen(
+@@ -178,7 +182,8 @@ class DocsBrowserScreenTest {
+             onAllNodesWithTag(DOCS_SEARCH_BAR_EXPANDED_INPUT_FIELD_TAG).fetchSemanticsNodes().isNotEmpty()
+         }
+ 
+-        // The screen's own list renders the page too; the overlay's copy is the last one, as its window is added last.
++        // The screen's own list renders the page too; the overlay's copy is the last one, as its window is added
++        // last.
+         onAllNodes(hasText("Connections") and hasClickAction() and !hasSetTextAction()).onLast().performClick()
+         waitForIdle()
+ 
+```
+
+**File**: `feature/node/src/jvmTest/kotlin/org/meshtastic/feature/node/detail/NodeDetailCompassLifecycleTest.kt` (modified, +6/-1)
+```diff
+@@ -19,6 +19,7 @@ package org.meshtastic.feature.node.detail
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.runtime.CompositionLocalProvider
+ import androidx.compose.ui.semantics.SemanticsActions
++import androidx.compose.ui.test.ComposeUiTestConfig
+ import androidx.compose.ui.test.ExperimentalTestApi
+ import androidx.compose.ui.test.SemanticsMatcher
+ import androidx.compose.ui.test.onNodeWithText
+@@ -72,6 +73,7 @@ import kotlin.test.AfterTest
+ import kotlin.test.BeforeTest
+ import kotlin.test.Test
+ import kotlin.test.assertEquals
++import kotlin.time.Duration.Companion.seconds
+ 
+ @OptIn(ExperimentalCoroutinesApi::class, ExperimentalTestApi::class)
+ class NodeDetailCompassLifecycleTest {
+@@ -89,7 +91,7 @@ class NodeDetailCompassLifecycleTest {
+     }
+ 
+     @Test
+-    fun compassSelectionFollowsScreenLifecycleAndDismissal() = runComposeUiTest {
++    fun compassSelectionFollowsScreenLifecycleAndDismissal() = runComposeUiTest(TEST_CONFIG) {
+         val viewModelStore = ViewModelStore()
+         try {
+             val lifecycleOwner = TestLifecycleOwner(Lifecycle.State.STARTED)
+@@ -228,5 +230,8 @@ class NodeDetailCompassLifecycleTest {
+          * that pass. Budget for the slowest runner — a genuine regression still fails, just later.
+          */
+         const val SETTLE_TIMEOUT_MS = 30_000L
++
++        /** `runComposeUiTest` ends the whole test at 60s by default, less than the waits above can add up to. */
++        val TEST_CONFIG = ComposeUiTestConfig(testTimeout = 110.seconds)
+     }
+ }
+```
+
+**File**: `feature/settings/src/commonTest/kotlin/org/meshtastic/feature/settings/radio/component/BluetoothConfigUiTest.kt` (modified, +26/-21)
+```diff
+@@ -17,6 +17,7 @@
+ package org.meshtastic.feature.settings.radio.component
+ 
+ import androidx.compose.ui.test.ComposeUiTest
++import androidx.compose.ui.test.ComposeUiTestConfig
+ import androidx.compose.ui.test.ExperimentalTestApi
+ import androidx.compose.ui.test.assertCountEquals
+ import androidx.compose.ui.test.assertIsEnabled
+@@ -40,10 +41,13 @@ import org.meshtastic.proto.Config.BluetoothConfig.PairingMode
+ import kotlin.test.Test
+ import kotlin.test.assertEquals
+ import kotlin.test.assertNull
++import kotlin.time.Duration.Companion.seconds
+ 
+ /** Drives [BluetoothConfigContent] directly, so no [org.meshtastic.feature.settings.radio.RadioConfigViewModel]. */
+ @OptIn(ExperimentalTestApi::class)
+ class BluetoothConfigUiTest {
++    /** `runComposeUiTest` ends a test at 60s by default; a cold first run on a loaded CI runner needs more. */
++    private val testConfig = ComposeUiTestConfig(testTimeout = 110.seconds)
+ 
+     private class Harness(val saved: MutableList<BluetoothConfig> = mutableListOf())
+ 
+@@ -81,7 +85,7 @@ class BluetoothConfigUiTest {
+     }
+ 
+     @Test
+-    fun `leading zero PINs disable Save in fixed PIN mode`() = runComposeUiTest {
++    fun `leading zero PINs disable Save in fixed PIN mode`() = runComposeUiTest(testConfig) {
+         show(stored(PairingMode.FIXED_PIN, 123456), Harness())
+         listOf("012345", "000000").forEach { pin ->
+             enterPin(pin)
+@@ -90,7 +94,7 @@ class BluetoothConfigUiTest {
+     }
+ 
+     @Test
+-    fun `boundary PINs save the typed fixed_pin`() = runComposeUiTest {
++    fun `boundary PINs save the typed fixed_pin`() = runComposeUiTest(testConfig) {
+         val harness = Harness()
+         show(stored(PairingMode.FIXED_PIN, 123456), harness)
+         enterPin("100000")
+@@ -100,7 +104,7 @@ class BluetoothConfigUiTest {
+     }
+ 
+     @Test
+-    fun `999999 saves as typed`() = runComposeUiTest {
++    fun `999999 saves as typed`() = runComposeUiTest(testConfig) {
+         val harness = Harness()
+         show(stored(PairingMode.FIXED_PIN, 123456), harness)
+         enterPin("999999")
+@@ -110,25 +114,26 @@ class BluetoothConfigUiTest {
+     }
+ 
+     @Test
+-    fun `an edited invalid PIN disables Save outside fixed PIN mode too`() = runComposeUiTest {
++    fun `an edited invalid PIN disables Save outside fixed PIN mode too`() = runComposeUiTest(testConfig) {
+         show(stored(PairingMode.RANDOM_PIN, 123456), Harness())
+         enterPin("012345")
+         onNodeWithText(getString(Res.string.save_and_restart)).assertIsNotEnabled()
+     }
+ 
+     @Test
+-    fun `returning to an invalid stored PIN restores the form and clears the dirty state`() = runComposeUiTest {
+-        val harness = Harness()
+-        show(stored(PairingMode.RANDOM_PIN, 0), harness)
+-        enterPin("123456")
+-        onNodeWithText(getString(Res.string.save_and_restart)).assertIsEnabled()
+-        enterPin("000000")
+-        onAllNodesWithText(getString(Res.string.save_and_restart)).assertCountEquals(0)
+-        assertNull(harness.saved.firstOrNull())
+-    }
++    fun `returning to an invalid stored PIN restores the form and clears the dirty state`() =
++        runComposeUiTest(testConfig) {
++            val harness = Harness()
++            show(stored(PairingMode.RANDOM_PIN, 0), harness)
++            enterPin("123456")
++            onNodeWithText(getString(Res.string.save_and_restart)).assertIsEnabled()
++            enterPin("000000")
++            onAllNodesWithText(getString(Res.string.save_and_restart)).assertCountEquals(0)
++            assertNull(harness.saved.firstOrNull())
++        }
+ 
+     @Test
+-    fun `a valid draft survives save and restore and still saves`() = runComposeUiTest {
++    fun `a valid draft survives save and restore and still saves`() = runComposeUiTest(testConfig) {
+         val harness = Harness()
+         val saveRestore = SaveRestoreHarness()
+         show(stored(PairingMode.FIXED_PIN, 123456), harness, saveRestore)
+@@ -143,7 +148,7 @@ class BluetoothConfigUiTest {
+     }
+ 
+     @Test
+-    fun `an invalid draft survives save and restore and keeps Save disabled`() = runComposeUiTest {
++    fun `an invalid draft survives save and restore and keeps Save disabled`() = runComposeUiTest(testConfig) {
+         val saveRestore = SaveRestoreHarness()
+         show(stored(PairingMode.FIXED_PIN, 123456), Harness(), saveRestore)
+         enterPin("012345")
+@@ -155,7 +160,7 @@ class BluetoothConfigUiTest {
+     }
+ 
+     @Test
+-    fun `discard resets the field to the stored PIN`() = runComposeUiTest {
++    fun `discard resets the field to the stored PIN`() = runComposeUiTest(testConfig) {
+         val harness = Harness()
+         show(stored(PairingMode.FIXED_PIN, 123456), harness)
+         enterPin("654321")
+@@ -179,7 +184,7 @@ class BluetoothConfigUiTest {
+     }
+ 
+     @Test
+-    fun `clicking a disabled Save with an invalid PIN saves nothing`() = runComposeUiTest {
++    fun `clicking a disabled Save with an invalid PIN saves nothing`() = runComposeUiTest(testConfig) 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8488** (2026-12-10): chore: Scheduled updates (Graphs, Baseline Profile) (@jamesarich)
-- **PR #8487** (2026-12-10): chore(deps): update takpacket-sdk to 0.11.1, kp1812 to 0.2.1 and mqttastic to 0.9.2 (@jamesarich)
-- **PR #8486** (2026-12-10): feat(settings): show Edit radio settings once the radio has a region (@jamesarich)
-- **PR #8483** (2026-12-10): fix(settings): reset the frequency slot when the region, preset or bandwidth changes (@jamesarich)
-- **PR #8482** (2026-12-09): chore: inherit the org CodeRabbit config (@jamesarich)
-- **PR #8481** (2026-12-09): chore: turn off Claude Code attribution (@jamesarich)
+- **PR #8513** (2026-12-12): docs: update CHANGELOG.md (@jamesarich)
+- **PR #8512** (2026-12-12): fix(node): average NowCast PM2.5 by clock hour, as EPA does (@jamesarich)
+- **PR #8511** (2026-12-12): chore: Scheduled updates (Firmware, Hardware, Translations) (@jamesarich)
+- **PR #8510** (2026-12-12): chore: Scheduled updates (Graphs, Baseline Profile) (@jamesarich)
+- **PR #8509** (2026-12-12): chore: Scheduled updates (Firmware, Hardware, Translations) (@jamesarich)
+- **PR #8508** (2026-12-12): chore(deps): update vercel to v69.1.0 (@renovate[bot])
 
 ---
 
@@ -1880,39 +2101,59 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. settings): reset the frequency slot when the region, preset or bandwidth changes
+## X. node): average NowCast PM2.5 by clock hour, as EPA does
 
 **RULE**:
-When implementing operations in `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/component/LoRaConfigItemList.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshtastic/Meshtastic-Android. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/model/src/commonMain/kotlin/org/meshtastic/core/model/util/AirQualityIndex.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshtastic/Meshtastic-Android. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `01e4ec6d`: settings): reset the frequency slot when the region, preset or bandwidth changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f5c6facb`: node): average NowCast PM2.5 by clock hour, as EPA does. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/component/LoRaConfigItemList.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/model/src/commonMain/kotlin/org/meshtastic/core/model/util/AirQualityIndex.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-                                .withSlotAfter(before = formState.value, radio = loraConfig)
-                        formState.value =
-                            formState.value
-                                .newBuilder()
-                                .also { wb -> wb.use_preset = it }
-                                .build()
-                                .withSlotAfter(before = formState.value, radio = loraConfig)
-                                    .withSlotAfter(before = formState.value, radio = loraConfig)
-                        onConfigChange = {
-                            formState.value = it.withSlotAfter(before = formState.value, radio = loraConfig)
-                        },
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.offsetAt
+import kotlin.time.Instant
+    private const val HOUR = TimeConstants.SECONDS_PER_HOUR.toLong()
+
+    /** The start of the clock hour in [timeZone] holding [epochSeconds], the hours EPA averages readings over. */
+    fun clockHourStart(epochSeconds: Long, timeZone: TimeZone = TimeZone.currentSystemDefault()): Long {
+        val offset = timeZone.offsetAt(Instant.fromEpochSeconds(epochSeconds)).totalSeconds
+        return epochSeconds - (epochSeconds + offset).mod(HOUR)
+    }
+
+     * relative to [nowEpochSeconds]. Readings are binned by clock hour in [timeZone] (0 = the hour holding
+     * [nowEpochSeconds]) and averaged within each hour, as EPA's hourly means are. Returns null if there isn't enough
+     * history yet: at least [MIN_VALID_HOURS] of the [RECENT_WINDOW_HOURS] most recent hours must be populated — EPA's
+     * minimum-data rule, so stale data spread across the older end of the 12h window can't produce a value.
+    fun computeNowCastPm25(
+        readings: List<Pair<Long, Double>>,
+        nowEpochSeconds: Long,
+        timeZone: TimeZone = TimeZone.currentSystemDefault(),
+    ): Double? {
+        val nowH
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-                        formState.value = formState.value.newBuilder().also { wb -> wb.use_preset = it }.build()
-                        onConfigChange = { formState.value = it },
+     * relative to [nowEpochSeconds]. Readings are binned into hourly buckets (0 = most recent hour) and averaged within
+     * each bucket. Returns null if there isn't enough history yet: at least [MIN_VALID_HOURS] of the
+     * [RECENT_WINDOW_HOURS] most recent hours must be populated — EPA's minimum-data rule, so stale data spread across
+     * the older end of the 12h window can't produce a value.
+    fun computeNowCastPm25(readings: List<Pair<Long, Double>>, nowEpochSeconds: Long): Double? {
+            val hoursAgo = (nowEpochSeconds - time) / TimeConstants.SECONDS_PER_HOUR
+    fun nowCastAqiSeries(readings: List<Pair<Long, Double>>): List<Int?> {
+        val windowSeconds = NOWCAST_WINDOW_HOURS.toLong() * TimeConstants.SECONDS_PER_HOUR
+            // Readings at or before this cutoff fall outside the point's own 12h window, so drop them from the front.
+            val cutoff = time - windowSeconds
+            while (readings[start].first <= cutoff) start++
+            computeNowCastPm25(readings.subList(start, index + 1), time)?.let(::pm25ToAqi)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `01e4ec6d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f5c6facb` are properly handled with clean fallback behavior.

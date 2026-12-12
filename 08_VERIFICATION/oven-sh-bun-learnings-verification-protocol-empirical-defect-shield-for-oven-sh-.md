@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T07:43:18.728Z",
+  "timestamp": "2026-12-12T15:57:46.187Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-oven-sh-bun-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [oven-sh-bun-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T07:43:18.728Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T15:57:46.187Z`  
 > **Learning ID**: `LEARN-EVO-oven-sh-bun-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oven-sh-bun-learnings.md`  
 > **Source**: github ([https://github.com/oven-sh/bun](https://github.com/oven-sh/bun))  
-> **Source Version**: `8999b599`  
+> **Source Version**: `3786cb60`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T07:43:01.096Z  
+> **Timestamp**: 2026-12-12T15:57:28.602Z  
 > **Learning ID**: `learn-github-oven-sh-bun`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oven-sh-bun-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oven-sh/bun](https://github.com/oven-sh/bun))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T07:43:01.091Z  
+> **Harvest Timestamp**: 2026-12-12T15:57:28.597Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Incredibly fast JavaScript runtime, bundler, test runner, and package manager – all in one
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 97411 stars
+- **Stars / Engagement**: 97348 stars
 
 ---
 
@@ -998,11 +998,11 @@ struct us_poll_t {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50221** (2026-12-08): **Linux x64 glibc: Bun 1.4.5 fails to load bunfig with StackOverflow under Landlock confinement**
-  *Symptoms*: ### What version of Bun is running?  _No response_  ### What platform is your computer?  _No response_  ### What steps can reproduce the bug?  ### Environment  - Bun: v1.4.5 Linux x64 glibc baseline - OS: Ubuntu 24.04 / WSL2 - Kernel: 6.18.58.1 - Landlock ABI: 7  ### Observed behavior  Bun reports its version successfully but fails to load a verified bunfig.toml with:  `StackOverflow: failed to load bunfig`  The failure persists across two Ubuntu environments and with stack limits of 8 MiB and 32 MiB.  ### Diagnostic results  Before Landlock:  - pthread_getattr_np: 0 - pthread_attr_getstack: 0 - Stack bounds available: true - /proc/self/maps: OPENED  After Landlock:  - pthread_getattr_np: 13 (EACCES) - Stack bounds available: false - /proc/self/maps: EACCES  The bounded diagnostic completed successfully without executing Bun. All existing isolation controls remained active.  ### Expected behavior  Bun should either initialize valid stack bounds safely or report the actual initialization failure rather than a misleading configuration StackOverflow.  ### Maintainer assistance requested  Could you confirm whether the Linux glibc stack initialization path in Bun 1.4.5 explains this behavior?  Is there an existing upstream fix or supported patch release that addresses this failure while preserving stack overflow protection and the existing security boundary?  We can provide additional sanitized diagnostic evidence if required.  ### What is the expected behavior?  _No response_  ##
+- **Issue #50496** (2026-12-11): **bun.lock leaves out a registry package's peer dependency when the package also lists it in dependencies**
+  *Symptoms*: ### What version of Bun is running?  1.5.0-canary.1+11f320e47  ### What platform is your computer?  Microsoft Windows NT 10.0.26300.0 x64  ### What steps can reproduce the bug?  I found this when a dependency audit of mine, which reads each package's peers from `bun.lock`, reported that nothing asks for `react-native-screens`, which `expo-router` lists as a peer. A registry package that names one package in both `dependencies` and `peerDependencies` gets a `bun.lock` entry with it under `dependencies` only.  `@react-native/codegen@0.88.1` lists `@babel/core` under `dependencies` (`^7.25.2`) and under `peerDependencies` (`*`).  Gist: https://gist.github.com/YevheniiKotyrlo/b404bbbee2e15fca6455f6e630095d71  1. `package.json`: `{ "dependencies": { "@react-native/codegen": "0.88.1" } }` 2. `bun install` 3. Compare `node_modules/@react-native/codegen/package.json`'s `peerDependencies` with its `bun.lock` entry.  `bash ./repro.sh` in the gist runs all three with the `bun` on `PATH` (or the one `BUN` names).  ### What is the expected behavior?  The `bun.lock` entry keeps `"peerDependencies": { "@babel/core": "*" }` beside its `dependencies`.  ### What do you see instead?  ``` bun 1.5.0-canary.1+11f320e47, MINGW64_NT-10.0-26300 3.6.10-5a1665c8.x86_64 x86_64 unknown node_modules/@react-native/codegen/package.json peerDependencies: {"@babel/core":"*"} bun.lock:         "@react-native/codegen": "0.88.1",     "@react-native/codegen": ["@react-native/codegen@0.88.1", "", { "dependencies":
 
-- **Issue #50219** (2026-12-08): **Windows: long-running Bun process accumulates committed libpas alignment padding**
-  *Symptoms*: ## Summary  A long-running Happier daemon built with Bun on Windows grows to **8.40 GiB of private commit while its working set is 0.68 GiB**. Read-only inspection with matching private Bun symbols identifies **3.14 GiB of allocator-free alignment padding that is still `MEM_COMMIT`**.  This is a report about Windows **commit charge**, which consumes RAM/page-file backing capacity, rather than just resident memory. Windows Resource Exhaustion Detector repeatedly reported the process among the largest commit consumers.  ## Environment and reproduction status  - Bun **1.3.12**, embedded in a compiled Happier executable; verified from the loaded image's product/file version and matching `bun-profile.pdb` private symbols. - Windows **10, build 19045, x64**. - Happier CLI **0.2.21-local.2**, desktop **0.2.27**. The large allocation belongs to the background daemon, not the desktop WebView. - Long-running daemon with multiple Codex sessions. The daemon remained running throughout the measurements; it was not restarted or subjected to forced GC. - **No minimal standalone Bun reproducer yet. Latest Bun has not been tested.** This report provides allocator-level evidence from the affected process, not a claim that current Bun releases necessarily reproduce it.  The observed workflow is to run the daemon and connected coding sessions over an extended period. The exact application operation responsible for accumulating mappings has not been isolated.  ## Observed commit growth  Windows e
+- **Issue #50427** (2026-12-11): **Child process stdout stops being read after its one-shot poll fires (esbuild service hangs; macOS kqueue and Linux epoll)**
+  *Symptoms*: ### What version of Bun is running?  1.4.5 (a7733435c)  ### What platform is your computer?  macOS 27.2.1 arm64, and Linux 7.3.6 x86_64  ### What steps can reproduce the bug?  We do not have a standalone repro yet. It happens in one large `bun test` file that, in the same process:  - uses esbuild 0.27.0's JS API (`context()` + `rebuild()` with async `onLoad`/`onResolve` plugins, so esbuild also sends requests to the host). esbuild's API spawns its service with `child_process.spawn(..., { stdio: ["pipe", "pipe", "inherit"] })`, calls `stdout.unref()` once, and toggles `child.ref()`/`child.unref()` per request. - spawns many short `git` children with `Bun.spawn` (stdout/stderr piped), runs `Bun.serve`, `fs.watch({ recursive: true })` and `fs/promises` `cp`.  Rates: about 1 run in 3 to 5 on macOS under load, always at the same test. On Linux, 25 of 139 runs with 16 copies in parallel, also always at the same test. Plain esbuild traffic (about 500k calls in 13 min on macOS under load) and esbuild plus `fs/promises` `cp` (about 1M calls on Linux) did not reproduce it.  ### What is the expected behavior?  Bytes the child writes to its stdout reach `child.stdout`'s `data` listeners.  ### What do you see instead?  At some point Bun stops reading the child's stdout, for good:  - esbuild has written its message (a reply or a plugin request). The bytes sit unread in Bun's end of the socket for as long as the process lives: 280 to 445 bytes on macOS (`netstat -anv -f unix` Recv-Q), 82 to
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1019,1334 +1019,854 @@ struct us_poll_t {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bb4576b1` (2026-12-10)
-**Commit Message**: Windows: report crashes in DLLs called by AOT-compiled code (#50360)
+### Incident Patch 1: `71d69986` (2026-12-10)
+**Commit Message**: malloc: fix a missed remote free and remaining regressions (#50406)
 
-A program built with `bun build --compile --aot` on Windows x64 ended
-without a crash report when a DLL that it called crashed. Windows looks
-for unwind information for every function on the stack, and the compiled
-code in the executable's `.bun` section had none, so Windows ended the
-process before Bun's handler ran.
+### What does this PR do?
 
-The build now adds one row for the compiled code to the executable's
-exception directory. The row goes into the free bytes at the end of
-`.pdata`. Where there are none, the sections behind `.pdata` move by one
-block in the file. In the rare case that the last page of `.pdata` is
-full in memory too, the directory is copied behind the payload together
-with the row. After `--windows-icon` and the other `--windows-*` options
-have changed the executable's resources, which can move the payload, the
-row is written again.
+Fixes remaining bugs and regressions in the new allocator. Supersedes
+https://github.com/oven-sh/bun/pull/50388, whose fix and test are the
+second commit.
 
-Nothing changes for executables built without `--aot`, or on other
-platforms.
+| Bug | Fix |
+|---|---|
+| A page that another thread emptied while it was put down stayed with
+its thread | `Shard::file` always publishes the list and looks again |
+| Where `malloc` is exported, a preloaded wrapper of `madvise`,
+`mprotect` or `getauxval` that allocates crashed the start | Direct
+system calls, and `__getauxval` on glibc |
+| A seccomp list without `clock_gettime` killed the process or stopped
+purges | Call the vDSO, with the system call as fallback |
+| Under `ulimit -v`, no thread could start after buffers used up the
+address space | Once no arena fits, the first block of 64 KiB to 16 MiB
+to fail does so 16 MiB early. `--aot` programs are unchanged |
+| On macOS, an `--aot` program kept its footprint after a spawn with
+`uid` or `terminal` | The spawning VM's object heap is left out of that
+`fork` |
+| On Linux, filling a zeroed block where an untouched one was faulted
+twice per page | Discard its untouched end instead of
 
-## Test plan
-
-The new test crashes in a DLL that's called from compiled code and looks
-for the crash report, with a large icon and without one. CI is the first
-to run it on Windows. The unit tests of the excep
-
-**File**: `src/bun_core/debug.rs` (modified, +4/-1)
+**File**: `src/jsc/bindings/BunAOTRuntime.cpp` (modified, +14/-0)
 ```diff
-@@ -699,7 +699,10 @@ pub fn capture_from_context(
-             let rf = unsafe {
-                 ntdll::RtlLookupFunctionEntry(control_pc, &mut image_base, core::ptr::null_mut())
-             };
--            let compiled_frame = if rf.is_null() {
-+            // The one row that compiled code has passes over its frames without a frame record.
-+            let compiled_frame = if rf.is_null()
-+                || HOLDS_COMPILED_CODE.load(core::sync::atomic::Ordering::Relaxed)
-+            {
-                 compiled_frame_at_return_address(control_pc as usize)
-             } else {
-                 None
+@@ -34,6 +34,9 @@
+ #if ENABLE(AOT) && OS(LINUX)
+ #include <unistd.h>
+ #endif
++#if OS(DARWIN)
++#include <mach/mach.h>
++#endif
+ 
+ #if ENABLE(AOT)
+ static_assert(sizeof(JSC::AOT::Wire::ImageVerdict) == sizeof(uint32_t));
+@@ -121,6 +124,17 @@ void leaveCellCage()
+     heapInCage = nullptr;
+ }
+ 
++#if OS(DARWIN)
++// All of the range at once: macOS also ignores MADV_FREE_REUSABLE in a mapping that was split.
++void setCellCageIsInherited(bool isInherited)
++{
++    if (!heapInCage || !JSC::MarkedBlockCage::isRequired())
++        return;
++    auto& cage = heapInCage->cage();
++    vm_inherit(mach_task_self(), cage.start(), cage.size(), isInherited ? VM_INHERIT_COPY : VM_INHERIT_NONE);
++}
++#endif
++
+ void requireCellCage(JSC::VM& vm)
+ {
+     // Also for a Worker that runs without the image.
 ```
 
-**File**: `src/exe_format/lib.rs` (modified, +1/-0)
+**File**: `src/jsc/bindings/bun-spawn.cpp` (modified, +15/-0)
 ```diff
-@@ -21,6 +21,7 @@ pub mod macho_types;
- pub mod mapped_file;
- pub mod pe;
- pub mod pe_ranges;
-+pub mod pe_unwind;
- pub mod section;
+@@ -23,6 +23,13 @@
  
- pub use error::{Error, Result};
+ extern char** environ;
+ 
++#if OS(DARWIN)
++// BunAOTRuntime.cpp
++namespace Bun {
++void setCellCageIsInherited(bool);
++}
++#endif
++
+ #ifndef CLOSE_RANGE_CLOEXEC
+ #define CLOSE_RANGE_CLOEXEC (1U << 2)
+ #endif
+@@ -561,7 +568,15 @@ extern "C" ssize_t posix_spawn_bun(
+ #else
+     // On macOS, we must use fork() because vfork() is more strictly enforced.
+     // This code path should only be used for PTY spawns on macOS.
++#if OS(DARWIN)
++    // The child needs no JavaScript object, and macOS would take no page of a cage back that was part of a fork.
++    Bun::setCellCageIsInherited(false);
++#endif
+     child = fork();
++#if OS(DARWIN)
++    if (child != 0)
++        Bun::setCellCageIsInherited(true);
++#endif
+     if (child == 0) {
+         // Close read end in child
+         close(errpipe[0]);
 ```
 
-**File**: `src/exe_format/pe.rs` (modified, +44/-8)
+**File**: `src/malloc/README.md` (modified, +3/-2)
 ```diff
-@@ -525,10 +525,12 @@ impl PEFile {
-         if !is_last || raw_start as usize > self.data.len() {
-             return Err(Error::SectionExists);
-         }
-+        let (first_header, count) = (payload.start, payload.len());
-+        crate::pe_unwind::remove_row(&mut self.data, address)?;
-         self.data.truncate(raw_start as usize);
--        let header_start = self.section_headers_offset + size_of::<SectionHeader>() * payload.start;
--        self.data[header_start..][..size_of::<SectionHeader>() * payload.len()].fill(0);
--        self.num_sections -= payload.len() as u16;
-+        let header_start = self.section_headers_offset + size_of::<SectionHeader>() * first_header;
-+        self.data[header_start..][..size_of::<SectionHeader>() * count].fill(0);
-+        self.num_sections -= count as u16;
-         self.get_pe_header_mut()?.number_of_sections = self.num_sections;
-         Ok(())
-     }
-@@ -570,7 +572,7 @@ impl PEFile {
+@@ -56,7 +56,8 @@ since their last sweep. So a remote free in such a page always moves or posts it
  
-     /// Adds the payload, behind its length, as the last section. `code`: where it holds compiled code. The pages that do
-     /// are a section of their own then, and executable; in a file whose table of sections has no room for that, the one
--    /// section is.
-+    /// section is. On x64 the code gets unwind information too.
-     pub fn add_bun_section(
-         &mut self,
-         data_to_embed: &[u8],
-@@ -594,8 +596,8 @@ impl PEFile {
+ On Linux and Windows, purged memory reads as zeros without being resident, so `calloc` does not touch it. macOS keeps
+ the contents until it needs the memory, so there a purge first clears what is resident. A huge zeroed block that is mostly not
+-resident gets a mapping of its own there. On Linux only its pages that do not read as zeros are cleared.
++resident gets a mapping of its own there, unless such mappings turned out to be filled. On Linux its untouched end is
++discarded, and of the rest only the pages that do not read as zeros are cleared. On Windows it is committed anew from 16 MiB on.
+ Mapping over part of an arena is no substitute: the old pages stay in their VM object, and
+ `MADV_FREE_REUSABLE` silently does nothing for an object that two map entries share.
  
-         // 4. Choose the sections and make room for their headers
-         let mut payload_sections = vec![PayloadSection::whole(payload_len, code.is_some())];
--        if let Some(code) = code {
--            let pages = crate::pages_of_code(&code, payload_len.into(), section_alignment.into());
-+        if let Some(code) = &code {
-+            let pages = crate::pages_of_code(code, payload_len.into(), section_alignment.into());
-             let pages = pages.start as u32..pages.end as u32;
-             // A payload begins with data: its length.
-             if pages.start > 0 && !pages.is_empty() {
-@@ -611,6 +613,23 @@ impl PEFile {
-             }
-             result => result?,
-         };
-+        let code = code.filter(|code| !code.is_empty() && code.end <= data_to_embed.len() as u64);
-+        if code.is_some() {
-+            crate::pe_unwind::make_room_for_row(self, payload_sections.len())?;
-+        }
-+        let row = match code {
-+            Some(code) => crate::pe_unwind::NewRow::plan(&self.data)?.zip(Some(code)),
-+            None => None,
-+        };
-+        let record_offset = align_up_u32(payload_len, 4)?;
-+        let mut size = payload_len;
-+        if let Some((row, _)) = &row {
-+            let row_size = u32::try_from(row.size()).map_err(|_| Error::Overflow)?;
-+            size = record_offset.checked_add(row_size).ok_or(Error::Overflow)?;
-+            if let Some(last) = payload_sections.last_mut() {
-+                last.range.end = size;
-+            }
-+        }
-         let section_headers = self.get_section_headers()?;
+@@ -66,7 +67,7 @@ zeros. The records of heaps and threads are only kept for reuse.
+ ## Running out of address space
  
-         // 5. Placement calculations
-@@ -630,8 +649,9 @@ impl PEFile {
-             }
-         }
+ A block of 4 KiB or more that finds no slice goes in a gap between larger ones. An allocation that still fails is tried once
+-more after a collection.
++more after a collection. Once no arena fits, the first block of 64 KiB to 16 MiB to fail does so 16 MiB early, for threads' stacks.
  
--        let raw_size = align_up_u32(payload_len, file_alignment)?;
-+        let raw_size = align_up_u32(size, file_alignment)?;
-         let new_va = align_up_u32(last_va_end, section_alignment)?;
-+        let section_va_end = new_va.checked_add(size).ok_or(Error::Overflow)?;
-         let new_raw = align_up_u32(last_file_end, file_alignment)?;
- 
-         // 6. Resize & zero only the new section area
-@@ -671,10 +691,17 @@ impl PEFile {
-         // 9. Update headers
-         self.get_pe_header_mut()?.number_of_sections = self.num_sections;
- 
-+        if let Some((row, code)) = row {
-+            let address_of = |offset: u64| new_va + 8 + offset as u32;
-+            let code = address_of(code.start)..address_of(code.end);
-+            let end = new_va + record_offset;
-+            let end_in_file = new_raw_usize + record_offset as usize;
-+            row.write(&mut self.data, code, end, end_in_file)?;
-+        }
-+
-         let opt_after = self.get_optional_header_mut()?;
-         opt_after.size_of_headers = new_size_of_headers.max(opt_after.size_of_headers);
-         // Calculate size_of_image: aligned end of last section
--        let section_va_end = new_va + payload_len;
-         opt_after.size_of_image = align_up_u32(section_va_end, opt_after.section_alignment)?;
- 
-         // Security directory must be zero (signature invalidated by change)
-@@ -687,6 +714,15 @@ impl PEFile {
-         Ok(())
-     }
- 
-+    /// Returns whether the file has changed.
-+    pub fn write_payload_row(&mut self, row: &crate::pe_unwind::PayloadRow) -> Result<bool, Error> {
-+        let has_changed = row.write(&mut self.data)?;
-+        if has_changed {
-+            self.recompute_pe_checksum()?;
-+        }
-+        Ok(has_changed)
-+    }
-+
-     /// Set the Windows subsystem field in the optional header. Does not recompute the checksum.
-     pub fn set_subsystem(&mut self, subsystem: u16) -> Result<(), Error> {
-         self
+ 4 MiB of the first arena are kept for slabs, and used when nothing else is left. JavaScript can catch the failure of a large
+ buffer, and the garbage collector then needs small blocks that it cannot do without. They stay committed, so that a
 ```
 
-**File**: `src/exe_format/pe_ranges.rs` (modified, +31/-16)
+**File**: `src/malloc/arena.rs` (modified, +107/-14)
 ```diff
-@@ -23,7 +23,7 @@ const IMAGE_SCN_CNT_UNINITIALIZED_DATA: u32 = 0x0000_0080;
- const IMAGE_SCN_MEM_WRITE: u32 = 0x8000_0000;
- const IMAGE_FILE_MACHINE_AMD64: u16 = 0x8664;
- const IMAGE_FILE_MACHINE_ARM64: u16 = 0xaa64;
--const IMAGE_DIRECTORY_ENTRY_EXCEPTION: usize = 3;
-+pub(crate) const IMAGE_DIRECTORY_ENTRY_EXCEPTION: usize = 3;
- const IMAGE_DIRECTORY_ENTRY_SECURITY: usize = 4;
- const IMAGE_DIRECTORY_ENTRY_BASERELOC: usize = 5;
- const IMAGE_DIRECTORY_ENTRY_DEBUG: usize = 6;
-@@ -32,15 +32,15 @@ const DEBUG_ENTRY_SIZE_OF_DATA: usize = 16;
- const DEBUG_ENTRY_ADDRESS_OF_RAW_DATA: usize = 20;
- const DEBUG_ENTRY_POINTER_TO_RAW_DATA: usize = 24;
- const RELOCATION_BLOCK_HEADER_SIZE: usize = 8;
--const AMD64_FUNCTION_ENTRY_SIZE: usize = 12;
-+pub(crate) const AMD64_FUNCTION_ENTRY_SIZE: usize = 12;
- const ARM64_FUNCTION_ENTRY_SIZE: usize = 8;
- const ARM64_PACKED_RECORD_FLAGS: u32 = 3;
- 
--struct Headers {
--    layout: PELayout,
-+pub(crate) struct Headers {
-+    pub(crate) layout: PELayout,
-     file_header: PEHeader,
--    optional: OptionalHeader64,
--    sections: Vec<SectionHeader>,
-+    pub(crate) optional: OptionalHeader64,
-+    pub(crate) sections: Vec<SectionHeader>,
- }
- 
- struct NewSection {
-@@ -55,9 +55,9 @@ struct RelocationBlock {
- }
- 
- /// What the exception directory names: for each function, ascending, where it begins and how it is unwound.
--struct FunctionTable {
--    file_range: Range<usize>,
--    architecture: Architecture,
-+pub(crate) struct FunctionTable {
-+    pub(crate) file_range: Range<usize>,
-+    pub(crate) architecture: Architecture,
- }
- 
- pub(crate) fn architecture(pe: &[u8]) -> Result<Architecture, Error> {
-@@ -152,6 +152,21 @@ pub(crate) fn make_room_for_section_headers(file: &mut PEFile, count: usize) ->
-     write_sections_behind_table(file, &headers, new_sections, count)
- }
- 
-+/// Lays the data of the sections anew, with room in the file for one more file alignment behind what the section at `index`
-+/// holds.
-+pub(crate) fn make_room_behind_section(
-+    file: &mut PEFile,
-+    index: usize,
-+    free_slots: usize,
-+) -> Result<(), Error> {
-+    let headers = read_checked_headers(file)?;
-+    let mut new_sections = create_new_sections(&headers, &[])?;
-+    let header = &mut new_sections[index].header;
-+    let raw_size = { header.size_of_raw_data }.checked_add(headers.optional.file_alignment);
-+    header.size_of_raw_data = raw_size.ok_or(pe::Error::Overflow)?;
-+    write_sections_behind_table(file, &headers, new_sections, free_slots)
-+}
-+
- /// The holes that an earlier cut has left are zeros in the file again, each in the section that it was cut out of, and their slots
- /// in the table are free. A hole that holds any of `stay_cut`, which is ascending, stays.
- pub(crate) fn fill_holes(pe: &mut Vec<u8>, stay_cut: &[AddressRange]) -> Result<(), Error> {
-@@ -212,7 +227,7 @@ fn write_sections_behind_table(
-     Ok(())
- }
- 
--fn read_headers(pe: &[u8]) -> Result<Headers, pe::Error> {
-+pub(crate) fn read_headers(pe: &[u8]) -> Result<Headers, pe::Error> {
-     let layout = PEFile::layout_of(pe)?;
-     Ok(Headers {
-         layout,
-@@ -236,21 +251,21 @@ fn to_u32(value: u64) -> Result<u32, pe::Error> {
-     u32::try_from(value).map_err(|_| pe::Error::Overflow)
- }
- 
--fn effective_virtual_size(section: &SectionHeader) -> u32 {
-+pub(crate) fn effective_virtual_size(section: &SectionHeader) -> u32 {
-     if section.virtual_size == 0 {
-         section.size_of_raw_data
-     } else {
-         section.virtual_size
+@@ -563,6 +563,15 @@ impl Arena {
      }
- }
  
--fn widen_address_range(address: u32, size: u32) -> AddressRange {
-+pub(crate) fn widen_address_range(address: u32, size: u32) -> AddressRange {
-     let start = u64::from(address);
-     let end = start + u64::from(size);
-     AddressRange { start, end }
- }
- 
--fn directory_addresses(directory: DataDirectory) -> AddressRange {
-+pub(crate) fn directory_addresses(directory: DataDirectory) -> AddressRange {
-     widen_address_range(directory.virtual_address, directory.size)
- }
- 
-@@ -261,15 +276,15 @@ fn mapped_addresses(section: &SectionHeader) -> AddressRange {
-     widen_address_range(section.virtual_address, size)
- }
- 
--fn find_directory(headers: &Headers, index: usize) -> Option<DataDirectory> {
-+pub(crate) fn find_directory(headers: &Headers, index: usize) -> Option<DataDirectory> {
-     if index >= headers.optional.number_of_rva_and_sizes as usize {
-         return None;
-     }
-     let directory = *headers.optional.data_directories.get(index)?;
-     (directory.size > 0).then_some(directory)
- }
- 
--fn find_file_range(headers: &Headers, addresses: AddressRange) -> Option<Range<usize>> {
-+pub(crate) fn find_file_range(headers: &Headers, addresses: AddressRange) -> Option<Range<usize>> {
-     let section = headers
-         .sections
-         .iter()
-@@ -675,7 +690,7 @@ fn function_entry_size(architecture: Architecture) -> usize {
-     }
- }
- 
--fn find_function_table(headers: &Headers) -> Result<Option<FunctionTable>, pe::Error> {
-+pub(crate) fn find_function_table(headers: &Headers) -
-```
-
-**File**: `src/exe_format/pe_ranges/tests.rs` (modified, +330/-0)
-```diff
-@@ -1398,3 +1398,333 @@ fn malformed_function_table_fails() {
-         }
-     }
- }
-+
-+const UNWIND_PDATA_ADDRESS: u32 = 0x21000;
-+const UNWIND_BUN_ADDRESS: u32 = 0x23000;
-+const UNWIND_RECORD: u32 = RDATA_ADDRESS + 0x200;
-+const UNWIND_ROW_SIZE: u32 = 12;
-+
-+fn unwind_words(words: &[u32]) -> Vec<u8> {
-+    words.iter().flat_map(|word| word.to_le_bytes()).collect()
-+}
-+
-+fn toy_with_exception_directory(machine: u16, rows: u32) -> Vec<u8> {
-+    let row = |index: u32| {
-+        let address = TEXT_ADDRESS + 0x100 + index * 0x10;
-+        unwind_words(&[address, address + 0x10, UNWIND_RECORD])
-+    };
-+    let table: Vec<u8> = (0..rows).flat_map(row).collect();
-+    let table_size = table.len() as u32;
-+    let table_raw_size = align_up_u32(table_size, FILE_ALIGNMENT).unwrap();
-+    let sections = [
-+        toy_section(b".text", 8 * PAGE, 8 * PAGE, CODE),
-+        toy_section(b".rdata", 8 * PAGE, 8 * PAGE, READ_ONLY),
-+        toy_section(b".data", 16 * PAGE, PAGE, WRITABLE),
-+        toy_section(b".pdata", table_size, table_raw_size, READ_ONLY),
-+        toy_section(b".rsrc", PAGE, PAGE, READ_ONLY),
-+    ];
-+    let mut bytes = assemble_pe(machine, &sections, TOY_SIZE_OF_HEADERS);
-+    write_at_address(&mut bytes, UNWIND_PDATA_ADDRESS, &table);
-+    let padding_start = mapped_spans(&bytes).unwrap()[3].file_offset as usize + table.len();
-+    bytes[padding_start..].fill(0);
-+    edit_optional(&mut bytes, |optional| {
-+        optional.data_directories[3] = DataDirectory {
-+            virtual_address: UNWIND_PDATA_ADDRESS,
-+            size: table_size,
-+        };
-+    });
-+    check(&bytes, &headers(&bytes)).unwrap();
-+    bytes
-+}
-+
-+fn with_code(template: &[u8], payload: &[u8], code: Option<Range<u64>>) -> Vec<u8> {
-+    let mut file = PEFile::init(template).unwrap();
-+    file.add_bun_section(payload, code).unwrap();
-+    check(&file.data, &headers(&file.data)).unwrap();
-+    file.data
-+}
-+
-+fn exception_directory(bytes: &[u8]) -> AddressRange {
-+    directory_addresses(headers(bytes).optional.data_directories[3])
-+}
-+
-+#[test]
-+fn code_in_the_bun_section_has_a_row() {
-+    // With 41 rows there is room for one row and for no two.
-+    for rows in [1, 3, 41] {
-+        let template = toy_with_exception_directory(IMAGE_FILE_MACHINE_AMD64, rows);
-+        let payload = [7u8; 5001];
-+        let written = with_code(&template, &payload, Some(1000..3000));
-+        let without_row = with_code(&template, &payload, None);
-+
-+        let before = exception_directory(&template);
-+        let directory = exception_directory(&written);
-+        assert_eq!(directory.start, before.start);
-+        assert_eq!(directory.end, before.end + u64::from(UNWIND_ROW_SIZE));
-+        let table = read_addresses(&written, directory).unwrap();
-+        let (old_rows, new_row) = table.split_at(before.len() as usize);
-+        assert!(Some(old_rows) == read_addresses(&template, before));
-+        let record_address = UNWIND_BUN_ADDRESS + 5012;
-+        let code_address = UNWIND_BUN_ADDRESS + 8;
-+        let expected_row = [code_address + 1000, code_address + 3000, record_address];
-+        assert_eq!(new_row, unwind_words(&expected_row));
-+        let (rows, rest) = table.as_chunks::<{ UNWIND_ROW_SIZE as usize }>();
-+        assert!(rest.is_empty());
-+        let begins = rows.iter().map(|row| u32_at(row, 0));
-+        assert!(begins.is_sorted_by(|a, b| a < b));
-+
-+        let record = read_addresses(&written, widen_address_range(record_address, 8)).unwrap();
-+        assert_eq!(record, [0x01, 0x04, 0x02, 0x05, 0x04, 0x03, 0x01, 0x50]);
-+
-+        let [new, old, of_template] =
-+            [&written, &without_row, &template].map(|bytes| headers(bytes).sections);
-+        assert_eq!(new.len(), 6);
-+        for index in [0, 1, 2, 4] {
-+            assert!(bun_core::bytes_of(&new[index]) == bun_core::bytes_of(&old[index]));
-+        }
-+        assert_eq!(
-+            { new[3].virtual_size },
-+            of_template[3].virtual_size + UNWIND_ROW_SIZE
-+        );
-+        assert_eq!({ new[3].size_of_raw_data }, { old[3].size_of_raw_data });
-+        assert_eq!({ new[5].virtual_address }, UNWIND_BUN_ADDRESS);
-+        assert_eq!({ new[5].pointer_to_raw_data }, {
-+            old[5].pointer_to_raw_data
-+        });
-+        assert_eq!({ new[5].virtual_size }, 5012 + 8);
-+        assert_eq!({ old[5].virtual_size }, 5009);
-+
-+        // But for the row, the record and the headers the file is the one without a row.
-+        let mut expected = without_row.clone();
-+        expected[..TOY_SIZE_OF_HEADERS as usize]
-+            .copy_from_slice(&written[..TOY_SIZE_OF_HEADERS as usize]);
-+        let row_start = new[3].pointer_to_raw_data as usize + before.len() as usize;
-+        expected[row_start..row_start + 12].copy_from_slice(new_row);
-+        let record_start = new[5].pointer_to_raw_data as usize + 5012;
-+        expected[record_start..record_start + 8].copy_from_slice(record);
-+        assert!(written == expected);
-+    }
-+}
-+
-+fn toy_t
-```
-
-**File**: `src/exe_format/pe_unwind.rs` (added, +270/-0)
-```diff
-@@ -0,0 +1,270 @@
-+//! Unwind information for the code in the `.bun` section. For an address in a loaded image Windows looks at the
-+//! exception directory of that image and at nothing else, so a table registered at run time can't do it.
-+
-+use core::mem::size_of;
-+use core::ops::Range;
-+
-+use crate::builtins::u32_at;
-+use crate::image::Architecture;
-+use crate::pe::{DataDirectory, Error, PEFile, SectionHeader, align_up_u32, is_payload_section};
-+use crate::pe_ranges::{
-+    AMD64_FUNCTION_ENTRY_SIZE, Headers, IMAGE_DIRECTORY_ENTRY_EXCEPTION, directory_addresses,
-+    effective_virtual_size, find_directory, find_file_range, find_function_table,
-+    make_room_behind_section, read_headers, widen_address_range,
-+};
-+use crate::write_struct;
-+
-+/// push rbp; mov rbp, rsp. Version 1, without a handler.
-+pub(crate) const RECORD: [u8; 8] = [0x01, 0x04, 0x02, 0x05, 0x04, 0x03, 0x01, 0x50];
-+
-+/// Where the rows end shortly in front of the end of their section in the file, but not of their last page in memory, the
-+/// sections behind move back in the file.
-+pub(crate) fn make_room_for_row(file: &mut PEFile, free_slots: usize) -> Result<(), Error> {
-+    let headers = read_headers(&file.data)?;
-+    let Some((directory, _)) = find_table(&headers) else {
-+        return Ok(());
-+    };
-+    let Some(section) = find_section_that_ends_with(&headers, directory) else {
-+        return Ok(());
-+    };
-+    let header = &headers.sections[section];
-+    let used = header.virtual_size;
-+    let Some(end) = used.checked_add(AMD64_FUNCTION_ENTRY_SIZE as u32) else {
-+        return Ok(());
-+    };
-+    let ends_in_memory = align_up_u32(used, headers.optional.section_alignment)?;
-+    if used > 0 && end > header.size_of_raw_data && end <= ends_in_memory {
-+        // A file that can't be laid anew is as it was, and the rows are copied.
-+        let _ = make_room_behind_section(file, section, free_slots);
-+    }
-+    Ok(())
-+}
-+
-+/// A row behind all others in the exception directory. Where there is no room behind them, the whole directory is copied
-+/// behind the payload: `RECORD`, the address and the size of the directory that was there, all rows.
-+pub(crate) struct NewRow {
-+    directory: DataDirectory,
-+    table: Range<usize>,
-+    section_with_room: Option<usize>,
-+}
-+
-+impl NewRow {
-+    pub(crate) fn plan(image: &[u8]) -> Result<Option<NewRow>, Error> {
-+        let headers = read_headers(image)?;
-+        let Some((directory, table)) = find_table(&headers) else {
-+            return Ok(None);
-+        };
-+        if image.get(table.clone()).is_none() {
-+            return Ok(None);
-+        }
-+        let section_with_room = match find_section_that_ends_with(&headers, directory) {
-+            Some(section) if has_room(image, &headers, section, table.end)? => Some(section),
-+            _ => None,
-+        };
-+        Ok(Some(NewRow {
-+            directory,
-+            table,
-+            section_with_room,
-+        }))
-+    }
-+
-+    /// Of what `write` puts behind the payload.
-+    pub(crate) fn size(&self) -> usize {
-+        match self.section_with_room {
-+            Some(_) => RECORD.len(),
-+            None => {
-+                let rows = self.table.len() + AMD64_FUNCTION_ENTRY_SIZE;
-+                RECORD.len() + size_of::<DataDirectory>() + rows
-+            }
-+        }
-+    }
-+
-+    /// `code` lies behind every other function of the image. `end` is where the `size` bytes behind the payload are.
-+    pub(crate) fn write(
-+        &self,
-+        image: &mut [u8],
-+        code: Range<u32>,
-+        end: u32,
-+        end_in_file: usize,
-+    ) -> Result<(), Error> {
-+        let mut headers = read_headers(image)?;
-+        image[end_in_file..][..RECORD.len()].copy_from_slice(&RECORD);
-+        let row = [code.start, code.end, end];
-+        let size = self.directory.size + AMD64_FUNCTION_ENTRY_SIZE as u32;
-+        if let Some(section) = self.section_with_room {
-+            write_words(image, self.table.end, &row);
-+            resize_table(image, &mut headers, section, size);
-+            return Ok(());
-+        }
-+        let original = end_in_file + RECORD.len();
-+        let rows = original + size_of::<DataDirectory>();
-+        let words = [self.directory.virtual_address, self.directory.size];
-+        write_words(image, original, &words);
-+        image.copy_within(self.table.clone(), rows);
-+        write_words(image, rows + self.table.len(), &row);
-+        let virtual_address = end + (rows - end_in_file) as u32;
-+        set_directory(
-+            image,
-+            &mut headers,
-+            DataDirectory {
-+                virtual_address,
-+                size,
-+            },
-+        );
-+        Ok(())
-+    }
-+}
-+
-+/// The row of a payload, with addresses from the payload's start. Whoever moves the payload's section in memory, as a change
-+/// of the file's resources may, has to move these.
-+#[derive(Debug, PartialEq, Eq)]
-+pub struct PayloadRow {
-+    row: [u32; 3],
-+    /// Where the e
-```
-
-**File**: `src/standalone_graph/StandaloneModuleGraph.rs` (modified, +40/-0)
-```diff
-@@ -16,6 +16,8 @@ use bun_core::unfinished_file::UnfinishedFile;
- use bun_core::{Environment, Output};
- use bun_core::{String as BunString, StringPointer, ZStr};
- use bun_exe_format::mapped_file::FileBytes;
-+#[cfg(windows)]
-+use bun_exe_format::pe_unwind::PayloadRow;
- use bun_exe_format::{macho as bun_macho, pe as bun_pe};
- use bun_options_types::bundle_enums::{Format, WindowsOptions};
- pub use bun_options_types::standalone_path::is_bun_standalone_file_path;
-@@ -3059,6 +3061,28 @@ fn place_of_image(
-     }
- }
- 
-+/// Resources that have grown move the sections behind them.
-+#[cfg(windows)]
-+fn write_unwind_row(executable: &path::Path, row: &PayloadRow) -> bool {
-+    let read = || {
-+        let bytes = bun_sys::File::read_from(Fd::cwd(), executable.as_bytes()).ok()?;
-+        bun_pe::PEFile::init(&bytes).ok()
-+    };
-+    let Some(mut file) = read() else {
-+        return false;
-+    };
-+    match file.write_payload_row(row) {
-+        Ok(true) => {}
-+        unchanged => return unchanged.is_ok(),
-+    }
-+    bun_sys::File::openat(Fd::cwd(), executable.as_bytes(), bun_sys::O::WRONLY, 0).is_ok_and(
-+        |output| {
-+            let mut writer = bun_sys::FileWriter(output.fd());
-+            file.write(&mut writer).is_ok()
-+        },
-+    )
-+}
-+
- /// In `root_dir`, or absolute where that's the working directory, which may change while the executable is written.
- fn output_path(root_dir: Fd, outfile: &[u8]) -> bun_sys::Result<path::Path> {
-     // Off Windows the caller has opened its folder as `root_dir`.
-@@ -3240,6 +3264,16 @@ pub fn to_executable(
-             || windows_options.copyright.is_some()
-         {
-             // The file has been moved to dest_path
-+            let unwind_row = match bun_sys::File::read_from(Fd::cwd(), output_path.as_bytes()) {
-+                Ok(bytes) => PayloadRow::find(&bytes),
-+                Err(err) => {
-+                    return Ok(CompileResult::fail_fmt(format_args!(
-+                        "failed to read {}: {}",
-+                        bstr::BStr::new(output_path.as_bytes()),
-+                        bstr::BStr::new(err.name())
-+                    )));
-+                }
+     fn did_decommit(&self, group: usize, mask: u64) {
++        if self.is_exclusive {
++            let part = Part {
++                group,
++                mask,
++                offset: 0,
 +            };
-             if let Err(e) = windows::rescle::set_windows_metadata(
-                 &dest_w,
-                 windows_options.icon.as_deref(),
-@@ -3254,6 +3288,12 @@ pub fn to_executable(
-                     e
-                 )));
-             }
-+            if unwind_row.is_some_and(|row| !write_unwind_row(&output_path, &row)) {
-+                return Ok(CompileResult::fail_fmt(format_args!(
-+                    "Failed to update the unwind information of {}",
-+                    bstr::BStr::new(output_path.as_bytes())
-+                )));
++            let slices = bits::count(mask & !self.uncommitted(part));
++            EXCLUSIVE_SLICES.update(Relaxed, Relaxed, |it| it.saturating_sub(slices));
++        }
+         match self.starts_uncommitted {
+             true => clear_bits(&self.groups[group].commit_changed, mask),
+             false => set_bits(&self.groups[group].commit_changed, mask),
+@@ -572,6 +581,9 @@ impl Arena {
+     /// Commits slices that the caller took, and a few after them to save the next calls.
+     #[cold]
+     fn commit(&self, index: usize, count: usize) -> bool {
++        if count > 1 && !self.is_exclusive {
++            BUFFERS_GREW.set(true);
++        }
+         let ahead = self.free_from(index + count, COMMIT_AHEAD);
+         let ahead = ahead * usize::from(self.try_take(index + count, ahead));
+         let is_done = (ahead != 0 && self.commit_exactly(index, count + ahead, false))
+@@ -591,7 +603,11 @@ impl Arena {
+         let is_done = unsafe { os::commit(start, size, may_wait) };
+         for part in parts(index, count).filter(|_| is_done) {
+             let group = &self.groups[part.group];
+-            (group.commit_changed).fetch_xor(self.uncommitted(part), Relaxed);
++            let new = self.uncommitted(part);
++            group.commit_changed.fetch_xor(new, Relaxed);
++            if self.is_exclusive {
++                EXCLUSIVE_SLICES.fetch_add(bits::count(new), Relaxed);
 +            }
+             group.charge(part.mask);
          }
-         return Ok(CompileResult::Success);
+         is_done
+@@ -769,6 +785,9 @@ fn commits_eagerly() -> bool {
+ /// `None` without the address space to find out.
+ #[expect(unsafe_code)]
+ fn would_commit(size: usize, may_wait: bool) -> Option<bool> {
++    if !may_wait && !os::may_have_room_to_commit(size) {
++        return Some(false);
++    }
+     // SAFETY: the mapping was just made.
+     os::reserve(0, size, false).map(|start| unsafe {
+         let is_granted = os::commit(start, size, may_wait);
+@@ -777,6 +796,11 @@ fn would_commit(size: usize, may_wait: bool) -> Option<bool> {
+     })
+ }
+ 
++/// Since `leaves_room_to_collect` last gave credit.
++static BUFFERS_GREW: AtomicBool = AtomicBool::new(false);
++/// How many slices the exclusive arenas have committed.
++static EXCLUSIVE_SLICES: AtomicUsize = AtomicUsize::new(0);
++
+ /// Whether the system would commit `size` bytes, and then a 32nd of the memory in use for the garbage collector.
+ /// Memory is low from a 16th on.
+ fn leaves_room_to_collect(size: usize, may_wait: bool) -> bool {
+@@ -786,20 +810,26 @@ fn leaves_room_to_collect(size: usize, may_wait: bool) -> bool {
+     if commits_eagerly() || CREDIT.try_update(Relaxed, Relaxed, spend).is_ok() {
+         return true;
      }
+-    let credit = (stats::COMMITTED.current() / 64).next_multiple_of(SLICE);
++    // More than this is mostly buffers, which take no memory to collect.
++    let most = 4 * EXCLUSIVE_SLICES.get() * SLICE + (128 << 20);
++    let credit = (stats::COMMITTED.current().min(most) / 64).next_multiple_of(SLICE);
+     let Some(is_plenty) = would_commit(size + 4 * credit, false) else {
+         return true;
+     };
+     if is_plenty {
+         CREDIT.set(credit);
+         OVERDRAWN.set(0);
++        BUFFERS_GREW.set(false);
+         return true;
+     }
+     // This credit also spaces out the collections.
+     let (reserve, credit) = (2 * credit, credit / 2);
+-    let is_granted = would_commit(size + reserve + credit, may_wait) != Some(false)
++    // Buffers take the reserve anyway, and a program can catch their failure but rarely that of an object.
++    let is_granted = (BUFFERS_GREW.get()
++        || would_commit(size + reserve + credit, may_wait) != Some(false))
+         && ON_LOW_MEMORY.get().is_some_and(|call| call());
+     CREDIT.set(if is_granted { credit } else { 0 });
++    BUFFERS_GREW.fetch_and(!is_granted, Relaxed);
+     // Elsewhere a purge gives no commit back.
+     if cfg!(windows) && is_granted {
+         OVERDRAWN.fetch_add((size + credit) / SLICE, Relaxed);
+@@ -903,11 +933,33 @@ pub(crate) fn claim(
+         Some((arena, (index, slices))) => {
+             (arena.prepare(index, slices)).or_else(|| claim_after_refusal(only, least))
+         }
+-        None if only.is_some() => None,
++        None if only.is_some() || (least > 1 && !may_map_buffer(least)) => None,
+         None => map(least, SLICE),
+     }
+ }
+ 
++/// An allocation has failed since there last was plenty of address space.
++pub(crate) static HAS_FAILED: AtomicBool = AtomicBool::new(false);
++
++/// Where no arena fits any more, the first buffer to fail leaves room for the stacks of the threads that start next.
++#[cold]
++#[expect(unsafe_code)]
++fn may_map_buffer(slices: usize) -> bool {
++    const ROOM: usize = 16 << 20;
++    // So large a buffer usually leaves that much when it fails, a
 ```
 
-**File**: `test/aot/fault-outside-the-executable.test.ts` (added, +100/-0)
+**File**: `src/malloc/block.rs` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,100 @@
-+import { expect } from "bun:test";
-+import { bunEnv, bunExe, isArm64, isASAN, isWindows, tempDir } from "harness";
-+import { join } from "node:path";
-+import { locksEnvironment } from "./hardened";
-+import { run as runCommand } from "./harness/run";
-+import { test } from "./supported";
-+
-+// The store that faults is an instruction of ntdll. What reports it is found through the frames of the program, the innermost of
-+// which are of compiled code.
-+const main = `import { dlopen } from "bun:ffi";
-+const { symbols } = dlopen("ntdll.dll", {
-+  RtlFillMemory: { args: ["usize", "usize", "i32"], returns: "void" },
-+});
-+function fill(address: number): string {
-+  symbols.RtlFillMemory(address, 8, 0);
-+  return "never printed";
-+}
-+console.log("printed");
-+console.log(fill(0xe8));
-+`;
-+
-+const sizeOfRow = 12;
-+
-+/** Whether the last row of the executable's exception directory is about its payload. */
-+async function hasRowOfPayload(path: string) {
-+  const file = Bun.file(path);
-+  const headers = new DataView(await file.slice(0, 4096).arrayBuffer());
-+  const fileHeader = headers.getUint32(0x3c, true) + 4;
-+  const optionalHeader = fileHeader + 20;
-+  const start = optionalHeader + headers.getUint16(fileHeader + 16, true);
-+  const sections = Array.from({ length: headers.getUint16(fileHeader + 2, true) }, (_, index) => {
-+    const section = start + index * 40;
-+    const word = (offset: number) => headers.getUint32(section + offset, true);
-+    const name = String.fromCharCode(...new Uint8Array(headers.buffer, section, 8)).replaceAll("\0", "");
-+    return { name, address: word(12), end: word(12) + Math.max(word(8), word(16)), offset: word(20) };
-+  });
-+  const directory = optionalHeader + 112 + 3 * 8;
-+  const lastRow = headers.getUint32(directory, true) + headers.getUint32(directory + 4, true) - sizeOfRow;
-+  const table = sections.find(it => lastRow >= it.address && lastRow < it.end);
-+  const payload = sections.find(it => it.name === ".bun" || it.name === ".bundata");
-+  if (!table || !payload) throw new Error(`${path} has no exception directory or no payload`);
-+  const offset = table.offset + lastRow - table.address;
-+  const row = new DataView(await file.slice(offset, offset + sizeOfRow).arrayBuffer());
-+  const [begin, end, record] = [0, 4, 8].map(at => row.getUint32(at, true));
-+  return begin >= payload.address && end > begin && record > payload.address;
-+}
-+
-+/** An icon that needs more pages than the resources of Bun leave free. */
-+function createIcon() {
-+  const side = 256;
-+  const bitmap = Buffer.alloc(40 + side * side * 4 + (side * side) / 8);
-+  bitmap.writeUInt32LE(40, 0);
-+  bitmap.writeInt32LE(side, 4);
-+  bitmap.writeInt32LE(side * 2, 8);
-+  bitmap.writeUInt16LE(1, 12);
-+  bitmap.writeUInt16LE(32, 14);
-+  const header = Buffer.alloc(22);
-+  header.writeUInt16LE(1, 2);
-+  header.writeUInt16LE(1, 4);
-+  header.writeUInt16LE(1, 10);
-+  header.writeUInt16LE(32, 12);
-+  header.writeUInt32LE(bitmap.length, 14);
-+  header.writeUInt32LE(header.length, 18);
-+  return Buffer.concat([header, bitmap]);
-+}
-+
-+test.skipIf(!isWindows || isArm64 || isASAN)(
-+  "a fault outside the executable under compiled code is reported",
-+  async () => {
-+    using dir = tempDir("fault-outside-the-executable", { "main.ts": main, "icon.ico": createIcon() });
-+    const run = (cmd: string[]) =>
-+      runCommand(cmd, String(dir), {
-+        ...bunEnv,
-+        ...(!locksEnvironment && { BUN_CRASH_REPORT_URL: "" }),
-+        BUN_ENABLE_CRASH_REPORTING: "0",
-+      });
-+    const buildAndRun = async (name: string, ...flags: string[]) => {
-+      const build = await run([bunExe(), "build", "--compile", ...flags, "main.ts", "--outfile", name]);
-+      expect(build.stderr).not.toContain("error");
-+      expect(build.exitCode).toBe(0);
-+      return await run([join(String(dir), name)]);
-+    };
-+
-+    const bytecode = await buildAndRun("bytecode.exe", "--bytecode");
-+    expect(bytecode.stdout).toBe("printed\n");
-+    expect(bytecode.stderr).toContain("Segmentation fault at address 0xE8");
-+
-+    for (const [name, ...flags] of [["compiled.exe"], ["icon.exe", "--windows-icon", "icon.ico"]]) {
-+      const compiled = await buildAndRun(name, "--aot", ...flags);
-+      expect(compiled.stdout).toBe("printed\n");
-+      expect(await hasRowOfPayload(join(String(dir), name))).toBe(true);
-+      expect(compiled.stderr).toContain("Segmentation fault at address 0xE8");
-+      expect(compiled.stderr).toContain("Bun has crashed");
-+      expect(compiled.exitCode).toBe(bytecode.exitCode);
-+      // An access violation that nobody has handled.
-+      expect(compiled.exitCode >>> 0).not.toBe(0xc0000005);
+@@ -198,6 +198,7 @@ fn collect_and_retry(size: usize, zero: bool, heap: Target, align: usize) -> *mu
+ 
+ #[cold]
+ pub(crate) fn out_of_memory(size: usize) -> *mut c_void {
++    arena::HAS_FAILED.set(true);
+     report::warn(format_args!("cannot allocate {size} bytes"));
+     fail(ENOMEM)
+ }
+```
+
+**File**: `src/malloc/free.rs` (modified, +11/-1)
+```diff
+@@ -135,7 +135,7 @@ fn free_elsewhere(address: usize, page: &'static Page, index: u16) {
+     if !page.has_remote.load(SeqCst) {
+         page.has_remote.swap(true, SeqCst);
+     }
+-    // In this order: a sweep lists the page with a plain store before it sets the flag.
++    // In this order: a sweep lists the page before it sets the flag.
+     let (is_swept, list) = (page.is_swept.load(SeqCst), page.published_list());
+     let may_move = match kind {
+         _ if matches!(list, List::NONE | List::HELD | List::CURRENT) => false,
+@@ -200,6 +200,16 @@ fn is_adopted_for_one_block(slab: Slab) -> bool {
+     orphans::blocks_worth_adopting(slab) == 1
+ }
+ 
++/// For a shard of a thread that ends, and so never moves on.
++pub(crate) fn list_put_off(shard: &Shard) {
++    for page in shard.last_foreign.iter().filter_map(|it| it.take()) {
++        let list = page.published_list();
++        if list.is_of_orphans() {
++            did_free_remotely(page, shard.heap(), list);
++        }
 +    }
-+  },
-+  240_000,
-+);
++}
++
+ /// Makes an orphan this thread's, so that the rest of its blocks are freed without atomic operations.
+ #[inline]
+ fn take_over(page: &'static Page, kind: Kind, heap: &'static Heap) -> Option<Interest> {
+```
+
+**File**: `src/malloc/heap.rs` (modified, +1/-0)
+```diff
+@@ -143,6 +143,7 @@ impl Heap {
+         if !(shard.heap.is(self) && shard.thread.is(thread)) {
+             return;
+         }
++        crate::free::list_put_off(shard);
+         thread.detach(shard, &orphans::abandon_for_good);
+         let mut link = &self.others;
+         while let Some(other) = link.get() {
+```
+
+**File**: `src/malloc/huge.rs` (modified, +1/-1)
+```diff
+@@ -72,7 +72,7 @@ pub(crate) fn allocate(
+     };
+     // The block begins less than a unit into the claim.
+     let claim = match zero && only.is_none() && slices > 1 && !cfg!(bun_asan) {
+-        true => arena::zeroed(claim, size + UNIT, align),
++        true => arena::zeroed(claim, size + UNIT, align)?,
+         false => claim,
+     };
+     // Buffers that all start on a system page compete for the same cache sets.
 ```
 
 ---
 
-### Incident Patch 2: `3dd184c4` (2026-12-10)
-**Commit Message**: malloc: fix regressions from the new allocator (#50355)
+### Incident Patch 2: `5c59d76b` (2026-12-10)
+**Commit Message**: malloc: lazy zeroing, out-of-memory recovery and deadlock fixes (#50361)
 
 ### What does this PR do?
 
-Fixes regressions from the new allocator
-(https://github.com/oven-sh/bun/pull/50217).
+Follow-up to https://github.com/oven-sh/bun/pull/50355.
 
-**Correctness**
+**Zeroed memory stays untouched**
 
-- **A race in `return_borrowed`:** it read a page's thread before its
-heap, so a record reused in between could pass for the caller's own.
-Reproduced by forcing the reuse in a scratch build.
-- **macOS:** purged memory no longer counts as zeroed, so `calloc`
-clears it on reuse, as it did with mimalloc. Memory that was never used
-is still left untouched. A range is written once before
-`MADV_FREE_REUSABLE`, which can otherwise be ignored.
-- **Linux:** the first allocation called libc functions that
-`LD_PRELOAD` libraries wrap, and crashed or hung if the wrapper
-allocated. It now makes those system calls directly, as do the locks.
-- **A failed allocation** is tried again after a collection. On Windows
-it waits 1.6 s for the page file to grow.
-- **A small `MIMALLOC_ARENA_RESERVE`** gave tiny arenas for good. Arenas
-are now at least 32 MiB and grow geometrically. Under `ulimit -v` of 32
-GiB, a growing buffer reaches 2000 MB instead of 464.
-- **An allocation no longer waits for a whole purge** (80 ms to 
+- A reused zeroed block over 512 KiB is not paged in. Linux clears only
+the pages that do not read as zeros, and macOS maps a new block if most
+of it is not resident. Cycling 128 untouched 1 MiB blocks takes 0 MB
+instead of 128, and clearing filled ones takes about 10% longer. Linux
+does not use `mincore`, which systemd's `@system-service` filter kills.
+- On macOS a purge clears resident pages first, so `calloc` need not
+touch them later.
 
-**File**: `src/bun_core/util.rs` (modified, +8/-0)
+**Out of memory**
+
+- Under a commit limit, a compiled program's object heap asks for a full
+collection about 5% before the limit, and stops 3 to 4% before it, so
+that the collector has room.
+- A block of 4 KiB or more that finds no slice goes in a gap between
+larger ones.
+- A refused commit is retried without look-ahead, and on slices that may
+be committed already.
+- On Windows, a compiled program's object heap waits out a brief refusal
+again. If it reaches a limit that stays despite that collection, it
+waits 1.6 s once, and the limit is remembered until a 
+
+**File**: `src/crash_handler/compiled_frames.rs` (modified, +9/-7)
 ```diff
-@@ -3393,6 +3393,14 @@ pub fn argv() -> Argv {
-     Argv(argv_view())
+@@ -21,7 +21,8 @@ unsafe extern "C" {
  }
  
-+/// Empty until the first `argv()` has returned. For the crash handler, which may have interrupted that call.
-+pub fn argv_if_initialized() -> Argv {
-+    match ARGV.load(core::sync::atomic::Ordering::Acquire).is_null() {
-+        true => Argv(&[]),
-+        false => argv(),
-+    }
+ const SECONDS_TO_DESCRIBE_FRAMES: u32 = 2;
+-const OBJECT_NAME: &[u8] = b"aot";
++/// The object of a frame in compiled code, as the link of a crash report names it.
++pub(crate) const OBJECT_NAME: &[u8] = b"aot";
+ const ID_DIGITS_IN_REPORT: usize = 16;
+ 
+ /// The start of a build ID, as a report has it.
+@@ -33,12 +34,13 @@ fn own_short_build_id() -> Option<ShortBuildId> {
+     Some(digits)
+ }
+ 
+-/// The object of a frame in compiled code, as the link of a crash report names it.
+-pub(crate) fn object_name(names_build: bool) -> Box<[u8]> {
+-    match own_short_build_id().filter(|_| names_build) {
+-        Some(id) => [OBJECT_NAME, &id[..]].concat().into_boxed_slice(),
+-        None => Box::from(OBJECT_NAME),
+-    }
++/// For the first such frame.
++pub(crate) fn object_name_with_build() -> Option<[u8; OBJECT_NAME.len() + ID_DIGITS_IN_REPORT]> {
++    let mut name = [0; OBJECT_NAME.len() + ID_DIGITS_IN_REPORT];
++    let (object, build) = name.split_at_mut(OBJECT_NAME.len());
++    object.copy_from_slice(OBJECT_NAME);
++    build.copy_from_slice(&own_short_build_id()?);
++    Some(name)
+ }
+ 
+ pub(crate) fn offset_in_code(address: usize) -> Option<i32> {
+```
+
+**File**: `src/crash_handler/lib.rs` (modified, +22/-34)
+```diff
+@@ -234,7 +234,8 @@ pub mod debug {
+             if !self.address_map.contains_key(&m.base_address) {
+                 let obj_di = Box::new(Module {
+                     base_address: m.base_address,
+-                    name: m.name,
++                    // SAFETY: an object with a frame on the stack is loaded.
++                    name: unsafe { m.name() }.into(),
+                 });
+                 self.address_map.insert(m.base_address, obj_di);
+             }
+@@ -314,8 +315,9 @@ pub mod debug {
+ 
+     #[cfg(not(any(target_vendor = "apple", windows)))]
+     fn lookup_module_name_dl(address: usize) -> Option<Box<[u8]>> {
+-        bun_sys::elf::find_loaded_module(address)
+-            .map(|m| bun_paths::basename(&m.name).to_vec().into_boxed_slice())
++        let module = bun_sys::elf::find_loaded_module(address)?;
++        // SAFETY: an object with a frame on the stack is loaded.
++        Some(bun_paths::basename(unsafe { module.name() }).into())
+     }
+ 
+     #[cfg(target_vendor = "apple")]
+@@ -2607,21 +2609,19 @@ mod draft {
+         "unknown"
+     };
+ 
+-    struct StackLine {
++    struct StackLine<'a> {
+         address: i32,
+         // None -> from bun.exe
+-        object: Option<Box<[u8]>>,
+-        // Box<[u8]> rather than a borrowed slice into caller's `name_bytes`,
+-        // since the only caller writes into a stack buffer and the value is consumed immediately.
++        object: Option<&'a [u8]>,
+     }
+ 
+-    impl StackLine {
++    impl<'a> StackLine<'a> {
+         /// `None` implies the trace is not known.
+-        fn from_address(addr: usize, name_bytes: &mut [u8]) -> Option<StackLine> {
++        fn from_address(addr: usize, name_bytes: &'a mut [u8]) -> Option<StackLine<'a>> {
+             if let Some(address) = crate::compiled_frames::offset_in_code(addr.saturating_sub(1)) {
+                 return Some(StackLine {
+                     address,
+-                    object: Some(crate::compiled_frames::object_name(false)),
++                    object: Some(crate::compiled_frames::OBJECT_NAME),
+                 });
+             }
+ 
+@@ -2646,8 +2646,8 @@ mod draft {
+ 
+                     object: if name != image_path.as_slice() {
+                         let basename = bun_paths::basename(name);
+-                        Some(Box::<[u8]>::from(
+-                            &*strings::convert_utf16_to_utf8_in_buffer(name_bytes, basename),
++                        Some(&*strings::convert_utf16_to_utf8_in_buffer(
++                            name_bytes, basename,
+                         ))
+                     } else {
+                         None
+@@ -2727,7 +2727,10 @@ mod draft {
+             }
+         }
+ 
+-        fn write_encoded(self_: Option<&StackLine>, writer: &mut impl Write) -> crate::Result<()> {
++        fn write_encoded(
++            self_: Option<&StackLine<'_>>,
++            writer: &mut impl Write,
++        ) -> crate::Result<()> {
+             let Some(known) = self_ else {
+                 writer.write_all(b"_")?;
+                 return Ok(());
+@@ -2784,14 +2787,14 @@ mod draft {
+ 
+         let mut name_bytes: [u8; 1024] = [0; 1024];
+ 
+-        let mut names_build = true;
++        let mut name_with_build = crate::compiled_frames::object_name_with_build();
+         for &addr in opts.trace {
+             let mut line = StackLine::from_address(addr, &mut name_bytes);
+             let is_compiled =
+                 crate::compiled_frames::offset_in_code(addr.saturating_sub(1)).is_some();
+-            if let Some(line) = line.as_mut().filter(|_| is_compiled && names_build) {
+-                line.object = Some(crate::compiled_frames::object_name(true));
+-                names_build = false;
++            let name = name_with_build.take_if(|_| is_compiled);
++            if let (Some(line), Some(name)) = (&mut line, &name) {
++                line.object = Some(name);
+             }
+             StackLine::write_encoded(line.as_ref(), writer)?;
+         }
+@@ -3007,23 +3010,8 @@ mod draft {
+                 cmd_line.const_slice().as_ptr().cast(),
+                 core::ptr::null(),
+             ];
+-            // SAFETY: fork is async-signal-safe; we're already in the crash path
+-            let result = unsafe { libc::fork() };
+-            match result {
+-                // child
+-                0 => {
+-                    let _ = bun_sys::close(bun_sys::Fd::stdin());
+-                    let _ = bun_sys::close(bun_sys::Fd::stdout());
+-                    // SAFETY: argv is NUL-terminated array of NUL-terminated strings; environ is the
+-                    // process environment block
+-                    unsafe {
+-                        libc::execve(argv[0], argv.as_ptr(), bun_core::c_environ());
+-                    }
+-                    Global::_exit(0);
+-                }
+-                // success and failure cases: ignore the result
+-                _ => {}
+-            }
++            // SAFETY: argv is a NULL-terminated array of NUL-terminated strings.
++            unsa
+```
+
+**File**: `src/jsc/VM.rs` (modified, +4/-1)
+```diff
+@@ -15,6 +15,7 @@ unsafe extern "C" {
+     safe fn JSC__VM__reportExtraMemoryAllocated(vm: &VM, owner: JSValue, size: usize);
+     safe fn JSC__VM__shrinkFootprint(vm: &VM);
+     safe fn JSC__VM__runGC(vm: &VM, sync: bool) -> usize;
++    safe fn Bun__zeroStackBelow();
+     safe fn JSC__VM__heapSize(vm: &VM) -> usize;
+     safe fn JSC__VM__heapCapacity(vm: &VM) -> usize;
+     safe fn JSC__VM__extraMemorySize(vm: &VM) -> usize;
+@@ -76,7 +77,9 @@ impl VM {
+     }
+ 
+     pub fn run_gc(&self, sync: bool) -> usize {
+-        JSC__VM__runGC(self, sync)
++        Bun__zeroStackBelow();
++        // A tail call would put its frame above what was zeroed.
++        core::hint::black_box(JSC__VM__runGC(self, sync))
+     }
+ 
+     pub(crate) fn heap_size(&self) -> usize {
+```
+
+**File**: `src/jsc/bindings/BunAOTRuntime.cpp` (modified, +29/-2)
+```diff
+@@ -97,15 +97,42 @@ void initializeCellCage()
+         exitForCageError(result.error());
+ }
+ 
+-void requireCellCage()
++static constinit thread_local bool threadCreatesVMs = false;
++static constinit thread_local JSC::Heap* heapInCage = nullptr;
++
++#if ENABLE(AOT)
++// Asks for a collection at the next allocation that may run one. Failing this one instead would end the process where none may.
++static bool collectSoon()
++{
++    if (heapInCage)
++        heapInCage->cage().didFindNoRoomWithoutCollecting();
++    // JSCWarmUpCage stands down when it is refused, and then its VM's thread gets here.
++    return threadCreatesVMs;
++}
++#endif
++
++void willCreateVM()
++{
++    threadCreatesVMs = true;
 +}
 +
- // ─── BUN_OPTIONS argv injection ──────────────────────────────────────────────
- /// Number of arguments injected into `argv` by the `BUN_OPTIONS` environment
- /// variable. Set once during single-threaded startup (`init_argv`).
-```
-
-**File**: `src/crash_handler/lib.rs` (modified, +3/-3)
-```diff
-@@ -834,7 +834,7 @@ mod draft {
-                     // checks for this CLI flag.
-                     let debug_trace = Environment::SHOW_CRASH_TRACE
-                         && 'check_flag: {
--                            for arg in bun_core::argv() {
-+                            for arg in bun_core::argv_if_initialized() {
-                                 if arg == &b"--debug-crash-handler-use-trace-string"[..] {
-                                     break 'check_flag false;
-                                 }
-@@ -1929,7 +1929,7 @@ mod draft {
- 
-             let debug_trace = Environment::SHOW_CRASH_TRACE
-                 && 'check_flag: {
--                    for arg in bun_core::argv() {
-+                    for arg in bun_core::argv_if_initialized() {
-                         if arg == &b"--debug-crash-handler-use-trace-string"[..] {
-                             break 'check_flag false;
-                         }
-@@ -2421,7 +2421,7 @@ mod draft {
- 
-             write!(writer, "Args: ").map_err(fmt_err)?;
-             let mut arg_chars_left: usize = if cfg!(debug_assertions) { 4096 } else { 196 };
--            for (i, arg) in bun_core::argv().iter().enumerate() {
-+            for (i, arg) in bun_core::argv_if_initialized().iter().enumerate() {
-                 if i != 0 {
-                     writer.write_all(b" ")?;
-                 }
-```
-
-**File**: `src/jsc/bindings/BunAOTRuntime.cpp` (modified, +1/-0)
-```diff
-@@ -105,6 +105,7 @@ void requireCellCage()
++void leaveCellCage()
++{
++    heapInCage = nullptr;
++}
++
++void requireCellCage(JSC::VM& vm)
+ {
++    // Also for a Worker that runs without the image.
++    heapInCage = &vm.heap;
+ #if ENABLE(AOT)
+     const JSC::AOT::Image* image = JSC::AOT::Image::current();
+     if (!image || image->header().options.useWideReferences())
          return;
      if (auto result = JSC::MarkedBlockCage::require(); !result)
          exitForCageError(result.error());
-+    mi_let_exclusive_arenas_fail();
+-    mi_let_exclusive_arenas_fail();
++    static constexpr auto onLowMemory = &collectSoon;
++    mi_let_exclusive_arenas_fail(&onLowMemory);
  #endif
  }
  
 ```
 
-**File**: `src/malloc/README.md` (modified, +8/-2)
+**File**: `src/jsc/bindings/ZigGlobalObject.cpp` (modified, +6/-2)
 ```diff
-@@ -53,14 +53,20 @@ The scavenger's thread purges slices that stay free, within `purge_delay`. A thr
- `mi_on_thread_idle_start`, and the scavenger _sweeps_ it while it sleeps: it releases the thread's empty pages and discards
- the free parts of the others (`sweep.rs`).
+@@ -282,7 +282,9 @@ void noteImportCallForLint(Zig::GlobalObject*);
+ // BunAOTRuntime.cpp
+ namespace Bun {
+ void initializeCellCage();
+-void requireCellCage();
++void requireCellCage(JSC::VM&);
++void leaveCellCage();
++void willCreateVM();
+ void saveBackEndOptionDefaults();
+ void discardBackEndOptionsOfEnvironment();
+ }
+@@ -704,6 +706,7 @@ const JSC::GlobalObjectMethodTable& methodTableOfProgram(int32_t executionContex
+ extern "C" JSC::JSGlobalObject* Zig__GlobalObject__create(int32_t executionContextId, bool miniMode, bool evalMode, WorkerKind workerKind)
+ {
+     auto heapSize = miniMode ? JSC::HeapType::Small : JSC::HeapType::Large;
++    Bun::willCreateVM();
+     RefPtr<JSC::VM> vmPtr = JSC::VM::tryCreate(heapSize);
+     if (!vmPtr) [[unlikely]] {
+         BUN_PANIC("Failed to allocate JavaScriptCore Virtual Machine. Did your computer run out of memory? Or maybe you compiled Bun with a mismatching libc++ version or compiler?");
+@@ -775,7 +778,7 @@ extern "C" JSC::JSGlobalObject* Zig__GlobalObject__create(int32_t executionConte
+         }
+     };
  
-+On Linux and Windows, purged memory reads as zeros without being resident, so `calloc` does not touch it. On macOS only
-+memory that was never used does. Mapping over part of an arena there is no substitute: the old pages stay in their VM object, and
-+`MADV_FREE_REUSABLE` silently does nothing for an object that two map entries share.
+-    Bun::requireCellCage();
++    Bun::requireCellCage(vm);
+     auto* globalObject = createGlobalObject();
+     if (!globalObject) [[unlikely]] {
+         BUN_PANIC("Failed to allocate JavaScript global object. Did your computer run out of memory?");
+@@ -5113,6 +5116,7 @@ extern "C" void Bun__GlobalObject__clearExceptionsForExit(Zig::GlobalObject* glo
+ static void destroyVM(JSC::VM& vm)
+ {
+     auto identifier = vm.identifier();
++    Bun::leaveCellCage();
+     vm.heap.collectNow(JSC::Sync, JSC::CollectionScope::Full);
+     // Every JSLockHolder still on the native stack (process.exit() from inside a JS callback,
+     // the worker thread's manual API lock) holds a RefPtr<VM> that will never destruct because
+```
+
+**File**: `src/jsc/bindings/ZigSourceProvider.cpp` (modified, +6/-0)
+```diff
+@@ -35,6 +35,11 @@ RefPtr<JSC::CachedBytecode> ResolvedSourceBytecode::take()
+     return bytecode;
+ }
+ 
++// BunAOTRuntime.cpp
++namespace Bun {
++void willCreateVM();
++}
 +
+ namespace Zig {
+ 
+ using SourceOrigin = JSC::SourceOrigin;
+@@ -177,6 +182,7 @@ JSC::VM& vmForBytecodeCache()
+ {
+     if (!s_vmForBytecodeCache) {
+         const auto heapSize = JSC::HeapType::Small;
++        Bun::willCreateVM();
+         auto vmPtr = JSC::VM::tryCreate(heapSize);
+         vmPtr->refSuppressingSaferCPPChecking();
+         s_vmForBytecodeCache = vmPtr.get();
+```
+
+**File**: `src/jsc/bindings/bindings.cpp` (modified, +14/-1)
+```diff
+@@ -5492,7 +5492,18 @@ JSC::EncodedJSValue JSC__JSValue__toError_(JSC::EncodedJSValue JSValue0)
+ 
+ #pragma mark - JSC::VM
+ 
+-size_t JSC__VM__runGC(JSC::VM* vm, bool sync)
++// sanitizeStack only clears below the frames that call it, and those have slots that they never write,
++// like the argument home space on Windows x64. A cell's address left there keeps the cell alive.
++extern "C" NEVER_INLINE SUPPRESS_ASAN void Bun__zeroStackBelow()
++{
++    // The frames down to the collector take 2.3 KB in a debug build.
++    volatile uintptr_t words[3584 / sizeof(uintptr_t)];
++    for (auto& word : words)
++        word = 0;
++}
++
++// Its frame has to lie on what VM::run_gc() zeroed.
++NEVER_INLINE size_t JSC__VM__runGC(JSC::VM* vm, bool sync)
+ {
+     JSC::JSLockHolder lock(vm);
+ 
+@@ -5511,12 +5522,14 @@ size_t JSC__VM__runGC(JSC::VM* vm, bool sync)
+         // A compilation that is under way, or done and not installed yet, holds the values it was started with.
+         vm->heap.completeAllJITPlans();
+         vm->heap.deleteAllUnlinkedCodeBlocks(JSC::PreventCollectionAndDeleteAllCode);
++        Bun__zeroStackBelow();
+         vm->heap.collectNow(JSC::Sync, JSC::CollectionScope::Full);
+ #if IS_MALLOC_DEBUGGING_ENABLED && OS(DARWIN)
+         malloc_zone_pressure_relief(nullptr, 0);
+ #endif
+     } else {
+         vm->heap.deleteAllUnlinkedCodeBlocks(JSC::DeleteAllCodeIfNotCollecting);
++        Bun__zeroStackBelow();
+         vm->heap.collectSync(JSC::CollectionScope::Full);
+     }
+ 
+```
+
+**File**: `src/malloc/README.md` (modified, +6/-3)
+```diff
+@@ -54,16 +54,19 @@ The scavenger's thread purges slices that stay free, within `purge_delay`. A thr
+ the free parts of the others (`sweep.rs`). Sweeps skip the orphans that are already swept, and the threads that have not woken
+ since their last sweep. So a remote free in such a page always moves or posts it.
+ 
+-On Linux and Windows, purged memory reads as zeros without being resident, so `calloc` does not touch it. On macOS only
+-memory that was never used does. Mapping over part of an arena there is no substitute: the old pages stay in their VM object, and
++On Linux and Windows, purged memory reads as zeros without being resident, so `calloc` does not touch it. macOS keeps
++the contents until it needs the memory, so there a purge first clears what is resident. A huge zeroed block that is mostly not
++resident gets a mapping of its own there. On Linux only its pages that do not read as zeros are cleared.
++Mapping over part of an arena is no substitute: the old pages stay in their VM object, and
+ `MADV_FREE_REUSABLE` silently does nothing for an object that two map entries share.
+ 
  A purge of many slices also discards their bitmaps and page records. They stay mapped, and a stale reference reads
  zeros. The records of heaps and threads are only kept for reuse.
  
  ## Running out of address space
  
-+An allocation that fails is tried once more after a collection.
-+
+-An allocation that fails is tried once more after a collection.
++A block of 4 KiB or more that finds no slice goes in a gap between larger ones. An allocation that still fails is tried once
++more after a collection.
+ 
  4 MiB of the first arena are kept for slabs, and used when nothing else is left. JavaScript can catch the failure of a large
--buffer, and the garbage collector then needs small blocks that it cannot do without. Another 4 MiB are kept for records,
--which are never put in an arena.
-+buffer, and the garbage collector then needs small blocks that it cannot do without. They stay committed, so that a
-+commit limit cannot refuse them. Another 4 MiB are kept for records, which are never put in an arena.
- 
- ## Locks
- 
-```
-
-**File**: `src/malloc/arena.rs` (modified, +98/-13)
-```diff
-@@ -16,10 +16,13 @@ pub(crate) const ADDRESS_LIMIT: usize = SLICE << 32;
- const GROUP: usize = 64 * SLICE;
- /// JavaScriptCore counts on this size when `arena_reserve` is refused: `askForAddressSpaceToStart`.
- const FALLBACK_SIZE: usize = 128 << 20;
-+/// Leaves room to set `LAST_RESORT` aside.
-+const SMALLEST_STEP: usize = if cfg!(miri) { GROUP } else { 8 * GROUP };
-+const LARGEST_STEP: usize = 16 << 30;
- const COMMIT_AHEAD: usize = 7;
- pub(crate) const LIGHT_UNITS: u64 = 0b1111;
- 
--/// A bit for each of 64 slices. Only the thread that set a bit of `used` changes that bit of the next four.
-+/// A bit for each of 64 slices. Only the thread that set a bit of `used` changes that bit of the next five.
- #[repr(C, align(64))]
- struct Group {
-     used: AtomicU64,
-@@ -31,7 +34,9 @@ struct Group {
-     stale: AtomicU64,
-     /// Differs from `Arena::starts_uncommitted`.
-     commit_changed: AtomicU64,
--    /// Free and dirty since the last purge.
-+    /// On Windows, counts against the commit limit until it is purged, even if it is not dirty.
-+    charged: AtomicU64,
-+    /// Purgeable since the last purge.
-     aged: AtomicU64,
-     is_a_home: AtomicBool,
- }
-@@ -242,6 +247,8 @@ static FIRST: Link<Arena> = Link::none();
- static LAST_RESORT: Link<Arena> = Link::none();
- pub(crate) static GROW_LOCK: Lock = Lock::new();
- pub(crate) static PURGE_LOCK: Lock = Lock::new();
-+/// See `mi_let_exclusive_arenas_fail`.
-+pub(crate) static EXCLUSIVE_ONES_MAY_FAIL: AtomicBool = AtomicBool::new(false);
- 
- pub(crate) fn all() -> impl Iterator<Item = &'static Arena> {
-     core::iter::successors(FIRST.get(), |arena| arena.next.get())
-@@ -302,9 +309,21 @@ impl Group {
-         }
-     }
- 
-+    #[inline]
-+    fn charge(&self, mask: u64) {
-+        if cfg!(windows) {
-+            set_bits(&self.charged, mask);
-+        }
-+    }
-+
-+    #[inline]
-+    fn unpurged(&self) -> u64 {
-+        self.dirty.get() | if cfg!(windows) { self.charged.get() } else { 0 }
-+    }
-+
-     #[inline]
-     fn purgeable(&self) -> u64 {
--        self.available(Want::Any) & self.dirty.get()
-+        self.available(Want::Any) & self.unpurged()
-     }
- }
- 
-@@ -377,11 +396,17 @@ impl Arena {
-             return None;
-         };
-         if set_aside != 0 {
-+            let start = start + size - set_aside;
-+            // SAFETY: the range is the end of the mapping that was just made.
-+            let is_committed = is_committed || unsafe { os::commit(start, set_aside, false) };
-             let traits = Traits {
-+                is_committed,
-+                // There a purge would decommit it.
-+                is_pinned: traits.is_pinned || (cfg!(windows) && is_committed),
-                 is_exclusive: true,
-                 ..traits
-             };
--            LAST_RESORT.set(Arena::add(start + size - set_aside, set_aside, traits));
-+            LAST_RESORT.set(Arena::add(start, set_aside, traits));
-         }
-         if Opt::AllowThp.is_on() {
-             os::prefer_huge_pages(start, size);
-@@ -396,6 +421,10 @@ impl Arena {
-         address.wrapping_sub(self.start) / SLICE
-     }
- 
-+    pub(crate) fn may_fail(&self) -> bool {
-+        self.is_exclusive && EXCLUSIVE_ONES_MAY_FAIL.get()
-+    }
-+
-     pub(crate) fn is_in_use(&self, address: usize) -> bool {
-         let index = self.index_of(address);
-         self.groups[index / 64].used.get() & (1 << (index % 64)) != 0
-@@ -534,11 +563,13 @@ impl Arena {
-         let ahead = self.free_from(index + count, COMMIT_AHEAD);
-         let ahead = ahead * usize::from(self.try_take(index + count, ahead));
-         stats::COMMIT_CALLS.fetch_add(1, Relaxed);
-+        let (start, size) = (self.start + index * SLICE, (count + ahead) * SLICE);
-         // SAFETY: the slices are in the arena.
--        let is_done = unsafe { os::commit(self.start + index * SLICE, (count + ahead) * SLICE) };
-+        let is_done = unsafe { os::commit(start, size, !self.may_fail()) };
-         for part in parts(index, count + ahead).filter(|_| is_done) {
--            let changed = &self.groups[part.group].commit_changed;
--            changed.fetch_xor(self.uncommitted(part), Relaxed);
-+            let group = &self.groups[part.group];
-+            (group.commit_changed).fetch_xor(self.uncommitted(part), Relaxed);
-+            group.charge(part.mask);
-         }
-         self.put_back(index + count, ahead);
-         is_done
-@@ -596,6 +627,7 @@ impl Arena {
-                 (own << part.mask.trailing_zeros()) & part.mask
-             };
-             set_bits(&group.dirty, place(contents.resident));
-+            group.charge(part.mask);
-             match contents.is_light {
-                 true => set_bits(&group.light, part.mask),
-                 false => clear_bits(&group.light, place(contents.resident)),
-@@ -604,15 +636,15 @@ impl Arena {
-             let dirty = group.dirty.get() & part.mask;
-             clean += bits::count(part.mask & !dirty);
-             if Opt::PurgeDelay.get() == 0 && !self.is_pinned {
--                self.purge_ta
-```
-
-**File**: `src/malloc/block.rs` (modified, +26/-6)
-```diff
-@@ -130,7 +130,7 @@ pub(crate) fn allocate<const ZERO: bool>(heap: Target, size: usize, align: usize
-         });
-     }
-     core::hint::cold_path();
--    allocate_slowly(size, ZERO, heap, align)
-+    allocate_slowly(size, ZERO, heap, align, collect_and_retry)
- }
- 
- #[inline(never)]
-@@ -147,24 +147,30 @@ fn allocate_again<const ZERO: bool>(
-     {
-         return block;
-     }
--    allocate_slowly(size, ZERO, heap, align)
-+    allocate_slowly(size, ZERO, heap, align, collect_and_retry)
- }
- 
- #[inline(never)]
--fn allocate_slowly(size: usize, zero: bool, heap: Target, align: usize) -> *mut c_void {
-+fn allocate_slowly(
-+    size: usize,
-+    zero: bool,
-+    heap: Target,
-+    align: usize,
-+    on_failure: fn(usize, bool, Target, usize) -> *mut c_void,
-+) -> *mut c_void {
-     let block = Thread::current().and_then(|me| {
-         if me.inbox.is_pressing() {
-             me.read_inbox();
-         }
-         let shard = heap.map_or(Some(&me.main), |heap| heap.shard(me))?;
-         let size = size.checked_add(TRAILER)?;
-         match sample::RATE.get() {
--            0 => shard.allocate(size, align),
--            _ => sample::allocate(me, shard, size, align),
-+            0 => shard.allocate(size, align, zero),
-+            _ => sample::allocate(me, shard, size, align, zero),
-         }
-     });
-     let Some(block) = block else {
--        return out_of_memory(size);
-+        return on_failure(size, zero, heap, align);
-     };
-     let address = block.address.get();
-     // SAFETY: the block was just allocated, for at least `size + TRAILER` bytes.
-@@ -181,6 +187,20 @@ fn allocate_slowly(size: usize, zero: bool, heap: Target, align: usize) -> *mut
-     at(address)
- }
- 
-+#[cold]
-+#[inline(never)]
-+fn collect_and_retry(size: usize, zero: bool, heap: Target, align: usize) -> *mut c_void {
-+    if size < arena::ADDRESS_LIMIT {
-+        let heap = heap.unwrap_or(&MAIN);
-+        heap.collect(true);
-+        let may_fail = heap.arena.get().is_some_and(|it| it.may_fail());
-+        if !may_fail || arena::purgeable_bytes() >= 32 << 20 {
-+            arena::purge(true);
-+        }
-+    }
-+    allocate_slowly(size, zero, heap, align, |size, _, _, _| out_of_memory(size))
-+}
-+
- #[cold]
- pub(crate) fn out_of_memory(size: usize) -> *mut c_void {
-     report::warn(format_args!("cannot allocate {size} bytes"));
-```
-
-**File**: `src/malloc/capi.rs` (modified, +9/-6)
-```diff
-@@ -7,6 +7,7 @@ use core::ptr;
- 
- use crate::arena::{self, Traits};
- use crate::block::{self, EINVAL, ENOMEM, Target};
-+use crate::cell::Plain;
- use crate::heap::MAIN;
- use crate::options::{Opt, Source};
- use crate::page::Page;
-@@ -325,12 +326,7 @@ pub fn mi_heap_allocated_bytes(heap: &'static Heap) -> usize {
- /// Releases the calling thread's empty pages. With `force`, gives the system all free slices at once.
- #[unsafe(no_mangle)]
- pub extern "C" fn mi_heap_collect(heap: &'static Heap, force: bool) {
--    let me = os::tls::get();
--    if me.is_started() {
--        me.read_inbox();
--        heap.find_shard(me).inspect(|shard| shard.collect(force));
--        me.spares.release_all();
--    }
-+    heap.collect(force);
-     match force {
-         true => arena::purge(true),
-         false => scavenger::purge_if_nobody_else_will(),
-@@ -426,6 +422,13 @@ pub fn mi_is_read_from_environment(name: &[u8]) -> bool {
-     crate::options::is_read_from_environment(name)
- }
- 
-+/// For a program that collects garbage when such an arena is refused memory. From now on it does not wait for
-+/// memory, nor take the last of what is committed and free, which the collector needs.
-+#[unsafe(no_mangle)]
-+extern "C" fn mi_let_exclusive_arenas_fail() {
-+    arena::EXCLUSIVE_ONES_MAY_FAIL.set(true);
-+}
-+
- #[unsafe(no_mangle)]
- extern "C" fn mi_os_has_overcommit() -> bool {
-     os::has_overcommit()
-```
-
-**File**: `src/malloc/heap.rs` (modified, +10/-0)
-```diff
-@@ -136,6 +136,16 @@ impl Heap {
-         }
-     }
- 
-+    /// Releases this thread's empty pages.
-+    pub(crate) fn collect(&'static self, force: bool) {
-+        let me = os::tls::get();
-+        if me.is_started() {
-+            me.read_inbox();
-+            self.find_shard(me).inspect(|shard| shard.collect(force));
-+            me.spares.release_all();
-+        }
-+    }
-+
-     /// Makes orphans of the pages of an ending thread, unless the heap ended first.
-     pub(crate) fn abandon(&'static self, shard: &'static Shard, thread: &'static Thread) {
-         let guard = self.lock.lock();
+ buffer, and the garbage collector then needs small blocks that it cannot do without. They stay committed, so that a
 ```
 
 ---
 
-### Incident Patch 3: `5f6b33b7` (2026-12-09)
-**Commit Message**: test: fix check.test.ts on main, races under load, and fixed ports (#50141)
+### Incident Patch 3: `a3a0123c` (2026-12-11)
+**Commit Message**: bun check: fix a crash on a computed key of an invalid type (#50397)
 
 ### What does this PR do?
 
-Test-only.
+`bun check` crashed with a segmentation fault, and printed no errors, on
+this mistake:
 
-**`check.test.ts` fails on main on every lane.** #50289 stopped sharing
-a `?: undefined` property between source files, and three tests of
-#50207 expect that. Two keep their expectation with a declaration file
-as the importer, where it is still shared. Each fails with the code of
-#50207 that it covers taken out. The third now checks that the property
-is declared in its own file, and fails with the sharing put back.
-
-About 5,500 files were run while the test process or one of its children
-was frozen at random, as happens on a busy Windows or macOS machine. The
-first five and `spawnsync-isolated-event-loop` have been seen in CI.
-
-- `spawn-stdio-syscall-error`: was retried in 4 of the first 6 finished
-builds since #50003. A reader that was held up now looks with
-`MSG_PEEK`, and the shim counted that byte as received. No bytes are
-lost.
-- `ctrl-c`: waited 300 ms for the exit. It waits for the exit.
-- `test-net-error-twice` (Windows, 3 of the last 12 builds): Windows
-takes the 10 MB write whole, so no error is due if the FIN is read ahead
-of the reset. Node does the same. 
-
-**File**: `test/aot/parallel/dead-zone-read-in-the-middle-of-a-start/file-read-calls-back-under-a-top-level-await.mjs` (modified, +3/-3)
-```diff
-@@ -1,7 +1,7 @@
- function read() { try { return late.rate; } catch (error) { return error.name; } }
--let seen = "not run";
-+let seen = "not run", calledBack;
- import { readFile } from "node:fs";
--readFile(import.meta.filename ?? process.argv[1], () => { seen = read(); });
--await new Promise(resolve => setTimeout(resolve, 60));
-+readFile(import.meta.filename ?? process.argv[1], () => { seen = read(); calledBack(); });
-+await new Promise(resolve => (calledBack = resolve));
- const late = { rate: 0.2 };
- console.log(seen, read());
+```ts
+declare const keys: unknown[];
+let all;
+for (const key of keys) {
+  all?.toString();
+  all = { [key]: all };
+}
 ```
 
-**File**: `test/aot/tools/generate-dead-zone-reads-in-the-middle-of-a-start.py` (modified, +1/-1)
-```diff
-@@ -20,7 +20,7 @@ def awaited(name, start, wait='await new Promise(resolve => setTimeout(resolve,
- awaited('finally-handler-runs-under-a-top-level-await', 'Promise.resolve().finally(() => { seen = read(); });\n', 'await null;\nawait null;\n')
- awaited('message-channel-delivers-under-a-top-level-await', 'const channel = new MessageChannel();\nchannel.port1.onmessage = () => { seen = read(); channel.port1.close(); };\nchannel.port2.postMessage(1);\n')
- awaited('event-target-dispatches-in-a-timer-under-a-top-level-await', 'const target = new EventTarget();\ntarget.addEventListener("go", () => { seen = read(); });\nsetTimeout(() => target.dispatchEvent(new Event("go")), 0);\n')
--awaited('file-read-calls-back-under-a-top-level-await', 'import { readFile } from "node:fs";\nreadFile(import.meta.filename ?? process.argv[1], () => { seen = read(); });\n', 'await new Promise(resolve => setTimeout(resolve, 60));\n')
-+one['file-read-calls-back-under-a-top-level-await.mjs'] = read + 'let seen = "not run", calledBack;\nimport { readFile } from "node:fs";\nreadFile(import.meta.filename ?? process.argv[1], () => { seen = read(); calledBack(); });\nawait new Promise(resolve => (calledBack = resolve));\n' + store + 'console.log(seen, read());\n'
- awaited('finalizer-runs-under-a-top-level-await', 'const registry = new FinalizationRegistry(() => { seen = read(); });\n(() => { registry.register({}, 1); })();\nBun.gc(true);\n', 'await new Promise(resolve => setTimeout(resolve, 30));\nBun.gc(true);\nawait new Promise(resolve => setTimeout(resolve, 30));\nif (seen === "not run") seen = "ReferenceError";\n')
- def sync(name, deed, extension='.js'):
-     one[name + extension] = read + 'let seen = "not run";\n' + deed + store + 'console.log(seen, read());\n'
-```
+It now reports TS2464 for `key`, like `tsc`.
 
-**File**: `test/cli/check/check.test.ts` (modified, +9/-5)
-```diff
-@@ -4029,11 +4029,16 @@ const kind: number = Shape.kind;
-     ])("gives an exported type its `?: undefined` property for every importer: %s", async (_, body) => {
-       using dir = project({
-         "a.ts": `function g(): void { ${body} }\nexport const a = [{ k: 1 }, { k: 2, y: 2 }];\n`,
--        "b.ts": `import { a } from "./a";\nexport const b: never = a;\n`,
-+        // Object types share such a property only if there's one source file.
-+        "b.d.ts": `import { a } from "./a";\ntype Never<T extends never> = T;\nexport type B = Never<typeof a>;\n`,
-+        // Beside the default library the two are small enough to share a task.
-+        "tsconfig.json": JSON.stringify({
-+          compilerOptions: { ...JSON.parse(tsconfig).compilerOptions, skipLibCheck: false, skipDefaultLibCheck: true },
-+        }),
-       });
-       const { stdout, exitCode } = await check(dir, ["--threads", "1"]);
-       expect(stdout).toBe(
--        "b.ts(2,14): error TS2322: Type '({ y?: undefined; k: number; } | { k: number; y: number; })[]' is not assignable to type 'never'.",
-+        "b.d.ts(3,23): error TS2344: Type '({ y?: undefined; k: number; } | { k: number; y: number; })[]' does not satisfy the constraint 'never'.",
-       );
-       expect(exitCode).toBe(1);
-     });
-@@ -4104,7 +4109,7 @@ const kind: number = Shape.kind;
-       expect(exitCode).toBe(1);
-     });
- 
--    test("are quoted as the declaration of a `?: undefined` property in a later file", async () => {
-+    test("don't declare a `?: undefined` property in a later file", async () => {
-       using dir = project({
-         "tsconfig.json": listing(["a.ts", "b.ts", "long.ts"]),
-         "a.ts": `\n\nexport const a = [{ y: 1 }, {}];\n`,
-@@ -4113,8 +4118,7 @@ const kind: number = Shape.kind;
-         "long.ts": `export const n = 1;\n${repeat("n;", 5000)}\n`,
-       });
-       const { stdout, stderr, exitCode } = await check(dir, ["--pretty", "--threads", "1"]);
--      expect(stdout + stderr).toContain("3 | export const a = [{ y: 1 }, {}];\n");
--      expect(stdout + stderr).toContain("at a.ts:3:21");
-+      expect(stdout + stderr).toContain("on type '{ k: number; y?: undefined; }'\n   at b.ts:1:30");
-       expect(exitCode).toBe(1);
-     });
- 
-```
+A member whose name no property can have adds nothing to the type of the
+literal: a computed key of an invalid type, a bigint (`{ 1n: all }`), or
+a private name outside a class. `resolve_spread_symbols` read such a
+member anyway. Here its type has the literal in it, through the loop, so
+the walk never ended. It now leaves such a member out. That also removes
+false circularity errors (TS7022, TS7023) that such a member could cause
+beside a repeated name.
 
-**File**: `test/cli/create/create-jsx.test.ts` (modified, +2/-1)
-```diff
-@@ -377,7 +377,8 @@ console.log(Component);
-   const [stdout, stderr, exitCode] = await Promise.all([proc.stdout.text(), proc.stderr.text(), proc.exited]);
- 
-   expect(stdout).toBe("");
--  expect(normalizeBunSnapshot(stderr, String(dir))).toMatchInlineSnapshot(`
-+  // The progress is shown once half a second has passed.
-+  expect(normalizeBunSnapshot(stderr.replace(/^Analyzing .*\n/gm, ""), String(dir))).toMatchInlineSnapshot(`
-     "error: No component export found in "<dir>/Component.tsx"
- 
-     Please add an export to your file. For example:
-```
+Not new: 1.4.6 crashes too.
 
-**File**: `test/js/bun/spawn/spawn-stdio-syscall-error.test.ts` (modified, +1/-0)
+Not fixed: `for (const [a, b] of [[{ a }, 1], ["c", 2]]) {}` crashes in
+the same place, for another reason. There the type of the literal really
+contains itself. A limit on how often a literal is entered stopped the
+crash, but made other programs run for more than 30 seconds.
+
+### How did you verify your code works?
+
+- Nine new tests in
+`test/cli/check/lite
+
+**File**: `src/sema/check/expr.rs` (modified, +18/-2)
 ```diff
-@@ -116,6 +116,7 @@ ssize_t recv(int fd, void *buf, size_t len, int flags) {
+@@ -5684,6 +5684,23 @@ impl<'p, 's> Checker<'p, 's> {
+         trim_trivia_end(before_signature).ends_with(b"?")
      }
-     if (recv_cap > 0 && len > (size_t)recv_cap) len = (size_t)recv_cap;
-     ssize_t n = real_recv(fd, buf, len, flags);
-+    if (flags & MSG_PEEK) return n;
-     if (n > 0) recv_bytes[fd] += (unsigned long)n;
-     recv_had_bytes[fd] = n > 0;
-     return n;
-```
-
-**File**: `test/js/bun/spawn/spawnsync-isolated-event-loop.test.ts` (modified, +1/-1)
-```diff
-@@ -227,7 +227,7 @@ describe.concurrent("spawnSync isolated event loop", () => {
-           cmd: ["sh", "-c", "sleep 0.1; echo polled"],
-           stdout: "pipe",
-           stderr: "pipe",
--          timeout: 2000,
-+          timeout: 30_000,
-         });
-         console.log(JSON.stringify({ collectedDuringCall, stdout: stdout.toString(), exitedDueToTimeout }));
-       `,
-```
-
-**File**: `test/js/bun/yaml/yaml.test.ts` (modified, +27/-27)
-```diff
-@@ -2746,36 +2746,36 @@ my_config:
-       expect(YAML.parse(input2)).toMatchSnapshot();
-     });
  
--    test(
--      "handles YAML bombs",
--      () => {
--        function buildTest(depth) {
--          const lines: string[] = [];
--          lines.push(`a0: &a0\n  k0: 0`);
--          for (let i = 1; i <= depth; i++) {
--            const refs = Array.from({ length: i }, (_, j) => `*a${j}`).join(", ");
--            lines.push(`a${i}: &a${i}\n  <<: [${refs}]\n  k${i}: ${i}`);
--          }
--          lines.push(`root:\n  <<: *a${depth}`);
--          const input = lines.join("\n");
--
--          const expected: any = {};
--          for (let i = 0; i <= depth; i++) {
--            const record = {};
--            for (let j = 0; j <= i; j++) record[`k${j}`] = j;
--            expected[`a${i}`] = record;
--          }
--          expected.root = { ...expected[`a${depth}`] };
--
--          return { input, expected };
-+    test("handles YAML bombs", () => {
-+      function buildTest(depth) {
-+        const lines: string[] = [];
-+        lines.push(`a0: &a0\n  k0: 0`);
-+        for (let i = 1; i <= depth; i++) {
-+          const refs = Array.from({ length: i }, (_, j) => `*a${j}`).join(", ");
-+          lines.push(`a${i}: &a${i}\n  <<: [${refs}]\n  k${i}: ${i}`);
-         }
-+        lines.push(`root:\n  <<: *a${depth}`);
-+        const input = lines.join("\n");
++    fn is_assignable_to_key(&mut self, ty: TypeId) -> bool {
++        let any_key = self.union(&[TypeId::STRING, TypeId::NUMBER, TypeId::SYMBOL]);
++        self.is_assignable(ty, any_key)
++    }
 +
-+        const expected: any = {};
-+        for (let i = 0; i <= depth; i++) {
-+          const record = {};
-+          for (let j = 0; j <= i; j++) record[`k${j}`] = j;
-+          expected[`a${i}`] = record;
++    /// Whether the member `p` of an object literal has a name that no property can have. It's no part of the literal's type.
++    pub(super) fn has_invalid_name(&mut self, file: FileId, p: PropId) -> bool {
++        if self.name_of_literal_member(file, p).is_some() {
++            return false;
 +        }
-+        expected.root = { ...expected[`a${depth}`] };
- 
--        const { input, expected } = buildTest(24);
-+        return { input, expected };
-+      }
- 
--        expect(YAML.parse(input)).toEqual(expected);
--      },
--      isDebug || isASAN ? 2000 : 100,
--    );
-+      const { input, expected } = buildTest(24);
++        let PropKey::Computed(k) = self.hir(file)[p].key else {
++            return true;
++        };
++        let key = self.type_of_expr(file, k);
++        !self.is_assignable_to_key(key)
++    }
 +
-+      const before = process.threadCpuUsage();
-+      const parsed = YAML.parse(input);
-+      const { user, system } = process.threadCpuUsage(before);
-+      expect(parsed).toEqual(expected);
-+      expect((user + system) / 1000).toBeLessThan(isDebug || isASAN ? 2000 : 100);
-+    });
- 
-     describe("merge keys", () => {
-       test("merge overrides", () => {
+     /// `getObjectLiteralIndexInfo` for each of string, number and symbol that's the type of a
+     /// computed name among `run`, some members of an object literal (`checkObjectLiteral`). The
+     /// value type covers every member of `run` with a name of that kind.
+@@ -5710,8 +5727,7 @@ impl<'p, 's> Checker<'p, 's> {
+                 expected[2] = true;
+             } else {
+                 // A key of any other type is an error and contributes nothing.
+-                let any_key = self.union(&[TypeId::STRING, TypeId::NUMBER, TypeId::SYMBOL]);
+-                expected[0] |= self.is_assignable(key, any_key);
++                expected[0] |= self.is_assignable_to_key(key);
+             }
+         }
+         if !expected.contains(&true) {
 ```
 
-**File**: `test/js/node/net/node-net.test.ts` (modified, +5/-4)
+**File**: `src/sema/check/shape.rs` (modified, +4/-2)
 ```diff
-@@ -6218,7 +6218,7 @@ describe.concurrent.skipIf(!isWindows)("named pipes", () => {
-       const script = `
-         const timeout = Number(process.env.BUN_DEBUG_TEST_PIPE_CONNECT_TIMEOUT_MS);
-         const occupy = path => (createPipe(PIPE_ACCESS_DUPLEX, 0, path), require("fs").openSync(path, "r+"));
--        const report = async (label, failed, start = performance.now()) => {
-+        const report = async (label, start, failed) => {
-           await failed;
-           console.log(label, performance.now() - start >= timeout);
-         };
-@@ -6227,12 +6227,13 @@ describe.concurrent.skipIf(!isWindows)("named pipes", () => {
-         // The start times are the input, so each step has to let time pass.
-         const earlyFailed = once(net.connect(name), "error");
-         await Bun.sleep(timeout / 5);
--        const early = report("early, since an instance was free", earlyFailed);
-+        const early = report("early, since an instance was free", performance.now(), earlyFailed);
-         occupy(name);
-         await Bun.sleep(timeout / 5);
--        const late = report("late", once(net.connect(name), "error"));
-+        const late = report("late", performance.now(), once(net.connect(name), "error"));
-         await Bun.sleep(timeout / 5);
--        await Promise.all([early, late, report("other pipe", once(net.connect(name + "-other"), "error"))]);
-+        const other = report("other pipe", performance.now(), once(net.connect(name + "-other"), "error"));
-+        await Promise.all([early, late, other]);
-       `;
-       const env = { ...bunEnv, BUN_DEBUG_TEST_PIPE_CONNECT_TIMEOUT_MS: "1000" };
-       expect(await runWithEnv(env, prelude + script, pipeName())).toEqual(
+@@ -4423,7 +4423,9 @@ impl<'p, 's> Checker<'p, 's> {
+                         }
+                         may_repeat = false;
+                     }
+-                    self.resolve_spread_symbols_in(member, is_widening);
++                    if !self.has_invalid_name(file, p) {
++                        self.resolve_spread_symbols_in(member, is_widening);
++                    }
+                 }
+             }
+             TypeData::Synth(shape) => {
+@@ -4495,7 +4497,7 @@ impl<'p, 's> Checker<'p, 's> {
+         let hir = self.hir(file);
+         let prop = &hir[p];
+         match prop.kind {
+-            PropKind::Init | PropKind::Shorthand => {
++            PropKind::Init | PropKind::Shorthand if !self.has_invalid_name(file, p) => {
+                 let member = self.type_of_literal_prop(file, p);
+                 self.resolve_spread_symbols_in(member, is_widening);
+             }
+```
+
+**File**: `test/cli/check/literals-nested-in-one-another.test.ts` (modified, +42/-1)
+```diff
+@@ -1,5 +1,5 @@
+ import { expect, test } from "bun:test";
+-import { bunExe, tempDir } from "harness";
++import { bunEnv, bunExe, tempDir } from "harness";
+ import { run } from "../../aot/harness/run";
+ 
+ const tsconfig = JSON.stringify({
+@@ -128,3 +128,44 @@ test("literals nested 300 deep are what they are nested 2 deep", async () => {
+   const [shallow, deep] = await Promise.all([messages(2), messages(300)]);
+   expect(deep).toEqual(shallow);
+ });
++
++const invalidType = "error TS2464: A computed property name must be of type 'string', 'number', 'symbol', or 'any'.";
++const bigint = "error TS1539: A 'bigint' literal cannot be used as a property name.";
++const privateName = "error TS18016: Private identifiers are not allowed outside class bodies.";
++const repeatedName = "error TS1117: An object literal cannot have multiple properties with the same name.";
++const inLoop = (literal: string) => `declare const keys: unknown[]; let all;
++for (const key of keys) { all?.toString(); all = ${literal}; }
++export {};
++`;
++// To read the last member would be a cycle.
++const besideRepeatedNames = (name: string) => `declare const key: unknown; let y: { a?: number } | { z: string };
++const x = (y = { a: 1, a: 2, ${name}: { get b() { return x; } } });
++export {};
++`;
++
++test.concurrent.each([
++  [inLoop("{ [key]: all }"), [`52): ${invalidType}`]],
++  [inLoop("{ a: { [key]: all } }"), [`57): ${invalidType}`]],
++  [inLoop("{ a: [{ [key]: all }] }"), [`58): ${invalidType}`]],
++  [inLoop("{ ...{ a: { [key]: all } } }"), [`62): ${invalidType}`]],
++  [inLoop("{ 1n: all }"), [`52): ${bigint}`]],
++  [inLoop("{ a: [{ 1n: all }] }"), [`58): ${bigint}`]],
++  [inLoop("{ #x: all }"), [`52): ${privateName}`]],
++  [besideRepeatedNames("[key]"), [`24): ${repeatedName}`, `30): ${invalidType}`]],
++  [besideRepeatedNames("1n"), [`24): ${repeatedName}`, `30): ${bigint}`]],
++])("a member whose name no property can have is no part of a literal (%#)", async (source, errors) => {
++  using dir = tempDir("check-literals-nested-in-one-another", {
++    "tsconfig.json": JSON.stringify({
++      compilerOptions: { ...JSON.parse(tsconfig).compilerOptions, noImplicitAny: true },
++    }),
++    "a.ts": source,
++  });
++  const command = [bunExe(), "check", "--no-pretty"];
++  const { stdout, stderr, exitCode } = await run(command, String(dir), { ...bunEnv, NO_COLOR: "1" });
++  const actual = stdout.split("\n").filter(line => line.includes("error TS"));
++  expect({ errors: actual, stderr: exitCode === 1 ? "" : stderr, exitCode }).toEqual({
++    errors: errors.map(error => `a.ts(2,${error}`),
++    stderr: "",
++    exitCode: 1,
++  });
++});
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #50365** (2026-12-10): windows: fix a crash with VPN clients that hook SetFileCompletionNotificationModes (@Jarred-Sumner)
-- **PR #50360** (2026-12-10): Windows: report crashes in DLLs called by AOT-compiled code (@Jarred-Sumner)
-- **PR #50357** (2026-12-10): build: keep Rust symbol names when dependencies change (@dylan-conway)
-- **PR #50355** (2026-12-10): malloc: fix regressions from the new allocator (@Jarred-Sumner)
-- **PR #50350** (2026-12-09): build: stay up to date when mtimes are truncated to whole seconds (@dylan-conway)
-- **PR #50347** (2026-12-09): Make pretty_fmt compile-time only (@Jarred-Sumner)
+- **PR #50529** (2026-12-12): bun check: fix false errors, and don't check files twice (@Jarred-Sumner)
+- **PR #50520** (closed): fix: resolve #13656 - Add WebTransport support (@laikhlas009-maker)
+- **PR #50514** (closed): test: FTL arguments elimination keeps a check that cannot pass (issue #50400) (@vpffl5854-alt)
+- **PR #50509** (2026-12-12): AOT: fork() in executables, module mocks, ES5 classes, WebKit update (@Jarred-Sumner)
+- **PR #50508** (2026-12-12): tls: don't let a resumed session skip pskCallback (@dylan-conway)
+- **PR #50487** (closed): bun fmt: don't overflow on a Flow function type with an object as its only parameter (@sosukesuzuki)
 
 ---
 
@@ -2366,34 +1886,44 @@ of the reset. Node does the same.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Windows: report crashes in DLLs called by AOT-compiled code
+## X. malloc: fix a missed remote free and remaining regressions
 
 **RULE**:
-When implementing operations in `src/bun_core/debug.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oven-sh/bun. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/jsc/bindings/BunAOTRuntime.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oven-sh/bun. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bb4576b1`: Windows: report crashes in DLLs called by AOT-compiled code. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `71d69986`: malloc: fix a missed remote free and remaining regressions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/bun_core/debug.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/jsc/bindings/BunAOTRuntime.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            // The one row that compiled code has passes over its frames without a frame record.
-            let compiled_frame = if rf.is_null()
-                || HOLDS_COMPILED_CODE.load(core::sync::atomic::Ordering::Relaxed)
-            {
+#if OS(DARWIN)
+#include <mach/mach.h>
+#endif
+#if OS(DARWIN)
+// All of the range at once: macOS also ignores MADV_FREE_REUSABLE in a mapping that was split.
+void setCellCageIsInherited(bool isInherited)
+{
+    if (!heapInCage || !JSC::MarkedBlockCage::isRequired())
+        return;
+    auto& cage = heapInCage->cage();
+    vm_inherit(mach_task_self(), cage.start(), cage.size(), isInherited ? VM_INHERIT_COPY : VM_INHERIT_NONE);
+}
+#endif
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            let compiled_frame = if rf.is_null() {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bb4576b1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `71d69986` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -18476,3 +18476,7 @@ Every entry in this ledger must capture:
 | `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `322dbaec` | Multi-dimensional audit evidence | 2026-12-12T15:32:02.290Z |
 | `learn-huggingface-openbmb-minicpm-v-4-7-1b` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-1B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-12T15:45:21.932Z |
 | `learn-github-tokio-rs-tokio` | `https://github.com/tokio-rs/tokio` | `33148bdf` | Multi-dimensional audit evidence | 2026-12-12T15:45:24.522Z |
+| `learn-huggingface-autotrust-jev-35b-nvfp4` | `https://huggingface.co/autotrust/JEV-35B-NVFP4` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-12T15:57:27.722Z |
+| `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `3786cb60` | Multi-dimensional audit evidence | 2026-12-12T15:57:29.882Z |
+| `learn-github-meshtastic-meshtastic-android` | `https://github.com/meshtastic/Meshtastic-Android` | `b3edc6d5` | Multi-dimensional audit evidence | 2026-12-12T15:57:34.510Z |
+| `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `afd2c006` | Multi-dimensional audit evidence | 2026-12-12T15:57:41.639Z |

@@ -18443,3 +18443,7 @@
 | `CYCLE-20261212-P9WR` | `2026-12-12T15:32:02.283Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13715` | Yes (`6ef5c605...`) |
 | `CYCLE-20261212-6EX1` | `2026-12-12T15:45:21.925Z` | `openbmb/MiniCPM-V-4.7-1B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-1b-learnings.md` | Yes (`a0e12335...`) |
 | `CYCLE-20261212-6GWZ` | `2026-12-12T15:45:24.515Z` | `tokio-rs/tokio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13716` | Yes (`e61fd377...`) |
+| `CYCLE-20261212-LYXY` | `2026-12-12T15:57:27.718Z` | `autotrust/AutoTrust-Decider-Pro-35B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-35b-nvfp4-learnings.md` | Yes (`b3607e6e...`) |
+| `CYCLE-20261212-M0LY` | `2026-12-12T15:57:29.878Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13717` | Yes (`af60a11e...`) |
+| `CYCLE-20261212-M46I` | `2026-12-12T15:57:34.506Z` | `meshtastic/Meshtastic-Android` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13718` | Yes (`77c10a74...`) |
+| `CYCLE-20261212-M9OJ` | `2026-12-12T15:57:41.635Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13719` | Yes (`546b6f31...`) |

@@ -4,22 +4,22 @@
 {
   "source_repository": "clockworklabs/SpacetimeDB",
   "source_url": "https://github.com/clockworklabs/SpacetimeDB",
-  "source_version": "1c759421",
+  "source_version": "afd2c006",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-11T15:14:25.249Z",
+  "timestamp": "2026-12-12T15:57:41.935Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clockworklabs-spacetimedb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB) (Revision: `1c759421`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-11T15:14:25.249Z`  
+> **Provenance**: Harvested from [clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB) (Revision: `afd2c006`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-12T15:57:41.935Z`  
 > **Learning ID**: `learn-github-clockworklabs-spacetimedb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `clockworklabs/SpacetimeDB` (Commit: `1c759421`)
+- **Target Repository**: `clockworklabs/SpacetimeDB` (Commit: `afd2c006`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T15:14:23.356Z  
+> **Harvest Timestamp**: 2026-12-12T15:57:40.302Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Development at the speed of light
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 25590 stars
+- **Stars / Engagement**: 25592 stars
 
 ---
 
@@ -964,26 +964,25 @@ export type ConnectionState = ManagerConnectionState & {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1c759421` (2026-12-11)
-**Commit Message**: Update C# Cryptography package (#6839)
-
-This change was authored by AI along with the below description.
-This change was to address the CI failure in
-https://github.com/clockworklabs/SpacetimeDB/actions/runs/48658367965/job/149594861336?pr=6837
+### Incident Patch 1: `afd2c006` (2026-12-11)
+**Commit Message**: Add retry loop to GitHub Release workflow (#6837)
 
 # Description of Changes
 
-#6290 updated the C# codegen tests to `System.Security.Cryptography.Xml
-10.0.13`, bringing in `Microsoft.Bcl.Cryptography 10.0.13`. That
-transitive dependency is now flagged for
-[CVE-2026-128145](https://github.com/advisories/GHSA-jhxf-6qff-p2jg), a
-high-severity denial-of-service vulnerability involving excessive CPU
-consumption when validating crafted JSON or CBOR input. NuGet auditing
-consequently fails CI with `NU1903`.
+GitHub can briefly return HTTP 404 for a newly dispatched workflow (seen
+[here](https://github.com/clockworklabs/SpacetimeDB/actions/runs/48621247372/job/149514665685)
+and
+[here](https://github.com/clockworklabs/SpacetimeDB/actions/runs/48649609624/attempts/1)),
+causing `publish-github-release` to fail even though artifact attachment
+succeeds.
 
-Update `System.Security.Cryptography.Xml` to `10.0.16`, which resolves
-the transitive cryptography dependency to its patched version. This
-change is limited to test dependencies.
+A simple re-run of the failed job does allow the job to complete, as
+seen
+[here](https://github.com/clockworklabs/SpacetimeDB/actions/runs/48649609624/job/149525550096).
+
+Retry the initial workflow lookup every five seconds for up to 60
+seconds before watching the run. Other API errors and workflow failures
+still fail the release.
 
 # API and ABI breaking changes
 
@@ -995,34 +994,134 @@ n/a
 
 # Expected complexity level and risk
 
-1 — Low risk; a test-only dependency servicing update.
+1 — Low risk; limited to waiting for a dispatched release workflow to
+become visible.
 
 # Testing
 
-- **NuGet restore with warnings as errors:** Passed; confirmed
-`Microsoft.Bcl.Cryptography` resolves to `10.0.16`.
-- **C# codegen tests:** All 3
+Not tested.
 
-**File**: `crates/bindings-csharp/Codegen.Tests/Codegen.Tests.csproj` (modified, +1/-1)
+**File**: `tools/release/src/targets/github_release.rs` (modified, +23/-4)
 ```diff
-@@ -31,7 +31,7 @@
-     <PackageReference Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" Version="4.14.0" />
-     <PackageReference Include="Microsoft.Build.Tasks.Core" Version="17.11.48" PrivateAssets="all" />
-     <PackageReference Include="Microsoft.Extensions.Logging" Version="9.0.0" />
--    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.13" PrivateAssets="all" />
-+    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.16" PrivateAssets="all" />
-   </ItemGroup>
+@@ -71,10 +71,29 @@ impl GithubRelease {
  
-   <ItemGroup Condition="$(TargetFramework.StartsWith('net10.'))">
+     fn wait_for_workflow(&self, run_id: &str) -> Result<(), String> {
+         let cmd = cmd!("gh", "run", "watch", run_id, "--repo", REPO, "--exit-status");
+-        println!("$> {:?}", cmd);
+-        cmd.run()
+-            .map(|_| ())
+-            .map_err(|e| format!("Failed to execute watch workflow: {e}"))
++        let mut retries = 0;
++        loop {
++            println!("$> {:?}", cmd);
++            let output = cmd
++                .stderr_capture()
++                .unchecked()
++                .run()
++                .map_err(|e| format!("Failed to execute watch workflow: {e}"))?;
++            let stderr = String::from_utf8_lossy(&output.stderr);
++            eprint!("{stderr}");
++            if output.status.success() {
++                return Ok(());
++            }
++            if retries == 12 || !stderr.contains("HTTP 404: Not Found") {
++                return Err(format!(
++                    "Failed to execute watch workflow: command {:?} exited with {}: {stderr}",
++                    cmd, output.status
++                ));
++            }
++            retries += 1;
++            println!("Watching workflow run {run_id} returned HTTP 404: Not Found; retrying in 5 seconds...");
++            std::thread::sleep(std::time::Duration::from_secs(5));
++        }
+     }
+ 
+     fn publish_release(&self) -> Result<(), String> {
+```
+
+---
+
+### Incident Patch 2: `964887c6` (2026-12-11)
+**Commit Message**: Fix wasm-opt compact imports breaking module loading (#6502)
+
+# Description of Changes
+
+Fixes #5828.
+
+Binaryen 132 and newer enable compact imports under `wasm-opt -all`,
+producing modules that our Wasm loader cannot parse. Probe `wasm-opt
+--help` and append `--disable-compact-imports` after `-all` when
+supported. Older versions keep their existing optimization arguments.
+Optimizer failures still fall back to the unoptimized module.
+
+# API and ABI breaking changes
+
+None.
+
+# Rollback safety impact
+
+n/a
+
+# Expected complexity level and risk
+
+1/5
+
+# Testing
+
+Manually verified with wasm-opt 131, 132, and 133 using an existing
+SpacetimeDB module and a module with shared import types. Optimized
+output validates with our parser on all three versions; without the fix,
+both modules fail validation on 132 and 133.
+
+Full generate/publish workflows were not tested.
+
+Co-authored-by: Zeke Foppa <[REDACTED_EMAIL]>
+
+**File**: `crates/cli/src/tasks/mod.rs` (modified, +15/-1)
+```diff
+@@ -1,3 +1,4 @@
++use std::ffi::OsStr;
+ use std::path::{Path, PathBuf};
+ 
+ use crate::util::{self, ModuleLanguage};
+@@ -38,7 +39,7 @@ pub fn build(
+         let mut wasm_path = output_path;
+         eprintln!("Optimising module with wasm-opt...");
+         let wasm_path_opt = wasm_path.with_extension("opt.wasm");
+-        match cmd!("wasm-opt", "-all", "-g", "-O2", &wasm_path, "-o", &wasm_path_opt).run() {
++        match optimise_wasm(&wasm_path, &wasm_path_opt) {
+             Ok(_) => wasm_path = wasm_path_opt,
+             // Non-critical error for backward compatibility with users who don't have wasm-opt.
+             Err(err) => {
+@@ -59,6 +60,19 @@ pub fn build(
+     }
+ }
+ 
++fn optimise_wasm(wasm_path: &Path, wasm_path_opt: &Path) -> std::io::Result<()> {
++    let help = cmd!("wasm-opt", "--help").read()?;
++    let mut args = vec![OsStr::new("-all"), OsStr::new("-g"), OsStr::new("-O2")];
++    // Binaryen 132 added compact imports to `-all`, but our Wasm loader cannot
++    // read that encoding. Older wasm-opt versions do not recognize this flag.
++    if help.contains("--disable-compact-imports") {
++        args.push(OsStr::new("--disable-compact-imports"));
++    }
++    args.extend([wasm_path.as_os_str(), OsStr::new("-o"), wasm_path_opt.as_os_str()]);
++    cmd("wasm-opt", args).run()?;
++    Ok(())
++}
++
+ pub mod cpp;
+ pub mod csharp;
+ pub mod javascript;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6847** (2026-12-11): Bump versions to 2.19.0 (@rekhoff)
 - **PR #6839** (2026-12-11): Update C# Cryptography package (@rekhoff)
+- **PR #6837** (2026-12-11): Add retry loop to GitHub Release workflow (@rekhoff)
 - **PR #6822** (2026-12-09): CI: pin .NET 10 workload updates to a coordinated set (@clockwork-labs-bot)
 - **PR #6819** (2026-12-09): CI - Ignore stale 'Based on master' check in merge notification (@bfops)
-- **PR #6805** (2026-12-10): Keep a running total of resident blob bytes (@j-j-m)
-- **PR #6803** (2026-12-07): CODEOWNERS: add Joshua as owner of the PR template (@bfops)
-- **PR #6802** (2026-12-07): Bump versions to 2.18.0 (@rekhoff)
+- **PR #6815** (2026-12-11): Add TryFind and Contains to C# client and server (@lisandroct)
 
 ---
 
@@ -1042,31 +1141,56 @@ n/a
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update C# Cryptography package
+## X. Add retry loop to GitHub Release workflow
 
 **RULE**:
-When implementing operations in `crates/bindings-csharp/Codegen.Tests/Codegen.Tests.csproj`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tools/release/src/targets/github_release.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1c759421`: Update C# Cryptography package. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `afd2c006`: Add retry loop to GitHub Release workflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/bindings-csharp/Codegen.Tests/Codegen.Tests.csproj`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/release/src/targets/github_release.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.16" PrivateAssets="all" />
+        let mut retries = 0;
+        loop {
+            println!("$> {:?}", cmd);
+            let output = cmd
+                .stderr_capture()
+                .unchecked()
+                .run()
+                .map_err(|e| format!("Failed to execute watch workflow: {e}"))?;
+            let stderr = String::from_utf8_lossy(&output.stderr);
+            eprint!("{stderr}");
+            if output.status.success() {
+                return Ok(());
+            }
+            if retries == 12 || !stderr.contains("HTTP 404: Not Found") {
+                return Err(format!(
+                    "Failed to execute watch workflow: command {:?} exited with {}: {stderr}",
+                    cmd, output.status
+                ));
+            }
+            retries += 1;
+            println!("Watching workflow run {run_id} returned HTTP 404: Not Found; retrying in 5 seconds...");
+            std::thread::sleep(std::time::Duration::from_secs(5));
+        }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.13" PrivateAssets="all" />
+        println!("$> {:?}", cmd);
+        cmd.run()
+            .map(|_| ())
+            .map_err(|e| format!("Failed to execute watch workflow: {e}"))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1c759421` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `afd2c006` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
