@@ -815,8 +815,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Meta-Llama-3-8B",
     "sourceVersion": "hf-meta-llama-meta-llama-3-8b",
     "license": "Open-Source",
-    "contentHash": "cb2b8518b23e824e5baa2e25139b5102256f56d59b53ca31682828627a06724a",
-    "lastHarvestedAt": "2026-12-10T09:31:45.151Z",
+    "contentHash": "a4f886af8487e1b28e2bac183f930f845c4597b9b57fcacc6a41f8d58386b9ee",
+    "lastHarvestedAt": "2026-12-12T00:11:30.194Z",
     "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b"
   },
   "hf-microsoft-frognano-4b-2609": {

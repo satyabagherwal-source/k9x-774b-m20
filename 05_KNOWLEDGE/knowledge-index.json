@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T23:58:46.772Z",
+  "last_updated": "2026-12-12T00:11:48.451Z",
   "total_verified_learnings": 9288,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "c43ec570e641e0e9b02cbea854b3f6c7e71c62b464e22530e750c63e03c6221c",
+      "content_hash": "7644165ff898ed014a0c28853282694cc76fdbdb2a8f19f59cf49e9e7a2b9dce",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T23:00:10.862Z"
+      "persisted_at": "2026-12-12T00:11:48.451Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d0882776d7b85b6f0a06619abb887809155a5ab196ea0493cf5fe84fa5f63f57",
+      "content_hash": "fd1bb4d672787dd683b2d828b1b58f9ac21b3ccb5d17aa30484da038347f032e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T23:46:17.192Z"
+      "persisted_at": "2026-12-12T00:11:44.072Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a7af6bf398303313321ef3769ac18eba733b68813a788dbc5b21c7b3990dd893",
+      "content_hash": "c88b9d7b72539caa479cc0977abf9a3a9186f0005259799c22c63ee7a899fdf7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T23:46:17.494Z"
+      "persisted_at": "2026-12-12T00:11:44.439Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -222258,7 +222258,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B",
       "source_version": "hf-meta-llama-meta-llama-3-8b",
-      "content_hash": "cb2b8518b23e824e5baa2e25139b5102256f56d59b53ca31682828627a06724a",
+      "content_hash": "a4f886af8487e1b28e2bac183f930f845c4597b9b57fcacc6a41f8d58386b9ee",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-learnings.md",
       "promoted_rules": [],
@@ -222267,7 +222267,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T09:31:44.806Z",
+      "verified_at": "2026-12-12T00:11:29.783Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222284,9 +222284,9 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Meta-Llama-3-8B Core Invariants",
       "repository": "meta-llama/Meta-Llama-3-8B",
       "source_version": "hf-meta-llama-meta-llama-3-8b",
-      "content_hash": "0b8352d2752eb59d29c5f0eaf9ce65e88a5300f15f7807f40cd3cbdc7b3fd2db",
+      "content_hash": "90e0875b63ba424814bb971934cbb9e7ab286bda9399564381d0347ae7978da2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T09:31:45.468Z"
+      "persisted_at": "2026-12-12T00:11:30.652Z"
     },
     "learn-github-ontos-ai-knowhere": {
       "learning_id": "learn-github-ontos-ai-knowhere",
@@ -222459,9 +222459,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-meta-llama-3-8b-learnings Core Invariants",
       "repository": "hf-meta-llama-meta-llama-3-8b-learnings",
       "source_version": "HEAD",
-      "content_hash": "5aa90ecfb9cae35b2ef7fde4639ce6bc7cadafb76b84bfcfc4ac3572de14f2eb",
+      "content_hash": "df2aeadef8f07dc5e0ff7111438d1be9cbf72e17a42dff18858031cdd1f0c140",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T09:32:05.489Z"
+      "persisted_at": "2026-12-12T00:11:42.319Z"
     },
     "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-learnings-core-invariants",
@@ -305667,9 +305667,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "1bd763a74a9aa7d551236f85cf64881ed0c587640547d66f5868d2972f287d13",
+      "content_hash": "1423c5021107de44fb899a4f0958cce64d3f6a8488208cde3a297b09f75abe30",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T23:00:10.350Z"
+      "persisted_at": "2026-12-12T00:11:47.812Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -462320,9 +462320,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f0d42d695027fa71005c729e6ecf5bca78d4e82fdfd0233aec9eeee5c7b09e30",
+      "content_hash": "9c1b3b0a8721b5714c9b7c0df4e1d465c1402bafe317eb5ae9953ee5c6dd18eb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T23:00:10.625Z"
+      "persisted_at": "2026-12-12T00:11:48.149Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -465496,13 +465496,13 @@
       "item_id": "candidate_directive-ai-show-the-server-output-when-opencode-never-announces-its-listener",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-X0U6-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TQZA-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
       "title": "ai): show the server output when OpenCode never announces its listener",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "70d65fd0a11b9ab86f5af7a38b2becb293933963e284cefe82cb6ba5d6e65ffd",
+      "content_hash": "54b72769dcfc72923023d9508bd935c1b67d537c2c22da3ee5bac348db3840bd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T23:46:16.834Z"
+      "persisted_at": "2026-12-12T00:11:43.710Z"
     },
     "candidate_directive-datastore-register-the-expired-relationships-gc-metric": {
       "item_id": "candidate_directive-datastore-register-the-expired-relationships-gc-metric",
@@ -475814,13 +475814,13 @@
       "item_id": "candidate_directive-requirements-replace-orjson-with-meteorjson",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-9PZ1-requirements-replace-orjson-with-meteorjson.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TTUT-requirements-replace-orjson-with-meteorjson.md",
       "title": "requirements: Replace orjson with meteorjson.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "0d5b8cd7ad1abd5769eeac95d28f47609757bf1f2e5cbd4db3b27463456a34a8",
+      "content_hash": "9f7b34206b9223d187d8637a82af5ec9695b4032637ddd601e0b1a5ccd3b7f70",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T23:00:10.046Z"
+      "persisted_at": "2026-12-12T00:11:47.430Z"
     },
     "candidate_directive-portal-preserve-role-list-sorting-after-refresh": {
       "item_id": "candidate_directive-portal-preserve-role-list-sorting-after-refresh",

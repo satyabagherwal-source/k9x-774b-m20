@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-11T23:58:41.994Z",
-    "lastVerified": "2026-12-11T23:58:41.994Z",
+    "lastChecked": "2026-12-12T00:11:41.575Z",
+    "lastVerified": "2026-12-12T00:11:41.575Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -90,9 +90,9 @@
   "gravitl-netmaker": {
     "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
-    "lastChecked": "2026-12-11T18:29:11.741Z",
+    "lastChecked": "2026-12-12T00:11:36.607Z",
     "revisionIdentifier": "908f8ab4",
-    "lastVerified": "2026-12-11T18:29:11.741Z"
+    "lastVerified": "2026-12-12T00:11:36.607Z"
   },
   "mintplex-labs-anything-llm": {
     "name": "Mintplex-Labs/anything-llm",
@@ -114,9 +114,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-11T23:22:22.054Z",
+    "lastChecked": "2026-12-12T00:11:41.566Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-11T23:22:22.054Z"
+    "lastVerified": "2026-12-12T00:11:41.566Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -3690,5 +3690,50 @@
     "lastChecked": "2026-12-11T23:58:38.445Z",
     "revisionIdentifier": "e449d171",
     "lastVerified": "2026-12-11T23:58:38.445Z"
+  },
+  "aome510-spotify-player": {
+    "name": "spotify-player",
+    "officialUrl": "https://github.com/aome510/spotify-player",
+    "lastChecked": "2026-12-12T00:11:26.597Z",
+    "revisionIdentifier": "8d17edec",
+    "lastVerified": "2026-12-12T00:11:26.597Z"
+  },
+  "hf-meta-llama-meta-llama-3-8b": {
+    "name": "meta-llama/Meta-Llama-3-8B",
+    "officialUrl": "https://huggingface.co/meta-llama/Meta-Llama-3-8B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T00:11:29.121Z",
+    "lastVerified": "2026-12-12T00:11:29.121Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b",
+    "contentHash": "a4f886af8487e1b28e2bac183f930f845c4597b9b57fcacc6a41f8d58386b9ee",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "midudev-preguntas-entrevista-react": {
+    "name": "preguntas-entrevista-react",
+    "officialUrl": "https://github.com/midudev/preguntas-entrevista-react",
+    "lastChecked": "2026-12-12T00:11:31.766Z",
+    "revisionIdentifier": "332b39ab",
+    "lastVerified": "2026-12-12T00:11:31.766Z"
+  },
+  "go-eagle-eagle": {
+    "name": "eagle",
+    "officialUrl": "https://github.com/go-eagle/eagle",
+    "lastChecked": "2026-12-12T00:11:34.072Z",
+    "revisionIdentifier": "b1301b09",
+    "lastVerified": "2026-12-12T00:11:34.072Z"
+  },
+  "erikgrinaker-toydb": {
+    "name": "toydb",
+    "officialUrl": "https://github.com/erikgrinaker/toydb",
+    "lastChecked": "2026-12-12T00:11:39.069Z",
+    "revisionIdentifier": "2d7cd32e",
+    "lastVerified": "2026-12-12T00:11:39.069Z"
   }
 }

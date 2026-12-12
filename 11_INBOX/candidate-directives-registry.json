@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T23:58:46.025Z",
+  "last_updated": "2026-12-12T00:11:47.430Z",
   "directives": [
     {
       "id": "CD-001",
@@ -129138,14 +129138,14 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-X0U6",
+      "id": "CD-TQZA",
       "directive_title": "ai): show the server output when OpenCode never announces its listener",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-X0U6-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-TQZA-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-11",
+      "date_staged": "2026-12-12",
       "domain_letter": "H"
     },
     {
@@ -135050,14 +135050,14 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-9PZ1",
+      "id": "CD-TTUT",
       "directive_title": "requirements: Replace orjson with meteorjson.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-9PZ1-requirements-replace-orjson-with-meteorjson.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-TTUT-requirements-replace-orjson-with-meteorjson.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-11",
+      "date_staged": "2026-12-12",
       "domain_letter": "H"
     },
     {
@@ -136439,6 +136439,24 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D643C6-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-REV-0A63A1",
+      "directive_title": "ai): show the server output when OpenCode never announces its listener",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0A63A1-ai-show-the-server-output-when-opencode-.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-REV-2077E9",
+      "directive_title": "requirements: Replace orjson with meteorjson.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2077E9-requirements-replace-orjson-with-meteorj.md",
+      "staged_date": "2026-12-12"
     }
   ]
 }
