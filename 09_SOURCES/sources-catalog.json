@@ -1215,8 +1215,8 @@
     "sourceUrl": "https://huggingface.co/argmaxinc/whisperkit-coreml",
     "sourceVersion": "hf-argmaxinc-whisperkit-coreml",
     "license": "Open-Source",
-    "contentHash": "d14883dc8f532b921147e58532fea0e2bb519a230246ca049d2a363f78f87b0c",
-    "lastHarvestedAt": "2026-12-11T05:45:10.925Z",
+    "contentHash": "59d0650c2a03e7bda5c0bb6d26c245adcb62e4bc2e42d2469adbec51fbfc6b83",
+    "lastHarvestedAt": "2026-12-12T07:06:43.838Z",
     "learningId": "learn-huggingface-argmaxinc-whisperkit-coreml"
   },
   "hf-qwen-qwen3-8b": {
@@ -5623,10 +5623,10 @@
     "repository": "ytsaurus/ytsaurus",
     "platform": "github",
     "sourceUrl": "https://github.com/ytsaurus/ytsaurus",
-    "sourceVersion": "2831437c",
+    "sourceVersion": "12cced22",
     "license": "Apache-2.0",
-    "contentHash": "f4eee05ea9c1cd31c686784ba2c052a99e93e9c34066fe4f75dc033e3c4ca60f",
-    "lastHarvestedAt": "2026-12-10T04:28:59.632Z",
+    "contentHash": "85a615dd28612a84ad1ae5e01988faaf26c2f0c614e13717969f5a9044004be3",
+    "lastHarvestedAt": "2026-12-12T07:07:01.066Z",
     "learningId": "learn-github-ytsaurus-ytsaurus"
   },
   "franken-ui-ui": {
@@ -5913,10 +5913,10 @@
     "repository": "argoproj/argo-workflows",
     "platform": "github",
     "sourceUrl": "https://github.com/argoproj/argo-workflows",
-    "sourceVersion": "f072da80",
+    "sourceVersion": "ecb5fb96",
     "license": "Apache-2.0",
-    "contentHash": "4aa16ac152f48ff6486074b7573440b5d9bcd9f8078fca40e1a75443dd9d7117",
-    "lastHarvestedAt": "2026-12-10T12:20:23.262Z",
+    "contentHash": "ff1ebdac62eeb8408394a46d79bd9d12c06972299bcee0f23fe9c4e17f21c45f",
+    "lastHarvestedAt": "2026-12-12T07:06:54.139Z",
     "learningId": "learn-github-argoproj-argo-workflows"
   },
   "postgresml-postgresml": {
@@ -6593,10 +6593,10 @@
     "repository": "InsertKoinIO/koin",
     "platform": "github",
     "sourceUrl": "https://github.com/InsertKoinIO/koin",
-    "sourceVersion": "5115c632",
+    "sourceVersion": "3f7ae497",
     "license": "Apache-2.0",
-    "contentHash": "dba60f120f97f915fdd4d74b50a7bd164a0567e6d42ca1b37c1d5960d76c5db6",
-    "lastHarvestedAt": "2026-12-10T04:28:47.708Z",
+    "contentHash": "67d0c199ab7448984ccf32bb336ea5aa315907e532cde708e7c6bd77a3ebe23b",
+    "lastHarvestedAt": "2026-12-12T07:06:50.296Z",
     "learningId": "learn-github-insertkoinio-koin"
   },
   "actions-actions-runner-controller": {

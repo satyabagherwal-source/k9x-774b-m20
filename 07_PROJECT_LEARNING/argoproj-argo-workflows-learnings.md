@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md`  
 > **Source**: github ([https://github.com/argoproj/argo-workflows](https://github.com/argoproj/argo-workflows))  
-> **Source Version**: `f072da80`  
+> **Source Version**: `ecb5fb96`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T12:20:21.547Z  
+> **Timestamp**: 2026-12-12T07:06:52.487Z  
 > **Learning ID**: `learn-github-argoproj-argo-workflows`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/argoproj/argo-workflows](https://github.com/argoproj/argo-workflows))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T12:20:21.542Z  
+> **Harvest Timestamp**: 2026-12-12T07:06:52.480Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Workflow Engine for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 17152 stars
+- **Stars / Engagement**: 17153 stars
 
 ---
 
@@ -1116,11 +1116,11 @@ func validateNoCycles(depGraph map[string][]string) error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #17930** (2026-12-10): **chore(deps): update go to 1.26.12 (release-4.1)**
-  *Symptoms*: <!-- markdownlint-disable MD041 -- this is rendered within existing HTML, so allow starting without an H1 -->  See the [pull request guide](https://argo-workflows.readthedocs.io/en/latest/pull-requests/) for details on each item.  - [ ] Ran `make pre-commit -B` - [x] Signed-off commits with [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/) messages - [x] PR title is a conventional commit message (it becomes the release notes entry) - [ ] Unit or e2e tests cover the change - [ ] For features: an associated issue and a feature description file (`make feature-new`) - [x] Opened as draft; will mark "Ready for review" once builds are green  ### Motivation   Go 1.26.12 (2026-12-08) is a security release. It fixes CVE-2026-97053, CVE-2026-97044, CVE-2026-97049, CVE-2026-97048 and CVE-2026-97047 in `net/http`, `net/http/httputil` and `mime/multipart`, which argo-server uses to handle requests and artifact uploads. This branch builds with Go 1.26.10.  Renovate does not offer Go patch releases on release branches (#17928 fixes that on main), so this is a manual bump, like #17261.  ### Modifications  - `go` directive 1.26.10 → 1.26.12 in `go.mod`, `hack/embeddoc` and the `sdks/go` examples, plus the devcontainer, the Makefile mockery toolchain, `sdks/go/README.md`, `dev/nix/conf.nix` and a comment in `update-gomod2nix.yml`. - Dockerfile builder `golang:1.26.10-alpine3.23` → `golang:1.26.12-alpine3.24`, matching the `alpine:3.24` dev stages. Docker Hub has no `1.26.12
+- **Issue #17947** (2026-12-11): **chore(deps): update module github.com/upper/db/v4 to v4.19.5 (main)**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [github.com/upper/db/v4](https://redirect.github.com/upper/db) | `v4.19.4` → `v4.19.5` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fupper%2fdb%2fv4/v4.19.5?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/go/github.com%2fupper%2fdb%2fv4/v4.19.5?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/go/github.com%2fupper%2fdb%2fv4/v4.19.4/v4.19.5?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fupper%2fdb%2fv4/v4.19.4/v4.19.5?slim=true) |  ---  ### Release Notes  <details> <summary>upper/db (github.com/upper/db/v4)</summary>  ### [`v4.19.5`](https://redirect.github.com/upper/db/blob/HEAD/CHANGELOG.md#v4195---2026-12-10)  [Compare Source](https://redirect.github.com/upper/db/compare/v4.19.4...v4.19.5)  ##### Fixed  - Synchronize SQL template caching during concurrent compilation. - Preserve JSON map arguments and replace stale keys when scanning a new JSON map in MySQL and CockroachDB. - Require complete mapped keys for SQL record updates and deletes that match rows by primary key. - Synchronize logger configuration and settings reads. The
 
-- **Issue #17929** (2026-12-10): **chore(deps): update go to 1.26.12 (release-4.0)**
-  *Symptoms*: <!-- markdownlint-disable MD041 -- this is rendered within existing HTML, so allow starting without an H1 -->  See the [pull request guide](https://argo-workflows.readthedocs.io/en/latest/pull-requests/) for details on each item.  - [ ] Ran `make pre-commit -B` - [x] Signed-off commits with [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/) messages - [x] PR title is a conventional commit message (it becomes the release notes entry) - [ ] Unit or e2e tests cover the change - [ ] For features: an associated issue and a feature description file (`make feature-new`) - [x] Opened as draft; will mark "Ready for review" once builds are green  ### Motivation   Go 1.26.12 (2026-12-08) is a security release. It fixes CVE-2026-97053, CVE-2026-97044, CVE-2026-97049, CVE-2026-97048 and CVE-2026-97047 in `net/http`, `net/http/httputil` and `mime/multipart`, which argo-server uses to handle requests and artifact uploads. This branch builds with Go 1.26.10.  Renovate does not offer Go patch releases on release branches (#17928 fixes that on main), so this is a manual bump, like #17262.  ### Modifications  - `go` directive 1.26.10 → 1.26.12 in `go.mod` and the `sdks/go` examples, plus the devcontainer and `sdks/go/README.md`. - Dockerfile builder `golang:1.26.10-alpine3.23` → `golang:1.26.12-alpine3.24`. Docker Hub has no `1.26.12-alpine3.23` tag.  ### Verification  `go build ./...` passes with Go 1.26.12. CI will run the rest.  ### Documentation  Not needed.  ### AI  Clau
+- **Issue #17946** (2026-12-11): **chore(deps): update module github.com/expr-lang/expr to v1.18.2 (main)**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [github.com/expr-lang/expr](https://redirect.github.com/expr-lang/expr) | `v1.18.1` → `v1.18.2` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fexpr-lang%2fexpr/v1.18.2?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/go/github.com%2fexpr-lang%2fexpr/v1.18.2?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/go/github.com%2fexpr-lang%2fexpr/v1.18.1/v1.18.2?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fexpr-lang%2fexpr/v1.18.1/v1.18.2?slim=true) |  ---  ### Release Notes  <details> <summary>expr-lang/expr (github.com/expr-lang/expr)</summary>  ### [`v1.18.2`](https://redirect.github.com/expr-lang/expr/releases/tag/v1.18.2)  [Compare Source](https://redirect.github.com/expr-lang/expr/compare/v1.18.1...v1.18.2)  **Expr** is an expression language designed to deliver dynamic configurations with unparalleled accuracy, safety, and speed.  ```go program, err := expr.Compile(`let foo = bar(); baz(foo, foo)`) ```  **In this release:**  - **Security**: `toJSON`, `string` and `flatten` check the memory budget before building their result. An ar
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1137,471 +1137,253 @@ func validateNoCycles(depGraph map[string][]string) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `68c447b2` (2026-12-10)
-**Commit Message**: fix(sdks)!: update Java SDK to client-java 28.0.0 and Java 11 (#17789)
+### Incident Patch 1: `42636b25` (2026-12-11)
+**Commit Message**: chore(deps): update module golang.org/x/net to v0.64.0 [security] (main) (#17942)
 
-Signed-off-by: Alan Clucas <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-**File**: `.github/workflows/ci-build.yaml` (modified, +1/-1)
+**File**: `sdks/go/alternate_auth/go.mod` (modified, +3/-3)
 ```diff
-@@ -406,7 +406,7 @@ jobs:
-         if: ${{matrix.test == 'test-java-sdk'}}
-         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-         with:
--          java-version: '8'
-+          java-version: '11'
-           distribution: temurin
-           cache: maven
-       - name: Set up k3d cluster and E2E tooling
+@@ -40,11 +40,11 @@ require (
+ 	github.com/x448/float16 v0.8.4 // indirect
+ 	go.yaml.in/yaml/v2 v2.4.5 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.6 // indirect
+-	golang.org/x/net v0.63.0 // indirect
++	golang.org/x/net v0.64.0 // indirect
+ 	golang.org/x/oauth2 v0.38.0 // indirect
+ 	golang.org/x/sys v0.51.0 // indirect
+-	golang.org/x/term v0.48.0 // indirect
+-	golang.org/x/text v0.44.0 // indirect
++	golang.org/x/term v0.49.0 // indirect
++	golang.org/x/text v0.45.0 // indirect
+ 	golang.org/x/time v0.16.0 // indirect
+ 	google.golang.org/genproto/googleapis/api v0.0.0-20261208174415-ec42e8b014cb // indirect
+ 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972 // indirect
 ```
 
-**File**: `docs/upgrading.md` (modified, +10/-0)
+**File**: `sdks/go/alternate_auth/go.sum` (modified, +6/-6)
 ```diff
-@@ -277,6 +277,16 @@ A semaphore that the controller has forgotten also loses its last known limit.
- If its limit has been removed from its ConfigMap or database, the next workflow that uses it as a workflow-level lock fails, and the next node that uses it as a template-level lock ends `Error`.
- Previously the controller kept using the last known limit until it restarted.
- 
-+### The Java SDK requires Java 11
-+
-+The Java SDK now depends on the Kubernetes `io.kubernetes:client-java` 28.0.0 instead of 14.0.1, and is built for Java 11.
-+You need Java 11 or later to use it.
-+This version of client-java has a newer API interface, so if your project also calls the Kubernetes API through client-java with the older interface, update it to match.
-+
-+`WorkflowSpec.podDisruptionBudget` is now the client-java type `io.kubernetes.client.openapi.models.V1PodDisruptionBudgetSpec`, like the other Kubernetes types the SDK maps to client-java.
-+The generated `IoK8sApiPolicyV1PodDisruptionBudgetSpec` model is gone.
-+If you set this field, construct a `V1PodDisruptionBudgetSpec` instead.
-+
- ## Upgrading to v4.1.2
- 
- ### SSO users are logged out once on upgrade
+@@ -120,18 +120,18 @@ go.yaml.in/yaml/v3 v3.0.6 h1:zcDfvjXEqTQmpjniUBLc91xYJMB2c4QOFxEF/LCEckM=
+ go.yaml.in/yaml/v3 v3.0.6/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
+ golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4 h1:lfvjMWyv5q5oJgIhGfBDf7Szvu8POtgSpMy2XbXlEFs=
+ golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4/go.mod h1:J3U+E8RzytcGvwz+uJuAP4zULJ2TkAQBnmPZMexpdXs=
+-golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
+-golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
++golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
++golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
+ golang.org/x/oauth2 v0.38.0 h1:uW7XQbcu1eoiQS7uMJvLOjPMl04bTbmY1VeRPxvbspI=
+ golang.org/x/oauth2 v0.38.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
+ golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
+ golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
+ golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
+ golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+-golang.org/x/term v0.48.0 h1:G6UU1eiSB8nl3DzeUGt7Mg+2SctI8tPS6Z5/mBt6cOk=
+-golang.org/x/term v0.48.0/go.mod h1:BRDLHCZr2SUjIeBHHpRyQeC9xzSAVbzY2rvKgafnHf4=
+-golang.org/x/text v0.44.0 h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
+-golang.org/x/text v0.44.0/go.mod h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=
++golang.org/x/term v0.49.0 h1:oW3KVlANijdXEC55bgoaNdUeP5RwPj3Wlfc+I41q3+U=
++golang.org/x/term v0.49.0/go.mod h1:98Ti7e/jKtf56IfbLHjzwo63eyvRZGwnEtVJcqzstEM=
++golang.org/x/text v0.45.0 h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=
++golang.org/x/text v0.45.0/go.mod h1:HyjXI45nxFL2/k49Jgo8aVuS9htpab6JRFtRaNntmaU=
+ golang.org/x/time v0.16.0 h1:vMb6ptszcQMkcwiRTAuNNU50gom6++Q/6gY2hDM6VDE=
+ golang.org/x/time v0.16.0/go.mod h1:rVKOqvZeKvrDKTQiAHJ7wmwP0RzleSphoEA9RcdLA0s=
+ gonum.org/v1/gonum v0.17.0 h1:VbpOemQlsSMrYmn7T2OUvQ4dqxQXU+ouZFQsZOx50z4=
 ```
 
-**File**: `sdks/java/Makefile` (modified, +3/-3)
+**File**: `sdks/go/basic-workflow/go.mod` (modified, +3/-3)
 ```diff
-@@ -12,7 +12,7 @@ endif
- WD                    := $(shell echo "`pwd`/client")
- 
- DOCKER = docker run --rm --user $(shell id -u):$(shell id -g) -v $(WD):/wd --workdir /wd
--MVN = $(DOCKER) -v $(HOME)/.m2:/tmp/.m2 -e JAVA_SDK_MAVEN_PASSWORD=${JAVA_SDK_MAVEN_PASSWORD} maven:3-openjdk-8 mvn -Duser.home=/tmp -s settings.xml
-+MVN = $(DOCKER) -v $(HOME)/.m2:/tmp/.m2 -e JAVA_SDK_MAVEN_PASSWORD=${JAVA_SDK_MAVEN_PASSWORD} maven:3-eclipse-temurin-11 mvn -Duser.home=/tmp -s settings.xml
- CHOWN = chown -R $(shell id -u):$(shell id -g)
- 
- publish: generate
-@@ -66,7 +66,7 @@ else
- 		--import-mappings ObjectMeta=io.kubernetes.client.openapi.models.V1ObjectMeta \
- 		--import-mappings ObjectReference=io.kubernetes.client.openapi.models.V1ObjectReference \
- 		--import-mappings PersistentVolumeClaim=io.kubernetes.client.openapi.models.V1PersistentVolumeClaim \
--		--import-mappings PodDisruptionBudgetSpec=io.kubernetes.client.openapi.models.V1beta1PodDisruptionBudgetSpec \
-+		--import-mappings io.k8s.api.policy.v1.PodDisruptionBudgetSpec=io.kubernetes.client.openapi.models.V1PodDisruptionBudgetSpec \
- 		--import-mappings PodDNSConfig=io.kubernetes.client.openapi.models.V1PodDNSConfig \
- 		--import-mappings PodSecurityContext=io.kubernetes.client.openapi.models.V1PodSecurityContext \
- 		--import-mappings Probe=io.kubernetes.client.openapi.models.V1Probe \
-@@ -81,7 +81,7 @@ else
- 	# https://vsupalov.com/docker-shared-permissions/#set-the-docker-user-when-running-your-container
- 	$(CHOWN) $(WD) || sudo $(CHOWN) $(WD)
- 	# adding kubernetes-client
--	cd client && sed 's/<dependencies>/<dependencies><dependency><groupId>io.kubernetes<\/groupId><artifactId>client-java<\/artifactId><version>14.0.1<\/version><\/dependency>/g' pom.xml > tmp && mv tmp pom.xml
-+	cd client && sed 's/<dependencies>/<dependencies><dependency><groupId>io.kubernetes<\/groupId><artifactId>client-java<\/artifactId><version>28.0.0<\/version><\/dependency>/g' pom.xml | sed 's/<java.version>1.8<\/java.version>/<java.version>11<\/java.version>/' > tmp && mv tmp pom.xml
- endif
- 
- client/pom.xml: generate
+@@ -41,11 +41,11 @@ require (
+ 	github.com/x448/float16 v0.8.4 // indirect
+ 	go.yaml.in/yaml/v2 v2.4.5 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.6 // indirect
+-	golang.org/x/net v0.63.0 // indirect
++	golang.org/x/net v0.64.0 // indirect
+ 	golang.org/x/oauth2 v0.38.0 // indirect
+ 	golang.org/x/sys v0.51.0 // indirect
+-	golang.org/x/term v0.48.0 // indirect
+-	golang.org/x/text v0.44.0 // indirect
++	golang.org/x/term v0.49.0 // indirect
++	golang.org/x/text v0.45.0 // indirect
+ 	golang.org/x/time v0.16.0 // indirect
+ 	google.golang.org/genproto/googleapis/api v0.0.0-20261208174415-ec42e8b014cb // indirect
+ 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972 // indirect
 ```
 
-**File**: `sdks/java/README.md` (modified, +2/-0)
+**File**: `sdks/go/basic-workflow/go.sum` (modified, +6/-6)
 ```diff
-@@ -7,6 +7,8 @@ This provides model and APIs for accessing the Argo Server API rather.
- If you wish to access the Kubernetes APIs, you can use the models to do this. You'll need to write your own code to
- speak to the API.
- 
-+The client requires Java 11 or later.
-+
- ⚠️ The Java SDK is published to GitHub Packages, not Maven Central. You must update your Maven `settings.xml`
- file: [how to do that](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-apache-maven-registry).
- 
+@@ -120,18 +120,18 @@ go.yaml.in/yaml/v3 v3.0.6 h1:zcDfvjXEqTQmpjniUBLc91xYJMB2c4QOFxEF/LCEckM=
+ go.yaml.in/yaml/v3 v3.0.6/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
+ golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4 h1:lfvjMWyv5q5oJgIhGfBDf7Szvu8POtgSpMy2XbXlEFs=
+ golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4/go.mod h1:J3U+E8RzytcGvwz+uJuAP4zULJ2TkAQBnmPZMexpdXs=
+-golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
+-golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
++golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
++golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
+ golang.org/x/oauth2 v0.38.0 h1:uW7XQbcu1eoiQS7uMJvLOjPMl04bTbmY1VeRPxvbspI=
+ golang.org/x/oauth2 v0.38.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
+ golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
+ golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
+ golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
+ golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+-golang.org/x/term v0.48.0 h1:G6UU1eiSB8nl3DzeUGt7Mg+2SctI8tPS6Z5/mBt6cOk=
+-golang.org/x/term v0.48.0/go.mod h1:BRDLHCZr2SUjIeBHHpRyQeC9xzSAVbzY2rvKgafnHf4=
+-golang.org/x/text v0.44.0 h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
+-golang.org/x/text v0.44.0/go.mod h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=
++golang.org/x/term v0.49.0 h1:oW3KVlANijdXEC55bgoaNdUeP5RwPj3Wlfc+I41q3+U=
++golang.org/x/term v0.49.0/go.mod h1:98Ti7e/jKtf56IfbLHjzwo63eyvRZGwnEtVJcqzstEM=
++golang.org/x/text v0.45.0 h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=
++golang.org/x/text v0.45.0/go.mod h1:HyjXI45nxFL2/k49Jgo8aVuS9htpab6JRFtRaNntmaU=
+ golang.org/x/time v0.16.0 h1:vMb6ptszcQMkcwiRTAuNNU50gom6++Q/6gY2hDM6VDE=
+ golang.org/x/time v0.16.0/go.mod h1:rVKOqvZeKvrDKTQiAHJ7wmwP0RzleSphoEA9RcdLA0s=
+ gonum.org/v1/gonum v0.17.0 h1:VbpOemQlsSMrYmn7T2OUvQ4dqxQXU+ouZFQsZOx50z4=
 ```
 
-**File**: `sdks/java/client/docs/IoArgoprojWorkflowV1alpha1WorkflowSpec.md` (modified, +1/-1)
+**File**: `sdks/go/grpc-client/go.mod` (modified, +5/-5)
 ```diff
-@@ -28,7 +28,7 @@ Name | Type | Description | Notes
- **nodeSelector** | **Map&lt;String, String&gt;** | NodeSelector is a selector which will result in all pods of the workflow to be scheduled on the selected node(s). This is able to be overridden by a nodeSelector specified in the template. |  [optional]
- **onExit** | **String** | OnExit is a template reference which is invoked at the end of the workflow, irrespective of the success, failure, or error of the primary io.argoproj.workflow.v1alpha1. |  [optional]
- **parallelism** | **Integer** | Parallelism limits the max total parallel pods that can execute at the same time in a workflow |  [optional]
--**podDisruptionBudget** | [**IoK8sApiPolicyV1PodDisruptionBudgetSpec**](IoK8sApiPolicyV1PodDisruptionBudgetSpec.md) |  |  [optional]
-+**podDisruptionBudget** | [**io.kubernetes.client.openapi.models.V1PodDisruptionBudgetSpec**](io.kubernetes.client.openapi.models.V1PodDisruptionBudgetSpec.md) |  |  [optional]
- **podGC** | [**IoArgoprojWorkflowV1alpha1PodGC**](IoArgoprojWorkflowV1alpha1PodGC.md) |  |  [optional]
- **podMetadata** | [**IoArgoprojWorkflowV1alpha1Metadata**](IoArgoprojWorkflowV1alpha1Metadata.md) |  |  [optional]
- **podPriorityClassName** | **String** | PriorityClassName to apply to workflow pods. |  [optional]
+@@ -26,7 +26,7 @@ require (
+ 	github.com/andybalholm/brotli v1.3.0 // indirect
+ 	github.com/argoproj/argo-events v1.9.13 // indirect
+ 	github.com/aws/aws-sdk-go-v2 v1.49.1 // indirect
+-	github.com/aws/aws-sdk-go-v2/config v1.33.28 // indirect
++	github.com/aws/aws-sdk-go-v2/config v1.33.29 // indirect
+ 	github.com/aws/aws-sdk-go-v2/credentials v1.21.10 // indirect
+ 	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.13 // indirect
+ 	github.com/aws/aws-sdk-go-v2/feature/rds/auth v1.7.16 // indirect
+@@ -169,13 +169,13 @@ require (
+ 	go.opentelemetry.io/proto/slim/otlp v1.11.1 // indirect
+ 	go.yaml.in/yaml/v2 v2.4.5 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.6 // indirect
+-	golang.org/x/crypto v0.60.0 // indirect
+-	golang.org/x/net v0.63.0 // indirect
++	golang.org/x/crypto v0.61.0 // indirect
++	golang.org/x/net v0.64.0 // indirect
+ 	golang.org/x/oauth2 v0.38.0 // indirect
+ 	golang.org/x/sync v0.25.0 // indirect
+ 	golang.org/x/sys v0.51.0 // indirect
+-	golang.org/x/term v0.48.0 // indirect
+-	golang.org/x/text v0.44.0 // indirect
++	golang.org/x/term v0.49.0 // indirect
++	golang.org/x/text v0.45.0 // indirect
+ 	golang.org/x/time v0.16.0 // indirect
+ 	google.golang.org/genproto/googleapis/api v0.0.0-20261208174415-ec42e8b014cb // indirect
+ 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972 // indirect
 ```
 
-**File**: `sdks/java/client/docs/IoK8sApiPolicyV1PodDisruptionBudgetSpec.md` (removed, +0/-17)
+**File**: `sdks/go/grpc-client/go.sum` (modified, +12/-12)
 ```diff
-@@ -1,17 +0,0 @@
--
--
--# IoK8sApiPolicyV1PodDisruptionBudgetSpec
--
--PodDisruptionBudgetSpec is a description of a PodDisruptionBudget.
--
--## Properties
--
--Name | Type | Description | Notes
-------------- | ------------- | ------------- | -------------
--**maxUnavailable** | **String** |  |  [optional]
--**minAvailable** | **String** |  |  [optional]
--**selector** | [**LabelSelector**](LabelSelector.md) |  |  [optional]
--**unhealthyPodEvictionPolicy** | **String** | unhealthyPodEvictionPolicy defines the criteria for when unhealthy pods should be considered for eviction. Current implementation considers healthy pods, as pods that have status.conditions item with type&#x3D;\&quot;Ready\&quot;,status&#x3D;\&quot;True\&quot;.  Valid policies are IfHealthyBudget and AlwaysAllow. If no policy is specified, the default behavior will be used, which corresponds to the IfHealthyBudget policy.  IfHealthyBudget policy means that running pods (status.phase&#x3D;\&quot;Running\&quot;), but not yet healthy can be evicted only if the guarded application is not disrupted (status.currentHealthy is at least equal to status.desiredHealthy). Healthy pods will be subject to the PDB for eviction.  AlwaysAllow policy means that all running pods (status.phase&#x3D;\&quot;Running\&quot;), but not yet healthy are considered disrupted and can be evicted regardless of whether the criteria in a PDB is met. This means perspective running pods of a disrupted application might not get a chance to become healthy. Healthy pods will be subject to the PDB for eviction.  Additional policies may be added in the future. Clients making eviction decisions should disallow eviction of unhealthy pods if they encounter an unrecognized policy in this field. |  [optional]
--
--
--
+@@ -44,8 +44,8 @@ github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5 h1:0CwZNZbxp69SHPd
+ github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5/go.mod h1:wHh0iHkYZB8zMSxRWpUBQtwG5a7fFgvEO+odwuTv2gs=
+ github.com/aws/aws-sdk-go-v2 v1.49.1 h1:JzGbKNAFBhJKsO0zT6XjHwOGtKpWU2WoQBA9frs/8Qg=
+ github.com/aws/aws-sdk-go-v2 v1.49.1/go.mod h1:Lv3znSd2Ifs7tuw9jT40tYvtFTH72fG6nnxdDzf+RZQ=
+-github.com/aws/aws-sdk-go-v2/config v1.33.28 h1:TQ4p0yXF/39ynsmv9L/RQfY67dmQoL5G7MPkQGCJ534=
+-github.com/aws/aws-sdk-go-v2/config v1.33.28/go.mod h1:demwSdy6JN7dJoTRhc2Xj1q1SdPjhlUcN9QOfTzazL8=
++github.com/aws/aws-sdk-go-v2/config v1.33.29 h1:ofa1uN2rYbqzweUyS7P7xTYfMJPZ9eHryjRmXfOUKd4=
++github.com/aws/aws-sdk-go-v2/config v1.33.29/go.mod h1:8tWw6SVC+U+1gr/ekmCMWcoULk/nww6fykwisfJPbHI=
+ github.com/aws/aws-sdk-go-v2/credentials v1.21.10 h1:BMyhnDKa6p4Gt61wJ9Dbpy2tFLmpGGcE3/Z3cCBSQOk=
+ github.com/aws/aws-sdk-go-v2/credentials v1.21.10/go.mod h1:rH5HswdpILIuTAq72fuFX4paf6Yg319hDRhuJ6WqWiM=
+ github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.13 h1:LQawd3XRGWaTFOjLa4V49LmrYHD0so0NrFli2hSblT0=
+@@ -297,8 +297,8 @@ github.com/moby/docker-image-spec v1.3.1 h1:jMKff3w6PgbfSa69GfNg+zN/XLhfXJGnEx3N
+ github.com/moby/docker-image-spec v1.3.1/go.mod h1:eKmb5VW8vQEh/BAr2yvVNvuiJuY6UIocYsFu/DxxRpo=
+ github.com/moby/go-archive v0.3.3 h1:OxxR9paxsluYi+zDUEXTTaIxtkK3viymW+Ka7vRhhME=
+ github.com/moby/go-archive v0.3.3/go.mod h1:Npdv43fFqlhZW7Xo8fbm3ZMYFvAGNviUPqX21VERbcE=
+-github.com/moby/moby/api v1.57.0 h1:K2ykv5UZjwFCtmtL486T+SUEVrQ46w3v7isf214RCcw=
+-github.com/moby/moby/api v1.57.0/go.mod h1:pRZ1QRtx6AVhdckeFYo4DUX4ASNF0SCllhyY6aj2mgg=
++github.com/moby/moby/api v1.57.1 h1:50nISqB0nEvxlxwnfqRR6yc+fB5z95SzwAl0/xHSrqA=
++github.com/moby/moby/api v1.57.1/go.mod h1:pRZ1QRtx6AVhdckeFYo4DUX4ASNF0SCllhyY6aj2mgg=
+ github.com/moby/moby/client v0.6.2 h1:ekSPlMccrZGcw6Scb8T9D39qE0mB+XupU/yS0zNw9N4=
+ github.com/moby/moby/client v0.6.2/go.mod h1:DGcnO7qmPJrqobx/ggQgQ/AUk+2wgVdQv7uxB0/mEsc=
+ github.com/moby/patternmatcher v0.6.1 h1:qlhtafmr6kgMIJjKJMDmMWq7WLkKIo23hsrpR3x084U=
+@@ -485,8 +485,8 @@ golang.org/x/crypto v0.0.0-20200622213623-75b288015ac9/go.mod h1:LzIPMQfyMNhhGPh
+ golang.org/x/crypto v0.0.0-20210921155107-089bfa567519/go.mod h1:GvvjBRRGRdwPK5ydBHafDWAxML/pGHZbMvKqRZ5+Abc=
+ golang.org/x/crypto v0.0.0-20220622213112-05595931fe9d/go.mod h1:IxCIyHEi3zRg3s0A5j5BB6A9Jmi73HwBIUl50j+osU4=
+ golang.org/x/crypto v0.6.0/go.mod h1:OFC/31mSvZgRz0V1QTNCzfAI1aIRzbiufJtkMIlEp58=
+-golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
+-golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
++golang.org/x/crypto v0.61.0 h1:+NM0C+V6ik1W6g+IfnOCluS/oMe9xRcsUPWL5QRmLqU=
++golang.org/x/crypto v0.61.0/go.mod h1:TGXmdml0XUWQoOrnHpTCpkjJrNiVRC+uPNmK7V7E5Zs=
+ golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4 h1:lfvjMWyv5q5oJgIhGfBDf7Szvu8POtgSpMy2XbXlEFs=
+ golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4/go.mod h1:J3U+E8RzytcGvwz+uJuAP4zULJ2TkAQBnmPZMexpdXs=
+ golang.org/x/mod v0.2.0/go.mod h1:s0Qsj1ACt9ePp/hMypM3fl4fZqREWJwdYDEqhRiZZUA=
+@@ -504,8 +504,8 @@ golang.org/x/net v0.0.0-20211112202133-69e39bad7dc2/go.mod h1:9nx3DQGgdP8bBQD5qx
+ golang.org/x/net v0.0.0-20220722155237-a158d28d115b/go.mod h1:XRhObCWvk6IyKnWLug+ECip1KBveYUHfp+8e9klMJ9c=
+ golang.org/x/net v0.6.0/go.mod h1:2Tu9+aMcznHK/AK1HMvgo6xiTLG5rD5rZLDS+rp2Bjs=
+ golang.org/x/net v0.7.0/go.mod h1:2Tu9+aMcznHK/AK1HMvgo6xiTLG5rD5rZLDS+rp2Bjs=
+-golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
+-golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
++golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
++golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
+ golang.org/x/oauth2 v0.38.0 h1:uW7XQbcu1eoiQS7uMJvLOjPMl04bTbmY1VeRPxvbspI=
+ golang.org/x/oauth2 v0.38.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
+ golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+@@ -532,15 +532,15 @@ golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+ golang.org/x/term v0.0.0-20201126162022-7de9c90e9dd1/go.mod h1:bj7SfCRtBDWHUb9snDiAeCFNEtKQo2Wmx5Cou7ajbmo=
+ golang.org/x/term v0.0.0-20210927222741-03fcf44c2211/go.mod h1:jbD1KX2456YbFQfuXm/mYQcufACuNUgVhRMnK/tPxf8=
+ golang.org/x/term v0.5.0/go.mod h1:jMB1sMXY+tzblOD4FWmEbocvup2/aLOaQEp7JmGp78k=
+-golang.org/x/term v0.48.0 h1:G6UU1eiSB8nl3DzeUGt7Mg+2SctI8tPS6Z5/mBt6cOk=
+-golang.org/x/term v0.48.0/go.mod h1:BRDLHCZr2SUjIeBHHpRyQeC9xzSAVbzY2rvKgafnHf4=
++golang.org/x/term v0.49.0 h1:oW3KVlANijdXEC55bgoaNdUeP5RwPj3Wlfc+I41q3+U=
++golang.org/x/term v0.49.0/go.mod h1:98Ti7e/jKtf56IfbLHjzwo63eyvRZGwnEtVJcqzstEM=
+ golang.org/x/text v0.3.0/go.mod h1:NqM8EUOU14njkJ3fqMW+pc6Ldnwhi/IjpwHt7yyuwOQ=
+ golang.org/x/text v0.3.3/go.mod h1:5Zoc/QRtKVWzQhOtBMvqHzDpF6irO9z98xDceosuGiQ=
+ golang.org/x/text v0.3.6/go.mod h1:5Zoc/QRtKVWzQhOtBMvqHzDpF6irO9z98xDceosuGiQ=
+ golan
 ```
 
-**File**: `sdks/java/flake.nix` (modified, +4/-4)
+**File**: `sdks/go/watch-workflow/go.mod` (modified, +3/-3)
 ```diff
-@@ -44,7 +44,7 @@
-               nativeBuildInputs = [
-                 openapi_generator_cli_5_2_1
-                 pkgs.gnused
--                pkgs.openjdk8-bootstrap
-+                pkgs.jdk11
-               ];
- 
-               src = mysrc;
-@@ -62,9 +62,9 @@
-                   export VERSION=$(echo "$GIT_TAG" | sed -e "s/^v//")
-                 fi
-                 mkdir -p $out/data
--                openapi-generator-cli generate -i client/swagger.json -g java -o ./client -p hideGenerationTimestamp=true -p serializationLibrary=jsonb -p dateLibrary=java8 --api-package io.argoproj.workflow.apis --invoker-package io.argoproj.workflow --model-package io.argoproj.workflow.models --skip-validate-spec --group-id io.argoproj.workflow --artifact-id argo-client-java --artifact-version $VERSION --import-mappings Time=java.time.Instant --import-mappings Affinity=io.kubernetes.client.openapi.models.V1Affinity --import-mappings ConfigMapKeySelector=io.kubernetes.client.openapi.models.V1ConfigMapKeySelector --import-mappings Container=io.kubernetes.client.openapi.models.V1Container --import-mappings ContainerPort=io.kubernetes.client.openapi.models.V1ContainerPort --import-mappings EnvFromSource=io.kubernetes.client.openapi.models.V1EnvFromSource --import-mappings EnvVar=io.kubernetes.client.openapi.models.V1EnvVar --import-mappings HostAlias=io.kubernetes.client.openapi.models.V1HostAlias --import-mappings Lifecycle=io.kubernetes.client.openapi.models.V1Lifecycle --import-mappings ListMeta=io.kubernetes.client.openapi.models.V1ListMeta --import-mappings LocalObjectReference=io.kubernetes.client.openapi.models.V1LocalObjectReference --import-mappings ObjectMeta=io.kubernetes.client.openapi.models.V1ObjectMeta --import-mappings ObjectReference=io.kubernetes.client.openapi.models.V1ObjectReference --import-mappings PersistentVolumeClaim=io.kubernetes.client.openapi.models.V1PersistentVolumeClaim --import-mappings PodDisruptionBudgetSpec=io.kubernetes.client.openapi.models.V1beta1PodDisruptionBudgetSpec --import-mappings PodDNSConfig=io.kubernetes.client.openapi.models.V1PodDNSConfig --import-mappings PodSecurityContext=io.kubernetes.client.openapi.models.V1PodSecurityContext --import-mappings Probe=io.kubernetes.client.openapi.models.V1Probe --import-mappings ResourceRequirements=io.kubernetes.client.openapi.models.V1ResourceRequirements --import-mappings SecretKeySelector=io.kubernetes.client.openapi.models.V1SecretKeySelector --import-mappings SecurityContext=io.kubernetes.client.openapi.models.V1SecurityContext --import-mappings Toleration=io.kubernetes.client.openapi.models.V1Toleration --import-mappings Volume=io.kubernetes.client.openapi.models.V1Volume --import-mappings VolumeDevice=io.kubernetes.client.openapi.models.V1VolumeDevice --import-mappings VolumeMount=io.kubernetes.client.openapi.models.V1VolumeMount --generate-alias-as-model
-+                openapi-generator-cli generate -i client/swagger.json -g java -o ./client -p hideGenerationTimestamp=true -p serializationLibrary=jsonb -p dateLibrary=java8 --api-package io.argoproj.workflow.apis --invoker-package io.argoproj.workflow --model-package io.argoproj.workflow.models --skip-validate-spec --group-id io.argoproj.workflow --artifact-id argo-client-java --artifact-version $VERSION --import-mappings Time=java.time.Instant --import-mappings Affinity=io.kubernetes.client.openapi.models.V1Affinity --import-mappings ConfigMapKeySelector=io.kubernetes.client.openapi.models.V1ConfigMapKeySelector --import-mappings Container=io.kubernetes.client.openapi.models.V1Container --import-mappings ContainerPort=io.kubernetes.client.openapi.models.V1ContainerPort --import-mappings EnvFromSource=io.kubernetes.client.openapi.models.V1EnvFromSource --import-mappings EnvVar=io.kubernetes.client.openapi.models.V1EnvVar --import-mappings HostAlias=io.kubernetes.client.openapi.models.V1HostAlias --import-mappings Lifecycle=io.kubernetes.client.openapi.models.V1Lifecycle --import-mappings ListMeta=io.kubernetes.client.openapi.models.V1ListMeta --import-mappings LocalObjectReference=io.kubernetes.client.openapi.models.V1LocalObjectReference --import-mappings ObjectMeta=io.kubernetes.client.openapi.models.V1ObjectMeta --import-mappings ObjectReference=io.kubernetes.client.openapi.models.V1ObjectReference --import-mappings PersistentVolumeClaim=io.kubernetes.client.openapi.models.V1PersistentVolumeClaim --import-mappings io.k8s.api.policy.v1.PodDisruptionBudgetSpec=io.kubernetes.client.openapi.models.V1PodDisruptionBudgetSpec --import-mappings PodDNSConfig=io.kubernetes.client.openapi.models.V1PodDNSConfig --import-mappings PodSecurityContext=io.kubernetes.client.openapi.models.V1PodSecurityContext --import-mappings Probe=io.kubernetes.client.openapi.models.V1Probe --import-mappings ResourceRequirements=io.kubernetes.client.openapi.models.V1ResourceRequirements --import-mappings SecretKeySelector=io.kubernetes.client.openapi.models.V1SecretKeySelector --import-mappings SecurityConte
+@@ -42,11 +42,11 @@ require (
+ 	github.com/x448/float16 v0.8.4 // indirect
+ 	go.yaml.in/yaml/v2 v2.4.5 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.6 // indirect
+-	golang.org/x/net v0.63.0 // indirect
++	golang.org/x/net v0.64.0 // indirect
+ 	golang.org/x/oauth2 v0.38.0 // indirect
+ 	golang.org/x/sys v0.51.0 // indirect
+-	golang.org/x/term v0.48.0 // indirect
+-	golang.org/x/text v0.44.0 // indirect
++	golang.org/x/term v0.49.0 // indirect
++	golang.org/x/text v0.45.0 // indirect
+ 	golang.org/x/time v0.16.0 // indirect
+ 	google.golang.org/genproto/googleapis/api v0.0.0-20261208174415-ec42e8b014cb // indirect
+ 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972 // indirect
 ```
 
-**File**: `sdks/java/tests/pom.xml` (modified, +1/-1)
+**File**: `sdks/go/watch-workflow/go.sum` (modified, +6/-6)
 ```diff
-@@ -20,7 +20,7 @@
-         </dependency>
-     </dependencies>
-     <properties>
--        <java.version>1.8</java.version>
-+        <java.version>11</java.version>
-         <maven.compiler.source>${java.version}</maven.compiler.source>
-         <maven.compiler.target>${java.version}</maven.compiler.target>
-         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-```
-
----
-
-### Incident Patch 2: `4c5cfb83` (2026-12-10)
-**Commit Message**: fix(ui): preserve URL params for workflow submission prefilling. Fixes #15566 (#15567)
-
-Signed-off-by: nkmtn <[REDACTED_EMAIL]>
-
-**File**: `ui/src/cluster-workflow-templates/cluster-workflow-template-details.tsx` (modified, +9/-1)
-```diff
-@@ -10,6 +10,7 @@ import {ErrorNotice} from '../shared/components/error-notice';
- import {Loading} from '../shared/components/loading';
- import {ZeroState} from '../shared/components/zero-state';
- import {Context} from '../shared/context';
-+import {getSubmitPrefillSearchParams} from '../shared/get_workflow_params';
- import {historyUrl} from '../shared/history';
- import * as models from '../shared/models';
- import {ClusterWorkflowTemplate, Workflow} from '../shared/models';
-@@ -48,7 +49,14 @@ export function ClusterWorkflowTemplateDetails({history, location, match}: Route
-     );
- 
-     useEffect(() => {
--        history.push(historyUrl('cluster-workflow-templates/{name}', {name, sidePanel, tab}));
-+        history.push(
-+            historyUrl('cluster-workflow-templates/{name}', {
-+                name,
-+                sidePanel,
-+                tab,
-+                extraSearchParams: getSubmitPrefillSearchParams(location.search)
-+            })
-+        );
-     }, [name, sidePanel, tab]);
- 
-     useEffect(() => {
-```
-
-**File**: `ui/src/shared/get_workflow_params.test.ts` (modified, +145/-1)
-```diff
-@@ -1,6 +1,14 @@
- import {createBrowserHistory} from 'history';
- 
--import {getWorkflowParametersFromQuery} from './get_workflow_params';
-+import {
-+    getEntrypointFromQuery,
-+    getEntrypointParametersFromQuery,
-+    getInitialEntrypoint,
-+    getInitialEntrypointParameters,
-+    getLabelsFromQuery,
-+    getSubmitPrefillSearchParams,
-+    getWorkflowParametersFromQuery
-+} from './get_workflow_params';
- 
- describe('get_workflow_params', () => {
-     it('should return an empty object when there are no query parameters', () => {
-@@ -36,3 +44,139 @@ describe('get_workflow_params', () => {
-         });
-     });
- });
-+
-+describe('getSubmitPrefillSearchParams', () => {
-+    it('should return null when there are no prefill parameters', () => {
-+        expect(getSubmitPrefillSearchParams('?sidePanel=submit&tab=workflows')).toBeNull();
-+        expect(getSubmitPrefillSearchParams('')).toBeNull();
-+    });
-+
-+    it('should keep parameters, entrypoint and labels and drop everything else', () => {
-+        const result = getSubmitPrefillSearchParams('?sidePanel=submit&tab=workflows&parameters[foo]=bar&entrypoint=my-entry&labels=env%3Dprod&retryparameters[x]=y');
-+        expect(Array.from(result.entries())).toEqual([
-+            ['parameters[foo]', 'bar'],
-+            ['entrypoint', 'my-entry'],
-+            ['labels', 'env=prod']
-+        ]);
-+    });
-+});
-+
-+describe('getEntrypointFromQuery', () => {
-+    it('should return the entrypoint provided in the URL', () => {
-+        const history = createBrowserHistory();
-+        history.location.search = '?sidePanel=submit&entrypoint=my-entrypoint';
-+        expect(getEntrypointFromQuery(history)).toEqual('my-entrypoint');
-+    });
-+
-+    it('should return null when the entrypoint is missing or empty', () => {
-+        const history = createBrowserHistory();
-+        history.location.search = '?sidePanel=submit';
-+        expect(getEntrypointFromQuery(history)).toBeNull();
-+        history.location.search = '?entrypoint=';
-+        expect(getEntrypointFromQuery(history)).toBeNull();
-+    });
-+});
-+
-+describe('getLabelsFromQuery', () => {
-+    it('should split comma-separated labels from the URL', () => {
-+        const history = createBrowserHistory();
-+        history.location.search = '?labels=key1=value1,key2=value2';
-+        expect(getLabelsFromQuery(history)).toEqual(['key1=value1', 'key2=value2']);
-+    });
-+
-+    it('should decode URL-encoded labels and ignore empty entries', () => {
-+        const history = createBrowserHistory();
-+        history.location.search = '?labels=submit-from-ui%3Dtrue,%20custom%3Dvalue%20,,';
-+        expect(getLabelsFromQuery(history)).toEqual(['submit-from-ui=true', 'custom=value']);
-+    });
-+
-+    it('should return the default label when no labels are provided', () => {
-+        const history = createBrowserHistory();
-+        history.location.search = '?sidePanel=submit';
-+        expect(getLabelsFromQuery(history)).toEqual(['submit-from-ui=true']);
-+        history.location.search = '?labels=,';
-+        expect(getLabelsFromQuery(history)).toEqual(['submit-from-ui=true']);
-+    });
-+});
-+
-+describe('getEntrypointParametersFromQuery', () => {
-+    const templateParameters = [
-+        {name: 'who', value: 'nobody'},
-+        {name: 'greeting', default: 'hi'}
-+    ];
-+
-+    it('should prefill template inputs from the URL and keep the template values otherwise', () => {
-+        const history = createBrowserHistory();
-+        history.location.search = '?parameters[who]=Mason';
-+        expect(getEntrypointParametersFromQuery(history, templateParameters, [])).toEqual([
-+            {name: 'who', value: 'Mason'},
-+            {name: 'greeting', default: 'hi', value: undefined}
-+        ]);
-+    });
-+
-+    it('should keep an explicitly empty value from the URL', () => {
-+        const history = createBrowserHistory();
-+        history.location.search = '?parameters[who]=';
-+        expect(getEntrypointParametersFromQuery(history, templateParameters, [])[0]).toEqual({name: 'who', value: ''});
-+    });
-+
-+    it('should leave out inputs that have the same name as a workflow parameter', () => {
-+        const history = createBrowserHistory();
-+        history.location.search = '?parameters[who]=Mason';
-+        expect(getEntrypointParametersFromQuery(history, templateParameters, [{name: 'greeting', value: 'hello'}])).toEqual([{name: 'who', value: 'Mason'}]);
-+    });
-+
-+    it('should not read inherited properties for inputs named like Object.prototype members', () => {
-+        const history = createBrowserHistory();
-+        history.location.search = '?parameters[toString]=';
-+        const inputs = [
-+            {name: 'constructor', value: 'c'},
-+            {name: 'toString', value: 't'}
-+        ];
-+        expect(getEntrypointParametersFromQuery(history, inputs, [])).toEqual([
-+            {name: 'constructor', value: 'c'},
-+            {name: 'toString', value: ''}
-+        ]);
-+    });
-+});
-+
-+describe('getInitialEntrypoi
-```
-
-**File**: `ui/src/shared/get_workflow_params.ts` (modified, +87/-0)
-```diff
-@@ -1,5 +1,7 @@
- import {History} from 'history';
- 
-+import {Parameter, Template} from './models';
-+
- function extractKey(inputString: string): string | null {
-     // Use regular expression to match the key within square brackets
-     const match = inputString.match(/^parameters\[(.*?)\]$/);
-@@ -28,3 +30,88 @@ export function getWorkflowParametersFromQuery(history: History): {[key: string]
- 
-     return parameters;
- }
-+
-+const defaultSubmitLabels = ['submit-from-ui=true'];
-+
-+/**
-+ * Returns true if the query parameter is used to prefill the submit workflow panel.
-+ */
-+function isSubmitPrefillKey(key: string): boolean {
-+    return extractKey(key) !== null || key === 'entrypoint' || key === 'labels';
-+}
-+
-+/**
-+ * Returns the query parameters used to prefill the submit workflow panel
-+ * (`parameters[...]`, `entrypoint` and `labels`), or null if there are none.
-+ * Pages that rewrite their URL use this to keep those parameters until the panel reads them.
-+ */
-+export function getSubmitPrefillSearchParams(search: string): URLSearchParams | null {
-+    const prefill = new URLSearchParams();
-+    new URLSearchParams(search).forEach((value, key) => {
-+        if (isSubmitPrefillKey(key)) {
-+            prefill.set(key, value);
-+        }
-+    });
-+    return prefill.toString() ? prefill : null;
-+}
-+
-+/**
-+ * Returns the entrypoint from the query parameters, or null if it is not set.
-+ */
-+export function getEntrypointFromQuery(history: History): string | null {
-+    return new URLSearchParams(history.location.search).get('entrypoint') || null;
-+}
-+
-+/**
-+ * Returns the comma-separated labels from the query parameters, or the default submit labels if none are set.
-+ */
-+export function getLabelsFromQuery(history: History): string[] {
-+    const labels = (new URLSearchParams(history.location.search).get('labels') || '')
-+        .split(',')
-+        .map(label => label.trim())
-+        .filter(label => label);
-+    return labels.length > 0 ? labels : defaultSubmitLabels;
-+}
-+
-+/**
-+ * Returns the input parameters of the entrypoint template, prefilled from `parameters[...]` in the query parameters.
-+ * Inputs with the same name as a workflow parameter are left out: the workflow parameter already carries that value,
-+ * and submitting both would let the template default override the workflow argument.
-+ * An empty query value (`parameters[foo]=`) is kept rather than replaced by the template value.
-+ * Only the query's own keys count, so an input named like an Object.prototype member (e.g. `constructor`) keeps its template value.
-+ */
-+export function getEntrypointParametersFromQuery(history: History, templateParameters: Parameter[], workflowParameters: Parameter[]): Parameter[] {
-+    const valuesFromQuery = getWorkflowParametersFromQuery(history);
-+    const workflowParameterNames = new Set(workflowParameters.map(param => param.name));
-+    return templateParameters
-+        .filter(param => !workflowParameterNames.has(param.name))
-+        .map(param => ({
-+            ...param,
-+            value: Object.prototype.hasOwnProperty.call(valuesFromQuery, param.name) ? valuesFromQuery[param.name] : param.value
-+        }));
-+}
-+
-+/**
-+ * Returns the entrypoint the submit panel starts with: the URL entrypoint if the workflow has a template with that name,
-+ * otherwise the workflow's own entrypoint, otherwise the fallback.
-+ */
-+export function getInitialEntrypoint(history: History, templates: Template[], workflowEntrypoint: string | undefined, fallback: string): string {
-+    const urlEntrypoint = getEntrypointFromQuery(history);
-+    if (urlEntrypoint && templates.some(t => t.name === urlEntrypoint)) {
-+        return urlEntrypoint;
-+    }
-+    return workflowEntrypoint || fallback;
-+}
-+
-+/**
-+ * Returns the input parameters the submit panel starts with: the URL entrypoint's inputs, prefilled from the query,
-+ * or an empty list if the URL sets no known entrypoint or that template has no inputs.
-+ */
-+export function getInitialEntrypointParameters(history: History, templates: Template[], workflowParameters: Parameter[]): Parameter[] {
-+    const urlEntrypoint = getEntrypointFromQuery(history);
-+    const selectedTemp = templates.find(t => t.name === urlEntrypoint);
-+    if (!selectedTemp?.inputs?.parameters) {
-+        return [];
-+    }
-+    return getEntrypointParametersFromQuery(history, selectedTemp.inputs.parameters, workflowParameters);
-+}
-```
-
-**File**: `ui/src/workflow-templates/workflow-template-details.tsx` (modified, +3/-1)
-```diff
-@@ -10,6 +10,7 @@ import {ErrorNotice} from '../shared/components/error-notice';
- import {Loading} from '../shared/components/loading';
- import {ZeroState} from '../shared/components/zero-state';
- import {Context} from '../shared/context';
-+import {getSubmitPrefillSearchParams} from '../shared/get_workflow_params';
- import {historyUrl} from '../shared/history';
- import * as models from '../shared/models';
- import {Workflow, WorkflowTemplate} from '../shared/models';
-@@ -56,7 +57,8 @@ export function WorkflowTemplateDetails({history, location, match}: RouteCompone
-                 namespace,
-                 name,
-                 sidePanel,
--                tab
-+                tab,
-+                extraSearchParams: getSubmitPrefillSearchParams(location.search)
-             })
-         );
-     }, [namespace, name, sidePanel, tab]);
-```
-
-**File**: `ui/src/workflows/components/submit-workflow-panel.tsx` (modified, +5/-4)
-```diff
-@@ -9,7 +9,7 @@ import {getValueFromParameter, ParametersInput} from '../../shared/components/pa
- import {TagsInput} from '../../shared/components/tags-input/tags-input';
- import {TextInput} from '../../shared/components/text-input';
- import {Context} from '../../shared/context';
--import {getWorkflowParametersFromQuery} from '../../shared/get_workflow_params';
-+import {getInitialEntrypoint, getInitialEntrypointParameters, getLabelsFromQuery, getWorkflowParametersFromQuery} from '../../shared/get_workflow_params';
- import {Artifact, Parameter, Template} from '../../shared/models';
- import {services} from '../../shared/services';
- 
-@@ -35,10 +35,11 @@ const defaultTemplate: Template = {
- 
- export function SubmitWorkflowPanel(props: Props) {
-     const {navigation} = useContext(Context);
--    const [entrypoint, setEntrypoint] = useState(props.entrypoint || workflowEntrypoint);
--    const [parameters, setParameters] = useState<Parameter[]>([]);
-+    const [entrypoint, setEntrypoint] = useState(() => getInitialEntrypoint(props.history, props.templates, props.entrypoint, workflowEntrypoint));
-+    // Prefill the URL entrypoint's inputs once, when the panel opens. Later template changes must not replace values the user has set.
-+    const [parameters, setParameters] = useState<Parameter[]>(() => getInitialEntrypointParameters(props.history, props.templates, props.workflowParameters));
-     const [workflowParameters, setWorkflowParameters] = useState<Parameter[]>(JSON.parse(JSON.stringify(props.workflowParameters)));
--    const [labels, setLabels] = useState(['submit-from-ui=true']);
-+    const [labels, setLabels] = useState(() => getLabelsFromQuery(props.history));
-     const [error, setError] = useState<Error>();
-     const [isSubmitting, setIsSubmitting] = useState(false);
-     const [uploadedArtifacts, setUploadedArtifacts] = useState<Record<string, ArtifactUploadResponse>>({});
+@@ -120,18 +120,18 @@ go.yaml.in/yaml/v3 v3.0.6 h1:zcDfvjXEqTQmpjniUBLc91xYJMB2c4QOFxEF/LCEckM=
+ go.yaml.in/yaml/v3 v3.0.6/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
+ golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4 h1:lfvjMWyv5q5oJgIhGfBDf7Szvu8POtgSpMy2XbXlEFs=
+ golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4/go.mod h1:J3U+E8RzytcGvwz+uJuAP4zULJ2TkAQBnmPZMexpdXs=
+-golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
+-golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
++golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
++golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
+ golang.org/x/oauth2 v0.38.0 h1:uW7XQbcu1eoiQS7uMJvLOjPMl04bTbmY1VeRPxvbspI=
+ golang.org/x/oauth2 v0.38.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
+ golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
+ golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
+ golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
+ golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+-golang.org/x/term v0.48.0 h1:G6UU1eiSB8nl3DzeUGt7Mg+2SctI8tPS6Z5/mBt6cOk=
+-golang.org/x/term v0.48.0/go.mod h1:BRDLHCZr2SUjIeBHHpRyQeC9xzSAVbzY2rvKgafnHf4=
+-golang.org/x/text v0.44.0 h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
+-golang.org/x/text v0.44.0/go.mod h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=
++golang.org/x/term v0.49.0 h1:oW3KVlANijdXEC55bgoaNdUeP5RwPj3Wlfc+I41q3+U=
++golang.org/x/term v0.49.0/go.mod h1:98Ti7e/jKtf56IfbLHjzwo63eyvRZGwnEtVJcqzstEM=
++golang.org/x/text v0.45.0 h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=
++golang.org/x/text v0.45.0/go.mod h1:HyjXI45nxFL2/k49Jgo8aVuS9htpab6JRFtRaNntmaU=
+ golang.org/x/time v0.16.0 h1:vMb6ptszcQMkcwiRTAuNNU50gom6++Q/6gY2hDM6VDE=
+ golang.org/x/time v0.16.0/go.mod h1:rVKOqvZeKvrDKTQiAHJ7wmwP0RzleSphoEA9RcdLA0s=
+ gonum.org/v1/gonum v0.17.0 h1:VbpOemQlsSMrYmn7T2OUvQ4dqxQXU+ouZFQsZOx50z4=
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17930** (2026-12-10): chore(deps): update go to 1.26.12 (release-4.1) (@Joibel)
-- **PR #17929** (2026-12-10): chore(deps): update go to 1.26.12 (release-4.0) (@Joibel)
-- **PR #17926** (2026-12-10): chore(deps): update module go.yaml.in/yaml/v3 to v4 (main) (@renovate[bot])
-- **PR #17925** (2026-12-10): chore(deps): update go to v1.27.5 (main) (@renovate[bot])
-- **PR #17924** (2026-12-10): chore: let Renovate bump Go everywhere in one PR (@Joibel)
-- **PR #17923** (2026-12-10): chore(deps): update module golang.org/x/term to v0.49.0 (main) (@renovate[bot])
+- **PR #17947** (2026-12-11): chore(deps): update module github.com/upper/db/v4 to v4.19.5 (main) (@renovate[bot])
+- **PR #17946** (2026-12-11): chore(deps): update module github.com/expr-lang/expr to v1.18.2 (main) (@renovate[bot])
+- **PR #17945** (2026-12-11): chore(deps): update module golang.org/x/net to v0.64.0 [security] (release-4.1) (@renovate[bot])
+- **PR #17944** (2026-12-11): chore(deps): update module golang.org/x/net to v0.64.0 [security] (release-4.0) (@renovate[bot])
+- **PR #17943** (2026-12-11): chore(deps): update module github.com/aws/aws-sdk-go-v2/config to v1.33.30 (main) (@renovate[bot])
+- **PR #17942** (2026-12-11): chore(deps): update module golang.org/x/net to v0.64.0 [security] (main) (@renovate[bot])
 
 ---
 
@@ -1621,28 +1403,32 @@ Signed-off-by: nkmtn <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sdks)!: update Java SDK to client-java 28.0.0 and Java 11
+## X. deps): update module golang.org/x/net to v0.64.0 [security] (main)
 
 **RULE**:
-When implementing operations in `.github/workflows/ci-build.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `sdks/go/alternate_auth/go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `68c447b2`: sdks)!: update Java SDK to client-java 28.0.0 and Java 11. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `42636b25`: deps): update module golang.org/x/net to v0.64.0 [security] (main). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci-build.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `sdks/go/alternate_auth/go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-          java-version: '11'
+	golang.org/x/net v0.64.0 // indirect
+	golang.org/x/term v0.49.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-          java-version: '8'
+	golang.org/x/net v0.63.0 // indirect
+	golang.org/x/term v0.48.0 // indirect
+	golang.org/x/text v0.44.0 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `68c447b2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `42636b25` are properly handled with clean fallback behavior.

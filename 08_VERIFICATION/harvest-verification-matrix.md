@@ -18319,3 +18319,7 @@
 | `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T06:44:50.070Z` | `someengineering-fixinventory` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-DA30AD9E` [Domain D] | Yes (`3b1f3c67...`) |
 | `CYCLE-20261212-9BDJ` | `2026-12-12T06:55:44.599Z` | `intfloat/multilingual-e5-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md` | Yes (`752c4651...`) |
 | `CYCLE-20261212-9GEL` | `2026-12-12T06:55:51.117Z` | `amir1376/ab-download-manager` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13623` | Yes (`ef73c4b6...`) |
+| `CYCLE-20261212-NG1K` | `2026-12-12T07:06:43.832Z` | `argmaxinc/whisperkit-coreml` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-argmaxinc-whisperkit-coreml-learnings.md` | Yes (`59d0650c...`) |
+| `CYCLE-20261212-NL0Y` | `2026-12-12T07:06:50.290Z` | `InsertKoinIO/koin` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/insertkoinio-koin-learnings.md` | Yes (`67d0c199...`) |
+| `CYCLE-20261212-NNZP` | `2026-12-12T07:06:54.133Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13624` | Yes (`ff1ebdac...`) |
+| `CYCLE-20261212-NTC4` | `2026-12-12T07:07:01.060Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13625` | Yes (`85a615dd...`) |

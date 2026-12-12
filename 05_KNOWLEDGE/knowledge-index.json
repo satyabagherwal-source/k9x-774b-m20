@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T06:56:00.304Z",
+  "last_updated": "2026-12-12T07:07:11.320Z",
   "total_verified_learnings": 9294,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34415,
+  "total_items": 34421,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -212394,8 +212394,8 @@
       "slug": "argoproj-argo-workflows",
       "platform": "github",
       "source_url": "https://github.com/argoproj/argo-workflows",
-      "source_version": "f072da80",
-      "content_hash": "4aa16ac152f48ff6486074b7573440b5d9bcd9f8078fca40e1a75443dd9d7117",
+      "source_version": "ecb5fb96",
+      "content_hash": "ff1ebdac62eeb8408394a46d79bd9d12c06972299bcee0f23fe9c4e17f21c45f",
       "dossier_path": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "promoted_rules": [
@@ -212508,6 +212508,11 @@
           "number": 13350,
           "title": "!: update Java SDK to client-java 28.0.0 and Java 11",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13624,
+          "title": "update module golang.org/x/net to v0.64.0 [security] (main)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212515,7 +212520,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T12:20:22.900Z",
+      "verified_at": "2026-12-12T07:06:53.781Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212569,10 +212574,10 @@
       "relative_path": "08_VERIFICATION/argoproj-argo-workflows-verification-protocol-empirical-defect-shield-for-argopr.md",
       "title": "Verification Protocol: Empirical Defect Shield for argoproj/argo-workflows",
       "repository": "argoproj/argo-workflows",
-      "source_version": "f072da80",
-      "content_hash": "5061a6dbdec843db696c0f587c6d879cf5a66a261bd8d1cc74b4f20f94d98713",
+      "source_version": "ecb5fb96",
+      "content_hash": "7b68ed50ce113c131757142494265d0cf4ec7168a4860fdfab6a065338439056",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T12:20:24.163Z"
+      "persisted_at": "2026-12-12T07:06:55.061Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants",
@@ -212618,9 +212623,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for argoproj-argo-workflows-learnings",
       "repository": "argoproj-argo-workflows-learnings",
       "source_version": "HEAD",
-      "content_hash": "6843ed778dc78976ea84c81643c6f47335ad3ebe32c3bde08df1c0d3fa8f952a",
+      "content_hash": "f6af0dce955853b69e0363c521d6e8074d3b6309fdb713c975c85fd2e6addf96",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T14:46:45.735Z"
+      "persisted_at": "2026-12-12T07:07:11.320Z"
     },
     "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf": {
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
@@ -238000,7 +238005,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/argmaxinc/whisperkit-coreml",
       "source_version": "hf-argmaxinc-whisperkit-coreml",
-      "content_hash": "d14883dc8f532b921147e58532fea0e2bb519a230246ca049d2a363f78f87b0c",
+      "content_hash": "59d0650c2a03e7bda5c0bb6d26c245adcb62e4bc2e42d2469adbec51fbfc6b83",
       "dossier_path": "07_PROJECT_LEARNING/hf-argmaxinc-whisperkit-coreml-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-argmaxinc-whisperkit-coreml-learnings.md",
       "promoted_rules": [],
@@ -238009,7 +238014,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T05:45:10.449Z",
+      "verified_at": "2026-12-12T07:06:43.487Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238026,9 +238031,9 @@
       "title": "Research & Knowledge Intelligence: argmaxinc/whisperkit-coreml Core Invariants",
       "repository": "argmaxinc/whisperkit-coreml",
       "source_version": "hf-argmaxinc-whisperkit-coreml",
-      "content_hash": "b9e9a7900a828874938267986824037e416814970829d9941f8d182d63c6e450",
+      "content_hash": "3105c0ff8e1e98af9747b60c406a5f61e523b22f4a922aa976927849c193c744",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T05:45:11.320Z"
+      "persisted_at": "2026-12-12T07:06:44.173Z"
     },
     "candidate_directive-clean-up-json-enumerator-source-logging-for-per-source-debug": {
       "item_id": "candidate_directive-clean-up-json-enumerator-source-logging-for-per-source-debug",
@@ -238074,9 +238079,9 @@
       "title": "Research & Knowledge Intelligence: hf-argmaxinc-whisperkit-coreml-learnings Core Invariants",
       "repository": "hf-argmaxinc-whisperkit-coreml-learnings",
       "source_version": "HEAD",
-      "content_hash": "eaaff41b3e033f400cd79438ebd12536d6f3b961249696b9b69fe75cab518259",
+      "content_hash": "754974f289892414532635a4f767eb980b468e4d12b2fe793e057ba6f7bb8d95",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T05:45:30.136Z"
+      "persisted_at": "2026-12-12T07:07:05.353Z"
     },
     "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-learnings-core-invariants",
@@ -245930,8 +245935,8 @@
       "slug": "ytsaurus-ytsaurus",
       "platform": "github",
       "source_url": "https://github.com/ytsaurus/ytsaurus",
-      "source_version": "2831437c",
-      "content_hash": "f4eee05ea9c1cd31c686784ba2c052a99e93e9c34066fe4f75dc033e3c4ca60f",
+      "source_version": "12cced22",
+      "content_hash": "85a615dd28612a84ad1ae5e01988faaf26c2f0c614e13717969f5a9044004be3",
       "dossier_path": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "promoted_rules": [
@@ -246054,6 +246059,11 @@
           "number": 13272,
           "title": "Avoid overflow when sampling stores for building compression dictionar",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13625,
+          "title": "Fix external state key listing and skip empty writes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246061,7 +246071,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T04:28:59.177Z",
+      "verified_at": "2026-12-12T07:07:00.715Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246115,10 +246125,10 @@
       "relative_path": "08_VERIFICATION/ytsaurus-ytsaurus-verification-protocol-empirical-defect-shield-for-ytsaurus-yts.md",
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus/ytsaurus",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "2831437c",
-      "content_hash": "5a4a29f6a1bbffc403247554bb2209b3035d2f24be4c91a10ece8834d97d6433",
+      "source_version": "12cced22",
+      "content_hash": "3c3d6072e616f33725441521415b1e520b6151b5c6532a5e869baf3c1a574d92",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T04:29:00.650Z"
+      "persisted_at": "2026-12-12T07:07:02.001Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core",
@@ -268410,10 +268420,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "2831437c",
-      "content_hash": "7b92da6017f4f9e3e23ddb4f5940b1061d94203eb530c80708e872bf194d6d0d",
+      "source_version": "12cced22",
+      "content_hash": "ede02b188447fc6847beae2b07e3312a68d11931156e92a7908616721957daf9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T04:29:00.307Z"
+      "persisted_at": "2026-12-12T07:07:01.726Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -344042,10 +344052,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-architecture-intelligence-argoproj-argo-workflows-core-i.md",
       "title": "Architecture Intelligence: argoproj/argo-workflows Core Invariants",
       "repository": "argoproj/argo-workflows",
-      "source_version": "f072da80",
-      "content_hash": "ef4f81f3b6dfa5555cc4e647f5e784c649782261ad349c9b31ae1c82e9ff9939",
+      "source_version": "ecb5fb96",
+      "content_hash": "4e8e3f0886dd8c80341100d6b32b65b0420ff4c75397cdbf0b578a0a10f1fcdd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T12:20:23.900Z"
+      "persisted_at": "2026-12-12T07:06:54.775Z"
     },
     "candidate_directive-resource-ignore-unspecified-container-timestamps": {
       "item_id": "candidate_directive-resource-ignore-unspecified-container-timestamps",
@@ -344067,9 +344077,9 @@
       "title": "Architecture Intelligence: argoproj-argo-workflows-learnings Core Invariants",
       "repository": "argoproj-argo-workflows-learnings",
       "source_version": "HEAD",
-      "content_hash": "769bfaca8aaf3501f46611276b437b1d90a8cedb3648396fc7e37b6087b5912f",
+      "content_hash": "ab1237a2602f1d03164830d1f8a3c46d9a1d1ac30fce6e2a37e9bbd806a3fc20",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T14:46:45.379Z"
+      "persisted_at": "2026-12-12T07:07:11.024Z"
     },
     "rule-10064": {
       "learning_id": "rule-10064",
@@ -466944,8 +466954,8 @@
       "slug": "insertkoinio-koin",
       "platform": "github",
       "source_url": "https://github.com/InsertKoinIO/koin",
-      "source_version": "5115c632",
-      "content_hash": "dba60f120f97f915fdd4d74b50a7bd164a0567e6d42ca1b37c1d5960d76c5db6",
+      "source_version": "3f7ae497",
+      "content_hash": "67d0c199ab7448984ccf32bb336ea5aa315907e532cde708e7c6bd77a3ebe23b",
       "dossier_path": "07_PROJECT_LEARNING/insertkoinio-koin-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/insertkoinio-koin-learnings.md",
       "promoted_rules": [],
@@ -466954,7 +466964,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T04:28:47.356Z",
+      "verified_at": "2026-12-12T07:06:49.943Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -466982,10 +466992,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-insertkoinio-koin-architecture-intelligence-insertkoinio-koin-core-invariants.md",
       "title": "Architecture Intelligence: InsertKoinIO/koin Core Invariants",
       "repository": "InsertKoinIO/koin",
-      "source_version": "5115c632",
-      "content_hash": "d67eebb86543b7e93e09b548cffaa98a51fa06198680eea22803913289c811c4",
+      "source_version": "3f7ae497",
+      "content_hash": "bae3f848325e7248b13838881490910d3ed799d630a3b80ba023dd0dee3af0e9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T04:28:48.523Z"
+      "persisted_at": "2026-12-12T07:06:51.021Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-insertkoinio-koin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-insertkoinio-koin",
@@ -466994,10 +467004,10 @@
       "relative_path": "08_VERIFICATION/insertkoinio-koin-verification-protocol-empirical-defect-shield-for-insertkoinio.md",
       "title": "Verification Protocol: Empirical Defect Shield for InsertKoinIO/koin",
       "repository": "InsertKoinIO/koin",
-      "source_version": "5115c632",
-      "content_hash": "85951e75de4f1c28efdf6eb0cb9a4cf4fb2f4b2153b590abe83d7fd210b68fe7",
+      "source_version": "3f7ae497",
+      "content_hash": "968a5c24d9677855f9959a1a7897871745cc34a86087903c4cc8c1db1d294b4c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T04:28:48.831Z"
+      "persisted_at": "2026-12-12T07:06:51.292Z"
     },
     "rule-13272": {
       "learning_id": "rule-13272",
@@ -467069,9 +467079,9 @@
       "title": "Architecture Intelligence: insertkoinio-koin-learnings Core Invariants",
       "repository": "insertkoinio-koin-learnings",
       "source_version": "HEAD",
-      "content_hash": "98f28b13e8262d414e2d08eff77701c57eb7d6f0dd0fe111846d292acb18a856",
+      "content_hash": "133b064adaa11fe8d190677553972cfaa731d40314c9d2b73bed24c283a1e11e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T04:29:44.194Z"
+      "persisted_at": "2026-12-12T07:07:07.700Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-insertkoinio-koin-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-insertkoinio-koin-learnings",
@@ -467081,9 +467091,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for insertkoinio-koin-learnings",
       "repository": "insertkoinio-koin-learnings",
       "source_version": "HEAD",
-      "content_hash": "b25b490e1a34375a9e9acc78504f88836c6642310be0d190ff05a7fa3d871aa3",
+      "content_hash": "ff68402a11c983d000259598d2b87a77088dd8a6ff62b5baefda2fe7df53964f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T04:29:44.522Z"
+      "persisted_at": "2026-12-12T07:07:07.973Z"
     },
     "rule-13273": {
       "learning_id": "rule-13273",
@@ -480367,6 +480377,82 @@
       "content_hash": "76768c6300969b6707a2b5a80e15e58def1967bd88923b4a2881df24148ce529",
       "domain_letter": "G",
       "persisted_at": "2026-12-12T06:55:57.855Z"
+    },
+    "candidate_directive-llms-txt-koin-skills-list-and-common-questions": {
+      "item_id": "candidate_directive-llms-txt-koin-skills-list-and-common-questions",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NY8N-llms-txt-koin-skills-list-and-common-questions.md",
+      "title": "llms.txt: Koin skills list and common questions",
+      "repository": "insertkoinio-koin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "46cd7ad62665e5f0fc32407cb334defcee24ed67442ca8d7a8cbbecd1f6bebaa",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T07:07:07.416Z"
+    },
+    "rule-13624": {
+      "learning_id": "rule-13624",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13624,
+      "title": "update module golang.org/x/net to v0.64.0 [security] (main)",
+      "source_url": "https://github.com/argoproj/argo-workflows",
+      "source_version": "ecb5fb96",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T07:06:53.781Z"
+    },
+    "candidate_directive-update-module-golang-org-x-net-to-v0-64-0-security-main": {
+      "item_id": "candidate_directive-update-module-golang-org-x-net-to-v0-64-0-security-main",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NO8Z-update-module-golang-org-x-net-to-v0-64-0-security-main.md",
+      "title": "update module golang.org/x/net to v0.64.0 [security] (main)",
+      "repository": "argoproj/argo-workflows",
+      "source_version": "ecb5fb96",
+      "content_hash": "d7610b87fe531a5347eae182a283a662fe7ba372a37eb1130b315d2a3dfcd3f9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T07:06:54.468Z"
+    },
+    "rule-13625": {
+      "learning_id": "rule-13625",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13625,
+      "title": "Fix external state key listing and skip empty writes",
+      "source_url": "https://github.com/ytsaurus/ytsaurus",
+      "source_version": "12cced22",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T07:07:00.715Z"
+    },
+    "candidate_directive-fix-external-state-key-listing-and-skip-empty-writes": {
+      "item_id": "candidate_directive-fix-external-state-key-listing-and-skip-empty-writes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NTLN-fix-external-state-key-listing-and-skip-empty-writes.md",
+      "title": "Fix external state key listing and skip empty writes",
+      "repository": "ytsaurus/ytsaurus",
+      "source_version": "12cced22",
+      "content_hash": "787a89cf314db6c0cf183f18d360bd3995127e9f1949fe60a38a856ab0ce43e3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T07:07:01.404Z"
+    },
+    "candidate_directive-deps-update-module-golang-org-x-net-to-v0-64-0-security-main": {
+      "item_id": "candidate_directive-deps-update-module-golang-org-x-net-to-v0-64-0-security-main",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O0SO-deps-update-module-golang-org-x-net-to-v0-64-0-security-main.md",
+      "title": "deps): update module golang.org/x/net to v0.64.0 [security] (main)",
+      "repository": "argoproj-argo-workflows-learnings",
+      "source_version": "HEAD",
+      "content_hash": "28f751f92518e45d5b6d6ab854988d2811e6a733af2a7e977c7d3d59e13b9d9b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T07:07:10.729Z"
     }
   },
   "ai-builder-brain": {

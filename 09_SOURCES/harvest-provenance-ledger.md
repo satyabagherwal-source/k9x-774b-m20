@@ -18352,3 +18352,7 @@ Every entry in this ledger must capture:
 | `learn-dom-d-da30ad9e` | `project://someengineering-fixinventory` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/someengineering-fixinventory-learnings.md` | 2026-12-12T06:44:50.070Z |
 | `learn-huggingface-intfloat-multilingual-e5-small` | `https://huggingface.co/intfloat/multilingual-e5-small` | `hf-intfloa` | Multi-dimensional audit evidence | 2026-12-12T06:55:44.606Z |
 | `learn-github-amir1376-ab-download-manager` | `https://github.com/amir1376/ab-download-manager` | `d559f5b3` | Multi-dimensional audit evidence | 2026-12-12T06:55:51.123Z |
+| `learn-huggingface-argmaxinc-whisperkit-coreml` | `https://huggingface.co/argmaxinc/whisperkit-coreml` | `hf-argmaxi` | Multi-dimensional audit evidence | 2026-12-12T07:06:43.838Z |
+| `learn-github-insertkoinio-koin` | `https://github.com/InsertKoinIO/koin` | `3f7ae497` | Multi-dimensional audit evidence | 2026-12-12T07:06:50.296Z |
+| `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `ecb5fb96` | Multi-dimensional audit evidence | 2026-12-12T07:06:54.139Z |
+| `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `12cced22` | Multi-dimensional audit evidence | 2026-12-12T07:07:01.066Z |

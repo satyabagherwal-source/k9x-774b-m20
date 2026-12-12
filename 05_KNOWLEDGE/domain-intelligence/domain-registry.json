@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T06:55:59.782Z",
+  "last_updated": "2026-12-12T07:07:11.024Z",
   "total_records": 3886,
   "domains": {
     "A": {
@@ -17313,8 +17313,8 @@
       "title": "Research & Knowledge Intelligence: argmaxinc/whisperkit-coreml Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-argmaxinc-whisperkit-coreml-research-knowledge-intelligence-argmaxinc-whisper.md",
       "repository": "argmaxinc/whisperkit-coreml",
-      "content_hash": "b9e9a7900a828874938267986824037e416814970829d9941f8d182d63c6e450",
-      "created_at": "2026-12-11T05:45:11.320Z"
+      "content_hash": "3105c0ff8e1e98af9747b60c406a5f61e523b22f4a922aa976927849c193c744",
+      "created_at": "2026-12-12T07:06:44.173Z"
     },
     "DOM-D-53B3E45E": {
       "record_id": "DOM-D-53B3E45E",
@@ -17364,8 +17364,8 @@
       "title": "Research & Knowledge Intelligence: hf-argmaxinc-whisperkit-coreml-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-argmaxinc-whisperkit-coreml-learnings-research-knowledge-intelligence-hf-argm.md",
       "repository": "hf-argmaxinc-whisperkit-coreml-learnings",
-      "content_hash": "eaaff41b3e033f400cd79438ebd12536d6f3b961249696b9b69fe75cab518259",
-      "created_at": "2026-12-11T05:45:30.136Z"
+      "content_hash": "754974f289892414532635a4f767eb980b468e4d12b2fe793e057ba6f7bb8d95",
+      "created_at": "2026-12-12T07:07:05.353Z"
     },
     "DOM-D-8A33F79B": {
       "record_id": "DOM-D-8A33F79B",
@@ -25145,8 +25145,8 @@
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "repository": "ytsaurus/ytsaurus",
-      "content_hash": "7b92da6017f4f9e3e23ddb4f5940b1061d94203eb530c80708e872bf194d6d0d",
-      "created_at": "2026-12-10T04:29:00.307Z"
+      "content_hash": "ede02b188447fc6847beae2b07e3312a68d11931156e92a7908616721957daf9",
+      "created_at": "2026-12-12T07:07:01.726Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -42229,8 +42229,8 @@
       "title": "Architecture Intelligence: argoproj/argo-workflows Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-architecture-intelligence-argoproj-argo-workflows-core-i.md",
       "repository": "argoproj/argo-workflows",
-      "content_hash": "ef4f81f3b6dfa5555cc4e647f5e784c649782261ad349c9b31ae1c82e9ff9939",
-      "created_at": "2026-12-10T12:20:23.900Z"
+      "content_hash": "4e8e3f0886dd8c80341100d6b32b65b0420ff4c75397cdbf0b578a0a10f1fcdd",
+      "created_at": "2026-12-12T07:06:54.775Z"
     },
     "domain_intelligence-architecture-intelligence-argoproj-argo-workflows-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-argoproj-argo-workflows-learnings-core-invariants",
@@ -42238,8 +42238,8 @@
       "title": "Architecture Intelligence: argoproj-argo-workflows-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-learnings-architecture-intelligence-argoproj-argo-workfl.md",
       "repository": "argoproj-argo-workflows-learnings",
-      "content_hash": "769bfaca8aaf3501f46611276b437b1d90a8cedb3648396fc7e37b6087b5912f",
-      "created_at": "2026-12-09T14:46:45.379Z"
+      "content_hash": "ab1237a2602f1d03164830d1f8a3c46d9a1d1ac30fce6e2a37e9bbd806a3fc20",
+      "created_at": "2026-12-12T07:07:11.024Z"
     },
     "domain_intelligence-architecture-intelligence-duongductrong-snapzy-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duongductrong-snapzy-core-invariants",
@@ -65936,8 +65936,8 @@
       "title": "Architecture Intelligence: InsertKoinIO/koin Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-insertkoinio-koin-architecture-intelligence-insertkoinio-koin-core-invariants.md",
       "repository": "InsertKoinIO/koin",
-      "content_hash": "d67eebb86543b7e93e09b548cffaa98a51fa06198680eea22803913289c811c4",
-      "created_at": "2026-12-10T04:28:48.523Z"
+      "content_hash": "bae3f848325e7248b13838881490910d3ed799d630a3b80ba023dd0dee3af0e9",
+      "created_at": "2026-12-12T07:06:51.021Z"
     },
     "DOM-H-7971793D": {
       "record_id": "DOM-H-7971793D",
@@ -66002,8 +66002,8 @@
       "title": "Architecture Intelligence: insertkoinio-koin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-insertkoinio-koin-learnings-architecture-intelligence-insertkoinio-koin-learning.md",
       "repository": "insertkoinio-koin-learnings",
-      "content_hash": "98f28b13e8262d414e2d08eff77701c57eb7d6f0dd0fe111846d292acb18a856",
-      "created_at": "2026-12-10T04:29:44.194Z"
+      "content_hash": "133b064adaa11fe8d190677553972cfaa731d40314c9d2b73bed24c283a1e11e",
+      "created_at": "2026-12-12T07:07:07.700Z"
     },
     "domain_intelligence-content-information-intelligence-apache-incubator-pegasus-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-incubator-pegasus-core-invariants",

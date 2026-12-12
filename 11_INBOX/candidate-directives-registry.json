@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T06:55:59.503Z",
+  "last_updated": "2026-12-12T07:07:10.729Z",
   "directives": [
     {
       "id": "CD-001",
@@ -137678,6 +137678,59 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7267D3-graph-skip-repeated-type-head-parsing-in.md",
       "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-NY8N",
+      "directive_title": "llms.txt: Koin skills list and common questions",
+      "source_repo": "insertkoinio-koin-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NY8N-llms-txt-koin-skills-list-and-common-questions.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-NO8Z",
+      "directive_title": "update module golang.org/x/net to v0.64.0 [security] (main)",
+      "source_repo": "argoproj/argo-workflows",
+      "source_commit": "ecb5fb96",
+      "staged_file": "11_INBOX/candidate-directives/CD-NO8Z-update-module-golang-org-x-net-to-v0-64-0-security-main.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-NTLN",
+      "directive_title": "Fix external state key listing and skip empty writes",
+      "source_repo": "ytsaurus/ytsaurus",
+      "source_commit": "12cced22",
+      "staged_file": "11_INBOX/candidate-directives/CD-NTLN-fix-external-state-key-listing-and-skip-empty-writes.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-129E31",
+      "directive_title": "llms.txt: Koin skills list and common questions",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "insertkoinio-koin",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-129E31-llms-txt-koin-skills-list-and-common-que.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-O0SO",
+      "directive_title": "deps): update module golang.org/x/net to v0.64.0 [security] (main)",
+      "source_repo": "argoproj-argo-workflows-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-O0SO-deps-update-module-golang-org-x-net-to-v0-64-0-security-main.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "G"
     }
   ]
 }

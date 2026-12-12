@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-12T06:44:50.923Z",
+  "updated_at": "2026-12-12T07:07:10.275Z",
   "stats": {
-    "total_discovered": 17365,
-    "approved_pending_harvest": 16504,
+    "total_discovered": 17387,
+    "approved_pending_harvest": 16526,
     "harvested_count": 0,
     "rejected_count": 861,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16462,
+      "COMMUNITY_AND_EXPERT": 16484,
       "OFFICIAL_DOCUMENTATION": 521,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 9,
@@ -376033,6 +376033,490 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/someengineering-fixinventory-learnings.md",
         "fileName": "someengineering-fixinventory-learnings.md"
+      }
+    },
+    "SRC-8F47DF68CCA4": {
+      "id": "SRC-8F47DF68CCA4",
+      "url": "https://mcp.kotzilla.io/mcp",
+      "title": "https://mcp.kotzilla.io/mcp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:07:06.045Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/insertkoinio-koin-learnings.md",
+        "fileName": "insertkoinio-koin-learnings.md"
+      }
+    },
+    "SRC-3F364C3BB788": {
+      "id": "SRC-3F364C3BB788",
+      "url": "https://mcp.kotzilla.io/mcp%60",
+      "title": "https://mcp.kotzilla.io/mcp%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:07:06.182Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/insertkoinio-koin-learnings.md",
+        "fileName": "insertkoinio-koin-learnings.md"
+      }
+    },
+    "SRC-E56E4E606C2D": {
+      "id": "SRC-E56E4E606C2D",
+      "url": "https://insert-koin.io/docs/reference/koin-android/hilt-migration",
+      "title": "https://insert-koin.io/docs/reference/koin-android/hilt-migration",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:07:06.319Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/insertkoinio-koin-learnings.md",
+        "fileName": "insertkoinio-koin-learnings.md"
+      }
+    },
+    "SRC-41D7AB96B71C": {
+      "id": "SRC-41D7AB96B71C",
+      "url": "https://insert-koin.io/docs/support/releases",
+      "title": "https://insert-koin.io/docs/support/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:07:06.453Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/insertkoinio-koin-learnings.md",
+        "fileName": "insertkoinio-koin-learnings.md"
+      }
+    },
+    "SRC-D77039F1D083": {
+      "id": "SRC-D77039F1D083",
+      "url": "https://insert-koin.io/docs/migration/from-ksp-to-compiler-plugin",
+      "title": "https://insert-koin.io/docs/migration/from-ksp-to-compiler-plugin",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:07:06.586Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/insertkoinio-koin-learnings.md",
+        "fileName": "insertkoinio-koin-learnings.md"
+      }
+    },
+    "SRC-B0CBEE770187": {
+      "id": "SRC-B0CBEE770187",
+      "url": "https://insert-koin.io/docs/reference/koin-core/troubleshooting",
+      "title": "https://insert-koin.io/docs/reference/koin-core/troubleshooting",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:07:06.745Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/insertkoinio-koin-learnings.md",
+        "fileName": "insertkoinio-koin-learnings.md"
+      }
+    },
+    "SRC-BECAD54524F7": {
+      "id": "SRC-BECAD54524F7",
+      "url": "https://insert-koin.io/docs/reference/koin-core/kmp-setup",
+      "title": "https://insert-koin.io/docs/reference/koin-core/kmp-setup",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:07:06.873Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/insertkoinio-koin-learnings.md",
+        "fileName": "insertkoinio-koin-learnings.md"
+      }
+    },
+    "SRC-CB363884089A": {
+      "id": "SRC-CB363884089A",
+      "url": "https://github.com/InsertKoinIO/koin/blob/main/AGENTS.md",
+      "title": "https://github.com/InsertKoinIO/koin/blob/main/AGENTS.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:07:07.025Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/insertkoinio-koin-learnings.md",
+        "fileName": "insertkoinio-koin-learnings.md"
+      }
+    },
+    "SRC-769CC8F930A4": {
+      "id": "SRC-769CC8F930A4",
+      "url": "https://redirect.github.com/upper/db",
+      "title": "https://redirect.github.com/upper/db",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:07:08.442Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
+        "fileName": "argoproj-argo-workflows-learnings.md"
+      }
+    },
+    "SRC-D1D7D97932B6": {
+      "id": "SRC-D1D7D97932B6",
+      "url": "https://developer.mend.io/api/mc/badges/age/go/github.com%2fupper%2fdb%2fv4/v4.19.5?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/age/go/github.com%2fupper%2fdb%2fv4/v4.19.5?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:07:08.575Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
+        "fileName": "argoproj-argo-workflows-learnings.md"
+      }
+    },
+    "SRC-911666E4B0ED": {
+      "id": "SRC-911666E4B0ED",
+      "url": "https://developer.mend.io/api/mc/badges/adoption/go/github.com%2fupper%2fdb%2fv4/v4.19.5?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/adoption/go/github.com%2fupper%2fdb%2fv4/v4.19.5?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:07:08.709Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
+        "fileName": "argoproj-argo-workflows-learnings.md"
+      }
+    },
+    "SRC-FD70153FC721": {
+      "id": "SRC-FD70153FC721",
+      "url": "https://developer.mend.io/api/mc/badges/compatibility/go/github.com%2fupper%2fdb%2fv4/v4.19.4/v4.19.5?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/compatibility/go/github.com%2fupper%2fdb%2fv4/v4.19.4/v4.19.5?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:07:08.846Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
+        "fileName": "argoproj-argo-workflows-learnings.md"
+      }
+    },
+    "SRC-EC186EDFAF5C": {
+      "id": "SRC-EC186EDFAF5C",
+      "url": "https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fupper%2fdb%2fv4/v4.19.4/v4.19.5?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fupper%2fdb%2fv4/v4.19.4/v4.19.5?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:07:09.010Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
+        "fileName": "argoproj-argo-workflows-learnings.md"
+      }
+    },
+    "SRC-7A9D5BFE6BB5": {
+      "id": "SRC-7A9D5BFE6BB5",
+      "url": "https://redirect.github.com/upper/db/blob/HEAD/CHANGELOG.md",
+      "title": "https://redirect.github.com/upper/db/blob/HEAD/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:07:09.150Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
+        "fileName": "argoproj-argo-workflows-learnings.md"
+      }
+    },
+    "SRC-021701C47DE1": {
+      "id": "SRC-021701C47DE1",
+      "url": "https://redirect.github.com/upper/db/compare/v4.19.4...v4.19.5",
+      "title": "https://redirect.github.com/upper/db/compare/v4.19.4...v4.19.5",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:07:09.304Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
+        "fileName": "argoproj-argo-workflows-learnings.md"
+      }
+    },
+    "SRC-5CCAD92A7E82": {
+      "id": "SRC-5CCAD92A7E82",
+      "url": "https://redirect.github.com/expr-lang/expr",
+      "title": "https://redirect.github.com/expr-lang/expr",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:07:09.441Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
+        "fileName": "argoproj-argo-workflows-learnings.md"
+      }
+    },
+    "SRC-7A1260C58712": {
+      "id": "SRC-7A1260C58712",
+      "url": "https://developer.mend.io/api/mc/badges/age/go/github.com%2fexpr-lang%2fexpr/v1.18.2?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/age/go/github.com%2fexpr-lang%2fexpr/v1.18.2?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:07:09.574Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
+        "fileName": "argoproj-argo-workflows-learnings.md"
+      }
+    },
+    "SRC-CADD798E17AB": {
+      "id": "SRC-CADD798E17AB",
+      "url": "https://developer.mend.io/api/mc/badges/adoption/go/github.com%2fexpr-lang%2fexpr/v1.18.2?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/adoption/go/github.com%2fexpr-lang%2fexpr/v1.18.2?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:07:09.726Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
+        "fileName": "argoproj-argo-workflows-learnings.md"
+      }
+    },
+    "SRC-3DB9ACE86E83": {
+      "id": "SRC-3DB9ACE86E83",
+      "url": "https://developer.mend.io/api/mc/badges/compatibility/go/github.com%2fexpr-lang%2fexpr/v1.18.1/v1.18.2?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/compatibility/go/github.com%2fexpr-lang%2fexpr/v1.18.1/v1.18.2?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:07:09.857Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
+        "fileName": "argoproj-argo-workflows-learnings.md"
+      }
+    },
+    "SRC-E550AF29DF31": {
+      "id": "SRC-E550AF29DF31",
+      "url": "https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fexpr-lang%2fexpr/v1.18.1/v1.18.2?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fexpr-lang%2fexpr/v1.18.1/v1.18.2?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:07:10.010Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
+        "fileName": "argoproj-argo-workflows-learnings.md"
+      }
+    },
+    "SRC-0A2EBCE32F49": {
+      "id": "SRC-0A2EBCE32F49",
+      "url": "https://redirect.github.com/expr-lang/expr/releases/tag/v1.18.2",
+      "title": "https://redirect.github.com/expr-lang/expr/releases/tag/v1.18.2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:07:10.141Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
+        "fileName": "argoproj-argo-workflows-learnings.md"
+      }
+    },
+    "SRC-F4A769AE60B3": {
+      "id": "SRC-F4A769AE60B3",
+      "url": "https://redirect.github.com/expr-lang/expr/compare/v1.18.1...v1.18.2",
+      "title": "https://redirect.github.com/expr-lang/expr/compare/v1.18.1...v1.18.2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:07:10.275Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
+        "fileName": "argoproj-argo-workflows-learnings.md"
       }
     }
   }

@@ -4,22 +4,22 @@
 {
   "source_repository": "ytsaurus/ytsaurus",
   "source_url": "https://github.com/ytsaurus/ytsaurus",
-  "source_version": "2831437c",
+  "source_version": "12cced22",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-10T04:29:00.002Z",
+  "timestamp": "2026-12-12T07:07:01.403Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ytsaurus-ytsaurus",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus) (Revision: `2831437c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T04:29:00.002Z`  
+> **Provenance**: Harvested from [ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus) (Revision: `12cced22`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T07:07:01.403Z`  
 > **Learning ID**: `learn-github-ytsaurus-ytsaurus`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ytsaurus/ytsaurus` (Commit: `2831437c`)
+- **Target Repository**: `ytsaurus/ytsaurus` (Commit: `12cced22`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T04:28:57.949Z  
+> **Harvest Timestamp**: 2026-12-12T07:06:59.465Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: YTsaurus is a scalable and fault-tolerant open-source big data platform.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2329 stars
+- **Stars / Engagement**: 2330 stars
 
 ---
 
@@ -1206,448 +1206,495 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dcf64dc2` (2026-12-09)
-**Commit Message**: YT-29193: Avoid overflow when sampling stores for building compression dictionary
-commit_hash:2296db8d8d35483379d475190528c185d45ed6cb
+### Incident Patch 1: `134e85d2` (2026-12-11)
+**Commit Message**: YTFLOW: Fix external state key listing and skip empty writes
 
-**File**: `yt/yt/server/node/tablet_node/compression_dictionary_builder.cpp` (modified, +1/-1)
-```diff
-@@ -509,7 +509,7 @@ class TBuildCompressionDictionarySession
-             }
-         }
- 
--        int randomNumber = RandomNumber<ui32>(StoreWeights_.back());
-+        i64 randomNumber = RandomNumber<ui64>(StoreWeights_.back());
-         auto storeIndex = std::distance(
-             StoreWeights_.begin(),
-             std::upper_bound(StoreWeights_.begin(), StoreWeights_.end(), randomNumber));
-```
-
----
-
-### Incident Patch 2: `1a848156` (2026-12-09)
-**Commit Message**: YT-30800: fix flap WaitableLock
-commit_hash:6a2b1782d98d17d091e794c39a865b5b327c83a9
-
-**File**: `yt/cpp/mapreduce/tests/native/misc/batch_request.cpp` (modified, +17/-10)
-```diff
-@@ -361,22 +361,29 @@ TEST(TBatchRequestTest, WaitableLock)
-     auto res4 = batchRequest->WithTransaction(tx).Lock(workingDir + "/four", LM_EXCLUSIVE, TLockOptions().Waitable(true));
-     batchRequest->ExecuteBatch();
- 
--    EXPECT_TRUE(!res1.GetValue()->GetAcquiredFuture().Wait(TDuration::MilliSeconds(500)));
--    EXPECT_TRUE(!res2.GetValue()->GetAcquiredFuture().Wait(TDuration::MilliSeconds(500)));
--    EXPECT_TRUE(!res3.GetValue()->GetAcquiredFuture().Wait(TDuration::MilliSeconds(500)));
--    EXPECT_TRUE(!res4.GetValue()->GetAcquiredFuture().Wait(TDuration::MilliSeconds(500)));
-+    auto expectPending = [&] (const ILockPtr& lock) {
-+        const auto& acquired = lock->GetAcquiredFuture();
-+        const auto state = client->Get("#" + GetGuidAsString(lock->GetId()) + "/@state");
-+        EXPECT_EQ(state.AsString(), "pending");
-+        EXPECT_FALSE(acquired.IsReady());
-+    };
-+
-+    expectPending(res1.GetValue());
-+    expectPending(res2.GetValue());
-+    expectPending(res3.GetValue());
-+    expectPending(res4.GetValue());
- 
-     otherTx1->Abort();
- 
--    EXPECT_NO_THROW(res1.GetValue()->GetAcquiredFuture().GetValue(TDuration::MilliSeconds(500)));
--    EXPECT_TRUE(!res2.GetValue()->GetAcquiredFuture().Wait(TDuration::MilliSeconds(500)));
--    EXPECT_NO_THROW(res3.GetValue()->GetAcquiredFuture().GetValue(TDuration::MilliSeconds(500)));
--    EXPECT_TRUE(!res4.GetValue()->GetAcquiredFuture().Wait(TDuration::MilliSeconds(500)));
-+    ASSERT_NO_THROW(res1.GetValue()->Wait(TDuration::Seconds(30)));
-+    ASSERT_NO_THROW(res3.GetValue()->Wait(TDuration::Seconds(30)));
-+    expectPending(res2.GetValue());
-+    expectPending(res4.GetValue());
- 
-     otherTx2->Abort();
- 
--    EXPECT_NO_THROW(res2.GetValue()->GetAcquiredFuture().GetValue(TDuration::MilliSeconds(500)));
--    EXPECT_NO_THROW(res4.GetValue()->GetAcquiredFuture().GetValue(TDuration::MilliSeconds(500)));
-+    ASSERT_NO_THROW(res2.GetValue()->Wait(TDuration::Seconds(30)));
-+    ASSERT_NO_THROW(res4.GetValue()->Wait(TDuration::Seconds(30)));
- }
- 
- TEST(TBatchRequestTest, Create)
-```
-
----
-
-### Incident Patch 3: `ae4dc2a3` (2026-12-09)
-**Commit Message**: YT-30788: Add memory tracker for NBD page cache.
+Quote key column names when listing external state keys. Skip staging ModifyRows when a sync produces no row changes.
 
 * Changelog entry
 Type: fix
-Component: exe-node
+Component: flow
 
-Exec nodes now report memory used by chunk-backed read-write NBD page caches, including read and writeback buffers, under the nbd_page_cache memory category.
-commit_hash:54184c408284574f91b0247219dbc9757b00c353
+External state key listing handles key column names that require quoting.
+commit_hash:c1e3af4549dfdfa55c2c37c2efbbed5fa332f33c
 
-**File**: `yt/yt/experiments/public/nbd_chunk/nbd_server/main.cpp` (modified, +1/-0)
+**File**: `yt/yt/flow/library/cpp/common/external_state_manager.cpp` (modified, +7/-7)
 ```diff
-@@ -101,6 +101,7 @@ class TProgram
-                 threadPool->GetInvoker(),
-                 std::move(channel),
-                 /*sessionId*/ NChunkClient::TSessionId(),
-+                /*pageCacheMemoryTracker*/ nullptr,
-                 logger);
+@@ -31,14 +31,14 @@ TFuture<TListStateKeysResult> SelectStateKeys(
+     const std::optional<TTimestampFilter>& timeFilter,
+     const TTableSchemaPtr& tableSchema)
+ {
+-    auto columns = keySchema->GetColumnNames();
+-    for (auto& name : columns) {
+-        name = NQueryClient::NAst::FormatId(name);
+-    }
+-    auto keyColumns = JoinSeq(",", columns);
++    auto keyColumns = FormatSelectColumnNames(keySchema->Columns());
++    auto selectedColumns = keyColumns;
+     if (timeFilter) {
+         ValidateTimestampFilterColumn(*timeFilter, *tableSchema);
+-        columns.push_back(NQueryClient::NAst::FormatId(timeFilter->Column));
++        if (!selectedColumns.empty()) {
++            selectedColumns += ',';
++        }
++        selectedColumns += NQueryClient::NAst::FormatId(timeFilter->Column);
+     }
  
-             NConcurrency::WaitFor(device->Initialize()).ThrowOnError();
+     TSelectPlaceholders placeholders;
+@@ -60,7 +60,7 @@ TFuture<TListStateKeysResult> SelectStateKeys(
+         where = Format(" WHERE %v", JoinSeq(" AND ", conditions));
+     }
+     auto query = Format("%v FROM [%v]%v ORDER BY %v LIMIT %v",
+-        JoinSeq(",", columns),
++        selectedColumns,
+         path,
+         where,
+         keyColumns,
 ```
 
-**File**: `yt/yt/server/lib/nbd/chunk/chunk_block_device.cpp` (modified, +6/-0)
+**File**: `yt/yt/flow/library/cpp/common/select_literals.cpp` (modified, +11/-6)
 ```diff
-@@ -37,6 +37,7 @@ class TChunkBlockDevice
-         IInvokerPtr invoker,
-         IChannelPtr channel,
-         TSessionId sessionId,
-+        IMemoryUsageTrackerPtr pageCacheMemoryTracker,
-         TLogger logger)
-         : ExportId_(std::move(exportId))
-         , Config_(std::move(config))
-@@ -50,6 +51,7 @@ class TChunkBlockDevice
-             Invoker_,
-             std::move(channel),
-             sessionId,
-+            std::move(pageCacheMemoryTracker),
-             Logger))
-     {
-         TNbdProfilerCounters::Get()->GetCounter(
-@@ -530,6 +532,7 @@ class TChunkBlockDevice
-         IInvokerPtr invoker,
-         IChannelPtr channel,
-         TSessionId sessionId,
-+        IMemoryUsageTrackerPtr pageCacheMemoryTracker,
-         const TLogger& logger)
-     {
-         auto chunkHandler = CreateChunkHandler(
-@@ -544,6 +547,7 @@ class TChunkBlockDevice
-                 config->PageCache,
-                 std::move(chunkHandler),
-                 invoker,
-+                std::move(pageCacheMemoryTracker),
-                 logger);
-         }
-         return chunkHandler;
-@@ -599,6 +603,7 @@ IBlockDevicePtr CreateChunkBlockDevice(
-     IInvokerPtr invoker,
-     IChannelPtr channel,
-     TSessionId sessionId,
-+    IMemoryUsageTrackerPtr pageCacheMemoryTracker,
-     TLogger logger)
- {
-     return New<TChunkBlockDevice>(
-@@ -609,6 +614,7 @@ IBlockDevicePtr CreateChunkBlockDevice(
-         std::move(invoker),
-         std::move(channel),
-         sessionId,
-+        std::move(pageCacheMemoryTracker),
-         std::move(logger));
+@@ -51,18 +51,23 @@ std::string BuildLiteralTuple(const TKey& key, const TTableSchema& schema)
+     return Format("(%v)", JoinSeq(",", literals));
  }
  
++std::string FormatSelectColumnNames(TRange<TColumnSchema> columns)
++{
++    std::vector<std::string> names;
++    names.reserve(columns.Size());
++    for (const auto& column : columns) {
++        names.push_back(NQueryClient::NAst::FormatId(column.Name()));
++    }
++    return JoinSeq(",", names);
++}
++
+ std::string BuildColumnTuple(const TTableSchema& schema, int count)
+ {
+     THROW_ERROR_EXCEPTION_UNLESS(count > 0 && count <= schema.GetColumnCount(),
+         "Column tuple length %v is not a valid prefix of the schema (column count: %v)",
+         count,
+         schema.GetColumnCount());
+-    std::vector<std::string> names;
+-    names.reserve(count);
+-    for (int i = 0; i < count; ++i) {
+-        names.push_back(NQueryClient::NAst::FormatId(schema.Columns()[i].Name()));
+-    }
+-    return Format("(%v)", JoinSeq(",", names));
++    return Format("(%v)", FormatSelectColumnNames(TRange(schema.Columns()).Slice(0, count)));
+ }
+ 
+ std::string BuildColumnTuple(const TTableSchema& schema)
 ```
 
-**File**: `yt/yt/server/lib/nbd/chunk/chunk_block_device.h` (modified, +3/-0)
+**File**: `yt/yt/flow/library/cpp/common/select_literals.h` (modified, +3/-0)
 ```diff
-@@ -12,6 +12,8 @@
+@@ -24,6 +24,9 @@ std::string FormatValueAsSelectLiteral(const NTableClient::TUnversionedValue& va
+ //! comma-separated tuple of SELECT literals.
+ std::string BuildLiteralTuple(const TKey& key, const NTableClient::TTableSchema& schema);
  
- #include <yt/yt/core/concurrency/public.h>
- 
-+#include <yt/yt/core/misc/public.h>
++//! Quotes column names for SELECT and joins them with commas.
++std::string FormatSelectColumnNames(TRange<NTableClient::TColumnSchema> columns);
 +
- #include <yt/yt/core/rpc/public.h>
- 
- #include <library/cpp/yt/logging/public.h>
-@@ -28,6 +30,7 @@ IBlockDevicePtr CreateChunkBlockDevice(
-     IInvokerPtr invoker,
-     NRpc::IChannelPtr channel,
-     NChunkClient::TSessionId sessionId,
-+    IMemoryUsageTrackerPtr pageCacheMemoryTracker,
-     NLogging::TLogger logger);
- 
- ////////////////////////////////////////////////////////////////////////////////
+ //! Renders the first |count| column names of |schema|, quoted where needed, as
+ //! a parenthesized comma-separated tuple.
+ std::string BuildColumnTuple(const NTableClient::TTableSchema& schema, int count);
 ```
 
-**File**: `yt/yt/server/lib/nbd/chunk/page_cache.cpp` (modified, +21/-23)
+**File**: `yt/yt/flow/library/cpp/computation/simple_external_state_manager.cpp` (modified, +8/-4)
 ```diff
-@@ -6,6 +6,8 @@
+@@ -305,10 +305,6 @@ void TOperator::Write(
+     YT_VERIFY(stateSchema || oldPayloads.empty());
+     YT_VERIFY(oldPayloads.size() == newPayloads.size());
  
- #include <yt/yt/core/concurrency/serialized_invoker.h>
+-    auto lookupKeySchema = KeySchema_->ToSorted(KeySchema_->GetColumnNames())->ToLookup();
+-    auto fullSchema = New<TTableSchema>(ConcatVectors(
+-        lookupKeySchema->Columns(),
+-        stateSchema ? stateSchema->Columns() : std::vector<TColumnSchema>{}));
+     auto rowBuffer = New<TRowBuffer>();
+     std::vector<TRowModification> rows;
  
-+#include <yt/yt/core/misc/memory_usage_tracker.h>
-+
- #include <deque>
- #include <limits>
- 
-@@ -25,11 +27,13 @@ TPageCache::TPageCache(
-     TPageCacheConfigPtr config,
-     IChunkHandlerPtr chunkHandler,
-     IInvokerPtr invoker,
-+    IMemoryUsageTrackerPtr memoryUsageTracker,
-     TLogger logger)
-     : Config_(std::move(config))
-     , ChunkHandler_(std::move(chunkHandler))
-     , Invoker_(std::move(invoker))
-     , SerializedInvoker_(CreateSerializedInvoker(Invoker_))
-+    , MemoryUsageTracker_(std::move(memoryUsageTracker))
-     , PageSize_(Config_->PageSize)
-     , MaxPages_(Config_->Capacity / PageSize_)
-     , DirtyDataSoftLimit_(static_cast<i64>(Config_->DirtyDataSoftLimitCapacityFraction * Config_->Capacity) / PageSize_ * PageSize_)
-@@ -165,9 +169,7 @@ TFuture<void> TPageCache::ScheduleDirtyDataWriteback(std::optional<i64> maxDirty
-             auto guard = Guard(Lock_);
-             for (i64 pageIndex : DirtyPagesList_) {
-                 auto& page = Pages_.at(pageIndex);
--                auto snapshot = TSharedMutableRef::Allocate<TPageCacheBufferTag>(
--                    PageSize_,
--                    {.InitializeStorage = false});
-+                auto snapshot = AllocateBuffer(PageSize_);
-                 std::copy(page.Data.Begin(), page.Data.End(), snapshot.Begin());
-                 dirtyPages.push_back({
-                     pageIndex,
-@@ -237,9 +239,7 @@ TFuture<void> TPageCache::ScheduleDirtyDataWriteback(std::optional<i64> maxDirty
-                 } else {
-                     // Multiple adjacent pages — allocate a merged buffer and copy all pages into it.
-                     i64 rangeBytes = numPagesInRange * PageSize_;
--                    auto merged = TSharedMutableRef::Allocate<TPageCacheBufferTag>(
--                        rangeBytes,
--                        {.InitializeStorage = false});
-+                    auto merged = AllocateBuffer(rangeBytes);
-                     for (i64 i = rangeStart; i < rangeEnd; ++i) {
-                         const auto& page = dirtyPages[i];
-                         i64 offsetInMerged = (i - rangeStart) * PageSize_;
-@@ -356,18 +356,11 @@ TFuture<TReadResponse> TPageCache::Read(i64 offset, i64 length, const TReadOptio
-         .With("Length", length)
-         .WithFormat("Cookie", "%x", options.Cookie);
- 
-+    auto result = AllocateBuffer(length);
-     if (length == 0) {
--        auto result = TSharedMutableRef::Allocate<TPageCacheBufferTag>(
--            0,
--            {.InitializeStorage = false});
-         return MakeFuture<TReadResponse>(TReadResponse(std::move(result), /*shouldStopUsingDevice*/ false));
+@@ -362,6 +358,14 @@ void TOperator::Write(
+         }
      }
  
--    // Allocate result buffer.
--    auto result = TSharedMutableRef::Allocate<TPageCacheBufferTag>(
--        length,
--        {.InitializeStorage = false});
--
-     const i64 firstPageIndex = offset / PageSize_;
-     const i64 lastPageIndex = (offset + length - 1) / PageSize_;
- 
-@@ -452,9 +445,7 @@ TFuture<TReadResponse> TPageCache::Read(i64 offset, i64 length, const TReadOptio
-             // Allocate full-page buffers and fill them OUTSIDE the spinlock.
-             for (auto& info : missingPages) {
-                 i64 rpcPageOffset = info.PageIndex * PageSize_ - rangeBegin;
--                info.Data = TSharedMutableRef::Allocate<TPageCacheBufferTag>(
--                    PageSize_,
--                    {.InitializeStorage = false});
-+                info.Data = AllocateBuffer(PageSize_);
-                 std::copy(
-                     rpcResponse.Data.Begin() + rpcPageOffset,
-                     rpcResponse.Data.Begin() + rpcPageOffset + PageSize_,
-@@ -581,9 +572,7 @@ TFuture<TWriteResponse> TPageCache::Write(i64 offset, const TSharedRef& data, co
-                 auto [newIt, inserted] = Pages_.try_emplace(pageIndex);
-                 YT_VERIFY(inserted);
-                 auto& page = newIt->second;
--                page.Data = TSharedMutableRef::Allocate<TPageCacheBufferTag>(
--                    PageSize_,
--                    {.InitializeStorage = false});
-+                page.Data = AllocateBuffer(PageSize_);
-                 // New page starts clean — add to CleanPagesList_.
-                 CleanPagesList_.push_back(pageIndex);
-                 page.LruIter = std::prev(CleanPagesList_.end());
-@@ -637,9 +626,7 @@ TFuture<TWriteResponse> TPageCache::Write(i64 offset, const TSharedRef& data, co
-                 if (inserted) {
-                     // New page — initialize from RPC data, then overlay our bytes.
-                     YT_VERIFY(std::ssize(rpcResponse.Data) == PageSize_);
--                    page.Data = TSharedMutableRef::Allocate<TPageCacheBufferTag>(
--                        PageSize_,
--                        {.InitializeStorage = false});
-+                    page.Data = AllocateBuffer(PageSize_);
-                     std::copy(
-                         rpcResponse.Data.Begin(),
-                         rpcResponse.Data.Begi
-```
-
-**File**: `yt/yt/server/lib/nbd/chunk/page_cache.h` (modified, +6/-0)
-```diff
-@@ -10,6 +10,8 @@
- #include <yt/yt/core/actions/future.h>
- #include <yt/yt/core/concurrency/periodic_executor.h>
- 
-+#include <yt/yt/core/misc/public.h>
-+
- #include <library/cpp/yt/memory/ref.h>
- #include <library/cpp/yt/logging/logger.h>
- 
-@@ -40,6 +42,7 @@ class TPageCache
-         TPageCacheConfigPtr config,
-         IChunkHandlerPtr chunkHandler,
-         IInvokerPtr invoker,
-+        IMemoryUsageTrackerPtr memoryUsageTracker,
-         NLogging::TLogger logger);
- 
-     ~TPageCache();
-@@ -102,6 +105,7 @@ class TPageCache
-     //! Serialized invoker for dirty-data writeback and FUA write tasks. Preserves
-     //! order so these writes do not overlap and dirty-page snapshots are consistent.
-     const IInvokerPtr SerializedInvoker_;
-+    const IMemoryUsageTrackerPtr MemoryUsageTracker_;
-     const i64 PageSize_;
-     //! Maximum number of pages in the cache.
-     const i64 MaxPages_;
-@@ -140,6 +144,8 @@ class TPageCache
-     //! duplicate work on SerializedInvoker_. Explicit Flush() is intentionally separate.
-     std::optional<TFuture<void>> InflightWriteback_;
- 
-+    TSharedMutableRef AllocateBuffer(i64 size) const;
-+
-     //! Start periodic background writeback of dirty pages.
-     void Start();
- 
-```
-
-**File**: `yt/yt/server/lib/nbd/chunk/unittests/page_cache_ut.cpp` (modified, +59/-4)
-```diff
-@@ -5,6 +5,7 @@
- #include <yt/yt/library/nbd/chunk/config.h>
- 
- #include <yt/yt/core/test_framework/framework.h>
-+#include <yt/yt/core/test_framework/test_memory_tracker.h>
- 
- #include <yt/yt/core/concurrency/action_queue.h>
- 
-@@ -124,7 +125,13 @@ class TMockChunkHandler
-         for (const auto& sub : subrequests) {
-             RecordWrite(sub.Offset, sub.Data, options.Flush);
-         }
--        return MakeFuture<TWriteResponse>(TWriteResponse{});
-+        return WriteBatchResult_;
++    if (rows.empty()) {
++        return;
 +    }
 +
-+    void SetWriteBatchResult(TFuture<TWriteResponse> result)
-+    {
-+        auto guard = Guard(Lock_);
-+        WriteBatchResult_ = std::move(result);
-     }
++    auto lookupKeySchema = KeySchema_->ToSorted(KeySchema_->GetColumnNames())->ToLookup();
++    auto fullSchema = New<TTableSchema>(ConcatVectors(
++        lookupKeySchema->Columns(),
++        stateSchema ? stateSchema->Columns() : std::vector<TColumnSchema>{}));
+     auto nameTable = TNameTable::FromSchema(*fullSchema);
+     tx->ModifyRows(
+         Path_,
+```
+
+**File**: `yt/yt/flow/library/cpp/computation/unittests/simple_external_state_manager_ut.cpp` (modified, +40/-3)
+```diff
+@@ -20,6 +20,8 @@
+ #include <yt/yt/client/table_client/schema.h>
+ #include <yt/yt/client/table_client/unversioned_row.h>
  
-     void SetFailing(bool failing)
-@@ -189,6 +196,7 @@ class TMockChunkHandler
- private:
-     mutable YT_DECLARE_SPIN_LOCK(TSpinLock, Lock_);
-     TSharedMutableRef Storage_;
-+    TFuture<TWriteResponse> WriteBatchResult_ = MakeFuture<TWriteResponse>(TWriteResponse{});
-     bool Failing_ = false;
-     int ReadCallCount_ = 0;
-     int WriteCallCount_ = 0;
-@@ -286,9 +294,9 @@ class TPageCacheTest
++#include <yt/yt/library/query/base/query_preparer.h>
++
+ #include <yt/yt/core/concurrency/action_queue.h>
+ #include <yt/yt/core/ytree/convert.h>
+ #include <yt/yt/core/ytree/fluent.h>
+@@ -338,16 +340,16 @@ TEST(TExternalStateTimestampTest, ParseToSystemTimestamp)
+ TEST_F(TSimpleExternalStateManagerTest, ListFiltersTimestampsAndCachesSchema)
+ {
+     Timestamp_ = New<TExternalStateTimestampSpec>();
+-    Timestamp_->Column = "timestamp";
++    Timestamp_->Column = "event-time";
+     auto manager = MakeManager();
+     auto schema = New<TTableSchema>(std::vector<TColumnSchema>{
+         TColumnSchema("hash", EValueType::Uint64, ESortOrder::Ascending),
+         TColumnSchema("key", EValueType::String, ESortOrder::Ascending),
+-        TColumnSchema("timestamp", EValueType::Int64),
++        TColumnSchema("event-time", EValueType::Int64),
+     });
+     EXPECT_CALL(*Client_, GetNode(NYPath::TYPath("//table/@schema"), _))
+         .WillOnce(testing::Return(MakeFuture(NYson::ConvertToYsonString(schema))));
+-    EXPECT_CALL(*Client_, SelectRows(testing::HasSubstr(",timestamp FROM [//table] ORDER BY "), _))
++    EXPECT_CALL(*Client_, SelectRows("hash,key,`event-time` FROM [//table] ORDER BY hash,key LIMIT {limit}", _))
+         .Times(2)
+         .WillRepeatedly([schema] (const auto&, const auto&) {
+             return MakeFuture(NApi::TSelectRowsResult{
+@@ -423,6 +425,30 @@ TEST_F(TSimpleExternalStateManagerTest, FailedTimestampBindingLeavesKeyUnloaded)
+     EXPECT_THROW_WITH_SUBSTRING(Preload(manager, {key}), "integer");
+ }
+ 
++TEST_F(TSimpleExternalStateManagerTest, ListsKeysWithQuotedColumnNames)
++{
++    auto schema = New<TTableSchema>(std::vector<TColumnSchema>{
++        TColumnSchema("offer-first", EValueType::Uint64, ESortOrder::Ascending),
++        TColumnSchema("part", EValueType::String, ESortOrder::Ascending),
++    });
++    NSimpleExternalState::TOperator table(schema, Client_, "//tmp/index");
++    EXPECT_CALL(*Client_, SelectRows(_, _))
++        .WillOnce([&] (const std::string& query, const NApi::TSelectRowsOptions& options) {
++            EXPECT_NO_THROW(NQueryClient::ParseSource(query, NQueryClient::EParseMode::Query, options.PlaceholderValues));
++            EXPECT_EQ(
++                query,
++                "`offer-first`,part FROM [//tmp/index] "
++                "ORDER BY `offer-first`,part LIMIT {limit}");
++            return MakeFuture(NApi::TSelectRowsResult{
++                .Rowset = NApi::CreateRowset(schema, MakeSharedRange(std::vector<TUnversionedRow>{})),
++            });
++        });
++
++    auto result = WaitFor(table.ListKeys(/*lowerKey*/ {}, /*upperKey*/ {}, /*offsetExclusive*/ {}, 10))
++        .ValueOrThrow();
++    EXPECT_TRUE(result.Keys.empty());
++}
++
+ TEST_F(TSimpleExternalStateManagerTest, GetStateThrowsWithoutPreload)
+ {
+     auto manager = MakeManager();
+@@ -534,6 +560,17 @@ TEST_F(TSimpleExternalStateManagerTest, EraseEvictsCachedState)
+     EXPECT_EQ(LookedUp_[1], std::vector<std::string>{"k1"});
+ }
+ 
++TEST_F(TSimpleExternalStateManagerTest, SyncWithUnchangedStateDoesNotStageRows)
++{
++    auto manager = MakeManager();
++    ExpectLookups(1);
++    Preload(manager, {MakeKey(1ul, "k1")});
++
++    auto transaction = New<TFakeRetryableTransaction>();
++    manager->Sync(transaction);
++    EXPECT_TRUE(transaction->Staged.empty());
++}
++
+ TEST_F(TSimpleExternalStateManagerTest, SyncWithoutPreloadIsNoOp)
+ {
+     auto manager = MakeManager();
+```
+
+---
+
+### Incident Patch 2: `c8516168` (2026-12-11)
+**Commit Message**: YQL-21905: Fix UTF-8 rounding for invalid byte sequences
+
+#### Fix `UTF-8` rounding for invalid byte sequences ✎
+
+- When rounding down, the scan now stops at the first byte that falls outside the valid range for its position, instead of continuing to inspect subsequent bytes of an already-broken sequence.
+- When rounding up and no valid minimum exists within the current byte-length range, the function now emits the minimum of the next-longer byte range rather than immediately falling back to the next valid character after the prefix. It falls back to that only when no longer range exists (i.e., past the 4-byte maximum).
+- Added test coverage for truncated sequences, overlong encodings, invalid prefixes, and the boundary where rounding up exceeds the Unicode range.
+
+<a href="https://nda.ya.ru/t/qa0kX64r7DqvtN"><font size="2">Autodescription by Yandex Code Assistant</font></a>
+commit_hash:e144c8f069218e9a6ac1ee14757fd0f38b12ebd1
+
+**File**: `yql/essentials/public/utf8/utf8.cpp` (modified, +16/-2)
+```diff
+@@ -71,9 +71,14 @@ std::optional<std::string> RoundBadUtf8(size_t range, std::string_view inputStri
+     if (roundDown) {
+         std::optional<size_t> lastNonMin;
+         for (size_t i = 0; i < suffix.size(); ++i) {
+-            if (Utf8Ranges[range].Bytes[i].First < ui8(suffix[i])) {
++            const auto& byteRange = Utf8Ranges[range].Bytes[i];
++            const ui8 curr = ui8(suffix[i]);
++            if (byteRange.First < curr) {
+                 lastNonMin = i;
+             }
++            if (curr < byteRange.First || curr > byteRange.Last) {
++                break;
++            }
          }
-     }
  
--    void CreateCache()
-+    void CreateCache(IMemoryUsageTrackerPtr memoryUsageTracker = nullptr)
-     {
--        Cache_ = New<TPageCache>(Config_, Backend_, Queue_->GetInvoker(), Logger);
-+        Cache_ = New<TPageCache>(Config_, Backend_, Queue_->GetInvoker(), std::move(memoryUsageTracker), Logger);
-         WaitForSync(Cache_->Initialize());
-     }
+         if (!lastNonMin) {
+@@ -105,6 +110,9 @@ std::optional<std::string> RoundBadUtf8(size_t range, std::string_view inputStri
+             if (curr < last) {
+                 lastNonMax = i;
+             }
++            if (!valid) {
++                break;
++            }
+         }
  
-@@ -319,6 +327,51 @@ class TPageCacheTest
- 
- ////////////////////////////////////////////////////////////////////////////////
- 
-+TEST_F(TPageCacheTest, TracksPagesAcrossDevicesAndRetainedReadBuffers)
-+{
-+    auto tracker = New<TTestNodeMemoryTracker>(DeviceSize);
-+    CreateCache(tracker);
-+    auto otherCache = New<TPageCache>(Config_, New<TMockChunkHandler>(DeviceSize), Queue_->GetInvoker(), tracker, Logger);
-+    WaitForSync(otherCache->Initialize());
-+    WaitForSync(otherCache->Write(/*offset*/ 1, MakeData(/*length*/ 1, /*fill*/ 0xAB), /*options*/ {}));
-+    EXPECT_EQ(tracker->GetUsed(), PageSize);
-+
-+    // Keep an unaligned read result alive while its page is evicted.
-+    constexpr i64 ReadSize = 17;
-+    auto result = Read(/*offset*/ 1, ReadSize);
-+    EXPECT_EQ(tracker->GetUsed(), 2 * PageSize + ReadSize);
-+    Read(PageSize, Capacity);
-+    EXPECT_EQ(tracker->GetUsed(), PageSize + Capacity + ReadSize);
-+
-+    WaitForSync(Cache_->Finalize());
-+    Cache_.Reset();
-+    EXPECT_TRUE(WaitUntil([&] { return tracker->GetUsed() == PageSize + ReadSize; }));
-+    WaitForSync(otherCache->Finalize());
-+    otherCache.Reset();
-+    EXPECT_TRUE(WaitUntil([&] { return tracker->GetUsed() == ReadSize; }));
-+    result.Reset();
-+    EXPECT_EQ(tracker->GetUsed(), 0);
-+}
-+
-+TEST_F(TPageCacheTest, TracksBuffersDuringAsyncWriteback)
-+{
-+    auto tracker = New<TTestNodeMemoryTracker>(DeviceSize);
-+    CreateCache(tracker);
-+    Write(/*offset*/ 0, MakeData(2 * PageSize, /*fill*/ 0xAB));
-+    EXPECT_EQ(tracker->GetUsed(), 2 * PageSize);
-+
-+    auto writeBatch = NewPromise<TWriteResponse>();
-+    Backend_->SetWriteBatchResult(writeBatch.ToFuture());
-+    auto flush = Cache_->Flush(/*options*/ {});
-+    EXPECT_TRUE(WaitUntil([&] { return Backend_->GetWriteBatchCallCount() > 0; }));
-+
-+    // Two resident pages, two snapshots, and one merged two-page write.
-+    EXPECT_EQ(tracker->GetUsed(), 6 * PageSize);
-+    writeBatch.Set(TWriteResponse{});
-+    WaitForSync(flush);
-+    EXPECT_EQ(tracker->GetUsed(), 2 * PageSize);
-+}
-+
- // Write then read returns the written bytes (read-your-writes consistency).
- TEST_F(TPageCacheTest, WriteThenReadReturnsWrittenData)
- {
-@@ -629,13 +682,15 @@ TEST_F(TPageCacheTest, FinalizeFlushesDirtyData)
- // A backend write failure during writeback propagates through Flush.
- TEST_F(TPageCacheTest, BackendWriteFailurePropagatesThroughFlush)
- {
--    CreateCache();
-+    auto tracker = New<TTestNodeMemoryTracker>(DeviceSize);
-+    CreateCache(tracker);
- 
-     Write(0, MakeData(PageSize, 0x01));
-     Backend_->SetFailing(true);
- 
-     auto result = WaitFor(Cache_->Flush({}));
-     EXPECT_FALSE(result.IsOK());
-+    EXPECT_EQ(tracker->GetUsed(), PageSize);
- 
-     // Restore the backend so TearDown's Finalize can succeed.
-     Backend_->SetFailing(false);
+         if (valid) {
+@@ -113,7 +121,13 @@ std::optional<std::string> RoundBadUtf8(size_t range, std::string_view inputStri
+                 newSuffix.push_back(Utf8Ranges[range].Bytes[i].First);
+             }
+         } else if (!lastNonMax) {
+-            return NextValidUtf8(prefix);
++            if (range + 1 == Utf8Ranges.size()) {
++                return NextValidUtf8(prefix);
++            }
++            const auto& nextRange = Utf8Ranges[range + 1];
++            for (size_t i = 0; i < nextRange.BytesCount; ++i) {
++                newSuffix.push_back(nextRange.Bytes[i].First);
++            }
+         } else {
+             for (size_t i = 0; i < Utf8Ranges[range].BytesCount; ++i) {
+                 if (i < *lastNonMax) {
 ```
 
-**File**: `yt/yt/server/node/exec_node/environment/porto/volume_cache.cpp` (modified, +1/-0)
+**File**: `yql/essentials/public/utf8/utf8_ut.cpp` (modified, +44/-0)
 ```diff
-@@ -785,6 +785,7 @@ TFuture<IBlockDevicePtr> TNbdVolumeFactory::CreateRWChunkNbdDevice(
-         Bootstrap_->GetNbdServer()->GetInvoker(),
-         std::move(chunkOptions.DataNodeChannel),
-         std::move(chunkOptions.SessionId),
-+        Bootstrap_->GetNodeMemoryUsageTracker()->WithCategory(EMemoryCategory::NbdPageCache),
-         Bootstrap_->GetNbdServer()->GetLogger());
+@@ -33,7 +33,13 @@ Y_UNIT_TEST(RoundingDown) {
+         UNIT_ASSERT_VALUES_EQUAL(*res, out);
+         UNIT_ASSERT(*res <= in);
+     };
++    checkDown("", "");
++    checkDown(std::string_view("\x00", 1), std::string_view("\x00", 1));
+     checkDown("привет", "привет");
++    checkDown("\xc2", "\x7f");
++    checkDown("\xe1", "\xe0\xbf\xbf");
++    checkDown("\xf0", "\xef\xbf\xbf");
++    checkDown("\xf4\x90\x80\x80", "\xf4\x8f\xbf\xbf");
+     checkDown("тест\x80", "тест\x7f");
+     checkDown("привет\xf5", "привет\xf4\x8f\xbf\xbf");
+     checkDown("тест2\xee\x80\x7f", "тест2\xed\x9f\xbf");
+@@ -50,6 +56,10 @@ Y_UNIT_TEST(RoundingUp) {
+     };
  
-     YT_TLOG_DEBUG("Created NBD device");
+     checkUp("", "");
++    checkUp(std::string_view("\x00", 1), std::string_view("\x00", 1));
++    checkUp("\xe0\x80\x80", "\xe0\xa0\x80");
++    checkUp("\xed\xa0\x80", "\xee\x80\x80");
++    checkUp("\xef\xc0", "\xf0\x90\x80\x80");
+     checkUp("привет", "привет");
+     checkUp("а\xf6", "б");
+     checkUp("\xf4\x8f\xbf\xbfа\xf4\x8f\xbf\xbf\xf5", "\xf4\x8f\xbf\xbfб");
+@@ -61,6 +71,40 @@ Y_UNIT_TEST(RoundingUp) {
+     checkUp("ааа\xff", "ааб");
+ }
+ 
++Y_UNIT_TEST(RoundingDownInvalidPrefix) {
++    const auto result = NYql::RoundToNearestValidUtf8("\x80\x81", /*roundDown=*/true);
++    UNIT_ASSERT(result);
++    UNIT_ASSERT_VALUES_EQUAL(*result, "\x7f");
++}
++
++Y_UNIT_TEST(RoundingUpInvalidPrefix) {
++    const auto result = NYql::RoundToNearestValidUtf8(std::string_view("\x80\x00", 2), /*roundDown=*/false);
++    UNIT_ASSERT(result);
++    UNIT_ASSERT_VALUES_EQUAL(*result, "\xc2\x80");
++}
++
++Y_UNIT_TEST(RoundingUpNextRange) {
++    const auto result = NYql::RoundToNearestValidUtf8("\xdf\xc0", /*roundDown=*/false);
++    UNIT_ASSERT(result);
++    UNIT_ASSERT_VALUES_EQUAL(*result, "\xe0\xa0\x80");
++}
++
++Y_UNIT_TEST(RoundingUpNextRangePreservesPrefix) {
++    const auto result = NYql::RoundToNearestValidUtf8(std::string_view("\x00\xdf\xc0", 3), /*roundDown=*/false);
++    UNIT_ASSERT(result);
++    UNIT_ASSERT_VALUES_EQUAL(*result, std::string_view("\x00\xe0\xa0\x80", 4));
++}
++
++Y_UNIT_TEST(RoundingUpPastUnicodeRange) {
++    UNIT_ASSERT(!NYql::RoundToNearestValidUtf8("\xf4\x9f\xbe", /*roundDown=*/false));
++}
++
++Y_UNIT_TEST(RoundingDownInvalidContinuation) {
++    const auto result = NYql::RoundToNearestValidUtf8("\xf0\x28\x81", /*roundDown=*/true);
++    UNIT_ASSERT(result);
++    UNIT_ASSERT_VALUES_EQUAL(*result, "\xef\xbf\xbf");
++}
++
+ Y_UNIT_TEST(NextValid) {
+     auto checkNext = [](std::string_view in, std::string_view out) {
+         auto res = NYql::NextValidUtf8(in);
 ```
 
-**File**: `yt/yt/ytlib/misc/public.h` (modified, +1/-0)
+---
+
+### Incident Patch 3: `e4cca0c3` (2026-12-12)
+**Commit Message**: Build javac classpath jar lazily inside run_javac.py
+
+Split out of PR 17571047 so the lazy classpath manifest generation can be
+reviewed and reverted independently from jar packaging and JAVAC_COLD_C1.
+
+- Remove the unconditional `COLLECT_CLASSPATH` (`writer.py -> bfg.txt`) and
+  `LINK_CLASSPATH` (`make_manifest_from_bf.py -> bfg.jar`) steps from
+  `LINK_JAR` in `build/conf/java.conf`.
+- Extract `write_classpath_jar(mf, entries)` in
+  `build/scripts/make_manifest_from_bf.py` and invoke it lazily inside
+  `build/scripts/run_javac.py` (`--classpath-jar` + `--classpath-entries`)
+  only after checking that `all-java.srclst` is non-empty (so pure-Kotlin
+  modules without Java/KAPT sources skip creating `bfg.txt` and `bfg.jar`).
+- Defer optional helper imports (`javac_daemon_client`, `setup_java_tmpdir`,
+  `build_java_with_error_prone2`) in `run_javac.py` until sources exist.
+- Update `devtools/ya/test/tests/jbuild/test_ya_jbuild/test_maven_export.py`
+  to read the javac classpath from `--classpath-entries` instead of the
+  removed `bfg.txt` step (real `--maven-export` / `.SEM` semantic graph
+  does not use `bfg.txt`).
+- Add `test_run_javac_lazy_classpath_jar` in
+  `build/tests/scripts/c
+
+**File**: `build/conf/java.conf` (modified, +5/-5)
 ```diff
-@@ -57,6 +57,7 @@ DEFINE_ENUM(EMemoryCategory,
-     ((ReadDynamicStore)           (40))
-     ((NbdLayerCache)              (41))
-     ((NbdFileCache)               (42))
-+    ((NbdPageCache)               (43))
- );
+@@ -1456,17 +1456,17 @@ PREPARE_JAR_BUILD=${cwd:BINDIR} ${YMAKE_PYTHON3} ${input:"build/scripts/prepare_
+     ${hide;input:"build/scripts/java_pack_to_file.py"} \
+     ${hide;input:"build/scripts/autotar_gendirs.py"} \
+     ${hide;input:"build/scripts/resolve_java_srcs.py"}
+-COLLECT_CLASSPATH=${WRITER_PY} --file ${BINDIR}/bfg.txt -m --ya-start-command-file ${rootrel:MANAGED_PEERS_CLOSURE} $KT_CLASSPATH_ITEM --ya-end-command-file
+-LINK_CLASSPATH=${YMAKE_PYTHON3} ${input:"build/scripts/make_manifest_from_bf.py"} ${BINDIR}/bfg.txt ${ARCADIA_BUILD_ROOT}/bfg.jar
+-COMPILE_JAVA_SRCLIST=$_JAVAC_RUN_HELPER($_JAVAC_COLD_C1_ARGS $JAVAC_CMD)
++# Generate the javac classpath jar only after the final source list (including KAPT) is known.
++_JAVAC_LINK_ARGS=--classpath-jar ${ARCADIA_BUILD_ROOT}/bfg.jar
++COMPILE_JAVA_SRCLIST=$_JAVAC_RUN_HELPER($_JAVAC_LINK_ARGS $_JAVAC_COLD_C1_ARGS $JAVAC_CMD) \
++    --classpath-entries --ya-start-command-file ${rootrel:MANAGED_PEERS_CLOSURE} $KT_CLASSPATH_ITEM --ya-end-command-file \
++    ${hide;input:"build/scripts/make_manifest_from_bf.py"} ${hide;input:"build/scripts/process_command_files.py"}
+ PACK_JAR=$_PACK_JAR_HELPER($TARGET)
+ LINK_JAR=${hide:JAVA_FAKEID} ${hide;kv:"p JV"} ${hide;kv:"pc light-blue"} ${hide;kv:"show_out"} ${hide;requirements:"cpu:4"} \
+       && $PREPARE_JAR_BUILD \
+       && $_PREPARE_SRC_JAR \
+       && $ALL_KT_COMMANDS \
+-      && $COLLECT_CLASSPATH \
+       && $_GEN_EXTRA_METAINF \
+-      && $LINK_CLASSPATH \
+       && $COMPILE_JAVA_SRCLIST \
+       && $_PACK_STRIPPED_JAR \
+       && $LINK_JAR_RESOURCES \
+```
+
+**File**: `build/scripts/make_manifest_from_bf.py` (modified, +9/-7)
+```diff
+@@ -7,13 +7,9 @@ def prepare_path(path):
+     return ('file:/' + path.lstrip('/')) if os.path.isabs(path) else path
  
- DEFINE_ENUM_UNKNOWN_VALUE(EMemoryCategory, Unrecognized);
+ 
+-def main(args):
+-    bf, mf = args[0], args[1]
+-    if not os.path.exists(os.path.dirname(mf)):
+-        os.makedirs(os.path.dirname(mf))
+-    with open(bf) as f:
+-        class_path = f.read().strip()
+-    class_path = ' '.join(map(prepare_path, class_path.split('\n')))
++def write_classpath_jar(mf, entries):
++    os.makedirs(os.path.dirname(os.path.abspath(mf)), exist_ok=True)
++    class_path = ' '.join(map(prepare_path, entries))
+     with zipfile.ZipFile(mf, 'w') as zf:
+         lines = []
+         while class_path:
+@@ -23,5 +19,11 @@ def main(args):
+             zf.writestr('META-INF/MANIFEST.MF', 'Manifest-Version: 1.0\nClass-Path: \n ' + '\n '.join(lines) + ' \n\n')
+ 
+ 
++def main(args):
++    bf, mf = args[0], args[1]
++    with open(bf) as f:
++        write_classpath_jar(mf, f.read().strip().split('\n'))
++
++
+ if __name__ == '__main__':
+     main(sys.argv[1:])
+```
+
+**File**: `build/scripts/run_javac.py` (modified, +23/-11)
+```diff
+@@ -7,9 +7,6 @@
+ # Explicitly enable local imports
+ # Don't forget to add imported scripts to inputs of the calling command!
+ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+-import build_java_with_error_prone2 as java_error_prone  # noqa: E402
+-import setup_java_tmpdir as java_tmpdir  # noqa: E402
+-import javac_daemon_client as jdc  # noqa: E402
+ 
+ COLD_C1_FLAG = '-J-XX:TieredStopAtLevel=1'
+ 
+@@ -18,6 +15,7 @@ def parse_args(args=None):
+     parser = optparse.OptionParser()
+     parser.disable_interspersed_args()
+     parser.add_option('--sources-list')
++    parser.add_option('--classpath-jar', help='build from trailing --classpath-entries arguments if sources exist')
+     parser.add_option('--cold-c1-max-files', type='int')
+     parser.add_option('--cold-c1-force', default=False, action='store_true')
+     parser.add_option('--error-prone')
+@@ -101,14 +99,6 @@ def cold_jvm_args(cmd, source_count, max_files, force=False):
+ def main():
+     opts, cmd = parse_args()
+ 
+-    if opts.with_setup_java_tmpdir:
+-        cmd = java_tmpdir.fix_tmpdir(cmd)
+-
+-    if opts.error_prone:
+-        cmd = java_error_prone.add_error_prone_to_cmd(
+-            opts.error_prone, cmd, read_cplst_files(opts.error_prone_plugin_cplst)
+-        )
+-
+     with open(opts.sources_list) as f:
+         input_files = f.read().strip().split()
+ 
+@@ -139,11 +129,33 @@ def _remap_friend_paths(arg):
+             sys.stderr.write('No files to compile, javac is not launched.\n')
+ 
+     else:
++        if opts.classpath_jar:
++            from make_manifest_from_bf import write_classpath_jar
++            from process_command_files import iter_args
++
++            # Expand only the classpath response file, not javac's @sources.
++            entries_idx = cmd.index('--classpath-entries')
++            write_classpath_jar(opts.classpath_jar, iter_args(cmd[entries_idx + 1 :]))
++            cmd = cmd[:entries_idx]
++
++        if opts.with_setup_java_tmpdir:
++            from setup_java_tmpdir import fix_tmpdir
++
++            cmd = fix_tmpdir(cmd)
++
++        if opts.error_prone:
++            from build_java_with_error_prone2 import add_error_prone_to_cmd
++
++            cmd = add_error_prone_to_cmd(opts.error_prone, cmd, read_cplst_files(opts.error_prone_plugin_cplst))
++
+         fallback_jvm_args = (
+             []
+             if opts.kotlin
+             else cold_jvm_args(cmd, len(input_files), opts.cold_c1_max_files, force=opts.cold_c1_force)
+         )
++
++        import javac_daemon_client as jdc
++
+         # cmd[0] is either the javac binary (plain javac) or the java binary (kotlin).
+         if jdc.is_enabled() and not opts.error_prone:
+             if opts.kotlin:
 ```
 
 #### Recent Merged Pull Requests:
@@ -1676,31 +1723,43 @@ commit_hash:54184c408284574f91b0247219dbc9757b00c353
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. YT-29193: Avoid overflow when sampling stores for building compression dictionar
+## X. YTFLOW: Fix external state key listing and skip empty writes
 
 **RULE**:
-When implementing operations in `yt/yt/server/node/tablet_node/compression_dictionary_builder.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `yt/yt/flow/library/cpp/common/external_state_manager.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dcf64dc2`: YT-29193: Avoid overflow when sampling stores for building compression dictionary. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `134e85d2`: YTFLOW: Fix external state key listing and skip empty writes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/yt/server/node/tablet_node/compression_dictionary_builder.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/yt/flow/library/cpp/common/external_state_manager.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-        i64 randomNumber = RandomNumber<ui64>(StoreWeights_.back());
+    auto keyColumns = FormatSelectColumnNames(keySchema->Columns());
+    auto selectedColumns = keyColumns;
+        if (!selectedColumns.empty()) {
+            selectedColumns += ',';
+        }
+        selectedColumns += NQueryClient::NAst::FormatId(timeFilter->Column);
+        selectedColumns,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-        int randomNumber = RandomNumber<ui32>(StoreWeights_.back());
+    auto columns = keySchema->GetColumnNames();
+    for (auto& name : columns) {
+        name = NQueryClient::NAst::FormatId(name);
+    }
+    auto keyColumns = JoinSeq(",", columns);
+        columns.push_back(NQueryClient::NAst::FormatId(timeFilter->Column));
+        JoinSeq(",", columns),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dcf64dc2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `134e85d2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

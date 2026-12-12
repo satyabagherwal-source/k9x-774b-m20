@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-DBI3",
-    "timestamp": "2026-12-10T07:23:30.555Z",
-    "repository": "Tencent-TDS/KuiklyUI",
-    "learningId": "learn-github-tencent-tds-kuiklyui",
-    "contentHash": "3c45143eddf9fb4e89aa225be968a6a6d8c8f314d20e761c811d6f75c980db72",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-DE6T",
-    "timestamp": "2026-12-10T07:23:34.037Z",
-    "repository": "aws/aws-cdk",
-    "learningId": "learn-github-aws-aws-cdk",
-    "contentHash": "e99292341ffe7a772a573058b2af07e040b37e87a8c7c632985119f251f6bc76",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-Q34K",
-    "timestamp": "2026-12-10T07:33:26.228Z",
-    "repository": "google-bert/bert-base-uncased",
-    "learningId": "learn-huggingface-google-bert-bert-base-uncased",
-    "contentHash": "f80f3f985967762899cb0f5b90d7e6566121a2b584306e4ec3951f2ce11b97bc",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-Q4OM",
-    "timestamp": "2026-12-10T07:33:28.246Z",
-    "repository": "tokio-rs/tokio",
-    "learningId": "learn-github-tokio-rs-tokio",
-    "contentHash": "1fb2be7d3634a89a95bd206950ab39dbc29f27b826a340d6228f12b220b0c008",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-2D4X",
     "timestamp": "2026-12-10T07:42:59.073Z",
     "repository": "BAAI/bge-m3",
@@ -7490,6 +7430,66 @@
     "repository": "amir1376/ab-download-manager",
     "learningId": "learn-github-amir1376-ab-download-manager",
     "contentHash": "ef73c4b6c5d4639211138a1f09d7c13273d264523b3878080624f50c4af97395",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-NG1K",
+    "timestamp": "2026-12-12T07:06:43.832Z",
+    "repository": "argmaxinc/whisperkit-coreml",
+    "learningId": "learn-huggingface-argmaxinc-whisperkit-coreml",
+    "contentHash": "59d0650c2a03e7bda5c0bb6d26c245adcb62e4bc2e42d2469adbec51fbfc6b83",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-NL0Y",
+    "timestamp": "2026-12-12T07:06:50.290Z",
+    "repository": "InsertKoinIO/koin",
+    "learningId": "learn-github-insertkoinio-koin",
+    "contentHash": "67d0c199ab7448984ccf32bb336ea5aa315907e532cde708e7c6bd77a3ebe23b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-NNZP",
+    "timestamp": "2026-12-12T07:06:54.133Z",
+    "repository": "argoproj/argo-workflows",
+    "learningId": "learn-github-argoproj-argo-workflows",
+    "contentHash": "ff1ebdac62eeb8408394a46d79bd9d12c06972299bcee0f23fe9c4e17f21c45f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-NTC4",
+    "timestamp": "2026-12-12T07:07:01.060Z",
+    "repository": "ytsaurus/ytsaurus",
+    "learningId": "learn-github-ytsaurus-ytsaurus",
+    "contentHash": "85a615dd28612a84ad1ae5e01988faaf26c2f0c614e13717969f5a9044004be3",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

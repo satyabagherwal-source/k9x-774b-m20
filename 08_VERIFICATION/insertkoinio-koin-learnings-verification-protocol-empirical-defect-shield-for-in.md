@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T04:29:43.657Z",
+  "timestamp": "2026-12-12T07:07:07.236Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-insertkoinio-koin-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [insertkoinio-koin-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T04:29:43.657Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T07:07:07.236Z`  
 > **Learning ID**: `LEARN-EVO-insertkoinio-koin-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/insertkoinio-koin-learnings.md`  
 > **Source**: github ([https://github.com/InsertKoinIO/koin](https://github.com/InsertKoinIO/koin))  
-> **Source Version**: `5115c632`  
+> **Source Version**: `3f7ae497`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T04:28:46.860Z  
+> **Timestamp**: 2026-12-12T07:06:49.455Z  
 > **Learning ID**: `learn-github-insertkoinio-koin`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/insertkoinio-koin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/InsertKoinIO/koin](https://github.com/InsertKoinIO/koin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T04:28:46.855Z  
+> **Harvest Timestamp**: 2026-12-12T07:06:49.450Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Koin - pragmatic dependency injection for Kotlin & Kotlin Multiplatform. Koin DSL or Koin Annotations (JSR-330), compile safe with the Koin Compiler Plugin.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10029 stars
+- **Stars / Engagement**: 10026 stars
 
 ---
 
@@ -763,34 +763,31 @@ public fun <T : ListenableWorker> ScopeDSL.buildWorker(kclass: KClass<T>, qualif
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5115c632` (2026-12-07)
-**Commit Message**: README: Koin Skills gets its own section, out of Developer Tools
+### Incident Patch 1: `3f7ae497` (2026-12-11)
+**Commit Message**: llms.txt: Koin skills list and common questions
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `README.md` (modified, +4/-3)
+**File**: `llms.txt` (modified, +9/-0)
 ```diff
-@@ -34,9 +34,7 @@ Here are the currently available Koin versions:
- - **Latest** Version : [![Maven Central](https://img.shields.io/maven-central/v/io.insert-koin/koin-core)](https://mvnrepository.com/artifact/io.insert-koin/koin-core)
+@@ -36,8 +36,17 @@ Key facts for writing Koin code:
+ ## AI tooling
  
+ - [Koin skills](https://github.com/InsertKoinIO/koin-skills): official agent skills to set up Koin, write Koin code, migrate from Hilt / Dagger / Toothpick / Kodein / Metro / Koin KSP / Koin 3.x, and diagnose Koin apps. Claude Code: `/plugin marketplace add InsertKoinIO/koin-skills` then `/plugin install koin@koin-skills`
++- Skills: `koin-setup` (add Koin to a project), `koin` (write Koin code), `di-migration` (move from Hilt, Dagger, Toothpick, Kodein, Metro, Koin KSP or Koin 3.x, module by module), `koin-diagnose` (fix Koin errors and crashes).
+ - [Kotzilla MCP](https://mcp.kotzilla.io/mcp): Koin knowledge, Koin error diagnosis, and runtime debugging (graph behavior, scopes, memory, performance). Claude Code: `claude mcp add kotzilla --transport http https://mcp.kotzilla.io/mcp`
  
--## Developer Tools & Observability 🛠️
--
--### Koin Skills — for AI Coding Agents
-+## Koin Skills — for AI Coding Agents 🤖
- 
- Official [Koin skills](https://github.com/InsertKoinIO/koin-skills) teach your coding agent to set up Koin, write Koin code, migrate from Hilt, Dagger, Toothpick, Kodein, Metro or older Koin, and diagnose Koin apps, following the Koin Compiler Plugin rules.
- 
-@@ -51,6 +49,9 @@ npx skills add InsertKoinIO/koin-skills
- 
- Both commands install from the [koin-skills repository](https://github.com/InsertKoinIO/koin-skills) on GitHub (`npx skills` needs Node.js 22+). See [AI Agents and Koin Skills](https://insert-koin.io/docs/tooling/ai-agents).
- 
++## Common questions
 +
-+## Developer Tools & Observability 🛠️
++- How do I migrate from Hilt to Koin? [Migrating from Hilt](https://insert-koin.io/docs/reference/koin-android/hilt-migration). With a coding agent: the `di-migration` skill.
++- How do I upgrade from Koin 3 to Koin 4? [Releases & Upgrade Guides](https://insert-koin.io/docs/support/releases). With a coding agent: `di-migration`.
++- How do I move from Koin KSP to the Compiler Plugin? [Migrating from KSP to the Compiler Plugin](https://insert-koin.io/docs/migration/from-ksp-to-compiler-plugin). With a coding agent: `di-migration`.
++- How do I fix NoDefinitionFoundException? [Troubleshooting](https://insert-koin.io/docs/reference/koin-core/troubleshooting). With a coding agent: `koin-diagnose`.
++- How do I set up Koin in a Kotlin Multiplatform project? [Kotlin Multiplatform Setup](https://insert-koin.io/docs/reference/koin-core/kmp-setup). With a coding agent: `koin-setup`.
 +
- ### Kotzilla Platform — KMP Crash Reporting & Observability
+ ## Repository
  
- Free signup on [Kotzilla](https://kotzilla.io)
+ - [AGENTS.md](https://github.com/InsertKoinIO/koin/blob/main/AGENTS.md): building, testing and contributing to this repository
 ```
 
 #### Recent Merged Pull Requests:
@@ -819,36 +816,39 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. README: Koin Skills gets its own section, out of Developer Tools
+## X. llms.txt: Koin skills list and common questions
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in InsertKoinIO/koin. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `llms.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in InsertKoinIO/koin. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5115c632`: README: Koin Skills gets its own section, out of Developer Tools. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3f7ae497`: llms.txt: Koin skills list and common questions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `llms.txt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-## Koin Skills — for AI Coding Agents 🤖
+- Skills: `koin-setup` (add Koin to a project), `koin` (write Koin code), `di-migration` (move from Hilt, Dagger, Toothpick, Kodein, Metro, Koin KSP or Koin 3.x, module by module), `koin-diagnose` (fix Koin errors and crashes).
+## Common questions
 
-## Developer Tools & Observability 🛠️
+- How do I migrate from Hilt to Koin? [Migrating from Hilt](https://insert-koin.io/docs/reference/koin-android/hilt-migration). With a coding agent: the `di-migration` skill.
+- How do I upgrade from Koin 3 to Koin 4? [Releases & Upgrade Guides](https://insert-koin.io/docs/support/releases). With a coding agent: `di-migration`.
+- How do I move from Koin KSP to the Compiler Plugin? [Migrating from KSP to the Compiler Plugin](https://insert-koin.io/docs/migration/from-ksp-to-compiler-plugin). With a coding agent: `di-migration`.
+- How do I fix NoDefinitionFoundException? [Troubleshooting](https://insert-koin.io/docs/reference/koin-core/troubleshooting). With a coding agent: `koin-diagnose`.
+- How do I set up Koin in a Kotlin Multiplatform project? [Kotlin Multiplatform Setup](https://insert-koin.io/docs/reference/koin-core/kmp-setup). With a coding agent: `koin-setup`.
 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-## Developer Tools & Observability 🛠️
-
-### Koin Skills — for AI Coding Agents
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5115c632` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3f7ae497` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

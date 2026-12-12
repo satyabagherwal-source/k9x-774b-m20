@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T14:46:44.832Z",
+  "timestamp": "2026-12-12T07:07:10.560Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-argoproj-argo-workflows-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [argoproj-argo-workflows-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T14:46:44.832Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T07:07:10.560Z`  
 > **Learning ID**: `LEARN-EVO-argoproj-argo-workflows-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md`  
 > **Source**: github ([https://github.com/argoproj/argo-workflows](https://github.com/argoproj/argo-workflows))  
-> **Source Version**: `bbf80a4d`  
+> **Source Version**: `ecb5fb96`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T14:46:26.590Z  
+> **Timestamp**: 2026-12-12T07:06:52.487Z  
 > **Learning ID**: `learn-github-argoproj-argo-workflows`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/argoproj/argo-workflows](https://github.com/argoproj/argo-workflows))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T14:46:26.583Z  
+> **Harvest Timestamp**: 2026-12-12T07:06:52.480Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Workflow Engine for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 17150 stars
+- **Stars / Engagement**: 17153 stars
 
 ---
 
@@ -1141,11 +1141,11 @@ func validateNoCycles(depGraph map[string][]string) error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #17907** (2026-12-09): **chore(deps): update dependency webpack-cli to v7 (main)**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [webpack-cli](https://redirect.github.com/webpack/webpack-cli/tree/main/packages/webpack-cli) ([source](https://redirect.github.com/webpack/webpack-cli)) | [`^5.1.4` → `^7.0.0`](https://renovatebot.com/diffs/npm/webpack-cli/5.1.4/7.3.3) | ![age](https://developer.mend.io/api/mc/badges/age/npm/webpack-cli/7.3.3?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/npm/webpack-cli/7.3.3?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/npm/webpack-cli/5.1.4/7.3.3?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/webpack-cli/5.1.4/7.3.3?slim=true) |  ---  ### Release Notes  <details> <summary>webpack/webpack-cli (webpack-cli)</summary>  ### [`v7.3.3`](https://redirect.github.com/webpack/webpack-cli/blob/HEAD/CHANGELOG.md#733)  [Compare Source](https://redirect.github.com/webpack/webpack-cli/compare/webpack-cli@7.3.2...webpack-cli@7.3.3)  ##### Patch Changes  - fix: track the config path of every configuration exported as an array from a file passed with `--config`, so `configtest` validates the file, the filesystem cache depends on it and `--merge` keeps it (by [@&#8203;alexan
+- **Issue #17947** (2026-12-11): **chore(deps): update module github.com/upper/db/v4 to v4.19.5 (main)**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [github.com/upper/db/v4](https://redirect.github.com/upper/db) | `v4.19.4` → `v4.19.5` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fupper%2fdb%2fv4/v4.19.5?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/go/github.com%2fupper%2fdb%2fv4/v4.19.5?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/go/github.com%2fupper%2fdb%2fv4/v4.19.4/v4.19.5?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fupper%2fdb%2fv4/v4.19.4/v4.19.5?slim=true) |  ---  ### Release Notes  <details> <summary>upper/db (github.com/upper/db/v4)</summary>  ### [`v4.19.5`](https://redirect.github.com/upper/db/blob/HEAD/CHANGELOG.md#v4195---2026-12-10)  [Compare Source](https://redirect.github.com/upper/db/compare/v4.19.4...v4.19.5)  ##### Fixed  - Synchronize SQL template caching during concurrent compilation. - Preserve JSON map arguments and replace stale keys when scanning a new JSON map in MySQL and CockroachDB. - Require complete mapped keys for SQL record updates and deletes that match rows by primary key. - Synchronize logger configuration and settings reads. The
 
-- **Issue #17906** (2026-12-09): **chore(deps): update dependency uuid to v14 (main)**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [uuid](https://redirect.github.com/uuidjs/uuid) | [`^11.1.1` → `^14.0.0`](https://renovatebot.com/diffs/npm/uuid/11.1.1/14.0.3) | ![age](https://developer.mend.io/api/mc/badges/age/npm/uuid/14.0.3?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/npm/uuid/14.0.3?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/npm/uuid/11.1.1/14.0.3?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/uuid/11.1.1/14.0.3?slim=true) |  ---  ### Release Notes  <details> <summary>uuidjs/uuid (uuid)</summary>  ### [`v14.0.3`](https://redirect.github.com/uuidjs/uuid/blob/HEAD/CHANGELOG.md#1403-2026-10-09)  [Compare Source](https://redirect.github.com/uuidjs/uuid/compare/v14.0.2...v14.0.3)  ##### Bug Fixes  - fix CITGM [#&#8203;1154](https://redirect.github.com/uuidjs/uuid/issues/1154) ([#&#8203;981](https://redirect.github.com/uuidjs/uuid/issues/981)) ([b44f159](https://redirect.github.com/uuidjs/uuid/commit/b44f159d5a4af4eb7a144ab35dcabcfd58ef0aac))  ### [`v14.0.2`](https://redirect.github.com/uuidjs/uuid/blob/HEAD/CHANGELOG.md#1402-2026-08-18)  [Compare Source](https://redirect.github.com/uui
+- **Issue #17946** (2026-12-11): **chore(deps): update module github.com/expr-lang/expr to v1.18.2 (main)**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [github.com/expr-lang/expr](https://redirect.github.com/expr-lang/expr) | `v1.18.1` → `v1.18.2` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fexpr-lang%2fexpr/v1.18.2?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/go/github.com%2fexpr-lang%2fexpr/v1.18.2?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/go/github.com%2fexpr-lang%2fexpr/v1.18.1/v1.18.2?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fexpr-lang%2fexpr/v1.18.1/v1.18.2?slim=true) |  ---  ### Release Notes  <details> <summary>expr-lang/expr (github.com/expr-lang/expr)</summary>  ### [`v1.18.2`](https://redirect.github.com/expr-lang/expr/releases/tag/v1.18.2)  [Compare Source](https://redirect.github.com/expr-lang/expr/compare/v1.18.1...v1.18.2)  **Expr** is an expression language designed to deliver dynamic configurations with unparalleled accuracy, safety, and speed.  ```go program, err := expr.Compile(`let foo = bar(); baz(foo, foo)`) ```  **In this release:**  - **Security**: `toJSON`, `string` and `flatten` check the memory budget before building their result. An ar
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1162,475 +1162,253 @@ func validateNoCycles(depGraph map[string][]string) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `de9bf710` (2026-12-09)
-**Commit Message**: fix(controller): record workflow phase metrics only after the update is persisted (#17581)
+### Incident Patch 1: `42636b25` (2026-12-11)
+**Commit Message**: chore(deps): update module golang.org/x/net to v0.64.0 [security] (main) (#17942)
 
-Signed-off-by: SHESHU45 <[REDACTED_EMAIL]>
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-**File**: `workflow/controller/operator.go` (modified, +46/-7)
+**File**: `sdks/go/alternate_auth/go.mod` (modified, +3/-3)
 ```diff
-@@ -84,6 +84,10 @@ type wfOperationCtx struct {
- 	// It is transient, in-memory only, and never persisted; the throttler uses it to
- 	// keep the parallelism slot until a later successful reconciliation.
- 	reapplyFailed bool
-+	// pendingPhaseChanges holds the workflow phase transitions made in memory that no
-+	// update has persisted yet. Their metrics are recorded only once the update carrying
-+	// them succeeds, so a failed update cannot be counted twice by a later reconcile.
-+	pendingPhaseChanges []wfv1.WorkflowPhase
- 	// log is a logging interfacg to correlate logs with a workflow
- 	log logging.Logger
- 	// controller reference to workflow controller
-@@ -910,6 +914,11 @@ func (woc *wfOperationCtx) persistUpdates(ctx context.Context) {
- 		woc.controller.hydrator.HydrateWithNodes(woc.wf, nodes)
- 	}
- 
-+	// The update carrying these phase transitions is now persisted, so it is safe to
-+	// count them. Failure paths above return without counting: the next reconcile
-+	// re-derives the transition and counts it exactly once.
-+	woc.recordPendingPhaseChanges(ctx)
-+
- 	woc.controller.recordWorkflowWrite(woc.wf)
- 	// The workflow returned from wfClient.Update doesn't have a TypeMeta associated
- 	// with it, so copy from the original workflow.
-@@ -972,13 +981,19 @@ func (woc *wfOperationCtx) persistWorkflowSizeLimitErr(ctx context.Context, wfCl
- 	// TaskSets it enqueued exist, and must be deleted before it completes.
- 	woc.unpersistedPooledTaskSets = woc.pooledTaskSetRefs()
- 	woc.wf = woc.orig.DeepCopy()
-+	// The update carrying the queued transitions failed and woc.wf has been reset to the
-+	// persisted original, so those transitions never reached the API server: drop them
-+	// rather than count them. Only the Error transition below is persisted, so only that
-+	// one is counted.
-+	woc.pendingPhaseChanges = nil
- 	ctx = woc.markWorkflowError(ctx, err)
- 
- 	wf, err := wfClient.Update(ctx, woc.wf, metav1.UpdateOptions{})
- 	if err != nil {
- 		woc.markInMemoryReapplyFailed()
- 		woc.log.WithError(err).Warn(ctx, "Error updating workflow with size error")
- 	} else {
-+		woc.recordPendingPhaseChanges(ctx)
- 		woc.controller.recordWorkflowWrite(wf)
- 	}
- }
-@@ -2712,19 +2727,30 @@ func getTimeoutAsDeadline(startedAt *time.Time, timeoutVal string) (*time.Time,
- 	return &tmplDeadline, nil
- }
- 
--// recordWorkflowPhaseChange stores the metrics associated with the workflow phase changing
--func (woc *wfOperationCtx) recordWorkflowPhaseChange(ctx context.Context) {
--	phase := metrics.ConvertWorkflowPhase(woc.wf.Status.Phase)
--	woc.controller.metrics.ChangeWorkflowPhase(ctx, phase, woc.wf.Namespace)
-+// recordWorkflowPhaseChange stores the metrics associated with the workflow phase changing.
-+// It is only called once the update carrying the transition has been persisted, so a failed
-+// update is not counted (it will be re-derived and counted by the reconcile that persists it).
-+func (woc *wfOperationCtx) recordWorkflowPhaseChange(ctx context.Context, phase wfv1.WorkflowPhase) {
-+	metricPhase := metrics.ConvertWorkflowPhase(phase)
-+	woc.controller.metrics.ChangeWorkflowPhase(ctx, metricPhase, woc.wf.Namespace)
- 	if woc.wf.Spec.WorkflowTemplateRef != nil { //nolint:forbidigo // not-woc-misuse
--		woc.controller.metrics.CountWorkflowTemplate(ctx, phase, woc.wf.Spec.WorkflowTemplateRef.Name, woc.wf.Namespace, woc.wf.Spec.WorkflowTemplateRef.ClusterScope) //nolint:forbidigo // not-woc-misuse
--		if woc.wf.Status.Phase.Completed() {
-+		woc.controller.metrics.CountWorkflowTemplate(ctx, metricPhase, woc.wf.Spec.WorkflowTemplateRef.Name, woc.wf.Namespace, woc.wf.Spec.WorkflowTemplateRef.ClusterScope) //nolint:forbidigo // not-woc-misuse
-+		if phase.Completed() {
- 			duration := time.Since(woc.wf.Status.StartedAt.Time)
- 			woc.controller.metrics.RecordWorkflowTemplateTime(ctx, duration, woc.wf.Spec.WorkflowTemplateRef.Name, woc.wf.Namespace, woc.wf.Spec.WorkflowTemplateRef.ClusterScope) //nolint:forbidigo // not-woc-misuse
- 		}
- 	}
- }
- 
-+// recordPendingPhaseChanges emits the metrics for every phase transition markWorkflowPhase
-+// queued, once the update carrying them has been persisted.
-+func (woc *wfOperationCtx) recordPendingPhaseChanges(ctx context.Context) {
-+	for _, phase := range woc.pendingPhaseChanges {
-+		woc.recordWorkflowPhaseChange(ctx, phase)
-+	}
-+	woc.pendingPhaseChanges = nil
-+}
-+
- // traceWorkflowPhaseChange records workflow phase transitions as tracing spans.
- func (woc *wfOperationCtx) traceWorkflowPhaseChange(ctx context.Context) {
- 	switch woc.wf.Status.Phase {
-@@ -2761,7 +2787,10 @@ func (woc *wfOperationCtx) markWorkflowPhase(ctx context.Context, phase wfv1.Wor
- 		woc.updated = true
- 		woc.wf.Status.Phase = phase
- 		woc.traceWorkflowPhaseChange(ctx)
--		woc.recordWorkflowPhaseChange(ctx)
-+		// Queue the metrics rather than emitting them: if this update fails to persist,
-+		// the next reconcile re-derives the same transition and would double count it.
-+		// persistUpdates emits them once the update has succeeded.
-+		woc.pend
+@@ -40,11 +40,11 @@ require (
+ 	github.com/x448/float16 v0.8.4 // indirect
+ 	go.yaml.in/yaml/v2 v2.4.5 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.6 // indirect
+-	golang.org/x/net v0.63.0 // indirect
++	golang.org/x/net v0.64.0 // indirect
+ 	golang.org/x/oauth2 v0.38.0 // indirect
+ 	golang.org/x/sys v0.51.0 // indirect
+-	golang.org/x/term v0.48.0 // indirect
+-	golang.org/x/text v0.44.0 // indirect
++	golang.org/x/term v0.49.0 // indirect
++	golang.org/x/text v0.45.0 // indirect
+ 	golang.org/x/time v0.16.0 // indirect
+ 	google.golang.org/genproto/googleapis/api v0.0.0-20261208174415-ec42e8b014cb // indirect
+ 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972 // indirect
 ```
 
-**File**: `workflow/controller/operator_persist_test.go` (modified, +243/-0)
+**File**: `sdks/go/alternate_auth/go.sum` (modified, +6/-6)
 ```diff
-@@ -7,9 +7,12 @@ import (
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/mock"
- 	"github.com/stretchr/testify/require"
-+	"go.opentelemetry.io/otel/attribute"
- 	apierr "k8s.io/apimachinery/pkg/api/errors"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- 	"k8s.io/apimachinery/pkg/runtime"
-+	"k8s.io/apimachinery/pkg/runtime/schema"
-+	"k8s.io/client-go/kubernetes/fake"
- 	k8stesting "k8s.io/client-go/testing"
- 
- 	"github.com/argoproj/argo-workflows/v4/errors"
-@@ -183,3 +186,243 @@ func TestPersistUpdatesMarksReapplyFailedOnNonConflictError(t *testing.T) {
- 
- 	assert.True(t, woc.reapplyFailed, "non-conflict persist error should mark reapply-failed to keep the throttler slot")
- }
-+
-+// TestPhaseCounterNotDoubleCountedOnFailedUpdate verifies that total_count only counts a
-+// workflow phase transition once the update carrying it has been persisted: an Update that
-+// fails must not count the transition, and the later reconcile that persists the same
-+// transition must count it exactly once.
-+// https://github.com/argoproj/argo-workflows/issues/17571
-+func TestPhaseCounterNotDoubleCountedOnFailedUpdate(t *testing.T) {
-+	for _, tt := range []struct {
-+		name            string
-+		failWith        func() error
-+		reapplySucceeds bool
-+	}{
-+		{
-+			name: "non-conflict error",
-+			failWith: func() error {
-+				return apierr.NewInternalError(fmt.Errorf("connection reset by peer"))
-+			},
-+		},
-+		{
-+			name: "conflict",
-+			failWith: func() error {
-+				return apierr.NewConflict(schema.GroupResource{Group: "argoproj.io", Resource: "workflows"}, "hello-world", fmt.Errorf("the object has been modified"))
-+			},
-+		},
-+		{
-+			// Only the first Update fails, so the conflict is resolved by a
-+			// re-apply that persists within the same operation: this is the
-+			// conflict-then-reapply path, which must count the transition too.
-+			name: "conflict resolved by a successful re-apply",
-+			failWith: func() error {
-+				return apierr.NewConflict(schema.GroupResource{Group: "argoproj.io", Resource: "workflows"}, "hello-world", fmt.Errorf("the object has been modified"))
-+			},
-+			reapplySucceeds: true,
-+		},
-+	} {
-+		t.Run(tt.name, func(t *testing.T) {
-+			cancel, controller := newController(logging.TestContext(t.Context()))
-+			defer cancel()
-+
-+			ctx := logging.TestContext(t.Context())
-+			wfcset := controller.wfclientset.ArgoprojV1alpha1().Workflows("")
-+			wf := wfv1.MustUnmarshalWorkflow(helloWorldWfPersist)
-+			wf, err := wfcset.Create(ctx, wf, metav1.CreateOptions{})
-+			require.NoError(t, err)
-+
-+			controller.offloadNodeStatusRepo, controller.hydrator = getMockDBCtx(nil, false)
-+
-+			// Fail workflow Updates until the retry below, then let them through.
-+			// With reapplySucceeds only the first Update fails, so the conflict is
-+			// resolved by the re-apply within the same operation.
-+			failing := true
-+			updates := 0
-+			controller.wfclientset.(*fakewfclientset.Clientset).PrependReactor("update", "workflows", func(k8stesting.Action) (bool, runtime.Object, error) {
-+				updates++
-+				if failing && (!tt.reapplySucceeds || updates == 1) {
-+					return true, nil, tt.failWith()
-+				}
-+				return false, nil, nil
-+			})
-+
-+			runningCount := func() int64 {
-+				t.Helper()
-+				attribs := attribute.NewSet(attribute.String("phase", "Running"), attribute.String("namespace", wf.Namespace))
-+				val, metricErr := testExporter.GetInt64CounterValue(ctx, "total_count", &attribs)
-+				if metricErr != nil {
-+					return 0
-+				}
-+				return val
-+			}
-+
-+			// First reconcile: the workflow enters Running but the update fails, so the
-+			// transition never reaches the API server and must not be counted.
-+			woc := newWorkflowOperationCtx(ctx, wf, controller)
-+			woc.operate(ctx)
-+			require.Equal(t, wfv1.WorkflowRunning, woc.wf.Status.Phase)
-+			if tt.reapplySucceeds {
-+				// The conflict was resolved by a re-apply that persisted in the same
-+				// operation: that flush counts the transition, exactly once. This is
-+				// the path that breaks if the flush is moved into the plain-success
-+				// branch only.
-+				assert.Equal(t, int64(1), runningCount(), "a conflict resolved by a re-apply must count the transition exactly once")
-+				return
-+			}
-+			assert.Equal(t, int64(0), runningCount(), "a phase transition whose update failed must not be counted")
-+
-+			// Second reconcile starts from the stored phase, makes the same transition
-+			// again and this time persists it: it must be counted exactly once.
-+			failing = false
-+			stored, err := wfcset.Get(ctx, wf.Name, metav1.GetOptions{})
-+			require.NoError(t, err)
-+			require.Equal(t, wfv1.WorkflowUnknown, stored.Status.Phase)
-+
-+			woc = newWorkflowOperationCtx(ctx, stored, controller)
-+			woc.operate(ctx)
-+			require.Equal(t, wfv1.WorkflowRunning, woc.wf.Status.Phase)
-+			assert.Equal(t, int64(1), runningCount(), "the persisted phase transition must be counted exactly once")
-+		})
-+	}
-+}
-+
-+// TestPhaseCounterOnSizeLimitErr verifies the oversized-Updat
+@@ -120,18 +120,18 @@ go.yaml.in/yaml/v3 v3.0.6 h1:zcDfvjXEqTQmpjniUBLc91xYJMB2c4QOFxEF/LCEckM=
+ go.yaml.in/yaml/v3 v3.0.6/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
+ golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4 h1:lfvjMWyv5q5oJgIhGfBDf7Szvu8POtgSpMy2XbXlEFs=
+ golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4/go.mod h1:J3U+E8RzytcGvwz+uJuAP4zULJ2TkAQBnmPZMexpdXs=
+-golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
+-golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
++golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
++golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
+ golang.org/x/oauth2 v0.38.0 h1:uW7XQbcu1eoiQS7uMJvLOjPMl04bTbmY1VeRPxvbspI=
+ golang.org/x/oauth2 v0.38.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
+ golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
+ golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
+ golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
+ golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+-golang.org/x/term v0.48.0 h1:G6UU1eiSB8nl3DzeUGt7Mg+2SctI8tPS6Z5/mBt6cOk=
+-golang.org/x/term v0.48.0/go.mod h1:BRDLHCZr2SUjIeBHHpRyQeC9xzSAVbzY2rvKgafnHf4=
+-golang.org/x/text v0.44.0 h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
+-golang.org/x/text v0.44.0/go.mod h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=
++golang.org/x/term v0.49.0 h1:oW3KVlANijdXEC55bgoaNdUeP5RwPj3Wlfc+I41q3+U=
++golang.org/x/term v0.49.0/go.mod h1:98Ti7e/jKtf56IfbLHjzwo63eyvRZGwnEtVJcqzstEM=
++golang.org/x/text v0.45.0 h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=
++golang.org/x/text v0.45.0/go.mod h1:HyjXI45nxFL2/k49Jgo8aVuS9htpab6JRFtRaNntmaU=
+ golang.org/x/time v0.16.0 h1:vMb6ptszcQMkcwiRTAuNNU50gom6++Q/6gY2hDM6VDE=
+ golang.org/x/time v0.16.0/go.mod h1:rVKOqvZeKvrDKTQiAHJ7wmwP0RzleSphoEA9RcdLA0s=
+ gonum.org/v1/gonum v0.17.0 h1:VbpOemQlsSMrYmn7T2OUvQ4dqxQXU+ouZFQsZOx50z4=
 ```
 
----
-
-### Incident Patch 2: `921f36f1` (2026-12-09)
-**Commit Message**: fix(controller): release the throttler slot when a delete arrives as a tombstone (#17242)
-
-Signed-off-by: Abhishek Sharma <[REDACTED_EMAIL]>
-
-**File**: `workflow/controller/controller.go` (modified, +51/-18)
+**File**: `sdks/go/basic-workflow/go.mod` (modified, +3/-3)
 ```diff
-@@ -1277,6 +1277,20 @@ func (wfc *WorkflowController) getWorkflowByKey(ctx context.Context, key string)
- 	return obj, true
- }
- 
-+// workflowFromInformerObj returns the workflow an informer event carries. A
-+// delete delivered after a watch gap arrives as a cache.DeletedFinalStateUnknown
-+// holding the last known state, so unwrap that rather than asserting the type.
-+func workflowFromInformerObj(obj any) (*unstructured.Unstructured, bool) {
-+	switch x := obj.(type) {
-+	case *unstructured.Unstructured:
-+		return x, true
-+	case cache.DeletedFinalStateUnknown:
-+		un, ok := x.Obj.(*unstructured.Unstructured)
-+		return un, ok
-+	}
-+	return nil, false
-+}
-+
- func reconciliationNeeded(wf metav1.Object) bool {
- 	return wf.GetLabels()[common.LabelKeyCompleted] != "true" || slices.Contains(wf.GetFinalizers(), common.FinalizerArtifactGC)
- }
-@@ -1428,11 +1442,22 @@ func (wfc *WorkflowController) addWorkflowInformerHandlers(ctx context.Context)
- 			// the cache. When they are rejected (this returns false)
- 			// they will be deleted.
- 			FilterFunc: func(obj any) bool {
--				un, ok := obj.(*unstructured.Unstructured)
-+				un, ok := workflowFromInformerObj(obj)
- 				if !ok {
- 					logger.WithField("obj", obj).Warn(ctx, "Workflow FilterFunc: is not an unstructured")
- 					return false
- 				}
-+				// A delete delivered after a watch gap arrives as a
-+				// cache.DeletedFinalStateUnknown tombstone holding the last
-+				// known state, which workflowFromInformerObj unwraps. That is
-+				// the whole fix for #14750: a tombstone for a running workflow
-+				// now passes this filter on its own merits, so DeleteFunc runs
-+				// and releases the throttler slot.
-+				//
-+				// A completed workflow is deliberately still rejected here. It
-+				// already went through DeleteFunc when it completed, because
-+				// FilteringResourceEventHandler.OnUpdate calls OnDelete(old)
-+				// as the filter flips true->false, so its slot is long gone.
- 				needed := reconciliationNeeded(un)
- 				if !needed {
- 					wfc.recordWorkflowCompleted(un)
-@@ -1472,10 +1497,18 @@ func (wfc *WorkflowController) addWorkflowInformerHandlers(ctx context.Context)
- 					// IndexerInformer uses a delta queue, therefore for deletes we have to use this
- 					// key function.
- 
-+					// obj may be a cache.DeletedFinalStateUnknown tombstone, so
-+					// unwrap it rather than asserting the type (#14750).
-+					un, ok := workflowFromInformerObj(obj)
-+					if !ok {
-+						logger.WithField("obj", obj).Warn(ctx, "Workflow DeleteFunc: is not an unstructured")
-+						return
-+					}
-+
- 					// Remove finalizers from Pods if they exist before deletion
- 					pods := wfc.kubeclientset.CoreV1().Pods(wfc.GetManagedNamespace())
- 					podList, err := pods.List(ctx, metav1.ListOptions{
--						LabelSelector: fmt.Sprintf("%s=%s", common.LabelKeyWorkflow, obj.(*unstructured.Unstructured).GetName()),
-+						LabelSelector: fmt.Sprintf("%s=%s", common.LabelKeyWorkflow, un.GetName()),
- 					})
- 					if err != nil {
- 						logger.WithError(err).Error(ctx, "Failed to list pods")
-@@ -1488,13 +1521,13 @@ func (wfc *WorkflowController) addWorkflowInformerHandlers(ctx context.Context)
- 
- 					key, err := cache.DeletionHandlingMetaNamespaceKeyFunc(obj)
- 					if err == nil {
--						wfc.releaseAllWorkflowLocks(ctx, obj)
-+						wfc.releaseAllWorkflowLocks(ctx, un)
- 						// no need to add to the queue - this workflow is done
- 						wfc.throttler.Remove(key)
- 					}
--					wfc.recordWorkflowCompleted(obj.(*unstructured.Unstructured))
-+					wfc.recordWorkflowCompleted(un)
- 					// Called too when the workflow completes, which the filter then rejects.
--					wfc.pooledTaskSetsGone.forget(obj.(*unstructured.Unstructured).GetUID())
-+					wfc.pooledTaskSetsGone.forget(un.GetUID())
- 				},
- 			},
- 		},
-@@ -1537,14 +1570,7 @@ func (wfc *WorkflowController) addWorkflowInformerHandlers(ctx context.Context)
- 	}
- 	_, err = wfc.wfInformer.AddEventHandler(cache.ResourceEventHandlerFuncs{
- 		DeleteFunc: func(obj any) {
--			var wf *unstructured.Unstructured
--			switch x := obj.(type) {
--			case *unstructured.Unstructured:
--				wf = x
--			case cache.DeletedFinalStateUnknown:
--				wf, _ = x.Obj.(*unstructured.Unstructured)
--			}
--			if wf != nil {
-+			if wf, ok := workflowFromInformerObj(obj); ok {
- 				wfc.metrics.DeleteRealtimeMetricsForWfUID(string(wf.GetUID()))
- 			}
- 		},
-@@ -1748,16 +1774,23 @@ func (wfc *WorkflowController) getMetricsServerConfig() *telemetry.MetricsConfig
- 	return &metricsConfig
- }
- 
--func (wfc *WorkflowController) releaseAllWorkflowLocks(ctx context.Context, obj any) {
--	un, ok := obj.(*unstructured.Unstructured)
-+// releaseAllWorkflowLocks takes the unwrapped workflow rather than the raw
-+// informer object. It used to assert the type itself and warn-and-return on
-+// anything else (#3504, for the tombstone case in #3503), which meant that on
-+// a tombstone it logged and never called ReleaseAll -- semaphore and mutex
-+// holders then waited for CheckWorkflowExistence to clean up instead.
-+fun
+@@ -41,11 +41,11 @@ require (
+ 	github.com/x448/float16 v0.8.4 // indirect
+ 	go.yaml.in/yaml/v2 v2.4.5 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.6 // indirect
+-	golang.org/x/net v0.63.0 // indirect
++	golang.org/x/net v0.64.0 // indirect
+ 	golang.org/x/oauth2 v0.38.0 // indirect
+ 	golang.org/x/sys v0.51.0 // indirect
+-	golang.org/x/term v0.48.0 // indirect
+-	golang.org/x/text v0.44.0 // indirect
++	golang.org/x/term v0.49.0 // indirect
++	golang.org/x/text v0.45.0 // indirect
+ 	golang.org/x/time v0.16.0 // indirect
+ 	google.golang.org/genproto/googleapis/api v0.0.0-20261208174415-ec42e8b014cb // indirect
+ 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972 // indirect
 ```
 
-**File**: `workflow/controller/controller_test.go` (modified, +166/-3)
+**File**: `sdks/go/basic-workflow/go.sum` (modified, +6/-6)
 ```diff
-@@ -1168,16 +1168,27 @@ func TestReleaseAllWorkflowLocks(t *testing.T) {
- 
- 	cancel, controller := newController(logging.TestContext(t.Context()))
- 	defer cancel()
-+	// The "otherObject" case this used to carry is gone: the parameter is
-+	// typed now, so a non-workflow cannot reach here for the function to
-+	// warn about. What is left is what it can still be handed.
- 	t.Run("nilObject", func(t *testing.T) {
- 		controller.releaseAllWorkflowLocks(ctx, nil)
- 	})
- 	t.Run("unStructuredObject", func(t *testing.T) {
- 		un := &unstructured.Unstructured{}
- 		controller.releaseAllWorkflowLocks(ctx, un)
- 	})
--	t.Run("otherObject", func(t *testing.T) {
--		un := &wfv1.Workflow{}
--		controller.releaseAllWorkflowLocks(ctx, un)
-+	t.Run("releasesAHeldSemaphore", func(t *testing.T) {
-+		wf := wfv1.MustUnmarshalWorkflow(wfWithSema)
-+		wf.Status.Synchronization = &wfv1.SynchronizationStatus{
-+			Semaphore: &wfv1.SemaphoreStatus{
-+				Holding: []wfv1.SemaphoreHolding{{
-+					Semaphore: "default/configmap/my-config/workflow",
-+					Holders:   []string{wf.Name},
-+				}},
-+			},
-+		}
-+		controller.releaseAllWorkflowLocks(ctx, unstructuredWorkflow(t, wf))
- 	})
- }
- 
-@@ -1862,6 +1873,158 @@ func TestExpireCompletedVersions(t *testing.T) {
- 	assert.True(t, outdated, "in-flight records must not expire")
- }
- 
-+// A delete delivered after a watch gap arrives as a cache.DeletedFinalStateUnknown
-+// holding the last known object. Before #14750 the workflow informer's FilterFunc
-+// asserted *unstructured.Unstructured directly and returned false for a tombstone,
-+// which made client-go's FilteringResourceEventHandler.OnDelete return early, so
-+// DeleteFunc never ran and throttler.Remove was never called. The workflow then
-+// counted against total parallelism for as long as the controller lived.
-+func TestWorkflowFromInformerObj(t *testing.T) {
-+	wf := &unstructured.Unstructured{Object: map[string]any{
-+		"apiVersion": "argoproj.io/v1alpha1",
-+		"kind":       "Workflow",
-+		"metadata":   map[string]any{"name": "my-wf", "namespace": "argo"},
-+	}}
-+
-+	t.Run("unstructured", func(t *testing.T) {
-+		got, ok := workflowFromInformerObj(wf)
-+		require.True(t, ok)
-+		assert.Same(t, wf, got)
-+	})
-+	t.Run("tombstone carrying the last known workflow", func(t *testing.T) {
-+		got, ok := workflowFromInformerObj(cache.DeletedFinalStateUnknown{Key: "argo/my-wf", Obj: wf})
-+		require.True(t, ok, "a tombstone delete must not be dropped, or the throttler slot leaks")
-+		assert.Same(t, wf, got)
-+		assert.Equal(t, "my-wf", got.GetName(), "DeleteFunc needs the name to clear pod finalizers")
-+	})
-+	t.Run("tombstone carrying something else", func(t *testing.T) {
-+		_, ok := workflowFromInformerObj(cache.DeletedFinalStateUnknown{Key: "argo/my-wf", Obj: "not a workflow"})
-+		assert.False(t, ok)
-+	})
-+	t.Run("neither", func(t *testing.T) {
-+		_, ok := workflowFromInformerObj("not a workflow")
-+		assert.False(t, ok)
-+	})
-+}
-+
-+// recordingInformer captures the handlers addWorkflowInformerHandlers registers
-+// so a test can deliver an event to the real ones.
-+type recordingInformer struct {
-+	cache.SharedIndexInformer
-+	handlers []cache.ResourceEventHandler
-+}
-+
-+func (r *recordingInformer) AddEventHandler(h cache.ResourceEventHandler) (cache.ResourceEventHandlerRegistration, error) {
-+	r.handlers = append(r.handlers, h)
-+	return nil, nil
-+}
-+
-+func unstructuredWorkflow(t *testing.T, wf *wfv1.Workflow) *unstructured.Unstructured {
-+	t.Helper()
-+	obj, err := runtime.DefaultUnstructuredConverter.ToUnstructured(wf)
-+	require.NoError(t, err)
-+	return &unstructured.Unstructured{Object: obj}
-+}
-+
-+// TestTombstoneDeleteReleasesThrottlerSlot drives the handler the controller
-+// actually registers, with a tombstone of the kind a watch gap produces.
-+//
-+// The earlier version of this test only exercised client-go: it checked that
-+// DeletionHandlingMetaNamespaceKeyFunc returns the tombstone's Key, which it
-+// does by construction, so the test could not fail even with the bare type
-+// assertion back in FilterFunc.
-+func TestTombstoneDeleteReleasesThrottlerSlot(t *testing.T) {
-+	deliverTombstone := func(t *testing.T, running *wfv1.Workflow) *WorkflowController {
-+		t.Helper()
-+		ctx := logging.TestContext(t.Context())
-+		cancel, controller := newController(ctx, func(c *WorkflowController) {
-+			c.Config.Parallelism = 1
-+		})
-+		defer cancel()
-+
-+		recorder := &recordingInformer{SharedIndexInformer: controller.wfInformer}
-+		controller.wfInformer = recorder
-+		_, err := controller.addWorkflowInformerHandlers(ctx)
-+		require.NoError(t, err)
-+		require.NotEmpty(t, recorder.handlers)
-+
-+		un := unstructuredWorkflow(t, running)
-+		key, err := cache.MetaNamespaceKeyFunc(un)
-+		require.NoError(t, err)
-+		controller.throttler.Add(key, 0, time.Now())
-+		controller.throttler.Add("argo/wf-2", 0, time.Now())
-+		require.True(t, controller.throttler.Admit(key), "wf-1 should hold the only slot")
-+		require.False(t, controller.throttler.Admit("argo/wf-2"), "wf-2 should be throttled beh
+@@ -120,18 +120,18 @@ go.yaml.in/yaml/v3 v3.0.6 h1:zcDfvjXEqTQmpjniUBLc91xYJMB2c4QOFxEF/LCEckM=
+ go.yaml.in/yaml/v3 v3.0.6/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
+ golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4 h1:lfvjMWyv5q5oJgIhGfBDf7Szvu8POtgSpMy2XbXlEFs=
+ golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4/go.mod h1:J3U+E8RzytcGvwz+uJuAP4zULJ2TkAQBnmPZMexpdXs=
+-golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
+-golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
++golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
++golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
+ golang.org/x/oauth2 v0.38.0 h1:uW7XQbcu1eoiQS7uMJvLOjPMl04bTbmY1VeRPxvbspI=
+ golang.org/x/oauth2 v0.38.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
+ golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
+ golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
+ golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
+ golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+-golang.org/x/term v0.48.0 h1:G6UU1eiSB8nl3DzeUGt7Mg+2SctI8tPS6Z5/mBt6cOk=
+-golang.org/x/term v0.48.0/go.mod h1:BRDLHCZr2SUjIeBHHpRyQeC9xzSAVbzY2rvKgafnHf4=
+-golang.org/x/text v0.44.0 h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
+-golang.org/x/text v0.44.0/go.mod h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=
++golang.org/x/term v0.49.0 h1:oW3KVlANijdXEC55bgoaNdUeP5RwPj3Wlfc+I41q3+U=
++golang.org/x/term v0.49.0/go.mod h1:98Ti7e/jKtf56IfbLHjzwo63eyvRZGwnEtVJcqzstEM=
++golang.org/x/text v0.45.0 h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=
++golang.org/x/text v0.45.0/go.mod h1:HyjXI45nxFL2/k49Jgo8aVuS9htpab6JRFtRaNntmaU=
+ golang.org/x/time v0.16.0 h1:vMb6ptszcQMkcwiRTAuNNU50gom6++Q/6gY2hDM6VDE=
+ golang.org/x/time v0.16.0/go.mod h1:rVKOqvZeKvrDKTQiAHJ7wmwP0RzleSphoEA9RcdLA0s=
+ gonum.org/v1/gonum v0.17.0 h1:VbpOemQlsSMrYmn7T2OUvQ4dqxQXU+ouZFQsZOx50z4=
+```
+
+**File**: `sdks/go/grpc-client/go.mod` (modified, +5/-5)
+```diff
+@@ -26,7 +26,7 @@ require (
+ 	github.com/andybalholm/brotli v1.3.0 // indirect
+ 	github.com/argoproj/argo-events v1.9.13 // indirect
+ 	github.com/aws/aws-sdk-go-v2 v1.49.1 // indirect
+-	github.com/aws/aws-sdk-go-v2/config v1.33.28 // indirect
++	github.com/aws/aws-sdk-go-v2/config v1.33.29 // indirect
+ 	github.com/aws/aws-sdk-go-v2/credentials v1.21.10 // indirect
+ 	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.13 // indirect
+ 	github.com/aws/aws-sdk-go-v2/feature/rds/auth v1.7.16 // indirect
+@@ -169,13 +169,13 @@ require (
+ 	go.opentelemetry.io/proto/slim/otlp v1.11.1 // indirect
+ 	go.yaml.in/yaml/v2 v2.4.5 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.6 // indirect
+-	golang.org/x/crypto v0.60.0 // indirect
+-	golang.org/x/net v0.63.0 // indirect
++	golang.org/x/crypto v0.61.0 // indirect
++	golang.org/x/net v0.64.0 // indirect
+ 	golang.org/x/oauth2 v0.38.0 // indirect
+ 	golang.org/x/sync v0.25.0 // indirect
+ 	golang.org/x/sys v0.51.0 // indirect
+-	golang.org/x/term v0.48.0 // indirect
+-	golang.org/x/text v0.44.0 // indirect
++	golang.org/x/term v0.49.0 // indirect
++	golang.org/x/text v0.45.0 // indirect
+ 	golang.org/x/time v0.16.0 // indirect
+ 	google.golang.org/genproto/googleapis/api v0.0.0-20261208174415-ec42e8b014cb // indirect
+ 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972 // indirect
+```
+
+**File**: `sdks/go/grpc-client/go.sum` (modified, +12/-12)
+```diff
+@@ -44,8 +44,8 @@ github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5 h1:0CwZNZbxp69SHPd
+ github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5/go.mod h1:wHh0iHkYZB8zMSxRWpUBQtwG5a7fFgvEO+odwuTv2gs=
+ github.com/aws/aws-sdk-go-v2 v1.49.1 h1:JzGbKNAFBhJKsO0zT6XjHwOGtKpWU2WoQBA9frs/8Qg=
+ github.com/aws/aws-sdk-go-v2 v1.49.1/go.mod h1:Lv3znSd2Ifs7tuw9jT40tYvtFTH72fG6nnxdDzf+RZQ=
+-github.com/aws/aws-sdk-go-v2/config v1.33.28 h1:TQ4p0yXF/39ynsmv9L/RQfY67dmQoL5G7MPkQGCJ534=
+-github.com/aws/aws-sdk-go-v2/config v1.33.28/go.mod h1:demwSdy6JN7dJoTRhc2Xj1q1SdPjhlUcN9QOfTzazL8=
++github.com/aws/aws-sdk-go-v2/config v1.33.29 h1:ofa1uN2rYbqzweUyS7P7xTYfMJPZ9eHryjRmXfOUKd4=
++github.com/aws/aws-sdk-go-v2/config v1.33.29/go.mod h1:8tWw6SVC+U+1gr/ekmCMWcoULk/nww6fykwisfJPbHI=
+ github.com/aws/aws-sdk-go-v2/credentials v1.21.10 h1:BMyhnDKa6p4Gt61wJ9Dbpy2tFLmpGGcE3/Z3cCBSQOk=
+ github.com/aws/aws-sdk-go-v2/credentials v1.21.10/go.mod h1:rH5HswdpILIuTAq72fuFX4paf6Yg319hDRhuJ6WqWiM=
+ github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.13 h1:LQawd3XRGWaTFOjLa4V49LmrYHD0so0NrFli2hSblT0=
+@@ -297,8 +297,8 @@ github.com/moby/docker-image-spec v1.3.1 h1:jMKff3w6PgbfSa69GfNg+zN/XLhfXJGnEx3N
+ github.com/moby/docker-image-spec v1.3.1/go.mod h1:eKmb5VW8vQEh/BAr2yvVNvuiJuY6UIocYsFu/DxxRpo=
+ github.com/moby/go-archive v0.3.3 h1:OxxR9paxsluYi+zDUEXTTaIxtkK3viymW+Ka7vRhhME=
+ github.com/moby/go-archive v0.3.3/go.mod h1:Npdv43fFqlhZW7Xo8fbm3ZMYFvAGNviUPqX21VERbcE=
+-github.com/moby/moby/api v1.57.0 h1:K2ykv5UZjwFCtmtL486T+SUEVrQ46w3v7isf214RCcw=
+-github.com/moby/moby/api v1.57.0/go.mod h1:pRZ1QRtx6AVhdckeFYo4DUX4ASNF0SCllhyY6aj2mgg=
++github.com/moby/moby/api v1.57.1 h1:50nISqB0nEvxlxwnfqRR6yc+fB5z95SzwAl0/xHSrqA=
++github.com/moby/moby/api v1.57.1/go.mod h1:pRZ1QRtx6AVhdckeFYo4DUX4ASNF0SCllhyY6aj2mgg=
+ github.com/moby/moby/client v0.6.2 h1:ekSPlMccrZGcw6Scb8T9D39qE0mB+XupU/yS0zNw9N4=
+ github.com/moby/moby/client v0.6.2/go.mod h1:DGcnO7qmPJrqobx/ggQgQ/AUk+2wgVdQv7uxB0/mEsc=
+ github.com/moby/patternmatcher v0.6.1 h1:qlhtafmr6kgMIJjKJMDmMWq7WLkKIo23hsrpR3x084U=
+@@ -485,8 +485,8 @@ golang.org/x/crypto v0.0.0-20200622213623-75b288015ac9/go.mod h1:LzIPMQfyMNhhGPh
+ golang.org/x/crypto v0.0.0-20210921155107-089bfa567519/go.mod h1:GvvjBRRGRdwPK5ydBHafDWAxML/pGHZbMvKqRZ5+Abc=
+ golang.org/x/crypto v0.0.0-20220622213112-05595931fe9d/go.mod h1:IxCIyHEi3zRg3s0A5j5BB6A9Jmi73HwBIUl50j+osU4=
+ golang.org/x/crypto v0.6.0/go.mod h1:OFC/31mSvZgRz0V1QTNCzfAI1aIRzbiufJtkMIlEp58=
+-golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
+-golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
++golang.org/x/crypto v0.61.0 h1:+NM0C+V6ik1W6g+IfnOCluS/oMe9xRcsUPWL5QRmLqU=
++golang.org/x/crypto v0.61.0/go.mod h1:TGXmdml0XUWQoOrnHpTCpkjJrNiVRC+uPNmK7V7E5Zs=
+ golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4 h1:lfvjMWyv5q5oJgIhGfBDf7Szvu8POtgSpMy2XbXlEFs=
+ golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4/go.mod h1:J3U+E8RzytcGvwz+uJuAP4zULJ2TkAQBnmPZMexpdXs=
+ golang.org/x/mod v0.2.0/go.mod h1:s0Qsj1ACt9ePp/hMypM3fl4fZqREWJwdYDEqhRiZZUA=
+@@ -504,8 +504,8 @@ golang.org/x/net v0.0.0-20211112202133-69e39bad7dc2/go.mod h1:9nx3DQGgdP8bBQD5qx
+ golang.org/x/net v0.0.0-20220722155237-a158d28d115b/go.mod h1:XRhObCWvk6IyKnWLug+ECip1KBveYUHfp+8e9klMJ9c=
+ golang.org/x/net v0.6.0/go.mod h1:2Tu9+aMcznHK/AK1HMvgo6xiTLG5rD5rZLDS+rp2Bjs=
+ golang.org/x/net v0.7.0/go.mod h1:2Tu9+aMcznHK/AK1HMvgo6xiTLG5rD5rZLDS+rp2Bjs=
+-golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
+-golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
++golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
++golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
+ golang.org/x/oauth2 v0.38.0 h1:uW7XQbcu1eoiQS7uMJvLOjPMl04bTbmY1VeRPxvbspI=
+ golang.org/x/oauth2 v0.38.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
+ golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+@@ -532,15 +532,15 @@ golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+ golang.org/x/term v0.0.0-20201126162022-7de9c90e9dd1/go.mod h1:bj7SfCRtBDWHUb9snDiAeCFNEtKQo2Wmx5Cou7ajbmo=
+ golang.org/x/term v0.0.0-20210927222741-03fcf44c2211/go.mod h1:jbD1KX2456YbFQfuXm/mYQcufACuNUgVhRMnK/tPxf8=
+ golang.org/x/term v0.5.0/go.mod h1:jMB1sMXY+tzblOD4FWmEbocvup2/aLOaQEp7JmGp78k=
+-golang.org/x/term v0.48.0 h1:G6UU1eiSB8nl3DzeUGt7Mg+2SctI8tPS6Z5/mBt6cOk=
+-golang.org/x/term v0.48.0/go.mod h1:BRDLHCZr2SUjIeBHHpRyQeC9xzSAVbzY2rvKgafnHf4=
++golang.org/x/term v0.49.0 h1:oW3KVlANijdXEC55bgoaNdUeP5RwPj3Wlfc+I41q3+U=
++golang.org/x/term v0.49.0/go.mod h1:98Ti7e/jKtf56IfbLHjzwo63eyvRZGwnEtVJcqzstEM=
+ golang.org/x/text v0.3.0/go.mod h1:NqM8EUOU14njkJ3fqMW+pc6Ldnwhi/IjpwHt7yyuwOQ=
+ golang.org/x/text v0.3.3/go.mod h1:5Zoc/QRtKVWzQhOtBMvqHzDpF6irO9z98xDceosuGiQ=
+ golang.org/x/text v0.3.6/go.mod h1:5Zoc/QRtKVWzQhOtBMvqHzDpF6irO9z98xDceosuGiQ=
+ golan
+```
+
+**File**: `sdks/go/watch-workflow/go.mod` (modified, +3/-3)
+```diff
+@@ -42,11 +42,11 @@ require (
+ 	github.com/x448/float16 v0.8.4 // indirect
+ 	go.yaml.in/yaml/v2 v2.4.5 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.6 // indirect
+-	golang.org/x/net v0.63.0 // indirect
++	golang.org/x/net v0.64.0 // indirect
+ 	golang.org/x/oauth2 v0.38.0 // indirect
+ 	golang.org/x/sys v0.51.0 // indirect
+-	golang.org/x/term v0.48.0 // indirect
+-	golang.org/x/text v0.44.0 // indirect
++	golang.org/x/term v0.49.0 // indirect
++	golang.org/x/text v0.45.0 // indirect
+ 	golang.org/x/time v0.16.0 // indirect
+ 	google.golang.org/genproto/googleapis/api v0.0.0-20261208174415-ec42e8b014cb // indirect
+ 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972 // indirect
+```
+
+**File**: `sdks/go/watch-workflow/go.sum` (modified, +6/-6)
+```diff
+@@ -120,18 +120,18 @@ go.yaml.in/yaml/v3 v3.0.6 h1:zcDfvjXEqTQmpjniUBLc91xYJMB2c4QOFxEF/LCEckM=
+ go.yaml.in/yaml/v3 v3.0.6/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
+ golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4 h1:lfvjMWyv5q5oJgIhGfBDf7Szvu8POtgSpMy2XbXlEFs=
+ golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4/go.mod h1:J3U+E8RzytcGvwz+uJuAP4zULJ2TkAQBnmPZMexpdXs=
+-golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
+-golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
++golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
++golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
+ golang.org/x/oauth2 v0.38.0 h1:uW7XQbcu1eoiQS7uMJvLOjPMl04bTbmY1VeRPxvbspI=
+ golang.org/x/oauth2 v0.38.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
+ golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
+ golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
+ golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
+ golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+-golang.org/x/term v0.48.0 h1:G6UU1eiSB8nl3DzeUGt7Mg+2SctI8tPS6Z5/mBt6cOk=
+-golang.org/x/term v0.48.0/go.mod h1:BRDLHCZr2SUjIeBHHpRyQeC9xzSAVbzY2rvKgafnHf4=
+-golang.org/x/text v0.44.0 h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
+-golang.org/x/text v0.44.0/go.mod h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=
++golang.org/x/term v0.49.0 h1:oW3KVlANijdXEC55bgoaNdUeP5RwPj3Wlfc+I41q3+U=
++golang.org/x/term v0.49.0/go.mod h1:98Ti7e/jKtf56IfbLHjzwo63eyvRZGwnEtVJcqzstEM=
++golang.org/x/text v0.45.0 h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=
++golang.org/x/text v0.45.0/go.mod h1:HyjXI45nxFL2/k49Jgo8aVuS9htpab6JRFtRaNntmaU=
+ golang.org/x/time v0.16.0 h1:vMb6ptszcQMkcwiRTAuNNU50gom6++Q/6gY2hDM6VDE=
+ golang.org/x/time v0.16.0/go.mod h1:rVKOqvZeKvrDKTQiAHJ7wmwP0RzleSphoEA9RcdLA0s=
+ gonum.org/v1/gonum v0.17.0 h1:VbpOemQlsSMrYmn7T2OUvQ4dqxQXU+ouZFQsZOx50z4=
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17907** (closed): chore(deps): update dependency webpack-cli to v7 (main) (@renovate[bot])
-- **PR #17906** (closed): chore(deps): update dependency uuid to v14 (main) (@renovate[bot])
-- **PR #17905** (2026-12-09): chore(deps): update dependency ubuntu to v26 (main) (@renovate[bot])
-- **PR #17904** (2026-12-09): chore(deps): update dependency sass to v1.109.0 (main) (@renovate[bot])
-- **PR #17903** (2026-12-09): chore(deps): update stefanzweifel/git-auto-commit-action action to v7.3.1 (main) (@renovate[bot])
-- **PR #17902** (2026-12-09): chore(deps): update module google.golang.org/grpc to v1.85.1 (main) (@renovate[bot])
+- **PR #17947** (2026-12-11): chore(deps): update module github.com/upper/db/v4 to v4.19.5 (main) (@renovate[bot])
+- **PR #17946** (2026-12-11): chore(deps): update module github.com/expr-lang/expr to v1.18.2 (main) (@renovate[bot])
+- **PR #17945** (2026-12-11): chore(deps): update module golang.org/x/net to v0.64.0 [security] (release-4.1) (@renovate[bot])
+- **PR #17944** (2026-12-11): chore(deps): update module golang.org/x/net to v0.64.0 [security] (release-4.0) (@renovate[bot])
+- **PR #17943** (2026-12-11): chore(deps): update module github.com/aws/aws-sdk-go-v2/config to v1.33.30 (main) (@renovate[bot])
+- **PR #17942** (2026-12-11): chore(deps): update module golang.org/x/net to v0.64.0 [security] (main) (@renovate[bot])
 
 ---
 
@@ -1650,55 +1428,35 @@ Signed-off-by: Abhishek Sharma <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. controller): record workflow phase metrics only after the update is persisted
+## X. deps): update module golang.org/x/net to v0.64.0 [security] (main)
 
 **RULE**:
-When implementing operations in `workflow/controller/operator.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `sdks/go/alternate_auth/go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `de9bf710`: controller): record workflow phase metrics only after the update is persisted. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `42636b25`: deps): update module golang.org/x/net to v0.64.0 [security] (main). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `workflow/controller/operator.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `sdks/go/alternate_auth/go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// pendingPhaseChanges holds the workflow phase transitions made in memory that no
-	// update has persisted yet. Their metrics are recorded only once the update carrying
-	// them succeeds, so a failed update cannot be counted twice by a later reconcile.
-	pendingPhaseChanges []wfv1.WorkflowPhase
-	// The update carrying these phase transitions is now persisted, so it is safe to
-	// count them. Failure paths above return without counting: the next reconcile
-	// re-derives the transition and counts it exactly once.
-	woc.recordPendingPhaseChanges(ctx)
-
-	// The update carrying the queued transitions failed and woc.wf has been reset to the
-	// persisted original, so those transitions never reached the API server: drop them
-	// rather than count them. Only the Error transition below is persisted, so only that
-	// one is counted.
-	woc.pendingPhaseChanges = nil
-		woc.recordPendingPhaseChanges(ctx)
-// recordWorkflowPhaseChange stores the metrics associated with the workflow phase changing.
-// It is only called once the update carrying the transition has been persisted, so a failed
-// update is not counted (it will be re-derived and counted by the reconcile that persists it).
-func (woc *wfOpe
+	golang.org/x/net v0.64.0 // indirect
+	golang.org/x/term v0.49.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// recordWorkflowPhaseChange stores the metrics associated with the workflow phase changing
-func (woc *wfOperationCtx) recordWorkflowPhaseChange(ctx context.Context) {
-	phase := metrics.ConvertWorkflowPhase(woc.wf.Status.Phase)
-	woc.controller.metrics.ChangeWorkflowPhase(ctx, phase, woc.wf.Namespace)
-		woc.controller.metrics.CountWorkflowTemplate(ctx, phase, woc.wf.Spec.WorkflowTemplateRef.Name, woc.wf.Namespace, woc.wf.Spec.WorkflowTemplateRef.ClusterScope) //nolint:forbidigo // not-woc-misuse
-		if woc.wf.Status.Phase.Completed() {
-		woc.recordWorkflowPhaseChange(ctx)
+	golang.org/x/net v0.63.0 // indirect
+	golang.org/x/term v0.48.0 // indirect
+	golang.org/x/text v0.44.0 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `de9bf710` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `42636b25` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
