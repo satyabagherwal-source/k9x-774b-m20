@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T01:36:03.573Z",
+  "last_updated": "2026-12-12T01:48:33.419Z",
   "total_verified_learnings": 9288,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34266,
+  "total_items": 34272,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "8c10220d8c0001a14236d556aa259bb57dcdca9c0d0c635b00e9599c00915590",
+      "content_hash": "4b46b3ba9114e0e71c8d14cd744a8e3372780d94073355f5a342361871b2d448",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T01:36:03.199Z"
+      "persisted_at": "2026-12-12T01:48:33.055Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec328735bf1fb77df79c1ace1037a3cac1a9295653c9663741f02cd6219d8e9b",
+      "content_hash": "fd1943cd8034088df3b67fbef01ef6a1d6b431a2173a8fec71da8cc58f50d39b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T01:36:03.573Z"
+      "persisted_at": "2026-12-12T01:48:33.419Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -213425,8 +213425,8 @@
       "slug": "embassy-rs-embassy",
       "platform": "github",
       "source_url": "https://github.com/embassy-rs/embassy",
-      "source_version": "1a3adfd4",
-      "content_hash": "21866fdecb896ab68a4cc4f3632c046f09ad4bc146459d8c85deea1ea7e36d77",
+      "source_version": "7a3c6226",
+      "content_hash": "09601134be7344e7874fcbc7fa954b5a95824496205b7b4a19632974429f9b19",
       "dossier_path": "07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md",
       "promoted_rules": [
@@ -213529,6 +213529,11 @@
           "number": 13220,
           "title": "add inline everywhere to workaround link failures on Windows.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13580,
+          "title": "don't poll a task again if its future's destructor panics",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213536,7 +213541,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T20:27:45.590Z",
+      "verified_at": "2026-12-12T01:48:19.055Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213578,10 +213583,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-architecture-intelligence-embassy-rs-embassy-core-invariants.md",
       "title": "Architecture Intelligence: embassy-rs/embassy Core Invariants",
       "repository": "embassy-rs/embassy",
-      "source_version": "1a3adfd4",
-      "content_hash": "34fb927b486224c10f015563b0049830f65588aee8aa989e2d3a8bc3e0fd26ab",
+      "source_version": "7a3c6226",
+      "content_hash": "dcd9d9f101e6aaa483333e8279b605ce5e1209d301921984ca0bb277bb97fc5c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T20:27:46.837Z"
+      "persisted_at": "2026-12-12T01:48:20.289Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy",
@@ -213590,10 +213595,10 @@
       "relative_path": "08_VERIFICATION/embassy-rs-embassy-verification-protocol-empirical-defect-shield-for-embassy-rs-.md",
       "title": "Verification Protocol: Empirical Defect Shield for embassy-rs/embassy",
       "repository": "embassy-rs/embassy",
-      "source_version": "1a3adfd4",
-      "content_hash": "c918060d5f8ef615985b2625495a904f6ee0bbd8dd31ef8bf027e8c4c92bf440",
+      "source_version": "7a3c6226",
+      "content_hash": "d09f74ed866ecb49172586417901be17be2d432c20f784585a55179160a76357",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T20:27:47.183Z"
+      "persisted_at": "2026-12-12T01:48:20.650Z"
     },
     "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf": {
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
@@ -214513,9 +214518,9 @@
       "title": "Architecture Intelligence: embassy-rs-embassy-learnings Core Invariants",
       "repository": "embassy-rs-embassy-learnings",
       "source_version": "HEAD",
-      "content_hash": "83bce3391120f6a2d504c58cedea8a9a67bb7c28c0fdc89e63ebdbde6134ccc7",
+      "content_hash": "b359fb052c5e2422c305da82d6f03561a715ef5a644f07dc2ef0b7f6ddb556ba",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T20:27:54.689Z"
+      "persisted_at": "2026-12-12T01:48:30.116Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy-learnings",
@@ -214525,9 +214530,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for embassy-rs-embassy-learnings",
       "repository": "embassy-rs-embassy-learnings",
       "source_version": "HEAD",
-      "content_hash": "21e8853fcd49d59b954937fad21177c254d0789316bfbfc8fa3dd0468f2c083e",
+      "content_hash": "106ec5f37630aca1220a295f47a2659b33d138250e5a3f160a25b38594787445",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T20:27:55.055Z"
+      "persisted_at": "2026-12-12T01:48:30.460Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-l": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-l",
@@ -226324,7 +226329,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
       "source_version": "hf-meta-llama-meta-llama-3-8b-instruct",
-      "content_hash": "978f662803546188e050683017280b6a937abbc182890cd3431fc764d565a8cb",
+      "content_hash": "383aced25e87bacfec0d0996d18ccb3c1b27f413d52144f391fb66f2af321287",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-instruct-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-instruct-learnings.md",
       "promoted_rules": [],
@@ -226333,7 +226338,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T11:44:51.974Z",
+      "verified_at": "2026-12-12T01:48:16.437Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226350,9 +226355,9 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Meta-Llama-3-8B-Instruct Core Invariants",
       "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
       "source_version": "hf-meta-llama-meta-llama-3-8b-instruct",
-      "content_hash": "71f321089d822c54698a2905dc79303434a6d0f8f490129c508cff1e5c1ac90d",
+      "content_hash": "6c0e32e8dcc3a84e9b16a1c5c8449136202b7e5df5b2a9478846f05f3e472851",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T11:44:52.593Z"
+      "persisted_at": "2026-12-12T01:48:17.297Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-instruct-learnings": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-instruct-learnings",
@@ -226362,9 +226367,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-meta-llama-3-8b-instruct-learnings Core Invariants",
       "repository": "hf-meta-llama-meta-llama-3-8b-instruct-learnings",
       "source_version": "HEAD",
-      "content_hash": "b45120901cb600b35451263ded89ecb0368a61ca70b2afb112a9efa52454bafe",
+      "content_hash": "0ba4f1ed3a4ddb5039658c25c38541f9e43e83b8366d69e92b43682c05063352",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T11:45:14.720Z"
+      "persisted_at": "2026-12-12T01:48:31.303Z"
     },
     "learn-huggingface-zai-org-glm-5-2": {
       "learning_id": "learn-huggingface-zai-org-glm-5-2",
@@ -335232,8 +335237,8 @@
       "slug": "zseven-w-openpencil",
       "platform": "github",
       "source_url": "https://github.com/ZSeven-W/openpencil",
-      "source_version": "0d8cc150",
-      "content_hash": "4a3ecdd2666d89657f877f0b2e9ddf78470685090d9b51bdc8a6dcd43d6a87db",
+      "source_version": "6f8ca374",
+      "content_hash": "f938f62c76d39cbfea6428c9e810d4740fb4594a75e76a5f776c7ae1633414b3",
       "dossier_path": "07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
       "promoted_rules": [
@@ -335256,6 +335261,11 @@
           "number": 13237,
           "title": "show the server output when OpenCode never announces its listener",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13581,
+          "title": "screen local serve-web requests by host and origin",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -335263,7 +335273,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T23:25:16.812Z",
+      "verified_at": "2026-12-12T01:48:24.330Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -335305,10 +335315,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-technical-construction-intelligence-zseven-w-openpencil-core.md",
       "title": "Technical Construction Intelligence: ZSeven-W/openpencil Core Invariants",
       "repository": "ZSeven-W/openpencil",
-      "source_version": "0d8cc150",
-      "content_hash": "17088267afb43000f3d12d572a75c154859b33616523d0f75b729a83ad8bcd9c",
+      "source_version": "6f8ca374",
+      "content_hash": "4daa4c7d3641ee7cb9d8ecd137d31045394bb148cb009b47e5ef69b9a98c4bcc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T23:25:17.719Z"
+      "persisted_at": "2026-12-12T01:48:25.554Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil",
@@ -335317,10 +335327,10 @@
       "relative_path": "08_VERIFICATION/zseven-w-openpencil-verification-protocol-empirical-defect-shield-for-zseven-w-o.md",
       "title": "Verification Protocol: Empirical Defect Shield for ZSeven-W/openpencil",
       "repository": "ZSeven-W/openpencil",
-      "source_version": "0d8cc150",
-      "content_hash": "fbd48f2003f529d27abf54ad687736977d52e5789f403904c394a3428a3a2715",
+      "source_version": "6f8ca374",
+      "content_hash": "8819fa884fea6e2bf1f7c647caa3776bf2a9c9103be96dbd7fa67dfaac267b89",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T23:25:17.980Z"
+      "persisted_at": "2026-12-12T01:48:25.918Z"
     },
     "rule-9880": {
       "learning_id": "rule-9880",
@@ -478178,6 +478188,82 @@
       "content_hash": "eb5b23bd3c1ee41830e323fefeec14b47d86da8b867ac5c7cd97d1ca90e44a0a",
       "domain_letter": "K",
       "persisted_at": "2026-12-12T01:35:59.842Z"
+    },
+    "rule-13580": {
+      "learning_id": "rule-13580",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13580,
+      "title": "don't poll a task again if its future's destructor panics",
+      "source_url": "https://github.com/embassy-rs/embassy",
+      "source_version": "7a3c6226",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T01:48:19.055Z"
+    },
+    "candidate_directive-don-t-poll-a-task-again-if-its-future-s-destructor-panics": {
+      "item_id": "candidate_directive-don-t-poll-a-task-again-if-its-future-s-destructor-panics",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9ZDE-don-t-poll-a-task-again-if-its-future-s-destructor-panics.md",
+      "title": "don't poll a task again if its future's destructor panics",
+      "repository": "embassy-rs/embassy",
+      "source_version": "7a3c6226",
+      "content_hash": "c217fdf7375f59733fc9686197be211b4b99bc623f985aae02643c23746bc3e6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T01:48:19.930Z"
+    },
+    "rule-13581": {
+      "learning_id": "rule-13581",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13581,
+      "title": "screen local serve-web requests by host and origin",
+      "source_url": "https://github.com/ZSeven-W/openpencil",
+      "source_version": "6f8ca374",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T01:48:24.330Z"
+    },
+    "candidate_directive-screen-local-serve-web-requests-by-host-and-origin": {
+      "item_id": "candidate_directive-screen-local-serve-web-requests-by-host-and-origin",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A3FH-screen-local-serve-web-requests-by-host-and-origin.md",
+      "title": "screen local serve-web requests by host and origin",
+      "repository": "ZSeven-W/openpencil",
+      "source_version": "6f8ca374",
+      "content_hash": "6a4f860feb27a10df15c5f119e7a418954ce5395cdd3ee6b4f139a470eec1949",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T01:48:25.189Z"
+    },
+    "candidate_directive-executor-don-t-poll-a-task-again-if-its-future-s-destructor-panics": {
+      "item_id": "candidate_directive-executor-don-t-poll-a-task-again-if-its-future-s-destructor-panics",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A6YF-executor-don-t-poll-a-task-again-if-its-future-s-destructor-panics.md",
+      "title": "executor: don't poll a task again if its future's destructor panics",
+      "repository": "embassy-rs-embassy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "26d20d66db40327e0a45f8d1d9be23a4c191700302309df48d2215996a851b92",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T01:48:29.759Z"
+    },
+    "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin": {
+      "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A983-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "title": "web): screen local serve-web requests by host and origin",
+      "repository": "zseven-w-openpencil-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1f340e683b5adf3aab7f93bdb5df8b1b9c98c52cdfd2b4670964f4dc94d6d8d7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T01:48:32.698Z"
     }
   },
   "ai-builder-brain": {

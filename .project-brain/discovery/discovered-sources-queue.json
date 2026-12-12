@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-12T00:58:32.762Z",
+  "updated_at": "2026-12-12T01:48:32.184Z",
   "stats": {
-    "total_discovered": 17249,
-    "approved_pending_harvest": 16390,
+    "total_discovered": 17250,
+    "approved_pending_harvest": 16391,
     "harvested_count": 0,
     "rejected_count": 859,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16364,
+      "COMMUNITY_AND_EXPERT": 16365,
       "OFFICIAL_DOCUMENTATION": 513,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 9,
@@ -373495,6 +373495,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/actix-actix-web-learnings.md",
         "fileName": "actix-actix-web-learnings.md"
+      }
+    },
+    "SRC-DB5902151754": {
+      "id": "SRC-DB5902151754",
+      "url": "https://evil.example/r/n",
+      "title": "https://evil.example/r/n",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T01:48:32.184Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
+        "fileName": "zseven-w-openpencil-learnings.md"
       }
     }
   }

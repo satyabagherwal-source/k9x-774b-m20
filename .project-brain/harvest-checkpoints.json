@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T01:35:49.634Z",
+  "last_updated": "2026-12-12T01:48:24.755Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1175,14 +1175,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
-      "content_hash": "978f662803546188e050683017280b6a937abbc182890cd3431fc764d565a8cb",
-      "verified_at": "2026-12-10T11:44:52.298Z",
+      "content_hash": "383aced25e87bacfec0d0996d18ccb3c1b27f413d52144f391fb66f2af321287",
+      "verified_at": "2026-12-12T01:48:16.864Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T11:44:52.298Z"
+      "last_updated": "2026-12-12T01:48:16.864Z"
     },
     "openai/gpt-oss-120b": {
       "repository": "openai/gpt-oss-120b",
@@ -8001,14 +8001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zseven-w-openpencil",
-      "content_hash": "4a3ecdd2666d89657f877f0b2e9ddf78470685090d9b51bdc8a6dcd43d6a87db",
-      "verified_at": "2026-12-09T23:25:17.138Z",
+      "content_hash": "f938f62c76d39cbfea6428c9e810d4740fb4594a75e76a5f776c7ae1633414b3",
+      "verified_at": "2026-12-12T01:48:24.754Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T23:25:17.138Z"
+      "last_updated": "2026-12-12T01:48:24.754Z"
     },
     "diggerhq/digger": {
       "repository": "diggerhq/digger",
@@ -8136,14 +8136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-embassy-rs-embassy",
-      "content_hash": "21866fdecb896ab68a4cc4f3632c046f09ad4bc146459d8c85deea1ea7e36d77",
-      "verified_at": "2026-12-09T20:27:46.027Z",
+      "content_hash": "09601134be7344e7874fcbc7fa954b5a95824496205b7b4a19632974429f9b19",
+      "verified_at": "2026-12-12T01:48:19.482Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T20:27:46.027Z"
+      "last_updated": "2026-12-12T01:48:19.482Z"
     },
     "jpush/aurora-imui": {
       "repository": "jpush/aurora-imui",

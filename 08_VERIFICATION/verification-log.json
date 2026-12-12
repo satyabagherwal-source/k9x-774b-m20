@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-H4GZ",
-    "timestamp": "2026-12-10T02:46:31.907Z",
-    "repository": "PeerDB-io/peerdb",
-    "learningId": "learn-github-peerdb-io-peerdb",
-    "contentHash": "4edfb09ff68cf23c0899a046571b003bfc67f5f3a1d17c2a72764380396ceece",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-H8KV",
-    "timestamp": "2026-12-10T02:46:37.231Z",
-    "repository": "citusdata/citus",
-    "learningId": "learn-github-citusdata-citus",
-    "contentHash": "c7d9709ae1e69eb38f572a272fd92a1598cf6ae79e4b0660080af0277330f338",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-X5W7",
-    "timestamp": "2026-12-10T02:59:00.247Z",
-    "repository": "Comfy-Org/Qwen-Image-2.1",
-    "learningId": "learn-huggingface-comfy-org-qwen-image-2-1",
-    "contentHash": "f503ee3a12cfc3fcd7311c620c73405125be8b55e4c56e5b88c266bfacfdba8f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-X7YG",
     "timestamp": "2026-12-10T02:59:02.920Z",
     "repository": "restatedev/restate",
@@ -7490,6 +7445,51 @@
     "repository": "grpc/grpc-rust",
     "learningId": "learn-github-grpc-grpc-rust",
     "contentHash": "1895d7309d134f0005c072ece18a7668d4966362de9da4fdbbf3d9b0ab4e450b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-9WZZ",
+    "timestamp": "2026-12-12T01:48:16.847Z",
+    "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
+    "contentHash": "383aced25e87bacfec0d0996d18ccb3c1b27f413d52144f391fb66f2af321287",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-9Z0P",
+    "timestamp": "2026-12-12T01:48:19.465Z",
+    "repository": "embassy-rs/embassy",
+    "learningId": "learn-github-embassy-rs-embassy",
+    "contentHash": "09601134be7344e7874fcbc7fa954b5a95824496205b7b4a19632974429f9b19",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-A335",
+    "timestamp": "2026-12-12T01:48:24.737Z",
+    "repository": "ZSeven-W/openpencil",
+    "learningId": "learn-github-zseven-w-openpencil",
+    "contentHash": "f938f62c76d39cbfea6428c9e810d4740fb4594a75e76a5f776c7ae1633414b3",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -18241,3 +18241,6 @@
 | `CYCLE-20261212-D9A7` | `2026-12-12T01:22:53.119Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13578` | Yes (`b0e54f7e...`) |
 | `CYCLE-20261212-TUY5` | `2026-12-12T01:35:47.693Z` | `openai/gpt-oss-120b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-gpt-oss-120b-learnings.md` | Yes (`1eafbfe0...`) |
 | `CYCLE-20261212-TWFJ` | `2026-12-12T01:35:49.615Z` | `grpc/grpc-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13579` | Yes (`1895d730...`) |
+| `CYCLE-20261212-9WZZ` | `2026-12-12T01:48:16.847Z` | `meta-llama/Meta-Llama-3-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-instruct-learnings.md` | Yes (`383aced2...`) |
+| `CYCLE-20261212-9Z0P` | `2026-12-12T01:48:19.465Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13580` | Yes (`09601134...`) |
+| `CYCLE-20261212-A335` | `2026-12-12T01:48:24.737Z` | `ZSeven-W/openpencil` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13581` | Yes (`f938f62c...`) |
