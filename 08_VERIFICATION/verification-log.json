@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-YJUK",
-    "timestamp": "2026-12-10T09:31:59.612Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "d004054b0a5abea2675c42429dcb28b832eac4e6f5f7636e88eb3cb14d56aa0a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-YL3Z",
-    "timestamp": "2026-12-10T09:32:01.247Z",
-    "repository": "meilisearch/meilisearch",
-    "learningId": "learn-github-meilisearch-meilisearch",
-    "contentHash": "6aedfd33f0fb906f4c3278e585d85698bb04d04eb864ccd586e17ce3bfe72b7e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-DH8J",
     "timestamp": "2026-12-10T09:43:36.067Z",
     "repository": "openai/whisper-large-v3",
@@ -7492,6 +7462,36 @@
     "contentHash": "50ff4dcb36ff9a044caace11271ee13fe18ecb56911e7e867cd5a24b07dd2f12",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-P07L",
+    "timestamp": "2026-12-12T09:27:54.705Z",
+    "repository": "mudler/locate-anything.cpp-gguf",
+    "learningId": "learn-huggingface-mudler-locate-anything-cpp-gguf",
+    "contentHash": "b1fa1c0147eea3c5c0cd906b9293e05b5c8ee8cbd629de1c93f5d86935bc22c0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-PTLR",
+    "timestamp": "2026-12-12T09:28:32.799Z",
+    "repository": "duckdb/duckdb",
+    "learningId": "learn-github-duckdb-duckdb",
+    "contentHash": "e7530e1048b777bbeac4894dcbcdc7218ac567e111a269cafcda7b96bf339d02",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

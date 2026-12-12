@@ -18389,3 +18389,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-zai-org-glm-5-3` | `https://huggingface.co/zai-org/GLM-5.3` | `hf-zai-org` | Multi-dimensional audit evidence | 2026-12-12T09:13:36.652Z |
 | `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `07137ac6` | Multi-dimensional audit evidence | 2026-12-12T09:13:47.123Z |
 | `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `a87e27ab` | Multi-dimensional audit evidence | 2026-12-12T09:13:51.448Z |
+| `learn-huggingface-mudler-locate-anything-cpp-gguf` | `https://huggingface.co/mudler/locate-anything.cpp-gguf` | `hf-mudler-` | Multi-dimensional audit evidence | 2026-12-12T09:27:54.709Z |
+| `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `bdceff3c` | Multi-dimensional audit evidence | 2026-12-12T09:28:32.803Z |
+| `learn-dom-h-788c80a1` | `project://hf-mudler-locate-anything.cpp-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-mudler-locate-anything.cpp-gguf-learnings.md` | 2026-12-12T09:29:00.911Z |
+| `learn-dom-h-5cec7e68` | `project://duckdb-duckdb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/duckdb-duckdb-learnings.md` | 2026-12-12T09:29:33.477Z |

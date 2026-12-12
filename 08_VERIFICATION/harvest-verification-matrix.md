@@ -18356,3 +18356,7 @@
 | `CYCLE-20261212-6M4M` | `2026-12-12T09:13:36.646Z` | `zai-org/GLM-5.3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zai-org-glm-5.3-learnings.md` | Yes (`3a8a6aad...`) |
 | `CYCLE-20261212-6U7H` | `2026-12-12T09:13:47.117Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13653` | Yes (`66f5d499...`) |
 | `CYCLE-20261212-6XJM` | `2026-12-12T09:13:51.442Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13654` | Yes (`50ff4dcb...`) |
+| `CYCLE-20261212-P07L` | `2026-12-12T09:27:54.705Z` | `mudler/locate-anything.cpp-gguf` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13655, Rule 13656` | Yes (`b1fa1c01...`) |
+| `CYCLE-20261212-PTLR` | `2026-12-12T09:28:32.799Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13657, Rule 13658, Rule 13659` | Yes (`e7530e10...`) |
+| `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T09:29:00.911Z` | `hf-mudler-locate-anything.cpp-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-788C80A1` [Domain H] | Yes (`18edb625...`) |
+| `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T09:29:33.477Z` | `duckdb-duckdb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-5CEC7E68` [Domain H] | Yes (`e716e764...`) |

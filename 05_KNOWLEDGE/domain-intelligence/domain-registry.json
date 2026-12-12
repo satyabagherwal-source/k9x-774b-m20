@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T09:13:58.167Z",
-  "total_records": 3903,
+  "last_updated": "2026-12-12T09:29:36.633Z",
+  "total_records": 3907,
   "domains": {
     "A": {
       "total": 40,
@@ -2261,7 +2261,7 @@
       ]
     },
     "H": {
-      "total": 1002,
+      "total": 1006,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3264,7 +3264,11 @@
         "DOM-H-75E28667",
         "domain_intelligence-technical-construction-intelligence-lilylilith-qi_2-1_anyangle-core-invariants",
         "domain_intelligence-technical-construction-intelligence-masscodeio-masscode-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-masscodeio-masscode-learnings-core-invariant"
+        "domain_intelligence-technical-construction-intelligence-masscodeio-masscode-learnings-core-invariant",
+        "domain_intelligence-technical-construction-intelligence-mudler-locate-anything-cpp-gguf-core-invaria",
+        "DOM-H-788C80A1",
+        "domain_intelligence-technical-construction-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings",
+        "DOM-H-5CEC7E68"
       ]
     },
     "I": {
@@ -25074,8 +25078,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "1199ef055396c6280c7f1ca6e58d951214ede7012ee05ab6e998a8697720173b",
-      "created_at": "2026-12-12T08:10:59.355Z"
+      "content_hash": "3b97007e54e29e56fc7383c7dd5fdf44d847dddcc0ef4c5577782b65c54aa4e6",
+      "created_at": "2026-12-12T09:29:36.633Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -34610,8 +34614,8 @@
       "title": "Quality & Verification Intelligence: duckdb/duckdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-duckdb-duckdb-quality-verification-intelligence-duckdb-duckdb-core-invariants.md",
       "repository": "duckdb/duckdb",
-      "content_hash": "b5cbf2db6d2a1c15a98feb9ebb2d445cd6db274a46b69496a3b24a6dfb874793",
-      "created_at": "2026-11-19T05:54:58.494Z"
+      "content_hash": "b7aeaf8f5b2104f09d4ee3caf1a0a4b55d5dfdf07711388d0bff64e177220122",
+      "created_at": "2026-12-12T09:28:33.924Z"
     },
     "domain_intelligence-quality-verification-intelligence-duckdb-duckdb-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-duckdb-duckdb-learnings-core-invariants",
@@ -34619,8 +34623,8 @@
       "title": "Quality & Verification Intelligence: duckdb-duckdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-duckdb-duckdb-learnings-quality-verification-intelligence-duckdb-duckdb-learning.md",
       "repository": "duckdb-duckdb-learnings",
-      "content_hash": "4c9b3f43fafc52f5ab1ead572e83cafd36a0e8999fd4521e9ff812b0d0fd35a9",
-      "created_at": "2026-11-19T05:55:02.137Z"
+      "content_hash": "911b1ae54837b862bb966983688d12331729cc31bb7b46fcb82f8cacaff56cff",
+      "created_at": "2026-12-12T09:29:34.857Z"
     },
     "domain_intelligence-technical-construction-intelligence-autotrust-autotrust-decider-pro-vision-27b-c": {
       "record_id": "domain_intelligence-technical-construction-intelligence-autotrust-autotrust-decider-pro-vision-27b-c",
@@ -68768,6 +68772,92 @@
       "repository": "hf-ukisai-swift-qwen4-35b-a3b-learnings",
       "content_hash": "7195e346556f2456dcc93a395cb576880dce0775168beead91211dfdd07e0485",
       "created_at": "2026-12-12T09:00:23.153Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-mudler-locate-anything-cpp-gguf-core-invaria": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-mudler-locate-anything-cpp-gguf-core-invaria",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: mudler/locate-anything.cpp-gguf Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-mudler-locate-anything-cpp-gguf-technical-construction-intelligence-mudler-lo.md",
+      "repository": "mudler/locate-anything.cpp-gguf",
+      "content_hash": "f2c03de11d610254d86803745b3e61e9614616692d9b8cca75481ef2ca65eb12",
+      "created_at": "2026-12-12T09:27:55.214Z"
+    },
+    "DOM-H-788C80A1": {
+      "record_id": "DOM-H-788C80A1",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Host Memory Bus Exhaustion During Host-Read Embedding Ingestion (BUG-LOCATE-02)",
+      "content": "Any tensor subject to direct host-side indexing or dynamic slice gathering MUST remain in unquantized IEEE 754 formats (`f32` or `f16`) to support direct zero-copy memory mapping and prevent CPU de-quantization stalls.",
+      "content_hash": "18edb62551eff114ba6b45d15ccdc3e2fb4b7409c3db535a56e10c48896608fc",
+      "summary": "Indexing operations on quantized tensors (e.g., gathering embedding rows from `q4_k` blocks) require unpacking scale factors and block delta -> Any tensor subject to direct host-side indexing or dynamic slice gathering MUST remain in unquantized IEEE 754 formats (`f32` or `f16`) to s",
+      "provenance": {
+        "source_uri": "project://hf-mudler-locate-anything.cpp-gguf/hf-mudler-locate-anything.cpp-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T09:28:37.088Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-mudler-locate-anything.cpp-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`README.md` Quantization Policy: *\"the two host-read f32 tensors (`lm.tok_embd`, `vit.pos_emb`) stay f32\"*."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.83,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-12T09:29:00.852Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-mudler-locate-anything.cpp-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-mudler-locate-anything-cpp-gguf-learnings-technical-construction-intelligence.md",
+      "repository": "hf-mudler-locate-anything.cpp-gguf-learnings",
+      "content_hash": "73a1a03870dff00ebd9c0a65279ad5ac22c687235cf235da9f2f56922be92a14",
+      "created_at": "2026-12-12T09:29:03.183Z"
+    },
+    "DOM-H-5CEC7E68": {
+      "record_id": "DOM-H-5CEC7E68",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Flaky Multi-Key Bloom Filter Publication Due to Dynamic Operator Memory Budgets (BUG-BLOOM-01)",
+      "content": "Any architectural heuristic or optimizer rule that sizes internal execution artifacts based on ambient runtime state (RAM, CPU cores) **must** be pinned to deterministic synthetic limits in test fixtures.",
+      "content_hash": "e716e764c9d99a3f85936ef2bfd9f16bd931f4d9a5cb9ffcf434203cb3d3b72f",
+      "summary": "The physical hash join optimizer dynamically sizes Bloom filters based on total system memory retrieved via `BufferManager::GetMaxMemory()`. -> Any architectural heuristic or optimizer rule that sizes internal execution artifacts based on ambient runtime state (RAM, CPU cores) **must",
+      "provenance": {
+        "source_uri": "project://duckdb-duckdb/duckdb-duckdb-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T09:29:03.675Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (duckdb-duckdb)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `b920935c`. Patches in `test/optimizer/composite_join_bloom.cpp` explicitly setting `SET memory_limit='2GiB';`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-12T09:29:33.436Z"
     }
   }
 }

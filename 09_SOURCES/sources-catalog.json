@@ -75,8 +75,8 @@
     "sourceUrl": "https://huggingface.co/mudler/locate-anything.cpp-gguf",
     "sourceVersion": "hf-mudler-locate-anything.cpp-gguf",
     "license": "Open-Source",
-    "contentHash": "844a75d9a9cd69459c3a20019e4f62d69ac592e621d66e7539495e18454fa1d4",
-    "lastHarvestedAt": "2026-12-11T07:39:13.429Z",
+    "contentHash": "b1fa1c0147eea3c5c0cd906b9293e05b5c8ee8cbd629de1c93f5d86935bc22c0",
+    "lastHarvestedAt": "2026-12-12T09:27:54.709Z",
     "learningId": "learn-huggingface-mudler-locate-anything-cpp-gguf"
   },
   "hf-jialinyyzz-humanizer": {
@@ -6173,10 +6173,10 @@
     "repository": "duckdb/duckdb",
     "platform": "github",
     "sourceUrl": "https://github.com/duckdb/duckdb",
-    "sourceVersion": "6a96cedd",
+    "sourceVersion": "bdceff3c",
     "license": "MIT",
-    "contentHash": "adda6ae4bcfbcfc6fac660cc197c8baee398c95a48593ee781e9f54f9b24be3b",
-    "lastHarvestedAt": "2026-12-10T06:26:59.831Z",
+    "contentHash": "e7530e1048b777bbeac4894dcbcdc7218ac567e111a269cafcda7b96bf339d02",
+    "lastHarvestedAt": "2026-12-12T09:28:32.803Z",
     "learningId": "learn-github-duckdb-duckdb"
   },
   "megh-bari-pattern-craft": {

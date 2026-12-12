@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T09:13:51.454Z",
-  "total_cycles_completed": 17323,
-  "total_learnings_persisted": 17323,
-  "total_rules_promoted": 14779,
+  "last_updated": "2026-12-12T09:28:32.807Z",
+  "total_cycles_completed": 17325,
+  "total_learnings_persisted": 17325,
+  "total_rules_promoted": 14784,
   "history": [
-    {
-      "timestamp": "2026-12-11T17:49:25.882Z",
-      "repository": "databendlabs/databend",
-      "learningId": "learn-github-databendlabs-databend",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T18:00:35.712Z",
-      "repository": "TaichuAI/ZDTaichu5.0-9B",
-      "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T18:00:38.608Z",
       "repository": "Kuddev/pebrel",
@@ -1403,6 +1389,20 @@
       "repository": "dragonflydb/dragonfly",
       "learningId": "learn-github-dragonflydb-dragonfly",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T09:27:54.714Z",
+      "repository": "mudler/locate-anything.cpp-gguf",
+      "learningId": "learn-huggingface-mudler-locate-anything-cpp-gguf",
+      "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T09:28:32.807Z",
+      "repository": "duckdb/duckdb",
+      "learningId": "learn-github-duckdb-duckdb",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

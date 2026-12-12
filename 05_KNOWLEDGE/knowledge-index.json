@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T09:13:58.445Z",
+  "last_updated": "2026-12-12T09:29:37.152Z",
   "total_verified_learnings": 9297,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34514,
+  "total_items": 34528,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "07defe13d615fb63e6bed41c31e915456e5c40591a5b0a1f4e3cf10038276872",
+      "content_hash": "3fcdefca9774dfeec119f12883ca84b19453dbe8db328966ee47063b22cebbb8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T08:10:59.730Z"
+      "persisted_at": "2026-12-12T09:29:36.903Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8f4621f47425bdcdcd66dcbb0ac9ac907ad5fb7c46848e6f8a12894fa10ddafc",
+      "content_hash": "02ff344e88dc8a4ec4f7201fb7675005685d08f4c83d8b3faae38f82a4e7216f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T08:11:00.069Z"
+      "persisted_at": "2026-12-12T09:29:37.152Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112466,10 +112466,10 @@
       "relative_path": "08_VERIFICATION/duckdb-duckdb-verification-protocol-empirical-defect-shield-for-duckdb-duckdb.md",
       "title": "Verification Protocol: Empirical Defect Shield for duckdb/duckdb",
       "repository": "duckdb/duckdb",
-      "source_version": "6a96cedd",
-      "content_hash": "77624b482cf4465dd2d6ee8fce9db5f3080b67ce567d57dd723f8bc3305883ef",
+      "source_version": "bdceff3c",
+      "content_hash": "f6a07a329037ac7466f2d29e8fc6b7d2e5d86604e81c9e66f8af4a19a06035e7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T06:27:00.949Z"
+      "persisted_at": "2026-12-12T09:28:34.149Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-wan-2-2-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-wan-2-2-learnings-core-invariants",
@@ -241167,16 +241167,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/mudler/locate-anything.cpp-gguf",
       "source_version": "hf-mudler-locate-anything.cpp-gguf",
-      "content_hash": "844a75d9a9cd69459c3a20019e4f62d69ac592e621d66e7539495e18454fa1d4",
+      "content_hash": "b1fa1c0147eea3c5c0cd906b9293e05b5c8ee8cbd629de1c93f5d86935bc22c0",
       "dossier_path": "07_PROJECT_LEARNING/hf-mudler-locate-anything.cpp-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-mudler-locate-anything.cpp-gguf-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 13655,
+          "title": "Selective Quantization Invariant for Multi-Modal Grounding Models",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13656,
+          "title": "Parity-Gated Coordinate Tokenization & Box Reconstruction Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T07:39:13.133Z",
+      "verified_at": "2026-12-12T09:27:54.333Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249284,8 +249295,8 @@
       "slug": "duckdb-duckdb",
       "platform": "github",
       "source_url": "https://github.com/duckdb/duckdb",
-      "source_version": "6a96cedd",
-      "content_hash": "adda6ae4bcfbcfc6fac660cc197c8baee398c95a48593ee781e9f54f9b24be3b",
+      "source_version": "bdceff3c",
+      "content_hash": "e7530e1048b777bbeac4894dcbcdc7218ac567e111a269cafcda7b96bf339d02",
       "dossier_path": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "promoted_rules": [
@@ -249398,6 +249409,21 @@
           "number": 13290,
           "title": "Catch the out-of-memory error of the C++ eviction test by error type, not by exc",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13657,
+          "title": "Invariant Separation of Predicate Proof vs. Pruning Evidence in Query Planners",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13658,
+          "title": "Mandatory Validation of Dropped Type Invariants in Columnar Projections",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13659,
+          "title": "Open-Addressing Hash Table Shift-Deletion Invariant Under Quadratic/Linear Probing",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249405,7 +249431,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T06:26:59.426Z",
+      "verified_at": "2026-12-12T09:28:32.451Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249508,9 +249534,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for duckdb-duckdb-learnings",
       "repository": "duckdb-duckdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "75b9c7abf88c3597858d84d5551cf1b428376fdcf9b13cf3f3da196302829b0b",
+      "content_hash": "ef4b1be446c8b8af557aed1e71df512680f92338bde92de6b035fa809aca399a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T06:27:06.476Z"
+      "persisted_at": "2026-12-12T09:29:35.127Z"
     },
     "learn-github-clickhouse-clickhouse": {
       "learning_id": "learn-github-clickhouse-clickhouse",
@@ -268032,9 +268058,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "1199ef055396c6280c7f1ca6e58d951214ede7012ee05ab6e998a8697720173b",
+      "content_hash": "3b97007e54e29e56fc7383c7dd5fdf44d847dddcc0ef4c5577782b65c54aa4e6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T08:10:59.355Z"
+      "persisted_at": "2026-12-12T09:29:36.633Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -311820,10 +311846,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-duckdb-duckdb-quality-verification-intelligence-duckdb-duckdb-core-invariants.md",
       "title": "Quality & Verification Intelligence: duckdb/duckdb Core Invariants",
       "repository": "duckdb/duckdb",
-      "source_version": "aa87a115",
-      "content_hash": "b5cbf2db6d2a1c15a98feb9ebb2d445cd6db274a46b69496a3b24a6dfb874793",
+      "source_version": "bdceff3c",
+      "content_hash": "b7aeaf8f5b2104f09d4ee3caf1a0a4b55d5dfdf07711388d0bff64e177220122",
       "domain_letter": "K",
-      "persisted_at": "2026-11-19T05:54:58.494Z"
+      "persisted_at": "2026-12-12T09:28:33.924Z"
     },
     "domain_intelligence-quality-verification-intelligence-duckdb-duckdb-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-duckdb-duckdb-learnings-core-invariants",
@@ -311833,9 +311859,9 @@
       "title": "Quality & Verification Intelligence: duckdb-duckdb-learnings Core Invariants",
       "repository": "duckdb-duckdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "4c9b3f43fafc52f5ab1ead572e83cafd36a0e8999fd4521e9ff812b0d0fd35a9",
+      "content_hash": "911b1ae54837b862bb966983688d12331729cc31bb7b46fcb82f8cacaff56cff",
       "domain_letter": "K",
-      "persisted_at": "2026-11-19T05:55:02.137Z"
+      "persisted_at": "2026-12-12T09:29:34.857Z"
     },
     "rule-9340": {
       "learning_id": "rule-9340",
@@ -466905,13 +466931,13 @@
       "item_id": "candidate_directive-graph-skip-repeated-type-head-parsing-in-member-resolution",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Y2OG-graph-skip-repeated-type-head-parsing-in-member-resolution.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-R6LP-graph-skip-repeated-type-head-parsing-in-member-resolution.md",
       "title": "graph): skip repeated type head parsing in member resolution",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8b367dadafbcdca47f585fdaa93beda461c98649667ba0f6e834975d02dd3117",
+      "content_hash": "23c89a948f92fae028a26e226f2decd5b9a99bc9337d342763980cc6f851c8a6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T08:10:58.974Z"
+      "persisted_at": "2026-12-12T09:29:36.321Z"
     },
     "rule-13269": {
       "learning_id": "rule-13269",
@@ -481821,6 +481847,184 @@
       "content_hash": "3af8741ac3680cb9ada29be1ba9135348c22f5fee28ff710224ca4ecfac4221d",
       "domain_letter": "H",
       "persisted_at": "2026-12-12T09:13:56.580Z"
+    },
+    "rule-13655": {
+      "learning_id": "rule-13655",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13655,
+      "title": "Selective Quantization Invariant for Multi-Modal Grounding Models",
+      "source_url": "https://huggingface.co/mudler/locate-anything.cpp-gguf",
+      "source_version": "hf-mudler-locate-anything.cpp-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T09:27:54.333Z"
+    },
+    "rule-13656": {
+      "learning_id": "rule-13656",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13656,
+      "title": "Parity-Gated Coordinate Tokenization & Box Reconstruction Invariant",
+      "source_url": "https://huggingface.co/mudler/locate-anything.cpp-gguf",
+      "source_version": "hf-mudler-locate-anything.cpp-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T09:27:54.333Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-mudler-locate-anything-cpp-gguf-core-invaria": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-mudler-locate-anything-cpp-gguf-core-invaria",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-mudler-locate-anything-cpp-gguf-technical-construction-intelligence-mudler-lo.md",
+      "title": "Technical Construction Intelligence: mudler/locate-anything.cpp-gguf Core Invariants",
+      "repository": "mudler/locate-anything.cpp-gguf",
+      "source_version": "hf-mudler-locate-anything.cpp-gguf",
+      "content_hash": "f2c03de11d610254d86803745b3e61e9614616692d9b8cca75481ef2ca65eb12",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T09:27:55.214Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-mudler-locate-anything-cpp-ggu": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mudler-locate-anything-cpp-ggu",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-mudler-locate-anything-cpp-gguf-verification-protocol-empirical-defect-shield.md",
+      "title": "Verification Protocol: Empirical Defect Shield for mudler/locate-anything.cpp-gguf",
+      "repository": "mudler/locate-anything.cpp-gguf",
+      "source_version": "hf-mudler-locate-anything.cpp-gguf",
+      "content_hash": "0d64092f42cfe8e6a70b42d50e2d60e12388f0656359db932da39177fd93f301",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T09:27:55.470Z"
+    },
+    "rule-13657": {
+      "learning_id": "rule-13657",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13657,
+      "title": "Invariant Separation of Predicate Proof vs. Pruning Evidence in Query Planners",
+      "source_url": "https://github.com/duckdb/duckdb",
+      "source_version": "bdceff3c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T09:28:32.451Z"
+    },
+    "rule-13658": {
+      "learning_id": "rule-13658",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13658,
+      "title": "Mandatory Validation of Dropped Type Invariants in Columnar Projections",
+      "source_url": "https://github.com/duckdb/duckdb",
+      "source_version": "bdceff3c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T09:28:32.451Z"
+    },
+    "rule-13659": {
+      "learning_id": "rule-13659",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13659,
+      "title": "Open-Addressing Hash Table Shift-Deletion Invariant Under Quadratic/Linear Probing",
+      "source_url": "https://github.com/duckdb/duckdb",
+      "source_version": "bdceff3c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T09:28:32.451Z"
+    },
+    "candidate_directive-invariant-separation-of-predicate-proof-vs-pruning-evidence-in-query-planners": {
+      "item_id": "candidate_directive-invariant-separation-of-predicate-proof-vs-pruning-evidence-in-query-planners",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R4QY-invariant-separation-of-predicate-proof-vs-pruning-evidence-in-query-planners.md",
+      "title": "Invariant Separation of Predicate Proof vs. Pruning Evidence in Query Planners",
+      "repository": "duckdb-duckdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2a6f237eff50353a0d7ded25fe352c77c45713a0302ab79cbb286b1b494c8db2",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-12T09:29:33.899Z"
+    },
+    "candidate_directive-mandatory-validation-of-dropped-type-invariants-in-columnar-projections": {
+      "item_id": "candidate_directive-mandatory-validation-of-dropped-type-invariants-in-columnar-projections",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R4QY-mandatory-validation-of-dropped-type-invariants-in-columnar-projections.md",
+      "title": "Mandatory Validation of Dropped Type Invariants in Columnar Projections",
+      "repository": "duckdb-duckdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e3bf675543763d901e5f080c4e6fb6f5043dfe0248bc4705547a23841b2270ff",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T09:29:34.262Z"
+    },
+    "candidate_directive-open-addressing-hash-table-shift-deletion-invariant-under-quadratic-linear-probi": {
+      "item_id": "candidate_directive-open-addressing-hash-table-shift-deletion-invariant-under-quadratic-linear-probi",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R4QZ-open-addressing-hash-table-shift-deletion-invariant-under-quadratic-linear-probi.md",
+      "title": "Open-Addressing Hash Table Shift-Deletion Invariant Under Quadratic/Linear Probing",
+      "repository": "duckdb-duckdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7848ccb5b71e8888936c35256e0ed843aa2015790b4102ab7b3775d86fe08c98",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T09:29:34.577Z"
+    },
+    "candidate_directive-selective-quantization-invariant-for-multi-modal-grounding-models": {
+      "item_id": "candidate_directive-selective-quantization-invariant-for-multi-modal-grounding-models",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QFMA-selective-quantization-invariant-for-multi-modal-grounding-models.md",
+      "title": "Selective Quantization Invariant for Multi-Modal Grounding Models",
+      "repository": "hf-mudler-locate-anything.cpp-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "16348df7e0a4b5b61faff3b35ab4b4217bb7016fcfac07d820049bf9f6321d69",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T09:29:01.332Z"
+    },
+    "candidate_directive-parity-gated-coordinate-tokenization-box-reconstruction-invariant": {
+      "item_id": "candidate_directive-parity-gated-coordinate-tokenization-box-reconstruction-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QFMB-parity-gated-coordinate-tokenization-box-reconstruction-invariant.md",
+      "title": "Parity-Gated Coordinate Tokenization & Box Reconstruction Invariant",
+      "repository": "hf-mudler-locate-anything.cpp-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ee4b36707d018c14f3c57053074c3f1a5f2df88cea637d56e1553a26a6e4d3ea",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T09:29:02.861Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-mudler-locate-anything-cpp-gguf-learnings-technical-construction-intelligence.md",
+      "title": "Technical Construction Intelligence: hf-mudler-locate-anything.cpp-gguf-learnings Core Invariants",
+      "repository": "hf-mudler-locate-anything.cpp-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "73a1a03870dff00ebd9c0a65279ad5ac22c687235cf235da9f2f56922be92a14",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T09:29:03.183Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-mudler-locate-anything-cpp-": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-mudler-locate-anything-cpp-",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-mudler-locate-anything-cpp-gguf-learnings-verification-protocol-empirical-def.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-mudler-locate-anything.cpp-gguf-learnings",
+      "repository": "hf-mudler-locate-anything.cpp-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "eae2f47fcf97433a7e7b9c15d8ed963d2bd1599819168efcbae67b66581a722a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T09:29:03.443Z"
     }
   },
   "ai-builder-brain": {
