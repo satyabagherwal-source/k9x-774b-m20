@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-12T03:11:01.493Z",
+  "updated_at": "2026-12-12T03:35:58.499Z",
   "stats": {
-    "total_discovered": 17276,
-    "approved_pending_harvest": 16417,
+    "total_discovered": 17282,
+    "approved_pending_harvest": 16423,
     "harvested_count": 0,
     "rejected_count": 859,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16386,
-      "OFFICIAL_DOCUMENTATION": 516,
+      "COMMUNITY_AND_EXPERT": 16390,
+      "OFFICIAL_DOCUMENTATION": 518,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 9,
       "SECURITY_ADVISORIES": 132,
@@ -374089,6 +374089,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/skytable-skytable-learnings.md",
         "fileName": "skytable-skytable-learnings.md"
+      }
+    },
+    "SRC-02B9A21661E1": {
+      "id": "SRC-02B9A21661E1",
+      "url": "https://docs.meshery.io/reference/mesheryctl/design/view%60",
+      "title": "https://docs.meshery.io/reference/mesheryctl/design/view%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T03:35:55.579Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshery-meshery-learnings.md",
+        "fileName": "meshery-meshery-learnings.md"
+      }
+    },
+    "SRC-D7E0962C498E": {
+      "id": "SRC-D7E0962C498E",
+      "url": "https://docs.meshery.io/reference/mesheryctl/component/search%60",
+      "title": "https://docs.meshery.io/reference/mesheryctl/component/search%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T03:35:55.752Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshery-meshery-learnings.md",
+        "fileName": "meshery-meshery-learnings.md"
+      }
+    },
+    "SRC-6FB706AAC1FC": {
+      "id": "SRC-6FB706AAC1FC",
+      "url": "https://github.com/sqlpage/SQLPage/issues/840",
+      "title": "https://github.com/sqlpage/SQLPage/issues/840",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T03:35:57.983Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
+        "fileName": "sqlpage-sqlpage-learnings.md"
+      }
+    },
+    "SRC-9C984E253FEF": {
+      "id": "SRC-9C984E253FEF",
+      "url": "https://github.com/sqlpage/SQLPage/issues/1716",
+      "title": "https://github.com/sqlpage/SQLPage/issues/1716",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T03:35:58.159Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
+        "fileName": "sqlpage-sqlpage-learnings.md"
+      }
+    },
+    "SRC-E631D2929965": {
+      "id": "SRC-E631D2929965",
+      "url": "https://github.com/sqlpage/SQLPage/pull/1709",
+      "title": "https://github.com/sqlpage/SQLPage/pull/1709",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T03:35:58.329Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
+        "fileName": "sqlpage-sqlpage-learnings.md"
+      }
+    },
+    "SRC-1320ECA12BE7": {
+      "id": "SRC-1320ECA12BE7",
+      "url": "https://github.com/sqlpage/SQLPage/discussions/1706",
+      "title": "https://github.com/sqlpage/SQLPage/discussions/1706",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T03:35:58.499Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
+        "fileName": "sqlpage-sqlpage-learnings.md"
       }
     }
   }

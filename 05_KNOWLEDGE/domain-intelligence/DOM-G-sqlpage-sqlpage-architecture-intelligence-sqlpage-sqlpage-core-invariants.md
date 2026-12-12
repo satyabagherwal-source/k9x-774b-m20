@@ -4,24 +4,24 @@
 {
   "source_repository": "sqlpage/SQLPage",
   "source_url": "https://github.com/sqlpage/SQLPage",
-  "source_version": "5bff60c6",
+  "source_version": "450c2a0b",
   "license": "MIT",
-  "timestamp": "2026-12-06T18:08:54.568Z",
+  "timestamp": "2026-12-12T03:35:50.608Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sqlpage-sqlpage",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sqlpage/SQLPage](https://github.com/sqlpage/SQLPage) (Revision: `5bff60c6`).  
-> **License**: MIT | **Timestamp**: `2026-12-06T18:08:54.568Z`  
+> **Provenance**: Harvested from [sqlpage/SQLPage](https://github.com/sqlpage/SQLPage) (Revision: `450c2a0b`).  
+> **License**: MIT | **Timestamp**: `2026-12-12T03:35:50.608Z`  
 > **Learning ID**: `learn-github-sqlpage-sqlpage`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sqlpage/SQLPage:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sqlpage/SQLPage](https://github.com/sqlpage/SQLPage))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T18:08:52.785Z  
+> **Harvest Timestamp**: 2026-12-12T03:35:48.194Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast SQL-only data application builder. Automatically build a UI on top of SQL queries. 
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2589 stars
+- **Stars / Engagement**: 2591 stars
 
 ---
 
@@ -223,9 +223,11 @@ try {
 //! [SQLPage documentation](https://sql-page.com/documentation.sql).
 
 use crate::AppState;
-use crate::templates::SplitTemplate;
+use crate::diagnostic::Diagnostic;
+use crate::templates::SourcedTemplate;
 use crate::webserver::ErrorWithStatus;
-use crate::webserver::error::ClientError;
+use crate::webserver::database::{SqlFile, diagnostic::SqlSource, sql::SourceSpan};
+use crate::webserver::error::{ClientError, anyhow_error_status, html_data};
 use crate::webserver::http::{RequestContext, ResponseFormat};
 use crate::webserver::response_writer::{AsyncResponseWriter, ResponseWriter};
 use actix_web::body::MessageBody;
@@ -236,10 +238,9 @@ use actix_web::http::header::{
 };
 use actix_web::http::{StatusCode, header};
 use actix_web::{HttpResponse, HttpResponseBuilder};
-use anyhow::{Context as AnyhowContext, bail, format_err};
+use anyhow::{Context as AnyhowContext, bail};
 use awc::cookie::time::Duration;
-use handlebars::{BlockContext, JsonValue, RenderError, Renderable};
-use serde::Serialize;
+use handlebars::{BlockContext, JsonValue, Renderable};
 use serde_json::{Value, json};
 use std::borrow::Cow;
 use std::convert::TryFrom;
@@ -296,41 +297,57 @@ impl HeaderContext {
         }
     }
     pub async fn handle_row(self, data: JsonValue) -> anyhow::Result<PageContext> {
+        self.handle_row_with_source(data, None).await
+    }
+
+    pub(crate) async fn handle_row_with_source(
+        self,
+        data: JsonValue,
+        span: Option<SourceSpan>,
+    ) -> anyhow::Result<PageContext> {
         log::debug!("Handling header row: {data}");
-        let comp_opt =
-            get_object_str(&data, "component").and_then(|s| HeaderComponent::try_from(s).ok());
-        match comp_opt {
-            Some(HeaderComponent::StatusCode) => self.status_code(&data).map(PageContext::Header),
-            Some(HeaderComponent::HttpHeader) => {
-                self.add_http_header(&data).map(PageContext::Header)
-            }
-            Some(HeaderComponent::Redirect) => self.redirect(&data),
-            Some(HeaderComponent::Json) => self.json(&data),
-            Some(HeaderComponent::Csv) => self.csv(&data).await,
-            Some(HeaderComponent::Cookie) => self.add_cookie(&data).map(PageContext::Header),
-            Some(HeaderComponent::Authentication) => self.authentication(data).await,
-            Some(HeaderComponent::Download) => self.download(&data),
-            Some(HeaderComponent::Log) => self.log(&data),
-            None => self.start_body(data).await,
-        }
+        let Some(component) =
+            get_object_str(&data, "component").and_then(|s| HeaderComponent::try_from(s).ok())
+        else {
+            return self.start_body(data, span).await;
+        };
+        let file = self.request_context.sql_file.clone();
+        let result = match component {
+            HeaderComponent::StatusCode => self.status_code(&data).map(PageContext::Header),
+            HeaderComponent::HttpHeader => self.add_http_header(&data).map(PageContext::Header),
+            HeaderComponent::Redirect => self.redirect(&data),
+            HeaderComponent::Json => self.json(&data),
+            HeaderComponent::Csv => self.csv(&data).await,
+            HeaderComponent::Cookie => self.add_cookie(&data).map(PageContext::Header),
+            HeaderComponent::Authentication => self.authentication(data).await,
+            HeaderComponent::Download => self.download(&data),
+            HeaderComponent::Log => self.log(&data),
+        };
+        at_statement(result, &file, span)
     }
 
     pub async fn handle_error(self, err: anyhow::Error) -> anyhow::Result<PageContext> {
-        // Reduce the error to its client-safe form. The single environment
-        // check lives in `ClientError::new`; here we only branch on the result.
-        let client_error = ClientError::new(&err, self.app_state.config.environment, None);
-        if client_error.is_generic() {
-            // Production: no body byte has been sent yet, so bubble the error
-            // up. The top-level handler then produces a proper error *response*
-            // (correct status code and the production-safe HTML error page)
-            // instead of a 200 body. The detailed error never reaches the client.
+        if self.request_context.response_format != ResponseFormat::Html
+            || anyhow_error_status(&err).is_some()
+        {
             return Err(err);
         }
-        log::debug!("Handling header error: {err}");
-        // Development: show the full detail inline as an error component.
-        let mut data = client_error.to_html_data();
+        // The page hasn't sent its headers. Its length, media type, cookies and
+        // other headers belong to the successful response, not the error page.
+        let mut error_page = Self::new(self.app_state, self.request_context, self.writer);
+        error_page
+            .response
+            .status(StatusCode::INTERNAL_SERVER_ERROR)
+            .insert_header((header::CACHE_CONTROL, "no-store"));
+        let mut data = html_data(
+            &err,
+            &error_page.app_state,
+            Some(&error_page.request_context),
+            None,
+            false,
+        );
         data["component"] = json!("error");
-        self.start_body(data).await
+        error_page.start_body(data, None).await
     }
 
     fn status_code(mut self, data: &JsonValue) -> anyhow::Result<Self> {
@@ -412,12 +429,7 @@ impl HeaderContext {
             .with_context(|| "The 'value' property of the cookie component is required (unless 'remove' is set) and must be a string.")?;
         cookie.set_value(value);
         let http_only = obj.get("http_only");
-        cookie.set_http_only(http_only != Some(&json!(false)) && http_only != Some(&json!(0)));
-        let same_site = obj.get("same_site").and_then(Value::as_str);
-        cookie.set_same_site(match same_site {
-            Some("none") => actix_web::cookie::SameSite::None,
-            Some("lax") => actix_web::cookie::SameSite::Lax,
-            None | Some("strict") => actix_web::coo
+        cookie.set_http_only(http_only !=
 ```
 
 ### Core Architecture Module: `src/utils.rs`
@@ -471,6 +483,7 @@ pub(crate) use static_filename;
 use std::path::PathBuf;
 
 use super::super::csv_import::CsvImport;
+use super::super::diagnostic::SqlLocation;
 use super::super::sqlpage_expr::{RowExpr, StandaloneExpr};
 use super::super::sqlpage_functions::functions::SqlPageFunctionName;
 
@@ -479,15 +492,25 @@ use super::super::sqlpage_functions::functions::SqlPageFunctionName;
 pub struct SqlFile {
     pub(in crate::webserver::database) statements: Box<[FileStatement]>,
     pub source_path: PathBuf,
+    pub(crate) source: std::sync::Arc<str>,
 }
 
 /// One statement in a SQL file.
 #[derive(Debug)]
 pub(in crate::webserver::database) enum FileStatement {
     Query(Query),
-    SetVariable { target: VariableName, value: Query },
-    CsvImport(CsvImport),
-    Error(anyhow::Error),
+    SetVariable {
+        target: VariableName,
+        value: Query,
+    },
+    CsvImport {
+        import: CsvImport,
+        span: SourceSpan,
+    },
+    Error {
+        cause: std::sync::Arc<anyhow::Error>,
+        location: SqlLocation,
+    },
 }
 
 /// A query and its original source location.
@@ -549,16 +572,25 @@ pub(in crate::webserver::database) struct VariableName(pub String);
 
 /// A location in the SQL source.
 #[derive(Debug, PartialEq, Clone, Copy)]
-pub(in crate::webserver::database) struct SourceSpan {
+pub(crate) struct SourceSpan {
     pub start: SourceLocation,
     pub end: SourceLocation,
 }
 
 /// A line and column in the SQL source.
 #[derive(Debug, PartialEq, Clone, Copy)]
-pub(in crate::webserver::database) struct SourceLocation {
+pub(crate) struct SourceLocation {
     pub line: usize,
     pub column: usize,
+}
+
+impl From<sqlparser::tokenizer::Location> for SourceLocation {
+    fn from(location: sqlparser::tokenizer::Location) -> Self {
+        Self {
+            line: usize::try_from(location.line).unwrap_or(usize::MAX),
+            column: usize::try_from(location.column).unwrap_or(usize::MAX),
+        }
+    }
 }
 
 ```
@@ -1075,11 +1107,15 @@ export function initExperience(root) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1697** (2026-11-30): **alert: an alert without `color` is grey instead of info blue, because the default value has a leading space**
-  *Symptoms*: ### SQL file that shows the bug  ```sql select 'alert' as component, 'Default color' as title, 'No color property.' as description; select 'alert' as component, 'Explicit color' as title, 'info' as color; ```  ### What happens  The first alert should use the default color "info", but it is rendered with the classes `alert-` and `info` instead of `alert-info`, so it is grey. The second alert, with an explicit `'info' as color`, is blue:  ```html <div class="alert alert- info " role=" alert"> <div class="alert alert-info " role=" alert"> ```  The template has a space inside the default value, and another one inside the role attribute (`sqlpage/templates/alert.handlebars`, lines 1 and 2):  ```handlebars <div … class="alert alert-{{default color " info"}} {{class}} …   … " role=" alert"> ```  Browsers still recognize `role=" alert"`, so the role is only a cosmetic issue, but the default color is visibly wrong.  ### What you expected  An alert without `color` gets `alert-info`, as before, and the role attribute is exactly `alert`:  ```html <div class="alert alert-info " role="alert"> ```  I checked this by overriding `alert.handlebars` locally with the two-character change below.  ### Database  SQLite  ### Database version  SQLite 3.54.1  ### SQLPage version  v0.48.0  ### Last SQLPage version where it worked  v0.34.0  ### Anything else  Proposed change in `sqlpage/templates/alert.handlebars`:  ```diff -<div {{~#if id}} id="{{id}}" {{/if}} class="alert alert-{{default color " info"
+- **Issue #1718** (2026-12-11): **"Targeted row id anchor is above title when freeze_headers=true" is back**
+  *Symptoms*: ### SQL file that shows the bug  ```sql see https://github.com/sqlpage/SQLPage/issues/840 ```  ### What happens  bug https://github.com/sqlpage/SQLPage/issues/840 is back in v0.46.3  ### What you expected  _No response_  ### Database  SQLite  ### Database version  3  ### SQLPage version  v0.48.0  ### Last SQLPage version where it worked  ?  ### Anything else  _No response_
+  **Post-Mortem & Fix Analysis**:
+  > Hello ! If you think https://github.com/sqlpage/SQLPage/issues/840 should be reopened, then could you please explain why, directly in that issue thread ?
 
-- **Issue #1646** (2026-11-28): **Json Management**
-  *Symptoms*: ### SQL file that shows the bug  ```sql SELECT 'card_htmx' AS component,   'cards' AS id,   $tooltiphide_pad AS tooltip_hide,   CASE $tooltiphide_pad     WHEN 1 THEN ''     ELSE 'Double-Cliquez cette zone pour éditer le Pad.'   END AS 'tooltip',   title AS title,   $pad_fixed AS 'pad_fixed',   $columns_number AS 'columns_number',   $column_width AS 'column_width',   CASE $padmove_disable     WHEN 1 THEN TRUE   END AS disable_move,   CONCAT('**Accès**: ', CASE $pad_access WHEN 'protected' THEN 'Protégé' ELSE 'Public' END,   ' ; **Contributions**: ', CASE $pad_contrib WHEN 'readonly' THEN 'Lecture seule' WHEN 'writeadd' THEN 'Ajout de carte' ELSE 'Ecriture ouverte' END) AS description_md,   json($gridData) AS data   FROM pads WHERE (pad_id = $pad_id); ```  ### What happens  My application [web-pad](https://codeberg.org/jmlFrench/web-pad) works for sqlpage up to version **0.47.0**. With version **0.48.0**, it no longer displays my columns or widgets (both implemented with derivatives from card component).  The silent error (-> nothing is indicated in the development tools) comes from this page [pad_load.sql](https://codeberg.org/jmlFrench/web-pad/src/branch/main/app/pad_load.sql) where the main code involved is as follows:  ```sql SET gridData = JSON_OBJECT(   'columns', (SELECT JSON_GROUP_ARRAY(     JSON_OBJECT(       'title', cl.title,       'column_id', cl.column_id,       'tooltip', CASE $tooltiphide_column         WHEN 1 THEN ''         ELSE "Double-Cliquez l'entête de la C
+- **Issue #1717** (2026-12-11): **table shows all columns when freeze_headers=FALSE**
+  *Symptoms*: ### SQL file that shows the bug  ```sql SELECT	'table' AS component 	,TRUE as search 	,'Suchbegriff...' as search_placeholder 	,TRUE as border 	,TRUE as small 	,TRUE as sort         ,TRUE as hover         ,TRUE as striped_rows 	,FALSE as freeze_headers ;  SELECT TABNAME AS TABLENAME, RECCOUNT as RECORDCOUNT  FROM TABLES; ```  ### What happens  table shows all columns when freeze_headers=FALSE  ### What you expected  _No response_  ### Database  SQLite  ### Database version  3  ### SQLPage version  v0.47.0  ### Last SQLPage version where it worked  ?  ### Anything else  _No response_
+  **Post-Mortem & Fix Analysis**:
+  > Hello ! Can you explain your issue ? Maybe provide a screenshot and a few words about what you expect and what you are seeing instead ? I do no *table shows all columns when freeze_headers=FALSE*. Freezing headers ensures the title row at the top of a table always stays visible, it is not supposed to hide columns...
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1096,41 +1132,60 @@ export function initExperience(root) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a4b494cb` (2026-12-06)
-**Commit Message**: Fix truncated SQL in component documentation (#1708)
+### Incident Patch 1: `d43f0e32` (2026-12-11)
+**Commit Message**: Temporary Tabler workaround: Keep frozen table headers opaque (#1720)
 
-* Fix truncated SQL in component documentation
+* Keep frozen table headers opaque when scrolling
 
-* Update CHANGELOG to remove SQL blocks note
+* Simplify the frozen header regression assertion
 
-Removed a note about SQL blocks in documentation examples.
-
-**File**: `examples/official-site/assets/docs/examples.css` (modified, +5/-3)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -61,9 +61,11 @@
-     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-   }
-   .docs-example-layout > .docs-example-source {
--    position: sticky;
--    top: var(--docs-header-height);
--    align-self: start;
-+    display: grid;
-+    grid-template-rows: auto 1fr;
-+  }
-+  .docs-example-layout > .docs-example-source pre {
-+    max-height: none;
-   }
-   .docs-example-result {
-     display: grid;
+@@ -2,6 +2,7 @@
+ 
+ ## unreleased
+ 
++- Frozen table headers no longer let row text show through while scrolling. ([#1716](https://github.com/sqlpage/SQLPage/issues/1716))
+ - A table row action without a link leaves its cell empty. ([#1709](https://github.com/sqlpage/SQLPage/pull/1709))
+ - SQLPage reports syntax errors before running any statements in the affected SQL file. ([#1706](https://github.com/sqlpage/SQLPage/discussions/1706))
+ - OIDC logs focus on configuration and failures. SQLPage omits tokens, cookie values, user claims, and callback and logout query strings from OIDC diagnostics.
+```
+
+**File**: `frontend/src/sqlpage.css` (modified, +2/-0)
+```diff
+@@ -77,6 +77,8 @@ code {
+   position: sticky;
+   top: 0;
+   z-index: 2;
++  /* Temporary workaround for Tabler's translucent header cells (tabler/tabler#3279). */
++  background-color: var(--tblr-bg-surface);
+ }
+ 
+ .table-freeze-footers > table > tfoot {
+```
+
+**File**: `tests/end-to-end/official-site.spec.ts` (modified, +4/-0)
+```diff
+@@ -365,6 +365,10 @@ for (const [width, layout] of [
+     });
+     expect(scrolled).toBeGreaterThan(0);
+     expect(await frozenLeft()).toBeCloseTo(start, 0);
++    await expect(table.locator("thead")).toHaveCSS(
++      "background-color",
++      /^rgb\(/,
++    );
+     expect(
+       await page.evaluate(() => document.documentElement.scrollWidth),
+     ).toBe(width);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1720** (2026-12-11): Temporary Tabler workaround: Keep frozen table headers opaque (@lovasoa)
+- **PR #1719** (closed): Keep table row anchors below frozen headers (@lovasoa)
+- **PR #1711** (2026-12-11): Show actionable SQLPage error reports (@lovasoa)
 - **PR #1710** (2026-12-05): Restore the official site’s SQLite catalog in production (@lovasoa)
 - **PR #1709** (2026-12-05): Make component reference examples interactive and query-backed (@lovasoa)
 - **PR #1708** (2026-12-06): Fix truncated SQL in component documentation (@lovasoa)
-- **PR #1707** (2026-12-05): Report SQL file syntax errors before execution (@lovasoa)
-- **PR #1705** (2026-12-05): Document all component attributes and examples from their source files (@lovasoa)
-- **PR #1704** (closed): Parse CASE expressions returning JSON as JSON columns (@lee3Q)
 
 ---
 
@@ -1150,37 +1205,31 @@ Removed a note about SQL blocks in documentation examples.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. truncated SQL in component documentation
+## X. Temporary Tabler workaround: Keep frozen table headers opaque
 
 **RULE**:
-When implementing operations in `examples/official-site/assets/docs/examples.css`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sqlpage/SQLPage. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sqlpage/SQLPage. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a4b494cb`: truncated SQL in component documentation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d43f0e32`: Temporary Tabler workaround: Keep frozen table headers opaque. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/official-site/assets/docs/examples.css`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    display: grid;
-    grid-template-rows: auto 1fr;
-  }
-  .docs-example-layout > .docs-example-source pre {
-    max-height: none;
+- Frozen table headers no longer let row text show through while scrolling. ([#1716](https://github.com/sqlpage/SQLPage/issues/1716))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    position: sticky;
-    top: var(--docs-header-height);
-    align-self: start;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a4b494cb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d43f0e32` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

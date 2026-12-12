@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T03:23:08.770Z",
+  "last_updated": "2026-12-12T03:35:50.161Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1325,14 +1325,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baidu-unlimited-ocr",
-      "content_hash": "f455ab7c9e0b38ae5a82995b9d0b13bbedc129833f1b9669919a68fa03829532",
-      "verified_at": "2026-12-10T13:39:07.725Z",
+      "content_hash": "614e37486ede501a6c38cc885e36095786c9ef5100c03f48fd1f9c3aa3adc7d4",
+      "verified_at": "2026-12-12T03:35:35.088Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T13:39:07.725Z"
+      "last_updated": "2026-12-12T03:35:35.088Z"
     },
     "Aleph-Alpha/Kolibri-1": {
       "repository": "Aleph-Alpha/Kolibri-1",
@@ -7206,14 +7206,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sqlpage-sqlpage",
-      "content_hash": "1f1e1209c93f75b802276bff9a6687eb66238bd0d9385876da08a14e41048b7d",
-      "verified_at": "2026-12-06T18:08:54.288Z",
+      "content_hash": "16430f9eed6b119851342da1369152dfb5277b582e945b0816c6cad7591ede23",
+      "verified_at": "2026-12-12T03:35:50.160Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T18:08:54.288Z"
+      "last_updated": "2026-12-12T03:35:50.160Z"
     },
     "DouyinFE/semi-design": {
       "repository": "DouyinFE/semi-design",
@@ -7626,14 +7626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meshery-meshery",
-      "content_hash": "fe9b96b14876ec9f3b910a0f8bf46f2faa5459dc213ad51b4a21ab72208a1378",
-      "verified_at": "2026-12-10T08:06:46.980Z",
+      "content_hash": "0a80bd73bddcdc6639c30db9d3bbf2b5b2bad6a7eb57eb559e0a312bb60c48e7",
+      "verified_at": "2026-12-12T03:35:45.729Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T08:06:46.980Z"
+      "last_updated": "2026-12-12T03:35:45.729Z"
     },
     "arangodb/arangodb": {
       "repository": "arangodb/arangodb",

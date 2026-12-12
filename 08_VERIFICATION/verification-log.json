@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-4MVR",
-    "timestamp": "2026-12-10T04:28:47.703Z",
-    "repository": "InsertKoinIO/koin",
-    "learningId": "learn-github-insertkoinio-koin",
-    "contentHash": "dba60f120f97f915fdd4d74b50a7bd164a0567e6d42ca1b37c1d5960d76c5db6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-4W2Z",
-    "timestamp": "2026-12-10T04:28:59.627Z",
-    "repository": "ytsaurus/ytsaurus",
-    "learningId": "learn-github-ytsaurus-ytsaurus",
-    "contentHash": "f4eee05ea9c1cd31c686784ba2c052a99e93e9c34066fe4f75dc033e3c4ca60f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-JZKN",
-    "timestamp": "2026-12-10T04:40:43.991Z",
-    "repository": "Alissonerdx/BFS-Best-Face-Swap",
-    "learningId": "learn-huggingface-alissonerdx-bfs-best-face-swap",
-    "contentHash": "da7f51c023a032dfbe9b954c3241b41117321216d6eb36f72671b842da2b0b79",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-KAVY",
     "timestamp": "2026-12-10T04:40:58.654Z",
     "repository": "apache/incubator-pegasus",
@@ -7490,6 +7445,51 @@
     "repository": "sfu-db/connector-x",
     "learningId": "learn-github-sfu-db-connector-x",
     "contentHash": "ae0b57164495880e9a46541e7256f9e153a12dffac6f12d8c8afe58ee84f28ec",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-3WRH",
+    "timestamp": "2026-12-12T03:35:35.069Z",
+    "repository": "baidu/Unlimited-OCR",
+    "learningId": "learn-huggingface-baidu-unlimited-ocr",
+    "contentHash": "614e37486ede501a6c38cc885e36095786c9ef5100c03f48fd1f9c3aa3adc7d4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-44Z0",
+    "timestamp": "2026-12-12T03:35:45.708Z",
+    "repository": "meshery/meshery",
+    "learningId": "learn-github-meshery-meshery",
+    "contentHash": "0a80bd73bddcdc6639c30db9d3bbf2b5b2bad6a7eb57eb559e0a312bb60c48e7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-48E7",
+    "timestamp": "2026-12-12T03:35:50.143Z",
+    "repository": "sqlpage/SQLPage",
+    "learningId": "learn-github-sqlpage-sqlpage",
+    "contentHash": "16430f9eed6b119851342da1369152dfb5277b582e945b0816c6cad7591ede23",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -4,22 +4,22 @@
 {
   "source_repository": "meshery/meshery",
   "source_url": "https://github.com/meshery/meshery",
-  "source_version": "30f81962",
+  "source_version": "17089818",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-10T08:06:47.288Z",
+  "timestamp": "2026-12-12T03:35:46.225Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meshery-meshery",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `30f81962`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T08:06:47.288Z`  
+> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `17089818`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T03:35:46.225Z`  
 > **Learning ID**: `learn-github-meshery-meshery`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `meshery/meshery` (Commit: `30f81962`)
+- **Target Repository**: `meshery/meshery` (Commit: `17089818`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T08:06:36.587Z  
+> **Harvest Timestamp**: 2026-12-12T03:35:43.766Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12465 stars
+- **Stars / Engagement**: 12479 stars
 
 ---
 
@@ -815,14 +815,11 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #25333** (2026-12-10): **fix(ui): harden multi-context helpers against nullish inputs**
-  *Symptoms*: ## Intent  The developer’s goal was to add defensive nullish-input handling for the five specified helpers in issue #23773, preserve existing behavior, add focused tests, and avoid committing or pushing during implementation. They then sought to get PR #25240 through the official No-Mistakes gate while preserving its branch, commits, and unrelated ui/jsconfig.json change, and requested careful diagnosis rather than blind retries after the initial push stalled. In the latest request, they wanted monitoring stopped and a brief read-only snapshot of running Git processes and fetch/index-pack activity, without terminating processes, changing files, running maintenance, or retrying the push.  ## What Changed  - Added defensive nullish and non-array handling across multi-context URL, cluster, connection, and context lookup helpers. - Filtered empty, nullish, and unmatched context/config entries from generated query parameters and IDs. - Added focused unit coverage for invalid and partial multi-context inputs.  ## Risk Assessment  ✅ Low: The change is limited to defensive nullish handling and preserves the existing all-context sentinel behavior.  ## Testing  The focused utility tests passed. In the running UI with synthetic local API responses, reloading with a null stored context selection rendered the Dashboard and its empty-cluster state. The all-selection name helper passed its test, but cannot be exercised through the UI because it has no UI call site. A screenshot write was de
+- **Issue #25495** (2026-12-11): **fix(mesheryctl): explain design contents after import and in view**
+  *Symptoms*: ## What Changed - Added `summary.go` in `mesheryctl/internal/cli/root/design`, with unit tests in `summary_test.go`. It builds a short summary of a design's contents. `design import` now prints this summary after a successful import, and `design view` prints it when showing a design (small changes in `import.go` and `view.go`). - Updated the `design import` and `design view` CLI reference docs (`import.md`, `view.md`) to describe the new output.  ## Risk Assessment  ✅ Low: The change is a small, additive stderr-only summary. The stdout payload is preserved, the legacy, malformed and absent cases print nothing, and the tests cover import, view by ID and view by name.  ## Testing  I built the CLI and ran it against a local Python HTTP fixture with an isolated config and a Local-provider token. I ran import and view for five synthetic designs: populated, null components, legacy, malformed and absent. I also ran view by name, a YAML-format view and `--all`. All behaved as intended, and the package unit tests pass. I did not run the `-o json` format or view by name on the legacy, malformed and absent designs. There was no UI surface, so there are no screenshots.  - Live validation: ✅ go - 3 of 3 scenarios driven live against the product  | Scenario | Result | Live | Evidence | | --- | --- | --- | --- | | Import prints counts and an empty-components hint on stderr (built CLI, local HTTP fixture, synthetic design) | ✅ pass | live | transcript.txt: the populated design printed &#39;C
 
-- **Issue #25332** (2026-12-10): **fix(ui): give GenericModal close button an accessible name**
-  *Symptoms*: ## What Changed  - Add `aria-label="Close"` to the `GenericModal` close button in `ui/components/shared/Modal/GenericModal.tsx` for accessibility - Update corresponding tests in `ui/components/shared/Modal/GenericModal.test.tsx` to query the close button by its accessible name and support extra props on `IconButton`  ## Risk Assessment  ✅ Low: The change is a well-bounded UI enhancement adding a close button to GenericModal with appropriate accessibility and event handling.  ## Testing  Successfully ran the test suite for GenericModal including the new accessible name 'Close' query and event non-bubbling check, confirming the implementation satisfies the intent completely.  - Live validation: ✅ go - 1 of 1 scenarios driven live against the product  | Scenario | Result | Live | Evidence | | --- | --- | --- | --- | | GenericModal renders close button with accessible name Close and invokes handleClose correctly on click | ✅ pass | live | ~/.no-mistakes/evidence/01M9F9HTQFVYRG9JR3RE8611G2/generic-modal-test.txt |   <details> <summary>Evidence: GenericModal test transcript</summary>  ```text   RUN  v4.1.9 {run-worktree}/ui   ✓ components/shared/Modal/GenericModal.test.tsx > GenericModal > renders the content when open is true 10ms  ✓ components/shared/Modal/GenericModal.test.tsx > GenericModal > renders nothing when open is false 1ms  ✓ components/shared/Modal/GenericModal.test.tsx > GenericModal > passes container reference through to the underlying modal 1ms  ✓ components/shared
-  **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/meshery/meshery/pull/25332?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  <details> <summary><stro
-  >            **Commit SHA:** `2b8f423ac10bf02fc0f432d59cdaa6fc416826a6`      ### END-TO-END TESTS  - Testing started at: December 10th 2026, 6:38:01 am  **📦 Test Result Summary**  - ✅ 80 passed - ❌ 0 failed - ⚠️ 0 flaked - ⏩ 12 skipped  ⌛ _Duration: 5 minutes and 27 seconds_  **Overall Result**: 👍 All tests passed.    <details>     <summary>[Show/Hide] Test Result Details</summary>     <div markdown="1">  | Test | Provider | Browser | Test Case | Tags | Result | | :---: | :---: | :---: | :--- | :---: | :---: | | 1 | Local | chromium-local-provider | Aggregation Charts are displayed |  | ✅ | | 2 | Local | chromium-local-provider | alias resolution | relationship | ✅ | | 3 | Local | chromium-local-provider | alias resolution | relationship | ✅ | | 4 | Local | chromium-local-provider | alias resolution | relationship | ✅ | | 5 | Local | chromium-local-provider | alias resolution | relationship | ✅ | | 6 | Local | chromium-local-provider | alias resolution | relationship | ✅ | | 7 | Local 
+- **Issue #25488** (2026-12-11): **[CI] Pass github_token to label-commenter and use sparse checkout**
+  *Symptoms*: **Notes for Reviewers**  ### Problem & Root Cause In `.github/workflows/label-commenter.yml`: 1. `GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}` was set under `env:` of `actions/checkout@v6` (which ignores `env.GITHUB_TOKEN`) instead of being passed via `with: github_token:` on `peaceiris/actions-label-commenter@v1.10.0`. 2. `actions/checkout@v6` checked out the full repository with default `persist-credentials: true` even though `peaceiris/actions-label-commenter` only reads `.github/label-commenter-config.yml`. 3. The `pull_request_target` / `issues` job lacked a `github.repository == 'meshery/meshery'` guard and `timeout-minutes`.  ### Changes Made - Removed the misplaced `env.GITHUB_TOKEN` from `actions/checkout@v6` and passed `with: github_token: ${{ secrets.GITHUB_TOKEN }}` directly to `peaceiris/actions-label-commenter@v1.10.0`. - Switched checkout to `fetch-depth: 1`, `persist-credentials: false`, `sparse-checkout: .github/label-commenter-config.yml`, and `sparse-checkout-cone-mode: false`. - Added `if: github.repository == 'meshery/meshery'` and `timeout-minutes: 10` on the `comment` job.  ### Testing & Verification **Before (`master` @ `fae5d3d214bd`):** - `actions/checkout@v6` had `env.GITHUB_TOKEN` and cloned the full repository; `Label Commenter` had no `github_token` input, repo guard, or `timeout-minutes`.  **After (`ci/ekanshbannsal/fix-label-commenter-token-and-checkout` @ `744bdf8d4516`):** - Verified `peaceiris/actions-label-commenter@v1.10.0` `action.yml` acce
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -839,227 +836,546 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cd2f4733` (2026-12-09)
-**Commit Message**: Merge pull request #25300 from abhishek5127-hash/fix/25034-security-self-assessment-links
+### Incident Patch 1: `d3ce39b0` (2026-12-11)
+**Commit Message**: Merge pull request #25495 from noxlys/fix/design-import-view-14128
 
-docs: fix security self-assessment links
+fix(mesheryctl): explain design contents after import and in view
 
-**File**: `.github/security-self-assessment.md` (modified, +3/-3)
+**File**: `docs/content/en/reference/mesheryctl/design/import.md` (modified, +1/-0)
 ```diff
-@@ -183,7 +183,7 @@ This document also provides the CNCF TAG-Security community with an initial unde
+@@ -17,6 +17,7 @@ Import a Meshery design
  
- ### Development pipeline
+ 		Import Helm Charts, Kubernetes Manifest, Docker Compose or Meshery designs by passing
+ 		remote URL or local file system path to the file. Providing source type is optional.
++		When the server returns the saved design, component and relationship counts are printed to stderr.
  
--See the [contribution flow](https://docs.meshery.io/project/contributing/contributing-flow) for the end-to-end process. Source is hosted on GitHub across meshery/meshery, meshery/meshkit, and meshery/schemas (all Go 1.26.x), plus the meshery/meshery-operator and meshery/meshsync repositories.
-+See the [contribution flow](https://docs.meshery.io/project/contributing#general-contribution-flow) for the end-to-end process. Source is hosted on GitHub across meshery/meshery, meshery/meshkit, and meshery/schemas (all Go 1.26.x), plus the meshery/meshery-operator and meshery/meshsync repositories.
+ 		YAML and TGZ (with helm only) format of file is accepted, if you are importing Meshery Design OCI file format is also supported
  
- **Automated checks (must pass before review/merge).** When a pull request is opened, a series of CI workflows run:
+```
+
+**File**: `docs/content/en/reference/mesheryctl/design/view.md` (modified, +2/-0)
+```diff
+@@ -15,6 +15,8 @@ Display design content
+ ## Synopsis
  
-@@ -193,7 +193,7 @@ See the [contribution flow](https://docs.meshery.io/project/contributing/contrib
- - **Supply-chain posture** - OpenSSF Scorecard (results published to code scanning) and an OpenSSF OSPS Baseline scan (see [osps-baseline.yml](https://github.com/meshery/pvtr/blob/master/.github/workflows/osps-baseline.yml)). SARIF test results incorporated into scorecard.
- - **Tests** - Go unit and integration tests run with the race detector (go test -race), including mesheryctl integration tests against Docker and Kubernetes (Kind); UI unit tests with Vitest + React Testing Library; and end-to-end tests with Playwright. The E2E job runs under StepSecurity Harden-Runner (egress audit).
- - **Packaging** - multi-arch Docker image builds (linux/amd64,linux/arm64) and helm lint for the meshery and meshery-operator charts.
--- **DCO** - all commits must be signed off per the [DCO guidelines](https://docs.meshery.io/project/contributing/contributing-flow#signing-off-on-commits).
-+- **DCO** - all commits must be signed off per the [DCO guidelines](https://docs.meshery.io/project/contributing#general-contribution-flow).
+ Display the content of a specific design based on name or id.
++	For a single design, component and relationship counts go to stderr when available.
++	Redirect stdout to save the original JSON or YAML output.
+ 	
+ <pre class='codeblock-pre'>
+ <div class='codeblock'>
+```
+
+**File**: `mesheryctl/internal/cli/root/design/import.go` (modified, +4/-0)
+```diff
+@@ -45,6 +45,7 @@ var importCmd = &cobra.Command{
+ 	Long: `
+ 		Import Helm Charts, Kubernetes Manifest, Docker Compose or Meshery designs by passing
+ 		remote URL or local file system path to the file. Providing source type is optional.
++		When the server returns the saved design, component and relationship counts are printed to stderr.
  
- **Accuracy note (correcting prior descriptions):** Meshery's Go SAST/lint is provided by golangci-lint v2 + CodeQL, not gosec (which is not used in any Meshery repository). Container/dependency scanning is Trivy + Grype + Meterian. End-to-end testing uses Playwright (currently non-blocking - failing E2E does not yet gate merges).
+ 		YAML and TGZ (with helm only) format of file is accepted, if you are importing Meshery Design OCI file format is also supported
  
-@@ -227,7 +227,7 @@ Meshery occupies the internal developer platform niche: a vendor-neutral, highly
- - **Standards stewardship.** Meshery is the canonical/reference implementation of the CNCF Service Mesh Performance (SMP) specification and has served as a Service Mesh Interface (SMI) conformance tool (SMI has since been largely succeeded within CNCF by the Gateway API GAMMA initiative).
- - **Breadth of integrations and extension points.** Through the Meshery Models registry, Meshery integrates with Kubernetes and a large and growing catalog of cloud native technologies (380+ integrations; see the [live integrations page](https://docs.meshery.io/extensibility/integrations)) - spanning workloads, networking, observability, CI/CD, cloud-provider services, infrastructure-as-code, and (as one category among many) service meshes. This breadth is delivered through Meshery's extension points - adapters, providers, and models/integrations - with community-contributed extensions maintained in a separate meshery-extensions organization so they can evolve independently of the core.
- - **Adoption pattern.** Because Meshery is frequently used as the management and benchmarking layer over widely-deployed Kubernetes clusters and cloud native technologies, a relatively small number of Meshery operators can represent broad downstream usage across the infrastructure they manage.
--- **Contributor ecosystem.** By CNCF's accounting, Meshery is "the CNCF's sixth highest-velocity project," supported by weekly newcomer meetings, self-paced training, and the Certified Meshery Contributor (CMC) program - described as CNCF's first contributor certification of its kind - whose curriculum spans Meshery Server, CLI, UI, Models, and Extensibility ([Announcing the Certified Meshery Contributor](https://www.cncf.io/announcements/2025/04/01/announcing-the-certified-meshery-contributor/), CNCF, 2025). From a security standpoint, a large, well-onboarded contributor base is a positive supply-chain signal - more reviewers and structured review - even as it widens the population interacting with the codebase, which is why the development pipeline leans on the automated gates and mandatory review described above.
-+- **Contributor ecosystem.** By CNCF's accounting, Meshery is "the CNCF's sixth highest-velocity project," supported by weekly newcomer meetings, self-paced training, and the Certified Meshery Contributor (CMC) program - described as CNCF's first contributor certification of its kind - whose curriculum spans Meshery Server, CLI, UI, Models, and Extensibility ([Announcing the Certified Meshery Contributor (CMC)](https://www.cncf.io/blog/2025/10/27/announcing-the-ce
+@@ -109,6 +110,9 @@ mesheryctl design import -f design.yml -s "Kubernetes Manifest" -n design-name
+ 		}
+ 
+ 		utils.Log.Infof("The design file '%s' has been imported. Design ID: %s", pattern.Name, utils.TruncateID(utils.FormatUUID(pattern.ID, "N/A")))
++		if summary := designSummary(pattern.PatternFile); summary != "" {
++			cmd.PrintErrln(summary)
++		}
+ 
+ 		return nil
+ 	},
+```
+
+**File**: `mesheryctl/internal/cli/root/design/summary.go` (added, +42/-0)
+```diff
+@@ -0,0 +1,42 @@
++package design
++
++import (
++	"fmt"
++	"strconv"
++
++	"gopkg.in/yaml.v3"
++)
++
++// designSummary describes only collections present in the saved design. An
++// omitted field can mean a legacy file or a partial response, not an empty list.
++func designSummary(file string) string {
++	var fields map[string]yaml.Node
++	if file == "" || yaml.Unmarshal([]byte(file), &fields) != nil {
++		return ""
++	}
++	_, hasComponents := fields["components"]
++	_, hasRelationships := fields["relationships"]
++	if !hasComponents && !hasRelationships {
++		return ""
++	}
++	counts := [2]string{"not provided", "not provided"}
++	for i, key := range []string{"components", "relationships"} {
++		field, ok := fields[key]
++		if !ok {
++			continue
++		}
++		switch {
++		case field.Kind == yaml.SequenceNode:
++			counts[i] = strconv.Itoa(len(field.Content))
++		case field.Tag == "!!null":
++			counts[i] = "0"
++		default:
++			return ""
++		}
++	}
++	summary := fmt.Sprintf("Components: %s, Relationships: %s", counts[0], counts[1])
++	if counts[0] == "0" {
++		summary += "\nNo components were found in the saved design. Check the source file and the source type used for import."
++	}
++	return summary
++}
+```
+
+**File**: `mesheryctl/internal/cli/root/design/summary_test.go` (added, +80/-0)
+```diff
+@@ -0,0 +1,80 @@
++package design
++
++import (
++	"bytes"
++	"encoding/json"
++	"net/http"
++	"testing"
++
++	"github.com/jarcoal/httpmock"
++	"github.com/meshery/meshery/mesheryctl/pkg/utils"
++	"github.com/spf13/cobra"
++	"github.com/stretchr/testify/require"
++	"gopkg.in/yaml.v3"
++)
++
++func TestDesignSummary(t *testing.T) {
++	for _, tc := range []struct{ name, file, want string }{
++		{"populated", "components: [{}, {}]\nrelationships: [{}]", "Components: 2, Relationships: 1"},
++		{"empty", "components: null\nrelationships: []", "Components: 0, Relationships: 0\nNo components were found in the saved design. Check the source file and the source type used for import."},
++		{"partial", "components: [{}]", "Components: 1, Relationships: not provided"},
++		{"legacy", "services: {}", ""},
++		{"omitted", "", ""},
++		{"malformed", "components: [", ""},
++		{"unexpected type", "components: invalid", ""},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			require.Equal(t, tc.want, designSummary(tc.file))
++		})
++	}
++}
++
++func TestImportAndViewDesignSummary(t *testing.T) {
++	ctx := utils.InitTestEnvironment(t)
++	defer utils.StopMockery(t)
++	utils.SetupMeshkitLoggerTesting(t, false)
++	oldFile, oldSource, oldName, oldToken, oldFlags := file, sourceType, name, utils.TokenFlag, designViewFlagsProvided
++	t.Cleanup(func() {
++		file, sourceType, name, utils.TokenFlag, designViewFlagsProvided = oldFile, oldSource, oldName, oldToken, oldFlags
++	})
++	file, sourceType, name, utils.TokenFlag = "fixtures/sampleDesign.golden", "", "sample", utils.GetToken(t)
++	const id = "3817ec9a-1d83-4f6f-9154-0fd4408ba9f0"
++	design := map[string]string{"id": id, "name": "sample", "patternFile": "components: null\nrelationships: []"}
++	base := ctx.BaseURL + "/api/pattern"
++	httpmock.RegisterResponder("POST", base+"/import", httpmock.NewJsonResponderOrPanic(http.StatusOK, []any{design}))
++	page := map[string]any{"patterns": []any{design}, "totalCount": 1}
++	httpmock.RegisterResponder("GET", base+"?populate=pattern_file&pagesize=10000", httpmock.NewJsonResponderOrPanic(http.StatusOK, page))
++	httpmock.RegisterResponder("GET", base+"/"+id, httpmock.NewJsonResponderOrPanic(http.StatusOK, design))
++	httpmock.RegisterResponder("GET", base+"?populate=pattern_file&search=sample", httpmock.NewJsonResponderOrPanic(http.StatusOK, page))
++
++	for _, tc := range []struct {
++		name   string
++		cmd    *cobra.Command
++		args   []string
++		format string
++	}{
++		{"import", importCmd, nil, ""},
++		{"view by ID", viewCmd, []string{id}, "json"},
++		{"view by name", viewCmd, []string{"sample"}, "yaml"},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			designViewFlagsProvided = designViewFlags{OutputFormat: tc.format}
++			var out, diagnostic bytes.Buffer
++			cmd := &cobra.Command{}
++			cmd.SetOut(&out)
++			cmd.SetErr(&diagnostic)
++			require.NoError(t, tc.cmd.RunE(cmd, tc.args))
++			require.Contains(t, diagnostic.String(), "Components: 0, Relationships: 0")
++			require.Contains(t, diagnostic.String(), "source type")
++			if tc.cmd == viewCmd {
++				var got map[string]string
++				if tc.format == "yaml" {
++					require.NoError(t, yaml.Unmarshal(out.Bytes(), &got))
++				} else {
++					require.NoError(t, json.Unmarshal(out.Bytes(), &got))
++				}
++				require.Equal(t, design, got)
++			}
++		})
++	}
++}
+```
+
+**File**: `mesheryctl/internal/cli/root/design/view.go` (modified, +14/-2)
+```diff
+@@ -47,6 +47,8 @@ var viewCmd = &cobra.Command{
+ 	Use:   "view [design-name | ID]",
+ 	Short: "Display design content",
+ 	Long: `Display the content of a specific design based on name or id.
++	For a single design, component and relationship counts go to stderr when available.
++	Redirect stdout to save the original JSON or YAML output.
+ 	Find more information at: https://docs.meshery.io/reference/mesheryctl/design/view`,
+ 	Args: func(_ *cobra.Command, args []string) error {
+ 		if len(args) > 1 {
+@@ -91,7 +93,7 @@ mesheryctl design view [design-name | ID]
+ 		var designData interface{}
+ 
+ 		if isID { // Only one design will be returned when searching by ID
+-			designData = apiResponse
++			designData = *apiResponse
+ 		}
+ 
+ 		if designViewFlagsProvided.All { // all designs will be returned when --all flag is provided
+@@ -120,7 +122,17 @@ mesheryctl design view [design-name | ID]
+ 		}
+ 		outputFormatter = outputFormatter.WithOutput(cmd.OutOrStdout())
+ 
+-		return outputFormatter.Display()
++		if err := outputFormatter.Display(); err != nil {
++			return err
++		}
++		if !designViewFlagsProvided.All {
++			design, _ := designData.(map[string]interface{})
++			file, _ := design["patternFile"].(string)
++			if summary := designSummary(file); summary != "" {
++				cmd.PrintErrln(summary)
++			}
++		}
++		return nil
+ 	},
+ }
+ 
 ```
 
 ---
 
-### Incident Patch 2: `4d9b8a2b` (2026-12-09)
-**Commit Message**: [UI] Save the apiVersion whose schema the configurator loaded
+### Incident Patch 2: `0313aa3e` (2026-12-11)
+**Commit Message**: Merge pull request #25488 from ekanshbannsal/ci/ekanshbannsal/fix-label-commenter-token-and-checkout
 
-LazyComponentForm requests the schema for the kind's most recent
-apiVersion, but onSettingsChange wrote the nested component unchanged,
-so an entry listed under an older apiVersion saved a design declaring
-the old version against the newer schema. Write
-componentDefinition.apiVersion into component.version on save; entries
-that already match keep their saved output.
+[CI] Pass github_token to label-commenter and use sparse checkout
 
-Also make the pre-release number optional in KUBE_VERSION so a bare
-label such as v2beta orders by major and outranks v1beta1.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Signed-off-by: ishyverma <[REDACTED_EMAIL]>
-
-**File**: `ui/components/designs/configurator/MeshModel/hooks/useDesignLifecycle.test.tsx` (modified, +63/-11)
+**File**: `.github/workflows/label-commenter.yml` (modified, +9/-3)
 ```diff
-@@ -1,12 +1,64 @@
--import { describe, it } from 'vitest';
--
--// useDesignLifecycle is a 1000+ line hook orchestrating the design canvas
--// state machine: it spawns and tears down xstate actors, fires RTK
--// mutations (deploy/undeploy/validate), dispatches Redux actions for
--// the global environment context, and wires Cytoscape event handlers. It
--// is excercised indirectly by the playwright suite for the configurator
--// page; mocking the entire dependency graph in isolation produces a
--// brittle hook test that mirrors the implementation.
--describe.skip('useDesignLifecycle hook', () => {
--  it('skipped - orchestrates xstate actors, RTK mutations and cytoscape', () => {});
-+import { act, renderHook } from '@testing-library/react';
-+import { describe, expect, it, vi } from 'vitest';
-+
-+vi.mock('@/rtk-query/design', () => ({
-+  useUpdatePatternFileMutation: () => [vi.fn()],
-+  useDeletePatternFileMutation: () => [vi.fn()],
-+  useLazyGetDesignQuery: () => [vi.fn()],
-+}));
-+
-+vi.mock('../../../../../utils/hooks/useNotification', () => ({
-+  useNotification: () => ({ notify: vi.fn() }),
-+}));
-+
-+import useDesignLifecycle from './useDesignLifecycle';
-+
-+function definition(overrides: Record<string, unknown> = {}) {
-+  return {
-+    schemaVersion: 'components.meshery.io/v1beta1',
-+    version: 'v1.0.0',
-+    component: { kind: 'VirtualService', version: 'networking.istio.io/v1alpha3', schema: '{}' },
-+    model: {
-+      name: 'istio-base',
-+      registrant: { kind: 'github' },
-+      version: 'v1.0.0',
-+      category: { name: 'Cloud Native Network' },
-+    },
-+    ...overrides,
-+  };
-+}
-+
-+function saveWith(componentDefinition: Record<string, unknown>) {
-+  const { result } = renderHook(() => useDesignLifecycle());
-+  const formReference = { current: { referKey: 'ref-1' } };
-+  act(() => {
-+    result.current.onSettingsChange(
-+      componentDefinition,
-+      formReference,
-+    )({ name: 'reviews', namespace: 'default', labels: {}, annotations: {}, spec: {} });
-+  });
-+  return result.current.designJson.components[0];
-+}
-+
-+describe('useDesignLifecycle onSettingsChange', () => {
-+  it('saves the apiVersion whose schema was loaded, not the stale nested version', () => {
-+    const saved = saveWith(definition({ apiVersion: 'networking.istio.io/v1' }));
-+
-+    expect(saved.component.version).toBe('networking.istio.io/v1');
-+    expect(saved.component.kind).toBe('VirtualService');
-+  });
-+
-+  it('keeps the saved output unchanged when the nested version already matches', () => {
-+    const matching = definition({ apiVersion: 'networking.istio.io/v1alpha3' });
-+    const saved = saveWith(matching);
-+
-+    expect(saved.component).toEqual(matching.component);
-+  });
-+
-+  it('falls back to the nested version when no apiVersion was chosen', () => {
-+    const plain = definition();
-+    const saved = saveWith(plain);
-+
-+    expect(saved.component).toEqual(plain.component);
-+  });
- });
-```
-
-**File**: `ui/components/designs/configurator/MeshModel/hooks/useDesignLifecycle.tsx` (modified, +7/-1)
-```diff
-@@ -56,7 +56,13 @@ export default function useDesignLifecycle() {
-         id: referKey,
-         schemaVersion,
-         version,
--        component,
-+        // LazyComponentForm loads the schema for componentDefinition.apiVersion (the
-+        // kind's most recent apiVersion); save that version so the design declares
-+        // the schema its configuration was built from.
-+        component: {
-+          ...component,
-+          version: componentDefinition.apiVersion || component?.version,
-+        },
-         displayName: name,
-         model: {
-           name: modelName,
-```
-
-**File**: `ui/utils/__tests__/versionSort.test.ts` (modified, +10/-0)
-```diff
-@@ -43,6 +43,16 @@ describe('getMostRecentVersion', () => {
-     expect(getMostRecentVersion(['autoscaling/v2', 'autoscaling/v10'])).toBe('autoscaling/v10');
-   });
+@@ -16,14 +16,20 @@ permissions:
  
-+  it('orders a bare pre-release label (no number) by its major version', () => {
-+    // v2beta has no pre-release number; it defaults to 0 and still outranks v1beta1.
-+    expect(getMostRecentVersion(['v1beta1', 'v2beta'])).toBe('v2beta');
-+    expect(getMostRecentVersion(['example.io/v1alpha2', 'example.io/v2alpha'])).toBe(
-+      'example.io/v2alpha',
-+    );
-+    // Within the same major, a numbered pre-release still beats the bare label.
-+    expect(getMostRecentVersion(['v2beta', 'v2beta1'])).toBe('v2beta1');
-+  });
-+
-   it('orders pre-release numbers numerically, not as strings', () => {
-     expect(getMostRecentVersion(['v1beta2', 'v1beta10'])).toBe('v1beta10');
-     expect(getMostRecentVersion(['v1alpha9', 'v1alpha10'])).toBe('v1alpha10');
-```
-
-**File**: `ui/utils/versionSort.ts` (modified, +3/-2)
-```diff
-@@ -1,8 +1,9 @@
- import { compose } from 'lodash/fp';
- import { WILDCARD_V } from './hooks/useMeshModelComponents';
+ jobs:
+   comment:
++    if: github.repository == 'meshery/meshery'
+     runs-on: ubuntu-24.04
++    timeout-minutes: 10
+     steps:
+-      - name: Checkout repo 🛎️
++      - name: Checkout label-commenter config
+         uses: actions/checkout@v6
+         with:
+           ref: master # Set your default branch
+-        env:
+-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
++          fetch-depth: 1
++          persist-credentials: false
++          sparse-checkout: .github/label-commenter-config.yml
++          sparse-checkout-cone-mode: false
+       - name: Label Commenter
+         uses: peaceiris/actions-label-commenter@v1.10.0
++        with:
++          github_token: ${{ secrets.GITHUB_TOKEN }}
  
--// Kubernetes API version shape: v<major>[(alpha|beta)<minor>], e.g. v2, v1beta1, v2alpha3.
--const KUBE_VERSION = /^v(\d+)(?:(alpha|beta)(\d+))?$/;
-+// Kubernetes API version shape: v<major>[(alpha|beta)[<minor>]], e.g. v2, v1beta1, v2alpha3.
-+// The pre-release number is optional so a bare label (v2beta) still orders by major.
-+const KUBE_VERSION = /^v(\d+)(?:(alpha|beta)(\d*))?$/;
- 
- /** Drop the API group of a Kubernetes apiVersion ("autoscaling/v2" -> "v2"). */
- function versionWithoutGroup(apiVersion: string): string {
 ```
 
 ---
 
-### Incident Patch 3: `fb269568` (2026-12-09)
-**Commit Message**: [UI] Use a cause-neutral message when a CSV template download fails
+### Incident Patch 3: `fae5d3d2` (2026-12-11)
+**Commit Message**: Merge pull request #24403 from debojitdey037/fix/mesheryctl-search-view-whitespace
 
-Apply review suggestion on #25305: the catch path also covers failures
-after a successful fetch (response.blob() rejecting, createObjectURL
-throwing), so "Check your network connection" could send the user after
-the wrong cause. Say "Please try again later." instead.
+fix(mesheryctl): validate and trim component and model search/view queries
 
-Refs #25304
-
-Signed-off-by: x1-xh <[REDACTED_EMAIL]>
-
-**File**: `ui/components/registry/Stepper/CSVStepper.tsx` (modified, +1/-1)
+**File**: `docs/content/en/reference/mesheryctl/component/search.md` (modified, +1/-1)
 ```diff
-@@ -139,7 +139,7 @@ const CsvStepper = React.memo(({ handleClose }: CsvStepperProps) => {
-     } catch (error) {
-       console.error('Error downloading the file:', error);
-       notify({
--        message: `Could not download ${fileName} template. Check your network connection and try again.`,
-+        message: `Could not download ${fileName} template. Please try again later.`,
-         event_type: EVENT_TYPES.ERROR,
-       });
-     }
+@@ -14,7 +14,7 @@ Search registered components
+ 
+ ## Synopsis
+ 
+-Search components registered in Meshery Server based on kind
++Search components registered in Meshery Server based on kind. The query text is required and cannot contain only whitespace. Leading and trailing whitespace is automatically trimmed.
+ 
+ <pre class='codeblock-pre'>
+ <div class='codeblock'>
+```
+
+**File**: `mesheryctl/internal/cli/root/components/error.go` (modified, +1/-0)
+```diff
+@@ -5,5 +5,6 @@ const (
+ 	searchUsageMsg      = "Usage: mesheryctl component search [query-text]\nRun 'mesheryctl component search --help' to see detailed help message"
+ 	viewUsageMsg        = "Usage: mesheryctl component view [component-name | component-id]\nRun 'mesheryctl component view --help' to see detailed help message"
+ 	errInvalidArg       = "Only one argument must be provided and needs to be enclosed by double quotes if it contains spaces (eg. \"model name\", modelName)"
++	errBlankQuery       = "Query text cannot be blank"
+ 	errNoComponentFound = "No component(s) found with the name or id: "
+ )
+```
+
+**File**: `mesheryctl/internal/cli/root/components/search.go` (modified, +6/-2)
+```diff
+@@ -17,6 +17,7 @@ package components
+ import (
+ 	"fmt"
+ 	"net/url"
++	"strings"
+ 
+ 	"github.com/meshery/meshery/mesheryctl/internal/cli/pkg/display"
+ 	mesheryctlflags "github.com/meshery/meshery/mesheryctl/internal/cli/pkg/flags"
+@@ -35,7 +36,7 @@ var componentSearchFlags cmdComponentSearchFlags
+ var searchComponentsCmd = &cobra.Command{
+ 	Use:   "search",
+ 	Short: "Search registered components",
+-	Long: `Search components registered in Meshery Server based on kind
++	Long: `Search components registered in Meshery Server based on kind. The query text is required and cannot contain only whitespace. Leading and trailing whitespace is automatically trimmed.
+ Find more information at: https://docs.meshery.io/reference/mesheryctl/component/search`,
+ 	Example: `
+ // Search for components using a query
+@@ -54,11 +55,14 @@ mesheryctl component search [query-text] [--page 1]
+ 		if len(args) != 1 {
+ 			return utils.ErrInvalidArgument(fmt.Errorf("%v\n%v", errInvalidArg, searchUsageMsg))
+ 		}
++		if strings.TrimSpace(args[0]) == "" {
++			return utils.ErrInvalidArgument(fmt.Errorf("%v\n%v", errBlankQuery, searchUsageMsg))
++		}
+ 		return nil
+ 	},
+ 	RunE: func(cmd *cobra.Command, args []string) error {
+ 		searchValue := url.Values{}
+-		searchValue.Add("search", args[0])
++		searchValue.Add("search", strings.TrimSpace(args[0]))
+ 
+ 		modelData := display.DisplayDataAsync{
+ 			UrlPath:  fmt.Sprintf("%s?%s", componentApiPath, searchValue.Encode()),
+```
+
+**File**: `mesheryctl/internal/cli/root/components/search_test.go` (modified, +26/-0)
+```diff
+@@ -45,6 +45,16 @@ func TestSearchComponent(t *testing.T) {
+ 			IsOutputGolden:   false,
+ 			ExpectedError:    utils.ErrInvalidArgument(fmt.Errorf("%v\n%v", errInvalidArg, searchUsageMsg)),
+ 		},
++		{
++			Name:             "given whitespace argument provided when component search then throw error",
++			Args:             []string{"search", "   "},
++			URL:              "",
++			Fixture:          "components.api.response.golden",
++			ExpectedResponse: "",
++			ExpectError:      true,
++			IsOutputGolden:   false,
++			ExpectedError:    utils.ErrInvalidArgument(fmt.Errorf("%v\n%v", errBlankQuery, searchUsageMsg)),
++		},
+ 		{
+ 			Name:             "given valid name provided when component search then display matching results",
+ 			Args:             []string{"search", "Test"},
+@@ -53,6 +63,22 @@ func TestSearchComponent(t *testing.T) {
+ 			ExpectedResponse: "components.search.success.output.golden",
+ 			ExpectError:      false,
+ 		},
++		{
++			Name:             "given padded valid name provided when component search then display matching results",
++			Args:             []string{"search", "  Test  "},
++			URL:              fmt.Sprintf("/%s?search=Test&page=0&pagesize=10", componentApiPath),
++			Fixture:          "components.api.response.golden",
++			ExpectedResponse: "components.search.success.output.golden",
++			ExpectError:      false,
++		},
++		{
++			Name:             "given padded multi-word query provided when component search then display matching results",
++			Args:             []string{"search", "  model test  "},
++			URL:              fmt.Sprintf("/%s?search=model+test&page=0&pagesize=10", componentApiPath),
++			Fixture:          "components.api.response.golden",
++			ExpectedResponse: "components.search.success.output.golden",
++			ExpectError:      false,
++		},
+ 		{
+ 			Name:             "given valid name provided with page flag when component search then display matching results",
+ 			Args:             []string{"search", "Test", "--page", "2"},
+```
+
+**File**: `mesheryctl/internal/cli/root/components/view.go` (modified, +3/-2)
+```diff
+@@ -18,6 +18,7 @@ import (
+ 	"fmt"
+ 	"net/url"
+ 	"path/filepath"
++	"strings"
+ 
+ 	"github.com/meshery/meshery/mesheryctl/internal/cli/pkg/display"
+ 	mesheryctlflags "github.com/meshery/meshery/mesheryctl/internal/cli/pkg/flags"
+@@ -55,13 +56,13 @@ mesheryctl component view [component-name | component-id] -o [json|yaml] --save
+ 		return mesheryctlflags.ValidateCmdFlags(cmd, &cmdComponentViewFlags)
+ 	},
+ 	Args: func(_ *cobra.Command, args []string) error {
+-		if len(args) != 1 {
++		if len(args) != 1 || strings.TrimSpace(args[0]) == "" {
+ 			return utils.ErrInvalidArgument(fmt.Errorf("%s\n%s", errInvalidArg, viewUsageMsg))
+ 		}
+ 		return nil
+ 	},
+ 	RunE: func(cmd *cobra.Command, args []string) error {
+-		componentDefinition := args[0]
++		componentDefinition := strings.TrimSpace(args[0])
+ 		urlPath := componentApiPath
+ 		searchTerm := ""
+ 
+```
+
+**File**: `mesheryctl/internal/cli/root/components/view_test.go` (modified, +27/-0)
+```diff
+@@ -34,6 +34,15 @@ func TestComponentView(t *testing.T) {
+ 			ExpectError:    true,
+ 			ExpectedError:  utils.ErrInvalidArgument(fmt.Errorf("%s\n%s", errInvalidArg, viewUsageMsg)),
+ 		},
++		{
++			Name:           "given whitespace argument provided when component view then throw error",
++			Args:           []string{"view", "   "},
++			URL:            "/api/registry/components",
++			Fixture:        "components.empty.api.response.golden",
++			IsOutputGolden: false,
++			ExpectError:    true,
++			ExpectedError:  utils.ErrInvalidArgument(fmt.Errorf("%s\n%s", errInvalidArg, viewUsageMsg)),
++		},
+ 		{
+ 			Name:             "given non-existent component provided when component view then display no component found",
+ 			Args:             []string{"view", "foo"},
+@@ -62,6 +71,15 @@ func TestComponentView(t *testing.T) {
+ 			IsOutputGolden:   true,
+ 			ExpectError:      false,
+ 		},
++		{
++			Name:             "given padded component name when component view then display detailed information",
++			Args:             []string{"view", "  Test  "},
++			URL:              fmt.Sprintf("/%s?page=0&pagesize=10&search=Test", componentApiPath),
++			Fixture:          "components.api.response.golden",
++			ExpectedResponse: "components.view.output.golden",
++			IsOutputGolden:   true,
++			ExpectError:      false,
++		},
+ 		{
+ 			Name:           "given invalid argument value provided for --output-format flag when component view then throw error",
+ 			Args:           []string{"view", "Test", "--output-format", "invalid"},
+@@ -89,6 +107,15 @@ func TestComponentView(t *testing.T) {
+ 			IsOutputGolden:   true,
+ 			ExpectError:      false,
+ 		},
++		{
++			Name:             "given padded valid UUID when component view then display detailed information of the component",
++			Args:             []string{"view", "  fda1c4e7-14ae-4435-8236-adfb9cea0395  "},
++			URL:              fmt.Sprintf("/%s?id=fda1c4e7-14ae-4435-8236-adfb9cea0395&page=0&pagesize=10", componentApiPath),
++			Fixture:          "components.api.response.golden",
++			ExpectedResponse: "components.view.output.golden",
++			IsOutputGolden:   true,
++			ExpectError:      false,
++		},
+ 		{
+ 			Name:          "given a non-existent UUID is provided when running mesheryctl component view non-existent-uuid then an error message is displayed",
+ 			Args:          []string{"view", "a12b3c4d-5e6f-4890-abcd-ef1234567890"},
+```
+
+**File**: `mesheryctl/internal/cli/root/model/search.go` (modified, +3/-2)
+```diff
+@@ -3,6 +3,7 @@ package model
+ import (
+ 	"fmt"
+ 	"net/url"
++	"strings"
+ 
+ 	"github.com/meshery/meshery/mesheryctl/internal/cli/pkg/display"
+ 	mesheryctlflags "github.com/meshery/meshery/mesheryctl/internal/cli/pkg/flags"
+@@ -37,7 +38,7 @@ mesheryctl model search [query-text] --pagesize [pagesize-number]
+ 		return mesheryctlflags.ValidateCmdFlags(cmd, &modelSearchFlags)
+ 	},
+ 	Args: func(_ *cobra.Command, args []string) error {
+-		if len(args) == 0 {
++		if len(args) == 0 || strings.TrimSpace(args[0]) == "" {
+ 			return utils.ErrInvalidArgument(errors.New(errSearchModelName))
+ 		}
+ 		if len(args) > 1 {
+@@ -50,7 +51,7 @@ mesheryctl model search [query-text] --pagesize [pagesize-number]
+ 		page, _ := cmd.Flags().GetInt("page")
+ 		pageSize, _ := cmd.Flags().GetInt("pagesize")
+ 		modelData := display.DisplayDataAsync{
+-			UrlPath:  fmt.Sprintf("%s?search=%s", modelsApiPath, url.QueryEscape(args[0])),
++			UrlPath:  fmt.Sprintf("%s?search=%s", modelsApiPath, url.QueryEscape(strings.TrimSpace(args[0]))),
+ 			DataType: "model",
+ 			Header:   []string{"ID", "Model", "Category", "Version"},
+ 			Page:     page,
+```
+
+**File**: `mesheryctl/internal/cli/root/model/search_test.go` (modified, +26/-0)
+```diff
+@@ -33,6 +33,16 @@ func TestSearchModel(t *testing.T) {
+ 			IsOutputGolden:   false,
+ 			ExpectedError:    utils.ErrInvalidArgument(goerrors.New(errSearchModelName)),
+ 		},
++		{
++			Name:             "given a whitespace-only argument provided when running mesheryctl model search then an error message is displayed",
++			Args:             []string{"search", "   "},
++			URL:              "",
++			Fixture:          "empty.golden",
++			ExpectedResponse: "",
++			ExpectError:      true,
++			IsOutputGolden:   false,
++			ExpectedError:    utils.ErrInvalidArgument(goerrors.New(errSearchModelName)),
++		},
+ 		{
+ 			Name:             "given a valid argument provided when running mesheryctl model search valid-name then the output is displayed",
+ 			Args:             []string{"search", "model-test", "--page", "1", "--pagesize", "10"},
+@@ -41,6 +51,14 @@ func TestSearchModel(t *testing.T) {
+ 			ExpectedResponse: "search.model.output.golden",
+ 			ExpectError:      false,
+ 		},
++		{
++			Name:             "given a padded valid argument provided when running mesheryctl model search then whitespace is trimmed",
++			Args:             []string{"search", "  model-test  ", "--page", "1", "--pagesize", "10"},
++			URL:              fmt.Sprintf("/%s?search=%s&page=0&pagesize=10", modelsApiPath, url.QueryEscape(querySearch)),
++			Fixture:          "search.model.api.response.golden",
++			ExpectedResponse: "search.model.output.golden",
++			ExpectError:      false,
++		},
+ 		{
+ 			Name:             "given a quoted multi-word argument provided when running mesheryctl model search then the whole phrase is searched",
+ 			Args:             []string{"search", "model test", "--page", "1", "--pagesize", "10"},
+@@ -49,6 +67,14 @@ func TestSearchModel(t *testing.T) {
+ 			ExpectedResponse: "search.model.output.golden",
+ 			ExpectError:      false,
+ 		},
++		{
++			Name:             "given a padded multi-word argument provided when running mesheryctl model search then outer whitespace is trimmed",
++			Args:             []string{"search", "  model test  ", "--page", "1", "--pagesize", "10"},
++			URL:              fmt.Sprintf("/%s?search=%s&page=0&pagesize=10", modelsApiPath, url.QueryEscape("model test")),
++			Fixture:          "search.model.api.response.golden",
++			ExpectedResponse: "search.model.output.golden",
++			ExpectError:      false,
++		},
+ 		{
+ 			Name:             "given two arguments provided when running mesheryctl model search then an error message is displayed",
+ 			Args:             []string{"search", "aws", "ec2"},
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #25333** (closed): fix(ui): harden multi-context helpers against nullish inputs (@the-prince-oss)
-- **PR #25332** (2026-12-10): fix(ui): give GenericModal close button an accessible name (@patelshivani2283-lab)
-- **PR #25329** (2026-12-10): [CI] Add github-actions ecosystem to Dependabot config (@BarbieRajput)
-- **PR #25325** (2026-12-10): [CI] Fix stale labeler globs for ExtensionSandbox and Rego policies (@BarbieRajput)
-- **PR #25324** (closed): fix(server): return 400 on non-numeric page and pageSize in GetUserCredentials (@abhinavbansal19961996)
-- **PR #25323** (2026-12-09): [mesheryctl] Add model list e2e tests for defaults and invalid input (@Glitch-On)
+- **PR #25495** (2026-12-11): fix(mesheryctl): explain design contents after import and in view (@noxlys)
+- **PR #25488** (2026-12-11): [CI] Pass github_token to label-commenter and use sparse checkout (@ekanshbannsal)
+- **PR #25477** (2026-12-11): docs: add Saraj Krishna Singh as UI maintainer (@winkletinkle)
+- **PR #25474** (2026-12-11): docs: remove Sudhanshu Dasgupta from UI maintainers (@winkletinkle)
+- **PR #25466** (closed): ci: create the newcomer meeting directory every Friday (@Anurag1428)
+- **PR #25458** (2026-12-11): Introduction - Obiageli Ezeokoli  (@AfrikTechie)
 
 ---
 
@@ -1079,35 +1395,31 @@ Signed-off-by: x1-xh <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in security-self-assessment.md
+## X. Empirical Invariant Guard in import.md
 
 **RULE**:
-When implementing operations in `.github/security-self-assessment.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/content/en/reference/mesheryctl/design/import.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cd2f4733`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d3ce39b0`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/security-self-assessment.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/content/en/reference/mesheryctl/design/import.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-See the [contribution flow](https://docs.meshery.io/project/contributing#general-contribution-flow) for the end-to-end process. Source is hosted on GitHub across meshery/meshery, meshery/meshkit, and meshery/schemas (all Go 1.26.x), plus the meshery/meshery-operator and meshery/meshsync repositories.
-- **DCO** - all commits must be signed off per the [DCO guidelines](https://docs.meshery.io/project/contributing#general-contribution-flow).
-- **Contributor ecosystem.** By CNCF's accounting, Meshery is "the CNCF's sixth highest-velocity project," supported by weekly newcomer meetings, self-paced training, and the Certified Meshery Contributor (CMC) program - described as CNCF's first contributor certification of its kind - whose curriculum spans Meshery Server, CLI, UI, Models, and Extensibility ([Announcing the Certified Meshery Contributor (CMC)](https://www.cncf.io/blog/2025/10/27/announcing-the-ce
+		When the server returns the saved design, component and relationship counts are printed to stderr.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-See the [contribution flow](https://docs.meshery.io/project/contributing/contributing-flow) for the end-to-end process. Source is hosted on GitHub across meshery/meshery, meshery/meshkit, and meshery/schemas (all Go 1.26.x), plus the meshery/meshery-operator and meshery/meshsync repositories.
-- **DCO** - all commits must be signed off per the [DCO guidelines](https://docs.meshery.io/project/contributing/contributing-flow#signing-off-on-commits).
-- **Contributor ecosystem.** By CNCF's accounting, Meshery is "the CNCF's sixth highest-velocity project," supported by weekly newcomer meetings, self-paced training, and the Certified Meshery Contributor (CMC) program - described as CNCF's first contributor certification of its kind - whose curriculum spans Meshery Server, CLI, UI, Models, and Extensibility ([Announcing the Certified Meshery Contributor](https://www.cncf.io/announcements/2025/04/01/announcing-the-certified-meshery-contributor/), CNCF, 2025). From a security standpoint, a large, well-onboarded contributor base is a positive supply-chain signal - more reviewers and structured review - even as it widens the population interacting with the codebase, which is why the developmen
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cd2f4733` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d3ce39b0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

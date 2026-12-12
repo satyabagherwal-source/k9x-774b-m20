@@ -18298,3 +18298,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-deepseek-ai-deepseek-v3` | `https://huggingface.co/deepseek-ai/DeepSeek-V3` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-12T03:22:53.568Z |
 | `learn-github-crossplane-crossplane` | `https://github.com/crossplane/crossplane` | `4e8d81a7` | Multi-dimensional audit evidence | 2026-12-12T03:23:02.555Z |
 | `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `a1cb6992` | Multi-dimensional audit evidence | 2026-12-12T03:23:08.761Z |
+| `learn-huggingface-baidu-unlimited-ocr` | `https://huggingface.co/baidu/Unlimited-OCR` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-12-12T03:35:35.075Z |
+| `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `17089818` | Multi-dimensional audit evidence | 2026-12-12T03:35:45.713Z |
+| `learn-github-sqlpage-sqlpage` | `https://github.com/sqlpage/SQLPage` | `450c2a0b` | Multi-dimensional audit evidence | 2026-12-12T03:35:50.149Z |

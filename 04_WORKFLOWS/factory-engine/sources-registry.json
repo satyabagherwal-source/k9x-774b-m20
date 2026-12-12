@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T03:23:12.413Z",
-    "lastVerified": "2026-12-12T03:23:12.413Z",
+    "lastChecked": "2026-12-12T03:35:54.248Z",
+    "lastVerified": "2026-12-12T03:35:54.248Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -193,9 +193,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-12T02:46:32.450Z",
+    "lastChecked": "2026-12-12T03:35:46.374Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-12T02:46:32.450Z"
+    "lastVerified": "2026-12-12T03:35:46.374Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1371,9 +1371,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-11T22:00:54.964Z",
+    "lastChecked": "2026-12-12T03:35:41.117Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-11T22:00:54.964Z"
+    "lastVerified": "2026-12-12T03:35:41.117Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -4664,6 +4664,71 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sfu-db-connector-x",
     "contentHash": "ae0b57164495880e9a46541e7256f9e153a12dffac6f12d8c8afe58ee84f28ec",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "datadog-glommio": {
+    "name": "glommio",
+    "officialUrl": "https://github.com/DataDog/glommio",
+    "lastChecked": "2026-12-12T03:35:31.121Z",
+    "revisionIdentifier": "84348159",
+    "lastVerified": "2026-12-12T03:35:31.121Z"
+  },
+  "hf-baidu-unlimited-ocr": {
+    "name": "baidu/Unlimited-OCR",
+    "officialUrl": "https://huggingface.co/baidu/Unlimited-OCR",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T03:35:33.931Z",
+    "lastVerified": "2026-12-12T03:35:33.931Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-baidu-unlimited-ocr",
+    "contentHash": "614e37486ede501a6c38cc885e36095786c9ef5100c03f48fd1f9c3aa3adc7d4",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "apsl-react-native-keyboard-aware-scroll-view": {
+    "name": "react-native-keyboard-aware-scroll-view",
+    "officialUrl": "https://github.com/APSL/react-native-keyboard-aware-scroll-view",
+    "lastChecked": "2026-12-12T03:35:36.509Z",
+    "revisionIdentifier": "9eee405f",
+    "lastVerified": "2026-12-12T03:35:36.509Z"
+  },
+  "meshery-meshery": {
+    "name": "meshery/meshery",
+    "officialUrl": "https://github.com/meshery/meshery",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-12T03:35:43.766Z",
+    "lastVerified": "2026-12-12T03:35:43.766Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-meshery-meshery",
+    "contentHash": "0a80bd73bddcdc6639c30db9d3bbf2b5b2bad6a7eb57eb559e0a312bb60c48e7",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 9,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "sqlpage-sqlpage": {
+    "name": "sqlpage/SQLPage",
+    "officialUrl": "https://github.com/sqlpage/SQLPage",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-12T03:35:48.194Z",
+    "lastVerified": "2026-12-12T03:35:48.194Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-sqlpage-sqlpage",
+    "contentHash": "16430f9eed6b119851342da1369152dfb5277b582e945b0816c6cad7591ede23",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,

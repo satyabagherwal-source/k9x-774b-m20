@@ -18265,3 +18265,6 @@
 | `CYCLE-20261212-NL6I` | `2026-12-12T03:22:53.562Z` | `deepseek-ai/DeepSeek-V3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3-learnings.md` | Yes (`ee0a6ba3...`) |
 | `CYCLE-20261212-NS45` | `2026-12-12T03:23:02.549Z` | `crossplane/crossplane` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`b1f6e599...`) |
 | `CYCLE-20261212-NWWJ` | `2026-12-12T03:23:08.755Z` | `sfu-db/connector-x` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13593` | Yes (`ae0b5716...`) |
+| `CYCLE-20261212-3WRH` | `2026-12-12T03:35:35.069Z` | `baidu/Unlimited-OCR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-learnings.md` | Yes (`614e3748...`) |
+| `CYCLE-20261212-44Z0` | `2026-12-12T03:35:45.708Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13594` | Yes (`0a80bd73...`) |
+| `CYCLE-20261212-48E7` | `2026-12-12T03:35:50.143Z` | `sqlpage/SQLPage` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13595` | Yes (`16430f9e...`) |

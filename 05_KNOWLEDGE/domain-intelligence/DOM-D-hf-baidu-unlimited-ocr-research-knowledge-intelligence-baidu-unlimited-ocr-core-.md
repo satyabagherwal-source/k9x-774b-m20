@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/baidu/Unlimited-OCR",
   "source_version": "hf-baidu-unlimited-ocr",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T13:39:08.042Z",
+  "timestamp": "2026-12-12T03:35:35.528Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-baidu-unlimited-ocr",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [baidu/Unlimited-OCR](https://huggingface.co/baidu/Unlimited-OCR) (Revision: `hf-baidu-u`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T13:39:08.042Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T03:35:35.528Z`  
 > **Learning ID**: `learn-huggingface-baidu-unlimited-ocr`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/baidu/Unlimited-OCR](https://huggingface.co/baidu/Unlimited-OCR))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T13:39:06.816Z  
+> **Harvest Timestamp**: 2026-12-12T03:35:33.931Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 4274121 downloads | 4957 likes
+- **Stars / Engagement**: 4173281 downloads | 4959 likes
 
 ---
 
