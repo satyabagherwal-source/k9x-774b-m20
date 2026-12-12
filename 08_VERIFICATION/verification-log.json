@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-3275",
-    "timestamp": "2026-12-11T06:07:13.121Z",
-    "repository": "GitLiveApp/firebase-kotlin-sdk",
-    "learningId": "learn-github-gitliveapp-firebase-kotlin-sdk",
-    "contentHash": "ad0116fef3f652531a62a76067e741b59e50a1b253c65594787c182687aa948e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-GXFY",
-    "timestamp": "2026-12-11T06:18:00.142Z",
-    "repository": "BAAI/bge-base-en-v1.5",
-    "learningId": "learn-huggingface-baai-bge-base-en-v1-5",
-    "contentHash": "31fc3a08139fb9735bf24f6a735b679dc498db558abccefbc384631273aca30f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-H65A",
     "timestamp": "2026-12-11T06:18:11.422Z",
     "repository": "aleo-labs-protocol/snarkOS",
@@ -7490,6 +7460,36 @@
     "repository": "Maatify/php-seo",
     "learningId": "learn-github-maatify-php-seo",
     "contentHash": "ba1f899c584a3e951100b954b21fc1c7dce30b083e6ea16d906ace8e23086440",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-A6DY",
+    "timestamp": "2026-12-12T20:56:13.270Z",
+    "repository": "davo20019/seo-analysis",
+    "learningId": "learn-github-davo20019-seo-analysis",
+    "contentHash": "c00116eddac6212bc3d08b2f43fc93999605de292e636aa00b8e9bf5f7167588",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-A9BA",
+    "timestamp": "2026-12-12T20:56:17.062Z",
+    "repository": "PeerDB-io/peerdb",
+    "learningId": "learn-github-peerdb-io-peerdb",
+    "contentHash": "02df2856916869d083810a2a3155811d6d53f77c00ad5ae01a2d5aada2de9390",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

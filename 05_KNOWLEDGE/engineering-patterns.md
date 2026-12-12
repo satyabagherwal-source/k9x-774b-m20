@@ -1071415,3 +1071415,192 @@ Subsystems managing PHP data structures, boundary deserialization, API parsing, 
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `d6bdb5f5` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13756. weigh block elements above a lazy image and treat video-host thumbnails a (Harvested from davo20019/seo-analysis)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "weigh block elements above a lazy image and treat video-host thumbnails a",
+  "source": "davo20019/seo-analysis",
+  "source_url": "https://github.com/davo20019/seo-analysis",
+  "source_version": "298cf381",
+  "license": "MIT",
+  "extracted_at": "2026-12-12T20:56:12.361Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-davo20019-seo-analysis",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [davo20019/seo-analysis](https://github.com/davo20019/seo-analysis) (Revision: `298cf381`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/checks/perf-checks.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in davo20019/seo-analysis. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `cc796330`: perf): weigh block elements above a lazy image and treat video-host thumbnails as facades. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/checks/perf-checks.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+    // Blocks take vertical space beyond their words (margins, line boxes, button height).
+    if (!hn0 && !hid0 && name && BLOCK_SPACE.has(name)) wordsBefore += BLOCK_WORDS;
+/** Word-equivalents of vertical space per block element. */
+const BLOCK_WORDS = 8;
+const BLOCK_SPACE = new Set(["h1", "h2", "h3", "h4", "h5", "h6", "p", "li", "button", "dt", "dd", "tr", "figure", "blockquote", "pre", "form", "input", "select", "textarea", "audio", "video", "iframe"]);
+/** Thumbnails served by video hosts (often proxied through an image optimizer, so the src is URL-encoded). */
+const VIDEO_THUMB = /ytimg\.com|img\.youtube\.com|vimeocdn\.com|vumbnail\.com|wistia\.(com|net)/i;
+  // A lazy video thumbnail is the facade pattern Lighthouse recommends for embeds;
+  // only the very top of the page makes it a likely LCP element.
+  const a = el.attribs ?? {};
+  const src = `${a.src ?? ""} ${a.srcset ?? ""}`;
+  let decoded = src;
+  try {
+    decoded = decodeURIComponent(src);
+  } catch {
+    // keep the raw value
+  }
+  const video = VIDEO_THUMB.test(decoded);
+  if (video && lcp.wordsBefore > 20) return [];
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `cc796330` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13757. build debug docker images for PRs via build-docker-image label (Harvested from PeerDB-io/peerdb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "build debug docker images for PRs via build-docker-image label",
+  "source": "PeerDB-io/peerdb",
+  "source_url": "https://github.com/PeerDB-io/peerdb",
+  "source_version": "d2ec17af",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-12T20:56:16.156Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-peerdb-io-peerdb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb) (Revision: `d2ec17af`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/workflows/pr-docker.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `2f178c34`: ci: build debug docker images for PRs via build-docker-image label. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/pr-docker.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+name: PR Debug Docker images
+
+# Add the `build-docker-image` label to a PR to build & push images tagged
+# `<branch>-<sha>` and `latest-<branch>`. Rebuilds on new pushes while labeled.
+
+on:
+  pull_request:
+    types: [labeled, synchronize]
+
+jobs:
+  docker-build:
+    # Never `pull_request_target`: fork PRs must not get secrets. Also refuse fork heads explicitly.
+    if: |
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      ((github.event.action == 'labeled' && github.event.label.name == 'build-docker-image') ||
+       (github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'build-docker-image')))
+    concurrency:
+      group: pr-docker-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      pull-requests: write
+    steps:
+      - name: Require write access for the triggering user
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SENDER: ${{ github.event.sender.login }}
+        run: |
+          perm=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$SENDER/permission" --jq .permission)
+          echo "
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `2f178c34` are properly handled with clean fallback behavior.

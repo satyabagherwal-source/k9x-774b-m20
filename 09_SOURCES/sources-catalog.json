@@ -1813,10 +1813,10 @@
     "repository": "davo20019/seo-analysis",
     "platform": "github",
     "sourceUrl": "https://github.com/davo20019/seo-analysis",
-    "sourceVersion": "902c09fd",
+    "sourceVersion": "298cf381",
     "license": "MIT",
-    "contentHash": "1d23ed2a984dbd83f434f97525d891436634b6c767b9dd55cd1b64965ddf6320",
-    "lastHarvestedAt": "2026-10-26T02:08:33.381Z",
+    "contentHash": "c00116eddac6212bc3d08b2f43fc93999605de292e636aa00b8e9bf5f7167588",
+    "lastHarvestedAt": "2026-12-12T20:56:13.277Z",
     "learningId": "learn-github-davo20019-seo-analysis"
   },
   "serpapi-google-search-results-nodejs": {
@@ -3573,10 +3573,10 @@
     "repository": "PeerDB-io/peerdb",
     "platform": "github",
     "sourceUrl": "https://github.com/PeerDB-io/peerdb",
-    "sourceVersion": "600948a8",
+    "sourceVersion": "d2ec17af",
     "license": "AGPL-3.0",
-    "contentHash": "a023ff44b5cdb0e00bd1503d0823bb1fdd66d3aa74625a2790271634c67d246c",
-    "lastHarvestedAt": "2026-12-11T22:01:00.515Z",
+    "contentHash": "02df2856916869d083810a2a3155811d6d53f77c00ad5ae01a2d5aada2de9390",
+    "lastHarvestedAt": "2026-12-12T20:56:17.069Z",
     "learningId": "learn-github-peerdb-io-peerdb"
   },
   "tailscale-tailscale": {

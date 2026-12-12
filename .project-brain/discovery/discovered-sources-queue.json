@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-12T20:45:30.181Z",
+  "updated_at": "2026-12-12T20:56:25.383Z",
   "stats": {
-    "total_discovered": 17663,
-    "approved_pending_harvest": 16797,
+    "total_discovered": 17690,
+    "approved_pending_harvest": 16824,
     "harvested_count": 0,
     "rejected_count": 866,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16752,
-      "OFFICIAL_DOCUMENTATION": 523,
-      "STANDARDS_AND_SPECIFICATIONS": 217,
+      "COMMUNITY_AND_EXPERT": 16767,
+      "OFFICIAL_DOCUMENTATION": 531,
+      "STANDARDS_AND_SPECIFICATIONS": 221,
       "ENGINEERING_BLOGS": 9,
       "SECURITY_ADVISORIES": 142,
       "LEGAL_AND_REGULATORY": 3,
@@ -382554,6 +382554,600 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maatify-seo-learnings.md",
         "fileName": "maatify-seo-learnings.md"
+      }
+    },
+    "SRC-F064A040245E": {
+      "id": "SRC-F064A040245E",
+      "url": "https://github.com/davo20019/seo-analysis",
+      "title": "https://github.com/davo20019/seo-analysis",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:56:21.211Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md",
+        "fileName": "davo20019-seo-analysis-learnings.md"
+      }
+    },
+    "SRC-F9567A52A5E7": {
+      "id": "SRC-F9567A52A5E7",
+      "url": "https://developers.google.com/search/docs",
+      "title": "https://developers.google.com/search/docs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:56:21.393Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md",
+        "fileName": "davo20019-seo-analysis-learnings.md"
+      }
+    },
+    "SRC-48984EE88475": {
+      "id": "SRC-48984EE88475",
+      "url": "https://www.rfc-editor.org/rfc/rfc9309",
+      "title": "https://www.rfc-editor.org/rfc/rfc9309",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:56:21.551Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md",
+        "fileName": "davo20019-seo-analysis-learnings.md"
+      }
+    },
+    "SRC-48EE6AAE68A0": {
+      "id": "SRC-48EE6AAE68A0",
+      "url": "https://www.sitemaps.org/protocol.html",
+      "title": "https://www.sitemaps.org/protocol.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:56:21.710Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md",
+        "fileName": "davo20019-seo-analysis-learnings.md"
+      }
+    },
+    "SRC-A7488197EE1E": {
+      "id": "SRC-A7488197EE1E",
+      "url": "https://developers.google.com/crawling/docs/troubleshooting/http-status-codes",
+      "title": "https://developers.google.com/crawling/docs/troubleshooting/http-status-codes",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:56:21.867Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md",
+        "fileName": "davo20019-seo-analysis-learnings.md"
+      }
+    },
+    "SRC-758F52008B4F": {
+      "id": "SRC-758F52008B4F",
+      "url": "https://developers.google.com/search/updates",
+      "title": "https://developers.google.com/search/updates",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:56:22.023Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md",
+        "fileName": "davo20019-seo-analysis-learnings.md"
+      }
+    },
+    "SRC-76490F3EDC24": {
+      "id": "SRC-76490F3EDC24",
+      "url": "https://developers.google.com/search/blog/2025/06/simplifying-search-results",
+      "title": "https://developers.google.com/search/blog/2025/06/simplifying-search-results",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:56:22.182Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md",
+        "fileName": "davo20019-seo-analysis-learnings.md"
+      }
+    },
+    "SRC-1F2734E7294C": {
+      "id": "SRC-1F2734E7294C",
+      "url": "https://web.dev/articles/vitals",
+      "title": "https://web.dev/articles/vitals",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:56:22.362Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md",
+        "fileName": "davo20019-seo-analysis-learnings.md"
+      }
+    },
+    "SRC-C4356C56A04D": {
+      "id": "SRC-C4356C56A04D",
+      "url": "https://developer.chrome.com/docs/crux/api",
+      "title": "https://developer.chrome.com/docs/crux/api",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:56:22.507Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md",
+        "fileName": "davo20019-seo-analysis-learnings.md"
+      }
+    },
+    "SRC-2224AB8638D2": {
+      "id": "SRC-2224AB8638D2",
+      "url": "https://web.dev/articles/optimize-cls",
+      "title": "https://web.dev/articles/optimize-cls",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:56:22.664Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md",
+        "fileName": "davo20019-seo-analysis-learnings.md"
+      }
+    },
+    "SRC-013F1665A1DD": {
+      "id": "SRC-013F1665A1DD",
+      "url": "https://web.dev/articles/browser-level-image-lazy-loading",
+      "title": "https://web.dev/articles/browser-level-image-lazy-loading",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:56:22.816Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md",
+        "fileName": "davo20019-seo-analysis-learnings.md"
+      }
+    },
+    "SRC-E2D8DD6B08D5": {
+      "id": "SRC-E2D8DD6B08D5",
+      "url": "https://web.dev/articles/lcp-lazy-loading",
+      "title": "https://web.dev/articles/lcp-lazy-loading",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:56:22.968Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md",
+        "fileName": "davo20019-seo-analysis-learnings.md"
+      }
+    },
+    "SRC-DC94586EBBDF": {
+      "id": "SRC-DC94586EBBDF",
+      "url": "https://web.dev/articles/serve-images-webp",
+      "title": "https://web.dev/articles/serve-images-webp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:56:23.121Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md",
+        "fileName": "davo20019-seo-analysis-learnings.md"
+      }
+    },
+    "SRC-B0794516416C": {
+      "id": "SRC-B0794516416C",
+      "url": "https://dequeuniversity.com/rules/axe/4.11/meta-viewport",
+      "title": "https://dequeuniversity.com/rules/axe/4.11/meta-viewport",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:56:23.274Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md",
+        "fileName": "davo20019-seo-analysis-learnings.md"
+      }
+    },
+    "SRC-DCCDACED831D": {
+      "id": "SRC-DCCDACED831D",
+      "url": "https://www.w3.org/TR/WCAG22",
+      "title": "https://www.w3.org/TR/WCAG22",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:56:23.435Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md",
+        "fileName": "davo20019-seo-analysis-learnings.md"
+      }
+    },
+    "SRC-8B89021BDAA9": {
+      "id": "SRC-8B89021BDAA9",
+      "url": "https://www.rfc-editor.org/rfc/rfc6797",
+      "title": "https://www.rfc-editor.org/rfc/rfc6797",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:56:23.592Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md",
+        "fileName": "davo20019-seo-analysis-learnings.md"
+      }
+    },
+    "SRC-0AEAA72E65CE": {
+      "id": "SRC-0AEAA72E65CE",
+      "url": "https://hstspreload.org/",
+      "title": "https://hstspreload.org/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:56:23.768Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md",
+        "fileName": "davo20019-seo-analysis-learnings.md"
+      }
+    },
+    "SRC-4E99A62C5749": {
+      "id": "SRC-4E99A62C5749",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111",
+      "title": "https://www.rfc-editor.org/rfc/rfc9111",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:56:23.980Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md",
+        "fileName": "davo20019-seo-analysis-learnings.md"
+      }
+    },
+    "SRC-3709EC3621B6": {
+      "id": "SRC-3709EC3621B6",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Encoding",
+      "title": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Encoding",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:56:24.138Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md",
+        "fileName": "davo20019-seo-analysis-learnings.md"
+      }
+    },
+    "SRC-E13408893944": {
+      "id": "SRC-E13408893944",
+      "url": "https://ogp.me/",
+      "title": "https://ogp.me/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:56:24.292Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md",
+        "fileName": "davo20019-seo-analysis-learnings.md"
+      }
+    },
+    "SRC-6E6F293D07AA": {
+      "id": "SRC-6E6F293D07AA",
+      "url": "https://llmstxt.org/",
+      "title": "https://llmstxt.org/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:56:24.461Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md",
+        "fileName": "davo20019-seo-analysis-learnings.md"
+      }
+    },
+    "SRC-2105C9946F17": {
+      "id": "SRC-2105C9946F17",
+      "url": "https://developer.chrome.com/docs/lighthouse/agentic-browsing/llms-txt",
+      "title": "https://developer.chrome.com/docs/lighthouse/agentic-browsing/llms-txt",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:56:24.612Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md",
+        "fileName": "davo20019-seo-analysis-learnings.md"
+      }
+    },
+    "SRC-47DDA7CAEAA8": {
+      "id": "SRC-47DDA7CAEAA8",
+      "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests",
+      "title": "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:56:24.766Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md",
+        "fileName": "davo20019-seo-analysis-learnings.md"
+      }
+    },
+    "SRC-F75E639443A8": {
+      "id": "SRC-F75E639443A8",
+      "url": "https://developers.openai.com/api/docs/bots",
+      "title": "https://developers.openai.com/api/docs/bots",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:56:24.917Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md",
+        "fileName": "davo20019-seo-analysis-learnings.md"
+      }
+    },
+    "SRC-499C73973797": {
+      "id": "SRC-499C73973797",
+      "url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+      "title": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:56:25.071Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md",
+        "fileName": "davo20019-seo-analysis-learnings.md"
+      }
+    },
+    "SRC-0AEA7E053956": {
+      "id": "SRC-0AEA7E053956",
+      "url": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+      "title": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:56:25.244Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md",
+        "fileName": "davo20019-seo-analysis-learnings.md"
+      }
+    },
+    "SRC-81449DB127DC": {
+      "id": "SRC-81449DB127DC",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/lang",
+      "title": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/lang",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:56:25.383Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md",
+        "fileName": "davo20019-seo-analysis-learnings.md"
       }
     }
   }

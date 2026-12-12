@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T20:45:35.241Z",
-  "total_records": 3942,
+  "last_updated": "2026-12-12T20:57:05.404Z",
+  "total_records": 3945,
   "domains": {
     "A": {
       "total": 40,
@@ -3539,7 +3539,7 @@
       ]
     },
     "J": {
-      "total": 78,
+      "total": 80,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -3618,7 +3618,9 @@
         "domain_intelligence-search-distribution-intelligence-meshery-meshery-core-invariants",
         "domain_intelligence-search-distribution-intelligence-meshery-meshery-learnings-core-invariants",
         "domain_intelligence-search-distribution-intelligence-zvec-ai-zvec-grep-core-invariants",
-        "DOM-J-15A7379C"
+        "DOM-J-15A7379C",
+        "domain_intelligence-search-distribution-intelligence-davo20019-seo-analysis-core-invariants",
+        "domain_intelligence-search-distribution-intelligence-davo20019-seo-analysis-learnings-core-invariant"
       ]
     },
     "K": {
@@ -3938,7 +3940,7 @@
       ]
     },
     "L": {
-      "total": 63,
+      "total": 64,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -4002,7 +4004,8 @@
         "domain_intelligence-deployment-operations-intelligence-kuddev-pebrel-core-invariants",
         "DOM-L-5EA58618",
         "domain_intelligence-deployment-operations-intelligence-kuddev-pebrel-learnings-core-invariants",
-        "DOM-L-B0E7892B"
+        "DOM-L-B0E7892B",
+        "DOM-L-F896567E"
       ]
     },
     "M": {
@@ -10675,8 +10678,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "c0ee161c93db3bba97892161a723360efc97bd4b9dcc2ad45760342c21488641",
-      "created_at": "2026-12-12T20:10:00.464Z"
+      "content_hash": "e7ae22c28f14e3b76f49bc2fed38879995b0d8093df480bf1196214dd165b6c0",
+      "created_at": "2026-12-12T20:57:05.404Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -31480,8 +31483,8 @@
       "title": "Architecture Intelligence: PeerDB-io/peerdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-architecture-intelligence-peerdb-io-peerdb-core-invariants.md",
       "repository": "PeerDB-io/peerdb",
-      "content_hash": "5a0873a707999704b0e400671332a9070727b633f010dbdb42420c60f774f471",
-      "created_at": "2026-12-11T22:01:01.361Z"
+      "content_hash": "61951254f13e63504f198207d547c30ae17d0e337afb8c54dcc636675426fece",
+      "created_at": "2026-12-12T20:56:17.772Z"
     },
     "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants",
@@ -31489,8 +31492,8 @@
       "title": "Architecture Intelligence: peerdb-io-peerdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-learnings-architecture-intelligence-peerdb-io-peerdb-learnings-.md",
       "repository": "peerdb-io-peerdb-learnings",
-      "content_hash": "f2a26d09cefcb641e4e20be7b0bdbed852788cc521cb7ec5a13729624eeed370",
-      "created_at": "2026-12-11T22:01:07.912Z"
+      "content_hash": "4ae9900ad85e842e6d6824bc2e240819b2a5c3ccc9092e4ecbdd02826dd892d1",
+      "created_at": "2026-12-12T20:57:02.265Z"
     },
     "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants",
@@ -69604,6 +69607,66 @@
       "repository": "maatify-seo-learnings",
       "content_hash": "bf16e1a6742e8770825537511adb8fa307fda05d5c827fe127bb57fe367eceff",
       "created_at": "2026-12-12T20:45:31.058Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-davo20019-seo-analysis-core-invariants": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-davo20019-seo-analysis-core-invariants",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: davo20019/seo-analysis Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-davo20019-seo-analysis-search-distribution-intelligence-davo20019-seo-analysis-c.md",
+      "repository": "davo20019/seo-analysis",
+      "content_hash": "8fecdd6fc6dc09107b720a453b48f5005bf59c297407ecdc491b8bf47fe0a278",
+      "created_at": "2026-12-12T20:56:14.012Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-davo20019-seo-analysis-learnings-core-invariant": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-davo20019-seo-analysis-learnings-core-invariant",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: davo20019-seo-analysis-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-davo20019-seo-analysis-learnings-search-distribution-intelligence-davo20019-seo-.md",
+      "repository": "davo20019-seo-analysis-learnings",
+      "content_hash": "d14f1b898eb6b6ddf599111475d4e71e77b33acdfb32fc1bd02f0957283c09e9",
+      "created_at": "2026-12-12T20:56:26.186Z"
+    },
+    "DOM-L-F896567E": {
+      "record_id": "DOM-L-F896567E",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "ci: build debug docker images for PRs via build-docker-image label",
+      "content": "When implementing operations in `.github/workflows/pr-docker.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "ce35e13a5b6e35f59a6335eb8f81a94cc81d2125a923645e506a0e9b6d7864cb",
+      "summary": "Prevents defects observed in production commit `2f178c34`: ci: build debug docker images for PRs via build-docker-image label. Unvalidated e -> When implementing operations in `.github/workflows/pr-docker.yml`, engineers MUST enforce rigorous boundary validation, safe state transitio",
+      "provenance": {
+        "source_uri": "project://peerdb-io-peerdb/peerdb-io-peerdb-learnings.md",
+        "source_version": "d2ec17af",
+        "observed_at": "2026-12-12T20:56:15.291Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (peerdb-io-peerdb)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of peerdb-io-peerdb"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.7,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-12T20:57:01.095Z"
     }
   }
 }

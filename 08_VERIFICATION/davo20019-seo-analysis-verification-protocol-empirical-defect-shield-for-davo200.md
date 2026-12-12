@@ -1,48 +1,34 @@
-# Verification Protocol: Verification Protocol: Empirical Defect Shield for davo20019/seo/analysis
+# Verification Protocol: Verification Protocol: Empirical Defect Shield for davo20019/seo-analysis
 
 <!-- PROVENANCE_START
 {
-  "source_repository": "davo20019/seo/analysis",
-  "source_url": "https://github.com/davo20019/seo/analysis",
-  "source_version": "historical-head",
-  "license": "OPEN_HARVEST",
-  "timestamp": "2026-11-13T00:00:00.000Z",
-  "ai_provider": "universal-multi-artifact-distributor",
+  "source_repository": "davo20019/seo-analysis",
+  "source_url": "https://github.com/davo20019/seo-analysis",
+  "source_version": "298cf381",
+  "license": "MIT",
+  "timestamp": "2026-12-12T20:56:13.648Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
-  "learning_id": "unknown",
+  "learning_id": "learn-github-davo20019-seo-analysis",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [davo20019/seo/analysis](https://github.com/davo20019/seo/analysis) (Revision: `historical`).  
-> **License**: OPEN_HARVEST | **Timestamp**: `2026-11-13T00:00:00.000Z`  
-> **Learning ID**: `unknown`
+> **Provenance**: Harvested from [davo20019/seo-analysis](https://github.com/davo20019/seo-analysis) (Revision: `298cf381`).  
+> **License**: MIT | **Timestamp**: `2026-12-12T20:56:13.648Z`  
+> **Learning ID**: `learn-github-davo20019-seo-analysis`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `davo20019/seo/analysis` (Commit: `historical`)
+- **Target Repository**: `davo20019/seo-analysis` (Commit: `298cf381`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
-> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md`  
-> **Source**: github ([https://github.com/davo20019/seo-analysis](https://github.com/davo20019/seo-analysis))  
-> **Source Version**: `902c09fd`  
-> **License**: MIT  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-26T02:08:33.088Z  
-> **Learning ID**: `learn-github-davo20019-seo-analysis`  
-> **Pipeline Version**: `2.0.0`  
-> **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
-> **Data Governance**: CLASSIFICATION: PUBLIC. Sanitized against PII/secrets.  
-> **Policy Invariant**: Strictly for engineering retrieval and architecture documentation. Distillation prohibited.  
-
----
-
 # Forensic Learning Record (Deep Inspection): davo20019/seo-analysis
 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/davo20019/seo-analysis](https://github.com/davo20019/seo-analysis))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-26T02:08:31.896Z  
+> **Harvest Timestamp**: 2026-12-12T20:56:11.278Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -62,177 +48,356 @@ PROVENANCE_END -->
 - Entry configurations inspected via direct stream: package.json, README.md.
 - Evaluated system abstractions and modular contracts.
 
-### Core Architecture Module: `src/render.ts`
+### Core Architecture Module: `src/assess/score.ts`
 ```
-import { chromium, type BrowserContext, type Browser, type Response as PlaywrightResponse } from "playwright";
-import type { FetchResult } from "./analyzer.js";
+import type { EvidenceLevel } from "../issues/catalog.js";
+import type { PageReport, Severity, SiteReport } from "../types.js";
+import { compareStrings } from "./collect.js";
+import { AEO_EXTRACT_CODES } from "./findings.js";
+import type { AeoGate, AeoScorecard, Finding, ScoreDeduction, Scorecard } from "./types.js";
 
-export interface RenderOptions {
-  timeoutMs: number;
-  userAgent: string;
+export const SEVERITY_WEIGHT: Record<Severity, number> = { high: 0.15, medium: 0.06, low: 0.02, info: 0 };
+/** Spec 4.1: official 1.0, emerging 0.5, practitioner 0. Uncataloged codes count at full weight. */
+export function evidenceWeight(e: EvidenceLevel | null): number {
+  if (e === "emerging") return 0.5;
+  if (e === "practitioner") return 0;
+  return 1;
 }
 
-export async function renderPage(
-  url: string,
-  options: RenderOptions,
-  context: BrowserContext,
-): Promise<FetchResult> {
-  const page = await context.newPage();
-  try {
-    await page.setExtraHTTPHeaders({ "user-agent": options.userAgent });
+export const SEO_CAPTION =
+  "Crawl, index and on-page basics found on the crawled pages, weighted by severity, by how many pages are affected and by how well documented each check is. It does not measure rankings or traffic.";
+export const AEO_CAPTION =
+  "Measures whether AI answer engines can access, read and attribute your pages. It does not measure or predict how often you are cited.";
+export const AGENT_CAPTION =
+  "Measures whether AI agents and browser agents can read and operate your pages (accessible names, labels, content that does not depend on JavaScript, stable layout). Agent protocols are listed separately and are not scored.";
+export const PROTOCOLS_CAPTION =
+  "Inventory only. A missing emerging protocol is neutral; only a broken one is reported as an issue.";
 
-    const response: PlaywrightResponse | null = await page.goto(url, {
-      waitUntil: "networkidle",
-      timeout: options.timeoutMs,
-    });
+const SEO_PILLARS = new Set(["seo", "performance", "security"]);
+const AGENT_USABILITY_CODES = new Map<string, number>([
+  ["CONTENT_JS_DEPENDENT", 1],
+  ["AGENT_EDGE_BLOCKS_AI_UA", 0.5],
+  ["CRUX_CLS_POOR", 1],
+  ["CRUX_CLS_NEEDS_IMPROVEMENT", 1],
+]);
 
-    if (!response) {
-      throw new Error(`renderPage: no response for ${url}`);
-    }
+/** Codes that decide the AEO gates; they don't also count toward extractability. */
+export const GATE_CODES = {
+  indexable: (c: string) => /^ROBOTS_.*NOINDEX$/.test(c) || c === "HEADER_X_ROBOTS_NOINDEX" || c === "ROBOTS_BLOCKS_ALL",
+  aiSearch: (c: string) => c === "AI_SEARCH_CRAWLERS_BLOCKED",
+  snippets: (c: string) => c === "AI_SNIPPET_OPTOUT",
+  js: (c: string) => c === "CONTENT_JS_DEPENDENT",
+  logs: (c: string) => c === "LOG_AI_BOT_BLOCKED",
+  robots: (c: string) => c === "ROBOTS_TXT_SERVER_ERROR" || c === "ROBOTS_UNREACHABLE",
+};
 
-    const status = response.status();
-    const finalUrl = page.url();
-    const text = await page.content();
-    const headers = normalizeHeaders(await response.allHeaders());
-    const contentType = headers["content-type"] ?? null;
+export function isGateCode(code: string): boolean {
+  return Object.values(GATE_CODES).some((fn) => fn(code));
+}
 
-    return {
-      contentType,
-      finalUrl,
-      redirectChain: [],
-      status,
-      text,
-      headers,
-    };
-  } finally {
-    await page.close();
+function round4(n: number): number {
+  return Math.round(n * 10_000) / 10_000;
+}
+
+function deductionsFor(f: Finding, crawled: number, factor = 1): ScoreDeduction[] {
+  const ev = evidenceWeight(f.evidence) * factor;
+  if (f.scope === "site" || f.siteWide) {
+    const points = SEVERITY_WEIGHT[f.severity] * ev * 100;
+    return points > 0 ? [{ code: f.code, severity: f.severity, evidence: f.evidence, ratio: 1, points: round4(points) }] : [];
   }
-}
-
-function normalizeHeaders(raw: Record<string, string>): Record<string, string> {
-  const out: Record<string, string> = {};
-  for (const [k, v] of Object.entries(raw)) {
-    out[k.toLowerCase()] = v;
+  const out: ScoreDeduction[] = [];
+  for (const s of ["high", "medium", "low"] as Severity[]) {
+    if (f.bySeverity[s] === 0) continue;
+    const ratio = Math.min(1, f.pagesBySeverity[s] / Math.max(1, crawled));
+    const points = SEVERITY_WEIGHT[s] * ev * ratio * 100;
+    if (points > 0) out.push({ code: f.code, severity: s, evidence: f.evidence, ratio: round4(ratio), points: round4(points) });
   }
   return out;
 }
 
-export interface BrowserLaunchOptions {
-  headless?: boolean;
+function scorecard(findings: Finding[], crawled: number, caption: string, factorOf: (code: string) => number = () => 1): Scorecard {
+  const deductions = findings.flatMap((f) => deductionsFor(f, crawled, factorOf(f.code)));
+  deductions.sort((a, b) => b.points - a.points || compareStrings(a.code, b.code));
+  const total = deductions.reduce((n, d) => n + d.points, 0);
+  const unscored = findings
+    .filter((f) => f.evidence === "practitioner" && f.severity !== "info")
+    .map((f) => f.code)
+    .sort(compareStrings);
+  return { score: Math.max(0, Math.min(100, Math.round(100 - total))), caption, deductions, unscored };
 }
 
-export async function launchRenderBrowser(
-  options: BrowserLaunchOptions = {},
-): Promise<Browser> {
-  return chromium.launch({ headless: options.headless ?? true });
+export function seoScorecard(findings: Finding[], crawled: number): Scorecard {
+  return scorecard(
+    findings.filter((f) => SEO_PILLARS.has(f.pillar) && !AEO_EXTRACT_CODES.has(f.code)),
+    crawled,
+    SEO_CAPTION,
+  );
 }
 
-const RENDER_RETRY_BASE_DELAY_MS = 250;
-
-const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
-
-export async function renderPageWithRetry(
-  url: string,
-  options: RenderOptions,
-  context: BrowserContext,
-  retries: number,
-  renderImpl: typeof renderPage = renderPage,
-): Promise<FetchResult> {
-  let lastError: unknown = null;
-  for (let attempt = 0; attempt <= retries; attempt += 1) {
-    try {
-      return await renderImpl(url, options, context);
-    } catch (error) {
-      lastError = error;
-      if (attempt >= retries) throw error;
-      await sleep(RENDER_RETRY_BASE_DELAY_MS * 2 ** attempt);
-    }
+export function agentUsabilityScorecard(findings: Finding[], crawled: number, report: SiteReport): Scorecard {
+  const scoped = findings.filter(
+    (f) => f.pillar === "accessibility" || f.code.startsWith("A11Y_") || AGENT_USABILITY_CODES.has(f.code),
+  );
+  const card = scorecard(scoped, crawled, AGENT_CAPTION, (c) => AGENT_USABILITY_CODES.get(c) ?? 1);
+  // Lab CLS from Lighthouse when no CrUX CLS finding exists. One lab run is noisy,
+  // so the deduction is scaled by the share of measured pages that shift, and a
+  // lab-only signal is never rated high.
+  const hasCruxCls = scoped.some((f) => f.code.startsWith("CRUX_CLS_"));
+  const measured = (report.lighthouse ?? [])
+    .map((l) => l.metrics?.cumulativeLayoutShift)
+    .filter((v): v is number => typeof v === "number");
+  const shifting = measured.filter((v) => v > 0.1);
+  if (!hasCruxCls && shifting.length > 0) {
+    const severity: Severity = Math.max(...shifting) > 0.25 ? "medium" : "low";
+    const ratio = round4(shifting.length / measured.length);
+    const points = round4(SEVERITY_WEIGHT[severity] * 100 * ratio);
+    card.deductions.push({ code: "LIGHTHOUSE_CLS", severity, evidence: "official", ratio, points });
+    card.score = Math.max(0, Math.round(card.score - points));
   }
-  throw (lastError instanceof Error ? lastError : new Error(`Unable to render ${url}`));
+  return card;
+}
+
+function keyPages(report: SiteReport): Set<string> {
+  const keys = new Set<string>();
+  const pages = report.pages ?? [];
+  const start = pages.find((p) => p.url === report.startUrl || p.finalUrl === report.startUrl) ?? pages[0];
+  if (start) keys.add(start.finalUrl);
+  for (const t of (report.linkGraph?.topPages ?? []).slice(0, 10)) keys.add(t.url);
+  const traffic = (p: PageReport) =>
+    (p.metrics?.gsc?.clicks ?? 0) + (p.metrics?.gsc?.impressions ?? 0) / 100 + (p.metrics?.ga4?.sessions ?? 0);
+  pages
+    .filter((p) => traffic(p) > 0)
+    .sort((a, b) => traffic(b) - traffic(a) || compareStrings(a.finalUrl, b.finalUrl))
+    .slice(0, 10)
+    .forEach((p) => keys.add(p.finalUrl));
+  return keys;
+}
+
+export function aeoScorecard(
+  findings: Finding[],
+  crawled: number,
+  report: SiteReport,
+  intentional: Set<string>,
+  rendered = false,
+): AeoScorecard {
+  const keys = keyPages(report);
+  const startUrl = [...keys][0];
+  const matching = (pred: (c: string) => boolean) => findings.filter((f) => pred(f.code));
+  const onKeyPages = (fs: Finding[]) => fs.flatMap((f) => f.urls.filter((u) => keys.has(u)));
+
+  const gates: AeoGate[] = [];
+
+  const idx = matching(GATE_CODES.indexable);
+  const idxSite = idx.some((f) => f.scope === "site");
+  const idxKey = [...new Set(onKeyPages(idx))].sort(compareStrings);
+  gates.push({
+    id: "indexable",
+    label: "Key pages are indexable",
+    status: idxSite || idxKey.length > 0 ? "fail" : "pass",
+    codes: idx.map((f) => f.code),
+    detail: idxSite
+      ? "robots.txt or a site-wide rule blocks indexing."
+      : idxKey.length > 0
+        ? `noindex on key page(s): ${idxKey.join(", ")}`
+        : "No noindex on the homepage, top linked or top traffic pages.",
+    reach: idxSite || (startUrl !== undefined && idxKey.includes(startUrl)) ? "site" : "pages",
+  });
+
+  const ai = matching(GATE_CODES.aiSearch);
+  const aiHigh = ai.filter((f) => f.bySeverity.high > 0);
+  const aiChecked = Boolean(report.aiPolicy) || Boolean(report.agentReadiness) || report.infrastructure?.robotsTxt?.status != null || ai.length > 0;
+  gates.push({
+    id: "ai-search-crawlers",
+    label: "AI search crawlers can fetch the site",
+    status: !aiChecked ? "not-checked" : aiHigh.length > 0 ? "fail" : "pass",
+    codes: ai.map((f) => f.code),
+    detail:
+      aiHigh.length > 0
+        ? aiHigh.map((f) => f.messages[0]?.message ?? f.code).join(" ")
+        : ai.length > 0
+          ? "Some AI search crawlers are limited, not blocked site-wide."
+          : aiChecked
+            ? "robots.txt does not block the search-purpose AI crawlers."
+            : "robots.txt could not be evaluated.",
+    reach: "site",
+  });
+
+  const snip = matching(GATE_CODES.snippets).filter((f) => !intentional.has(f.code));
+  const snipKey = [...new Set(onKeyPages(snip))].sort(compareStrings);
+  gates.push({
+    id: "snippets",
+    label: "Key pages allow snippets",
+    status: snipKey.length > 0 ? "fail" : "pass",
+    codes: snip.map((f) => f.code),
+    detail:
+      snipKey.length > 0
+        ? `nosnippet/max-snippet on key page(s): ${snipKey.join(", ")}. If this is intentional, it is a policy choice, not a defect.`
+        : "No snippet opt-out on key pages.",
+    reach: "pages",
+  });
+
+  const jsAll = matching(GATE_CODES.js);
+  const js = jsAll.filter((f) => f.bySeverity.high > 0);
+  const jsStaticPages = jsAll.reduce((n, f) => n + f.pagesBySeverity.medium, 0);
+  gates.push({
+    id: "js-content",
+    label: "Main content is in the HTML (not only after JavaScript)",
+    status: js.length > 0 ? "fail" : !rendered && jsStaticPages > 0 ? "not-checked" : "pass",
+    codes: (js.length > 0 ? js : jsAll).map((f) => f.code),
+    detail:
+      js.length > 0
+        ? `${js[0].pagesBySeverity.high} page(s) need JavaScript to show their main content.`
+        : !rendered && jsStaticPages > 0
+          ? `${jsStaticPages} page(s) look JavaScript-dependent in the static HTML. Needs --render to confirm.`
+          : rendered
+            ? "No page was found to depend on JavaScript for its main content."
+            : "The static HTML check found no JavaScript-dependent page. The full check needs --render.",
+    reach: js.some((f) => f.pagesBySeverity.high >= crawled / 2) ? "site" : "pages",
+  });
+
+  const logs = matching(GATE_CODES.logs);
+  gates.push({
+    id: "log-ai-bots",
+    label: "Verified AI bots are not refused by the server",
+    status: logs.length > 0 ? "fail" : "not-checked",
+    codes: logs.map((f) => f.code),
+    detail: logs.length > 0 ? logs[0].messages[0]?.message ?? "" : "Needs server logs: seo-audit logs <access.log> --site <
+```
+
+### Core Architecture Module: `src/commands/render-auto.ts`
+```
+// `--render auto`: after a static crawl, find pages that look client-rendered
+// (almost no visible text plus SPA markers in the raw HTML) and decide whether
+// to re-crawl with a headless browser.
+
+import { detectClientRendered } from "../assess/index.js";
+import { probeFetch, type SiteHeaders } from "../crawl/http.js";
+import { userAgentForDevice } from "../crawl/util.js";
+import type { SiteReport } from "../types.js";
+
+const THIN_WORDS = 50;
+const MAX_PROBES = 10;
+const MAX_BYTES = 2_000_000;
+
+/** SPA markers in raw HTML. Returns the names of the markers found. */
+export function spaMarkers(html: string): string[] {
+  const found: string[] = [];
+  const emptyRoot = /<div[^>]+id=["'](root|app|__next|__nuxt|svelte|main)["'][^>]*>\s*<\/div>/i;
+  if (emptyRoot.test(html)) found.push("empty app root element");
+  if (/<script[^>]+id=["']__NEXT_DATA__["']/i.test(html)) found.push("__NEXT_DATA__");
+  if (/window\.__NUXT__|id=["']__NUXT_DATA__["']/i.test(html)) found.push("__NUXT__");
+  if (/<app-root[^>]*>\s*<\/app-root>/i.test(html)) found.push("empty <app-root>");
+  if (/<noscript>[^<]*(enable|requires?)\s+javascript/i.test(html)) found.push("noscript JavaScript notice");
+  return found;
+}
+
+export type HtmlFetcher = (url: string) => Promise<string | null>;
+
+export const defaultHtmlFetcher = (userAgent: string | null, timeoutMs: number, siteHeaders?: SiteHeaders): HtmlFetcher => async (url) => {
+  try {
+    if (siteHeaders) {
+      // probeFetch follows redirects by hand so the headers stay on the site's origins.
+      const res = await probeFetch(
+        url,
+        { headers: { accept: "text/html" } },
+        { retries: 0, timeoutMs, userAgent: userAgent ?? userAgentForDevice("mobile"), maxBodyBytes: MAX_BYTES, siteHeaders },
+      );
+      return res.status >= 200 && res.status < 300 ? res.text : null;
+    }
+    const res = await fetch(url, {
+      headers: { accept: "text/html", ...(userAgent ? { "user-agent": userAgent } : {}) },
+      signal: AbortSignal.timeout(timeoutMs),
+      redirect: "follow",
+    });
+    if (!res.ok) return null;
+    const text = await res.text();
+    return text.slice(0, MAX_BYTES);
+  } catch {
+    return null;
+  }
+};
+
+/** Thin HTML pages whose raw HTML carries SPA markers (at most 10 fetched). */
+export async function findSpaMarkerUrls(report: SiteReport, fetchHtml: HtmlFetcher): Promise<string[]> {
+  const thin = report.pages
+    .filter((p) => p.status >= 200 && p.status < 300 && (p.contentType === null || /html/i.test(p.contentType)))
+    .filter((p) => (p.checks?.wordCount ?? 0) < THIN_WORDS)
+    .slice(0, MAX_PROBES);
+  const out: string[] = [];
+  for (const p of thin) {
+    const html = await fetchHtml(p.finalUrl);
+    if (html && spaMarkers(html).length > 0) out.push(p.finalUrl);
+  }
+  return out.sort();
+}
+
+export interface RenderAutoDecision {
+  candidates: string[];
+  /** Re-crawl the whole site with rendering. */
+  rerender: boolean;
+  reason: string;
+}
+
+/**
+ * Re-render when most HTML pages (or the start page) look client-rendered;
+ * otherwise keep the static crawl and list the pages so the report can
+ * suggest --render.
+ */
+export function decideRenderAuto(report: SiteReport, spaMarkerUrls: string[]): RenderAutoDecision {
+  const candidates = detectClientRendered(report, spaMarkerUrls);
+  const html = report.pages.filter((p) => p.status >= 200 && p.status < 300 && (p.contentType === null || /html/i.test(p.contentType)));
+  const start = html.find((p) => p.url === report.startUrl || p.finalUrl === report.startUrl) ?? html[0];
+  if (candidates.length === 0) return { candidates, rerender: false, reason: "no page looks client-rendered" };
+  const share = candidates.length / Math.max(1, html.length);
+  if (share >= 0.5 || (start && candidates.includes(start.finalUrl))) {
+    return { candidates, rerender: true, reason: `${candidates.length} of ${html.length} HTML page(s) look client-rendered` };
+  }
+  return { candidates, rerender: false, reason: `${candidates.length} of ${html.length} HTML page(s) look client-rendered; re-run with --render to check them` };
 }
 
 ```
 
-### Core Architecture Module: `src/analyzer.ts`
+### Core Architecture Module: `src/crawl/util.ts`
 ```
-import { load } from "cheerio";
+import type { HreflangAlternate, Issue, RedirectHop, PageChecks, PageReport, Severity } from "../types.js";
 
-import { buildKeywordSummary, extractTermFrequencies, matchKeywordsOnPage } from "./keywords.js";
-import type { PageTextContent } from "./keywords.js";
-import { runLighthouseAudits } from "./lighthouse.js";
-import {
-  checkImageDimensions,
-  checkImageLazyLoading,
-  checkImageFormats,
-} from "./checks/image-checks.js";
-import { checkViewportMeta } from "./checks/mobile-checks.js";
-import {
-  checkContentEncoding,
-  checkLinkCanonicalHeader,
-  checkResponseHeaders,
-  checkVaryAcceptEncoding,
-  checkXRobotsTag,
-} from "./checks/header-checks.js";
-import {
-  parseRobotsRules,
-  checkUrlAgainstRobots,
-  type RobotsRules,
-} from "./checks/robots-checks.js";
-import {
-  buildAgentReadinessReport,
-  probeLinkHeader,
-  probeMarkdownNegotiation,
-  probeWebBotAuth,
-  probeWellKnownEndpoints,
-  type ProbeFetcher,
-} from "./checks/agent-readiness-checks.js";
-import { buildContentDedupReport } from "./checks/content-dedup.js";
-import { buildLinkGraphReport } from "./checks/link-graph.js";
-import { parseExtractionRules, runExtractions, summarizeExtractions } from "./extract.js";
-import { applyEnrichment } from "./enrichment/index.js";
-import { GscEnrichmentSource } from "./enrichment/gsc.js";
-import { Ga4EnrichmentSource } from "./enrichment/ga4.js";
-import { GoogleServiceAccountAuth, type ServiceAccountSource } from "./enrichment/google-auth.js";
-import { checkJsonLdValidation } from "./checks/schema-checks.js";
-import { queryCrux, checkCruxMetrics } from "./crux.js";
-import {
-  parseSitemapXml,
-  parseSitemapIndex,
-  checkSitemapLastmod,
-  type SitemapEntry,
-} from "./checks/sitemap-checks.js";
-import type {
-  AnalyzeProgressEvent,
-  AnalyzeOptions,
-  DuplicateGroup,
-  ExtractionRule,
-  HreflangAlternate,
-  InfrastructureReport,
-  Issue,
-  LighthouseReport,
-  PageChecks,
-  PageReport,
-  RedirectHop,
-  Severity,
-  SiteReport
-} from "./types.js";
+export const DEFAULT_TIMEOUT_MS = 10_000;
+export const DEFAULT_MAX_PAGES = 10;
+export const DEFAULT_CONCURRENCY = 6;
+export const DEFAULT_RETRIES = 2;
+export const DEFAULT_LIGHTHOUSE_PAGE_COUNT = 3;
+/** Google indexes the mobile version of pages, so the crawl identifies as a phone by default. */
+export const MOBILE_USER_AGENT =
+  "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Mobile Safari/537.36";
+export const DESKTOP_USER_AGENT =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36";
+export const DEFAULT_USER_AGENT = MOBILE_USER_AGENT;
+export type CrawlDevice = "mobile" | "desktop";
+export function userAgentForDevice(device: CrawlDevice): string {
+  return device === "desktop" ? DESKTOP_USER_AGENT : MOBILE_USER_AGENT;
+}
 
-const DEFAULT_TIMEOUT_MS = 10_000;
-const DEFAULT_MAX_PAGES = 10;
-const DEFAULT_CONCURRENCY = 6;
-const DEFAULT_RETRIES = 2;
-const DEFAULT_LIGHTHOUSE_PAGE_COUNT = 1;
-const DEFAULT_USER_AGENT =
-  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:142.0) Gecko/20100101 Firefox/142.0";
-const MAX_QUEUE_FACTOR = 20;
-const MAX_SITEMAP_FILES = 20;
-const MAX_REDIRECT_HOPS = 10;
-const RETRY_BASE_DELAY_MS = 250;
-const RETRYABLE_STATUS_CODES = new Set([408, 425, 429, 500, 502, 503, 504]);
-const SUSPICIOUS_METADATA_PATTERNS = [/\[object object\]/i, /\bundefined\b/i, /\bnull\b/i];
-const LOCALE_SEGMENT_PATTERN = /^[a-z]{2}(?:-[a-z]{2})?$/i;
-const HREFLANG_PATTERN = /^(x-default|[a-z]{2,3}(?:-[a-z0-9]{2,8})*)$/i;
-const NON_DESCRIPTIVE_ANCHOR_TEXTS = new Set([
+/**
+ * The robots.txt user agent to judge crawlability for. A configured user agent
+ * that names a crawler (e.g. "Googlebot", "bingbot/2.0") is used as is;
+ * a browser user agent means "would Google crawl this?", so Googlebot.
+ */
+export function robotsEvaluationAgent(userAgent: string | undefined): string {
+  const ua = (userAgent ?? "").trim();
+  if (!ua) return "Googlebot";
+  if (/^[A-Za-z0-9_-]+(?:\/\S*)?$/.test(ua)) return ua;
+  const crawler = ua.match(/\b([A-Za-z][A-Za-z0-9_-]*bot[A-Za-z0-9_-]*)\b/i);
+  return crawler ? crawler[1] : "Googlebot";
+}
+export const MAX_QUEUE_FACTOR = 20;
+export const MAX_SITEMAP_FILES = 50;
+export const MAX_REDIRECT_HOPS = 10;
+export const RETRY_BASE_DELAY_MS = 250;
+export const RETRYABLE_STATUS_CODES = new Set([408, 425, 429, 500, 502, 503, 504]);
+export const SUSPICIOUS_METADATA_PATTERNS = [/\[object object\]/i, /\bundefined\b/i, /\bnull\b/i];
+export const LOCALE_SEGMENT_PATTERN = /^[a-z]{2}(?:-[a-z]{2})?$/i;
+export const HREFLANG_PATTERN = /^(x-default|[a-z]{2,3}(?:-[a-z0-9]{2,8})*)$/i;
+export const NON_DESCRIPTIVE_ANCHOR_TEXTS = new Set([
   "article",
   "check it out",
   "click here",
@@ -266,48 +431,23 @@ const NON_DESCRIPTIVE_ANCHOR_TEXTS = new Set([
   "visit",
   "website"
 ]);
-const SKIP_FILE_PATTERN =
-  /\.(?:avif|css|gif|ico|jpe?g|js|json|map|mp3|mp4|pdf|png|svg|txt|webm|webp|woff2?|xml|zip)$/i;
+export const SKIP_FILE_PATTERN =
+  /\.(?:7z|aac|apk|avi|avif|bin|bmp|bz2|css|csv|dmg|docx?|eot|epub|exe|flac|flv|gif|gz|heic|ico|iso|jar|jpe?g|js|json|m4a|m4v|map|mid|mkv|mov|mp3|mp4|mpe?g|msi|odp|ods|odt|ogg|ogv|otf|pdf|pkg|png|pptx?|psd|rar|rss|rtf|svg|swf|tar|tgz|tiff?|ttf|txt|wasm|wav|webm|webp|wma|wmv|woff2?|xlsx?|xml|xz|zip)$/i;
+export const DEFAULT_MAX_BODY_BYTES = 10 * 1024 * 1024;
+export const DEFAULT_HARD_MAX_PAGES = 10_000;
 
-export interface FetchResult {
-  contentType: string | null;
-  finalUrl: string;
-  headers: Record<string, string>;
-  redirectChain: RedirectHop[];
-  status: number;
-  text: string;
-}
-
-interface FetchOptions {
-  retries: number;
-  timeoutMs: number;
-  userAgent: string;
-}
-
-interface PathFilters {
+export interface PathFilters {
   exclude: RegExp[];
   include: RegExp[];
 }
 
-interface InspectInfrastructureResult {
-  crawlSeeds: string[];
-  report: InfrastructureReport;
-  robotsText: string | null;
-  llmsText: string | null;
-}
-
-interface CollectSitemapSeedsResult {
-  coverageLimited: boolean;
-  urls: string[];
-}
-
-interface HreflangExtractionResult {
+export interface HreflangExtractionResult {
   duplicateLangs: string[];
   invalidEntries: string[];
   links: HreflangAlternate[];
 }
 
-function createEmptyChecks(): PageChecks {
+export function createEmptyChecks(): PageChecks {
   return {
     title: null,
     titleLength: 0,
@@ -338,7 +478,24 @@ function createEmptyChecks(): PageChecks {
   };
 }
 
-function normalizeUrl(rawUrl: string): string {
+/** A host plus its www/non-www twin. */
+export function hostVariants(host: string): string[] {
+  const lower = host.toLowerCase();
+  return lower.startsWith("www.") ? [lower, lower.slice(4)] : [lower, `www.${lower}`];
+}
+
+/** Exact URL identity: only the fragment is removed. */
+export function stripHash(rawUrl: string): string {
+  const parsed = new URL(rawUrl);
+  parsed.hash = "";
+  return parsed.toString();
+}
+
+/**
+ * Dedup key for the crawl queue: drops the fragment and trailing slashes.
+ * Never use it as a request URL or for redirect detection.
+ */
+export function normalizeUrl(rawUrl: string): string {
   const parsed = new URL(rawUrl);
   parsed.hash = "";
 
@@ -349,7 +506,24 @@ function normalizeUrl(rawUrl: string): string {
   return parsed.toString();
 }
 
-function truncate(value: string, maxLength = 90): string {
+/**
+ * True when a single redirect only adds or drops a trailing slash on the same
+ * URL (/about -> /about/). Servers do this for every directory-style URL; a
+ * link written without the slash costs one cheap hop and is not worth a finding.
+ */
+export function isTrailingSlashRedirect(hops: RedirectHop[]): boolean {
+  if (hops.length !== 1) return false;
+  try {
+    const from = new URL(hops[0].fromUrl);
+    const to = new URL(hops[0].toUrl);
+    if (from.origin !== to.origin || from.search !== to.search) return false;
+    return from.pathname + "/" === to.pathname || to.pathname + "/" === from.pathname;
+  } catch {
+    return false;
+  }
+}
+
+export function truncate(value: string, maxLength = 90): string {
   if (value.length <= maxLength) {
     return value;
   }
@@ -357,14 +531,14 @@ function truncate(value: string, maxLength = 90): string {
   return `${value.slice(0, Math.max(0, maxLength - 1))}…`;
 }
 
-function summarizeValues(values: Iterable<string>, maxItems = 3): string {
+export function summarizeValues(values: Iterable<string>, maxItems = 3, maxLength = 90): string {
   const uniqueValues = [...new Set(values)];
 
   if (uniqueValues.length === 0) {
     return "none";
   }
 
-  const preview = uniqueValues.slice(0, maxItems).map((value) => truncate(value)).join(", ");
+  const preview = uniqueValues.slice(0, maxItems).map((value) => truncate(value, maxLength)).join(", ");
 
   if (uniqueValues.length > maxItems) {
     return `${preview}, +${uniqueValues.length - maxItems} more`;
@@ -373,7 +547,7 @@ function summarizeValues(values: Iterable<string>, maxItems = 3): string {
   return preview;
 }
 
-function normalizeLangTag(value: string | null | undefined): string | null {
+export function normalizeLangTag(value: string | null | undefined): string | null {
   if (!value) {
     return null;
   }
@@ -382,7 +556,7 @@ function normalizeLangTag(value: string | null | undefined): string | null {
   return normalized.length > 0 ? normalized : null;
 }
 
-function getPrimaryLangTag(value: string | null | undefined): string | null {
+export function getPrimaryLangTag(value: string | null | undefined): string | null {
   const normalized = normalizeLangTag(value);
 
   if (!normalized || normalized === "x-default") {
@@ -392,17 +566,40 @@ function getPrimaryLangTag(value: string | null | undefined): string | null {
   return normalized.split("-")[0] ?? null;
 }
 
-function inferExpectedLocale(url: string): string | null {
+const LANGUAGE_NAMES = new Intl.DisplayNames(["en"], { type: "language", fallback: "none" });
+
+// Two-letter path segments that are real ISO 639-1 codes but far more often
+// ordinary English words in URLs ("/my/account", "/to/...").
+const AMBIGUOUS_LOCALE_SEGMENTS = new Set(["my", "to", "is", "so", "be", "am", "as", "or", "an", "on"]);
+
+function isKnownLanguageCode(code: string): boolean {
+  try {
+    return LANGUAGE_NAMES.of(code) !== undefined;
+  } catch {
+    return false;
+  }
+}
+
+export function inferExpectedLocale(url: string): string | null {
   const [firstSegment] = new URL(url).pathname.split("/").filter(Boolean);
 
   if (!firstSegment || !LOCALE_SEGMENT_PATTERN.test(firstSegment)) {
     return null;
   }
 
-  return getPrimaryLangTag(firstSegment);
+  const primary = getPrimaryLangTag(firstSegment);
+  if (!primary || !isKnownLanguageCode(primary)) {
+    return null;
+  }
+  // A bare ambiguous word ("/my") is not a locale; a region-qualified one ("/my-mm") is.
+  if (!firstSegment.includes("-") && AMBIGUOUS_LOCALE_SEGMENTS.has(primary)) {
+    return null;
+  }
+
+  return primary;
 }
 
-function shouldSkipUrl(url: URL): boolean {
+export function shouldSkipUrl(url: URL): boolean {
   if (!["http:", "https:"].includes(url.protocol)) {
     return true;
   }
@@ -410,7 +607,7 @@ function shouldSkipUrl(url: URL): boolean {
   return SKIP_FILE_PATTERN.test(url.pathname);
 }
 
-function makeIssue(
+export function makeIssue(
   code: string,
   severity: Severity,
   message: string,
@@ -419,19 +616,19 @@ function makeIssue(
   return { code, severity, message, recommendation };
 }
 
-function pushIssue(issues: Issue[], issue: Issue): void {
+export function pushIssue(issues: Issue[], issue: Issue): void {
   if (!issues.some((existing) => existing.code === issue.code)) {
     issues.push(issue);
   }
 }
 
-function sleep(milliseconds: number): Promise<void> {
+export function sleep(milliseconds: number): Promise<void> {
   return new Promise((resolve) => {
     setTimeout(resolve, milliseconds);
   });
 }
 
-function hasSuspiciousMetadataValue(value: string | null): boolean {
+export function hasSuspiciousMetadataValue(value: string | null): boolean {
   if (!value) {
     return false;
   }
@@ -439,7 +636,7 @@ function hasSuspiciousMetadataValue(value: string | null): boolean {
   return SUSPICIOUS_METADATA_PATTERNS.some((pattern) => pattern.test(value));
 }
 
-function normalizeComparableText(value: string): string {
+export function normalizeComparableText(value: string): string {
   return value
     .toLowerCase()
     .replace(/&nbsp;/gi, " ")
@@ -447,7 +644,7 @@ function normalizeComparableText(value: string): string {
     .trim();
 }
 
-function isNonDescriptiveAnchorText(value: string): boolean {
+export function isNonDescriptiveAnchorText(value: string): boolean {
   const normalized = normalizeComparableText(value);
 
   if (!normalized) {
@@ -457,16 +654,16 @@ function isNonDescriptiveAnchorText(value: string): boolean {
   return NON_DESCRIPTIVE_ANCHOR_TEXTS.has(normalized);
 }
 
-function isRetryableStatus(status: number): boolean {
+export function isRetryableStatus(status: number): boolean {
   return RETRYABLE_STATUS_CODES.has(status);
 }
 
-function isHtmlContentType(contentType: string | null): boolean {
+export function isHtmlContentType(contentType: string | null): boolean {
   const normalized = contentType?.toLowerCase() ?? "";
   return normalized.includes("text/html") || normalized.includes("application/xhtml+xml");
 }
 
-function compilePatterns(rawPatterns: string[] | undefined, label: string): RegExp[] {
+export function compilePatterns(rawPatterns: string[] | undefined, label: string): RegExp[] {
   return (rawPatterns ?? []).map((pattern) => {
     try {
       return new RegExp(pattern);
@@ -477,7 +674,7 @@ function compilePatterns(rawPatterns: string[] | undefined, label: string): RegE
   });
 }
 
-function matchesPathFilters(url: string, filters: PathFilters): boolean {
+export function matchesPathFilters(url: string, filters: PathFilters): boolean {
   const parsed = new URL(url);
   const value = `${parsed.pathname}${parsed.search}`;
 
@@ -492,1344 +689,1122 @@ function matchesPathFilters(url: string, filters: PathFilters): boolean {
   return true;
 }
 
-function pageHasIssue(page: PageReport, code: string): boolean {
+export function pageHasIssue(page: PageReport, code: string): boolean {
   return page.issues.some((issue) => issue.code === code);
 }
 
-function pageHasAnyIssue(page: PageReport, codes: string[]): boolean {
-  return page.issues.some((issue) => codes.includes(issue.code));
-}
-
-function isIndexableHtmlPage(page: PageReport): boolean {
-  return (
-    page.status >= 200 &&
-    page.status < 400 &&
-    isHtmlContentType(page.contentType) &&
-    !pageHasIssue(page, "ROBOTS_NOINDEX")
-  );
-}
-
-async function fetchResponse(url: string, options: FetchOptions): Promise<Response> {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), options.timeoutMs);
-
-  try {
-    return await fetch(url, {
-      redirect: "manual",
-      headers: {
-        "user-agent": options.userAgent,
-        "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "accept-language": "en-US,en;q=0.5",
-        "accept-encoding": "gzip, deflate, br",
-        "upgrade-insecure-requests": "1",
-        "dnt": "1",
-        "sec-fetch-dest": "document",
-        "sec-fetch-mode": "navigate",
-        "sec-fetch-site": "none",
-        "sec-fetch-user": "?1",
-        "sec-gpc": "1"
-      },
-      signal: controller.signal
-    });
-  } finally {
-    clearTimeout(timeout);
-  }
-}
-
-export function extractHeaderMap(headers: Headers): Record<string, string> {
-  const out: Record<string, string> = {};
-  headers.forEach((value, key) => {
-    out[key.toLowerCase()] = value;
-  });
-  return 
+export function pageHasAnyIssue(
 ```
 
-### Core Architecture Module: `src/checks/agent-readiness-checks.ts`
+### Core Architecture Module: `src/issues/definitions/core.ts`
 ```
-import type {
-  AgentBotPolicy,
-  AgentContentSignals,
-  AgentContentSignalValue,
-  AgentLlmsTxtAnalysis,
-  AgentReadinessReport,
-  AgentSchemaCoverage,
-  AgentWellKnownProbe,
-  Issue,
-  PageReport,
-} from "../types.js";
-import { isUrlAllowed, type RobotsRules } from "./robots-checks.js";
-
-export const KNOWN_AI_USER_AGENTS = [
-  "GPTBot",
-  "ChatGPT-User",
-  "OAI-SearchBot",
-  "ClaudeBot",
-  "anthropic-ai",
-  "PerplexityBot",
-  "Google-Extended",
-  "CCBot",
-  "Bytespider",
-  "Applebot-Extended",
-  "cohere-ai",
-  "Meta-ExternalAgent",
-] as const;
-
-const WELL_KNOWN_PROBE_PATHS: Array<{ name: string; path: string }> = [
-  { name: "agent-skills", path: "/.well-known/agent-skills/index.json" },
-  { name: "api-catalog", path: "/.well-known/api-catalog" },
-  { name: "mcp-server-card", path: "/.well-known/mcp/server-card.json" },
-  { name: "oauth-authorization-server", path: "/.well-known/oauth-authorization-server" },
-  { name: "oauth-protected-resource", path: "/.well-known/oauth-protected-resource" },
-];
-
-const WEB_BOT_AUTH_PATH = "/.well-known/http-message-signatures-directory";
-
-const ARTICLE_LIKE_SCHEMA_TYPES = new Set(["Article", "BlogPosting", "NewsArticle"]);
-const ARTICLE_LIKE_PATH_PATTERN = /\/(?:blog|post|posts|news|article|articles)(?:\/|$)/i;
-
-export function evaluateAiBotPolicy(rules: RobotsRules, origin: string): AgentBotPolicy[] {
-  return KNOWN_AI_USER_AGENTS.map((userAgent) => {
-    const ua = userAgent.toLowerCase();
-    const hasOwnBlock = Object.prototype.hasOwnProperty.call(rules, ua);
-    const probeUrl = `${origin}/`;
-
-    if (hasOwnBlock) {
-      const allowed = isUrlAllowed(probeUrl, userAgent, { [ua]: rules[ua] });
-      return {
-        userAgent,
-        status: allowed ? "allowed" : "blocked",
-        matchedRule: `User-agent: ${userAgent}`,
-      };
-    }
-
-    return { userAgent, status: "unspecified" };
-  });
-}
-
-export function parseContentSignals(robotsText: string): AgentContentSignals {
-  const signals: AgentContentSignals = {
-    search: "unspecified",
-    aiTrain: "unspecified",
-    aiInput: "unspecified",
-  };
-
-  const lines = robotsText.split(/\r?\n/);
-
-  for (const rawLine of lines) {
-    const line = rawLine.replace(/#.*$/, "").trim();
-    if (!line) continue;
-    const colon = line.indexOf(":");
-    if (colon < 0) continue;
-    const key = line.slice(0, colon).trim().toLowerCase();
-    if (key !== "content-signal" && key !== "content-signals") continue;
-
-    const value = line.slice(colon + 1).trim();
-    for (const part of value.split(",")) {
-      const eq = part.indexOf("=");
-      if (eq < 0) continue;
-      const name = part.slice(0, eq).trim().toLowerCase();
-      const raw = part.slice(eq + 1).trim().toLowerCase();
-      const normalized: AgentContentSignalValue =
-        raw === "yes" || raw === "allow" || raw === "true"
-          ? "yes"
-          : raw === "no" || raw === "disallow" || raw === "false"
-            ? "no"
-            : "unspecified";
-
-      if (normalized === "unspecified") continue;
-      if (name === "search") signals.search = normalized;
-      else if (name === "ai-train") signals.aiTrain = normalized;
-      else if (name === "ai-input") signals.aiInput = normalized;
-    }
-  }
-
-  return signals;
-}
-
-export function evaluateLlmsTxt(text: string): AgentLlmsTxtAnalysis {
-  const byteSize = Buffer.byteLength(text, "utf8");
-  const hasH1 = /^\s*#\s+\S/m.test(text);
-  const sectionMatches = text.match(/^\s*##\s+\S/gm);
-  const sectionCount = sectionMatches ? sectionMatches.length : 0;
-  const linkMatches = text.match(/\[[^\]]+\]\(([^)]+)\)/g);
-  const linkCount = linkMatches ? linkMatches.length : 0;
-  return { hasH1, sectionCount, linkCount, byteSize };
-}
-
-export function evaluateSchemaCoverage(
-  pages: PageReport[],
-  startUrl: string,
-): AgentSchemaCoverage {
-  const startOrigin = new URL(startUrl).origin;
-  const startPath = new URL(startUrl).pathname.replace(/\/+$/, "") || "/";
-
-  const homepage = pages.find((page) => {
-    try {
-      const u = new URL(page.finalUrl);
-      const path = u.pathname.replace(/\/+$/, "") || "/";
-      return u.origin === startOrigin && (path === "/" || path === startPath);
-    } catch {
-      return false;
-    }
-  });
-
-  const homepageHasOrgOrWebsite = !!homepage?.checks.schemaTypes.some(
-    (t) => t === "Organization" || t === "WebSite",
-  );
-
-  let articleLikePages = 0;
-  let articleLikePagesWithSchema = 0;
-
-  for (const page of pages) {
-    let pathname: string;
-    try {
-      pathname = new URL(page.finalUrl).pathname;
-    } catch {
-      continue;
-    }
-
-    if (!ARTICLE_LIKE_PATH_PATTERN.test(pathname)) continue;
-    articleLikePages += 1;
-    if (page.checks.schemaTypes.some((t) => ARTICLE_LIKE_SCHEMA_TYPES.has(t))) {
-      articleLikePagesWithSchema += 1;
-    }
-  }
-
-  return { homepageHasOrgOrWebsite, articleLikePages, articleLikePagesWithSchema };
-}
-
-export interface ProbeFetcher {
-  (url: string, init?: { method?: "GET" | "HEAD"; headers?: Record<string, string> }): Promise<{
-    status: number;
-    headers: Record<string, string>;
-    text: string;
-  }>;
-}
-
-export async function probeWellKnownEndpoints(
-  origin: string,
-  fetcher: ProbeFetcher,
-): Promise<AgentWellKnownProbe[]> {
-  const results = await Promise.allSettled(
-    WELL_KNOWN_PROBE_PATHS.map(async ({ name, path }) => {
-      const url = `${origin}${path}`;
-      const res = await fetcher(url, { method: "GET" });
-      return {
-        name,
-        url,
-        status: res.status,
-        present: res.status >= 200 && res.status < 300,
-      } satisfies AgentWellKnownProbe;
-    }),
-  );
-
-  return results.map((r, idx) => {
-    if (r.status === "fulfilled") return r.value;
-    return {
-      name: WELL_KNOWN_PROBE_PATHS[idx].name,
-      url: `${origin}${WELL_KNOWN_PROBE_PATHS[idx].path}`,
-      status: null,
-      present: false,
-    };
-  });
-}
-
-export async function probeWebBotAuth(
-  origin: string,
-  fetcher: ProbeFetcher,
-): Promise<boolean> {
-  try {
-    const res = await fetcher(`${origin}${WEB_BOT_AUTH_PATH}`, { method: "GET" });
-    return res.status >= 200 && res.status < 300;
-  } catch {
-    return false;
-  }
-}
-
-export async function probeMarkdownNegotiation(
-  url: string,
-  fetcher: ProbeFetcher,
-): Promise<boolean> {
-  try {
-    const res = await fetcher(url, {
-      method: "GET",
-      headers: { Accept: "text/markdown" },
-    });
-    if (res.status < 200 || res.status >= 300) return false;
-    const contentType = (res.headers["content-type"] ?? "").toLowerCase();
-    return contentType.includes("text/markdown") || contentType.includes("application/markdown");
-  } catch {
-    return false;
-  }
-}
-
-export async function probeLinkHeader(
-  url: string,
-  fetcher: ProbeFetcher,
-): Promise<{ present: boolean; rels: string[] }> {
-  try {
-    const res = await fetcher(url, { method: "HEAD" });
-    const headerValue = res.headers["link"] ?? "";
-    if (!headerValue) return { present: false, rels: [] };
-    const rels = parseLinkHeaderRels(headerValue);
-    return { present: true, rels };
-  } catch {
-    return { present: false, rels: [] };
-  }
-}
-
-function parseLinkHeaderRels(value: string): string[] {
-  const rels = new Set<string>();
-  for (const part of value.split(",")) {
-    const match = part.match(/rel\s*=\s*"?([^";]+)"?/i);
-    if (match) {
-      for (const rel of match[1].split(/\s+/)) {
-        if (rel) rels.add(rel.toLowerCase());
-      }
-    }
-  }
-  return [...rels];
-}
-
-interface BuildArgs {
-  startUrl: string;
-  pages: PageReport[];
-  robotsTxtPresent: boolean;
-  robotsText: string;
-  robotsRules: RobotsRules;
-  sitemapPresent: boolean;
-  llmsTxtPresent: boolean;
-  llmsText: string | null;
-  llmsFullTxtPresent: boolean;
-  markdownNegotiationSupported: boolean;
-  linkHeaderPresent: boolean;
-  linkHeaderRels: string[];
-  webBotAuthAdvertised: boolean;
-  wellKnownProbes: AgentWellKnownProbe[];
-}
-
-export function buildAgentReadinessReport(args: BuildArgs): AgentReadinessReport {
-  const origin = new URL(args.startUrl).origin;
-  const aiBots = evaluateAiBotPolicy(args.robotsRules, origin);
-  const contentSignals = parseContentSignals(args.robotsText);
-  const llmsTxtAnalysis = args.llmsText !== null ? evaluateLlmsTxt(args.llmsText) : null;
-  const schemaCoverage = evaluateSchemaCoverage(args.pages, args.startUrl);
-
-  const issues: Issue[] = [];
-
-  const allUnspecified = aiBots.every((b) => b.status === "unspecified");
-  if (allUnspecified) {
-    issues.push({
-      code: "AGENT_NO_EXPLICIT_AI_POLICY",
-      severity: "low",
-      message:
-        "robots.txt has no explicit rules for known AI crawlers (GPTBot, ClaudeBot, PerplexityBot, etc.).",
-      recommendation:
-        "Decide whether AI crawlers should be allowed and add explicit User-agent blocks so the choice is intentional.",
-    });
-  }
-
-  if (args.llmsTxtPresent && llmsTxtAnalysis) {
-    if (!llmsTxtAnalysis.hasH1) {
-      issues.push({
-        code: "AGENT_LLMSTXT_NO_H1",
-        severity: "low",
-        message: "llms.txt does not start with a top-level `# Heading`.",
-        recommendation: "Open llms.txt with a single H1 naming the site so agents have an anchor for context.",
-      });
-    }
-    if (llmsTxtAnalysis.sectionCount === 0) {
-      issues.push({
-        code: "AGENT_LLMSTXT_NO_SECTIONS",
-        severity: "low",
-        message: "llms.txt has no `## Section` headings.",
-        recommendation:
-          "Group key resources under named sections (e.g. Docs, API, Examples) so agents can pick the right one.",
-      });
-    }
-    if (llmsTxtAnalysis.linkCount === 0) {
-      issues.push({
-        code: "AGENT_LLMSTXT_NO_LINKS",
-        severity: "low",
-        message: "llms.txt contains no markdown links.",
-        recommendation: "Link to your most important canonical documents so agents know what to read first.",
-      });
-    }
-    if (llmsTxtAnalysis.byteSize > 0 && llmsTxtAnalysis.byteSize < 200) {
-      issues.push({
-        code: "AGENT_LLMSTXT_TOO_SMALL",
-        severity: "low",
-        message: `llms.txt is only ${llmsTxtAnalysis.byteSize} bytes — l
-```
-
-### Core Architecture Module: `src/checks/content-dedup.ts`
-```
-import { createHash } from "node:crypto";
-import type {
-  ContentCluster,
-  ContentClusterMember,
-  ContentDedupReport,
-  PageReport,
-} from "../types.js";
-
-export const SHINGLE_SIZE = 5;
-export const MIN_WORDS = 50;
-export const SIMILARITY_THRESHOLD = 0.85;
-export const NUM_HASHES = 128;
-export const LSH_BANDS = 16;
-export const LSH_ROWS_PER_BAND = 8;  // LSH_BANDS * LSH_ROWS_PER_BAND === NUM_HASHES
-
-const SALTS: string[] = Array.from({ length: NUM_HASHES }, (_, i) => `seo-audit-minhash-salt-${i}`);
-
-export function tokenize(text: string): string[] {
-  return text
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}\s]+/gu, " ")
-    .split(/\s+/)
-    .filter((t) => t.length >= 2);
-}
-
-export function shingle(tokens: string[], k: number): Set<string> {
-  if (tokens.length < k) return new Set();
-  const out = new Set<string>();
-  for (let i = 0; i <= tokens.length - k; i += 1) {
-    out.add(tokens.slice(i, i + k).join(" "));
-  }
-  return out;
-}
-
-function hashShingle(salt: string, s: string): number {
-  const h = createHash("md5").update(salt + "|" + s).digest("hex");
-  return parseInt(h.slice(0, 8), 16);
-}
-
-function minHashSignature(shingles: Set<string>): number[] {
-  const sig = new Array<number>(NUM_HASHES).fill(Number.MAX_SAFE_INTEGER);
-  for (const s of shingles) {
-    for (let i = 0; i < NUM_HASHES; i += 1) {
-      const h = hashShingle(SALTS[i], s);
-      if (h < sig[i]) sig[i] = h;
-    }
-  }
-  return sig;
-}
-
-function jaccardFromSignatures(a: number[], b: number[]): number {
-  let agree = 0;
-  for (let i = 0; i < NUM_HASHES; i += 1) {
-    if (a[i] === b[i]) agree += 1;
-  }
-  return agree / NUM_HASHES;
-}
-
-interface PageRecord {
-  page: PageReport;
-  signature: number[];
-  wordCount: number;
-}
-
-export function buildContentDedupReport(pages: PageReport[]): ContentDedupReport {
-  // Build per-page records (skipping pages that don't qualify).
-  const records: PageRecord[] = [];
-  let pagesSkipped = 0;
-  for (const page of pages) {
-    if (page.checks.bodyText === null) {
-      pagesSkipped += 1;
-      continue;
-    }
-    const tokens = tokenize(page.checks.bodyText);
-    if (tokens.length < MIN_WORDS) {
-      pagesSkipped += 1;
-      continue;
-    }
-    const shingles = shingle(tokens, SHINGLE_SIZE);
-    if (shingles.size === 0) {
-      pagesSkipped += 1;
-      continue;
-    }
-    const signature = minHashSignature(shingles);
-    records.push({ page, signature, wordCount: tokens.length });
-  }
-
-  if (records.length < 2) {
-    return {
-      clusters: [],
-      totalNearDuplicatePages: 0,
-      pagesAnalyzed: records.length,
-      pagesSkipped,
-    };
-  }
-
-  // LSH bucketing — bands of LSH_ROWS_PER_BAND.
-  const buckets = new Map<string, number[]>();
-  for (let r = 0; r < records.length; r += 1) {
-    const sig = records[r].signature;
-    for (let band = 0; band < LSH_BANDS; band += 1) {
-      const start = band * LSH_ROWS_PER_BAND;
-      const slice = sig.slice(start, start + LSH_ROWS_PER_BAND).join(",");
-      const key = `${band}:${slice}`;
-      const list = buckets.get(key);
-      if (list) list.push(r);
-      else buckets.set(key, [r]);
-    }
-  }
-
-  // Verify candidate pairs with full Jaccard.
-  const candidates = new Set<string>();
-  for (const list of buckets.values()) {
-    if (list.length < 2) continue;
-    for (let a = 0; a < list.length; a += 1) {
-      for (let b = a + 1; b < list.length; b += 1) {
-        const i = Math.min(list[a], list[b]);
-        const j = Math.max(list[a], list[b]);
-        candidates.add(`${i},${j}`);
-      }
-    }
-  }
-
-  const verified: Array<{ i: number; j: number; sim: number }> = [];
-  for (const k of candidates) {
-    const [iStr, jStr] = k.split(",");
-    const i = Number(iStr);
-    const j = Number(jStr);
-    const sim = jaccardFromSignatures(records[i].signature, records[j].signature);
-    if (sim >= SIMILARITY_THRESHOLD) verified.push({ i, j, sim });
-  }
-
-  // Union-find clustering.
-  const parent = Array.from({ length: records.length }, (_, i) => i);
-  const find = (x: number): number => {
-    while (parent[x] !== x) {
-      parent[x] = parent[parent[x]];
-      x = parent[x];
-    }
-    return x;
-  };
-  const union = (a: number, b: number): void => {
-    const ra = find(a);
-    const rb = find(b);
-    if (ra !== rb) parent[ra] = rb;
-  };
-  for (const v of verified) union(v.i, v.j);
-
-  // Group into connected components.
-  const componentsByRoot = new Map<number, number[]>();
-  for (let i = 0; i < records.length; i += 1) {
-    const root = find(i);
-    const list = componentsByRoot.get(root);
-    if (list) list.push(i);
-    else componentsByRoot.set(root, [i]);
-  }
-
-  // Build cluster objects (only for components ≥ 2 members).
-  const clusters: ContentCluster[] = [];
-  for (const indices of componentsByRoot.values()) {
-    if (indices.length < 2) continue;
-
-    // Pick representative: longest wordCount, ties by URL lex.
-    let repIdx = indices[0];
-    for (const i of indices) {
-      const a = records[i];
-      const b = records[repIdx];
-      if (a.wordCount > b.wordCount) repIdx = i;
-      else if (a.wordCount === b.wordCount && a.page.finalUrl < b.page.finalUrl) repIdx = i;
-    }
-    const repSignature = records[repIdx].signature;
-
-    const members: ContentClusterMember[] = indices.map((i) => ({
-      url: records[i].page.finalUrl,
-      similarityToRepresentative:
-        i === repIdx ? 1.0 : jaccardFromSignatures(records[i].signature, repSignature),
-    }));
-
-    clusters.push({
-      representativeUrl: records[repIdx].page.finalUrl,
-      members,
-      shingleSize: SHINGLE_SIZE,
-      threshold: SIMILARITY_THRESHOLD,
-    });
-  }
-
-  // Sort by member count desc, ties by representative URL.
-  clusters.sort((a, b) => {
-    if (b.members.length !== a.members.length) return b.members.length - a.members.length;
-    return a.representativeUrl.localeCompare(b.representativeUrl);
-  });
-
-  // Push per-member issue.
-  const recordByUrl = new Map<string, PageRecord>();
-  for (const r of records) recordByUrl.set(r.page.finalUrl, r);
-  let totalNearDuplicatePages = 0;
-  for (const c of clusters) {
-    totalNearDuplicatePages += c.members.length;
-    for (const m of c.members) {
-      const rec = recordByUrl.get(m.url);
-      if (!rec) continue;
-      rec.page.issues.push({
-        code: "CONTENT_NEAR_DUPLICATE",
-        severity: "medium",
-        message: `Page is part of a ${c.members.length}-page near-duplicate cluster (representative: ${c.representativeUrl}).`,
-        recommendation:
-          "Review whether these pages should be consolidated, canonicalized, or differentiated. Common causes: templated content with thin unique text, scraped/syndicated content, parameter variants without canonical tags.",
-      });
-    }
-  }
-
-  return {
-    clusters,
-    totalNearDuplicatePages,
-    pagesAnalyzed: records.length,
-    pagesSkipped,
-  };
-}
-
-```
-
-### Core Architecture Module: `src/checks/header-checks.ts`
-```
-import type { Issue } from "../types.js";
-
-export interface ParsedLink {
-  url: string;
-  rel: string[];
-  params: Record<string, string>;
-}
-
-export function parseLinkHeader(value: string | undefined | null): ParsedLink[] {
-  if (!value) return [];
-  const links: ParsedLink[] = [];
-  const entries = splitLinkHeader(value);
-
-  for (const entry of entries) {
-    const trimmed = entry.trim();
-    if (!trimmed) continue;
-    const urlMatch = trimmed.match(/^<([^>]+)>(.*)$/);
-    if (!urlMatch) continue;
-    const url = urlMatch[1].trim();
-    const rest = urlMatch[2];
-    const params: Record<string, string> = {};
-
-    for (const part of rest.split(";")) {
-      const seg = part.trim();
-      if (!seg) continue;
-      const eq = seg.indexOf("=");
-      if (eq < 0) continue;
-      const key = seg.slice(0, eq).trim().toLowerCase();
-      let val = seg.slice(eq + 1).trim();
-      if (val.startsWith('"') && val.endsWith('"')) {
-        val = val.slice(1, -1);
-      }
-      params[key] = val;
-    }
-
-    const rel = (params.rel ?? "")
-      .split(/\s+/)
-      .map((r) => r.toLowerCase())
-      .filter((r) => r.length > 0);
-
-    links.push({ url, rel, params });
-  }
-
-  return links;
-}
-
-function splitLinkHeader(value: string): string[] {
-  const out: string[] = [];
-  let depth = 0;
-  let inQuote = false;
-  let buffer = "";
-
-  for (const ch of value) {
-    if (ch === '"' && !inQuote) inQuote = true;
-    else if (ch === '"' && inQuote) inQuote = false;
-    else if (ch === "<" && !inQuote) depth += 1;
-    else if (ch === ">" && !inQuote) depth -= 1;
-
-    if (ch === "," && !inQuote && depth === 0) {
-      out.push(buffer);
-      buffer = "";
-      continue;
-    }
-    buffer += ch;
-  }
-
-  if (buffer.trim()) out.push(buffer);
-  return out;
-}
-
-export function checkXRobotsTag(headers: Record<string, string>): Issue[] {
-  const raw = headers["x-robots-tag"];
-  if (!raw) return [];
-
-  const issues: Issue[] = [];
-  const directives = raw.split(",").map((s) => s.trim().toLowerCase());
-  for (const directive of directives) {
-    if (directive.includes(":")) continue;
-    if (directive === "noindex") {
-      issues.push({
-        code: "HEADER_X_ROBOTS_NOINDEX",
-        severity: "high",
-        message: "X-Robots-Tag header contains noindex — page is excluded from search results.",
-        recommendation: "Remove noindex from the X-Robots-Tag response header unless exclusion is intentional.",
-      });
-    }
-    if (directive === "nofollow") {
-      issues.push({
-        code: "HEADER_X_ROBOTS_NOFOLLOW",
-        severity: "medium",
-        message: "X-Robots-Tag header contains nofollow — links on this page won't pass authority.",
-        recommendation: "Remove nofollow from the X-Robots-Tag response header unless intentional.",
-      });
-    }
-  }
-  return issues;
-}
-
-export function checkResponseHeaders(
-  url: string,
-  headers: Record<string, string>,
-): Issue[] {
-  const issues: Issue[] = [];
-  const isHttps = url.startsWith("https://");
-
-  if (isHttps && !headers["strict-transport-security"]) {
-    issues.push({
-      code: "HEADER_HSTS_MISSING",
-      severity: "low",
-      message: "HTTPS response is missing the Strict-Transport-Security (HSTS) header.",
-      recommendation: "Add Strict-Transport-Security: max-age=31536000; includeSubDomains on HTTPS responses.",
-    });
-  }
-
-  if (!headers["content-type"]) {
-    issues.push({
-      code: "HEADER_CONTENT_TYPE_MISSING",
-      severity: "medium",
-      message: "Response has no Content-Type header.",
-      recommendation: "Set Content-Type (e.g. text/html; charset=utf-8) so browsers and crawlers parse correctly.",
-    });
-  }
-
-  const cache = headers["cache-control"]?.toLowerCase() ?? "";
-  if (cache.includes("no-store") && cache.includes("no-cache") && cache.includes("max-age=0")) {
-    issues.push({
-      code: "HEADER_CACHE_CONTROL_AGGRESSIVE_NOCACHE",
-      severity: "low",
-      message: "Cache-Control combines no-store, no-cache, and max-age=0 — overly defensive for an HTML page.",
-      recommendation: "Pick one caching strategy (e.g. public, max-age=3600) unless content is truly uncacheable.",
-    });
-  }
-
-  return issues;
-}
-
-function isHtmlContentType(contentType: string | null | undefined): boolean {
-  const normalized = (contentType ?? "").toLowerCase();
-  return normalized.includes("text/html") || normalized.includes("application/xhtml+xml");
-}
-
-function normalizeUrlForCompare(value: string): string {
-  try {
-    return new URL(value).toString();
-  } catch {
-    return value;
-  }
-}
-
-export function checkLinkCanonicalHeader(
-  headers: Record<string, string>,
-  htmlCanonical: string | null,
-  finalUrl: string,
-): Issue[] {
-  const links = parseLinkHeader(headers["link"]);
-  const canonicalLinks = links.filter((l) => l.rel.includes("canonical"));
-  if (canonicalLinks.length === 0) return [];
-
-  const issues: Issue[] = [];
-
-  if (canonicalLinks.length > 1) {
-    issues.push({
-      code: "HEADER_LINK_CANONICAL_MULTIPLE",
-      severity: "medium",
-      message: `Response advertises ${canonicalLinks.length} Link rel="canonical" values — search engines will pick one or ignore them all.`,
-      recommendation: "Serve exactly one canonical Link header per response.",
-    });
-  }
-
-  const headerCanonicalRaw = canonicalLinks[0].url;
-  let headerCanonical: string;
-  try {
-    headerCanonical = new URL(headerCanonicalRaw, finalUrl).toString();
-  } catch {
-    issues.push({
-      code: "HEADER_LINK_CANONICAL_INVALID",
-      severity: "medium",
-      message: `Link rel="canonical" header contains an invalid URL: "${headerCanonicalRaw}".`,
-      recommendation: "Serve an absolute, well-formed URL in the Link rel=\"canonical\" header.",
-    });
-    return issues;
-  }
-
-  if (htmlCanonical) {
-    const htmlNormalized = normalizeUrlForCompare(htmlCanonical);
-    if (htmlNormalized !== headerCanonical) {
-      issues.push({
-        code: "HEADER_LINK_CANONICAL_HTML_MISMATCH",
-        severity: "medium",
-        message: `Link rel="canonical" header (${headerCanonical}) disagrees with the HTML canonical (${htmlNormalized}).`,
-        recommendation:
-          "Make the HTTP Link rel=\"canonical\" header and the HTML <link rel=\"canonical\"> point to the same URL.",
-      });
-    }
-  }
-
-  return issues;
-}
-
-export function checkContentEncoding(
-  headers: Record<string, string>,
-  contentType: string | null,
-): Issue[] {
-  if (!isHtmlContentType(contentType)) return [];
-  const encoding = headers["content-encoding"]?.toLowerCase() ?? "";
-  if (encoding && encoding !== "identity") return [];
-  return [
-    {
-      code: "HEADER_CONTENT_ENCODING_MISSING",
-      severity: "low",
-      message: "HTML response is served without compression (no gzip/br/zstd Content-Encoding).",
-      recommendation:
-        "Enable gzip or brotli compression on HTML responses to reduce transfer size and improve load time.",
-    },
-  ];
-}
-
-export function checkVaryAcceptEncoding(headers: Record<string, string>): Issue[] {
-  const encoding = headers["content-encoding"]?.toLowerCase() ?? "";
-  if (!encoding || encoding === "identity") return [];
-
-  const vary = headers["vary"]?.toLowerCase() ?? "";
-  const tokens = vary.split(",").map((t) => t.trim());
-  if (tokens.includes("*") || tokens.includes("accept-encoding")) return [];
-
-  return [
-    {
-      code: "HEADER_VARY_ACCEPT_ENCODING_MISSING",
-      severity: "low",
-      message: "Response is compressed but lacks `Vary: Accept-Encoding` — shared caches may serve the wrong encoding to clients.",
-      recommendation:
-        "Add `Vary: Accept-Encoding` (or `Vary: *`) to compressed responses so caches key on the request encoding.",
-    },
-  ];
-}
-
-```
-
-### Core Architecture Module: `src/checks/image-checks.ts`
-```
-import type { CheerioAPI } from "cheerio";
-import type { Issue } from "../types.js";
-
-export function checkImageDimensions($: CheerioAPI): Issue[] {
-  const offenders = $("img").toArray().filter((el) => {
-    const hasWidth = !!$(el).attr("width");
-    const hasHeight = !!$(el).attr("height");
-    return !hasWidth && !hasHeight;
-  });
-  if (offenders.length === 0) return [];
-  return [{
-    code: "IMAGES_MISSING_DIMENSIONS",
+// Catalog entries for the core crawl, header, schema, infrastructure, CrUX,
+// log-analysis and agent-readiness checks. Keep sorted by code.
+
+import type { IssueDefinition, PlatformId } from "../catalog.js";
+
+type PlatformFixes = Partial<Record<PlatformId, string>>;
+
+// ---------------------------------------------------------------------------
+// Source URLs
+// ---------------------------------------------------------------------------
+
+const G = "https://developers.google.com/search/docs";
+const SD = `${G}/appearance/structured-data`;
+
+const SRC = {
+  robotsMeta: `${G}/crawling-indexing/robots-meta-tag`,
+  xRobotsTag: `${G}/crawling-indexing/robots-meta-tag#xrobotstag`,
+  robotsIntro: `${G}/crawling-indexing/robots/intro`,
+  rfc9309: "https://www.rfc-editor.org/rfc/rfc9309",
+  canonical: `${G}/crawling-indexing/consolidate-duplicate-urls`,
+  hreflang: `${G}/specialty/international/localized-versions`,
+  multiRegional: `${G}/specialty/international/managing-multi-regional-sites`,
+  titleLink: `${G}/appearance/title-link`,
+  snippet: `${G}/appearance/snippet`,
+  buildSitemap: `${G}/crawling-indexing/sitemaps/build-sitemap`,
+  sitemapsProtocol: "https://www.sitemaps.org/protocol.html",
+  httpErrors: "https://developers.google.com/crawling/docs/troubleshooting/http-status-codes",
+  redirects: `${G}/crawling-indexing/301-redirects`,
+  links: `${G}/crawling-indexing/links-crawlable`,
+  images: `${G}/appearance/google-images`,
+  sdIntro: `${SD}/intro-structured-data`,
+  siteNames: `${G}/appearance/site-names`,
+  searchUpdates: "https://developers.google.com/search/updates",
+  simplifying: "https://developers.google.com/search/blog/2025/06/simplifying-search-results",
+  pageExperience: `${G}/appearance/page-experience`,
+  coreWebVitals: `${G}/appearance/core-web-vitals`,
+  webVitals: "https://web.dev/articles/vitals",
+  cruxApi: "https://developer.chrome.com/docs/crux/api",
+  optimizeCls: "https://web.dev/articles/optimize-cls",
+  lazyLoading: "https://web.dev/articles/browser-level-image-lazy-loading",
+  lcpLazy: "https://web.dev/articles/lcp-lazy-loading",
+  webp: "https://web.dev/articles/serve-images-webp",
+  lhViewport: "https://dequeuniversity.com/rules/axe/4.11/meta-viewport",
+  mobileFirst: `${G}/crawling-indexing/mobile/mobile-sites-mobile-first-indexing`,
+  wcag: "https://www.w3.org/TR/WCAG22/",
+  rfc6797: "https://www.rfc-editor.org/rfc/rfc6797",
+  hstsPreload: "https://hstspreload.org/",
+  rfc9110: "https://www.rfc-editor.org/rfc/rfc9110",
+  rfc9111: "https://www.rfc-editor.org/rfc/rfc9111",
+  contentEncoding: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Encoding",
+  ogp: "https://ogp.me/",
+  llmstxt: "https://llmstxt.org/",
+  lhLlmstxt: "https://developer.chrome.com/docs/lighthouse/agentic-browsing/llms-txt",
+  aiGuide: `${G}/fundamentals/ai-optimization-guide`,
+  helpfulContent: `${G}/fundamentals/creating-helpful-content`,
+  verifyGooglebot: "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests",
+  openaiBots: "https://developers.openai.com/api/docs/bots",
+  anthropicBots:
+    "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+  perplexityBots: "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+  mdnLang: "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/lang",
+  // Structured data feature pages
+  sdArticle: `${SD}/article`,
+  sdBreadcrumb: `${SD}/breadcrumb`,
+  sdCourse: `${SD}/course`,
+  sdDataset: `${SD}/dataset`,
+  sdForum: `${SD}/discussion-forum`,
+  sdEvent: `${SD}/event`,
+  sdJob: `${SD}/job-posting`,
+  sdLocalBusiness: `${SD}/local-business`,
+  sdOrganization: `${SD}/organization`,
+  sdProductSnippet: `${SD}/product-snippet`,
+  sdMerchant: `${SD}/merchant-listing`,
+  sdProfile: `${SD}/profile-page`,
+  sdQa: `${SD}/qapage`,
+  sdRecipe: `${SD}/recipe`,
+  sdReview: `${SD}/review-snippet`,
+  sdSoftware: `${SD}/software-app`,
+  sdVideo: `${SD}/video`,
+} as const;
+
+// ---------------------------------------------------------------------------
+// Shared platform fixes
+// ---------------------------------------------------------------------------
+
+const TITLE_FIXES: PlatformFixes = {
+  wordpress:
+    "Yoast SEO or Rank Math: edit the SEO title in the post's SEO panel; set the site-wide pattern under Yoast SEO → Settings → Content types (Rank Math: Titles & Meta). Without a plugin, the theme must declare `add_theme_support( 'title-tag' )`.",
+  shopify:
+    "Online Store → Preferences for the home page title; products, collections, pages and blog posts: the 'Search engine listing' section (Edit) on each item.",
+  nextjs:
+    "App Router: export `metadata` or `generateMetadata` with `title` from app/…/page.tsx, and use `title.template` in the root layout for a consistent pattern. Pages Router: render <title> with next/head.",
+  webflow:
+    "Page settings → SEO settings → Title tag; on CMS template pages, build the title from CMS fields so each item gets its own.",
+  squarespace: "Marketing → SEO (site-wide title formats) and Page settings → SEO for individual pages.",
+  wix: "Marketing & SEO → SEO Settings for patterns per page type; per page: Page SEO in the editor.",
+  drupal: "Metatag module (admin/config/search/metatag): set the title pattern per entity type, and override per node in the Meta tags field.",
+};
+
+const META_DESCRIPTION_FIXES: PlatformFixes = {
+  wordpress:
+    "WordPress core doesn't output a meta description; with Yoast SEO or Rank Math, fill it in the post's SEO panel or set a template (e.g. Yoast's `%%excerpt%%`).",
+  shopify:
+    "Online Store → Preferences for the home page; products, collections, pages and blog posts: the 'Search engine listing' section (Edit) on each item.",
+  nextjs:
+    "App Router: set `description` in the `metadata` / `generateMetadata` export of app/…/page.tsx. Pages Router: <meta name=\"description\"> via next/head.",
+  webflow: "Page settings → SEO settings → Meta description; on CMS template pages, bind it to a CMS field.",
+  squarespace: "Marketing → SEO (site-wide) and Page settings → SEO for individual pages.",
+  wix: "Marketing & SEO → SEO Settings for patterns per page type; per page: Page SEO in the editor.",
+  drupal: "Metatag module (admin/config/search/metatag): set a description pattern per entity type, and override per node.",
+};
+
+const OPEN_GRAPH_FIXES: PlatformFixes = {
+  wordpress:
+    "Yoast SEO and Rank Math output Open Graph tags when their social/Open Graph output is enabled; set per-post values in the SEO panel's Social tab.",
+  shopify:
+    "Most themes render Open Graph tags from a meta-tags snippet included in theme.liquid; set a default under Online Store → Preferences → Social sharing image.",
+  nextjs:
+    "App Router: set `openGraph` (title, description, images) in `metadata`, or add an opengraph-image file next to the page. A child segment's `openGraph` replaces the parent's object rather than merging.",
+  webflow: "Page settings → Open Graph settings (title, description, image URL); CMS template pages can bind these to CMS fields.",
+  squarespace: "Page settings → Social Image for the preview image; title and description come from the page's SEO settings.",
+  wix: "Page SEO in the editor → Social share tab.",
+  drupal: "Metatag module with its Open Graph submodule enabled; configure defaults at admin/config/search/metatag.",
+};
+
+const REDIRECT_FIXES: PlatformFixes = {
+  wordpress:
+    "Update the link in the editor; manage redirects with the Redirection plugin or Rank Math's Redirections module so each old URL points straight at the final one.",
+  nextjs:
+    "Collapse hops in next.config.js `redirects()` and middleware so each source goes straight to the final destination; check `trailingSlash` isn't adding an extra hop.",
+  webflow: "Site settings → 301 redirects: point each old path directly at the final URL, and update links in the Designer.",
+  drupal: "Redirect module: edit existing redirects so each source points at the final path.",
+};
+
+// ---------------------------------------------------------------------------
+// Definitions
+// ---------------------------------------------------------------------------
+
+export const CORE_DEFINITIONS: IssueDefinition[] = [
+  {
+    code: "AGENT_AI_USER_FETCHERS_BLOCKED",
+    severity: "info",
+    pillar: "agentic",
+    title: "robots.txt blocks user-initiated AI fetchers",
+    why: "Fetchers such as ChatGPT-User, Claude-User and Perplexity-User load a page when a person asks an assistant about it. Blocking them is a policy choice; several operators say these user-triggered fetchers may not apply robots.txt rules at all.",
+    fix: "Confirm the block is intended. If you want assistants to open pages on request, remove the Disallow rules for these user agents.",
+    evidence: "official",
+    sources: [SRC.openaiBots, SRC.anthropicBots, SRC.perplexityBots, SRC.rfc9309],
+    scope: "site",
+  },
+  {
+    code: "AGENT_ARTICLES_NO_SCHEMA",
     severity: "low",
-    message: `${offenders.length} image(s) are missing explicit width/height attributes.`,
-    recommendation: "Add width and height attributes so the browser can reserve layout space and avoid CLS.",
-  }];
-}
-
-export function checkImageLazyLoading($: CheerioAPI): Issue[] {
-  const offenders = $("img").toArray().filter((el) => !$(el).attr("loading"));
-  if (offenders.length === 0) return [];
-  return [{
-    code: "IMAGES_MISSING_LAZY_LOADING",
+    pillar: "seo",
+    title: "Article pages have no Article structured data",
+    why: "Article, NewsArticle or BlogPosting markup can make pages eligible for article rich results and states the headline, author and dates explicitly. Google says no special schema is needed for its AI features, so this is about search features and entity clarity.",
+    fix: "Add Article (or BlogPosting / NewsArticle) JSON-LD to article templates with headline, author (name and url), datePublished, dateModified and image.",
+    evidence: "official",
+    sources: [SRC.sdArticle, SRC.aiGuide],
+    scope: "site",
+  },
+  {
+    code: "AGENT_HOMEPAGE_NO_ORG",
     severity: "low",
-    message: `${offenders.length} image(s) have no loading attribute (set loading="lazy" for below-the-fold images).`,
-    recommendation: 'Add loading="lazy" to non-critical images to defer off-screen loading.',
-  }];
-}
-
-const LEGACY_IMAGE_EXT = /\.(jpe?g|png|gif)(\?|#|$)/i;
-
-export function checkImageFormats($: CheerioAPI): Issue[] {
-  const offenders = $("img").toArray().filter((el) => {
-    const src = $(el).attr("src");
-    if (!src || src.startsWith("data:")) return false;
-    return LEGACY_IMAGE_EXT.test(src);
-  });
-  if (offenders.length === 0) return [];
-  return [{
-    code: "IMAGES_LEGACY_FORMAT",
-    severity: "low",
-    message: `${offenders.length} image(s) use legacy formats (jpg/png/gif). Modern formats (webp/avif) reduce page weight.`,
-    recommendation: "Serve images in webp or avif with a <picture> fallback for older browsers.",
-  }];
-}
-
+    pillar: "seo",
+    title: "Homepage has no Organization or WebSite structured data",
+    why: "Organization markup on the homepage helps Google identify the publisher (name, logo, profiles), and WebSite name/url on the home page feed Google's site-name feature. Google says no special schema is 
 ```
 
-### Core Architecture Module: `src/checks/link-graph.ts`
+### Core Architecture Module: `src/render.ts`
 ```
-import type { LinkGraphReport, LinkGraphTopEntry, PageReport } from "../types.js";
+import type { BrowserContext, Browser, Response as PlaywrightResponse, Route } from "playwright";
+import { launchChromium } from "./playwright-loader.js";
+import { RAW_HEADER_NAMES, siteHeadersFor, type FetchResult, type SiteHeaders } from "./crawl/http.js";
+import type { RedirectHop } from "./types.js";
 
-export const PAGERANK_DAMPING = 0.85;
-export const PAGERANK_ITERATIONS = 20;
-export const TOP_N = 10;
-
-export function buildLinkGraphReport(pages: PageReport[]): LinkGraphReport {
-  const N = pages.length;
-  if (N === 0) {
-    return {
-      pagesAnalyzed: 0,
-      edges: 0,
-      iterations: PAGERANK_ITERATIONS,
-      damping: PAGERANK_DAMPING,
-      topPages: [],
-      underLinkedImportantPages: [],
-    };
-  }
-
-  // URL → index for O(1) edge resolution.
-  const indexByUrl = new Map<string, number>();
-  for (let i = 0; i < N; i += 1) indexByUrl.set(pages[i].finalUrl, i);
-
-  // Outgoing edges (after dropping external + self-loops).
-  const outgoing: number[][] = pages.map(() => []);
-  let edgeCount = 0;
-  for (let i = 0; i < N; i += 1) {
-    for (const target of pages[i].discoveredLinks) {
-      const j = indexByUrl.get(target);
-      if (j === undefined) continue; // external or not crawled
-      if (j === i) continue; // self-loop
-      outgoing[i].push(j);
-      edgeCount += 1;
-    }
-  }
-
-  // Incoming edges (transpose) for fast iteration.
-  const incoming: number[][] = pages.map(() => []);
-  for (let i = 0; i < N; i += 1) {
-    for (const j of outgoing[i]) incoming[j].push(i);
-  }
-
-  // PageRank iteration with dangling-mass redistribution.
-  let pr = new Array<number>(N).fill(1 / N);
-  const dangling = pages.map((_, i) => i).filter((i) => outgoing[i].length === 0);
-
-  for (let iter = 0; iter < PAGERANK_ITERATIONS; iter += 1) {
-    const next = new Array<number>(N).fill((1 - PAGERANK_DAMPING) / N);
-    let danglingMass = 0;
-    for (const i of dangling) danglingMass += pr[i];
-    const danglingPerPage = (PAGERANK_DAMPING * danglingMass) / N;
-    for (let i = 0; i < N; i += 1) {
-      next[i] += danglingPerPage;
-      let inSum = 0;
-      for (const j of incoming[i]) {
-        inSum += pr[j] / outgoing[j].length;
-      }
-      next[i] += PAGERANK_DAMPING * inSum;
-    }
-    pr = next;
-  }
-
-  // Normalize so sum === 1.0 (corrects floating-point drift).
-  const sum = pr.reduce((a, b) => a + b, 0);
-  for (let i = 0; i < N; i += 1) pr[i] /= sum;
-
-  // Mutate each PageReport.
-  for (let i = 0; i < N; i += 1) {
-    pages[i].linkGraph = { pageRank: pr[i] };
-  }
-
-  // Build top-N by PageRank.
-  const allEntries: LinkGraphTopEntry[] = pages.map((p, i) => ({
-    url: p.finalUrl,
-    pageRank: pr[i],
-    wordCount: p.checks.wordCount,
-    incomingInternalLinks: p.checks.incomingInternalLinks,
-  }));
-  const topPages = [...allEntries]
-    .sort((a, b) => b.pageRank - a.pageRank)
-    .slice(0, TOP_N);
-
-  // Underlinked important pages: above-median wordCount + below-median pageRank.
-  const medianWords = median(pages.map((p) => p.checks.wordCount));
-  const medianRank = median(pr);
-  const underLinkedImportantPages = edgeCount === 0
-    ? []
-    : allEntries
-        .filter((_e, i) => pages[i].checks.wordCount > medianWords && pr[i] <= medianRank)
-        .sort((a, b) => b.wordCount - a.wordCount)
-        .slice(0, TOP_N);
-
-  return {
-    pagesAnalyzed: N,
-    edges: edgeCount,
-    iterations: PAGERANK_ITERATIONS,
-    damping: PAGERANK_DAMPING,
-    topPages,
-    underLinkedImportantPages,
-  };
+/** Minimal shape of a Playwright Request needed to rebuild a redirect chain. */
+export interface RedirectableRequest {
+  url(): string;
+  redirectedFrom(): RedirectableRequest | null;
+  response(): Promise<{ status(): number } | null>;
 }
 
-function median(values: number[]): number {
-  if (values.length === 0) return 0;
-  const sorted = [...values].sort((a, b) => a - b);
-  const mid = Math.floor(sorted.length / 2);
-  return sorted.length % 2 === 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid];
+function stripFragment(url: string): string {
+  try {
+    const parsed = new URL(url);
+    parsed.hash = "";
+    return parsed.toString();
+  } catch {
+    return url;
+  }
 }
 
-```
+/** Rebuilds the redirect chain that led to `request` via `redirectedFrom()`. */
+export async function buildRedirectChain(request: RedirectableRequest): Promise<RedirectHop[]> {
+  const hops: RedirectHop[] = [];
+  let current = request;
+  let previous = current.redirectedFrom();
 
-### Core Architecture Module: `src/checks/mobile-checks.ts`
-```
-import type { CheerioAPI } from "cheerio";
-import type { Issue } from "../types.js";
-
-export function checkViewportMeta($: CheerioAPI): Issue[] {
-  const content = $('meta[name="viewport"]').attr("content");
-
-  if (!content) {
-    return [{
-      code: "MOBILE_VIEWPORT_MISSING",
-      severity: "medium",
-      message: "Page has no viewport meta tag — mobile browsers will render at desktop width.",
-      recommendation: 'Add <meta name="viewport" content="width=device-width, initial-scale=1"> inside <head>.',
-    }];
-  }
-
-  const normalized = content.toLowerCase().replace(/\s+/g, "");
-  const issues: Issue[] = [];
-
-  if (!normalized.includes("width=device-width")) {
-    issues.push({
-      code: "MOBILE_VIEWPORT_WEAK",
-      severity: "medium",
-      message: "Viewport meta is missing width=device-width — page will not scale to the device.",
-      recommendation: 'Use content="width=device-width, initial-scale=1".',
+  while (previous) {
+    const response = await previous.response().catch(() => null);
+    hops.unshift({
+      fromUrl: stripFragment(previous.url()),
+      toUrl: stripFragment(current.url()),
+      status: response?.status() ?? 0,
     });
+    current = previous;
+    previous = current.redirectedFrom();
   }
 
-  if (normalized.includes("user-scalable=no") || normalized.includes("maximum-scale=1")) {
-    issues.push({
-      code: "MOBILE_VIEWPORT_LOCKS_ZOOM",
-      severity: "medium",
-      message: "Viewport disables zoom, which is an accessibility problem (WCAG 1.4.4).",
-      recommendation: "Remove user-scalable=no and maximum-scale to let users zoom.",
-    });
+  return hops;
+}
+
+const MAX_ROUTED_REDIRECTS = 10;
+
+function redirectTarget(status: number, location: string | undefined, from: string): string | null {
+  if (status < 300 || status >= 400 || !location) return null;
+  try {
+    return new URL(location, from).toString();
+  } catch {
+    return null;
   }
-
-  return issues;
 }
 
-```
-
-### Core Architecture Module: `src/checks/robots-checks.ts`
-```
-import type { Issue } from "../types.js";
-
-export type RobotsRule = { type: "allow" | "disallow"; path: string };
-export type RobotsRules = Record<string, RobotsRule[]>;
-
-export function parseRobotsRules(text: string): RobotsRules {
-  const rules: RobotsRules = {};
-  let currentUAs: string[] = [];
-
-  const lines = text.split(/\r?\n/);
-  for (const rawLine of lines) {
-    const line = rawLine.replace(/#.*$/, "").trim();
-    if (!line) continue;
-    const colon = line.indexOf(":");
-    if (colon < 0) continue;
-    const key = line.slice(0, colon).trim().toLowerCase();
-    const value = line.slice(colon + 1).trim();
-
-    if (key === "user-agent") {
-      const ua = value.toLowerCase();
-      // Start fresh for a new user-agent block
-      currentUAs = [ua];
-      if (!rules[ua]) rules[ua] = [];
-    } else if (key === "disallow" || key === "allow") {
-      if (currentUAs.length === 0) continue;
-      const rule: RobotsRule = { type: key, path: value };
-      for (const ua of currentUAs) rules[ua].push(rule);
-    }
-  }
-  return rules;
-}
-
-export function isUrlAllowed(
-  url: string,
-  userAgent: string,
-  rules: RobotsRules,
-): boolean {
-  const ua = userAgent.toLowerCase();
-  const path = new URL(url).pathname;
-
-  // Check UA-specific rules first, then fall back to *
-  const uaRules = rules[ua] ?? [];
-  const wildcardRules = rules["*"] ?? [];
-  const applicable = [...uaRules, ...wildcardRules];
-
-  let bestMatch: { rule: RobotsRule; length: number } | null = null;
-  for (const rule of applicable) {
-    if (!rule.path) continue;
-    if (path.startsWith(rule.path)) {
-      if (!bestMatch || rule.path.length > bestMatch.length) {
-        bestMatch = { rule, length: rule.path.length };
-      }
-    }
-  }
-  if (!bestMatch) return true;
-  return bestMatch.rule.type === "allow";
-}
-
-export function checkUrlAgainstRobots(
-  url: string,
-  userAgent: string,
-  rules: RobotsRules,
-): Issue[] {
-  if (Object.keys(rules).length === 0) return [];
-  if (isUrlAllowed(url, userAgent, rules)) return [];
-  return [{
-    code: "ROBOTS_DISALLOWS_URL",
-    severity: "high",
-    message: `robots.txt disallows this URL for user-agent "${userAgent}" — it will not be crawled by compliant bots.`,
-    recommendation: "If the page should be indexed, update robots.txt to allow this path.",
-  }];
-}
-
-```
-
-### Core Architecture Module: `src/checks/schema-checks.ts`
-```
-import type { Issue } from "../types.js";
-
-export type JsonLdObject = Record<string, unknown> & { "@type"?: string | string[] };
-
-export function parseJsonLd(rawScripts: string[]): JsonLdObject[] {
-  const objects: JsonLdObject[] = [];
-
-  const visit = (value: unknown): void => {
-    if (Array.isArray(value)) {
-      value.forEach(visit);
+/**
+ * Send the site headers on one request to the site's own origin, and never
+ * to another host. Chromium does not route redirect hops, and headers set
+ * with route.continue() stay on every hop. So a response is fetched first
+ * without following redirects: no redirect, it is served as is; a redirect
+ * chain that stays on the site's origins is replayed with continue() so the
+ * browser records the real chain; a chain that leaves them is served as the
+ * first 3xx, and the browser follows it without the headers.
+ */
+async function routeWithSiteHeaders(route: Route, site: SiteHeaders, timeoutMs: number): Promise<void> {
+  const request = route.request();
+  try {
+    const headers = { ...(await request.allHeaders()), ...siteHeadersFor(request.url(), site) };
+    const first = await route.fetch({ headers, maxRedirects: 0, timeout: timeoutMs });
+    let next = redirectTarget(first.status(), first.headers()["location"], request.url());
+    if (next === null) {
+      await route.fulfill({ response: first });
       return;
     }
-    if (!value || typeof value !== "object") return;
-    const record = value as JsonLdObject;
-    if (typeof record["@type"] === "string" || Array.isArray(record["@type"])) {
-      objects.push(record);
+    const api = request.frame().page().context().request;
+    let staysOnSite = false;
+    for (let hop = 0; hop < MAX_ROUTED_REDIRECTS; hop += 1) {
+      if (!site.origins.includes(new URL(next).origin)) break;
+      const r = await api.get(next, { headers: { ...headers, ...siteHeadersFor(next, site) }, maxRedirects: 0, timeout: timeoutMs });
+      const after = redirectTarget(r.status(), r.headers()["location"], next);
+      await r.dispose().catch(() => undefined);
+      if (after === null) {
+        staysOnSite = true;
+        break;
+      }
+      next = after;
     }
-    if (Array.isArray(record["@graph"])) {
-      record["@graph"].forEach(visit);
-    }
-  };
+    if (staysOnSite) await route.continue({ headers });
+    else await route.fulfill({ response: first });
+  } catch {
+    await route.abort("failed").catch(() => undefined);
+  }
+}
 
-  for (const script of rawScripts) {
+export interface RenderOptions {
+  timeoutMs: number;
+  userAgent: string;
+  /** Request headers for the audited site's own origins only (see siteHeadersFor). */
+  siteHeaders?: SiteHeaders;
+}
+
+export async function renderPage(
+  url: string,
+  options: RenderOptions,
+  context: BrowserContext,
+): Promise<FetchResult> {
+  const page = await context.newPage();
+  try {
+    await page.setExtraHTTPHeaders({ "user-agent": options.userAgent });
+    const site = options.siteHeaders;
+    if (site) {
+      await page.route((u) => site.origins.includes(u.origin), (route) => routeWithSiteHeaders(route, site, options.timeoutMs));
+    }
+
+    const response: PlaywrightResponse | null = await page.goto(url, {
+      waitUntil: "networkidle",
+      timeout: options.timeoutMs,
+    });
+
+    if (!response) {
+      throw new Error(`renderPage: no response for ${url}`);
+    }
+
+    const status = response.status();
+    const finalUrl = page.url();
+    const text = await page.content();
+    const rawHtml = await response.text().catch(() => undefined);
+    const headers = normalizeHeaders(await response.allHeaders());
+    const headerLists: Record<string, string[]> = {};
+    for (const { name, value } of await response.headersArray().catch(() => [] as Array<{ name: string; value: string }>)) {
+      const key = name.toLowerCase();
+      if (!RAW_HEADER_NAMES.has(key)) continue;
+      (headerLists[key] ??= []).push(value);
+    }
+    const contentType = headers["content-type"] ?? null;
+
+    const redirectChain = await buildRedirectChain(response.request());
+
+    return {
+      contentType,
+      finalUrl,
+      redirectChain,
+      status,
+      text,
+      headers,
+      headerLists,
+      ...(rawHtml !== undefined ? { rawHtml, bodyBytes: Buffer.byteLength(rawHtml) } : {}),
+    };
+  } finally {
+    await page.close();
+  }
+}
+
+function normalizeHeaders(raw: Record<string, string>): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [k, v] of Object.entries(raw)) {
+    out[k.toLowerCase()] = v;
+  }
+  return out;
+}
+
+export interface BrowserLaunchOptions {
+  headless?: boolean;
+}
+
+export async function launchRenderBrowser(
+  options: BrowserLaunchOptions = {},
+): Promise<Browser> {
+  return launchChromium({ headless: options.headless ?? true });
+}
+
+const RENDER_RETRY_BASE_DELAY_MS = 250;
+
+const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
+
+export async function renderPageWithRetry(
+  url: string,
+  options: RenderOptions,
+  context: BrowserContext,
+  retries: number,
+  renderImpl: typeof renderPage = renderPage,
+): Promise<FetchResult> {
+  let lastError: unknown = null;
+  for (let attempt = 0; attempt <= retries; attempt += 1) {
     try {
-      visit(JSON.parse(script));
-    } catch {
-      // Ignore unparseable scripts — the existing analyzer already flags missing/empty schema separately.
+      return await renderImpl(url, options, context);
+    } catch (error) {
+      lastError = error;
+      if (attempt >= retries) throw error;
+      await sleep(RENDER_RETRY_BASE_DELAY_MS * 2 ** attempt);
     }
   }
-
-  return objects;
+  throw (lastError instanceof Error ? lastError : new Error(`Unable to render ${url}`));
 }
 
-function getType(obj: JsonLdObject): string[] {
-  const t = obj["@type"];
-  if (typeof t === "string") return [t];
-  if (Array.isArray(t)) return t.filter((x): x is string => typeof x === "string");
-  return [];
-}
+```
 
-export function hasType(obj: JsonLdObject, type: string): boolean {
-  return getType(obj).includes(type);
-}
+### Core Architecture Module: `src/analyzer.ts`
+```
+import { buildKeywordSummary, extractTermFrequencies } from "./keywords.js";
+import { buildErrorReport as buildLighthouseErrorReport, runLighthouseAudits } from "./lighthouse.js";
+import { applyLighthouseIssues } from "./lighthouse-findings.js";
+import { applyDeviceParityIssues, checkDeviceParity } from "./crawl/device-parity.js";
+import { checkUrlAgainstRobots, isAllowed, type RobotsGroup } from "./checks/robots-checks.js";
+import {
+  buildAgentReadinessReport,
+  probeLinkHeader,
+  probeMarkdownNegotiation,
+  probeWebBotAuth,
+  probeWellKnownEndpoints,
+  type ProbeFetcher,
+} from "./checks/agent-readiness-checks.js";
+import { buildContentDedupReport } from "./checks/content-dedup.js";
+import { buildLinkGraphReport } from "./checks/link-graph.js";
+import { parseExtractionRules, summarizeExtractions } from "./extract.js";
+import { applyEnrichment } from "./enrichment/index.js";
+import { GscEnrichmentSource } from "./enrichment/gsc.js";
+import { DEFAULT_GSC_INSPECT_PAGES, MAX_GSC_INSPECT_PAGES, runGscInspection } from "./enrichment/gsc-inspect.js";
+import { Ga4EnrichmentSource } from "./enrichment/ga4.js";
+import { GoogleServiceAccountAuth, type ServiceAccountSource } from "./enrichment/google-auth.js";
+import { queryCrux, checkCruxMetrics } from "./crux.js";
+import { buildSiteHeaders, fetchTextWithRetry, probeFetch, type FetchOptions } from "./crawl/http.js";
+import { inspectInfrastructure, sampleSitemapSeeds } from "./crawl/infrastructure.js";
+import { defaultSiteProbeDeps, runSiteProbes } from "./crawl/site-probes.js";
+import { checkSitemapListedUrls, checkSitemapUrlHosts } from "./checks/sitemap-validity.js";
+import { analyzePage, type AnalyzeHtmlOptions } from "./crawl/page-analysis.js";
+import { getPageFacts } from "./crawl/page-facts.js";
+import { budgetedFetcher, collectSiteFindings, ORIGIN_PROBE_BUDGET, runOriginProbes } from "./crawl/site-v09.js";
+import { sortIssues, sortPages } from "./crawl/ordering.js";
+import {
+  applyCanonicalTargetQualityIssues,
+  applyClickDepthIssues,
+  applyInternalNofollowIssues,
+  applyRobotsNoindexConflicts,
+  applyTemporaryRedirectIssues,
+  computeClickDepths,
+  describeCanonicalTarget,
+  probeUncrawledLinkTargets,
+  uncrawledLinkTargets,
+  type CanonicalTargetInfo,
+} from "./crawl/site-indexability.js";
+import { checkPageResources, httpResourceProber } from "./checks/resource-checks.js";
+import {
+  applyHreflangTargetChecks,
+  applyHtmlLangValidity,
+  applySitemapHreflang,
+  MAX_HREFLANG_TARGET_FETCHES,
+  summarizeFetchedTarget,
+  uncrawledHreflangTargets,
+  type HreflangTargetInfo,
+} from "./checks/hreflang-targets.js";
+import { applyCrawlTrapIssues } from "./checks/crawl-traps.js";
+import { checkResponseTimes, summarizeResponseTimes } from "./checks/response-times.js";
+import { applySearchTrafficPageIssues, checkUncrawledTrafficUrls } from "./checks/search-data-checks.js";
+import { checkLlmsTxtLinks, extractLlmsTxtLinks, type KnownPage } from "./checks/agent-llms.js";
+import { extractArdLinks, parseAgentmap, parseLinkHeader, probeEdgeBlocks, probeSoft404, safeFetch } from "./checks/agent-probes.js";
+import { ardLocations, checkArd } from "./checks/agent-ard.js";
+import {
+  applyCanonicalTargetIssues,
+  applyDuplicateIssues,
+  applyHreflangCrossChecks,
+  applyInternalLinkIssues,
+  applyKeywordMatches,
+  applySitemapAndLinkArchitectureIssues,
+  buildDuplicateGroups,
+  buildSummary,
+  pickLighthouseUrls,
+  lighthouseTemplateKey,
+  type RedirectSource,
+  uncrawledCanonicalTargets,
+} from "./crawl/site-checks.js";
+import {
+  DEFAULT_CONCURRENCY,
+  DEFAULT_LIGHTHOUSE_PAGE_COUNT,
+  DEFAULT_MAX_PAGES,
+  DEFAULT_RETRIES,
+  DEFAULT_TIMEOUT_MS,
+  DEFAULT_USER_AGENT,
+  robotsEvaluationAgent,
+  userAgentForDevice,
+  MAX_QUEUE_FACTOR,
+  compilePatterns,
+  makeIssue,
+  matchesPathFilters,
+  DEFAULT_HARD_MAX_PAGES,
+  hasNoindex,
+  hostVariants,
+  normalizeUrl,
+  pushIssue,
+  stripHash,
+  type PathFilters,
+} from "./crawl/util.js";
+import type {
+  AnalyzeProgressEvent,
+  AnalyzeOptions,
+  InfrastructureReport,
+  LighthouseReport,
+  OffsiteRedirect,
+  OriginProbeReport,
+  PageReport,
+  SiteReport
+} from "./types.js";
 
-function makeIssue(code: string, severity: "high" | "medium" | "low", message: string, recommendation: string): Issue {
-  return { code, severity, message, recommendation };
-}
+/** Same-site canonical targets the crawl didn't reach that are fetched to check they are live. */
+const MAX_CANONICAL_TARGET_FETCHES = 20;
 
-function isPresent(value: unknown): boolean {
-  if (value === null || value === undefined) return false;
-  if (typeof value === "string") return value.trim().length > 0;
-  if (Array.isArray(value)) return value.length > 0;
-  if (typeof value === "object") return Object.keys(value as object).length > 0;
-  return true;
-}
+export { extractHeaderMap } from "./crawl/http.js";
+export type { FetchResult } from "./crawl/http.js";
 
-export function validateProduct(obj: JsonLdObject): Issue[] {
-  const issues: Issue[] = [];
-  if (!isPresent(obj.name)) {
-    issues.push(makeIssue("SCHEMA_PRODUCT_MISSING_NAME", "medium",
-      "Product schema is missing the required `name` field.",
-      "Add a `name` property to the Product JSON-LD."));
+async function runAgentReadiness(args: {
+  startUrl: string;
+  pages: PageReport[];
+  infrastructure: InfrastructureReport;
+  robotsText: string | null;
+  robotsGroups?: RobotsGroup[];
+  llmsText: string | null;
+  fetchOptions: FetchOptions;
+  /** Default origin probes, when they ran; reused instead of probing again. */
+  originProbes?: OriginProbeReport;
+  homepageHeaders?: Record<string, string>;
+  /** Leading HTML of the start page (for `<link rel="ard">`). */
+  homepageHtml?: string;
+  /** False with `--no-probes`: no extra requests; only robots.txt and crawled pages are evaluated. */
+  probes: boolean;
+  /** Opt-in: requests sent with AI crawler user-agent strings (AGENT_EDGE_BLOCKS_AI_UA). */
+  probeAiUserAgents: boolean;
+}): Promise<import("./types.js").AgentReadinessReport> {
+  const origin = new URL(args.startUrl).origin;
+  const llmsFullTxtUrl = `${origin}/llms-full.txt`;
+  const inner: ProbeFetcher = (url, init) => probeFetch(url, init ?? {}, args.fetchOptions);
+  const reuse = args.originProbes;
+  // Agent-readiness requests share the per-origin probe budget with the default origin probes.
+  const fetcher = budgetedFetcher(
+    args.probes ? inner : () => Promise.reject(new Error("probes disabled")),
+    args.probes ? Math.max(0, ORIGIN_PROBE_BUDGET - (reuse?.requests ?? 0)) : 0,
+  );
+
+  const [
+    llmsFullResult,
+    wellKnownProbes,
+    webBotAuthAdvertised,
+    markdownNegotiation,
+    linkHeader
+  ] = await Promise.all([
+    safeFetch(fetcher, llmsFullTxtUrl, { method: "GET" }),
+    !args.probes
+      ? Promise.resolve([])
+      : reuse
+        ? Promise.resolve(reuse.wellKnown)
+        : probeSoft404(origin, fetcher).then((baseline) => probeWellKnownEndpoints(origin, fetcher, baseline)),
+    probeWebBotAuth(origin, fetcher),
+    reuse?.markdownNegotiation
+      ? Promise.resolve(reuse.markdownNegotiation)
+      : probeMarkdownNegotiation(args.startUrl, fetcher),
+    args.homepageHeaders
+      ? Promise.resolve(linkHeaderFrom(args.homepageHeaders))
+      : probeLinkHeader(args.startUrl, fetcher)
+  ]);
+
+  // Async checks that need the network: ARD manifests, llms.txt links (within the remaining budget).
+  const extraIssues = [];
+  if (args.probes) {
+    extraIssues.push(...await checkArd({
+      origin,
+      wellKnown: wellKnownProbes.find((p) => p.name === "ard"),
+      locations: ardLocations({
+        baseUrl: args.startUrl,
+        agentmap: parseAgentmap(args.robotsText ?? ""),
+        linkTags: args.homepageHtml ? extractArdLinks(args.homepageHtml) : [],
+        linkHeader: args.homepageHeaders?.link ? parseLinkHeader(args.homepageHeaders.link) : [],
+      }),
+      fetcher,
+    }));
   }
-  if (!isPresent(obj.image)) {
-    issues.push(makeIssue("SCHEMA_PRODUCT_MISSING_IMAGE", "medium",
-      "Product schema is missing the required `image` field.",
-      "Add at least one `image` URL to the Product JSON-LD."));
-  }
-  if (!isPresent(obj.offers)) {
-    issues.push(makeIssue("SCHEMA_PRODUCT_MISSING_OFFERS", "medium",
-      "Product schema is missing `offers` — required for rich-result eligibility.",
-      "Add an `offers` object (or array) with `price` and `priceCurrency`."));
-    return issues;
-  }
-  const offersList = Array.isArray(obj.offers) ? obj.offers : [obj.offers];
-  for (const o of offersList) {
-    if (!o || typeof o !== "object") continue;
-    const offer = o as Record<string, unknown>;
-    if (!isPresent(offer.price) && !isPresent(offer.lowPrice)) {
-      issues.push(makeIssue("SCHEMA_PRODUCT_OFFERS_MISSING_PRICE", "medium",
-        "Product offers entry is missing `price` (or `lowPrice` for AggregateOffer).",
-        "Add a `price` field with a numeric string."));
-      break;
+  if (args.llmsText) {
+    // Links to pages the crawl already fetched are judged from the crawl, so the
+    // probe budget goes to the links it didn't fetch.
+    const known = new Map<string, KnownPage>();
+    for (const p of args.pages) {
+      const noindex = p.issues.some((i) => i.code === "HEADER_X_ROBOTS_NOINDEX")
+        ? "header"
+        : p.issues.some((i) => i.code === "ROBOTS_NOINDEX") ? "meta" : null;
+      const entry: KnownPage = { status: p.status, finalUrl: p.finalUrl, contentType: p.contentType, noindex };
+      if (!known.has(p.url)) known.set(p.url, entry);
+      if (!known.has(p.finalUrl)) known.set(p.finalUrl, entry);
     }
-    if (!isPresent(offer.priceCurrency)) {
-      issues.push(makeIssue("SCHEMA_PRODUCT_OFFERS_MISSING_CURRENCY", "medium",
-        "Product offers entry is missing `priceCurrency`.",
-        "Add a `priceCurrency` field (3-letter ISO 4217 code, e.g. USD)."));
-      break;
+    extraIssues.push(...await checkLlmsTxtLinks(extractLlmsTxtLinks(args.llmsText, origin), fetcher, 20, known));
+  }
+  // Opt-in only: requests that identify as AI crawlers (spoofed user agents).
+  let aiUserAgentProbe: import("./types.js").AgentReadinessReport["aiUserAgentProbe"];
+  if (args.probes && args.probeAiUserAgents) {
+    const allowedSearchTokens = ["OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "ChatGPT-User"].filter((token) =>
+      isAllowed(args.robotsGroups ?? [], token, "/"));
+    const articleUrl = args.pages.find((p) => p.finalUrl !== args.pages[0]?.finalUrl && p.status === 200)?.finalUrl;
+    const urls = [args.startUrl, ...(articleUrl ? [articleUrl] : [])];
+    const paymentRequired: string[] = [];
+    extraIssues.push(...await probeEdgeBlocks(urls, inner, allowedSearchTokens, paymentRequired));
+    aiUserAgentProbe = { userAgents: allowedSearchTokens, urls, ...(paymentRequired.length > 0 ? { paymentRequired } : {}) };
+  }
+  const headerValues = (name: string) => args.homepageHeaders?.[name] ? [args.homepageHeaders[name]] : undefined;
+
+  const llmsFullTxtPresent =
+    !!llmsFullResult && llmsFullResult.status >= 200 && llmsFullResult.status < 300;
+
+  const report = buildAgentReadinessReport({
+    startUrl: args.startUrl,
+    pages: args.pages,
+    robotsTxtPresent: args.infrastructure.robotsTxt.present,
+    robotsText: args.robotsText ?? "",
+    robotsRules: args.infrastructure.robotsTxt.rules ?? {},
+    sitemapPresent: args.infrastructure.sitemap.present,
+    llmsTxtPresent: args.infrastructure.llmsTxt.present,
+    llmsText: args.llmsText,
+    llmsFullTxtPresent,
+    markdownNegotiationSupported: markdownNegotiation.supported,
+    // When default probes ran, AGENT_MARKDOWN_NEGOTIATION_FLAWED is already a site issue.
+    ...(reuse?.markdownNegotiation ? {} : { markdownNegotiation }),
+    contentSignalHeader: headerValues("content-signal"),
+    contentUsageHeader: headerValues("content-usage"),
+    extraIssues,
+    linkHeaderPresent: linkHeader.present,
+    linkHeaderRels: linkHeader.rels,
+    webBotAuthAdvertised,
+    wellKnownProbes
+  });
+  return aiUserAgentProbe ? { ...report, aiUserAgentProbe } : report;
+}
+
+function linkHeaderFrom(headers: Record<string, string>): { present: boolean; rels: string[] } {
+  const value = headers.link ?? "";
+  if (!value
+```
+
+### Core Architecture Module: `src/assess/collect.ts`
+```
+import type { Issue, Severity, SiteReport } from "../types.js";
+import type { IssueInstance } from "./types.js";
+
+export const SEVERITY_RANK: Record<Severity, number> = { high: 3, medium: 2, low: 1, info: 0 };
+export const SEVERITIES_DESC: Severity[] = ["high", "medium", "low", "info"];
+
+function siteKey(i: Issue): string {
+  return `${i.code}\u0000${i.message}`;
+}
+
+function pick(i: Issue): Pick<IssueInstance, "code" | "severity" | "message" | "recommendation"> {
+  return { code: i.code, severity: i.severity, message: i.message, recommendation: i.recommendation };
+}
+
+/**
+ * Every issue instance in a report: page issues (in crawl order), then
+ * infrastructure issues, then agent-readiness issues that are not already
+ * listed as infrastructure issues.
+ */
+export function collectIssueInstances(report: SiteReport): IssueInstance[] {
+  const out: IssueInstance[] = [];
+  for (const page of report.pages ?? []) {
+    for (const issue of page.issues ?? []) {
+      out.push({ ...pick(issue), scope: "page", url: page.finalUrl, source: "page" });
     }
   }
-  return issues;
+  const seen = new Set<string>();
+  for (const issue of report.infrastructure?.issues ?? []) {
+    seen.add(siteKey(issue));
+    out.push({ ...pick(issue), scope: "site", url: null, source: "infrastructure" });
+  }
+  for (const issue of report.agentReadiness?.issues ?? []) {
+    if (seen.has(siteKey(issue))) continue;
+    seen.add(siteKey(issue));
+    out.push({ ...pick(issue), scope: "site", url: null, source: "agentReadiness" });
+  }
+  return out;
 }
 
-export function validateArticle(obj: JsonLdObject): Issue[] {
-  const issues: Issue[] = [];
-  if (!isPresent(obj.headline)) {
-    issues.push(makeIssue("SCHEMA_ARTICLE_MISSING_HEADLINE", "medium",
-      "Article schema is missing the required `headline` field.",
-      "Add a `headline` property (max 110 characters per Google guidelines)."));
-  }
-  if (!isPresent(obj.image)) {
-    issues.push(makeIssue("SCHEMA_ARTICLE_MISSING_IMAGE", "medium",
-      "Article schema is missing the required `image` field.",
-      "Add at least one `image` URL to the Article JSON-LD."));
-  }
-  if (!isPresent(obj.datePublished)) {
-    issues.push(makeIssue("SCHEMA_ARTICLE_MISSING_DATE_PUBLISHED", "medium",
-      "Article schema is missing `datePublished`.",
-      "Add a `datePublished` field in ISO-8601 format."));
-  }
-  if (!isPresent(obj.author)) {
-    issues.push(makeIssue("SCHEMA_ARTICLE_MISSING_AUTHOR", "medium",
-      "Article schema is missing `author`.",
-      "Add an `author` object with at least `name` (or `@type: Person`/`Organization` with name)."));
-  }
-  return issues;
+/** Crawled pages that returned HTML successfully. */
+export function htmlPageUrls(report: SiteReport): string[] {
+  return (report.pages ?? [])
+    .filter((p) => p.status >= 200 && p.status < 300 && (p.contentType === null || /html/i.test(p.contentType)))
+    .map((p) => p.finalUrl);
 }
 
-export function validateFaq(obj: JsonLdObject): Issue[] {
-  const issues: Issue[] = [];
-  const entities = obj.mainEntity;
-  if (!Array.isArray(entities) || entities.length === 0) {
-    issues.push(makeIssue("SCHEMA_FAQ_NO_QUESTIONS", "medium",
-      "FAQPage schema has no `mainEntity` questions — required for rich-result eligibility.",
-      "Add a `mainEntity` array of Question objects, each with `name` and an `acceptedAnswer.text`."));
-    return issues;
+/** Locale-independent string comparison (stable across machines). */
+export function compareStrings(a: string, b: string): number {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+```
+
+### Core Architecture Module: `src/assess/findings.ts`
+```
+import type { PlatformId } from "../issues/catalog.js";
+import type { Severity } from "../types.js";
+import { compareStrings, SEVERITY_RANK } from "./collect.js";
+import type { CatalogLookup, Finding, FindingMessage, IssueInstance, IssuePillar } from "./types.js";
+
+/** Share of crawled HTML pages a same-message code must reach to collapse into one site-wide cause. */
+export const SITE_WIDE_RATIO = 0.8;
+/** Below this many HTML pages, "every page" is not evidence of a shared cause. */
+export const SITE_WIDE_MIN_PAGES = 3;
+
+/**
+ * AEO extractability inputs (spec 4.2 B). The spec's SCHEMA_JSONLD_INVALID_JSON
+ * is emitted as JSONLD_PARSE_ERROR.
+ */
+export const AEO_EXTRACT_CODES = new Set([
+  "CONTENT_DATE_MISSING",
+  "SCHEMA_DATE_INCONSISTENT",
+  "CONTENT_BYLINE_MISSING",
+  "ENTITY_ORG_SAMEAS_MISSING",
+  "SITE_TRUST_PAGES_MISSING",
+  "CONTENT_STRUCTURE_FLAT",
+  "HTML_EXCEEDS_GOOGLEBOT_LIMIT",
+  "JSONLD_PARSE_ERROR",
+]);
+
+function defaultPillar(code: string): IssuePillar {
+  if (AEO_EXTRACT_CODES.has(code) || code.startsWith("AI_")) return "aeo";
+  if (code.startsWith("A11Y_")) return "accessibility";
+  if (code.startsWith("AGENT_")) return "agentic";
+  return "seo";
+}
+
+function humanize(code: string): string {
+  const s = code.toLowerCase().replace(/_/g, " ");
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+function mostCommon(values: string[]): string {
+  const counts = new Map<string, number>();
+  for (const v of values) counts.set(v, (counts.get(v) ?? 0) + 1);
+  return [...counts.entries()].sort((a, b) => b[1] - a[1] || compareStrings(a[0], b[0]))[0]?.[0] ?? "";
+}
+
+export function buildFindings(
+  instances: IssueInstance[],
+  htmlPages: string[],
+  catalog: CatalogLookup,
+  platform: PlatformId | null,
+): Finding[] {
+  const byCode = new Map<string, IssueInstance[]>();
+  for (const i of instances) {
+    const list = byCode.get(i.code);
+    if (list) list.push(i);
+    else byCode.set(i.code, [i]);
   }
-  for (const q of entities) {
-    if (!q || typeof q !== "object") continue;
-    const question = q as Record<string, unknown>;
-    const hasName = isPresent(question.name);
-    const answer = question.acceptedAnswer as Record<string, unknown> | undefined;
-    const hasAnswer = !!answer && isPresent(answer.text);
-    if (!hasName || !hasAnswer) {
-      issues.push(makeIssue("SCHEMA_FAQ_QUESTION_INCOMPLETE", "medium",
-        "One or more FAQ Question entries are missing `name` or `acceptedAnswer.text`.",
-        "Each Question must have a non-empty `name` and an `acceptedAnswer` with non-empty `text`."));
-      break;
+  const htmlSet = new Set(htmlPages);
+
+  const findings: Finding[] = [];
+  for (const [code, list] of byCode) {
+    const def = catalog(code);
+    const bySeverity: Record<Severity, number> = { high: 0, medium: 0, low: 0, info: 0 };
+    for (const i of list) bySeverity[i.severity] += 1;
+    const pagesBySeverity: Record<Severity, number> = { high: 0, medium: 0, low: 0, info: 0 };
+    for (const sev of Object.keys(pagesBySeverity) as Severity[]) {
+      pagesBySeverity[sev] = new Set(list.filter((i) => i.severity === sev && i.url).map((i) => i.url)).size;
     }
-  }
-  return issues;
-}
+    const severity = (["high", "medium", "low", "info"] as Severity[]).find((s) => bySeverity[s] > 0) ?? "info";
+    const scope = list.some((i) => i.scope === "page") ? "page" : "site";
+    const urls = [...new Set(list.flatMap((i) => (i.url ? [i.url] : [])))].sort(compareStrings);
 
-export function validateBreadcrumb(obj: JsonLdObject): Issue[] {
-  const issues: Issue[] = [];
-  const items = obj.itemListElement;
-  if (!Array.isArray(items) || items.length === 0) {
-    issues.push(makeIssue("SCHEMA_BREADCRUMB_NO_ITEMS", "medium",
-      "BreadcrumbList has no `itemListElement` entries.",
-      "Add a non-empty `itemListElement` array of ListItem objects."));
-    return issues;
-  }
-  for (const it of items) {
-    if (!it || typeof it !== "object") continue;
-    const item = it as Record<string, unknown>;
-    if (!isPresent(item.position) || !isPresent(item.name) || !isPresent(item.item)) {
-      issues.push(makeIssue("SCHEMA_BREADCRUMB_ITEM_INCOMPLETE", "medium",
-        "One or more breadcrumb items are missing `position`, `name`, or `item`.",
-        "Each ListItem must have a numeric `position`, a `name`, and an `item` URL."));
-      break;
+    const msgMap = new Map<string, { count: number; urls: Set<string> }>();
+    for (const i of list) {
+      const m = msgMap.get(i.message) ?? { count: 0, urls: new Set<string>() };
+      m.count += 1;
+      if (i.url) m.urls.add(i.url);
+      msgMap.set(i.message, m);
     }
-  }
-  return issues;
-}
+    const messages: FindingMessage[] = [...msgMap.entries()]
+      .map(([message, m]) => ({ message, count: m.count, urls: [...m.urls].sort(compareStrings) }))
+      .sort((a, b) => b.count - a.count || compareStrings(a.message, b.message));
 
-export function validateOrganization(obj: JsonLdObject): Issue[] {
-  const issues: Issue[] = [];
-  if (!isPresent(obj.name)) {
-    issues.push(makeIssue("SCHEMA_ORG_MISSING_NAME", "medium",
-      "Organization schema is missing `name`.",
-      "Add a `name` property identifying the organization."));
-  }
-  if (!isPresent(obj.url)) {
-    issues.push(makeIssue("SCHEMA_ORG_MISSING_URL", "low",
-      "Organization schema is missing `url`.",
-      "Add a `url` property pointing to the canonical home page."));
-  }
-  if (!isPresent(obj.logo)) {
-    issues.push(makeIssue("SCHEMA_ORG_MISSING_LOGO", "medium",
-      "Organization schema is missing `logo` — required for many rich-result surfaces.",
-      "Add a `logo` URL (or an ImageObject)."));
-  }
-  return issues;
-}
+    const recommendation = mostCommon(list.map((i) => i.recommendation));
+    const genericFix = def?.fix ?? recommendation;
+    const platformText = platform && def?.platformFixes ? def.platformFixes[platform] : undefined;
+    const platformFix = platform && platformText ? { platform, text: platformText } : null;
 
-export function validateLocalBusiness(obj: JsonLdObject): Issue[] {
-  const issues: Issue[] = validateOrganization(obj);
-  if (!isPresent(obj.address)) {
-    issues.push(makeIssue("SCHEMA_LOCALBUSINESS_MISSING_ADDRESS", "medium",
-      "LocalBusiness schema is missing `address`.",
-      "Add a PostalAddress object with at least streetAddress, addressLocality, addressCountry."));
-  }
-  if (!isPresent(obj.telephone) && !isPresent(obj.contactPoint)) {
-    issues.push(makeIssue("SCHEMA_LOCALBUSINESS_MISSING_TELEPHONE", "medium",
-      "LocalBusiness schema is missing a contact channel (`telephone` or `contactPoint`).",
-      "Add a `telephone` field or a `contactPoint` object."));
-  }
-  return issues;
-}
-
-export function checkJsonLdValidation(rawScripts: string[]): Issue[] {
-  const objects = parseJsonLd(rawScripts);
-  const issues: Issue[] = [];
-  for (const obj of objects) {
-    if (hasType(obj, "Product")) issues.push(...validateProduct(obj));
-    if (hasType(obj, "Article") || hasType(obj, "BlogPosting") || hasType(obj, "NewsArticle")) {
-      issues.push(...validateArticle(obj));
+    // Site-wide collapse: same message on >= 80% of crawled HTML pages.
+    let siteWide: Finding["siteWide"] = null;
+    if (scope === "page" && htmlPages.length >= SITE_WIDE_MIN_PAGES) {
+      const top = messages[0];
+      const affectedHtml = top.urls.filter((u) => htmlSet.has(u));
+      if (affectedHtml.length >= SITE_WIDE_MIN_PAGES && affectedHtml.length >= SITE_WIDE_RATIO * htmlPages.length) {
+        const affectedSet = new Set(affectedHtml);
+        siteWide = {
+          htmlPages: htmlPages.length,
+          affectedHtmlPages: affectedHtml.length,
+          exceptions: htmlPages.filter((u) => !affectedSet.has(u)).sort(compareStrings),
+          message: top.message,
+        };
+      }
     }
-    if (hasType(obj, "FAQPage")) issues.push(...validateFaq(obj));
-    if (hasType(obj, "BreadcrumbList")) issues.push(...validateBreadcrumb(obj));
-    if (hasType(obj, "LocalBusiness")) {
-      issues.push(...validateLocalBusiness(obj));
-    } else if (hasType(obj, "Organization")) {
-      issues.push(...validateOrganization(obj));
-    }
+
+    findings.push({
+      code,
+      severity,
+      bySeverity,
+      pagesBySeverity,
+      pillar: def?.pillar ?? defaultPillar(code),
+      evidence: def?.evidence ?? null,
+      cataloged: Boolean(def),
+      title: def?.title ?? (messages.length === 1 ? messages[0].message : humanize(code)),
+      why: def?.why ?? null,
+      fix: platformFix?.text ?? genericFix,
+      genericFix,
+      platformFix,
+      sources: [...(def?.sources ?? [])],
+      scope,
+      count: list.length,
+      urls,
+      messages,
+      siteWide,
+    });
   }
-  return issues;
+
+  return findings.sort(
+    (a, b) =>
+      SEVERITY_RANK[b.severity] - SEVERITY_RANK[a.severity] ||
+      Math.max(b.urls.length, 1) - Math.max(a.urls.length, 1) ||
+      compareStrings(a.code, b.code),
+  );
 }
 
+```
+
+### Core Architecture Module: `src/assess/hints.ts`
+```
+import type { PlatformId } from "../issues/catalog.js";
+
+/** Display names for platforms and the hosting/CDN layers in `alsoDetected`. */
+const NAMES: Record<string, string> = {
+  wordpress: "WordPress", shopify: "Shopify", nextjs: "Next.js", nuxt: "Nuxt", astro: "Astro", gatsby: "Gatsby",
+  hugo: "Hugo", jekyll: "Jekyll", drupal: "Drupal", joomla: "Joomla", webflow: "Webflow", squarespace: "Squarespace",
+  wix: "Wix", ghost: "Ghost", framer: "Framer", sveltekit: "SvelteKit", remix: "Remix", angular: "Angular", vue: "Vue",
+  "react-spa": "a React single-page app", magento: "Magento", bigcommerce: "BigCommerce", woocommerce: "WooCommerce",
+  hubspot: "HubSpot CMS", "cloudflare-pages": "Cloudflare Pages", vercel: "Vercel", netlify: "Netlify",
+  cloudflare: "Cloudflare", fastly: "Fastly", akamai: "Akamai", cloudfront: "CloudFront", nginx: "nginx", apache: "Apache",
+};
+
+export function platformName(id: string): string {
+  return NAMES[id.toLowerCase()] ?? id;
+}
+
+/** Where response headers are configured, per stack layer. */
+const HEADER_PLACES: Record<string, string> = {
+  nextjs: "Next.js (`headers()` in next.config.js, or middleware)",
+  nuxt: "Nuxt (`routeRules` headers in nuxt.config)",
+  sveltekit: "SvelteKit (`setHeaders` in the root layout or the `handle` hook)",
+  remix: "Remix (the `headers` export or entry.server)",
+  astro: "Astro (the adapter or the host's headers config)",
+  gatsby: "Gatsby (the host's headers config)",
+  wordpress: "WordPress (the web server config, .htaccess or nginx, or a headers plugin)",
+  woocommerce: "WordPress (the web server config, .htaccess or nginx, or a headers plugin)",
+  drupal: "Drupal (the web server config or settings.php)",
+  shopify: "Shopify (headers are not configurable on the platform; use a CDN in front if you need them)",
+  wix: "Wix (headers are not configurable on the platform)",
+  squarespace: "Squarespace (headers are not configurable on the platform)",
+  webflow: "Webflow (headers are not configurable on the platform; use a CDN in front if you need them)",
+  vercel: "Vercel (`headers` in vercel.json)",
+  netlify: "Netlify (the `_headers` file or netlify.toml)",
+  "cloudflare-pages": "Cloudflare Pages (the `_headers` file)",
+  cloudflare: "Cloudflare (a Response Header Transform Rule)",
+  nginx: "nginx (`add_header ... always` in the server block)",
+  apache: "Apache (`Header always set` in the vhost or .htaccess)",
+};
+
+/** Where the shared page template lives, per platform. */
+const TEMPLATE_PLACES: Record<string, string> = {
+  wordpress: "the WordPress theme templates or the SEO plugin settings (Yoast, Rank Math)",
+  woocommerce: "the WordPress theme templates or the SEO plugin settings",
+  shopify: "the Shopify theme (theme.liquid and the section templates)",
+  nextjs: "the shared Next.js layout (`metadata` in app/layout.tsx, or pages/_app and _document)",
+  nuxt: "the Nuxt layout or app.vue (`useHead` / `useSeoMeta`)",
+  astro: "the shared Astro layout (src/layouts/*)",
+  gatsby: "the shared Gatsby Head/SEO component",
+  hugo: "the Hugo base template (layouts/_default/baseof.html or partials/head.html)",
+  jekyll: "the Jekyll layout (_layouts/default.html or _includes/head.html)",
+  drupal: "the Drupal theme (html.html.twig) or the Metatag module",
+  joomla: "the Joomla template",
+  ghost: "the Ghost theme (default.hbs)",
+  webflow: "Webflow's site and page SEO settings",
+  squarespace: "Squarespace's site-wide SEO settings",
+  wix: "Wix's SEO settings",
+  framer: "Framer's site settings",
+  sveltekit: "the root +layout.svelte",
+  remix: "the root route's `meta` export",
+  angular: "the app shell (index.html) or the Meta/Title services",
+  vue: "the app shell (index.html) or the head manager",
+  "react-spa": "the app shell (index.html) or the head manager",
+  magento: "the Magento theme layout XML",
+  bigcommerce: "the BigCommerce theme templates",
+  hubspot: "the HubSpot theme templates",
+};
+
+export interface StackHint {
+  platform: PlatformId | null;
+  alsoDetected: string[];
+}
+
+function layers(stack: StackHint): string[] {
+  const out: string[] = [];
+  if (stack.platform) out.push(stack.platform);
+  for (const l of stack.alsoDetected) if (!out.includes(l.toLowerCase())) out.push(l.toLowerCase());
+  return out;
+}
+
+/** "Next.js (...) or Cloudflare (...)", or the generic place. */
+export function headerPlace(stack: StackHint): string {
+  const places = layers(stack).map((l) => HEADER_PLACES[l]).filter((p): p is string => Boolean(p));
+  return places.length > 0 ? places.join(" or ") : "the server, CDN or framework config";
+}
+
+export function templatePlace(stack: StackHint): string {
+  const place = stack.platform ? TEMPLATE_PLACES[stack.platform] : undefined;
+  return place ?? "the shared page template or layout";
+}
+
+/** Codes whose cause is a response header (server/CDN/framework config). */
+export function isHeaderCode(code: string): boolean {
+  return code.startsWith("HEADER_") || code === "PAGE_NOT_HTTPS";
+}
+
+```
+
+### Core Architecture Module: `src/assess/index.ts`
+```
+// Assessment engine: turns a SiteReport into scorecards, a prioritized action
+// plan, root-cause groups, stack-specific fixes, a policy panel, a protocol
+// inventory and blind-spot notes. Pure and deterministic: same report in,
+// byte-identical JSON out.
+
+import { getIssueDefinition } from "../issues/catalog.js";
+import type { PageReport, Severity, SiteReport } from "../types.js";
+import { collectIssueInstances, compareStrings, htmlPageUrls, SEVERITY_RANK } from "./collect.js";
+import { buildFindings } from "./findings.js";
+import type { StackHint } from "./hints.js";
+import { buildEdgeProbeStatus, buildPolicyPanel, buildProtocolInventory } from "./policy.js";
+import { buildRootCauses } from "./rootcause.js";
+import { aeoScorecard, agentUsabilityScorecard, PROTOCOLS_CAPTION, seoScorecard } from "./score.js";
+import type {
+  ActionItem,
+  AeoScorecard,
+  Assessment,
+  AssessOptions,
+  CoverageInfo,
+  EvidenceLevel,
+  Finding,
+  PlanBucket,
+  RenderAdvice,
+  RenderOnlyCheck,
+  RootCauseGroup,
+} from "./types.js";
+import { primaryOrigin } from "./urls.js";
+
+export * from "./types.js";
+export { collectIssueInstances, htmlPageUrls } from "./collect.js";
+export { AEO_CAPTION, AGENT_CAPTION, SEO_CAPTION, PROTOCOLS_CAPTION, evidenceWeight, isGateCode } from "./score.js";
+export { AI_UA_PROBE_DISCLOSURE, POLICY_NOTES } from "./policy.js";
+export { platformName } from "./hints.js";
+
+const PLAN_SEVERITY: Record<Severity, number> = { high: 1, medium: 0.4, low: 0.15, info: 0.02 };
+const BUCKET_ORDER: Record<PlanBucket, number> = { "fix-first": 0, next: 1, later: 2 };
+const SPA_PLATFORMS = new Set(["react-spa", "angular", "vue"]);
+const THIN_WORDS = 50;
+
+function planEvidence(e: EvidenceLevel | null): number {
+  if (e === "emerging") return 0.6;
+  if (e === "practitioner") return 0.3;
+  return 1;
+}
+
+function round4(n: number): number {
+  return Math.round(n * 10_000) / 10_000;
+}
+
+function buildPlan(
+  findings: Finding[],
+  pagesByUrl: Map<string, PageReport>,
+  crawled: number,
+  rootCauses: RootCauseGroup[],
+  aeo: AeoScorecard,
+): ActionItem[] {
+  const gateCodes = new Set(aeo.gates.filter((g) => g.status === "fail").flatMap((g) => g.codes));
+  const items: Omit<ActionItem, "rank">[] = [];
+  for (const f of findings) {
+    if (f.severity === "info") continue;
+    const siteLevel = f.scope === "site" || f.siteWide !== null;
+    const ratio = siteLevel ? 1 : Math.min(1, f.urls.length / Math.max(1, crawled));
+    let clicks = 0;
+    let impressions = 0;
+    let sessions = 0;
+    let anyMetrics = false;
+    for (const u of f.urls) {
+      const m = pagesByUrl.get(u)?.metrics;
+      if (!m) continue;
+      anyMetrics = true;
+      clicks += m.gsc?.clicks ?? 0;
+      impressions += m.gsc?.impressions ?? 0;
+      sessions += m.ga4?.sessions ?? 0;
+    }
+    const boost = Math.min(2, Math.log10(1 + clicks + sessions + impressions / 100) / 2);
+    const priority = round4(PLAN_SEVERITY[f.severity] * planEvidence(f.evidence) * ratio * (1 + boost));
+    const gate = gateCodes.has(f.code);
+    const bucket: PlanBucket = gate || f.severity === "high" ? "fix-first" : f.severity === "medium" ? "next" : "later";
+    items.push({
+      bucket,
+      code: f.code,
+      title: f.title,
+      severity: f.severity,
+      pillar: f.pillar,
+      evidence: f.evidence,
+      pages: f.urls.length,
+      instances: f.siteWide ? 1 : f.count,
+      scope: f.siteWide ? "site-wide" : f.scope,
+      priority,
+      traffic: anyMetrics ? { clicks, impressions, sessions } : null,
+      fix: f.fix,
+      fixSource: f.platformFix ? "platform" : f.cataloged ? "catalog" : "issue",
+      rootCauses: rootCauses.filter((g) => g.codes.includes(f.code)).map((g) => g.id),
+      gate,
+    });
+  }
+  items.sort(
+    (a, b) =>
+      BUCKET_ORDER[a.bucket] - BUCKET_ORDER[b.bucket] ||
+      b.priority - a.priority ||
+      SEVERITY_RANK[b.severity] - SEVERITY_RANK[a.severity] ||
+      compareStrings(a.code, b.code),
+  );
+  return items.map((item, i) => ({ rank: i + 1, ...item }));
+}
+
+function buildCoverage(report: SiteReport, htmlPages: string[], opts: AssessOptions, findings: Finding[]): CoverageInfo {
+  const crawled = report.summary?.crawledPages ?? report.pages.length;
+  const maxPages = opts.maxPages ?? null;
+  const capReached = findings.some((f) => f.code === "CRAWL_CAP_REACHED") || (maxPages !== null && crawled >= maxPages);
+  const sm = report.infrastructure?.sitemap;
+  const sitemapUrls = sm?.present ? sm.urlCount : null;
+  const notes: string[] = [];
+  if (capReached) {
+    const missing = sitemapUrls !== null && sitemapUrls > crawled ? sitemapUrls - crawled : null;
+    notes.push(
+      `The crawl stopped at ${maxPages ?? crawled} pages` +
+        (missing !== null ? `; the sitemap lists ${sitemapUrls} URLs, so about ${missing} were not crawled` : "") +
+        `. Findings cover crawled pages only. Re-run with --max-pages ${Math.max(sitemapUrls ?? 0, crawled * 2)} or --full-sitemap for full coverage` +
+        (sitemapUrls !== null && sitemapUrls > crawled * 3
+          ? `, or --sample-sitemap to check a spread of page types within --max-pages ${maxPages ?? crawled}.`
+          : "."),
+    );
+  }
+  if (sm?.coverageLimited) notes.push("The sitemap was only partly read (too large or nested); some sitemap URLs were not compared.");
+  const throttled = report.pages.filter((p) => p.status === 429).length;
+  if (throttled > 0) {
+    notes.push(`${throttled} page(s) were not checked because the site rate-limited the crawler (HTTP 429); re-run with a lower --concurrency.`);
+  }
+  if (crawled > htmlPages.length) notes.push(`${crawled - htmlPages.length} crawled URL(s) were not successful HTML pages.`);
+  return {
+    pagesCrawled: crawled,
+    htmlPages: htmlPages.length,
+    maxPages,
+    capReached,
+    sitemapUrls,
+    sitemapCoverageLimited: Boolean(sm?.coverageLimited),
+    rendered: Boolean(opts.render),
+    notes,
+  };
+}
+
+/** Pages that look client-rendered in a static crawl (thin HTML plus SPA signals). */
+export function detectClientRendered(report: SiteReport, spaMarkerUrls: string[] = []): string[] {
+  const spaPlatform = report.platform ? SPA_PLATFORMS.has(report.platform.id) : false;
+  const markers = new Set(spaMarkerUrls);
+  return (report.pages ?? [])
+    .filter((p) => p.status >= 200 && p.status < 300 && (p.contentType === null || /html/i.test(p.contentType)))
+    .filter((p) => (p.checks?.wordCount ?? 0) < THIN_WORDS)
+    .filter((p) => spaPlatform || markers.has(p.finalUrl) || p.issues.some((i) => i.code === "CONTENT_JS_DEPENDENT"))
+    .map((p) => p.finalUrl)
+    .sort(compareStrings);
+}
+
+/** Checks that only run (fully) with --render; listed when the crawl was not rendered. */
+function buildRenderOnly(rendered: boolean, findings: Finding[]): RenderOnlyCheck[] {
+  if (rendered) return [];
+  const jsStatic = findings.find((f) => f.code === "CONTENT_JS_DEPENDENT");
+  return [
+    {
+      code: "CONTENT_JS_DEPENDENT",
+      coverage: "partial",
+      label: "needs --render",
+      detail: jsStatic
+        ? "Only the static HTML heuristic ran (empty app mount or script-heavy thin HTML). Comparing raw and rendered content needs --render."
+        : "Only the static HTML heuristic ran and found nothing. Comparing raw and rendered content needs --render.",
+    },
+    {
+      code: "RENDER_SEO_TAGS_CHANGED",
+      coverage: "none",
+      label: "needs --render",
+      detail: "Whether JavaScript changes the title, canonical, robots or hreflang was not checked.",
+    },
+  ];
+}
+
+function buildBlindSpots(report: SiteReport, coverage: CoverageInfo): string[] {
+  const out = [
+    "Google's Search generative AI setting in Search Console (it decides AI Overviews and AI Mode use) is visible only inside the property.",
+    "Actual citations and mentions in AI answers are not measured. This audit checks access, readability and attribution signals only.",
+    "Whether a WAF or bot manager refuses real crawler IPs (not just a user-agent string) needs server logs: seo-audit logs <access.log> --site <url>.",
+    "Bing's AI Performance report has no public API; check it in Bing Webmaster Tools.",
+  ];
+  if (!report.gsc && !report.ga4) out.push("Search and analytics traffic per page: add --gsc and/or --ga4 to rank fixes by traffic.");
+  if (!report.gscInspection) out.push("Google's own index status not checked; --gsc-inspect adds it (URL Inspection, needs the --gsc service account).");
+  else if (report.gscInspection.error) out.push("Google's own index status could not be checked (see the GSC URL Inspection error).");
+  if (!coverage.rendered) out.push("Content that appears only after JavaScript runs was not seen (static crawl). Use --render for client-rendered pages.");
+  if (coverage.capReached) out.push("Pages beyond the crawl limit were not checked.");
+  return out;
+}
+
+function buildNextCommands(site: string, actionPlan: ActionItem[], coverage: CoverageInfo, render: RenderAdvice, report: SiteReport): string[] {
+  const out: string[] = [];
+  const top = actionPlan[0]?.code;
+  if (top) {
+    out.push(`seo-audit issues --last ${site} --code ${top}`);
+    out.push(`seo-audit explain ${top}`);
+  }
+  out.push(`seo-audit report --last ${site} --format markdown --output seo-audit.md`);
+  if (render.suggested) out.push(`seo-audit ${site} --render`);
+  if (coverage.capReached) out.push(`seo-audit ${site} --max-pages ${Math.max(coverage.sitemapUrls ?? 0, coverage.pagesCrawled * 2)}`);
+  if (!report.gsc && !report.ga4) out.push(`seo-audit ${site} --gsc --ga4`);
+  out.push(`seo-audit diff ${site}   # after fixing and re-running, confirm what changed`);
+  return out;
+}
+
+export function assessReport(report: SiteReport, opts: AssessOptions = {}): Assessment {
+  const catalog = opts.catalog ?? getIssueDefinition;
+  const platform = report.platform ?? null;
+  const stack: StackHint = { platform: platform?.id ?? null, alsoDetected: platform?.alsoDetected ?? [] };
+  const instances = collectIssueInstances(report);
+  const htmlPages = htmlPageUrls(report);
+  const findings = bui
 ```
 
 
@@ -1838,11 +1813,11 @@ export function checkJsonLdValidation(rawScripts: string[]): Issue[] {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7** (2026-04-25): **feat: add --gsc Google Search Console enrichment with priority-issue ranking**
-  *Symptoms*: Inspired by Sitebulb/Frog GSC integration. Opt-in flag pulls clicks, impressions, CTR, and average position per crawled URL via the GSC searchAnalytics.query endpoint, attaches them to each PageReport.metrics.gsc, and emits a new summary.priorityIssues block ranking high/medium-severity issues by impressions — so audits answer "which problem affects pages that actually get traffic?" rather than just "what problems exist?".  Built as a generic URL-keyed enrichment system under src/enrichment/:  - index.ts        EnrichmentSource interface + applyEnrichment runner - url-match.ts    crawl-vs-external URL canonicalization (drops fragments,                   utm_/gclid/fbclid params, default ports; toggles trailing                   slash; sorts query params) - google-auth.ts  service-account JWT bearer flow (RS256 signed with                   node:crypto, no googleapis SDK dependency); reusable for                   any future Google API - gsc.ts          GSC adapter: property auto-resolution (sc-domain or                   URL-prefix matching), paginated searchAnalytics queries  Auth via GOOGLE_APPLICATION_CREDENTIALS (file path), GOOGLE_APPLICATION_CREDENTIALS_JSON (inline JSON, CI-friendly), GSC_SERVICE_ACCOUNT_KEY (compat alias), or --gsc-service-account-key-file. Service-account email needs Restricted access on the property in Search Console.  GA4 (or any other URL-keyed source) drops in next to gsc.ts as a small adapter — auth, URL matching, runner, and report rendering al
+- **Issue #9** (2026-12-10): **v0.9.1: Lighthouse depth, Google URL Inspection, mobile-first crawling**
+  *Symptoms*: ## v0.9.1  ### Lighthouse depth (`--lighthouse`) - Every failing Lighthouse audit becomes a finding: 23 mapped performance audits (`LH_*`), lab metric findings (`LH_LAB_LCP_SLOW`, `LH_LAB_FCP_SLOW`, `LH_LAB_TBT_HIGH`, `LH_LAB_CLS_HIGH`) and per-category fallbacks for accessibility, best practices and SEO audits. - LCP element with its phases (TTFB, load delay, load time, render delay) and the top layout shifts. - Runs on 3 pages by default (start page plus the biggest templates); MCP `audit_site` takes `lighthouse` / `lighthousePages`.  ### Google's own index status (`--gsc-inspect`) - Search Console URL Inspection API for up to `--gsc-inspect-pages` pages (default 20): start page, then top GSC pages, then one per template. - New codes: `GSC_NOT_INDEXED`, `GSC_FETCH_FAILED`, `GSC_CANONICAL_MISMATCH`, `GSC_RICH_RESULT_ERROR`, `GSC_RICH_RESULT_WARNING`, `GSC_NOT_CRAWLED_RECENTLY`, `GSC_CRAWLED_AS_DESKTOP`. Suppressed when the crawl already explains the status. - Stops on quota (429) or no access (401/403) and records what wasn't inspected; missing credentials never fail the audit. - Uses the existing GSC service account. Not verified against the live API (no key on the dev machine); covered by mocked tests.  ### Crawl the way Google does - Crawls as a phone (Chrome on Android) by default; `--device desktop` to switch. Rendering emulates the device viewport. - `MOBILE_DESKTOP_MISMATCH`: start page and two biggest templates fetched as both devices and compared. - robots.txt judge
 
-- **Issue #6** (2026-04-25): **feat: add SEO-relevant HTTP header checks (Link canonical, compression, Vary)**
-  *Symptoms*: Three new per-page checks extending header-checks.ts: - checkLinkCanonicalHeader: flags HTTP Link rel="canonical" that disagrees   with the HTML <link rel="canonical">, plus multiple/invalid Link   canonical values - checkContentEncoding: flags HTML responses served without gzip/br/zstd - checkVaryAcceptEncoding: flags compressed responses missing   Vary: Accept-Encoding (shared-cache hazard)  Also exports a small parseLinkHeader helper. Stays scoped to SEO/perf concerns rather than expanding into security-header territory (CSP, X-Frame-Options, etc.) — those belong to dedicated tools.
+- **Issue #8** (2026-12-09): **v0.9.0: agent-first SEO, AEO and agent-readiness audits**
+  *Symptoms*: v0.9.0: agent-first audits covering SEO, AI search readiness (AEO) and agent usability. Full changelog in README.md under v0.9.0.  ## Landed so far  **Crawler correctness** - Trailing-slash redirects no longer reported as redirect loops. - Off-site redirects no longer widen the crawl scope. - Timeouts cover the response body. - Worker pool replaces batch `Promise.all`. - Non-HTML bodies are skipped, and HTML bodies are size-capped. - Sitemaps: XML entities decoded, gzip handled, single parser. - robots.txt: matching per RFC 9309 (wildcards, `$`, longest match, multi-UA groups), single parser. - Meta tags matched case-insensitively. - X-Robots-Tag noindex counted as noindex. - No false `TITLE_MULTIPLE` from SVG titles. - `alt=""` treated as valid. - Charset detection. - `<base href>` honored. - Visible-text extraction excludes scripts and styles. On a Next.js site, `/contact` went from 8,675 reported words to 120.  **Checks** - JSON-LD required fields aligned with current Google docs; nested nodes and `@id` resolved; Microdata/RDFa detected. - X-Robots-Tag parsing scoped per user agent; HSTS validated. - AI-bot robots policy split into training, search and user-fetch bots. - Near-duplicate detection about 170x faster, ignoring boilerplate. - Unicode-aware keywords.  **Logs and enrichment** - Format auto-detect works on large files. - More real-world log variants parse; parse errors are counted. - Log/crawl URL joins and orphan filtering fixed. - Bot verification via published 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1859,368 +1834,268 @@ export function checkJsonLdValidation(rawScripts: string[]): Issue[] {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3f055d50` (2026-04-27)
-**Commit Message**: fix(extract): scope failed-rule log dedup per crawl, not per process
+### Incident Patch 1: `cc796330` (2026-12-10)
+**Commit Message**: fix(perf): weigh block elements above a lazy image and treat video-host thumbnails as facades
 
-Previously the dedup Set was module-level, so library consumers calling
-analyzeSite() multiple times in the same process (a UI layer, a long-lived
-job runner) silently swallowed selector failures from later runs after the
-first. Threads a per-crawl Set through analyzer → analyzeHtml →
-runExtractions instead.
-
-**File**: `src/analyzer.ts` (modified, +9/-6)
+**File**: `src/checks/perf-checks.ts` (modified, +19/-0)
 ```diff
-@@ -1147,11 +1147,12 @@ function analyzeHtml(
-   allowedHosts: Set<string>,
-   robotsRules: RobotsRules,
-   userAgent: string,
--  extractionRules: Record<string, ExtractionRule> = {}
-+  extractionRules: Record<string, ExtractionRule> = {},
-+  extractionFailedRules: Set<string> = new Set()
- ): PageReport {
-   const $ = load(html);
-   const extracted = Object.keys(extractionRules).length > 0
--    ? runExtractions($, extractionRules)
-+    ? runExtractions($, extractionRules, extractionFailedRules)
-     : null;
-   const issues: Issue[] = [];
-   const finalUrl = normalizeUrl(response.finalUrl);
-@@ -1715,7 +1716,8 @@ async function analyzePage(
-   options: FetchOptions,
-   robotsRules: RobotsRules = {},
-   renderBrowser: import("playwright").Browser | null = null,
--  extractionRules: Record<string, ExtractionRule> = {}
-+  extractionRules: Record<string, ExtractionRule> = {},
-+  extractionFailedRules: Set<string> = new Set()
- ): Promise<PageReport> {
-   try {
-     let response: FetchResult;
-@@ -1779,7 +1781,7 @@ async function analyzePage(
-       };
+@@ -85,6 +85,8 @@ export function findLikelyLcpImage($: CheerioAPI, ogImage: string | null, baseUr
      }
+     const name = el.name;
+     if (name === "script" || name === "style") continue;
++    // Blocks take vertical space beyond their words (margins, line boxes, button height).
++    if (!hn0 && !hid0 && name && BLOCK_SPACE.has(name)) wordsBefore += BLOCK_WORDS;
+     if (name === "template" || name === "head" || name === "noscript") continue;
+     const a = el.attribs ?? {};
+     const hidden = hid0 || a.hidden !== undefined || (a.style !== undefined && /display\s*:\s*none/i.test(a.style));
+@@ -110,6 +112,11 @@ export function findLikelyLcpImage($: CheerioAPI, ogImage: string | null, baseUr
  
--    return analyzeHtml(url, response, response.text, allowedHosts, robotsRules, options.userAgent, extractionRules);
-+    return analyzeHtml(url, response, response.text, allowedHosts, robotsRules, options.userAgent, extractionRules, extractionFailedRules);
-   } catch (error) {
-     const message = error instanceof Error ? error.message : "Unknown fetch error";
+ /** About one phone screen of text (412x915 viewport at body text size). */
+ export const ABOVE_FOLD_WORDS = 120;
++/** Word-equivalents of vertical space per block element. */
++const BLOCK_WORDS = 8;
++const BLOCK_SPACE = new Set(["h1", "h2", "h3", "h4", "h5", "h6", "p", "li", "button", "dt", "dd", "tr", "figure", "blockquote", "pre", "form", "input", "select", "textarea", "audio", "video", "iframe"]);
++/** Thumbnails served by video hosts (often proxied through an image optimizer, so the src is URL-encoded). */
++const VIDEO_THUMB = /ytimg\.com|img\.youtube\.com|vimeocdn\.com|vumbnail\.com|wistia\.(com|net)/i;
  
-@@ -2486,6 +2488,7 @@ export async function analyzeSite(
-   const extractionRules = parseExtractionRules(rawOptions.extract);
-   const extractionRulesEntries = Object.entries(extractionRules);
-   const hasExtractions = extractionRulesEntries.length > 0;
-+  const extractionFailedRules = new Set<string>();
- 
-   if (rawOptions.render) {
-     const { launchRenderBrowser } = await import("./render.js");
-@@ -2573,7 +2576,7 @@ export async function analyzeSite(
-   );
-   emitProgress({ phase: "crawl-start", url: normalizedStartUrl });
-   emitProgress({ phase: "page-start", url: normalizedStartUrl, activePages: 1 });
--  const startPage = await analyzePage(normalizedStartUrl, allowedHosts, fetchOptions, {}, renderBrowser, extractionRules);
-+  const startPage = await analyzePage(normalizedStartUrl, allowedHosts, fetchOptions, {}, renderBrowser, extractionRules, extractionFailedRules);
-   visitedRequestedUrls.add(normalizedStartUrl);
-   visitedRequestedUrls.add(startPage.finalUrl);
- 
-@@ -2690,7 +2693,7 @@ export async function analyzeSite(
-     }
- 
-     const batchPages = await Promise.all(
--      batchUrls.map((url) => analyzePage(url, allowedHosts, fetchOptions, robotsRules, renderBrowser, extractionRules))
-+      batchUrls.map((url) => analyzePage(url, allowedHosts, fetchOptions, robotsRules, renderBrowser, extractionRules, extractionFailedRules))
-     );
- 
-     let activePages = batchPages.length;
+ export function checkLcpImageLazy($: CheerioAPI, ogImage: string | null, baseUrl: string): Issue[] {
+   const lcp = findLikelyLcpImage($, ogImage, baseUrl);
+@@ -119,6 +126,18 @@ export function checkLcpImageLazy($: CheerioAPI, ogImage: string | null, baseUrl
+   // An image after a screenful of text is below the fold on a phone, so it isn't the
+   // LCP element and lazy-loading it is correct.
+   if (lcp.wordsBefore > ABOVE_FOLD_WORDS) return [];
++  // A lazy video thumbnail is the facade pattern Lighthouse recommends for embeds;
++  // only the very top of the page makes it a likely LCP element.
++  const a = el.attribs ?? {};
++  const src = `${a.src ?? ""} ${a.srcset ?? ""}`;
++  let decoded = src;
++  try {
++    decoded = decodeURIComponent(src);
++  } catch {
++    // keep the raw value
++  }
++  const video = VIDEO_THUMB.test(decoded);
++  if (video && lcp.wordsBefore > 20) return [];
+   const where = lcp.inCarousel ? " It sits in a carousel, so it may not always be the LCP element." : "";
+   return [{
+     code: "PERF_LCP_IMAGE_LAZY",
 ```
 
-**File**: `src/extract.ts` (modified, +2/-3)
+**File**: `tests/checks/perf-checks.test.ts` (modified, +16/-0)
 ```diff
-@@ -100,11 +100,10 @@ function normalizeRule(name: string, value: unknown): ExtractionRule {
- 
- type CheerioRoot = ReturnType<typeof cheerioLoad>;
- 
--const failedRulesLogged = new Set<string>();
--
- export function runExtractions(
-   $: CheerioRoot,
--  rules: Record<string, ExtractionRule>
-+  rules: Record<string, ExtractionRule>,
-+  failedRulesLogged: Set<string> = new Set()
- ): { result: ExtractionResult; missingRequired: string[] } {
-   const result: ExtractionResult = {};
-   const missingRequired: string[] = [];
-```
-
----
-
-### Incident Patch 2: `be245e10` (2026-04-27)
-**Commit Message**: feat(report): renderLogAnalysisReport HTML
-
-**File**: `src/report.ts` (modified, +48/-0)
-```diff
-@@ -6,6 +6,7 @@ import type {
-   Ga4EnrichmentReport,
-   Issue,
-   LinkGraphReport,
-+  LogAnalysisReport,
-   PrioritySummaryEntry,
-   Severity,
-   SiteReport,
-@@ -388,3 +389,50 @@ export async function renderPdfReport(report: SiteReport): Promise<Buffer> {
-     await browser.close();
-   }
- }
-+
-+export function renderLogAnalysisReport(r: LogAnalysisReport): string {
-+  const date = new Date().toISOString().slice(0, 19).replace("T", " ");
-+  const botRows = r.bots
-+    .map((b) => `<tr><td><code>${escapeHtml(b.name)}</code></td><td>${b.hits}</td><td>${b.uniqueUrls}</td><td>${b.uniqueIps}</td></tr>`)
-+    .join("\n");
-+  const orphanRows = r.orphans
-+    .map((o) => `<tr><td><a href="${escapeHtml(o.url)}">${escapeHtml(o.url)}</a></td><td>${o.hits}</td><td>${escapeHtml(o.bots.join(", "))}</td></tr>`)
-+    .join("\n");
-+  const staleRows = r.stalePriorities
-+    .map((s) => `<tr><td><a href="${escapeHtml(s.url)}">${escapeHtml(s.url)}</a></td><td>${s.pageRank.toFixed(4)}</td><td>${s.daysSinceLastCrawl ?? "never"}</td><td>${s.hitsInWindow}</td></tr>`)
-+    .join("\n");
-+  const mismatchRows = r.statusMismatches
-+    .map((m) => `<tr><td><a href="${escapeHtml(m.url)}">${escapeHtml(m.url)}</a></td><td>${m.crawlStatus}</td><td>${m.worstStatus}</td><td>${m.hits}</td></tr>`)
-+    .join("\n");
-+  const baseline = r.baselineCrawl !== null
-+    ? `<p>Crawl baseline: <code>${escapeHtml(r.baselineCrawl.crawledAt)}</code> (${r.baselineCrawl.daysOld} days old, ${r.baselineCrawl.pages} pages)</p>`
-+    : `<p class="muted">No persisted crawl found for this host. Run a regular audit to enable joined findings.</p>`;
-+  return `<!doctype html>
-+<html><head><meta charset="utf-8" /><title>SEO Audit — Log Analysis</title>
-+<style>body{font:14px/1.4 -apple-system,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#222}h1,h2{margin-top:1.5em}table{border-collapse:collapse;width:100%}th,td{padding:.4em .6em;border-bottom:1px solid #eee;text-align:left}.muted{color:#888}code{font-family:ui-monospace,monospace;background:#f4f4f4;padding:.05em .25em;border-radius:3px}</style>
-+</head><body>
-+<h1>Log analysis</h1>
-+<p class="muted">${escapeHtml(r.source)} · format=<code>${escapeHtml(r.format)}</code> · generated ${date}</p>
-+<p>Log window: <code>${escapeHtml(r.timeWindow.earliest)}</code> → <code>${escapeHtml(r.timeWindow.latest)}</code> (${r.timeWindow.durationHours}h)</p>
-+${baseline}
-+<p>Total lines: ${r.totalLines} · parse errors: ${r.parseErrors} · spoofed hits: ${r.spoofedHits} · unverified: ${r.unverifiedBotHits}</p>
-+
-+<h2>Bots</h2>
-+<table><thead><tr><th>Bot</th><th>Hits</th><th>Unique URLs</th><th>Unique IPs</th></tr></thead><tbody>${botRows}</tbody></table>
-+
-+${r.orphans.length > 0 ? `<h2>Orphan pages (${r.orphans.length})</h2>
-+<table><thead><tr><th>URL</th><th>Hits</th><th>Bots</th></tr></thead><tbody>${orphanRows}</tbody></table>` : ""}
-+
-+${r.stalePriorities.length > 0 ? `<h2>Stale priority pages (${r.stalePriorities.length})</h2>
-+<table><thead><tr><th>URL</th><th>PageRank</th><th>Days since last crawl</th><th>Hits in window</th></tr></thead><tbody>${staleRows}</tbody></table>` : ""}
-+
-+${r.statusMismatches.length > 0 ? `<h2>Status mismatches (${r.statusMismatches.length})</h2>
-+<table><thead><tr><th>URL</th><th>Crawl status</th><th>Worst log status</th><th>Hits</th></tr></thead><tbody>${mismatchRows}</tbody></table>` : ""}
-+
-+${r.issues.length > 0 ? `<h2>Issues</h2>
-+<table><thead><tr><th>Severity</th><th>Code</th><th>Message</th></tr></thead><tbody>${
-+  r.issues.map((i) => `<tr><td>${i.severity}</td><td><code>${escapeHtml(i.code)}</code></td><td>${escapeHtml(i.message)}</td></tr>`).join("\n")
-+}</tbody></table>` : ""}
-+
-+</body></html>`;
-+}
-```
-
----
-
-### Incident Patch 3: `57364183` (2026-04-27)
-**Commit Message**: feat(extract): runExtractions with required/all/attr/html
-
-**File**: `src/extract.ts` (modified, +73/-1)
-```diff
-@@ -1,4 +1,5 @@
--import type { ExtractionRule } from "./types.js";
-+import type { load as cheerioLoad } from "cheerio";
-+import type { ExtractionRule, ExtractionResult } from "./types.js";
- 
- export function parseSelectorGrammar(input: string): ExtractionRule {
-   let depth = 0;
-@@ -96,3 +97,74 @@ function normalizeRule(name: string, value: unknown): ExtractionRule {
-   if (obj.required !== undefined) rule.required = Boolean(obj.required);
-   return rule;
- }
-+
-+type CheerioRoot = ReturnType<typeof cheerioLoad>;
-+
-+const failedRulesLogged = new Set<string>();
-+
-+export function runExtractions(
-+  $: CheerioRoot,
-+  rules: Record<string, ExtractionRule>
-+): { result: ExtractionResult; missingRequired: string[] } {
-+  const result: ExtractionResult = {};
-+  const missingRequired: string[] = [];
-+
-+  for (const [name, rule] of Object.entries(rules)) {
-+    let value: string | string[] | null;
-+    try {
-+      value = evaluateRule($, rule);
-+    } catch (err) {
-+      if (!failedRulesLogged.has(name)) {
-+        failedRulesLogged.add(name);
-+        process.stderr.write(
-+          `Extraction rule "${name}" failed: ${(err as Error).message}\n`
-+        );
-+      }
-+      value = rule.all ? [] : null;
-+    }
-+    result[name] = value;
-+    if (rule.required && isMissing(value)) {
-+      missingRequired.push(name);
-+    }
-+  }
-+  return { result, missingRequired };
-+}
-+
-+function evaluateRule(
-+  $: CheerioRoot,
-+  rule: ExtractionRule
-+): string | string[] | null {
-+  const matched = $(rule.selector);
-+  if (rule.all) {
-+    const out: string[] = [];
-+    matched.each((_, el) => {
-+      const v = readNode($(el), rule);
-+      if (v !== null) out.push(v);
-+    });
-+    return out;
-+  }
-+  if (matched.length === 0) return null;
-+  return readNode(matched.first(), rule);
-+}
-+
-+function readNode(
-+  node: ReturnType<CheerioRoot>,
-+  rule: ExtractionRule
-+): string | null {
-+  if (rule.attr) {
-+    const v = node.attr(rule.attr);
-+    return v === undefined ? null : v;
-+  }
-+  if (rule.html) {
-+    const v = node.html();
-+    return v === null ? null : v;
-+  }
-+  const text = node.text().replace(/\s+/g, " ").trim();
-+  return text === "" ? null : text;
-+}
-+
-+function isMissing(value: string | string[] | null): boolean {
-+  if (value === null) return true;
-+  if (Array.isArray(value)) return value.length === 0;
-+  return false;
-+}
-```
-
-**File**: `tests/extract.test.ts` (modified, +97/-0)
-```diff
-@@ -121,3 +121,100 @@ describe("parseExtractionRules", () => {
-     expect(() => parseExtractionRules({ x: null })).toThrow(/must be a string or object/);
+@@ -54,6 +54,22 @@ describe("checkLcpImageLazy", () => {
+     expect(checkLcpImageLazy(hero, null, BASE).map((i) => i.code)).toEqual(["PERF_LCP_IMAGE_LAZY"]);
    });
- });
-+
-+import { load } from "cheerio";
-+import { runExtractions } from "../src/extract.js";
-+
-+const FIXTURE = `
-+<html>
-+  <head>
-+    <title>Sample page</title>
-+    <meta name="author" content="Jane Doe" />
-+  </head>
-+  <body>
-+    <h1>Headline</h1>
-+    <article>
-+      <p>First paragraph with <em>emphasis</em>.</p>
-+      <p>Second.</p>
-+    </article>
-+    <ul class="faq"><li><h3>Q1</h3></li><li><h3>Q2</h3></li></ul>
-+    <span itemprop="price" content="19.99">$19.99</span>
-+  </body>
-+</html>
-+`;
-+
-+describe("runExtractions", () => {
-+  const $ = load(FIXTURE);
-+
-+  it("returns text for plain selector", () => {
-+    const rules = parseExtractionRules({ h1: "h1" });
-+    expect(runExtractions($, rules).result).toEqual({ h1: "Headline" });
+ 
++  it("counts the space blocks take, not only their words", () => {
++    // ~60 words spread over 12 short blocks fill a phone screen.
++    const blocks = Array.from({ length: 12 }, (_, i) => `<p>Short line number ${i} here.</p>`).join("");
++    const $ = load(`<body><main><h1>Title</h1>${blocks}<img src="/photo.jpg" width="1200" height="600" loading="lazy"></main></body>`);
++    expect(checkLcpImageLazy($, null, BASE)).toEqual([]);
 +  });
 +
-+  it("returns attribute value for @attr", () => {
-+    const rules = parseExtractionRules({
-+      author: "meta[name=author]@content",
-+      price: "[itemprop=price]@content"
++  it("treats a lazy video-host thumbnail (a facade) as below the top unless nothing precedes it", () => {
++    const intro = "<p>" + Array.from({ length: 30 }, (_, i) => `w${i}`).join(" ") + "</p>";
++    const proxied = "/_next/image?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2Fx%2Fhqdefault.jpg&w=1200&q=75";
++    const facade = load(`<body><main><h1>Title</h1>${intro}<img src="${proxied}" width="480" height="360" loading="lazy"></main></body>`);
++    expect(checkLcpImageLazy(facade, null, BASE)).toEqual([]);
++    const local = load(`<body><main><h1>Title</h1>${intro}<img src="/uploads/product-video.webp" width="1200" height="675" loading="lazy"></main></body>`);
++    expect(checkLcpImageLazy(local, null, BASE).map((i) => i.code)).toEqual(["PERF_LCP_IMAGE_LAZY"]);
++  });
++
+   it("ignores a small lazy footer logo when the page has no content image", () => {
+     const $ = load(`<html><body><header><img src="/logo.svg" alt="Site Logo" width="32" height="32" loading="eager"></header>
+       <main><h1>Hello</h1><p>Text only.</p></main>
+```
+
+---
+
+### Incident Patch 2: `d98d9ff7` (2026-12-10)
+**Commit Message**: fix(links): keep the HTTP status visible in broken-link messages for long URLs
+
+**File**: `src/crawl/site-checks.ts` (modified, +3/-2)
+```diff
+@@ -14,6 +14,7 @@ import {
+   pageHasIssue,
+   pushIssue,
+   summarizeValues,
++  truncate,
+ } from "./util.js";
+ 
+ export function normalizeDuplicateValue(value: string): string {
+@@ -162,7 +163,7 @@ export function applyInternalLinkIssues(
+ 
+       if (!targetPage) {
+         const status = uncrawledStatuses.get(targetUrl);
+-        if (status !== undefined && isBrokenProbeStatus(status)) brokenTargets.add(`${targetUrl} (HTTP ${status})`);
++        if (status !== undefined && isBrokenProbeStatus(status)) brokenTargets.add(`${truncate(targetUrl, 90)} (HTTP ${status})`);
+         continue;
+       }
+ 
+@@ -188,7 +189,7 @@ export function applyInternalLinkIssues(
+         makeIssue(
+           "INTERNAL_LINK_BROKEN",
+           "medium",
+-          `${brokenTargets.size} internal link(s) point to broken pages: ${summarizeValues(brokenTargets)}.`,
++          `${brokenTargets.size} internal link(s) point to broken pages: ${summarizeValues(brokenTargets, 3, 110)}.`,
+           "Update internal links so they point to live URLs that return a successful HTML response."
+         )
+       );
+```
+
+**File**: `src/crawl/util.ts` (modified, +2/-2)
+```diff
+@@ -170,14 +170,14 @@ export function truncate(value: string, maxLength = 90): string {
+   return `${value.slice(0, Math.max(0, maxLength - 1))}…`;
+ }
+ 
+-export function summarizeValues(values: Iterable<string>, maxItems = 3): string {
++export function summarizeValues(values: Iterable<string>, maxItems = 3, maxLength = 90): string {
+   const uniqueValues = [...new Set(values)];
+ 
+   if (uniqueValues.length === 0) {
+     return "none";
+   }
+ 
+-  const preview = uniqueValues.slice(0, maxItems).map((value) => truncate(value)).join(", ");
++  const preview = uniqueValues.slice(0, maxItems).map((value) => truncate(value, maxLength)).join(", ");
+ 
+   if (uniqueValues.length > maxItems) {
+     return `${preview}, +${uniqueValues.length - maxItems} more`;
+```
+
+---
+
+### Incident Patch 3: `8bae0bdf` (2026-12-10)
+**Commit Message**: fix(crawl): favicon and resource probes send site headers only to the site's own origins, redirect by redirect
+
+**File**: `src/analyzer.ts` (modified, +1/-1)
+```diff
+@@ -987,7 +987,7 @@ export async function analyzeSite(
+     resourcesOf: (page) => getPageFacts(page)?.resources,
+     robotsGroups: robotsRules,
+     robotsHosts: new Set([new URL(startPageUrl).hostname, new URL(startPage.finalUrl).hostname]),
+-    prober: runProbes ? httpResourceProber({ userAgent: fetchOptions.userAgent, timeoutMs: fetchOptions.timeoutMs }) : null,
++    prober: runProbes ? httpResourceProber({ userAgent: fetchOptions.userAgent, timeoutMs: fetchOptions.timeoutMs, siteHeaders: fetchOptions.siteHeaders }) : null,
+   });
+   const responseTimes = summarizeResponseTimes(pages);
+ 
+```
+
+**File**: `src/checks/resource-checks.ts` (modified, +7/-7)
+```diff
+@@ -15,6 +15,7 @@ import type { CheerioAPI } from "cheerio";
+ import type { Issue, PageReport, PageResourceKind, ResourceCheckReport } from "../types.js";
+ import { isAllowed, robotsGroupKind, type RobotsGroup } from "./robots-checks.js";
+ import { makeIssue, pushIssue, summarizeValues } from "../crawl/util.js";
++import { fetchScoped, type SiteHeaders } from "../crawl/http.js";
+ 
+ export interface PageResources {
+   css: string[];
+@@ -130,17 +131,16 @@ async function cancel(response: Response): Promise<void> {
+  * CSS/JS, when the uncompressed size is unknown. A GET body is read only up
+  * to just past 2 MB.
+  */
+-export function httpResourceProber(options: { userAgent: string; timeoutMs: number }): ResourceProber {
++export function httpResourceProber(options: { userAgent: string; timeoutMs: number; siteHeaders?: SiteHeaders }): ResourceProber {
+   const request = async (url: string, method: "HEAD" | "GET") => {
+     const controller = new AbortController();
+     const timer = setTimeout(() => controller.abort(), options.timeoutMs);
+     try {
+-      const response = await fetch(url, {
+-        method,
+-        redirect: "follow",
+-        headers: { "user-agent": options.userAgent, accept: "*/*", "accept-encoding": "identity" },
+-        signal: controller.signal,
+-      });
++      const response = await fetchScoped(
++        url,
++        { method, headers: { "user-agent": options.userAgent, accept: "*/*", "accept-encoding": "identity" }, signal: controller.signal },
++        options.siteHeaders,
++      );
+       return { response, done: () => clearTimeout(timer) };
+     } catch (error) {
+       clearTimeout(timer);
+```
+
+**File**: `src/crawl/http.ts` (modified, +30/-0)
+```diff
+@@ -87,6 +87,36 @@ export function buildSiteHeaders(startUrl: string, headers: Record<string, strin
+   return { headers: lower, origins: siteOriginsFor(startUrl) };
+ }
+ 
++/**
++ * fetch() for probes that need the raw Response (bytes, headers) and may hit the
++ * audited site: site headers are added only on the site's own origins, and
++ * redirects are followed by hand so they never travel to another host.
++ */
++export async function fetchScoped(
++  url: string,
++  init: { method?: string; headers: Record<string, string>; signal?: AbortSignal },
++  site: SiteHeaders | undefined,
++  maxHops = 5,
++): Promise<Response> {
++  if (!site) return fetch(url, { ...init, redirect: "follow" });
++  let current = url;
++  for (let hop = 0; ; hop += 1) {
++    const response = await fetch(current, {
++      ...init,
++      headers: { ...init.headers, ...siteHeadersFor(current, site) },
++      redirect: "manual",
 +    });
-+    expect(runExtractions($, rules).result).toEqual({
-+      author: "Jane Doe",
-+      price: "19.99"
-+    });
-+  });
++    const location = response.headers.get("location");
++    if (response.status < 300 || response.status >= 400 || !location || hop >= maxHops) return response;
++    try {
++      await response.body?.cancel();
++    } catch {
++      // ignore
++    }
++    current = new URL(location, current).href;
++  }
++}
 +
-+  it("returns inner HTML for #html", () => {
-+    const rules = parseExtractionRules({
-+      intro: "article > p:first-of-type#html"
-+    });
-+    expect(runExtractions($, rules).result.intro).toBe("First paragraph with <em>emphasis</em>.");
-+  });
-+
-+  it("returns null when no element matches", () => {
-+    const rules = parseExtractionRules({ missing: ".nope" });
-+    expect(runExtractions($, rules).result).toEqual({ missing: null });
-+  });
-+
-+  it("returns null when attribute is absent on the matched element", () => {
-+    const rules = parseExtractionRules({ alt: "h1@alt" });
-+    expect(runExtractions($, rules).result).toEqual({ alt: null });
-+  });
-+
-+  it("returns array for all: true", () => {
-+    const rules = parseExtractionRules({
-+      faq: { selector: ".faq h3", all: true }
-+    });
-+    expect(runExtractions($, rules).result).toEqual({ faq: ["Q1", "Q2"] });
-+  });
-+
-+  it("returns empty array for all: true with no matches", () => {
-+    const rules = parseExtractionRules({
-+      none: { selector: ".nope", all: true }
-+    });
-+    expect(runExtractions($, rules).result).toEqual({ none: [] });
-+  });
-+
-+  it("flags required + missing", () => {
-+    const rules = parseExtractionRules({
-+      title: { selector: "title", required: true },
-+      missing: { selector: ".nope", required: true }
-+    });
-+    const out = runExtractions($, rules);
-+    expect(out.result.title).toBe("Sample page");
-+    expect(out.result.missing).toBeNull();
-+    expect(out.missingRequired).toEqual(["missing"]);
-+  });
-+
-+  it("flags required + all: true with empty array", () => {
-+    const rules = parseExtractionRules({
-+      faqs: { selector: ".nope", all: true, required: true }
-+    });
-+    const out = runExtractions($, rules);
-+    expect(out.result.faqs).toEqual([]);
-+    expect(out.missingRequired).toEqual(["faqs"]);
-+  });
-+
-+  it("does not flag non-required missing", () => {
-+    const rules = parseExtractionRules({ x: ".nope" });
-+    expect(runExtractions($, rules).missingRequired).toEqual([]);
-+  });
-+});
+ /** The site headers that apply to `url` (empty for any other origin). */
+ export function siteHeadersFor(url: string, site: SiteHeaders | undefined): Record<string, string> {
+   if (!site) return {};
+```
+
+**File**: `src/crawl/site-probes.ts` (modified, +6/-6)
+```diff
+@@ -5,7 +5,7 @@ import { load } from "cheerio";
+ 
+ import { isAllowed, type RobotsGroup } from "../checks/robots-checks.js";
+ import type { Issue, SiteProbeReport, TlsCertificateInfo } from "../types.js";
+-import { fetchText, readBodyCapped, type FetchOptions } from "./http.js";
++import { fetchScoped, fetchText, readBodyCapped, type FetchOptions } from "./http.js";
+ 
+ /**
+  * Site-level probes that need a few extra requests (skipped with --no-probes):
+@@ -75,11 +75,11 @@ export function defaultSiteProbeDeps(options: FetchOptions): SiteProbeDeps {
+       const controller = new AbortController();
+       const timer = setTimeout(() => controller.abort(), timeoutMs);
+       try {
+-        const response = await fetch(url, {
+-          redirect: "follow",
+-          headers: { "user-agent": options.userAgent, accept: "image/*,*/*;q=0.8" },
+-          signal: controller.signal,
+-        });
++        const response = await fetchScoped(
++          url,
++          { headers: { "user-agent": options.userAgent, accept: "image/*,*/*;q=0.8" }, signal: controller.signal },
++          options.siteHeaders,
++        );
+         const { bytes } = await readBodyCapped(response, 64 * 1024);
+         return { status: response.status, finalUrl: response.url || url, contentType: response.headers.get("content-type"), bytes };
+       } catch {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9** (2026-12-10): v0.9.1: Lighthouse depth, Google URL Inspection, mobile-first crawling (@davo20019)
+- **PR #8** (2026-12-09): v0.9.0: agent-first SEO, AEO and agent-readiness audits (@davo20019)
 - **PR #7** (2026-04-25): feat: add --gsc Google Search Console enrichment with priority-issue ranking (@davo20019)
 - **PR #6** (2026-04-25): feat: add SEO-relevant HTTP header checks (Link canonical, compression, Vary) (@davo20019)
 - **PR #5** (2026-04-25): feat: add --agent-readiness flag scoring AI-agent readiness across 4 buckets (@davo20019)
 - **PR #4** (2026-04-25): Feature/plans 9 and 10 (@davo20019)
-- **PR #3** (2026-04-25): Feature/plan 8 crawl diff (@davo20019)
-- **PR #2** (2026-04-25): Feature/phase2 reports and diff (@davo20019)
 
 ---
 
@@ -2240,44 +2115,49 @@ runExtractions instead.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. extract): scope failed-rule log dedup per crawl, not per process
+## X. perf): weigh block elements above a lazy image and treat video-host thumbnails a
 
 **RULE**:
-When implementing operations in `src/analyzer.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in davo20019/seo-analysis. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/checks/perf-checks.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in davo20019/seo-analysis. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3f055d50`: extract): scope failed-rule log dedup per crawl, not per process. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cc796330`: perf): weigh block elements above a lazy image and treat video-host thumbnails as facades. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/analyzer.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/checks/perf-checks.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  extractionRules: Record<string, ExtractionRule> = {},
-  extractionFailedRules: Set<string> = new Set()
-    ? runExtractions($, extractionRules, extractionFailedRules)
-  extractionRules: Record<string, ExtractionRule> = {},
-  extractionFailedRules: Set<string> = new Set()
-    return analyzeHtml(url, response, response.text, allowedHosts, robotsRules, options.userAgent, extractionRules, extractionFailedRules);
-  const extractionFailedRules = new Set<string>();
-  const startPage = await analyzePage(normalizedStartUrl, allowedHosts, fetchOptions, {}, renderBrowser, extractionRules, extractionFailedRules);
-      batchUrls.map((url) => analyzePage(url, allowedHosts, fetchOptions, robotsRules, renderBrowser, extractionRules, extractionFailedRules))
+    // Blocks take vertical space beyond their words (margins, line boxes, button height).
+    if (!hn0 && !hid0 && name && BLOCK_SPACE.has(name)) wordsBefore += BLOCK_WORDS;
+/** Word-equivalents of vertical space per block element. */
+const BLOCK_WORDS = 8;
+const BLOCK_SPACE = new Set(["h1", "h2", "h3", "h4", "h5", "h6", "p", "li", "button", "dt", "dd", "tr", "figure", "blockquote", "pre", "form", "input", "select", "textarea", "audio", "video", "iframe"]);
+/** Thumbnails served by video hosts (often proxied through an image optimizer, so the src is URL-encoded). */
+const VIDEO_THUMB = /ytimg\.com|img\.youtube\.com|vimeocdn\.com|vumbnail\.com|wistia\.(com|net)/i;
+  // A lazy video thumbnail is the facade pattern Lighthouse recommends for embeds;
+  // only the very top of the page makes it a likely LCP element.
+  const a = el.attribs ?? {};
+  const src = `${a.src ?? ""} ${a.srcset ?? ""}`;
+  let decoded = src;
+  try {
+    decoded = decodeURIComponent(src);
+  } catch {
+    // keep the raw value
+  }
+  const video = VIDEO_THUMB.test(decoded);
+  if (video && lcp.wordsBefore > 20) return [];
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
-// Anti-pattern to NEVER write (induced failure mode):
-  extractionRules: Record<string, ExtractionRule> = {}
-    ? runExtractions($, extractionRules)
-  extractionRules: Record<string, ExtractionRule> = {}
-    return analyzeHtml(url, response, response.text, allowedHosts, robotsRules, options.userAgent, extractionRules);
-  const startPage = await analyzePage(normalizedStartUrl, allowedHosts, fetchOptions, {}, renderBrowser, extractionRules);
-      batchUrls.map((url) => analyzePage(url, allowedHosts, fetchOptions, robotsRules, renderBrowser, extractionRules))
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3f055d50` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cc796330` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -18511,3 +18511,6 @@
 | `CYCLE-20261212-39WD` | `2026-12-12T20:22:51.613Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13753` | Yes (`e07404b9...`) |
 | `CYCLE-20261212-HKCB` | `2026-12-12T20:33:58.331Z` | `NeuralNomadsAI/CodeNomad` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13754` | Yes (`2949c8af...`) |
 | `CYCLE-20261212-W8JV` | `2026-12-12T20:45:22.891Z` | `Maatify/php-seo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13755` | Yes (`ba1f899c...`) |
+| `CYCLE-20261212-A6DY` | `2026-12-12T20:56:13.270Z` | `davo20019/seo-analysis` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13756` | Yes (`c00116ed...`) |
+| `CYCLE-20261212-A9BA` | `2026-12-12T20:56:17.062Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13757` | Yes (`02df2856...`) |
+| `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T20:57:01.174Z` | `peerdb-io-peerdb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-F896567E` [Domain L] | Yes (`ce35e13a...`) |

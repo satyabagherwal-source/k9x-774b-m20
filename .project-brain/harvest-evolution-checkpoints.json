@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T20:45:35.811Z",
+  "last_updated": "2026-12-12T20:57:06.040Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-12T19:41:39.606Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-12T20:09:59.055Z",
+      "processed_at": "2026-12-12T20:57:04.134Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -763,9 +763,9 @@
       "staged_for_review": 1
     },
     "peerdb-io-peerdb-learnings.md": {
-      "processed_at": "2026-12-11T22:01:05.769Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-12T20:57:01.174Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "apache-zookeeper-learnings.md": {
       "processed_at": "2026-11-25T08:44:16.464Z",
@@ -4796,9 +4796,14 @@
       "processed_at": "2026-12-12T20:45:29.040Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "davo20019-seo-analysis-learnings.md": {
+      "processed_at": "2026-12-12T20:56:21.144Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10203,
-  "total_canonical_promoted": 919,
-  "total_staged_for_review": 7554
+  "total_dossiers_evaluated": 10206,
+  "total_canonical_promoted": 920,
+  "total_staged_for_review": 7556
 }

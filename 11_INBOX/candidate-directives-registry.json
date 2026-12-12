@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T20:45:34.863Z",
+  "last_updated": "2026-12-12T20:57:05.036Z",
   "directives": [
     {
       "id": "CD-001",
@@ -136727,11 +136727,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-MQK3",
+      "id": "CD-BABI",
       "directive_title": "web): screen local serve-web requests by host and origin",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-MQK3-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-BABI-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-12",
@@ -140376,6 +140376,59 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-93073D-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-A6OC",
+      "directive_title": "weigh block elements above a lazy image and treat video-host thumbnails a",
+      "source_repo": "davo20019/seo-analysis",
+      "source_commit": "298cf381",
+      "staged_file": "11_INBOX/candidate-directives/CD-A6OC-weigh-block-elements-above-a-lazy-image-and-treat-video-host-thumbnails-a.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-A9LB",
+      "directive_title": "build debug docker images for PRs via build-docker-image label",
+      "source_repo": "PeerDB-io/peerdb",
+      "source_commit": "d2ec17af",
+      "staged_file": "11_INBOX/candidate-directives/CD-A9LB-build-debug-docker-images-for-prs-via-build-docker-image-label.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-AG2I",
+      "directive_title": "perf): weigh block elements above a lazy image and treat video-host thumbnails a",
+      "source_repo": "davo20019-seo-analysis-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-AG2I-perf-weigh-block-elements-above-a-lazy-image-and-treat-video-host-thumbnails-a.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-B7UR",
+      "directive_title": "ci: build debug docker images for PRs via build-docker-image label",
+      "source_repo": "peerdb-io-peerdb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-B7UR-ci-build-debug-docker-images-for-prs-via-build-docker-image-label.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-REV-6DF7EF",
+      "directive_title": "web): screen local serve-web requests by host and origin",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6DF7EF-web-screen-local-serve-web-requests-by-h.md",
       "staged_date": "2026-12-12"
     }
   ]

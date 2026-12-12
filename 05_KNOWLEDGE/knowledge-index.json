@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T20:45:35.539Z",
-  "total_verified_learnings": 9301,
+  "last_updated": "2026-12-12T20:57:05.739Z",
+  "total_verified_learnings": 9302,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34806,
+  "total_items": 34817,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c0ee161c93db3bba97892161a723360efc97bd4b9dcc2ad45760342c21488641",
+      "content_hash": "e7ae22c28f14e3b76f49bc2fed38879995b0d8093df480bf1196214dd165b6c0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T20:10:00.464Z"
+      "persisted_at": "2026-12-12T20:57:05.404Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "5bbf3b9a47040fccaa61dfe6a340b6844c427423cad674e8fc96fa909527d6fe",
+      "content_hash": "d8bd4e4ce30339fc4c3dcc7668dfc25d6669f76364aee555a08bd0edb9e2e7cd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T20:10:00.859Z"
+      "persisted_at": "2026-12-12T20:57:05.739Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -237202,8 +237202,8 @@
       "slug": "peerdb-io-peerdb",
       "platform": "github",
       "source_url": "https://github.com/PeerDB-io/peerdb",
-      "source_version": "600948a8",
-      "content_hash": "a023ff44b5cdb0e00bd1503d0823bb1fdd66d3aa74625a2790271634c67d246c",
+      "source_version": "d2ec17af",
+      "content_hash": "02df2856916869d083810a2a3155811d6d53f77c00ad5ae01a2d5aada2de9390",
       "dossier_path": "07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md",
       "promoted_rules": [
@@ -237326,6 +237326,11 @@
           "number": 13561,
           "title": "don't publish Delve debug ports in Tilt CI",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13757,
+          "title": "build debug docker images for PRs via build-docker-image label",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237333,7 +237338,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T22:01:00.083Z",
+      "verified_at": "2026-12-12T20:56:16.675Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237387,10 +237392,10 @@
       "relative_path": "08_VERIFICATION/peerdb-io-peerdb-verification-protocol-empirical-defect-shield-for-peerdb-io-pee.md",
       "title": "Verification Protocol: Empirical Defect Shield for PeerDB-io/peerdb",
       "repository": "PeerDB-io/peerdb",
-      "source_version": "600948a8",
-      "content_hash": "2d77d1c52aada8af6eb2124bab239a4cd3bed9c0e6a22fe2add9fab8a7474962",
+      "source_version": "d2ec17af",
+      "content_hash": "448c6bbfd344591401aea9c53be7ac9af6118dfc8b7ed54ee9f26cf9ed20a5ba",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T22:01:01.703Z"
+      "persisted_at": "2026-12-12T20:56:18.073Z"
     },
     "domain_intelligence-deployment-operations-intelligence-bahdotsh-wrkflw-learnings-core-invariants": {
       "item_id": "domain_intelligence-deployment-operations-intelligence-bahdotsh-wrkflw-learnings-core-invariants",
@@ -300309,10 +300314,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-architecture-intelligence-peerdb-io-peerdb-core-invariants.md",
       "title": "Architecture Intelligence: PeerDB-io/peerdb Core Invariants",
       "repository": "PeerDB-io/peerdb",
-      "source_version": "600948a8",
-      "content_hash": "5a0873a707999704b0e400671332a9070727b633f010dbdb42420c60f774f471",
+      "source_version": "d2ec17af",
+      "content_hash": "61951254f13e63504f198207d547c30ae17d0e337afb8c54dcc636675426fece",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T22:01:01.361Z"
+      "persisted_at": "2026-12-12T20:56:17.772Z"
     },
     "candidate_directive-postgres-keep-sql-null-elements-of-a-json-add-column-default-as-null-on-nulla": {
       "item_id": "candidate_directive-postgres-keep-sql-null-elements-of-a-json-add-column-default-as-null-on-nulla",
@@ -300334,9 +300339,9 @@
       "title": "Architecture Intelligence: peerdb-io-peerdb-learnings Core Invariants",
       "repository": "peerdb-io-peerdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "f2a26d09cefcb641e4e20be7b0bdbed852788cc521cb7ec5a13729624eeed370",
+      "content_hash": "4ae9900ad85e842e6d6824bc2e240819b2a5c3ccc9092e4ecbdd02826dd892d1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T22:01:07.912Z"
+      "persisted_at": "2026-12-12T20:57:02.265Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-peerdb-io-peerdb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-peerdb-io-peerdb-learnings",
@@ -300346,9 +300351,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for peerdb-io-peerdb-learnings",
       "repository": "peerdb-io-peerdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "d68298e3a28518feb6bcdbab966e14e5ee6e56446c3dc34d7922ddbb3c4743b6",
+      "content_hash": "e1612c8616868e298ac9f2823b3d5c1e73145393de7c56538524353adea471f8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T22:01:08.249Z"
+      "persisted_at": "2026-12-12T20:57:03.727Z"
     },
     "learn-huggingface-comfy-org-wan-2-2": {
       "learning_id": "learn-huggingface-comfy-org-wan-2-2",
@@ -479102,13 +479107,13 @@
       "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-MQK3-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BABI-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "title": "web): screen local serve-web requests by host and origin",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a8485effccc00d47e2a96d1eb1d55d3fde12b5d80fe77817482f7a5880062b93",
+      "content_hash": "8cde447435a783bafab9de430983d50b9b9a43aef47d290ce52ee0b5de97f0d8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T20:10:00.066Z"
+      "persisted_at": "2026-12-12T20:57:05.036Z"
     },
     "rule-13582": {
       "learning_id": "rule-13582",
@@ -486100,6 +486105,163 @@
       "content_hash": "4ba0a93e744ea69a1ede8313d0cd10ef2cbcc85ce2dd0e3230b9c16a63ce5b0b",
       "domain_letter": "K",
       "persisted_at": "2026-12-12T20:45:31.355Z"
+    },
+    "learn-github-davo20019-seo-analysis": {
+      "learning_id": "learn-github-davo20019-seo-analysis",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "davo20019/seo-analysis",
+      "repository": "davo20019/seo-analysis",
+      "slug": "davo20019-seo-analysis",
+      "platform": "github",
+      "source_url": "https://github.com/davo20019/seo-analysis",
+      "source_version": "298cf381",
+      "content_hash": "c00116eddac6212bc3d08b2f43fc93999605de292e636aa00b8e9bf5f7167588",
+      "dossier_path": "07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/davo20019-seo-analysis-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 13756,
+          "title": "weigh block elements above a lazy image and treat video-host thumbnails a",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-12T20:56:12.842Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-13756": {
+      "learning_id": "rule-13756",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13756,
+      "title": "weigh block elements above a lazy image and treat video-host thumbnails a",
+      "source_url": "https://github.com/davo20019/seo-analysis",
+      "source_version": "298cf381",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T20:56:12.842Z"
+    },
+    "candidate_directive-weigh-block-elements-above-a-lazy-image-and-treat-video-host-thumbnails-a": {
+      "item_id": "candidate_directive-weigh-block-elements-above-a-lazy-image-and-treat-video-host-thumbnails-a",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A6OC-weigh-block-elements-above-a-lazy-image-and-treat-video-host-thumbnails-a.md",
+      "title": "weigh block elements above a lazy image and treat video-host thumbnails a",
+      "repository": "davo20019/seo-analysis",
+      "source_version": "298cf381",
+      "content_hash": "083de140227872fec6f349694314f9d102a47f7a2fe129f36d37315a3f1af1fe",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-12T20:56:13.649Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-davo20019-seo-analysis-core-invariants": {
+      "item_id": "domain_intelligence-search-distribution-intelligence-davo20019-seo-analysis-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-davo20019-seo-analysis-search-distribution-intelligence-davo20019-seo-analysis-c.md",
+      "title": "Search & Distribution Intelligence: davo20019/seo-analysis Core Invariants",
+      "repository": "davo20019/seo-analysis",
+      "source_version": "298cf381",
+      "content_hash": "8fecdd6fc6dc09107b720a453b48f5005bf59c297407ecdc491b8bf47fe0a278",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-12T20:56:14.012Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-davo20019-seo-analysis": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-davo20019-seo-analysis",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/davo20019-seo-analysis-verification-protocol-empirical-defect-shield-for-davo200.md",
+      "title": "Verification Protocol: Empirical Defect Shield for davo20019/seo-analysis",
+      "repository": "davo20019/seo-analysis",
+      "source_version": "298cf381",
+      "content_hash": "fbd2701e94e952e41543e0ef0552f66ce39149eea74195480195e468477777a9",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T20:56:14.304Z"
+    },
+    "rule-13757": {
+      "learning_id": "rule-13757",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13757,
+      "title": "build debug docker images for PRs via build-docker-image label",
+      "source_url": "https://github.com/PeerDB-io/peerdb",
+      "source_version": "d2ec17af",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T20:56:16.675Z"
+    },
+    "candidate_directive-build-debug-docker-images-for-prs-via-build-docker-image-label": {
+      "item_id": "candidate_directive-build-debug-docker-images-for-prs-via-build-docker-image-label",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A9LB-build-debug-docker-images-for-prs-via-build-docker-image-label.md",
+      "title": "build debug docker images for PRs via build-docker-image label",
+      "repository": "PeerDB-io/peerdb",
+      "source_version": "d2ec17af",
+      "content_hash": "5bfec1ea84f5c3b18118f3d088a17e472337525a2cfb273f4d4f876a03d5a4aa",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-12T20:56:17.428Z"
+    },
+    "candidate_directive-perf-weigh-block-elements-above-a-lazy-image-and-treat-video-host-thumbnails-a": {
+      "item_id": "candidate_directive-perf-weigh-block-elements-above-a-lazy-image-and-treat-video-host-thumbnails-a",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AG2I-perf-weigh-block-elements-above-a-lazy-image-and-treat-video-host-thumbnails-a.md",
+      "title": "perf): weigh block elements above a lazy image and treat video-host thumbnails a",
+      "repository": "davo20019-seo-analysis-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a4f7731d6e6829bb314c332cb859992b879651406e65da756b19fb779b030b15",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-12T20:56:25.822Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-davo20019-seo-analysis-learnings-core-invariant": {
+      "item_id": "domain_intelligence-search-distribution-intelligence-davo20019-seo-analysis-learnings-core-invariant",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-davo20019-seo-analysis-learnings-search-distribution-intelligence-davo20019-seo-.md",
+      "title": "Search & Distribution Intelligence: davo20019-seo-analysis-learnings Core Invariants",
+      "repository": "davo20019-seo-analysis-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d14f1b898eb6b6ddf599111475d4e71e77b33acdfb32fc1bd02f0957283c09e9",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-12T20:56:26.186Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-davo20019-seo-analysis-learnin": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-davo20019-seo-analysis-learnin",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/davo20019-seo-analysis-learnings-verification-protocol-empirical-defect-shield-f.md",
+      "title": "Verification Protocol: Empirical Defect Shield for davo20019-seo-analysis-learnings",
+      "repository": "davo20019-seo-analysis-learnings",
+      "source_version": "HEAD",
+      "content_hash": "94f834de3dbbbb8b1b56bf8d659116a59b15213bac68e6d6878f15e52be21a0e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T20:56:26.518Z"
+    },
+    "candidate_directive-ci-build-debug-docker-images-for-prs-via-build-docker-image-label": {
+      "item_id": "candidate_directive-ci-build-debug-docker-images-for-prs-via-build-docker-image-label",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-B7UR-ci-build-debug-docker-images-for-prs-via-build-docker-image-label.md",
+      "title": "ci: build debug docker images for PRs via build-docker-image label",
+      "repository": "peerdb-io-peerdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f558f7d2779434def164e72ab36190dd720ae0c0dcfbd72fc6a4309c9cef14c7",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-12T20:57:01.843Z"
     }
   },
   "ai-builder-brain": {

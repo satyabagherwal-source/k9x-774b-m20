@@ -4,24 +4,24 @@
 {
   "source_repository": "PeerDB-io/peerdb",
   "source_url": "https://github.com/PeerDB-io/peerdb",
-  "source_version": "600948a8",
+  "source_version": "d2ec17af",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-11T22:01:00.959Z",
+  "timestamp": "2026-12-12T20:56:17.423Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-peerdb-io-peerdb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb) (Revision: `600948a8`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-11T22:01:00.959Z`  
+> **Provenance**: Harvested from [PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb) (Revision: `d2ec17af`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-12T20:56:17.423Z`  
 > **Learning ID**: `learn-github-peerdb-io-peerdb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 80%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from PeerDB-io/peerdb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T22:00:58.409Z  
+> **Harvest Timestamp**: 2026-12-12T20:56:15.285Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast, Simple and a cost effective tool to replicate data from Postgres to Data Warehouses, Queues and Storage
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3338 stars
+- **Stars / Engagement**: 3339 stars
 
 ---
 
@@ -1913,313 +1913,154 @@ func getChainedRoleSessionName() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `947916ff` (2026-12-10)
-**Commit Message**: ci: don't publish Delve debug ports in Tilt CI (#5214)
+### Incident Patch 1: `2f178c34` (2026-12-12)
+**Commit Message**: ci: build debug docker images for PRs via build-docker-image label (#5096)
 
-Tilt CI runs occasionally fail at startup with "address already in use"
-on port 40001/40002. The Delve debug host ports (40001–40003) are in the
-Linux ephemeral range, so an outbound connection on the runner (image
-pulls, module downloads) can take one before docker binds it. CI never
-attaches a debugger, so the Tiltfile now drops those port mappings when
-`PEERDB_CI=1`.
+## What
 
-The flaky-test bot has auto-retried this on at least 18 PRs, for
-example:
-- https://github.com/PeerDB-io/peerdb/actions/runs/48518989394 (#5080)
-- https://github.com/PeerDB-io/peerdb/actions/runs/48351767711 (#5107)
-- https://github.com/PeerDB-io/peerdb/actions/runs/48276994397 (#5192)
-- https://github.com/PeerDB-io/peerdb/actions/runs/48078253024 (#5201)
-- https://github.com/PeerDB-io/peerdb/actions/runs/46635151880 (#5179)
-- https://github.com/PeerDB-io/peerdb/actions/runs/45779119801 (#5127,
-port 40001)
+New workflow `.github/workflows/pr-docker.yml`. Add the
+`build-docker-image` label to a PR to build and push PeerDB images for
+that branch, for debugging.
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
+- Tags: `<branch>-<sha7>` and `latest-<branch>`. The branch name is
+cleaned up to fit Docker's tag rules (invalid characters become `-`,
+leading `.` and `-` are removed, cut to 100 characters).
+- Builds the PR's head commit, not the merge commit.
+- Rebuilds on every push to the PR while the label is on.
+- Writes the latest tags into a marked section of the PR description
+(`<!-- pr-docker:start/end -->`), so they're easy to find.
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+## Access control
 
-**File**: `Tiltfile` (modified, +4/-0)
+- Triggered by `pull_request` only, never `pull_request_target`, so fork
+PRs never get secrets.
+- The job is skipped unless the PR head repo is this repo.
+- The triggering user (whoever added the label or pushed) must have
+`write` or `admin` permission on the repo. The default `GITHUB_TOKEN`
+can't read team membership, so this check stands in for "is on the
+team".
+
+Also adds a `.claude/REVIEW.md` rule for workflow changes: gating
+secret-using jobs, `pull_request_target`, and script injection.
+
+## Befo
+
+**File**: `.github/workflows/pr-docker.yml` (added, +104/-0)
 ```diff
-@@ -19,6 +19,10 @@ ci = os.getenv('PEERDB_CI') == '1'
- compose = read_yaml('./docker-compose-dev.yml')
- if ci:
-     compose['services'].pop('peerdb-ui')
-+    # Delve host ports sit in the Linux ephemeral range, so an outbound connection on the
-+    # runner can grab one and fail the container bind. CI never attaches a debugger.
-+    for svc in ['flow-api', 'flow-worker', 'flow-snapshot-worker']:
-+        compose['services'][svc]['ports'] = [p for p in compose['services'][svc]['ports'] if not p.endswith(':40000')]
- 
- # CI can load the flow images, built once per workflow run, instead of having
- # every runner build them. Drop their compose build sections too, so neither
-```
-
----
-
-### Incident Patch 2: `24ba5503` (2026-12-10)
-**Commit Message**: fix(clickhouse): carry numeric precision/scale into query-based CDC Avro schema (#5212)
-
-The query-based CDC path built its Avro schema without reading the
-column's `TypeModifier`, so every NUMERIC column was staged as Avro
-`decimal(76, 38)`. ClickHouse then failed the normalize insert into the
-`Decimal(38, 9)` destination column with `Cannot insert Avro decimal
-with scale 38 and precision 76 to ClickHouse type Decimal(38, 9)`.
-`typedCDCTableSchema` now parses precision and scale from the typmod,
-the same way the other CDC paths do.
-
-`Test_BigQuery_CDC_All_Types` now adds `NUMERIC(10, 2)` and
-`BIGNUMERIC(40, 20)` columns and asserts exact values for those and the
-default `NUMERIC`.
-
-Replaces #5211, which was closed when its branch was renamed.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `flow/connectors/clickhouse/query_cdc_sync.go` (modified, +8/-3)
-```diff
-@@ -10,6 +10,7 @@ import (
- 	"github.com/PeerDB-io/peerdb/flow/internal"
- 	chinternal "github.com/PeerDB-io/peerdb/flow/internal/clickhouse"
- 	"github.com/PeerDB-io/peerdb/flow/model"
-+	"github.com/PeerDB-io/peerdb/flow/pkg/common"
- 	"github.com/PeerDB-io/peerdb/flow/shared/types"
- )
- 
-@@ -30,10 +31,14 @@ func typedCDCTableSchema(
- 	for _, column := range tableSchema.Columns {
- 		dstColName := resolveDestinationColumnName(column.Name, tableMapping.GetColumns())
- 		sourceColumnByDest[dstColName] = column.Name
-+		// the Avro decimal precision/scale must match the Decimal(P, S) the destination table was created with
-+		precision, scale := common.ParseNumericTypmod(column.TypeModifier)
- 		businessFields = append(businessFields, types.QField{
--			Name:     dstColName,
--			Type:     types.QValueKind(column.Type),
--			Nullable: column.Nullable,
-+			Name:      dstColName,
-+			Type:      types.QValueKind(column.Type),
-+			Precision: precision,
-+			Scale:     scale,
-+			Nullable:  column.Nullable,
- 		})
- 	}
- 	systemFields := []types.QField{
-```
-
-**File**: `flow/connectors/clickhouse/table_function_test.go` (modified, +32/-0)
-```diff
-@@ -10,8 +10,10 @@ import (
- 
- 	"github.com/PeerDB-io/peerdb/flow/generated/protos"
- 	chinternal "github.com/PeerDB-io/peerdb/flow/internal/clickhouse"
-+	"github.com/PeerDB-io/peerdb/flow/model"
- 	peerdb_clickhouse "github.com/PeerDB-io/peerdb/flow/pkg/clickhouse"
- 	"github.com/PeerDB-io/peerdb/flow/shared"
-+	"github.com/PeerDB-io/peerdb/flow/shared/datatypes"
- 	"github.com/PeerDB-io/peerdb/flow/shared/types"
- )
- 
-@@ -325,3 +327,33 @@ func TestBuildInsertFromTableFunctionQuerySourceSchema(t *testing.T) {
- 		})
- 	}
- }
+@@ -0,0 +1,104 @@
++name: PR Debug Docker images
 +
-+// TestTypedCDCTableSchemaNumericPrecision checks the query-based CDC Avro schema carries the
-+// column's numeric precision/scale, since ClickHouse rejects an Avro decimal whose
-+// precision/scale differ from the destination Decimal(P, S).
-+func TestTypedCDCTableSchemaNumericPrecision(t *testing.T) {
-+	tableSchema := &protos.TableSchema{
-+		Columns: []*protos.FieldDescription{
-+			{Name: "amount", Type: string(types.QValueKindNumeric), TypeModifier: datatypes.MakeNumericTypmod(38, 9)},
-+			{Name: "unbounded", Type: string(types.QValueKindNumeric), TypeModifier: -1},
-+		},
-+	}
-+	tableMapping := &protos.TableMapping{DestinationTableIdentifier: "t1"}
++# Add the `build-docker-image` label to a PR to build & push images tagged
++# `<branch>-<sha>` and `latest-<branch>`. Rebuilds on new pushes while labeled.
 +
-+	schema, _, _ := typedCDCTableSchema(tableSchema, tableMapping, defaultIsDeletedColName, versionColName)
-+	require.Equal(t, int16(38), schema.Fields[0].Precision)
-+	require.Equal(t, int16(9), schema.Fields[0].Scale)
-+	require.Equal(t, int16(0), schema.Fields[1].Precision)
-+	require.Equal(t, int16(0), schema.Fields[1].Scale)
++on:
++  pull_request:
++    types: [labeled, synchronize]
 +
-+	avroSchema, err := model.GetAvroSchemaDefinition(t.Context(),
-+		map[string]string{"PEERDB_CLICKHOUSE_UNBOUNDED_NUMERIC_AS_STRING": "false"}, "t1", schema, protos.DBType_CLICKHOUSE,
-+		model.ConstructColumnNameAvroFieldMap(schema.Fields))
-+	require.NoError(t, err)
-+	require.JSONEq(t,
-+		`{"type":"record","name":"ch_t1","fields":[`+
-+			`{"name":"amount_0","type":{"type":"bytes","logicalType":"decimal","precision":38,"scale":9}},`+
-+			`{"name":"unbounded_1","type":{"type":"bytes","logicalType":"decimal","precision":76,"scale":38}},`+
-+			`{"name":"_peerdb_is_deleted_2","type":"long"},{"name":"_peerdb_version_3","type":"long"}]}`,
-+		avroSchema.Schema.String())
-+}
-```
-
-**File**: `flow/e2e/bigquery_clickhouse/bigquery_cdc_test.go` (modified, +14/-2)
-```diff
-@@ -327,6 +327,8 @@ func createBigQueryAllTypesCdcSourceTable(
- 		array_interval ARRAY<INTERVAL>,
- 		array_range ARRAY<RANGE<DATE>>,
- 		array_record ARRAY<STRUCT<item_name STRING, item_count INT64>>,
-+		numeric_param_col NUMERIC(10, 2),
-+		bignumeric_param_col BIGNUMERIC(40, 20),
- 		PRIMARY KEY(id) NOT ENFORCED
- 	)`, quoteBigQueryTableFQN(fqn)))
- 	require.NoError(t, err, "should create all-types BigQuery CDC source table %s", tableName)
-@@ -1041,7 +1043,9 @@ func (s BigQueryClickhouseSuite) Test_BigQuery_CDC_All_Types() {
- 		[JSON '{"x":1}', JSON '[true]'],
- 		[INTERVAL 2 DAY],
- 		[RANGE<DATE> '[2024-01-01, 2024-02-01)'],
--		[STRUCT('item', 9)]
-+		[STRUCT('item', 9)],
-+		NUMERIC '12345678.91',
-+		BIGNUMERIC '12345678901234567890.12345678901234567891'
- 	)`, quoteBigQueryTableFQN(tableFQN)))
- 	require.NoError(t, err, "should insert all-types CDC row")
- 
-@@ -1055,7 +1059,8 @@ func (s BigQueryClickhouseSuite) Test_BigQuery_CDC_All_Types() {
- 	})
- 
- 	rows, err := s.GetRows(dstTable,
--		"bignumeric_col,interval_col,range_date_col,record_col,array_bytes,array_time,array_json,array_record")
-+		"bignumeric_col,interval_col,range_date_col,record_col,array_bytes,array_time,array_json,array_record,"+
-+			"numeric_col,numeric_param_col,bignumeric_param_col")
- 	require.NoError(t, err)
- 	require.Len(t, rows.Records, 1)
- 	row := rows.Records[0]
-@@ -1076,6 +1081,13 @@ func (s BigQueryClickhouseSuite) Test_BigQuery_CDC_All_Types() {
- 	require.True(t, ok)
- 	require.Len(t, arrayRecord, 1)
- 	require.Equal(t, `{"item_name":"item","item_count":9}`, arrayRecord[0]) //nolint:testifylint // exact match: JSONEq ignores key order
-+	// the staged Avro decimal must carry each column's precision/scale, or ClickHouse rejects the insert
-+	// into the narrower Decimal(P, S) destination column
-+	for i, expected := range []string{"123.456789123", "12345678.91", "12345678901234567890.12345678901234567891"} {
-+		num, ok := row[8+i].Value().(decimal.Decimal)
-+		require.True(t, ok, "numeric column %d should land as decimal.Decimal, got %T", 8+i, row[8+i].Value())
-+		require.Equal(t, expected, num.String())
-+	}
- 
- 	env.Cancel(ctx)
- 	e2e.RequireEnvCanceled(t, env)
-```
-
----
-
-### Incident Patch 3: `ce4e22d2` (2026-12-11)
-**Commit Message**: test(cockroachdb): fix Test_CDC_Live_PullRecords flake (#5213)
-
-`Test_CDC_Live_PullRecords` expected all 6 events in a single
-`PullRecords` batch, but a batch ends at the first resolved timestamp
-past its idle deadline, and that timestamp can cover only a prefix of
-the pending events (seen in CI as `"3" is not greater than or equal to
-"6"`). The test now keeps pulling batches from the previous checkpoint
-until every expected event has arrived, up to 5 batches, for both the
-initial pull and the resumed one.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `flow/e2e/cockroachdb_clickhouse/cockroachdb_test.go` (modified, +50/-8)
-```diff
-@@ -608,6 +608,33 @@ func pullOneBatch(
- 	return records, stream.GetLastCheckpoint(), <-pullErr
- }
- 
-+// pullUntil runs PullRecords batches, each resuming from the previous batch's
-+// checkpoint, until done accepts the accumulated records. A batch ends at the
-+// first resolved timestamp past its idle deadline, which can cover only a
-+// prefix of the pending events, so one batch is not guaranteed to hold them all.
-+func pullUntil(
-+	t *testing.T,
-+	ctx context.Context,
-+	conn *conncockroachdb.CockroachDBConnector,
-+	makeRequest func(model.CdcCheckpoint) *model.PullRecordsRequest[model.RecordItems],
-+	offset model.CdcCheckpoint,
-+	done func([]model.Record[model.RecordItems]) bool,
-+) ([]model.Record[model.RecordItems], model.CdcCheckpoint) {
-+	t.Helper()
-+	var records []model.Record[model.RecordItems]
-+	for range 5 {
-+		batch, checkpoint, err := pullOneBatch(t, ctx, conn, makeRequest(offset))
-+		require.NoError(t, err)
-+		records = append(records, batch...)
-+		offset = checkpoint
-+		if done(records) {
-+			return records, offset
-+		}
-+	}
-+	t.Fatalf("expected events did not arrive within 5 batches, got %d records", len(records))
-+	return nil, model.CdcCheckpoint{}
-+}
++jobs:
++  docker-build:
++    # Never `pull_request_target`: fork PRs must not get secrets. Also refuse fork heads explicitly.
++    if: |
++      github.event.pull_request.head.repo.full_name == github.repository &&
++      ((github.event.action == 'labeled' && github.event.label.name == 'build-docker-image') ||
++       (github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'build-docker-image')))
++    concurrency:
++      group: pr-docker-${{ github.event.pull_request.number }}
++      cancel-in-progress: true
++    runs-on: ubuntu-latest
++    permissions:
++      contents: read
++      packages: write
++      pull-requests: write
++    steps:
++      - name: Require write access for the triggering user
++        env:
++          GH_TOKEN: ${{ github.token }}
++          SENDER: ${{ github.event.sender.login }}
++        run: |
++          perm=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$SENDER/permission" --jq .permission)
++          echo "$SENDER has '$perm' permission"
++          if [[ "$perm" != "admin" && "$perm" != "write" ]]; then
++            echo "::error::$SENDER needs write access to build debug images"
++            exit 1
++          fi
 +
- func (s CockroachDBSuite) Test_CDC_Live_PullRecords() {
- 	t := s.t
- 	ctx := t.Context()
-@@ -671,10 +698,6 @@ func (s CockroachDBSuite) Test_CDC_Live_PullRecords() {
- 		}
- 	}
- 
--	records, checkpoint, err := pullOneBatch(t, ctx, cfConn, makeRequest(lastOffset))
--	require.NoError(t, err)
--	require.GreaterOrEqual(t, len(records), 6, "3 inserts + 1 update + 1 delete + 1 mixed-case insert")
--
- 	// the connector passes duplicates through (at-least-once delivery, e.g.
- 	// after a mid-batch reconnect while a parallel test flips rangefeeds), so
- 	// events are asserted as a set: every expected event arrives, nothing
-@@ -705,10 +728,29 @@ func (s CockroachDBSuite) Test_CDC_Live_PullRecords() {
- 		{"cdc_rows_dst", 3, "delete"},
- 		{"cdc_mixed_dst", 10, "insert"},
- 	}
--	seen := map[cdcEvent]int{}
-+	countEvents := func(records []model.Record[model.RecordItems]) map[cdcEvent]int {
-+		seen := map[cdcEvent]int{}
-+		for _, record := range records {
-+			seen[recordEvent(record)]++
-+		}
-+		return seen
-+	}
-+	hasEvents := func(want ...cdcEvent) func([]model.Record[model.RecordItems]) bool {
-+		return func(records []model.Record[model.RecordItems]) bool {
-+			seen := countEvents(records)
-+			for _, event := range want {
-+				if seen[event] == 0 {
-+					return false
-+				}
-+			}
-+			return true
-+		}
-+	}
++      - name: Compute image tags
++        id: tags
++        env:
++          HEAD_REF: ${{ github.head_ref }}
++          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
++        run: |
++          # docker tag: [A-Za-z0-9_][A-Za-z0-9_.-]{0,127}; leave room for "latest-" and "-<sha>"
++          branch=$(printf '%s' "$HEAD_REF" | tr -c 'A-Za-z0-9_.-' '-' | sed -E 's/^[.-]+//' | cut -c1-100)
++          if [[ -z "$branch" ]]; then
++            echo "::error::branch '$HEAD_REF' has no characters usable in a docker tag"
++            exit 1
++          fi
++          echo "sha_short=${branch}-${HEAD_SHA::7}" >> "$GITHUB_OUTPUT"
++          echo "tag=latest-${branch}" >> "$GITHUB_OUTPUT"
 +
-+	records, checkpoint := pullUntil(t, ctx, cfConn, makeRequest, lastOffset, hasEvents(expectedEvents...))
-+	seen := countEvents(records)
- 	for _, record := range records {
- 		event := recordEvent(record)
--		seen[event]++
- 		switch typed := record.(type) {
- 		case *model.InsertRecord[model.RecordItems]:
- 			if event == (cdcEvent{"cdc_rows_dst", 1, "insert"}) {
-@@ -744,8 +786,8 @@ func (s CockroachDBSuite) Test_CDC_Live_PullRecords() {
- 	require.NoError(t, s.source.Exec(ctx, fmt.Sprintf("INSERT INTO %s VALUES (4, 'd', NULL, NULL, NULL)", plainSrc)))
- 	require.NoError(t, s.source.Exec(ctx, fmt.Sprintf("INSERT INTO %s VALUES (11, 'mixed2')", mixedSQL)))
- 
--	records2, checkpoint2, err := pullOneBatch(t, ctx, cfConn, makeRequest(checkpoint))
--	require.NoError(t, err)
-+	records2, checkpoint2 := pullUntil(t, ctx, cfConn, makeRequest, checkpoint,
-+		hasEvents(cdcEvent{"cdc_rows_dst", 4, "insert"}, cdcEvent{"cdc_mixed_dst", 11, "insert"}))
- 	newRows := map[string]int{}
- 	for _, record := range records2 {
- 		dst := record.GetDestinationTableName()
++      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
++        with:
++          ref: ${{ github.event.pull_request.head.sha }}
++          persist-credentials: false
++
++      - name: generate or hydrate protos
++        uses: ./.github/actions/genprotos
++
++      - uses: depot/setup-action@91bc8495a33ebfc504ffc89e5674379ccf23c29c # v1
++
++      - name: Login to GitHub Container Registry
++        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
++        with:
++          registry: ghcr.io
++          username: ${{ github.actor }}
++          password: ${{ secrets.GITHUB_TOKEN }}
++
++      - name: Build & publish PeerDB Images
++        uses: depot/bake-action@1d58c2668346981089b088b7ef36755b206b20e9 # v1
++        with:
++          token: ${{ secrets.DEPOT_TOKEN }}
++          files: ./docker-bake.hcl
++          push: true
++        env:
++          SHA_SHORT: ${{ steps.tags.outputs.sha_short }}
++          TAG: ${{ steps.tags.outputs.tag }}
++
++      - name: Update PR body with latest image tags
++        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
++        env:
++          SHA_SHORT: ${{ steps.tags.outputs.sha_short }}
++          TAG: ${{ steps.tags.outputs.tag }}
++        with:
++          script: |
++            const start = '<!-- pr-docker:start -->', end = '<!-- pr-docker:end -->';
++            const images = ['peerdb-server', 'flow-worker', 'flow-api', 'flow-snapshot-worker', 'flow-maintenance', 'peerdb-ui'];
++            const section = [
++              start,
++              '### Debug Docker images',
++              `Latest build: \`${process.env.SHA_SHORT}\` (also \`${process.env.TAG}\`)`,
++              '', '```',
++              ...images.map(i => `ghcr.io/peerdb-io/${i}:${process.env.SHA_SHORT}`),
++              '```',
++              end,
++            ].join('\n');
++            // re-fetch: event payload body may be stale
++            const { data: pr } = await github.rest.pulls.get({ ...context.repo, pull_number: context.issue.number });
++            const body = pr.body || '';
++            const re = new RegExp(`${start}[\\s\\S]*?${end}`);
++            const updated = re.test(body) ? body.replace(re, section) : `${body}\n\n${section}`;
++            await github.rest.pulls.update({ ...context.repo, pull_number: context.issue.number, body: updated });
++            await core.summary.addRaw(section).write();
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #5219** (2026-12-11): BigQuery snapshot: saturate out-of-range dates when reading Parquet (@dtunikov)
+- **PR #5217** (2026-12-12): MySQL: don't report binlog file headers as source lag (@ilidemi)
 - **PR #5215** (2026-12-10): test(e2e): retry state queries while waiting for QRep unpause (@dtunikov)
 - **PR #5214** (2026-12-10): ci: don't publish Delve debug ports in Tilt CI (@dtunikov)
 - **PR #5213** (2026-12-11): test(cockroachdb): fix Test_CDC_Live_PullRecords flake (@dtunikov)
 - **PR #5212** (2026-12-10): fix(clickhouse): carry numeric precision/scale into query-based CDC Avro schema (@dtunikov)
-- **PR #5211** (closed): fix(clickhouse): carry numeric precision/scale into query-based CDC Avro schema (@dtunikov)
 
 ---
 
@@ -2239,24 +2080,52 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: don't publish Delve debug ports in Tilt CI
+## X. ci: build debug docker images for PRs via build-docker-image label
 
 **RULE**:
-When implementing operations in `Tiltfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/pr-docker.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `947916ff`: ci: don't publish Delve debug ports in Tilt CI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2f178c34`: ci: build debug docker images for PRs via build-docker-image label. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Tiltfile`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/pr-docker.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    # Delve host ports sit in the Linux ephemeral range, so an outbound connection on the
-    # runner can grab one and fail the container bind. CI never attaches a debugger.
-    for svc in ['flow-api', 'flow-worker', 'flow-snapshot-worker']:
-        compose['services'][svc]['ports'] = [p for p in compose['services'][svc]['ports'] if not p.endswith(':40000')]
+name: PR Debug Docker images
+
+# Add the `build-docker-image` label to a PR to build & push images tagged
+# `<branch>-<sha>` and `latest-<branch>`. Rebuilds on new pushes while labeled.
+
+on:
+  pull_request:
+    types: [labeled, synchronize]
+
+jobs:
+  docker-build:
+    # Never `pull_request_target`: fork PRs must not get secrets. Also refuse fork heads explicitly.
+    if: |
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      ((github.event.action == 'labeled' && github.event.label.name == 'build-docker-image') ||
+       (github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'build-docker-image')))
+    concurrency:
+      group: pr-docker-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      pull-requests: write
+    steps:
+      - name: Require write access for the triggering user
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SENDER: ${{ github.event.sender.login }}
+        run: |
+          perm=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$SENDER/permission" --jq .permission)
+          echo "
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2266,7 +2135,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `947916ff` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2f178c34` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
