@@ -8233,10 +8233,10 @@
     "repository": "maziyarpanahi/openmed",
     "platform": "github",
     "sourceUrl": "https://github.com/maziyarpanahi/openmed",
-    "sourceVersion": "337ae15b",
+    "sourceVersion": "74fc7807",
     "license": "Apache-2.0",
-    "contentHash": "493786c44faee746eaa693f8989003d0625ecac332dd3f9062a4269390170ca1",
-    "lastHarvestedAt": "2026-12-01T05:56:25.024Z",
+    "contentHash": "347b0d6c0aa6873b2dbab45afdf5abf58aa8a35e2a3e6b2f2540b0e580537300",
+    "lastHarvestedAt": "2026-12-12T23:36:22.416Z",
     "learningId": "learn-github-maziyarpanahi-openmed"
   },
   "bernaferrari-figmatocode": {

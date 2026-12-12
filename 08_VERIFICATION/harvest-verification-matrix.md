@@ -18531,3 +18531,5 @@
 | `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T23:04:44.878Z` | `hf-facebook-grog3d` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-0EEB89B7` [Domain D] | Yes (`2ca39e5e...`) |
 | `CYCLE-20261212-MS1V` | `2026-12-12T23:25:59.299Z` | `sharkdp/bat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`8d6b733d...`) |
 | `CYCLE-20261212-N08W` | `2026-12-12T23:26:09.920Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13768` | Yes (`415ef4eb...`) |
+| `CYCLE-20261212-04UK` | `2026-12-12T23:36:22.412Z` | `maziyarpanahi/openmed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13769` | Yes (`347b0d6c...`) |
+| `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T23:36:52.105Z` | `maziyarpanahi-openmed` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-AC3C0E39` [Domain K] | Yes (`331b4242...`) |

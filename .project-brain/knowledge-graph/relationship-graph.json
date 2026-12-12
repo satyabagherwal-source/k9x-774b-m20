@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-12T23:04:44.874Z",
+  "updated_at": "2026-12-12T23:36:52.102Z",
   "statistics": {
-    "total_nodes": 931,
+    "total_nodes": 932,
     "total_edges": 341,
     "domain_distribution": {
       "D": 486,
       "M": 1,
       "H": 222,
       "J": 28,
-      "K": 79,
+      "K": 80,
       "L": 22,
       "G": 1,
       "F": 57,
@@ -20760,6 +20760,28 @@
       ],
       "created_at": "2026-12-12T23:04:44.874Z",
       "updated_at": "2026-12-12T23:04:44.874Z"
+    },
+    "DOM-K-AC3C0E39": {
+      "id": "DOM-K-AC3C0E39",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "`quickumls>=1.4,<2`: offline-unit 1 test file",
+      "summary": "`user-supplied-resource` -> `offline-unit` (1 test file)",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://maziyarpanahi-openmed/maziyarpanahi-openmed-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "`quickumls`",
+        "author_or_entity": "AI-Builder-Brain Project Learning (maziyarpanahi-openmed)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-12T23:36:52.102Z",
+      "updated_at": "2026-12-12T23:36:52.102Z"
     }
   },
   "edges": [

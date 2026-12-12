@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T23:26:17.470Z",
-  "total_records": 3955,
+  "last_updated": "2026-12-12T23:37:00.235Z",
+  "total_records": 3956,
   "domains": {
     "A": {
       "total": 40,
@@ -3634,7 +3634,7 @@
       ]
     },
     "K": {
-      "total": 311,
+      "total": 312,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3946,7 +3946,8 @@
         "DOM-K-5B819E5C",
         "domain_intelligence-quality-verification-intelligence-sc117-qwen3-8-flash-next-gsq-rco-abliterated-g",
         "domain_intelligence-quality-verification-intelligence-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterate",
-        "DOM-K-2421B851"
+        "DOM-K-2421B851",
+        "DOM-K-AC3C0E39"
       ]
     },
     "L": {
@@ -16746,8 +16747,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "f9a0c147ac934f426164cbed078468d11867481bde54c8020008ba33056ccf74",
-      "created_at": "2026-12-12T23:15:11.650Z"
+      "content_hash": "381d2fb2b4d5cbe9eca077d38edc10619d48f56a899087c9c49e754ff3e99c9b",
+      "created_at": "2026-12-12T23:37:00.235Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -19605,8 +19606,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "f41b031c037aec280b6354cb612e11b2ca0f431f1b81ed9b243142becf5aa224",
-      "created_at": "2026-12-12T23:15:10.336Z"
+      "content_hash": "1c99583791253d554b95aec0bac0cde93fa1edde312735f00b15a5500683738b",
+      "created_at": "2026-12-12T23:36:58.792Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -49308,8 +49309,8 @@
       "title": "Quality & Verification Intelligence: maziyarpanahi/openmed Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-maziyarpanahi-openmed-quality-verification-intelligence-maziyarpanahi-openmed-co.md",
       "repository": "maziyarpanahi/openmed",
-      "content_hash": "aea406b3d00acc35223138f20168f994324181f88c74dd9918d82c583bed3082",
-      "created_at": "2026-12-01T05:56:25.509Z"
+      "content_hash": "4215a14599374f20fb871a8628c8a23dd1eea9ba68d552020fc41ba53ded8936",
+      "created_at": "2026-12-12T23:36:23.021Z"
     },
     "domain_intelligence-quality-verification-intelligence-maziyarpanahi-openmed-learnings-core-invariant": {
       "record_id": "domain_intelligence-quality-verification-intelligence-maziyarpanahi-openmed-learnings-core-invariant",
@@ -49317,8 +49318,8 @@
       "title": "Quality & Verification Intelligence: maziyarpanahi-openmed-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-maziyarpanahi-openmed-learnings-quality-verification-intelligence-maziyarpanahi-.md",
       "repository": "maziyarpanahi-openmed-learnings",
-      "content_hash": "4016732bbebef2beb2d03f72a61180f1097af03c0c7c2125241781d060027433",
-      "created_at": "2026-12-01T05:57:03.803Z"
+      "content_hash": "094413fd074c74e33f49c61be49e45ef7d1f99212ee7e6e2cd4422f93d842642",
+      "created_at": "2026-12-12T23:36:56.238Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openuncensored-inkling-2-mini-uncensored-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openuncensored-inkling-2-mini-uncensored-core-in",
@@ -69833,6 +69834,40 @@
       "repository": "hf-facebook-grog3d-learnings",
       "content_hash": "8baf9cff97b4fdf5775e0feca88c886496b40c2ccfa1b3ca24d8596e5287c95e",
       "created_at": "2026-12-12T23:04:45.343Z"
+    },
+    "DOM-K-AC3C0E39": {
+      "record_id": "DOM-K-AC3C0E39",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "`quickumls>=1.4,<2`: offline-unit 1 test file",
+      "content": "`offline-unit` (1 test file)",
+      "content_hash": "331b42421afab13378eee6bde7407a6550774fa8d62a22d5f78ec0517450d38f",
+      "summary": "`user-supplied-resource` -> `offline-unit` (1 test file)",
+      "provenance": {
+        "source_uri": "project://maziyarpanahi-openmed/maziyarpanahi-openmed-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "`quickumls`",
+        "author_or_entity": "AI-Builder-Brain Project Learning (maziyarpanahi-openmed)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of maziyarpanahi-openmed"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-12T23:36:52.054Z"
     }
   }
 }

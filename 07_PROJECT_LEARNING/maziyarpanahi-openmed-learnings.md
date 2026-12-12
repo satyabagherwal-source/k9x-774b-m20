@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/maziyarpanahi-openmed-learnings.md`  
 > **Source**: github ([https://github.com/maziyarpanahi/openmed](https://github.com/maziyarpanahi/openmed))  
-> **Source Version**: `337ae15b`  
+> **Source Version**: `74fc7807`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T05:56:23.703Z  
+> **Timestamp**: 2026-12-12T23:36:21.023Z  
 > **Learning ID**: `learn-github-maziyarpanahi-openmed`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/maziyarpanahi-openmed-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/maziyarpanahi/openmed](https://github.com/maziyarpanahi/openmed))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T05:56:23.698Z  
+> **Harvest Timestamp**: 2026-12-12T23:36:20.828Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Local-first healthcare AI: clinical NER and HIPAA PII de-identification on hardware you control. 2,200+ medical models, 35 model-backed PII languages, and Python, MLX, Android and browser runtimes. Apache-2.0 SDK.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5868 stars
+- **Stars / Engagement**: 6218 stars
 
 ---
 
@@ -1694,345 +1694,180 @@ if (parentPort) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7475102b` (2026-11-28)
-**Commit Message**: Add the contract-gate fixture registration to the changelog
+### Incident Patch 1: `ab135146` (2026-12-12)
+**Commit Message**: Require Ray 2.57.0 for the optional data integration and isolate its import check
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -152,6 +152,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - Write contract-gate result files from the Android parity tests: a `ContractGateRule` JUnit rule in every Kotlin consumer records per-case outcomes and the digest of the fixture bytes it loaded into a value-free `kotlin.json` when `-PopenmedContractGateResultsDir` is set, the manifest marks the Kotlin reporter active, and the `Contract gate` workflow uploads `contract-gate-result-kotlin` (#5328).
- - Add the web contract-gate reporter: `npm --prefix js/openmedkit-web run contract-gate` checks every web-required parity fixture case against the web package and writes a schema-valid, value-free `web.json`; the `web-results` job uploads it to the gate, which shows the web package's current `offset_contract` failures (no grapheme snapping, UTF-16 offsets) as failed cases with reason codes. The web reporter stays pending, so those failures do not block the gate until the web offset fix tracked in #5825 (#5329).
- - Write contract-gate result files from the OpenMedKit Swift parity tests: a `ContractGateReporter` XCTest helper records the digest of each fixture the tests read and per-case outcomes as value-free case ids and reason codes, `scripts/release/contract_gate_swift.py` runs the Swift consumers and checks `swift.json`, the Swift reporter is active in the manifest, and the `Contract gate` workflow gains a macOS `swift-results` job (#5327).
-+- Register the twelve parity fixtures that v4.1 added (catalog filters, clinical assertion and cues, clinical entity pack, date shift, error codes, identifier validators, model lifecycle and reproducibility hash, receipt verification, SDK config and session lifecycle) with the contract gate, report them from the Python, Swift and Kotlin consumers and the web reporter, and skip directory `README.md` files under the gate roots (#5836).
- 
- ### Changed
+@@ -172,6 +172,8 @@ remains a separate qualification check.
+ - Raise the filelock floor to 4.3.3 in the affected Python extras, universal
+   lock and container builds, and require semver 3.1.3 or later in the Prefect
+   extra to clear the release dependency audit.
++- Require Ray 2.57.0 or later in the optional `ray` extra to address
++  CVE-2026-126195.
+ - Refresh the repository-backed claims and website exception reviews used
+   by the documentation build.
  
 ```
 
----
-
-### Incident Patch 2: `45ce30e9` (2026-11-28)
-**Commit Message**: Note the generated GraphQL span type in the 4.0-to-4.1 guide
-
-OpenMedSpanType keeps its 4.0 fields, keyword-only constructor and
-from_mapping, but it is now built at import time, so the source-level API
-diff reports the class and its members as changed. The release gate requires
-the guide to name each of them.
-
-**File**: `docs/migration/4.0-to-4.1.md` (modified, +12/-0)
+**File**: `docs/integrations/matrix.md` (modified, +2/-2)
 ```diff
-@@ -5,6 +5,18 @@ needs a migration note as it lands. The
- [changelog](https://github.com/maziyarpanahi/openmed/blob/master/CHANGELOG.md#unreleased)
- lists every change since 4.0.
+@@ -69,8 +69,8 @@ constraints, and PHI-free descriptions.
+ | `presidio` | Microsoft Presidio | `presidio-analyzer>=2.2.354,<3` | `local-only` | `offline-unit` (1 test file) | `tests/unit/interop/test_presidio_adapter.py` | [Feature Map](../feature-map.md) |
+ | `pydeid` | pyDeid | `pyDeid>=0.0.1` | `local-only` | `offline-unit` (1 test file) | `tests/unit/interop/test_pydeid_adapter.py` | [Feature Map](../feature-map.md) |
+ | `quickumls` | QuickUMLS | `quickumls>=1.4,<2` | `user-supplied-resource` | `offline-unit` (1 test file) | `tests/unit/interop/test_scispacy_linker_adapter.py` | [Feature Map](../feature-map.md) |
+-| `ray` | Ray Data | `ray[data]>=2.30,<3` | `local-only` | `offline-unit` (1 test file) | `tests/unit/interop/test_ray_data.py` | [Feature Map](../feature-map.md) |
+-| `ray_map_batches` | Ray Data map_batches | `ray[data]>=2.30,<3` | `local-only` | `offline-unit` (1 test file) | `tests/unit/integrations/test_ray_map_batches.py` | [Ray Data map-batches](ray-map-batches.md) |
++| `ray` | Ray Data | `ray[data]>=2.57.0,<3` | `local-only` | `offline-unit` (1 test file) | `tests/unit/interop/test_ray_data.py` | [Feature Map](../feature-map.md) |
++| `ray_map_batches` | Ray Data map_batches | `ray[data]>=2.57.0,<3` | `local-only` | `offline-unit` (1 test file) | `tests/unit/integrations/test_ray_map_batches.py` | [Ray Data map-batches](ray-map-batches.md) |
+ | `remote_function` | Warehouse remote function | `fastapi>=0.110` | `configured-network` | `offline-unit` (1 test file) | `tests/unit/integrations/test_remote_function.py` | [Warehouse Remote-Function Handler](warehouse-remote-function.md) |
+ | `scispacy` | scispaCy UMLS linker | `scispacy>=0.5.4,<1` | `user-supplied-resource` | `offline-unit` (1 test file) | `tests/unit/interop/test_scispacy_linker_adapter.py` | [Feature Map](../feature-map.md) |
+ | `scrubadub` | scrubadub | `scrubadub>=2.0,<3` | `local-only` | `offline-unit` (1 test file) | `tests/unit/interop/test_scrubadub_adapter.py` | [Feature Map](../feature-map.md) |
+```
+
+**File**: `docs/integrations/ray-map-batches.md` (modified, +1/-1)
+```diff
+@@ -8,7 +8,7 @@ pipeline for every batch it processes.
+ Install OpenMed's model dependencies and Ray Data:
  
-+## Python
+ ```bash
+-pip install "openmed[hf]" "ray[data]"
++pip install "openmed[hf,ray]"
+ ```
+ 
+ ## Apply the stage
+```
+
+**File**: `openmed/integrations/ray_map_batches.py` (modified, +1/-1)
+```diff
+@@ -189,7 +189,7 @@ def map_batches_deidentify(
+         from ray.data import ActorPoolStrategy
+     except ImportError as exc:  # pragma: no cover - packaging users
+         raise ImportError(
+-            "Ray Data support requires Ray. Install with `pip install 'ray[data]'`."
++            "Ray Data support requires Ray. Install with `pip install 'openmed[ray]'`."
+         ) from exc
+ 
+     compute = _actor_pool_strategy(ActorPoolStrategy, concurrency)
+```
+
+**File**: `openmed/interop/capabilities.py` (modified, +2/-2)
+```diff
+@@ -811,7 +811,7 @@ def _capability(
+         "Ray Data",
+         "openmed.interop.ray_data",
+         extra="ray",
+-        dependencies=("ray[data]>=2.30,<3",),
++        dependencies=("ray[data]>=2.57.0,<3",),
+         documentation=("docs/feature-map.md",),
+         tests=("tests/unit/interop/test_ray_data.py",),
+         description="Actor-based batch column de-identification for Ray Data.",
+@@ -821,7 +821,7 @@ def _capability(
+         "Ray Data map_batches",
+         "openmed.integrations.ray_map_batches",
+         extra="ray",
+-        dependencies=("ray[data]>=2.30,<3",),
++        dependencies=("ray[data]>=2.57.0,<3",),
+         documentation=("docs/integrations/ray-map-batches.md",),
+         tests=("tests/unit/integrations/test_ray_map_batches.py",),
+         description="Stateful model actors for deterministic Ray batch redaction.",
+```
+
+**File**: `pyproject.toml` (modified, +1/-1)
+```diff
+@@ -402,7 +402,7 @@ ray = [
+   "filelock>=4.3.3",
+   "fsspec>=2026.6.0",
+   "jinja2>=3.1.6",
+-  "ray[data]>=2.30,<3",
++  "ray[data]>=2.57.0,<3",
+ ]
+ 
+ spark = [
+```
+
+**File**: `tests/unit/processing/test_distributed_backend_adapters.py` (modified, +12/-5)
+```diff
+@@ -9,6 +9,7 @@
+ 
+ from __future__ import annotations
+ 
++import subprocess
+ import sys
+ 
+ import pytest
+@@ -33,12 +34,18 @@
+ # ---------------------------------------------------------------------------
+ 
+ 
+-def test_importing_processing_imports_neither_backend():
+-    """The headline acceptance criterion for this change."""
++def test_importing_processing_imports_neither_backend() -> None:
++    """Check a fresh import even when earlier integration tests used Ray or Spark."""
+ 
+-    assert "openmed.processing" in sys.modules
+-    for module in ("ray", "pyspark", "py4j"):
+-        assert module not in sys.modules
++    script = """
++import sys
++from openmed.processing import RayShardExecutor, SparkShardExecutor
 +
-+### GraphQL span type
-+
-+`openmed.service.graphql_schema.OpenMedSpanType` is now built from the
-+canonical span schema when the module loads, so its fields cannot drift from
-+`span.schema.json`. The GraphQL type is still named `OpenMedSpan`, and the
-+Python class keeps the 4.0 fields, keyword-only constructor and `from_mapping`.
-+No migration is needed. Tools that read the source without importing it no
-+longer see a class statement, so they report the class and these members as
-+changed: `openmed.service.graphql_schema.OpenMedSpanType.action`, `openmed.service.graphql_schema.OpenMedSpanType.canonical_label`, `openmed.service.graphql_schema.OpenMedSpanType.detector`, `openmed.service.graphql_schema.OpenMedSpanType.doc_id`, `openmed.service.graphql_schema.OpenMedSpanType.end`, `openmed.service.graphql_schema.OpenMedSpanType.entity_type`, `openmed.service.graphql_schema.OpenMedSpanType.evidence`, `openmed.service.graphql_schema.OpenMedSpanType.from_mapping`, `openmed.service.graphql_schema.OpenMedSpanType.label`, `openmed.service.graphql_schema.OpenMedSpanType.metadata`, `openmed.service.graphql_schema.OpenMedSpanType.policy_label`, `openmed.service.graphql_schema.OpenMedSpanType.regulatory_tags`, `openmed.service.graphql_schema.OpenMedSpanType.replacement`, `openmed.service.graphql_schema.OpenMedSpanType.reversible_id`, `openmed.service.graphql_schema.OpenMedSpanType.schema_version`, `openmed.service.graphql_schema.OpenMedSpanType.score`, `openmed.service.graphql_schema.OpenMedSpanType.section`, `openmed.service.graphql_schema.OpenMedSpanType.start`, `openmed.service.graphql_schema.OpenMedSpanType.text`, `openmed.service.graphql_schema.OpenMedSpanType.text_hash`.
-+
- ## OpenMedKit for Android
++assert "openmed.processing" in sys.modules
++for module in ("ray", "pyspark", "py4j"):
++    assert module not in sys.modules, module
++"""
++    subprocess.run([sys.executable, "-c", script], check=True)
  
- OpenMedKit Android commits its public API baseline at
+ 
+ def test_ray_executor_raises_an_actionable_error_without_ray(monkeypatch):
 ```
 
----
-
-### Incident Patch 3: `e2f7edcb` (2026-11-28)
-**Commit Message**: Register the v4.1 parity fixtures with the contract gate
-
-Adds manifest entries for the twelve parity fixtures that v4.1 changes added,
-with case groups and a required or justified not_applicable cell per runtime,
-and skips directory README.md files under the gate roots. The Python
-consumers map onto the case ids as they are.
-
-**File**: `docs/contract-gate.md` (modified, +1/-1)
+**File**: `uv.lock` (modified, +16/-16)
 ```diff
-@@ -156,7 +156,7 @@ python scripts/release/contract_gate.py refresh
- example `digest_mismatch fixture=offset_contract
- path=tests/fixtures/parity/offset_contract.json` or `unlisted_file
- path=tests/fixtures/parity/new_vectors.json`. Hidden files such as `.DS_Store`
--are ignored.
-+and directory `README.md` files, which document the fixtures, are ignored.
+@@ -18534,7 +18534,7 @@ requires-dist = [
+     { name = "pyyaml", specifier = ">=6.0" },
+     { name = "quickumls", marker = "extra == 'quickumls'", specifier = ">=1.4,<2" },
+     { name = "rapidfuzz", marker = "extra == 'grounding'", specifier = ">=3.9,<4" },
+-    { name = "ray", extras = ["data"], marker = "extra == 'ray'", specifier = ">=2.30,<3" },
++    { name = "ray", extras = ["data"], marker = "extra == 'ray'", specifier = ">=2.57.0,<3" },
+     { name = "rich", marker = "extra == 'cli'", specifier = ">=13.0" },
+     { name = "rich", marker = "extra == 'dev'", specifier = ">=13.0" },
+     { name = "ruff", marker = "extra == 'dev'", specifier = "==0.15.22" },
+@@ -25607,7 +25607,7 @@ wheels = [
  
- `run-python` runs every declared Python consumer once in a pytest subprocess
- and maps the outcomes onto case ids. A test whose parameter id equals a case's
-```
-
-**File**: `scripts/release/contract_gate.py` (modified, +5/-0)
-```diff
-@@ -113,6 +113,8 @@
- _CELL_KEYS = frozenset({"status", "consumers", "reason"})
- _FILE_KEYS = frozenset({"path", "sha256"})
- _GROUP_KEYS = frozenset({"key", "id_field"})
-+# Documentation files under a root that the manifest does not list.
-+README_NAME = "README.md"
- 
- 
- class ContractGateError(ValueError):
-@@ -1576,6 +1578,9 @@ def _files_under_roots(root: Path, roots: Sequence[str]) -> set[str]:
-                 continue
-             if "__pycache__" in relative.parts or not candidate.is_file():
-                 continue
-+            # A directory README documents the fixtures; it is not one.
-+            if candidate.name == README_NAME:
-+                continue
-             files.add(relative.as_posix())
-     return files
- 
-```
-
-**File**: `tests/fixtures/parity/contract_gate.json` (modified, +486/-0)
-```diff
-@@ -31,6 +31,214 @@
-     }
-   },
-   "fixtures": [
-+    {
-+      "id": "catalog_filters_v1",
-+      "path": "tests/fixtures/parity/catalog_filters_v1.json",
-+      "sha256": "f1d8cf5681189aac698e0af10f5b53a4d772030315f3bbb32b61a8f4d8dfd2b5",
-+      "version": 1,
-+      "case_groups": [
-+        {
-+          "key": "cases",
-+          "id_field": "id"
-+        },
-+        {
-+          "key": "lookups"
-+        }
-+      ],
-+      "companions": [],
-+      "runtimes": {
-+        "python": {
-+          "status": "required",
-+          "consumers": [
-+            "tests/unit/parity/test_catalog_filter_vectors.py"
-+          ]
-+        },
-+        "swift": {
-+          "status": "required",
-+          "consumers": [
-+            "swift/OpenMedKit/Tests/OpenMedKitTests/OpenMedModelCatalogTests.swift"
-+          ]
-+        },
-+        "kotlin": {
-+          "status": "required",
-+          "consumers": [
-+            "android/openmedkit/src/test/kotlin/com/openmed/openmedkit/parity/CatalogFilterParityTest.kt"
-+          ]
-+        },
-+        "web": {
-+          "status": "required",
-+          "consumers": [
-+            "tests/web/test_contract_gate.spec.ts"
-+          ]
-+        }
-+      }
-+    },
-+    {
-+      "id": "clinical_assertion_v1",
-+      "path": "tests/fixtures/parity/clinical_assertion_v1.json",
-+      "sha256": "078607e4cdf1744c3f4d2533b61a937f2082bb3a6d3351e992d04f351f654fe5",
-+      "version": 1,
-+      "case_groups": [
-+        {
-+          "key": "cases",
-+          "id_field": "id"
-+        }
-+      ],
-+      "companions": [],
-+      "runtimes": {
-+        "python": {
-+          "status": "required",
-+          "consumers": [
-+            "tests/unit/clinical/test_clinical_assertion_vectors.py"
-+          ]
-+        },
-+        "swift": {
-+          "status": "required",
-+          "consumers": [
-+            "swift/OpenMedKit/Tests/OpenMedKitTests/ClinicalAssertionParityTests.swift"
-+          ]
-+        },
-+        "kotlin": {
-+          "status": "required",
-+          "consumers": [
-+            "android/openmedkit/src/test/kotlin/com/openmed/openmedkit/parity/ClinicalAssertionParityTest.kt"
-+          ]
-+        },
-+        "web": {
-+          "status": "not_applicable",
-+          "reason": "The web package has no clinical assertion (ConText) implementation."
-+        }
-+      }
-+    },
-+    {
-+      "id": "clinical_entity_pack_v1",
-+      "path": "tests/fixtures/parity/clinical_entity_pack_v1.json",
-+      "sha256": "4db364f909dd894e2bda43fc6b38aa0b556b1e6853b8b3584b03a7b6cfaf41be",
-+      "version": 1,
-+      "case_groups": [
-+        {
-+          "key": "cases",
-+          "id_field": "id"
-+        }
-+      ],
-+      "companions": [],
-+      "runtimes": {
-+        "python": {
-+          "status": "required",
-+          "consumers": [
-+            "tests/unit/parity/test_clinical_entity_pack_vectors.py"
-+          ]
-+        },
-+        "swift": {
-+          "status": "not_applicable",
-+          "reason": "The Swift clinical entity pack runs only on MLX models and has no fake-backend parity harness in v4.1."
-+        },
-+        "kotlin": {
-+          "status": "required",
-+          "consumers": [
-+            "android/openmedkit/src/test/kotlin/com/openmed/openmedkit/packs/ClinicalEntityPackTest.kt"
-+          ]
-+        },
-+        "web": {
-+          "status": "not_applicable",
-+          "reason": "The web package has no clinical entity pack."
-+        }
-+      }
-+    },
-+    {
-+      "id": "context_cues_en_v1",
-+      "path": "tests/fixtures/parity/context_cues_en_v1.json",
-+      "sha256": "d89fba60716e6e57f28d04ed410401535fee1745193c5b68727a520fc43d0642",
-+      "version": 1,
-+      "case_groups": [
-+        {
-+          "key": "lexicon",
-+          "id_field": "id"
-+        },
-+        {
-+          "key": "experiencer",
-+          "id_field": "id"
-+        }
-+      ],
-+      "companions": [],
-+      "runtimes": {
-+        "python": {
-+          "status": "required",
-+          "consumers": [
-+            "tests/unit/clinical/test_clinical_assertion_vectors.py",
-+            "tests/unit/clinical/test_swift_context_cue_resource.py"
-+          ]
-+        },
-+        "swift": {
-+          "status": "required",
-+          "consumers": [
-+            "swift/OpenMedKit/Tests/OpenMedKitTests/ClinicalAssertionParityTests.swift"
-+          ]
-+        },
-+        "kotlin": {
-+          "status": "required",
-+          "consumers": [
-+            "android/openmedkit/src/test/kotlin/com/openmed/openmedkit/parity/ClinicalAssertionParityTest.kt"
-+          ]
-+        },
-+        "web": {
-+          "status": "not_applicable",
-+          "reason": "The web package has no clinical assertion (ConText) implementation."
-+        }
-+      }
-+    },
-+    {
-+      "id": "date_shift_v1",
-+      "path": "tests/fixtures/parity/date_shift_v1.json",
-+      "sha256": "10cba3879707ebd05bafe32120f6184fb67dee5dc4d93360986f2c8f3feeae1a",
-+      "version": 1,
-+      "case_groups": [
-+        {
-+          "key": 
-```
-
-**File**: `tests/unit/release/test_contract_gate.py` (modified, +16/-7)
-```diff
-@@ -238,6 +238,7 @@ def test_manifest_lists_every_file_under_both_parity_roots() -> None:
-         for path in base.rglob("*")
-         if path.is_file()
-         and not path.name.startswith(".")
-+        and path.name != gate.README_NAME
-         and "__pycache__" not in path.parts
-     }
- 
-@@ -309,11 +310,15 @@ def test_synthetic_manifest_verifies(mini_repo: Path) -> None:
- def test_unlisted_file_fails_verify(mini_repo: Path) -> None:
-     _write_json(mini_repo / "fx" / "nested" / "gamma.json", {"version": 1})
-     (mini_repo / "fx" / ".DS_Store").write_bytes(b"\0")
-+    (mini_repo / "fx" / "README.md").write_text("# Fixtures\n", "utf-8")
-+    (mini_repo / "fx" / "nested" / "README.txt").write_text("notes\n", "utf-8")
- 
-     findings = gate.verify(mini_repo, MINI_MANIFEST)
- 
-+    # Only a file named exactly README.md is documentation the gate skips.
-     assert [(f.code, f.path) for f in findings] == [
--        ("unlisted_file", "fx/nested/gamma.json")
-+        ("unlisted_file", "fx/nested/README.txt"),
-+        ("unlisted_file", "fx/nested/gamma.json"),
-     ]
- 
- 
-@@ -1238,8 +1243,12 @@ def test_committed_web_results_are_shown_but_do_not_block_while_pending(
-     # The web package fails offset_contract cases until the web offset fix in
-     # #5825, so its reporter stays pending: the gate evaluates and shows the
-     # uploaded web result, but neither its failures nor its absence block.
--    python = tmp_path / "python.json"
--    _write_json(python, _passing_result(ROOT, "python", gate.DEFAULT_MANIFEST))
-+    active = []
-+    for runtime, declaration in gate.load_manifest().runtimes.items():
-+        if declaration.reporter == gate.REPORTER_ACTIVE:
-+            path = tmp_path / f"{runtime}.json"
-+            _write_json(path, _passing_result(ROOT, runtime, gate.DEFAULT_MANIFEST))
-+            active.append(path)
-     web_result = _passing_result(ROOT, "web", gate.DEFAULT_MANIFEST)
-     offsets = next(
-         item
-@@ -1256,7 +1265,7 @@ def test_committed_web_results_are_shown_but_do_not_block_while_pending(
-     web = tmp_path / "web.json"
-     _write_json(web, web_result)
- 
--    report = gate.aggregate(results=[python, web])
-+    report = gate.aggregate(results=[*active, web])
-     cell = _cell(report, "offset_contract", "web")
- 
-     assert report.passed
-@@ -1268,9 +1277,9 @@ def test_committed_web_results_are_shown_but_do_not_block_while_pending(
-     )
-     assert _cell(report, "kit_parity_vectors", "web").state == "passed"
-     assert "| `offset_contract` | web | failed | no |" in report.to_markdown()
--    python_only = gate.aggregate(results=[python])
--    assert python_only.passed
--    assert {cell.state for cell in python_only.cells if cell.runtime == "web"} == {
-+    active_only = gate.aggregate(results=active)
-+    assert active_only.passed
-+    assert {cell.state for cell in active_only.cells if cell.runtime == "web"} == {
-         "pending",
-         "not_applicable",
-     }
+ [[package]]
+ name = "ray"
+-version = "2.56.1"
++version = "2.57.0"
+ source = { registry = "https://pypi.org/simple" }
+ dependencies = [
+     { name = "click" },
+@@ -25620,20 +25620,20 @@ dependencies = [
+     { name = "requests" },
+ ]
+ wheels = [
+-    { url = "https://files.pythonhosted.org/packages/60/61/4374f94492dd5927f30bb0f4c2ef8419faefbd85636b7d991f83056d2c02/ray-2.56.1-cp311-cp311-macosx_12_0_arm64.whl", hash = "sha256:5eebd776cd461edebc5874d2dfba3005147b6b45645d8a16a6549311c5efffea", size = 66356353, upload-time = "2026-07-17T21:28:19.148Z" },
+-    { url = "https://files.pythonhosted.org/packages/79/3c/787e104f7b167e99e8283fac59b37938999ce44cd7312aab7e327bbec071/ray-2.56.1-cp311-cp311-manylinux2014_aarch64.whl", hash = "sha256:4df45f33cc176b11c69191efdcfb4aceaeea22fecfa784f6485b6504ef8c8b26", size = 73301425, upload-time = "2026-07-17T21:28:24.269Z" },
+-    { url = "https://files.pythonhosted.org/packages/6e/bd/4a704cfe4321d732c363093bb03798b027982f3828495b27bfbbb86c0fc5/ray-2.56.1-cp311-cp311-manylinux2014_x86_64.whl", hash = "sha256:e7003a47a42ef2ad33ec0b34dc5b6afb03f63fe59465e6f4c8f6d05492d9e4a6", size = 74145394, upload-time = "2026-07-17T21:28:29.532Z" },
+-    { url = "https://files.pythonhosted.org/packages/e3/7b/6d61abe6d7b6ef1a4846bcf5eb381d6c8c4ffe827cd583f72fa9a64cd772/ray-2.56.1-cp311-cp311-win_amd64.whl", hash = "sha256:c102fb09e82c2e10828d5c21cfb744e27bca690b287c7d0a77d0d883c0c86907", size = 28392678, upload-time = "2026-07-17T21:28:34.279Z" },
+-    { url = "https://files.pythonhosted.org/packages/50/d9/a17feef16a123f5d32d4c5fa7de853c59ba702f8404cf452a7ce20faca13/ray-2.56.1-cp312-cp312-macosx_12_0_arm64.whl", hash = "sha256:44bc0000c5bfad85b2ff6e0ef91e95f901d1a2d2fdd72f94f08a046eb494cd61", size = 66346989, upload-time = "2026-07-17T21:28:39.4Z" },
+-    { url = "https://files.pythonhosted.org/packages/05/19/c3b1bcccd09decaf2a2e3370041ae67070bb1a8638f2665d36edfbb0261d/ray-2.56.1-cp312-cp312-manylinux2014_aarch64.whl", hash = "sha256:8fdd6b096215906cf1f9acdc7898c9d6140606f2d27245778b8385a9f19e6cb0", size = 73319289, upload-time = "2026-07-17T21:28:44.502Z" },
+-    { url = "https://files.pythonhosted.org/packages/d2/7f/577a61bf2c8eff26e942afe53a6b03f4dbf5b4f233b832c228417d0c954e/ray-2.56.1-cp312-cp312-manylinux2014_x86_64.whl", hash = "sha256:e5d3173696831134c76bd09451dfe95c32d72c271253b0d6b09d2df9994aa660", size = 74194147, upload-time = "2026-07-17T21:28:50.567Z" },
+-    { url = "https://files.pythonhosted.org/packages/00/e9/0fd1223597f9ca98ec496ec726043918a5301547789b1be95a635ec82649/ray-2.56.1-cp312-cp312-win_amd64.whl", hash = "sha256:8052573ee5ef8c4fdd7aeb6a257c80542e69c48f3f6d117101f95c970ffdc7e2", size = 28373294, upload-time = "2026-07-17T21:28:55.122Z" },
+-    { url = "https://files.pythonhosted.org/packages/dd/58/fab4cf69ec9be22210a6634f9310acf0b40c1c5a0f65d380f8cd11aa661e/ray-2.56.1-cp313-cp313-macosx_12_0_arm64.whl", hash = "sha256:93dedab658334af81877b6ed840c4e5f85e2e0b1b3641b20eaaee37cad835cc6", size = 66291122, upload-time = "2026-07-17T21:28:59.906Z" },
+-    { url = "https://files.pythonhosted.org/packages/68/9b/622d4f77fc65e9e2ee1a9d2480a1bde4b244edf65eda1f0c488dc8818e57/ray-2.56.1-cp313-cp313-manylinux2014_aarch64.whl", hash = "sha256:7fdc47de4e230f0db7c6c668a9e161f864dac548bd32230986e0b0c36e386eb5", size = 73253432, upload-time = "2026-07-17T21:29:05.445Z" },
+-    { url = "https://files.pythonhosted.org/packages/43/ab/649395a3b286c4be86cfe4e8072a746f4d6b6dc68d78396f462d8b94795e/ray-2.56.1-cp313-cp313-manylinux2014_x86_64.whl", hash = "sha256:81f2db202cc31bc3f5c4acf9ef154d10f1f39ece602d9d2d3108875c49bf01c3", size = 74131273, upload-time = "2026-07-17T21:29:10.547Z" },
+-    { url = "https://files.pythonhosted.org/packages/d9/71/e921682f4027459f261a8db2a56a25760458e12c95359f1ce56d525a28d3/ray-2.56.1-cp314-cp314-macosx_12_0_arm64.whl", hash = "sha256:76f6268a669c1d9910f1d7b73903de3ede9850ed94d3e28318d495559bd37d0e", size = 66300044, upload-time = "2026-07-17T21:29:15.61Z" },
+-    { url = "https://files.pythonhosted.org/packages/ed/94/066849822fdd1c7a9221f3e2f9130e2a5eda83f47efc685211fb178b5a58/ray-2.56.1-cp314-cp314-manylinux2014_aarch64.whl", hash = "sha256:ea372c7f95b14f1f76f0bdd2abc9602c56e88bc30699d2228f78133e7749b2f1", size = 73243912, upload-time = "2026-07-17T21:29:20.98Z
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5914** (2026-12-12): Prepare the OpenMed v4.1.0 SDK release (@maziyarpanahi)
+- **PR #5841** (closed): Bump the python-dependencies group across 1 directory with 13 updates (@dependabot[bot])
 - **PR #5839** (2026-11-29): Integrate the v4.1 contract gate (@maziyarpanahi)
 - **PR #5837** (2026-11-29): Integrate the v4.1 pull requests (@maziyarpanahi)
 - **PR #5823** (2026-11-27): Fix Windows webhook lock initialization under contention (@maziyarpanahi)
 - **PR #5822** (2026-11-27): Authenticate ephemeral service load tests (@maziyarpanahi)
-- **PR #5821** (2026-11-26): Fix Windows failures in the full regression suite (@maziyarpanahi)
-- **PR #5820** (2026-11-26): Prepare OpenMed v4.0.0 release candidate (@maziyarpanahi)
 
 ---
 
@@ -2052,13 +1887,13 @@ consumers map onto the case ids as they are.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add the contract-gate fixture registration to the changelog
+## X. Require Ray 2.57.0 for the optional data integration and isolate its import chec
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in maziyarpanahi/openmed. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7475102b`: Add the contract-gate fixture registration to the changelog. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ab135146`: Require Ray 2.57.0 for the optional data integration and isolate its import check. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2066,7 +1901,8 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- Register the twelve parity fixtures that v4.1 added (catalog filters, clinical assertion and cues, clinical entity pack, date shift, error codes, identifier validators, model lifecycle and reproducibility hash, receipt verification, SDK config and session lifecycle) with the contract gate, report them from the Python, Swift and Kotlin consumers and the web reporter, and skip directory `README.md` files under the gate roots (#5836).
+- Require Ray 2.57.0 or later in the optional `ray` extra to address
+  CVE-2026-126195.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2076,4 +1912,4 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7475102b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ab135146` are properly handled with clean fallback behavior.

@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T23:26:13.594Z",
-    "lastVerified": "2026-12-12T23:26:13.594Z",
+    "lastChecked": "2026-12-12T23:36:26.196Z",
+    "lastVerified": "2026-12-12T23:36:26.196Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -196,9 +196,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-12T22:54:28.105Z",
+    "lastChecked": "2026-12-12T23:36:26.147Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-12T22:54:28.105Z"
+    "lastVerified": "2026-12-12T23:36:26.147Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -979,9 +979,9 @@
   "sharkdp-fd": {
     "name": "fd",
     "officialUrl": "https://github.com/sharkdp/fd",
-    "lastChecked": "2026-12-11T15:14:04.062Z",
+    "lastChecked": "2026-12-12T23:36:11.081Z",
     "revisionIdentifier": "5c8c8050",
-    "lastVerified": "2026-12-11T15:14:04.062Z"
+    "lastVerified": "2026-12-12T23:36:11.081Z"
   },
   "hf-xingchen-agi-teleocr": {
     "name": "XingChen-AGI/TeleOCR",
@@ -2001,9 +2001,9 @@
   "mitmproxy-mitmproxy": {
     "name": "mitmproxy",
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
-    "lastChecked": "2026-12-12T17:57:38.090Z",
+    "lastChecked": "2026-12-12T23:36:21.114Z",
     "revisionIdentifier": "ea511942",
-    "lastVerified": "2026-12-12T17:57:38.090Z"
+    "lastVerified": "2026-12-12T23:36:21.114Z"
   },
   "databendlabs-databend": {
     "name": "databendlabs/databend",
@@ -3467,9 +3467,9 @@
   "parthsarthi03-raptor": {
     "name": "raptor",
     "officialUrl": "https://github.com/parthsarthi03/raptor",
-    "lastChecked": "2026-12-11T22:48:45.571Z",
+    "lastChecked": "2026-12-12T23:36:23.739Z",
     "revisionIdentifier": "7da1d48a",
-    "lastVerified": "2026-12-11T22:48:45.571Z"
+    "lastVerified": "2026-12-12T23:36:23.739Z"
   },
   "svenstaro-miniserve": {
     "name": "miniserve",
@@ -3991,12 +3991,12 @@
     "lastVerified": "2026-12-12T00:46:58.944Z"
   },
   "zarf-dev-zarf": {
-    "name": "zarf-dev/zarf",
+    "name": "zarf",
     "officialUrl": "https://github.com/zarf-dev/zarf",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-12T00:47:07.129Z",
-    "lastVerified": "2026-12-12T00:47:07.129Z",
+    "lastChecked": "2026-12-12T23:36:18.665Z",
+    "lastVerified": "2026-12-12T23:36:18.665Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zarf-dev-zarf",
@@ -4005,7 +4005,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "65dafcf6"
   },
   "trailbaseio-trailbase": {
     "name": "trailbase",
@@ -9028,5 +9029,29 @@
     "lastChecked": "2026-12-12T23:25:58.369Z",
     "revisionIdentifier": "d8192c12",
     "lastVerified": "2026-12-12T23:25:58.369Z"
+  },
+  "iaincollins-structured-data-testing-tool": {
+    "name": "structured-data-testing-tool",
+    "officialUrl": "https://github.com/iaincollins/structured-data-testing-tool",
+    "lastChecked": "2026-12-12T23:36:13.497Z",
+    "revisionIdentifier": "8300079044",
+    "lastVerified": "2026-12-12T23:36:13.497Z"
+  },
+  "maziyarpanahi-openmed": {
+    "name": "maziyarpanahi/openmed",
+    "officialUrl": "https://github.com/maziyarpanahi/openmed",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-12T23:36:20.828Z",
+    "lastVerified": "2026-12-12T23:36:20.828Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-maziyarpanahi-openmed",
+    "contentHash": "347b0d6c0aa6873b2dbab45afdf5abf58aa8a35e2a3e6b2f2540b0e580537300",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }
