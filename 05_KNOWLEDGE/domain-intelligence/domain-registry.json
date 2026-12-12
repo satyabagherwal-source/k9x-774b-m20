@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T20:34:11.564Z",
-  "total_records": 3940,
+  "last_updated": "2026-12-12T20:45:35.241Z",
+  "total_records": 3942,
   "domains": {
     "A": {
       "total": 40,
@@ -3299,7 +3299,7 @@
       ]
     },
     "I": {
-      "total": 233,
+      "total": 235,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3533,7 +3533,9 @@
         "domain_intelligence-content-information-intelligence-nexting-ai-nexting-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-milvus-io-milvus-core-invariants",
         "domain_intelligence-content-information-intelligence-milvus-io-milvus-learnings-core-invariants",
-        "domain_intelligence-content-information-intelligence-dosco-graphjin-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-dosco-graphjin-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-maatify-php-seo-core-invariants",
+        "domain_intelligence-content-information-intelligence-maatify-seo-learnings-core-invariants"
       ]
     },
     "J": {
@@ -16731,8 +16733,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "daf87898cb57887c5187eed4195f30c52a71380aaa5599a40cd932849b3ec625",
-      "created_at": "2026-12-12T20:34:11.564Z"
+      "content_hash": "a7a2896fa7a0a550d5b6d9424d9504a2ddeab904931bd9c8858a65bfcfe51646",
+      "created_at": "2026-12-12T20:45:35.241Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -19590,8 +19592,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "4374e3ab4f90d42275737b0cb3f7f9ed46fb706adaf919d55e92ac437b82cffc",
-      "created_at": "2026-12-12T20:34:10.249Z"
+      "content_hash": "fc449f1f9ce2d8d80695d116ff7a821306a8ae4216433a8453f817d04515b687",
+      "created_at": "2026-12-12T20:45:33.733Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -69584,6 +69586,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-12T20:09:55.489Z"
+    },
+    "domain_intelligence-content-information-intelligence-maatify-php-seo-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-maatify-php-seo-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: Maatify/php-seo Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-maatify-seo-content-information-intelligence-maatify-php-seo-core-invariants.md",
+      "repository": "Maatify/php-seo",
+      "content_hash": "9db7b83ba9184f76bd58292acaaae0c44279931d7a1296f1e7c0e7c33811cf90",
+      "created_at": "2026-12-12T20:45:23.742Z"
+    },
+    "domain_intelligence-content-information-intelligence-maatify-seo-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-maatify-seo-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: maatify-seo-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-maatify-seo-learnings-content-information-intelligence-maatify-seo-learnings-cor.md",
+      "repository": "maatify-seo-learnings",
+      "content_hash": "bf16e1a6742e8770825537511adb8fa307fda05d5c827fe127bb57fe367eceff",
+      "created_at": "2026-12-12T20:45:31.058Z"
     }
   }
 }

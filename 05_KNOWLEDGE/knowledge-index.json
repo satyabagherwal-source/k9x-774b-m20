@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T20:34:11.855Z",
-  "total_verified_learnings": 9300,
+  "last_updated": "2026-12-12T20:45:35.539Z",
+  "total_verified_learnings": 9301,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34798,
+  "total_items": 34806,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -234934,9 +234934,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "daf87898cb57887c5187eed4195f30c52a71380aaa5599a40cd932849b3ec625",
+      "content_hash": "a7a2896fa7a0a550d5b6d9424d9504a2ddeab904931bd9c8858a65bfcfe51646",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T20:34:11.564Z"
+      "persisted_at": "2026-12-12T20:45:35.241Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -234946,9 +234946,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "77d6b9807d905c833270e22afa9072da74e94d3586cdd7560fd4c40550d2e2fe",
+      "content_hash": "3359a17f0046c556c0e92a106f820c0cdc7697c655e0edf88d96bcdef44c81a4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T20:34:11.855Z"
+      "persisted_at": "2026-12-12T20:45:35.539Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -246968,9 +246968,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "4374e3ab4f90d42275737b0cb3f7f9ed46fb706adaf919d55e92ac437b82cffc",
+      "content_hash": "fc449f1f9ce2d8d80695d116ff7a821306a8ae4216433a8453f817d04515b687",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T20:34:10.249Z"
+      "persisted_at": "2026-12-12T20:45:33.733Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -454013,13 +454013,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-HUBR-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WHSF-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "fd8841f340653d6518cbfbb0196e7d77e1d2d5365aebf72bf1d630ab626c1a22",
+      "content_hash": "b66ecd79b625cc2ad613ec16528a4e5e6d5f82ebd35f29a7a921253d0d2294e0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T20:34:11.272Z"
+      "persisted_at": "2026-12-12T20:45:34.863Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -485981,6 +485981,125 @@
       "content_hash": "0573652743088fce9209bd71bbb942833cc5c78176c05102c759ef8baa86d134",
       "domain_letter": "H",
       "persisted_at": "2026-12-12T20:34:07.463Z"
+    },
+    "learn-github-maatify-php-seo": {
+      "learning_id": "learn-github-maatify-php-seo",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "Maatify/php-seo",
+      "repository": "Maatify/php-seo",
+      "slug": "maatify-seo",
+      "platform": "github",
+      "source_url": "https://github.com/Maatify/seo",
+      "source_version": "d6bdb5f5",
+      "content_hash": "ba1f899c584a3e951100b954b21fc1c7dce30b083e6ea16d906ace8e23086440",
+      "dossier_path": "07_PROJECT_LEARNING/maatify-seo-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/maatify-seo-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 13755,
+          "title": "use the approved Maatify logo block in the README",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-12T20:45:22.452Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-13755": {
+      "learning_id": "rule-13755",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13755,
+      "title": "use the approved Maatify logo block in the README",
+      "source_url": "https://github.com/Maatify/seo",
+      "source_version": "d6bdb5f5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T20:45:22.452Z"
+    },
+    "candidate_directive-use-the-approved-maatify-logo-block-in-the-readme": {
+      "item_id": "candidate_directive-use-the-approved-maatify-logo-block-in-the-readme",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W8UJ-use-the-approved-maatify-logo-block-in-the-readme.md",
+      "title": "use the approved Maatify logo block in the README",
+      "repository": "Maatify/php-seo",
+      "source_version": "d6bdb5f5",
+      "content_hash": "4fba396fa739bca22763baddae84af6698636b2a2369bf6797f5253bf363350e",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-12T20:45:23.276Z"
+    },
+    "domain_intelligence-content-information-intelligence-maatify-php-seo-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-maatify-php-seo-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-maatify-seo-content-information-intelligence-maatify-php-seo-core-invariants.md",
+      "title": "Content & Information Intelligence: Maatify/php-seo Core Invariants",
+      "repository": "Maatify/php-seo",
+      "source_version": "d6bdb5f5",
+      "content_hash": "9db7b83ba9184f76bd58292acaaae0c44279931d7a1296f1e7c0e7c33811cf90",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-12T20:45:23.742Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-maatify-php-seo": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-maatify-php-seo",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/maatify-seo-verification-protocol-empirical-defect-shield-for-maatify-php-seo.md",
+      "title": "Verification Protocol: Empirical Defect Shield for Maatify/php-seo",
+      "repository": "Maatify/php-seo",
+      "source_version": "d6bdb5f5",
+      "content_hash": "a3477099535ca2a33334b52221e2f6b619366bed9079b6af0d4c59afc36672ef",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T20:45:24.033Z"
+    },
+    "candidate_directive-docs-use-the-approved-maatify-logo-block-in-the-readme": {
+      "item_id": "candidate_directive-docs-use-the-approved-maatify-logo-block-in-the-readme",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WEJ7-docs-use-the-approved-maatify-logo-block-in-the-readme.md",
+      "title": "docs: use the approved Maatify logo block in the README",
+      "repository": "maatify-seo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a692c39e706615eaa91d4443289f4d47b6047cd5fda99346d8015b2956046007",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-12T20:45:30.644Z"
+    },
+    "domain_intelligence-content-information-intelligence-maatify-seo-learnings-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-maatify-seo-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-maatify-seo-learnings-content-information-intelligence-maatify-seo-learnings-cor.md",
+      "title": "Content & Information Intelligence: maatify-seo-learnings Core Invariants",
+      "repository": "maatify-seo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bf16e1a6742e8770825537511adb8fa307fda05d5c827fe127bb57fe367eceff",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-12T20:45:31.058Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-maatify-seo-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-maatify-seo-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/maatify-seo-learnings-verification-protocol-empirical-defect-shield-for-maatify-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for maatify-seo-learnings",
+      "repository": "maatify-seo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4ba0a93e744ea69a1ede8313d0cd10ef2cbcc85ce2dd0e3230b9c16a63ce5b0b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T20:45:31.355Z"
     }
   },
   "ai-builder-brain": {

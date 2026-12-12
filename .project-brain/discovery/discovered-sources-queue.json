@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-12T20:22:56.972Z",
+  "updated_at": "2026-12-12T20:45:30.181Z",
   "stats": {
-    "total_discovered": 17656,
-    "approved_pending_harvest": 16790,
+    "total_discovered": 17663,
+    "approved_pending_harvest": 16797,
     "harvested_count": 0,
     "rejected_count": 866,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16745,
+      "COMMUNITY_AND_EXPERT": 16752,
       "OFFICIAL_DOCUMENTATION": 523,
       "STANDARDS_AND_SPECIFICATIONS": 217,
       "ENGINEERING_BLOGS": 9,
@@ -382400,6 +382400,160 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
         "fileName": "indexable-inc-blaze-learnings.md"
+      }
+    },
+    "SRC-90A1AF20A76F": {
+      "id": "SRC-90A1AF20A76F",
+      "url": "https://github.com/Maatify/seo",
+      "title": "https://github.com/Maatify/seo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:45:29.109Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maatify-seo-learnings.md",
+        "fileName": "maatify-seo-learnings.md"
+      }
+    },
+    "SRC-34EF48FB53FB": {
+      "id": "SRC-34EF48FB53FB",
+      "url": "https://www.maatify.dev/assets/img/img/maatify_logo_white.svg%60",
+      "title": "https://www.maatify.dev/assets/img/img/maatify_logo_white.svg%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:45:29.302Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maatify-seo-learnings.md",
+        "fileName": "maatify-seo-learnings.md"
+      }
+    },
+    "SRC-E2B03A5F10F4": {
+      "id": "SRC-E2B03A5F10F4",
+      "url": "https://www.maatify.dev/assets/img/img/maatify_logo_white.svg",
+      "title": "https://www.maatify.dev/assets/img/img/maatify_logo_white.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:45:29.523Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maatify-seo-learnings.md",
+        "fileName": "maatify-seo-learnings.md"
+      }
+    },
+    "SRC-B2602717A2DB": {
+      "id": "SRC-B2602717A2DB",
+      "url": "https://www.maatify.dev/company-profile/maatify_logo_white.svg",
+      "title": "https://www.maatify.dev/company-profile/maatify_logo_white.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:45:29.715Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maatify-seo-learnings.md",
+        "fileName": "maatify-seo-learnings.md"
+      }
+    },
+    "SRC-F7DA07E60FC9": {
+      "id": "SRC-F7DA07E60FC9",
+      "url": "https://www.maatify.dev/company-profile/maatify_logo_dark.svg",
+      "title": "https://www.maatify.dev/company-profile/maatify_logo_dark.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:45:29.869Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maatify-seo-learnings.md",
+        "fileName": "maatify-seo-learnings.md"
+      }
+    },
+    "SRC-B2548149F366": {
+      "id": "SRC-B2548149F366",
+      "url": "https://img.shields.io/badge/Status-Pre--Stable%20%2F%20Development-orange?style=for-the-badge",
+      "title": "https://img.shields.io/badge/Status-Pre--Stable%20%2F%20Development-orange?style=for-the-badge",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:45:30.025Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maatify-seo-learnings.md",
+        "fileName": "maatify-seo-learnings.md"
+      }
+    },
+    "SRC-2DF71B64118F": {
+      "id": "SRC-2DF71B64118F",
+      "url": "https://img.shields.io/badge/PHP-%5E8.2-777BB4?style=for-the-badge",
+      "title": "https://img.shields.io/badge/PHP-%5E8.2-777BB4?style=for-the-badge",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:45:30.181Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maatify-seo-learnings.md",
+        "fileName": "maatify-seo-learnings.md"
       }
     }
   }

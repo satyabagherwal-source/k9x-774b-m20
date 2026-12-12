@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-2Y7G",
-    "timestamp": "2026-12-11T06:07:07.948Z",
-    "repository": "zeronsh/zeron",
-    "learningId": "learn-github-zeronsh-zeron",
-    "contentHash": "ea817548c897b42409182c5f78b545e2629f1a66c8cece91de71e28238ca7a3f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-3275",
     "timestamp": "2026-12-11T06:07:13.121Z",
     "repository": "GitLiveApp/firebase-kotlin-sdk",
@@ -7490,6 +7475,21 @@
     "repository": "NeuralNomadsAI/CodeNomad",
     "learningId": "learn-github-neuralnomadsai-codenomad",
     "contentHash": "2949c8af706ee5c876faa37b72320936f478db2eacd5baf7b0c478fa293661e5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-W8JV",
+    "timestamp": "2026-12-12T20:45:22.891Z",
+    "repository": "Maatify/php-seo",
+    "learningId": "learn-github-maatify-php-seo",
+    "contentHash": "ba1f899c584a3e951100b954b21fc1c7dce30b083e6ea16d906ace8e23086440",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

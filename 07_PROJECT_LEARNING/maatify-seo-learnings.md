@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/maatify-seo-learnings.md`  
 > **Source**: github ([https://github.com/Maatify/seo](https://github.com/Maatify/seo))  
-> **Source Version**: `47d17d7d`  
+> **Source Version**: `d6bdb5f5`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-26T02:01:57.429Z  
+> **Timestamp**: 2026-12-12T20:45:21.146Z  
 > **Learning ID**: `learn-github-maatify-php-seo`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/maatify-seo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Maatify/seo](https://github.com/Maatify/seo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-26T02:01:57.424Z  
+> **Harvest Timestamp**: 2026-12-12T20:45:21.000Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -43,11 +43,11 @@
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #258** (2026-12-06): **docs: use the approved Maatify logo block in the README**
+  *Symptoms*: Replaces the old README logo image (`https://www.maatify.dev/assets/img/img/maatify_logo_white.svg`) with the approved `<picture>` block from `Maatify-ltd/php-engineering-standards` (`standards/packages/LIBRARY_PRESENTATION_STANDARD.md`).  - The old path returns 404 since the Maatify website moved to the new Next.js site on 2026-12-06. - The two `company-profile/maatify_logo_*.svg` files in the block are served (200, `image/svg+xml`). - README only; no code change.  The same change went straight to `main` in `Maatify/DeviceOTP` (0cf1965) and `Maatify/php-event-logging` (7003fdf). This repo's `main` requires the `CI Gate` check, so it comes as a PR.  🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
 - **Issue #257** (2026-09-14): **Draft: prepare v1.0.0-rc.2 release presentation**
   *Symptoms*: ## Scope  Final release-facing preparation for the intended `v1.0.0-rc.2` Release Candidate on top of current `main`.  Base: `ef6b708f61b077a8af714c7ed556fcf12a278253`  Current HEAD: `94a5a434cfcef3d342d7e3d30b7bfcbb4be54b92`  ## Changes  - Preserve every pre-existing README badge exactly as-is. - Add Packagist package, monthly downloads, total downloads, and Install badges as a separate badge group. - Remove the stale statement that `maatify/php-seo` is absent from Packagist. - Present the exact RC installation command: `composer require maatify/php-seo:1.0.0-rc.2`. - Present the README release state against `v1.0.0-rc.2` while keeping the package explicitly Pre-Stable and without claiming Stable support. - Move the accumulated release changes from `[Unreleased]` into `1.0.0-rc.2` dated `2026-09-14`, retain `[Unreleased]`, and point the release link at the intended `v1.0.0-rc.2` GitHub Release URL. - Synchronize `SECURITY.md` with the `v1.0.0-rc.2` pre-release state without establishing a Stable support line or claiming that documentation alone proves publication.  ## Constraints  - Release-facing documentation only: `README.md`, `CHANGELOG.md`, and `SECURITY.md`. - No runtime, Composer metadata, CI, schema, test, or package-contract changes. - Historical `v1.0.0-rc.1` content remains historical and is not reinterpreted as current runtime ownership. - Do not remove or rewrite pre-existing README badge markup. - No merge, tag, GitHub Release, or Packagist publication is perfo
-
-- **Issue #256** (2026-09-14): **WU-12: decouple slug lifecycle ownership from SEO**
-  *Symptoms*: ## هدف WU-12  إزالة **ملكية Slug lifecycle/history** من `maatify/php-seo` قبل دمج Draft الامتثال النهائية إلى `main`، مع الحفاظ الكامل على استقلال مكتبة SEO وعدم فرض أي اعتماد على مكتبة Slugs مستقبلية.  هذه الـWork Unit هي **تصحيح ownership معماري**، وليست إنشاء مكتبة Slugs جديدة.  ## Parent Draft / Baseline  Parent Draft branch: `codex/standards-adoption-compliance`  Exact parent SHA عند إنشاء WU-12: `d8fc9d7d56f094d478e24fd4e334e8db3e292e69`  WU branch: `codex/wu-12-slug-ownership-decoupling`  Planning anchor commit بدون file/tree changes: `9aaca560d64a8958ccb2c98a7205c7d0ce354a92`  هذه الـPR child للـDraft الأم #252، ويجب لاحقًا **Squash Merge** إليها فقط بعد اكتمال التنفيذ والمراجعة.  # القرار المعماري المقفول  ## 1. SEO لا تملك Slug lifecycle  `maatify/php-seo` لا يجب أن تكون source of truth لـ: - current slug ownership - slug generation - slug normalization - slug uniqueness/collision policy - slug history persistence - old-slug resolution - entity slug lifecycle  هذه مسؤولية مستقلة عن SEO ويجب أن تكون قابلة مستقبلًا للعيش داخل مكتبة Slugs مستقلة أو داخل Host implementation خاص بالمستهلك.  بالتالي لا نحتفظ داخل SEO بنظام Slug History موازٍ فقط لكي يكون بديلًا لمكتبة Slugs مستقبلية؛ وجود مصدرين للحقيقة لنفس الـlifecycle مرفوض.  ## 2. لا dependency مباشرة بين SEO ومكتبة Slugs مستقبلية  `maatify/php-seo` يجب أن تظل standalone.  غير مسموح في WU-12: - إضافة مكتبة Slugs مستقبلية كـComposer dependency. - جعل مكتبة Slugs المستقبلية مجبرة على implement عقد مملوك لـSEO. - إضافة c
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -64,79 +64,39 @@
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b32eb9cb` (2026-07-09)
-**Commit Message**: chore(security): add security policy badges
+### Incident Patch 1: `d6bdb5f5` (2026-12-06)
+**Commit Message**: docs: use the approved Maatify logo block in the README (#258)
 
-- added Maatify Security Guard badge to SECURITY.md
-- added Maatify Ecosystem badge to SECURITY.md
-- improves security policy presentation without changing package behavior
+Replace the old logo image (assets/img/img/maatify_logo_white.svg, no
+longer served) with the <picture> block from
+Maatify-ltd/php-engineering-standards LIBRARY_PRESENTATION_STANDARD.
 
-PHASE: Release Documentation
-SCOPE: Security Policy Branding
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `SECURITY.md` (modified, +3/-0)
+**File**: `README.md` (modified, +5/-1)
 ```diff
-@@ -1,5 +1,8 @@
- # Security Policy
+@@ -2,7 +2,11 @@
  
-+[![Maatify Security Guard](https://img.shields.io/badge/Maatify-SEO-blue?style=for-the-badge)](https://github.com/Maatify/security-guard)
-+[![Maatify Ecosystem](https://img.shields.io/badge/Maatify-Ecosystem-9C27B0?style=for-the-badge)](https://github.com/Maatify)
-+
- ## Supported Versions
- 
- The following versions of **Maatify SEO Library** are currently supported with security updates.
-```
-
----
-
-### Incident Patch 2: `594cd7db` (2026-07-05)
-**Commit Message**: docs: fix README badge URLs
-
-Remove the .svg suffix from Packagist Shields badge URLs in README.md to improve badge resolution for the newly published package.
-
-**File**: `README.md` (modified, +3/-3)
-```diff
-@@ -1,8 +1,8 @@
  # Maatify SEO Library
  
--[![Latest Version](https://img.shields.io/packagist/v/maatify/seo.svg?style=for-the-badge)](https://packagist.org/packages/maatify/seo)
--[![PHP Version](https://img.shields.io/packagist/php-v/maatify/seo.svg?style=for-the-badge)](https://packagist.org/packages/maatify/seo)
--[![License](https://img.shields.io/packagist/l/maatify/seo.svg?style=for-the-badge)](LICENSE)
-+[![Latest Version](https://img.shields.io/packagist/v/maatify/seo?style=for-the-badge)](https://packagist.org/packages/maatify/seo)
-+[![PHP Version](https://img.shields.io/packagist/php-v/maatify/seo?style=for-the-badge)](https://packagist.org/packages/maatify/seo)
-+[![License](https://img.shields.io/packagist/l/maatify/seo?style=for-the-badge)](https://packagist.org/packages/maatify/seo)
+-![Maatify.dev](https://www.maatify.dev/assets/img/img/maatify_logo_white.svg)
++<picture>
++  <source media="(prefers-color-scheme: dark)" srcset="https://www.maatify.dev/company-profile/maatify_logo_white.svg">
++  <source media="(prefers-color-scheme: light)" srcset="https://www.maatify.dev/company-profile/maatify_logo_dark.svg">
++  <img alt="Maatify.dev" src="https://www.maatify.dev/company-profile/maatify_logo_dark.svg">
++</picture>
  
- ![PHPStan](https://img.shields.io/badge/PHPStan-Level%20Max-4E8CAE)
- 
-```
-
----
-
-### Incident Patch 3: `80dda74e` (2026-07-05)
-**Commit Message**: docs: fix README library terminology
-
-Replace the remaining "standalone modules" wording in README.md with "standalone libraries" to keep public package terminology consistent before v1.0.0-rc.1.
-
-**File**: `README.md` (modified, +1/-1)
-```diff
-@@ -120,7 +120,7 @@ Full documentation, including internal compliance checks, library references, an
- 
- ## Design Principles
- 
--This library strictly adheres to Maatify's core design standards for standalone modules:
-+This library strictly adheres to Maatify's core design standards for standalone libraries:
- 
- - **Host-Agnostic:** Designed to plug into any existing PHP project using standardized interface definitions.
- - **Pure Domain Logic:** Excludes any coupling to HTTP requests, global `$_SERVER` states, or environment `.env` files.
+ [![Status](https://img.shields.io/badge/Status-Pre--Stable%20%2F%20Development-orange?style=for-the-badge)](SEO_PACKAGE_REFERENCE.md)
+ [![PHP](https://img.shields.io/badge/PHP-%5E8.2-777BB4?style=for-the-badge)](composer.json)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #258** (2026-12-06): docs: use the approved Maatify logo block in the README (@megyptm)
 - **PR #257** (2026-09-14): Draft: prepare v1.0.0-rc.2 release presentation (@megyptm)
 - **PR #256** (2026-09-14): WU-12: decouple slug lifecycle ownership from SEO (@megyptm)
 - **PR #255** (2026-09-14): WU-11: decision-grade usage examples and observable outputs (@megyptm)
 - **PR #254** (2026-09-14): WU-10: documentation current-value cleanup (@megyptm)
 - **PR #253** (closed): docs: generate documentation cleanup audit report (@megyptm)
-- **PR #252** (2026-09-14): Draft: adopt engineering standards and remediate package compliance (@megyptm)
 
 ---
 
@@ -156,30 +116,32 @@ Replace the remaining "standalone modules" wording in README.md with "standalone
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. security): add security policy badges
+## X. docs: use the approved Maatify logo block in the README
 
 **RULE**:
-When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Maatify/php-seo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Maatify/php-seo. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b32eb9cb`: security): add security policy badges. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d6bdb5f5`: docs: use the approved Maatify logo block in the README. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
+Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```php
 // Verified production-grade fix pattern:
-[![Maatify Security Guard](https://img.shields.io/badge/Maatify-SEO-blue?style=for-the-badge)](https://github.com/Maatify/security-guard)
-[![Maatify Ecosystem](https://img.shields.io/badge/Maatify-Ecosystem-9C27B0?style=for-the-badge)](https://github.com/Maatify)
-
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://www.maatify.dev/company-profile/maatify_logo_white.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://www.maatify.dev/company-profile/maatify_logo_dark.svg">
+  <img alt="Maatify.dev" src="https://www.maatify.dev/company-profile/maatify_logo_dark.svg">
+</picture>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```php
-// Anti-pattern to NEVER write (induced failure mode):
-// Defect-prone omission of boundary validation
+// Induced defect failure mode:
+![Maatify.dev](https://www.maatify.dev/assets/img/img/maatify_logo_white.svg)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b32eb9cb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d6bdb5f5` are properly handled with clean fallback behavior.

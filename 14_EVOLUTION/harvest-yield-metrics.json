@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T20:33:58.345Z",
-  "total_cycles_completed": 17461,
-  "total_learnings_persisted": 17461,
-  "total_rules_promoted": 14889,
+  "last_updated": "2026-12-12T20:45:22.903Z",
+  "total_cycles_completed": 17462,
+  "total_learnings_persisted": 17462,
+  "total_rules_promoted": 14890,
   "history": [
-    {
-      "timestamp": "2026-12-12T04:50:24.555Z",
-      "repository": "diggerhq/digger",
-      "learningId": "learn-github-diggerhq-digger",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T04:50:30.814Z",
       "repository": "arangodb/arangodb",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-12T20:33:58.345Z",
       "repository": "NeuralNomadsAI/CodeNomad",
       "learningId": "learn-github-neuralnomadsai-codenomad",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T20:45:22.903Z",
+      "repository": "Maatify/php-seo",
+      "learningId": "learn-github-maatify-php-seo",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

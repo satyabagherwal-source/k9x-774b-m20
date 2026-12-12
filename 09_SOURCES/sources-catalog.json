@@ -1803,10 +1803,10 @@
     "repository": "Maatify/php-seo",
     "platform": "github",
     "sourceUrl": "https://github.com/Maatify/seo",
-    "sourceVersion": "47d17d7d",
+    "sourceVersion": "d6bdb5f5",
     "license": "MIT",
-    "contentHash": "ad9206bba018495f8e8542bcc4b54130d96fd01242f0f72481168c1361cb9e62",
-    "lastHarvestedAt": "2026-10-26T02:01:57.755Z",
+    "contentHash": "ba1f899c584a3e951100b954b21fc1c7dce30b083e6ea16d906ace8e23086440",
+    "lastHarvestedAt": "2026-12-12T20:45:22.897Z",
     "learningId": "learn-github-maatify-php-seo"
   },
   "davo20019-seo-analysis": {
