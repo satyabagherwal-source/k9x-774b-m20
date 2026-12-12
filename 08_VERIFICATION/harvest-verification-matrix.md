@@ -18325,3 +18325,5 @@
 | `CYCLE-20261212-NTC4` | `2026-12-12T07:07:01.060Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13625` | Yes (`85a615dd...`) |
 | `CYCLE-20261212-27LD` | `2026-12-12T07:18:12.721Z` | `Qwen/Qwen3-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-8b-learnings.md` | Yes (`df0cdb75...`) |
 | `CYCLE-20261212-2F6N` | `2026-12-12T07:18:22.559Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13626` | Yes (`2834c065...`) |
+| `CYCLE-20261212-IVPZ` | `2026-12-12T07:31:10.487Z` | `google/vit-base-patch16-224` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-vit-base-patch16-224-learnings.md` | Yes (`94f47006...`) |
+| `CYCLE-20261212-J3LJ` | `2026-12-12T07:31:20.695Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13627` | Yes (`6f90f191...`) |

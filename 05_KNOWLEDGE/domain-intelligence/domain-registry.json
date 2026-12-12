@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T07:18:30.540Z",
+  "last_updated": "2026-12-12T07:31:33.517Z",
   "total_records": 3886,
   "domains": {
     "A": {
@@ -11726,8 +11726,8 @@
       "title": "Architecture Intelligence: rook/rook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-architecture-intelligence-rook-rook-core-invariants.md",
       "repository": "rook/rook",
-      "content_hash": "24439499a72b1af1d9fb730bcf3d437b6ed648988210c5fc603605746994093d",
-      "created_at": "2026-12-10T12:42:21.817Z"
+      "content_hash": "2019df7da1247a42309c55718e21bca5c5ef5cd195df93b2752fded5acd07e93",
+      "created_at": "2026-12-12T07:31:21.597Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-core-invariants",
@@ -17511,8 +17511,8 @@
       "title": "Research & Knowledge Intelligence: google/vit-base-patch16-224 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-vit-base-patch16-224-research-knowledge-intelligence-google-vit-base-p.md",
       "repository": "google/vit-base-patch16-224",
-      "content_hash": "d0223a968dc2b3bc695f5f0101ec113b4070a7e85e970a3c33276acd3e61e027",
-      "created_at": "2026-12-11T06:07:06.823Z"
+      "content_hash": "166e5a7bd2af999b0e8c4e1e1d2b2c1ce0340c0ac62e65a4a74de6f5516687ae",
+      "created_at": "2026-12-12T07:31:10.954Z"
     },
     "DOM-D-D7AD2A79": {
       "record_id": "DOM-D-D7AD2A79",
@@ -17562,8 +17562,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-vit-base-patch16-224-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-vit-base-patch16-224-learnings-research-knowledge-intelligence-hf-goog.md",
       "repository": "hf-google-vit-base-patch16-224-learnings",
-      "content_hash": "9a908f33eb8c724af1628961fcea859f5285a8b86b6ddc0f2476987e31251229",
-      "created_at": "2026-12-11T06:07:20.249Z"
+      "content_hash": "526155da86d18e52d509cec562bc5a6ef9ebee875c3f5e88a9a312907b264e08",
+      "created_at": "2026-12-12T07:31:25.869Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-metro-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-metro-learnings-core-invariants",
@@ -21307,8 +21307,8 @@
       "title": "Architecture Intelligence: rook-rook-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-learnings-architecture-intelligence-rook-rook-learnings-core-invariant.md",
       "repository": "rook-rook-learnings",
-      "content_hash": "19bd0f1723649c8604fc5b7c37ed0121331f5bbae3ed85bc989144f947db4389",
-      "created_at": "2026-12-10T12:42:28.939Z"
+      "content_hash": "6c156ee1fe8aedf8e0035bca157ec8126835ee18ed395eb8156fe4c49fc5ef1a",
+      "created_at": "2026-12-12T07:31:29.428Z"
     },
     "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-3-image-klein-comfy-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-3-image-klein-comfy-core-",
@@ -32982,8 +32982,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "40496185fe60e855c217f51da8f7b01e268142dfc5b1446db84d3aea54659ceb",
-      "created_at": "2026-12-12T07:18:30.540Z"
+      "content_hash": "17c13438a55e7f57518a561efb718774f82c4a28773c248c37279fff0ca8e67e",
+      "created_at": "2026-12-12T07:31:33.517Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",

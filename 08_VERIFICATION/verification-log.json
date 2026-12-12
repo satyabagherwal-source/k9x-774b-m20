@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-2KY1",
-    "timestamp": "2026-12-10T07:43:09.193Z",
-    "repository": "encoredev/encore",
-    "learningId": "learn-github-encoredev-encore",
-    "contentHash": "34310a7e85d0a976dec305308086f396a8f5366e934db9c24daf6037998da5e0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-2OYT",
-    "timestamp": "2026-12-10T07:43:14.405Z",
-    "repository": "volcengine/OpenViking",
-    "learningId": "learn-github-volcengine-openviking",
-    "contentHash": "210e4e8b8acff7d29d0c58f9950649fff447246f56c6d954184c2a8ae0b22f11",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-I5L5",
     "timestamp": "2026-12-10T07:55:15.785Z",
     "repository": "Qwen/Qwen3-0.6B",
@@ -7490,6 +7460,36 @@
     "repository": "juicedata/juicefs",
     "learningId": "learn-github-juicedata-juicefs",
     "contentHash": "2834c0659e5108bacde6b39d84a983adf9800b4213a8e93655721e7feb088454",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-IVPZ",
+    "timestamp": "2026-12-12T07:31:10.487Z",
+    "repository": "google/vit-base-patch16-224",
+    "learningId": "learn-huggingface-google-vit-base-patch16-224",
+    "contentHash": "94f47006c21135aeb9dfcf14d82a068e4f778999ea0ecc51cbed3dc9ff633289",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-J3LJ",
+    "timestamp": "2026-12-12T07:31:20.695Z",
+    "repository": "rook/rook",
+    "learningId": "learn-github-rook-rook",
+    "contentHash": "6f90f1912159a2229f8b0d8b4eaaeec68cc08a39a612ffc875dc943073c59413",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
