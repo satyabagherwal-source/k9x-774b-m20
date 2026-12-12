@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T00:11:47.430Z",
+  "last_updated": "2026-12-12T00:25:14.859Z",
   "directives": [
     {
       "id": "CD-001",
@@ -121750,14 +121750,14 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-D2X4",
+      "id": "CD-B4VE",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-D2X4-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-B4VE-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-11",
+      "date_staged": "2026-12-12",
       "domain_letter": "D"
     },
     {
@@ -136456,6 +136456,37 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-2077E9-requirements-replace-orjson-with-meteorj.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-AWD3",
+      "directive_title": "Enable stack protector, stack clash protection, fortify, and PAC for",
+      "source_repo": "MaterializeInc/materialize",
+      "source_commit": "0d58f005",
+      "staged_file": "11_INBOX/candidate-directives/CD-AWD3-enable-stack-protector-stack-clash-protection-fortify-and-pac-for.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-B2PZ",
+      "directive_title": "ci-builder: Enable stack protector, stack clash protection, fortify, and PAC for",
+      "source_repo": "materializeinc-materialize-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-B2PZ-ci-builder-enable-stack-protector-stack-clash-protection-fortify-and-pac-for.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-37D782",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-37D782-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-12"
     }
   ]

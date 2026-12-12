@@ -18225,3 +18225,5 @@
 | `CYCLE-20261211-CQ2N` | `2026-12-11T23:58:29.375Z` | `hexgrad/Kokoro-82M` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-hexgrad-kokoro-82m-learnings.md` | Yes (`c340e6a2...`) |
 | `CYCLE-20261211-CWKD` | `2026-12-11T23:58:37.789Z` | `Agent-Field/agentfield` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/agent-field-agentfield-learnings.md` | Yes (`c2331c88...`) |
 | `CYCLE-20261212-TGJX` | `2026-12-12T00:11:30.189Z` | `meta-llama/Meta-Llama-3-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-learnings.md` | Yes (`a4f886af...`) |
+| `CYCLE-20261212-AJXP` | `2026-12-12T00:24:47.725Z` | `openai/whisper-large-v3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-whisper-large-v3-learnings.md` | Yes (`27c08718...`) |
+| `CYCLE-20261212-AW1G` | `2026-12-12T00:25:03.412Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13573` | Yes (`07d81547...`) |

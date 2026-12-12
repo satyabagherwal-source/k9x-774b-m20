@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-ZVI3",
-    "timestamp": "2026-12-10T01:37:07.899Z",
-    "repository": "apple/LensVLM-9B",
-    "learningId": "learn-huggingface-apple-lensvlm-9b",
-    "contentHash": "9ad660b80f793e68f8adcd93cb36428a9604421052ed5deaed00995a118f85f5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-F16D",
-    "timestamp": "2026-12-10T01:48:55.093Z",
-    "repository": "fastino/GLiNER2.5-Decide",
-    "learningId": "learn-huggingface-fastino-gliner2-5-decide",
-    "contentHash": "cb2203eccbe9bb39b92746000672ca2c3727fb21ec99b45a090d53dd92640eb2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-FC6H",
     "timestamp": "2026-12-10T01:49:09.353Z",
     "repository": "rqlite/rqlite",
@@ -7492,6 +7462,36 @@
     "contentHash": "a4f886af8487e1b28e2bac183f930f845c4597b9b57fcacc6a41f8d58386b9ee",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-AJXP",
+    "timestamp": "2026-12-12T00:24:47.725Z",
+    "repository": "openai/whisper-large-v3",
+    "learningId": "learn-huggingface-openai-whisper-large-v3",
+    "contentHash": "27c08718935e33a825cf1e58b7965472e1275015b91306595a0e8f273a09f3fb",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-AW1G",
+    "timestamp": "2026-12-12T00:25:03.412Z",
+    "repository": "MaterializeInc/materialize",
+    "learningId": "learn-github-materializeinc-materialize",
+    "contentHash": "07d8154770fe118c2f25c0f6bae0e42a8a87c2ff634b795e0a7c55f9731c948b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

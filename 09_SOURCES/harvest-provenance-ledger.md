@@ -18258,3 +18258,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-hexgrad-kokoro-82m` | `https://huggingface.co/hexgrad/Kokoro-82M` | `hf-hexgrad` | Multi-dimensional audit evidence | 2026-12-11T23:58:29.381Z |
 | `learn-github-agent-field-agentfield` | `https://github.com/Agent-Field/agentfield` | `8039fda6` | Multi-dimensional audit evidence | 2026-12-11T23:58:37.795Z |
 | `learn-huggingface-meta-llama-meta-llama-3-8b` | `https://huggingface.co/meta-llama/Meta-Llama-3-8B` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-12T00:11:30.194Z |
+| `learn-huggingface-openai-whisper-large-v3` | `https://huggingface.co/openai/whisper-large-v3` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-12T00:24:47.732Z |
+| `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `0d58f005` | Multi-dimensional audit evidence | 2026-12-12T00:25:03.418Z |

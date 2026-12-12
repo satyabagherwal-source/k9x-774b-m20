@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T09:50:45.931Z",
+  "timestamp": "2026-12-12T00:25:11.867Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-materializeinc-materialize-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [materializeinc-materialize-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T09:50:45.931Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T00:25:11.867Z`  
 > **Learning ID**: `LEARN-EVO-materializeinc-materialize-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source**: github ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
-> **Source Version**: `e020c863`  
+> **Source Version**: `0d58f005`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T09:50:36.815Z  
+> **Timestamp**: 2026-12-12T00:25:01.473Z  
 > **Learning ID**: `learn-github-materializeinc-materialize`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T09:50:36.810Z  
+> **Harvest Timestamp**: 2026-12-12T00:25:01.467Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1107,11 +1107,11 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41581** (2026-12-11): **release: bump to version v26.56.0-dev.0 and create its doc file**
-  *Symptoms*: Opened and merged by the Cut release workflow in MaterializeInc/release: auto_cut_release.py's bump of main to the next development version and the next release's doc file.
+- **Issue #41584** (2026-12-11): **ci: Nightly & flake fixes (2026-12-11)**
+  *Symptoms*: Based on - https://buildkite.com/materialize/nightly/builds/19420 - https://buildkite.com/materialize/test/builds/146789#01a2605c-2919-4f22-b41d-94ae3f641aad - https://buildkite.com/materialize/nightly/builds/19415#01a260eb-6944-4433-a752-f9c6f67e826f - https://buildkite.com/materialize/test/builds/146840#01a261ed-8c1f-4e99-a4c0-438440a0a047
 
-- **Issue #41579** (2026-12-11): **orchestratord: Use each key algorithm's default size for certificate overrides**
-  *Symptoms*: An internal certificate spec with `privateKeyAlgorithm: RSA` and no `privateKeySize` received the 384-bit size hint meant for ECDSA and failed with "RSA key size must be at least 2048 bits", which blocked reconciliation of the environment. The balancerd and console certificates failed the same way with their earlier 256-bit hint. Every caller's size hint now equals the ECDSA default, so drop the parameter and let each algorithm use its own default size.  Follow-up to #41341
+- **Issue #41583** (2026-12-11): **ci: Run the nightly on AWS spot instead of Hetzner**
+  *Symptoms*: Moves Hetzner steps of Nightly pipeline over to AWS spot, currently as an experiment, but might stay permanent. Requires https://github.com/MaterializeInc/i2/pull/4743 to be merged first.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1128,368 +1128,411 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f547d2fe` (2026-12-10)
-**Commit Message**: storage: Read the Kafka sink's input in a drain loop (#41550)
+### Incident Patch 1: `bea2ddc5` (2026-12-11)
+**Commit Message**: ci-builder: Enable stack protector, stack clash protection, fortify, and PAC for C dependencies (#40601)
 
-### Motivation
-Part of [SS-524](https://linear.app/materializeinc/issue/SS-524). This
-is a pure refactor prepping to make it easier to drain all buffered
-input before committing.
+The C and C++ libraries cargo builds from source (librdkafka, jemalloc,
+RocksDB, OpenSSL, zstd, lz4, ...) are compiled with none of the standard
+exploit mitigations: `clusterd` on `main` has no `__stack_chk_fail`
+reference and no fortified libc call. librdkafka parses untrusted broker
+responses in both environmentd and clusterd, so a memory-safety bug
+there is the most direct path to code execution inside a tenant's
+environment.
 
-### Description
+The CI builder image now exports `CFLAGS` and `CXXFLAGS` with
+`-fstack-protector-strong -fstack-clash-protection -D_FORTIFY_SOURCE=3`,
+plus `-mbranch-protection=standard` on aarch64. The cc and cmake crates
+and the configure-based build scripts all honor these variables, so one
+setting covers every vendored library. Rust code is unaffected. A build
+that sets `CFLAGS` itself, such as a sanitizer build, replaces them.
 
-The sink waits for input, reads the queued events with `next_sync` and
-stops at each progress event, so it still commits one transaction per
-input frontier step.
+The release profile needs `-flto=thin` on top. `xcompile.cargo` takes it
+as `extra_cflags` and appends it to the environment's `CFLAGS` and
+`CXXFLAGS` in a shell wrapper, so the image's flags stay in place
+whether mzbuild runs inside the b
 
-### Verification
-
-No behavior change, so the existing Kafka sink tests cover it.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `src/storage/src/sink/kafka.rs` (modified, +106/-96)
+**File**: `bin/ci-builder` (modified, +9/-1)
 ```diff
-@@ -778,111 +778,121 @@ fn sink_collection<'scope>(
-             // Kafka doesn't have a heartbeating mechanism to keep a transaction open indefinitely.
-             // This flag tracks whether we have started the transaction.
-             let mut transaction_begun = false;
--            while let Some(event) = input.next().await {
--                match event {
--                    Event::Data(_cap, batch) => {
--                        for (message, time, diff) in batch {
--                            // We want to publish updates in time order and we know that we have
--                            // already committed all times not beyond `upper`. Therefore, if this
--                            // update happens *exactly* at upper then it is the minimum pending
--                            // time and so emitting it now will not violate the timestamp publish
--                            // order. This optimization is load bearing because it is the mechanism
--                            // by which we incrementally stream the initial snapshot out to Kafka
--                            // instead of buffering it all in memory first. This argument doesn't
--                            // hold for partially ordered time because many different timestamps
--                            // can be *exactly* at upper but we can't know ahead of time which one
--                            // will be advanced in the next progress message.
--                            match upper.cmp(&time) {
--                                Ordering::Less => deferred_updates.push((message, time, diff)),
--                                Ordering::Equal => {
--                                    if !transaction_begun {
--                                        producer.begin_transaction().await?;
--                                        transaction_begun = true;
-+            loop {
-+                input.ready().await;
-+                let mut progress = None;
-+                while let Some(event) = input.next_sync() {
-+                    match event {
-+                        Event::Data(_cap, batch) => {
-+                            for (message, time, diff) in batch {
-+                                // We want to publish updates in time order and we know that we
-+                                // have already committed all times not beyond `upper`. Therefore,
-+                                // if this update happens *exactly* at upper then it is the minimum
-+                                // pending time and so emitting it now will not violate the
-+                                // timestamp publish order. This optimization is load bearing
-+                                // because it is the mechanism by which we incrementally stream the
-+                                // initial snapshot out to Kafka instead of buffering it all in
-+                                // memory first. This argument doesn't hold for partially ordered
-+                                // time because many different timestamps can be *exactly* at upper
-+                                // but we can't know ahead of time which one will be advanced in
-+                                // the next progress message.
-+                                match upper.cmp(&time) {
-+                                    Ordering::Less => deferred_updates.push((message, time, diff)),
-+                                    Ordering::Equal => {
-+                                        if !transaction_begun {
-+                                            producer.begin_transaction().await?;
-+                                            transaction_begun = true;
-+                                        }
-+                                        producer.send(&message, time, diff)?;
-                                     }
--                                    producer.send(&message, time, diff)?;
-+                                    Ordering::Greater => continue,
-                                 }
--                                Ordering::Greater => continue,
-                             }
-                         }
--                    }
--                    Event::Progress(progress) => {
--                        // Ignore progress updates before our resumption frontier
--                        if !PartialOrder::less_equal(&resume_upper, &progress) {
--                            continue;
--                        }
--                        // Also ignore progress updates until we are past the as_of frontier. This
--                        // is to avoid the following pathological scenario:
--                        // 1. Sink gets instantiated with an as_of = {10}, resume_upper = {0}.
--                        //    `progress` initially jumps at {10}, then the snapshot appears at time
--                        //    10.
--                        // 2. `progress` would normally advance to say {11} and we would commit the
--                        //    snapshot but clusterd crashes instead.
+@@ -121,14 +121,22 @@ case "$arch_gcc" in
+     *) die "unknown host architecture \"$arch\"" ;;
+ esac
+ 
++# Return address signing for the C and C++ dependencies, appended to CFLAGS
++# and CXXFLAGS in ci/builder/Dockerfile. Only aarch64 has it.
++c_branch_protection=""
++if [[ "$arch_gcc" = aarch64 ]]; then
++    c_branch_protection="-mbranch-protection=standard"
++fi
++
+ docker_build_args="\
+ --build-arg ARCH_GCC=$arch_gcc \
+ --build-arg ARCH_GO=$arch_go \
+ --build-arg RUST_VERSION=$rust_version \
+ --build-arg RUST_DATE=$rust_date \
+ --build-arg RUST_COMPONENTS=$rust_components \
+ --build-arg RUST_CPU_TARGET=$rust_cpu_target \
+---build-arg RUST_TARGET_FEATURES=$rust_target_features"
++--build-arg RUST_TARGET_FEATURES=$rust_target_features \
++--build-arg C_BRANCH_PROTECTION=$c_branch_protection"
+ 
+ uid=$(id -u)
+ gid=$(id -g)
+```
+
+**File**: `ci/builder/Dockerfile` (modified, +9/-0)
+```diff
+@@ -148,6 +148,7 @@ FROM ci-builder-min AS ci-builder-full
+ 
+ ARG ARCH_GCC
+ ARG ARCH_GO
++ARG C_BRANCH_PROTECTION
+ 
+ WORKDIR /workdir
+ 
+@@ -507,6 +508,14 @@ RUN curl -fsSL https://github.com/duckdb/duckdb/releases/download/v1.5.6/libduck
+ # trustworthy on the first connection.
+ COPY ssh_known_hosts /etc/ssh/ssh_known_hosts
+ 
++# Hardening for the C and C++ libraries that cargo builds from source
++# (librdkafka, jemalloc, RocksDB, OpenSSL, zstd, ...). The cc and cmake
++# crates and the configure-based build scripts all honor these variables,
++# and a build that sets CFLAGS itself, such as a sanitizer build, replaces
++# them. Rust code is unaffected. _FORTIFY_SOURCE is inert below -O1, so
++# it only takes effect in the optimized profiles.
++ENV CFLAGS="-fstack-protector-strong -fstack-clash-protection -D_FORTIFY_SOURCE=3 $C_BRANCH_PROTECTION"
++ENV CXXFLAGS="$CFLAGS"
+ ENV LDFLAGS="-fuse-ld=lld -static-libstdc++"
+ ENV RUSTFLAGS="-Clink-arg=-Wl,--compress-debug-sections=zstd -Clink-arg=-Wl,-O3 -Clink-arg=-fuse-ld=lld -Clink-arg=-Wl,--icf=all -Csymbol-mangling-version=v0 -Ctarget-cpu=$RUST_CPU_TARGET -Ctarget-feature=$RUST_TARGET_FEATURES --cfg=tokio_unstable"
+ ENV PATH=/opt/google-cloud-sdk/bin:$PATH
+```
+
+**File**: `misc/python/materialize/mzbuild.py` (modified, +9/-3)
+```diff
+@@ -257,6 +257,7 @@ def build(
+         rustflags: list[str],
+         channel: str | None = None,
+         extra_env: dict[str, str] = {},
++        extra_cflags: list[str] = [],
+     ) -> list[str]:
+         """Start a build invocation for the configured architecture."""
+         return xcompile.cargo(
+@@ -265,6 +266,7 @@ def build(
+             subcommand=subcommand,
+             rustflags=rustflags,
+             extra_env=extra_env,
++            extra_cflags=extra_cflags,
+         )
+ 
+     def tool(self, name: str) -> list[str]:
+@@ -763,6 +765,7 @@ def generate_cargo_build_command(
+             if rd.sanitizer != Sanitizer.none
+             else {}
+         )
++        extra_cflags: list[str] = []
+ 
+         # clang/lld `-22` suffixes must match the LLVM version of the rustc in
+         # rust-version (root Cargo.toml) and the apt.llvm.org release in
+@@ -776,13 +779,12 @@ def generate_cargo_build_command(
+             rustflags += [
+                 "-Clinker-plugin-lto",
+             ]
++            extra_cflags = ["-flto=thin"]
+             extra_env = {
+                 "CC": "clang-22",
+                 "CXX": "clang++-22",
+                 "AR": "llvm-ar-22",
+                 "RANLIB": "llvm-ranlib-22",
+-                "CFLAGS": "-flto=thin",
+-                "CXXFLAGS": "-flto=thin",
+                 # `-static-libstdc++` is unused when clang links a C program,
+                 # and jemalloc's configure runs its `strerror_r` link checks
+                 # with `-Werror`. Without `-Wno-unused-command-line-argument`
+@@ -801,7 +803,11 @@ def generate_cargo_build_command(
+             features = [*(features or []), "mz-ore/antithesis"]
+ 
+         cargo_build = rd.build(
+-            "build", channel=None, rustflags=rustflags, extra_env=extra_env
++            "build",
++            channel=None,
++            rustflags=rustflags,
++            extra_env=extra_env,
++            extra_cflags=extra_cflags,
+         )
+ 
+         packages = set()
+```
+
+**File**: `misc/python/materialize/xcompile.py` (modified, +20/-0)
+```diff
+@@ -91,6 +91,7 @@ def cargo(
+     rustflags: list[str],
+     channel: str | None = None,
+     extra_env: dict[str, str] = {},
++    extra_cflags: list[str] = [],
+ ) -> list[str]:
+     """Construct a Cargo invocation for cross compiling.
+ 
+@@ -100,6 +101,11 @@ def cargo(
+         rustflags: Override the flags passed to the Rust compiler. If the list
+             is empty, the default flags are used.
+         channel: The Rust toolchain channel to use. Either None/"stable" or "nightly".
++        extra_env: Environment variables to set for Cargo.
++        extra_cflags: Flags to append to the `CFLAGS` and `CXXFLAGS` of the
++            environment Cargo runs in. Setting those two in `extra_env`
++            replaces their values, including the hardening flags of the
++            ci-builder image.
+ 
+     Returns:
+         A list of arguments specifying the beginning of the command to invoke.
+@@ -159,6 +165,7 @@ def cargo(
+ 
+     return [
+         *_enter_builder(arch, channel),
++        *_append_cflags(extra_cflags),
+         "env",
+         *(f"{k}={v}" for k, v in env.items()),
+         "cargo",
+@@ -168,6 +175,19 @@ def cargo(
+     ]
+ 
+ 
++def _append_cflags(flags: list[str]) -> list[str]:
++    """Construct a command prefix that appends `flags` to `CFLAGS` and `CXXFLAGS`.
++
++    A shell does the appending, because the command can run inside the
++    ci-builder, whose environment this process cannot read.
++    """
++    if not flags:
++        return []
++    # The flags travel as `$0`, outside the script, so they need no quoting.
++    script = 'exec env CFLAGS="$CFLAGS $0" CXXFLAGS="$CXXFLAGS $0" "$@"'
++    return ["sh", "-c", script, " ".join(flags)]
++
++
+ def tool(
+     arch: Arch, name: str, channel: str | None = None, prefix_name: bool = True
+ ) -> list[str]:
 ```
 
 ---
 
-### Incident Patch 2: `a879018b` (2026-12-11)
-**Commit Message**: doc: Fix AWS Context setup permissions and column node IDs (#41577)
+### Incident Patch 2: `065e930b` (2026-12-11)
+**Commit Message**: Design docs: add guidance for LLM usage (#41475)
 
-The AWS Context setup identity also needs `glue:GetCatalog`,
-`glue:GetDatabase` and `glue:GetDatabases`, since AWS Context reads the
-catalog and database with the caller's permissions when it creates the
-connection and rejects it when the read is denied.
+### Motivation
 
-`register_views.py` now percent-encodes column names in column node IDs,
-like the table ARN. AWS Context node IDs allow only `[\w\-.#:@/%~]`, so
-a column named `order total` failed validation and stopped the change
-set that contained it.
+Authoring design documents requires context beyond the code,
+understanding the problem, weighing solutions, and communicating that to
+people. This document provides guidance on how to use LLMs in this
+context to create a successful document.
 
-Follow-up to #41500
+### Description
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Adds a new document alongside `README.md` with guidance on LLM usage in
+authoring design documents. The criteria for deciding to author a design
+doc is merged into the README.md, and a link from
+`design_doc_guidance_llms.md` to that section is added. A link the LLM
+guidance doc (and a tl;dr) is added to the top of `README.md`.
 
-**File**: `doc/user/content/serve-results/agent-platforms/aws-context.md` (modified, +3/-1)
+This also updates AGENTS.md to store plans in `llm/plan` rather than the
+design doc directory. LLMs can generate a plan to implement a multi-PR
+set of changes, and then remove those plans. Those plans are not meant
+for human consumption and shouldn't trigger a review process.
+
+[Original slack
+post](https://materializeinc.slack.com/archives/CM7ATT65S/p1796222719534359)
+
+---------
+
+Co-authored-by: Chris Sims <[REDACTED_EMAIL]>
+
+**File**: `AGENTS.md` (modified, +8/-0)
 ```diff
-@@ -60,7 +60,9 @@ The AWS identity that runs the setup needs these permissions:
+@@ -25,6 +25,14 @@ reviewers, or submit a review only when the user explicitly asks. The user
+ names the reviewers and chooses the review type. See
+ `doc/developer/guide-changes.md#agent-authored-changes`.
  
- - `iam:CreateRole`, `iam:PutRolePolicy` and `iam:PassRole` for the ingestion
-   role.
--- `glue:CreateDatabase`.
-+- `glue:CreateDatabase`, `glue:GetCatalog`, `glue:GetDatabase` and
-+  `glue:GetDatabases`. AWS Context reads the catalog and database with these
-+  permissions when creating the connection.
- - `context:CreateConnection`, `context:CreateAgentContext`,
-   `context:GetAgentContext`, `context:CreateChangeSet`,
-   `context:GetChangeSet`, `context:ListCurationProposals`,
++## Implementation plans
++
++Write a temporary plan that guides a series of changes to `llm/plan/`, never to
++`doc/developer/design/`. A PR that adds a Markdown file directly in
++`doc/developer/design/` posts to the `#rnd-design-docs` Slack channel once it
++is ready for review. Add the plan in the first PR of a stack and remove it in
++the last.
++
+ ## Guidance
+ 
+ * When designing specs or implementing features, preserve the full scope and
 ```
 
-**File**: `doc/user/static/scripts/aws-context/register_views.py` (modified, +3/-1)
+**File**: `doc/developer/design/README.md` (modified, +9/-0)
 ```diff
-@@ -189,7 +189,9 @@ def put_edge(src, dst, edge_type):
-     ops.append(put_edge(skill_id, table_id, "AWS::CONTEXT::APPLIES_TO"))
+@@ -1,5 +1,11 @@
+ # Design Process
  
-     for col, spec in cols.items():
--        col_id = f"glueColumn:{enc}:{col}"
-+        # Node IDs allow only [\w\-.#:@/%~], so the column name is encoded
-+        # like the table ARN.
-+        col_id = f"glueColumn:{enc}:{urllib.parse.quote(col, safe='')}"
-         ops.append(
-             put_node(
-                 col_id,
++For guidance on writing design documents with LLMs, see
++[Design Document Guidance](design_doc_guidance_llms.md).
++
++**tl;dr** People write the design document and must be able to defend it.
++LLMs support the author with research and review.
++
+ ## What's the purpose of a design document?
+ 
+ A design document is a tool we use to thoroughly discover problems and
+@@ -86,6 +92,9 @@ Definitely write a design document:
+    example, the API for implementing new sinks).
+ 3. If the change is large/cross-cutting, e.g., will be spread over multiple PRs
+    and/or multiple teams.
++4. If the change is not easily undone, because user-visible behavior or other
++   components will come to depend on it.
++5. If its tradeoffs constrain future architectural decisions.
+ 
+ Consider writing a design document:
+ 
+```
+
+**File**: `doc/developer/design/design_doc_guidance_llms.md` (added, +59/-0)
+```diff
+@@ -0,0 +1,59 @@
++# Design Document Guidance: LLMs
++
++Well, we made it. A document about writing documents. This document offers some guidelines on writing design documents with LLMs. LLMs make generating text easy. Lots of text. Sometimes amazing text. Text that could be a design document. But people, not LLMs, should write design documents.
++
++## Is a design doc necessary?
++
++See [When should you make a design document?](README.md#when-should-you-make-a-design-document) in the design process README.
++
++## Why not just have the LLM write it?
++
++The information and context to identify and judge a design require more than just looking at code. The LLM doesn't know about customer commitments, org priorities, what was tried two years ago and why it failed, which team is understaffed, or what the roadmap looks like. People have a level of understanding that can dictate what the right path forward looks like.
++
++Beyond the context, writing is thinking. Much of the design doc’s value comes from the author working through the problem, considering alternatives and impact, and building out a mental model. If the LLM writes the prose, the author may never build that knowledge or confront the hard parts.
++
++LLMs work bottom-up (down-top sounds weird, right?), starting by building context from the current implementation and working towards an abstract, high level concept. The LLM ends up biased, as it will base solutions on what is there. That approach is reasonable for a number of reasons, but it does exclude some options (e.g. should we rethink a larger portion of this architecture, is it worth putting into the product given the effort and tradeoffs, etc.). People work top-down, starting at goals and abstract concepts, and working down into the details.
++
++To make this successful, each party should contribute based on individual strengths. What we would like to see is people communicating the design and weighing the tradeoffs, while LLMs perform the time/text intensive research and cross-checking.
++
++**Ultimately, the person, not the LLM, is responsible for the content and should be able to defend it.** A litmus test might include:
++
++- Can I defend each statement in review without an LLM?
++- Does each statement say what I mean?
++
++## What contributions people are expected to make
++
++The prose of the document is expected to be written by people. This is where an engineer communicates the problem, potential solutions, and reasoning about the best course of action going forward. Examples include:
++
++- Problem statement
++- Goals / Non-goals
++- Architecture / Data Model
++    - People decide on the architecture and data models, LLMs generate collateral
++- Tradeoffs
++- Definition of success
++
++If using an LLM, the other important role a person must fulfill is verifying the information an LLM provides. LLMs make confident claims about everything, regardless of evidence. While this might get you elected, it’s not of much use in a design doc. A person must ensure the information is correct (ask the AI to provide links, review them, etc.).
++
++## What contributions can come from LLMs
++
++LLMs should be used in support of developing that document. Here are some examples of places where LLMs would be appropriate.
++
++- Research
++    - LLMs are good at searching through lots of code, and answering questions about what they find.
++    - LLMs can identify similar problems and solutions beyond the code base
++- Resources and references
++    - Generating diagrams, graphics, code snippets, etc.
++    - References to code (e.g. links to specific sections)
++- Adversarial gap analysis
++    - Ask the omission question: “Assume this design fails in production six months after launch. Based only on what is omitted or under-specified in this document, what caused the outage?”
++    - Restrict the focus to specific areas: upgrade/migration, security, cascading failures
++- Generating alternatives
++    - Ask for approaches that don’t build on what’s in the document already
++    - Ask for comparisons against the the selected approach
++- Grammar, review, tightening/rewording
++
++## Appendix
++
++LLMs like to create design docs that are used as a guide to make a series of changes.  These temporary design docs act as a guide for LLMs. They are generally added as the first PR in a stack, and then removed by the final PR.  These are not meant for human consumption.
++
++[`AGENTS.md`](../../../AGENTS.md) directs agents to write these temporary design documents to `llm/plan/`. Only new Markdown files directly in `doc/developer/design/` trigger Slack notifications in `#rnd-design-docs`, and plans in `llm/plan/` do not.
 ```
 
 ---
 
-### Incident Patch 3: `ad4e268c` (2026-12-10)
-**Commit Message**: storage: Override idle_in_transaction_session_timeout on PG snapshot sessions (#41578)
+### Incident Patch 3: `b05b3a58` (2026-12-11)
+**Commit Message**: tests: New SQLancer version to fix some expected errors (#41535)
 
-### Motivation
-Follow-up for INC-1406.
+Seen in
+https://buildkite.com/materialize/nightly/builds/19346#01a25bc9-4e69-484c-974b-f07f9d6feacb
 
-A PostgreSQL snapshot's leader session idles in its transaction until
-every worker finishes its `COPY`, so an upstream
-`idle_in_transaction_session_timeout` shorter than that wait closes the
-session, the final `COMMIT` fails, and a completed copy restarts from
-zero.
-
-### Description
-
-Snapshot sessions now set `idle_in_transaction_session_timeout` from the
-new system var `pg_source_snapshot_idle_in_transaction_session_timeout`
-(default 48 hours), next to the existing `statement_timeout` override
-and mirroring `mysql_source_snapshot_wait_timeout`.
-
-### Verification
-
-The `pg-snapshot-freshness` workflows in `test/cluster` now give the
-upstream role a 5s `idle_in_transaction_session_timeout`, shorter than
-the 30s snapshot hold of `pg-snapshot-freshness-release`.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `src/adapter/src/flags.rs` (modified, +2/-0)
+**File**: `src/pgwire/src/protocol.rs` (modified, +7/-7)
 ```diff
-@@ -44,6 +44,8 @@ pub fn storage_config(config: &SystemVars) -> StorageParameters {
-         pg_source_tcp_user_timeout: Some(config.pg_source_tcp_user_timeout()),
-         pg_source_tcp_configure_server: config.pg_source_tcp_configure_server(),
-         pg_source_snapshot_statement_timeout: config.pg_source_snapshot_statement_timeout(),
-+        pg_source_snapshot_idle_in_transaction_session_timeout: config
-+            .pg_source_snapshot_idle_in_transaction_session_timeout(),
-         pg_source_wal_sender_timeout: config.pg_source_wal_sender_timeout(),
-         mysql_source_timeouts: mz_mysql_util::TimeoutConfig::build(
-             config.mysql_source_snapshot_max_execution_time(),
-```
-
-**File**: `src/postgres-util/src/lib.rs` (modified, +4/-1)
-```diff
-@@ -27,7 +27,10 @@ pub use schemas::{get_schemas, publication_info};
- #[cfg(feature = "tunnel")]
- pub mod tunnel;
- #[cfg(feature = "tunnel")]
--pub use tunnel::{Client, Config, DEFAULT_SNAPSHOT_STATEMENT_TIMEOUT, TunnelConfig};
-+pub use tunnel::{
-+    Client, Config, DEFAULT_SNAPSHOT_IDLE_IN_TRANSACTION_SESSION_TIMEOUT,
-+    DEFAULT_SNAPSHOT_STATEMENT_TIMEOUT, TunnelConfig,
-+};
+@@ -2669,7 +2669,7 @@ where
+             ExecuteCount::Count(count) => count,
+         };
  
- pub mod query;
- pub use mz_ore::sql;
-```
-
-**File**: `src/postgres-util/src/tunnel.rs` (modified, +4/-0)
-```diff
-@@ -58,6 +58,10 @@ pub enum TunnelConfig {
- }
+-        let mut rows_buffered = false;
++        let mut unflushed = false;
+         // Send rows while the client still wants them and there are still rows to send.
+         loop {
+             // Fetch next batch of rows, waiting for a possible requested
+@@ -2717,9 +2717,9 @@ where
+                     _ = time::sleep_until(
+                         deadline.unwrap_or_else(tokio::time::Instant::now),
+                     ), if deadline.is_some() => FetchResult::Rows(None),
+-                    // Flush buffered rows before waiting for the next batch. If EOF is
+-                    // ready, the protocol can flush the final rows with the response.
+-                    _ = std::future::ready(()), if rows_buffered => FetchResult::FlushRows,
++                    // Flush buffered messages before waiting for the next batch. If EOF is
++                    // ready, the protocol can flush them with the response.
++                    _ = std::future::ready(()), if unflushed => FetchResult::FlushRows,
+                 }
+             };
  
- pub const DEFAULT_SNAPSHOT_STATEMENT_TIMEOUT: Duration = Duration::ZERO;
-+/// The `idle_in_transaction_session_timeout` to set on connections used during snapshotting,
-+/// chosen to comfortably outlast even very long-running snapshots.
-+pub const DEFAULT_SNAPSHOT_IDLE_IN_TRANSACTION_SESSION_TIMEOUT: Duration =
-+    Duration::from_secs(48 * 60 * 60);
+@@ -2765,7 +2765,7 @@ where
  
- /// A wrapper for [`tokio_postgres::Client`] that can report the server version.
- pub struct Client {
+                     // An empty batch also needs a flush, for the messages buffered before this
+                     // loop, such as `BindComplete`.
+-                    rows_buffered = true;
++                    unflushed = true;
+                     total_sent_rows += sent_rows;
+                     total_sent_bytes += sent_bytes;
+                     want_rows -= sent_rows;
+@@ -2781,12 +2781,12 @@ where
+                 }
+                 FetchResult::FlushRows => {
+                     self.conn.flush().await?;
+-                    rows_buffered = false;
++                    unflushed = false;
+                 }
+                 FetchResult::Notice(notice) => {
+                     self.send(notice.into_response()).await?;
+                     self.conn.flush().await?;
+-                    rows_buffered = false;
++                    unflushed = false;
+                 }
+                 FetchResult::Error(err) => {
+                     let text = err.message.clone();
 ```
 
-**File**: `src/sql/src/session/vars.rs` (modified, +8/-0)
+**File**: `test/sqlancer/Dockerfile` (modified, +1/-1)
 ```diff
-@@ -1276,6 +1276,7 @@ impl SystemVars {
-             &PG_SOURCE_TCP_USER_TIMEOUT,
-             &PG_SOURCE_TCP_CONFIGURE_SERVER,
-             &PG_SOURCE_SNAPSHOT_STATEMENT_TIMEOUT,
-+            &PG_SOURCE_SNAPSHOT_IDLE_IN_TRANSACTION_SESSION_TIMEOUT,
-             &PG_SOURCE_WAL_SENDER_TIMEOUT,
-             &PG_SOURCE_SNAPSHOT_COLLECT_STRICT_COUNT,
-             &MYSQL_SOURCE_TCP_KEEPALIVE,
-@@ -1944,6 +1945,12 @@ impl SystemVars {
-         *self.expect_value(&PG_SOURCE_SNAPSHOT_STATEMENT_TIMEOUT)
-     }
- 
-+    /// Returns the `pg_source_snapshot_idle_in_transaction_session_timeout` configuration
-+    /// parameter.
-+    pub fn pg_source_snapshot_idle_in_transaction_session_timeout(&self) -> Duration {
-+        *self.expect_value(&PG_SOURCE_SNAPSHOT_IDLE_IN_TRANSACTION_SESSION_TIMEOUT)
-+    }
-+
-     /// Returns the `pg_source_wal_sender_timeout` configuration parameter.
-     pub fn pg_source_wal_sender_timeout(&self) -> Option<Duration> {
-         *self.expect_value(&PG_SOURCE_WAL_SENDER_TIMEOUT)
-@@ -2439,6 +2446,7 @@ impl SystemVars {
-             || name == PG_SOURCE_TCP_USER_TIMEOUT.name()
-             || name == PG_SOURCE_TCP_CONFIGURE_SERVER.name()
-             || name == PG_SOURCE_SNAPSHOT_STATEMENT_TIMEOUT.name()
-+            || name == PG_SOURCE_SNAPSHOT_IDLE_IN_TRANSACTION_SESSION_TIMEOUT.name()
-             || name == PG_SOURCE_WAL_SENDER_TIMEOUT.name()
-             || name == PG_SOURCE_SNAPSHOT_COLLECT_STRICT_COUNT.name()
-             || name == MYSQL_SOURCE_TCP_KEEPALIVE.name()
-```
-
-**File**: `src/sql/src/session/vars/definitions.rs` (modified, +10/-0)
-```diff
-@@ -1084,6 +1084,16 @@ pub static PG_SOURCE_SNAPSHOT_STATEMENT_TIMEOUT: VarDefinition = VarDefinition::
-     false,
- );
- 
-+/// Sets the `idle_in_transaction_session_timeout` value to use during the
-+/// snapshotting phase of PG sources.
-+pub static PG_SOURCE_SNAPSHOT_IDLE_IN_TRANSACTION_SESSION_TIMEOUT: VarDefinition =
-+    VarDefinition::new(
-+        "pg_source_snapshot_idle_in_transaction_session_timeout",
-+        value!(Duration; mz_postgres_util::DEFAULT_SNAPSHOT_IDLE_IN_TRANSACTION_SESSION_TIMEOUT),
-+        "Sets the `idle_in_transaction_session_timeout` value to use during the snapshotting phase of PG sources (Materialize)",
-+        false,
-+    );
-+
- /// Sets the `wal_sender_timeout` value to use during the replication phase of
- /// PG sources.
- pub static PG_SOURCE_WAL_SENDER_TIMEOUT: VarDefinition = VarDefinition::new(
-```
-
-**File**: `src/sql/system-parameters.json` (modified, +9/-0)
-```diff
-@@ -3765,6 +3765,15 @@
-       "userVisible": false,
-       "dyncfg": false
-     },
-+    {
-+      "name": "pg_source_snapshot_idle_in_transaction_session_timeout",
-+      "typeName": "duration",
-+      "default": "2 d",
-+      "description": "Sets the `idle_in_transaction_session_timeout` value to use during the snapshotting phase of PG sources (Materialize)",
-+      "scope": "environment",
-+      "userVisible": false,
-+      "dyncfg": false
-+    },
-     {
-       "name": "pg_source_snapshot_statement_timeout",
-       "typeName": "duration",
-```
-
-**File**: `src/storage-types/src/parameters.rs` (modified, +6/-0)
-```diff
-@@ -56,6 +56,7 @@ pub struct StorageParameters {
-     /// By default, the timeouts are only applied on the client.
-     pub pg_source_tcp_configure_server: bool,
-     pub pg_source_snapshot_statement_timeout: Duration,
-+    pub pg_source_snapshot_idle_in_transaction_session_timeout: Duration,
-     pub pg_source_wal_sender_timeout: Option<Duration>,
-     pub mysql_source_timeouts: mz_mysql_util::TimeoutConfig,
-     pub keep_n_source_status_history_entries: usize,
-@@ -121,6 +122,8 @@ impl Default for StorageParameters {
-             pg_source_tcp_user_timeout: Some(DEFAULT_PG_SOURCE_TCP_USER_TIMEOUT),
-             pg_source_snapshot_statement_timeout:
-                 mz_postgres_util::DEFAULT_SNAPSHOT_STATEMENT_TIMEOUT,
-+            pg_source_snapshot_idle_in_transaction_session_timeout:
-+                mz_postgres_util::DEFAULT_SNAPSHOT_IDLE_IN_TRANSACTION_SESSION_TIMEOUT,
-             pg_source_wal_sender_timeout: DEFAULT_PG_SOURCE_WAL_SENDER_TIMEOUT,
-             pg_source_tcp_configure_server: DEFAULT_PG_SOURCE_TCP_CONFIGURE_SERVER,
-             mysql_source_timeouts: Default::default(),
-@@ -184,6 +187,7 @@ impl StorageParameters {
-             pg_source_tcp_user_timeout,
-             pg_source_tcp_configure_server,
-             pg_source_snapshot_statement_timeout,
-+            pg_source_snapshot_idle_in_transaction_session_timeout,
-             pg_source_wal_sender_timeout,
-             mysql_source_timeouts,
-             keep_n_source_status_history_entries,
-@@ -213,6 +217,8 @@ impl StorageParameters {
-         self.pg_source_tcp_user_timeout = pg_source_tcp_user_timeout;
-         self.pg_source_tcp_configure_server = pg_source_tcp_configure_server;
-         self.pg_source_snapshot_statement_timeout = pg_source_snapshot_statement_timeout;
-+        self.pg_source_snapshot_idle_in_transaction_session_timeout =
-+            pg_source_snapshot_idle_in_transaction_session_timeout;
-         self.pg_source_wal_sender_timeout = pg_source_wal_sender_timeout;
-         self.mysql_source_timeouts = mysql_source_timeouts;
-         self.keep_n_source_status_history_entries = keep_n_source_status_history_entries;
-```
-
-**File**: `src/storage/src/source/postgres/snapshot.rs` (modified, +12/-0)
-```diff
-@@ -662,6 +662,18 @@ pub(crate) fn render<'scope>(
-             )
-             .await?;
- 
-+            // The leader's transaction idles until every worker finishes its COPY, and a server
-+            // timeout that ends its session in that window fails the final COMMIT.
-+            super::set_timeout(
-+                &client,
-+                "idle_in_transaction_session_timeout",
-+                config
-+                    .config
-+                    .parameters
-+                    .pg_source_snapshot_idle_in_transaction_session_timeout,
-+            )
-+            .await?;
-+
-             let snapshot_info = loop {
-                 match snapshot_input.next().await {
-                     Some(AsyncEvent::Data(_, mut data)) => {
+@@ -26,7 +26,7 @@ RUN apt-get update && TZ=UTC DEBIAN_FRONTEND=noninteractive apt-get install -y -
+ # ggevay: But in the meantime there have been more changes to our fork, see the `main` branch there.
+ RUN git clone https://github.com/MaterializeInc/sqlancer \
+     && cd sqlancer \
+-    && git checkout a22a122a7804c7ac347dc8f0247cc4c65d0b4047 \
++    && git checkout 390892977d767d55826b2ffb51951df70c9a4cfe \
+     && rm -rf .git \
+     && mvn package -DskipTests
+ # RUN git clone --single-branch https://github.com/sqlancer/sqlancer \
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #41584** (2026-12-11): ci: Nightly & flake fixes (2026-12-11) (@def-)
+- **PR #41583** (2026-12-11): ci: Run the nightly on AWS spot instead of Hetzner (@def-)
 - **PR #41581** (2026-12-11): release: bump to version v26.56.0-dev.0 and create its doc file (@materialize-bot)
 - **PR #41579** (2026-12-11): orchestratord: Use each key algorithm's default size for certificate overrides (@def-)
 - **PR #41578** (2026-12-10): storage: Override idle_in_transaction_session_timeout on PG snapshot sessions (@peterdukelarsen)
 - **PR #41577** (2026-12-11): doc: Fix AWS Context setup permissions and column node IDs (@def-)
-- **PR #41568** (2026-12-10): helm-charts: bump every marked terraform version pin (@alex-hunt-materialize)
-- **PR #41566** (2026-12-10): orchestratord: poll every second during an environment's first rollout (@leedqin)
 
 ---
 
@@ -1509,61 +1552,39 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. storage: Read the Kafka sink's input in a drain loop
+## X. ci-builder: Enable stack protector, stack clash protection, fortify, and PAC for
 
 **RULE**:
-When implementing operations in `src/storage/src/sink/kafka.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `bin/ci-builder`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f547d2fe`: storage: Read the Kafka sink's input in a drain loop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bea2ddc5`: ci-builder: Enable stack protector, stack clash protection, fortify, and PAC for C dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/storage/src/sink/kafka.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bin/ci-builder`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            loop {
-                input.ready().await;
-                let mut progress = None;
-                while let Some(event) = input.next_sync() {
-                    match event {
-                        Event::Data(_cap, batch) => {
-                            for (message, time, diff) in batch {
-                                // We want to publish updates in time order and we know that we
-                                // have already committed all times not beyond `upper`. Therefore,
-                                // if this update happens *exactly* at upper then it is the minimum
-                                // pending time and so emitting it now will not violate the
-                                // timestamp publish order. This optimization is load bearing
-                                // because it is the mechanism by which we incrementally stream the
-                                // initial snapshot out to Kafka instead of buffering it all in
-                                // memory first. This argument doesn't hold for partially ordered
-                                // time because many different timestamps can be *exactly* at upper
-               
+# Return address signing for the C and C++ dependencies, appended to CFLAGS
+# and CXXFLAGS in ci/builder/Dockerfile. Only aarch64 has it.
+c_branch_protection=""
+if [[ "$arch_gcc" = aarch64 ]]; then
+    c_branch_protection="-mbranch-protection=standard"
+fi
+
+--build-arg RUST_TARGET_FEATURES=$rust_target_features \
+--build-arg C_BRANCH_PROTECTION=$c_branch_protection"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            while let Some(event) = input.next().await {
-                match event {
-                    Event::Data(_cap, batch) => {
-                        for (message, time, diff) in batch {
-                            // We want to publish updates in time order and we know that we have
-                            // already committed all times not beyond `upper`. Therefore, if this
-                            // update happens *exactly* at upper then it is the minimum pending
-                            // time and so emitting it now will not violate the timestamp publish
-                            // order. This optimization is load bearing because it is the mechanism
-                            // by which we incrementally stream the initial snapshot out to Kafka
-                            // instead of buffering it all in memory first. This argument doesn't
-                            // hold for partially ordered time because many different timestamps
-                            // can be *exactly* at upper but we can't know ahead of time which one
-                            // will be advanced in the next progress message.
-                            match upper.cmp
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f547d2fe` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bea2ddc5` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

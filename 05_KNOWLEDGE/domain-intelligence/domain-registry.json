@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T00:11:47.812Z",
+  "last_updated": "2026-12-12T00:25:15.295Z",
   "total_records": 3862,
   "domains": {
     "A": {
@@ -15927,8 +15927,8 @@
       "title": "Architecture Intelligence: MaterializeInc/materialize Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-materializeinc-materialize-architecture-intelligence-materializeinc-materialize-.md",
       "repository": "MaterializeInc/materialize",
-      "content_hash": "35a37fc08450410bd608c42291616b4bfaa74d42b9fe3353370a2dacd86c288e",
-      "created_at": "2026-12-11T09:50:39.009Z"
+      "content_hash": "ec36cce43db0a65b077e695b6c6add4d7c0857aaef61b284457d58b0cb7a0a88",
+      "created_at": "2026-12-12T00:25:04.286Z"
     },
     "DOM-K-C3DCBF34": {
       "record_id": "DOM-K-C3DCBF34",
@@ -16653,8 +16653,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "b1f8bd2b56acf0f9972b1031c80f85a1a498fa51f2214d77d81635d4d55aeaf6",
-      "created_at": "2026-12-11T23:58:46.419Z"
+      "content_hash": "741e5f525692f3243b068fae77e64f14b0ca368dc83bc38343e17723281684ef",
+      "created_at": "2026-12-12T00:25:15.295Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -23912,8 +23912,8 @@
       "title": "Architecture Intelligence: materializeinc-materialize-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-materializeinc-materialize-learnings-architecture-intelligence-materializeinc-ma.md",
       "repository": "materializeinc-materialize-learnings",
-      "content_hash": "49bc25f68fe3e0cc484c1a25cc4fe0b6689401799ece67e716f680962c93b075",
-      "created_at": "2026-12-11T09:50:46.381Z"
+      "content_hash": "2fa3af7e3116569f45594178acc53b6387987c105f9db7c9b52916fc89f9e649",
+      "created_at": "2026-12-12T00:25:12.519Z"
     },
     "domain_intelligence-architecture-intelligence-mlua-rs-mlua-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mlua-rs-mlua-core-invariants",
@@ -33660,8 +33660,8 @@
       "title": "Research & Knowledge Intelligence: openai/whisper-large-v3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-whisper-large-v3-research-knowledge-intelligence-openai-whisper-large-.md",
       "repository": "openai/whisper-large-v3",
-      "content_hash": "93fbc4df2dfa3b389a7544f68233338d79bdeb261df3ba159c57de59a36cfbd9",
-      "created_at": "2026-12-10T09:43:36.463Z"
+      "content_hash": "2af4ef4382740ee8f9d81d1e4ecb5631b853011337767f4efeec4cfbd7a8ebd4",
+      "created_at": "2026-12-12T00:24:48.163Z"
     },
     "DOM-D-30CF6F55": {
       "record_id": "DOM-D-30CF6F55",
@@ -33711,8 +33711,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-whisper-large-v3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-whisper-large-v3-learnings-research-knowledge-intelligence-hf-openai-w.md",
       "repository": "hf-openai-whisper-large-v3-learnings",
-      "content_hash": "c74a1890715a9af1776b0b74701cb6e74ac5ac37bbfab3959479776d54a16cf8",
-      "created_at": "2026-12-10T09:43:47.048Z"
+      "content_hash": "149d50e8b62c526484d325937f8025af9442d8fe2df37dc9e6539c57ffc29975",
+      "created_at": "2026-12-12T00:25:09.070Z"
     },
     "domain_intelligence-architecture-intelligence-trailbaseio-trailbase-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trailbaseio-trailbase-core-invariants",

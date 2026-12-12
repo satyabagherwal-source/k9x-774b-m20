@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T00:11:41.575Z",
-    "lastVerified": "2026-12-12T00:11:41.575Z",
+    "lastChecked": "2026-12-12T00:25:08.346Z",
+    "lastVerified": "2026-12-12T00:25:08.346Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -169,9 +169,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-11T18:40:22.891Z",
+    "lastChecked": "2026-12-12T00:24:53.985Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-11T18:40:22.891Z"
+    "lastVerified": "2026-12-12T00:24:53.985Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch/meilisearch",
@@ -193,9 +193,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-11T23:34:09.266Z",
+    "lastChecked": "2026-12-12T00:24:58.990Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-11T23:34:09.266Z"
+    "lastVerified": "2026-12-12T00:24:58.990Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -3735,5 +3735,60 @@
     "lastChecked": "2026-12-12T00:11:39.069Z",
     "revisionIdentifier": "2d7cd32e",
     "lastVerified": "2026-12-12T00:11:39.069Z"
+  },
+  "sharkdp-pastel": {
+    "name": "pastel",
+    "officialUrl": "https://github.com/sharkdp/pastel",
+    "lastChecked": "2026-12-12T00:24:44.018Z",
+    "revisionIdentifier": "01d4252a",
+    "lastVerified": "2026-12-12T00:24:44.018Z"
+  },
+  "hf-openai-whisper-large-v3": {
+    "name": "openai/whisper-large-v3",
+    "officialUrl": "https://huggingface.co/openai/whisper-large-v3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T00:24:46.590Z",
+    "lastVerified": "2026-12-12T00:24:46.590Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openai-whisper-large-v3",
+    "contentHash": "27c08718935e33a825cf1e58b7965472e1275015b91306595a0e8f273a09f3fb",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "akveo-kittentricks": {
+    "name": "kittenTricks",
+    "officialUrl": "https://github.com/akveo/kittenTricks",
+    "lastChecked": "2026-12-12T00:24:49.184Z",
+    "revisionIdentifier": "e9d81da3",
+    "lastVerified": "2026-12-12T00:24:49.184Z"
+  },
+  "kubeshop-botkube": {
+    "name": "botkube",
+    "officialUrl": "https://github.com/kubeshop/botkube",
+    "lastChecked": "2026-12-12T00:24:51.532Z",
+    "revisionIdentifier": "ee94e191",
+    "lastVerified": "2026-12-12T00:24:51.532Z"
+  },
+  "materializeinc-materialize": {
+    "name": "MaterializeInc/materialize",
+    "officialUrl": "https://github.com/MaterializeInc/materialize",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-12T00:25:01.467Z",
+    "lastVerified": "2026-12-12T00:25:01.467Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-materializeinc-materialize",
+    "contentHash": "07d8154770fe118c2f25c0f6bae0e42a8a87c2ff634b795e0a7c55f9731c948b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

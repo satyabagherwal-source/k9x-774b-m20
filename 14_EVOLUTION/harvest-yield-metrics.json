@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T00:11:30.202Z",
-  "total_cycles_completed": 17202,
-  "total_learnings_persisted": 17202,
-  "total_rules_promoted": 14695,
+  "last_updated": "2026-12-12T00:25:03.426Z",
+  "total_cycles_completed": 17204,
+  "total_learnings_persisted": 17204,
+  "total_rules_promoted": 14696,
   "history": [
-    {
-      "timestamp": "2026-12-11T09:12:07.111Z",
-      "repository": "nats-io/nats.go",
-      "learningId": "learn-github-nats-io-nats-go",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T09:12:26.903Z",
-      "repository": "risingwavelabs/risingwave",
-      "learningId": "learn-github-risingwavelabs-risingwave",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T09:25:53.194Z",
       "repository": "goodrain/rainbond",
@@ -1403,6 +1389,20 @@
       "repository": "meta-llama/Meta-Llama-3-8B",
       "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T00:24:47.740Z",
+      "repository": "openai/whisper-large-v3",
+      "learningId": "learn-huggingface-openai-whisper-large-v3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T00:25:03.426Z",
+      "repository": "MaterializeInc/materialize",
+      "learningId": "learn-github-materializeinc-materialize",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
