@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-3JLQ",
-    "timestamp": "2026-12-11T07:03:34.910Z",
-    "repository": "lilylilith/QI_2.1_AnyAngle",
-    "learningId": "learn-huggingface-lilylilith-qi_2-1_anyangle",
-    "contentHash": "d3b807d873924b933af40bdb41bff2e6eca80ef75d14e3b7eeba5dc437ccae6c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-3R93",
     "timestamp": "2026-12-11T07:03:44.823Z",
     "repository": "loft-sh/vcluster",
@@ -7490,6 +7475,21 @@
     "repository": "matrixorigin/matrixone",
     "learningId": "learn-github-matrixorigin-matrixone",
     "contentHash": "367def2026e8eb5e1782e8b4ca070a14b98c00a632df57e60af965d3752be620",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-IB9V",
+    "timestamp": "2026-12-12T22:54:31.315Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "336a19d8179d63d76d64a2e1b99d4f334d0fca75cd5fac33d34ac769e786fc0a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

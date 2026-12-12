@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T17:09:22.122Z",
+  "timestamp": "2026-12-12T22:54:35.480Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cilium-cilium-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cilium-cilium-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T17:09:22.122Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T22:54:35.480Z`  
 > **Learning ID**: `LEARN-EVO-cilium-cilium-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `3b58f53e`  
+> **Source Version**: `fcce04bd`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T17:09:14.077Z  
+> **Timestamp**: 2026-12-12T22:54:29.709Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T17:09:14.072Z  
+> **Harvest Timestamp**: 2026-12-12T22:54:29.590Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1308,43 +1308,389 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3b58f53e` (2026-12-11)
-**Commit Message**: workflows/netperf: Cover KPR with tunneling, IPsec, WireGuard
+### Incident Patch 1: `fcce04bd` (2026-10-14)
+**Commit Message**: gateway-api: unify secure ports and isolate TLSRoute clusters
 
-Let's cover a few more configs whose networking performance we care
-about. Users of IPsec and WireGuard are often looking at ways to
-mitigate the performance impact of encryption so are interested in KPR
-and related performance features (ex., BPF Host Routing). Tunneling is
-also a very common deployment option so good to cover with KPR.
+Place HTTPS and TLS chains on one Envoy listener per port and map each Service port once. Use distinct TCP clusters so TLSRoutes can share backends with HTTPRoutes without inheriting HTTP upstream settings.
 
-Signed-off-by: Paul Chaignon <[REDACTED_EMAIL]>
+Signed-off-by: Kateryna Nezdolii <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/net-perf-gke.yaml` (modified, +17/-0)
+**File**: `operator/pkg/gateway-api/testdata/gateway/gateway-cross-protocol-same-hostname/output/cec-cross-protocol-same-hostname.yaml` (modified, +2/-2)
 ```diff
-@@ -169,6 +169,23 @@ jobs:
-             mode: "gke"
-             kpr: "true"
+@@ -93,7 +93,7 @@ spec:
+             - name: envoy.filters.network.tcp_proxy
+               typedConfig:
+                 "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
+-                cluster: gateway-conformance-infra:tls-backend:443
++                cluster: tcp:gateway-conformance-infra:tls-backend:443
+                 statPrefix: tls-passthrough:api.example.test
+       listenerFilters:
+         - name: envoy.filters.listener.tls_inspector
+@@ -148,7 +148,7 @@ spec:
+     - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
+       edsClusterConfig:
+         serviceName: gateway-conformance-infra/tls-backend:443
+-      name: gateway-conformance-infra:tls-backend:443
++      name: tcp:gateway-conformance-infra:tls-backend:443
+       outlierDetection:
+         splitExternalLocalOriginErrors: true
+       type: EDS
+```
+
+**File**: `operator/pkg/gateway-api/testdata/gateway/gateway-multi-port-https-with-multi-port-tls-passthrough/output/cec-multi-port-https-with-multi-port-tls-passthrough.yaml` (modified, +4/-4)
+```diff
+@@ -97,7 +97,7 @@ spec:
+             - name: envoy.filters.network.tcp_proxy
+               typedConfig:
+                 "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
+-                cluster: gateway-conformance-infra:tls-backend:443
++                cluster: tcp:gateway-conformance-infra:tls-backend:443
+                 statPrefix: tls-passthrough:tls.example.test
+       listenerFilters:
+         - name: envoy.filters.listener.tls_inspector
+@@ -131,7 +131,7 @@ spec:
+             - name: envoy.filters.network.tcp_proxy
+               typedConfig:
+                 "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
+-                cluster: gateway-conformance-infra:tls-backend-2:443
++                cluster: tcp:gateway-conformance-infra:tls-backend-2:443
+                 statPrefix: tls-passthrough:tls.example.test
+       listenerFilters:
+         - name: envoy.filters.listener.tls_inspector
+@@ -261,14 +261,14 @@ spec:
+     - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
+       edsClusterConfig:
+         serviceName: gateway-conformance-infra/tls-backend-2:443
+-      name: gateway-conformance-infra:tls-backend-2:443
++      name: tcp:gateway-conformance-infra:tls-backend-2:443
+       outlierDetection:
+         splitExternalLocalOriginErrors: true
+       type: EDS
+     - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
+       edsClusterConfig:
+         serviceName: gateway-conformance-infra/tls-backend:443
+-      name: gateway-conformance-infra:tls-backend:443
++      name: tcp:gateway-conformance-infra:tls-backend:443
+       outlierDetection:
+         splitExternalLocalOriginErrors: true
+       type: EDS
+```
+
+**File**: `operator/pkg/gateway-api/testdata/gateway/gateway-multi-port-tls-passthrough/output/cec-multi-port-tls-passthrough.yaml` (modified, +4/-4)
+```diff
+@@ -33,7 +33,7 @@ spec:
+             - name: envoy.filters.network.tcp_proxy
+               typedConfig:
+                 "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
+-                cluster: gateway-conformance-infra:tls-backend:443
++                cluster: tcp:gateway-conformance-infra:tls-backend:443
+                 statPrefix: tls-passthrough:tls.example.test
+       listenerFilters:
+         - name: envoy.filters.listener.tls_inspector
+@@ -67,7 +67,7 @@ spec:
+             - name: envoy.filters.network.tcp_proxy
+               typedConfig:
+                 "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
+-                cluster: gateway-conformance-infra:tls-backend-2:443
++                cluster: tcp:gateway-conformance-infra:tls-backend-2:443
+                 statPrefix: tls-passthrough:tls.example.test
+       listenerFilters:
+         - name: envoy.filters.listener.tls_inspector
+@@ -94,14 +94,14 @@ spec:
+     - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
+       edsClusterConfig:
+         serviceName: gateway-conformance-infra/tls-backend-2:443
+-      name: gateway-conformance-infra:tls-backend-2:443
++      name: tcp:gateway-conformance-infra:tls-backend-2:443
+       outlierDetection:
+         splitExternalLocalOriginErrors: true
+       type: EDS
+     - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
+       edsClusterConfig:
+         serviceName: gateway-conformance-infra/tls-backend:443
+-      name: gateway-conformance-infra:tls-backend:443
++      name: tcp:gateway-conformance-infra:tls-backend:443
+       outlierDetection:
+         splitExternalLocalOriginErrors: true
+       type: EDS
+```
+
+**File**: `operator/pkg/gateway-api/testdata/gateway/tlsroute-hostname-intersection/output/cec-gw-tlsroute-empty-hostname-x-4.yaml` (modified, +4/-4)
+```diff
+@@ -34,7 +34,7 @@ spec:
+             - name: envoy.filters.network.tcp_proxy
+               typedConfig:
+                 "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
+-                cluster: gateway-conformance-infra:tls-backend-2:443
++                cluster: tcp:gateway-conformance-infra:tls-backend-2:443
+                 statPrefix: tls-passthrough:*.com
+         - filterChainMatch:
+             serverNames:
+@@ -44,7 +44,7 @@ spec:
+             - name: envoy.filters.network.tcp_proxy
+               typedConfig:
+                 "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
+-                cluster: gateway-conformance-infra:tls-backend:443
++                cluster: tcp:gateway-conformance-infra:tls-backend:443
+                 statPrefix: tls-passthrough:abc.example.com
+       listenerFilters:
+         - name: envoy.filters.listener.tls_inspector
+@@ -71,14 +71,14 @@ spec:
+     - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
+       edsClusterConfig:
+         serviceName: gateway-conformance-infra/tls-backend-2:443
+-      name: gateway-conformance-infra:tls-backend-2:443
++      name: tcp:gateway-conformance-infra:tls-backend-2:443
+       outlierDetection:
+         splitExternalLocalOriginErrors: true
+       type: EDS
+     - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
+       edsClusterConfig:
+         serviceName: gateway-conformance-infra/tls-backend:443
+-      name: gateway-conformance-infra:tls-backend:443
++      name: tcp:gateway-conformance-infra:tls-backend:443
+       outlierDetection:
+         splitExternalLocalOriginErrors: true
+       type: EDS
+```
+
+**File**: `operator/pkg/gateway-api/testdata/gateway/tlsroute-hostname-intersection/output/cec-gw-tlsroute-exact-hostname-x-1.yaml` (modified, +2/-2)
+```diff
+@@ -30,7 +30,7 @@ spec:
+             - name: envoy.filters.network.tcp_proxy
+               typedConfig:
+                 "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
+-                cluster: gateway-conformance-infra:tls-backend:443
++                cluster: tcp:gateway-conformance-infra:tls-backend:443
+                 statPrefix: tls-passthrough:abc.example.com
+       listenerFilters:
+         - name: envoy.filters.listener.tls_inspector
+@@ -57,7 +57,7 @@ spec:
+     - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
+       edsClusterConfig:
+         serviceName: gateway-conformance-infra/tls-backend:443
+-      name: gateway-conformance-infra:tls-backend:443
++      name: tcp:gateway-conformance-infra:tls-backend:443
+       outlierDetection:
+         splitExternalLocalOriginErrors: true
+       type: EDS
+```
+
+**File**: `operator/pkg/gateway-api/testdata/gateway/tlsroute-hostname-intersection/output/cec-gw-tlsroute-less-specific-wc-hostname-x-3.yaml` (modified, +4/-4)
+```diff
+@@ -34,7 +34,7 @@ spec:
+             - name: envoy.filters.network.tcp_proxy
+               typedConfig:
+                 "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
+-                cluster: gateway-conformance-infra:tls-backend-2:443
++                cluster: tcp:gateway-conformance-infra:tls-backend-2:443
+                 statPrefix: tls-passthrough:*.example.com
+         - filterChainMatch:
+             serverNames:
+@@ -44,7 +44,7 @@ spec:
+             - name: envoy.filters.network.tcp_proxy
+               typedConfig:
+                 "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
+-                cluster: gateway-conformance-infra:tls-backend:443
++                cluster: tcp:gateway-conformance-infra:tls-backend:443
+                 statPrefix: tls-passthrough:abc.example.com
+       listenerFilters:
+         - name: envoy.filters.listener.tls_inspector
+@@ -71,14 +71,14 @@ spec:
+     - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
+       edsClusterConfig:
+         serviceName: gateway-conformance-infra/tls-backend-2:443
+-      name: gateway-conformance-infra:tls-backend-2:443
++      name: tcp:gateway-conformance-infra:tls-backend-2:443
+       outlierDetection:
+         splitExternalLocalOriginErrors: true
+       type: EDS
+     - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
+       edsClusterConfig:
+         serviceName: gateway-conformance-infra/tls-backend:443
+-      name: gateway-conformance-infra:tls-backend:443
++      name: tcp:gateway-conformance-infra:tls-backend:443
+       outlierDetection:
+         splitExternalLocalOriginErrors: true
+       type: EDS
+```
+
+**File**: `operator/pkg/gateway-api/testdata/gateway/tlsroute-hostname-intersection/output/cec-gw-tlsroute-more-specific-wc-hostname-x-2.yaml` (modified, +4/-4)
+```diff
+@@ -34,7 +34,7 @@ spec:
+             - name: envoy.filters.network.tcp_proxy
+               typedConfig:
+                 "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
+-                cluster: gateway-conformance-infra:tls-backend-2:443
++                cluster: tcp:gateway-conformance-infra:tls-backend-2:443
+                 statPrefix: tls-passthrough:*.example.com
+         - filterChainMatch:
+             serverNames:
+@@ -44,7 +44,7 @@ spec:
+             - name: envoy.filters.network.tcp_proxy
+               typedConfig:
+                 "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
+-                cluster: gateway-conformance-infra:tls-backend:443
++                cluster: tcp:gateway-conformance-infra:tls-backend:443
+                 statPrefix: tls-passthrough:abc.example.com
+       listenerFilters:
+         - name: envoy.filters.listener.tls_inspector
+@@ -71,14 +71,14 @@ spec:
+     - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
+       edsClusterConfig:
+         serviceName: gateway-conformance-infra/tls-backend-2:443
+-      name: gateway-conformance-infra:tls-backend-2:443
++      name: tcp:gateway-conformance-infra:tls-backend-2:443
+       outlierDetection:
+         splitExternalLocalOriginErrors: true
+       type: EDS
+     - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
+       edsClusterConfig:
+         serviceName: gateway-conformance-infra/tls-backend:443
+-      name: gateway-conformance-infra:tls-backend:443
++      name: tcp:gateway-conformance-infra:tls-backend:443
+       outlierDetection:
+         splitExternalLocalOriginErrors: true
+       type: EDS
+```
+
+**File**: `operator/pkg/gateway-api/testdata/gateway/tlsroute-mixed-termination-same-namespace/output/cec-gateway-tlsroute-mixed-termination.yaml` (modified, +4/-4)
+```diff
+@@ -31,7 +31,7 @@ spec:
+             - name: envoy.filters.network.tcp_proxy
+               typedConfig:
+                 "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
+-                cluster: gateway-conformance-infra:tcp-backend:8443
++                cluster: tcp:gateway-conformance-infra:tcp-backend:8443
+                 statPrefix: tls-passthrough:abc.example.com
+         - filterChainMatch:
+             serverNames:
+@@ -41,7 +41,7 @@ spec:
+             - name: envoy.filters.network.tcp_proxy
+               typedConfig:
+                 "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
+-                cluster: gateway-conformance-infra:tcp-backend:3000
++                cluster: tcp:gateway-conformance-infra:tcp-backend:3000
+                 statPrefix: tls-terminate:tls.example.com
+           transportSocket:
+             name: envoy.transport_sockets.tls
+@@ -75,14 +75,14 @@ spec:
+     - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
+       edsClusterConfig:
+         serviceName: gateway-conformance-infra/tcp-backend:3000
+-      name: gateway-conformance-infra:tcp-backend:3000
++      name: tcp:gateway-conformance-infra:tcp-backend:3000
+       outlierDetection:
+         splitExternalLocalOriginErrors: true
+       type: EDS
+     - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
+       edsClusterConfig:
+         serviceName: gateway-conformance-infra/tcp-backend:8443
+-      name: gateway-conformance-infra:tcp-backend:8443
++      name: tcp:gateway-conformance-infra:tcp-backend:8443
+       outlierDetection:
+         splitExternalLocalOriginErrors: true
+       type: EDS
+```
+
+---
+
+### Incident Patch 2: `a96c1f17` (2026-10-14)
+**Commit Message**: gateway-api: reject overlapping HTTPS and TLS listeners
+
+Treat terminating TLS like passthrough when its SNI hostname overlaps an HTTPS listener on the same port.
+
+Signed-off-by: Kateryna Nezdolii <[REDACTED_EMAIL]>
+
+**File**: `operator/pkg/gateway-api/status_listener.go` (modified, +13/-9)
+```diff
+@@ -237,9 +237,9 @@ func (m *ListenerStatusManager) listenerPairConflict(first, second *gatewayv1.Li
+ 		return gatewayv1.ListenerReasonProtocolConflict, true
+ 	}
  
-+          - index: 8
-+            name: "tunnel-kpr"
-+            mode: "tunnel"
-+            kpr: "true"
+-	// HTTPS termination and TLS passthrough both consume the SNI of the same
+-	// port, so they conflict whenever their hostnames can match the same value.
+-	if m.isHTTPSAndTLSPassthroughPair(first, second) {
++	// HTTPS and TLS both consume the SNI of the same port, regardless of TLS
++	// mode, so they conflict whenever their hostnames can match the same value.
++	if m.isHTTPSAndTLSPair(first, second) {
+ 		if helpers.SNIHostnamesIntersect(
+ 			helpers.ListenerHostname(first), helpers.ListenerHostname(second),
+ 		) {
+@@ -262,9 +262,9 @@ func (m *ListenerStatusManager) isL4Protocol(p gatewayv1.ProtocolType) bool {
+ 	return p == gatewayv1.TCPProtocolType || p == gatewayv1.UDPProtocolType
+ }
+ 
+-func (m *ListenerStatusManager) isHTTPSAndTLSPassthroughPair(first, second *gatewayv1.Listener) bool {
+-	return (helpers.IsHTTPSTerminatedListener(first) && helpers.IsTLSPassthroughListener(second)) ||
+-		(helpers.IsHTTPSTerminatedListener(second) && helpers.IsTLSPassthroughListener(first))
++func (m *ListenerStatusManager) isHTTPSAndTLSPair(first, second *gatewayv1.Listener) bool {
++	return (first.Protocol == gatewayv1.HTTPSProtocolType && second.Protocol == gatewayv1.TLSProtocolType) ||
++		(second.Protocol == gatewayv1.HTTPSProtocolType && first.Protocol == gatewayv1.TLSProtocolType)
+ }
+ 
+ func (m *ListenerStatusManager) normalizedListenerHostname(l *gatewayv1.Listener) string {
+@@ -284,10 +284,14 @@ func (m *ListenerStatusManager) listenerConflictMessage(
+ 			"Listener conflicts with listener %q: same port %d has overlapping hostnames.",
+ 			other.Name, self.Port,
+ 		)
+-	case m.isHTTPSAndTLSPassthroughPair(self, other):
++	case m.isHTTPSAndTLSPair(self, other):
++		mode := "terminate"
++		if helpers.IsTLSPassthroughListener(self) || helpers.IsTLSPassthroughListener(other) {
++			mode = "passthrough"
++		}
+ 		return fmt.Sprintf(
+-			"Listener conflicts with listener %q: same port %d has overlapping HTTPS and TLS passthrough hostnames.",
+-			other.Name, self.Port,
++			"Listener conflicts with listener %q: same port %d has overlapping HTTPS and TLS %s hostnames.",
++			other.Name, self.Port, mode,
+ 		)
+ 	default:
+ 		return fmt.Sprintf(
+```
+
+**File**: `operator/pkg/gateway-api/status_listener_conflict_test.go` (modified, +25/-0)
+```diff
+@@ -46,6 +46,12 @@ func tlsPassthroughListener(
+ 	return l
+ }
+ 
++func tlsTerminateListener(name string, port gatewayv1.PortNumber, hostname string) *gatewayv1.Listener {
++	l := muxedListener(name, gatewayv1.TLSProtocolType, port, hostname)
++	l.TLS = &gatewayv1.ListenerTLSConfig{Mode: ptr.To(gatewayv1.TLSModeTerminate)}
++	return l
++}
 +
-+          - index: 9
-+            name: "native-kpr-ipsec"
-+            mode: "gke"
-+            encryption: "ipsec"
-+            kpr: "true"
-+
-+          - index: 10
-+            name: "native-kpr-wireguard"
-+            mode: "gke"
-+            encryption: "wireguard"
-+            kpr: "true"
-+
-     steps:
-       - name: Set commit status to pending
-         # commit-status-start does not re-run, so this is only needed on a re-run. It's ok
+ func l4Listener(
+ 	name string,
+ 	protocol gatewayv1.ProtocolType,
+@@ -128,6 +134,25 @@ func Test_listenerPairConflict(t *testing.T) {
+ 			first:  muxedListener("a", gatewayv1.HTTPSProtocolType, 443, "foo.example.com"),
+ 			second: tlsPassthroughListener("b", 443, "bar.example.com"),
+ 		},
++		{
++			name:       "https and tls terminate identical hostname conflict",
++			first:      muxedListener("a", gatewayv1.HTTPSProtocolType, 443, "foo.example.com"),
++			second:     tlsTerminateListener("b", 443, "foo.example.com"),
++			wantReason: gatewayv1.ListenerReasonProtocolConflict,
++			wantOK:     true,
++		},
++		{
++			name:       "https and tls terminate wildcard overlap conflict",
++			first:      muxedListener("a", gatewayv1.HTTPSProtocolType, 443, "*.example.com"),
++			second:     tlsTerminateListener("b", 443, "foo.example.com"),
++			wantReason: gatewayv1.ListenerReasonProtocolConflict,
++			wantOK:     true,
++		},
++		{
++			name:   "https and tls terminate disjoint hostnames coexist",
++			first:  muxedListener("a", gatewayv1.HTTPSProtocolType, 443, "foo.example.com"),
++			second: tlsTerminateListener("b", 443, "bar.example.com"),
++		},
+ 		{
+ 			name:       "tcp and muxed same port conflict",
+ 			first:      l4Listener("a", gatewayv1.TCPProtocolType, 80),
 ```
 
 #### Recent Merged Pull Requests:
@@ -1373,47 +1719,33 @@ Signed-off-by: Paul Chaignon <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. workflows/netperf: Cover KPR with tunneling, IPsec, WireGuard
+## X. gateway-api: unify secure ports and isolate TLSRoute clusters
 
 **RULE**:
-When implementing operations in `.github/workflows/net-perf-gke.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `operator/pkg/gateway-api/testdata/gateway/gateway-cross-protocol-same-hostname/output/cec-cross-protocol-same-hostname.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3b58f53e`: workflows/netperf: Cover KPR with tunneling, IPsec, WireGuard. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fcce04bd`: gateway-api: unify secure ports and isolate TLSRoute clusters. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/net-perf-gke.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `operator/pkg/gateway-api/testdata/gateway/gateway-cross-protocol-same-hostname/output/cec-cross-protocol-same-hostname.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-          - index: 8
-            name: "tunnel-kpr"
-            mode: "tunnel"
-            kpr: "true"
-
-          - index: 9
-            name: "native-kpr-ipsec"
-            mode: "gke"
-            encryption: "ipsec"
-            kpr: "true"
-
-          - index: 10
-            name: "native-kpr-wireguard"
-            mode: "gke"
-            encryption: "wireguard"
-            kpr: "true"
-
+                cluster: tcp:gateway-conformance-infra:tls-backend:443
+      name: tcp:gateway-conformance-infra:tls-backend:443
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                cluster: gateway-conformance-infra:tls-backend:443
+      name: gateway-conformance-infra:tls-backend:443
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3b58f53e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fcce04bd` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

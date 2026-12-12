@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T22:43:17.713Z",
-    "lastVerified": "2026-12-12T22:43:17.713Z",
+    "lastChecked": "2026-12-12T22:54:35.017Z",
+    "lastVerified": "2026-12-12T22:54:35.017Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -196,9 +196,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-12T22:06:15.419Z",
+    "lastChecked": "2026-12-12T22:54:28.105Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-12T22:06:15.419Z"
+    "lastVerified": "2026-12-12T22:54:28.105Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -761,9 +761,9 @@
   "ducaale-xh": {
     "name": "xh",
     "officialUrl": "https://github.com/ducaale/xh",
-    "lastChecked": "2026-12-11T14:37:11.327Z",
+    "lastChecked": "2026-12-12T22:54:13.135Z",
     "revisionIdentifier": "086015df",
-    "lastVerified": "2026-12-11T14:37:11.327Z"
+    "lastVerified": "2026-12-12T22:54:13.135Z"
   },
   "hf-moonshotai-kimi-k3": {
     "name": "moonshotai/Kimi-K3",
@@ -1702,12 +1702,12 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-12T17:09:14.072Z",
-    "lastVerified": "2026-12-12T17:09:14.072Z",
+    "lastChecked": "2026-12-12T22:54:29.590Z",
+    "lastVerified": "2026-12-12T22:54:29.590Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
-    "contentHash": "6b152071f8b9899594b60f4c88606670c1a7f564bd3799a02f711cfc2523b01e",
+    "contentHash": "336a19d8179d63d76d64a2e1b99d4f334d0fca75cd5fac33d34ac769e786fc0a",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -3226,9 +3226,9 @@
   "featureform-featureform": {
     "name": "featureform",
     "officialUrl": "https://github.com/featureform/featureform",
-    "lastChecked": "2026-12-11T22:00:57.490Z",
+    "lastChecked": "2026-12-12T22:54:25.652Z",
     "revisionIdentifier": "dc8b9fca",
-    "lastVerified": "2026-12-11T22:00:57.490Z"
+    "lastVerified": "2026-12-12T22:54:25.652Z"
   },
   "vi-websocat": {
     "name": "websocat",
@@ -3759,12 +3759,12 @@
     "lastVerified": "2026-12-11T23:58:30.982Z"
   },
   "agent-field-agentfield": {
-    "name": "Agent-Field/agentfield",
+    "name": "agentfield",
     "officialUrl": "https://github.com/Agent-Field/agentfield",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-11T23:58:36.817Z",
-    "lastVerified": "2026-12-11T23:58:36.817Z",
+    "lastChecked": "2026-12-12T22:54:20.656Z",
+    "lastVerified": "2026-12-12T22:54:20.656Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-agent-field-agentfield",
@@ -3773,7 +3773,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "8039fda6"
   },
   "spacejam-sled": {
     "name": "sled",
@@ -8933,5 +8934,19 @@
     "lastChecked": "2026-12-12T22:42:59.632Z",
     "revisionIdentifier": "701e8f81",
     "lastVerified": "2026-12-12T22:42:59.632Z"
+  },
+  "ildrm-northstar-seo": {
+    "name": "northstar-seo",
+    "officialUrl": "https://github.com/ildrm/northstar-seo",
+    "lastChecked": "2026-12-12T22:54:15.621Z",
+    "revisionIdentifier": "5ec9c7dc23",
+    "lastVerified": "2026-12-12T22:54:15.621Z"
+  },
+  "nsh07-tomato": {
+    "name": "Tomato",
+    "officialUrl": "https://github.com/nsh07/Tomato",
+    "lastChecked": "2026-12-12T22:54:18.100Z",
+    "revisionIdentifier": "30d4172b",
+    "lastVerified": "2026-12-12T22:54:18.100Z"
   }
 }

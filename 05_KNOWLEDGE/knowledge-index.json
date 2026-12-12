@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T22:43:23.976Z",
+  "last_updated": "2026-12-12T22:54:41.062Z",
   "total_verified_learnings": 9304,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34848,
+  "total_items": 34851,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "3b58f53e",
-      "content_hash": "851ae6b9bc647d9bf00051fa6ceb1f11e1d6494a6c93e72fcbeb044dcbbd3642",
+      "source_version": "fcce04bd",
+      "content_hash": "216982bebe83962319f80783ff1a28235528941a4e32472488a25451a23823ac",
       "domain_letter": "B",
-      "persisted_at": "2026-12-12T17:09:16.297Z"
+      "persisted_at": "2026-12-12T22:54:31.955Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112010,10 +112010,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "3b58f53e",
-      "content_hash": "efc9d089eccb58fcb6f6f216ebe38dbab7a5d7e6ab5aec721902109ad92ecd33",
+      "source_version": "fcce04bd",
+      "content_hash": "471a77e3c7db5fb462b8c805d55453dc2d73252ec2501c766012774c3787d118",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T17:09:16.570Z"
+      "persisted_at": "2026-12-12T22:54:32.233Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112035,9 +112035,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "2827d9a4d1c10c5ae9dc303f6830f20895b1d3bdf3f93ea3eb699c3a789a1615",
+      "content_hash": "d81d2860de2f32137268767eb3e9256fcef6877637bb2b1099847ea9b07417d4",
       "domain_letter": "B",
-      "persisted_at": "2026-12-12T17:09:22.599Z"
+      "persisted_at": "2026-12-12T22:54:35.977Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112047,9 +112047,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "81fc3103bfddbf768c905e03779696d1478f0013ff346825bc3b2292239e9e2f",
+      "content_hash": "08218585f46f202230e4680caafa00c363b9aed7843c3d9fc879819df94f4613",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T17:09:22.871Z"
+      "persisted_at": "2026-12-12T22:54:36.252Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "53b1a8b2f2e2b81ca4911f3af71179671e90751b13c61f33b26dac08b8e8a79c",
+      "content_hash": "b58f36bc55aca748b56aa0b5c4667e7e7b8645c89b0d819d154d611ca252b58e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T22:32:42.927Z"
+      "persisted_at": "2026-12-12T22:54:41.062Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "71a0c051dcfd8d1cb8efb41a7438d091f3991dad7f1f3cdd655686c08946d9e5",
+      "content_hash": "879546dc491e2edb820632a428f48232e14ae684d43a16478107d0a374ff93cd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T22:43:23.681Z"
+      "persisted_at": "2026-12-12T22:54:37.530Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "8b185dbdeff1d9cae3b4cc903f34c47eed8cd9c18e2ec5789a53eba5171a098b",
+      "content_hash": "940f71038e50620d85da43e562567f09923fb88981397f86037dd699fe36183d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T22:43:23.976Z"
+      "persisted_at": "2026-12-12T22:54:37.806Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -215148,8 +215148,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "3b58f53e",
-      "content_hash": "6b152071f8b9899594b60f4c88606670c1a7f564bd3799a02f711cfc2523b01e",
+      "source_version": "fcce04bd",
+      "content_hash": "336a19d8179d63d76d64a2e1b99d4f334d0fca75cd5fac33d34ac769e786fc0a",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -215487,6 +215487,11 @@
           "number": 13729,
           "title": "workflows/netperf: Cover KPR with tunneling, IPsec, WireGuard",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13766,
+          "title": "unify secure ports and isolate TLSRoute clusters",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215494,7 +215499,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T17:09:15.333Z",
+      "verified_at": "2026-12-12T22:54:30.965Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -306497,9 +306502,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "700befe4f183c6c1e3d7060260368e1a532904fe2174f85efc3da925563e2bf3",
+      "content_hash": "c83eacc1ce284b53fa8a7c879a43524df9cc37b2555a7607736031b9ac631569",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T22:32:42.248Z"
+      "persisted_at": "2026-12-12T22:54:40.523Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -463240,9 +463245,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5218eaa0d4b66a595e8256353ce947558fffad44f0e354d5bac18e72b073d0d",
+      "content_hash": "5b7b5575578f1a45b17701184469cb9419b402a07d27444f58521f85a4b562e9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T22:32:42.619Z"
+      "persisted_at": "2026-12-12T22:54:40.818Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -476739,13 +476744,13 @@
       "item_id": "candidate_directive-requirements-replace-orjson-with-meteorjson",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Q8W0-requirements-replace-orjson-with-meteorjson.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-II5H-requirements-replace-orjson-with-meteorjson.md",
       "title": "requirements: Replace orjson with meteorjson.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "d1d868ee3ae57b8433c92c48f100fede9069d0fd502a490e54327dafa15c61b5",
+      "content_hash": "9f839ce2a182fa916bc1fe86b7ec19ce76168485e23e97d35bba8ee5b73b6a12",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T22:32:41.865Z"
+      "persisted_at": "2026-12-12T22:54:40.233Z"
     },
     "candidate_directive-portal-preserve-role-list-sorting-after-refresh": {
       "item_id": "candidate_directive-portal-preserve-role-list-sorting-after-refresh",
@@ -479137,13 +479142,13 @@
       "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3ZUG-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-IFU2-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "title": "web): screen local serve-web requests by host and origin",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "73e688ade3b23842ef83293b2058893dcff9c9434edb0b7842e4970ce129b971",
+      "content_hash": "0cc3599b81d1456dec032426b4e27c955e0360adc087f0d733475eeb6970d265",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T22:43:23.327Z"
+      "persisted_at": "2026-12-12T22:54:37.230Z"
     },
     "rule-13582": {
       "learning_id": "rule-13582",
@@ -486714,6 +486719,44 @@
       "content_hash": "536efa88a144ee8590ee5e42c89bb81ca55063b4aea219030f7d8b5892c407e5",
       "domain_letter": "K",
       "persisted_at": "2026-12-12T22:43:21.712Z"
+    },
+    "rule-13766": {
+      "learning_id": "rule-13766",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13766,
+      "title": "unify secure ports and isolate TLSRoute clusters",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "fcce04bd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T22:54:30.965Z"
+    },
+    "candidate_directive-unify-secure-ports-and-isolate-tlsroute-clusters": {
+      "item_id": "candidate_directive-unify-secure-ports-and-isolate-tlsroute-clusters",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IBJG-unify-secure-ports-and-isolate-tlsroute-clusters.md",
+      "title": "unify secure ports and isolate TLSRoute clusters",
+      "repository": "cilium/cilium",
+      "source_version": "fcce04bd",
+      "content_hash": "7109fbad0f57d9000805ed47c6a5fef5fb9e08df3751d49aedc235994dad0c10",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-12T22:54:31.661Z"
+    },
+    "candidate_directive-gateway-api-unify-secure-ports-and-isolate-tlsroute-clusters": {
+      "item_id": "candidate_directive-gateway-api-unify-secure-ports-and-isolate-tlsroute-clusters",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IEMN-gateway-api-unify-secure-ports-and-isolate-tlsroute-clusters.md",
+      "title": "gateway-api: unify secure ports and isolate TLSRoute clusters",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "213d3b4e67161f267de8be3bf3bb78278b568b703c7c8412b63d4aa8c75d0a75",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-12T22:54:35.664Z"
     }
   },
   "ai-builder-brain": {

@@ -18558,3 +18558,4 @@ Every entry in this ledger must capture:
 | `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `98905d5c` | Multi-dimensional audit evidence | 2026-12-12T22:19:43.503Z |
 | `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `c1df78fd` | Multi-dimensional audit evidence | 2026-12-12T22:43:01.872Z |
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `b9713d56` | Multi-dimensional audit evidence | 2026-12-12T22:43:13.827Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `fcce04bd` | Multi-dimensional audit evidence | 2026-12-12T22:54:31.321Z |

@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T22:43:13.834Z",
-  "total_cycles_completed": 17474,
-  "total_learnings_persisted": 17474,
-  "total_rules_promoted": 14900,
+  "last_updated": "2026-12-12T22:54:31.327Z",
+  "total_cycles_completed": 17475,
+  "total_learnings_persisted": 17475,
+  "total_rules_promoted": 14901,
   "history": [
-    {
-      "timestamp": "2026-12-12T05:36:52.453Z",
-      "repository": "kubearmor/KubeArmor",
-      "learningId": "learn-github-kubearmor-kubearmor",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T05:37:05.988Z",
       "repository": "StarRocks/starrocks",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-12T22:43:13.834Z",
       "repository": "matrixorigin/matrixone",
       "learningId": "learn-github-matrixorigin-matrixone",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T22:54:31.327Z",
+      "repository": "cilium/cilium",
+      "learningId": "learn-github-cilium-cilium",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

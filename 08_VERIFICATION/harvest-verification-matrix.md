@@ -18525,3 +18525,4 @@
 | `CYCLE-20261212-9KAW` | `2026-12-12T22:19:43.496Z` | `iii-hq/iii` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13763` | Yes (`6188b40b...`) |
 | `CYCLE-20261212-3JAI` | `2026-12-12T22:43:01.866Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13764` | Yes (`13397a9e...`) |
 | `CYCLE-20261212-3SIM` | `2026-12-12T22:43:13.822Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13765` | Yes (`367def20...`) |
+| `CYCLE-20261212-IB9V` | `2026-12-12T22:54:31.315Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13766` | Yes (`336a19d8...`) |
