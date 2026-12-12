@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T23:04:20.866Z",
-    "lastVerified": "2026-12-12T23:04:20.866Z",
+    "lastChecked": "2026-12-12T23:15:08.557Z",
+    "lastVerified": "2026-12-12T23:15:08.557Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -115,9 +115,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-12T22:32:36.847Z",
+    "lastChecked": "2026-12-12T23:15:08.548Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-12T22:32:36.847Z"
+    "lastVerified": "2026-12-12T23:15:08.548Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -823,9 +823,9 @@
   "burntsushi-ripgrep": {
     "name": "ripgrep",
     "officialUrl": "https://github.com/BurntSushi/ripgrep",
-    "lastChecked": "2026-12-11T14:49:55.935Z",
+    "lastChecked": "2026-12-12T23:14:53.583Z",
     "revisionIdentifier": "3e85c6c1",
-    "lastVerified": "2026-12-11T14:49:55.935Z"
+    "lastVerified": "2026-12-12T23:14:53.583Z"
   },
   "hf-stabilityai-stable-diffusion-xl-base-1.0": {
     "name": "stabilityai/stable-diffusion-xl-base-1.0",
@@ -1857,8 +1857,8 @@
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-12T17:34:41.212Z",
-    "lastVerified": "2026-12-12T17:34:41.212Z",
+    "lastChecked": "2026-12-12T23:15:03.565Z",
+    "lastVerified": "2026-12-12T23:15:03.565Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
@@ -3347,9 +3347,9 @@
   "seekstorm-seekstorm": {
     "name": "SeekStorm",
     "officialUrl": "https://github.com/SeekStorm/SeekStorm",
-    "lastChecked": "2026-12-11T22:23:51.643Z",
+    "lastChecked": "2026-12-12T23:15:06.060Z",
     "revisionIdentifier": "65519316",
-    "lastVerified": "2026-12-11T22:23:51.643Z"
+    "lastVerified": "2026-12-12T23:15:06.060Z"
   },
   "hf-facebook-universal-brain-base": {
     "name": "facebook/universal-brain-base",
@@ -3863,9 +3863,9 @@
   "kubeshop-botkube": {
     "name": "botkube",
     "officialUrl": "https://github.com/kubeshop/botkube",
-    "lastChecked": "2026-12-12T00:24:51.532Z",
+    "lastChecked": "2026-12-12T23:15:01.064Z",
     "revisionIdentifier": "ee94e191",
-    "lastVerified": "2026-12-12T00:24:51.532Z"
+    "lastVerified": "2026-12-12T23:15:01.064Z"
   },
   "materializeinc-materialize": {
     "name": "MaterializeInc/materialize",
@@ -8990,5 +8990,19 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "turbopress-x-seo-auditing-software": {
+    "name": "seo-auditing-software",
+    "officialUrl": "https://github.com/TurboPress-X/seo-auditing-software",
+    "lastChecked": "2026-12-12T23:14:55.977Z",
+    "revisionIdentifier": "68d4a606db",
+    "lastVerified": "2026-12-12T23:14:55.977Z"
+  },
+  "ivanvorobei-swiftui": {
+    "name": "SwiftUI",
+    "officialUrl": "https://github.com/ivanvorobei/SwiftUI",
+    "lastChecked": "2026-12-12T23:14:58.576Z",
+    "revisionIdentifier": "b6cfb6d0",
+    "lastVerified": "2026-12-12T23:14:58.576Z"
   }
 }
