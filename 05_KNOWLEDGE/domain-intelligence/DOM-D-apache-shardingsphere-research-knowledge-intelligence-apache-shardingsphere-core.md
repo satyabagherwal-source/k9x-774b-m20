@@ -4,24 +4,24 @@
 {
   "source_repository": "apache/shardingsphere",
   "source_url": "https://github.com/apache/shardingsphere",
-  "source_version": "d4c6b79c",
+  "source_version": "960b5c32",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-07T02:29:23.707Z",
+  "timestamp": "2026-12-12T04:10:51.460Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apache-shardingsphere",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apache/shardingsphere](https://github.com/apache/shardingsphere) (Revision: `d4c6b79c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T02:29:23.707Z`  
+> **Provenance**: Harvested from [apache/shardingsphere](https://github.com/apache/shardingsphere) (Revision: `960b5c32`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T04:10:51.460Z`  
 > **Learning ID**: `learn-github-apache-shardingsphere`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apache/shardingsphere:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T02:29:21.790Z  
+> **Harvest Timestamp**: 2026-12-12T04:10:49.556Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Empowering Data Intelligence with Distributed SQL for Sharding, Scalability, and Security Across All Databases.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 20843 stars
+- **Stars / Engagement**: 20845 stars
 
 ---
 
@@ -1448,15 +1448,15 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #40611** (2026-12-11): **Fix Spotless Java import group package boundaries**
+  *Symptoms*: 
+  **Post-Mortem & Fix Analysis**:
+  > ### Summary  The fix is warranted and adds literal package boundaries using the existing Spotless mechanism. The version, merged-group layout, static group, and other settings remain unchanged.  ### Result  Review Result: Mergeable No blocking issues or recommended changes remain.  ### Evidence  Two isolated independent reviews, substantive coordinator review, and review-session validation are complete. Actual formatter assertions and full-scope Spotless, Checkstyle, and RAT checks passed.  ### Coverage  Standalone local candidate; baseline d4c6b79c090ca700ad9e9945a82bef43760178f0. The cumulative change is limited to pom.xml:1494. Coverage includes all 448 inheriting projects and all Java inputs governed by the rule. The conclusion is limited to code scope; remote CI was not reviewed.
+
 - **Issue #40596** (2026-12-06): **Fix MySQL unsigned generated key precision**
   *Symptoms*: 
   **Post-Mortem & Fix Analysis**:
   > ### Summary  This PR fixes precision loss for MySQL uint64 generated keys across JDBC retrieval, storage, comparison, and protocol encoding, while preserving the existing long API, filtering, and affected-row semantics. High-bit values are encoded as `0xfe` followed by eight little-endian bytes, consistent with the [MySQL protocol specification](https://dev.mysql.com/doc/dev/mysql-server/latest/page_protocol_basic_dt_integers.html). Range validation occurs during result processing and does not provide pre-DML validation.  ### Result  Review Result: Mergeable No blocking issues or required changes were found.  ### Evidence  Two independent full reviews, coordinator verification, and review-session validation passed. After verifying all eight file hashes, configuration, and tool versions, the existing evidence for 201 targeted/consumer tests and Spotless, Checkstyle, and RAT checks remains applicable. No tests or builds were rerun in this round. The three test metric warnings remain unde
-
-- **Issue #40590** (2026-12-04): **Verify SQLServer aggregate column index mapping**
-  *Symptoms*: 
-  **Post-Mortem & Fix Analysis**:
-  > ### Summary Add regression protection for SQLServer column-index fallback when aggregate column labels are empty, covering SELECT *, AVG derived columns, and multiple aggregates. The tests verify column indexes, complete merged rows, and result exhaustion; the change also adds the required annotation.  ### Result Review Result: Mergeable No blocking issues or recommended changes remain.  ### Evidence All 36 tests in the target test class passed. The three new tests failed as expected against the implementation before the fix. Spotless and Checkstyle both exited with code 0; the three previously authorized warnings remain. The mechanical scanner exited with code 1, reporting only an unchanged, unrelated diagnostic in an existing helper, with no new diagnostics. Two independent complete reviews, coordinator verification, and final review-session validation completed.  ### Coverage Standalone local candidate based on master@572ddda27306a4b8eac5dde8777abf75a104097e. The complete scope comp
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1473,573 +1473,29 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d4c6b79c` (2026-12-06)
-**Commit Message**: Fix MySQL unsigned generated key precision (#40596)
+### Incident Patch 1: `960b5c32` (2026-12-11)
+**Commit Message**: Fix Spotless Java import group package boundaries (#40611)
 
-* Fix MySQL unsigned generated key precision
-
-* Add generated-key constructor boundary tests and invocation markers
-
-**File**: `database/protocol/dialect/mysql/src/main/java/org/apache/shardingsphere/database/protocol/mysql/payload/MySQLPacketPayload.java` (modified, +5/-3)
+**File**: `pom.xml` (modified, +1/-1)
 ```diff
-@@ -22,6 +22,7 @@
- import lombok.Getter;
- import lombok.RequiredArgsConstructor;
- import org.apache.shardingsphere.database.protocol.payload.PacketPayload;
-+import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
- 
- import java.nio.charset.Charset;
- 
-@@ -178,17 +179,18 @@ public long readIntLenenc() {
-      *
-      * @param value lenenc integer
-      */
-+    @HighFrequencyInvocation
-     public void writeIntLenenc(final long value) {
--        if (value < 0xfb) {
-+        if (value >= 0L && value < 0xfb) {
-             byteBuf.writeByte((int) value);
-             return;
-         }
--        if (value < Math.pow(2D, 16D)) {
-+        if (value >= 0L && value < Math.pow(2D, 16D)) {
-             byteBuf.writeByte(0xfc);
-             byteBuf.writeShortLE((int) value);
-             return;
-         }
--        if (value < Math.pow(2D, 24D)) {
-+        if (value >= 0L && value < Math.pow(2D, 24D)) {
-             byteBuf.writeByte(0xfd);
-             byteBuf.writeMediumLE((int) value);
-             return;
-```
-
-**File**: `database/protocol/dialect/mysql/src/test/java/org/apache/shardingsphere/database/protocol/mysql/payload/MySQLPacketPayloadTest.java` (modified, +30/-25)
-```diff
-@@ -22,10 +22,14 @@
- import io.netty.buffer.Unpooled;
- import org.junit.jupiter.api.Test;
- import org.junit.jupiter.api.extension.ExtendWith;
-+import org.junit.jupiter.params.ParameterizedTest;
-+import org.junit.jupiter.params.provider.Arguments;
-+import org.junit.jupiter.params.provider.MethodSource;
- import org.mockito.Mock;
- import org.mockito.junit.jupiter.MockitoExtension;
- 
- import java.nio.charset.StandardCharsets;
-+import java.util.stream.Stream;
- 
- import static org.hamcrest.MatcherAssert.assertThat;
- import static org.hamcrest.Matchers.is;
-@@ -155,31 +159,32 @@ void assertReadIntLenencWithFourBytes() {
-         assertThat(new MySQLPacketPayload(byteBuf, StandardCharsets.UTF_8).readIntLenenc(), is(Long.MAX_VALUE));
-     }
-     
--    @Test
--    void assertWriteIntLenencWithOneByte() {
--        new MySQLPacketPayload(byteBuf, StandardCharsets.UTF_8).writeIntLenenc(1L);
--        verify(byteBuf).writeByte(1);
--    }
--    
--    @Test
--    void assertWriteIntLenencWithTwoBytes() {
--        new MySQLPacketPayload(byteBuf, StandardCharsets.UTF_8).writeIntLenenc((long) Math.pow(2D, 16D) - 1L);
--        verify(byteBuf).writeByte(0xfc);
--        verify(byteBuf).writeShortLE((int) Math.pow(2D, 16D) - 1);
--    }
--    
--    @Test
--    void assertWriteIntLenencWithThreeBytes() {
--        new MySQLPacketPayload(byteBuf, StandardCharsets.UTF_8).writeIntLenenc((long) Math.pow(2D, 24D) - 1L);
--        verify(byteBuf).writeByte(0xfd);
--        verify(byteBuf).writeMediumLE((int) Math.pow(2D, 24D) - 1);
--    }
--    
--    @Test
--    void assertWriteIntLenencWithFourBytes() {
--        new MySQLPacketPayload(byteBuf, StandardCharsets.UTF_8).writeIntLenenc((long) Math.pow(2D, 25D) - 1L);
--        verify(byteBuf).writeByte(0xfe);
--        verify(byteBuf).writeLongLE((int) Math.pow(2D, 25D) - 1L);
-+    @ParameterizedTest(name = "{0}")
-+    @MethodSource("writeIntLenencArguments")
-+    void assertWriteIntLenenc(final String name, final long value, final String expected) {
-+        ByteBuf actual = Unpooled.buffer();
-+        try {
-+            new MySQLPacketPayload(actual, StandardCharsets.UTF_8).writeIntLenenc(value);
-+            assertThat(ByteBufUtil.hexDump(actual), is(expected));
-+        } finally {
-+            actual.release();
-+        }
-+    }
-+    
-+    private static Stream<Arguments> writeIntLenencArguments() {
-+        return Stream.of(
-+                Arguments.of("zero", 0L, "00"),
-+                Arguments.of("ordinary integer", 1L, "01"),
-+                Arguments.of("one-byte upper boundary", 250L, "fa"),
-+                Arguments.of("two-byte lower boundary", 251L, "fcfb00"),
-+                Arguments.of("two-byte upper boundary", 65535L, "fcffff"),
-+                Arguments.of("three-byte lower boundary", 65536L, "fd000001"),
-+                Arguments.of("three-byte upper boundary", 16777215L, "fdffffff"),
-+                Arguments.of("eight-byte lower boundary", 16777216L, "fe0000000100000000"),
-+                Arguments.of("ordinary eight-byte integer", 33554431L, "feffffff0100000000"),
-+                Arguments.of("signed long upper boundary", Long.MAX_VALUE, "feffffffffffffff7f"),
-+                Arguments.of("unsigned high-bit lower boundary", Long.MIN_VALUE, "fe0000000000000080"),
-+                Arguments.of("unsigned long upper boundary", -1L, "feffffffffffffffff"));
-     }
-     
-     @Test
-```
-
-**File**: `infra/executor/src/main/java/org/apache/shardingsphere/infra/executor/sql/execute/result/update/UpdateResult.java` (modified, +34/-3)
-```diff
-@@ -18,17 +18,48 @@
- package org.apache.shardingsphere.infra.executor.sql.execute.result.update;
- 
- import lombok.Getter;
--import lombok.RequiredArgsConstructor;
-+import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
-+import org.apache.shardingsphere.infra.exception.ShardingSpherePreconditions;
- import org.apache.shardingsphere.infra.executor.sql.execute.result.ExecuteResult;
- 
-+import java.math.BigInteger;
-+
- /**
-  * Update result.
-  */
--@RequiredArgsConstructor
-+@HighFrequencyInvocation
- @Getter
- public final class UpdateResult implements ExecuteResult {
-     
-     private final int updateCount;
-     
--    private final long lastInsertId;
-+    private final Number lastInsertIdValue;
-+    
-+    public UpdateResult(final int updateCount, final long lastInsertId) {
-+        this.updateCount = updateCount;
-+        lastInsertIdValue = lastInsertId;
-+    }
-+    
-+    /**
-+     * Create an update result with an unsigned 64-bit generated key.
-+     *
-+     * @param updateCount updated count
-+     * @param lastInsertId unsigned 64-bit generated key
-+     * @throws ArithmeticException if the generated key is outside the unsigned 64-bit range
-+     */
-+    public UpdateResult(final int updateCount, final BigInteger lastInsertId) {
-+        ShardingSpherePreconditions.checkState(lastInsertId.signum() >= 0 && lastInsertId.bitLength() <= Long.SIZE,
-+                () -> new ArithmeticException("Generated key is outside the unsigned 64-bit range."));
-+        this.updateCount = updateCount;
-+        lastInsertIdValue = lastInsertId.bitLength() < Long.SIZE ? lastInsertId.longValue() : lastInsertId;
-+    }
-+    
-+    /**
-+     * Get last insert ID as a 64-bit value.
-+     *
-+     * @return last insert ID, using its bit pattern for unsigned values
-+     */
-+    public long getLastInsertId() {
-+        return lastInsertIdValue.longValue();
-+    }
- }
-```
-
-**File**: `infra/executor/src/test/java/org/apache/shardingsphere/infra/executor/sql/execute/result/update/UpdateResultTest.java` (added, +60/-0)
-```diff
-@@ -0,0 +1,60 @@
-+/*
-+ * Licensed to the Apache Software Foundation (ASF) under one or more
-+ * contributor license agreements.  See the NOTICE file distributed with
-+ * this work for additional information regarding copyright ownership.
-+ * The ASF licenses this file to You under the Apache License, Version 2.0
-+ * (the "License"); you may not use this file except in compliance with
-+ * the License.  You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+
-+package org.apache.shardingsphere.infra.executor.sql.execute.result.update;
-+
-+import org.junit.jupiter.api.Test;
-+import org.junit.jupiter.params.ParameterizedTest;
-+import org.junit.jupiter.params.provider.Arguments;
-+import org.junit.jupiter.params.provider.MethodSource;
-+
-+import java.math.BigInteger;
-+import java.util.stream.Stream;
-+
-+import static org.hamcrest.MatcherAssert.assertThat;
-+import static org.hamcrest.Matchers.is;
-+import static org.junit.jupiter.api.Assertions.assertThrows;
-+
-+class UpdateResultTest {
-+    
-+    @ParameterizedTest(name = "{0}")
-+    @MethodSource("unsignedGeneratedKeyArguments")
-+    void assertNewInstanceWithUnsignedGeneratedKey(final BigInteger generatedKey, final Number expectedLastInsertIdValue, final long expectedLastInsertId) {
-+        UpdateResult actual = new UpdateResult(7, generatedKey);
-+        assertThat(actual.getLastInsertIdValue(), is(expectedLastInsertIdValue));
-+        assertThat(actual.getLastInsertId(), is(expectedLastInsertId));
-+        assertThat(actual.getUpdateCount(), is(7));
-+    }
-+    
-+    @Test
-+    void assertNewInstanceWithNegativeGeneratedKey() {
-+        assertThrows(ArithmeticException.class, () -> new UpdateResult(7, BigInteger.valueOf(-1L)));
-+    }
-+    
-+    @Test
-+    void assertNewInstanceWithGeneratedKeyAboveUnsignedRange() {
-+        assertThrows(ArithmeticException.class, () -> new UpdateResult(7, new BigInteger("18446744073709551616")));
-+    }
-+    
-+    private static Stream<Arguments> unsignedGeneratedKeyArguments() {
-+        return Stream.of(
-+                Arguments.of(BigInteger.ZERO, 0L, 0L),
-+                Arguments.of(BigInteger.valueOf(Long.MAX_VALUE), Long.MAX_VALUE, Long.MAX_VALUE),
-+                Arguments.of(new BigInteger("9223372036854775808"), new BigInteger("9223372036854775808"), Long.MIN_VALUE),
-+                Arguments.of(new BigInteger("18446744073709551615"), new BigInteger("18446744073709551615"), -1L));
-+    }
-+}
-```
-
-**File**: `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/connector/StandardDatabaseProxyConnector.java` (modified, +41/-1)
-```diff
-@@ -87,6 +87,7 @@
- import org.apache.shardingsphere.transaction.api.TransactionType;
- import org.apache.shardingsphere.transaction.implicit.ImplicitTransactionCallback;
- 
-+import java.math.BigInteger;
- import java.sql.Connection;
- import java.sql.PreparedStatement;
- import java.sql.ResultSet;
-@@ -346,13 +347,52 @@ private UpdateResponseHeader processExecuteUpdate(final Collection<UpdateResult>
-                 .filter(GeneratedKeyContext::isGenerated)
-                 .map(GeneratedKeyContext::getGeneratedValues).orElseGet(Collections::emptyList);
-         
--        UpdateResponseHeader result = new UpdateResponseHeader(queryContext.getSqlStatementContext().getSqlStatement(), updateResults, autoIncrementGeneratedValues);
-+        DatabaseType protocolType = database.getProtocolType();
-+        Collection<Comparable<?>> generatedValues = "MySQL".equals(protocolType.getTrunkDatabaseType().orElse(protocolType).getType())
-+                ? Collections.singletonList(getLastInsertId(updateResults, autoIncrementGeneratedValues))
-+                : autoIncrementGeneratedValues;
-+        UpdateResponseHeader result = new UpdateResponseHeader(queryContext.getSqlStatementContext().getSqlStatement(), updateResults, generatedValues);
-         if (isNeedAccumulate()) {
-             result.mergeUpdateCount();
-         }
-         return result;
-     }
-     
-+    private long getLastInsertId(final Collection<UpdateResult> updateResults, final Collection<Comparable<?>> generatedValues) {
-+        Number result = null;
-+        for (UpdateResult each : updateResults) {
-+            Number value = each.getLastInsertIdValue();
-+            if (compareLastInsertIds(value, 0L) > 0 && (null == result || compareLastInsertIds(value, result) < 0)) {
-+                result = value;
-+            }
-+        }
-+        for (Comparable<?> each : generatedValues) {
-+            if (each instanceof Number) {
-+                Number value = each instanceof BigInteger ? (BigInteger) each : ((Number) each).longValue();
-+                if (null == result || compareLastInsertIds(value, result) < 0) {
-+                    result = value;
-+                }
-+            }
-+        }
-+        if (result instanceof BigInteger) {
-+            BigInteger generatedKey = (BigInteger) result;
-+            if (generatedKey.signum() < 0) {
-+                return generatedKey.longValueExact();
-+            }
-+            ShardingSpherePreconditions.checkState(generatedKey.bitLength() <= Long.SIZE, () -> new ArithmeticException("Generated key is outside the unsigned 64-bit range."));
-+        }
-+        return null == result ? 0L : result.longValue();
-+    }
-+    
-+    private int compareLastInsertIds(final Number left, final Number right) {
-+        if (left instanceof BigInteger || right instanceof BigInteger) {
-+            BigInteger leftValue = left instanceof BigInteger ? (BigInteger) left : BigInteger.valueOf(left.longValue());
-+            BigInteger rightValue = right instanceof BigInteger ? (BigInteger) right : BigInteger.valueOf(right.longValue());
-+            return leftValue.compareTo(rightValue);
-+        }
-+        return Long.compare(left.longValue(), right.longValue());
-+    }
-+    
-     private boolean isNeedAccumulate() {
-         Collection<String> tableNames = queryContext.getSqlStatementContext().getTablesContext().getTableNames();
-         for (DataNodeRuleAttribute each : database.getRuleMetaData().getAttributes(DataNodeRuleAttribute.class)) {
-```
-
-**File**: `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/connector/jdbc/executor/callback/ProxyJDBCExecutorCallback.java` (modified, +24/-6)
-```diff
-@@ -36,7 +36,10 @@
- import org.apache.shardingsphere.proxy.backend.context.ProxyContext;
- import org.apache.shardingsphere.sql.parser.statement.core.statement.SQLStatement;
- 
-+import java.math.BigDecimal;
-+import java.math.BigInteger;
- import java.sql.ResultSet;
-+import java.sql.ResultSetMetaData;
- import java.sql.SQLException;
- import java.sql.SQLFeatureNotSupportedException;
- import java.sql.Statement;
-@@ -49,6 +52,8 @@
-  */
- public abstract class ProxyJDBCExecutorCallback extends JDBCExecutorCallback<ExecuteResult> {
-     
-+    private static final BigDecimal MAX_LONG_GENERATED_KEY = BigDecimal.valueOf(Long.MAX_VALUE);
-+    
-     private final DatabaseProxyConnector databaseProxyConnector;
-     
-     private final boolean isReturnGeneratedKeys;
-@@ -71,6 +76,7 @@ protected ProxyJDBCExecutorCallback(final DatabaseType protocolType, final Resou
-     }
-     
-     @Override
-+    @HighFrequencyInvocation
-     public ExecuteResult executeSQL(final String sql, final Statement statement, final ConnectionMode connectionMode, final DatabaseType storageType) throws SQLException {
-         hasMetaData = fetchMetaData && !hasMetaData;
-         databaseProxyConnector.add(statement);
-@@ -79,7 +85,9 @@ public ExecuteResult executeSQL(final String sql, final Statement statement, fin
-             databaseProxyConnector.add(resultSet);
-             return createQueryResult(resultSet, connectionMode, storageType);
-         }
--        return new UpdateResult(Math.max(statement.getUpdateCount(), 0), isReturnGeneratedKeys ? getGeneratedKey(statement) : 0L);
-+        int updateCount = Math.max(statement.getUpdateCount(), 0);
-+        Number generatedKey = isReturnGeneratedKeys ? getGeneratedKey(statement) : 0L;
-+        return generatedKey instanceof BigInteger ? new UpdateResult(updateCount, (BigInteger) generatedKey) : new UpdateResult(updateCount, generatedKey.longValue());
-     }
-     
-     protected abstract boolean execute(String sql, Statement statement, boolean isReturnGeneratedKeys) throws SQLException;
-@@ -95,26 +103,36 @@ private QueryResult createQueryResult(final ResultSet resultSet, final Connectio
-         return ConnectionMode.MEMORY_STRICTLY == connectionMode ? new JDBCStreamQueryResult(resultSet, storageType, true) : new JDBCMemoryQueryResult(resultSet, storageType, true);
-     }
-     
--    private long getGeneratedKey(final Statement statement) throws SQLException {
-+    private Number getGeneratedKey(final Statement statement) throws SQLException {
-         try {
-             ResultSet resultSet = statement.getGeneratedKeys();
-             return resultSet.next() ? getGeneratedKeyIfInteger(resultSet) : 0L;
--        } catch (final SQLFeatureNotSupportedException ignore) {
-+        } catch (final SQLFeatureNotSupportedException ignored) {
-             return 0L;
-         }
-     }
-     
--    private long getGeneratedKeyIfInteger(final ResultSet resultSet) throws SQLException {
--        switch (resultSet.getMetaData().getColumnType(1)) {
-+    private Number getGeneratedKeyIfInteger(final ResultSet resultSet) throws SQLException {
-+        ResultSetMetaData resultSetMetaData = resultSet.getMetaData();
-+        switch (resultSetMetaData.getColumnType(1)) {
-             case Types.SMALLINT:
-             case Types.INTEGER:
--            case Types.BIGINT:
-                 return resultSet.getLong(1);
-+            case Types.BIGINT:
-+                return resultSetMetaData.isSigned(1) ? resultSet.getLong(1) : getUnsignedGeneratedKey(resultSet);
-             default:
-                 return 0L;
-         }
-     }
-     
-+    private Number getUnsignedGeneratedKey(final ResultSet resultSet) throws SQLException {
-+        BigDecimal generatedKey = resultSet.getBigDecimal(1);
-+        if (null == generatedKey) {
-+            return 0L;
-+        }
-+        return generatedKey.compareTo(MAX_LONG_GENERATED_KEY) > 0 ? generatedKey.toBigIntegerExact() : generatedKey.longValueExact();
-+    }
-+    
-     @Override
-     protected final Optional<ExecuteResult> getSaneResult(final SQLStatement sqlStatement, final SQLException ex) {
-         return DatabaseTypedSPILoader.findService(DialectSaneQueryResultEngine.class, getProtocolTypeType()).flatMap(optional -> optional.getSaneQueryResult(sqlStatement, ex));
-```
-
-**File**: `proxy/backend/core/src/test/java/org/apache/shardingsphere/proxy/backend/connector/StandardDatabaseProxyConnectorTest.java` (modified, +97/-0)
-```diff
-@@ -42,6 +42,7 @@
- import org.apache.shardingsphere.infra.executor.sql.context.ExecutionUnit;
- import org.apache.shardingsphere.infra.executor.sql.context.SQLUnit;
- import org.apache.shardingsphere.infra.executor.sql.execute.engine.ConnectionMode;
-+import org.apache.shardingsphere.infra.executor.sql.execute.result.ExecuteResult;
- import org.apache.shardingsphere.infra.executor.sql.execute.result.query.QueryResult;
- import org.apache.shardingsphere.infra.executor.sql.execute.result.query.QueryResultMetaData;
- import org.apache.shardingsphere.infra.executor.sql.execute.result.update.UpdateResult;
-@@ -115,6 +116,7 @@
- import org.mockito.junit.jupiter.MockitoSettings;
- import org.mockito.quality.Strictness;
- 
-+import java.math.BigInteger;
- import java.sql.Date;
- import java.sql.PreparedStatement;
- import java.sql.ResultSet;
-@@ -124,6 +126,7 @@
- import java.util.Arrays;
- import java.util.Collection;
- import java.util.Collections;
-+import java.util.List;
- import java.util.Optional;
- import java.util.Properties;
- import java.util.stream.Collectors;
-@@ -326,6 +329,100 @@ void assertExecuteWithUpdateResultAndAccumulate() throws SQLException {
-         }
-     }
-     
-+    @ParameterizedTest(name = "{0}")
-+    @MethodSource("getGeneratedKeyExecutions")
-+    void assertExecuteWithGeneratedKeys(final String scenario, final DatabaseType protocolType, final List<ExecuteResult> updateResults, final Collection<Comparable<?>> generatedValues,
-+                                        final boolean supportAutoIncrement, final boolean generated, final boolean accumulate, final long expected) throws SQLException {
-+        InsertStatementContext sqlStatementContext = mock(InsertStatementContext.class, RETURNS_DEEP_STUBS);
-+        when(sqlStatementContext.getSqlStatement()).thenReturn(InsertStatement.builder().databaseType(databaseType).build());
-+        when(sqlStatementContext.getTablesContext().getDatabaseNames()).thenReturn(Collections.emptyList());
-+        GeneratedKeyContext generatedKeyContext = new GeneratedKeyContext("order_id", generated);
-+        generatedKeyContext.setSupportAutoIncrement(supportAutoIncrement);
-+        generatedKeyContext.getGeneratedValues().addAll(generatedValues);
-+        when(sqlStatementContext.getGeneratedKeyContext()).thenReturn(Optional.of(generatedKeyContext));
-+        ShardingSphereDatabase database = mockDatabase();
-+        when(database.getProtocolType()).thenReturn(protocolType);
-+        DataNodeRuleAttribute dataNodeRuleAttribute = mock(DataNodeRuleAttribute.class);
-+        when(dataNodeRuleAttribute.isNeedAccumulate(any(Collection.class))).thenReturn(accumulate);
-+        when(database.getRuleMetaData().getAttributes(DataNodeRuleAttribute.class)).thenReturn(Collections.singleton(dataNodeRuleAttribute));
-+        DatabaseProxyConnector engine = createDatabaseProxyConnector(JDBCDriverType.STATEMENT, createQueryContext(sqlStatementContext, database));
-+        ProxySQLExecutor proxySQLExecutor = mock(ProxySQLExecutor.class, RETURNS_DEEP_STUBS);
-+        setField(engine, "proxySQLExecutor", proxySQLExecutor);
-+        ExecutionContext executionContext = mock(ExecutionContext.class, RETURNS_DEEP_STUBS);
-+        when(executionContext.getExecutionUnits()).thenReturn(Collections.singletonList(mock(ExecutionUnit.class)));
-+        when(executionContext.getSqlStatementContext()).thenReturn(sqlStatementContext);
-+        when(proxySQLExecutor.execute(executionContext)).thenReturn(updateResults);
-+        try (
-+                MockedConstruction<KernelProcessor> ignoredKernelProcessor = mockConstruction(KernelProcessor.class,
-+                        (mock, context) -> when(mock.generateExecutionContext(any(QueryContext.class), any(RuleMetaData.class), any(ConfigurationProperties.class))).thenReturn(executionContext));
-+                MockedConstruction<DatabaseTypeRegistry> ignoredDatabaseTypeRegistry = mockConstruction(DatabaseTypeRegistry.class,
-+                        (mock, context) -> when(mock.getDialectDatabaseMetaData()).thenReturn(mock(DialectDatabaseMetaData.class)));
-+                MockedStatic<ShardingSphereServiceLoader> serviceLoader = mockStatic(ShardingSphereServiceLoader.class)) {
-+            serviceLoader.when(() -> ShardingSphereServiceLoader.getServiceInstances(AdvancedProxySQLExecutor.class)).thenReturn(Collections.emptyList());
-+            UpdateResponseHeader actual = (UpdateResponseHeader) engine.execute();
-+            assertThat(actual.getLastInsertId(), is(expected));
-+            assertThat(actual.getUpdateCount(), is(accumulate ? 3L : 1L));
-+        }
-+    }
-+    
-+    private static Stream<Arguments> getGeneratedKeyExecutions() {
-+        DatabaseType mysql = TypedSPILoader.getService(DatabaseType.class, "MySQL");
-+        DatabaseType mysqlTrunk = mock(DatabaseType.class);
-+        when(mysqlTrunk.getTrunkDatabaseType()).thenReturn(Optional.of(mysql));
-+        BigInteger high = new BigInteger("9223372036854775808");
-+        BigInteger maximum = ne
-```
-
-**File**: `proxy/backend/core/src/test/java/org/apache/shardingsphere/proxy/backend/connector/jdbc/executor/callback/ProxyJDBCExecutorCallbackTest.java` (modified, +64/-0)
-```diff
-@@ -39,13 +39,18 @@
- import org.junit.jupiter.api.AfterEach;
- import org.junit.jupiter.api.Test;
- import org.junit.jupiter.api.extension.ExtendWith;
-+import org.junit.jupiter.params.ParameterizedTest;
-+import org.junit.jupiter.params.provider.Arguments;
-+import org.junit.jupiter.params.provider.MethodSource;
- import org.mockito.InOrder;
- import org.mockito.Mock;
- import org.mockito.MockedStatic;
- import org.mockito.internal.configuration.plugins.Plugins;
- import org.mockito.junit.jupiter.MockitoExtension;
- 
- import java.lang.reflect.Field;
-+import java.math.BigDecimal;
-+import java.math.BigInteger;
- import java.sql.ResultSet;
- import java.sql.ResultSetMetaData;
- import java.sql.SQLException;
-@@ -58,6 +63,7 @@
- import java.util.Optional;
- import java.util.Queue;
- import java.util.function.Function;
-+import java.util.stream.Stream;
- 
- import static org.hamcrest.MatcherAssert.assertThat;
- import static org.hamcrest.Matchers.is;
-@@ -276,6 +282,64 @@ void assertExecuteSQLUpdateWithoutGeneratedKeys() throws ReflectiveOperationExce
-         verify(databaseProxyConnector).add(statement);
-     }
-     
-+    @ParameterizedTest(name = "{0}")
-+    @MethodSource("getUnsignedGeneratedKeys")
-+    void assertExecuteSQLWithUnsignedGeneratedKey(final String scenario, final BigDecimal generatedKey, final Number expected) throws ReflectiveOperationException, SQLException {
-+        setContextManager(mock(ContextManager.class));
-+        Statement statement = mock(Statement.class);
-+        ResultSet resultSet = mock(ResultSet.class, RETURNS_DEEP_STUBS);
-+        when(statement.getUpdateCount()).thenReturn(3);
-+        when(statement.getGeneratedKeys()).thenReturn(resultSet);
-+        when(resultSet.next()).thenReturn(true);
-+        when(resultSet.getMetaData().getColumnType(1)).thenReturn(Types.BIGINT);
-+        when(resultSet.getBigDecimal(1)).thenReturn(generatedKey);
-+        ProxyJDBCExecutorCallback callback = mockCallback(databaseType, ignored -> Optional.empty(), true, false, false);
-+        UpdateResult actual = (UpdateResult) callback.executeSQL("insert_sql", statement, ConnectionMode.MEMORY_STRICTLY, databaseType);
-+        assertThat(actual.getLastInsertIdValue(), is(expected));
-+        assertThat(actual.getLastInsertId(), is(expected.longValue()));
-+        assertThat(actual.getUpdateCount(), is(3));
-+        verify(resultSet).next();
-+        verify(resultSet, never()).getLong(1);
-+        verify(resultSet, never()).close();
-+    }
-+    
-+    private static Stream<Arguments> getUnsignedGeneratedKeys() {
-+        return Stream.of(
-+                Arguments.of("ordinary integer", new BigDecimal("99"), 99L),
-+                Arguments.of("signed long maximum", new BigDecimal("9223372036854775807"), Long.MAX_VALUE),
-+                Arguments.of("unsigned high bit", new BigDecimal("9223372036854775808"), new BigInteger("9223372036854775808")),
-+                Arguments.of("unsigned maximum", new BigDecimal("18446744073709551615"), new BigInteger("18446744073709551615")),
-+                Arguments.of("SQL NULL", null, 0L));
-+    }
-+    
-+    @ParameterizedTest(name = "type={0}, key={1}")
-+    @MethodSource("getSignedGeneratedKeys")
-+    void assertExecuteSQLWithSignedGeneratedKey(final int sqlType, final long generatedKey) throws ReflectiveOperationException, SQLException {
-+        setContextManager(mock(ContextManager.class));
-+        Statement statement = mock(Statement.class);
-+        ResultSet resultSet = mock(ResultSet.class, RETURNS_DEEP_STUBS);
-+        when(statement.getGeneratedKeys()).thenReturn(resultSet);
-+        when(resultSet.next()).thenReturn(true);
-+        when(resultSet.getMetaData().getColumnType(1)).thenReturn(sqlType);
-+        if (Types.BIGINT == sqlType) {
-+            when(resultSet.getMetaData().isSigned(1)).thenReturn(true);
-+        }
-+        when(resultSet.getLong(1)).thenReturn(generatedKey);
-+        ProxyJDBCExecutorCallback callback = mockCallback(databaseType, ignored -> Optional.empty(), true, false, false);
-+        UpdateResult actual = (UpdateResult) callback.executeSQL("insert_sql", statement, ConnectionMode.MEMORY_STRICTLY, databaseType);
-+        assertThat(actual.getLastInsertIdValue(), is(generatedKey));
-+        assertThat(actual.getLastInsertId(), is(generatedKey));
-+        verify(resultSet, never()).getBigDecimal(1);
-+    }
-+    
-+    private static Stream<Arguments> getSignedGeneratedKeys() {
-+        return Stream.of(
-+                Arguments.of(Types.SMALLINT, 7L),
-+                Arguments.of(Types.INTEGER, 99L),
-+                Arguments.of(Types.BIGINT, Long.MAX_VALUE),
-+                Arguments.of(Types.BIGINT, -1L));
-+    }
-+    
-     @Test
-     void assertGetSaneResultReturnsEngineResult() throws ReflectiveOperationException, SQLException {
-         ShardingSphereMetaData metaData = mock(ShardingSphereMetaData.class, RETURNS_DEEP_STUBS);
+@@ -1491,7 +1491,7 @@
+                                         <file>${maven.multiModuleProjectDirectory}/src/resources/spotless/java.xml</file>
+                                     </eclipse>
+                                     <importOrder>
+-                                        <order>,javax|java,\#</order>
++                                        <order>,javax.|java.,\#</order>
+                                         <semanticSort>false</semanticSort>
+                                     </importOrder>
+                                     <removeUnusedImports>
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #40611** (2026-12-11): Fix Spotless Java import group package boundaries (@terrymanu)
 - **PR #40596** (2026-12-06): Fix MySQL unsigned generated key precision (@terrymanu)
 - **PR #40590** (2026-12-04): Verify SQLServer aggregate column index mapping (@terrymanu)
+- **PR #40589** (2026-12-08): Refactor PostgreSQL column description construction (@iamhucong)
 - **PR #40588** (2026-12-04): Prioritize PR design review and complete verification bindings (@terrymanu)
 - **PR #40587** (2026-12-04): Fix Firebird transaction handle variable naming (@terrymanu)
-- **PR #40586** (2026-12-04): Reorder metadata aggregation test helper declarations (@terrymanu)
-- **PR #40584** (2026-12-04): Resolve empty SQLServer aggregate column labels during result merge (#23799) (@Forry-xrm)
 
 ---
 
@@ -2059,37 +1515,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. MySQL unsigned generated key precision
+## X. Spotless Java import group package boundaries
 
 **RULE**:
-When implementing operations in `database/protocol/dialect/mysql/src/main/java/org/apache/shardingsphere/database/protocol/mysql/payload/MySQLPacketPayload.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pom.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d4c6b79c`: MySQL unsigned generated key precision. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `960b5c32`: Spotless Java import group package boundaries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `database/protocol/dialect/mysql/src/main/java/org/apache/shardingsphere/database/protocol/mysql/payload/MySQLPacketPayload.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pom.xml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
-    @HighFrequencyInvocation
-        if (value >= 0L && value < 0xfb) {
-        if (value >= 0L && value < Math.pow(2D, 16D)) {
-        if (value >= 0L && value < Math.pow(2D, 24D)) {
+                                        <order>,javax.|java.,\#</order>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-        if (value < 0xfb) {
-        if (value < Math.pow(2D, 16D)) {
-        if (value < Math.pow(2D, 24D)) {
+                                        <order>,javax|java,\#</order>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d4c6b79c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `960b5c32` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

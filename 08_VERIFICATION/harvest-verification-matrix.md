@@ -18272,3 +18272,7 @@
 | `CYCLE-20261212-ICHP` | `2026-12-12T03:46:48.637Z` | `NVIDIA/cuda-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13596` | Yes (`8260402a...`) |
 | `CYCLE-20261212-IMM9` | `2026-12-12T03:47:01.761Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13597` | Yes (`c4b9391d...`) |
 | `CYCLE-20261212-YX1X` | `2026-12-12T03:59:41.781Z` | `FermionResearch/Phonon-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fermionresearch-phonon-2-learnings.md` | Yes (`4cac1fec...`) |
+| `CYCLE-20261212-CXXD` | `2026-12-12T04:10:36.097Z` | `Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md` | Yes (`53b75e2f...`) |
+| `CYCLE-20261212-CZIA` | `2026-12-12T04:10:38.146Z` | `cloudwego/volo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13598` | Yes (`d50d2cdb...`) |
+| `CYCLE-20261212-D4W7` | `2026-12-12T04:10:45.127Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 6219` | Yes (`cc0b931c...`) |
+| `CYCLE-20261212-D9IX` | `2026-12-12T04:10:51.129Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13599` | Yes (`d412187e...`) |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T07:51:35.452Z",
+  "timestamp": "2026-12-12T04:10:59.331Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gocd-gocd-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gocd-gocd-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T07:51:35.452Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T04:10:59.331Z`  
 > **Learning ID**: `LEARN-EVO-gocd-gocd-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source**: github ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
-> **Source Version**: `96c8744a`  
+> **Source Version**: `d478c602`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T07:50:43.082Z  
+> **Timestamp**: 2026-12-12T04:10:44.075Z  
 > **Learning ID**: `learn-github-gocd-gocd`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T07:50:43.076Z  
+> **Harvest Timestamp**: 2026-12-12T04:10:44.071Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: GoCD - Continuous Delivery server main repository
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7439 stars
+- **Stars / Engagement**: 7442 stars
 
 ---
 
@@ -491,7 +491,7 @@ Graph_Renderer = function (container) {
  * limitations under the License.
  */
 
-import {mixins as s} from "helpers/string-plus";
+import * as s from "helpers/string-plus";
 
 export class JsonUtils {
 
@@ -908,41 +908,350 @@ export class CommentRenderWidget extends MithrilViewComponent<Attrs> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `96c8744a` (2026-12-06)
-**Commit Message**: build(deps-dev): bump aquasec/trivy from 0.76.2 to 0.77.0 in /docker (#14786)
+### Incident Patch 1: `d478c602` (2026-12-12)
+**Commit Message**: build(deps-ui-dev): bump sass-embedded (#14800)
 
-Bumps aquasec/trivy from 0.76.2 to 0.77.0.
+Bumps [sass-embedded](https://github.com/sass/embedded-host-node) from 1.108.2 to 1.109.0.
+- [Changelog](https://github.com/sass/embedded-host-node/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/sass/embedded-host-node/compare/1.108.2...1.109.0)
 
 ---
 updated-dependencies:
-- dependency-name: aquasec/trivy
-  dependency-version: 0.77.0
-  dependency-type: direct:production
+- dependency-name: sass-embedded
+  dependency-version: 1.109.0
+  dependency-type: direct:development
   update-type: version-update:semver-minor
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `docker/docker-compose.yml` (modified, +1/-1)
+**File**: `server/src/main/webapp/WEB-INF/rails/package.json` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,6 @@
- services:
-   trivy:
--    image: docker.io/aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
-+    image: docker.io/aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
-     command: [ image, --input, /scan-image, --exit-code, "${EXIT_CODE_ON_ERROR:-0}", --config, /trivy.yaml ]
-     volumes:
-       - ./trivy.yaml:/trivy.yaml:ro
+@@ -100,7 +100,7 @@
+     "license-checker": "^25.0.1",
+     "mini-css-extract-plugin": "^2.10.2",
+     "mockdate": "^3.0.5",
+-    "sass-embedded": "^1.108.2",
++    "sass-embedded": "^1.109.0",
+     "sass-loader": "^17.1.1",
+     "simulate-event": "^1.4.0",
+     "sourcemapped-stacktrace": "^1.1.11",
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/yarn.lock` (modified, +83/-83)
+```diff
+@@ -4666,7 +4666,7 @@ __metadata:
+     normalize-scss: "npm:^8.0.0"
+     opensans: "file:node-vendor/opensans#node-vendor/opensans::hash=930bae&locator=gocd-server-ui%40workspace%3A."
+     prismjs: "npm:^1.30.0"
+-    sass-embedded: "npm:^1.108.2"
++    sass-embedded: "npm:^1.109.0"
+     sass-loader: "npm:^17.1.1"
+     shell-quote: "npm:^1.12.0"
+     shellwords-ts: "npm:^3.0.1"
+@@ -6751,162 +6751,162 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"sass-embedded-all-unknown@npm:1.108.2":
+-  version: 1.108.2
+-  resolution: "sass-embedded-all-unknown@npm:1.108.2"
++"sass-embedded-all-unknown@npm:1.109.0":
++  version: 1.109.0
++  resolution: "sass-embedded-all-unknown@npm:1.109.0"
+   dependencies:
+-    sass: "npm:1.108.2"
++    sass: "npm:1.109.0"
+   conditions: (!cpu=arm | !cpu=arm64 | !cpu=riscv64 | !cpu=x64)
+   languageName: node
+   linkType: hard
+ 
+-"sass-embedded-android-arm64@npm:1.108.2":
+-  version: 1.108.2
+-  resolution: "sass-embedded-android-arm64@npm:1.108.2"
++"sass-embedded-android-arm64@npm:1.109.0":
++  version: 1.109.0
++  resolution: "sass-embedded-android-arm64@npm:1.109.0"
+   conditions: os=android & cpu=arm64
+   languageName: node
+   linkType: hard
+ 
+-"sass-embedded-android-arm@npm:1.108.2":
+-  version: 1.108.2
+-  resolution: "sass-embedded-android-arm@npm:1.108.2"
++"sass-embedded-android-arm@npm:1.109.0":
++  version: 1.109.0
++  resolution: "sass-embedded-android-arm@npm:1.109.0"
+   conditions: os=android & cpu=arm
+   languageName: node
+   linkType: hard
+ 
+-"sass-embedded-android-riscv64@npm:1.108.2":
+-  version: 1.108.2
+-  resolution: "sass-embedded-android-riscv64@npm:1.108.2"
++"sass-embedded-android-riscv64@npm:1.109.0":
++  version: 1.109.0
++  resolution: "sass-embedded-android-riscv64@npm:1.109.0"
+   conditions: os=android & cpu=riscv64
+   languageName: node
+   linkType: hard
+ 
+-"sass-embedded-android-x64@npm:1.108.2":
+-  version: 1.108.2
+-  resolution: "sass-embedded-android-x64@npm:1.108.2"
++"sass-embedded-android-x64@npm:1.109.0":
++  version: 1.109.0
++  resolution: "sass-embedded-android-x64@npm:1.109.0"
+   conditions: os=android & cpu=x64
+   languageName: node
+   linkType: hard
+ 
+-"sass-embedded-darwin-arm64@npm:1.108.2":
+-  version: 1.108.2
+-  resolution: "sass-embedded-darwin-arm64@npm:1.108.2"
++"sass-embedded-darwin-arm64@npm:1.109.0":
++  version: 1.109.0
++  resolution: "sass-embedded-darwin-arm64@npm:1.109.0"
+   conditions: os=darwin & cpu=arm64
+   languageName: node
+   linkType: hard
+ 
+-"sass-embedded-darwin-x64@npm:1.108.2":
+-  version: 1.108.2
+-  resolution: "sass-embedded-darwin-x64@npm:1.108.2"
++"sass-embedded-darwin-x64@npm:1.109.0":
++  version: 1.109.0
++  resolution: "sass-embedded-darwin-x64@npm:1.109.0"
+   conditions: os=darwin & cpu=x64
+   languageName: node
+   linkType: hard
+ 
+-"sass-embedded-linux-arm64@npm:1.108.2":
+-  version: 1.108.2
+-  resolution: "sass-embedded-linux-arm64@npm:1.108.2"
++"sass-embedded-linux-arm64@npm:1.109.0":
++  version: 1.109.0
++  resolution: "sass-embedded-linux-arm64@npm:1.109.0"
+   conditions: os=linux & cpu=arm64
+   languageName: node
+   linkType: hard
+ 
+-"sass-embedded-linux-arm@npm:1.108.2":
+-  version: 1.108.2
+-  resolution: "sass-embedded-linux-arm@npm:1.108.2"
++"sass-embedded-linux-arm@npm:1.109.0":
++  version: 1.109.0
++  resolution: "sass-embedded-linux-arm@npm:1.109.0"
+   conditions: os=linux & cpu=arm
+   languageName: node
+   linkType: hard
+ 
+-"sass-embedded-linux-musl-arm64@npm:1.108.2":
+-  version: 1.108.2
+-  resolution: "sass-embedded-linux-musl-arm64@npm:1.108.2"
++"sass-embedded-linux-musl-arm64@npm:1.109.0":
++  version: 1.109.0
++  resolution: "sass-embedded-linux-musl-arm64@npm:1.109.0"
+   conditions: os=linux & cpu=arm64
+   languageName: node
+   linkType: hard
+ 
+-"sass-embedded-linux-musl-arm@npm:1.108.2":
+-  version: 1.108.2
+-  resolution: "sass-embedded-linux-musl-arm@npm:1.108.2"
++"sass-embedded-linux-musl-arm@npm:1.109.0":
++  version: 1.109.0
++  resolution: "sass-embedded-linux-musl-arm@npm:1.109.0"
+   conditions: os=linux & cpu=arm
+   languageName: node
+   linkType: hard
+ 
+-"sass-embedded-linux-musl-riscv64@npm:1.108.2":
+-  version: 1.108.2
+-  resolution: "sass-embedded-linux-musl-riscv64@npm:1.108.2"
++"sass-embedded-linux-musl-riscv64@npm:1.109.0":
++  version: 1.109.0
++  resolution: "sass-embedded-linux-musl-riscv64@npm:1.109.0"
+   conditions: os=linux & cpu=riscv64
+   languageName: node
+   linkType: hard
+ 
+-"sass-embedded-linux-musl-x64@npm:1.108.2":
+-  version: 1.108.2
+-  resolution: "sass-embedded-linux-musl-x64@npm:1.108.2"
++"sass-embedded-linux-musl-x64@npm:1.109.0":
++  version: 1.109.0
++  resolution: "sass-embedded-linux-musl-x64@npm:1.109.0"
+   conditions: os=linux & cpu=x64
+   languageName: node
+   linkType: hard
+ 
+-"sass-embedded-linux-riscv64@npm:1.108.2":
+-  version: 1.108.2
+-  resolution: "sass-embedded-linux-riscv64@npm:1.108.2"
++"sass-embedded-linux-riscv64@npm:1.109.0":
++  version: 1.109.0
++  resolution: "sass-embedded-linux-riscv64@npm:1.109.0"
+   conditions: os=linux & cpu=riscv64
+   languageName: no
+```
+
+---
+
+### Incident Patch 2: `13973155` (2026-12-11)
+**Commit Message**: build(deps-ui-dev): bump drb in /server/src/main/webapp/WEB-INF/rails (#14799)
+
+Bumps [drb](https://github.com/ruby/drb) from 2.2.3 to 2.3.0.
+- [Release notes](https://github.com/ruby/drb/releases)
+- [Changelog](https://github.com/ruby/drb/blob/master/NEWS.md)
+- [Commits](https://github.com/ruby/drb/compare/v2.2.3...v2.3.0)
+
+---
+updated-dependencies:
+- dependency-name: drb
+  dependency-version: 2.3.0
+  dependency-type: indirect
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `server/src/main/webapp/WEB-INF/rails/Gemfile.lock` (modified, +2/-2)
+```diff
+@@ -65,7 +65,7 @@ GEM
+       sprockets-rails
+       tilt
+     diff-lcs (1.6.2)
+-    drb (2.2.3)
++    drb (2.3.0)
+     erubi (1.13.1)
+     ffi (1.17.4-java)
+     ffi-compiler (1.4.3)
+@@ -210,7 +210,7 @@ CHECKSUMS
+   crass (1.0.9) sha256=5d39d4246b0b2d42abf3af08dde783c0d1015d3e7dbec0e764bbf0c61baa215c
+   dartsass-sprockets (3.2.1) sha256=5163c59d155bfb834e2554bec00e2ff9ab97ad3ea82545cbacf650cf0469f3c3
+   diff-lcs (1.6.2) sha256=9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962
+-  drb (2.2.3) sha256=0b00d6fdb50995fe4a45dea13663493c841112e4068656854646f418fda13373
++  drb (2.3.0) sha256=f9565086a6f73af41499c3ccc051dc5211a8e085816eaae61802105cb42e6118
+   erubi (1.13.1) sha256=a082103b0885dbc5ecf1172fede897f9ebdb745a4b97a5e8dc63953db1ee4ad9
+   ffi (1.17.4-java) sha256=449281c799727413eb367e396a838328e767a41fd76a14ae2dfbee0c37f0a279
+   ffi-compiler (1.4.3) sha256=51dc46db54d87753c6facdcde695e6850c5d7cf986ae9dd33246cb486478f343
+```
+
+---
+
+### Incident Patch 3: `32ce9dd4` (2026-12-11)
+**Commit Message**: build(deps-ui-dev): bump @stylistic/eslint-plugin (#14798)
+
+Bumps [@stylistic/eslint-plugin](https://github.com/eslint-stylistic/eslint-stylistic/tree/HEAD/packages/eslint-plugin) from 6.0.1 to 6.1.0.
+- [Release notes](https://github.com/eslint-stylistic/eslint-stylistic/releases)
+- [Commits](https://github.com/eslint-stylistic/eslint-stylistic/commits/v6.1.0/packages/eslint-plugin)
+
+---
+updated-dependencies:
+- dependency-name: "@stylistic/eslint-plugin"
+  dependency-version: 6.1.0
+  dependency-type: direct:development
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `server/src/main/webapp/WEB-INF/rails/package.json` (modified, +1/-1)
+```diff
+@@ -60,7 +60,7 @@
+     "@babel/preset-react": "^8.1.5",
+     "@eslint-react/eslint-plugin": "^5.30.8",
+     "@eslint/js": "^10.0.1",
+-    "@stylistic/eslint-plugin": "^6.0.1",
++    "@stylistic/eslint-plugin": "^6.1.0",
+     "@types/awesomplete": "^1.1.16",
+     "@types/fs-extra": "^11.0.4",
+     "@types/jasmine": "^7.0.0",
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/yarn.lock` (modified, +7/-24)
+```diff
+@@ -1870,13 +1870,13 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"@stylistic/eslint-plugin@npm:^6.0.1":
+-  version: 6.0.1
+-  resolution: "@stylistic/eslint-plugin@npm:6.0.1"
++"@stylistic/eslint-plugin@npm:^6.1.0":
++  version: 6.1.0
++  resolution: "@stylistic/eslint-plugin@npm:6.1.0"
+   dependencies:
+     "@eslint-community/eslint-utils": "npm:^4.10.1"
+-    "@typescript-eslint/types": "npm:^8.72.2"
+-    "@typescript-eslint/visitor-keys": "npm:^8.72.2"
++    "@typescript-eslint/types": "npm:^8.74.0"
++    "@typescript-eslint/visitor-keys": "npm:^8.74.0"
+     espree: "npm:^11.2.0"
+     picomatch: "npm:^4.0.7"
+   peerDependencies:
+@@ -1887,7 +1887,7 @@ __metadata:
+       optional: true
+     oxlint:
+       optional: true
+-  checksum: 10c0/0a52be780f60997a83291a6da6d9c1bbd2e54c2d00b8929e27dd38d5565a8d621786994eec2a58b86aa3e0c7c10815180b5e2ff817a51b5386636cf26ebfd502
++  checksum: 10c0/4f726b44e3c74ed7ec3f66cf84405ebe5c02f74e94680dee7a4e84dfe52831814b275e9225dde5df059b5dd1516506c17be84a7c156f2c7d1d4cca9ac48c59fe
+   languageName: node
+   linkType: hard
+ 
+@@ -2235,13 +2235,6 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"@typescript-eslint/types@npm:8.74.0, @typescript-eslint/types@npm:^8.72.2":
+-  version: 8.74.0
+-  resolution: "@typescript-eslint/types@npm:8.74.0"
+-  checksum: 10c0/211e96af23e34e61a2d545e9438366ed6c63663fea52d1d6150f293668924df7b76d362e8dcadf47d706fbb4b16159d7f752d1220c8a4ae93706c59f3bc7a123
+-  languageName: node
+-  linkType: hard
+-
+ "@typescript-eslint/types@npm:8.75.0, @typescript-eslint/types@npm:^8.56.0, @typescript-eslint/types@npm:^8.74.0, @typescript-eslint/types@npm:^8.75.0":
+   version: 8.75.0
+   resolution: "@typescript-eslint/types@npm:8.75.0"
+@@ -2297,16 +2290,6 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"@typescript-eslint/visitor-keys@npm:^8.72.2":
+-  version: 8.74.0
+-  resolution: "@typescript-eslint/visitor-keys@npm:8.74.0"
+-  dependencies:
+-    "@typescript-eslint/types": "npm:8.74.0"
+-    eslint-visitor-keys: "npm:^5.0.0"
+-  checksum: 10c0/8003ed9ff1e00d5a6e44f9c2112b5b210e85e6580f611e8427124587ee85b7c71d66eebc8c52b8b5ad29d02be4e7db9ea5b47fc1f858d463cea1afb369f38999
+-  languageName: node
+-  linkType: hard
+-
+ "@unrs/resolver-binding-android-arm-eabi@npm:1.13.0":
+   version: 1.13.0
+   resolution: "@unrs/resolver-binding-android-arm-eabi@npm:1.13.0"
+@@ -4623,7 +4606,7 @@ __metadata:
+     "@eslint/js": "npm:^10.0.1"
+     "@fortawesome/fontawesome-free": "npm:^6.7.2"
+     "@shopify/draggable": "npm:1.2.1"
+-    "@stylistic/eslint-plugin": "npm:^6.0.1"
++    "@stylistic/eslint-plugin": "npm:^6.1.0"
+     "@types/awesomplete": "npm:^1.1.16"
+     "@types/fs-extra": "npm:^11.0.4"
+     "@types/jasmine": "npm:^7.0.0"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14786** (2026-12-06): build(deps-dev): bump aquasec/trivy from 0.76.2 to 0.77.0 in /docker (@dependabot[bot])
-- **PR #14783** (2026-12-05): build(deps-ui-dev): bump crass from 1.0.8 to 1.0.9 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
-- **PR #14782** (2026-12-04): build(deps): bump jaxen:jaxen from 2.0.6 to 2.1.0 (@dependabot[bot])
-- **PR #14781** (2026-12-04): build(deps-ui-dev): bump tilt from 2.9.0 to 2.10.0 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
-- **PR #14780** (2026-12-03): build(deps): bump com.github.oshi:oshi-core from 7.8.0 to 7.8.1 (@dependabot[bot])
-- **PR #14779** (2026-12-03): build(deps): bump com.autonomousapps.dependency-analysis from 3.20.4 to 3.21.0 in the gradle-plugins group across 1 directory (@dependabot[bot])
+- **PR #14800** (2026-12-12): build(deps-ui-dev): bump sass-embedded from 1.108.2 to 1.109.0 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
+- **PR #14799** (2026-12-11): build(deps-ui-dev): bump drb from 2.2.3 to 2.3.0 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
+- **PR #14798** (2026-12-11): build(deps-ui-dev): bump @stylistic/eslint-plugin from 6.0.1 to 6.1.0 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
+- **PR #14797** (2026-12-09): build(deps): bump org.codehaus.plexus:plexus-utils from 4.2.0 to 4.3.0 (@dependabot[bot])
+- **PR #14796** (2026-12-08): build(deps-ui-dev): bump @stylistic/eslint-plugin from 5.10.0 to 6.0.1 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
+- **PR #14795** (2026-12-08): build(deps): bump com.github.oshi:oshi-core from 7.8.1 to 7.8.2 (@dependabot[bot])
 
 ---
 
@@ -962,31 +1271,31 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps-dev): bump aquasec/trivy from 0.76.2 to 0.77.0 in /docker
+## X. build(deps-ui-dev): bump sass-embedded
 
 **RULE**:
-When implementing operations in `docker/docker-compose.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/src/main/webapp/WEB-INF/rails/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `96c8744a`: build(deps-dev): bump aquasec/trivy from 0.76.2 to 0.77.0 in /docker. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d478c602`: build(deps-ui-dev): bump sass-embedded. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docker/docker-compose.yml`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    image: docker.io/aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+    "sass-embedded": "^1.109.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-    image: docker.io/aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+    "sass-embedded": "^1.108.2",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `96c8744a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d478c602` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

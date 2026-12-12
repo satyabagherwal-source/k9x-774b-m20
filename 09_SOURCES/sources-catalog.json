@@ -1055,8 +1055,8 @@
     "sourceUrl": "https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
     "sourceVersion": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw",
     "license": "Open-Source",
-    "contentHash": "396d664e2cc96a04b1cc6458f4f28c25b01ce45730f58d64603d9194b4e14255",
-    "lastHarvestedAt": "2026-12-11T02:23:04.440Z",
+    "contentHash": "53b75e2ff86052633df8d5603825ccf4d5132b84b779d8edb29e74306337cf5c",
+    "lastHarvestedAt": "2026-12-12T04:10:36.103Z",
     "learningId": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw"
   },
   "hf-pablodawson-minimax-h3-360-orbit-lora": {
@@ -4873,10 +4873,10 @@
     "repository": "apache/shardingsphere",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/shardingsphere",
-    "sourceVersion": "d24318fa",
+    "sourceVersion": "960b5c32",
     "license": "Apache-2.0",
-    "contentHash": "2b9d70cede3f13cc303c040d871f768c29d7ceaead2d2b4e548df77a19226b41",
-    "lastHarvestedAt": "2026-12-09T08:37:10.494Z",
+    "contentHash": "d412187e00a76b18ab9d90f7bfb9986216dec9f8e4b65cba3e7b7e1bafabc6c9",
+    "lastHarvestedAt": "2026-12-12T04:10:51.135Z",
     "learningId": "learn-github-apache-shardingsphere"
   },
   "sharkdp-pastel": {
@@ -5163,10 +5163,10 @@
     "repository": "gocd/gocd",
     "platform": "github",
     "sourceUrl": "https://github.com/gocd/gocd",
-    "sourceVersion": "b308b292",
+    "sourceVersion": "d478c602",
     "license": "Apache-2.0",
-    "contentHash": "874182e88adbc9cd537a911dadb52dd34edf5b57f98fb8e4890b95b916cf0869",
-    "lastHarvestedAt": "2026-12-09T11:33:50.286Z",
+    "contentHash": "cc0b931c72de073e247a8376f7ba34ae8152ad6d3ae82106cf3a07cf29ac8e06",
+    "lastHarvestedAt": "2026-12-12T04:10:45.133Z",
     "learningId": "learn-github-gocd-gocd"
   },
   "citusdata-citus": {
@@ -5843,10 +5843,10 @@
     "repository": "cloudwego/volo",
     "platform": "github",
     "sourceUrl": "https://github.com/cloudwego/volo",
-    "sourceVersion": "3b5c1d63",
+    "sourceVersion": "aaa298e5",
     "license": "Apache-2.0",
-    "contentHash": "b0676d1c6ea3b06ffc69253211bc40d51e6d059dd13aa442ec824a34d7aca8c6",
-    "lastHarvestedAt": "2026-12-09T22:31:19.967Z",
+    "contentHash": "d50d2cdb6d2997844bfd3dec71178cbc2ac7ea48007ace0f2e80aafdf2c5b60c",
+    "lastHarvestedAt": "2026-12-12T04:10:38.152Z",
     "learningId": "learn-github-cloudwego-volo"
   },
   "itinance-react-native-fs": {

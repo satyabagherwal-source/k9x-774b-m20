@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-12T03:47:09.875Z",
+  "updated_at": "2026-12-12T04:10:59.109Z",
   "stats": {
-    "total_discovered": 17295,
-    "approved_pending_harvest": 16436,
+    "total_discovered": 17306,
+    "approved_pending_harvest": 16447,
     "harvested_count": 0,
     "rejected_count": 859,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16403,
+      "COMMUNITY_AND_EXPERT": 16414,
       "OFFICIAL_DOCUMENTATION": 518,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 9,
@@ -374507,6 +374507,248 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/etcd-io-etcd-learnings.md",
         "fileName": "etcd-io-etcd-learnings.md"
+      }
+    },
+    "SRC-914EAE2E906D": {
+      "id": "SRC-914EAE2E906D",
+      "url": "https://app.codecov.io/gh/cloudwego/volo/pull/690?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/cloudwego/volo/pull/690?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T04:10:55.305Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cloudwego-volo-learnings.md",
+        "fileName": "cloudwego-volo-learnings.md"
+      }
+    },
+    "SRC-FF7954B4A5A3": {
+      "id": "SRC-FF7954B4A5A3",
+      "url": "https://app.codecov.io/gh/cloudwego/volo/commit/9786db32a314c902e2f8cb34e5907586f7b432ad?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/cloudwego/volo/commit/9786db32a314c902e2f8cb34e5907586f7b432ad?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T04:10:55.449Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cloudwego-volo-learnings.md",
+        "fileName": "cloudwego-volo-learnings.md"
+      }
+    },
+    "SRC-C16AB9BBB53D": {
+      "id": "SRC-C16AB9BBB53D",
+      "url": "https://app.codecov.io/gh/cloudwego/volo/commit/0ae3b761ff6ec58821dba33f15bd9f3b7ab6fddf?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/cloudwego/volo/commit/0ae3b761ff6ec58821dba33f15bd9f3b7ab6fddf?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T04:10:55.591Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cloudwego-volo-learnings.md",
+        "fileName": "cloudwego-volo-learnings.md"
+      }
+    },
+    "SRC-33FD80AA1B13": {
+      "id": "SRC-33FD80AA1B13",
+      "url": "https://github.com/sass/embedded-host-node/compare/1.108.2...1.109.0",
+      "title": "https://github.com/sass/embedded-host-node/compare/1.108.2...1.109.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T04:10:58.164Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md",
+        "fileName": "gocd-gocd-learnings.md"
+      }
+    },
+    "SRC-789647C4F12C": {
+      "id": "SRC-789647C4F12C",
+      "url": "https://github.com/ruby/drb",
+      "title": "https://github.com/ruby/drb",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T04:10:58.316Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md",
+        "fileName": "gocd-gocd-learnings.md"
+      }
+    },
+    "SRC-61F41083B038": {
+      "id": "SRC-61F41083B038",
+      "url": "https://github.com/ruby/drb/releases",
+      "title": "https://github.com/ruby/drb/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T04:10:58.441Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md",
+        "fileName": "gocd-gocd-learnings.md"
+      }
+    },
+    "SRC-E24483A26913": {
+      "id": "SRC-E24483A26913",
+      "url": "https://github.com/ruby/drb/blob/master/NEWS.md",
+      "title": "https://github.com/ruby/drb/blob/master/NEWS.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T04:10:58.580Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md",
+        "fileName": "gocd-gocd-learnings.md"
+      }
+    },
+    "SRC-166C921BCDD9": {
+      "id": "SRC-166C921BCDD9",
+      "url": "https://github.com/ruby/drb/compare/v2.2.3...v2.3.0",
+      "title": "https://github.com/ruby/drb/compare/v2.2.3...v2.3.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T04:10:58.705Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md",
+        "fileName": "gocd-gocd-learnings.md"
+      }
+    },
+    "SRC-9D957ABCEE95": {
+      "id": "SRC-9D957ABCEE95",
+      "url": "https://github.com/eslint-stylistic/eslint-stylistic/tree/HEAD/packages/eslint-plugin",
+      "title": "https://github.com/eslint-stylistic/eslint-stylistic/tree/HEAD/packages/eslint-plugin",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T04:10:58.832Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md",
+        "fileName": "gocd-gocd-learnings.md"
+      }
+    },
+    "SRC-43436CC6AB03": {
+      "id": "SRC-43436CC6AB03",
+      "url": "https://github.com/eslint-stylistic/eslint-stylistic/releases",
+      "title": "https://github.com/eslint-stylistic/eslint-stylistic/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T04:10:58.980Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md",
+        "fileName": "gocd-gocd-learnings.md"
+      }
+    },
+    "SRC-2B9A6AC858AB": {
+      "id": "SRC-2B9A6AC858AB",
+      "url": "https://github.com/eslint-stylistic/eslint-stylistic/commits/v6.1.0/packages/eslint-plugin",
+      "title": "https://github.com/eslint-stylistic/eslint-stylistic/commits/v6.1.0/packages/eslint-plugin",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T04:10:59.109Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md",
+        "fileName": "gocd-gocd-learnings.md"
       }
     }
   }

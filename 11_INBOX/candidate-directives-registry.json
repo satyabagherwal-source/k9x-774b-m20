@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T03:59:59.122Z",
+  "last_updated": "2026-12-12T04:10:59.492Z",
   "directives": [
     {
       "id": "CD-001",
@@ -137121,6 +137121,57 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-448CBE-requirements-replace-orjson-with-meteorj.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-DDBY",
+      "directive_title": "bump volo 0.12.6, volo-build 0.12.6, volo-cli 0.12.3, volo-thrift 0.12.14, volo-",
+      "source_repo": "cloudwego-volo-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DDBY-bump-volo-0-12-6-volo-build-0-12-6-volo-cli-0-12-3-volo-thrift-0-12-14-volo.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-DFZ8",
+      "directive_title": "build(deps-ui-dev): bump sass-embedded",
+      "source_repo": "gocd-gocd-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DFZ8-build-deps-ui-dev-bump-sass-embedded.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-D9S4",
+      "directive_title": "Spotless Java import group package boundaries",
+      "source_repo": "apache/shardingsphere",
+      "source_commit": "960b5c32",
+      "staged_file": "11_INBOX/candidate-directives/CD-D9S4-spotless-java-import-group-package-boundaries.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-64527C",
+      "directive_title": "bump volo 0.12.6, volo-build 0.12.6, volo-cli 0.12.3, volo-thrift 0.12.14, volo-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "cloudwego-volo",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-64527C-bump-volo-0-12-6-volo-build-0-12-6-volo-.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-REV-D2188A",
+      "directive_title": "build(deps-ui-dev): bump sass-embedded",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "gocd-gocd",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D2188A-build-deps-ui-dev-bump-sass-embedded.md",
       "staged_date": "2026-12-12"
     }
   ]

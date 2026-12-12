@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T03:59:53.161Z",
-    "lastVerified": "2026-12-12T03:59:53.161Z",
+    "lastChecked": "2026-12-12T04:10:54.780Z",
+    "lastVerified": "2026-12-12T04:10:54.780Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -114,9 +114,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-12T03:23:04.898Z",
+    "lastChecked": "2026-12-12T04:10:47.856Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-12T03:23:04.898Z"
+    "lastVerified": "2026-12-12T04:10:47.856Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1568,9 +1568,9 @@
   "sigstore-cosign": {
     "name": "cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
-    "lastChecked": "2026-12-11T22:34:50.172Z",
+    "lastChecked": "2026-12-12T04:10:42.721Z",
     "revisionIdentifier": "0958676c",
-    "lastVerified": "2026-12-11T22:34:50.172Z"
+    "lastVerified": "2026-12-12T04:10:42.721Z"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j/langchain4j",
@@ -4844,5 +4844,80 @@
     "lastChecked": "2026-12-12T03:59:50.958Z",
     "revisionIdentifier": "11147ab5",
     "lastVerified": "2026-12-12T03:59:50.958Z"
+  },
+  "cloudwego-volo": {
+    "name": "cloudwego/volo",
+    "officialUrl": "https://github.com/cloudwego/volo",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-12T04:10:36.554Z",
+    "lastVerified": "2026-12-12T04:10:36.554Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-cloudwego-volo",
+    "contentHash": "d50d2cdb6d2997844bfd3dec71178cbc2ac7ea48007ace0f2e80aafdf2c5b60c",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw": {
+    "name": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
+    "officialUrl": "https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T04:10:35.249Z",
+    "lastVerified": "2026-12-12T04:10:35.249Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw",
+    "contentHash": "53b75e2ff86052633df8d5603825ccf4d5132b84b779d8edb29e74306337cf5c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "itinance-react-native-fs": {
+    "name": "react-native-fs",
+    "officialUrl": "https://github.com/itinance/react-native-fs",
+    "lastChecked": "2026-12-12T04:10:37.869Z",
+    "revisionIdentifier": "64aa755c",
+    "lastVerified": "2026-12-12T04:10:37.869Z"
+  },
+  "gocd-gocd": {
+    "name": "gocd/gocd",
+    "officialUrl": "https://github.com/gocd/gocd",
+    "sourceType": "github",
+    "technology": "Java",
+    "lastChecked": "2026-12-12T04:10:44.071Z",
+    "lastVerified": "2026-12-12T04:10:44.071Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-gocd-gocd",
+    "contentHash": "cc0b931c72de073e247a8376f7ba34ae8152ad6d3ae82106cf3a07cf29ac8e06",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "apache-shardingsphere": {
+    "name": "apache/shardingsphere",
+    "officialUrl": "https://github.com/apache/shardingsphere",
+    "sourceType": "github",
+    "technology": "Java",
+    "lastChecked": "2026-12-12T04:10:49.556Z",
+    "lastVerified": "2026-12-12T04:10:49.556Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-apache-shardingsphere",
+    "contentHash": "d412187e00a76b18ab9d90f7bfb9986216dec9f8e4b65cba3e7b7e1bafabc6c9",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source**: github ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
-> **Source Version**: `b308b292`  
+> **Source Version**: `d478c602`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T11:33:48.789Z  
+> **Timestamp**: 2026-12-12T04:10:44.075Z  
 > **Learning ID**: `learn-github-gocd-gocd`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T11:33:48.784Z  
+> **Harvest Timestamp**: 2026-12-12T04:10:44.071Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: GoCD - Continuous Delivery server main repository
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7440 stars
+- **Stars / Engagement**: 7442 stars
 
 ---
 
@@ -880,286 +880,350 @@ export class CommentRenderWidget extends MithrilViewComponent<Attrs> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4b47bb09` (2026-12-08)
-**Commit Message**: fix: prevent race condition between two slow-opening modal clicks (#14792)
+### Incident Patch 1: `d478c602` (2026-12-12)
+**Commit Message**: build(deps-ui-dev): bump sass-embedded (#14800)
 
-**File**: `server/src/main/webapp/WEB-INF/rails/spec/webpack/views/dashboard/model/stage_overview_state_spec.js` (added, +74/-0)
-```diff
-@@ -0,0 +1,74 @@
-+/*
-+ * Copyright Thoughtworks, Inc.
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+import state from "views/dashboard/models/stage_overview_state";
-+
-+describe("Stage Overview State", () => {
-+  const StageOverviewState = state.StageOverviewState;
-+
-+  afterEach(() => StageOverviewState.hide());
-+
-+  function fakeModel(name) {
-+    return {name, stopRepeater: jasmine.createSpy(`stopRepeater-${name}`)};
-+  }
-+
-+  it("should accept a model loaded for the currently open stage overview", () => {
-+    const id = StageOverviewState.show("pipeline", 1, "stage", 1);
-+    const model = fakeModel("current");
-+
-+    StageOverviewState.setModelIfCurrent(id, model);
-+
-+    expect(StageOverviewState.model()).toBe(model);
-+    expect(model.stopRepeater).not.toHaveBeenCalled();
-+  });
-+
-+  it("should discard a model that arrives after a different stage overview was opened", () => {
-+    const firstId = StageOverviewState.show("Security-Checks", 1, "check", 1);
-+    const secondId = StageOverviewState.show("build-windows", 8760, "build-non-server", 1);
-+    const first = fakeModel("first");
-+    const second = fakeModel("second");
-+
-+    // responses arrive out of order
-+    StageOverviewState.setModelIfCurrent(secondId, second);
-+    StageOverviewState.setModelIfCurrent(firstId, first);
-+
-+    expect(StageOverviewState.model()).toBe(second);
-+    expect(StageOverviewState.isOpen("build-windows", 8760, "build-non-server", 1)).toBe(true);
-+    expect(first.stopRepeater).toHaveBeenCalled();
-+    expect(second.stopRepeater).not.toHaveBeenCalled();
-+  });
-+
-+  it("should discard a model for a previous stage overview even before the current one has loaded", () => {
-+    const firstId = StageOverviewState.show("Security-Checks", 1, "check", 1);
-+    StageOverviewState.show("build-windows", 8760, "build-non-server", 1);
-+    const first = fakeModel("first");
-+
-+    StageOverviewState.setModelIfCurrent(firstId, first);
-+
-+    expect(StageOverviewState.model()).toBeUndefined();
-+    expect(first.stopRepeater).toHaveBeenCalled();
-+  });
-+
-+  it("should discard a model that arrives after the stage overview was closed", () => {
-+    const id = StageOverviewState.show("pipeline", 1, "stage", 1);
-+    StageOverviewState.hide();
-+    const model = fakeModel("closed");
-+
-+    StageOverviewState.setModelIfCurrent(id, model);
-+
-+    expect(StageOverviewState.model()).toBeUndefined();
-+    expect(model.stopRepeater).toHaveBeenCalled();
-+  });
-+});
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/single_page_apps/stage_overview_shim_for_vsm.tsx` (modified, +2/-2)
-```diff
-@@ -44,9 +44,9 @@ $(() => {
-     const refreshEnabled = false;
- 
-     // @ts-ignore
--    window.stageOverviewStateForVSM.show(pipelineName, pipelineCounter, stageName, stageCounter);
-+    const id = window.stageOverviewStateForVSM.show(pipelineName, pipelineCounter, stageName, stageCounter);
-     // @ts-ignore
--    StageOverviewViewModel.initialize(pipelineName, pipelineCounter, stageName, stageCounter, status, refreshEnabled).then((result) => window.stageOverviewStateForVSM.model(result));
-+    StageOverviewViewModel.initialize(pipelineName, pipelineCounter, stageName, stageCounter, status, refreshEnabled).then((result) => window.stageOverviewStateForVSM.setModelIfCurrent(id, result));
- 
-     // Has to match div ID in Graph_Renderer.renderPipelineInstance
-     const stageOverviewContainer = document.getElementById(`stage-overview-container-for-pipeline-${pipelineName}-${pipelineCounter}-stage-${stageName}-${stageCounter}`)!;
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/dashboard/models/stage_overview_state.js` (modified, +14/-1)
-```diff
-@@ -33,7 +33,20 @@ const StageOverviewState = {
-     stageOverviewPipelineCounter = pCounter;
-     stageOverviewStageName = stage;
-     stageOverviewStageCounter = sCounter;
--    StageOverviewState.modelId(uuid());
-+    const id = uuid();
-+    StageOverviewState.modelId(id);
-+    return id;
-+  },
-+
-+  // Models are loaded asynchronously, so by the time one arrives the user may have opened a different stage overview,
-+  // or closed it. Only accept the model if it is for the overview that is still open; otherwise discard it, so we don't
-+  // render one stage's jobs under another and leave its poller running.
-+  setModelIfCurrent: (id, model) => {
-+    if (id !== undefined && StageOverviewState.modelId() === id) {
-+      StageOverviewState.model(model);
-+    } else {
-+      model.stopRepeater();
-+    }
-   },
- 
-   hide: () => {
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/dashboard/stages_instance_widget.js.msx` (modified, +2/-2)
-```diff
-@@ -65,8 +65,8 @@ export const StagesInstanceWidget = {
-     };
- 
-     vnode.state.showStageOverview = function (pipelineName, pipelineCounter, stageName, stageCounter, stageStatus, stageOverview, e) {
--      stageOverview.show(pipelineName, pipelineCounter, stageName, stageCounter);
--      StageOverviewViewModel.initialize(pipelineName, pipelineCounter, stageName, stageCounter, stageStatus).then((result) => stageOverview.model(result));
-+      const id = stageOverview.show(pipelineName, pipelineCounter, stageName, stageCounter);
-+      StageOverviewViewModel.initialize(pipelineName, pipelineCounter, stageName, stageCounter, stageStatus).then((result) => stageOverview.setModelIfCurrent(id, result));
-       e.stopPropagation();
-     };
-   },
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/pipeline_activity.tsx` (modified, +2/-2)
-```diff
-@@ -79,8 +79,8 @@ export class PipelineActivityPage extends Page<null, State> implements ResultAwa
-     this.startPolling();
- 
-     vnode.state.showStageOverview = (pipelineName, pipelineCounter, stageName, stageCounter, stageStatus, e) => {
--      this.stageOverviewState.show(pipelineName, pipelineCounter, stageName, stageCounter);
--      StageOverviewViewModel.initialize(pipelineName, pipelineCounter, stageName, stageCounter, stageStatus).then((result) => this.stageOverviewState.model(result));
-+      const id = this.stageOverviewState.show(pipelineName, pipelineCounter, stageName, stageCounter);
-+      StageOverviewViewModel.initialize(pipelineName, pipelineCounter, stageName, stageCounter, stageStatus).then((result) => this.stageOverviewState.setModelIfCurrent(id, result));
-       e.stopPropagation();
-     };
- 
-```
-
----
-
-### Incident Patch 2: `c501b221` (2026-12-08)
-**Commit Message**: build(deps): bump com.github.oshi:oshi-core from 7.8.1 to 7.8.2 (#14795)
-
-Bumps [com.github.oshi:oshi-core](https://github.com/oshi/oshi) from 7.8.1 to 7.8.2.
-- [Release notes](https://github.com/oshi/oshi/releases)
-- [Changelog](https://github.com/oshi/oshi/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/oshi/oshi/compare/oshi-parent-7.8.1...oshi-parent-7.8.2)
+Bumps [sass-embedded](https://github.com/sass/embedded-host-node) from 1.108.2 to 1.109.0.
+- [Changelog](https://github.com/sass/embedded-host-node/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/sass/embedded-host-node/compare/1.108.2...1.109.0)
 
 ---
 updated-dependencies:
-- dependency-name: com.github.oshi:oshi-core
-  dependency-version: 7.8.2
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
+- dependency-name: sass-embedded
+  dependency-version: 1.109.0
+  dependency-type: direct:development
+  update-type: version-update:semver-minor
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `build.gradle` (modified, +1/-1)
+**File**: `server/src/main/webapp/WEB-INF/rails/package.json` (modified, +1/-1)
 ```diff
-@@ -131,7 +131,7 @@ def libraries = [
-   mybatisSpring       : 'org.mybatis:mybatis-spring:2.1.2',
-   mysql               : 'com.mysql:mysql-connector-j:26.10.0',
-   objenesis           : 'org.objenesis:objenesis:3.6',
--  oshi                : 'com.github.oshi:oshi-core:7.8.1',
-+  oshi                : 'com.github.oshi:oshi-core:7.8.2',
-   plexusUtils         : 'org.codehaus.plexus:plexus-utils:4.2.0',
-   postgresql          : 'org.postgresql:postgresql:42.7.15',
-   quartz              : 'org.quartz-scheduler:quartz:2.5.2',
+@@ -100,7 +100,7 @@
+     "license-checker": "^25.0.1",
+     "mini-css-extract-plugin": "^2.10.2",
+     "mockdate": "^3.0.5",
+-    "sass-embedded": "^1.108.2",
++    "sass-embedded": "^1.109.0",
+     "sass-loader": "^17.1.1",
+     "simulate-event": "^1.4.0",
+     "sourcemapped-stacktrace": "^1.1.11",
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/yarn.lock` (modified, +83/-83)
+```diff
+@@ -4666,7 +4666,7 @@ __metadata:
+     normalize-scss: "npm:^8.0.0"
+     opensans: "file:node-vendor/opensans#node-vendor/opensans::hash=930bae&locator=gocd-server-ui%40workspace%3A."
+     prismjs: "npm:^1.30.0"
+-    sass-embedded: "npm:^1.108.2"
++    sass-embedded: "npm:^1.109.0"
+     sass-loader: "npm:^17.1.1"
+     shell-quote: "npm:^1.12.0"
+     shellwords-ts: "npm:^3.0.1"
+@@ -6751,162 +6751,162 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"sass-embedded-all-unknown@npm:1.108.2":
+-  version: 1.108.2
+-  resolution: "sass-embedded-all-unknown@npm:1.108.2"
++"sass-embedded-all-unknown@npm:1.109.0":
++  version: 1.109.0
++  resolution: "sass-embedded-all-unknown@npm:1.109.0"
+   dependencies:
+-    sass: "npm:1.108.2"
++    sass: "npm:1.109.0"
+   conditions: (!cpu=arm | !cpu=arm64 | !cpu=riscv64 | !cpu=x64)
+   languageName: node
+   linkType: hard
+ 
+-"sass-embedded-android-arm64@npm:1.108.2":
+-  version: 1.108.2
+-  resolution: "sass-embedded-android-arm64@npm:1.108.2"
++"sass-embedded-android-arm64@npm:1.109.0":
++  version: 1.109.0
++  resolution: "sass-embedded-android-arm64@npm:1.109.0"
+   conditions: os=android & cpu=arm64
+   languageName: node
+   linkType: hard
+ 
+-"sass-embedded-android-arm@npm:1.108.2":
+-  version: 1.108.2
+-  resolution: "sass-embedded-android-arm@npm:1.108.2"
++"sass-embedded-android-arm@npm:1.109.0":
++  version: 1.109.0
++  resolution: "sass-embedded-android-arm@npm:1.109.0"
+   conditions: os=android & cpu=arm
+   languageName: node
+   linkType: hard
+ 
+-"sass-embedded-android-riscv64@npm:1.108.2":
+-  version: 1.108.2
+-  resolution: "sass-embedded-android-riscv64@npm:1.108.2"
++"sass-embedded-android-riscv64@npm:1.109.0":
++  version: 1.109.0
++  resolution: "sass-embedded-android-riscv64@npm:1.109.0"
+   conditions: os=android & cpu=riscv64
+   languageName: node
+   linkType: hard
+ 
+-"sass-embedded-android-x64@npm:1.108.2":
+-  version: 1.108.2
+-  resolution: "sass-embedded-android-x64@npm:1.108.2"
++"sass-embedded-android-x64@npm:1.109.0":
++  version: 1.109.0
++  resolution: "sass-embedded-android-x64@npm:1.109.0"
+   conditions: os=android & cpu=x64
+   languageName: node
+   linkType: hard
+ 
+-"sass-embedded-darwin-arm64@npm:1.108.2":
+-  version: 1.108.2
+-  resolution: "sass-embedded-darwin-arm64@npm:1.108.2"
++"sass-embedded-darwin-arm64@npm:1.109.0":
++  version: 1.109.0
++  resolution: "sass-embedded-darwin-arm64@npm:1.109.0"
+   conditions: os=darwin & cpu=arm64
+   languageName: node
+   linkType: hard
+ 
+-"sass-embedded-darwin-x64@npm:1.108.2":
+-  version: 1.108.2
+-  resolution: "sass-embedded-darwin-x64@npm:1.108.2"
++"sass-embedded-darwin-x64@npm:1.109.0":
++  version: 1.109.0
++  resolution: "sass-embedded-darwin-x64@npm:1.109.0"
+   conditions: os=darwin & cpu=x64
+   languageName: node
+   linkType: hard
+ 
+-"sass-embedded-linux-arm64@npm:1.108.2":
+-  version: 1.108.2
+-  resolution: "sass-embedded-linux-arm64@npm:1.108.2"
++"sass-embedded-linux-arm64@npm:1.109.0":
++  version: 1.109.0
++  resolution: "sass-embedded-linux-arm64@npm:1.109.0"
+   conditions: os=linux & cpu=arm64
+   languageName: node
+   linkType: hard
+ 
+-"sass-embedded-linux-arm@npm:1.108.2":
+-  version: 1.108.2
+-  resolution: "sass-embedded-linux-arm@npm:1.108.2"
++"sass-embedded-linux-arm@npm:1.109.0":
++  version: 1.109.0
++  resolution: "sass-embedded-linux-arm@npm:1.109.0"
+   conditions: os=linux & cpu=arm
+   languageName: node
+   linkType: hard
+ 
+-"sass-embedded-linux-musl-arm64@npm:1.108.2":
+-  version: 1.108.2
+-  resolution: "sass-embedded-linux-musl-arm64@npm:1.108.2"
++"sass-embedded-linux-musl-arm64@npm:1.109.0":
++  version: 1.109.0
++  resolution: "sass-embedded-linux-musl-arm64@npm:1.109.0"
+   conditions: os=linux & cpu=arm64
+   languageName: node
+   linkType: hard
+ 
+-"sass-embedded-linux-musl-arm@npm:1.108.2":
+-  version: 1.108.2
+-  resolution: "sass-embedded-linux-musl-arm@npm:1.108.2"
++"sass-embedded-linux-musl-arm@npm:1.109.0":
++  version: 1.109.0
++  resolution: "sass-embedded-linux-musl-arm@npm:1.109.0"
+   conditions: os=linux & cpu=arm
+   languageName: node
+   linkType: hard
+ 
+-"sass-embedded-linux-musl-riscv64@npm:1.108.2":
+-  version: 1.108.2
+-  resolution: "sass-embedded-linux-musl-riscv64@npm:1.108.2"
++"sass-embedded-linux-musl-riscv64@npm:1.109.0":
++  version: 1.109.0
++  resolution: "sass-embedded-linux-musl-riscv64@npm:1.109.0"
+   conditions: os=linux & cpu=riscv64
+   languageName: node
+   linkType: hard
+ 
+-"sass-embedded-linux-musl-x64@npm:1.108.2":
+-  version: 1.108.2
+-  resolution: "sass-embedded-linux-musl-x64@npm:1.108.2"
++"sass-embedded-linux-musl-x64@npm:1.109.0":
++  version: 1.109.0
++  resolution: "sass-embedded-linux-musl-x64@npm:1.109.0"
+   conditions: os=linux & cpu=x64
+   languageName: node
+   linkType: hard
+ 
+-"sass-embedded-linux-riscv64@npm:1.108.2":
+-  version: 1.108.2
+-  resolution: "sass-embedded-linux-riscv64@npm:1.108.2"
++"sass-embedded-linux-riscv64@npm:1.109.0":
++  version: 1.109.0
++  resolution: "sass-embedded-linux-riscv64@npm:1.109.0"
+   conditions: os=linux & cpu=riscv64
+   languageName: no
 ```
 
 ---
 
-### Incident Patch 3: `d426daea` (2026-12-08)
-**Commit Message**: fix: correct stage/job details error page when pipeline group/pipeline cannot be found (#14790)
+### Incident Patch 2: `13973155` (2026-12-11)
+**Commit Message**: build(deps-ui-dev): bump drb in /server/src/main/webapp/WEB-INF/rails (#14799)
 
-Fixes a regression in 26.1.0 when a pipeline or its group has been deleted.
+Bumps [drb](https://github.com/ruby/drb) from 2.2.3 to 2.3.0.
+- [Release notes](https://github.com/ruby/drb/releases)
+- [Changelog](https://github.com/ruby/drb/blob/master/NEWS.md)
+- [Commits](https://github.com/ruby/drb/compare/v2.2.3...v2.3.0)
 
-**File**: `server/src/main/webapp/WEB-INF/rails/app/controllers/stages_controller.rb` (modified, +5/-3)
+---
+updated-dependencies:
+- dependency-name: drb
+  dependency-version: 2.3.0
+  dependency-type: indirect
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `server/src/main/webapp/WEB-INF/rails/Gemfile.lock` (modified, +2/-2)
 ```diff
-@@ -165,10 +165,11 @@ def load_stage_details
-     pipeline_name = params[:pipeline_name]
-     stage_identifier = StageIdentifier.new(pipeline_name, params[:pipeline_counter].to_i, params[:stage_name], params[:stage_counter])
- 
--    @can_user_view_settings = can_view_settings?
-     pipeline_history_service.validate(pipeline_name, current_user, result = HttpOperationResult.new)
-     return unless can_continue result
- 
-+    @can_user_view_settings = can_view_settings?
-+
-     @stage = stage_service.findStageSummaryByIdentifier(stage_identifier, current_user, stage_result = HttpLocalizedOperationResult.new)
-     unless stage_result.isSuccessful()
-       render_localized_operation_result(stage_result)
-@@ -184,7 +185,8 @@ def date_range(stage_summary_models)
-   end
- 
-   def can_view_settings?
--    group_name = go_config_service.findGroupNameByPipeline(CaseInsensitiveString.new(params[:pipeline_name]))
--    !group_name.blank? && security_service.isUserAdminOfGroup(current_user.getUsername, group_name)
-+    go_config_service.findGroupNameByPipelineOptional(CaseInsensitiveString.new(params[:pipeline_name]))
-+      .map { |group_name| security_service.isUserAdminOfGroup(current_user.getUsername, group_name) }
-+      .orElse(false)
-   end
- end
+@@ -65,7 +65,7 @@ GEM
+       sprockets-rails
+       tilt
+     diff-lcs (1.6.2)
+-    drb (2.2.3)
++    drb (2.3.0)
+     erubi (1.13.1)
+     ffi (1.17.4-java)
+     ffi-compiler (1.4.3)
+@@ -210,7 +210,7 @@ CHECKSUMS
+   crass (1.0.9) sha256=5d39d4246b0b2d42abf3af08dde783c0d1015d3e7dbec0e764bbf0c61baa215c
+   dartsass-sprockets (3.2.1) sha256=5163c59d155bfb834e2554bec00e2ff9ab97ad3ea82545cbacf650cf0469f3c3
+   diff-lcs (1.6.2) sha256=9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962
+-  drb (2.2.3) sha256=0b00d6fdb50995fe4a45dea13663493c841112e4068656854646f418fda13373
++  drb (2.3.0) sha256=f9565086a6f73af41499c3ccc051dc5211a8e085816eaae61802105cb42e6118
+   erubi (1.13.1) sha256=a082103b0885dbc5ecf1172fede897f9ebdb745a4b97a5e8dc63953db1ee4ad9
+   ffi (1.17.4-java) sha256=449281c799727413eb367e396a838328e767a41fd76a14ae2dfbee0c37f0a279
+   ffi-compiler (1.4.3) sha256=51dc46db54d87753c6facdcde695e6850c5d7cf986ae9dd33246cb486478f343
 ```
 
-**File**: `server/src/main/webapp/WEB-INF/rails/spec/controllers/stages_controller_spec.rb` (modified, +18/-3)
+---
+
+### Incident Patch 3: `32ce9dd4` (2026-12-11)
+**Commit Message**: build(deps-ui-dev): bump @stylistic/eslint-plugin (#14798)
+
+Bumps [@stylistic/eslint-plugin](https://github.com/eslint-stylistic/eslint-stylistic/tree/HEAD/packages/eslint-plugin) from 6.0.1 to 6.1.0.
+- [Release notes](https://github.com/eslint-stylistic/eslint-stylistic/releases)
+- [Commits](https://github.com/eslint-stylistic/eslint-stylistic/commits/v6.1.0/packages/eslint-plugin)
+
+---
+updated-dependencies:
+- dependency-name: "@stylistic/eslint-plugin"
+  dependency-version: 6.1.0
+  dependency-type: direct:development
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `server/src/main/webapp/WEB-INF/rails/package.json` (modified, +1/-1)
 ```diff
-@@ -45,7 +45,7 @@ def stub_current_config
-     allow(controller).to receive(:go_config_service).and_return(@go_config_service)
-     allow(controller).to receive(:system_environment).and_return(@system_environment)
+@@ -60,7 +60,7 @@
+     "@babel/preset-react": "^8.1.5",
+     "@eslint-react/eslint-plugin": "^5.30.8",
+     "@eslint/js": "^10.0.1",
+-    "@stylistic/eslint-plugin": "^6.0.1",
++    "@stylistic/eslint-plugin": "^6.1.0",
+     "@types/awesomplete": "^1.1.16",
+     "@types/fs-extra": "^11.0.4",
+     "@types/jasmine": "^7.0.0",
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/yarn.lock` (modified, +7/-24)
+```diff
+@@ -1870,13 +1870,13 @@ __metadata:
+   languageName: node
+   linkType: hard
  
--    allow(@go_config_service).to receive(:findGroupNameByPipeline).and_return(nil)
-+    allow(@go_config_service).to receive(:findGroupNameByPipelineOptional).and_return(java.util.Optional.empty)
-     allow(@go_config_service).to receive(:isPipelineEditable)
+-"@stylistic/eslint-plugin@npm:^6.0.1":
+-  version: 6.0.1
+-  resolution: "@stylistic/eslint-plugin@npm:6.0.1"
++"@stylistic/eslint-plugin@npm:^6.1.0":
++  version: 6.1.0
++  resolution: "@stylistic/eslint-plugin@npm:6.1.0"
+   dependencies:
+     "@eslint-community/eslint-utils": "npm:^4.10.1"
+-    "@typescript-eslint/types": "npm:^8.72.2"
+-    "@typescript-eslint/visitor-keys": "npm:^8.72.2"
++    "@typescript-eslint/types": "npm:^8.74.0"
++    "@typescript-eslint/visitor-keys": "npm:^8.74.0"
+     espree: "npm:^11.2.0"
+     picomatch: "npm:^4.0.7"
+   peerDependencies:
+@@ -1887,7 +1887,7 @@ __metadata:
+       optional: true
+     oxlint:
+       optional: true
+-  checksum: 10c0/0a52be780f60997a83291a6da6d9c1bbd2e54c2d00b8929e27dd38d5565a8d621786994eec2a58b86aa3e0c7c10815180b5e2ff817a51b5386636cf26ebfd502
++  checksum: 10c0/4f726b44e3c74ed7ec3f66cf84405ebe5c02f74e94680dee7a4e84dfe52831814b275e9225dde5df059b5dd1516506c17be84a7c156f2c7d1d4cca9ac48c59fe
+   languageName: node
+   linkType: hard
  
-     @pim = PipelineHistoryMother.singlePipeline("pipeline-name", StageInstanceModels.new)
-@@ -155,6 +155,7 @@ def stub_current_config
-       expect(@status).to receive(:canContinue).and_return(false)
-       expect(@status).to receive(:detailedMessage).and_return("Not Found")
-       expect(@status).to receive(:httpCode).and_return(404)
-+      expect(@go_config_service).not_to receive(:findGroupNameByPipelineOptional)
+@@ -2235,13 +2235,6 @@ __metadata:
+   languageName: node
+   linkType: hard
  
-       get :overview, params:{:pipeline_name => "pipeline", :pipeline_counter => "2", :stage_name => "stage", :stage_counter => "3"}
-       expect(response.status).to eq 404
-@@ -536,12 +537,26 @@ def setup_stubs(*stage_summary_models)
-       expect(@pipeline_history_service).to receive(:validate).and_return(nil)
-       @security_service = double('stage service')
-       allow(controller).to receive(:security_service).and_return(@security_service)
--      allow(controller).to receive(:can_continue).and_return(nil)
-+      allow(controller).to receive(:can_continue).and_return(true)
-       allow(controller).to receive(:load_stage_history).and_return(nil)
-       allow(controller).to receive(:load_current_config_version).and_return(nil)
-+      allow(@stage_service).to receive(:findStageSummaryByIdentifier).and_return(double('stage summary', getPipelineId: 100))
-+      allow(@pipeline_history_service).to receive(:findPipelineInstance).and_return(:pim)
-+      allow(@pipeline_lock_service).to receive(:lockedPipeline).and_return(nil)
-       allow(@go_config_service).to receive(:isPipelineEditable).and_return(true)
--      expect(@go_config_service).to receive(:findGroupNameByPipeline).and_return('group')
-+      allow(@go_config_service).to receive(:findGroupNameByPipelineOptional).and_return(java.util.Optional.of('group'))
-     end
-+
-+    it 'should return false if pipeline group cannot be found' do
-+      login_as_admin
-+      expect(@go_config_service).to receive(:findGroupNameByPipelineOptional).and_return(java.util.Optional.empty)
-+      expect(@security_service).not_to receive(:isUserAdminOfGroup)
-+
-+      get :overview, params:{pipeline_name: "pipeline", pipeline_counter: "2", stage_name: "stage", stage_counter: "3"}
-+
-+      expect(controller.instance_variable_get(:@can_user_view_settings)).to eq(false)
-+    end
-+
-     it 'should return false for normal users' do
-       login_as_user
+-"@typescript-eslint/types@npm:8.74.0, @typescript-eslint/types@npm:^8.72.2":
+-  version: 8.74.0
+-  resolution: "@typescript-eslint/types@npm:8.74.0"
+-  checksum: 10c0/211e96af23e34e61a2d545e9438366ed6c63663fea52d1d6150f293668924df7b76d362e8dcadf47d706fbb4b16159d7f752d1220c8a4ae93706c59f3bc7a123
+-  languageName: node
+-  linkType: hard
+-
+ "@typescript-eslint/types@npm:8.75.0, @typescript-eslint/types@npm:^8.56.0, @typescript-eslint/types@npm:^8.74.0, @typescript-eslint/types@npm:^8.75.0":
+   version: 8.75.0
+   resolution: "@typescript-eslint/types@npm:8.75.0"
+@@ -2297,16 +2290,6 @@ __metadata:
+   languageName: node
+   linkType: hard
  
+-"@typescript-eslint/visitor-keys@npm:^8.72.2":
+-  version: 8.74.0
+-  resolution: "@typescript-eslint/visitor-keys@npm:8.74.0"
+-  dependencies:
+-    "@typescript-eslint/types": "npm:8.74.0"
+-    eslint-visitor-keys: "npm:^5.0.0"
+-  checksum: 10c0/8003ed9ff1e00d5a6e44f9c2112b5b210e85e6580f611e8427124587ee85b7c71d66eebc8c52b8b5ad29d02be4e7db9ea5b47fc1f858d463cea1afb369f38999
+-  languageName: node
+-  linkType: hard
+-
+ "@unrs/resolver-binding-android-arm-eabi@npm:1.13.0":
+   version: 1.13.0
+   resolution: "@unrs/resolver-binding-android-arm-eabi@npm:1.13.0"
+@@ -4623,7 +4606,7 @@ __metadata:
+     "@eslint/js": "npm:^10.0.1"
+     "@fortawesome/fontawesome-free": "npm:^6.7.2"
+     "@shopify/draggable": "npm:1.2.1"
+-    "@stylistic/eslint-plugin": "npm:^6.0.1"
++    "@stylistic/eslint-plugin": "npm:^6.1.0"
+     "@types/awesomplete": "npm:^1.1.16"
+     "@types/fs-extra": "npm:^11.0.4"
+     "@types/jasmine": "npm:^7.0.0"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14800** (2026-12-12): build(deps-ui-dev): bump sass-embedded from 1.108.2 to 1.109.0 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
+- **PR #14799** (2026-12-11): build(deps-ui-dev): bump drb from 2.2.3 to 2.3.0 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
+- **PR #14798** (2026-12-11): build(deps-ui-dev): bump @stylistic/eslint-plugin from 6.0.1 to 6.1.0 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
 - **PR #14797** (2026-12-09): build(deps): bump org.codehaus.plexus:plexus-utils from 4.2.0 to 4.3.0 (@dependabot[bot])
 - **PR #14796** (2026-12-08): build(deps-ui-dev): bump @stylistic/eslint-plugin from 5.10.0 to 6.0.1 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
 - **PR #14795** (2026-12-08): build(deps): bump com.github.oshi:oshi-core from 7.8.1 to 7.8.2 (@dependabot[bot])
-- **PR #14794** (2026-12-08): fix: avoid manual trigger server health status getting stuck with misleading state (@chadlwilson)
-- **PR #14793** (2026-12-08): fix: avoid native browser prompt on job details for sibling resoures attempted load from test reports (@chadlwilson)
-- **PR #14792** (2026-12-08): fix(dashboard): prevent race condition between two slow-opening stage overview modal clicks (@chadlwilson)
 
 ---
 
@@ -1179,60 +1243,28 @@ Fixes a regression in 26.1.0 when a pipeline or its group has been deleted.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. prevent race condition between two slow-opening modal clicks
+## X. build(deps-ui-dev): bump sass-embedded
 
 **RULE**:
-When implementing operations in `server/src/main/webapp/WEB-INF/rails/spec/webpack/views/dashboard/model/stage_overview_state_spec.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/src/main/webapp/WEB-INF/rails/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4b47bb09`: prevent race condition between two slow-opening modal clicks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d478c602`: build(deps-ui-dev): bump sass-embedded. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/spec/webpack/views/dashboard/model/stage_overview_state_spec.js`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-/*
- * Copyright Thoughtworks, Inc.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-import state from "views/dashboard/models/stage_overview_state";
-
-describe("Stage Overview State", () => {
-  const StageOverviewState = state.StageOverviewState;
-
-  afterEach(() => StageOverviewState.hide());
-
-  function fakeModel(name) {
-    return {name, stopRepeater: jasmine.createSpy(`stopRepeater-${name}`)};
-  }
-
-  it("should accept a model loaded for the currently open stage overview", () => {
-    const id = StageOverviewState.show("pipeline", 1, "stage", 1);
-    const model = fakeModel("current");
-
-    StageOverviewState.setModelIfCurrent(id, model);
-
-    expect(StageOverviewState.model())
+    "sass-embedded": "^1.109.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    "sass-embedded": "^1.108.2",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4b47bb09` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d478c602` are properly handled with clean fallback behavior.

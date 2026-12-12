@@ -4,24 +4,24 @@
 {
   "source_repository": "cloudwego/volo",
   "source_url": "https://github.com/cloudwego/volo",
-  "source_version": "3b5c1d63",
+  "source_version": "aaa298e5",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T22:31:20.353Z",
+  "timestamp": "2026-12-12T04:10:38.469Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cloudwego-volo",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cloudwego/volo](https://github.com/cloudwego/volo) (Revision: `3b5c1d63`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T22:31:20.353Z`  
+> **Provenance**: Harvested from [cloudwego/volo](https://github.com/cloudwego/volo) (Revision: `aaa298e5`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T04:10:38.469Z`  
 > **Learning ID**: `learn-github-cloudwego-volo`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), I (Content & Information Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 80%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from cloudwego/volo:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cloudwego-volo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cloudwego/volo](https://github.com/cloudwego/volo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T22:31:19.232Z  
+> **Harvest Timestamp**: 2026-12-12T04:10:36.554Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Rust RPC framework with high-performance and strong-extensibility for building micro-services.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2644 stars
+- **Stars / Engagement**: 2645 stars
 
 ---
 
@@ -1759,11 +1759,13 @@ impl<F> WebSocketUpgrade<F> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #687** (2026-12-09): **fix(deps): address RustSec advisories and prepare volo-http 0.6.0**
-  *Symptoms*: ## Motivation  The shared Hickory 0.25 dependency exposes volo-http 0.5.7 and volo-grpc to six RustSec advisories. A complete lockfile scan also found fixable advisories in other runtime and build dependencies. Upgrade the affected dependency paths and prepare **volo-http 0.6.0**, with the migration requirements documented below.  ## Changes  - Require Hickory resolver 0.26.4 and lock resolver/proto/net at 0.26.4. Adapt both   HTTP and gRPC DNS to the new runtime provider and fallible builder API. - Add `DnsResolver::try_new` and `try_default`. Preserve system DNS address   preference and caller-supplied options; keep the existing convenience   constructors with documented panic conditions. Add DNS regression coverage. - Raise direct security version floors for anyhow, bytes, cookie, h2, rand,   rustls, serde_json, Tokio, url, webpki-roots, and zstd. Refresh affected   transitive packages, including AWS-LC, OpenSSL, libgit2/libz, crossbeam-epoch,   event-listener, memmap2, Quinn, rkyv, rustix, thin-vec, and compression crates. - Upgrade git2 **0.20.3 → 0.21.0** without build-tool source changes. Updating   hyper **1.8.1 → 1.13.1** and futures-util **0.3.31 → 0.3.34** removes pin-utils. - Require Tokio **1.53.3**: `^1.51.6` would still allow affected 1.52.x–1.53.2   versions ([RUSTSEC-2026-0386](https://rustsec.org/advisories/RUSTSEC-2026-0386.html)). - Require time **0.3.47** explicitly under the existing HTTP `cookie` feature.   Its parent crates otherwise permit the vulnera
+- **Issue #690** (2026-12-11): **chore: bump volo 0.12.6, volo-build 0.12.6, volo-cli 0.12.3, volo-thrift 0.12.14, volo-grpc 0.12.4, volo-http 0.6.2**
+  *Symptoms*: <!-- Thank you for your Pull Request. Please provide a description above and review the requirements below.  Bug fixes and new features should include tests.  Contributors guide: https://github.com/cloudwego/volo/blob/main/CONTRIBUTING.md -->  ## Motivation  <!-- Explain the context and why you're making that change. What is the problem you're trying to solve? If a new feature is being added, describe the intended use case that feature fulfills. -->  ## Solution  <!-- Summarize the solution and provide any necessary context needed to understand the code change. --> 
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/cloudwego/volo/pull/690?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=cloudwego) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 64.52%. Comparing base ([`9786db3`](https://app.codecov.io/gh/cloudwego/volo/commit/9786db32a314c902e2f8cb34e5907586f7b432ad?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=cloudwego)) to head ([`0ae3b76`](https://app.codecov.io/gh/cloudwego/volo/commit/0ae3b761ff6ec58821dba33f15bd9f3b7ab6fddf?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=cloudwego)).  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             main     #690   +/-   ## =============================
 
-- **Issue #683** (2026-11-25): **fix(volo-build): honor the locked IDL revision on rollback**
-  *Symptoms*: ## Motivation  `volo-build` reuses one checkout per IDL repository. Generating at lock A leaves a marker named after A. After switching to B in the same `OUT_DIR`, that marker still exists. Changing only the lock back to A then generates B's types again.  ## Solution  Resolve the requested commit in the cached checkout and compare it with `HEAD`. If the commit is available locally, switch to it when needed. Fetch it on a cache miss. Passing `--` to `git reset` also allows rollback in existing checkouts that contain a file named after the commit.  ## Tests  The regression test generates Thrift types from two local Git commits. It checks that changing only the lock produces `RecordA → RecordB → RecordA` in one output directory. It also switches revisions with the upstream unavailable and a legacy marker present.  - `cargo +nightly test --locked -p volo-build` passed all 19 tests. - `cargo +nightly fmt --all -- --check` passed. - `cargo +nightly clippy --locked -p volo-build --lib --test git_lock -- -D warnings` passed.  The additional `--all-targets` Clippy check reports the existing `items_after_test_module` lint in `volo-build/src/config_builder.rs` on both `main` and this branch.
+- **Issue #689** (2026-12-10): **fix(volo-thrift): stop discarding pooled connections that lose checkout races**
+  *Symptoms*: This MR fixes two bugs in the volo-thrift client connection pool that made it close healthy connections under concurrent load, and changes idle reuse from FIFO to LIFO so surplus connections can actually expire.  ## Problem  During traffic spikes, clients close connections they could have kept, then immediately dial new ones. This shows up as bursts of connection closures, client-side TIME_WAIT buildup, and extra connect latency.  ## Root cause  When a request finds no idle connection, `Pool::get` tries two things at once and takes whichever finishes first:  - **wait** for a connection that some other request returns to the pool, or - **dial** a new one.  The winner serves the request. The bug: in both outcomes, the loser's connection was silently dropped — and dropping a connection closes it.  - **Waiting wins:** the in-flight dial kept running in the background, but its   result went nowhere. A PingPong connection only re-enters the pool through an   explicit `reuse()` call (`Pooled` has no `Drop` that returns it), and the   detached task never made one. The old "put into pool" comment was only true   for Multiplex connections, which `pooled()` inserts itself. - **Dialing wins:** the waiting side is dropped — but the pool may have already   delivered an idle connection into the waiter's channel just before that. The   channel was destroyed with the connection still inside.  Every discarded connection is a client-initiated close, which parks the
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1780,618 +1782,447 @@ impl<F> WebSocketUpgrade<F> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3b5c1d63` (2026-12-09)
-**Commit Message**: fix(deps): address RustSec advisories and prepare volo-http 0.6.0 (#687)
+### Incident Patch 1: `aaa298e5` (2026-12-11)
+**Commit Message**: chore: bump volo 0.12.6, volo-build 0.12.6, volo-cli 0.12.3, volo-thrift 0.12.14, volo-grpc 0.12.4, volo-http 0.6.2 (#690)
 
-* fix(dns): upgrade hickory to 0.26.4
-
-Adapt HTTP and gRPC DNS to the fallible resolver builder. Add fallible
-constructors and preserve the system resolver's address preference.
-
-Prepare volo-http 0.5.8, declare Rust 1.88 for the affected crates, and
-document the security patch's configuration compatibility changes.
-Apply equivalent lint fixes required by the updated MSRV.
-
-* fix(deps): update RustSec-affected runtime and build dependencies
-
-* chore(volo-http): prepare 0.6.0 minor release
-
-**File**: `CHANGELOG.md` (modified, +89/-0)
+**File**: `Cargo.lock` (modified, +6/-6)
 ```diff
-@@ -0,0 +1,89 @@
-+# Unreleased
-+
-+## volo-http 0.6.0: Hickory security update
-+
-+Upgrade the shared Hickory resolver dependency to 0.26.4. This also requires a
-+corresponding DNS adapter update in volo-grpc. The resolved Hickory resolver,
-+protocol, and network crates must all be at least 0.26.4, addressing
-+RUSTSEC-2026-0490, RUSTSEC-2026-0491, RUSTSEC-2026-0505, RUSTSEC-2026-0512,
-+RUSTSEC-2026-0532, and RUSTSEC-2026-0549 on this dependency path.
-+
-+### Compatibility and migration
-+
-+This minor release includes breaking changes from the 0.5 series:
-+
-+- **Rust 1.88 or later is required by volo-http and volo-grpc**, replacing their
-+  previous Rust 1.85 requirement. Other workspace crates retain their existing
-+  minimum Rust version declarations.
-+- Both public `DnsResolver::new` methods now accept Hickory **0.26**
-+  `ResolverConfig` and `ResolverOpts`. Applications constructing these types
-+  must update their direct Hickory dependency and migrate custom configuration;
-+  types from Hickory 0.25 cannot be passed to the new constructors.
-+- Hickory 0.26's `ResolverConfig::default()` has **no nameservers**, unlike 0.25's
-+  public Google DNS configuration. Prefer `DnsResolver::try_default()` for system
-+  DNS, or provide explicit nameservers with `ResolverConfig::from_name_servers`
-+  and `NameServerConfig::udp_and_tcp`. Custom ports are set on the nameserver's
-+  `connections`; the old `socket_addr` field is replaced by `ip`.
-+- System DNS construction preserves Volo's existing address preference: IPv6
-+  first when the first nameserver is IPv6, otherwise IPv4 first. Explicit
-+  `ResolverOpts` passed to `new` or `try_new` are honored unchanged. Hickory 0.26's
-+  own default strategy is now parallel IPv6-first, so custom configurations
-+  needing the old strategy should explicitly set `LookupIpStrategy::Ipv4thenIpv6`.
-+- `DnsResolver::try_new` and `DnsResolver::try_default` return initialization
-+  errors, including errors from Hickory TLS features enabled elsewhere in the
-+  dependency graph. Existing `new` and `Default` convenience interfaces retain
-+  their signatures and panic if initialization fails; applications requiring
-+  recoverable initialization should use the new fallible methods.
-+
-+HTTP DNS remains part of the `client` feature. No additional DNS, DNSSEC, or
-+encrypted-DNS feature is enabled by this update.
-+
-+The `^0.5` version range does not permit volo-http 0.6.0. Downstream crates must
-+explicitly change their dependency requirement to `0.6` (or `^0.6`), satisfy the
-+Rust and configuration requirements above, and then update their lockfile.
-+Applications receiving volo-http through another crate must first adopt a
-+version of that crate which accepts volo-http 0.6; `cargo update` alone cannot
-+cross the 0.5 compatibility boundary. This change prepares the HTTP release; it
-+does not publish crates or tags, and does not schedule a volo-grpc release.
-+
-+## Workspace dependency security updates
-+
-+Raise the minimum versions of direct dependencies with available security fixes,
-+and refresh the affected transitive dependencies in `Cargo.lock`. This includes
-+anyhow, bytes, cookie, h2, rand, rustls, serde_json, Tokio, url, webpki-roots, and
-+zstd, as well as the AWS-LC, OpenSSL, compression, and shared-memory dependency
-+chains. Updating hyper and futures-util also removes the unmaintained pin-utils
-+dependency from the workspace lockfile.
-+
-+- **git2 0.20 → 0.21** fixes RUSTSEC-2026-0008, RUSTSEC-2026-0183, and
-+  RUSTSEC-2026-0184 in the build tools. Volo's public signatures do not expose
-+  git2 types. Applications downcasting a build error from `anyhow::Error` to
-+  `git2::Error` must use git2 0.21 for the concrete error type to match.
-+- **time 0.3.47** fixes RUSTSEC-2026-0009. The HTTP `cookie` feature explicitly
-+  requires this minimum because cookie and cookie_store otherwise permit older
-+  versions, and Cargo's MSRV fallback can select a vulnerable version when
-+  resolving the mixed Rust 1.85/1.88 workspace. This dependency remains optional
-+  and does not enable additional time features. HTTP already requires Rust 1.88.
-+- **Tokio 1.53.3** is the minimum for RUSTSEC-2026-0386: the alternative fix in
-+  1.51.6 is followed by affected 1.52.x–1.53.2 versions, so a `^1.51.6` constraint
-+  would still admit vulnerable releases.
-+- Security fixes can change behavior: url 2.5.9 changes nested `blob:` URL origin
-+  handling (RUSTSEC-2026-0592), and webpki-roots 1.0.12 includes the emSign root
-+  distrust (RUSTSEC-2026-0381).
-+- Correct the HTTP CLI template to request `default-server`. The obsolete
-+  `default_server` feature made Cargo resolve volo-http 0.2.14 instead of the
-+  current HTTP crate, retaining the old Hickory dependency in generated projects.
-+  Existing generated projects need their manifest and lockfile updated separately.
-+
-+Downstream applications must update and audit their own lockfiles. Published
-+libraries carry their direct version constraints, not this workspace's
+@@ -4368,7 +4368,7 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+ 
+ [[package]]
+ name = "volo"
+-version = "0.12.5"
++version = "0.12.6"
+ dependencies = [
+  "arc-swap",
+  "async-broadcast",
+@@ -4401,7 +4401,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "volo-build"
+-version = "0.12.5"
++version = "0.12.6"
+ dependencies = [
+  "ahash",
+  "anyhow",
+@@ -4430,7 +4430,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "volo-cli"
+-version = "0.12.2"
++version = "0.12.3"
+ dependencies = [
+  "anyhow",
+  "clap",
+@@ -4468,7 +4468,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "volo-grpc"
+-version = "0.12.3"
++version = "0.12.4"
+ dependencies = [
+  "anyhow",
+  "async-broadcast",
+@@ -4514,7 +4514,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "volo-http"
+-version = "0.6.1"
++version = "0.6.2"
+ dependencies = [
+  "ahash",
+  "async-broadcast",
+@@ -4574,7 +4574,7 @@ version = "0.12.0"
+ 
+ [[package]]
+ name = "volo-thrift"
+-version = "0.12.13"
++version = "0.12.14"
+ dependencies = [
+  "ahash",
+  "anyhow",
 ```
 
-**File**: `CLAUDE.md` (modified, +1/-1)
+**File**: `volo-build/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -7,7 +7,7 @@ For detailed per-crate documentation, see the CLAUDE.md in each sub-crate direct
- [Volo](https://github.com/cloudwego/volo) is a high-performance Rust RPC framework by CloudWeGo (ByteDance). It supports Thrift, gRPC, and HTTP protocols with fully async design (Tokio), zero-copy optimizations, and middleware via Service/Layer abstractions (motore).
- 
- - Rust Edition: 2024
--- MSRV: 1.85.0
-+- MSRV: 1.85.0 by default; volo-http and volo-grpc require 1.88.0
- - Current Version: 0.12.x
- 
- ## Workspace Structure
+@@ -1,6 +1,6 @@
+ [package]
+ name = "volo-build"
+-version = "0.12.5"
++version = "0.12.6"
+ edition.workspace = true
+ homepage.workspace = true
+ repository.workspace = true
 ```
 
-**File**: `Cargo.lock` (modified, +419/-215)
+**File**: `volo-cli/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -98,9 +98,9 @@ dependencies = [
- 
- [[package]]
- name = "anyhow"
--version = "1.0.100"
-+version = "1.0.105"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a23eb6b1614318a8071c9b2521f36b424b2c83db5eb3a0fead4a6c0809af6e61"
-+checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
- 
- [[package]]
- name = "ar_archive_writer"
-@@ -131,6 +131,12 @@ dependencies = [
-  "yansi",
- ]
- 
-+[[package]]
-+name = "array-const-fn-init"
-+version = "0.1.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "8bcb85e548c05d407fa6faff46b750ba287714ef32afc0f5e15b4641ffd6affb"
-+
- [[package]]
- name = "async-broadcast"
- version = "0.7.2"
-@@ -151,7 +157,7 @@ checksum = "3b43422f69d8ff38f95f1b2bb76517c91589a924d1559a0e935d7c8ce0274c11"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn",
-+ "syn 2.0.111",
- ]
- 
- [[package]]
-@@ -173,7 +179,7 @@ checksum = "c7c24de15d275a1ecfd47a380fb4d5ec9bfe0933f309ed5e705b775596a3574d"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn",
-+ "syn 2.0.111",
- ]
- 
- [[package]]
-@@ -184,7 +190,7 @@ checksum = "9035ad2d096bed7955a320ee7e2230574d28fd3c3a0f186cbea1ff3c7eed5dbb"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn",
-+ "syn 2.0.111",
- ]
- 
- [[package]]
-@@ -201,24 +207,25 @@ checksum = "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8"
- 
- [[package]]
- name = "aws-lc-rs"
--version = "1.15.2"
-+version = "1.19.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "6a88aab2464f1f25453baa7a07c84c5b7684e274054ba06817f382357f77a288"
-+checksum = "048006790404103c488e6c5616b3e7e702a71292aadda08e8f7698a9e0d2eb53"
- dependencies = [
-  "aws-lc-sys",
-  "zeroize",
- ]
- 
- [[package]]
- name = "aws-lc-sys"
--version = "0.35.0"
-+version = "0.47.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b45afffdee1e7c9126814751f88dddc747f41d91da16c9551a0f1e8a11e788a1"
-+checksum = "8bfbe32ac36b3c428696ce315464181bc4029d689fd58e3f2a4e58c252242f52"
- dependencies = [
-  "cc",
-  "cmake",
-  "dunce",
-  "fs_extra",
-+ "pkg-config",
- ]
- 
- [[package]]
-@@ -329,9 +336,9 @@ checksum = "5dd9dc738b7a8311c7ade152424974d8115f2cdad61e8dab8dac9f2362298510"
- 
- [[package]]
- name = "bytes"
--version = "1.11.0"
-+version = "1.12.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b35204fbdc0b3f4446b89fc1ac2cf84a8a68971995d0bf2e925ec7cd960f9cb3"
-+checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
- dependencies = [
-  "serde",
- ]
-@@ -360,6 +367,17 @@ version = "0.2.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "613afe47fcd5fac7ccf1db93babcb082c5994d996f20b8b159f2ad1658eb5724"
- 
-+[[package]]
-+name = "chacha20"
-+version = "0.10.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
-+dependencies = [
-+ "cfg-if",
-+ "cpufeatures 0.3.1",
-+ "rand_core 0.10.1",
-+]
-+
- [[package]]
- name = "chrono"
- version = "0.4.42"
-@@ -417,7 +435,7 @@ dependencies = [
-  "heck",
-  "proc-macro2",
-  "quote",
-- "syn",
-+ "syn 2.0.111",
- ]
- 
- [[package]]
-@@ -461,6 +479,16 @@ dependencies = [
-  "windows-sys 0.59.0",
- ]
- 
-+[[package]]
-+name = "combine"
-+version = "4.6.9"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "4356eba6976435498d05a311ee9fc486da3bc81c200d3f0d7dd9703b41913f92"
-+dependencies = [
-+ "bytes",
-+ "memchr",
-+]
-+
- [[package]]
- name = "concolor"
- version = "0.1.1"
-@@ -481,20 +509,11 @@ dependencies = [
-  "windows-sys 0.45.0",
- ]
- 
--[[package]]
--name = "concurrent-queue"
--version = "2.5.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4ca0197aee26d1ae37445ee532fefce43251d24cc7c166799f4d46817f1d3973"
--dependencies = [
-- "crossbeam-utils",
--]
--
- [[package]]
- name = "cookie"
--version = "0.18.1"
-+version = "0.18.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4ddef33a339a91ea89fb53151bd0a4689cfce27055c291dfa69945475d22c747"
-+checksum = "d55f2d6c30eeec7d5c6f98bd4395d4abb1895629eab97ee6522d340623615f8a"
- dependencies = [
-  "percent-encoding",
-  "time",
-@@ -530,6 +549,16 @@ dependencies = [
-  "libc",
- ]
- 
-+[[package]]
-+name = "core-foundation"
-+version = "0.10.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "b2a6cd9ae233e7f62ba4e9353e81a88df7fc8a5987b8d445b4d90c879bd156f6"
-+dependencies = [
-+ "core-foundation-sys",
-+ "libc",
-+]
-+
- [[package]]
- name = "core-foundation-sys"
- version = "0.8.7"
-@@ -545,6 +574,15 @@ dependencies = [
-  "libc",
- ]
- 
-+[[package]]
-+name = "cpufeatures"
-+version = "0.3.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566"
-+dependencies = [
-+ "libc",
-+]
-+
- [[package]]
- name = "crc32fast"
- version = "1.5.0"
-@@ -581,9 +619,9 @@ dependencies = [
- 
- [[package]]
- name = "crossbeam-epoch"
--version = "0.9.18"
-+versi
+@@ -1,6 +1,6 @@
+ [package]
+ name = "volo-cli"
+-version = "0.12.2"
++version = "0.12.3"
+ edition.workspace = true
+ homepage.workspace = true
+ repository.workspace = true
 ```
 
-**File**: `Cargo.toml` (modified, +16/-15)
+**File**: `volo-grpc/Cargo.toml` (modified, +2/-2)
 ```diff
-@@ -33,36 +33,36 @@ motore = "0.4.1"
- metainfo = "0.7.14"
+@@ -1,6 +1,6 @@
+ [package]
+ name = "volo-grpc"
+-version = "0.12.3"
++version = "0.12.4"
+ edition.workspace = true
+ homepage.workspace = true
+ repository.workspace = true
+@@ -24,7 +24,7 @@ maintenance = { status = "actively-developed" }
  
- ahash = "0.8"
--anyhow = "1"
-+anyhow = "1.0.105"
- arc-swap = "1"
- async-broadcast = "0.7"
- async-stream = "0.3"
- base64 = "0.22"
--bytes = "1"
-+bytes = "1.12.2"
- chrono = { version = "0.4", default-features = false, features = [
-   "std",
-   "clock",
- ] }
- clap = "4"
- colored = "3"
--cookie = "0.18"
-+cookie = "0.18.3"
- cookie_store = "0.22"
- dashmap = "6"
- dirs = "6"
- faststr = { version = "0.2.21", features = ["serde"] }
- futures = "0.3"
--futures-util = "0.3"
-+futures-util = "0.3.34"
- flate2 = "1"
--git2 = { version = "0.20", default-features = false }
-+git2 = { version = "0.21", default-features = false }
- governor = "0.10"
--h2 = "0.4"
-+h2 = "0.4.21"
- heck = "0.5"
- hex = "0.4"
--hickory-resolver = "0.25"
-+hickory-resolver = "0.26.4"
- http = "1"
- http-body = "1"
- http-body-util = "0.1"
--hyper = "1.6"
-+hyper = "1.13.1"
- hyper-timeout = "0.5"
- hyper-util = "0.1.11"
- ipnet = "2"
-@@ -92,15 +92,15 @@ pin-project = "1"
- pretty_env_logger = "0.5"
- proc-macro2 = "1"
- quote = "1"
--rand = "0.9"
-+rand = "0.9.5"
- regex = "1"
- reqwest = "0.12"
- run_script = "0.11"
- rustc-hash = { version = "2", features = ["rand"] }
- same-file = "1"
- scopeguard = "1"
- serde = "1"
--serde_json = "1"
-+serde_json = "1.0.157"
- serde_urlencoded = "0.7"
- serde_yaml = "0.9"
- simdutf8 = "0.1"
-@@ -110,7 +110,8 @@ syn = "2"
- sysinfo = "0.37"
- tempfile = "3"
- thiserror = "2"
--tokio = "1"
-+time = { version = "0.3.47", default-features = false }
-+tokio = "1.53.3"
- tokio-stream = "0.1"
- tokio-test = "0.4"
- tokio-util = "0.7"
-@@ -120,19 +121,19 @@ tower = "0.5"
- tracing = "0.1"
- tracing-subscriber = "0.3"
- update-informer = "1"
--url = "2"
-+url = "2.5.9"
- url_path = "0.1"
- walkdir = "2"
--zstd = "0.13.3"
-+zstd = "0.13.6"
- 
- # Optional dependencies
--rustls = { version = "0.23", default-features = false, features = [
-+rustls = { version = "0.23.48", default-features = false, features = [
-   "std",
-   "tls12",
- ] }
- rustls-pemfile = "2"
- rustls-pki-types = "1"
--webpki-roots = "1"
-+webpki-roots = "1.0.12"
- 
- tokio-rustls = "0.26"
- native-tls = "0.2"
-```
-
-**File**: `volo-cli/src/templates/http/cargo_toml` (modified, +1/-1)
-```diff
-@@ -8,7 +8,7 @@ edition = "2024"
  [dependencies]
- # we recommend to use the latest framework version for new features and bug fixes
- volo = "*"
--volo-http = {{ version = "*", features = ["default_server"] }}
-+volo-http = {{ version = "*", features = ["default-server"] }}
+ pilota.workspace = true
+-volo = { version = "0.12.2", path = "../volo" }
++volo = { version = "0.12.6", path = "../volo" }
+ motore = { workspace = true, features = ["tower"] }
+ metainfo.workspace = true
+ async-broadcast.workspace = true
+```
+
+**File**: `volo-http/Cargo.toml` (modified, +2/-2)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "volo-http"
+-version = "0.6.1"
++version = "0.6.2"
+ edition.workspace = true
+ homepage.workspace = true
+ repository.workspace = true
+@@ -19,7 +19,7 @@ keywords = ["async", "rpc", "http"]
+ maintenance = { status = "actively-developed" }
  
- tokio = {{ version = "1", features = ["full"] }}
+ [dependencies]
+-volo = { version = "0.12.2", path = "../volo" }
++volo = { version = "0.12.6", path = "../volo" }
  
+ ahash.workspace = true
+ bytes.workspace = true
+```
+
+**File**: `volo-thrift/Cargo.toml` (modified, +2/-2)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "volo-thrift"
+-version = "0.12.13"
++version = "0.12.14"
+ edition.workspace = true
+ homepage.workspace = true
+ repository.workspace = true
+@@ -19,7 +19,7 @@ keywords = ["async", "rpc", "thrift"]
+ maintenance = { status = "actively-developed" }
+ 
+ [dependencies]
+-volo = { version = "0.12.4", path = "../volo" }
++volo = { version = "0.12.6", path = "../volo" }
+ pilota.workspace = true
+ motore.workspace = true
+ metainfo.workspace = true
+```
+
+**File**: `volo/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "volo"
+-version = "0.12.5"
++version = "0.12.6"
+ edition.workspace = true
+ homepage.workspace = true
+ repository.workspace = true
+```
+
+---
+
+### Incident Patch 2: `9786db32` (2026-12-10)
+**Commit Message**: fix(volo-thrift): stop discarding pooled connections that lose checkout races (#689)
+
+**File**: `Cargo.lock` (modified, +1/-1)
+```diff
+@@ -4574,7 +4574,7 @@ version = "0.12.0"
+ 
+ [[package]]
+ name = "volo-thrift"
+-version = "0.12.8"
++version = "0.12.13"
+ dependencies = [
+  "ahash",
+  "anyhow",
+```
+
+**File**: `volo-thrift/Cargo.toml` (modified, +2/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "volo-thrift"
+-version = "0.12.8"
++version = "0.12.13"
+ edition.workspace = true
+ homepage.workspace = true
+ repository.workspace = true
+@@ -50,6 +50,7 @@ tokio = { workspace = true, features = [
+ tracing.workspace = true
+ 
+ [dev-dependencies]
++tokio = { workspace = true, features = ["test-util"] }
+ tracing-subscriber.workspace = true
+ volo-gen = { path = "../examples/volo-gen" }
+ 
+```
+
+**File**: `volo-thrift/src/transport/pool/mod.rs` (modified, +386/-9)
+```diff
+@@ -269,13 +269,11 @@ impl<K: Key, T: Poolable + Send + 'static> Pool<K, T> {
+                             break;
+                         }
+ 
+-                        while let Some(entry) = list.pop_front() {
+-                            // TODO: Actually, since the `idle` list is pushed to the end always,
+-                            // that would imply that if *this* entry is expired, then anything
+-                            // "earlier" in the list would *have* to be expired also... Right?
+-                            //
+-                            // In that case, we could just break out of the loop and drop the
+-                            // whole list...
++                        // Reuse the most recently returned connection. Taking the
++                        // oldest rotates traffic through every idle connection, so
++                        // none of them expires and the pool stays at its historical
++                        // peak size.
++                        while let Some(entry) = list.pop_back() {
+                             if expiration.expires(entry.idle_at) {
+                                 tracing::trace!("[VOLO] removing expired connection for {:?}", key);
+                                 continue;
+@@ -355,8 +353,16 @@ impl<K: Key, T: Poolable + Send + 'static> Pool<K, T> {
+             Either::Left((Ok(v), fut)) => {
+                 // check the make transport future has started
+                 if fut.started() {
+-                    // complete the make transport and put into pool
+-                    tokio::spawn(fut);
++                    // Complete the dial in the background. For Unique (PingPong)
++                    // connections `pooled()` does not insert into the pool, so the
++                    // established connection must be returned via `reuse()` here;
++                    // dropping it would close it and leave a client-side TIME_WAIT
++                    // socket.
++                    tokio::spawn(async move {
++                        if let Ok(pooled) = fut.await {
++                            pooled.reuse().await;
++                        }
++                    });
+                 }
+                 // get connection from pool
+                 Ok(self.reuse(&key, v))
+@@ -480,6 +486,14 @@ impl<K: Key, T: Poolable> Drop for Checkout<K, T> {
+                 if let Some(waiters) = pool.waiters.get_mut(&self.key) {
+                     waiters.remove(self.waiter.1);
+                 }
++                // A connection may have been sent to this waiter after its last
++                // poll (e.g. the dial won the race in `Pool::get`). Drain it back
++                // into the pool instead of closing it. The connection was health
++                // checked right before it was sent, and consumers re-check
++                // `reusable()` at checkout, so a sync `put` here is safe.
++                if let Ok(conn) = self.waiter.0.try_recv() {
++                    pool.put(self.key.clone(), conn);
++                }
+             }
+         }
+     }
+@@ -738,3 +752,366 @@ impl<K: Key, T: Poolable> Future for IdleTask<K, T> {
+         }
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use std::{
++        sync::{
++            Arc,
++            atomic::{AtomicUsize, Ordering},
++        },
++        time::Duration,
++    };
++
++    use motore::service::UnaryService;
++    use tokio::sync::Semaphore;
++
++    use super::{Pool, Poolable, Ver};
++
++    /// A poolable transport tagged with the number of the dial that produced it (0: put there by
++    /// the test).
++    struct Transport(usize);
++
++    impl Poolable for Transport {
++        async fn reusable(&self) -> bool {
++            true
++        }
++    }
++
++    /// A maker whose dials block until the test hands out a permit, so the test decides when a
++    /// dial that races a pool waiter completes.
++    #[derive(Clone)]
++    struct GatedMaker {
++        gate: Arc<Semaphore>,
++        dials: Arc<AtomicUsize>,
++    }
++
++    impl UnaryService<u8> for GatedMaker {
++        type Response = Transport;
++        type Error = crate::ClientError;
++
++        async fn call(&self, _key: u8) -> Result<Transport, crate::ClientError> {
++            let dial = self.dials.fetch_add(1, Ordering::SeqCst) + 1;
++            self.gate.acquire().await.unwrap().forget();
++            Ok(Transport(dial))
++        }
++    }
++
++    async fn wait_until(mut condition: impl FnMut() -> bool) {
++        tokio::time::timeout(Duration::from_secs(5), async {
++            while !condition() {
++                tokio::task::yield_now().await;
++            }
++        })
++        .await
++        .expect("condition not met in time");
++    }
++
++    /// A dial that loses the race against a connection returned to the pool is completed in the
++    /// background; its connection must end up in the pool rather than be dropped.
++    #[tokio::test]
++    async fn dial_that_loses_the_race_is_returned_to_the_pool() {
++        let pool: Pool<u8, Transport> = Pool::new(None);
++  
+```
+
+---
+
+### Incident Patch 3: `30ce547c` (2026-12-10)
+**Commit Message**: chore: bump volo-grpc 0.12.3, volo-http 0.6.1, volo-build 0.12.5, volo-cli 0.12.2, volo-thrift 0.12.8 (#688)
+
+**File**: `Cargo.lock` (modified, +5/-5)
+```diff
+@@ -4401,7 +4401,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "volo-build"
+-version = "0.12.4"
++version = "0.12.5"
+ dependencies = [
+  "ahash",
+  "anyhow",
+@@ -4430,7 +4430,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "volo-cli"
+-version = "0.12.1"
++version = "0.12.2"
+ dependencies = [
+  "anyhow",
+  "clap",
+@@ -4468,7 +4468,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "volo-grpc"
+-version = "0.12.2"
++version = "0.12.3"
+ dependencies = [
+  "anyhow",
+  "async-broadcast",
+@@ -4514,7 +4514,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "volo-http"
+-version = "0.6.0"
++version = "0.6.1"
+ dependencies = [
+  "ahash",
+  "async-broadcast",
+@@ -4574,7 +4574,7 @@ version = "0.12.0"
+ 
+ [[package]]
+ name = "volo-thrift"
+-version = "0.12.7"
++version = "0.12.8"
+ dependencies = [
+  "ahash",
+  "anyhow",
+```
+
+**File**: `volo-build/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "volo-build"
+-version = "0.12.4"
++version = "0.12.5"
+ edition.workspace = true
+ homepage.workspace = true
+ repository.workspace = true
+```
+
+**File**: `volo-cli/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "volo-cli"
+-version = "0.12.1"
++version = "0.12.2"
+ edition.workspace = true
+ homepage.workspace = true
+ repository.workspace = true
 ```
 
 **File**: `volo-grpc/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -6,7 +6,7 @@ homepage.workspace = true
+@@ -1,6 +1,6 @@
+ [package]
+ name = "volo-grpc"
+-version = "0.12.2"
++version = "0.12.3"
+ edition.workspace = true
+ homepage.workspace = true
  repository.workspace = true
- license.workspace = true
- authors.workspace = true
--rust-version.workspace = true
-+rust-version = "1.88"
- description = "gRPC framework implementation of volo."
- documentation = "https://docs.rs/volo-grpc"
- readme = "README.md"
 ```
 
-**File**: `volo-grpc/src/client/dns.rs` (modified, +109/-17)
+**File**: `volo-http/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -12,7 +12,7 @@ use faststr::FastStr;
- use hickory_resolver::{
-     Resolver, TokioResolver,
-     config::{LookupIpStrategy, ResolverConfig, ResolverOpts},
--    name_server::TokioConnectionProvider,
-+    net::{NetError, runtime::TokioRuntimeProvider},
- };
- use volo::{
-     context::Endpoint,
-@@ -36,11 +36,52 @@ impl DnsResolver {
-     /// Build a new `DnsResolver` through `ResolverConfig` and `ResolverOpts`.
-     ///
-     /// For using system config, you can create a new instance by `DnsResolver::default()`.
-+    ///
-+    /// # Panics
-+    ///
-+    /// Panics if the resolver cannot be initialized, for example if an enabled Hickory TLS
-+    /// certificate verifier fails to initialize. Use [`Self::try_new`] to handle the error.
-     pub fn new(config: ResolverConfig, options: ResolverOpts) -> Self {
--        let mut builder = Resolver::builder_with_config(config, TokioConnectionProvider::default());
--        builder.options_mut().clone_from(&options);
--        let resolver = builder.build();
--        Self { resolver }
-+        Self::try_new(config, options)
-+            .expect("[Volo-gRPC] DnsResolver: failed to build DNS resolver")
-+    }
-+
-+    /// Build a resolver with explicit configuration, returning initialization errors to the caller.
-+    ///
-+    /// An empty nameserver list can resolve IP literals and hosts-file entries, but cannot query
-+    /// DNS. Use [`Self::try_default`] to load the system nameservers.
-+    pub fn try_new(config: ResolverConfig, options: ResolverOpts) -> Result<Self, NetError> {
-+        let resolver = Resolver::builder_with_config(config, TokioRuntimeProvider::default())
-+            .with_options(options)
-+            .build()?;
-+        Ok(Self { resolver })
-+    }
-+
-+    /// Build a resolver from the system configuration.
-+    ///
-+    /// Returns an error if the configuration cannot be read, contains no nameservers, or the
-+    /// resolver cannot be initialized.
-+    pub fn try_default() -> Result<Self, NetError> {
-+        let (config, options) = hickory_resolver::system_conf::read_system_conf()?;
-+        Self::from_system_config(config, options)
-+    }
-+
-+    fn from_system_config(
-+        config: ResolverConfig,
-+        mut options: ResolverOpts,
-+    ) -> Result<Self, NetError> {
-+        let name_server = config
-+            .name_servers()
-+            .first()
-+            .ok_or("[Volo-gRPC] DnsResolver: no nameserver found")?;
-+        // Preserve Volo's address preference rather than Hickory 0.26's parallel IPv6-first
-+        // default. An IPv6 nameserver indicates that IPv6 addresses should be tried first.
-+        options.ip_strategy = if name_server.ip.is_ipv6() {
-+            LookupIpStrategy::Ipv6thenIpv4
-+        } else {
-+            LookupIpStrategy::Ipv4thenIpv6
-+        };
-+        Self::try_new(config, options)
-     }
- 
-     /// Resolve a host to an IP address.
-@@ -50,19 +91,15 @@ impl DnsResolver {
- }
- 
- impl Default for DnsResolver {
-+    /// Build a resolver from the system configuration.
-+    ///
-+    /// # Panics
-+    ///
-+    /// Panics if [`Self::try_default`] returns an error. Use that method to handle initialization
-+    /// failures without panicking.
-     fn default() -> Self {
--        let (conf, mut opts) = hickory_resolver::system_conf::read_system_conf()
--            .expect("[Volo-gRPC] DnsResolver: failed to parse dns config");
--        if conf
--            .name_servers()
--            .first()
--            .expect("[Volo-gRPC] DnsResolver: no nameserver found")
--            .socket_addr
--            .is_ipv6()
--        {
--            opts.ip_strategy = LookupIpStrategy::Ipv6thenIpv4;
--        }
--        Self::new(conf, opts)
-+        Self::try_default()
-+            .expect("[Volo-gRPC] DnsResolver: failed to build DNS resolver from system config")
-     }
- }
- 
-@@ -143,7 +180,62 @@ fn parse_host_and_port(service_name: &str) -> Result<(&str, u16), LoadBalanceErr
- 
- #[cfg(test)]
- mod tests {
-+    use hickory_resolver::config::NameServerConfig;
-+
-     use super::*;
-+
-+    #[test]
-+    fn system_config_preserves_address_preference() {
-+        for (ip, expected) in [
-+            (
-+                IpAddr::V4(std::net::Ipv4Addr::LOCALHOST),
-+                LookupIpStrategy::Ipv4thenIpv6,
-+            ),
-+            (
-+                IpAddr::V6(std::net::Ipv6Addr::LOCALHOST),
-+                LookupIpStrategy::Ipv6thenIpv4,
-+            ),
-+        ] {
-+            let config = ResolverConfig::from_name_servers(vec![NameServerConfig::udp_and_tcp(ip)]);
-+            let resolver =
-+                DnsResolver::from_system_config(config, ResolverOpts::default()).unwrap();
-+            assert_eq!(resolver.resolver.options().ip_strategy, expected);
-+        }
-+    }
-+
-+    #[test]
-+    fn empty_system_config_returns_error() {
-+        let error = DnsResolver::from_system_config(
-+            ResolverConfig::from_name_servers(Vec::new()),
-+            ResolverOpts::default(),
-+        )
-+        .err()
-+        .expect("system conf
+@@ -1,6 +1,6 @@
+ [package]
+ name = "volo-http"
+-version = "0.6.0"
++version = "0.6.1"
+ edition.workspace = true
+ homepage.workspace = true
+ repository.workspace = true
 ```
 
-**File**: `volo-grpc/src/client/layer/timeout.rs` (modified, +4/-4)
+**File**: `volo-thrift/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -110,19 +110,19 @@ fn duration_to_grpc_timeout(duration: Duration) -> String {
-     let nanos = duration.subsec_nanos();
- 
-     if nanos == 0 {
--        if secs % 3600 == 0 {
-+        if secs.is_multiple_of(3600) {
-             let hrs = secs / 3600;
-             format!("{hrs}H")
--        } else if secs % 60 == 0 {
-+        } else if secs.is_multiple_of(60) {
-             let mins = secs / 60;
-             format!("{mins}M")
-         } else {
-             format!("{secs}S")
-         }
--    } else if secs == 0 && nanos % 1_000_000 == 0 {
-+    } else if secs == 0 && nanos.is_multiple_of(1_000_000) {
-         let millis = nanos / 1_000_000;
-         format!("{millis}m")
--    } else if secs == 0 && nanos % 1_000 == 0 {
-+    } else if secs == 0 && nanos.is_multiple_of(1_000) {
-         let micros = nanos / 1_000;
-         format!("{micros}u")
-     } else if secs == 0 {
+@@ -1,6 +1,6 @@
+ [package]
+ name = "volo-thrift"
+-version = "0.12.7"
++version = "0.12.8"
+ edition.workspace = true
+ homepage.workspace = true
+ repository.workspace = true
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #690** (2026-12-11): chore: bump volo 0.12.6, volo-build 0.12.6, volo-cli 0.12.3, volo-thrift 0.12.14, volo-grpc 0.12.4, volo-http 0.6.2 (@Joshuahoky)
+- **PR #689** (2026-12-10): fix(volo-thrift): stop discarding pooled connections that lose checkout races (@Joshuahoky)
+- **PR #688** (2026-12-10): chore: bump volo-grpc 0.12.3, volo-http 0.6.1, volo-build 0.12.5, volo-cli 0.12.2, volo-thrift 0.12.8 (@Joshuahoky)
 - **PR #687** (2026-12-09): fix(deps): address RustSec advisories and prepare volo-http 0.6.0 (@shenyj3)
 - **PR #683** (2026-11-25): fix(volo-build): honor the locked IDL revision on rollback (@shenyj3)
 - **PR #680** (2026-11-05): feat: shmipc v5 (@Joshuahoky)
-- **PR #678** (2026-10-29): fix(volo-build): fully qualify prelude names in generated code (@Joshuahoky)
-- **PR #677** (2026-10-27): fix(volo-thrift): count biz-error headers in TTHeader encode_size (@Joshuahoky)
-- **PR #676** (closed): fix(volo-thrift): count biz-error headers in TTHeader encode_size (@Joshuahoky)
 
 ---
 
@@ -2411,54 +2242,41 @@ Apply equivalent lint fixes required by the updated MSRV.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): address RustSec advisories and prepare volo-http 0.6.0
+## X. bump volo 0.12.6, volo-build 0.12.6, volo-cli 0.12.3, volo-thrift 0.12.14, volo-
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cloudwego/volo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cloudwego/volo. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3b5c1d63`: deps): address RustSec advisories and prepare volo-http 0.6.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aaa298e5`: bump volo 0.12.6, volo-build 0.12.6, volo-cli 0.12.3, volo-thrift 0.12.14, volo-grpc 0.12.4, volo-http 0.6.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Unreleased
-
-## volo-http 0.6.0: Hickory security update
-
-Upgrade the shared Hickory resolver dependency to 0.26.4. This also requires a
-corresponding DNS adapter update in volo-grpc. The resolved Hickory resolver,
-protocol, and network crates must all be at least 0.26.4, addressing
-RUSTSEC-2026-0490, RUSTSEC-2026-0491, RUSTSEC-2026-0505, RUSTSEC-2026-0512,
-RUSTSEC-2026-0532, and RUSTSEC-2026-0549 on this dependency path.
-
-### Compatibility and migration
-
-This minor release includes breaking changes from the 0.5 series:
-
-- **Rust 1.88 or later is required by volo-http and volo-grpc**, replacing their
-  previous Rust 1.85 requirement. Other workspace crates retain their existing
-  minimum Rust version declarations.
-- Both public `DnsResolver::new` methods now accept Hickory **0.26**
-  `ResolverConfig` and `ResolverOpts`. Applications constructing these types
-  must update their direct Hickory dependency and migrate custom configuration;
-  types from Hickory 0.25 cannot be passed to the new constructors.
-- Hickory 0.26's `ResolverConfig::default()` has **no nameservers**, unlike 0.25's
-  public Google DNS configuration. Prefer `DnsResolver::try_default()` for system
-  DNS, or provid
+version = "0.12.6"
+version = "0.12.6"
+version = "0.12.3"
+version = "0.12.4"
+version = "0.6.2"
+version = "0.12.14"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+version = "0.12.5"
+version = "0.12.5"
+version = "0.12.2"
+version = "0.12.3"
+version = "0.6.1"
+version = "0.12.13"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3b5c1d63` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aaa298e5` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

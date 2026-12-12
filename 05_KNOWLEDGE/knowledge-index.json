@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T04:00:00.187Z",
+  "last_updated": "2026-12-12T04:11:00.069Z",
   "total_verified_learnings": 9290,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34326,
+  "total_items": 34331,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -97285,15 +97285,15 @@
       "learning_id": "rule-6219",
       "category": "ENGINEERING_PATTERN",
       "rule_number": 6219,
-      "title": "build(deps-ui-dev): bump sass-embedded (#14705)",
+      "title": "build(deps-ui-dev): bump sass-embedded",
       "source_url": "https://github.com/gocd/gocd",
-      "source_version": "758c46de",
+      "source_version": "d478c602",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-10-31T14:19:36.923Z"
+      "verified_at": "2026-12-12T04:10:44.795Z"
     },
     "rule-6220": {
       "learning_id": "rule-6220",
@@ -113294,10 +113294,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "repository": "gocd/gocd",
-      "source_version": "b308b292",
-      "content_hash": "148e4b13c5cb20cfd822c7d90dfa8dc4ab8b18a188d9297b7ee731d2f1a1317e",
+      "source_version": "d478c602",
+      "content_hash": "ccb12cb1de2b09732db31d4df5a52b0a9aeef7db086012e3f70d302be5380ae2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T11:33:50.858Z"
+      "persisted_at": "2026-12-12T04:10:45.782Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd",
@@ -113306,10 +113306,10 @@
       "relative_path": "08_VERIFICATION/gocd-gocd-verification-protocol-empirical-defect-shield-for-gocd-gocd.md",
       "title": "Verification Protocol: Empirical Defect Shield for gocd/gocd",
       "repository": "gocd/gocd",
-      "source_version": "b308b292",
-      "content_hash": "e1d6a499ac521c78337087a212a26677fbd96c9658ab2f60abc6c301b278e12c",
+      "source_version": "d478c602",
+      "content_hash": "72085afcc71f3aa75a5b1ca7043fa77e09e086a2e7b7f173a0070b20604b9291",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T11:33:51.105Z"
+      "persisted_at": "2026-12-12T04:10:46.046Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -113367,9 +113367,9 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "dfe534f536937e31de5add04c72fafc16e6b7113d175d35c0dd6e39b80691fcb",
+      "content_hash": "74e1131549ab8cac157a945e3d414d35ad8ae58bf8b0216ba1d713074293f599",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T07:51:35.979Z"
+      "persisted_at": "2026-12-12T04:10:59.801Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings",
@@ -113379,9 +113379,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gocd-gocd-learnings",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "9d25a26c55ea502526527bbb3e1f979da5eb8cb0516819d134c4c8ac5f118c5c",
+      "content_hash": "390098a4760747254db0ef3bcc05b9abe5cd1c40b359856f930c1301c00b29d4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T07:51:36.335Z"
+      "persisted_at": "2026-12-12T04:11:00.069Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -232115,7 +232115,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
       "source_version": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw",
-      "content_hash": "396d664e2cc96a04b1cc6458f4f28c25b01ce45730f58d64603d9194b4e14255",
+      "content_hash": "53b75e2ff86052633df8d5603825ccf4d5132b84b779d8edb29e74306337cf5c",
       "dossier_path": "07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md",
       "promoted_rules": [],
@@ -232124,7 +232124,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T02:23:04.023Z",
+      "verified_at": "2026-12-12T04:10:35.768Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232141,9 +232141,9 @@
       "title": "Research & Knowledge Intelligence: Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw Core Invariants",
       "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
       "source_version": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw",
-      "content_hash": "6f8eaf103b89a2f3ce8540024d13f00aa71efa8ffca183effd6ab30ead763f8f",
+      "content_hash": "fc2961c2f4ca126a7b18547ecdea7fb452a1878dfcb519ce433ed22bce714f96",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T02:23:04.811Z"
+      "persisted_at": "2026-12-12T04:10:36.421Z"
     },
     "learn-huggingface-edge0-edge0-145b-nvfp4": {
       "learning_id": "learn-huggingface-edge0-edge0-145b-nvfp4",
@@ -232338,9 +232338,9 @@
       "title": "Research & Knowledge Intelligence: hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings Core Invariants",
       "repository": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings",
       "source_version": "HEAD",
-      "content_hash": "b8c5962c58126b624038641586c29b6083420ee2fd8e3cd037642b730573e45e",
+      "content_hash": "dbbe5900cb351b2dd78b04f6d06cc3200dfb21bda5c347df4c294bdf73a3bbfb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T02:23:26.909Z"
+      "persisted_at": "2026-12-12T04:10:57.242Z"
     },
     "domain_intelligence-technical-construction-intelligence-shopify-react-native-skia-learnings-core-inv": {
       "item_id": "domain_intelligence-technical-construction-intelligence-shopify-react-native-skia-learnings-core-inv",
@@ -248513,8 +248513,8 @@
       "slug": "gocd-gocd",
       "platform": "github",
       "source_url": "https://github.com/gocd/gocd",
-      "source_version": "b308b292",
-      "content_hash": "874182e88adbc9cd537a911dadb52dd34edf5b57f98fb8e4890b95b916cf0869",
+      "source_version": "d478c602",
+      "content_hash": "cc0b931c72de073e247a8376f7ba34ae8152ad6d3ae82106cf3a07cf29ac8e06",
       "dossier_path": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "promoted_rules": [
@@ -248526,6 +248526,11 @@
         {
           "number": 4898,
           "title": "build(deps-ui): bump filesize in /server/src/main/webapp/WEB-INF/rails",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 6219,
+          "title": "build(deps-ui-dev): bump sass-embedded",
           "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
@@ -248654,7 +248659,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T11:33:49.981Z",
+      "verified_at": "2026-12-12T04:10:44.795Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265553,8 +265558,8 @@
       "slug": "apache-shardingsphere",
       "platform": "github",
       "source_url": "https://github.com/apache/shardingsphere",
-      "source_version": "d24318fa",
-      "content_hash": "2b9d70cede3f13cc303c040d871f768c29d7ceaead2d2b4e548df77a19226b41",
+      "source_version": "960b5c32",
+      "content_hash": "d412187e00a76b18ab9d90f7bfb9986216dec9f8e4b65cba3e7b7e1bafabc6c9",
       "dossier_path": "07_PROJECT_LEARNING/apache-shardingsphere-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-shardingsphere-learnings.md",
       "promoted_rules": [
@@ -265672,6 +265677,11 @@
           "number": 13102,
           "title": "Out-of-Scope Mutation Barrier for Autonomous AI Coding Agents",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13599,
+          "title": "Spotless Java import group package boundaries",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -265679,7 +265689,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T08:37:10.078Z",
+      "verified_at": "2026-12-12T04:10:50.793Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265721,10 +265731,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-research-knowledge-intelligence-apache-shardingsphere-core.md",
       "title": "Research & Knowledge Intelligence: apache/shardingsphere Core Invariants",
       "repository": "apache/shardingsphere",
-      "source_version": "d4c6b79c",
-      "content_hash": "fc9147ea2ef5dfb25a10aadc969430665b065b0e81bec7c7b62eed4be04628dc",
+      "source_version": "960b5c32",
+      "content_hash": "7c26692b395eb0f35caac15319aa003358556f9e3eeb50a5dcd2f3d7db0cc5f1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-07T02:29:23.978Z"
+      "persisted_at": "2026-12-12T04:10:51.740Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-shardingsphere": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-shardingsphere",
@@ -265733,10 +265743,10 @@
       "relative_path": "08_VERIFICATION/apache-shardingsphere-verification-protocol-empirical-defect-shield-for-apache-s.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/shardingsphere",
       "repository": "apache/shardingsphere",
-      "source_version": "d24318fa",
-      "content_hash": "0ee2d9ead9902a6bf97adf611ae01411f79c7c550b5e97472568135b96610beb",
+      "source_version": "960b5c32",
+      "content_hash": "8bc9fa62e48ed20861262b9fbc228013882783828cb379dc1505bfb944deee75",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T08:37:11.891Z"
+      "persisted_at": "2026-12-12T04:10:52.006Z"
     },
     "candidate_directive-desktop-register-java-rmi-marshalledobject-for-native-clipboard-reflection": {
       "item_id": "candidate_directive-desktop-register-java-rmi-marshalledobject-for-native-clipboard-reflection",
@@ -364594,14 +364604,19 @@
       "slug": "cloudwego-volo",
       "platform": "github",
       "source_url": "https://github.com/cloudwego/volo",
-      "source_version": "3b5c1d63",
-      "content_hash": "b0676d1c6ea3b06ffc69253211bc40d51e6d059dd13aa442ec824a34d7aca8c6",
+      "source_version": "aaa298e5",
+      "content_hash": "d50d2cdb6d2997844bfd3dec71178cbc2ac7ea48007ace0f2e80aafdf2c5b60c",
       "dossier_path": "07_PROJECT_LEARNING/cloudwego-volo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cloudwego-volo-learnings.md",
       "promoted_rules": [
         {
           "number": 10577,
           "title": "honor the locked IDL revision on rollback",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13598,
+          "title": "bump volo 0.12.6, volo-build 0.12.6, volo-cli 0.12.3, volo-thrift 0.12.14, volo-",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -364610,7 +364625,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T22:31:19.636Z",
+      "verified_at": "2026-12-12T04:10:37.814Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -364652,10 +364667,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-cloudwego-volo-technical-construction-intelligence-cloudwego-volo-core-invariant.md",
       "title": "Technical Construction Intelligence: cloudwego/volo Core Invariants",
       "repository": "cloudwego/volo",
-      "source_version": "3b5c1d63",
-      "content_hash": "b84ac199b65e278aaa35c1cd4288951a7f3d7e8f9f3e6e328beeeaa705abc94a",
+      "source_version": "aaa298e5",
+      "content_hash": "35769c4f5e0eed330adfda2a375e18b41ba67c1ebca46cbc08fd730e8abc8d47",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T22:31:20.611Z"
+      "persisted_at": "2026-12-12T04:10:38.770Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cloudwego-volo": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cloudwego-volo",
@@ -364664,10 +364679,10 @@
       "relative_path": "08_VERIFICATION/cloudwego-volo-verification-protocol-empirical-defect-shield-for-cloudwego-volo.md",
       "title": "Verification Protocol: Empirical Defect Shield for cloudwego/volo",
       "repository": "cloudwego/volo",
-      "source_version": "3b5c1d63",
-      "content_hash": "c273047b8c4cdaed2604f9baa181916d65991e30bead7e8a2d6b9057a5497a1f",
+      "source_version": "aaa298e5",
+      "content_hash": "dc8babff940c0940c5e97513a7963dbb2d6bad27201d2a5c42bba2dcb74efafe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T22:31:20.847Z"
+      "persisted_at": "2026-12-12T04:10:39.023Z"
     },
     "rule-10578": {
       "learning_id": "rule-10578",
@@ -364741,9 +364756,9 @@
       "title": "Technical Construction Intelligence: cloudwego-volo-learnings Core Invariants",
       "repository": "cloudwego-volo-learnings",
       "source_version": "HEAD",
-      "content_hash": "390ddda367512ad1ba652b14ce7e60749c56d5ab011c57c890d2a405e91b9f78",
+      "content_hash": "ea30ccc1e4854b0ce84e2f092fc2f555289fd02d84292b66b38a70d0404fbf2b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T22:31:38.692Z"
+      "persisted_at": "2026-12-12T04:10:56.350Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cloudwego-volo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cloudwego-volo-learnings",
@@ -364753,9 +364768,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cloudwego-volo-learnings",
       "repository": "cloudwego-volo-learnings",
       "source_version": "HEAD",
-      "content_hash": "0907aee04a7ee274373377081029f489ce35f457894d924b544e99e645942b0b",
+      "content_hash": "8920ad48694ccaf1a189d47b54498f092b617e3c9a57948c0ce2b7d32caa809b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T22:31:38.927Z"
+      "persisted_at": "2026-12-12T04:10:56.636Z"
     },
     "candidate_directive-http-client-connections-accounting": {
       "item_id": "candidate_directive-http-client-connections-accounting",
@@ -479056,6 +479071,70 @@
       "content_hash": "49b526e71e34c1b5e7869ff5a7ebeaf2a8b80e5c27af74d9b414183a1ecc59a7",
       "domain_letter": "H",
       "persisted_at": "2026-12-12T03:47:06.185Z"
+    },
+    "rule-13598": {
+      "learning_id": "rule-13598",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13598,
+      "title": "bump volo 0.12.6, volo-build 0.12.6, volo-cli 0.12.3, volo-thrift 0.12.14, volo-",
+      "source_url": "https://github.com/cloudwego/volo",
+      "source_version": "aaa298e5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T04:10:37.814Z"
+    },
+    "candidate_directive-bump-volo-0-12-6-volo-build-0-12-6-volo-cli-0-12-3-volo-thrift-0-12-14-volo": {
+      "item_id": "candidate_directive-bump-volo-0-12-6-volo-build-0-12-6-volo-cli-0-12-3-volo-thrift-0-12-14-volo",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DDBY-bump-volo-0-12-6-volo-build-0-12-6-volo-cli-0-12-3-volo-thrift-0-12-14-volo.md",
+      "title": "bump volo 0.12.6, volo-build 0.12.6, volo-cli 0.12.3, volo-thrift 0.12.14, volo-",
+      "repository": "cloudwego-volo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f7cdbe887a744142cfb2c3d1e6578adb610300122d472875c0c923f7a82bba89",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T04:10:56.066Z"
+    },
+    "candidate_directive-build-deps-ui-dev-bump-sass-embedded": {
+      "item_id": "candidate_directive-build-deps-ui-dev-bump-sass-embedded",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DFZ8-build-deps-ui-dev-bump-sass-embedded.md",
+      "title": "build(deps-ui-dev): bump sass-embedded",
+      "repository": "gocd-gocd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "286b49b921b7516c54b6bc0dbbf824f3867371b1a722fe64d9612d99744c2a3b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T04:10:59.492Z"
+    },
+    "rule-13599": {
+      "learning_id": "rule-13599",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13599,
+      "title": "Spotless Java import group package boundaries",
+      "source_url": "https://github.com/apache/shardingsphere",
+      "source_version": "960b5c32",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T04:10:50.793Z"
+    },
+    "candidate_directive-spotless-java-import-group-package-boundaries": {
+      "item_id": "candidate_directive-spotless-java-import-group-package-boundaries",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D9S4-spotless-java-import-group-package-boundaries.md",
+      "title": "Spotless Java import group package boundaries",
+      "repository": "apache/shardingsphere",
+      "source_version": "960b5c32",
+      "content_hash": "42c432a4585a689e110183701c2fbdac52938bce57968bf45300d459228b7d39",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-12T04:10:51.461Z"
     }
   },
   "ai-builder-brain": {

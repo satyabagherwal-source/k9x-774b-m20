@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T03:59:41.801Z",
+  "last_updated": "2026-12-12T04:10:51.144Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1385,14 +1385,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw",
-      "content_hash": "396d664e2cc96a04b1cc6458f4f28c25b01ce45730f58d64603d9194b4e14255",
-      "verified_at": "2026-12-11T02:23:04.451Z",
+      "content_hash": "53b75e2ff86052633df8d5603825ccf4d5132b84b779d8edb29e74306337cf5c",
+      "verified_at": "2026-12-12T04:10:36.111Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T02:23:04.451Z"
+      "last_updated": "2026-12-12T04:10:36.111Z"
     },
     "pablodawson/MiniMax-H3-360-Orbit-LoRA": {
       "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
@@ -7431,14 +7431,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-shardingsphere",
-      "content_hash": "2b9d70cede3f13cc303c040d871f768c29d7ceaead2d2b4e548df77a19226b41",
-      "verified_at": "2026-12-09T08:37:10.502Z",
+      "content_hash": "d412187e00a76b18ab9d90f7bfb9986216dec9f8e4b65cba3e7b7e1bafabc6c9",
+      "verified_at": "2026-12-12T04:10:51.143Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T08:37:10.502Z"
+      "last_updated": "2026-12-12T04:10:51.143Z"
     },
     "sharkdp/pastel": {
       "repository": "sharkdp/pastel",
@@ -7866,14 +7866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gocd-gocd",
-      "content_hash": "874182e88adbc9cd537a911dadb52dd34edf5b57f98fb8e4890b95b916cf0869",
-      "verified_at": "2026-12-09T11:33:50.295Z",
+      "content_hash": "cc0b931c72de073e247a8376f7ba34ae8152ad6d3ae82106cf3a07cf29ac8e06",
+      "verified_at": "2026-12-12T04:10:45.142Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T11:33:50.295Z"
+      "last_updated": "2026-12-12T04:10:45.142Z"
     },
     "citusdata/citus": {
       "repository": "citusdata/citus",
@@ -8886,14 +8886,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cloudwego-volo",
-      "content_hash": "b0676d1c6ea3b06ffc69253211bc40d51e6d059dd13aa442ec824a34d7aca8c6",
-      "verified_at": "2026-12-09T22:31:20.048Z",
+      "content_hash": "d50d2cdb6d2997844bfd3dec71178cbc2ac7ea48007ace0f2e80aafdf2c5b60c",
+      "verified_at": "2026-12-12T04:10:38.160Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T22:31:20.048Z"
+      "last_updated": "2026-12-12T04:10:38.160Z"
     },
     "itinance/react-native-fs": {
       "repository": "itinance/react-native-fs",
