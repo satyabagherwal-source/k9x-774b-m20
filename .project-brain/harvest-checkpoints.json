@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T17:47:54.351Z",
+  "last_updated": "2026-12-12T17:57:35.480Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2436,14 +2436,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
-      "content_hash": "4000bd1bc38bac637650aedb4ed5c0a9564b4136ebc82b43dc8525577e52b979",
-      "verified_at": "2026-12-06T09:30:45.319Z",
+      "content_hash": "098326fc1599518556a4a9c8dac1d20def731c3ccfe79169b82a2f205b2fc442",
+      "verified_at": "2026-12-12T17:57:31.258Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T09:30:45.319Z"
+      "last_updated": "2026-12-12T17:57:31.258Z"
     },
     "roseyco-management-seo-resources": {
       "status": "VERIFIED_LEARNING",
@@ -17511,14 +17511,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vercel-labs-agent-desktop",
-      "content_hash": "97cf40002d89800e090568abfd6927d6530cae0ad76bdd694c4f744582c09e7e",
-      "verified_at": "2026-12-10T09:54:44.581Z",
+      "content_hash": "f9df5ad15324a27a46a3025624d870d62cf60548887e7db70e58e3176cb6d28a",
+      "verified_at": "2026-12-12T17:57:35.480Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T09:54:44.581Z"
+      "last_updated": "2026-12-12T17:57:35.480Z"
     },
     "Efficient-Large-Model/Open-H3-Regenerate-2K": {
       "repository": "Efficient-Large-Model/Open-H3-Regenerate-2K",

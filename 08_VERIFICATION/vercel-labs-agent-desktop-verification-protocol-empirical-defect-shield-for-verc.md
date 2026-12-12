@@ -4,22 +4,22 @@
 {
   "source_repository": "vercel-labs/agent-desktop",
   "source_url": "https://github.com/vercel-labs/agent-desktop",
-  "source_version": "2740d38a",
+  "source_version": "2edc6b74",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-10T09:54:44.955Z",
+  "timestamp": "2026-12-12T17:57:35.772Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-vercel-labs-agent-desktop",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) (Revision: `2740d38a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T09:54:44.955Z`  
+> **Provenance**: Harvested from [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) (Revision: `2edc6b74`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T17:57:35.772Z`  
 > **Learning ID**: `learn-github-vercel-labs-agent-desktop`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `vercel-labs/agent-desktop` (Commit: `2740d38a`)
+- **Target Repository**: `vercel-labs/agent-desktop` (Commit: `2edc6b74`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T09:54:42.911Z  
+> **Harvest Timestamp**: 2026-12-12T17:57:34.215Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Computer use CLI for AI agents
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 28704 stars
+- **Stars / Engagement**: 28864 stars
 
 ---
 
@@ -1207,1061 +1207,950 @@ pub(super) fn occluded(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ae1b9af0` (2026-12-10)
-**Commit Message**: fix(notifications): keep post-delivery retry semantics when cleanup fails (#882)
+### Incident Patch 1: `2edc6b74` (2026-12-12)
+**Commit Message**: fix(macos): arm cursor overlay receive timeout before write shutdown (#931)
 
-**File**: `crates/core/src/actions/delivery_semantics.rs` (modified, +67/-1)
+On macOS, XNU rejects setsockopt with EINVAL once a Unix stream socket has both directions shut down. Calling set_read_timeout after shutdown(Write) raced with a fast renderer replying and closing the socket, failing exchange immediately. This arms the receive timeout before shutdown(Write) and prints the exchange error in the test assertion.
+
+**File**: `crates/macos/src/system/cursor_overlay/spawn.rs` (modified, +12/-8)
 ```diff
-@@ -1,6 +1,12 @@
- use serde::{Deserialize, Deserializer, Serialize, Serializer, ser::SerializeStruct};
+@@ -240,6 +240,9 @@ fn send_until(
+     exchange(stream, control, deadline)
+ }
  
--use crate::{DeliveryDisposition, RetryDisposition};
-+use crate::{AdapterError, DeliveryDisposition, RetryDisposition};
-+
-+/// Guidance for a teardown failure that followed a completed operation: name
-+/// the state to inspect, never the mutation to re-run.
-+const CLEANUP_AFTER_DELIVERY: &str = "The operation already ran, but cleaning up its session \
-+                                      failed. Inspect the current desktop state before taking \
-+                                      further action.";
- 
- #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
- pub enum DeliverySemantics {
-@@ -33,6 +39,27 @@ impl DeliverySemantics {
-         Self::DeliveredVerified
++/// Sends one control and reads its acknowledgement. The receive timeout is
++/// armed before the write side is shut down: XNU rejects every `setsockopt`
++/// with `EINVAL` once a socket has both directions shut.
+ fn exchange(
+     mut stream: UnixStream,
+     control: &CursorOverlayControl,
+@@ -275,18 +278,13 @@ fn exchange(
+     if !control.expects_acknowledgement() {
+         return Ok(true);
      }
- 
-+    /// The monotonic delivery lattice: `NotDelivered`, `DeliveryUncertain`,
-+    /// `DeliveredUnverified`, then `DeliveredVerified`. `Unknown` rises to any
-+    /// known floor, and an already stronger disposition is never lowered.
-+    pub const fn at_least(self, floor: Self) -> Self {
-+        if floor.rank() > self.rank() {
-+            floor
-+        } else {
-+            self
-+        }
+-    stream
+-        .shutdown(std::net::Shutdown::Write)
+-        .map_err(|error| {
+-            AdapterError::internal("Could not finish the cursor overlay control")
+-                .with_platform_detail(error.to_string())
+-        })?;
+     let remaining = deadline.remaining();
+-    let budget = if remaining.is_zero() {
++    if remaining.is_zero() {
+         return Err(AdapterError::internal(
+             "Timed out stopping macOS cursor overlays",
+         ));
+-    } else if travels {
 +    }
-+
-+    const fn rank(self) -> u8 {
-+        match self {
-+            Self::Unknown => 0,
-+            Self::NotDelivered => 1,
-+            Self::DeliveryUncertain => 2,
-+            Self::DeliveredUnverified => 3,
-+            Self::DeliveredVerified => 4,
-+        }
-+    }
-+
-     /// Folds the per-entry outcomes of one batch command into a single
-     /// disposition. A failure whose dispatch may have started makes the whole
-     /// batch delivered-unverified; verified dismissals beside only
-@@ -52,6 +79,45 @@ impl DeliverySemantics {
-         Self::delivered_verified()
-     }
- 
-+    /// Merges a session's result with the outcome of tearing that session down.
-+    ///
-+    /// Teardown runs after the wrapped call finished, so its failure is
-+    /// reported without erasing what the call accomplished: the returned error
-+    /// carries at least the floor `delivered_floor` derives from the completed
-+    /// value, and a consumer is never invited to retry work that already
-+    /// reached the application. When the completed work is no longer safe to
-+    /// re-run, the teardown error's own suggestion is replaced as well: it
-+    /// describes the step that failed, not the mutation that already ran. A
-+    /// failed call keeps its own error, because its disposition already
-+    /// describes what that failure delivered.
-+    pub fn merge_session_cleanup<T>(
-+        result: Result<T, AdapterError>,
-+        cleanup: Result<(), AdapterError>,
-+        delivered_floor: impl FnOnce(&T) -> Self,
-+    ) -> Result<T, AdapterError> {
-+        match (result, cleanup) {
-+            (Ok(value), Ok(())) => Ok(value),
-+            (Ok(value), Err(close_err)) => {
-+                let disposition = close_err.disposition.at_least(delivered_floor(&value));
-+                let error = close_err.with_disposition(disposition);
-+                let error = if disposition.retry() == RetryDisposition::Unsafe {
-+                    error.with_suggestion(CLEANUP_AFTER_DELIVERY)
-+                } else {
-+                    error
-+                };
-+                Err(error)
-+            }
-+            (Err(err), Ok(())) => Err(err),
-+            (Err(err), Err(close_err)) => {
-+                tracing::warn!(
-+                    error = %close_err,
-+                    "session cleanup also failed after the operation failed"
-+                );
-+                Err(err)
-+            }
-+        }
-+    }
-+
-     pub const fn delivery(self) -> DeliveryDisposition {
-         match self {
-             Self::Unknown => DeliveryDisposition::Unknown,
++    let budget = if travels {
+         remaining.min(Duration::from_millis(CURSOR_ARRIVAL_TIMEOUT_MS))
+     } else {
+         remaining
+@@ -295,6 +293,12 @@ fn exchange(
+         AdapterError::internal("Could not bound the cursor overlay acknowledgement")
+             .with_platform_detail(error.to_string())
+     })?;
++    stream
++        .shutdown(std::net::Shutdown::Write)
++        .map_err(|error| {
++            AdapterError::internal("Could not finish the cursor overlay control")
++                .with_platform_detail(error.to_string())
++        })?;
+     let mut acknowledgement = [0_u8; 1];
+     match stream.read_exact(&mut acknowledgement) {
+         Ok(()) => Ok(true),
 ```
 
-**File**: `crates/core/src/actions/delivery_semantics_tests.rs` (modified, +146/-0)
+**File**: `crates/macos/src/system/cursor_overlay/spawn_tests.rs` (modified, +4/-1)
 ```diff
-@@ -1,4 +1,11 @@
- use super::*;
-+use crate::{AdapterError, AppError, ErrorCode, ErrorPayload, RetryDisposition};
-+
-+fn focus_restoration_failure() -> AdapterError {
-+    AdapterError::timeout("Could not restore focus through accessibility")
-+        .with_suggestion("Refresh the target and retry")
-+        .with_disposition(DeliverySemantics::not_delivered())
+@@ -166,7 +166,10 @@ fn an_enable_exchange_succeeds_only_when_the_renderer_acknowledges() {
+         Deadline::after(150).unwrap(),
+     );
+ 
+-    assert!(matches!(acknowledged, Ok(true)));
++    match &acknowledged {
++        Ok(true) => {}
++        other => panic!("the acknowledging peer must complete the exchange: {other:?}"),
++    }
+     assert!(unanswered.is_err());
+     let _ = (ack.join(), mute.join());
+     let _ = std::fs::remove_file(acknowledging);
+```
+
+---
+
+### Incident Patch 2: `30ae7270` (2026-12-12)
+**Commit Message**: fix(linux): refuse headless Wayland window press with wayland_session (#918)
+
+* fix(linux): let a headed scoped press work on GNOME Wayland
+
+A headed press with --app or --window-id was refused on Mutter with
+no_authoritative_join: the compositor proof needed a toplevel protocol
+Mutter does not publish. When the compositor lists no toplevels, GNOME
+Shell's record that no Overview is open now stands in, on top of the
+unchanged frame ACTIVE, sole active frame and per-batch checks.
+
+A headless window press now gets the same truthful wayland_session
+refusal as --app instead of exact_window_focus_unconfirmed. The two
+headless guards share one helper and the redundant one in the gate and
+its unused policy parameter are removed.
+
+Fixes #900
+
+* fix(linux): keep Wayland compositor focus refusal and add regression test
+
+* test(linux): split key_dispatch precondition tests under the 400-line cap
+
+Moves the non-compositor precondition tests out of key_dispatch_seam_tests.rs into key_dispatch_preconditions_tests.rs so both files stay under the 400-line source rule.
+
+**File**: `crates/linux/src/system/focus/key_dispatch.rs` (modified, +22/-22)
+```diff
+@@ -154,17 +154,13 @@ pub(super) fn focus_verdict(
+     }
+ }
+ 
+-/// The gate before any key. An X11 route has the display server's answer and
+-/// the accessibility bus's focus. A session that cannot activate a window has
+-/// no such answer, so it takes a headless press not at all and a headed one
+-/// only when the shared proof shows the compositor routes the keys to the
+-/// target.
++/// Requires display and accessibility focus proof before delivering a key.
++/// Non-X11 routes also require compositor proof of the target window.
+ fn require_active(
+     keys: &KeyTxn,
+     route: &Route,
+     process: &ProcessIdentity,
+     window: Option<&WindowInfo>,
+-    policy: InteractionPolicy,
+     deadline: Deadline,
+ ) -> Result<(), AdapterError> {
+     let pid = process.pid.get();
+@@ -173,9 +169,6 @@ fn require_active(
+     if !display_active(route, active, pid) {
+         return Err(inactive(process, window));
+     }
+-    if !x11 && !policy.is_headed() {
+-        return Err(headless_press_refusal());
+-    }
+     let focused = keys.focused_window(pid, deadline);
+     let target = window
+         .cloned()
+@@ -281,10 +274,22 @@ pub(super) fn require_display(
+     }
+ }
+ 
+-/// A scoped press for one application. A headless press on a session that
+-/// cannot activate a window is refused here, before the process, the consent
+-/// surface or the accessibility tree is read: nothing but the target's own
+-/// state would say which window receives the keys.
++/// A headless Wayland press cannot activate a window and is refused before the
++/// accessibility tree is read. A headed press still requires compositor focus proof.
++fn press_display(
++    caps: &SessionCapabilities,
++    policy: InteractionPolicy,
++    deadline: Deadline,
++) -> Result<(), AdapterError> {
++    require_display(caps, deadline)
++        .map_err(|error| error.with_disposition(DeliverySemantics::not_delivered()))?;
++    if caps.wayland_desktop() && !policy.is_headed() {
++        return Err(headless_press_refusal());
++    }
++    Ok(())
 +}
++
++/// A scoped press for one application.
+ pub(crate) fn press_key_for_app(
+     bus: &SharedBus,
+     process: ProcessIdentity,
+@@ -293,11 +298,7 @@ pub(crate) fn press_key_for_app(
+     lease: &InteractionLease,
+ ) -> Result<ActionResult, AdapterError> {
+     let caps = SessionCapabilities::current();
+-    require_display(&caps, lease.deadline())
+-        .map_err(|error| error.with_disposition(DeliverySemantics::not_delivered()))?;
+-    if caps.wayland_desktop() && !policy.is_headed() {
+-        return Err(headless_press_refusal());
+-    }
++    press_display(&caps, policy, lease.deadline())?;
+     let keys = KeyTxn { bus };
+     let deadline = lease.deadline();
+     refuse_consent_surface(process.pid.get(), deadline)?;
+@@ -313,7 +314,7 @@ pub(crate) fn press_key_for_app(
+             check: &|route| {
+                 require_process(&process)?;
+                 refuse_focused_consent_surface(&focus, deadline)?;
+-                require_active(&keys, route, &process, None, policy, deadline)
++                require_active(&keys, route, &process, None, deadline)
+             },
+             settled: &|| require_process(&process),
+         },
+@@ -343,8 +344,7 @@ pub(crate) fn press_key_for_window(
+     lease: &InteractionLease,
+ ) -> Result<ActionResult, AdapterError> {
+     let caps = SessionCapabilities::current();
+-    require_display(&caps, lease.deadline())
+-        .map_err(|error| error.with_disposition(DeliverySemantics::not_delivered()))?;
++    press_display(&caps, policy, lease.deadline())?;
+     let instance = window
+         .process_instance
+         .as_deref()
+@@ -367,7 +367,7 @@ pub(crate) fn press_key_for_window(
+             check: &|route| {
+                 require_process(&process)?;
+                 refuse_focused_consent_surface(&focus, deadline)?;
+-                require_active(&keys, route, &process, Some(window), policy, deadline)
++                require_active(&keys, route, &process, Some(window), deadline)
+             },
+             settled: &|| require_process(&process),
+         },
+```
+
+**File**: `crates/linux/src/system/focus/key_dispatch_preconditions_tests.rs` (added, +90/-0)
+```diff
+@@ -0,0 +1,90 @@
++use std::process::Command;
++
++use agent_desktop_core::{DeliverySemantics, ErrorCode, ProcessIdentity};
++
++use super::super::*;
++use super::seam_tests::{cause_of, display, gate};
++use crate::system::focus::focus_window::seam_world::{Initial, Spec, with_frame};
++use crate::system::process::process_facts;
++use crate::tree::vocabulary::states::{SHOWING, VISIBLE};
++
++const PREFIX: &str = "system::focus::key_dispatch::seam_tests::preconditions_tests::";
++
++#[test]
++fn the_owner_of_the_active_window_with_an_active_frame_passes_the_gate() {
++    with_frame(
++        &format!("{PREFIX}the_owner_of_the_active_window_with_an_active_frame_passes_the_gate"),
++        Spec::new(Initial::Client, &[], &[]),
++        |scene, _, window| {
++            gate(scene, &display(), window, false).expect("the owner of the active window");
++            gate(scene, &display(), window, true).expect("the exact window");
++        },
++    );
++}
++
++#[test]
++fn a_window_the_manager_does_not_name_fails_the_display_measure() {
++    with_frame(
++        &format!("{PREFIX}a_window_the_manager_does_not_name_fails_the_display_measure"),
++        Spec::new(Initial::Other, &[], &[]),
++        |scene, _, window| {
++            let error =
++                gate(scene, &display(), window, false).expect_err("another window is active");
++            assert_eq!(cause_of(&error), Some("display_active_window"));
++            assert_eq!(error.disposition, DeliverySemantics::not_delivered());
++            let exact =
++                gate(scene, &display(), window, true).expect_err("another window is active");
++            assert_eq!(cause_of(&exact), Some("exact_window_focus_unconfirmed"));
++        },
++    );
++}
++
++#[test]
++fn a_frame_that_does_not_report_active_fails_the_frame_measure() {
++    let mut spec = Spec::new(Initial::Client, &[], &[]);
++    spec.states = vec![SHOWING, VISIBLE];
++    with_frame(
++        &format!("{PREFIX}a_frame_that_does_not_report_active_fails_the_frame_measure"),
++        spec,
++        |scene, _, window| {
++            let error = gate(scene, &display(), window, false).expect_err("the frame is inactive");
++            assert_eq!(cause_of(&error), Some("frame_not_active"));
++            let exact = gate(scene, &display(), window, true).expect_err("the frame is inactive");
++            assert_eq!(cause_of(&exact), Some("exact_window_focus_unconfirmed"));
++        },
++    );
++}
++
++#[test]
++fn a_real_stopped_or_exited_target_is_refused_before_any_key() {
++    let mut child = Command::new("sleep")
++        .arg("30")
++        .spawn()
++        .expect("sleep starts");
++    let instance = process_facts::read(child.id()).expect("readable").instance;
++    let process = ProcessIdentity::new(child.id(), instance);
++    Command::new("kill")
++        .args(["-STOP", &child.id().to_string()])
++        .status()
++        .expect("stopped");
++    for _ in 0..400 {
++        if crate::system::process::proc_stat::is_stopped(child.id()) {
++            break;
++        }
++        std::thread::sleep(std::time::Duration::from_millis(5));
++    }
++    let stopped = require_process(&process).expect_err("stopped");
++    assert_eq!(stopped.code, ErrorCode::AppUnresponsive);
++    assert_eq!(stopped.disposition, DeliverySemantics::not_delivered());
++    let _ = Command::new("kill")
++        .args(["-CONT", &child.id().to_string()])
++        .status();
++    let _ = child.kill();
++    let _ = child.wait();
++    let gone = require_process(&process).expect_err("exited");
++    assert_eq!(gone.code, ErrorCode::AppUnresponsive);
++    assert_eq!(
++        gone.details.as_ref().expect("details")["physical_delivery_started"],
++        false
++    );
++}
+```
+
+**File**: `crates/linux/src/system/focus/key_dispatch_seam_tests.rs` (modified, +94/-131)
+```diff
+@@ -6,11 +6,13 @@ use std::process::{Child, Command, Stdio};
+ use agent_desktop_core::{
+     Deadline, DeliverySemantics, ErrorCode, InteractionLease, InteractionPolicy, ProcessIdentity,
+ };
++use zbus::Connection;
++use zbus::connection::Builder;
+ 
+ use super::*;
+-use crate::system::focus::focus_window::seam_world::{Initial, Spec, TITLE, app, with_frame};
++use crate::system::focus::focus_window::seam_world::{Initial, Spec, TITLE, app};
+ use crate::system::process::process_facts;
+-use crate::system::test_support::wayland_wire::serve_toplevels;
++use crate::system::test_support::wayland_wire::{first_round, serve_toplevels};
+ use crate::tree::test_support::atspi_seam::{AtspiSeam, Scene, drive};
+ use crate::tree::test_support::scripted_tree::{ScriptedApp, ScriptedNode};
+ use crate::tree::vocabulary::states::{ACTIVE, SHOWING, VISIBLE};
+@@ -20,18 +22,18 @@ const COMPOSITOR: &str = "wayland-0";
+ const SOCKET_VAR: &str = "AD_TOPLEVEL_SOCKET";
+ const HANDLES_VAR: &str = "AD_TOPLEVEL_HANDLES";
+ 
+-fn display() -> Route {
++pub(super) fn display() -> Route {
+     Route::X11(std::env::var("DISPLAY").expect("the seam sets the display"))
+ }
+ 
+-fn process_of(scene: &Scene) -> ProcessIdentity {
++pub(super) fn process_of(scene: &Scene) -> ProcessIdentity {
+     ProcessIdentity::new(
+         scene.pid,
+         process_facts::read(scene.pid).expect("readable").instance,
+     )
+ }
+ 
+-fn gate(
++pub(super) fn gate(
+     scene: &Scene,
+     route: &Route,
+     window: &WindowInfo,
+@@ -41,39 +43,35 @@ fn gate(
+     let process = process_of(scene);
+     let keys = KeyTxn { bus: &scene.bus };
+     require_process(&process)?;
+-    let policy = InteractionPolicy::headed();
+-    require_active(
+-        &keys,
+-        route,
+-        &process,
+-        exact.then_some(window),
+-        policy,
+-        deadline,
+-    )
++    require_active(&keys, route, &process, exact.then_some(window), deadline)
+ }
+ 
+ /// The gate of an app-scoped press on a session that cannot activate a window:
+ /// only the compositor's record can name the receiving window.
+-fn wayland_gate(scene: &Scene, policy: InteractionPolicy) -> Result<(), AdapterError> {
++fn wayland_gate(scene: &Scene) -> Result<(), AdapterError> {
+     let deadline = Deadline::after(10_000).expect("a deadline");
+     let process = process_of(scene);
+     let keys = KeyTxn { bus: &scene.bus };
+     require_process(&process)?;
+-    require_active(
+-        &keys,
+-        &Route::MutterRemoteDesktop,
+-        &process,
+-        None,
+-        policy,
+-        deadline,
+-    )
++    require_active(&keys, &Route::MutterRemoteDesktop, &process, None, deadline)
+ }
+ 
+ /// A compositor of its own process. The display socket's listeners are the
+ /// process the listing drops as the session owner, so a compositor bound in the
+ /// process that serves the scripted application would leave no window at all.
+ struct Compositor {
+     child: Child,
++    _shell: Option<Connection>,
++}
++
++struct Shell;
++
++#[zbus::interface(name = "org.gnome.Shell")]
++impl Shell {
++    #[zbus(property)]
++    fn overview_active(&self) -> bool {
++        false
++    }
+ }
+ 
+ impl Drop for Compositor {
+@@ -112,11 +110,32 @@ fn wayland(
+             }
+             std::thread::sleep(std::time::Duration::from_millis(5));
+         }
++        let shell = handles
++            .as_ref()
++            .filter(|handles| handles.is_empty())
++            .map(|_| {
++                zbus::block_on(
++                    Builder::address(seam.session_address())
++                        .expect("the shell address parses")
++                        .name("org.gnome.Shell")
++                        .expect("the shell name is valid")
++                        .serve_at("/org/gnome/Shell", Shell)
++                        .expect("the shell interface registers")
++                        .build(),
++                )
++                .expect("the shell serves the session bus")
++            });
+         let env = vec![
+             ("WAYLAND_DISPLAY".to_owned(), COMPOSITOR.to_owned()),
+             ("DISPLAY".to_owned(), String::new()),
+         ];
+-        (Compositor { child }, env)
++        (
++            Compositor {
++                child,
++                _shell: shell,
++            },
++            env,
++        )
+     }
+ }
+ 
+@@ -147,7 +166,11 @@ fn scripted_compositor_on_demand() {
+         if peeked <= 0 {
+             continue;
+         }
+-        serve_toplevels(&mut stream, handles);
++        if handles.is_empty() {
++            first_round(&mut stream, &[]);
++        } else {
++            serve_toplevels(&mut stream, handles);
++        }
+         let mut sink = [0u8; 64];
+         while matches!(stream.read(&mut sink), Ok(read) if read > 0) {}
+     }
+@@ -157,7 +180,6 @@ fn run_wayland(
+     test: &str,
+     spec: Spec,
+     handles: Option<&[(&str, bool)]>,
+-    policy: InteractionPolicy,
+     check: impl FnOnce(Result<(), AdapterError>),
+ ) {
+     let mut apps = vec![app(&spec)];
+@@ -173,7 +195,7 @@ fn run_wayland(
+         &apps,
+         way
+```
+
+**File**: `docs/json-output.md` (modified, +1/-1)
+```diff
+@@ -216,7 +216,7 @@ When a ref action returns `delivery_uncertain` with a post-action wait selector,
+ - Linux: a table cell reports its text as `value`. An editable cell that holds a number through the platform's value interface lists `SetValue` and takes a number; text is refused with `INVALID_ARGS` before anything is sent, because it has no background route. A selectable table cell whose table can select it lists `Click` and `Select`. A cell carries no grid position: a position names another cell once rows move, so it is never part of a ref's identity.
+ - Windows: a grid cell whose role already earns it a ref lists `Click` when a selectable row inside a grid or list holds it; the click selects that row and reads the selection back. The action never creates a ref. A ref action reads only the properties that identify an element, so it costs less than a snapshot of the same window. A cell carries no grid position.
+ - A click, double click, right click, triple click or select carries `data.effect` when the platform can read an effect witness around it: `observed`, `not_observed` or `indeterminate`, with `details.witness_diff` listing the changes (`target_gone`, `window_closed`, `target_selected`, `surface_opened`, `focus_into_target` are strong; `target_value`, `focus_moved_in_window`, `focused_value`, `window_title`, `window_content`, `window_count` are weak, because the application can change them by itself; a click on a checkbox or radio button changes only its value, so verify a toggle with `check`, `uncheck` or `toggle`, which read the state back). A strong change makes a delivered result `delivered_verified`; weak changes alone change no disposition. After a `delivery_uncertain` error the witness is read once too; a strong change returns success with `delivered_verified`, `data.effect` `observed`, and the platform's error under `details.platform_report`, while any other verdict keeps the error and sets `error.details.effect`. The witness never waits: an effect that lands later is for the caller to wait for. A delivered result never becomes `not_delivered`. `not_observed` beside a delivered disposition is not proof that nothing happened.
+-- On a Wayland desktop, `press --window-id` is refused with `details.check` `window_active` and `details.cause` `exact_window_focus_unconfirmed`, `disposition.delivery` `not_delivered`, and `physical_delivery_started` false. Input that cannot be recorded for release (no `XDG_RUNTIME_DIR`) is refused with `details.cause` `held_input_unrecorded`; a headed `type` or `press` on an element checks this, and that the X11 display is a local socket, before the window is activated or the element is asked for the focus, and `press --app` or `--window-id` checks it before the first key. A refusal after a focus write sends no key and carries `details.focus_outcome` `uncertain`: `delivery_uncertain` when the `GrabFocus` reply was lost, `delivered_unverified` after an answered `GrabFocus` or a click into the field; `physical_delivery_started` is true only when that click was sent. A `GrabFocus` the toolkit rejects is no focus write.
++- On a Wayland desktop, a headless `press --app` or `press --window-id` is refused with `details.cause` `wayland_session`, `disposition.delivery` `not_delivered`, and `physical_delivery_started` false. A headed scoped press requires compositor proof that the target window is active. Input that cannot be recorded for release (no `XDG_RUNTIME_DIR`) is refused with `details.cause` `held_input_unrecorded`; a headed `type` or `press` on an element checks this, and that the X11 display is a local socket, before the window is activated or the element is asked for the focus, and `press --app` or `--window-id` checks it before the first key. A refusal after a focus write sends no key and carries `details.focus_outcome` `uncertain`: `delivery_uncertain` when the `GrabFocus` reply was lost, `delivered_unverified` after an answered `GrabFocus` or a click into the field; `physical_delivery_started` is true only when that click was sent. A `GrabFocus` the toolkit rejects is no focus write.
+ - `press escape` with `--app` or `--window-id`, refused because the target does not hold the keyboard (`details.check` `window_active`, `exact_window_focus` or `process_focus`), closes the open menu, drop-down or popup of the target through the platform's own close action when there is one, and returns that result, or that attempt's own error, which says whether it may have landed; the refusal stands only when no such surface is open or the platform has no close route.
+ 
+ `launch`, `open-system-surface`, `focus-window`, `dismiss-notification` and `dismiss-all-notifications` now carry `data.disposition` on success, and an incomplete-locator `TIMEOUT` names its cause. Every key is additive; every other key keeps its value. A `launch` payload written before the field existed has no `disposition`; readers must treat its absence as `unknown`, not as a delivery claim.
+```
+
+---
+
+### Incident Patch 3: `8b0f3749` (2026-12-11)
+**Commit Message**: fix(mcp): serve headed-only tools only when a call can run headed (#927)
+
+Without `--headed` at startup, `desktop_clipboard_set`, `hover`, `drag`
+and the other pointer and clipboard tools were listed but always failed
+with POLICY_DENIED, and no argument could change that. With `--headed`
+on Wayland, `desktop_click` then failed instead.
+
+command_policy now names the eight commands the core gates refuse
+without --headed. A plain server does not list them. `mcp
+--allow-headed` lists them and gives every mutating tool a `headed`
+argument, so one call can run headed while the rest keep semantic
+delivery. `mcp --headed` keeps its meaning of every call headed.
+
+Fixes #823
+
+Co-authored-by: AshY <[REDACTED_EMAIL]>
+
+**File**: `apps/docs/content/docs/guides/mcp.mdx` (modified, +10/-3)
+```diff
+@@ -43,7 +43,14 @@ Add `--read-only` to serve only the commands that can change nothing:
+ agent-desktop mcp --read-only
+ ```
+ 
+-The server lists `snapshot`, `find`, `get`, `is`, `wait`, `status`, `version`, `permissions`, `screenshot`, `clipboard-get`, `skills`, the `list-*` commands, `session list`, `trace show`, `sandbox list` and `sandbox status`. Every other tool is absent from `tools/list`, and calling one returns an unknown tool error. A listed tool still refuses a call that would change something, such as `desktop_screenshot` with `output_path`, `desktop_clipboard_get` with `out` or `desktop_permissions` with `request`. Read-only stops changes, not observation: `desktop_snapshot` still reads whatever the accessibility tree exposes.
++The server lists `snapshot`, `find`, `get`, `is`, `wait`, `status`, `version`, `permissions`, `screenshot`, `clipboard-get`, `skills`, the `list-*` commands, `session list`, `trace show`, `sandbox list` and `sandbox status`. Every other tool is absent from `tools/list`, and calling one returns an unknown tool error. A listed tool still refuses a call that would change something, such as `desktop_screenshot` with `output_path`, `desktop_clipboard_get` with `out` or `desktop_permissions` with `request` or `guide`. Read-only stops changes, not observation: `desktop_snapshot` still reads whatever the accessibility tree exposes.
++
++## Run headed per call
++
++Commands that move the pointer, write the clipboard or require focus, such as `clipboard-set`, `hover`, `focus-window` and notification mutations, are refused without headed delivery. A plain `agent-desktop mcp` does not list them. Choose how to serve them:
++
++- `agent-desktop mcp --allow-headed` lists them, and mutating tools take `headed: true` for one call, except `desktop_sandbox_exec`, whose guest takes its own flags. Other calls stay headless, so `desktop_click` keeps its semantic delivery, including on Wayland.
++- `agent-desktop mcp --headed` runs every call headed. On Wayland this makes `desktop_click` fail, because the compositor refuses physical pointer input.
+ 
+ ## Apply global flags once
+ 
+@@ -55,7 +62,7 @@ agent-desktop mcp --session s1 --headed
+ 
+ `AGENT_DESKTOP_SESSION`, `AGENT_DESKTOP_AGENT_ID` and `AGENT_DESKTOP_HOME` in the server's environment apply the same way.
+ 
+-A tool cannot pass a global flag. Commands that need a session, such as `trace` and `cursor-overlay`, act in the session the server holds. A server started with `--session` or `AGENT_DESKTOP_SESSION` holds that session and never changes it. Any other server holds the session its last successful `desktop_session_start` created, and drops it when `desktop_session_end` ends that session or when the server exits, which also ends it. Headed-only commands need `mcp --headed`, and `--wait-for` is not available per call.
++A tool cannot pass a global flag. Commands that need a session, such as `trace` and `cursor-overlay`, act in the session the server holds. A server started with `--session` or `AGENT_DESKTOP_SESSION` holds that session and never changes it. Any other server holds the session its last successful `desktop_session_start` created, and drops it when `desktop_session_end` ends that session or when the server exits, which also ends it. `--wait-for` is not available per call. See [Run headed per call](#run-headed-per-call) for `--headed`.
+ 
+ ## Read results
+ 
+@@ -71,7 +78,7 @@ Call `desktop_skills_get` with `{ "name": "desktop" }` for the observe-act loop
+ 
+ ## Security
+ 
+-The server adds nothing the CLI cannot already do. Tool arguments become CLI arguments without a shell. A value is always passed as a value, never as a flag. A tool cannot set global flags such as `--session` or `--headed`; only the server's own command line can.
++The server adds nothing the CLI cannot already do. Tool arguments become CLI arguments without a shell. A value is always passed as a value, never as a flag. A tool cannot set global flags such as `--session`; only a server started with `--allow-headed` lets a call request `--headed`.
+ 
+ A tool still has the CLI's full reach: it can operate any app the accessibility tree exposes, and `desktop_launch` starts any program on `PATH` with any arguments. Treat the server like a shell for the signed-in user. Keep your client's confirmation on for actions, and remember that text read from the screen is untrusted input to the model.
+ 
+```
+
+**File**: `src/Cargo.toml` (modified, +4/-0)
+```diff
+@@ -58,6 +58,10 @@ path = "tests/cli_stdin.rs"
+ name = "mcp_process"
+ path = "tests/mcp_process.rs"
+ 
++[[test]]
++name = "mcp_policy_process"
++path = "tests/mcp_policy_process.rs"
++
+ [[test]]
+ name = "command_host_absent"
+ path = "tests/command_host_absent.rs"
+```
+
+**File**: `src/command_policy/mod.rs` (modified, +1/-1)
+```diff
+@@ -6,7 +6,7 @@ use crate::cli::Commands;
+ 
+ mod tool_policy;
+ 
+-pub(crate) use tool_policy::{CommandAccess, command_access};
++pub(crate) use tool_policy::{CommandAccess, command_access, needs_headed};
+ 
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub(crate) enum PermissionNeed {
+```
+
+**File**: `src/command_policy/tool_policy.rs` (modified, +20/-0)
+```diff
+@@ -27,3 +27,23 @@ pub(crate) fn command_access(path: &[String]) -> CommandAccess {
+         _ => CommandAccess::Mutating,
+     }
+ }
++
++/// Whether the core gates refuse every valid invocation without headed policy.
++pub(crate) fn needs_headed(path: &[String]) -> bool {
++    let words = path.iter().map(String::as_str).collect::<Vec<_>>();
++    matches!(
++        words.as_slice(),
++        ["double-click"
++            | "triple-click"
++            | "hover"
++            | "drag"
++            | "mouse-move"
++            | "mouse-wheel"
++            | "clipboard-set"
++            | "clipboard-clear"
++            | "focus-window"
++            | "dismiss-notification"
++            | "dismiss-all-notifications"
++            | "notification-action"]
++    )
++}
+```
+
+**File**: `src/mcp/admission_tests.rs` (modified, +123/-13)
+```diff
+@@ -1,6 +1,10 @@
+ use super::tests::sample;
+ use super::*;
+ 
++fn served(admission: Admission) -> Vec<Tool> {
++    admitted(admission)
++}
++
+ fn minimal_call(tool: &Tool) -> Map<String, Value> {
+     let definition = tool.definition();
+     let properties = &definition["inputSchema"]["properties"];
+@@ -37,10 +41,13 @@ fn each_access_rule_agrees_with_what_the_parsed_command_says() {
  
  #[test]
- fn canonical_json_roundtrips() {
-@@ -96,3 +103,142 @@ fn merged_reports_verified_for_partial_batch_with_unsent_failures() {
-         "a re-run captures a fresh listing and can dismiss new arrivals"
-     );
+ fn a_read_only_server_serves_the_commands_that_can_change_nothing() {
+-    let names = admitted(true)
+-        .into_iter()
+-        .map(|tool| tool.name)
+-        .collect::<Vec<_>>();
++    let names = served(Admission {
++        read_only: true,
++        ..Default::default()
++    })
++    .into_iter()
++    .map(|tool| tool.name)
++    .collect::<Vec<_>>();
+     for served in [
+         "desktop_snapshot",
+         "desktop_wait",
+@@ -63,24 +70,127 @@ fn a_read_only_server_serves_the_commands_that_can_change_nothing() {
+     ] {
+         assert!(!names.iter().any(|name| name == changing), "{changing}");
+     }
+-    assert!(admitted(false).len() > names.len());
++    assert!(served(Admission::default()).len() > names.len());
+ }
+ 
+ #[test]
+ fn a_call_mutates_when_an_argument_makes_its_command_mutating() {
+-    let screenshot = admitted(true)
+-        .into_iter()
+-        .find(|tool| tool.name == "desktop_screenshot")
+-        .expect("served");
++    let screenshot = served(Admission {
++        read_only: true,
++        ..Default::default()
++    })
++    .into_iter()
++    .find(|tool| tool.name == "desktop_screenshot")
++    .expect("served");
+     let path = Map::from_iter([("output_path".to_string(), Value::from("/tmp/x.png"))]);
+     assert!(screenshot.mutates(&path));
+     assert!(!screenshot.mutates(&Map::new()));
+ 
+-    let permissions = admitted(true)
+-        .into_iter()
+-        .find(|tool| tool.name == "desktop_permissions")
+-        .expect("served");
++    let permissions = served(Admission {
++        read_only: true,
++        ..Default::default()
++    })
++    .into_iter()
++    .find(|tool| tool.name == "desktop_permissions")
++    .expect("served");
+     assert!(!permissions.mutates(&Map::new()));
+     assert!(!permissions.mutates(&Map::from_iter([("guide".into(), false.into())])));
+     assert!(permissions.mutates(&Map::from_iter([("guide".into(), true.into())])));
  }
 +
-+#[test]
-+fn at_least_orders_the_whole_lattice_and_never_lowers_a_disposition() {
-+    let lattice = [
-+        DeliverySemantics::unknown(),
-+        DeliverySemantics::not_delivered(),
-+        DeliverySemantics::uncertain(),
-+        DeliverySemantics::delivered_unverified(),
-+        DeliverySemantics::delivered_verified(),
-+    ];
++fn headed(mode: HeadedMode) -> Vec<Tool> {
++    admitted(Admission {
++        headed: mode,
++        ..Default::default()
++    })
++}
 +
-+    for (position, disposition) in lattice.iter().enumerate() {
-+        for (floor_position, floor) in lattice.iter().enumerate() {
-+            assert_eq!(
-+                disposition.at_least(*floor),
-+                lattice[position.max(floor_position)],
-+                "{disposition:?} raised to {floor:?}"
-+            );
-+        }
++fn headed_argument(tools: &[Tool], name: &str) -> Option<Value> {
++    let tool = tools.iter().find(|tool| tool.name == name)?;
++    Some(tool.definition()["inputSchema"]["properties"]["headed"].clone())
++}
++
++#[test]
++fn a_server_that_cannot_run_headed_serves_no_tool_that_needs_it() {
++    let tools = headed(HeadedMode::Off);
++    for tool in &tools {
++        assert!(!needs_headed(&tool.path), "{} is served", tool.name);
 +    }
++    for name in [
++        "desktop_focus_window",
++        "desktop_dismiss_notification",
++        "desktop_dismiss_all_notifications",
++        "desktop_notification_action",
++    ] {
++        assert!(!tools.iter().any(|tool| tool.name == name), "{name}");
++        assert!(
++            headed(HeadedMode::PerCall)
++                .iter()
++                .any(|tool| tool.name == name),
++            "{name}"
++        );
++    }
++    assert!(tools.iter().any(|tool| tool.name == "desktop_click"));
++    assert!(headed_argument(&tools, "desktop_click").is_some_and(|argument| argument.is_null()));
 +}
 +
 +#[test]
-+fn a_completed_mutation_stays_unsafe_to_retry_when_cleanup_fails() {
-+    let error = DeliverySemantics::merge_session_cleanup(
-+        Ok::<_, AdapterError>("dismissed"),
-+        Err(focus_restoration_failure()),
-+        |_| DeliverySemantics::delivered_verified(),
-+    )
-+    .expect_err("the cleanup failure is still reported");
-+
-+    assert_eq!(error.code, ErrorCode::Timeout);
-+    assert_eq!(error.disposition, DeliverySemantics::delivered_verified());
-+
-+    let payload = ErrorPayload::from_app_error(&AppError::Adapter(error));
-+    assert_eq!(payload.disposition.retry(), RetryDisposition::Unsafe);
++fn a_per_call_server_gives_every_mutating_tool_a_headed_argument() {
++    let tools = headed(HeadedMode::PerCall);
++    for tool in &tools {
++        let argument = headed_argument(&tools, &tool.name).expect("served");
++        let mutating = command_access(&tool.path) == CommandAccess::Mutating
++            && tool.name != "desktop_sandbox_exec";
++        assert_eq!(argument["type"] == "boolean", mutating, "{}", tool.name);
++    }
++    for name in [
++        "desktop_clipboard_set",
++        "desktop_clipboard_clear",
++        "desktop_hover",
++    ] {
++        assert!(
++            headed_argument(&tools, name).is_some_and(|argument| argument["type"] == "boolean")
++        );
++    }
++    let clipboard = tools
++        .iter()
++        .find(|tool| tool.name == "desktop_clipboard_set")
++        .expect("served");
++    let call = |headed: Value| {
++        Map::from_iter([
++            ("text".to_string(), Value::from("a")),
++            ("headed".to_string(), headed),
++        ])
++    };
 +    assert!(
-+        payload.recovery.is_none(),
-+        "a completed mutation must not advertise a safe retry"
++        clipboard
++            .argv(&call(Value::Bool(true)))
++            .expect("argv")
++            .contains(&"--headed".to_string())
 +    );
-+    let suggestion = payload.suggestion.as_deref().unwrap_or_default();
 +    assert!(
-+        !suggestion.to_lowercase().contains("retry"),
-+        "the teardown suggestion must not offer a retry: {suggestion}"
++        !clipboard
++            .argv(&call(Value::Bool(false)))
++            .expect("argv")
++            .contains(&"--headed".to_string())
 +    );
 +    assert!(
-+        suggestion.contains("Inspect the current desktop state"),
-+        "the teardown suggestion must name what to inspect: {suggestion}"
++        clipboard
++            .argv(&call(Value::from("yes")))
++            .expect_err("not a boolean")
++            .contains("boolean")
 +    );
 +}
 +
-+#[test]
-+fn a_completed_read_stays_safe_to_retry_when_cleanup_fails() {
-+    let error = DeliverySemantics::merge_session_cleanup(
-+        Ok::<_, AdapterError>(vec!["notification"]),
-+        Err(focus_restoration_failure()),
-+        |_| DeliverySemantics::not_delivered(),
-+    )
-+    .expect_err("the cleanup failure is still reported");
-+
-+    assert_eq!(error.disposition, DeliverySemantics::not_delivered());
-+    assert_eq!(error.disposition.retry(), RetryDisposition::Safe);
-+    assert_eq!(
-+        error.suggestion.as_deref(),
-+        Some("Refresh the target and retry"),
-+        "a retry-safe read keeps its own teardown advice"
-+    );
-+}
-+
-+#[test]
-+fn the_floor_rises_from_the_completed_value_and_never_lowers_cleanup_evidence() {
-+    let error = DeliverySemantics::merge_session_cleanup(
-+        Ok::<_, AdapterError>((0_usize, 2_usize)),
-+        Err(focus_restoration_failure()),
-+        |(dismissed, failures)| {
-+            if *failures > 0 {
-+                DeliverySemantics::delivered_unverified()
-+            } else if *dismissed > 0 {
-+                DeliverySemantics::delivered_verified()
-+            } else {
-+                DeliverySemantics::not_delivered()
-+            }
-+        },
-+    )
-+    .expect_err("the cleanup failure is still reported");
-+
-+    assert_eq!(error.disposition, DeliverySemantics::delivered_unverified());
-+
-+    let already_stronger =
-+        DeliverySemantics::merge_session_cleanup(
-+            Ok::<_, AdapterError>("listed"),
-+            Err(focus_restoration_failure()
-+                .with_disposition(DeliverySemantics::delivered_unverified())),
-+            |_| DeliverySemantics::not_delivered(),
-+        )
-+        .expect_err("the cleanup failure is still reported");
-+
-+    assert_eq!(
-+        already_stronger.disposition,
-+        DeliverySemantics::delivered_unverified()
-+    );
-+    assert!(
-+        !already_stronger
-+            .suggestion
-+            .as_deref()
-+            .unwrap_or_default()
-+            .to_lowercase()
-+            .contains("retry"),
-+        "cleanup evidence that is already retry-unsafe also loses its retry advice"
-+    );
-+}
-+
-+#[test]
-+fn merge_session_cleanup_reports_the_operations_own_error_unchanged() {
-+    let operation = AdapterError::new(ErrorCode::ElementNotFound, "operation failed");
-+    let cleanup = focus_restoration_failure();
-+
-+    let with_clean_shutdown =
-+        DeliverySemantics::merge_session_cleanup::<()>(Err(operation), Ok(()), |_| {
-+            DeliverySemantics::delivered_verified()
-+        })
-+        .expect_e
++#[
 ```
 
-**File**: `crates/macos/src/notifications/actions.rs` (modified, +11/-5)
+**File**: `src/mcp/catalog.rs` (modified, +58/-6)
 ```diff
-@@ -1,6 +1,6 @@
- use agent_desktop_core::{
--    ActionResult, AdapterError, Deadline, ErrorCode, InteractionPolicy, NotificationFilter,
--    NotificationIdentity, NotificationInfo, verify_notification_identity,
-+    ActionResult, AdapterError, Deadline, DeliverySemantics, ErrorCode, InteractionPolicy,
-+    NotificationFilter, NotificationIdentity, NotificationInfo, verify_notification_identity,
- };
+@@ -5,7 +5,7 @@ use serde_json::{Map, Value, json};
+ use std::any::TypeId;
  
- use crate::actions::DeliveryTracker;
-@@ -21,7 +21,7 @@ pub fn dismiss_notification(
-     require_foreground_policy(policy)?;
-     let session = NcSession::open(policy, deadline)?;
-     let result = dismiss_impl(index, app_filter, identity, policy, session.pid(), deadline);
--    close_session(session, result)
-+    close_session(session, result, |_| DeliverySemantics::delivered_verified())
+ use crate::cli::Cli;
+-use crate::command_policy::{CommandAccess, command_access};
++use crate::command_policy::{CommandAccess, command_access, needs_headed};
+ 
+ const TOOL_PREFIX: &str = "desktop";
+ const CLAP_HELP_SUBCOMMAND: &str = "help";
+@@ -23,11 +23,31 @@ pub(crate) enum Output {
+     Passthrough,
  }
  
- pub fn dismiss_all(
-@@ -32,7 +32,11 @@ pub fn dismiss_all(
-     require_foreground_policy(policy)?;
-     let session = NcSession::open(policy, deadline)?;
-     let result = dismiss_all_impl(app_filter, policy, session.pid(), deadline);
--    close_session(session, result)
-+    close_session(session, result, |(dismissed, failures)| {
-+        let floors: Vec<DeliverySemantics> =
-+            failures.iter().map(|failure| failure.disposition).collect();
-+        DeliverySemantics::merged(dismissed.len(), &floors)
-+    })
++/// How the server was started with respect to `--headed`, which decides what a tool call may ask for.
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub(crate) enum HeadedMode {
++    /// Every call runs headless, and a tool that needs headed is not served.
++    #[default]
++    Off,
++    /// Every call runs headless unless it passes `headed: true`.
++    PerCall,
++    /// Every call runs headed, as `mcp --headed` starts it.
++    Always,
++}
++
++/// What a server started with these flags serves.
++#[derive(Clone, Copy, Debug, Default)]
++pub(crate) struct Admission {
++    pub read_only: bool,
++    pub headed: HeadedMode,
++}
++
+ /// One leaf CLI command exposed as an MCP tool.
+ pub(crate) struct Tool {
+     pub name: String,
+     pub path: Vec<String>,
+     pub output: Output,
++    per_call_headed: bool,
+     command: Command,
  }
  
- pub fn notification_action(
-@@ -45,7 +49,9 @@ pub fn notification_action(
-     require_foreground_policy(policy)?;
-     let session = NcSession::open(policy, deadline)?;
-     let result = action_impl(index, identity, action_name, session.pid(), deadline);
--    close_session(session, result)
-+    close_session(session, result, |result: &ActionResult| {
-+        result.disposition()
-+    })
+@@ -42,11 +62,22 @@ pub(crate) fn tools() -> Vec<Tool> {
+     found
  }
  
- #[cfg(target_os = "macos")]
-```
-
-**File**: `crates/macos/src/notifications/list.rs` (modified, +3/-2)
-```diff
-@@ -1,5 +1,6 @@
- use agent_desktop_core::{
--    AdapterError, Deadline, InteractionPolicy, NotificationFilter, NotificationInfo,
-+    AdapterError, Deadline, DeliverySemantics, InteractionPolicy, NotificationFilter,
-+    NotificationInfo,
- };
- 
- use super::nc_session::{NcSession, close_session};
-@@ -11,7 +12,7 @@ pub fn list_notifications(
- ) -> Result<Vec<NotificationInfo>, AdapterError> {
-     let session = NcSession::open(policy, deadline)?;
-     let result = list_from_nc(filter, session.pid(), deadline);
--    close_session(session, result)
-+    close_session(session, result, |_| DeliverySemantics::not_delivered())
+-/// The tools a server serves. A read-only server serves only the commands that can change nothing, as
+-/// `command_policy` classifies them; `Tool::mutates` then refuses the calls that would.
+-pub(crate) fn admitted(read_only: bool) -> Vec<Tool> {
++/// The tools `admission` serves, so that each listed tool has a way to succeed. A read-only server serves only
++/// the commands that can change nothing, as `command_policy` classifies them; `Tool::mutates` then refuses the
++/// calls that would. A server that cannot run headed drops the commands that fail without it. A server that lets
++/// a call choose headed gives mutating envelope tools a `headed` argument.
++pub(crate) fn admitted(admission: Admission) -> Vec<Tool> {
+     let mut found = tools();
+-    found.retain(|tool| !read_only || command_access(&tool.path) == CommandAccess::ReadOnly);
++    found.retain(|tool| {
++        let access = command_access(&tool.path);
++        (!admission.read_only || access == CommandAccess::ReadOnly)
++            && (admission.headed != HeadedMode::Off || !needs_headed(&tool.path))
++    });
++    for tool in &mut found {
++        tool.per_call_headed = admission.headed == HeadedMode::PerCall
++            && command_access(&tool.path) == CommandAccess::Mutating
++            && tool.output != Output::Passthrough;
++    }
+     found
  }
  
- #[cfg(target_os = "macos")]
-```
-
-**File**: `crates/macos/src/notifications/nc_session.rs` (modified, +8/-18)
-```diff
-@@ -1,27 +1,15 @@
--use agent_desktop_core::{AdapterError, Deadline, InteractionPolicy, KeyCombo, ProcessIdentity};
-+use agent_desktop_core::{
-+    AdapterError, Deadline, DeliverySemantics, InteractionPolicy, KeyCombo, ProcessIdentity,
-+};
- 
- const CLEANUP_TIMEOUT_MS: u64 = 2_000;
- 
- pub(crate) fn close_session<T>(
-     session: NcSession,
-     result: Result<T, AdapterError>,
-+    delivered_floor: impl FnOnce(&T) -> DeliverySemantics,
- ) -> Result<T, AdapterError> {
--    merge_session_result(result, session.close())
--}
--
--fn merge_session_result<T>(
--    result: Result<T, AdapterError>,
--    cleanup: Result<(), AdapterError>,
--) -> Result<T, AdapterError> {
--    match (result, cleanup) {
--        (Ok(value), Ok(())) => Ok(value),
--        (Ok(_), Err(close_err)) => Err(close_err),
--        (Err(err), Ok(())) => Err(err),
--        (Err(err), Err(close_err)) => {
--            tracing::warn!(error = %close_err, "notification center cleanup also failed after the operation failed");
--            Err(err)
--        }
--    }
-+    DeliverySemantics::merge_session_cleanup(result, session.close(), delivered_floor)
- }
- 
- pub(crate) struct NcSession {
-@@ -100,7 +88,9 @@ impl NcSession {
-             }
-             Err(error) => {
-                 let cleanup = session.cleanup_with(ops.close, ops.reactivate);
--                merge_session_result(Err(error), cleanup)
-+                DeliverySemantics::merge_session_cleanup(Err(error), cleanup, |_: &Self| {
-+                    DeliverySemantics::unknown()
-+                })
+@@ -72,6 +103,7 @@ fn collect(command: &Command, mut path: Vec<String>, found: &mut Vec<Tool>) {
+     found.push(Tool {
+         name,
+         output: output_for(&path),
++        per_call_headed: false,
+         path,
+         command: command.clone(),
+     });
+@@ -103,6 +135,9 @@ impl Tool {
+                 required.push(Value::from(property_name(arg)));
              }
          }
++        if self.per_call_headed {
++            properties.insert("headed".into(), self.headed_property());
++        }
+         let mut schema =
+             json!({ "type": "object", "properties": properties, "additionalProperties": false });
+         if !required.is_empty() {
+@@ -111,6 +146,14 @@ impl Tool {
+         json!({ "name": self.name, "description": self.description(), "inputSchema": schema })
      }
+ 
++    fn headed_property(&self) -> Value {
++        let description = match needs_headed(&self.path) {
++            true => "Must be true: this command is refused without headed policy",
++            false => "Prefer physical delivery and allow focus and pointer changes for this call",
++        };
++        json!({ "type": "boolean", "description": description })
++    }
++
+     fn sole_required_group_arg(&self, arg: &Arg, exposed: &[&Arg]) -> bool {
+         self.command.get_groups().any(|group| {
+             group.is_required_set()
+@@ -140,6 +183,14 @@ impl Tool {
+         let mut positionals = Vec::new();
+         let mut last_positionals = Vec::new();
+         for (key, value) in arguments.iter().filter(|(_, value)| !value.is_null()) {
++            if key == "headed" && self.per_call_headed {
++                match value {
++                    Value::Bool(true) => argv.push("--headed".to_string()),
++                    Value::Bool(false) => {}
++                    _ => return Err("Argument 'headed' must be a boolean".to_string()),
++                }
++                continue;
++            }
+             let arg = self
+                 .args()
+                 .find(|arg| property_name(arg) == *key)
+@@ -206,7 +257,8 @@ impl Tool {
+     }
+ 
+     fn unknown_argument(&self, key: &str) -> String {
+-        let known = self.args().map(property_name).collect::<Vec<_>>();
++        let mut known = self.args().map(property_name).collect::<Vec<_>>();
++        known.extend(self.per_call_headed.then(|| "headed".to_string()));
+         for
 ```
 
-**File**: `crates/macos/src/notifications/nc_session_tests.rs` (modified, +69/-12)
+**File**: `src/mcp/mod.rs` (modified, +23/-4)
 ```diff
-@@ -1,5 +1,8 @@
--use super::{NcSession, NcSessionOps, merge_session_result};
--use agent_desktop_core::{AdapterError, Deadline, ErrorCode, ProcessIdentity};
-+use super::{NcSession, NcSessionOps};
-+use agent_desktop_core::{
-+    AdapterError, AppError, Deadline, DeliveryDisposition, DeliverySemantics, ErrorCode,
-+    ErrorPayload, NotificationInfo, ProcessIdentity, RetryDisposition,
-+};
- 
- #[test]
- fn closed_notification_center_is_policy_denied_headlessly() {
-@@ -64,22 +67,76 @@ fn cleanup_retries_only_the_failed_step_with_a_fresh_budget() {
- }
- 
- #[test]
--fn operation_failure_wins_when_cleanup_also_fails() {
--    let operation = AdapterError::new(ErrorCode::ElementNotFound, "operation failed");
--    let cleanup = AdapterError::timeout("cleanup failed");
-+fn a_completed_dismissal_stays_retry_unsafe_when_focus_restoration_fails() {
-+    let mut session = NcSession {
-+        pid: 7,
-+        close_pending: false,
-+        previous_app: Some(ProcessIdentity::new(9_u32, "instance")),
-+        cleanup_on_drop: false,
-+    };
-+    let restore_attempts = std::cell::Cell::new(0);
- 
--    let error = merge_session_result::<()>(Err(operation), Err(cleanup)).unwrap_err();
-+    let cleanup = session
-+        .close_with(
-+            |_| Ok(()),
-+            |_, _| {
-+                restore_attempts.set(restore_attempts.get() + 1);
-+                Err(crate::system::focus::map_ax_read_error(
-+                    accessibility_sys::kAXErrorCannotComplete,
-+                    "restore focus to the previous app",
-+                ))
-+            },
+@@ -30,7 +30,8 @@ desktop_skills_get with name \"desktop\" first for the observe-act loop, and wit
+ \"platform\" for what differs on this OS. The skills use CLI syntax: `agent-desktop snapshot \
+ --app Finder` is desktop_snapshot with {\"app\": \"Finder\"}, and the input schema replaces \
+ --help. Global flags (--session, --agent-id, --headed, --wait-for, --trace) are fixed \
+-by how this server was started and cannot be passed per call; desktop_sandbox_exec gets none of \
++by how this server was started and cannot be passed per call, except that a tool with a headed \
++argument takes headed: true; desktop_sandbox_exec gets none of \
+ them, so put the guest command's flags in its args. Refs such as @s8f3k2p9:e1 come from \
+ desktop_snapshot and go stale when the UI changes: on STALE_REF or AMBIGUOUS_TARGET, snapshot \
+ again. Repeat an action only when its disposition.retry is \"safe\".";
+@@ -41,6 +42,12 @@ pub(crate) fn command() -> Command {
+         .about(
+             "Serve every command as an MCP tool over stdio; global flags given here apply to every call",
+         )
++        .arg(
++            clap::Arg::new("allow-headed")
++                .long("allow-headed")
++                .action(ArgAction::SetTrue)
++                .help("Let a call pass headed: true; serve the tools that need headed"),
 +        )
-+        .expect_err("focus restoration fails twice");
- 
--    assert_eq!(error.code, ErrorCode::ElementNotFound);
--}
-+    assert_eq!(
-+        cleanup.suggestion.as_deref(),
-+        Some("Refresh the target and retry"),
-+        "the teardown failure carries the real focus-restoration advice"
-+    );
- 
--#[test]
--fn cleanup_failure_replaces_an_apparent_operation_success() {
--    let cleanup = AdapterError::timeout("cleanup failed");
-+    assert_eq!(
-+        restore_attempts.get(),
-+        2,
-+        "close_with retries the failed cleanup step once"
-+    );
- 
--    let error = merge_session_result(Ok("value"), Err(cleanup)).unwrap_err();
-+    let dismissed = NotificationInfo {
-+        index: 1,
-+        app_name: "Mail".into(),
-+        title: "Hello".into(),
-+        body: None,
-+        actions: Vec::new(),
-+    };
-+    let error = DeliverySemantics::merge_session_cleanup(
-+        Ok::<_, AdapterError>(dismissed),
-+        Err(cleanup),
-+        |_| DeliverySemantics::delivered_verified(),
-+    )
-+    .expect_err("the teardown failure is still reported");
- 
-     assert_eq!(error.code, ErrorCode::Timeout);
-+    assert_eq!(error.disposition.retry(), RetryDisposition::Unsafe);
-+
-+    let payload = ErrorPayload::from_app_error(&AppError::Adapter(error));
-+    assert_eq!(
-+        payload.disposition.delivery(),
-+        DeliveryDisposition::DeliveredVerified
-+    );
-+    assert_eq!(payload.disposition.retry(), RetryDisposition::Unsafe);
-+    assert!(
-+        payload.recovery.is_none(),
-+        "a completed dismissal must not advertise a safe retry"
-+    );
-+    let suggestion = payload.suggestion.as_deref().unwrap_or_default();
-+    assert!(
-+        !suggestion.to_lowercase().contains("retry"),
-+        "the teardown suggestion must not offer a retry: {suggestion}"
-+    );
-+    assert!(
-+        suggestion.contains("Inspect the current desktop state"),
-+        "the teardown suggestion must name what to inspect: {suggestion}"
-+    );
+         .arg(
+             clap::Arg::new("read-only")
+                 .long("read-only")
+@@ -52,10 +59,10 @@ pub(crate) fn command() -> Command {
+ /// Serves MCP over stdin and stdout until stdin closes, then finishes the tool calls already running.
+ /// At most `MAX_CONCURRENT_CALLS` calls run at once, and a message longer than `MAX_MESSAGE_BYTES` is refused unread.
+ pub(crate) fn serve(matches: &ArgMatches) -> ExitCode {
+-    let read_only = matches.get_flag("read-only");
++    let admission = admission(matches);
+     let server = Arc::new(Server {
+-        tools: catalog::admitted(read_only),
+-        read_only,
++        tools: catalog::admitted(admission),
++        read_only: admission.read_only,
+         globals: forwarded_globals(matches),
+         session: bound_session::BoundSession::new(session_pinned(matches)),
+         calls: calls::Calls::default(),
+@@ -285,6 +292,18 @@ fn forwarded_globals(matches: &ArgMatches) -> Vec<String> {
+     globals
  }
  
++fn admission(matches: &ArgMatches) -> catalog::Admission {
++    let headed = match (matches.get_flag("headed"), matches.get_flag("allow-headed")) {
++        (true, _) => catalog::HeadedMode::Always,
++        (false, true) => catalog::HeadedMode::PerCall,
++        (false, false) => catalog::HeadedMode::Off,
++    };
++    catalog::Admission {
++        read_only: matches.get_flag("read-only"),
++        headed,
++    }
++}
++
+ fn session_pinned(matches: &ArgMatches) -> bool {
+     matches.value_source("session") == Some(ValueSource::CommandLine)
+         || std::env::var_os("AGENT_DESKTOP_SESSION").is_some()
+```
+
+**File**: `src/mcp/mod_tests.rs` (modified, +4/-1)
+```diff
+@@ -119,7 +119,10 @@ fn oversized_messages_are_refused_and_the_next_message_still_reads() {
  #[test]
-```
-
-**File**: `crates/windows/src/notifications/actions.rs` (modified, +9/-3)
-```diff
-@@ -35,7 +35,7 @@ pub fn dismiss_notification(
-     require_foreground_policy(policy)?;
-     let session = ActionCenterSession::open(policy, deadline)?;
-     let result = dismiss_impl(index, app_filter, identity, session.hwnd(), deadline);
--    close_session(session, result)
-+    close_session(session, result, |_| DeliverySemantics::delivered_verified())
- }
- 
- /// Clears the center and reports the outcome against the identity set captured
-@@ -54,7 +54,11 @@ pub fn dismiss_all(
-     require_foreground_policy(policy)?;
-     let session = ActionCenterSession::open(policy, deadline)?;
-     let result = super::dismiss_all::dismiss_all_impl(app_filter, session.hwnd(), deadline);
--    close_session(session, result)
-+    close_session(session, result, |(dismissed, failures)| {
-+        let floors: Vec<DeliverySemantics> =
-+            failures.iter().map(|failure| failure.disposition).collect();
-+        DeliverySemantics::merged(dismissed.len(), &floors)
-+    })
- }
- 
- /// Invokes the named action button on the identified notification.
-@@ -73,7 +77,9 @@ pub fn notification_action(
-     require_foreground_policy(policy)?;
-     let session = ActionCenterSession::open(policy, deadline)?;
-     let result = action_impl(index, identity, action_name, session.hwnd(), deadline);
--    close_session(session, result)
-+    close_session(session, result, |result: &ActionResult| {
-+        result.disposition()
-+    })
- }
- 
- /// Removes the entry at `index` with its own dismiss control, then verifies.
-```
-
-**File**: `crates/windows/src/notifications/list.rs` (modified, +3/-2)
-```diff
-@@ -1,5 +1,6 @@
- use agent_desktop_core::{
--    AdapterError, Deadline, InteractionPolicy, NotificationFilter, NotificationInfo,
-+    AdapterError, Deadline, DeliverySemantics, InteractionPolicy, NotificationFilter,
-+    NotificationInfo,
- };
- 
- use super::read::ListEntry;
-@@ -24,7 +25,7 @@ pub(crate) fn list_notifications(
- ) -> Result<Vec<NotificationInfo>, AdapterError> {
-     let session = ActionCenterSession::open(policy, deadline)?;
-     let result = list_from_center(filter, session.hwnd(), deadline);
--    close_session(session, result)
-+    close_session(session, result, |_| DeliverySemantics::not_delivered())
- }
- 
- fn list_from_center(
-```
-
----
-
-### Incident Patch 2: `d55f40dc` (2026-12-10)
-**Commit Message**: fix(e2e-linux): validate session base ancestry and open display lock safely (#879)
-
-**File**: `tests/e2e-linux/README.md` (modified, +8/-6)
-```diff
-@@ -12,7 +12,7 @@ bash tests/e2e-linux/run.sh --tier x11-openbox
- 
- Each run builds (`cargo build --locked --release`) into its own suite's temporary Cargo target, stages both executables in `<suite>/bin/`, and records their SHA256s in adjacent `.sha256` files and in the startup `image:` lines. It then removes the build intermediates. Every leg uses that pinned pair. A staged hash mismatch fails the run, and other worktrees' builds cannot replace either image. An externally supplied `AGENT_DESKTOP_E2E_BIN` (or `AGENT_DESKTOP_E2E_BIN_SRC`) skips the build and freezes that image and its adjacent helper before the interaction lease is taken.
- 
--Omit `--tier` to run all tiers sequentially. Set `AGENT_DESKTOP_E2E_SUITE` to a fresh directory to choose the evidence location. The default is a fresh directory under `$AGENT_DESKTOP_SESSION_BASE` when nonempty, otherwise `$XDG_RUNTIME_DIR/agent-desktop-sessions` when `XDG_RUNTIME_DIR` is nonempty, otherwise `/tmp/agent-desktop-sessions-<uid>` with the numeric user ID. The base is created with mode 0700. The runner starts its own private sessions and takes the interaction lease.
-+Omit `--tier` to run all tiers sequentially. Set `AGENT_DESKTOP_E2E_SUITE` to a fresh directory to choose the evidence location. The default is a fresh directory under `$AGENT_DESKTOP_SESSION_BASE` when nonempty, otherwise `$XDG_RUNTIME_DIR/agent-desktop-sessions` when `XDG_RUNTIME_DIR` is nonempty, otherwise `/tmp/agent-desktop-sessions-<uid>` with the numeric user ID. The base is created with mode 0700 and must be a directory the calling user owns. A base that is a symlink, a non-directory, owned by another user, or that contains a `..` segment is refused, and so is one that is group- or world-writable; an owned base with no group or world write bit, such as 0755, is restricted to 0700. Every directory above the base must be owned by the calling user or by root and free of group and world write permission, except for a root-owned sticky directory such as `/tmp`. The `display.lock` the session wrappers take is opened without truncation and without following links, in the base directory the wrapper just validated. The runner starts its own private sessions and takes the interaction lease.
- 
- Exit codes: `0` every leg passed or asserted its refusal; `1` any other outcome (see Outcomes); `2` the gate refused to start (missing prerequisite, unknown leg, leg not registered for the tier, staging failure, or the interaction lease is already held). Nothing ran on exit 2.
- 
-@@ -155,18 +155,20 @@ At startup the runner prints `suite:` and both `image:` hashes. When a private t
- This bounded check waits for the receipt rather than guessing a PID or sleeping before a signal:
- 
- ```sh
-+set -euo pipefail
- export CARGO_INCREMENTAL=0
--base=${AGENT_DESKTOP_SESSION_BASE:-${XDG_RUNTIME_DIR:+$XDG_RUNTIME_DIR/agent-desktop-sessions}}
--base=${base:-/tmp/agent-desktop-sessions-$(id -u)}
- umask 077
--mkdir -p "$base"
--suite=$(mktemp -d "$base/e2e-cancel.XXXXXX")
-+. tests/e2e-linux/session/session-base.sh
-+base=$(ad_session_base)
-+ad_session_ensure_base "$base" || exit 1
-+suite=$(mktemp -d "$AGENT_DESKTOP_SESSION_BASE/e2e-cancel.XXXXXX")
- AGENT_DESKTOP_E2E_SUITE="$suite" bash tests/e2e-linux/run.sh \
-   --tier x11-mutter --leg ref_actions.right_click >"$suite/run.log" 2>&1 &
- job=$!
- python3 -I tests/e2e-linux/runner/cancel.py "$suite/x11-mutter.ready.json" --wait 600
- signal_rc=$?
--wait "$job"; rc=$?
-+rc=0
-+wait "$job" || rc=$?
- cat "$suite/run.log"
- test "$signal_rc" -eq 0 && test "$rc" -eq 143 || exit 1
- python3 -I tests/e2e-linux/runner/cancel.py "$suite/x11-mutter.ready.json" \
-```
-
-**File**: `tests/e2e-linux/live_gate.py` (modified, +6/-6)
-```diff
-@@ -23,6 +23,7 @@
-     BARE_CASES, CLI_WAYLAND, CURSOR_WAYLAND, EXTERNAL_WAYLAND, HELPER_PARENTS,
-     MUTTER_MODULES, OPENBOX_CASES, PARALLEL_READS, TIERS, WAYLAND_MODULES,
- )
-+from runner import session_base
- 
- RESULT = re.compile(r"^(ok|failed|ignored) (\S+)\s*$", re.MULTILINE)
- ACTIVE = []
-@@ -327,13 +328,12 @@ def main():
-     if args.timeout <= 0:
-         parser.error("--timeout must be positive")
-     os.chdir(ROOT)
--    base = Path(
--        os.environ.get("AGENT_DESKTOP_SESSION_BASE")
--        or (Path(os.environ["XDG_RUNTIME_DIR"]) / "agent-desktop-sessions"
--            if os.environ.get("XDG_RUNTIME_DIR") else Path(f"/tmp/agent-desktop-sessions-{os.getuid()}"))
--    )
-+    base = session_base.resolve()
-     if args.output is None or not (args.merge or args.list):
--        base.mkdir(mode=0o700, parents=True, exist_ok=True)
-+        try:
-+            base = session_base.verified()
-+        except session_base.SessionBaseError as error:
-+            raise SystemExit(f"live-gate: {error}") from error
-     output = (args.output or base / f"live-gate-{time.time_ns()}").resolve()
-     output.mkdir(parents=True, exist_ok=True)
-     manifest_path = output / "manifest.json"
-```
-
-**File**: `tests/e2e-linux/runner/gate.py` (modified, +4/-9)
-```diff
-@@ -5,7 +5,7 @@
- import sys
- from pathlib import Path
- 
--from runner import session
-+from runner import session, session_base
- 
- BASE_TOOLS = (
-     "Xvfb",
-@@ -110,13 +110,8 @@ def check_prerequisites(
-     )
-     if not Path(binary).is_file():
-         missing.append(f"missing release binary: {binary}")
--    session_base = Path(
--        env.get("AGENT_DESKTOP_SESSION_BASE")
--        or (Path(env["XDG_RUNTIME_DIR"]) / "agent-desktop-sessions"
--            if env.get("XDG_RUNTIME_DIR") else Path(f"/tmp/agent-desktop-sessions-{os.getuid()}"))
--    )
-     try:
--        session_base.mkdir(mode=0o700, parents=True, exist_ok=True)
--    except OSError as error:
--        missing.append(f"the session base is not writable: {error}")
-+        session_base.ensure_private(session_base.resolve(env))
-+    except (OSError, session_base.SessionBaseError) as error:
-+        missing.append(f"the session base is not usable: {error}")
-     return missing
-```
-
-**File**: `tests/e2e-linux/runner/main.py` (modified, +7/-7)
-```diff
-@@ -268,7 +268,7 @@ def _run_tier(tier_name: str, legs_for_tier, impls, suite_dir: Path, verify_bina
- def main(argv: list[str]) -> int:
-     args = parse_args(argv)
-     import scenarios
--    from runner import gate, legs, report, session, stage, verdict
-+    from runner import gate, legs, report, session, session_base, stage, verdict
- 
-     tiers = (args.tier,) if args.tier else TIER_CHOICES
-     selected_ids = ({name.strip() for name in args.leg.split(",")} if args.leg
-@@ -315,12 +315,12 @@ def main(argv: list[str]) -> int:
-             return report.exit_code(0, True)
-     os.environ["AGENT_DESKTOP_E2E_BIN"] = str(binary)
- 
--    session_base = Path(
--        env.get("AGENT_DESKTOP_SESSION_BASE")
--        or (Path(env["XDG_RUNTIME_DIR"]) / "agent-desktop-sessions"
--            if env.get("XDG_RUNTIME_DIR") else Path(f"/tmp/agent-desktop-sessions-{os.getuid()}"))
--    )
--    session.sweep_strays(session_base)
-+    try:
-+        base = session_base.verified(env)
-+    except session_base.SessionBaseError as error:
-+        print(f"gate: {error}", file=sys.stderr)
-+        return report.exit_code(0, True)
-+    session.sweep_strays(base)
- 
-     impls = legs.implementations()
-     outcomes = []
-```
-
-**File**: `tests/e2e-linux/runner/prepare.py` (modified, +5/-7)
-```diff
-@@ -9,16 +9,14 @@
- 
- HARNESS = Path(__file__).resolve().parent.parent
- sys.path.insert(0, str(HARNESS))
--from runner import stage
-+from runner import session_base, stage
- 
- 
- def main(argv: list[str]) -> None:
--    base = Path(
--        os.environ.get("AGENT_DESKTOP_SESSION_BASE")
--        or (Path(os.environ["XDG_RUNTIME_DIR"]) / "agent-desktop-sessions"
--            if os.environ.get("XDG_RUNTIME_DIR") else Path(f"/tmp/agent-desktop-sessions-{os.getuid()}"))
--    )
--    base.mkdir(mode=0o700, parents=True, exist_ok=True)
-+    try:
-+        base = session_base.verified()
-+    except session_base.SessionBaseError as error:
-+        raise SystemExit(f"e2e: {error}") from error
-     suite = Path(os.environ.get("AGENT_DESKTOP_E2E_SUITE")
-                  or tempfile.mkdtemp(prefix="e2e-suite-", dir=base)).resolve()
-     suite.mkdir(parents=True, exist_ok=True)
-```
-
-**File**: `tests/e2e-linux/runner/session.py` (modified, +5/-5)
-```diff
-@@ -12,6 +12,7 @@
- from pathlib import Path
- 
- from oracle import proc as process
-+from runner import session_base
- from runner.session_environment import _PAYLOAD, _ENV_KEYS
- HARNESS_ROOT = Path(__file__).resolve().parent.parent
- REPO_ROOT = HARNESS_ROOT.parent.parent
-@@ -335,11 +336,10 @@ def start_tier(name: str, deadline: float):
-     release_file = work_dir / f"{name}.release"
-     for marker in (env_file, Path(f"{env_file}.tmp"), release_file):
-         marker.unlink(missing_ok=True)
--    base = Path(
--        os.environ.get("AGENT_DESKTOP_SESSION_BASE")
--        or (Path(os.environ["XDG_RUNTIME_DIR"]) / "agent-desktop-sessions"
--            if os.environ.get("XDG_RUNTIME_DIR") else Path(f"/tmp/agent-desktop-sessions-{os.getuid()}"))
--    )
-+    try:
-+        base = session_base.verified()
-+    except session_base.SessionBaseError as error:
-+        raise TierUnavailable(f"{name}: the session base is not usable: {error}") from error
-     existing = set(base.glob("rt.*"))
-     child_env = dict(os.environ)
-     child_env.update({
-```
-
-**File**: `tests/e2e-linux/runner/session_base.py` (added, +316/-0)
-```diff
-@@ -0,0 +1,316 @@
-+"""Validates the live-session base directory and holds its display lock."""
-+
-+from __future__ import annotations
-+
-+import errno
-+import fcntl
-+import os
-+import select
-+import stat
-+import sys
-+from pathlib import Path
-+
-+BASE_ENV = "AGENT_DESKTOP_SESSION_BASE"
-+RUNTIME_ENV = "XDG_RUNTIME_DIR"
-+RUNTIME_LEAF = "agent-desktop-sessions"
-+LOCK_NAME = "display.lock"
-+
-+_DIR_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
-+_LOCK_FLAGS = os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW | os.O_CLOEXEC
-+_MAX_LINKS = 16
-+
-+
-+class SessionBaseError(RuntimeError):
-+    """The session base or its display lock cannot be trusted."""
-+
-+
-+class _Missing(Exception):
-+    """A path component does not exist yet."""
-+
-+
-+class _Symlink(Exception):
-+    """A component is a symlink, carrying the facts that decide whether it is followed."""
-+
-+    def __init__(self, name: str, owner: int, target: str) -> None:
-+        super().__init__(name)
-+        self.owner = owner
-+        self.target = target
-+
-+
-+def resolve(env=None) -> Path:
-+    """Returns the configured session base without reading the file system."""
-+    env = os.environ if env is None else env
-+    if env.get(BASE_ENV):
-+        return Path(env[BASE_ENV])
-+    if env.get(RUNTIME_ENV):
-+        return Path(env[RUNTIME_ENV]) / RUNTIME_LEAF
-+    return Path(f"/tmp/{RUNTIME_LEAF}-{os.geteuid()}")
-+
-+
-+def ensure_private(path, *, euid=None) -> Path:
-+    """Creates the base if missing and returns the verified canonical path.
-+
-+    Every ancestor outside the base must be owned by this user or by root and
-+    free of group and world write permission, or be a root-owned sticky
-+    directory such as `/tmp`. The base itself must be a directory this user
-+    owns with no group or world write bit. A symlink is refused as the base and
-+    followed above it only when root owns it.
-+    """
-+    euid = os.geteuid() if euid is None else euid
-+    fd, walked = _open_chain(_segments(Path(path)), euid)
-+    os.close(fd)
-+    return Path("/").joinpath(*walked)
-+
-+
-+def verified(env=None) -> Path:
-+    """Ensures the base, exports the verified canonical path, and returns it."""
-+    base = ensure_private(resolve(env))
-+    os.environ[BASE_ENV] = str(base)
-+    return base
-+
-+
-+def _open_lock_file(base, euid: int) -> int:
-+    base_fd, _ = _open_chain(_segments(Path(base)), euid)
-+    try:
-+        try:
-+            fd = os.open(LOCK_NAME, _LOCK_FLAGS, 0o600, dir_fd=base_fd)
-+        except OSError as error:
-+            raise SessionBaseError(f"cannot open {base}/{LOCK_NAME}: {error}") from error
-+        try:
-+            _require_lock(os.fstat(fd), base, euid)
-+            os.fchmod(fd, 0o600)
-+        except BaseException:
-+            os.close(fd)
-+            raise
-+    finally:
-+        os.close(base_fd)
-+    return fd
-+
-+
-+def main(argv=None) -> int:
-+    """Runs the `ensure-base` and `hold-lock` helpers used by the shell wrappers."""
-+    args = list(sys.argv[1:] if argv is None else argv)
-+    try:
-+        if len(args) == 2 and args[0] == "ensure-base":
-+            print(ensure_private(args[1]))
-+        elif len(args) == 3 and args[0] == "hold-lock":
-+            _hold_lock(args[1], args[2])
-+        else:
-+            print("usage: session_base.py ensure-base PATH | hold-lock BASE READY",
-+                  file=sys.stderr)
-+            return 2
-+    except (OSError, SessionBaseError) as error:
-+        print(f"session-base: {error}", file=sys.stderr)
-+        return 1
-+    return 0
-+
-+
-+def _hold_lock(base: str, ready: str) -> None:
-+    """Takes the display lock unless standard input closes first, then holds it until it closes."""
-+    fd = _open_lock_file(base, os.geteuid())
-+    try:
-+        if not _wait_for_lock(fd):
-+            return
-+        _mark_ready(ready)
-+        _wait_for_parent()
-+    finally:
-+        os.close(fd)
-+
-+
-+def _wait_for_lock(fd: int) -> bool:
-+    while True:
-+        try:
-+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-+            return True
-+        except BlockingIOError:
-+            if _parent_gone():
-+                return False
-+
-+
-+def _parent_gone() -> bool:
-+    if sys.stdin is None:
-+        return True
-+    try:
-+        readable = select.select([sys.stdin], [], [], 0.05)[0]
-+    except (OSError, ValueError):
-+        return True
-+    return bool(readable) and sys.stdin.read(1) == ""
-+
-+
-+def _mark_ready(ready: str) -> None:
-+    temporary = f"{ready}.{os.getpid()}"
-+    try:
-+        with open(temporary, "w", encoding="ascii") as stream:
-+            stream.write("LOCKED\n")
-+            stream.flush()
-+            os.fsync(stream.fileno())
-+        os.replace(temporary, ready)
-+    except OSError as error:
-+        raise SessionBaseError(f"cannot report the lock in {ready}: {error}") from error
-+
-+
-+def _wait_for_parent() -> None:
-+    try:
-+        while sys.stdin.read(4096):
-+            continue
-+    except (OSError, ValueError):
-+        return
-+
-+
-+def _segments(path: Path)
-```
-
-**File**: `tests/e2e-linux/session/private-mutter-shell.sh` (modified, +8/-6)
-```diff
-@@ -21,12 +21,18 @@ set -euo pipefail
- [ "${1:-}" = "--" ] && shift
- [ $# -gt 0 ] || { echo "usage: private-mutter-shell.sh [--] command [args...]" >&2; exit 2; }
- 
-+here=$(cd "$(dirname "$0")" && pwd)
-+# shellcheck source=tests/e2e-linux/session/session-base.sh
-+. "$here/session-base.sh"
-+base=$(ad_session_base)
-+
- log=$AGENT_DESKTOP_PRIVATE_SESSION
- xvfb_pid=
- shell_pid=
- primer_pid=
- 
- stop_all() {
-+  ad_session_unlock
-   if [ -n "$primer_pid" ]; then
-     kill "$primer_pid" 2>/dev/null || true
-     wait "$primer_pid" 2>/dev/null || true
-@@ -43,10 +49,7 @@ stop_all() {
- trap stop_all EXIT
- 
- display=
--base=${AGENT_DESKTOP_SESSION_BASE:-${XDG_RUNTIME_DIR:+$XDG_RUNTIME_DIR/agent-desktop-sessions}}
--base=${base:-/tmp/agent-desktop-sessions-$(id -u)}
--exec 9> "$base/display.lock"
--flock 9
-+ad_session_lock "$base" "$log" || exit 1
- for candidate in $(seq 200 249); do
-   [ -e "/tmp/.X11-unix/X$candidate" ] || [ -e "/tmp/.X$candidate-lock" ] && continue
-   display=":$candidate"
-@@ -62,8 +65,7 @@ for _ in $(seq 1 50); do
- done
- [ -S "/tmp/.X11-unix/X${display#:}" ] || { echo "private-mutter-shell: Xvfb did not start" >&2; exit 1; }
- kill -0 "$xvfb_pid"
--flock -u 9
--exec 9>&-
-+ad_session_unlock
- 
- # The outer wrapper pushed its own display into the activation environment before this
- # display existed, so a bus-activated app (Terminal, Files) would map there instead of
-```
-
----
-
-### Incident Patch 3: `8ed86804` (2026-12-10)
-**Commit Message**: fix(macos): open clipboard helper nonblocking before regular-file checks (#884)
-
-**File**: `crates/macos/src/input/clipboard/clipboard_helper_identity.rs` (modified, +5/-2)
-```diff
-@@ -60,14 +60,17 @@ impl HelperIdentity {
- 
-     /// Opens the helper without following a symlink and proves the open file
-     /// descriptor still matches the verified identity, so a replacement in a
--    /// shared directory cannot redirect the bytes that get staged.
-+    /// shared directory cannot redirect the bytes that get staged. The open is
-+    /// non-blocking so a FIFO substituted for the helper returns immediately
-+    /// instead of waiting for a writer before the regular-file check rejects
-+    /// it; regular-file reads ignore `O_NONBLOCK`.
-     pub(crate) fn open_verified(&self) -> Result<std::fs::File, AdapterError> {
-         let path = CString::new(self.path.as_os_str().as_bytes())
-             .map_err(|_| invalid("Helper path contains an interior NUL byte"))?;
-         let fd = unsafe {
-             libc::open(
-                 path.as_ptr(),
--                libc::O_RDONLY | libc::O_NOFOLLOW | libc::O_CLOEXEC,
-+                libc::O_RDONLY | libc::O_NOFOLLOW | libc::O_CLOEXEC | libc::O_NONBLOCK,
-             )
-         };
-         if fd < 0 {
-```
-
-**File**: `crates/macos/src/input/clipboard/clipboard_helper_identity_tests.rs` (modified, +64/-0)
-```diff
-@@ -62,6 +62,70 @@ fn helper_identity_rejects_acl_write_access_on_helper() {
-     std::fs::remove_dir(root).unwrap();
- }
- 
-+#[test]
-+fn a_fifo_in_place_of_the_helper_is_rejected_without_blocking() {
-+    let root = fixture_root();
-+    let helper = root.join(protocol::HELPER_BASENAME);
-+    create_helper(&helper);
-+    let identity = HelperIdentity::read(helper.clone()).unwrap();
-+
-+    std::fs::remove_file(&helper).unwrap();
-+    make_fifo(&helper);
-+
-+    assert_helper_invalid(&identity.revalidate().unwrap_err());
-+    assert_helper_invalid(&open_on_background(identity));
-+
-+    std::fs::remove_file(helper).unwrap();
-+    std::fs::remove_dir(root).unwrap();
-+}
-+
-+#[test]
-+fn open_verified_rejects_a_fifo_whose_recorded_identity_matches() {
-+    use std::os::unix::fs::MetadataExt;
-+    let root = fixture_root();
-+    let helper = root.join(protocol::HELPER_BASENAME);
-+    make_fifo(&helper);
-+    let metadata = std::fs::symlink_metadata(&helper).unwrap();
-+    let identity = HelperIdentity {
-+        path: helper.clone(),
-+        device: metadata.dev(),
-+        inode: metadata.ino(),
-+        owner: metadata.uid(),
-+        mode: metadata.mode(),
-+        links: metadata.nlink(),
-+        ancestors: Vec::new(),
-+    };
-+
-+    assert_helper_invalid(&open_on_background(identity));
-+
-+    std::fs::remove_file(helper).unwrap();
-+    std::fs::remove_dir(root).unwrap();
-+}
-+
-+fn make_fifo(path: &std::path::Path) {
-+    let native = CString::new(path.as_os_str().as_bytes()).unwrap();
-+    assert_eq!(unsafe { libc::mkfifo(native.as_ptr(), 0o700) }, 0);
-+}
-+
-+fn open_on_background(identity: HelperIdentity) -> AdapterError {
-+    let (send, receive) = std::sync::mpsc::channel();
-+    std::thread::spawn(move || send.send(identity.open_verified()).unwrap());
-+    receive
-+        .recv_timeout(std::time::Duration::from_secs(2))
-+        .expect("opening a substituted helper must not block waiting for a writer")
-+        .expect_err("a FIFO is never a valid clipboard helper")
-+}
-+
-+fn assert_helper_invalid(error: &AdapterError) {
-+    assert_eq!(error.code, ErrorCode::ActionNotSupported);
-+    let kind = error
-+        .details
-+        .as_ref()
-+        .and_then(|details| details.get("kind"))
-+        .and_then(serde_json::Value::as_str);
-+    assert_eq!(kind, Some("clipboard_helper_invalid"), "{}", error.message);
-+}
-+
- fn fixture_root() -> std::path::PathBuf {
-     use std::sync::atomic::{AtomicUsize, Ordering};
-     static NEXT: AtomicUsize = AtomicUsize::new(0);
-```
-
-**File**: `crates/macos/src/input/clipboard/clipboard_helper_stage.rs` (modified, +6/-1)
-```diff
-@@ -13,7 +13,12 @@ use super::clipboard_helper_protocol as protocol;
- const GROUP_WRITE: u32 = 0o020;
- const WORLD_WRITE: u32 = 0o002;
- const STICKY: u32 = 0o1000;
--const PRIVATE_FLAGS: i32 = libc::O_NOFOLLOW | libc::O_CLOEXEC;
-+/// Flags for every open inside the private staging directory. The open is
-+/// non-blocking so a FIFO in place of a staged entry is rejected by the
-+/// following metadata read instead of waiting for a peer: a read-only open
-+/// succeeds at once and a write-only one fails with `ENXIO`, while regular
-+/// files ignore the flag.
-+const PRIVATE_FLAGS: i32 = libc::O_NOFOLLOW | libc::O_CLOEXEC | libc::O_NONBLOCK;
- 
- /// An executable helper path that is safe to spawn: the original path when no
- /// shared directory can swap it, or a verified copy inside a private 0o700
-```
-
-**File**: `crates/macos/src/system/screenshot.rs` (modified, +1/-1)
-```diff
-@@ -205,7 +205,7 @@ mod imp {
-         deadline.ensure_remaining()?;
-         let file = std::fs::OpenOptions::new()
-             .read(true)
--            .custom_flags(libc::O_CLOEXEC | libc::O_NOFOLLOW)
-+            .custom_flags(libc::O_CLOEXEC | libc::O_NOFOLLOW | libc::O_NONBLOCK)
-             .open(path)
-             .map_err(|error| AdapterError::internal(format!("open screenshot: {error}")))?;
-         let metadata = file
+ fn a_read_only_server_refuses_a_mutating_call_and_hides_a_mutating_tool() {
+     let server = Server {
+-        tools: catalog::admitted(true),
++        tools: catalog::admitted(catalog::Admission {
++            read_only: true,
++            ..Default::default()
++        }),
+         read_only: true,
+         ..server()
+     };
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #897** (2026-12-10): fix(linux): replace shared /tmp interaction lease fallback with anchored passwd home (@lahfir)
-- **PR #896** (2026-12-10): fix(linux): recheck focused consent before every global press batch (@lahfir)
-- **PR #895** (2026-12-10): fix(linux): quantize pointer coordinates before portal-frame and output checks (@lahfir)
-- **PR #894** (2026-12-10): fix(linux): refuse headless app-scoped Wayland presses and recheck active focus per batch (@lahfir)
-- **PR #893** (2026-12-10): laf/fix linux wayland socket namespace (@lahfir)
-- **PR #890** (2026-12-10): laf/fix windows atomic protected private files (@lahfir)
+- **PR #943** (2026-12-12): feat(snapshot): add --since to return only what changed (@lahfir)
+- **PR #942** (2026-12-12): feat(core): save a compact baseline beside each snapshot (@lahfir)
+- **PR #941** (2026-12-12): feat(core): add an opt-in age limit for saved snapshots (@lahfir)
+- **PR #939** (2026-12-12): feat(macos): show menu item keyboard shortcuts in snapshots (@lahfir)
+- **PR #938** (2026-12-12): refactor(macos): read menu item shortcuts in one batched call (@lahfir)
+- **PR #937** (2026-12-12): feat(macos): read a link's URL with get --property url (@lahfir)
 
 ---
 
@@ -2281,61 +2170,49 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. notifications): keep post-delivery retry semantics when cleanup fails
+## X. macos): arm cursor overlay receive timeout before write shutdown
 
 **RULE**:
-When implementing operations in `crates/core/src/actions/delivery_semantics.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vercel-labs/agent-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/macos/src/system/cursor_overlay/spawn.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vercel-labs/agent-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ae1b9af0`: notifications): keep post-delivery retry semantics when cleanup fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2edc6b74`: macos): arm cursor overlay receive timeout before write shutdown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/actions/delivery_semantics.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/macos/src/system/cursor_overlay/spawn.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use crate::{AdapterError, DeliveryDisposition, RetryDisposition};
-
-/// Guidance for a teardown failure that followed a completed operation: name
-/// the state to inspect, never the mutation to re-run.
-const CLEANUP_AFTER_DELIVERY: &str = "The operation already ran, but cleaning up its session \
-                                      failed. Inspect the current desktop state before taking \
-                                      further action.";
-    /// The monotonic delivery lattice: `NotDelivered`, `DeliveryUncertain`,
-    /// `DeliveredUnverified`, then `DeliveredVerified`. `Unknown` rises to any
-    /// known floor, and an already stronger disposition is never lowered.
-    pub const fn at_least(self, floor: Self) -> Self {
-        if floor.rank() > self.rank() {
-            floor
-        } else {
-            self
-        }
+/// Sends one control and reads its acknowledgement. The receive timeout is
+/// armed before the write side is shut down: XNU rejects every `setsockopt`
+/// with `EINVAL` once a socket has both directions shut.
+    if remaining.is_zero() {
     }
-
-    const fn rank(self) -> u8 {
-        match self {
-            Self::Unknown => 0,
-            Self::NotDelivered => 1,
-            Self::DeliveryUncertain => 2,
-            Self::DeliveredUnverified => 3,
-            Self::DeliveredVerified => 4,
-        }
-    }
-
-    /// Merges a session's result with the outcome of tearing that session down.
-    ///
-
+    let budget = if travels {
+    stream
+        .shutdown(std::net::Shutdown::Write)
+        .map_err(|error| {
+            AdapterError::internal("Could not finish the cursor overlay control")
+                .with_platform_detail(error.to_string())
+        })?;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use crate::{DeliveryDisposition, RetryDisposition};
+    stream
+        .shutdown(std::net::Shutdown::Write)
+        .map_err(|error| {
+            AdapterError::internal("Could not finish the cursor overlay control")
+                .with_platform_detail(error.to_string())
+        })?;
+    let budget = if remaining.is_zero() {
+    } else if travels {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ae1b9af0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2edc6b74` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

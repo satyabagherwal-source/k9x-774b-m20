@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T17:48:02.126Z",
+  "last_updated": "2026-12-12T17:57:45.410Z",
   "total_records": 3932,
   "domains": {
     "A": {
@@ -10665,8 +10665,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "e3768e25a0a2ab85de48408a17994697cf38d0361194067bdd6a024f05ab5b1f",
-      "created_at": "2026-12-12T15:07:30.589Z"
+      "content_hash": "0a0521bb3fc0abe1245b70d20f0205841480ef1a47d81c110e003841dd885fd1",
+      "created_at": "2026-12-12T17:57:45.410Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -21362,8 +21362,8 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/flux-3-image-klein-comfy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-3-image-klein-comfy-research-knowledge-intelligence-bl.md",
       "repository": "black-forest-labs/flux-3-image-klein-comfy",
-      "content_hash": "831cfb25503eede618e4b806e49dfc4891ebeca7379bc405e0b19f25bffbab74",
-      "created_at": "2026-12-02T10:51:44.661Z"
+      "content_hash": "36d3523fd6750a44d56673a3d29c31ee58e4c8b7b254ad1de3c27c2da226cbed",
+      "created_at": "2026-12-12T17:57:31.540Z"
     },
     "domain_intelligence-architecture-intelligence-kuddev-pebrel-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kuddev-pebrel-core-invariants",
@@ -21431,8 +21431,8 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux-3-image-klein-comfy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-3-image-klein-comfy-learnings-research-knowledge-intel.md",
       "repository": "hf-black-forest-labs-flux-3-image-klein-comfy-learnings",
-      "content_hash": "ea309b56c61e775b08c7519a2ce68a44051c4a7352cbc040fd3af05c57381091",
-      "created_at": "2026-12-02T10:51:58.576Z"
+      "content_hash": "4b60ec7d7d7ad65ddfe0ff69ddfcb1754a8965f0289d452380ce0e2f9f4fa386",
+      "created_at": "2026-12-12T17:57:44.354Z"
     },
     "domain_intelligence-architecture-intelligence-zeronsh-zeron-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zeronsh-zeron-core-invariants",
@@ -64133,8 +64133,8 @@
       "title": "Quality & Verification Intelligence: vercel-labs/agent-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-vercel-labs-agent-desktop-quality-verification-intelligence-vercel-labs-agent-de.md",
       "repository": "vercel-labs/agent-desktop",
-      "content_hash": "79bbc113ff292f99fb20cf8aca0f61df480ce9827c01b30429f357fe5960fdfe",
-      "created_at": "2026-12-09T02:33:46.215Z"
+      "content_hash": "9c4245c5a62888c737b3c948f55eee57386c7007fa83362eec40fd7f281d09b6",
+      "created_at": "2026-12-12T17:57:36.061Z"
     },
     "domain_intelligence-quality-verification-intelligence-vercel-labs-agent-desktop-learnings-core-invar": {
       "record_id": "domain_intelligence-quality-verification-intelligence-vercel-labs-agent-desktop-learnings-core-invar",
@@ -64142,8 +64142,8 @@
       "title": "Quality & Verification Intelligence: vercel-labs-agent-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-vercel-labs-agent-desktop-learnings-quality-verification-intelligence-vercel-lab.md",
       "repository": "vercel-labs-agent-desktop-learnings",
-      "content_hash": "31a427531f4ac1c1f1599c5f43d87c73081eb1a2ae1e931fd2cb1462e986e7ee",
-      "created_at": "2026-12-09T02:33:54.879Z"
+      "content_hash": "fb2fe2f1f64a9cea115d1496e084220e4c1b255db9f5b75d679c81d9b15b9097",
+      "created_at": "2026-12-12T17:57:43.597Z"
     },
     "domain_intelligence-human-need-intelligence-tuist-tuist-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-tuist-tuist-core-invariants",

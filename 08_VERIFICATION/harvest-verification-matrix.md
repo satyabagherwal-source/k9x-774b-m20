@@ -18473,3 +18473,5 @@
 | `CYCLE-20261212-JPMC` | `2026-12-12T17:47:40.788Z` | `meta-models/Muse-Spark-Open-816B-A42B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-models-muse-spark-open-816b-a42b-learnings.md` | Yes (`540a6738...`) |
 | `CYCLE-20261212-JYN1` | `2026-12-12T17:47:52.477Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13734` | Yes (`ab6b0573...`) |
 | `CYCLE-20261212-K02N` | `2026-12-12T17:47:54.335Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13735` | Yes (`153eca1d...`) |
+| `CYCLE-20261212-WD80` | `2026-12-12T17:57:31.248Z` | `black-forest-labs/flux-3-image-klein-comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md` | Yes (`098326fc...`) |
+| `CYCLE-20261212-WGH9` | `2026-12-12T17:57:35.469Z` | `vercel-labs/agent-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13736` | Yes (`f9df5ad1...`) |

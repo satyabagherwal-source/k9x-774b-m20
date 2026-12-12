@@ -1575,8 +1575,8 @@
     "sourceUrl": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
     "sourceVersion": "hf-black-forest-labs-flux-3-image-klein-comfy",
     "license": "Open-Source",
-    "contentHash": "4000bd1bc38bac637650aedb4ed5c0a9564b4136ebc82b43dc8525577e52b979",
-    "lastHarvestedAt": "2026-12-06T09:30:45.312Z",
+    "contentHash": "098326fc1599518556a4a9c8dac1d20def731c3ccfe79169b82a2f205b2fc442",
+    "lastHarvestedAt": "2026-12-12T17:57:31.252Z",
     "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy"
   },
   "dayuanjiang-next-ai-draw-io": {
@@ -11633,10 +11633,10 @@
     "repository": "vercel-labs/agent-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/vercel-labs/agent-desktop",
-    "sourceVersion": "2740d38a",
+    "sourceVersion": "2edc6b74",
     "license": "Apache-2.0",
-    "contentHash": "97cf40002d89800e090568abfd6927d6530cae0ad76bdd694c4f744582c09e7e",
-    "lastHarvestedAt": "2026-12-10T09:54:44.571Z",
+    "contentHash": "f9df5ad15324a27a46a3025624d870d62cf60548887e7db70e58e3176cb6d28a",
+    "lastHarvestedAt": "2026-12-12T17:57:35.473Z",
     "learningId": "learn-github-vercel-labs-agent-desktop"
   },
   "hf-efficient-large-model-open-h3-regenerate-2k": {

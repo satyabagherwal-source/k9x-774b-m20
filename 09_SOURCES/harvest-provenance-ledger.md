@@ -18506,3 +18506,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-meta-models-muse-spark-open-816b-a42b` | `https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B` | `hf-meta-mo` | Multi-dimensional audit evidence | 2026-12-12T17:47:40.794Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `9579b9d4` | Multi-dimensional audit evidence | 2026-12-12T17:47:52.484Z |
 | `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `779187cb` | Multi-dimensional audit evidence | 2026-12-12T17:47:54.341Z |
+| `learn-huggingface-black-forest-labs-flux-3-image-klein-comfy` | `https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-12T17:57:31.252Z |
+| `learn-github-vercel-labs-agent-desktop` | `https://github.com/vercel-labs/agent-desktop` | `2edc6b74` | Multi-dimensional audit evidence | 2026-12-12T17:57:35.473Z |

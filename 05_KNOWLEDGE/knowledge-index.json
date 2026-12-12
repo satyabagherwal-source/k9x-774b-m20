@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T17:48:02.399Z",
+  "last_updated": "2026-12-12T17:57:45.641Z",
   "total_verified_learnings": 9298,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34738,
+  "total_items": 34741,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e3768e25a0a2ab85de48408a17994697cf38d0361194067bdd6a024f05ab5b1f",
+      "content_hash": "0a0521bb3fc0abe1245b70d20f0205841480ef1a47d81c110e003841dd885fd1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T15:07:30.589Z"
+      "persisted_at": "2026-12-12T17:57:45.410Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "76b7b9faec27f24345260abe615529862d72ab712bf1f733a27ed385cca07332",
+      "content_hash": "95b563246a1f1b2c8d994ede1d060ddd4743ecc2cf203321490e44852e8b08b3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T15:07:31.003Z"
+      "persisted_at": "2026-12-12T17:57:45.641Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -220816,8 +220816,8 @@
       "slug": "vercel-labs-agent-desktop",
       "platform": "github",
       "source_url": "https://github.com/vercel-labs/agent-desktop",
-      "source_version": "2740d38a",
-      "content_hash": "97cf40002d89800e090568abfd6927d6530cae0ad76bdd694c4f744582c09e7e",
+      "source_version": "2edc6b74",
+      "content_hash": "f9df5ad15324a27a46a3025624d870d62cf60548887e7db70e58e3176cb6d28a",
       "dossier_path": "07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
       "promoted_rules": [
@@ -220885,6 +220885,11 @@
           "number": 13331,
           "title": "keep post-delivery retry semantics when cleanup fails",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13736,
+          "title": "arm cursor overlay receive timeout before write shutdown",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220892,7 +220897,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T09:54:44.200Z",
+      "verified_at": "2026-12-12T17:57:35.205Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220946,10 +220951,10 @@
       "relative_path": "08_VERIFICATION/vercel-labs-agent-desktop-verification-protocol-empirical-defect-shield-for-verc.md",
       "title": "Verification Protocol: Empirical Defect Shield for vercel-labs/agent-desktop",
       "repository": "vercel-labs/agent-desktop",
-      "source_version": "2740d38a",
-      "content_hash": "74a977b13c3ffcee4866039dde63ae16001a42e99c6817699b4309661b2f095c",
+      "source_version": "2edc6b74",
+      "content_hash": "377ad8778943fb0896c9d1f1cbc76435545df033996dedc2afdf4e5f1422eea7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T09:54:45.615Z"
+      "persisted_at": "2026-12-12T17:57:36.279Z"
     },
     "learn-github-nginx-kubernetes-ingress": {
       "learning_id": "learn-github-nginx-kubernetes-ingress",
@@ -221134,9 +221139,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vercel-labs-agent-desktop-learnings",
       "repository": "vercel-labs-agent-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "6db3c6e1d215a152c9ebf91d98b14c48252da76adc3c3d50612a875d3c50eafb",
+      "content_hash": "e5a6f38cb2684d16c3c222331485b9e89b518bb58a7332f8141b666814c35da2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T09:54:58.165Z"
+      "persisted_at": "2026-12-12T17:57:43.813Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-minimax-h3-learnings-core-invariant",
@@ -254844,7 +254849,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
       "source_version": "hf-black-forest-labs-flux-3-image-klein-comfy",
-      "content_hash": "4000bd1bc38bac637650aedb4ed5c0a9564b4136ebc82b43dc8525577e52b979",
+      "content_hash": "098326fc1599518556a4a9c8dac1d20def731c3ccfe79169b82a2f205b2fc442",
       "dossier_path": "07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md",
       "promoted_rules": [
@@ -254869,7 +254874,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T09:30:44.988Z",
+      "verified_at": "2026-12-12T17:57:30.910Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254886,9 +254891,9 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/flux-3-image-klein-comfy Core Invariants",
       "repository": "black-forest-labs/flux-3-image-klein-comfy",
       "source_version": "hf-black-forest-labs-flux-3-image-klein-comfy",
-      "content_hash": "831cfb25503eede618e4b806e49dfc4891ebeca7379bc405e0b19f25bffbab74",
+      "content_hash": "36d3523fd6750a44d56673a3d29c31ee58e4c8b7b254ad1de3c27c2da226cbed",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T10:51:44.661Z"
+      "persisted_at": "2026-12-12T17:57:31.540Z"
     },
     "learn-github-kuddev-pebrel": {
       "learning_id": "learn-github-kuddev-pebrel",
@@ -255056,9 +255061,9 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux-3-image-klein-comfy-learnings Core Invariants",
       "repository": "hf-black-forest-labs-flux-3-image-klein-comfy-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea309b56c61e775b08c7519a2ce68a44051c4a7352cbc040fd3af05c57381091",
+      "content_hash": "4b60ec7d7d7ad65ddfe0ff69ddfcb1754a8965f0289d452380ce0e2f9f4fa386",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T10:51:58.576Z"
+      "persisted_at": "2026-12-12T17:57:44.354Z"
     },
     "learn-github-zeronsh-zeron": {
       "learning_id": "learn-github-zeronsh-zeron",
@@ -458521,10 +458526,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-vercel-labs-agent-desktop-quality-verification-intelligence-vercel-labs-agent-de.md",
       "title": "Quality & Verification Intelligence: vercel-labs/agent-desktop Core Invariants",
       "repository": "vercel-labs/agent-desktop",
-      "source_version": "6956fe07",
-      "content_hash": "79bbc113ff292f99fb20cf8aca0f61df480ce9827c01b30429f357fe5960fdfe",
+      "source_version": "2edc6b74",
+      "content_hash": "9c4245c5a62888c737b3c948f55eee57386c7007fa83362eec40fd7f281d09b6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T02:33:46.215Z"
+      "persisted_at": "2026-12-12T17:57:36.061Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-vercel-labs-agent-desktop": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-vercel-labs-agent-desktop",
@@ -458558,9 +458563,9 @@
       "title": "Quality & Verification Intelligence: vercel-labs-agent-desktop-learnings Core Invariants",
       "repository": "vercel-labs-agent-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "31a427531f4ac1c1f1599c5f43d87c73081eb1a2ae1e931fd2cb1462e986e7ee",
+      "content_hash": "fb2fe2f1f64a9cea115d1496e084220e4c1b255db9f5b75d679c81d9b15b9097",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T02:33:54.879Z"
+      "persisted_at": "2026-12-12T17:57:43.597Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-vercel-labs-agent-desktop-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-vercel-labs-agent-desktop-learnings",
@@ -479007,13 +479012,13 @@
       "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TQ0X-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WNYA-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "title": "web): screen local serve-web requests by host and origin",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "800c9796b0e86cbd50479eed2a29b4986aa89adfbc6a09a3582373476f562ed5",
+      "content_hash": "3f4024d75de529c8f6dd2ae201fb3f9895872c4067fb6f49bf52b3e5d7d7305d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T15:07:30.182Z"
+      "persisted_at": "2026-12-12T17:57:45.161Z"
     },
     "rule-13582": {
       "learning_id": "rule-13582",
@@ -485092,6 +485097,44 @@
       "content_hash": "027d5f4122a8d64c841a1cbc6c85f091d165321ba2c3132bffad0f4f1e61602b",
       "domain_letter": "K",
       "persisted_at": "2026-12-12T17:48:00.020Z"
+    },
+    "rule-13736": {
+      "learning_id": "rule-13736",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13736,
+      "title": "arm cursor overlay receive timeout before write shutdown",
+      "source_url": "https://github.com/vercel-labs/agent-desktop",
+      "source_version": "2edc6b74",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T17:57:35.205Z"
+    },
+    "candidate_directive-arm-cursor-overlay-receive-timeout-before-write-shutdown": {
+      "item_id": "candidate_directive-arm-cursor-overlay-receive-timeout-before-write-shutdown",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WGPN-arm-cursor-overlay-receive-timeout-before-write-shutdown.md",
+      "title": "arm cursor overlay receive timeout before write shutdown",
+      "repository": "vercel-labs/agent-desktop",
+      "source_version": "2edc6b74",
+      "content_hash": "862b28434a2746a27ec1fda0503f5afcd352b9a0c448e5469b28573fb6cc6a40",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T17:57:35.772Z"
+    },
+    "candidate_directive-macos-arm-cursor-overlay-receive-timeout-before-write-shutdown": {
+      "item_id": "candidate_directive-macos-arm-cursor-overlay-receive-timeout-before-write-shutdown",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WMIU-macos-arm-cursor-overlay-receive-timeout-before-write-shutdown.md",
+      "title": "macos): arm cursor overlay receive timeout before write shutdown",
+      "repository": "vercel-labs-agent-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "695aa3c006cace10ebeb1e13f03e0772a26fb29e5d55f825f498d864b85535dd",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T17:57:43.309Z"
     }
   },
   "ai-builder-brain": {

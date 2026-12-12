@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T17:47:58.029Z",
-    "lastVerified": "2026-12-12T17:47:58.029Z",
+    "lastChecked": "2026-12-12T17:57:42.786Z",
+    "lastVerified": "2026-12-12T17:57:42.786Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -194,9 +194,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-12T17:09:12.986Z",
+    "lastChecked": "2026-12-12T17:57:42.779Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-12T17:09:12.986Z"
+    "lastVerified": "2026-12-12T17:57:42.779Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1714,9 +1714,9 @@
   "zilliztech-claude-context": {
     "name": "claude-context",
     "officialUrl": "https://github.com/zilliztech/claude-context",
-    "lastChecked": "2026-12-11T17:01:13.590Z",
+    "lastChecked": "2026-12-12T17:57:40.310Z",
     "revisionIdentifier": "c5326ccb",
-    "lastVerified": "2026-12-11T17:01:13.590Z"
+    "lastVerified": "2026-12-12T17:57:40.310Z"
   },
   "fallow-rs-fallow": {
     "name": "fallow-rs/fallow",
@@ -1988,9 +1988,9 @@
   "mitmproxy-mitmproxy": {
     "name": "mitmproxy",
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
-    "lastChecked": "2026-12-12T11:30:16.530Z",
+    "lastChecked": "2026-12-12T17:57:38.090Z",
     "revisionIdentifier": "ea511942",
-    "lastVerified": "2026-12-12T11:30:16.530Z"
+    "lastVerified": "2026-12-12T17:57:38.090Z"
   },
   "databendlabs-databend": {
     "name": "databendlabs/databend",
@@ -2373,9 +2373,9 @@
   "easegress-io-easegress": {
     "name": "easegress",
     "officialUrl": "https://github.com/easegress-io/easegress",
-    "lastChecked": "2026-12-11T19:06:49.980Z",
+    "lastChecked": "2026-12-12T17:57:35.385Z",
     "revisionIdentifier": "c8c3cdf6",
-    "lastVerified": "2026-12-11T19:06:49.980Z"
+    "lastVerified": "2026-12-12T17:57:35.385Z"
   },
   "ontos-ai-knowhere": {
     "name": "knowhere",
@@ -8157,5 +8157,46 @@
     "lastChecked": "2026-12-12T17:47:42.498Z",
     "revisionIdentifier": "e9e0d755",
     "lastVerified": "2026-12-12T17:47:42.498Z"
+  },
+  "vercel-labs-agent-desktop": {
+    "name": "vercel-labs/agent-desktop",
+    "officialUrl": "https://github.com/vercel-labs/agent-desktop",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-12T17:57:34.215Z",
+    "lastVerified": "2026-12-12T17:57:34.215Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-vercel-labs-agent-desktop",
+    "contentHash": "f9df5ad15324a27a46a3025624d870d62cf60548887e7db70e58e3176cb6d28a",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 19,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-black-forest-labs-flux-3-image-klein-comfy": {
+    "name": "black-forest-labs/flux-3-image-klein-comfy",
+    "officialUrl": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T17:57:30.418Z",
+    "lastVerified": "2026-12-12T17:57:30.418Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
+    "contentHash": "098326fc1599518556a4a9c8dac1d20def731c3ccfe79169b82a2f205b2fc442",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "swiftkickmobile-swiftmessages": {
+    "name": "SwiftMessages",
+    "officialUrl": "https://github.com/SwiftKickMobile/SwiftMessages",
+    "lastChecked": "2026-12-12T17:57:32.941Z",
+    "revisionIdentifier": "c0ff6c65",
+    "lastVerified": "2026-12-12T17:57:32.941Z"
   }
 }
