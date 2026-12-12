@@ -5900,3 +5900,7 @@ https://github.com/ehl-markets/R2R
 https://huggingface.co/ACE-Music/ACE-Music-V1-Flash
 # [MOBILE-CROSS-PLATFORM] anshpay/simbox (1287 score) - Run Apple's ecosystem at near-native speed on Linux, zero-VM iOS/iPadOS/watchOS/
 https://github.com/anshpay/simbox
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-12T06:43:46.805Z] ---
+# [MOBILE-CROSS-PLATFORM] pierridotite/mobile-agent-testers (2607 score) - AI testers that use your mobile app like real users. 20 Claude Code agents on 20
+https://github.com/pierridotite/mobile-agent-testers

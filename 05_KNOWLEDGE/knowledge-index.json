@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T06:31:42.879Z",
-  "total_verified_learnings": 9292,
+  "last_updated": "2026-12-12T06:44:51.863Z",
+  "total_verified_learnings": 9294,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34402,
+  "total_items": 34413,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -236750,7 +236750,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google/gemma-4-26B-A4B-it",
       "source_version": "hf-google-gemma-4-26b-a4b-it",
-      "content_hash": "a807f085405c32c8fdc2f6c2d35f5ce110f7d7db4af19999820f04a7ffef5e6c",
+      "content_hash": "60bc0ec208fafc5eb3c68e9ebed4b2bdf3432013bfd73f00160c0a9c3b266081",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-gemma-4-26b-a4b-it-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-gemma-4-26b-a4b-it-learnings.md",
       "promoted_rules": [],
@@ -236759,7 +236759,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T05:19:26.402Z",
+      "verified_at": "2026-12-12T06:43:55.741Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236776,9 +236776,9 @@
       "title": "Research & Knowledge Intelligence: google/gemma-4-26B-A4B-it Core Invariants",
       "repository": "google/gemma-4-26B-A4B-it",
       "source_version": "hf-google-gemma-4-26b-a4b-it",
-      "content_hash": "aeb6187fe71a824d6b7da3b68ceec67ba21386c59449e49e85c335a9ea21386e",
+      "content_hash": "339776f7b323e83fe5934450b16774b1d9d203c13d6614faedc7f797fe481ab6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T05:19:27.199Z"
+      "persisted_at": "2026-12-12T06:43:56.652Z"
     },
     "learn-github-bahdotsh-wrkflw": {
       "learning_id": "learn-github-bahdotsh-wrkflw",
@@ -237231,9 +237231,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-gemma-4-26b-a4b-it-learnings Core Invariants",
       "repository": "hf-google-gemma-4-26b-a4b-it-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf08fb8db015ce47cc64ee3da2a56dc1e08782326f61ed05273af9739ae8162d",
+      "content_hash": "a980ae6f22e29f5c36e18ebc218d5683abbccada649a18f0c0440e6657372dd3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T05:19:47.100Z"
+      "persisted_at": "2026-12-12T06:44:11.181Z"
     },
     "domain_intelligence-technical-construction-intelligence-czy0729-bangumi-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-czy0729-bangumi-learnings-core-invariants",
@@ -480166,6 +480166,176 @@
       "content_hash": "022a46ad918062cbe9829bbc1761cd3373123e58c4c93e0d83907aec86b53ecc",
       "domain_letter": "H",
       "persisted_at": "2026-12-12T06:20:24.962Z"
+    },
+    "learn-github-pierridotite-mobile-agent-testers": {
+      "learning_id": "learn-github-pierridotite-mobile-agent-testers",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "pierridotite/mobile-agent-testers",
+      "repository": "pierridotite/mobile-agent-testers",
+      "slug": "pierridotite-mobile-agent-testers",
+      "platform": "github",
+      "source_url": "https://github.com/pierridotite/mobile-agent-testers",
+      "source_version": "c402b903",
+      "content_hash": "52b9b8266e76eaeb62a9539a357d0d5936d04af00e5bbbe2620015d44ffc44c3",
+      "dossier_path": "07_PROJECT_LEARNING/pierridotite-mobile-agent-testers-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/pierridotite-mobile-agent-testers-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 13622,
+          "title": "Empirical Invariant Guard in args.sh",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-12T06:43:57.134Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-13622": {
+      "learning_id": "rule-13622",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13622,
+      "title": "Empirical Invariant Guard in args.sh",
+      "source_url": "https://github.com/pierridotite/mobile-agent-testers",
+      "source_version": "c402b903",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T06:43:57.134Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-args-sh": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-args-sh",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UF4F-empirical-invariant-guard-in-args-sh.md",
+      "title": "Empirical Invariant Guard in args.sh",
+      "repository": "pierridotite-mobile-agent-testers-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dc0ef11e0c74f23f08f9e44aef6e58e71a91810d6546e6f2566e730726c0c80a",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-12T06:44:09.624Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-pierridotite-mobile-agent-testers-core-invar": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-pierridotite-mobile-agent-testers-core-invar",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pierridotite-mobile-agent-testers-technical-construction-intelligence-pierridoti.md",
+      "title": "Technical Construction Intelligence: pierridotite/mobile-agent-testers Core Invariants",
+      "repository": "pierridotite/mobile-agent-testers",
+      "source_version": "c402b903",
+      "content_hash": "83cf25fa0ed815d637b9ad8521274c519ce429bf48a17a7e02d783a8ed92c5e6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T06:43:58.467Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-pierridotite-mobile-agent-test": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pierridotite-mobile-agent-test",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/pierridotite-mobile-agent-testers-learnings-verification-protocol-empirical-defe.md",
+      "title": "Verification Protocol: Empirical Defect Shield for pierridotite-mobile-agent-testers-learnings",
+      "repository": "pierridotite-mobile-agent-testers-learnings",
+      "source_version": "HEAD",
+      "content_hash": "529a97ad4cc109f975454e9882b62f6f60407b03545b27615a93d639a9f17d28",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T06:44:10.370Z"
+    },
+    "learn-github-someengineering-fixinventory": {
+      "learning_id": "learn-github-someengineering-fixinventory",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "someengineering/fixinventory",
+      "repository": "someengineering/fixinventory",
+      "slug": "someengineering-fixinventory",
+      "platform": "github",
+      "source_url": "https://github.com/someengineering/fixinventory",
+      "source_version": "298d940a",
+      "content_hash": "9e33452cce8cd107d191817d5c35e97e6379a6d36ccad935c4cc790df5e6d6a7",
+      "dossier_path": "07_PROJECT_LEARNING/someengineering-fixinventory-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/someengineering-fixinventory-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-12T06:44:04.165Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-technical-construction-intelligence-someengineering-fixinventory-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-someengineering-fixinventory-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-someengineering-fixinventory-technical-construction-intelligence-someengineering.md",
+      "title": "Technical Construction Intelligence: someengineering/fixinventory Core Invariants",
+      "repository": "someengineering/fixinventory",
+      "source_version": "298d940a",
+      "content_hash": "c0f91c6dc881c0f64b533ba878e80ecc5ca4d157d1dc155711cfacc90c18394d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T06:44:05.055Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-someengineering-fixinventory": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-someengineering-fixinventory",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/someengineering-fixinventory-skill-operational-integration-playbook-for-someengi.md",
+      "title": "Skill: Operational & Integration Playbook for someengineering/fixinventory",
+      "repository": "someengineering/fixinventory",
+      "source_version": "298d940a",
+      "content_hash": "3c8b9cad7e63fc6b4f6e1c969605ba8f112bdc55eb2c2c1fe2644becb13a0ee6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T06:44:05.413Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-pierridotite-mobile-agent-testers-learnings-": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-pierridotite-mobile-agent-testers-learnings-",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pierridotite-mobile-agent-testers-learnings-technical-construction-intelligence-.md",
+      "title": "Technical Construction Intelligence: pierridotite-mobile-agent-testers-learnings Core Invariants",
+      "repository": "pierridotite-mobile-agent-testers-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d54dbefcf0a2a84600488d973e5976b80822e668839a6802f935bb52e01aaa8c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T06:44:09.989Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-someengineering-fixinventory-learnings-core-": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-someengineering-fixinventory-learnings-core-",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-someengineering-fixinventory-learnings-technical-construction-intelligence-somee.md",
+      "title": "Technical Construction Intelligence: someengineering-fixinventory-learnings Core Invariants",
+      "repository": "someengineering-fixinventory-learnings",
+      "source_version": "HEAD",
+      "content_hash": "884e89d914988672fc76f9f91474d43bf2d7b8ca57772303665e17437cac7f23",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T06:44:51.496Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-someengineering-fixinventory-learning": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-someengineering-fixinventory-learning",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/someengineering-fixinventory-learnings-skill-operational-integration-playbook-fo.md",
+      "title": "Skill: Operational & Integration Playbook for someengineering-fixinventory-learnings",
+      "repository": "someengineering-fixinventory-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1d536fc30efb7fec6937bbed2d17679f32d3d68a70601294ac206c24369dc2da",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T06:44:51.863Z"
     }
   },
   "ai-builder-brain": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T06:31:40.999Z",
+  "last_updated": "2026-12-12T06:44:09.624Z",
   "directives": [
     {
       "id": "CD-001",
@@ -137628,6 +137628,26 @@
       "source_repo": "zleap-ai-sag",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-84B78B-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-UF4F",
+      "directive_title": "Empirical Invariant Guard in args.sh",
+      "source_repo": "pierridotite-mobile-agent-testers-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-UF4F-empirical-invariant-guard-in-args-sh.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-593C57",
+      "directive_title": "Empirical Invariant Guard in args.sh",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pierridotite-mobile-agent-testers",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-593C57-empirical-invariant-guard-in-args-sh.md",
       "staged_date": "2026-12-12"
     }
   ]

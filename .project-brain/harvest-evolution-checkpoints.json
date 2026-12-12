@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T06:31:43.168Z",
+  "last_updated": "2026-12-12T06:44:52.207Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-12T03:59:56.429Z",
@@ -2563,7 +2563,7 @@
       "staged_for_review": 0
     },
     "hf-google-gemma-4-26b-a4b-it-learnings.md": {
-      "processed_at": "2026-12-11T05:19:46.682Z",
+      "processed_at": "2026-12-12T06:44:10.707Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4756,9 +4756,19 @@
       "processed_at": "2026-12-12T04:37:41.731Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "pierridotite-mobile-agent-testers-learnings.md": {
+      "processed_at": "2026-12-12T06:44:08.540Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
+    },
+    "someengineering-fixinventory-learnings.md": {
+      "processed_at": "2026-12-12T06:44:50.071Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 10017,
-  "total_canonical_promoted": 896,
-  "total_staged_for_review": 7425
+  "total_dossiers_evaluated": 10020,
+  "total_canonical_promoted": 897,
+  "total_staged_for_review": 7426
 }

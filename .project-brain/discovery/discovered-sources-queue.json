@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-12T06:08:41.382Z",
+  "updated_at": "2026-12-12T06:44:50.923Z",
   "stats": {
-    "total_discovered": 17357,
-    "approved_pending_harvest": 16497,
+    "total_discovered": 17365,
+    "approved_pending_harvest": 16504,
     "harvested_count": 0,
-    "rejected_count": 860,
+    "rejected_count": 861,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16454,
+      "COMMUNITY_AND_EXPERT": 16462,
       "OFFICIAL_DOCUMENTATION": 521,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 9,
@@ -375864,6 +375864,175 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md",
         "fileName": "microsoft-agent-governance-toolkit-learnings.md"
+      }
+    },
+    "SRC-FB89575B05F0": {
+      "id": "SRC-FB89575B05F0",
+      "url": "https://github.com/pierridotite/mobile-agent-testers",
+      "title": "https://github.com/pierridotite/mobile-agent-testers",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T06:44:08.621Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pierridotite-mobile-agent-testers-learnings.md",
+        "fileName": "pierridotite-mobile-agent-testers-learnings.md"
+      }
+    },
+    "SRC-C5DFD7C573C1": {
+      "id": "SRC-C5DFD7C573C1",
+      "url": "http://127.0.0.1:8801/api/screen?persona=p&name=01.svg",
+      "title": "http://127.0.0.1:8801/api/screen?persona=p&name=01.svg",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-12T06:44:08.900Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pierridotite-mobile-agent-testers-learnings.md",
+        "fileName": "pierridotite-mobile-agent-testers-learnings.md"
+      }
+    },
+    "SRC-A1A78B2994D1": {
+      "id": "SRC-A1A78B2994D1",
+      "url": "https://staging.example.com/",
+      "title": "https://staging.example.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T06:44:09.086Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pierridotite-mobile-agent-testers-learnings.md",
+        "fileName": "pierridotite-mobile-agent-testers-learnings.md"
+      }
+    },
+    "SRC-8D15DB430867": {
+      "id": "SRC-8D15DB430867",
+      "url": "https://github.com/someengineering/fixinventory",
+      "title": "https://github.com/someengineering/fixinventory",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T06:44:50.163Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/someengineering-fixinventory-learnings.md",
+        "fileName": "someengineering-fixinventory-learnings.md"
+      }
+    },
+    "SRC-13E1E72B5EA1": {
+      "id": "SRC-13E1E72B5EA1",
+      "url": "https://posthog.com/",
+      "title": "https://posthog.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T06:44:50.353Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/someengineering-fixinventory-learnings.md",
+        "fileName": "someengineering-fixinventory-learnings.md"
+      }
+    },
+    "SRC-16CE69902A58": {
+      "id": "SRC-16CE69902A58",
+      "url": "https://analytics.some.engineering/",
+      "title": "https://analytics.some.engineering/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T06:44:50.543Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/someengineering-fixinventory-learnings.md",
+        "fileName": "someengineering-fixinventory-learnings.md"
+      }
+    },
+    "SRC-43777F6FD3EB": {
+      "id": "SRC-43777F6FD3EB",
+      "url": "https://cdn.some.engineering/posthog/posthog.json",
+      "title": "https://cdn.some.engineering/posthog/posthog.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T06:44:50.736Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/someengineering-fixinventory-learnings.md",
+        "fileName": "someengineering-fixinventory-learnings.md"
+      }
+    },
+    "SRC-ADA8AAFD23B2": {
+      "id": "SRC-ADA8AAFD23B2",
+      "url": "https://inventory.fix.security/docs/getting-started",
+      "title": "https://inventory.fix.security/docs/getting-started",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T06:44:50.923Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/someengineering-fixinventory-learnings.md",
+        "fileName": "someengineering-fixinventory-learnings.md"
       }
     }
   }

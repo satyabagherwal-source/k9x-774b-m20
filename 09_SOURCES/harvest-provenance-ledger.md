@@ -18346,3 +18346,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen3-vl-8b-instruct` | `https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-12T06:20:02.038Z |
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `a0e48098` | Multi-dimensional audit evidence | 2026-12-12T06:20:19.501Z |
 | `learn-huggingface-nomic-ai-nomic-embed-text-v1-5` | `https://huggingface.co/nomic-ai/nomic-embed-text-v1.5` | `hf-nomic-a` | Multi-dimensional audit evidence | 2026-12-12T06:31:26.923Z |
+| `learn-huggingface-google-gemma-4-26b-a4b-it` | `https://huggingface.co/google/gemma-4-26B-A4B-it` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-12T06:43:56.188Z |
+| `learn-github-pierridotite-mobile-agent-testers` | `https://github.com/pierridotite/mobile-agent-testers` | `c402b903` | Multi-dimensional audit evidence | 2026-12-12T06:43:57.595Z |
+| `learn-github-someengineering-fixinventory` | `https://github.com/someengineering/fixinventory` | `298d940a` | Multi-dimensional audit evidence | 2026-12-12T06:44:04.578Z |
+| `learn-dom-d-da30ad9e` | `project://someengineering-fixinventory` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/someengineering-fixinventory-learnings.md` | 2026-12-12T06:44:50.070Z |

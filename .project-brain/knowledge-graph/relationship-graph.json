@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-12T06:08:39.156Z",
+  "updated_at": "2026-12-12T06:44:50.065Z",
   "statistics": {
-    "total_nodes": 905,
+    "total_nodes": 906,
     "total_edges": 332,
     "domain_distribution": {
-      "D": 480,
+      "D": 481,
       "M": 1,
       "H": 212,
       "J": 27,
@@ -20179,6 +20179,28 @@
       ],
       "created_at": "2026-12-12T06:08:39.156Z",
       "updated_at": "2026-12-12T06:08:39.156Z"
+    },
+    "DOM-D-DA30AD9E": {
+      "id": "DOM-D-DA30AD9E",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): someengineering/fixinventory",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/someengineering-fixinventory-learnings.md`  \n> **Source**: github ([https://github.c -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/someengineering-fixinventory-learnings.md`  \n> **Source**: github ([https://github.c",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://someengineering-fixinventory/someengineering-fixinventory-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T06:44:11.554Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (someengineering-fixinventory)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-12T06:44:50.065Z",
+      "updated_at": "2026-12-12T06:44:50.065Z"
     }
   },
   "edges": [

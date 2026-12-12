@@ -18313,3 +18313,7 @@
 | `CYCLE-20261212-ZE5T` | `2026-12-12T06:20:02.033Z` | `Qwen/Qwen3-VL-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md` | Yes (`700786cf...`) |
 | `CYCLE-20261212-ZRMW` | `2026-12-12T06:20:19.496Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13621` | Yes (`e350a5ad...`) |
 | `CYCLE-20261212-E2MC` | `2026-12-12T06:31:26.916Z` | `nomic-ai/nomic-embed-text-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nomic-ai-nomic-embed-text-v1.5-learnings.md` | Yes (`e518c3db...`) |
+| `CYCLE-20261212-U4R9` | `2026-12-12T06:43:56.181Z` | `google/gemma-4-26B-A4B-it` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-gemma-4-26b-a4b-it-learnings.md` | Yes (`60bc0ec2...`) |
+| `CYCLE-20261212-U5UC` | `2026-12-12T06:43:57.588Z` | `pierridotite/mobile-agent-testers` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13622` | Yes (`52b9b826...`) |
+| `CYCLE-20261212-UB8C` | `2026-12-12T06:44:04.572Z` | `someengineering/fixinventory` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/someengineering-fixinventory-learnings.md` | Yes (`9e33452c...`) |
+| `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T06:44:50.070Z` | `someengineering-fixinventory` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-DA30AD9E` [Domain D] | Yes (`3b1f3c67...`) |

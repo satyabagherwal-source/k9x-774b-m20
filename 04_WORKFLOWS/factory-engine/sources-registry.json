@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T06:31:38.068Z",
-    "lastVerified": "2026-12-12T06:31:38.068Z",
+    "lastChecked": "2026-12-12T06:44:08.288Z",
+    "lastVerified": "2026-12-12T06:44:08.288Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -193,9 +193,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-12T05:57:37.201Z",
+    "lastChecked": "2026-12-12T06:44:07.667Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-12T05:57:37.201Z"
+    "lastVerified": "2026-12-12T06:44:07.667Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -475,8 +475,8 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T01:11:00.323Z",
-    "lastVerified": "2026-12-12T01:11:00.323Z",
+    "lastChecked": "2026-12-12T06:44:02.483Z",
+    "lastVerified": "2026-12-12T06:44:02.483Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -5660,5 +5660,70 @@
     "lastChecked": "2026-12-12T06:31:35.541Z",
     "revisionIdentifier": "2046b05e",
     "lastVerified": "2026-12-12T06:31:35.541Z"
+  },
+  "hf-google-gemma-4-26b-a4b-it": {
+    "name": "google/gemma-4-26B-A4B-it",
+    "officialUrl": "https://huggingface.co/google/gemma-4-26B-A4B-it",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T06:43:55.056Z",
+    "lastVerified": "2026-12-12T06:43:55.056Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-google-gemma-4-26b-a4b-it",
+    "contentHash": "60bc0ec208fafc5eb3c68e9ebed4b2bdf3432013bfd73f00160c0a9c3b266081",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "resocoder-flutter-tdd-clean-architecture-course": {
+    "name": "flutter-tdd-clean-architecture-course",
+    "officialUrl": "https://github.com/ResoCoder/flutter-tdd-clean-architecture-course",
+    "lastChecked": "2026-12-12T06:43:57.942Z",
+    "revisionIdentifier": "6c515614",
+    "lastVerified": "2026-12-12T06:43:57.942Z"
+  },
+  "pierridotite-mobile-agent-testers": {
+    "name": "pierridotite/mobile-agent-testers",
+    "officialUrl": "https://github.com/pierridotite/mobile-agent-testers",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-12T06:43:55.513Z",
+    "lastVerified": "2026-12-12T06:43:55.513Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-pierridotite-mobile-agent-testers",
+    "contentHash": "52b9b8266e76eaeb62a9539a357d0d5936d04af00e5bbbe2620015d44ffc44c3",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 18,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "someengineering-fixinventory": {
+    "name": "someengineering/fixinventory",
+    "officialUrl": "https://github.com/someengineering/fixinventory",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-12T06:44:03.579Z",
+    "lastVerified": "2026-12-12T06:44:03.579Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-someengineering-fixinventory",
+    "contentHash": "9e33452cce8cd107d191817d5c35e97e6379a6d36ccad935c4cc790df5e6d6a7",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "olric-data-olric": {
+    "name": "olric",
+    "officialUrl": "https://github.com/olric-data/olric",
+    "lastChecked": "2026-12-12T06:44:05.185Z",
+    "revisionIdentifier": "f70c1572",
+    "lastVerified": "2026-12-12T06:44:05.185Z"
   }
 }

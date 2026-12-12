@@ -23980,5 +23980,20 @@
     "qualityScore": 1287,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-12T04:34:32.652Z"
+  },
+  {
+    "name": "mobile-agent-testers",
+    "fullName": "pierridotite/mobile-agent-testers",
+    "url": "https://github.com/pierridotite/mobile-agent-testers",
+    "type": "github",
+    "domain": "mobile-cross-platform",
+    "description": "AI testers that use your mobile app like real users. 20 Claude Code agents on 20 iOS and Android phones, in parallel, on GitHub Actions. They report broken flows, translation, layout and accessibility bugs.",
+    "stars": 4368,
+    "forks": 509,
+    "openIssues": 10,
+    "language": "Python",
+    "qualityScore": 2607,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-12T06:41:49.177Z"
   }
 ]

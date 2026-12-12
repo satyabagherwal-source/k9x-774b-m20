@@ -1185,8 +1185,8 @@
     "sourceUrl": "https://huggingface.co/google/gemma-4-26B-A4B-it",
     "sourceVersion": "hf-google-gemma-4-26b-a4b-it",
     "license": "Open-Source",
-    "contentHash": "a807f085405c32c8fdc2f6c2d35f5ce110f7d7db4af19999820f04a7ffef5e6c",
-    "lastHarvestedAt": "2026-12-11T05:19:26.830Z",
+    "contentHash": "60bc0ec208fafc5eb3c68e9ebed4b2bdf3432013bfd73f00160c0a9c3b266081",
+    "lastHarvestedAt": "2026-12-12T06:43:56.188Z",
     "learningId": "learn-huggingface-google-gemma-4-26b-a4b-it"
   },
   "infisical-infisical": {
@@ -5813,10 +5813,10 @@
     "repository": "someengineering/fixinventory",
     "platform": "github",
     "sourceUrl": "https://github.com/someengineering/fixinventory",
-    "sourceVersion": "21183338",
+    "sourceVersion": "298d940a",
     "license": "Apache-2.0",
-    "contentHash": "7b2e4a3222d2c140aafdcfab15c3da1bf5dbc8c031ae8ff397c263d74622518d",
-    "lastHarvestedAt": "2026-10-19T04:34:07.477Z",
+    "contentHash": "9e33452cce8cd107d191817d5c35e97e6379a6d36ccad935c4cc790df5e6d6a7",
+    "lastHarvestedAt": "2026-12-12T06:44:04.578Z",
     "learningId": "learn-github-someengineering-fixinventory"
   },
   "mariadb-server": {
@@ -14718,5 +14718,15 @@
     "contentHash": "2ed0faa03346379565e31165beed942efcd75e73b23ec1bad25ec994d6b59777",
     "lastHarvestedAt": "2026-12-12T04:36:43.797Z",
     "learningId": "learn-github-anshpay-simbox"
+  },
+  "pierridotite-mobile-agent-testers": {
+    "repository": "pierridotite/mobile-agent-testers",
+    "platform": "github",
+    "sourceUrl": "https://github.com/pierridotite/mobile-agent-testers",
+    "sourceVersion": "c402b903",
+    "license": "MIT",
+    "contentHash": "52b9b8266e76eaeb62a9539a357d0d5936d04af00e5bbbe2620015d44ffc44c3",
+    "lastHarvestedAt": "2026-12-12T06:43:57.595Z",
+    "learningId": "learn-github-pierridotite-mobile-agent-testers"
   }
 }

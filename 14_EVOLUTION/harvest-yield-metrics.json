@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T06:31:26.929Z",
-  "total_cycles_completed": 17287,
-  "total_learnings_persisted": 17287,
-  "total_rules_promoted": 14746,
+  "last_updated": "2026-12-12T06:44:04.585Z",
+  "total_cycles_completed": 17290,
+  "total_learnings_persisted": 17290,
+  "total_rules_promoted": 14747,
   "history": [
-    {
-      "timestamp": "2026-12-11T15:27:07.746Z",
-      "repository": "tursodatabase/turso",
-      "learningId": "learn-github-tursodatabase-turso",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T15:37:32.662Z",
-      "repository": "Contrastive-LM/CLM-v0.1-8B",
-      "learningId": "learn-huggingface-contrastive-lm-clm-v0-1-8b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T15:37:39.769Z",
-      "repository": "maotoumao/MusicFree",
-      "learningId": "learn-github-maotoumao-musicfree",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T15:49:11.609Z",
       "repository": "nvidia/Nemotron-3-Diarization",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-12T06:31:26.929Z",
       "repository": "nomic-ai/nomic-embed-text-v1.5",
       "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T06:43:56.195Z",
+      "repository": "google/gemma-4-26B-A4B-it",
+      "learningId": "learn-huggingface-google-gemma-4-26b-a4b-it",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T06:43:57.605Z",
+      "repository": "pierridotite/mobile-agent-testers",
+      "learningId": "learn-github-pierridotite-mobile-agent-testers",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T06:44:04.585Z",
+      "repository": "someengineering/fixinventory",
+      "learningId": "learn-github-someengineering-fixinventory",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

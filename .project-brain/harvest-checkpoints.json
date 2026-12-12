@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T06:31:26.932Z",
+  "last_updated": "2026-12-12T06:44:04.590Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1565,14 +1565,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-gemma-4-26b-a4b-it",
-      "content_hash": "a807f085405c32c8fdc2f6c2d35f5ce110f7d7db4af19999820f04a7ffef5e6c",
-      "verified_at": "2026-12-11T05:19:26.839Z",
+      "content_hash": "60bc0ec208fafc5eb3c68e9ebed4b2bdf3432013bfd73f00160c0a9c3b266081",
+      "verified_at": "2026-12-12T06:43:56.199Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T05:19:26.839Z"
+      "last_updated": "2026-12-12T06:43:56.199Z"
     },
     "intfloat/multilingual-e5-small": {
       "repository": "intfloat/multilingual-e5-small",
@@ -8841,14 +8841,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-someengineering-fixinventory",
-      "content_hash": "7b2e4a3222d2c140aafdcfab15c3da1bf5dbc8c031ae8ff397c263d74622518d",
-      "verified_at": "2026-10-19T04:34:07.483Z",
+      "content_hash": "9e33452cce8cd107d191817d5c35e97e6379a6d36ccad935c4cc790df5e6d6a7",
+      "verified_at": "2026-12-12T06:44:04.589Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-19T04:34:07.483Z"
+      "last_updated": "2026-12-12T06:44:04.589Z"
     },
     "MariaDB/server": {
       "repository": "MariaDB/server",
@@ -22289,6 +22289,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-12T04:36:43.811Z"
+    },
+    "pierridotite/mobile-agent-testers": {
+      "repository": "pierridotite/mobile-agent-testers",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-pierridotite-mobile-agent-testers",
+      "content_hash": "52b9b8266e76eaeb62a9539a357d0d5936d04af00e5bbbe2620015d44ffc44c3",
+      "verified_at": "2026-12-12T06:43:57.609Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-12T06:43:57.609Z"
     }
   },
   "repos": {

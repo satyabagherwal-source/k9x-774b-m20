@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/someengineering-fixinventory-learnings.md`  
 > **Source**: github ([https://github.com/someengineering/fixinventory](https://github.com/someengineering/fixinventory))  
-> **Source Version**: `21183338`  
+> **Source Version**: `298d940a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-19T04:34:07.236Z  
+> **Timestamp**: 2026-12-12T06:44:03.585Z  
 > **Learning ID**: `learn-github-someengineering-fixinventory`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/someengineering-fixinventory-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/someengineering/fixinventory](https://github.com/someengineering/fixinventory))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-19T04:34:07.229Z  
+> **Harvest Timestamp**: 2026-12-12T06:44:03.579Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Fix Inventory helps you identify and remove the most critical risks in AWS, GCP, Azure and Kubernetes.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2077 stars
+- **Stars / Engagement**: 2087 stars
 
 ---
 
@@ -1241,253 +1241,31 @@ class CLIService(CLI, Service):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `21183338` (2025-03-28)
-**Commit Message**: [fix][fix] Update license to match Trove classifier (#2322)
+### Incident Patch 1: `298d940a` (2026-12-11)
+**Commit Message**: remove port mapping for graphdb-upgrade container (#2346)
 
-**File**: `fixcore/pyproject.toml` (modified, +1/-1)
+Signed-off-by: Adam Harley <[REDACTED_EMAIL]>
+
+**File**: `docker-compose.yaml` (modified, +0/-2)
 ```diff
-@@ -13,7 +13,7 @@ classifiers = [
-     "Intended Audience :: System Administrators",
-     "Intended Audience :: Information Technology",
-     # License information
--    "License :: OSI Approved :: Apache License 2.0 (Apache-2.0+)",
-+    "License :: OSI Approved :: Apache Software License",
-     # Supported python versions
-     "Programming Language :: Python :: 3.12",
-     # Supported OS's
-```
-
-**File**: `fixlib/pyproject.toml` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ classifiers = [
-     "Intended Audience :: System Administrators",
-     "Intended Audience :: Information Technology",
-     # License information
--    "License :: OSI Approved :: Apache License 2.0 (Apache-2.0+)",
-+    "License :: OSI Approved :: Apache Software License",
-     # Supported python versions
-     "Programming Language :: Python :: 3.12",
-     # Supported OS's
-```
-
-**File**: `fixmetrics/pyproject.toml` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ classifiers = [
-     "Intended Audience :: System Administrators",
-     "Intended Audience :: Information Technology",
-     # License information
--    "License :: OSI Approved :: Apache License 2.0 (Apache-2.0+)",
-+    "License :: OSI Approved :: Apache Software License",
-     # Supported python versions
-     "Programming Language :: Python :: 3.12",
-     # Supported OS's
-```
-
-**File**: `fixshell/pyproject.toml` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ classifiers = [
-     "Intended Audience :: System Administrators",
-     "Intended Audience :: Information Technology",
-     # License information
--    "License :: OSI Approved :: Apache License 2.0 (Apache-2.0+)",
-+    "License :: OSI Approved :: Apache Software License",
-     # Supported python versions
-     "Programming Language :: Python :: 3.12",
-     # Supported OS's
-```
-
-**File**: `plugins/aws/pyproject.toml` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ classifiers = [
-     "Intended Audience :: System Administrators",
-     "Intended Audience :: Information Technology",
-     # License information
--    "License :: OSI Approved :: Apache License 2.0 (Apache-2.0+)",
-+    "License :: OSI Approved :: Apache Software License",
-     # Supported python versions
-     "Programming Language :: Python :: 3.12",
-     # Supported OS's
-```
-
-**File**: `plugins/aws/tools/awspolicygen/setup.py` (modified, +1/-1)
-```diff
-@@ -34,7 +34,7 @@
-         "Intended Audience :: System Administrators",
-         "Intended Audience :: Information Technology",
-         # License information
--        "License :: OSI Approved :: Apache License 2.0 (Apache-2.0+)",
-+        "License :: OSI Approved :: Apache Software License",
-         # Supported python versions
-         "Programming Language :: Python :: 3.12",
-         # Supported OS's
-```
-
-**File**: `plugins/azure/pyproject.toml` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ classifiers = [
-     "Intended Audience :: System Administrators",
-     "Intended Audience :: Information Technology",
-     # License information
--    "License :: OSI Approved :: Apache License 2.0 (Apache-2.0+)",
-+    "License :: OSI Approved :: Apache Software License",
-     # Supported python versions
-     "Programming Language :: Python :: 3.12",
-     # Supported OS's
-```
-
-**File**: `plugins/digitalocean/pyproject.toml` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ classifiers = [
-     "Intended Audience :: System Administrators",
-     "Intended Audience :: Information Technology",
-     # License information
--    "License :: OSI Approved :: Apache License 2.0 (Apache-2.0+)",
-+    "License :: OSI Approved :: Apache Software License",
-     # Supported python versions
-     "Programming Language :: Python :: 3.12",
-     # Supported OS's
-```
-
----
-
-### Incident Patch 2: `bf8fa38b` (2025-03-28)
-**Commit Message**: Fix some AGPL references that were left after returning to Apache2  (#2321)
-
-**File**: `fixcore/pyproject.toml` (modified, +1/-1)
-```diff
-@@ -13,7 +13,7 @@ classifiers = [
-     "Intended Audience :: System Administrators",
-     "Intended Audience :: Information Technology",
-     # License information
--    "License :: OSI Approved :: GNU Affero General Public License v3 or later (Apache-2.0+)",
-+    "License :: OSI Approved :: Apache License 2.0 (Apache-2.0+)",
-     # Supported python versions
-     "Programming Language :: Python :: 3.12",
-     # Supported OS's
-```
-
-**File**: `fixlib/pyproject.toml` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ classifiers = [
-     "Intended Audience :: System Administrators",
-     "Intended Audience :: Information Technology",
-     # License information
--    "License :: OSI Approved :: GNU Affero General Public License v3 or later (Apache-2.0+)",
-+    "License :: OSI Approved :: Apache License 2.0 (Apache-2.0+)",
-     # Supported python versions
-     "Programming Language :: Python :: 3.12",
-     # Supported OS's
-```
-
-**File**: `fixmetrics/pyproject.toml` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ classifiers = [
-     "Intended Audience :: System Administrators",
-     "Intended Audience :: Information Technology",
-     # License information
--    "License :: OSI Approved :: GNU Affero General Public License v3 or later (Apache-2.0+)",
-+    "License :: OSI Approved :: Apache License 2.0 (Apache-2.0+)",
-     # Supported python versions
-     "Programming Language :: Python :: 3.12",
-     # Supported OS's
-```
-
-**File**: `fixshell/pyproject.toml` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ classifiers = [
-     "Intended Audience :: System Administrators",
-     "Intended Audience :: Information Technology",
-     # License information
--    "License :: OSI Approved :: GNU Affero General Public License v3 or later (Apache-2.0+)",
-+    "License :: OSI Approved :: Apache License 2.0 (Apache-2.0+)",
-     # Supported python versions
-     "Programming Language :: Python :: 3.12",
-     # Supported OS's
-```
-
-**File**: `plugins/aws/pyproject.toml` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ classifiers = [
-     "Intended Audience :: System Administrators",
-     "Intended Audience :: Information Technology",
-     # License information
--    "License :: OSI Approved :: GNU Affero General Public License v3 or later (Apache-2.0+)",
-+    "License :: OSI Approved :: Apache License 2.0 (Apache-2.0+)",
-     # Supported python versions
-     "Programming Language :: Python :: 3.12",
-     # Supported OS's
-```
-
-**File**: `plugins/aws/tools/awspolicygen/setup.py` (modified, +1/-1)
-```diff
-@@ -34,7 +34,7 @@
-         "Intended Audience :: System Administrators",
-         "Intended Audience :: Information Technology",
-         # License information
--        "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
-+        "License :: OSI Approved :: Apache License 2.0 (Apache-2.0+)",
-         # Supported python versions
-         "Programming Language :: Python :: 3.12",
-         # Supported OS's
-```
-
-**File**: `plugins/azure/pyproject.toml` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ classifiers = [
-     "Intended Audience :: System Administrators",
-     "Intended Audience :: Information Technology",
-     # License information
--    "License :: OSI Approved :: GNU Affero General Public License v3 or later (Apache-2.0+)",
-+    "License :: OSI Approved :: Apache License 2.0 (Apache-2.0+)",
-     # Supported python versions
-     "Programming Language :: Python :: 3.12",
-     # Supported OS's
-```
-
-**File**: `plugins/digitalocean/pyproject.toml` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ classifiers = [
-     "Intended Audience :: System Administrators",
-     "Intended Audience :: Information Technology",
-     # License information
--    "License :: OSI Approved :: GNU Affero General Public License v3 or later (Apache-2.0+)",
-+    "License :: OSI Approved :: Apache License 2.0 (Apache-2.0+)",
-     # Supported python versions
-     "Programming Language :: Python :: 3.12",
-     # Supported OS's
-```
-
----
-
-### Incident Patch 3: `b3f05115` (2025-03-10)
-**Commit Message**: [fix][fix] Update CDN links
-
-**File**: `README.md` (modified, +2/-2)
-```diff
-@@ -1,4 +1,4 @@
--![Fix Shell](https://cdn.fix.security/assets/fixinventory/fixinventory-search-multiple.gif)
-+![Fix Shell](https://cdn.some.engineering/assets/fixinventory/fixinventory-search-multiple.gif)
- 
- [![Version](https://img.shields.io/github/v/tag/someengineering/fixinventory?label=latest)](https://github.com/someengineering/fixinventory/tags/)
- [![Build](https://img.shields.io/github/actions/workflow/status/someengineering/fixinventory/docker-build.yml)](https://github.com/someengineering/fixinventory/commits/main)
-@@ -144,7 +144,7 @@ For example, suppose I want to understand which S3 buckets in my infrastructure
-  > search --with-edges is(aws_iam_user) and name=matthias -iam[0:]{permissions[*].level==write}-> is(aws_iam_user, aws_s3_bucket) | format --dot
- ```
- 
--![Fix Graph](https://cdn.fix.security/assets/fixinventory/fixinventory-security-graph.png)
-+![Fix Graph](https://cdn.some.engineering/assets/fixinventory/fixinventory-security-graph.png)
- 
- Read more about [traversing the graph](https://inventory.fix.security/concepts/asset-inventory-graph#traversal) in our docs. Fix Security, our hosted SaaS product, offers these visualizations out of the box.
- 
+@@ -4,8 +4,6 @@ services:
+     container_name: graphdb-upgrade
+     environment:
+       - ARANGO_ROOT_PASSWORD=
+-    ports:
+-      - "8529:8529"
+     volumes:
+       - fixinventory_graphdb_data:/var/lib/arangodb3
+     command:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2346** (2026-12-11): remove port mapping for graphdb-upgrade container (@adamharley)
 - **PR #2326** (closed): Bump setuptools from 75.8.0 to 78.1.1 in the pip group across 1 directory (@dependabot[bot])
 - **PR #2322** (2025-03-28): [fix][fix] Update license to match Trove classifier (@lloesche)
 - **PR #2321** (2025-03-28): Fix some AGPL references that were left after returning to Apache2  (@monoman)
 - **PR #2319** (2025-03-10): [fix][fix] Update Discord server invitation links (@aquamatthias)
 - **PR #2317** (2025-02-20): [style] Use `is` to compare types (@vil02)
-- **PR #2316** (2025-02-14): Update License to Apache 2.0 and bump 4.3 (@lloesche)
 
 ---
 
@@ -1501,34 +1279,3 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. [fix][fix] Update license to match Trove classifier (#2322)
-
-**RULE**:
-When implementing operations in `fixcore/pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in someengineering/fixinventory. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `21183338`: [fix][fix] Update license to match Trove classifier (#2322). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `fixcore/pyproject.toml`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```python
-// Verified production-grade fix pattern:
-    "License :: OSI Approved :: Apache Software License",
-```
-
-**NEGATIVE CONSTRAINT**:
-```python
-// Anti-pattern to NEVER write (induced failure mode):
-    "License :: OSI Approved :: Apache License 2.0 (Apache-2.0+)",
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `21183338` are properly handled with clean fallback behavior.

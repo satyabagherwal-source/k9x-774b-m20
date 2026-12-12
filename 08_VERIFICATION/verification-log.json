@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-ZCHE",
-    "timestamp": "2026-12-10T07:12:38.642Z",
-    "repository": "zed-industries/zed",
-    "learningId": "learn-github-zed-industries-zed",
-    "contentHash": "1eaa3b53455c41800ad9a53d73014ff094d3f69b4338a0e37d2cc6e60c83fe07",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-ZHXN",
-    "timestamp": "2026-12-10T07:12:45.707Z",
-    "repository": "saltstack/salt",
-    "learningId": "learn-github-saltstack-salt",
-    "contentHash": "94d6de6bc4f0c90bc6277101fa4f6c41fc2069dad7b808673ab7e4e23bf8388f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-ZK21",
-    "timestamp": "2026-12-10T07:12:48.457Z",
-    "repository": "microsoft/agent-governance-toolkit",
-    "learningId": "learn-github-microsoft-agent-governance-toolkit",
-    "contentHash": "db5d4683e49e6c66dddca20ee1c25fc446b23b9ae6ac5cf9dd5b4bcd41092589",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-D5LE",
     "timestamp": "2026-12-10T07:23:22.898Z",
     "repository": "google/electra-base-discriminator",
@@ -7490,6 +7445,51 @@
     "repository": "nomic-ai/nomic-embed-text-v1.5",
     "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
     "contentHash": "e518c3db685001709d6e8025ac2ded8edb3e501082f6fa2739a8030e6ec88daa",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-U4R9",
+    "timestamp": "2026-12-12T06:43:56.181Z",
+    "repository": "google/gemma-4-26B-A4B-it",
+    "learningId": "learn-huggingface-google-gemma-4-26b-a4b-it",
+    "contentHash": "60bc0ec208fafc5eb3c68e9ebed4b2bdf3432013bfd73f00160c0a9c3b266081",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-U5UC",
+    "timestamp": "2026-12-12T06:43:57.588Z",
+    "repository": "pierridotite/mobile-agent-testers",
+    "learningId": "learn-github-pierridotite-mobile-agent-testers",
+    "contentHash": "52b9b8266e76eaeb62a9539a357d0d5936d04af00e5bbbe2620015d44ffc44c3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-UB8C",
+    "timestamp": "2026-12-12T06:44:04.572Z",
+    "repository": "someengineering/fixinventory",
+    "learningId": "learn-github-someengineering-fixinventory",
+    "contentHash": "9e33452cce8cd107d191817d5c35e97e6379a6d36ccad935c4cc790df5e6d6a7",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

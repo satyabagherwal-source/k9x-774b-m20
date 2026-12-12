@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T06:31:42.879Z",
-  "total_records": 3881,
+  "last_updated": "2026-12-12T06:44:51.496Z",
+  "total_records": 3886,
   "domains": {
     "A": {
       "total": 40,
@@ -113,7 +113,7 @@
       ]
     },
     "D": {
-      "total": 1330,
+      "total": 1331,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1444,7 +1444,8 @@
         "DOM-D-474BE051",
         "domain_intelligence-research-knowledge-intelligence-hf-ace-music-ace-music-v1-flash-learnings-core-i",
         "DOM-D-46D20388",
-        "DOM-D-74E62D08"
+        "DOM-D-74E62D08",
+        "DOM-D-DA30AD9E"
       ]
     },
     "E": {
@@ -2252,7 +2253,7 @@
       ]
     },
     "H": {
-      "total": 991,
+      "total": 995,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3244,7 +3245,11 @@
         "DOM-H-CB31AA31",
         "DOM-H-83A9788D",
         "domain_intelligence-technical-construction-intelligence-ehl-markets-r2r-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-ehl-markets-r2r-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-ehl-markets-r2r-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-pierridotite-mobile-agent-testers-core-invar",
+        "domain_intelligence-technical-construction-intelligence-someengineering-fixinventory-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-pierridotite-mobile-agent-testers-learnings-",
+        "domain_intelligence-technical-construction-intelligence-someengineering-fixinventory-learnings-core-"
       ]
     },
     "I": {
@@ -17098,8 +17103,8 @@
       "title": "Research & Knowledge Intelligence: google/gemma-4-26B-A4B-it Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-gemma-4-26b-a4b-it-research-knowledge-intelligence-google-gemma-4-26b-.md",
       "repository": "google/gemma-4-26B-A4B-it",
-      "content_hash": "aeb6187fe71a824d6b7da3b68ceec67ba21386c59449e49e85c335a9ea21386e",
-      "created_at": "2026-12-11T05:19:27.199Z"
+      "content_hash": "339776f7b323e83fe5934450b16774b1d9d203c13d6614faedc7f797fe481ab6",
+      "created_at": "2026-12-12T06:43:56.652Z"
     },
     "domain_intelligence-deployment-operations-intelligence-bahdotsh-wrkflw-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-bahdotsh-wrkflw-core-invariants",
@@ -17185,8 +17190,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-gemma-4-26b-a4b-it-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-gemma-4-26b-a4b-it-learnings-research-knowledge-intelligence-hf-google.md",
       "repository": "hf-google-gemma-4-26b-a4b-it-learnings",
-      "content_hash": "bf08fb8db015ce47cc64ee3da2a56dc1e08782326f61ed05273af9739ae8162d",
-      "created_at": "2026-12-11T05:19:47.100Z"
+      "content_hash": "a980ae6f22e29f5c36e18ebc218d5683abbccada649a18f0c0440e6657372dd3",
+      "created_at": "2026-12-12T06:44:11.181Z"
     },
     "domain_intelligence-technical-construction-intelligence-czy0729-bangumi-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-czy0729-bangumi-learnings-core-invariants",
@@ -68341,6 +68346,84 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-12T06:08:39.081Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-pierridotite-mobile-agent-testers-core-invar": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-pierridotite-mobile-agent-testers-core-invar",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: pierridotite/mobile-agent-testers Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pierridotite-mobile-agent-testers-technical-construction-intelligence-pierridoti.md",
+      "repository": "pierridotite/mobile-agent-testers",
+      "content_hash": "83cf25fa0ed815d637b9ad8521274c519ce429bf48a17a7e02d783a8ed92c5e6",
+      "created_at": "2026-12-12T06:43:58.467Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-someengineering-fixinventory-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-someengineering-fixinventory-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: someengineering/fixinventory Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-someengineering-fixinventory-technical-construction-intelligence-someengineering.md",
+      "repository": "someengineering/fixinventory",
+      "content_hash": "c0f91c6dc881c0f64b533ba878e80ecc5ca4d157d1dc155711cfacc90c18394d",
+      "created_at": "2026-12-12T06:44:05.055Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-pierridotite-mobile-agent-testers-learnings-": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-pierridotite-mobile-agent-testers-learnings-",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: pierridotite-mobile-agent-testers-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pierridotite-mobile-agent-testers-learnings-technical-construction-intelligence-.md",
+      "repository": "pierridotite-mobile-agent-testers-learnings",
+      "content_hash": "d54dbefcf0a2a84600488d973e5976b80822e668839a6802f935bb52e01aaa8c",
+      "created_at": "2026-12-12T06:44:09.989Z"
+    },
+    "DOM-D-DA30AD9E": {
+      "record_id": "DOM-D-DA30AD9E",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): someengineering/fixinventory",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/someengineering-fixinventory-learnings.md`  \n> **Source**: github ([https://github.com/someengineering/fixinventory](https://github.com/someengineering/fixinventory))  \n> **Source Version**: `298d940a`  \n> **License**: Apache-2.0  \n> **Synthesi",
+      "content_hash": "3b1f3c673896ec1724e2e002f3f7937d12aea2e5957634b4f5d6f542315495d3",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/someengineering-fixinventory-learnings.md`  \n> **Source**: github ([https://github.c -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/someengineering-fixinventory-learnings.md`  \n> **Source**: github ([https://github.c",
+      "provenance": {
+        "source_uri": "project://someengineering-fixinventory/someengineering-fixinventory-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T06:44:11.554Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (someengineering-fixinventory)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of someengineering-fixinventory"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-12T06:44:49.995Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-someengineering-fixinventory-learnings-core-": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-someengineering-fixinventory-learnings-core-",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: someengineering-fixinventory-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-someengineering-fixinventory-learnings-technical-construction-intelligence-somee.md",
+      "repository": "someengineering-fixinventory-learnings",
+      "content_hash": "884e89d914988672fc76f9f91474d43bf2d7b8ca57772303665e17437cac7f23",
+      "created_at": "2026-12-12T06:44:51.496Z"
     }
   }
 }
