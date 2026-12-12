@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T03:11:02.347Z",
+  "last_updated": "2026-12-12T03:23:15.711Z",
   "total_records": 3866,
   "domains": {
     "A": {
@@ -9849,8 +9849,8 @@
       "title": "Content & Information Intelligence: crossplane/crossplane Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-content-information-intelligence-crossplane-crossplane-cor.md",
       "repository": "crossplane/crossplane",
-      "content_hash": "c589d841cd7e29083412dd18e644dd5675caf8722529f7ca3013cc0276f09818",
-      "created_at": "2026-12-05T08:58:29.276Z"
+      "content_hash": "a0debc05e3a102f7f1f812bcea455f06e718cfac07757bd545e78f69656230e6",
+      "created_at": "2026-12-12T03:23:03.170Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-core-invariants",
@@ -9927,8 +9927,8 @@
       "title": "Content & Information Intelligence: crossplane-crossplane-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-learnings-content-information-intelligence-crossplane-cros.md",
       "repository": "crossplane-crossplane-learnings",
-      "content_hash": "a274d7c04f531ceb026ff5be30081e5facfdf7983cb939153835fb834627c198",
-      "created_at": "2026-12-05T08:59:13.143Z"
+      "content_hash": "68fb3329b1ca07e40880a00e0375da779ccde54850653531bd845d921cee0103",
+      "created_at": "2026-12-12T03:23:14.330Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants",
@@ -15228,8 +15228,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v3-research-knowledge-intelligence-deepseek-ai-deepseek-.md",
       "repository": "deepseek-ai/DeepSeek-V3",
-      "content_hash": "f8ab79a1e5b725f318d6da1d215741f9702471f76ac058a1d85dbe70758985ea",
-      "created_at": "2026-12-10T13:17:12.035Z"
+      "content_hash": "d443f8874ebc2b7af446d64475c26dd6d2d688d98794564a179f53829d8517e5",
+      "created_at": "2026-12-12T03:22:53.894Z"
     },
     "domain_intelligence-architecture-intelligence-keybase-client-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-keybase-client-core-invariants",
@@ -15288,8 +15288,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v3-learnings-research-knowledge-intelligence-hf-deepseek.md",
       "repository": "hf-deepseek-ai-deepseek-v3-learnings",
-      "content_hash": "b97885e8b9d094fb9f2193102a7351a81edac441f596235db5c9641c04b721f9",
-      "created_at": "2026-12-10T13:17:26.075Z"
+      "content_hash": "3a5b45b45b15831d9aaebeb14b0e9b0acb0c428d01c5e049f9bdcf2ad637db12",
+      "created_at": "2026-12-12T03:23:12.988Z"
     },
     "domain_intelligence-architecture-intelligence-keybase-client-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-keybase-client-learnings-core-invariants",
@@ -41093,8 +41093,8 @@
       "title": "Architecture Intelligence: sfu-db/connector-x Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sfu-db-connector-x-architecture-intelligence-sfu-db-connector-x-core-invariants.md",
       "repository": "sfu-db/connector-x",
-      "content_hash": "a16266e51a809bed465e70f1910aa99396183579e059650a69c9a1ce768c29fb",
-      "created_at": "2026-12-09T00:28:18.148Z"
+      "content_hash": "b71a864f3ba56731d99703a57e19504e60bb224d7c0a5366e42be8cd92eb34dd",
+      "created_at": "2026-12-12T03:23:09.370Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sfu-db-connector-x-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sfu-db-connector-x-learnings-core-invariants",
@@ -47153,8 +47153,8 @@
       "title": "Architecture Intelligence: sfu-db-connector-x-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sfu-db-connector-x-learnings-architecture-intelligence-sfu-db-connector-x-learni.md",
       "repository": "sfu-db-connector-x-learnings",
-      "content_hash": "91fd7015a54ab312455778f9fc7332cf6a9da83f264fb2f6fdc13ba042811dd4",
-      "created_at": "2026-12-07T18:53:17.758Z"
+      "content_hash": "0398f3d972f127a5b87bfe96290105d7cd446ab9c30dda71fab944d613873167",
+      "created_at": "2026-12-12T03:23:15.711Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sand-ai-magi-2-preview-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sand-ai-magi-2-preview-core-invariants",

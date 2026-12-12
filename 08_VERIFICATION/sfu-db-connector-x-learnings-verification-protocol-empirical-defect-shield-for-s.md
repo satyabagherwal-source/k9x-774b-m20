@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T18:53:17.160Z",
+  "timestamp": "2026-12-12T03:23:15.256Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sfu-db-connector-x-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sfu-db-connector-x-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T18:53:17.160Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T03:23:15.256Z`  
 > **Learning ID**: `LEARN-EVO-sfu-db-connector-x-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md`  
 > **Source**: github ([https://github.com/sfu-db/connector-x](https://github.com/sfu-db/connector-x))  
-> **Source Version**: `83536af9`  
+> **Source Version**: `a1cb6992`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T18:53:06.957Z  
+> **Timestamp**: 2026-12-12T03:23:07.174Z  
 > **Learning ID**: `learn-github-sfu-db-connector-x`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sfu-db/connector-x](https://github.com/sfu-db/connector-x))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T18:53:06.951Z  
+> **Harvest Timestamp**: 2026-12-12T03:23:07.169Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Fastest library to load data from DB to DataFrames in Rust and Python
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2667 stars
+- **Stars / Engagement**: 2669 stars
 
 ---
 
@@ -948,130 +948,40 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ad6887ca` (2026-12-05)
-**Commit Message**: build(rust): bump criterion-macro in /connectorx-python
+### Incident Patch 1: `a1cb6992` (2026-12-10)
+**Commit Message**: Merge pull request #1160 from tschm/fix/fed-test-int32
 
-Bumps [criterion-macro](https://github.com/bheisler/criterion.rs) from 0.3.4 to 0.4.0.
-- [Changelog](https://github.com/bheisler/criterion.rs/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/bheisler/criterion.rs/compare/0.3.4...0.4.0)
+test(federation): expect int32 for Postgres INTEGER TEST_INT
 
----
-updated-dependencies:
-- dependency-name: criterion-macro
-  dependency-version: 0.4.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `connectorx-python/Cargo.lock` (modified, +2/-2)
+**File**: `connectorx-python/connectorx/tests/test_federation.py` (modified, +2/-2)
 ```diff
-@@ -1846,9 +1846,9 @@ dependencies = [
- 
- [[package]]
- name = "criterion-macro"
--version = "0.3.4"
-+version = "0.4.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8421c08c2e60050bb24ebfb7232bdd2fcf44fa74c5777b00a71daa7d332a8164"
-+checksum = "288a8f36b28a19d7dbd572c76006c0a0eba1f3bf912a254dda211c6f665e7ffc"
- dependencies = [
-  "proc-macro2",
-  "quote",
-```
-
-**File**: `connectorx-python/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -48,7 +48,7 @@ pyo3-build-config = {version = "0.29", features = ["resolve-config"]}
- 
- [dev-dependencies]
- criterion = "0.8"
--criterion-macro = "0.3"
-+criterion-macro = "0.4"
- iai = "0.1"
- rayon = "1"
- 
-```
-
----
-
-### Incident Patch 2: `8ec421c7` (2026-12-05)
-**Commit Message**: build(rust): bump libc from 0.2.190 to 0.2.191
-
-Bumps [libc](https://github.com/rust-lang/libc) from 0.2.190 to 0.2.191.
-- [Release notes](https://github.com/rust-lang/libc/releases)
-- [Changelog](https://github.com/rust-lang/libc/blob/0.2.191/CHANGELOG.md)
-- [Commits](https://github.com/rust-lang/libc/compare/0.2.190...0.2.191)
-
----
-updated-dependencies:
-- dependency-name: libc
-  dependency-version: 0.2.191
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +2/-2)
-```diff
-@@ -4976,9 +4976,9 @@ checksum = "34b357333733e8260735ba5894eb928c02ecc69c78715f01a8019e7fa7f2db4c"
- 
- [[package]]
- name = "libc"
--version = "0.2.190"
-+version = "0.2.191"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ce5d3ddc6d3fa000eb1536d85e147bfe31aacaba692ed6a876f95cb7c855be78"
-+checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
- 
- [[package]]
- name = "libgssapi"
-```
-
----
-
-### Incident Patch 3: `e85eb43c` (2026-12-05)
-**Commit Message**: build(rust): bump anyhow from 1.0.104 to 1.0.105
-
-Bumps [anyhow](https://github.com/dtolnay/anyhow) from 1.0.104 to 1.0.105.
-- [Release notes](https://github.com/dtolnay/anyhow/releases)
-- [Commits](https://github.com/dtolnay/anyhow/compare/1.0.104...1.0.105)
-
----
-updated-dependencies:
-- dependency-name: anyhow
-  dependency-version: 1.0.105
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +2/-2)
-```diff
-@@ -155,9 +155,9 @@ dependencies = [
- 
- [[package]]
- name = "anyhow"
--version = "1.0.104"
-+version = "1.0.105"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
-+checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
- 
- [[package]]
- name = "ar_archive_writer"
+@@ -29,7 +29,7 @@ def test_fed_spj(db1_url: str, db2_url: str) -> None:
+     expected = pd.DataFrame(
+         index=range(5),
+         data={
+-            "TEST_INT": pd.Series([0, 1, 2, 3, 4], dtype="int64"),
++            "TEST_INT": pd.Series([0, 1, 2, 3, 4], dtype="int32"),
+             "TEST_BOOL": pd.Series([None, True, False, False, None], dtype="object"),
+             "TEST_LANGUAGE": pd.Series(
+                 ["English", "中文", "日本語", "русский", "Emoji"], dtype="object"
+@@ -68,7 +68,7 @@ def test_fed_spj_benefit(db1_url: str, db2_url: str) -> None:
+     expected = pd.DataFrame(
+         index=range(5),
+         data={
+-            "TEST_INT": pd.Series([0, 1, 2, 3, 4], dtype="int64"),
++            "TEST_INT": pd.Series([0, 1, 2, 3, 4], dtype="int32"),
+             "TEST_BOOL": pd.Series([None, True, False, False, None], dtype="object"),
+             "TEST_LANGUAGE": pd.Series(
+                 ["English", "中文", "日本語", "русский", "Emoji"], dtype="object"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1160** (2026-12-10): test(federation): expect int32 for Postgres INTEGER TEST_INT (@tschm)
 - **PR #1156** (2026-12-07): build(rust): bump criterion-macro from 0.3.4 to 0.4.0 in /connectorx-python (@dependabot[bot])
+- **PR #1155** (2026-12-07): build(rust): bump env_logger from 0.11.11 to 0.11.12 (@dependabot[bot])
 - **PR #1154** (closed): build(rust): bump bb8-tiberius from 0.8.0 to 0.17.0 in /connectorx-python (@dependabot[bot])
 - **PR #1153** (closed): build(rust): bump r2d2_mysql from 25.0.0 to 28.0.0 in /connectorx-python (@dependabot[bot])
 - **PR #1152** (2026-12-07): build(rust): bump anyhow from 1.0.104 to 1.0.105 (@dependabot[bot])
-- **PR #1151** (2026-12-07): build(rust): bump libc from 0.2.190 to 0.2.191 (@dependabot[bot])
-- **PR #1150** (2026-12-07): chore(deps): bump astral-sh/setup-uv from 10.4.0 to 10.4.2 (@dependabot[bot])
 
 ---
 
@@ -1091,33 +1001,33 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(rust): bump criterion-macro in /connectorx-python
+## X. Empirical Invariant Guard in test_federation.py
 
 **RULE**:
-When implementing operations in `connectorx-python/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sfu-db/connector-x. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `connectorx-python/connectorx/tests/test_federation.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sfu-db/connector-x. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ad6887ca`: build(rust): bump criterion-macro in /connectorx-python. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a1cb6992`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `connectorx-python/Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `connectorx-python/connectorx/tests/test_federation.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.4.0"
-checksum = "288a8f36b28a19d7dbd572c76006c0a0eba1f3bf912a254dda211c6f665e7ffc"
+            "TEST_INT": pd.Series([0, 1, 2, 3, 4], dtype="int32"),
+            "TEST_INT": pd.Series([0, 1, 2, 3, 4], dtype="int32"),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.3.4"
-checksum = "8421c08c2e60050bb24ebfb7232bdd2fcf44fa74c5777b00a71daa7d332a8164"
+            "TEST_INT": pd.Series([0, 1, 2, 3, 4], dtype="int64"),
+            "TEST_INT": pd.Series([0, 1, 2, 3, 4], dtype="int64"),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ad6887ca` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a1cb6992` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

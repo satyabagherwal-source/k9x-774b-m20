@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T03:10:53.297Z",
+  "last_updated": "2026-12-12T03:23:08.770Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1310,14 +1310,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v3",
-      "content_hash": "f05debf39dbd3a51f10c9bfbdcfef8047f5dfb7f9fb8d3520db807f5f5e1626e",
-      "verified_at": "2026-12-10T13:17:11.734Z",
+      "content_hash": "ee0a6ba35183743116beaf76438e100e03bd7d3b48624898e706b3365f1bfda2",
+      "verified_at": "2026-12-12T03:22:53.577Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T13:17:11.734Z"
+      "last_updated": "2026-12-12T03:22:53.577Z"
     },
     "baidu/Unlimited-OCR": {
       "repository": "baidu/Unlimited-OCR",
@@ -7131,14 +7131,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sfu-db-connector-x",
-      "content_hash": "aadc7ab621dff50c174c4eb8a5e9837b67b8c1388e38568a3d77da10ba90801f",
-      "verified_at": "2026-12-09T00:28:17.442Z",
+      "content_hash": "ae0b57164495880e9a46541e7256f9e153a12dffac6f12d8c8afe58ee84f28ec",
+      "verified_at": "2026-12-12T03:23:08.770Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T00:28:17.442Z"
+      "last_updated": "2026-12-12T03:23:08.770Z"
     },
     "stenciljs/core": {
       "repository": "stenciljs/core",
@@ -7566,14 +7566,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crossplane-crossplane",
-      "content_hash": "3dc1d58cdd127980481795f8fc396a81f0cf1c9cb0e1d672bd01b4ce6f245e29",
-      "verified_at": "2026-12-05T08:58:28.740Z",
+      "content_hash": "b1f6e5998257deb0fd38d406047fb9b914e09fa3f1da47f12ad73fad309e832f",
+      "verified_at": "2026-12-12T03:23:02.564Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T08:58:28.740Z"
+      "last_updated": "2026-12-12T03:23:02.564Z"
     },
     "apple/foundationdb": {
       "repository": "apple/foundationdb",

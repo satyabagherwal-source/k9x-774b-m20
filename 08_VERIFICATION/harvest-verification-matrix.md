@@ -18262,3 +18262,6 @@
 | `CYCLE-20261212-7U37` | `2026-12-12T03:10:38.611Z` | `meta-llama/Llama-2-7b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-learnings.md` | Yes (`a8a67d6c...`) |
 | `CYCLE-20261212-81JX` | `2026-12-12T03:10:48.285Z` | `encoredev/encore` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13591` | Yes (`3f93dc3e...`) |
 | `CYCLE-20261212-85EO` | `2026-12-12T03:10:53.280Z` | `skytable/skytable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13592` | Yes (`beb28e51...`) |
+| `CYCLE-20261212-NL6I` | `2026-12-12T03:22:53.562Z` | `deepseek-ai/DeepSeek-V3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3-learnings.md` | Yes (`ee0a6ba3...`) |
+| `CYCLE-20261212-NS45` | `2026-12-12T03:23:02.549Z` | `crossplane/crossplane` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`b1f6e599...`) |
+| `CYCLE-20261212-NWWJ` | `2026-12-12T03:23:08.755Z` | `sfu-db/connector-x` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13593` | Yes (`ae0b5716...`) |

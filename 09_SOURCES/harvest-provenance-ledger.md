@@ -18295,3 +18295,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-meta-llama-llama-2-7b` | `https://huggingface.co/meta-llama/Llama-2-7b` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-12T03:10:38.616Z |
 | `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `17efd00b` | Multi-dimensional audit evidence | 2026-12-12T03:10:48.290Z |
 | `learn-github-skytable-skytable` | `https://github.com/skytable/skytable` | `b5e93bbc` | Multi-dimensional audit evidence | 2026-12-12T03:10:53.285Z |
+| `learn-huggingface-deepseek-ai-deepseek-v3` | `https://huggingface.co/deepseek-ai/DeepSeek-V3` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-12T03:22:53.568Z |
+| `learn-github-crossplane-crossplane` | `https://github.com/crossplane/crossplane` | `4e8d81a7` | Multi-dimensional audit evidence | 2026-12-12T03:23:02.555Z |
+| `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `a1cb6992` | Multi-dimensional audit evidence | 2026-12-12T03:23:08.761Z |

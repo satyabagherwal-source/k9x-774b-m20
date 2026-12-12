@@ -995,8 +995,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
     "sourceVersion": "hf-deepseek-ai-deepseek-v3",
     "license": "Open-Source",
-    "contentHash": "f05debf39dbd3a51f10c9bfbdcfef8047f5dfb7f9fb8d3520db807f5f5e1626e",
-    "lastHarvestedAt": "2026-12-10T13:17:11.725Z",
+    "contentHash": "ee0a6ba35183743116beaf76438e100e03bd7d3b48624898e706b3365f1bfda2",
+    "lastHarvestedAt": "2026-12-12T03:22:53.568Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v3"
   },
   "hf-baidu-unlimited-ocr": {
@@ -4673,10 +4673,10 @@
     "repository": "sfu-db/connector-x",
     "platform": "github",
     "sourceUrl": "https://github.com/sfu-db/connector-x",
-    "sourceVersion": "8479637b",
+    "sourceVersion": "a1cb6992",
     "license": "MIT",
-    "contentHash": "aadc7ab621dff50c174c4eb8a5e9837b67b8c1388e38568a3d77da10ba90801f",
-    "lastHarvestedAt": "2026-12-09T00:28:17.432Z",
+    "contentHash": "ae0b57164495880e9a46541e7256f9e153a12dffac6f12d8c8afe58ee84f28ec",
+    "lastHarvestedAt": "2026-12-12T03:23:08.761Z",
     "learningId": "learn-github-sfu-db-connector-x"
   },
   "stenciljs-core": {
@@ -4963,10 +4963,10 @@
     "repository": "crossplane/crossplane",
     "platform": "github",
     "sourceUrl": "https://github.com/crossplane/crossplane",
-    "sourceVersion": "ced9af6c",
+    "sourceVersion": "4e8d81a7",
     "license": "Apache-2.0",
-    "contentHash": "3dc1d58cdd127980481795f8fc396a81f0cf1c9cb0e1d672bd01b4ce6f245e29",
-    "lastHarvestedAt": "2026-12-05T08:58:28.733Z",
+    "contentHash": "b1f6e5998257deb0fd38d406047fb9b914e09fa3f1da47f12ad73fad309e832f",
+    "lastHarvestedAt": "2026-12-12T03:23:02.555Z",
     "learningId": "learn-github-crossplane-crossplane"
   },
   "apple-foundationdb": {

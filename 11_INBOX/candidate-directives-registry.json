@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T03:11:01.974Z",
+  "last_updated": "2026-12-12T03:23:15.415Z",
   "directives": [
     {
       "id": "CD-001",
@@ -17856,14 +17856,14 @@
       "staged_date": "2026-11-16"
     },
     {
-      "id": "CD-82EH",
+      "id": "CD-NSDJ",
       "directive_title": "update vulnerable dependencies [security]",
       "source_repo": "crossplane/crossplane",
-      "source_commit": "0bc4615f",
-      "staged_file": "11_INBOX/candidate-directives/CD-82EH-update-vulnerable-dependencies-security.md",
+      "source_commit": "4e8d81a7",
+      "staged_file": "11_INBOX/candidate-directives/CD-NSDJ-update-vulnerable-dependencies-security.md",
       "status": "STAGED_FOR_REVIEW",
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
-      "date_staged": "2026-11-16",
+      "date_staged": "2026-12-12",
       "domain_letter": "I"
     },
     {
@@ -17876,14 +17876,14 @@
       "staged_date": "2026-11-16"
     },
     {
-      "id": "CD-85T7",
+      "id": "CD-O0ZL",
       "directive_title": "deps): update vulnerable dependencies [security]",
       "source_repo": "crossplane-crossplane-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-85T7-deps-update-vulnerable-dependencies-security.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-O0ZL-deps-update-vulnerable-dependencies-security.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-16",
+      "date_staged": "2026-12-12",
       "domain_letter": "I"
     },
     {
@@ -136993,6 +136993,35 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-12",
       "domain_letter": "A"
+    },
+    {
+      "id": "CD-O21J",
+      "directive_title": "Empirical Invariant Guard in test_federation.py",
+      "source_repo": "sfu-db-connector-x-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-O21J-empirical-invariant-guard-in-test_federation-py.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-649402",
+      "directive_title": "deps): update vulnerable dependencies [security]",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "crossplane-crossplane",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-649402-deps-update-vulnerable-dependencies-secu.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-REV-5238D5",
+      "directive_title": "Empirical Invariant Guard in test_federation.py",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sfu-db-connector-x",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5238D5-empirical-invariant-guard-in-test-federa.md",
+      "staged_date": "2026-12-12"
     }
   ]
 }
