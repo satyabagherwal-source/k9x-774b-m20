@@ -18272,3 +18272,5 @@ Every entry in this ledger must capture:
 | `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `e3935ec4` | Multi-dimensional audit evidence | 2026-12-12T01:11:04.193Z |
 | `learn-huggingface-tongyi-mai-z-image-turbo` | `https://huggingface.co/Tongyi-MAI/Z-Image-Turbo` | `hf-tongyi-` | Multi-dimensional audit evidence | 2026-12-12T01:22:36.688Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `4690d0a1` | Multi-dimensional audit evidence | 2026-12-12T01:22:53.125Z |
+| `learn-huggingface-openai-gpt-oss-120b` | `https://huggingface.co/openai/gpt-oss-120b` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-12T01:35:47.700Z |
+| `learn-github-grpc-grpc-rust` | `https://github.com/grpc/grpc-rust` | `3d2e6089` | Multi-dimensional audit evidence | 2026-12-12T01:35:49.621Z |

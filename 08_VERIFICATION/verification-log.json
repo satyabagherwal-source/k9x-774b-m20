@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-1IDM",
-    "timestamp": "2026-12-10T02:34:23.434Z",
-    "repository": "callstack/agent-device",
-    "learningId": "learn-github-callstack-agent-device",
-    "contentHash": "f5e570eb2a120b32a26ada159fde0c7a2785868b46a3db2c6e0d7c399fe56871",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-GXHW",
-    "timestamp": "2026-12-10T02:46:22.868Z",
-    "repository": "TaichuAI/ZDTaichu5.0-9B",
-    "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b",
-    "contentHash": "1a5373847a1061cd42d6ee05300252ab8bf07aa42781e97c71c0e300a3465e42",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-H4GZ",
     "timestamp": "2026-12-10T02:46:31.907Z",
     "repository": "PeerDB-io/peerdb",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "b0e54f7e9253dc08b551d009188419d2ec6872c6affef5752a1877783d4fe138",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-TUY5",
+    "timestamp": "2026-12-12T01:35:47.693Z",
+    "repository": "openai/gpt-oss-120b",
+    "learningId": "learn-huggingface-openai-gpt-oss-120b",
+    "contentHash": "1eafbfe0859c2a8116b9c96305a03cce18e416769e192c8bc1ab3be381a1db95",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-TWFJ",
+    "timestamp": "2026-12-12T01:35:49.615Z",
+    "repository": "grpc/grpc-rust",
+    "learningId": "learn-github-grpc-grpc-rust",
+    "contentHash": "1895d7309d134f0005c072ece18a7668d4966362de9da4fdbbf3d9b0ab4e450b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

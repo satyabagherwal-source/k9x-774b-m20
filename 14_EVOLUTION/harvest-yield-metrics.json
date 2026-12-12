@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T01:22:53.130Z",
-  "total_cycles_completed": 17216,
-  "total_learnings_persisted": 17216,
-  "total_rules_promoted": 14701,
+  "last_updated": "2026-12-12T01:35:49.629Z",
+  "total_cycles_completed": 17218,
+  "total_learnings_persisted": 17218,
+  "total_rules_promoted": 14702,
   "history": [
-    {
-      "timestamp": "2026-12-11T10:14:57.337Z",
-      "repository": "jellyfin/Swiftfin",
-      "learningId": "learn-github-jellyfin-swiftfin",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T10:15:00.279Z",
-      "repository": "kgateway-dev/kgateway",
-      "learningId": "learn-github-kgateway-dev-kgateway",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T10:15:05.987Z",
       "repository": "trailbaseio/trailbase",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-12T01:22:53.130Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T01:35:47.709Z",
+      "repository": "openai/gpt-oss-120b",
+      "learningId": "learn-huggingface-openai-gpt-oss-120b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T01:35:49.629Z",
+      "repository": "grpc/grpc-rust",
+      "learningId": "learn-github-grpc-grpc-rust",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

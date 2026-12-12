@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/openai/gpt-oss-120b",
   "source_version": "hf-openai-gpt-oss-120b",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T11:12:51.549Z",
+  "timestamp": "2026-12-12T01:35:48.182Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-openai-gpt-oss-120b",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [openai/gpt-oss-120b](https://huggingface.co/openai/gpt-oss-120b) (Revision: `hf-openai-`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T11:12:51.549Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T01:35:48.182Z`  
 > **Learning ID**: `learn-huggingface-openai-gpt-oss-120b`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-openai-gpt-oss-120b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/openai/gpt-oss-120b](https://huggingface.co/openai/gpt-oss-120b))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T11:12:50.160Z  
+> **Harvest Timestamp**: 2026-12-12T01:35:46.598Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 1868832 downloads | 5481 likes
+- **Stars / Engagement**: 1867901 downloads | 5486 likes
 
 ---
 

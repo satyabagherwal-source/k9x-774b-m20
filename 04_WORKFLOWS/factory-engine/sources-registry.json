@@ -4,8 +4,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T00:47:08.844Z",
-    "lastVerified": "2026-12-12T00:47:08.844Z",
+    "lastChecked": "2026-12-12T01:35:59.017Z",
+    "lastVerified": "2026-12-12T01:35:59.017Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T01:22:56.683Z",
-    "lastVerified": "2026-12-12T01:22:56.683Z",
+    "lastChecked": "2026-12-12T01:35:59.027Z",
+    "lastVerified": "2026-12-12T01:35:59.027Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -615,12 +615,12 @@
     "lastVerified": "2026-12-11T14:09:59.665Z"
   },
   "defguard-defguard": {
-    "name": "DefGuard/defguard",
+    "name": "defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T19:54:20.024Z",
-    "lastVerified": "2026-12-11T19:54:20.024Z",
+    "lastChecked": "2026-12-12T01:35:54.034Z",
+    "lastVerified": "2026-12-12T01:35:54.034Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
@@ -629,7 +629,8 @@
     "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "243ccbcf"
   },
   "topoteretes-cognee": {
     "name": "topoteretes/cognee",
@@ -4066,5 +4067,60 @@
     "lastChecked": "2026-12-12T01:22:45.873Z",
     "revisionIdentifier": "5504db91",
     "lastVerified": "2026-12-12T01:22:45.873Z"
+  },
+  "grpc-grpc-rust": {
+    "name": "grpc/grpc-rust",
+    "officialUrl": "https://github.com/grpc/grpc-rust",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-12T01:35:47.581Z",
+    "lastVerified": "2026-12-12T01:35:47.581Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-grpc-grpc-rust",
+    "contentHash": "1895d7309d134f0005c072ece18a7668d4966362de9da4fdbbf3d9b0ab4e450b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-openai-gpt-oss-120b": {
+    "name": "openai/gpt-oss-120b",
+    "officialUrl": "https://huggingface.co/openai/gpt-oss-120b",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T01:35:46.598Z",
+    "lastVerified": "2026-12-12T01:35:46.598Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openai-gpt-oss-120b",
+    "contentHash": "1eafbfe0859c2a8116b9c96305a03cce18e416769e192c8bc1ab3be381a1db95",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "ivpusic-react-native-image-crop-picker": {
+    "name": "react-native-image-crop-picker",
+    "officialUrl": "https://github.com/ivpusic/react-native-image-crop-picker",
+    "lastChecked": "2026-12-12T01:35:49.240Z",
+    "revisionIdentifier": "a18a50d4",
+    "lastVerified": "2026-12-12T01:35:49.240Z"
+  },
+  "vinceanalytics-vince": {
+    "name": "vince",
+    "officialUrl": "https://github.com/vinceanalytics/vince",
+    "lastChecked": "2026-12-12T01:35:51.893Z",
+    "revisionIdentifier": "fc06f7a2",
+    "lastVerified": "2026-12-12T01:35:51.893Z"
+  },
+  "skyzh-mini-lsm": {
+    "name": "mini-lsm",
+    "officialUrl": "https://github.com/skyzh/mini-lsm",
+    "lastChecked": "2026-12-12T01:35:56.515Z",
+    "revisionIdentifier": "4c10ba4b",
+    "lastVerified": "2026-12-12T01:35:56.515Z"
   }
 }

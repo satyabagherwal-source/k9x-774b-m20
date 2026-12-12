@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T01:22:59.736Z",
+  "last_updated": "2026-12-12T01:36:02.833Z",
   "directives": [
     {
       "id": "CD-001",
@@ -129138,11 +129138,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-I10V",
+      "id": "CD-U6MI",
       "directive_title": "ai): show the server output when OpenCode never announces its listener",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-I10V-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-U6MI-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-12",
@@ -136660,6 +136660,37 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-8A6A5A-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-TWS1",
+      "directive_title": "test with minimum versions of all dependencies",
+      "source_repo": "grpc/grpc-rust",
+      "source_commit": "3d2e6089",
+      "staged_file": "11_INBOX/candidate-directives/CD-TWS1-test-with-minimum-versions-of-all-dependencies.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-U4BE",
+      "directive_title": "build: test with minimum versions of all dependencies",
+      "source_repo": "grpc-grpc-rust-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-U4BE-build-test-with-minimum-versions-of-all-dependencies.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-01592A",
+      "directive_title": "ai): show the server output when OpenCode never announces its listener",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-01592A-ai-show-the-server-output-when-opencode-.md",
       "staged_date": "2026-12-12"
     }
   ]

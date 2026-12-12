@@ -18239,3 +18239,5 @@
 | `CYCLE-20261212-Y29N` | `2026-12-12T01:11:04.187Z` | `clastix/kamaji` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13577` | Yes (`378b50f7...`) |
 | `CYCLE-20261212-CWLN` | `2026-12-12T01:22:36.683Z` | `Tongyi-MAI/Z-Image-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tongyi-mai-z-image-turbo-learnings.md` | Yes (`185ce577...`) |
 | `CYCLE-20261212-D9A7` | `2026-12-12T01:22:53.119Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13578` | Yes (`b0e54f7e...`) |
+| `CYCLE-20261212-TUY5` | `2026-12-12T01:35:47.693Z` | `openai/gpt-oss-120b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-gpt-oss-120b-learnings.md` | Yes (`1eafbfe0...`) |
+| `CYCLE-20261212-TWFJ` | `2026-12-12T01:35:49.615Z` | `grpc/grpc-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13579` | Yes (`1895d730...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T01:23:00.009Z",
+  "last_updated": "2026-12-12T01:36:03.199Z",
   "total_records": 3862,
   "domains": {
     "A": {
@@ -10595,8 +10595,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "1840f04b3030f0a397d179142b0bea5e3ac5974cb8fad8fffa53fae614be23f6",
-      "created_at": "2026-12-12T00:58:36.432Z"
+      "content_hash": "8c10220d8c0001a14236d556aa259bb57dcdca9c0d0c635b00e9599c00915590",
+      "created_at": "2026-12-12T01:36:03.199Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -11612,8 +11612,8 @@
       "title": "Architecture Intelligence: grpc/grpc-rust Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-architecture-intelligence-grpc-grpc-rust-core-invariants.md",
       "repository": "grpc/grpc-rust",
-      "content_hash": "681a071838a126d740e61999fb0b774a303788447ffbc8ac5d9f35f2b2e7405c",
-      "created_at": "2026-12-09T20:01:15.338Z"
+      "content_hash": "1761b0d49de35fb4b59b419033a727a7a2aed819363e253164525cfd388c5b61",
+      "created_at": "2026-12-12T01:35:50.448Z"
     },
     "domain_intelligence-content-information-intelligence-mattermost-mattermost-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-mattermost-mattermost-core-invariants",
@@ -11648,8 +11648,8 @@
       "title": "Architecture Intelligence: grpc-grpc-rust-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-learnings-architecture-intelligence-grpc-grpc-rust-learnings-core.md",
       "repository": "grpc-grpc-rust-learnings",
-      "content_hash": "8773354766535b126019aac7fef7653bbf3f1728ae173605b813f199c04cc512",
-      "created_at": "2026-12-09T20:04:10.705Z"
+      "content_hash": "6ad0b86c736744a0f6ceedfec42a670ffe14ff0563a44b40322eb57436edc516",
+      "created_at": "2026-12-12T01:36:00.234Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-",
@@ -14267,8 +14267,8 @@
       "title": "Research & Knowledge Intelligence: openai/gpt-oss-120b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-120b-research-knowledge-intelligence-openai-gpt-oss-120b-core-.md",
       "repository": "openai/gpt-oss-120b",
-      "content_hash": "0eeb790a3f9a21111eb13362ed655273da228300bf4a50efb1ccd86e6eb89b3a",
-      "created_at": "2026-12-10T11:12:51.550Z"
+      "content_hash": "ddba4eedec26eabfac44862c4b7965e7fab7b0c8b4de0d2ae98ecfd56c7d7ac2",
+      "created_at": "2026-12-12T01:35:48.183Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-core-invariants",
@@ -14378,8 +14378,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-gpt-oss-120b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-120b-learnings-research-knowledge-intelligence-hf-openai-gpt-o.md",
       "repository": "hf-openai-gpt-oss-120b-learnings",
-      "content_hash": "06f8693aacd7350658c729ce2b3a5961fdf1f56bdd3a9a3562e58a8a978a6758",
-      "created_at": "2026-12-10T11:13:13.028Z"
+      "content_hash": "d29b7ff78220e9c8618c3200a365eed1e3c35f6dc4f1769b847f88958f4fb7c1",
+      "created_at": "2026-12-12T01:36:01.428Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-learnings-core-invariant",

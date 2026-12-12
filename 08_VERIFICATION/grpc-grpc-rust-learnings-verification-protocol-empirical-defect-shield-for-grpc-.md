@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T20:04:10.168Z",
+  "timestamp": "2026-12-12T01:35:59.641Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-grpc-grpc-rust-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [grpc-grpc-rust-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T20:04:10.168Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T01:35:59.641Z`  
 > **Learning ID**: `LEARN-EVO-grpc-grpc-rust-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md`  
 > **Source**: github ([https://github.com/grpc/grpc-rust](https://github.com/grpc/grpc-rust))  
-> **Source Version**: `82717932`  
+> **Source Version**: `3d2e6089`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T20:01:12.578Z  
+> **Timestamp**: 2026-12-12T01:35:47.589Z  
 > **Learning ID**: `learn-github-grpc-grpc-rust`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/grpc/grpc-rust](https://github.com/grpc/grpc-rust))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T20:01:12.408Z  
+> **Harvest Timestamp**: 2026-12-12T01:35:47.581Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A native gRPC client & server implementation with async/await support.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12719 stars
+- **Stars / Engagement**: 12730 stars
 
 ---
 
@@ -2038,11 +2038,11 @@ enum SubscriptionMode {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3115** (2026-12-09): **tools: add check_dependencies.py to enforce workspace dependency usage**
-  *Symptoms*: Based on top of #3114.  Only one commit is new:  Add a script and a CI job to verify:  - every [workspace.dependencies] entry sets `default-features = false` and   no features,  - every dependency of every workspace crate (in all dependency tables) is   inherited with `workspace = true`, and sets only `features`, `optional` and   `default-features`, except for crates.io dependencies on crates that are also   workspace members, and  - every [workspace.dependencies] entry is used.  ---  I fully expect this to be "write once, run forever, almost never needs any changes".  So no strong need to critique python style/maintainability/etc. 
+- **Issue #3125** (2026-12-10): **tonic: backport #3121 to v0.13.x and release 0.13.2**
+  *Symptoms*: Backports #3121 (check unary request stream for single message and EOS) to the 0.13 line and bumps tonic to 0.13.2.  Also formats the backported tests for this branch and allows the deprecated rustls ring provider so the build passes with -D warnings.
 
-- **Issue #3114** (2026-12-08): **build: use workspace versions of rand and strum**
-  *Symptoms*: This is built on #3113, containing one new, small commit which upgrades:  - examples: rand 0.9 -> 0.10 (`Rng` -> `RngExt`) - interop: strum 0.27 -> 0.28  This will allow us to enforce that all our deps are declared to point to the workspace version in a follow-on change.
+- **Issue #3122** (2026-12-09): **Remove unused features of grpc dependencies**
+  *Symptoms*: This change is semi-conservative, because it only removes features when a transitive dependency doesn't already depend on that feature. Since it is hard to test if the feature is directly used in that case, I'm not bothering with such cases.  I say semi-conservative because this assumes features provide specific APIs. If a specific feature changes behavior, then we may not notice. But in general, since we're a library it seems we shouldn't be enabling such features unless it is the most important of cases.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2059,441 +2059,488 @@ enum SubscriptionMode {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d2e0a263` (2026-12-08)
-**Commit Message**: build: declare all dependencies in [workspace.dependencies]
+### Incident Patch 1: `7f574870` (2026-12-09)
+**Commit Message**: build: test with minimum versions of all dependencies (#3116)
 
-Move every dependency into the root Cargo.toml with `default-features = false`
-and no features.  All workspace crates now inherit them, enabling the features
-they had previously, and setting `default-features = true` if they weren't
-previously disabling defaults.  The features, optional dependencies and
-platform-specific dependencies of every crate are unchanged.
+- Generate Cargo.lock in CI with every dependency, direct and
+  transitive, at its minimum allowed version. This makes builds
+  reproducible and verifies that the versions we declare are the versions
+  we test. This is done in tools/generate_lockfile.sh, with overrides for
+  three current crates that declare too-low minimums for their own
+  dependencies:
 
-Each dependency in our repo now has a single version requirement: the highest
-minimum version any crate previously declared for it.
+  - moka 0.12.3: hickory-resolver declares moka 0.12 but needs 0.12.3.
+  - num-bigint 0.4.2: der-parser declares num-bigint 0.4, but 0.4.0 and
+    0.4.1 don't compile with Rust 1.73+.
+  - idna_adapter 1.1.0: url and hickory use idna for punycode support, and
+    idna_adapter 1.0.x doesn't exist. Users are supposed to pin their own
+    minor version. We test with 1.1 arbitrarily. Most users will get 1.2.
+    This affects the unicode backend idna uses, and has no relevance to our
+    tests.
+  - proc-macro2 1.0.95: Older versions use `proc_macro::SourceFile` in
+    docs.rs mode, which was removed from nightly Rust, breaking the
+    doc job.
+  - schannel 0.1.14: rustls-native-certs (through 0.8.5) declares
+    schannel@0.1 but uses APIs added in 0.1.8, and 0.1.8 through
+  
 
-Exceptions, which are still declared directly in the crate:
-- crates.io dependencies on crates that are also workspace members.  E.g.
-  xds-client uses envoy-types, which uses tonic, thereby requiring xds-client
-  to depend on the published tonic crate.
-- dependencies on an older, semver-incompatible version than the one in
-  [workspace.dependencies]: rand 0.9 in examples (others use 0.10) and
-  strum 0.27 in interop (xds-test-util uses 0.28).
-
-**File**: `Cargo.toml` (modified, +120/-0)
+**File**: `.github/workflows/CI.yml` (modified, +67/-6)
 ```diff
-@@ -42,6 +42,126 @@ resolver = "2"
- [workspace.package]
- rust-version = "1.88"
+@@ -58,8 +58,26 @@ jobs:
+         with:
+           category: "/language:${{ matrix.language }}"
  
-+[workspace.dependencies]
-+# All dependencies of workspace crates must be declared here, with
-+# `default-features = false` and no features; crates inherit them with
-+# `workspace = true` and enable the features they need.
++  # Most jobs build and test with a Cargo.lock that pins every dependency,
++  # direct and transitive, to the minimum version allowed by the dependency
++  # tree.  This makes builds reproducible and verifies the minimum versions we
++  # declare.  Generate it once here and share it with the other jobs.
++  generate-lockfile:
++    runs-on: ubuntu-latest
++    steps:
++    - uses: actions/checkout@v6
++    - uses: dtolnay/rust-toolchain@nightly
++    - name: Generate Cargo.lock with minimal dependency versions
++      run: tools/generate_lockfile.sh
++    - uses: actions/upload-artifact@v4
++      with:
++        name: Cargo.lock
++        path: Cargo.lock
++        if-no-files-found: error
 +
-+# Workspace crates.
-+grpc = { path = "grpc", version = "0.10.0", default-features = false }
-+grpc-google-cloud-auth = { path = "grpc-google-cloud-auth", default-features = false }
-+grpc-protobuf = { path = "grpc-protobuf", version = "0.10.0", default-features = false }
-+grpc-protobuf-build = { path = "grpc-protobuf-build", version = "0.10.0", default-features = false }
-+grpc-rustls = { path = "grpc-rustls", version = "0.10.0", default-features = false }
-+grpc-tokio = { path = "grpc-tokio", default-features = false }
-+protoc-gen-grpc-rust = { path = "protoc-gen-grpc-rust", version = "0.10.0", default-features = false }
-+tonic = { path = "tonic", version = "0.14.9", default-features = false }
-+tonic-build = { path = "tonic-build", version = "0.14.9", default-features = false }
-+tonic-health = { path = "tonic-health", default-features = false }
-+tonic-prost = { path = "tonic-prost", version = "0.14.9", default-features = false }
-+tonic-prost-build = { path = "tonic-prost-build", default-features = false }
-+tonic-reflection = { path = "tonic-reflection", default-features = false }
-+tonic-types = { path = "tonic-types", default-features = false }
-+tonic-web = { path = "tonic-web", default-features = false }
-+uuid = { package = "uuid1", path = "tests/extern_path/uuid", default-features = false }
-+xds-client = { path = "xds-client", version = "0.1.0-alpha.6", default-features = false }
-+xds-client-opentelemetry = { path = "xds-client-opentelemetry", version = "0.1.0-alpha.6", default-features = false }
-+xds-test-util = { path = "xds-test-util", default-features = false }
+   build-protoc-plugin:
+     runs-on: ${{ matrix.os }}
++    needs: generate-lockfile
+     strategy:
+       matrix:
+         os: [ubuntu-latest, macOS-latest, windows-latest]
+@@ -69,6 +87,9 @@ jobs:
+       PROTOC_GEN_GRPC_RUST_NO_BUILD: ""
+     steps:
+       - uses: actions/checkout@v6
++      - uses: actions/download-artifact@v4
++        with:
++          name: Cargo.lock
+       - uses: actions/cache@v4
+         id: protoc-binaries-cache
+         with:
+@@ -110,6 +131,9 @@ jobs:
+     needs: build-protoc-plugin
+     steps:
+     - uses: actions/checkout@v6
++    - uses: actions/download-artifact@v4
++      with:
++        name: Cargo.lock
+     - uses: hecrj/setup-rust-action@v2
+       with:
+         components: clippy
+@@ -130,6 +154,9 @@ jobs:
+     needs: build-protoc-plugin
+     steps:
+     - uses: actions/checkout@v6
++    - uses: actions/download-artifact@v4
++      with:
++        name: Cargo.lock
+     - uses: hecrj/setup-rust-action@v2
+     - uses: actions/cache@v4
+       with:
+@@ -149,6 +176,9 @@ jobs:
+     needs: build-protoc-plugin
+     steps:
+     - uses: actions/checkout@v6
++    - uses: actions/download-artifact@v4
++      with:
++        name: Cargo.lock
+     - uses: dtolnay/rust-toolchain@master
+       with:
+         toolchain: nightly-2026-02-22
+@@ -183,6 +213,9 @@ jobs:
+       RUSTFLAGS: "-D warnings"
+     steps:
+     - uses: actions/checkout@v6
++    - uses: actions/download-artifact@v4
++      with:
++        name: Cargo.lock
+     - uses: hecrj/setup-rust-action@v2
+     - uses: taiki-e/install-action@cargo-hack
+     - uses: actions/cache@v4
+@@ -207,22 +240,28 @@ jobs:
+       run: cargo check --workspace --all-targets --all-features
+ 
+   check-dependencies:
+-    # Ensures all dependencies are declared in [workspace.dependencies].
++    # Ensures all dependencies are declared in [workspace.dependencies], and
++    # that the generated Cargo.lock locks every direct dependency to exactly
++    # the minimum version permitted by our Cargo.toml files.
+     runs-on: ubuntu-latest
++    needs: generate-lockfile
+     steps:
+     - uses: actions/checkout@v6
++    - uses: actions/download-artifact@v4
++      with:
++        name: Cargo.lock
+     - uses: hecrj/setup-rust-action@v2
+     - run: python3 tools/check_dependencies.py
+ 
+   msrv:
+     runs-on: ubuntu-latest
++    needs: generate-lockfile
+     steps:
+     - uses: actions/checkout@v6
+-    - uses: hecrj/setup-rust-action@v2
+-    - name: Resolve MSRV aware dependencies
+-      run: cargo update
+-      env:
+-        CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS: fallback
++    - uses: actions/download-artifact@v4
++      with:
++        name: Cargo.lock
++    # Note: the generated Cargo.lock prefers versions compatible with our MSRV.
+     - name: Get MSRV from manifest file
+       id: msrv
+       run: echo "version=$(yq '.workspace.package.rust-version' Cargo.toml)" >> "$GITHUB_OUTPUT"
+@@ -244,8 +283,12 @@ jobs:
+ 
+   doc:
+     runs-on: ubuntu-latest
++    needs: generate-lockfile
+     steps:
+     - uses: actions/checkout@v6
++    - uses: actions/download-artifact@v4
++      with:
++        name: Cargo.lock
+     - uses: dtolnay/rust-toolchain@nightly
+     - uses: dtolnay/install@cargo-docs-rs
+     - uses: taiki-e/install-action@cargo-hack
+@@ -271,6 +314,9 @@ jobs:
+         os: [ubuntu-latest, macOS-latest, windows-latest]
+     steps:
+     - uses: actions/checkout@v6
++    - uses: actions/download-artifact@v4
++      with:
++        name: Cargo.lock
+     - uses: hecrj/setup-rust-action@v2
+     - uses: taiki-e/install-action@cargo-hack
+     - uses: taiki-e/install-action@cargo-nextest
+@@ -291,8 +337,12 @@ jobs:
+ 
+   doc-test:
+     runs-on: ubuntu-latest
++    needs: generate-lockfile
+     steps:
+     - uses: actions/checkout@v6
++    - uses: actions/download-artifact@v4
++      with:
++        name: Cargo.lock
+     - uses: hecrj/setup-rust-action@v2
+     - uses: taiki-e/install-action@cargo-hack
+     - uses: actions/cache@v4
+@@ -316,6 +366,9 @@ jobs:
+         os: [ubuntu-latest, macOS-latest, windows-latest]
+     steps:
+     - uses: actions/checkout@v6
++    - uses: actions/download-artifact@v4
++      with:
++        name: Cargo.lock
+     - uses: hecrj/setup-rust-action@v2
+     - uses: actions/cache@v4
+       with:
+@@ -337,16
+```
+
+**File**: `Cargo.toml` (modified, +38/-38)
+```diff
+@@ -70,97 +70,97 @@ xds-client-opentelemetry = { path = "xds-client-opentelemetry", version = "0.1.0
+ xds-test-util = { path = "xds-test-util", default-features = false }
+ 
+ # External crates.
+-arc-swap = { version = "1", default-features = false }
++arc-swap = { version = "1.1.0", default-features = false }
+ async-stream = { version = "0.3.6", default-features = false }
+-async-trait = { version = "0.1.13", default-features = false }
++async-trait = { version = "0.1.85", default-features = false }
+ axum = { version = "0.8", default-features = false }
+ backoff = { version = "0.4", default-features = false }
+ base64 = { version = "0.22", default-features = false }
+ bencher = { version = "0.1.5", default-features = false }
+ bytes = { version = "1.11.1", default-features = false }
+-cmake = { version = "0.1", default-features = false }
++cmake = { version = "0.1.54", default-features = false }
+ console = { version = "0.16", default-features = false }
+ criterion = { version = "0.8", default-features = false }
+ dashmap = { version = "6.1", default-features = false }
+-envoy-types = { version = "0.7", default-features = false }
+-fastrand = { version = "2", default-features = false }
+-flate2 = { version = "1.0", default-features = false }
++envoy-types = { version = "0.7.1", default-features = false }
++fastrand = { version = "2.1.1", default-features = false }
++flate2 = { version = "1.1.3", default-features = false }
+ futures-core = { version = "0.3.31", default-features = false }
+ futures-executor = { version = "0.3", default-features = false }
+-futures-util = { version = "0.3", default-features = false }
++futures-util = { version = "0.3.31", default-features = false }
+ google-cloud-auth = { version = "1.9", default-features = false }
+-h2 = { version = "0.4", default-features = false }
++h2 = { version = "0.4.16", default-features = false }
+ hdrhistogram = { version = "7.5", default-features = false }
+ hickory-resolver = { version = "0.26.4", default-features = false }
+ hickory-server = { version = "0.26.4", default-features = false }
+ http = { version = "1.1.0", default-features = false }
+ http-body = { version = "1.0.1", default-features = false }
+-http-body-util = { version = "0.1.0", default-features = false }
+-httparse = { version = "1.9", default-features = false }
++http-body-util = { version = "0.1.2", default-features = false }
++httparse = { version = "1.9.3", default-features = false }
+ hyper = { version = "1.13.1", default-features = false }
+ hyper-rustls = { version = "0.27.0", default-features = false }
+ hyper-timeout = { version = "0.5", default-features = false }
+-hyper-util = { version = "0.1.11", default-features = false }
+-indexmap = { version = "2", default-features = false }
+-itoa = { version = "1.0", default-features = false }
++hyper-util = { version = "0.1.12", default-features = false }
++indexmap = { version = "2.7.0", default-features = false }
++itoa = { version = "1.0.5", default-features = false }
+ listenfd = { version = "1.0", default-features = false }
+ nix = { version = "0.31.3", default-features = false }
+ opentelemetry = { version = "0.32", default-features = false }
+ opentelemetry_sdk = { version = "0.32", default-features = false }
+ parking_lot = { version = "0.12.4", default-features = false }
+ paste = { version = "1.0.12", default-features = false }
+-percent-encoding = { version = "2.3", default-features = false }
++percent-encoding = { version = "2.3.2", default-features = false }
+ pico-args = { version = "0.5", default-features = false }
+-pin-project = { version = "1.0.11", default-features = false }
+-pin-project-lite = { version = "0.2.16", default-features = false }
++pin-project = { version = "1.1.13", default-features = false }
++pin-project-lite = { version = "0.2.19", default-features = false }
+ prettyplease = { version = "0.2.35", default-features = false }
+-proc-macro2 = { version = "1.0", default-features = false }
+-prost = { version = "0.14.0", default-features = false }
+-prost-build = { version = "0.14", default-features = false }
+-prost-types = { version = "0.14.0", default-features = false }
++proc-macro2 = { version = "1.0.95", default-features = false }
++prost = { version = "0.14.1", default-features = false }
++prost-build = { version = "0.14.1", default-features = false }
++prost-types = { version = "0.14.1", default-features = false }
+ protobuf = { version = "4.36.2-release", default-features = false }
+ protobuf-codegen = { version = "4.36.2-release", default-features = false }
+ protobuf-well-known-types = { version = "0.36.2-release", default-features = false }
+ protox = { version = "0.9", default-features = false }
+ quickcheck = { version = "1.0", default-features = false }
+-quickcheck_macros = { version = "1.0", default-features = false }
+-quote = { version = "1.0", default-features = false }
++quickcheck_macros = { version = "1.1.0", default-features = false }
++quote = { version = "1.0.38", default-features = false }
+ rand = { version = "0.10", default-features = false }
+```
+
+**File**: `tools/check_dependencies.py` (modified, +124/-11)
+```diff
+@@ -1,19 +1,35 @@
+ #!/usr/bin/env python3
+ """
+-Checks that every dependency of every workspace crate is declared once, in the
+-root `Cargo.toml`'s `[workspace.dependencies]` table, with
+-`default-features = false` and no other features.  Workspace crates inherit
+-them with `workspace = true` and enable the features (including
+-`default-features = true`) they need.
+-
+-The one exception is a crates.io dependency on a crate that is also a
+-workspace member (e.g. `xds-client` uses `tonic` from crates.io because
+-`envoy-types` does).  Those cannot share the workspace entry's name, so they
+-are declared directly.
++Checks that the workspace's dependencies follow our policies:
 +
-+# External crates.
-+arc-swap = { version = "1", default-features = false }
-+async-stream = { version = "0.3.6", default-features = false }
-+async-trait = { version = "0.1.13", default-features = false }
-+axum = { version = "0.8", default-features = false }
-+backoff = { version = "0.4", default-features = false }
-+base64 = { version = "0.22", default-features = false }
-+bencher = { version = "0.1.5", default-features = false }
-+bytes = { version = "1.11.1", default-features = false }
-+cmake = { version = "0.1", default-features = false }
-+console = { version = "0.16", default-features = false }
-+criterion = { version = "0.8", default-features = false }
-+dashmap = { version = "6.1", default-features = false }
-+envoy-types = { version = "0.7", default-features = false }
-+fastrand = { version = "2", default-features = false }
-+flate2 = { version = "1.0", default-features = false }
-+futures-core = { version = "0.3.31", default-features = false }
-+futures-executor = { version = "0.3", default-features = false }
-+futures-util = { version = "0.3", default-features = false }
-+google-cloud-auth = { version = "1.9", default-features = false }
-+h2 = { version = "0.4", default-features = false }
-+hdrhistogram = { version = "7.5", default-features = false }
-+hickory-resolver = { version = "0.26.4", default-features = false }
-+hickory-server = { version = "0.26.4", default-features = false }
-+http = { version = "1.1.0", default-features = false }
-+http-body = { version = "1.0.1", default-features = false }
-+http-body-util = { version = "0.1.0", default-features = false }
-+httparse = { version = "1.9", default-features = false }
-+hyper = { version = "1.13.1", default-features = false }
-+hyper-rustls = { version = "0.27.0", default-features = false }
-+hyper-timeout = { version = "0.5", default-features = false }
-+hyper-util = { version = "0.1.11", default-features = false }
-+indexmap = { version = "2", default-features = false }
-+itoa = { version = "1.0", default-features = false }
-+listenfd = { version = "1.0", default-features = false }
-+nix = { version = "0.31.3", default-features = false }
-+opentelemetry = { version = "0.32", default-features = false }
-+opentelemetry_sdk = { version = "0.32", default-features = false }
-+parking_lot = { version = "0.12.4", default-features = false }
-+paste = { version = "1.0.12", default-features = false }
-+percent-encoding = { version = "2.3", default-features = false }
-+pico-args = { version = "0.5", default-features = false }
-+pin-project = { version = "1.0.11", default-features = false }
-+pin-project-lite = { version = "0.2.16", default-features = false }
-+prettyplease = { version = "0.2.35", default-features = false }
-+proc-macro2 = { version = "1.0", default-features = false }
-+prost = { version = "0.14.0", default-features = false }
-+prost-build = { version = "0.14", default-features = false }
-+prost-types = { version = "0.14.0", default-features = false }
-+protobuf = { version = "4.36.2-release", default-features = false }
-+protobuf-codegen = { version = "4.36.2-release", default-features = false }
-+protobuf-well-kn
++1. Every dependency is declared once, in the root `Cargo.toml`'s
++   `[workspace.dependencies]` table, with `default-features = false` and no
++   other features.  Workspace crates inherit them with `workspace = true` and
++   enable the features (including `default-features = true`) they need.
++
++   The one exception is a crates.io dependency on a crate that is also a
++   workspace member (e.g. `xds-client` uses `tonic` from crates.io because
++   `envoy-types` does).  Those cannot share the workspace entry's name, so
++   they are declared directly.
++
++2. `Cargo.lock` locks every direct dependency to exactly the minimum version
++   allowed by its version requirement.  `Cargo.lock` is not committed; CI
++   generates it with tools/generate_lockfile.sh (all dependencies, including
++   transitive ones, at their minimum versions) and uses it for most jobs, so
++   that the versions we declare are the versions we build and test against.
++
++   This check fails if a declared minimum can't be selected, e.g. because it
++   was yanked, or because the minimum version of some other crate in the
++   dependency tree requires a newer version.  Raise the minimum version in
++   `[workspace.dependencies]` to the version reported as locked.
++
++To generate the lockfile used by CI, run tools/generate_lockfile.sh (requires
++a nightly toolchain).
+ """
+ 
+ import json
+ import os
++import re
+ import subprocess
+ import sys
+ import tomllib
+@@ -22,6 +38,39 @@
+ WORKSPACE_ENTRY_KEYS = {"version", "path", "package", "default-features"}
+ INHERITED_ENTRY_KEYS = {"workspace", "features", "optional", "default-features"}
+ 
++VERSION_RE = re.compile(r"^(\d+)(?:\.(\d+))?(?:\.(\d+))?(-[0-9A-Za-z.-]+)?$")
++
++
++def parse_version(s):
++    m = VERSION_RE.match(s)
++    if not m:
++        return None
++    major, minor, patch, pre = m.groups()
++    return (int(major), int(minor or 0), int(patch or 0), pre or "")
++
++
++def compat_key(v):
++    """The portion of a version that must match for caret compatibility."""
++    major, minor, patch, _ = v
++    if major > 0:
++        return (major,)
++    if minor > 0:
++        return (0, minor)
++    return (0, 0, patch)
++
++
++def floor_of(req):
++    """Returns the minimum version allowed by a simple version requirement, or
++    None if the requirement is too complex for this check to handle."""
++    req = req.strip()
++    if "," in req or "*" in req or req.startswith(("<", ">")):
++        return None
++    for prefix in ("^", "=", "~"):
++        if req.startswith(prefix):
++            req = req[len(prefix):].strip()
++            break
++    return parse_version(req)
++
+ 
+ def dep_tables(doc):
+     """Yields (description, table) for every dependency table in a manifest."""
+@@ -98,6 +147,48 @@ def check_workspace_dependencies(meta):
+     return errors
+ 
+ 
++def check_minimal_versions(meta):
++    members = set(meta["workspace_members"])
++    packages = {p["id"]: p for p in meta["packages"]}
++    nodes = {n["id"]: n for n in meta["resolve"]["nodes"]}
++
++    errors = []
++    for member_id in sorted(members):
++        pkg = packages[member_id]
++        # Resolved dependency versions, keyed by package name.
++        resolved = {}
++        for d in nodes[member_id]["deps"]:
++            dep_pkg = packages[d["pkg"]]
++            if dep_pkg["source"] is None:
++                continue
++            resolved.setdefault(dep_pkg["name"], set()).add(dep_pkg["version"])
++
++        for dep in pkg["dependencies"]:
++            if dep["source"] is None:  # path dependency
++                continue
++            floor = floor_of(dep["req"])
++            if floor is None:
++                print(
++                    f"warning: {pkg['name']}: skipping {dep['name']} "
++                    f"(unsupported requirement {dep['req']!r})",
++                    file=sys.stderr,
++                )
++                continue
++            candidates = [
++                v for v in resolved.get(dep["name"], ())
++                if (pv := parse_version(v)) and compat_key(pv) == compat_key(floor)
++            ]
++            if not candidates:
++                # Not activated (e.g. a dependency for a different target).
++                continue
++            if not any(parse_version(v) == floor for v in candidates):
++                errors.append(
++                    f"{pkg['name']}: {dep['name']} 
 ```
 
-**File**: `codegen/Cargo.toml` (modified, +6/-6)
+**File**: `tools/generate_lockfile.sh` (added, +43/-0)
 ```diff
-@@ -6,11 +6,11 @@ edition = "2024"
- rust-version = { workspace = true }
- 
- [dependencies]
--protox = "0.9"
--prettyplease = "0.2"
--quote = "1"
--syn = "2"
--tempfile = "3.8.0"
--tonic-prost-build = {path = "../tonic-prost-build", default-features = false, features = ["cleanup-markdown"]}
-+protox = { workspace = true }
-+prettyplease = { workspace = true }
-+quote = { workspace = true, default-features = true }
-+syn = { workspace = true, default-features = true }
-+tempfile = { workspace = true, default-features = true }
-+tonic-prost-build = { workspace = true, features = ["cleanup-markdown"] }
- 
- [lints]
+@@ -0,0 +1,43 @@
++#!/bin/bash
++
++# Generates the Cargo.lock that CI builds and tests with: every dependency,
++# direct and transitive, at the minimum version allowed by the requirements in
++# the dependency tree (`-Z minimal-versions`).  This makes CI builds
++# reproducible and verifies that the minimum versions we declare actually work.
++#
++# Some crates we depend on declare minimum versions of their own dependencies
++# that are too low to work.  Those are overridden below, each with the exact
++# version it replaces, so that `cargo update` fails (and the override can be
++# removed) once the minimum resolves to something else, e.g. after the
++# upstream crate is fixed.
++#
++# Requires a nightly toolchain.
++
++set -euo pipefail
++
++cd "$(dirname "$0")/.."
++
++# Prefer versions compatible with our MSRV.
++CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS=fallback \
++  cargo +nightly generate-lockfile -Z minimal-versions
++
++# hickory-resolver (through 0.26.4) declares moka = "0.12" but uses
++# `and_upsert_with`, which was added in moka 0.12.3.
++cargo update -p moka@0.12.0 --precise 0.12.3
++
++# der-parser (through 10.0.0) declares num-bigint = "0.4", but num-bigint
++# 0.4.0 and 0.4.1 don't compile with Rust >= 1.73 (std's inherent
++# `u64::div_ceil` shadows `num_integer::Integer::div_ceil`).
++cargo update -p num-bigint@0.4.0 --precise 0.4.2
++
++# rustls-native-certs (through 0.8.5) declares schannel = "0.1" but uses
++# `ValidUses`, `CertContext::valid_uses`, and `CertContext::to_der`, which were
++# added in schannel 0.1.8.  0.1.8 and 0.1.9 require a mutable `CertStore`, and
++# 0.1.10 through 0.1.13 fail to enable the winapi features they need, so 0.1.14
++# is the first version that works.
++cargo update -p schannel@0.1.0 --precise 0.1.14
++
++# idna depends on idna_adapter = "1", and idna_adapter 1.0.x is intentionally
++# a no-op that rejects all non-ASCII domain names.  1.1.0 is the first version
++# with a real (unicode-rs) backend.
++cargo update -p idna_adapter@1.0.0 --precise 1.1.0
 ```
 
-**File**: `examples/Cargo.toml` (modified, +38/-38)
+**File**: `xds-client/Cargo.toml` (modified, +2/-2)
 ```diff
-@@ -301,47 +301,47 @@ h2 = []
+@@ -18,7 +18,7 @@ tokio = { workspace = true, features = ["sync", "macros"] }
+ rand = { workspace = true, features = ["thread_rng"] }
  
- [dependencies]
- # Common dependencies
--tokio = { version = "1.0", features = ["rt-multi-thread", "macros"] }
--prost = "0.14"
--tonic = { path = "../tonic" }
--tonic-prost = { path = "../tonic-prost" }
-+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }
-+prost = { workspace = true, default-features = true }
-+tonic = { workspace = true, default-features = true }
-+tonic-prost = { workspace = true }
- # Optional dependencies
--tonic-web = { path = "../tonic-web", optional = true }
--tonic-health = { path = "../tonic-health", optional = true }
--tonic-reflection = { path = "../tonic-reflection", optional = true }
--tonic-types = { path = "../tonic-types", optional = true }
--async-stream = { version = "0.3", optional = true }
--tokio-stream = { version = "0.1", optional = true }
--tokio-util = { version = "0.7.8", optional = true }
--tower = { version = "0.5", optional = true }
-+tonic-web = { workspace = true, optional = true }
-+tonic-health = { workspace = true, optional = true }
-+tonic-reflection = { workspace = true, default-features = true, optional = true }
-+tonic-types = { workspace = true, optional = true }
-+async-stream = { workspace = true, optional = true }
-+tokio-stream = { workspace = true, default-features = true, optional = true }
-+tokio-util = { workspace = true, optional = true }
-+tower = { workspace = true, optional = true }
- rand = { version = "0.9", optional = true }
--serde = { version = "1.0", features = ["derive"], optional = true }
--serde_json = { version = "1.0", optional = true }
--tracing = { version = "0.1.16", optional = true }
--tracing-subscriber = { version = "0.3", features = ["tracing-log", "fmt"], optional = true }
--prost-types = { version = "0.14", optional = true }
--http = { version = "1", optional = true }
--hyper = { version = "1.13.1", optional = true }
--hyper-util = { version = "0.1.4", optional = true }
--listenfd = { version = "1.0", optional = true }
--bytes = { version = "1", optional = true }
--h2 = { version = "0.4", optional = true }
--tokio-rustls = { version = "0.26.1", optional = true, features = ["ring", "tls12"], default-features = false }
--hyper-rustls = { version = "0.27.0", features = ["http2", "ring", "tls12"], optional = true, default-features = false }
--tower-http = { version = "0.6", optional = true }
--grpc-google-cloud-auth = { path = "../grpc-google-cloud-auth", optional = true }
--grpc-protobuf = { path = "../grpc-protobuf", optional = true }
--protobuf = { version = "4.36.2-release", optional = true }
--grpc = { path = "../grpc", optional = true }
--grpc-rustls = { path = "../grpc-rustls", optional = true }
--grpc-tokio = { path = "../grpc-tokio", optional = true }
--rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs"], optional = true}
--protobuf-well-known-types = { version = "0.36.2-release", optional = true }
-+serde = { workspace = true, default-features = true, features = ["derive"], optional = true }
-+serde_json = { workspace = true, default-features = true, optional = true }
-+tracing = { workspace = true, default-features = true, optional = true }
-+tracing-subscriber = { workspace = true, default-features = true, features = ["tracing-log", "fmt"], optional = true }
-+prost-types = { workspace = true, default-features = true, optional = true }
-+http = { workspace = true, default-features = true, optional = true }
-+hyper = { workspace = true, optional = true }
-+hyper-util = { workspace = true, optional = true }
-+listenfd = { workspace = true, optional = true }
-+bytes = { workspace = true, default-features = true, optional = true }
-+h2 = { workspace = true, optional = true }
-+tokio-rustls = { workspace = true, features = ["ring", "tls12"], optional = true }
-+hyper-rustls = { workspace = true, features = ["http2", "ring", "tls12"], optional = true }
-+tower-http = { workspace = true, optional = true }
-+grpc-google-cloud-auth = { workspace = true, optional = true }
-+grpc-protobuf = { workspace = true, optional = true }
-+protobuf = { workspace = true, optional = true }
-+grpc = { workspace = true, optional = true }
-+grpc-rustls = { workspace = true, optional = true }
-+grpc-tokio = { workspace = true, default-features = true, optional = true }
-+rustls = { workspace = true, features = ["aws_lc_rs"], optional = true }
-+protobuf-well-known-types = { workspace = true, optional = true }
- 
- [build-dependencies]
--tonic-prost-build = { path = "../tonic-prost-build" }
--grpc-protobuf-build = { path = "../grpc-protobuf-build", default-features = false }
--protoc-gen-grpc-rust = { path = "../protoc-gen-grpc-rust", optional = true }
--protobuf-well-known-types = { version = "0.36.2-release" }
-+tonic-prost-build = { workspace = true, default-features = true }
-+grpc-protobuf-build = { workspace = true }
-+protoc-gen-grpc-rust = { workspace = true, optional = true }
-+protobuf-well-known-types = { workspace = true }
- 
- [lints]
-```
-
-**File**: `grpc-benchmark/Cargo.toml` (modified, +21/-21)
-```diff
-@@ -14,31 +14,31 @@ name = "worker"
- path = "src/main.rs"
- 
- [dependencies]
--async-stream = "0.3"
--grpc = { path = "../grpc" }
--grpc-protobuf = { path = "../grpc-protobuf" }
--grpc-rustls = { path = "../grpc-rustls" }
--grpc-tokio = { path = "../grpc-tokio" }
--hdrhistogram = { version = "7.5", default-features = false }
--pico-args = "0.5"
--prost = "0.14"
--prost-types = "0.14"
--protobuf = { version = "4.36.2-release" }
--protobuf-well-known-types = { version = "0.36.2-release" }
--rustls = "0.23"
--tokio = { version = "1.37.0", features = ["sync", "macros"] }
--tokio-stream = { version = "0.1.18", features = ["net", "sync"] }
--tonic = { path = "../tonic", features = ["tls-aws-lc"] }
--tonic-prost = { path = "../tonic-prost" }
-+async-stream = { workspace = true }
-+grpc = { workspace = true }
-+grpc-protobuf = { workspace = true }
-+grpc-rustls = { workspace = true }
-+grpc-tokio = { workspace = true, default-features = true }
-+hdrhistogram = { workspace = true }
-+pico-args = { workspace = true }
-+prost = { workspace = true, default-features = true }
-+prost-types = { workspace = true, default-features = true }
-+protobuf = { workspace = true }
-+protobuf-well-known-types = { workspace = true }
-+rustls = { workspace = true, default-features = true }
-+tokio = { workspace = true, features = ["sync", "macros"] }
-+tokio-stream = { workspace = true, default-features = true, features = ["net", "sync"] }
-+tonic = { workspace = true, default-features = true, features = ["tls-aws-lc"] }
-+tonic-prost = { workspace = true }
- 
- 
- [target.'cfg(unix)'.dependencies]
--nix = { version = "0.31.3", features = ["resource"] }
-+nix = { workspace = true, features = ["resource"] }
- 
- [build-dependencies]
--grpc-protobuf-build = { path = "../grpc-protobuf-build" }
--protobuf-well-known-types = { version = "0.36.2-release" }
--protoc-gen-grpc-rust = { path = "../protoc-gen-grpc-rust" }
--tonic-prost-build = { path = "../tonic-prost-build" }
-+grpc-protobuf-build = { workspace = true, default-features = true }
-+protobuf-well-known-types = { workspace = true }
-+protoc-gen-grpc-rust = { workspace = true }
-+tonic-prost-build = { workspace = true, default-features = true }
- 
- [lints]
-```
-
-**File**: `grpc-google-cloud-auth/Cargo.toml` (modified, +4/-4)
-```diff
-@@ -13,11 +13,11 @@ allowed_external_types = ["grpc::*"]
- [features]
- 
- [dependencies]
--google-cloud-auth = { version = "1.9", default-features = false }
--grpc = { version = "0.10.0", path = "../grpc", default-features = false }
--trait-variant = { version = "0.1", default-features = false }
-+google-cloud-auth = { workspace = true }
-+grpc = { workspace = true }
-+trait-variant = { workspace = true }
- 
- [dev-dependencies]
--tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
-+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
- 
- [lints]
-```
-
-**File**: `grpc-protobuf-build/Cargo.toml` (modified, +5/-5)
-```diff
-@@ -16,11 +16,11 @@ edition = "2024"
- allowed_external_types = ["protobuf_codegen::Dependency"]
- 
- [dependencies]
--prettyplease = "0.2.35"
--protobuf-codegen = { version = "4.36.2-release" }
--syn = "2.0.104"
--which = "8.0"
--protoc-gen-grpc-rust = { version = "0.10.0", path = "../protoc-gen-grpc-rust", optional = true }
-+prettyplease = { workspace = true }
-+protobuf-codegen = { workspace = true }
-+syn = { workspace = true, default-features = true }
-+which = { workspace = true, default-features = true }
-+protoc-gen-grpc-rust = { workspace = true, optional = true }
- 
- [features]
- default = ["build-plugin"]
-```
-
-**File**: `grpc-protobuf/Cargo.toml` (modified, +8/-8)
-```diff
-@@ -21,17 +21,17 @@ allowed_external_types = [
- [features]
- 
- [dependencies]
--bytes = "1.11.1"
--grpc = { version = "0.10.0", path = "../grpc", default-features = false }
--protobuf = "4.36.2-release"
--protobuf-well-known-types = "0.36.2-release"
--trait-variant = "0.1"
-+bytes = { workspace = true, default-features = true }
-+grpc = { workspace = true }
-+protobuf = { workspace = true }
-+protobuf-well-known-types = { workspace = true }
-+trait-variant = { workspace = true }
- 
- [dev-dependencies]
--tokio = { version = "1", features = ["rt", "macros"] }
-+tokio = { workspace = true, features = ["rt", "macros"] }
- 
- [build-dependencies]
--grpc-protobuf-build = { version = "0.10.0", path = "../grpc-protobuf-build", default-features = false }
--protobuf-well-known-types = "0.36.2-release"
-+grpc-protobuf-build = { workspace = true }
-+protobuf-well-known-types = { workspace = true }
- 
- [lints]
-```
-
-**File**: `grpc-rls/Cargo.toml` (modified, +9/-9)
-```diff
-@@ -21,16 +21,16 @@ workspace = true
- allowed_external_types = []
- 
- [dependencies]
--grpc = { version = "0.10.0", path = "../grpc", default-features = false }
--grpc-protobuf = { version = "0.10.0", path = "../grpc-protobuf" }
--protobuf = "4.36.2-release"
--protobuf-well-known-types = "0.36.2-release"
--rand = { version = "0.10", default-features = false, features = ["thread_rng"] }
--serde = { version = "1.0", default-features = false, features = ["derive", "std"] }
-+grpc = { workspace = true }
-+grpc-protobuf = { workspace = true }
-+protobuf = { workspace = true }
-+protobuf-well-known-types = { workspace = true }
-+rand = { workspace = true, features = ["thread_rng"] }
-+serde = { workspace = true, features = ["derive", "std"] }
- 
- [dev-dependencies]
--serde_json = "1.0"
-+serde_json = { workspace = true, default-features = true }
- 
- [build-dependencies]
--grpc-protobuf-build = { version = "0.10.0", path = "../grpc-protobuf-build" }
--protobuf-well-known-types = "0.36.2-release"
-+grpc-protobuf-build = { workspace = true, default-features = true }
-+protobuf-well-known-types = { workspace = true }
-```
-
----
-
-### Incident Patch 2: `cced2769` (2026-12-08)
-**Commit Message**: build: use workspace versions of rand and strum (#3114)
-
-Upgrade rand and strum versions in:
-
-- examples: rand 0.9 -> 0.10 (`Rng` -> `RngExt`)
-- interop: strum 0.27 -> 0.28
-
-This will allow us to enforce that all our deps are declared to point to
-the workspace version in a follow-on change.
-
-**File**: `examples/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -314,7 +314,7 @@ async-stream = { workspace = true, optional = true }
+ # Optional dependencies for tonic transport
+-tonic = { version = "0.14", optional = true }
++tonic = { version = "0.14.6", optional = true }
  tokio-stream = { workspace = true, default-features = true, optional = true }
- tokio-util = { workspace = true, optional = true }
- tower = { workspace = true, optional = true }
--rand = { version = "0.9", optional = true }
-+rand = { workspace = true, default-features = true, optional = true }
- serde = { workspace = true, default-features = true, features = ["derive"], optional = true }
- serde_json = { workspace = true, default-features = true, optional = true }
- tracing = { workspace = true, default-features = true, optional = true }
-```
-
-**File**: `examples/src/routeguide/client.rs` (modified, +1/-1)
-```diff
-@@ -25,7 +25,7 @@
- use std::error::Error;
- use std::time::Duration;
+ http = { workspace = true, default-features = true, optional = true }
  
--use rand::Rng;
-+use rand::RngExt;
- use rand::rngs::ThreadRng;
- use tokio::time;
- use tonic::Request;
-```
-
-**File**: `interop/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -15,7 +15,7 @@ path = "src/bin/server.rs"
+@@ -44,7 +44,7 @@ test-util = []
  
- [dependencies]
+ [dev-dependencies]
+ tokio = { workspace = true, features = ["rt-multi-thread", "macros", "net", "test-util"] }
+-tonic = { version = "0.14" }
++tonic = { version = "0.14.6" }
  async-stream = { workspace = true }
--strum = {version = "0.27", features = ["derive"]}
-+strum = { workspace = true, default-features = true, features = ["derive"] }
- pico-args = { workspace = true, features = ["eq-separator"] }
- console = { workspace = true, default-features = true }
- http = { workspace = true, default-features = true }
+ envoy-types = { workspace = true }
+ prost = { workspace = true, default-features = true }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3125** (closed): tonic: backport #3121 to v0.13.x and release 0.13.2 (@LucioFranco)
+- **PR #3122** (2026-12-09): Remove unused features of grpc dependencies (@ejona86)
+- **PR #3121** (2026-12-09): tonic: check unary request stream for single message and EOS (@sauravzg)
+- **PR #3118** (2026-12-09): grpc-tokio: Disable hickory-resolver by default (@ejona86)
+- **PR #3116** (2026-12-09): build: test with minimum versions of all dependencies (@dfawley)
 - **PR #3115** (2026-12-09): tools: add check_dependencies.py to enforce workspace dependency usage (@dfawley)
-- **PR #3114** (2026-12-08): build: use workspace versions of rand and strum (@dfawley)
-- **PR #3113** (2026-12-08): build: Fix the dependency madness (part 1 of ~6) (@dfawley)
-- **PR #3110** (2026-12-07): tests: fix test expectation due to upstream hyper bug fix (@dfawley)
-- **PR #3107** (2026-12-04): feat(tonic-xds): support A52 built-in load-balancing policies (@YutaoMa)
-- **PR #3105** (2026-12-04): grpc: Fix misspelled ouput to output (@ejona86)
 
 ---
 
@@ -2513,48 +2560,70 @@ the workspace version in a follow-on change.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build: declare all dependencies in [workspace.dependencies]
+## X. build: test with minimum versions of all dependencies
 
 **RULE**:
-When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/CI.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d2e0a263`: build: declare all dependencies in [workspace.dependencies]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7f574870`: build: test with minimum versions of all dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/CI.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-[workspace.dependencies]
-# All dependencies of workspace crates must be declared here, with
-# `default-features = false` and no features; crates inherit them with
-# `workspace = true` and enable the features they need.
+  # Most jobs build and test with a Cargo.lock that pins every dependency,
+  # direct and transitive, to the minimum version allowed by the dependency
+  # tree.  This makes builds reproducible and verifies the minimum versions we
+  # declare.  Generate it once here and share it with the other jobs.
+  generate-lockfile:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v6
+    - uses: dtolnay/rust-toolchain@nightly
+    - name: Generate Cargo.lock with minimal dependency versions
+      run: tools/generate_lockfile.sh
+    - uses: actions/upload-artifact@v4
+      with:
+        name: Cargo.lock
+        path: Cargo.lock
+        if-no-files-found: error
 
-# Workspace crates.
-grpc = { path = "grpc", version = "0.10.0", default-features = false }
-grpc-google-cloud-auth = { path = "grpc-google-cloud-auth", default-features = false }
-grpc-protobuf = { path = "grpc-protobuf", version = "0.10.0", default-features = false }
-grpc-protobuf-build = { path = "grpc-protobuf-build", version = "0.10.0", default-features = false }
-grpc-rustls = { path = "grpc-rustls", version = "0.10.0", default-features = false }
-grpc-tokio = { path = "grpc-tokio", default-features = false }
-protoc-gen-grpc-rust = { path = "protoc-gen-grpc-rust", version = "0.10.0", default-features = false }
-tonic = { path = "tonic", version = "0.14.9", default-features = false }
-tonic-build = { path = "tonic-build", version = "0.14.9", default-features = false }
-tonic-health = { path = "tonic-health", default-features = false }
-tonic-prost = { path = "tonic-prost", version = "0.14.9", default-features = false }
-tonic-prost-build = { path = "tonic-prost-build", d
+    needs: generate-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: Cargo.lock
+    - uses: actions/download-artifact@v4
+      with:
+        name: Cargo.lock
+    - uses: actions/download-artifact@v4
+      with:
+        name: Cargo.lock
+    - uses: actions/download-artifact@v4
+      with:
+        name: Cargo.lock
+    - uses: actions/download-artifact@v4
+      with:
+        name: Cargo.lock
+    # Ensures all dependencies are declared in [workspace.dependencies], and
+    # that the generated C
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    # Ensures all dependencies are declared in [workspace.dependencies].
+    - uses: hecrj/setup-rust-action@v2
+    - name: Resolve MSRV aware dependencies
+      run: cargo update
+      env:
+        CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS: fallback
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d2e0a263` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7f574870` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

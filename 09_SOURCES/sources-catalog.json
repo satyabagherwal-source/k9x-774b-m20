@@ -915,8 +915,8 @@
     "sourceUrl": "https://huggingface.co/openai/gpt-oss-120b",
     "sourceVersion": "hf-openai-gpt-oss-120b",
     "license": "Open-Source",
-    "contentHash": "c4bf48f2210ea331f071082b2b9ca4225a8c649b6e2b7a6da3f5fd77075a02f5",
-    "lastHarvestedAt": "2026-12-10T11:12:51.183Z",
+    "contentHash": "1eafbfe0859c2a8116b9c96305a03cce18e416769e192c8bc1ab3be381a1db95",
+    "lastHarvestedAt": "2026-12-12T01:35:47.700Z",
     "learningId": "learn-huggingface-openai-gpt-oss-120b"
   },
   "hf-zai-org-glm-5.2": {
@@ -5393,10 +5393,10 @@
     "repository": "grpc/grpc-rust",
     "platform": "github",
     "sourceUrl": "https://github.com/grpc/grpc-rust",
-    "sourceVersion": "82717932",
+    "sourceVersion": "3d2e6089",
     "license": "MIT",
-    "contentHash": "f98e370a5e256e8d63274088ef66f6a6dc94f8ae8f69dd45f3f42e82b8bc4264",
-    "lastHarvestedAt": "2026-12-09T20:01:14.512Z",
+    "contentHash": "1895d7309d134f0005c072ece18a7668d4966362de9da4fdbbf3d9b0ab4e450b",
+    "lastHarvestedAt": "2026-12-12T01:35:49.621Z",
     "learningId": "learn-github-grpc-grpc-rust"
   },
   "crazycodeboy-react-native-splash-screen": {
