@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T23:36:26.196Z",
-    "lastVerified": "2026-12-12T23:36:26.196Z",
+    "lastChecked": "2026-12-12T23:48:42.104Z",
+    "lastVerified": "2026-12-12T23:48:42.104Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -278,8 +278,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T23:04:20.859Z",
-    "lastVerified": "2026-12-12T23:04:20.859Z",
+    "lastChecked": "2026-12-12T23:48:40.783Z",
+    "lastVerified": "2026-12-12T23:48:40.783Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1054,14 +1054,14 @@
     "officialUrl": "https://github.com/Hmbown/Codewhale",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T15:26:53.845Z",
-    "lastVerified": "2026-12-11T15:26:53.845Z",
+    "lastChecked": "2026-12-12T23:48:32.592Z",
+    "lastVerified": "2026-12-12T23:48:32.592Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "02857278780e2ff9cb0fb67e1d71de3b5a463748eadbfa354bbc442b21e457b0",
+    "contentHash": "af61f6a3003d39f079f4b49860d68a3d66b01053b07af41bfb69892fcb7cb415",
     "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2075,8 +2075,8 @@
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T18:11:19.157Z",
-    "lastVerified": "2026-12-12T18:11:19.157Z",
+    "lastChecked": "2026-12-12T23:48:36.307Z",
+    "lastVerified": "2026-12-12T23:48:36.307Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -3512,9 +3512,9 @@
   "llphant-llphant": {
     "name": "LLPhant",
     "officialUrl": "https://github.com/LLPhant/LLPhant",
-    "lastChecked": "2026-12-11T22:59:58.072Z",
+    "lastChecked": "2026-12-12T23:48:38.299Z",
     "revisionIdentifier": "9f03e7de",
-    "lastVerified": "2026-12-11T22:59:58.072Z"
+    "lastVerified": "2026-12-12T23:48:38.299Z"
   },
   "mufeedvh-code2prompt": {
     "name": "code2prompt",
@@ -4059,9 +4059,9 @@
   "gocrane-crane": {
     "name": "crane",
     "officialUrl": "https://github.com/gocrane/crane",
-    "lastChecked": "2026-12-12T00:58:24.428Z",
+    "lastChecked": "2026-12-12T23:48:33.188Z",
     "revisionIdentifier": "2b0ddae8",
-    "lastVerified": "2026-12-12T00:58:24.428Z"
+    "lastVerified": "2026-12-12T23:48:33.188Z"
   },
   "malisper-pgrust": {
     "name": "pgrust",
@@ -9050,6 +9050,30 @@
     "contentHash": "347b0d6c0aa6873b2dbab45afdf5abf58aa8a35e2a3e6b2f2540b0e580537300",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "magnetoid-seo-crawler": {
+    "name": "SEO-Crawler",
+    "officialUrl": "https://github.com/magnetoid/SEO-Crawler",
+    "lastChecked": "2026-12-12T23:48:28.105Z",
+    "revisionIdentifier": "ebce8aa942",
+    "lastVerified": "2026-12-12T23:48:28.105Z"
+  },
+  "bernaferrari-figmatocode": {
+    "name": "bernaferrari/FigmaToCode",
+    "officialUrl": "https://github.com/bernaferrari/FigmaToCode",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-12T23:48:36.367Z",
+    "lastVerified": "2026-12-12T23:48:36.367Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-bernaferrari-figmatocode",
+    "contentHash": "a72773e4e43fa50a1d2284f76653d6de0cf7f2ce6d0d7914b64a972b8b8d13cc",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

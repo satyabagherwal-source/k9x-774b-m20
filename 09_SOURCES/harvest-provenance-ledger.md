@@ -18566,3 +18566,5 @@ Every entry in this ledger must capture:
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `ebd3c03f` | Multi-dimensional audit evidence | 2026-12-12T23:26:09.926Z |
 | `learn-github-maziyarpanahi-openmed` | `https://github.com/maziyarpanahi/openmed` | `74fc7807` | Multi-dimensional audit evidence | 2026-12-12T23:36:22.416Z |
 | `learn-dom-k-ac3c0e39` | `project://maziyarpanahi-openmed` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maziyarpanahi-openmed-learnings.md` | 2026-12-12T23:36:52.105Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `de468159` | Multi-dimensional audit evidence | 2026-12-12T23:48:34.101Z |
+| `learn-github-bernaferrari-figmatocode` | `https://github.com/bernaferrari/FigmaToCode` | `b6284ebd` | Multi-dimensional audit evidence | 2026-12-12T23:48:38.108Z |

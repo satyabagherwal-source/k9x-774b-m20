@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T23:36:22.425Z",
+  "last_updated": "2026-12-12T23:48:38.119Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "45eefb9417f783d4b984d04a81a2c0cc5f8c604df20bd131ce47d159104651ed",
-      "verified_at": "2026-12-12T14:40:54.324Z",
+      "content_hash": "af61f6a3003d39f079f4b49860d68a3d66b01053b07af41bfb69892fcb7cb415",
+      "verified_at": "2026-12-12T23:48:34.111Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T14:40:54.324Z"
+      "last_updated": "2026-12-12T23:48:34.111Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",
@@ -12396,14 +12396,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bernaferrari-figmatocode",
-      "content_hash": "532c18d46c65425c0354a0738d30aa96d57b3336f1436f860660affb45a0397d",
-      "verified_at": "2026-10-19T15:11:35.562Z",
+      "content_hash": "a72773e4e43fa50a1d2284f76653d6de0cf7f2ce6d0d7914b64a972b8b8d13cc",
+      "verified_at": "2026-12-12T23:48:38.118Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-19T15:11:35.562Z"
+      "last_updated": "2026-12-12T23:48:38.118Z"
     },
     "buresdv/Cork": {
       "repository": "buresdv/Cork",

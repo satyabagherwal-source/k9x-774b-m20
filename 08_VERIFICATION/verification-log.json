@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-K2U2",
-    "timestamp": "2026-12-11T07:16:26.330Z",
-    "repository": "nsh07/Tomato",
-    "learningId": "learn-github-nsh07-tomato",
-    "contentHash": "3791e6b675d9ce1395a1efc32c858bbe449461d7a99a32f7eb316ae65282d3d7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-K549",
-    "timestamp": "2026-12-11T07:16:29.289Z",
-    "repository": "siderolabs/talos",
-    "learningId": "learn-github-siderolabs-talos",
-    "contentHash": "ae2c7acfceee317300be0aae1d48a59d84df6934c78c27f0ceef697848f98d2f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-01JY",
     "timestamp": "2026-12-11T07:28:51.166Z",
     "repository": "Nexting-ai/nexting",
@@ -7490,6 +7460,36 @@
     "repository": "maziyarpanahi/openmed",
     "learningId": "learn-github-maziyarpanahi-openmed",
     "contentHash": "347b0d6c0aa6873b2dbab45afdf5abf58aa8a35e2a3e6b2f2540b0e580537300",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-FTF4",
+    "timestamp": "2026-12-12T23:48:34.096Z",
+    "repository": "codewhale-hq/Codewhale",
+    "learningId": "learn-github-codewhale-hq-codewhale",
+    "contentHash": "af61f6a3003d39f079f4b49860d68a3d66b01053b07af41bfb69892fcb7cb415",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-FWIF",
+    "timestamp": "2026-12-12T23:48:38.103Z",
+    "repository": "bernaferrari/FigmaToCode",
+    "learningId": "learn-github-bernaferrari-figmatocode",
+    "contentHash": "a72773e4e43fa50a1d2284f76653d6de0cf7f2ce6d0d7914b64a972b8b8d13cc",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

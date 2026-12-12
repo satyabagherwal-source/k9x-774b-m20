@@ -2603,10 +2603,10 @@
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/Hmbown/Codewhale",
-    "sourceVersion": "9eed9123",
+    "sourceVersion": "de468159",
     "license": "MIT",
-    "contentHash": "02857278780e2ff9cb0fb67e1d71de3b5a463748eadbfa354bbc442b21e457b0",
-    "lastHarvestedAt": "2026-12-11T15:26:55.533Z",
+    "contentHash": "af61f6a3003d39f079f4b49860d68a3d66b01053b07af41bfb69892fcb7cb415",
+    "lastHarvestedAt": "2026-12-12T23:48:34.101Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "zulip-zulip": {
@@ -8243,10 +8243,10 @@
     "repository": "bernaferrari/FigmaToCode",
     "platform": "github",
     "sourceUrl": "https://github.com/bernaferrari/FigmaToCode",
-    "sourceVersion": "f5c4831d",
+    "sourceVersion": "b6284ebd",
     "license": "GPL-3.0",
-    "contentHash": "532c18d46c65425c0354a0738d30aa96d57b3336f1436f860660affb45a0397d",
-    "lastHarvestedAt": "2026-10-19T15:11:35.556Z",
+    "contentHash": "a72773e4e43fa50a1d2284f76653d6de0cf7f2ce6d0d7914b64a972b8b8d13cc",
+    "lastHarvestedAt": "2026-12-12T23:48:38.108Z",
     "learningId": "learn-github-bernaferrari-figmatocode"
   },
   "buresdv-cork": {

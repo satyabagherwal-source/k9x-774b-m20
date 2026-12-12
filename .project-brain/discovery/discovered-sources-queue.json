@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-12T23:36:55.487Z",
+  "updated_at": "2026-12-12T23:48:46.535Z",
   "stats": {
-    "total_discovered": 17728,
-    "approved_pending_harvest": 16862,
+    "total_discovered": 17735,
+    "approved_pending_harvest": 16869,
     "harvested_count": 0,
     "rejected_count": 866,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16803,
+      "COMMUNITY_AND_EXPERT": 16810,
       "OFFICIAL_DOCUMENTATION": 531,
       "STANDARDS_AND_SPECIFICATIONS": 222,
       "ENGINEERING_BLOGS": 9,
@@ -383984,6 +383984,160 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maziyarpanahi-openmed-learnings.md",
         "fileName": "maziyarpanahi-openmed-learnings.md"
+      }
+    },
+    "SRC-979172D5D580": {
+      "id": "SRC-979172D5D580",
+      "url": "https://github.com/bernaferrari/FigmaToCode",
+      "title": "https://github.com/bernaferrari/FigmaToCode",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T23:48:45.528Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bernaferrari-figmatocode-learnings.md",
+        "fileName": "bernaferrari-figmatocode-learnings.md"
+      }
+    },
+    "SRC-693B67A502A0": {
+      "id": "SRC-693B67A502A0",
+      "url": "https://placehold.co/",
+      "title": "https://placehold.co/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T23:48:45.746Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bernaferrari-figmatocode-learnings.md",
+        "fileName": "bernaferrari-figmatocode-learnings.md"
+      }
+    },
+    "SRC-DE080C367F1D": {
+      "id": "SRC-DE080C367F1D",
+      "url": "https://github.com/user-attachments/assets/aa2b680a-f672-4ba0-8ace-ff297880e855",
+      "title": "https://github.com/user-attachments/assets/aa2b680a-f672-4ba0-8ace-ff297880e855",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T23:48:45.896Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bernaferrari-figmatocode-learnings.md",
+        "fileName": "bernaferrari-figmatocode-learnings.md"
+      }
+    },
+    "SRC-05F61CF5817B": {
+      "id": "SRC-05F61CF5817B",
+      "url": "https://github.com/user-attachments/assets/05d6ba5b-c787-4219-9d8c-b55972143b41",
+      "title": "https://github.com/user-attachments/assets/05d6ba5b-c787-4219-9d8c-b55972143b41",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T23:48:46.046Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bernaferrari-figmatocode-learnings.md",
+        "fileName": "bernaferrari-figmatocode-learnings.md"
+      }
+    },
+    "SRC-1A05A9AE593E": {
+      "id": "SRC-1A05A9AE593E",
+      "url": "https://github.com/user-attachments/assets/acbab3f9-713b-4cde-9211-7c09a1846885",
+      "title": "https://github.com/user-attachments/assets/acbab3f9-713b-4cde-9211-7c09a1846885",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T23:48:46.219Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bernaferrari-figmatocode-learnings.md",
+        "fileName": "bernaferrari-figmatocode-learnings.md"
+      }
+    },
+    "SRC-94AFE7CA9469": {
+      "id": "SRC-94AFE7CA9469",
+      "url": "https://github.com/user-attachments/assets/a21b71c0-4dce-4ed7-929e-5110eee97474",
+      "title": "https://github.com/user-attachments/assets/a21b71c0-4dce-4ed7-929e-5110eee97474",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T23:48:46.364Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bernaferrari-figmatocode-learnings.md",
+        "fileName": "bernaferrari-figmatocode-learnings.md"
+      }
+    },
+    "SRC-600D9E5F9386": {
+      "id": "SRC-600D9E5F9386",
+      "url": "https://github.com/user-attachments/assets/e0fb67d9-c4b7-4024-9ef5-8a7b5996699a",
+      "title": "https://github.com/user-attachments/assets/e0fb67d9-c4b7-4024-9ef5-8a7b5996699a",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T23:48:46.535Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bernaferrari-figmatocode-learnings.md",
+        "fileName": "bernaferrari-figmatocode-learnings.md"
       }
     }
   }

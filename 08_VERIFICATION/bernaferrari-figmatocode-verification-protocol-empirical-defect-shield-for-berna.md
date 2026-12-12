@@ -1,48 +1,34 @@
-# Verification Protocol: Verification Protocol: Empirical Defect Shield for bernaferrari/figmatocode
+# Verification Protocol: Verification Protocol: Empirical Defect Shield for bernaferrari/FigmaToCode
 
 <!-- PROVENANCE_START
 {
-  "source_repository": "bernaferrari/figmatocode",
-  "source_url": "https://github.com/bernaferrari/figmatocode",
-  "source_version": "historical-head",
-  "license": "OPEN_HARVEST",
-  "timestamp": "2026-11-13T00:00:00.000Z",
-  "ai_provider": "universal-multi-artifact-distributor",
+  "source_repository": "bernaferrari/FigmaToCode",
+  "source_url": "https://github.com/bernaferrari/FigmaToCode",
+  "source_version": "b6284ebd",
+  "license": "GPL-3.0",
+  "timestamp": "2026-12-12T23:48:38.520Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
-  "learning_id": "unknown",
+  "learning_id": "learn-github-bernaferrari-figmatocode",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [bernaferrari/figmatocode](https://github.com/bernaferrari/figmatocode) (Revision: `historical`).  
-> **License**: OPEN_HARVEST | **Timestamp**: `2026-11-13T00:00:00.000Z`  
-> **Learning ID**: `unknown`
+> **Provenance**: Harvested from [bernaferrari/FigmaToCode](https://github.com/bernaferrari/FigmaToCode) (Revision: `b6284ebd`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-12T23:48:38.520Z`  
+> **Learning ID**: `learn-github-bernaferrari-figmatocode`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `bernaferrari/figmatocode` (Commit: `historical`)
+- **Target Repository**: `bernaferrari/FigmaToCode` (Commit: `b6284ebd`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
-> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bernaferrari-figmatocode-learnings.md`  
-> **Source**: github ([https://github.com/bernaferrari/FigmaToCode](https://github.com/bernaferrari/FigmaToCode))  
-> **Source Version**: `f5c4831d`  
-> **License**: GPL-3.0  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-19T15:11:35.382Z  
-> **Learning ID**: `learn-github-bernaferrari-figmatocode`  
-> **Pipeline Version**: `2.0.0`  
-> **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
-> **Data Governance**: CLASSIFICATION: PUBLIC. Sanitized against PII/secrets.  
-> **Policy Invariant**: Strictly for engineering retrieval and architecture documentation. Distillation prohibited.  
-
----
-
 # Forensic Learning Record (Deep Inspection): bernaferrari/FigmaToCode
 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bernaferrari-figmatocode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/bernaferrari/FigmaToCode](https://github.com/bernaferrari/FigmaToCode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-19T15:11:35.377Z  
+> **Harvest Timestamp**: 2026-12-12T23:48:36.367Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Generate responsive pages and apps on HTML, Tailwind, Flutter and SwiftUI.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5231 stars
+- **Stars / Engagement**: 5296 stars
 
 ---
 
@@ -75,123 +61,19 @@ export function cn(...inputs: ClassValue[]) {
 
 ### Core Architecture Module: `packages/backend/src/altNodes/altNodeUtils.ts`
 ```
-import { AltNode } from "types";
-import { curry } from "../common/curry";
-import { exportAsyncProxy } from "../common/exportAsyncProxy";
-import { addWarning } from "../common/commonConversionWarnings";
+import type { NormalizedNode } from "../normalizedNode";
+import { getExportNode } from "../common/exportAsyncProxy";
 
-export const overrideReadonlyProperty = curry(
-  <T, K extends keyof T>(prop: K, value: any, obj: T): T =>
-    Object.defineProperty(obj, prop, {
-      value: value,
-      writable: true,
-      configurable: true,
-    }),
-);
-
-export const assignParent = overrideReadonlyProperty("parent");
-export const assignChildren = overrideReadonlyProperty("children");
-export const assignType = overrideReadonlyProperty("type");
-export const assignRectangleType = assignType("RECTANGLE");
-
-export function isNotEmpty<TValue>(
-  value: TValue | null | undefined,
-): value is TValue {
-  return value !== null && value !== undefined;
-}
-
-export const isTypeOrGroupOfTypes = curry(
-  (matchTypes: NodeType[], node: SceneNode): boolean => {
-    // Check if the current node's type is in the matchTypes array
-    if (matchTypes.includes(node.type)) return true;
-
-    // Only check children if this is a container type node that can have children
-    if ("children" in node) {
-      for (let i = 0; i < node.children.length; i++) {
-        const childNode = node.children[i];
-        const result = isTypeOrGroupOfTypes(matchTypes, childNode);
-        if (!result) {
-          // If any child is not of the specified types, return false
-          return false;
-        }
-      }
-      // All children are valid types
-      return node.children.length > 0; // Only return true if there are children
-    }
-
-    // Not a container node and not a matching type
-    return false;
-  },
-);
-
-export const isSVGNode = (node: SceneNode) => {
-  const altNode = node as AltNode<typeof node>;
-  return altNode.canBeFlattened;
-};
-
-export const renderAndAttachSVG = async (node: any) => {
+export const renderAndAttachSVG = async (node: NormalizedNode) => {
   if (node.canBeFlattened) {
     if (node.svg) {
       return node;
     }
 
     try {
-      const svg = (await exportAsyncProxy<string>(node, {
-        format: "SVG_STRING",
-      })) as string;
-
-      // Process the SVG to replace colors with variable references
-      if (node.colorVariableMappings && node.colorVariableMappings.size > 0) {
-        let processedSvg = svg;
-
-        // Replace fill="COLOR" or stroke="COLOR" patterns
-        const colorAttributeRegex = /(fill|stroke)="([^"]*)"/g;
-
-        processedSvg = processedSvg.replace(
-          colorAttributeRegex,
-          (match, attribute, colorValue) => {
-            // Clean up the color value and normalize it
-            const normalizedColor = colorValue.toLowerCase().trim();
-
-            // Look up the color directly in our mappings
-            const mapping = node.colorVariableMappings.get(normalizedColor);
-            if (mapping) {
-              // If we have a variable reference, use it with fallback to original
-              return `${attribute}="var(--${mapping.variableName}, ${colorValue})"`;
-            }
-
-            // Otherwise keep the original color
-            return match;
-          },
-        );
-
-        // Also handle style attributes with fill: or stroke: properties
-        const styleRegex =
-          /style="([^"]*)(?:(fill|stroke):\s*([^;"]*))(;|\s|")([^"]*)"/g;
-
-        processedSvg = processedSvg.replace(
-          styleRegex,
-          (match, prefix, property, colorValue, separator, suffix) => {
-            // Clean up any extra spaces from the color value
-            const normalizedColor = colorValue.toLowerCase().trim();
-
-            // Look up the color directly in our mappings
-            const mapping = node.colorVariableMappings.get(normalizedColor);
-            if (mapping) {
-              // Replace just the color value with the variable and fallback
-              return `style="${prefix}${property}: var(--${mapping.variableName}, ${colorValue})${separator}${suffix}"`;
-            }
-
-            return match;
-          },
-        );
-
-        node.svg = processedSvg;
-      } else {
-        node.svg = svg;
-      }
+      const liveNode = await getExportNode(node.id);
+      node.svg = await liveNode.exportAsync({ format: "SVG_STRING" });
     } catch (error) {
-      addWarning(`Failed rendering SVG for ${node.name}`);
       console.error(`Error rendering SVG for ${node.type}:${node.id}`);
       console.error(error);
     }
@@ -394,40 +276,83 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-const createCanvasImageUrl = (width: number, height: number): string => {
-  const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
+function placeholderSource(width: string, height: string) {
+  const fontSize = Math.max(12, Math.floor(Number(width) * 0.15));
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}"><rect width="100%" height="100%" fill="#f5f5f5"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="${fontSize}" fill="#888">${width} × ${height}</text></svg>`;
+  return "data:image/svg+xml," + encodeURIComponent(svg);
+}
 
-  const ctx = canvas.getContext("2d");
-  if (!ctx) {
-    return `https://placehold.co/${width}x${height}`;
-  }
-
-  ctx.fillStyle = "#f5f5f5";
-  ctx.fillRect(0, 0, width, height);
-
-  const fontSize = Math.max(12, Math.floor(width * 0.15));
-  ctx.font = `bold ${fontSize}px Inter, Arial, Helvetica, sans-serif`;
-  ctx.fillStyle = "#888888";
-
-  const text = `${width} x ${height}`;
-  const textWidth = ctx.measureText(text).width;
-  const x = (width - textWidth) / 2;
-  const y = (height + fontSize) / 2;
-
-  ctx.fillText(text, x, y);
-
-  return canvas.toDataURL();
-};
-
-export function replaceExternalImagesWithCanvas(html: string): string {
-  return html.replace(
-    /https:\/\/placehold\.co\/(\d+)x(\d+)/g,
-    (_match, width, height) => {
-      return createCanvasImageUrl(parseInt(width), parseInt(height));
-    },
+// Only the generator's image and background attributes contain placeholders.
+// A designer may have typed the same URL into a text layer or link.
+export function embedPreviewPlaceholders(html: string): string {
+  if (!html.includes("https://placehold.co/")) return html;
+  return html.replace(/<(?:img|div)\b[^>]*>/g, (tag) =>
+    tag
+      .replace(
+        / src="https:\/\/placehold\.co\/(\d+)x(\d+)"/g,
+        (_, width, height) => ` src="${placeholderSource(width, height)}"`,
+      )
+      .replace(/ style="[^"]*"/g, (style) =>
+        style.replace(
+          /url\(https:\/\/placehold\.co\/(\d+)x(\d+)\)/g,
+          (_, width, height) => `url(${placeholderSource(width, height)})`,
+        ),
+      ),
   );
+}
+
+```
+
+### Core Architecture Module: `scripts/render-readme-header.mjs`
+```
+// Run node scripts/render-readme-header.mjs to render the project graphics.
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+
+const require = createRequire(
+  new URL("../apps/plugin/package.json", import.meta.url),
+);
+const { chromium } = require("playwright-core");
+const browser = await chromium.launch();
+try {
+  for (const [name, scale] of [
+    ["readme-header", 2],
+    ["social-card", 1],
+    ["social-frameworks", 1],
+    ["readme-output", 2],
+    ["readme-responsive", 2],
+    ["readme-architecture", 2],
+    ["readme-generators", 2],
+    ["readme-internals", 2],
+  ]) {
+    const svg = new URL(`../assets/${name}.svg`, import.meta.url);
+    const page = await browser.newPage({
+      deviceScaleFactor: scale,
+      viewport: { width: 1280, height: 720 },
+    });
+    await page.goto(svg.href);
+    const clipped = await page.locator("svg").evaluate(async (root) => {
+      await document.fonts.ready;
+      const bounds = root.getBoundingClientRect();
+      return [...root.querySelectorAll("text, use")].find((element) => {
+        if (element.closest("defs")) return false;
+        const box = element.getBoundingClientRect();
+        return (
+          box.left < bounds.left ||
+          box.top < bounds.top ||
+          box.right > bounds.right ||
+          box.bottom > bounds.bottom
+        );
+      })?.outerHTML;
+    });
+    if (clipped) throw new Error(`${name} clips ${clipped}`);
+    await page.locator("svg").screenshot({
+      path: fileURLToPath(new URL(`${name}.png`, svg)),
+    });
+    await page.close();
+  }
+} finally {
+  await browser.close();
 }
 
 ```
@@ -463,153 +388,421 @@ module.exports = config;
 
 ### Core Architecture Module: `apps/plugin/plugin-src/code.ts`
 ```
-import { tailwindCodeGenTextStyles } from "./../../../packages/backend/src/tailwind/tailwindMain";
 import {
   run,
-  flutterMain,
-  tailwindMain,
-  swiftuiMain,
-  htmlMain,
-  extractProjectImageNodeIds,
-  generateProjectZip,
   postSettingsChanged,
-  replaceProjectImagePlaceholders,
+  postConversionStart,
+  postEmptyMessage,
+  postError,
 } from "backend";
 import { nodesToJSON } from "backend/src/altNodes/jsonNodeConversion";
-import { oldConvertNodesToAltNodes } from "backend/src/altNodes/oldAltConversion";
-import { exportNodeAsPNG } from "backend/src/common/images";
-import { retrieveGenericSolidUIColors } from "backend/src/common/retrieveUI/retrieveColors";
-import { flutterCodeGenTextStyles } from "backend/src/flutter/flutterMain";
-import { htmlCodeGenTextStyles } from "backend/src/html/htmlMain";
-import { swiftUICodeGenTextStyles } from "backend/src/swiftui/swiftuiMain";
 import {
-  DownloadProjectFormat,
+  assertSelectionSize,
+  maxSelectionLayers,
+  selectionLayerCount,
+} from "backend/src/common/selectionSize";
+import { removeScratchImages } from "backend/src/common/images";
+import type {
   PluginSettings,
+  DownloadProjectFormat,
   SettingWillChangeMessage,
 } from "types";
-
+import { downloadProject } from "./downloadProject";
+import { registerCodegen } from "./codegen";
+import { readPluginSettings, updatePluginSetting } from "./settings";
 let userPluginSettings: PluginSettings;
 
-export const defaultPluginSettings: PluginSettings = {
-  framework: "HTML",
-  showLayerNames: false,
-  useOldPluginVersion2025: false,
-  responsiveRoot: false,
-  flutterGenerationMode: "snippet",
-  swiftUIGenerationMode: "snippet",
-  composeGenerationMode: "snippet",
-  roundTailwindValues: true,
-  roundTailwindColors: true,
-  useColorVariables: true,
-  customTailwindPrefix: "",
-  embedImages: false,
-  embedVectors: false,
-  htmlGenerationMode: "html",
-  tailwindGenerationMode: "jsx",
-  baseFontSize: 16,
-  useTailwind4: true,
-  thresholdPercent: 15,
-  baseFontFamily: "",
-  fontFamilyCustomConfig: {},
-};
-
-// A helper type guard to ensure the key belongs to the PluginSettings type
-function isKeyOfPluginSettings(key: string): key is keyof PluginSettings {
-  return key in defaultPluginSettings;
-}
-
 const getUserSettings = async () => {
-  console.log("[DEBUG] getUserSettings - Starting to fetch user settings");
-  const possiblePluginSrcSettings =
-    (await figma.clientStorage.getAsync("userPluginSettings")) ?? {};
-  console.log(
-    "[DEBUG] getUserSettings - Raw settings from storage:",
-    possiblePluginSrcSettings,
-  );
-
-  const updatedPluginSrcSettings = {
-    ...defaultPluginSettings,
-    ...Object.keys(defaultPluginSettings).reduce((validSettings, key) => {
-      if (
-        isKeyOfPluginSettings(key) &&
-        key in possiblePluginSrcSettings &&
-        typeof possiblePluginSrcSettings[key] ===
-          typeof defaultPluginSettings[key]
-      ) {
-        validSettings[key] = possiblePluginSrcSettings[key] as any;
-      }
-      return validSettings;
-    }, {} as Partial<PluginSettings>),
-  };
-
-  userPluginSettings = updatedPluginSrcSettings as PluginSettings;
-  console.log("[DEBUG] getUserSettings - Final settings:", userPluginSettings);
+  const saved: unknown = await figma.clientStorage
+    .getAsync("userPluginSettings")
+    .catch(() => null);
+  userPluginSettings = readPluginSettings(saved);
   return userPluginSettings;
 };
 
-const initSettings = async () => {
-  console.log("[DEBUG] initSettings - Initializing plugin settings");
-  await getUserSettings();
-  postSettingsChanged(userPluginSettings);
-  console.log("[DEBUG] initSettings - Calling safeRun with settings");
-  safeRun(userPluginSettings);
-};
-
-// Used to prevent running from happening again.
 let isLoading = false;
 let isDownloadingProject = false;
 let rerunAfterDownload = false;
-const safeRun = async (settings: PluginSettings) => {
-  console.log(
-    "[DEBUG] safeRun - Called with isLoading =",
-    isLoading,
-    "selectionCount =",
-    figma.currentPage.selection.length,
-  );
+let revision = 0;
+let settingsRevision = 0;
+let settingsWrite = Promise.resolve();
+
+const safeRun = async () => {
+  if (!userPluginSettings) return;
+  revision++;
+  // Invalidate copy/download actions even while an earlier Figma export or
+  // project archive is still running. An empty selection needs no export.
+  if (!figma.currentPage.selection.length) {
+    rerunAfterDownload = false;
+    postEmptyMessage(settingsRevision);
+    return;
+  }
+  postConversionStart(settingsRevision);
   if (isDownloadingProject) {
     rerunAfterDownload = true;
     return;
   }
-
-  if (isLoading === false) {
-    try {
-      isLoading = true;
-      console.log("[DEBUG] safeRun - Starting run execution");
-      await run(settings);
-      console.log("[DEBUG] safeRun - Run execution completed");
-      // hack to make it not immediately set to false when complete. (executes on next frame)
-      setTimeout(() => {
-        console.log("[DEBUG] safeRun - Resetting isLoading to false");
-        isLoading = false;
-      }, 1);
-    } catch (e) {
-      console.log("[DEBUG] safeRun - Error caught in execution");
-      isLoading = false; // Make sure to reset the flag on error
-      if (e && typeof e === "object" && "message" in e) {
-        const error = e as Error;
-        console.log("error: ", error.stack);
-        figma.ui.postMessage({ type: "error", error: error.message });
-      } else {
-        // Handle non-standard errors or unknown error types
-        const errorMessage = String(e);
-        console.log("Unknown error: ", errorMessage);
-        figma.ui.postMessage({
-          type: "error",
-          error: errorMessage || "Unknown error occurred",
-        });
+  if (isLoading) return;
+  isLoading = true;
+  try {
+    let active: number;
+    do {
+      active = revision;
+      try {
+        await run(
+          userPluginSettings,
+          settingsRevision,
+          () => active === revision,
+        );
+      } catch (error) {
+        if (active === revision)
+          postError(
+            error instanceof Error ? error.message : String(error),
+            settingsRevision,
+          );
       }
-
-      // Send a message to reset the UI state
-      figma.ui.postMessage({ type: "conversion-complete", success: false });
-    }
-  } else {
-    console.log(
-      "[DEBUG] safeRun - Skipping execution because isLoading =",
-      isLoading,
-    );
+    } while (active !== revision && figma.currentPage.selection.length > 0);
+  } finally {
+    isLoading = false;
   }
 };
 
+const standardMode = async () => {
+  figma.showUI(__html__, { width: 450, height: 700, themeColors: true });
+  let loadingSettings = false;
+  const initializeUI = async () => {
+    if (loadingSettings) return;
+    if (!userPluginSettings) {
+      loadingSettings = true;
+      try {
+        await getUserSettings();
+      } finally {
+        loadingSettings = false;
+      }
+    }
+    // The iframe can reload while the controller and pending storage writes
+    // survive. Resume the current session instead of replaying stored settings.
+    postSettingsChanged(userPluginSettings, settingsRevision);
+    updateSelection();
+  };
+
+  // Listen for selection changes
+  let watchedPage = figma.currentPage;
+  let affectedIds: Set<string> | undefined;
+  const updateSelection = () => {
+    const ids = new Set<string>();
+    const selection = watchedPage.selection;
+    const count = selectionLayerCount(selection, (node) => ids.add(node.id));
+    if (count > maxSelectionLayers) {
+      affectedIds = undefined;
+      void safeRun();
+      return;
+    }
+    for (const root of selection) {
+      for (
+        let node = root.parent;
+        node && node.type !== "PAGE";
+        node = node.parent
+      )
+        ids.add(node.id);
+    }
+    affectedIds = ids;
+    void safeRun();
+  };
+  figma.on("selectionchange", updateSelection);
+  const handleNodeChange = ({ nodeChanges }: NodeChangeEvent) => {
+    if (!affectedIds) {
+      // An unindexed subtree can become small enough after deletion or reparenting.
+      if (
+        nodeChanges.some(
+          (change) =>
+            change.type === "DELETE" ||
+            (change.type === "PROPERTY_CHANGE" &&
+              change.properties.includes("parent")),
+        )
+      )
+        updateSelection();
+      return;
+    }
+    const ids = affectedIds;
+    const selected = new Set(watchedPage.selection.map((node) => node.id));
+    const affectsSelection = (change: NodeChange) => {
+      if (ids.has(change.id)) return true;
+      if (change.node.removed) return false;
+      for (
+        let node: BaseNode | null = change.node;
+        node && node.type !== "PAGE";
+        node = node.parent
+      ) {
+        if (selected.has(node.id)) return true;
+      }
+      return false;
+    };
+    if (selected.size > 0 && nodeChanges.some(affectsSelection))
+      updateSelection();
+  };
+  watchedPage.on("nodechange", handleNodeChange);
+  figma.on("currentpagechange", () => {
+    if (!watchedPage.removed) watchedPage.off("nodechange", handleNodeChange);
+    watchedPage = figma.currentPage;
+    watchedPage.on("nodechange", handleNodeChange);
+    updateSelection();
+  });
+  figma.on("stylechange", () => void safeRun());
+
+  figma.ui.onmessage = async (msg) => {
+    if (msg.type === "ui-ready") {
+      await initializeUI();
+    } else if (msg.type === "download-project") {
+      if (isLoading) {
+        figma.ui.postMessage({
+          type: "project-download-error",
+          error: "Please wait for the current conversion to finish.",
+        });
+        return;
+      }
+
+      if (isDownloadingProject) {
+        figma.ui.postMessage({
+          type: "project-download-error",
+          error: "A project download is already in progress.",
+        });
+        return;
+      }
+
+      isDownloadingProject = true;
+      try {
+        await downloadProject(msg.format as DownloadProjectFormat, {
+          ...userPluginSettings,
+        });
+      } catch (error) {
+        console.error("Download project failed:", error);
+        figma.ui.postMessage({
+          type: "project-download-error",
+          error: `Failed to create project: ${
+            error instanceof Error ? error.message : "Unknown error occurred"
+          }`,
+        });
+      } finally {
+        isDownloadingProject = false;
+        if (rerunAfterDownload) {
+          rerunAfterDownload = false;
+          void safeRun();
+        }
+      }
+    } else if (msg.type === "pluginSettingWillChange") {
+      const {
+        key,
+        value,
+        settingsRevision: incomingRevision,
+      } = msg as SettingWillChangeMessage<unknown>;
+      if (!userPluginSettings || typeof key !== "string") return;
+      if (Number.isSafeInteger(incomingRevision)) {
+        if (incomingRevision <= settingsRevision) return;
+        settingsRevision = incomingRevision;
+      }
+      const next = updatePluginSetting(userPluginSettings, key, value);
+      if (next !== userPluginSettings) {
+        userPluginSettings = next;
+        settingsWrite = settingsWrite
+          .then(() => figma.clientStorage.setAsync("userPluginSettings", next))
+          .catch((error) => {
+            console.warn("Could not save plugin settings", error);
+          });
+      } else if (!Number.isSafeInteger(incomingRevision)) return;
+      safeRun();
+    } else if (msg.type === "get-selection-json") {
+      const { requestId } = msg;
+      if (!Number.isSafeInteger(requestId)) return;
+      const requestedRevision = revision;
+      const isCurrent = () => requestedRevision === revision;
+      const reply = (data?: unknown) =>
+        figma.ui.postMessage({
+          type: "selection-json",
+          requestId,
+          data: isCurrent() ? data : undefined,
+        });
+      const nodes = figma.currentPage.selection;
+      const settings = userPluginSettings;
+      if (nodes.length === 0) {
+        reply();
+        return;
+      }
+      const result: {
+        json?: unknown[];
+        conversion?: unknown;
+      } = {};
+
+      try {
+        assertSelectionSize(nodes);
+      } catch {
+        reply();
+        return;
+      }
+
+      let restExports: object[];
+      try {
+        restExports = await Promise.all(
+          nodes.map((node) => node.exportAsync({ format: "JSON_REST_V1" })),
+        );
+        result.json = restExports.map((data) =>
+          "document" in data ? data.document : null,
+        );
+      } catch (error) {
+        console.error("Error exporting JSON:", error);
+        reply();
+        return;
+      }
+      try {
+        const newNodes = await nodesToJSON(
+          nodes,
+          settings,
+          isCurrent,
+          restExports,
+        );
+        result.conversion = JSON.parse(
+          JSON.stringify(newNodes, (key, value) =>
+            key === "parent" ? undefined : value,
+          ),
+        );
+      } catch (error) {
+        console.error("Error converting selection:", error);
+      }
+
+      reply(result);
+    }
+  };
+};
+
+figma.on("close", removeScratchImages);
+
+switch (figma.mode) {
+  case "default":
+  case "inspect":
+    standardMode();
+    break;
+  case "codegen":
+    void getUserSettings().then(registerCodegen);
+    break;
+  default:
+    break;
+}
+
+```
+
+### Core Architecture Module: `apps/plugin/plugin-src/codegen.ts`
+```
+import type { PluginSettings } from "types";
+import { renderSelection } from "backend";
+import { nodesToJSON } from "backend/src/altNodes/jsonNodeConversion";
+import { collectLayerSolidColors } from "backend/src/common/retrieveUI/retrieveColors";
+
+const targets = new Map<string, Partial<PluginSettings>>([
+  ["html", { framework: "HTML", htmlGenerationMode: "html" }],
+  ["html_jsx", { framework: "HTML", htmlGenerationMode: "jsx" }],
+  ["html_svelte", { framework: "HTML", htmlGenerationMode: "svelte" }],
+  [
+    "html_styled_components",
+    { framework: "HTML", htmlGenerationMode: "styled-components" },
+  ],
+  ["tailwind", { framework: "Tailwind", tailwindGenerationMode: "html" }],
+  ["tailwind_jsx", { framework: "Tailwind", tailwindGenerationMode: "jsx" }],
+  ["compose", { framework: "Compose", composeGenerationMode: "snippet" }],
+  ["flutter", { framework: "Flutter", flutterGenerationMode: "snippet" }],
+  ["swiftUI", { framework: "SwiftUI", swiftUIGenerationMode: "snippet" }],
+]);
+
+export function registerCodegen(userPluginSettings: PluginSettings) {
+  figma.codegen.on("generate", async ({ language, node }) => {
+    try {
+      return await generateCodegen(language, node, userPluginSettings);
+    } catch (error) {
+      return [
+        {
+          title: "Conversion failed",
+          language: "PLAINTEXT",
+          code: error instanceof Error ? error.message : String(error),
+        },
+      ];
+    }
+  });
+}
+
+async function generateCodegen(
+  language: string,
+  node: SceneNode,
+  userPluginSettings: PluginSettings,
+): Promise<CodegenResult[]> {
+  const target = targets.get(language);
+  if (!target) return [];
+  const settings = { ...userPluginSettings, ...target };
+  const nodes = await nodesToJSON([node], settings);
+  if (!nodes.length) return [];
+
+  const { code, files, textStyles, diagnostics } = await renderSelection(
+    nodes,
+    settings,
+  );
+  const syntax =
+    settings.framework === "Flutter"
+      ? "PLAINTEXT"
+      : settings.framework === "SwiftUI"
+        ? "SWIFT"
+        : settings.framework === "Compose"
+          ? "KOTLIN"
+          : "HTML";
+  const blocks: CodegenResult[] = code.trim()
+    ? [
+        {
+          title: settings.framework === "SwiftUI" ? "SwiftUI" : "Code",
+          code,
+          language: syntax,
+        },
+      ]
+    : [];
+  if (diagnostics.length)
+    blocks.push({
+      title: "Conversion warnings",
+      code: diagnostics.join("\n"),
+      language: "PLAINTEXT",
+    });
+  if (settings.framework === "Tailwind") {
+    const colors = collectLayerSolidColors(nodes, settings);
+    if (colors.length)
+      blocks.push({
+        title: "Tailwind Colors",
+        code: colors
+          .map(
+            ({ hex, colorName, meta }) =>
+              `${hex};${colorName && colorName !== hex ? ` // ${colorName}` : ""}${meta ? ` (${meta})` : ""}`,
+          )
+          .join("\n"),
+        language: "JAVASCRIPT",
+      });
+  }
+  for (const file of files)
+    blocks.push({ title: file.name, code: file.code, language: syntax });
+  if (textStyles.trim())
+    blocks.push({ title: "Text Styles", code: textStyles, language: syntax });
+  return blocks;
+}
+
+```
+
+### Core Architecture Module: `apps/plugin/plugin-src/downloadProject.ts`
+```
+import type { DownloadProjectFormat, PluginSettings } from "types";
+import {
+  convertToCode,
+  extractProjectImageNodeIds,
+  generateProjectZip,
+  renderSelection,
+  newProjectAssetPrefix,
+  replaceProjectImagePlaceholders,
+} from "backend";
+import { nodesToJSON } from "backend/src/altNodes/jsonNodeConversion";
+import { exportImageFillAsPNG } from "backend/src/common/images";
+import { responsiveSelection } from "backend/src/common/responsiveSelection";
 type ExportedProjectImage = {
   name: string;
   bytes: Uint8Array;
@@ -617,13 +810,14 @@ type ExportedProjectImage = {
 };
 
 const allowedFormatsByFramework: Record<
-  "Flutter" | "HTML" | "SwiftUI" | "Tailwind",
+  PluginSettings["framework"],
   DownloadProjectFormat[]
 > = {
+  Compose: ["compose"],
   Flutter: ["flutter"],
-  HTML: ["html", "nextjs", "vite"],
+  HTML: ["html", "nextjs", "vite", "svelte", "styled-components"],
   SwiftUI: ["swiftui"],
-  Tailwind: ["html", "nextjs", "vite"],
+  Tailwind: ["html", "nextjs", "vite", "twig"],
 };
 
 const toKebab = (value: string) =>
@@ -670,8 +864,9 @@ const exportProjectImages = async (
   const images: ExportedProjectImage[] = [];
   const missingNodeIds = new Set(requiredNodeIds);
 
+  let rawAssetBytes = 0;
   const visit = async (node: SceneNode) => {
-    if (node.visible === false) {
+    if (!missingNodeIds.size || node.visible === false) {
       return;
     }
 
@@ -682,8 +877,13 @@ const exportProjectImages = async (
         );
       }
 
-      const hasChildren = "children" in node && node.children.length > 0;
-      const bytes = await exportNodeAsPNG(node, hasChildren);
+      const bytes = await exportImageFillAsPNG(node);
+      rawAssetBytes += bytes.byteLength;
+      if (rawAssetBytes > 25 * 1024 * 1024) {
+        throw new Error(
+          `Images are too large (${Math.round(rawAssetBytes / 1024 / 1024)}MB). Try selecting fewer images or smaller components.`,
+        );
+      }
       images.push({
         bytes,
         name: createImageName(node.id, node.name),
@@ -714,84 +914,62 @@ const exportProjectImages = async (
   return images;
 };
 
-const getConvertedSelectionForDownload = async (
-  nodes: readonly SceneNode[],
-  pluginSettings: PluginSettings,
-): Promise<SceneNode[]> => {
-  if (nodes.length === 0) {
-    return [];
-  }
-
-  const convertedSelection = pluginSettings.useOldPluginVersion2025
-    ? oldConvertNodesToAltNodes(nodes, null)
-    : await nodesToJSON(nodes, pluginSettings);
-  return convertedSelection as unknown as SceneNode[];
-};
-
 const generateDownloadCode = async (
   nodes: readonly SceneNode[],
   format: DownloadProjectFormat,
   pluginSettings: PluginSettings,
+  assetPrefix: string,
 ) => {
-  const convertedSelection = await getConvertedSelectionForDownload(
-    nodes,
-    pluginSettings,
-  );
+  const convertedSelection = await nodesToJSON(nodes, pluginSettings);
 
   if (convertedSelection.length === 0) {
-    return "<div>No content to export</div>";
+    throw new Error("The selection contains no exportable layers.");
   }
-
-  const settings = {
+  const webMode = format === "nextjs" || format === "vite" ? "jsx" : "html";
+  const settings: PluginSettings = {
     ...pluginSettings,
     embedImages: false,
-    imagePlaceholderMode: "asset" as const,
+    imagePlaceholderMode: { assetPrefix },
+    flutterGenerationMode: "fullApp",
+    composeGenerationMode: "screen",
+    swiftUIGenerationMode: "preview",
+    tailwindGenerationMode: format === "twig" ? "twig" : webMode,
+    htmlGenerationMode:
+      format === "svelte" || format === "styled-components" ? format : webMode,
   };
-  const isReactProject = format === "nextjs" || format === "vite";
-
-  if (pluginSettings.framework === "Flutter") {
-    return flutterMain(convertedSelection, {
-      ...settings,
-      flutterGenerationMode: "fullApp",
-    });
+  const { code, project } = await renderSelection(convertedSelection, settings);
+  if (!code.trim()) {
+    throw new Error("The selected layers produced no code for this format.");
   }
-
-  if (pluginSettings.framework === "SwiftUI") {
-    return swiftuiMain(convertedSelection, {
-      ...settings,
-      swiftUIGenerationMode: "preview",
-    });
-  }
-
-  if (pluginSettings.framework === "Tailwind") {
-    const result = await tailwindMain(convertedSelection, {
-      ...settings,
-      tailwindGenerationMode: isReactProject ? "jsx" : "html",
-    });
-    return result || "<div>Failed to generate Tailwind</div>";
-  }
-
-  const result = await htmlMain(
-    convertedSelection,
-    {
-      ...settings,
-      htmlGenerationMode: isReactProject ? "jsx" : "html",
-    },
-    true,
-  );
-  return result?.html || "<div>Failed to generate HTML</div>";
+  const offlineHtml =
+    (format === "html" || format === "twig") &&
+    settings.framework === "Tailwind"
+      ? await convertToCode(convertedSelection, {
+          ...settings,
+          framework: "HTML",
+        })
+      : undefined;
+  return {
+    code,
+    project,
+    offlineHtml,
+    responsiveName: responsiveSelection(convertedSelection)?.name,
+  };
 };
 
-const downloadProject = async (format: DownloadProjectFormat) => {
-  if (!["flutter", "html", "nextjs", "swiftui", "vite"].includes(format)) {
+export const downloadProject = async (
+  format: DownloadProjectFormat,
+  pluginSettings: PluginSettings,
+) => {
+  if (
+    !Object.values(allowedFormatsByFramework).some((formats) =>
+      formats.includes(format),
+    )
+  ) {
     throw new Error(`Invalid download format: ${format}.`);
   }
 
-  const pluginSettings = { ...userPluginSettings };
-  if (
-    pluginSettings.framework === "Compose" ||
-    !allowedFormatsByFramework[pluginSettings.framework].includes(format)
-  ) {
+  if (!allowedFormatsByFramework[pluginSettings.framework].includes(format)) {
     throw new Error(
       `${format} export is not available for ${pluginSettings.framework}.`,
     );
@@ -802,306 +980,159 @@ const downloadProject = async (format: DownloadProjectFormat) => {
     throw new Error("Please select at least one layer to export.");
   }
 
-  const rawCode = await generateDownloadCode(selection, format, pluginSettings);
-  const requiredImageNodeIds = extractProjectImageNodeIds(rawCode);
-  const images = await export
-```
-
-### Core Architecture Module: `apps/plugin/postcss.config.mjs`
-```
-export default {
-  plugins: {
-    "@tailwindcss/postcss": {},
-  },
-};
-
-```
-
-### Core Architecture Module: `apps/plugin/ui-src/App.tsx`
-```
-import { useEffect, useState } from "react";
-import { PluginUI } from "plugin-ui";
-import {
-  Framework,
-  PluginSettings,
-  ConversionMessage,
-  Message,
-  HTMLPreview,
-  LinearGradientConversion,
-  SolidColorConversion,
-  ErrorMessage,
-  SettingsChangedMessage,
-  Warning,
-  DownloadProjectFormat,
-  ProjectDownloadErrorMessage,
-  ProjectZipMessage,
-} from "types";
-import { postUISettingsChangingMessage } from "./messaging";
-import copy from "copy-to-clipboard";
-
-interface AppState {
-  code: string;
-  selectedFramework: Framework;
-  isLoading: boolean;
-  htmlPreview: HTMLPreview;
-  settings: PluginSettings | null;
-  colors: SolidColorConversion[];
-  gradients: LinearGradientConversion[];
-  warnings: Warning[];
-  isDownloadingProject: boolean;
-  projectDownloadError: string | null;
-}
-
-const emptyPreview = { size: { width: 0, height: 0 }, content: "" };
-const isDarkFigmaBackground = (background: string) => {
-  const value = background.trim().toLowerCase();
-
-  return Boolean(
-    value &&
-    value !== "#fff" &&
-    value !== "#ffffff" &&
-    value !== "rgb(255, 255, 255)" &&
-    value !== "rgba(255, 255, 255, 1)",
+  const assetPrefix = newProjectAssetPrefix();
+  const {
+    code: rawCode,
+    offlineHtml,
+    responsiveName,
+    project,
+  } = await generateDownloadCode(
+    selection,
+    format,
+    pluginSettings,
+    assetPrefix,
   );
-};
-
-export default function App() {
-  const [state, setState] = useState<AppState>({
-    code: "",
-    selectedFramework: "HTML",
-    isLoading: true,
-    htmlPreview: emptyPreview,
-    settings: null,
-    colors: [],
-    gradients: [],
-    warnings: [],
-    isDownloadingProject: false,
-    projectDownloadError: null,
-  });
-
-  const rootStyles = getComputedStyle(document.documentElement);
-  const figmaColorBgValue = rootStyles
-    .getPropertyValue("--figma-color-bg")
-    .trim();
-
-  useEffect(() => {
-    window.onmessage = (event: MessageEvent) => {
-      const untypedMessage = event.data.pluginMessage as Message;
-      console.log("[ui] message received:", untypedMessage);
-
-      switch (untypedMessage.type) {
-        case "conversionStart":
-          setState((prevState) => ({
-            ...prevState,
-            code: "",
-            isLoading: true,
-          }));
-          break;
-
-        case "code":
-          const conversionMessage = untypedMessage as ConversionMessage;
-          setState((prevState) => ({
-            ...prevState,
-            ...conversionMessage,
-            selectedFramework: conversionMessage.settings.framework,
-            isLoading: false,
-          }));
-          break;
-
-        case "pluginSettingsChanged":
-          const settingsMessage = untypedMessage as SettingsChangedMessage;
-          setState((prevState) => ({
-            ...prevState,
-            settings: settingsMessage.settings,
-            selectedFramework: settingsMessage.settings.framework,
-          }));
-          break;
-
-        case "empty":
-          // const emptyMessage = untypedMessage as EmptyMessage;
-          setState((prevState) => ({
-            ...prevState,
-            code: "",
-            htmlPreview: emptyPreview,
-            warnings: [],
-            colors: [],
-            gradients: [],
-            isLoading: false,
-          }));
-          break;
-
-        case "error":
-          const errorMessage = untypedMessage as ErrorMessage;
-
-          setState((prevState) => ({
-            ...prevState,
-            colors: [],
-            gradients: [],
-            code: `Error :(\n// ${errorMessage.error}`,
-            isLoading: false,
-          }));
-          break;
-
-        case "selection-json":
-          const json = event.data.pluginMessage.data;
-          copy(JSON.stringify(json, null, 2));
-          break;
-
-        case "project-zip": {
-          const zipMessage = untypedMessage as ProjectZipMessage;
-          const blob = new Blob([zipMessage.zip], {
-            type: "application/zip",
-          });
-          const url = URL.createObjectURL(blob);
-          const link = document.createElement("a");
-          link.href = url;
-          link.download = zipMessage.fileName;
-          document.body.appendChild(link);
-          link.click();
-          link.remove();
-          URL.revokeObjectURL(url);
-          setState((prevState) => ({
-            ...prevState,
-            isDownloadingProject: false,
-            projectDownloadError: null,
-          }));
-          break;
-        }
-
-        case "project-download-error": {
-          const downloadError = untypedMessage as ProjectDownloadErrorMessage;
-          setState((prevState) => ({
-            ...prevState,
-            isDownloadingProject: false,
-            projectDownloadError: downloadError.error,
-          }));
-          break;
-        }
-
-        default:
-          break;
-      }
-    };
-
-    return () => {
-      window.onmessage = null;
-    };
-  }, []);
-
-  useEffect(() => {
-    parent.postMessage({ pluginMessage: { type: "ui-ready" } }, "*");
-  }, []);
-
-  const handleFrameworkChange = (updatedFramework: Framework) => {
-    if (updatedFramework !== state.selectedFramework) {
-      setState((prevState) => ({
-        ...prevState,
-        // code: "// Loading...",
-        selectedFramework: updatedFramework,
-      }));
-      postUISettingsChangingMessage("framework", updatedFramework, {
-        targetOrigin: "*",
-      });
+  const requiredImageNodeIds = extractProjectImageNodeIds(rawCode, assetPrefix);
+  if (offlineHtml) {
+    for (const nodeId of extractProjectImageNodeIds(offlineHtml, assetPrefix)) {
+      requiredImageNodeIds.add(nodeId);
     }
-  };
-  const handlePreferencesChange = (
-    key: keyof PluginSettings,
-    value: PluginSettings[keyof PluginSettings],
-  ) => {
-    if (state.settings && state.settings[key] === value) {
-      // do nothing
-    } else {
-      postUISettingsChangingMessage(key, value, { targetOrigin: "*" });
-    }
-  };
-  const handleDownloadProject = (format: DownloadProjectFormat) => {
-    if (state.isDownloadingProject) {
-      return;
-    }
+  }
+  const images = await exportProjectImages(selection, requiredImageNodeIds);
+  const code = replaceProjectImagePlaceholders(
+    rawCode,
+    images,
+    format,
+    assetPrefix,
+  );
+  const rootName =
+    (responsiveName && toKebab(responsiveName)) ||
+    getRootSelectionName(selection);
+  const zipData = generateProjectZip(
+    code,
+    pluginSettings.framework,
+    images,
+    format,
+    rootName,
+    {
+      ...pluginSettings,
+      offlineHtml:
+        offlineHtml &&
+        replaceProjectImagePlaceholders(
+          offlineHtml,
+          images,
+          format,
+          assetPrefix,
+        ),
+    },
+    project,
+  );
 
-    setState((prevState) => ({
-      ...prevState,
-      isDownloadingProject: true,
-      projectDownloadError: null,
-    }));
-    parent.postMessage(
-      { pluginMessage: { type: "download-project", format } },
-      "*",
+  const maxMessageSizeBytes = 10 * 1024 * 1024;
+  if (zipData.byteLength > maxMessageSizeBytes) {
+    throw new Error(
+      `Project too large (${Math.round(zipData.byteLength / 1024 / 1024)}MB). Try selecting fewer images or smaller components.`,
     );
-  };
+  }
 
-  const darkMode = isDarkFigmaBackground(figmaColorBgValue);
+  const zip = zipData.buffer.slice(
+    zipData.byteOffset,
+    zipData.byteOffset + zipData.byteLength,
+  );
 
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", darkMode);
+  figma.ui.postMessage({
+    type: "project-zip",
+    zip,
+    format,
+    fileName: `${rootName}-${format}.zip`,
+  });
+};
 
-    return () => {
-      document.documentElement.classList.remove("dark");
-    };
-  }, [darkMode]);
+```
 
+### Core Architecture Module: `apps/plugin/plugin-src/settings.ts`
+```
+import type { PluginSettings } from "types";
+import { defaultPluginSettings } from "types/src/defaultSettings";
+
+type SavedSettings = Omit<PluginSettings, "imagePlaceholderMode">;
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+const isString = (value: unknown): value is string => typeof value === "string";
+const isBoolean = (value: unknown): value is boolean =>
+  typeof value === "boolean";
+
+function oneOf<const T extends string>(...options: T[]) {
+  return (value: unknown): value is T =>
+    options.some((option) => option === value);
+}
+
+function between(min: number, max: number) {
+  return (value: unknown): value is number =>
+    typeof value === "number" && value >= min && value <= max;
+}
+
+function isFontConfig(value: unknown): value is Record<string, string[]> {
   return (
-    <div
-      className={`${darkMode ? "dark" : ""} h-full bg-background text-foreground`}
-    >
-      <PluginUI
-        isLoading={state.isLoading}
-        code={state.code}
-        warnings={state.warnings}
-        selectedFramework={state.selectedFramework}
-        setSelectedFramework={handleFrameworkChange}
-        onPreferenceChanged={handlePreferencesChange}
-        htmlPreview={state.htmlPreview}
-        settings={state.settings}
-        colors={state.colors}
-        gradients={state.gradients}
-        onDownloadProject={handleDownloadProject}
-        isDownloadingProject={state.isDownloadingProject}
-        projectDownloadError={state.projectDownloadError}
-      />
-    </div>
+    isRecord(value) &&
+    Object.values(value).every(
+      (fonts) => Array.isArray(fonts) && fonts.every(isString),
+    )
   );
 }
 
-```
-
-### Core Architecture Module: `apps/plugin/ui-src/main.tsx`
-```
-import ReactDOM from "react-dom/client";
-import App from "./App";
-import "./index.css";
-
-ReactDOM.createRoot(document.getElementById("root")!).render(<App />);
-
-```
-
-### Core Architecture Module: `apps/plugin/ui-src/messaging.ts`
-```
-import { Message, SettingWillChangeMessage, UIMessage } from "types";
-
-if (!parent || !parent.postMessage) {
-  throw new Error("parent.postMessage() is not defined");
-}
-const postMessage = (message: UIMessage, options?: WindowPostMessageOptions) =>
-  parent.postMessage(message, options);
-
-export const postUIMessage = (
-  message: Message,
-  options?: WindowPostMessageOptions,
-) => postMessage({ pluginMessage: message }, options);
-
-export const postUISettingsChangingMessage = <T>(
-  key: string,
-  value: T,
-  options?: WindowPostMessageOptions,
-) => {
-  const message: SettingWillChangeMessage<T> = {
-    type: "pluginSettingWillChange",
-    key,
-    value,
-  };
-  postUIMessage(message, options);
+const validators = {
+  framework: oneOf("HTML", "Tailwind", "Flutter", "SwiftUI", "Compose"),
+  htmlGenerationMode: oneOf("html", "jsx", "svelte", "styled-components"),
+  tailwindGenerationMode: oneOf("html", "jsx", "twig"),
+  flutterGenerationMode: oneOf("snippet", "stateless", "fullApp"),
+  swiftUIGenerationMode: oneOf("snippet", "struct", "preview"),
+  composeGenerationMode: oneOf("snippet", "composable", "screen"),
+  showLayerNames: isBoolean,
+  embedImages: isBoolean,
+  embedVectors: isBoolean,
+  useColorVariables: isBoolean,
+  useTailwind4: isBoolean,
+  roundTailwindValues: isBoolean,
+  roundTailwindColors: isBoolean,
+  customTailwindPrefix: isString,
+  baseFontFamily: isString,
+  fontFamilyCustomConfig: isFontConfig,
+  baseFontSize: between(1, 100),
+  thresholdPercent: between(0, 50),
+} satisfies {
+  [K in keyof SavedSettings]-?: (value: unknown) => value is SavedSettings[K];
 };
+
+function isSettingKey(key: string): key is keyof typeof validators {
+  return Object.prototype.hasOwnProperty.call(validators, key);
+}
+
+export function updatePluginSetting(
+  settings: PluginSettings,
+  key: string,
+  value: unknown,
+) {
+  if (
+    !isSettingKey(key) ||
+    !validators[key](value) ||
+    Object.is(settings[key], value)
+  )
+    return settings;
+  return { ...settings, [key]: value };
+}
+
+export function readPluginSettings(input: unknown): PluginSettings {
+  return isRecord(input)
+    ? Object.entries(input).reduce(
+        (settings, [key, value]) => updatePluginSetting(settings, key, value),
+        { ...defaultPluginSettings },
+      )
+    : { ...defaultPluginSettings };
+}
 
 ```
 
@@ -1138,296 +1169,1233 @@ export const postUISettingsChangingMessage = <T>(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6fcdcc30` (2026-01-03)
-**Commit Message**: Fix styled component inconsistent naming and missing component definition (#246)
+### Incident Patch 1: `2b667de3` (2026-12-02)
+**Commit Message**: Fix text alignment, clipping, and stroke export
 
-* fix: inconsistent styled component variable name
-
-* fix: Add text wrapper definition by calling build
-
-* refactor: declare componentName in CSSCollection
-
-* refactor: remove unreachable conditionals
-
-* refactor: change first parameter of getComponentName to string
-
-* fix: change to assertion(!)
-
-* rollback: Rollback getComponentName
-
-* rollback: Rollback getComponentName to original
-
-* fix: add better fallback
-
-* fix: add fallback condition
-
-**File**: `packages/backend/src/html/htmlDefaultBuilder.ts` (modified, +6/-4)
+**File**: `packages/backend/src/common/commonStroke.ts` (modified, +7/-0)
 ```diff
-@@ -32,6 +32,7 @@ import {
-   cssCollection,
-   generateUniqueClassName,
-   stylesToCSS,
-+  getComponentName,
- } from "./htmlMain";
+@@ -1,6 +1,13 @@
+ import type { NormalizedNode } from "../normalizedNode";
+ import { BorderSide } from "types";
  
- export class HtmlDefaultBuilder {
-@@ -523,14 +524,15 @@ export class HtmlDefaultBuilder {
-       element = "img";
++export function hasStrokeDashes(node: NormalizedNode): boolean {
++  return (
++    "dashPattern" in node &&
++    (node.dashPattern?.some((length) => length > 0) ?? false)
++  );
++}
++
+ export const commonStroke = (
+   node: NormalizedNode,
+   divideBy: number = 1,
+```
+
+**File**: `packages/backend/src/common/webText.ts` (modified, +9/-0)
+```diff
+@@ -2,6 +2,15 @@ export function textNeedsPreservedSpaces(characters: string) {
+   return / {2}|\t|^ | $/m.test(characters);
+ }
+ 
++export function webTextAlignment(alignment: TextNode["textAlignHorizontal"]) {
++  return {
++    LEFT: "left",
++    CENTER: "center",
++    RIGHT: "right",
++    JUSTIFIED: "justify",
++  }[alignment];
++}
++
+ export function webTextTag(features: Record<string, boolean>) {
+   if (features.SUBS) return "sub";
+   if (features.SUPS) return "sup";
+```
+
+**File**: `packages/backend/src/compose/composeTextBuilder.ts` (modified, +2/-6)
+```diff
+@@ -105,12 +105,8 @@ function paragraphStyle(
+     styles.push(`lineHeight = ${numberToFixedString(height)}.sp`);
+ 
+   // Text align
+-  if (node.textAlignHorizontal !== "LEFT") {
+-    const alignment = TEXT_ALIGN_MAP[node.textAlignHorizontal];
+-    if (alignment) {
+-      styles.push(`textAlign = TextAlign.${alignment}`);
+-    }
+-  }
++  const alignment = TEXT_ALIGN_MAP[node.textAlignHorizontal];
++  if (alignment) styles.push(`textAlign = TextAlign.${alignment}`);
+ 
+   return styles;
+ }
+```
+
+**File**: `packages/backend/src/conversion.test.ts` (modified, +163/-1)
+```diff
+@@ -870,7 +870,7 @@ it.each([
+   ["TRUNCATE", undefined, null, true],
+   ["TRUNCATE", "DISABLED", 3, false],
+ ] as const)(
+-  "exports Flutter ellipsis from %s/%s without inventing a line limit",
++  "exports trailing ellipsis from %s/%s without inventing a line limit",
+   async (textAutoResize, textTruncation, maxLines, ellipsis) => {
+     const label = caption("A long caption");
+     const { document } = await label.exportAsync();
+@@ -892,6 +892,12 @@ it.each([
+     });
+     expect(dart.includes("overflow: TextOverflow.ellipsis")).toBe(ellipsis);
+     expect(dart).not.toContain("maxLines:");
++    const swift = await convertToCode(nodes, {
++      ...settings,
++      framework: "SwiftUI",
++    });
++    expect(swift.includes(".truncationMode(.tail)")).toBe(ellipsis);
++    expect(swift).not.toContain(".lineLimit(");
+   },
+ );
+ 
+@@ -1102,6 +1108,162 @@ it("keeps bottom-aligned mixed text inline and clamps the paragraph once", async
+   expect(tailwind.match(/line-clamp/g)).toHaveLength(1);
+ });
+ 
++it("sizes auto-width web text to its longest line and keeps design width limits", async () => {
++  const text = caption("A wide caption\nShort");
++  const { document } = await text.exportAsync();
++  const nodes = await nodesToJSON(
++    asSelection({
++      ...text,
++      exportAsync: async () => ({
++        document: {
++          ...document,
++          style: { ...style, textAutoResize: "WIDTH_AND_HEIGHT" },
++          maxWidth: 96,
++        },
++      }),
++    }),
++    settings,
++  );
++  const html = await convertToCode(nodes, settings);
++  expect(html).toContain("width: max-content; max-width: 96px");
++  const preview = await generateHTMLPreview(nodes, settings);
++  expect(preview.content).toContain("width: max-content; max-width: 96px");
++  const tailwind = await convertToCode(nodes, {
++    ...settings,
++    framework: "Tailwind",
++    roundTailwindValues: false,
++  });
++  expect(tailwind).toContain("w-max max-w-24");
++});
++
++it.each(["snippet", "stateless", "fullApp"] as const)(
++  "keeps mixed-size Flutter selections compact and aligned to the start in %s",
++  async (flutterGenerationMode) => {
++    const narrow = caption("Narrow");
++    const { document } = await narrow.exportAsync();
++    const nodes = await nodesToJSON(
++      asSelection(caption("Wide")).concat(
++        asSelection({
++          ...liveLayer({
++            ...document,
++            id: "narrow",
++            absoluteBoundingBox: { ...box, width: 48 },
++          }),
++          getStyledTextSegments: narrow.getStyledTextSegments,
++        }),
++      ),
++      settings,
++    );
++    const code = await convertToCode(nodes, {
++      ...settings,
++      framework: "Flutter",
++      flutterGenerationMode,
++    });
++    expect(code).toMatch(
++      /Column\(\s*mainAxisSize: MainAxisSize.min,\s*crossAxisAlignment: CrossAxisAlignment.start,/,
++    );
++  },
++);
++
++it("preserves left-aligned paragraphs when exported into a styled host", async () => {
++  const nodes = await nodesToJSON(
++    asSelection(caption("First line\nSecond")),
++    settings,
++  );
++  const html = await convertToCode(nodes, settings);
++  const tailwind = await convertToCode(nodes, {
++    ...settings,
++    framework: "Tailwind",
++  });
++  const compose = await convertToCode(nodes, {
++    ...settings,
++    framework: "Compose",
++  });
++  const flutter = await convertToCode(nodes, {
++    ...settings,
++    framework: "Flutter",
++  });
++  const swift = await convertToCode(nodes, {
++    ...settings,
++    framework: "SwiftUI",
++  });
++  expect(html).toContain("text-align: left");
++  expect(tailwind).toContain("text-left");
++  expect(compose).toContain("textAlign = TextAlign.Left");
++  expect(flutter).toContain("textAlign: TextAlign.left");
++  expect(swift).toContain(".multilineTextAlignment(.leading)");
++});
++
++it.each([
++  ["INSIDE", [8, 3], "border", "dashed"],
++  ["CENTER", [8, 3], "outline", "dashed"],
++  ["OUTSIDE", [0, 0], "outline", "solid"],
++] as const)(
++  "keeps a %s %j shape stroke %s %s in web exports",
++  async (strokeAlign, dashPattern, property, lineStyle) => {
++    const nodes = await nodesToJSON(
++      asSelection(
++        liveLayer({
++          id: "stroke",
++          name: "Stroke",
++          type: "RECTANGLE",
++          absoluteBoundingBox: box,
++          strokes: [solid],
++          strokeAlign,
++          strokeWeight: 3,
++          dashPattern,
++        }),
++      ),
++      settings,
++    );
++    const html = await convertToCode(nodes, settings);
++    expect(html).toContain(`${property}: 3px black ${lineStyle}`);
++    for (const useTailwind4 of [true, false]) {
++      const code = await convertToCode(nodes, {
++        ...settings,
++        framework: "Tailwind",
++        useTailwind4,
++        customTailwindPrefix: "tw-",
++      });
++      const dashedUtility = `${useTailwind4 ? "tw:" : "tw-"}${property}-dashed`;
++      expect(code.includes(dashedUtility)).toBe(lineStyle === "dashed");
++    }
++  },
++);
++
++it.each([true, false])(
++  "uses non-scrolling frame
+```
+
+**File**: `packages/backend/src/flutter/flutterMain.ts` (modified, +11/-13)
+```diff
+@@ -96,6 +96,14 @@ export const flutterMain = (
+ 
+   const roots = flutterWidgetList(context, sceneNode);
+   const snippet = settings.flutterGenerationMode === "snippet";
++  const selection =
++    snippet && roots.length <= 1
++      ? (roots[0] ?? "")
++      : generateWidgetCode("Column", {
++          mainAxisSize: "MainAxisSize.min",
++          crossAxisAlignment: "CrossAxisAlignment.start",
++          children: roots,
++        });
+   const imports = [
+     context.usesLayerStack &&
+       (snippet
+@@ -115,24 +123,14 @@ export const flutterMain = (
+       if (helpers) helpers.push({ name: flowHelperName, code });
+       else notes.push(`/* Save as ${flowHelperName}:\n${code}\n*/`);
      }
+-    const expression =
+-      roots.length > 1
+-        ? generateWidgetCode("Column", {
+-            mainAxisSize: "MainAxisSize.min",
+-            children: roots,
+-          })
+-        : (roots[0] ?? "");
+-    return [...notes, expression].join("\n");
++    return [...notes, selection].join("\n");
+   }
  
-+    const nodeName = (this.node as any).uniqueName || this.node.name;
-+
-+    const componentName = getComponentName(nodeName, this.cssClassName, element);
-+
-     cssCollection[this.cssClassName] = {
-       styles: cssStyles,
--      nodeName:
--        (this.node as any).uniqueName ||
--        this.node.name?.replace(/[^a-zA-Z0-9]/g, "") ||
--        undefined,
-       nodeType: this.node.type,
-       element: element,
-+      componentName: componentName,
+   const name = stringToClassName(sceneNode[0]?.name || "Layer") + "FigmaView";
+-  const result = generateWidgetCode("Column", {
+-    children: roots,
+-  });
+   const output =
+     settings.flutterGenerationMode === "fullApp"
+-      ? getFullAppTemplate(name, result)
+-      : getStatelessTemplate(name, result);
++      ? getFullAppTemplate(name, selection)
++      : getStatelessTemplate(name, selection);
+   return [
+     imports.join("\n"),
+     output,
+```
+
+**File**: `packages/backend/src/flutter/flutterTextBuilder.ts` (modified, +1/-2)
+```diff
+@@ -35,8 +35,7 @@ export class FlutterTextBuilder extends FlutterDefaultBuilder {
+     const basicTextStyle = {
+       maxLines: limit ?? "",
+       overflow: textUsesEllipsis(node) ? "TextOverflow.ellipsis" : "",
+-      textAlign:
+-        alignHorizontal !== "left" ? `TextAlign.${alignHorizontal}` : "",
++      textAlign: `TextAlign.${alignHorizontal}`,
+     };
+ 
+     const segments = this.getTextSegments(node);
+```
+
+**File**: `packages/backend/src/html/builderImpl/htmlBorderRadius.ts` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@ export const htmlBorderRadius = (
+     "clipsContent" in node &&
+     node.clipsContent === true
+   ) {
+-    comp.push(formatWithJSX("overflow", isJsx, "hidden"));
++    comp.push(formatWithJSX("overflow", isJsx, "clip"));
+   }
+ 
+   if (node.type === "ELLIPSE") {
+```
+
+**File**: `packages/backend/src/html/builderImpl/htmlSize.ts` (modified, +8/-11)
+```diff
+@@ -13,16 +13,11 @@ export const htmlSizePartial = (
+   preview: boolean,
+ ): { width: string; height: string; constraints: string[] } => {
+   const size = nodeSize(node);
+-  if (preview && node.parent === undefined) {
++  const previewRoot = preview && node.parent === undefined;
++  if (previewRoot && node.type !== "TEXT") {
+     return {
+-      width:
+-        node.type === "TEXT" && size.width === null
+-          ? ""
+-          : formatWithJSX("width", isJsx, "100%"),
+-      height:
+-        node.type === "TEXT" && size.height === null
+-          ? ""
+-          : formatWithJSX("height", isJsx, "100%"),
++      width: formatWithJSX("width", isJsx, "100%"),
++      height: formatWithJSX("height", isJsx, "100%"),
+       constraints: [],
      };
    }
- }
+@@ -33,7 +28,9 @@ export const htmlSizePartial = (
+ 
+   let w = "";
+   if (typeof size.width === "number") {
+-    w = formatWithJSX("width", isJsx, size.width);
++    w = formatWithJSX("width", isJsx, previewRoot ? "100%" : size.width);
++  } else if (size.width === null && node.type === "TEXT") {
++    w = formatWithJSX("width", isJsx, "max-content");
+   } else if (size.width === "fill" && fillsContainingBlock) {
+     w = formatWithJSX("width", isJsx, "100%");
+   } else if (size.width === "fill") {
+@@ -54,7 +51,7 @@ export const htmlSizePartial = (
+ 
+   let h = "";
+   if (typeof size.height === "number") {
+-    h = formatWithJSX("height", isJsx, size.height);
++    h = formatWithJSX("height", isJsx, previewRoot ? "100%" : size.height);
+   } else if (size.height === "fill" && fillsContainingBlock) {
+     h = formatWithJSX("height", isJsx, "100%");
+   } else if (size.height === "fill") {
 ```
 
-**File**: `packages/backend/src/html/htmlMain.ts` (modified, +35/-42)
+---
+
+### Incident Patch 2: `d93963ef` (2026-12-02)
+**Commit Message**: Preserve zero-size layers and refine grid rendering
+
+**File**: `packages/backend/src/common/webGrid.ts` (modified, +2/-1)
 ```diff
-@@ -42,9 +42,9 @@ export type HtmlGenerationMode =
- interface CSSCollection {
-   [className: string]: {
-     styles: string[];
--    nodeName?: string;
-     nodeType?: string;
-     element?: string; // Base HTML element to use
-+    componentName: string; // Required for type safety, only used in styled-components mode
-   };
+@@ -11,10 +11,11 @@ function trackList(tracks: GridTrackSize[]) {
  }
  
-@@ -101,16 +101,13 @@ export function stylesToCSS(styles: string[], isJSX: boolean): string[] {
+ const alignment = {
++  // Fill items already get explicit 100% sizing. CSS normal would also stretch Hug items.
++  AUTO: "start",
+   MIN: "start",
+   CENTER: "center",
+   MAX: "end",
+-  AUTO: "normal",
+ };
  
- // Get proper component name from node info
- export function getComponentName(
--  node: any,
--  className?: string,
--  nodeType = "div",
-+  nodeName: string | undefined,
-+  className: string,
-+  nodeType: string,
- ): string {
-   // Start with Styled prefix
-   let name = "Styled";
+ export function webGridStyles(node: NormalizedNode): Record<string, string> {
+```
+
+**File**: `packages/backend/src/compose/builderImpl/composeSize.ts` (modified, +2/-2)
+```diff
+@@ -32,12 +32,12 @@ export const composeSize = (node: NormalizedNode): string | null => {
+     ) {
+       modifiers.push("fillMaxWidth()");
+       if (flexColumns) modifiers.push(`width(${width}.dp)`);
+-    } else if (!hugWidth && (node.width > 0 || flexColumns))
++    } else if (!hugWidth && (node.width >= 0 || flexColumns))
+       modifiers.push(`width(${width}.dp)`);
+     if (node.layoutSizingVertical === "FILL") {
+       modifiers.push("fillMaxHeight()");
+       if (flexRows) modifiers.push(`height(${height}.dp)`);
+-    } else if (!hugHeight && (node.height > 0 || flexRows))
++    } else if (!hugHeight && (node.height >= 0 || flexRows))
+       modifiers.push(`height(${height}.dp)`);
  
--  // Use uniqueName if available, otherwise use name
--  const nodeName: string = node.uniqueName || node.name;
--
-   // Try to use node name first
-   if (nodeName && nodeName.length > 0) {
-     // Clean up the node name and capitalize first letter
-@@ -157,17 +154,12 @@ export function generateStyledComponents(): string {
-   const components: string[] = [];
+     // Handle special cases for size constraints
+```
+
+**File**: `packages/backend/src/compose/composeLine.ts` (modified, +9/-4)
+```diff
+@@ -5,12 +5,17 @@ import { composePaint } from "./builderImpl/composeColor";
+ import { composeSize } from "./builderImpl/composeSize";
  
-   Object.entries(cssCollection).forEach(
--    ([className, { styles, nodeName, nodeType, element }]) => {
-+    ([className, { styles, componentName, element, nodeType }]) => {
-       // Skip if no styles
-       if (!styles.length) return;
+ export function composeLine(node: NormalizedNode<"LINE">): string {
+-  const size = [composeSize(node), "height(0.dp)"].filter(Boolean).join(".");
++  const modifier = [
++    "Modifier",
++    composeSize({ ...node, height: 0, layoutSizingVertical: "FIXED" }),
++  ]
++    .filter(Boolean)
++    .join(".");
+   const stroke = retrieveTopFill(node.strokes);
+   const paint = stroke && composePaint(stroke);
+   const weight = node.strokeWeight;
+-  if (!paint || typeof weight !== "number" || weight <= 0)
+-    return `Spacer(modifier = Modifier.${size})`;
++  if (!stroke || !paint || typeof weight !== "number" || weight <= 0)
++    return `Spacer(modifier = ${modifier})`;
  
-       // Determine base HTML element - defaults to div
-       const baseElement = element || (nodeType === "TEXT" ? "p" : "div");
--      const componentName = getComponentName(
--        { name: nodeName },
--        className,
--        baseElement,
--      );
+   const args = [
+     `${stroke.type === "SOLID" ? "color" : "brush"} = ${paint}`,
+@@ -30,7 +35,7 @@ export function composeLine(node: NormalizedNode<"LINE">): string {
+       `pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(${intervals}))`,
+     );
+   }
+-  return `Spacer(modifier = Modifier.${size}.drawBehind {
++  return `Spacer(modifier = ${modifier}.drawBehind {
+     drawLine(
+         ${args.join(",\n        ")}
+     )
+```
+
+**File**: `packages/backend/src/compose/composeMain.ts` (modified, +1/-1)
+```diff
+@@ -239,7 +239,7 @@ function composeNode(context: RenderContext, node: NormalizedNode): string {
+ }
  
-       const styledComponent = `const ${componentName} = styled.${baseElement}\`
-   ${styles.join(";\n  ")}${styles.length ? ";" : ""}
-@@ -489,31 +481,29 @@ const htmlText = (node: TextNode, settings: HTMLSettings): string => {
+ function composeContainer(node: NormalizedNode, children: string): string {
+-  if ((node.width <= 0 || node.height <= 0) && !children)
++  if ((node.width < 0 || node.height < 0) && !children)
+     return "// Invalid node dimensions";
+   let modifier = composeContainerModifier(node);
+   // Empty auto-layout frames are normalized as rectangles and can still hug their padding.
+```
+
+**File**: `packages/backend/src/conversion.test.ts` (modified, +208/-11)
+```diff
+@@ -1306,6 +1306,67 @@ it("reports zero preview bounds for an empty selection", async () => {
+   });
+ });
  
-   // For styled-components mode
-   if (mode === "styled-components") {
--    const componentName = layoutBuilder.cssClassName
--      ? getComponentName(node, layoutBuilder.cssClassName, "p")
--      : getComponentName(node, undefined, "p");
-+    // Build wrapper to store in cssCollection
-+    layoutBuilder.build();
- 
--    if (styledHtml.length === 1) {
--      return `\n<${componentName}>${styledHtml[0].text}</${componentName}>`;
--    } else {
--      const content = styledHtml
--        .map((style) => {
--          const tag =
--            style.openTypeFeatures.SUBS === true
--              ? "sub"
--              : style.openTypeFeatures.SUPS === true
--                ? "sup"
--                : "span";
--
--          if (style.componentName) {
--            return `<${style.componentName}>${style.text}</${style.componentName}>`;
--          }
--          return `<${tag}>${style.text}</${tag}>`;
--        })
--        .join("");
--
--      return `\n<${componentName}>${content}</${componentName}>`;
--    }
-+    const wrapperComponentName =
-+      cssCollection[layoutBuilder.cssClassName!]?.componentName || "div";
++it("preserves a zero-height frame as the origin of its overhanging children", async () => {
++  const children = [
++    {
++      id: "badge",
++      name: "Badge",
++      type: "RECTANGLE",
++      absoluteBoundingBox: {
++        x: box.x + 7,
++        y: box.y - 5,
++        width: 24,
++        height: 16,
++      },
++      fills: [solid],
++    },
++    {
++      id: "zero",
++      name: "Zero Width",
++      type: "RECTANGLE",
++      absoluteBoundingBox: { x: box.x, y: box.y, width: 0, height: 12 },
++    },
++  ];
++  const frame = {
++    ...liveLayer({
++      id: "anchor",
++      name: "Anchor",
++      type: "FRAME",
++      layoutMode: "NONE",
++      absoluteBoundingBox: { ...box, height: 0 },
++      children,
++    }),
++    children: children.map(liveLayer),
++  };
++  const nodes = await nodesToJSON(asSelection(frame), settings);
++  const html = await convertToCode(nodes, {
++    ...settings,
++    showLayerNames: true,
++  });
++  expect(html).toMatch(
++    /data-layer="Anchor"[^>]*height: 0px[^>]*position: relative/,
++  );
++  expect(html).toMatch(
++    /data-layer="Badge"[^>]*left: 7px; top: -5px; position: absolute/,
++  );
++  const styled = await convertToCode(nodes, {
++    ...settings,
++    htmlGenerationMode: "styled-components",
++  });
++  expect(styled).toMatch(
++    /<StyledAnchor[^>]*>[\s\S]*<StyledBadge[\s\S]*<StyledZeroWidth[\s\S]*<\/StyledAnchor>/,
++  );
++  const compose = await convertToCode(nodes, {
++    ...settings,
++    framework: "Compose",
++  });
++  expect(compose).toContain("Modifier.width(120.dp).height(0.dp)");
++  expect(compose).toContain("absoluteOffset(x = 7.dp, y = -5.dp)");
++  expect(compose).toContain(
++    "Spacer(modifier = Modifier.width(0.dp).height(12.dp))",
++  );
++});
 +
-+    const content = styledHtml
-+      .map((style) => {
-+        const tag =
-+          style.openTypeFeatures.SUBS === true
-+            ? "sub"
-+            : style.openTypeFeatures.SUPS === true
-+              ? "sup"
-+              : "span";
+ it("centers one painted stroke on a zero-height line", async () => {
+   const layer = liveLayer({
+     id: "rule",
+@@ -1337,6 +1398,49 @@ it("centers one painted stroke on a zero-height line", async () => {
+   expect(swift).toContain(
+     ".stroke(.black, style: StrokeStyle(lineWidth: 4, dash: [3, 2]))",
+   );
++  const compose = await convertToCode(nodes, {
++    ...settings,
++    framework: "Compose",
++  });
++  expect(compose).toContain("Modifier.width(120.dp).height(0.dp).drawBehind");
++  expect(compose.match(/drawLine\(/g)).toHaveLength(1);
++  expect(compose).toContain("strokeWidth = 4.dp.toPx()");
++  expect(compose).toContain(
++    "dashPathEffect(floatArrayOf(3.dp.toPx(), 2.dp.toPx()))",
++  );
++  const dart = await convertToCode(nodes, {
++    ...settings,
++    framework: "Flutter",
++  });
++  expect(dart).toMatch(/width: 120,\s+height: 0,/);
++  expect(dart).toMatch(/top: -2,\s+height: 4,\s+child: ColoredBox/);
++  expect(dart.match(/ColoredBox\(/g)).toHaveLength(1);
++  expect(dart).not.toContain("Border.all(");
++});
 +
-+        if (style.componentName) {
-+          return `<${style.componentName}>${style.text}</${style.componentName}>`;
-+        }
-+        return `<${tag}>${style.text}</${tag}>`;
-+      })
-+      .join("");
-+
-+    return `\n<${wrapperComponentName}>${content}</${wrapperComponentName}>`;
++it("keeps Compose line opacity on its stroke and normalizes odd dash lists", async () => {
++  const line = liveLayer({
++    id: "dashed",
++    type: "LINE",
++    name: "Dashed",
++    opacity: 0.5,
++    absoluteBoundingBox: { ...box, height: 0 },
++    strokes: [solid],
++    strokeWeight: 2,
++  });
++  const nodes = await nodesToJSON(
++    asSelection({ ...line, dashPattern: [3, 2, 1] }),
++    settings,
++  );
++  const compose = await convertToCode(nodes, {
++    ...settings,
++    framework: "Compose",
++  });
++  expect(compose).toContain("alpha = 0.5f");
++  expect(compose).not.toContain("Modifier.alpha(");
++  expect(compose).toContain(
++    "floatArrayOf(3.dp.toPx(), 2.dp.toPx(), 1.dp.toPx(), 3.dp.toPx(), 2.dp.toPx(), 1.dp.toPx())",
++  );
+ });
+ 
+ describe("export precision", () => {
+@@ -2169,22 +2273,108 @@ it("allocates ordinary SwiftUI stack space to fill layers after its fixed siblin
+   expect(swift).toContain("minimum: 0, maximum: 35");
+ });
+ 
++it("keeps hug-sized web grid items intrinsic with automatic alignment", async () => {
++  const tile = {
++    id: "tile",
++    name: "Tile",
++    type: "RECTANGLE",
++    absoluteBoundingBox: { ...box, width: 24, height: 16 },
++    fills: [solid],
++  };
++  const items = [
++    {
++      id: "hug",
++      name: "Hug",
++      type: "FRAME",
++      absoluteBoundingBox: tile.absoluteBoundingBox,
++      layoutMode: "HORIZONTAL",
++      layoutSizingHorizontal: "HUG",
++      layoutSizingVertical: "HUG",
++      children: [tile],
++    },
++    {
++      id: "fill",
++      name: "Fill",
++      type: "FRAME",
++      absoluteBoundingBox: { ...box, x: box.x + 80, width: 40 },
++      layoutMode: "HORIZONTAL",
++      layoutSizingHorizontal: "FILL",
++      layoutSizingVertical: "FILL",
++      children: [
++        {
++          ...tile,
++          id: "fill-tile",
++          absoluteBoundingBox: { ...tile.absoluteBoundingBox, x: box.x + 80 },
++        },
++      ],
++    },
++  ];
++  const frame = {
++    ...liveLayer({
++      id: "grid",
++      name: "Grid",
++      type: "FRAME",
++      layoutMode: "GRID",
++      absoluteBoundingBox: box,
++      children: items,
++    }),
++    gridC
+```
+
+**File**: `packages/backend/src/flutter/flutterGrid.ts` (modified, +4/-2)
+```diff
+@@ -44,11 +44,13 @@ export function flutterGrid(
+   for (const [index, child] of layers.entries()) {
+     const cell = child.gridCell;
+     if (!cell) {
+-      const widget = render({
++      const overlay: NormalizedNode & { layoutPositioning: "ABSOLUTE" } = {
+         ...child,
++        layoutPositioning: "ABSOLUTE",
+         x: child.x - (node.paddingLeft ?? 0),
+         y: child.y - (node.paddingTop ?? 0),
+-      });
++      };
++      const widget = render(overlay);
+       if (!widget) continue;
+       if (index < firstCell) behind.push(widget);
+       else if (index > lastCell) above.push(widget);
+```
+
+**File**: `packages/backend/src/html/htmlMain.ts` (modified, +2/-2)
+```diff
+@@ -323,8 +323,8 @@ const htmlContainer = async (
+   additionalStyles: string[] = [],
+   settings: HtmlRenderContext,
+ ): Promise<string> => {
+-  // ignore the view when size is zero or less
+-  if (node.width <= 0 || node.height <= 0) {
++  // A zero-size layer can still position children or occupy a layout slot.
++  if (node.width < 0 || node.height < 0) {
+     return children;
    }
  
-   // Standard HTML/CSS approach for HTML, React or Svelte
-@@ -640,13 +630,16 @@ const htmlContainer = async (
- 
-     // For styled-components mode
-     if (mode === "styled-components" && builder.cssClassName) {
--      const componentName = getComponentName(node, builder.cssClassName);
-+      const componentName = cssCollection[builder.cssClassName].componentName;
- 
--      if (children) {
--        return `\n<${componentName}>${indentString(children)}\n</${componentName}>`;
--      } else {
--        return `\n<${componentName} ${src}/>`;
-+      if (componentName) {
-+        if (children) {
-+          return `\n<${componentName}>${indentString(children)}\n</${componentName}>`;
-+        } else {
-+          return `\n<${componentName} ${src}/>`;
-+        }
-       }
-+      // fallback to standard HTML if no component was created
-     }
- 
-     // Standard HTML approach for HTML, React, or Svelte
 ```
 
-**File**: `packages/backend/src/html/htmlTextBuilder.ts` (modified, +4/-6)
+---
+
+### Incident Patch 3: `8aaae5a1` (2026-12-02)
+**Commit Message**: Improve gradient and line rendering across native exports
+
+**File**: `packages/backend/src/compose/builderImpl/composeColor.ts` (modified, +43/-8)
 ```diff
-@@ -108,20 +108,18 @@ export class HtmlTextBuilder extends HtmlDefaultBuilder {
-         // In both modes, use span for text segments to avoid selector conflicts
-         const elementTag = "span";
+@@ -1,23 +1,58 @@
+ import type { Paint } from "../../api_types";
+ import { rgbTo8hex } from "../../common/color";
+-import { numberToFixedString } from "../../common/numToAutoFixed";
  
-+        const componentName = getComponentName(segmentName, className, elementTag);
+ function colorLiteral(color: RGB, opacity: number): string {
+   return `Color(0x${rgbTo8hex(color, opacity).toUpperCase()})`;
+ }
+ 
++const point = ({ x, y }: Vector) =>
++  `Offset(size.width * ${x}f, size.height * ${y}f)`;
 +
-         // Store in cssCollection with consistent metadata
-         cssCollection[className] = {
-           styles: cssStyles,
--          nodeName: segmentName,
-           nodeType: "TEXT",
-           element: elementTag,
-+          componentName: componentName,
-         };
+ export function composePaint(fill: Paint): string | null {
+   const opacity = fill.opacity ?? 1;
+   if (fill.type === "SOLID") return colorLiteral(fill.color, opacity);
+   if (fill.type !== "GRADIENT_LINEAR" && fill.type !== "GRADIENT_RADIAL") {
+     return null;
+   }
  
-         if (mode === "styled-components") {
--          result.componentName = getComponentName(
--            { name: segmentName },
--            className,
--            elementTag,
--          );
-+          result.componentName = componentName;
-         }
-       }
+-  const stops = fill.gradientStops.map((stop) => {
+-    const color = colorLiteral(stop.color, opacity * stop.color.a);
+-    return `${numberToFixedString(stop.position)}f to ${color}`;
+-  });
+-  const gradient =
+-    fill.type === "GRADIENT_LINEAR" ? "linearGradient" : "radialGradient";
+-  return `Brush.${gradient}(${stops.join(", ")})`;
++  const [start, end, cross] = fill.gradientHandlePositions;
++  const colors = fill.gradientStops.map((stop) =>
++    colorLiteral(stop.color, opacity * stop.color.a),
++  );
++  const stops = fill.gradientStops.map((stop) => `${stop.position}f`);
++  if (fill.type === "GRADIENT_LINEAR") {
++    return shaderBrush("LinearGradientShader", [
++      `from = ${point(start)}`,
++      `to = ${point(end)}`,
++      `colors = listOf(${colors.join(", ")})`,
++      `colorStops = listOf(${stops.join(", ")})`,
++    ]);
++  }
++
++  // Compose's native radial shader is circular. Use the larger axis in pixels.
++  const center = point(start);
++  const radius = [end, cross]
++    .map((handle) => `(${point(handle)} - center).getDistance()`)
++    .join(", ");
++  return shaderBrush(
++    "RadialGradientShader",
++    [
++      "center = center",
++      `radius = maxOf(${radius}).coerceAtLeast(0.01f)`,
++      `colors = listOf(${colors.join(", ")})`,
++      `colorStops = listOf(${stops.join(", ")})`,
++    ],
++    `    val center = ${center}\n`,
++  );
++}
++
++// The brush also works for borders and receives their actual drawing size.
++function shaderBrush(shader: string, args: string[], setup = "") {
++  return `object : androidx.compose.ui.graphics.ShaderBrush() {
++  override fun createShader(size: androidx.compose.ui.geometry.Size): androidx.compose.ui.graphics.Shader {
++${setup}    return androidx.compose.ui.graphics.${shader}(
++      ${args.join(",\n      ")}
++    )
++  }
++}`;
+ }
+```
+
+**File**: `packages/backend/src/compose/composeDefaultBuilder.ts` (modified, +2/-1)
+```diff
+@@ -45,7 +45,8 @@ export class ComposeDefaultBuilder {
+     if ("visible" in node) {
+       this.child = composeVisibility(node, this.child);
+     }
+-    if ("opacity" in node) {
++    // Draw zero-height lines with stroke alpha so a compositing layer cannot crop them.
++    if (node.type !== "LINE" && "opacity" in node) {
+       this.child = composeOpacity(node, this.child);
+     }
+     return this;
+```
+
+**File**: `packages/backend/src/compose/composeLine.ts` (added, +38/-0)
+```diff
+@@ -0,0 +1,38 @@
++import { numberToFixedString as num } from "../common/numToAutoFixed";
++import { retrieveTopFill } from "../common/retrieveFill";
++import type { NormalizedNode } from "../normalizedNode";
++import { composePaint } from "./builderImpl/composeColor";
++import { composeSize } from "./builderImpl/composeSize";
++
++export function composeLine(node: NormalizedNode<"LINE">): string {
++  const size = [composeSize(node), "height(0.dp)"].filter(Boolean).join(".");
++  const stroke = retrieveTopFill(node.strokes);
++  const paint = stroke && composePaint(stroke);
++  const weight = node.strokeWeight;
++  if (!paint || typeof weight !== "number" || weight <= 0)
++    return `Spacer(modifier = Modifier.${size})`;
++
++  const args = [
++    `${stroke.type === "SOLID" ? "color" : "brush"} = ${paint}`,
++    "start = Offset.Zero",
++    "end = Offset(size.width, 0f)",
++    `strokeWidth = ${num(weight)}.dp.toPx()`,
++  ];
++  if (node.opacity != null && node.opacity !== 1)
++    args.push(`alpha = ${node.opacity}f`);
++
++  const dashes = node.dashPattern ?? [];
++  if (dashes.some((length) => length > 0)) {
++    // Android requires an even number of intervals.
++    const even = dashes.length % 2 ? [...dashes, ...dashes] : dashes;
++    const intervals = even.map((length) => `${length}.dp.toPx()`).join(", ");
++    args.push(
++      `pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(${intervals}))`,
++    );
++  }
++  return `Spacer(modifier = Modifier.${size}.drawBehind {
++    drawLine(
++        ${args.join(",\n        ")}
++    )
++})`;
++}
+```
+
+**File**: `packages/backend/src/compose/composeMain.ts` (modified, +3/-1)
+```diff
+@@ -11,6 +11,7 @@ import {
+   withLayerScope,
+ } from "./composeLayeredFlow";
+ import { composeGrid } from "./composeGrid";
++import { composeLine } from "./composeLine";
+ import { composeLayout as layout } from "./composeLayout";
+ import { composePadding } from "./builderImpl/composePadding";
+ import { composeContainerModifier } from "./composeContainer";
+@@ -208,8 +209,9 @@ function composeNode(context: RenderContext, node: NormalizedNode): string {
+     case "ELLIPSE":
+     case "STAR":
+     case "POLYGON":
+-    case "LINE":
+       return composeContainer(node, "");
++    case "LINE":
++      return composeLine(node);
+     case "GROUP":
+     case "SECTION":
+       return composeContainer(
+```
+
+**File**: `packages/backend/src/conversion.test.ts` (modified, +128/-1)
+```diff
+@@ -1126,7 +1126,7 @@ it("keeps a wide ellipse and its inside stroke within the design bounds", async
+   ).toContain("rounded-[50%]");
+ });
+ 
+-it("keeps linear gradient handles, stop positions, and opacity in SwiftUI and Flutter", async () => {
++it("keeps linear gradient handles, stop positions, and opacity in native exports", async () => {
+   const layer = liveLayer({
+     id: "gradient",
+     type: "RECTANGLE",
+@@ -1170,8 +1170,135 @@ it("keeps linear gradient handles, stop positions, and opacity in SwiftUI and Fl
+   expect(dart).toContain("end: Alignment(0.50, 1.20)");
+   expect(dart).toContain("stops: [0, 0.2345, 1]");
+   expect(dart).toContain("const Color(0x40FF0000)");
++  const compose = await convertToCode(nodes, {
++    ...settings,
++    framework: "Compose",
++  });
++  expect(compose).toContain("LinearGradientShader(");
++  expect(compose).toContain(
++    "from = Offset(size.width * 0.25f, size.height * 0.5f)",
++  );
++  expect(compose).toContain(
++    "to = Offset(size.width * 0.75f, size.height * 1.1f)",
++  );
++  expect(compose).toContain("colorStops = listOf(0f, 0.2345f, 1f)");
++  expect(compose).toContain("Color(0x40FF0000)");
++});
++
++it("keeps an off-center radial gradient and rotates an angular gradient once", async () => {
++  const gradient = {
++    opacity: 0.5,
++    gradientHandlePositions: [
++      { x: 0.25, y: 0.75 },
++      { x: 0.25, y: 1.15 },
++      { x: 0.05, y: 0.75 },
++    ],
++    gradientStops: [
++      { position: 0, color: { r: 1, g: 0, b: 0, a: 0.5 } },
++      { position: 0.1234, color: { r: 0, g: 1, b: 0, a: 1 } },
++      { position: 1, color: { r: 0, g: 0, b: 1, a: 1 } },
++    ],
++  };
++  const shape = (type: "GRADIENT_RADIAL" | "GRADIENT_ANGULAR") =>
++    liveLayer({
++      id: type,
++      name: type,
++      type: "RECTANGLE",
++      absoluteBoundingBox: box,
++      fills: [{ ...gradient, type }],
++    });
++  const radial = await nodesToJSON(
++    asSelection(shape("GRADIENT_RADIAL")),
++    settings,
++  );
++  const angular = await nodesToJSON(
++    asSelection(shape("GRADIENT_ANGULAR")),
++    settings,
++  );
++  const radialDart = await convertToCode(radial, {
++    ...settings,
++    framework: "Flutter",
++  });
++  expect(radialDart).toContain("RadialGradient(");
++  expect(radialDart).toContain("center: Alignment(-0.50, 0.50)");
++  expect(radialDart).toContain("stops: [0, 0.1234, 1]");
++  expect(radialDart).toContain("const Color(0x40FF0000)");
++  const sweepDart = await convertToCode(angular, {
++    ...settings,
++    framework: "Flutter",
++  });
++  expect(sweepDart).toContain("center: Alignment(-0.50, 0.50)");
++  expect(sweepDart).toContain("startAngle: 1.5707963267948966");
++  expect(sweepDart).toContain("endAngle: 7.853981633974483");
++  expect(sweepDart).toContain("tileMode: TileMode.repeated");
++  expect(sweepDart).toContain("stops: [0, 0.1234, 1]");
++  expect(sweepDart).toContain("const Color(0x40FF0000)");
++  expect(sweepDart).not.toContain("GradientRotation");
++  const compose = await convertToCode(radial, {
++    ...settings,
++    framework: "Compose",
++  });
++  expect(compose).toContain("RadialGradientShader(");
++  expect(compose).toContain(
++    "val center = Offset(size.width * 0.25f, size.height * 0.75f)",
++  );
++  expect(compose).toContain(
++    "Offset(size.width * 0.05f, size.height * 0.75f) - center",
++  );
++  expect(compose).toContain("colorStops = listOf(0f, 0.1234f, 1f)");
+ });
+ 
++it.each([
++  [false, false],
++  [false, true],
++  [true, false],
++  [true, true],
++] as const)(
++  "keeps SwiftUI rounded backgrounds independent of child clipping (uneven=%s, clips=%s)",
++  async (uneven, clipsContent) => {
++    const child = {
++      id: "overflow",
++      name: "Overflow",
++      type: "RECTANGLE",
++      absoluteBoundingBox: { ...box, x: box.x + 106, width: 28 },
++      fills: [{ ...solid, color: { r: 1, g: 0, b: 0 } }],
++    };
++    const doc = {
++      id: "panel",
++      name: "Rounded Panel",
++      type: "FRAME",
++      absoluteBoundingBox: box,
++      children: [child],
++      clipsContent,
++      fills: [solid],
++      strokes: [solid],
++      strokeWeight: 4,
++      strokeAlign: "OUTSIDE",
++      ...(uneven
++        ? { rectangleCornerRadii: [18, 0, 4, 10] }
++        : { cornerRadius: 12 }),
++    };
++    const frame = { ...liveLayer(doc), children: [liveLayer(child)] };
++    const nodes = await nodesToJSON(asSelection(frame), settings);
++    const swift = await convertToCode(nodes, {
++      ...settings,
++      framework: "SwiftUI",
++      swiftUIGenerationMode: "struct",
++    });
++    const shape = uneven
++      ? "FigmaRoundedRectangle(topLeft: 18, topRight: 0, bottomRight: 4, bottomLeft: 10)"
++      : "RoundedRectangle(cornerRadius: 12)";
++    expect(swift).toContain(shape + ".fill(.black)");
++    expect(swift).toContain(shape + "\n");
++    expect(swift).toContain(".inset(by: -2)");
++    expect(swift.includes(".clipShape(")).toBe(clipsContent);
++    expect(
++      swift.includes("struct FigmaRoundedRectangle: InsettableShape"),
++    ).toBe(uneven);
++ 
+```
+
+**File**: `packages/backend/src/flutter/builderImpl/flutterColor.ts` (modified, +32/-58)
+```diff
+@@ -132,51 +132,47 @@ export const flutterGradient = (fill: GradientPaint): string => {
+     case "GRADIENT_ANGULAR":
+       return flutterAngularGradient(fill);
+     default:
+-      addWarning("Diamond dradients are not supported in Flutter");
++      addWarning("Diamond gradients are not supported in Flutter");
+       return "";
+   }
+ };
+ 
+-/**
+- * Generate a Flutter LinearGradient widget
+- * @param fill The linear gradient fill
+- * @returns LinearGradient widget code
+- */
+-const flutterLinearGradient = (fill: GradientPaint): string => {
+-  const [start, end] = fill.gradientHandlePositions;
++function flutterGradientStops(fill: GradientPaint) {
+   const opacity = fill.opacity ?? 1;
+   const colors = fill.gradientStops.map((stop) =>
+     flutterColor(
+       stop.color,
+       stop.color.a * opacity,
+-      (stop as any).variableColorName,
++      "variableColorName" in stop && typeof stop.variableColorName === "string"
++        ? stop.variableColorName
++        : undefined,
+     ),
+   );
++  return {
++    colors: `[${colors.join(", ")}]`,
++    stops: `[${fill.gradientStops.map((stop) => stop.position).join(", ")}]`,
++  };
++}
++
++const flutterLinearGradient = (fill: GradientPaint): string => {
++  const [start, end] = fill.gradientHandlePositions;
+   return generateWidgetCode("LinearGradient", {
+     begin: figmaToFlutterAlignment(start.x, start.y),
+     end: figmaToFlutterAlignment(end.x, end.y),
+-    colors: `[${colors.join(", ")}]`,
+-    stops: `[${fill.gradientStops.map((stop) => stop.position).join(", ")}]`,
++    ...flutterGradientStops(fill),
+   });
+ };
+ 
+-/**
+- * Generate a Flutter RadialGradient widget
+- * @param fill The radial gradient fill
+- * @returns RadialGradient widget code
+- */
+ const flutterRadialGradient = (fill: GradientPaint): string => {
+-  const [center, h1, h2] = (fill as any).gradientHandlePositions;
+-  const radius1 = Math.sqrt((h1.x - center.x) ** 2 + (h1.y - center.y) ** 2);
+-  const radius2 = Math.sqrt((h2.x - center.x) ** 2 + (h2.y - center.y) ** 2);
+-  const radius = Math.max(radius1, radius2);
+-  const colors = fill.gradientStops
+-    .map((d) => flutterColor(d.color, d.color.a, (d as any).variableColorName))
+-    .join(", ");
++  const [center, main, cross] = fill.gradientHandlePositions;
++  const radius = Math.max(
++    Math.hypot(main.x - center.x, main.y - center.y),
++    Math.hypot(cross.x - center.x, cross.y - center.y),
++  );
+   return generateWidgetCode("RadialGradient", {
+-    center: `Alignment(${center.x.toFixed(2)}, ${center.y.toFixed(2)})`,
+-    radius: radius.toFixed(2),
+-    colors: `[${colors}]`,
++    center: figmaToFlutterAlignment(center.x, center.y),
++    radius,
++    ...flutterGradientStops(fill),
+   });
+ };
+ 
+@@ -192,40 +188,18 @@ const figmaToFlutterAlignment = (x: number, y: number): string => {
+   return `Alignment(${numberToFixedString(alignmentX)}, ${numberToFixedString(alignmentY)})`;
+ };
+ 
+-/**
+- * Generate a Flutter SweepGradient widget (for angular gradients)
+- * @param fill The angular gradient fill
+- * @returns SweepGradient widget code
+- */
+ export const flutterAngularGradient = (fill: GradientPaint): string => {
+-  // TODO This function is not 100% perfect but gets close. It is hard to get AngularGradient in Flutter.
+-  const [center, _, startDirection] = fill.gradientHandlePositions;
+-
+-  // Center alignment
+-  const centerAlignment = figmaToFlutterAlignment(center.x, center.y);
+-
+-  // Starting angle
+-  const dx = startDirection.x - center.x;
+-  const dy = startDirection.y - center.y;
+-  const startAngle = -(90 * Math.PI) / 180 + Math.atan2(dy, dx);
+-
+-  // Generate colors and stops
+-  const colors = fill.gradientStops
+-    .map((stop) => flutterColor(stop.color, stop.color.a))
+-    .join(", ");
+-
+-  const stops = fill.gradientStops
+-    .map((stop) => numberToFixedString(stop.position))
+-    .join(", ");
+-
+-  // Generate SweepGradient code
++  const [center, start] = fill.gradientHandlePositions;
++  // Both use a clockwise bearing from the positive x-axis. A GradientRotation
++  // would also rotate an off-center gradient around the paint box's center.
++  const startAngle = Math.atan2(start.y - center.y, start.x - center.x);
+   return generateWidgetCode("SweepGradient", {
+-    center: centerAlignment,
+-    startAngle: numberToFixedString(startAngle),
+-    endAngle: numberToFixedString(startAngle + 2 * Math.PI),
+-    colors: `[${colors}]`,
+-    stops: `[${stops}]`,
+-    transform: `GradientRotation(${numberToFixedString(startAngle)})`,
++    center: figmaToFlutterAlignment(center.x, center.y),
++    startAngle: String(startAngle),
++    endAngle: String(startAngle + 2 * Math.PI),
++    // Wrap the sector across the positive x-axis when its start is rotated.
++    tileMode: "TileMode.repeated",
++    ...flutterGradientStops(fill),
+   });
+ };
  
 ```
 
----
-
-### Incident Patch 2: `6d59f405` (2026-08-04)
-**Commit Message**: fix(vercel): drop engines.pnpm; declare pnpm only via devEngines
-
-Vercel auto-selects pnpm 9 for older projects and fails when
-engines.pnpm requires >=11. Keep devEngines pnpm ^11.0.0 only,
-set engines.node to 24.x, omit packageManager and installCommand.
-
-**File**: `.github/workflows/test.yml` (modified, +1/-1)
+**File**: `packages/backend/src/flutter/flutterContainer.ts` (modified, +30/-3)
 ```diff
-@@ -17,7 +17,7 @@ jobs:
-       - uses: pnpm/action-setup@v6
-       - uses: actions/setup-node@v6
-         with:
--          node-version: ">=24"
-+          node-version: 24
-           cache: pnpm
-       - run: pnpm install --frozen-lockfile
-       - run: pnpm build
+@@ -1,4 +1,5 @@
+ import type { NormalizedNode } from "../normalizedNode";
++import { addWarning } from "../common/commonConversionWarnings";
+ import { flutterBorder, flutterStrokeAlign } from "./builderImpl/flutterBorder";
+ import { flutterSize } from "./builderImpl/flutterSize";
+ import { flutterPadding } from "./builderImpl/flutterPadding";
+@@ -26,7 +27,9 @@ export const flutterContainer = (
+     return child;
+   }
+ 
+-  const stroke = commonStroke(node);
++  const isLine = node.type === "LINE";
++  const content = isLine ? flutterLine(node) : child;
++  const stroke = isLine ? null : commonStroke(node);
+   const sides = stroke && !("all" in stroke) ? stroke : null;
+   const radius = generateBorderRadius(node);
+   // Flutter paints a square nonuniform Border inside its own bounds. Expand the
+@@ -62,11 +65,11 @@ export const flutterContainer = (
+       ? propBoxDecoration
+       : skipDefaultProperty(propBoxDecoration, "BoxDecoration()"),
+   };
+-  let result = child || "const SizedBox.shrink()";
++  let result = content || "const SizedBox.shrink()";
+   if (Object.values(properties).some(Boolean)) {
+     result = generateWidgetCode("Container", {
+       ...properties,
+-      child,
++      child: content,
+     });
+   }
+   if (Object.keys(constraints).length) {
+@@ -103,6 +106,30 @@ export const flutterContainer = (
+   return result;
+ };
+ 
++function flutterLine(node: NormalizedNode<"LINE">): string {
++  const color = flutterColorFromFills(node, "strokes");
++  const weight = node.strokeWeight;
++  if (!color || typeof weight !== "number" || weight <= 0) return "";
++  if (node.dashPattern?.some((length) => length > 0))
++    addWarning("Flutter exports dashed lines as solid strokes");
++
++  // A positioned strip paints once around the line axis without changing layout.
++  return generateWidgetCode("Stack", {
++    fit: "StackFit.passthrough",
++    clipBehavior: "Clip.none",
++    children: [
++      "const SizedBox.shrink()",
++      generateWidgetCode("Positioned", {
++        left: 0,
++        right: 0,
++        top: -weight / 2,
++        height: weight,
++        child: generateWidgetCode("ColoredBox", { color }),
++      }),
++    ],
++  });
++}
++
+ const getDecoration = (
+   node: NormalizedNode,
+   imagePlaceholderMode: "remote" | "asset",
 ```
 
-**File**: `.node-version` (modified, +1/-1)
+**File**: `packages/backend/src/swiftui/builderImpl/swiftuiBorder.ts` (modified, +5/-66)
 ```diff
-@@ -1 +1 @@
--v22.12.0
-+24
-```
-
-**File**: `package.json` (modified, +1/-2)
-```diff
-@@ -18,8 +18,7 @@
-     "typescript": "^7.0.2"
-   },
-   "engines": {
--    "node": ">=24",
--    "pnpm": ">=11"
-+    "node": "24.x"
-   },
-   "devEngines": {
-     "packageManager": {
-```
-
----
-
-### Incident Patch 3: `329bd544` (2026-08-04)
-**Commit Message**: fix: include web app in Vercel builds
-
-**File**: `.vercelignore` (modified, +1/-1)
-```diff
-@@ -8,6 +8,6 @@
- **/.turbo
- **/node_modules
- coverage
--web
-+/web/
- apps/plugin/dist
- dist
-```
-
-**File**: `package.json` (modified, +0/-7)
-```diff
-@@ -18,13 +18,6 @@
-     "turbo": "^2.10.8",
-     "typescript": "npm:@typescript/typescript6@^6.0.2"
-   },
--  "devEngines": {
--    "packageManager": {
--      "name": "pnpm",
--      "version": "^11",
--      "onFail": "ignore"
+@@ -1,6 +1,5 @@
+ import type { NormalizedNode } from "../../normalizedNode";
+ import { commonStroke } from "./../../common/commonStroke";
+-import { getCommonRadius } from "../../common/commonRadius";
+ import { numberToFixedString } from "../../common/numToAutoFixed";
+ import { swiftUISolidColor } from "./swiftuiColor";
+ import { SwiftUIElement } from "./swiftuiParser";
+@@ -25,7 +24,10 @@ const swiftUIStroke = (node: NormalizedNode): number => {
+ };
+ 
+ /** Paint strokes in overlays so they do not change the layer’s measured size. */
+-export const swiftuiBorder = (node: NormalizedNode): string[] | null => {
++export const swiftuiBorder = (
++  node: NormalizedNode,
++  shape: string,
++): string[] | null => {
+   if (!("strokes" in node) || !node.strokes || node.strokes.length === 0) {
+     return null;
+   }
+@@ -55,27 +57,14 @@ export const swiftuiBorder = (node: NormalizedNode): string[] | null => {
+       ];
+     }
+     return [
+-      new SwiftUIElement(getViewType(node))
++      new SwiftUIElement(shape)
+         .addModifier(strokeInset(node, width))
+         .addModifier(modifier)
+         .toString(),
+     ];
+   });
+ };
+ 
+-const getViewType = (node: NormalizedNode): string => {
+-  if (node.type === "ELLIPSE") {
+-    return "Ellipse()";
+-  }
+-
+-  const corner = swiftuiCornerRadius(node);
+-  if (corner) {
+-    return `RoundedRectangle(cornerRadius: ${corner})`;
+-  } else {
+-    return "Rectangle()";
+-  }
+-};
+-
+ const strokeInset = (
+   node: NormalizedNode,
+   width: number,
+@@ -89,53 +78,3 @@ const strokeInset = (
+       return ["inset", null];
+   }
+ };
+-
+-/**
+- * Produce a Rectangle with border radius.
+- * The reason this was extracted into its own method is for reusability in [swiftuiBorder],
+- * where a RoundedRectangle is needed again to be part of the overlay.
+- *
+- * @param node with cornerRadius and topLeftRadius properties.
+- * @returns a string with RoundedRectangle, if node has a corner larger than zero; else "".
+- */
+-export const swiftuiCornerRadius = (node: NormalizedNode): string => {
+-  const radius = getCommonRadius(node);
+-  if ("all" in radius) {
+-    if (radius.all > 0) {
+-      return numberToFixedString(radius.all);
+-    } else {
+-      return "";
 -    }
--  },
-   "engines": {
-     "node": ">=24",
-     "pnpm": "^11"
+-  }
+-
+-  // SwiftUI doesn't support individual corner radius, so get the largest one
+-  const maxBorder = Math.max(
+-    radius.topLeft,
+-    radius.topRight,
+-    radius.bottomLeft,
+-    radius.bottomRight,
+-  );
+-
+-  if (maxBorder > 0) {
+-    return numberToFixedString(maxBorder);
+-  }
+-
+-  return "";
+-};
+-
+-/**
+- * Produce a Rectangle with border radius.
+- * The reason this was extracted into its own method is for reusability in [swiftuiBorder],
+- * where a RoundedRectangle is needed again to be part of the overlay.
+- *
+- * @param node with cornerRadius and topLeftRadius properties.
+- * @returns a string with RoundedRectangle, if node has a corner larger than zero; else "".
+- */
+-export const swiftuiRoundedRectangle = (node: NormalizedNode): string => {
+-  const corner = swiftuiCornerRadius(node);
+-  if (corner) {
+-    return `RoundedRectangle(cornerRadius: ${corner})`;
+-  }
+-
+-  return "";
+-};
 ```
 
 #### Recent Merged Pull Requests:
@@ -1456,39 +2424,37 @@ set engines.node to 24.x, omit packageManager and installCommand.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. styled component inconsistent naming and missing component definition (#246)
+## X. text alignment, clipping, and stroke export
 
 **RULE**:
-When implementing operations in `packages/backend/src/html/htmlDefaultBuilder.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bernaferrari/FigmaToCode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/backend/src/common/commonStroke.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bernaferrari/FigmaToCode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6fcdcc30`: styled component inconsistent naming and missing component definition (#246). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2b667de3`: text alignment, clipping, and stroke export. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/backend/src/html/htmlDefaultBuilder.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/backend/src/common/commonStroke.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  getComponentName,
-    const nodeName = (this.node as any).uniqueName || this.node.name;
+export function hasStrokeDashes(node: NormalizedNode): boolean {
+  return (
+    "dashPattern" in node &&
+    (node.dashPattern?.some((length) => length > 0) ?? false)
+  );
+}
 
-    const componentName = getComponentName(nodeName, this.cssClassName, element);
-
-      componentName: componentName,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
-// Anti-pattern to NEVER write (induced failure mode):
-      nodeName:
-        (this.node as any).uniqueName ||
-        this.node.name?.replace(/[^a-zA-Z0-9]/g, "") ||
-        undefined,
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6fcdcc30` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2b667de3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

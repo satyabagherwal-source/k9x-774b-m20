@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T23:37:00.511Z",
-  "total_verified_learnings": 9305,
+  "last_updated": "2026-12-12T23:48:49.512Z",
+  "total_verified_learnings": 9306,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34861,
+  "total_items": 34868,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "baff612253a3128be5fe3f282432fc49fb274166fc0f36d08d70a5f10a523f54",
+      "content_hash": "38df599b9dcd6f2da139ad7f3f51ead0713f3b561a3fef940cb6071f605ba1e9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T23:26:17.470Z"
+      "persisted_at": "2026-12-12T23:48:49.209Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "97a42e9dbba75312ec3abfe9a21265ce0a656aa20cd288931e0b30f01b4eb300",
+      "content_hash": "955bc6d80e6c7c47aedfc65fcb45f435393ee576122fdefdb35208845d365987",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T23:26:17.744Z"
+      "persisted_at": "2026-12-12T23:48:49.512Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -238983,13 +238983,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "slug": "codewhale-hq-codewhale",
+      "slug": "hmbown-codewhale",
       "platform": "github",
-      "source_url": "https://github.com/codewhale-hq/Codewhale",
+      "source_url": "https://github.com/Hmbown/Codewhale",
       "source_version": "de468159",
-      "content_hash": "45eefb9417f783d4b984d04a81a2c0cc5f8c604df20bd131ce47d159104651ed",
-      "dossier_path": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+      "content_hash": "af61f6a3003d39f079f4b49860d68a3d66b01053b07af41bfb69892fcb7cb415",
+      "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
       "promoted_rules": [
         {
           "number": 8492,
@@ -239179,7 +239179,7 @@
         {
           "number": 13706,
           "title": "Keep archive validation off async workers and document five contributor fixes",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239187,7 +239187,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T14:40:53.891Z",
+      "verified_at": "2026-12-12T23:48:33.648Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239226,37 +239226,37 @@
       "item_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
       "source_version": "de468159",
-      "content_hash": "773a3e8521fe367cc787ea5b2bf4f68fa02f578d01a1eb7a44daa05f030044ac",
+      "content_hash": "42edc142066104d43241e2e2593049859b1b52317761c6a08aeb2f16550be7ef",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T14:40:55.166Z"
+      "persisted_at": "2026-12-12T23:48:34.915Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
       "artifact_type": "agent_contract",
       "target_folder": "02_AGENT_INTELLIGENCE",
-      "relative_path": "02_AGENT_INTELLIGENCE/codewhale-hq-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-speciali.md",
+      "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
       "source_version": "de468159",
-      "content_hash": "1c451efd5ee5298be4be28b22ea57aafe5466124b8240e7b10c32b6fb776d713",
+      "content_hash": "2cf5b185b20ca9441584c01b9f734db50f4fce4d6e2316c72f6292eaed1490cf",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T14:40:55.520Z"
+      "persisted_at": "2026-12-12T23:48:35.230Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/codewhale-hq-codewhale-verification-protocol-empirical-defect-shield-for-codewha.md",
+      "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
       "source_version": "de468159",
-      "content_hash": "f719dbdcfcdfaf949c1dd3d4ba986e7c6815687cdbc5f6ee4a6711f31acf0937",
+      "content_hash": "0445d5f6b524a45a1981d6f37985e10df27555b3b02c8bdfb1303fedc574ee98",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T14:40:55.833Z"
+      "persisted_at": "2026-12-12T23:48:35.514Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -250669,9 +250669,9 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "c70d25873adced658699a3685e2d244ccaf15033cc0c90afda3cb6d88c648070",
+      "content_hash": "46efb5e7970aac1c3d17d4096d798c998db3bad16376ec4ab6f3321d57116b0e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T15:27:13.752Z"
+      "persisted_at": "2026-12-12T23:48:44.467Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings",
@@ -250693,9 +250693,9 @@
       "title": "Agent Contract: hmbown-codewhale-learnings Autonomous Specialist Persona",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f70bea5b86ad4c969f87b644ac28eb54c9519141dd373d145f4d4dced8a5767",
+      "content_hash": "ed16449bb268d7ed10dbd3ccb78a96a8a04b964d84f04a092f493ad2e82725db",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T15:27:14.083Z"
+      "persisted_at": "2026-12-12T23:48:44.770Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings",
@@ -250705,9 +250705,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hmbown-codewhale-learnings",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "d4c1cd07b40bb334f530cdeb5cfc33e3953842a6e914bd807d84e4ad13e91dce",
+      "content_hash": "3f567d4de043efecc00313975ac15f809a3085c47f8232075de52f70eb5a0fe7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T15:27:14.351Z"
+      "persisted_at": "2026-12-12T23:48:45.041Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants",
@@ -479157,13 +479157,13 @@
       "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-N5UY-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-G4RB-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "title": "web): screen local serve-web requests by host and origin",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "dfca830bb00fca298574cf972cb2e598e8824360296cbe011832892bc54c4527",
+      "content_hash": "b56fbb6d920412ea0780a5eab1e0fd2983eac119dc0d96d8e1b9ba2d460c8890",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T23:26:17.197Z"
+      "persisted_at": "2026-12-12T23:48:48.797Z"
     },
     "rule-13582": {
       "learning_id": "rule-13582",
@@ -484240,26 +484240,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 13706,
       "title": "Keep archive validation off async workers and document five contributor fixes",
-      "source_url": "https://github.com/codewhale-hq/Codewhale",
+      "source_url": "https://github.com/Hmbown/Codewhale",
       "source_version": "de468159",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-12T14:40:53.891Z"
+      "verified_at": "2026-12-12T23:48:33.648Z"
     },
     "candidate_directive-keep-archive-validation-off-async-workers-and-document-five-contributor-fixes": {
       "item_id": "candidate_directive-keep-archive-validation-off-async-workers-and-document-five-contributor-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-VS08-keep-archive-validation-off-async-workers-and-document-five-contributor-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-G13I-keep-archive-validation-off-async-workers-and-document-five-contributor-fixes.md",
       "title": "Keep archive validation off async workers and document five contributor fixes",
-      "repository": "codewhale-hq-codewhale-learnings",
+      "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "f42561e1e7470fddc07b32c1160d4a84510bcf02d1bbb462b7f0842c7e52cb9d",
+      "content_hash": "bf170ea666c2e035762b1dae381a07100265af9728a45c19b35f1265396c20ab",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T14:41:06.448Z"
+      "persisted_at": "2026-12-12T23:48:44.054Z"
     },
     "rule-13707": {
       "learning_id": "rule-13707",
@@ -486913,6 +486913,113 @@
       "content_hash": "260f76f3848c08382baa6290b0abedaddceca2e4c6227de97a7d7b14f5e3a330",
       "domain_letter": "K",
       "persisted_at": "2026-12-12T23:36:55.936Z"
+    },
+    "learn-github-bernaferrari-figmatocode": {
+      "learning_id": "learn-github-bernaferrari-figmatocode",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "bernaferrari/FigmaToCode",
+      "repository": "bernaferrari/FigmaToCode",
+      "slug": "bernaferrari-figmatocode",
+      "platform": "github",
+      "source_url": "https://github.com/bernaferrari/FigmaToCode",
+      "source_version": "b6284ebd",
+      "content_hash": "a72773e4e43fa50a1d2284f76653d6de0cf7f2ce6d0d7914b64a972b8b8d13cc",
+      "dossier_path": "07_PROJECT_LEARNING/bernaferrari-figmatocode-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/bernaferrari-figmatocode-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 13770,
+          "title": "text alignment, clipping, and stroke export",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-12T23:48:37.707Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-13770": {
+      "learning_id": "rule-13770",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13770,
+      "title": "text alignment, clipping, and stroke export",
+      "source_url": "https://github.com/bernaferrari/FigmaToCode",
+      "source_version": "b6284ebd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T23:48:37.707Z"
+    },
+    "candidate_directive-text-alignment-clipping-and-stroke-export": {
+      "item_id": "candidate_directive-text-alignment-clipping-and-stroke-export",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G3D1-text-alignment-clipping-and-stroke-export.md",
+      "title": "text alignment, clipping, and stroke export",
+      "repository": "bernaferrari-figmatocode-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1b8e694ca39fc0f3928b2b9c95ec4c670a16ea340c52726d7ddf498d9b1f7ecb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T23:48:46.988Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-bernaferrari-figmatocode-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-bernaferrari-figmatocode-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bernaferrari-figmatocode-technical-construction-intelligence-bernaferrari-figmat.md",
+      "title": "Technical Construction Intelligence: bernaferrari/FigmaToCode Core Invariants",
+      "repository": "bernaferrari/FigmaToCode",
+      "source_version": "b6284ebd",
+      "content_hash": "40ace4269a4b0391f6337faa8236307d9aa57a76ba609057222672cd5469880c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T23:48:38.890Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-bernaferrari-figmatocode": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bernaferrari-figmatocode",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/bernaferrari-figmatocode-verification-protocol-empirical-defect-shield-for-berna.md",
+      "title": "Verification Protocol: Empirical Defect Shield for bernaferrari/FigmaToCode",
+      "repository": "bernaferrari/FigmaToCode",
+      "source_version": "b6284ebd",
+      "content_hash": "966b400cc25a41d45e8bec3e90e5e6d729a9f991351b172202f960fec244a5ab",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T23:48:39.253Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-bernaferrari-figmatocode-learnings-core-inva": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-bernaferrari-figmatocode-learnings-core-inva",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bernaferrari-figmatocode-learnings-technical-construction-intelligence-bernaferr.md",
+      "title": "Technical Construction Intelligence: bernaferrari-figmatocode-learnings Core Invariants",
+      "repository": "bernaferrari-figmatocode-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b312fd16b17cf2684daf60c59fd49aa97bd85168191311b1d9314bb997f0d940",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T23:48:47.374Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-bernaferrari-figmatocode-learn": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bernaferrari-figmatocode-learn",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/bernaferrari-figmatocode-learnings-verification-protocol-empirical-defect-shield.md",
+      "title": "Verification Protocol: Empirical Defect Shield for bernaferrari-figmatocode-learnings",
+      "repository": "bernaferrari-figmatocode-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f8f3a362dd2da8b8fe36198808e113bf2184688503700cfcce7bead6d473ee39",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T23:48:47.681Z"
     }
   },
   "ai-builder-brain": {
