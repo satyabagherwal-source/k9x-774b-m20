@@ -2763,10 +2763,10 @@
     "repository": "xerj-org/xerj",
     "platform": "github",
     "sourceUrl": "https://github.com/xerj-org/xerj",
-    "sourceVersion": "6abd8ee2",
+    "sourceVersion": "3067f6fa",
     "license": "Apache-2.0",
-    "contentHash": "f8b990e17e3a8821f559374a44764d7d938735c4e3aae09a4e43934bc77a18fd",
-    "lastHarvestedAt": "2026-12-11T20:15:29.826Z",
+    "contentHash": "d7d471ff213cb677d9c638d81401505f5b3ec31c42fbe0b9e7dbd88958fb414f",
+    "lastHarvestedAt": "2026-12-12T21:18:23.233Z",
     "learningId": "learn-github-xerj-org-xerj"
   },
   "markmead-hyperui": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "5c3df0ba",
+    "sourceVersion": "997f6ee7",
     "license": "NOASSERTION",
-    "contentHash": "36dd930754f6733fab5a63e448d2c379966b59fe6fc1540a39632629c5baa557",
-    "lastHarvestedAt": "2026-12-12T15:17:30.344Z",
+    "contentHash": "9116dececbdfbafdce2bf1630ac3add1a23984ff2b92aebca5ef0d924ba1c495",
+    "lastHarvestedAt": "2026-12-12T21:18:22.555Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -3693,10 +3693,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/graphjin",
-    "sourceVersion": "95ca488c",
+    "sourceVersion": "988fe3e4",
     "license": "Apache-2.0",
-    "contentHash": "82b0ddbca9345269a225201075400c630d57e1c3a03d4465dace4ca8890c61c3",
-    "lastHarvestedAt": "2026-12-11T22:23:53.365Z",
+    "contentHash": "15026f9b66e2f98e19ff79a2675849cfb16baadff6aafd976eca7211d8315d00",
+    "lastHarvestedAt": "2026-12-12T21:18:19.814Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "gravitl-netmaker": {
@@ -14778,5 +14778,15 @@
     "contentHash": "1d3595671900736ebf111363ac996b6cff6b1a243726dba4e24e2280a5292997",
     "lastHarvestedAt": "2026-12-12T18:40:14.655Z",
     "learningId": "learn-github-shayanabbas1-dbdelve"
+  },
+  "hf-steelmanlabs-dexter-1-0.8b": {
+    "repository": "SteelmanLabs/Dexter-1-0.8B",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/SteelmanLabs/Dexter-1-0.8B",
+    "sourceVersion": "hf-steelmanlabs-dexter-1-0.8b",
+    "license": "Open-Source",
+    "contentHash": "5c3504a96f7e08d0155f6aa72cb19e594982e27dedae44e5f1825533ae659ce0",
+    "lastHarvestedAt": "2026-12-12T21:18:05.747Z",
+    "learningId": "learn-huggingface-steelmanlabs-dexter-1-0-8b"
   }
 }

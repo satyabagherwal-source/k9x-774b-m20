@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-H65A",
-    "timestamp": "2026-12-11T06:18:11.422Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "882e960772776bf1ac87dc66ef63fbbbf11e28429f8bcaccfc95a3d1a373c51d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-XD65",
-    "timestamp": "2026-12-11T06:30:47.021Z",
-    "repository": "google/gemma-4-31B-it",
-    "learningId": "learn-huggingface-google-gemma-4-31b-it",
-    "contentHash": "8d158ad004f7b65797e529677f10743e52d19bfaa37c737340e784f43095a9f2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-XEMW",
-    "timestamp": "2026-12-11T06:30:48.920Z",
-    "repository": "ratatui/ratatui",
-    "learningId": "learn-github-ratatui-ratatui",
-    "contentHash": "5b5a94f0c84decaf02f9ea10c8c8217295ef1465b2692bff99d16906fcf64d30",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-XIJ0",
-    "timestamp": "2026-12-11T06:30:53.964Z",
-    "repository": "igorescodro/alkaa",
-    "learningId": "learn-github-igorescodro-alkaa",
-    "contentHash": "f0de0e55b9c2adf1e6202a96d166f1f36b70b6147d2688737ce15828b49e5e05",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-B8DX",
     "timestamp": "2026-12-11T06:41:34.005Z",
     "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
@@ -7490,6 +7430,66 @@
     "repository": "PeerDB-io/peerdb",
     "learningId": "learn-github-peerdb-io-peerdb",
     "contentHash": "02df2856916869d083810a2a3155811d6d53f77c00ad5ae01a2d5aada2de9390",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-2B3H",
+    "timestamp": "2026-12-12T21:18:05.741Z",
+    "repository": "SteelmanLabs/Dexter-1-0.8B",
+    "learningId": "learn-huggingface-steelmanlabs-dexter-1-0-8b",
+    "contentHash": "5c3504a96f7e08d0155f6aa72cb19e594982e27dedae44e5f1825533ae659ce0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-2LY8",
+    "timestamp": "2026-12-12T21:18:19.808Z",
+    "repository": "dosco/deeporg",
+    "learningId": "learn-github-dosco-deeporg",
+    "contentHash": "15026f9b66e2f98e19ff79a2675849cfb16baadff6aafd976eca7211d8315d00",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-2O2E",
+    "timestamp": "2026-12-12T21:18:22.550Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "9116dececbdfbafdce2bf1630ac3add1a23984ff2b92aebca5ef0d924ba1c495",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-2OL7",
+    "timestamp": "2026-12-12T21:18:23.227Z",
+    "repository": "xerj-org/xerj",
+    "learningId": "learn-github-xerj-org-xerj",
+    "contentHash": "d7d471ff213cb677d9c638d81401505f5b3ec31c42fbe0b9e7dbd88958fb414f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

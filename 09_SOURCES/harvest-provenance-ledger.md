@@ -18547,3 +18547,8 @@ Every entry in this ledger must capture:
 | `learn-github-davo20019-seo-analysis` | `https://github.com/davo20019/seo-analysis` | `298cf381` | Multi-dimensional audit evidence | 2026-12-12T20:56:13.277Z |
 | `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `d2ec17af` | Multi-dimensional audit evidence | 2026-12-12T20:56:17.069Z |
 | `learn-dom-l-f896567e` | `project://peerdb-io-peerdb` | `d2ec17af` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md` | 2026-12-12T20:57:01.174Z |
+| `learn-huggingface-steelmanlabs-dexter-1-0-8b` | `https://huggingface.co/SteelmanLabs/Dexter-1-0.8B` | `hf-steelma` | Multi-dimensional audit evidence | 2026-12-12T21:18:05.747Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `988fe3e4` | Multi-dimensional audit evidence | 2026-12-12T21:18:19.814Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `997f6ee7` | Multi-dimensional audit evidence | 2026-12-12T21:18:22.555Z |
+| `learn-github-xerj-org-xerj` | `https://github.com/xerj-org/xerj` | `3067f6fa` | Multi-dimensional audit evidence | 2026-12-12T21:18:23.233Z |
+| `learn-dom-d-56c4e85b` | `project://hf-steelmanlabs-dexter-1-0.8b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-steelmanlabs-dexter-1-0.8b-learnings.md` | 2026-12-12T21:18:58.426Z |

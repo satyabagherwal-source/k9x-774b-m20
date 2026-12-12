@@ -4,24 +4,24 @@
 {
   "source_repository": "xerj-org/xerj",
   "source_url": "https://github.com/xerj-org/xerj",
-  "source_version": "98e7681c",
+  "source_version": "3067f6fa",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-23T06:22:30.697Z",
+  "timestamp": "2026-12-12T21:18:23.592Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-xerj-org-xerj",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [xerj-org/xerj](https://github.com/xerj-org/xerj) (Revision: `98e7681c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-23T06:22:30.697Z`  
+> **Provenance**: Harvested from [xerj-org/xerj](https://github.com/xerj-org/xerj) (Revision: `3067f6fa`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T21:18:23.592Z`  
 > **Learning ID**: `learn-github-xerj-org-xerj`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from xerj-org/xerj:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xerj-org-xerj-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/xerj-org/xerj](https://github.com/xerj-org/xerj))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-23T06:22:29.524Z  
+> **Harvest Timestamp**: 2026-12-12T21:18:21.567Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory and RAG. Elasticsearch-compatible API; Corpus Hub serves hundreds of reference memory corpora.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 19483 stars
+- **Stars / Engagement**: 26950 stars
 
 ---
 
@@ -652,6 +652,174 @@ if __name__ == "__main__":
 
 ```
 
+### Core Architecture Module: `engine/crates/xerj-ai/examples/neural_cpu.rs`
+```
+//! CPU-cost harness for the built-in Candle neural embedder.
+//!
+//! `neural_throughput` reports wall-clock passages/s, which on a shared host
+//! measures the host's load as much as the model. This harness reports the
+//! process CPU time spent per passage and per token as well, so two
+//! configurations can be compared on a busy machine:
+//!
+//! ```sh
+//! XERJ_NEURAL_CORPUS=/path/to/folder XERJ_NEURAL_PASSAGES=1024 \
+//! XERJ_NEURAL_CONCURRENCY=1 XERJ_EMBED_THREADS=8 \
+//!   cargo run --release -p xerj-ai --features neural --example neural_cpu
+//! ```
+//!
+//! * `XERJ_NEURAL_CORPUS` — folder whose files are chunked exactly as ingest
+//!   chunks a `semantic_text` field (512 characters, 64 overlap).
+//! * `XERJ_NEURAL_PASSAGES` — passages taken from the corpus (default 1024).
+//! * `XERJ_NEURAL_CONCURRENCY` — threads calling `embed_blocking` at once,
+//!   each on its own 64-passage windows (default 1). This is the shape of
+//!   several `_bulk` requests embedding on one node at the same time.
+//! * `XERJ_EMBED_THREADS` — size of the embedding pool every forward pass
+//!   runs on (`xerj_ai::neural::embed_threads`; default one per core).
+//! * `RAYON_NUM_THREADS` — the split count candle hands `gemm`.
+//! * `CANDLE_NUM_THREADS` — candle's elementwise pool; 1 unless set, as in
+//!   the server (xerj-server `default_candle_threads`).
+//!
+//! CPU time is the process's `utime + stime` from `/proc/self/stat` (Linux);
+//! elsewhere only wall time is printed.
+
+use std::time::Instant;
+
+use xerj_ai::neural::{NeuralConfig, NeuralEmbedder};
+use xerj_ai::TextChunker;
+
+fn process_cpu_secs() -> Option<f64> {
+    let stat = std::fs::read_to_string("/proc/self/stat").ok()?;
+    let rest = stat.rsplit_once(')')?.1;
+    let fields: Vec<&str> = rest.split_whitespace().collect();
+    let utime: f64 = fields.get(11)?.parse().ok()?;
+    let stime: f64 = fields.get(12)?.parse().ok()?;
+    // USER_HZ is 100 on every Linux this project ships for.
+    Some((utime + stime) / 100.0)
+}
+
+fn corpus_passages(dir: &std::path::Path, want: usize) -> Vec<String> {
+    let chunker = TextChunker::new(512, 64);
+    let mut files = Vec::new();
+    let mut stack = vec![dir.to_path_buf()];
+    while let Some(path) = stack.pop() {
+        let Ok(entries) = std::fs::read_dir(&path) else {
+            continue;
+        };
+        for entry in entries.flatten() {
+            let path = entry.path();
+            if path.is_dir() {
+                stack.push(path);
+            } else {
+                files.push(path);
+            }
+        }
+    }
+    files.sort();
+    let mut passages = Vec::new();
+    for path in files {
+        if passages.len() >= want {
+            break;
+        }
+        if let Ok(text) = std::fs::read_to_string(&path) {
+            if text.trim().is_empty() {
+                continue;
+            }
+            passages.extend(chunker.chunk(&text, None).into_iter().map(|c| c.text));
+        }
+    }
+    passages.truncate(want);
+    passages
+}
+
+fn main() -> anyhow::Result<()> {
+    // The server's default (xerj-server `default_candle_threads`), so a run
+    // measures what a node does: candle's elementwise pool off unless set.
+    if std::env::var_os("CANDLE_NUM_THREADS").is_none() {
+        std::env::set_var("CANDLE_NUM_THREADS", "1");
+    }
+    let dir = std::env::var("XERJ_NEURAL_CORPUS")
+        .map_err(|_| anyhow::anyhow!("set XERJ_NEURAL_CORPUS to a folder"))?;
+    let want: usize = std::env::var("XERJ_NEURAL_PASSAGES")
+        .ok()
+        .and_then(|v| v.parse().ok())
+        .unwrap_or(1024);
+    let concurrency: usize = std::env::var("XERJ_NEURAL_CONCURRENCY")
+        .ok()
+        .and_then(|v| v.parse().ok())
+        .unwrap_or(1)
+        .max(1);
+    let cfg = NeuralConfig {
+        model_id: xerj_ai::neural::DEFAULT_MODEL_ID.to_string(),
+        cache_dir: None,
+        local_dir: std::env::var("XERJ_NEURAL_LOCAL_DIR").ok().map(Into::into),
+        hub_endpoint: None,
+    };
+    let embedder = NeuralEmbedder::load(&cfg)?;
+    let passages = corpus_passages(std::path::Path::new(&dir), want);
+    let tokens: usize = embedder.token_lengths(&passages)?.iter().sum();
+    // Warm up: first forward pays allocator and page-fault costs.
+    embedder.embed_blocking(&passages[..passages.len().min(8)])?;
+
+    if let Ok(path) = std::env::var("XERJ_NEURAL_DUMP") {
+        // Write the vectors of the first 256 passages for a cross-run comparison.
+        let n = passages.len().min(256);
+        let v = embedder.embed_blocking(&passages[..n])?;
+        let flat: Vec<String> = v
+            .iter()
+            .map(|r| {
+                r.iter()
+                    .map(|x| x.to_string())
+                    .collect::<Vec<_>>()
+                    .join(",")
+            })
+            .collect();
+        std::fs::write(path, flat.join("\n"))?;
+    }
+    let windows: Vec<&[String]> = passages.chunks(64).collect();
+    let cpu0 = process_cpu_secs();
+    let started = Instant::now();
+    let next = std::sync::atomic::AtomicUsize::new(0);
+    xerj_common::thread_spawn::scope(|scope| {
+        let (next, windows, embedder) = (&next, &windows, &embedder);
+        for _ in 0..concurrency {
+            scope
+                .spawn("xerj-neural-cpu", move || loop {
+                    let i = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                    let Some(window) = windows.get(i) else {
+                        break;
+                    };
+                    embedder.embed_blocking(window).expect("embed");
+                })
+                .expect("start a concurrent caller");
+        }
+    });
+    let wall = started.elapsed().as_secs_f64();
+    let cpu = match (cpu0, process_cpu_secs()) {
+        (Some(a), Some(b)) => Some(b - a),
+        _ => None,
+    };
+    let rayon = std::env::var("RAYON_NUM_THREADS").unwrap_or_else(|_| "default".into());
+    let pool = xerj_ai::neural::embed_threads();
+    print!(
+        "passages={} tokens={} concurrency={concurrency} pool={pool} rayon={rayon} wall={wall:.2}s {:.1} passages/s",
+        passages.len(),
+        tokens,
+        passages.len() as f64 / wall
+    );
+    if let Some(cpu) = cpu {
+        print!(
+            " cpu={cpu:.1}s {:.1} cpu-ms/passage {:.0} tokens/cpu-s cores-used={:.1}",
+            cpu * 1000.0 / passages.len() as f64,
+            tokens as f64 / cpu,
+            cpu / wall
+        );
+    }
+    println!();
+    Ok(())
+}
+
+```
+
 ### Core Architecture Module: `engine/crates/xerj-ai/examples/neural_throughput.rs`
 ```
 //! Throughput harness for the built-in Candle neural embedder (issue #366).
@@ -683,6 +851,9 @@ if __name__ == "__main__":
 //! ```
 //!
 //! `XERJ_NEURAL_LOCAL_DIR=/path/to/model` loads air-gapped weights instead.
+//! `XERJ_EMBED_DEVICE=cpu|metal|auto` picks the device as the server does
+//! (`auto` when unset; Metal exists only in macOS builds), and the `loaded`
+//! line names the device the model landed on. Compare devices with two runs.
 //! `XERJ_NEURAL_CORPUS=/path/to/folder` adds an arm over real files, chunked
 //! the way ingest chunks a `semantic_text` field. `XERJ_NEURAL_BIGDOC=/path/to/
 //! file` replaces the synthesized big document with a real one.
@@ -804,8 +975,9 @@ fn main() -> anyhow::Result<()> {
     let t = Instant::now();
     let embedder = NeuralEmbedder::load(&cfg)?;
     println!(
-        "loaded model dims={} in {:.2}s on {} cores\n",
+        "loaded model dims={} on device={} in {:.2}s on {} cores\n",
         embedder.dims(),
+        embedder.device_kind(),
         t.elapsed().as_secs_f64(),
         std::thread::available_parallelism().map_or(0, |n| n.get())
     );
@@ -962,521 +1134,274 @@ fn main() -> Result<()> {
 
 ```
 
-### Core Architecture Module: `engine/crates/xerj-ai/src/chunker.rs`
+### Core Architecture Module: `engine/crates/xerj-ai/src/bert.rs`
 ```
-//! Text chunking for retrieval-augmented generation (RAG).
+//! BERT encoder for the built-in neural embedder.
 //!
-//! Splits long documents into overlapping chunks suitable for embedding.
-//! Attempts to break at sentence boundaries to preserve semantic coherence.
-
-use serde::{Deserialize, Serialize};
-use xerj_common::XerjError;
-
-/// Result alias.
-pub type Result<T> = std::result::Result<T, XerjError>;
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Chunk
-// ─────────────────────────────────────────────────────────────────────────────
-
-/// A text chunk produced by [`TextChunker`].
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct Chunk {
-    /// The chunk text.
-    pub text: String,
-    /// Byte offset of the first character in the source document.
-    pub start_offset: usize,
-    /// Byte offset one past the last character in the source document.
-    pub end_offset: usize,
-    /// The ID of the parent document (set by the caller).
-    pub parent_doc_id: Option<u64>,
-    /// 0-based chunk index within the document.
-    pub chunk_index: usize,
-}
-
-impl Chunk {
-    /// Byte length of this chunk.
-    pub fn len(&self) -> usize {
-        self.end_offset - self.start_offset
-    }
-
-    pub fn is_empty(&self) -> bool {
-        self.start_offset == self.end_offset
-    }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// TextChunker
-// ─────────────────────────────────────────────────────────────────────────────
-
-/// Splits text into overlapping chunks, breaking at sentence boundaries
-/// when possible.
-#[derive(Debug, Clone)]
-pub struct TextChunker {
-    /// Target chunk size in characters.
-    pub chunk_size: usize,
-    /// Number of characters to overlap between consecutive chunks.
-    pub overlap: usize,
-}
-
-impl TextChunker {
-    pub fn new(chunk_size: usize, overlap: usize) -> Self {
-        assert!(
-            overlap < chunk_size,
-            "overlap must be smaller than chunk_size"
-        );
-        Self {
-            chunk_size,
-            overlap,
-        }
-    }
-
-    /// Split `text` into chunks.
-    ///
-    /// Attempts to break at sentence boundaries (`.`, `!`, `?` followed by
-    /// whitespace). Falls back to word boundaries, then character boundaries.
-    pub fn chunk(&self, text: &str, parent_doc_id: Option<u64>) -> Vec<Chunk> {
-        if text.is_empty() {
-            return vec![];
-        }
-
-        // Work in char indices for correctness with multi-byte UTF-8
-        let chars: Vec<(usize, char)> = text.char_indices().collect();
-        let char_count = chars.len();
-
-        if char_count <= self.chunk_size {
-            return vec![Chunk {
-                text: text.to_owned(),
-                start_offset: 0,
-                end_offset: text.len(),
-                parent_doc_id,
-                chunk_index: 0,
-            }];
-        }
-
-        let mut chunks = Vec::new();
-        let mut chunk_start_char = 0usize; // char index
-
-        while chunk_start_char < char_count {
-            let chunk_end_char = (chunk_start_char + self.chunk_size).min(char_count);
-
-            // Find a good break point near chunk_end_char
-            let break_char = if chunk_end_char >= char_count {
-                char_count
-            } else {
-                self.find_sentence_break(&chars, chunk_end_char)
-                    .or_else(|| self.find_word_break(&chars, chunk_end_char))
-                    .unwrap_or(chunk_end_char)
-            };
-
-            let byte_start = chars[chunk_start_char].0;
-            let byte_end = if break_char >= char_count {
-                text.len()
-            } else {
-                chars[break_char].0
-            };
-
-            let chunk_text = text[byte_start..byte_end].to_owned();
-            if !chunk_text.trim().is_empty() {
-                chunks.push(Chunk {
-                    text: chunk_text,
-                    start_offset: byte_start,
-                    end_offset: byte_end,
-                    parent_doc_id,
-                    chunk_index: chunks.len(),
-                });
-            }
-
-            if break_char >= char_count {
-                break;
-            }
-
-            // Advance from the ACTUAL break, not by a fixed
-            // `chunk_size - overlap` step from the chunk start (RC4 W2
-            // item 18): when the break landed before `start + chunk_size`
-            // (early sentence/word boundary), the fixed step skipped the
-            // chars in `break_char..start + step` — up to `chunk_size/4`
-            // minus overlap chars (64 with the auto-embed 512/64 defaults)
-            // silently absent from every chunk and every passage vector.
-            // Starting the next chunk `overlap` chars before the previous
-            // chunk's real end guarantees contiguous coverage and exactly
-            // `overlap` shared chars. The `max(start + 1)` clamp guarantees
-            // forward progress for degenerate configs whose overlap reaches
-            // back past the early break.
-            chunk_start_char = break_char
-                .saturating_sub(self.overlap)
-                .max(chunk_start_char + 1);
-        }
-
-        // Coverage assertion (debug builds): every non-whitespace char of
-        // the input lies inside at least one chunk. Only whitespace may be
-        // skipped (whitespace-only chunks are intentionally dropped above).
-        debug_assert!(
-            {
-                let mut covered = vec![false; text.len()];
-                for c in &chunks {
-                    for b in &mut covered[c.start_offset..c.end_offset] {
-                        *b = true;
-                    }
-                }
-                text.char_indices()
-                    .all(|(i, ch)| covered[i] || ch.is_whitespace())
-            },
-            "TextChunker dropped non-whitespace input between chunks"
-        );
-
-        chunks
-    }
-
-    /// Search backwards from `end_char` for a sentence boundary
-    /// (`. `, `! `, `? ` or `.\n`).
-    fn find_sentence_break(&self, chars: &[(usize, char)], end_char: usize) -> Option<usize> {
-        let search_from = end_char.saturating_sub(self.chunk_size / 4);
-        for i in (search_from..end_char).rev() {
-            if i + 1 >= chars.len() {
-                continue;
-            }
-            let c = chars[i].1;
-            let next = chars[i + 1].1;
-            if (c == '.' || c == '!' || c == '?') && (next == ' ' || next == '\n') {
-                return Some(i + 2); // start after the punctuation + space
-            }
-        }
-        None
-    }
-
-    /// Search backwards from `end_char` for a word boundary (space).
-    fn find_word_break(&self, chars: &[(usize, char)], end_char: usize) -> Option<usize> {
-        let search_from = end_char.saturating_sub(self.chunk_size / 4);
-        for i in (search_from..end_char).rev() {
-            if chars[i].1.is_whitespace() {
-                return Some(i + 1);
-            }
-        }
-        None
-    }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Tests
-// ─────────────────────────────────────────────────────────────────────────────
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn short_text_produces_single_chunk() {
-        let chunker = TextChunker::new(200, 20);
-        let chunks = chunker.chunk("Hello world.", None);
-        assert_eq!(chunks.len(), 1);
-        assert_eq!(chunks[0].text, "Hello world.");
-        assert_eq!(chunks[0].start_offset, 0);
-    }
-
-    #[test]
-    fn chunks_cover_full_text() {
-        let text = "The quick brown fox jumps over the lazy dog. ".repeat(20);
-        let chunker = TextChunker::new(100, 20);
-        let chunks = chunker.chunk(&text, Some(42));
-
-        // Every character should be covered by at least one chunk
-        for chunk in &chunks {
-            assert!(!chunk.text.is_empty());
-            assert_eq!(chunk.text, text[chunk.start_offset..chunk.end_offset]);
-        }
-
-        // Parent doc ID is propagated
-        for chunk in &chunks {
-            assert_eq!(chunk.parent_doc_id, Some(42));
-        }
-    }
-
-    #[test]
-    fn overlap_creates_overlap_in_content() {
-        let text = "word ".repeat(100);
-        let chunker = TextChunker::new(50, 10);
-        let chunks = chunker.chunk(&text, None);
-
-        // Consecutive chunks should have some shared content
-        if chunks.len() >= 2 {
-            let a_end = chunks[0].end_offset;
-            let b_start = chunks[1].start_offset;
-            // b_start should be before a_end (overlap)
-            assert!(
-                b_start < a_end,
-                "expected overlap: chunk[0] ends at {a_end}, chunk[1] starts at {b_start}"
-            );
-        }
-    }
-
-    #[test]
-    fn chunk_indices_are_sequential() {
-        let text = "sentence one. sentence two. sentence three. ".repeat(10);
-        let chunker = TextChunker::new(80, 15);
-        let chunks = chunker.chunk(&text, None);
-        for (i, chunk) in chunks.iter().enumerate() {
-            assert_eq!(chunk.chunk_index, i);
-        }
-    }
-
-    #[test]
-    fn empty_text_returns_empty() {
-        let chunker = TextChunker::new(100, 10);
-        assert!(chunker.chunk("", None).is_empty());
-    }
-
-    /// Every non-whitespace byte of `text` must be covered by at least one
-    /// chunk's `[start_offset, end_offset)` range. (Whitespace-only regions
-    /// may legitimately be skipped: whitespace-only chunks are dropped.)
-    fn assert_full_coverage(text: &str, chunks: &[Chunk], ctx: &str) {
-        let mut covered = vec![false; text.len()];
-        for c in chunks {
-            for b in &mut covered[c.start_offset..c.end_offset] {
-                *b = true;
-            }
-        }
-        let bytes = text.as_bytes();
-        let dropped: Vec<usize> = covered
-            .iter()
-            .enumerate()
-            .filter(|(i, cov)| !**cov && !bytes[*i].is_ascii_whitespace())
-            .map(|(i, _)| i)
-            .collect();
-        assert!(
-            dropped.is_empty(),
-            "{ctx
-```
-
-### Core Architecture Module: `engine/crates/xerj-ai/src/decide.rs`
-```
-//! Local zero-shot decision head — tier 2 of the System One decide ladder.
+//! Adapted from `candle-transformers` 0.11.1 `src/models/bert.rs` (lines
+//! 25-46 and 125-533; MIT OR Apache-2.0, Copyright the Candle authors;
+//! <https://github.com/huggingface/candle>), which XERJ already depends on
+//! and whose `Config` it still uses. One change, in
+//! [`get_extended_attention_mask`]: candle builds the additive mask as
+//! `(1 - mask) * f32::MIN` cast to the model dtype. `f32::MIN` is outside the
+//! half-precision range, so under `F16`/`BF16` it becomes `-inf`, and
+//! `0 * -inf` makes every unmasked position NaN — candle's BERT cannot run
+//! in half precision on the CPU. This copy uses the dtype's own finite
+//! minimum, which is what Hugging Face Transformers does
+//! (`torch.finfo(dtype).min`, the line candle's comment cites). Under `F32`
+//! the value is `f32::MIN` exactly as before, so F32 output is unchanged.
 //!
-//! [`crate::neural`] answers *what is this text about* with vectors; this
-//! module answers *what is this text* with probabilities over labels, in
-//! process, via the same candle path. It is the rung below the history vote
-//! in `xerj-api`'s decide ladder (issue #1057): when the `[decisions]`
-//! history index has support the vote wins, and this head answers what the
-//! history cannot — a node with no labelled history at all, or a question
-//! whose payload retrieves no labelled neighbour.
-//!
-//! # The contract: pair scoring, not a fixed vocabulary
-//!
-//! A classifier head has a fixed `id2label`; decision questions arrive with
-//! arbitrary labels (`noul` positive labels, `choice` criteria options), so a
-//! fixed-vocabulary head cannot answer them. The head therefore loads an
-//! NLI-shaped sequence-pair scorer — `id2label` must name `entailment` — and
-//! scores one (premise, hypothesis) pair per candidate label, premise = the
-//! payload text, hypothesis = [`hypothesis`] applied to the label. The
-//! entailment probability of each hypothesis is renormalised across the
-//! question's labels to a distribution that sums to 1. This is the
-//! zero-shot-classification design the HF pipeline made standard, and it is
-//! the shape the open `xerj-decide` model (issue #1064) is trained against:
-//! v1.1 loads through this path unchanged.
-//!
-//! # Local files only — no egress
-//!
-//! Unlike [`crate::neural`], this module has **no hub download**: there is no
-//! `hf-hub` dependency and no network code, so it adds nothing to the
-//! published egress inventory. Weights are read from a configured directory
-//! holding `config.json`, `tokenizer.json` and `model.safetensors` — the same
-//! three files [`crate::neural::NeuralConfig::local_dir`] expects. A
-//! deployment gets a checkpoint onto the machine the same way it gets any
-//! other air-gapped asset.
-//!
-//! Weights load as F32 safetensors. candle 0.9 no longer ships the quantized
-//! safetensors `VarBuilder` that earlier versions had (`gguf` is the only
-//! quantized container left), so "quantized weights" in the issue's sense
-//! would mean a gguf loader — deliberately not built here; the ≤ 300 MB
-//! download budget is a property of the trained artifact (#1064), not of the
-//! loader.
-//!
-//! Compiled only under the `decide-local` cargo feature.
+//! Everything else — layer structure, weight names, activation, layer norm,
+//! dropout (a no-op at inference) — is candle's code, kept verbatim apart
+//! from paths, so the safetensors checkpoint loads identically.
+#![allow(dead_code)]
 
-use std::collections::HashMap;
-use std::path::{Path, PathBuf};
-use std::sync::{Arc, Mutex, OnceLock, Weak};
+use candle_core::{self as candle, DType, Device, Module, Result, Tensor};
+use candle_nn::{embedding, Embedding, VarBuilder};
+use candle_transformers::models::bert::{Config, HiddenAct};
+use candle_transformers::models::with_tracing::{layer_norm, linear, LayerNorm, Linear};
 
-use anyhow::{anyhow, Context, Result};
-use candle_core::{DType, Device, IndexOp, Tensor};
-use candle_nn::VarBuilder;
-use candle_transformers::models::modernbert::{Config, ModernBertForSequenceClassification};
-use tokenizers::{Encoding, Tokenizer, TruncationParams};
-
-use crate::microbatch::group_by_padded_cost;
-
-/// Cap on tokens per (premise, hypothesis) pair. Decision payloads are SMS-
-/// and ticket-shaped, and every extra token is paid by every pair in the
-/// batch; 512 covers the payload shapes the benchmarks use with headroom.
-pub const MAX_TOKENS: usize = 512;
-
-/// Rows in one forward pass — the same knee the neural embedder measured
-/// ([`crate::neural`]): throughput climbs to 64 rows on CPU and then
-/// flattens.
-const MAX_BATCH_ROWS: usize = 64;
-
-/// Ceiling on `rows × padded_sequence_length` for one forward pass, bounding
-/// the activation memory one call can allocate. Same value as the neural
-/// embedder's.
-const PADDED_TOKEN_BUDGET: usize = 4_096;
-
-/// How one label becomes an NLI hypothesis. Deterministic and part of the
-/// model contract (#1064 trains against exactly this sentence); a template
-/// is required because a bare label word is not a premise-hypothesis
-/// statement an NLI head was trained to judge.
-pub fn hypothesis(label: &str) -> String {
-    format!("This example is {label}.")
+#[derive(Clone)]
+struct HiddenActLayer {
+    act: HiddenAct,
+    span: tracing::Span,
 }
 
-/// The competing hypothesis for a `noul`: a binary question is scored as two
-/// candidate statements, the positive label and its negation, so the answer
-/// is a comparison rather than one unopposed score.
-pub fn negation_hypothesis(label: &str) -> String {
-    format!("This example is not {label}.")
-}
-
-/// How to obtain the decision model. A directory, not a hub id — see the
-/// module header: this tier has no download path.
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub struct DecideConfig {
-    /// Directory holding `config.json`, `tokenizer.json` and
-    /// `model.safetensors`.
-    pub model_dir: PathBuf,
-}
-
-/// One scoring request: a payload and the candidate labels to judge it
-/// against. `hypotheses` are full hypothesis strings (build them with
-/// [`hypothesis`] / [`negation_hypothesis`]) so the caller controls label
-/// wording; this module only scores what it is handed.
-#[derive(Debug, Clone)]
-pub struct ScoreRequest {
-    pub premise: String,
-    pub hypotheses: Vec<String>,
-}
-
-/// A loaded ModernBERT-class zero-shot decision head. Cheap to share behind
-/// an `Arc`; scoring takes `&self`.
-pub struct DecideModel {
-    model: ModernBertForSequenceClassification,
-    tokenizer: Tokenizer,
-    device: Device,
-    /// Row of the classifier head that means "entailment", resolved from
-    /// `id2label` at load time.
-    entailment: usize,
-    pad_token_id: u32,
-    /// The label vocabulary, for diagnostics (`/_decide`, `/v1/models`).
-    labels: Vec<String>,
-}
-
-impl DecideModel {
-    /// The classifier's own label vocabulary, index-ordered.
-    pub fn labels(&self) -> &[String] {
-        &self.labels
+impl HiddenActLayer {
+    fn new(act: HiddenAct) -> Self {
+        let span = tracing::span!(tracing::Level::TRACE, "hidden-act");
+        Self { act, span }
     }
 
-    /// Load the model from a local directory. **Blocking** — callers run
-    /// this off the async executor (see [`DecideHandle`]).
-    pub fn load(cfg: &DecideConfig) -> Result<Self> {
-        let dir = &cfg.model_dir;
-        let config_path = dir.join("config.json");
-        let tokenizer_path = dir.join("tokenizer.json");
-        let weights_path = dir.join("model.safetensors");
-        for (name, path) in [
-            ("config.json", &config_path),
-            ("tokenizer.json", &tokenizer_path),
-            ("model.safetensors", &weights_path),
-        ] {
-            if !path.exists() {
-                return Err(anyhow!(
-                    "decide model dir {} is missing {name} (candle requires safetensors \
-                     weights, not pytorch_model.bin)",
-                    dir.display()
-                ));
-            }
+    fn forward(&self, xs: &Tensor) -> candle::Result<Tensor> {
+        let _enter = self.span.enter();
+        match self.act {
+            // https://github.com/huggingface/transformers/blob/cd4584e3c809bb9e1392ccd3fe38b40daba5519a/src/transformers/activations.py#L213
+            HiddenAct::Gelu => xs.gelu_erf(),
+            HiddenAct::GeluApproximate => xs.gelu(),
+            HiddenAct::Relu => xs.relu(),
         }
+    }
+}
 
-        let config_json = std::fs::read_to_string(&config_path)
-            .with_context(|| format!("read decide config {}", config_path.display()))?;
-        let config: Config = serde_json::from_str(&config_json)
-            .with_context(|| format!("parse decide config {}", config_path.display()))?;
-        let (entailment, labels) = entailment_index(&config)
-            .with_context(|| format!("decide config {}", config_path.display()))?;
+#[derive(Clone)]
+struct Dropout {
+    #[allow(dead_code)]
+    pr: f64,
+}
 
-        let mut tokenizer = Tokenizer::from_file(&tokenizer_path)
-            .map_err(|e| anyhow!("load tokenizer {}: {e}", tokenizer_path.display()))?;
-        // Padding is applied per batch in [`Self::score_blocking`], so that
-        // one long pair cannot charge every short pair its length — the same
-        // discipline as [`crate::neural`].
-        tokenizer.with_padding(None);
-        tokenizer
-            .with_truncation(Some(TruncationParams {
-                max_length: MAX_TOKENS.min(config.max_position_embeddings.max(1)),
-                ..Default::default()
-            }))
-            .map_err(|e| anyhow!("configure decide tokenizer truncation: {e}"))?;
+impl Dropout {
+    fn new(pr: f64) -> Self {
+        Self { pr }
+    }
+}
 
-        let device = Device::Cpu;
-        let vb = unsafe {
-            VarBuilder::from_mmaped_safetensors(
-                std::slice::from_ref(&weights_path),
-                DType::F32,
-                &device,
-            )
-            .with_context(|| format!("map decide weights {}", weights_path.display()))?
-        };
-        let model = ModernBertForSequenceClassification::load(vb, &config)
-            .map_err(|e| anyhow!("load ModernBERT classifier: {e}"))?;
+impl Module for Dropout {
+    fn forward(&self, x: &Tensor) -> Result<Tensor> {
+        // TODO
+        Ok(x.clone())
+    }
+}
 
+// https://github.com/huggingface/transformers/blob/6eedfa6dd15dc1e22a55ae036f681914e5a0d9a1/src/transformers/models/bert/modeling_bert.py#L180
+struct BertEmbeddings {
+    word_embeddings: Embedding,
+    position_embeddings: Option<Embedding>,
+    token_type_embeddings: Embedding,
+    layer_norm: LayerNorm,
+    dropout: Dropout,
+    span: tracing::Span,
+}
+
+impl BertEmbeddings {
+    fn load(vb: VarBuilder, config: &Config) -> Result<Self> {
+        let word_embeddings = embedding(
+            config.vocab_size,
+            config.hidden_size,
+            vb.pp("word_embeddings"),
+        )?;
+        let position_embeddings = embedding(
+            config.max_position_embeddings,
+            config.hidden_size,
+            vb.pp("position_embeddings"),
+        )?;
+        let token_type_embeddings = embedding(
+            config.type_vocab_size,
+            config.hidden_size,
+            vb.pp("token_type_embeddings"),
+        )?;
+        let layer_norm = layer_norm(
+            config.hidden_size,
+            config.layer_norm_eps,
+            vb.pp("LayerNorm"),
+        )?;
         Ok(Self {
-            model,
-            tokenizer,
-            device,
-            entailment,
-            pad_token_id: config.pad_token_id,
-            labels,
+            word_embeddings,
+            position_embeddings: Some(position_embeddings),
+            token_type_embeddings,
+            layer_norm,
+            dropout: Dropout::new(config.hidden_dropout_prob),
+            span: tracing::span!(tracing::Level::TRACE, "embeddings"),
         })
     }
 
-    /// Score every request's hypotheses against its premise. Returns, per
-    /// request, one probability per hypothesis (input order) summing to 1.
-    /// **Blocking / CPU-bound** — call via `spawn_blocking`.
-    ///
-    /// All pairs across all requests are flattened and pushed through the
-    /// model in length-homogeneous batches, so a request's cost is paid once
-    /// for all of its labels.
-    pub fn score_blocking(&self, requests: &[ScoreRequest]) -> Result<Vec<Vec<f32>>> {
-        if requests.is_empty() {
-            return Ok(Vec::new());
+    fn forward(&self, input_ids: &Tensor, token_type_ids: &Tensor) -> Result<Tensor> {
+        let _enter = self.span.enter();
+        let (_bsize, seq_len) = input_ids.dims2()?;
+        let input_embeddings = self.word_embeddings.forward(input_ids)?;
+        let token_type_embeddings = self.token_type_embeddings.forward(token_type_ids)?;
+        let mut embeddings = (&input_embeddings + token_type_embeddings)?;
+        if let Some(position_embeddings) = &self.position_embeddings {
+            // TODO: Proper absolute positions?
+            let position_ids = (0..seq_len as u32).collect::<Vec<_>>();
+            let position_ids = Tensor::new(&position_ids[..], input_ids.device())?;
+            embeddings = embeddings.broadcast_add(&position_embeddings.forward(&position_ids)?)?
         }
-        let mut pairs: Vec<(String, String)> = Vec::new();
-        let mut spans: Vec<(usize, usize)> = Vec::with_capacity(requests.len()); // (start, len)
-        for req in requests {
-            if req.hypotheses.is_empty() {
-                return Err(anyhow!(
-                    "a score request with no hypotheses cannot be scored"
-                ));
-            }
-            spans.push((pairs.len(), req.hypotheses.len()));
-            for hypothesis in &req.hypotheses {
-                pairs.push((req.premise.clone(), hypothesis.clone()));
-            }
-        }
+        let embeddings = self.layer_norm.forward(&embeddings)?;
+        let embeddings = self.dropout.forward(&embeddings)?;
+        Ok(embeddings)
+    }
+}
 
-        let encodings = self
-            .tokenizer
-            .encode_batch(pairs, true)
-            .map_err(|e| anyhow!("tokenize decide pairs: {e}"))?;
-        let lengths: Vec<usize> = encodings
-            .iter()
-            .map(|enc| enc.get_ids().len().min(MAX_TOKENS))
-            .collect();
+#[derive(Clone)]
+struct BertSelfAttention {
+    query: Linear,
+    key: Linear,
+    value: Linear,
+    dropout: Dropout,
+    num_attention_heads: usize,
+    attention_head_size: usize,
+    span: tracing::Span,
+    span_softmax: tracing::Span,
+}
 
-        // Entailment probability per pair, input order. With template
-        // post-processing every encoding holds at least [CLS] and [SEP], so
-        // a length of 0 cannot occur.
-        let mut entailment_probs: Vec<f32> = vec![0.0; lengths.len()];
-        for rows in group_by_padded_cost(&lengths, MAX_BATCH_ROWS, PADDED_TOKEN_BUDGET) {
-            let seq_len = ro
+impl BertSelfAttention {
+    fn load(vb: VarBuilder, config: &Config) -> Result<Self> {
+        let attention_head_size = config.hidden_size / config.num_attention_heads;
+        let all_head_size = config.num_attention_heads * attention_head_size;
+        let dropout = Dropout::new(config.hidden_dropout_prob);
+        let hidden_size = config.hidden_size;
+        let query = linear(hidden_size, all_head_size, vb.pp("query"))?;
+        let value = linear(hidden_size, all_head_size, vb.pp("value"))?;
+        let key = linear(hidden_size, all_head_size, vb.pp("key"))?;
+        Ok(Self {
+            query,
+            key,
+            value,
+            dropout,
+            num_attention_heads: config.num_attention_heads,
+            attention_head_size,
+            span: tracing::span!(tracing::Level::TRACE, "self-attn"),
+            span_softmax: tracing::span!(tracing::Level::TRACE, "softmax"),
+        })
+    }
+
+    fn transpose_for_scores(&self, xs: &Tensor) -> Result<Tensor> {
+        let mut new_x_shape = xs.dims().to_vec();
+        new_x_shape.pop();
+        new_x_shape.push(self.num_attention_heads);
+        new_x_shape.push(self.attention_head_size);
+        let xs = xs.reshape(new_x_shape.as_slice())?.transpose(1, 2)?;
+        xs.contiguous()
+    }
+
+    fn forward(&self, hidden_states: &Tensor, attention_mask: &Tensor) -> Result<Tensor> {
+        let _enter = self.span.enter();
+        let query_layer = self.query.forward(hidden_states)?;
+        let key_layer = self.key.forward(hidden_states)?;
+        let value_layer = self.value.forward(hidden_states)?;
+
+        let query_layer = self.transpose_for_scores(&query_layer)?;
+        let key_layer = self.transpose_for_scores(&key_layer)?;
+        let value_layer = self.transpose_for_scores(&value_layer)?;
+
+        let attention_scores = query_layer.matmul(&key_layer.t()?)?;
+        let attention_scores = (attention_scores / (self.attention_head_size as f64).sqrt())?;
+        let attention_scores = attention_scores.broadcast_add(attention_mask)?;
+        let attention_probs = {
+            let _enter_sm = self.span_softmax.enter();
+            candle_nn::ops::softmax(&attention_scores, candle::D::Minus1)?
+        };
+        let attention_probs = self.dropout.forward(&attention_probs)?;
+
+        let context_layer = attention_probs.matmul(&value_layer)?;
+        let context_layer = context_layer.transpose(1, 2)?.contiguous()?;
+        let context_layer = context_layer.flatten_from(candle::D::Minus2)?;
+        Ok(context_layer)
+    }
+}
+
+#[derive(Clone)]
+struct BertSelfOutput {
+    dense: Linear,
+    layer_norm: LayerNorm,
+    dropout: Dropout,
+    span: tracing::Span,
+}
+
+impl BertSelfOutput {
+    fn load(vb: VarBuilder, config: &Config) -> Result<Self> {
+        let dense = linear(config.hidden_size, config.hidden_size, vb.pp("dense"))?;
+        let layer_norm = layer_norm(
+            config.hidden_size,
+            config.layer_norm_eps,
+            vb.pp("LayerNorm"),
+        )?;
+        let dropout = Dropout::new(config.hidden_dropout_prob);
+        Ok(Self {
+            dense,
+            layer_norm,
+            dropout,
+            span: tracing::span!(tracing::Level::TRACE, "self-out"),
+        })
+    }
+
+    fn forward(&self, hidden_states: &Tensor, input_tensor: &Tensor) -> Result<Tensor> {
+        let _enter = self.span.enter();
+        let hidden_states = self.dense.forward(hidden_states)?;
+        let hidden_states = self.dropout.forward(&hidden_states)?;
+        self.layer_norm.forward(&(hidden_states + input_tensor)?)
+    }
+}
+
+// https://github.com/huggingface/transformers/blob/6eedfa6dd15dc1e22a55ae036f681914e5a0d9a1/src/transformers/models/bert/modeling_bert.py#L392
+#[derive(Clone)]
+struct BertAttention {
+    self_attention: BertSelfAttention,
+    self_output: BertSelfOutput,
+    span: tracing::Span,
+}
+
+impl BertAttention {
+    fn load(vb: VarBuilder, config: &Config) -> Result<Self> {
+        let self_attention = BertSelfAttention::load(vb.pp("self"), config)?;
+        let self_output = BertSelfOutput::load(vb.pp("output"), config)?;
+        Ok(Self {
+            self_attention,
+            self_output,
+            span: tracing::span!(tracing::Level::TRACE, "attn"),
+        })
+    }
+
+    fn forward(&self, hidden_states: &Tensor, attention_mask: &Tensor) -> Result<Tensor> {
+        let _enter = self.span.enter();
+        let self_outputs = self.self_attention.forward(hidden_states, attention_mask)?;
+        let attention_output = self.self_output.forward(&self_outputs, hidden_states)?;
+        Ok(attention_output)
+    }
+}
+
+// https://github.com/huggingface/transformers/blob/6eedfa6dd15dc1e22a55ae036f681914e5a0d9a1/src/transformers/models/bert/modeling_bert.py#L441
+#[derive(Clone)]
+struct BertIntermediate {
+    dense: Linear,
+    intermediate_act: HiddenActLayer,
+    span: tracing::Span,
+}
+
+impl BertIntermediate {
+    fn load(vb: VarBuilder, config: &Config) -> Result<Self> {
+        let dense = linear(config.hidden_size, config.intermediate_si
 ```
 
 
@@ -1485,11 +1410,11 @@ impl DecideModel {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3466** (2026-11-23): **search: size:0 aggs under a numeric term filter take the brute corpus path (429 on an index with overwrites)**
-  *Symptoms*: ## What happens  A `size:0` aggregation whose query is a `term` on a numeric field still takes the brute `_source` corpus path. On an index with overwrite history the corpus estimate is over the 512 MB query cap, so it returns 429 at `aggregation corpus materialisation`. Below the cap it is just slow.  Measured during #3444 (200k live docs, 100k overwritten, ~1 KB text body): 1.2-2.4 s and +842-851 MB RSS per query on the brute path, or 429.  ```json {"size": 0,  "query": {"term": {"g": 1}},  "aggs": {"a": {"terms": {"field": "cat"}}}} ```  The same aggregation with a keyword `term` or a numeric `range` filter is served from doc values in tens of ms.  ## Root cause  `query_node_to_agg_filter` (engine/crates/xerj-engine/src/index.rs) only turns a `term` with a **string** value into the agg filter. A numeric `term` value returns `None`, so `try_fast_aggs` is never tried and the request falls to the brute corpus. `compile_pred` in fast_aggs.rs also bails on a numeric `term`.  ## Fix direction  On a numeric doc-values column, `term: N` is the same row set as `range: {gte: N, lte: N}`. That is already how `seg_term_positions` counts a numeric term (index.rs). The `_source` comparator `json_scalar_equal` compares numbers by value and compares integers exactly, so the rewrite is limited to |N| < 2^53, where f64 is exact. A segment whose column for the field is not numeric still bails, the same as for any numeric range.  Acceptance: peak RSS and latency before/after on the 200k/100k 
+- **Issue #3640** (2026-11-29): **keyword normalizer residuals after #3565: fields/docvalue_fields/sort values, query_string terms, nested template paths**
+  *Symptoms*: Left out of #3565 (#3529) and listed in its body:  1. `fields` / `docvalue_fields` output and sort values can show the original value. ES shows the normalized one. 2. Terms in `query_string` and `simple_query_string` on a normalized keyword are not normalized. 3. Dynamic templates are applied only when a new top-level string maps to a normalized keyword. Object leaves, other mappings and `path_match` on nested paths are not applied. 4. Race: if a flush is draining the first document a template maps at the moment the schema gains the field, that segment can be written unnormalized. 5. Cost: `resolve_keyword_query` rebuilds `KeywordNormalizers::from_schema` on every query. It could be cached with the schema version.  Expected: ES answers for 1-3, before and after `_flush`, with YAML cases beside `search/640_keyword_normalizer.yml`; 4 closed by building the normalizers under the same lock as the drain.
 
-- **Issue #3448** (2026-11-23): **Flaky tests: "no free port triple" in brain_cli / node_lifecycle / shutdown_signals under load**
-  *Symptoms*: \`xerj-server\` tests \`brain_cli\`, \`node_lifecycle\`, \`shutdown_signals\` and \`ask_folder_cli\` each carry their own \`free_port_triple()\`. At load 40 they panic \`no free port triple\` (4 failures in round 9: brain_cli 2 + node_lifecycle 2).  Root cause: each helper takes a base from \`bind(:0)\` and probes \`base+1\` and \`base+2\`. Linux gives \`bind(:0)\` ports of one parity and \`connect()\` the other. When the host makes lots of short loopback connections, which parallel test suites do, the \`connect()\` half of the ephemeral range fills with client sockets and TIME_WAIT. Then \`base+1\` is nearly always taken, and all 64 or 200 tries fail. The window between release and the child's bind is exposed to the same thing.  Repro (de56838e9): 8 threads making short loopback connections (TIME_WAIT 14-28k, all on the connect parity), 30 runs, 6 parallel: node_lifecycle **30/30**, brain_cli **30/30**, shutdown_signals **30/30** failed with \`no free port triple\`.
+- **Issue #3496** (2026-11-23): **cluster_metadata_replicates: election/backfill wall-clock waits still fail at load ~150 (after #3494)**
+  *Symptoms*: Residual of #3489 after PR #3494. That PR moves the metadata waits in `engine/crates/xerj-api/tests/cluster_metadata_replicates.rs` onto the raft applied index. At 12 runs at a time and load 53 -> 154, the whole file still failed 18 of 120 runs, all on wall-clock waits the applied index does not cover:  | wait | deadline | failures | |---|---|---| | `wait_leader` ("timed out waiting for one raft leader") | 10 s | 10 | | `wait_replica_title` (late member backfill) | 10 s | 9 | | `wait_refilled` (restarted replica refill) | 15 s | 5 | | async `_update_by_query` task poll (`update_by_query_from_a_non_owner_…`) | 5 s | 5 |  At 10 runs at a time (load 96 -> 117) the file passed 80 of 80.  Elections run on wall-clock timers, and backfill and refill run as async tasks off the raft step, so neither has a raft index to wait on. A deterministic fix needs an observable completion signal for each of them, for example a backfill or refill generation counter on the engine or handle that a test can wait on. Bumping these deadlines would only be a timeout bump. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1506,552 +1431,109 @@ impl DecideModel {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a8dfd181` (2026-11-23)
-**Commit Message**: governor: run the pressure purge off the memory sampler thread (Refs #2427)
+### Incident Patch 1: `d9cc5cb7` (2026-12-11)
+**Commit Message**: release(rc.106): the #3925 no-model-load fix in the notes; exact refusal log line; 199 PRs; main 6abd8ee2 at the cut
 
-Motivation
-#3408 made the resource sampler purge freed jemalloc pages itself once RSS
-reaches 80% of the watermark, at most every 250 ms. The purge ran inline on
-the sampler thread (Thread A), the thread that refreshes the RSS figure the
-parent breaker compares against every 100 ms. Earlier rounds measured the
-purge at p50 62.7 ms / p99 231.7 ms but not what it costs or what it delays.
+- Fixed (top of the rc.106 section): PR #3925.
+  - In the candidate, every explicit `PUT /<index>` and `PUT
+    /<index>/_mapping` loaded MiniLM under the default `auto` (download on
+    first use, load, 32-passage probe); now only a `semantic_text` field
+    that names an embedder resolves the server embedder for the warning.
+  - A `dense_vector`-only index loaded it at creation and at every open,
+    including startup; it gets the lexical embedder again, as on rc.105,
+    and its first `semantic_text` field gets what `auto` resolves to.
+  - `xerj index` into a plain index no longer resolves the identity.
+  - Measured on aarch64, one fresh offline node per request: before, each
+    of those requests attempted the load; now none does, and the
+    `semantic_text` creates, a template that adds one and a `_mapping`
+    that adds one still do. Plain `PUT` with the model cached: 7.38 s on
+    the respin-2 build, 0.21-0.23 s now.
+- Upgrade notes, the neural-model note: a create or mapping without a
+  `semantic_text` field, a `dense_vector`-only index (created, or opened a
 
-Root cause (measured; main d36c4af6b plus a local timing patch, not
-committed: epoch / purge time per call, dirty+muzzy bytes per arena from
-jemalloc stats, sampler tick gaps >= 150 ms, madvise traced with bpftrace)
-- Duration follows bytes handed back. 651 calls over 5 runs: 16-64 MiB p50
-  6.6 ms, 128-256 MiB 30.9 ms, 256-512 MiB 68.6 ms, 512-1024 MiB 114.4 ms;
-  slope 199 ms/GiB, Pearson 0.76.
-- About 73% of purge time is the kernel: over one 120 s window the sampler's
-  40 purges took 3.70 s, of which 2.69 s was madvise(MADV_DONTNEED) in 93,781
-  calls (14.2 GiB, average 155 KiB, median extent 16-32 KiB).
-- The stats epoch is 5.5% (p50 2.5 ms). Calls with nothing to free: 36 of
-  651, all in one run, ~1.9 ms each. 75 of
-
-**File**: `engine/crates/xerj-engine/src/engine.rs` (modified, +102/-1)
+**File**: `CHANGELOG.md` (modified, +39/-7)
 ```diff
-@@ -81,6 +81,56 @@ fn pressure_purge_due(
-     due
- }
+@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ <!-- notes-exempt: #3194 (FACTS_API.md wording) #3685 #3698 #3707 (README and ROADMAP translations) - docs only -->
+ <!-- notes-exempt: #3667 #3668 (test-only: deterministic lib tests, agg memory-budget tests) #3879 #3880 (rustfmt, clippy and a racy pdf timeout test; no behaviour change) #3659 (benchmark harness, no binary change) -->
  
-+/// Runs the sampler's pressure purge on a thread of its own (#2427).
-+///
-+/// A purge hands every freed allocator page back to the kernel, and the
-+/// call takes about as long as the bytes it returns, roughly 125-200 ms per
-+/// GiB: about three quarters of it is `madvise(MADV_DONTNEED)` over many
-+/// small extents (median 16-32 KiB, ~2,300 calls per purge), and the stats
-+/// epoch is ~5%. Skipping calls with nothing to free would save little:
-+/// such a call costs ~2 ms. Run on the sampler thread, each call held back
-+/// the next RSS sample, so the breaker read an RSS figure up to 389 ms old
-+/// (1,722 ms once) during exactly the bursts the purge is there for. The
-+/// sampler now only asks. The channel is a rendezvous channel, so a
-+/// request lands only when the worker is idle; one that arrives mid-purge
-+/// is dropped and the next due tick asks again. Same
-+/// shape as ClickHouse's `MemoryWorker`, whose RSS thread flags a separate
-+/// purge thread (`src/Common/MemoryWorker.cpp:924-962`, `:1154-1230`,
-+/// Apache-2.0), written fresh here. Without a worker (the spawn failed)
-+/// the purge runs inline, as before.
-+struct PressurePurgeWorker {
-+    purge: Arc<dyn Fn() + Send + Sync + 'static>,
-+    tx: Option<std::sync::mpsc::SyncSender<()>>,
-+}
-+
-+impl PressurePurgeWorker {
-+    fn spawn(purge: Arc<dyn Fn() + Send + Sync + 'static>) -> Self {
-+        let (tx, rx) = std::sync::mpsc::sync_channel::<()>(0);
-+        let worker = Arc::clone(&purge);
-+        let running = spawn_governor_thread("xerj-mem-purge", move || {
-+            while let Ok(()) = rx.recv() {
-+                worker();
-+            }
-+        });
-+        Self {
-+            purge,
-+            tx: running.then_some(tx),
-+        }
-+    }
-+
-+    /// Ask for a purge without waiting for it. Returns whether one was
-+    /// started: `false` means the worker is still on the previous one.
-+    fn request(&self) -> bool {
-+        match &self.tx {
-+            Some(tx) => tx.try_send(()).is_ok(),
-+            None => {
-+                (self.purge)();
-+                true
-+            }
-+        }
-+    }
-+}
-+
- /// Whether this sampler tick should ask the drain worker to run on the fixed
- /// window (#948, #2238).
- ///
-@@ -355,6 +405,56 @@ mod pressure_cache_release_gate_tests {
-         assert!(!pressure_purge_due(u64::MAX, 0, &mut never, t0));
-     }
- 
-+    /// #2427: asking for a pressure purge never waits for it. A purge that
-+    /// is still running drops the next request instead of queueing it, and
-+    /// the worker takes requests again once it is done.
-+    #[test]
-+    fn a_pressure_purge_request_does_not_wait_for_the_purge() {
-+        use super::PressurePurgeWorker;
-+        use std::sync::atomic::{AtomicUsize, Ordering};
-+        use std::sync::Arc;
-+        let runs = Arc::new(AtomicUsize::new(0));
-+        let (started_tx, started_rx) = std::sync::mpsc::channel::<()>();
-+        let (release_tx, release_rx) = std::sync::mpsc::channel::<()>();
-+        let started_tx = std::sync::Mutex::new(started_tx);
-+        let release_rx = std::sync::Mutex::new(release_rx);
-+        let counted = Arc::clone(&runs);
-+        let worker = PressurePurgeWorker::spawn(Arc::new(move || {
-+            started_tx.lock().unwrap().send(()).unwrap();
-+            release_rx.lock().unwrap().recv().unwrap();
-+            counted.fetch_add(1, Ordering::SeqCst);
-+        }));
-+        let wait_until = |what: &str, mut f: Box<dyn FnMut() -> bool + '_>| {
-+            let by = Instant::now() + Duration::from_secs(10);
-+            while !f() {
-+                assert!(Instant::now() < by, "{what}");
-+                std::thread::sleep(Duration::from_millis(1));
-+            }
-+        };
-+        wait_until("the worker never went idle", Box::new(|| worker.request()));
-+        started_rx
-+            .recv_timeout(Duration::from_secs(10))
-+            .expect("the purge must start on the worker");
-+        let t = Instant::now();
-+        assert!(!worker.request(), "a busy worker must drop the request");
-+        assert!(
-+            t.elapsed() < Duration::from_secs(1),
-+            "a request must not block"
-+        );
-+        assert_eq!(runs.load(Ordering::SeqCst), 0);
-+        release_tx.send(()).unwrap();
-+        wait_until(
-+            "the worker never took a request again",
-+            Box::new(|| worker.request()),
-+        );
-+        started_rx.recv_timeout(Duration::from_secs(10)).unwrap();
-+        release_tx.send(()).unwrap();
-+        wait_until(
-+            "the second purge never finished",
-+            Box::new(|| runs.load(Ordering::SeqCst) == 2),
-+        );
-+    }
-+
-     #[test]
-     fn a_zero_interval_releases_on_every_tick() {
-         let mut gate = PressureCacheReleaseGate::new(Duration::ZERO);
-@@ -5108,6 +5208,7 @@ impl Engine {
-                 crate::governor::MemoryDrainSchedule::new(MEMORY_DRAIN_MIN_INTERVAL);
-             let mut last_memtable_drain_
-```
-
----
-
-### Incident Patch 2: `618cc874` (2026-11-23)
-**Commit Message**: fix(search,test): stored scan keeps a segment's best matches; three load flakes made deterministic
-
-Three tests failed now and then on the loaded shared box. Each one is
-fixed at its cause; no timeout was raised and nothing is #[ignore]d.
-
-1. term_on_multi_valued_keyword_matches_the_scan (#3465): a real ranking bug
-
-The stored-doc scan keeps the FIRST materialisation_limit matches of each
-segment; the cross-segment trim then keeps the best from+size. With the
-count not authoritative, a full collector did `continue`: it counted the
-match and dropped it unscored. The call site justified that with "a
-segment's first cap matches are its own cap best", which holds only when
-every match scores the same. score_query_against_doc scores `term` and
-`match` by the query's token count across ALL array elements
-(match_term_frequency), so ["Install guide", "Install"] beats ["Install"].
-With size 5 a merged segment whose first five "Install" matches include a
-one-element doc (d0006) dropped the two-element d0016 behind it. Whether a
-merge had produced such a segment depended on background merge timing,
-hence the flake.
-
-Fix: when the scan score can differ between matches (scan_scores_tied is
-fals
-
-**File**: `engine/crates/xerj-api/tests/cluster_metadata_replicates.rs` (modified, +169/-29)
-```diff
-@@ -93,36 +93,103 @@ async fn send(app: &Router, req: Request<Body>) -> (StatusCode, Value) {
-     (status, body)
- }
- 
-+/// The `ProposeError` reasons that mean "raft did not acknowledge this
-+/// change; nothing was reported applied" (`xerj_cluster::propose`). Shutdown
-+/// is left out: these tests stop members on purpose.
-+const RAFT_NOT_ACKNOWLEDGED: [&str; 3] = [
-+    "no elected raft leader",
-+    "timed out waiting for the metadata change to commit on a majority",
-+    "raft leadership changed before the metadata write committed",
-+];
-+
-+fn raft_not_acknowledged(status: StatusCode, body: &Value) -> bool {
-+    status == StatusCode::SERVICE_UNAVAILABLE && {
-+        let text = body.to_string();
-+        RAFT_NOT_ACKNOWLEDGED
-+            .iter()
-+            .any(|reason| text.contains(reason))
-+    }
-+}
-+
-+/// Upper bound on raft-unacknowledged answers before a write gives up. A
-+/// hang guard, not a timing budget: the loop ends when the answer changes.
-+const RAFT_RETRY_GUARD: u32 = 500;
-+
-+/// Send a write; while the answer is a raft-unacknowledged 503, send it again.
-+///
-+/// #3469: raft elections run on wall-clock timers (150-300 ms election
-+/// timeout, 50 ms heartbeat), so on a loaded box a starved runner loses or
-+/// never settles leadership, and a metadata change (an index create, or the
-+/// in-sync change a replicated write proposes) answers 503 "not
-+/// acknowledged". These tests are about what happens once a change commits,
-+/// not about elections, so they wait for the commit the way a client does:
-+/// send again until raft answers. The wait ends on that answer, not on a
-+/// sleep. A change whose unacknowledged attempt committed after all answers
-+/// the retry with "already done" (`resource_already_exists_exception` for a
-+/// create, 404 for a delete); that is the change succeeding, so it is
-+/// returned as 200.
-+async fn send_write(app: &Router, make: impl Fn() -> Request<Body>) -> (StatusCode, Value) {
-+    let is_delete = make().method() == axum::http::Method::DELETE;
-+    let mut unacknowledged = 0u32;
-+    loop {
-+        let (status, body) = send(app, make()).await;
-+        if raft_not_acknowledged(status, &body) {
-+            unacknowledged += 1;
-+            assert!(
-+                unacknowledged < RAFT_RETRY_GUARD,
-+                "raft never acknowledged the write: {status} {body}"
-+            );
-+            tokio::time::sleep(Duration::from_millis(20)).await;
-+            continue;
-+        }
-+        let already_done = if is_delete {
-+            status == StatusCode::NOT_FOUND
-+        } else {
-+            body.pointer("/error/type").and_then(Value::as_str)
-+                == Some("resource_already_exists_exception")
-+        };
-+        if unacknowledged > 0 && already_done {
-+            return (StatusCode::OK, body);
-+        }
-+        return (status, body);
-+    }
-+}
-+
-+fn json_request(method: &str, path: &str, content_type: &str, body: &str) -> Request<Body> {
-+    Request::builder()
-+        .method(method)
-+        .uri(path)
-+        .header("content-type", content_type)
-+        .body(Body::from(body.to_string()))
-+        .expect("request")
-+}
-+
- async fn put_json(app: &Router, path: &str, body: Value) -> (StatusCode, Value) {
-+    let body = body.to_string();
-+    send_write(app, || json_request("PUT", path, "application/json", &body)).await
-+}
-+
-+/// One PUT, no retry: for asserting the raft-unavailable answer itself.
-+async fn put_json_once(app: &Router, path: &str, body: Value) -> (StatusCode, Value) {
-     send(
-         app,
--        Request::put(path)
--            .header("content-type", "application/json")
--            .body(Body::from(body.to_string()))
--            .expect("request"),
-+        json_request("PUT", path, "application/json", &body.to_string()),
-     )
-     .await
- }
- 
- async fn post_json(app: &Router, path: &str, body: Value) -> (StatusCode, Value) {
--    send(
--        app,
--        Request::post(path)
--            .header("content-type", "application/json")
--            .body(Body::from(body.to_string()))
--            .expect("request"),
--    )
-+    let body = body.to_string();
-+    send_write(app, || {
-+        json_request("POST", path, "application/json", &body)
-+    })
-     .await
- }
- 
- async fn post_ndjson(app: &Router, path: &str, body: &str) -> (StatusCode, Value) {
--    send(
--        app,
--        Request::post(path)
--            .header("content-type", "application/x-ndjson")
--            .body(Body::from(body.to_string()))
--            .expect("request"),
--    )
-+    send_write(app, || {
-+        json_request("POST", path, "application/x-ndjson", body)
-+    })
-     .await
- }
- 
-@@ -135,10 +202,9 @@ async fn get(app: &Router, path: &str) -> (StatusCode, Value) {
- }
- 
- async fn delete(app: &Router, path: &str) -> (StatusCode, Value) {
--    send(
--        app,
--        Request::delete(path).body(Body::empty()).expect("request"),
--    )
-+    send_write(app, || {
-+        Request::delete(path).body(Body::empty()).ex
-```
-
-**File**: `engine/crates/xerj-autoindex/src/xc.rs` (modified, +14/-3)
-```diff
-@@ -7178,7 +7178,18 @@ precedence = ["a", "b"]
-             r#"{"corpus":"other","indexed_at":"2026-01-02T03:04:05Z","prefix":"xc-other"}"#,
-         )
-         .unwrap();
--        let before = server.requests().len();
-+        // Count catalog reads only (#3468). Each call also opens a bare TCP
-+        // connection first (`localnode::ensure_for_cli` asks whether the port
-+        // accepts), and the stand-in records it as an empty request whenever
-+        // its accept loop gets to it — before or after this call returns.
-+        let catalog_reads = || {
-+            server
-+                .requests()
-+                .iter()
-+                .filter(|req| req.contains("autoindex-catalog"))
-+                .count()
-+        };
-+        assert_eq!(catalog_reads(), 1, "the empty ledger read the catalog once");
-         let done = code_cli_outcome(&[
-             "proj".into(),
-             "how does it flush".into(),
-@@ -7196,8 +7207,8 @@ precedence = ["a", "b"]
-         );
-         assert!(!out.text.contains("autoindex catalog"), "{}", out.text);
-         assert_eq!(
--            server.requests().len(),
--            before,
-+            catalog_reads(),
-+            1,
-             "a non-empty ledger must not probe the catalog"
-         );
-         drop(_hold);
-```
-
-**File**: `engine/crates/xerj-engine/src/index.rs` (modified, +137/-1)
-```diff
-@@ -27070,6 +27070,12 @@ impl Index {
-             score
-         };
-         let score_doc: &(dyn Fn(&Value, &str) -> f32 + Send + Sync) = &score_doc;
-+        // #3465: whether `score_doc` gives every match the same score. Only
-+        // then may a full stored-scan collector keep a segment's first
-+        // matches; otherwise it keeps the segment's best by score.
-+        let scan_scores_tied: bool = ids_only
-+            || (peeled_fs.is_none()
-+                && (leaf_base_const.is_some() || scan_score_is_constant(query)));
- 
-         // Helper: admit a hit into the bounded `all_hits` collector.
-         //
-@@ -30541,6 +30547,7 @@ impl Index {
-                             &mut dbg_walked,
-                             &mut dbg_admitted,
-                             score_doc,
-+                            scan_scores_tied,
-                             &dmq_schema,
-                         );
-                         dbg_scan_ms += t_scan.elapsed().as_millis() as u64;
-@@ -30590,6 +30597,7 @@ impl Index {
-                                     Some(search_deadline),
-                                     &mut deadline_exceeded,
-                                     score_doc,
-+                                    scan_scores_tied,
-                                     &dmq_schema,
-                                 );
-                             }
-@@ -30613,6 +30621,7 @@ impl Index {
-                                     &mut dbg_walked,
-                                     &mut dbg_admitted,
-                                     score_doc,
-+                                    scan_scores_tied,
-                                     &dmq_schema,
-                                 );
-                             }
-@@ -30760,6 +30769,7 @@ impl Index {
-                                     &mut dbg_walked,
-                                     &mut dbg_admitted,
-                                     score_doc,
-+                                    scan_scores_tied,
-                                     &dmq_schema,
-                                 );
-                                 dbg_scan_ms += t_scan.elapsed().as_millis() as u64;
-@@ -39420,8 +39430,12 @@ impl Index {
-         // Per-doc scorer from `search_inner` (`score_doc`): single-applies
-         // any peeled function_score and resolves `_id` for ids clauses.
-         scorer: &(dyn Fn(&Value, &str) -> f32 + Send + Sync),
-+        // #3465: see `scan_stored_section_into`.
-+        scores_tied: bool,
-         schema: &Schema,
-     ) {
-+        // One call hydrates one segment: hits from `segment_floor` on are its own.
-+        let segment_floor = all_hits.len();
-         // LOSS_BATTLE_PLAN B7 (completed): the positions arrive PRE-SORTED
-         // ascending from the cached `PrefilterSet` — zero per-query set
-         // collection, selection, or sorting.  With an authoritative count
-@@ -39500,6 +39514,29 @@ impl Index {
-                 if count_authoritative {
-                     break;
-                 }
-+                // #3465: a match that outscores one of this segment's hits
-+                // takes its slot (see `scan_stored_section_into`).
-+                if !scores_tied && !ids_only && !seen_ids.contains(id_ref) {
-+                    let source_ref = doc.get("_source").unwrap_or(&doc);
-+                    let score = scorer(source_ref, id_ref);
-+                    if let Some(at) = stored_scan_displaced_slot(&all_hits[segment_floor..], score)
-+                    {
-+                        let id = id_ref.to_string();
-+                        seen_ids.insert(id.clone());
-+                        all_hits[segment_floor + at] = Hit {
-+                            id,
-+                            score,
-+                            source: source_ref.clone(),
-+                            seq_no: hit_seq_no,
-+                            version: hit_version,
-+                            sort: Vec::new(),
-+                            explain: None,
-+                            highlight: None,
-+                            matched_queries: Vec::new(),
-+                            passage: None,
-+                        };
-+                    }
-+                }
-                 continue;
-             }
-             let id: String = id_ref.to_string();
-@@ -39832,11 +39869,17 @@ impl Index {
-         // Per-doc scorer from `search_inner` (`score_doc`): single-applies
-         // any peeled function_score and resolves `_id` for ids clauses.
-         scorer: &(dyn Fn(&Value, &str) -> f32 + Send + Sync),
-+        // #3465: every match scores the same (`scan_scores_tied` in
-+        // `search_inner`). When false, a full collector keeps this segment's
-+        // best hits by score instead of its first ones.
-+        scores_tied: bool,
-         schema: &Schema,
-     ) {
-         // #3285: this walk is synchronous, so the scoped analyzer covers
-         // every `doc_matches_query_typed` below.
-         let _phrase_analyzer = ScanPhraseAnalyzer::enter(self.sca
-```
-
----
-
-### Incident Patch 3: `0abdca1a` (2026-11-23)
-**Commit Message**: test(autoindex): count catalog reads, not every request, in the empty-ledger prefix test (#3468)
-
-xerj_code_on_an_empty_ledger_names_catalog_prefixes asserted that a call
-with a non-empty ledger leaves the stand-in node's recorded request count
-unchanged. The count includes the bare TCP connection that
-localnode::ensure_for_cli opens to probe the node, which the stand-in's
-accept loop records as an empty request.
-
-On the first call the probe is recorded before the catalog POST is
-answered, so it is already in the count. On the second call nothing
-follows the probe, so whether it is recorded before server.requests()
-runs depends on thread scheduling. Under CPU contention it is, and the
-count goes from 2 to 3 although no catalog read happened.
-
-Count only the requests that name autoindex-catalog: one after the
-empty-ledger call, still one after the non-empty-ledger call. That is
-what the assertion message says it checks.
-
-Evidence (Windows, test binary pinned to 2 CPUs, 20 at a time, 60 runs):
-before, 2 passed and 58 failed with "left: 3" at the old
-xc.rs:7198; after, 60 passed.
-
-Signed-off-by: Raghuvar Karthik Durga <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +11/-0)
-```diff
-@@ -86,6 +86,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+-**rc.106: 198 merged pull requests since rc.105, 49 of them product
++**rc.106: 199 merged pull requests since rc.105, 50 of them product
+ changes.** The rest are agent field reports, CLA signatures, translations
+ and test or lint fixes. The theme of the release is the coding agent that
+ has grep already: `xerj init` now writes where Claude Code reads, `xerj
+@@ -114,7 +114,10 @@ serves `/_facts`.
+   `semantic_text` field downloads MiniLM (~90 MB, once, from the Hugging
+   Face Hub) and loads it; the `PUT` of that index waits for the download,
+   the load and a 32-passage ingest probe (42-79 s on a loaded 128-core
+-  gate host). Without network it falls back to lexical for that process
++  gate host). A create or mapping update without a `semantic_text` field,
++  an index with only `dense_vector` fields (created, or opened at startup)
++  and `xerj index` into an index without a semantic field load nothing (PR
++  #3925). Without network it falls back to lexical for that process
+   with a logged warning: 0.7 s when the connection is refused, about 31 s
+   when packets are dropped. The loaded model adds about 151 MB of RSS and
+   one embed worker thread per core. Indexes that already hold vectors keep
+@@ -132,9 +135,12 @@ serves `/_facts`.
+   rc.106 started with `XERJ_AUTO_NEURAL=0` or `--embed-mode lexical`, do
+   not open it: the log has `failed to open index ... holds vectors
+   produced by embedding backend "neural" but this server resolves
+-  embedding.mode="auto" to backend "lexical"`, and requests to that index
+-  answer 503. Nothing is deleted: rc.106 with the default opens it
+-  again. Indexes without a semantic field, and semantic indexes built
++  embedding.mode="auto" to backend "lexical"` on rc.105 and under
++  `XERJ_AUTO_NEURAL=0`, and `embedding.mode="lexical"` in its place under
++  `--embed-mode lexical`, `embedding.mode = "lexical"` or
++  `XERJ_EMBED_MODE=lexical`. Requests to that index answer 503. Nothing is
++  deleted: rc.106 with the default opens it again. Indexes without a
++  semantic field, and semantic indexes built
+   lexical (by rc.105, or by rc.106 under the opt-out), open on both
+   versions. rc.105 started with `--embed-mode neural` opens the neural index
+   but then refuses the lexical ones, so no rc.105 setting opens a data
+@@ -256,7 +262,7 @@ serves `/_facts`.
+   bucket on the epoch grid (#3345).
+ - **Data directories, provenance and the opt-in model flag are as in
+   rc.101-rc.105.** The rc.106 binaries are built from the same private tree
+-  as rc.101-rc.105: public `main` at this cut (`57b086cc` plus this release
++  as rc.101-rc.105: public `main` at this cut (`6abd8ee2` plus this release
+   commit) plus the XERJ-Query engine lanes plus the **Proprietary** model
+   crates `xerj-infer`, `xerj-serve` and `xerj-exec`, now with the Query-1.5
+   model kind. They keep the rc.101 storage defaults (ZPS4 postings,
+@@ -559,7 +565,10 @@ serves `/_facts`.
+   downloads (~90 MB, once), when the first semantic index needs it, not at
+   startup, so a node that never builds a semantic index never fetches it (a
+   bare `GET /v1/embedding/identity`, which answers what a new index gets and
+-  which `xerj autoindex` reads before a semantic run, also loads it). It runs
++  which `xerj autoindex` reads before a semantic run, also loads it). A
++  create or mapping update without a `semantic_text` field loads nothing,
++  and an index with only `dense_vector` fields keeps the lexical embedder,
++  as on rc.105 (PR #3925). It runs
+   on the CPU in f32 in the Linux and Windows release binaries; a Mac build runs
+   it on Metal (below), or on the CPU in f16 when Metal is refused. Nothing that already
+   has vectors changes: an index keeps the backend recorded in its
+@@ -734,6 +743,29 @@ serves `/_facts`.
  
  ### Fixed
  
-+- **`xerj_code_on_an_empty_ledger_names_catalog_prefixes` no longer counts the
-+  node probe as a catalog read
-+  ([#3468](https://github.com/xerj-org/xerj/issues/3468)).** Each `xerj code`
-+  call first probes the node with a bare TCP connection, and the test's
-+  stand-in server records that connection as an empty request. The test
-+  compared the total request count, so under CPU contention the second call's
-+  probe landed before the count and failed it (55 of 60 runs pinned to two
-+  CPUs). It now counts only requests that name `autoindex-catalog`: one after
-+  the empty-ledger call, still one after the non-empty-ledger call. Test-only
-+  change.
-+
- - **Native `q` and `multi_match` on `*` find documents again (#3413).**
-   `multi_match` with `fields: ["*"]`, which is what the native search `q`
-   parameter sends, matched nothing, so every `q` search returned 0 hits. A
-```
-
-**File**: `engine/crates/xerj-autoindex/src/xc.rs` (modified, +17/-3)
-```diff
-@@ -7136,6 +7136,16 @@ precedence = ["a", "b"]
-     #[test]
-     fn xerj_code_on_an_empty_ledger_names_catalog_prefixes() {
-         let server = JsonServer::start(|_| (200, catalog_hits(&["proj"])));
-+        // `localnode::ensure_for_cli` opens a bare TCP connection to probe the
-+        // node; the stand-in records it as an empty request, so only requests
-+        // that name the catalog count as catalog reads.
-+        let catalog_reads = || {
-+            server
-+                .requests()
-+                .iter()
-+                .filter(|req| req.contains("autoindex-catalog"))
-+                .count()
-+        };
-         let home = tempfile::tempdir().unwrap();
-         let _hold = code_home(home.path());
-         let done = code_cli_outcome(&[
-@@ -7178,7 +7188,11 @@ precedence = ["a", "b"]
-             r#"{"corpus":"other","indexed_at":"2026-01-02T03:04:05Z","prefix":"xc-other"}"#,
-         )
-         .unwrap();
--        let before = server.requests().len();
-+        assert_eq!(
-+            catalog_reads(),
-+            1,
-+            "an empty ledger must read the catalog once"
-+        );
-         let done = code_cli_outcome(&[
-             "proj".into(),
-             "how does it flush".into(),
-@@ -7196,8 +7210,8 @@ precedence = ["a", "b"]
-         );
-         assert!(!out.text.contains("autoindex catalog"), "{}", out.text);
-         assert_eq!(
--            server.requests().len(),
--            before,
-+            catalog_reads(),
-+            1,
-             "a non-empty ledger must not probe the catalog"
-         );
-         drop(_hold);
++- **An index or mapping without a `semantic_text` field no longer loads the neural model (rc.106 respin, PR #3925).**
++  In the rc.106 candidate, under the default `embedding.mode = "auto"`,
++  every explicit `PUT /<index>` (with no body, a keyword or text mapping or
++  settings only) and every `PUT /<index>/_mapping` loaded MiniLM before it
++  answered: the download on first use, the load and the 32-passage ingest
++  probe. The create resolved the server embedder on every request to
++  compare it with a `semantic_text` `inference_id`; it now does so only when
++  a `semantic_text` field names an embedder (`inference_id`, `model_id` or
++  `inference_endpoint`). An index with `dense_vector` fields and no
++  semantic field also loaded the model when it was created a
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3484** (closed): fix(engine): serve size:0 aggregations under a numeric term from doc values (#3466) (@drk-ram)
-- **PR #3483** (2026-11-23): hub: author-approved contribution candidates (14279 repos) (@xerj-team)
-- **PR #3482** (2026-11-23): perf(search): object sub-fields get their own FTS side-car (#3464) (@xerj-team)
-- **PR #3481** (2026-11-23): governor: run the pressure purge off the memory sampler thread (Refs #2427) (@xerj-team)
-- **PR #3479** (2026-11-23): fix(search,test): stored scan keeps a segment's best matches; three load flakes made deterministic (@xerj-team)
-- **PR #3478** (2026-11-23): perf(engine): read each segment once per columnar page, not once per hit (#3470) (@xerj-team)
+- **PR #3949** (2026-12-12): hub: author-approved contribution candidates (14606 repos) (@xerj-team)
+- **PR #3948** (2026-12-12): hub: author-approved contribution candidates (14607 repos) (@xerj-team)
+- **PR #3945** (2026-12-12): hub: author-approved contribution candidates (14607 repos) (@xerj-team)
+- **PR #3944** (2026-12-12): hub: author-approved contribution candidates (14607 repos) (@xerj-team)
+- **PR #3943** (2026-12-12): hub: author-approved contribution candidates (14607 repos) (@xerj-team)
+- **PR #3942** (2026-12-12): hub: author-approved contribution candidates (14607 repos) (@xerj-team)
 
 ---
 
@@ -2071,49 +1553,54 @@ Signed-off-by: Raghuvar Karthik Durga <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. governor: run the pressure purge off the memory sampler thread (Refs #2427)
+## X. release(rc.106): the #3925 no-model-load fix in the notes; exact refusal log lin
 
 **RULE**:
-When implementing operations in `engine/crates/xerj-engine/src/engine.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xerj-org/xerj. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xerj-org/xerj. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a8dfd181`: governor: run the pressure purge off the memory sampler thread (Refs #2427). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d9cc5cb7`: release(rc.106): the #3925 no-model-load fix in the notes; exact refusal log line; 199 PRs; main 6abd8ee2 at the cut. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `engine/crates/xerj-engine/src/engine.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// Runs the sampler's pressure purge on a thread of its own (#2427).
-///
-/// A purge hands every freed allocator page back to the kernel, and the
-/// call takes about as long as the bytes it returns, roughly 125-200 ms per
-/// GiB: about three quarters of it is `madvise(MADV_DONTNEED)` over many
-/// small extents (median 16-32 KiB, ~2,300 calls per purge), and the stats
-/// epoch is ~5%. Skipping calls with nothing to free would save little:
-/// such a call costs ~2 ms. Run on the sampler thread, each call held back
-/// the next RSS sample, so the breaker read an RSS figure up to 389 ms old
-/// (1,722 ms once) during exactly the bursts the purge is there for. The
-/// sampler now only asks. The channel is a rendezvous channel, so a
-/// request lands only when the worker is idle; one that arrives mid-purge
-/// is dropped and the next due tick asks again. Same
-/// shape as ClickHouse's `MemoryWorker`, whose RSS thread flags a separate
-/// purge thread (`src/Common/MemoryWorker.cpp:924-962`, `:1154-1230`,
-/// Apache-2.0), written fresh here. Without a worker (the spawn failed)
-/// the purge runs inline, as before.
-struct PressurePurgeWorker {
-    purge: Arc<dyn Fn() + Send + Sync + 's
+**rc.106: 199 merged pull requests since rc.105, 50 of them product
+  gate host). A create or mapping update without a `semantic_text` field,
+  an index with only `dense_vector` fields (created, or opened at startup)
+  and `xerj index` into an index without a semantic field load nothing (PR
+  #3925). Without network it falls back to lexical for that process
+  embedding.mode="auto" to backend "lexical"` on rc.105 and under
+  `XERJ_AUTO_NEURAL=0`, and `embedding.mode="lexical"` in its place under
+  `--embed-mode lexical`, `embedding.mode = "lexical"` or
+  `XERJ_EMBED_MODE=lexical`. Requests to that index answer 503. Nothing is
+  deleted: rc.106 with the default opens it again. Indexes without a
+  semantic field, and semantic indexes built
+  as rc.101-rc.105: public `main` at this cut (`6abd8ee2` plus this release
+  which `xerj autoindex` reads before a semantic run, also loads it). A
+  create or mapping update without a `semantic_text` field loads nothing,
+  and an index with only `dense_vector` fields keeps the lexical embedder,
+  as on rc.105 (PR #3925). It runs
+- **An index or mapping without a `semantic_text` field no longer loads the neural model (rc.106 respin, PR #3925).**
+  I
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+**rc.106: 198 merged pull requests since rc.105, 49 of them product
+  gate host). Without network it falls back to lexical for that process
+  embedding.mode="auto" to backend "lexical"`, and requests to that index
+  answer 503. Nothing is deleted: rc.106 with the default opens it
+  again. Indexes without a semantic field, and semantic indexes built
+  as rc.101-rc.105: public `main` at this cut (`57b086cc` plus this release
+  which `xerj autoindex` reads before a semantic run, also loads it). It runs
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a8dfd181` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d9cc5cb7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

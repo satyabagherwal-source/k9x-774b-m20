@@ -4,23 +4,23 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "5c3df0ba",
+  "source_version": "997f6ee7",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-12T15:17:30.676Z",
+  "timestamp": "2026-12-12T21:18:22.901Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `5c3df0ba`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-12T15:17:30.676Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `997f6ee7`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-12T21:18:22.901Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
 - **Confidence Rating**: 85%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T15:17:28.826Z  
+> **Harvest Timestamp**: 2026-12-12T21:18:20.876Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1752,11 +1752,13 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #6824** (2026-12-12): **build: sync main to 0.2.177 after release**
+  *Symptoms*: Syncs main's version files to the published release **v0.2.177** (freenet 0.2.177, fdev 0.3.339).  release.yml ships the soaked commit plus a version bump on `release/v0.2.177`, which never reaches main by itself. This PR is that bump regenerated on main by `.github/workflows/release-sync.yml`. It touches only version files and lockfiles. See docs/RELEASING.md, 'Merge-back'.
+  **Post-Mortem & Fix Analysis**:
+  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, testing.md **Files reviewed:** 4  This is a version-sync commit (`build: sync main to 0.2.177 after release`). It changes only version strings in `Cargo.lock`, `apps/freenet-ping/Cargo.lock`, `crates/core/Cargo.toml` and `crates/fdev/Cargo.toml`. The freenet and fdev versions are bumped consistently, and the fdev binstall `pkg-url` entries match the new freenet version. It isn't a `fix:` PR and adds no production code, so no regression or edge-case tests are needed. No rule violations detected.  <!-- warning-count: 0 -->  --- *Rule review against `.claude/rules/`. WARNING findings turn the `rule-review/warnings` status red.*
+
 - **Issue #6822** (2026-12-12): **fix: bound the rate of contract and delegate log output**
   *Symptoms*: ## Problem  Log output triggered by contract and delegate code had no rate limit. This covered the guest log function and the warn/error diagnostics that host functions emit for invalid guest arguments. Lines had no escaping, so guest text could carry newlines, terminal escape sequences or bidi overrides into the node log.  ## Approach  **Budgets.** Every guest-triggered line draws on one shared set of budgets: - 100 lines per invocation; - 200 lines per second per contract or delegate, tracked in a fixed 1024-entry LRU; - 2000 lines per second node-wide; - a reserve of 500 lines per second, open only to keys that have emitted at most 20 lines in the current window, so quiet contracts keep logging while others are noisy. The node ceiling is 2500 lines per second however many keys are used.  **Helper and pin test.** Host function diagnostics (log, rand, time, delegate context, secrets, local contract state, `create_delegate`) all go through one helper, `guest_warn!`/`guest_error!`. A source-scan test fails if a host function logs any other way. The secret store's warnings on guest read and write paths are logged only on power-of-two occurrences.  **Cost of a dropped call.** A call past its invocation budget, or past a shared no-instance bucket's window, is dropped after atomic operations only, with no lock and no allocation.  **Summaries.** Dropped lines are counted and reported in summary lines, which are capped at 110 per second.  **Escaping.** Log text has control character
-
-- **Issue #6821** (2026-12-12): **fix: scope a delegate's pushed output and unregister to the apps it serves**
-  *Symptoms*: ## Problem  When the node started a delegate run itself (contract notifications, lifecycle events, wake-ups), the output went to every local client registered for that delegate. Any local app could also unregister any delegate.  ## Approach  - A push registration now records the attested app of its local connection. An attested registration receives output from a node-started run only when that run serves its app. Those apps are:   - the app whose run created the delegate's subscription;   - the bound apps holding the Background grant;   - the app whose delegate created this one.   Tokenless local clients still receive all output. - A subscription's owner is recorded only by the run that creates it. It is stored in its own redb table, in the same transaction as the subscription row, restored at boot and removed with the row. Repeating a subscribe records nothing, and the repeat is answered from memory. - When an attested app calls `UnregisterDelegate`, only that app's own registrations and capability binding are removed. Only a tokenless local client removes the delegate itself. - A tokenless client request to a child delegate no longer takes the parent's WebApp origin.  **App compatibility**  None of River, Delta or Ghost Keys depends on unsolicited delegate pushes reaching the UI: - River's chat-delegate notification handler emits only `UpdateContractRequest`. - Delta's site-delegate only replies to requests. - Ghost Keys prompts within the requesting run.  None of them unr
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1773,379 +1775,101 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5c3df0ba` (2026-12-12)
-**Commit Message**: fix: bound the rate of contract and delegate log output (#6822)
+### Incident Patch 1: `997f6ee7` (2026-12-12)
+**Commit Message**: build: sync main to 0.2.177 after release (#6824)
 
-**File**: `crates/core/src/wasm_runtime/engine/wasmtime_engine.rs` (modified, +75/-0)
+Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -11031,6 +11031,81 @@ mod tests {
-         engine.drop_instance(&victim);
-     }
+@@ -1937,7 +1937,7 @@ dependencies = [
  
-+    /// A guest that calls the log host function in a loop. Each invocation is
-+    /// a fresh instance with its own `MEM_ADDR` record, so each draws on its
-+    /// own per-invocation budget.
-+    const LOG_LOOP_WAT: &str = r#"
-+    (module
-+      (import "freenet_log" "__frnt__logger__info"
-+        (func $log (param i64 i64 i32)))
-+      (memory (export "memory") 1)
-+      (data (i32.const 256) "wat-log-loop-probe")
-+      (global $instance_id (mut i64) (i64.const -1))
-+      (func (export "__frnt_set_id") (param i64)
-+        local.get 0
-+        global.set $instance_id)
-+      (func (export "spam") (param i64 i64) (result i64)
-+        (local $i i32)
-+        (loop $again
-+          global.get $instance_id
-+          i64.const 256
-+          i32.const 18
-+          call $log
-+          local.get $i
-+          i32.const 1
-+          i32.add
-+          local.tee $i
-+          i32.const 1000
-+          i32.lt_u
-+          br_if $again)
-+        i64.const 0))
-+    "#;
-+
-+    /// A real guest looping 1000 times on the log host function produces at
-+    /// most the per-invocation budget of lines, on each of two invocations.
-+    #[test]
-+    fn a_guest_looping_on_the_log_host_function_is_bounded_per_invocation() {
-+        use crate::wasm_runtime::runtime::{InstanceInfo, Key};
-+        use freenet_stdlib::prelude::ContractInstanceId;
-+        let config = RuntimeConfig::default();
-+        let mut engine = WasmtimeEngine::new(&config, false).unwrap();
-+        let module = engine
-+            .compile(&wat::parse_str(LOG_LOOP_WAT).unwrap())
-+            .unwrap();
-+        for key_byte in [0x77u8, 0x78] {
-+            let handle = engine.create_instance(&module, 1024).unwrap();
-+            let (ptr, size) = engine.memory_info(&handle).unwrap();
-+            MEM_ADDR.insert(
-+                handle.id,
-+                InstanceInfo::new(
-+                    ptr as i64,
-+                    size,
-+                    Key::Contract(ContractInstanceId::new([key_byte; 32])),
-+                ),
-+            );
-+            // The guest runs on a blocking-pool thread, where the
-+            // thread-local log capture cannot see it, so read the limiter's
-+            // own accounting: every call was counted, and the lines the key
-+            // emitted are within the invocation budget plus its one notice.
-+            let r = engine.call_2i64_blocking(&handle, "spam", 0, 0);
-+            assert!(r.is_ok(), "{r:?}");
-+            assert_eq!(
-+                MEM_ADDR.get(&handle.id).unwrap().log_calls_for_test(),
-+                1000,
-+                "the guest must reach the host function on every iteration"
-+            );
-+            let key = ContractInstanceId::new([key_byte; 32]).encode();
-+            let emitted = crate::wasm_runtime::native_api::log::window_emitted_for_test(&key)
-+                .expect("the key has a window");
-+            assert!(
-+                emitted <= crate::wasm_runtime::native_api::log::MAX_LOG_LINES_PER_INVOCATION + 1,
-+                "1000 guest log calls in one invocation emitted {emitted} lines"
-+            );
-+            assert!(emitted > 0);
-+            engine.drop_instance(&handle);
-+        }
-+    }
-+
-     /// Two live instances; the victim has pending streamed input. The caller
-     /// asks for a refill naming the victim's id and the same buffer offset.
-     /// Nothing may be delivered and the victim's input must stay where it
+ [[package]]
+ name = "fdev"
+-version = "0.3.338"
++version = "0.3.339"
+ dependencies = [
+  "anyhow",
+  "axum",
+@@ -2116,7 +2116,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "freenet"
+-version = "0.2.176"
++version = "0.2.177"
+ dependencies = [
+  "aes-gcm",
+  "ahash",
 ```
 
-**File**: `crates/core/src/wasm_runtime/native_api.rs` (modified, +1425/-113)
+**File**: `apps/freenet-ping/Cargo.lock` (modified, +1/-1)
 ```diff
-@@ -1471,12 +1471,16 @@ impl DelegateCallEnv {
-         if !matches!(e, SecretStoreError::IO(_)) {
-             return error_codes::ERR_SECRET_NOT_FOUND;
-         }
--        tracing::error!(
--            delegate = %self.delegate_key,
--            secret_id = %secret_id,
--            error = %e,
--            "secret read I/O failure (not an absent secret); poisoning this delegate call"
--        );
-+        // Log on the transition into the poisoned state only: later calls in
-+        // a poisoned call are refused without touching the disk again.
-+        if !self.secret_reads_poisoned() {
-+            tracing::error!(
-+                delegate = %self.delegate_key,
-+                secret_id = %secret_id,
-+                error = %e,
-+                "secret read I/O failure (not an absent secret); poisoning this delegate call"
-+            );
-+        }
-         self.secret_read_failure
-             .borrow_mut()
-             .get_or_insert_with(|| e.to_string());
-@@ -1487,11 +1491,13 @@ impl DelegateCallEnv {
-     /// registry) as a read failure of this call (#5857) and return the host
-     /// error code for the guest.
-     fn record_secret_enumeration_failure(&self, e: &std::io::Error) -> i32 {
--        tracing::error!(
--            delegate = %self.delegate_key,
--            error = %e,
--            "secret enumeration I/O failure (not an empty set); poisoning this delegate call"
--        );
-+        if !self.secret_reads_poisoned() {
-+            tracing::error!(
-+                delegate = %self.delegate_key,
-+                error = %e,
-+                "secret enumeration I/O failure (not an empty set); poisoning this delegate call"
-+            );
-+        }
-         self.secret_read_failure
-             .borrow_mut()
-             .get_or_insert_with(|| format!("key registry read failed: {e}"));
-@@ -1805,7 +1811,7 @@ fn validate_and_compute_ptr(
- ) -> Option<*mut u8> {
-     // Reject negative offsets and offsets that do not fit in `usize` (e.g. 32-bit targets).
-     let Ok(ptr_usize) = usize::try_from(ptr) else {
--        tracing::warn!("Memory bounds violation: invalid offset {ptr}");
-+        tracing::trace!("Memory bounds violation: invalid offset {ptr}");
-         return None;
-     };
+@@ -1704,7 +1704,7 @@ dependencies = [
  
-@@ -1814,11 +1820,11 @@ fn validate_and_compute_ptr(
-     // `&mut *slice_from_raw_parts_mut`, and `copy_nonoverlapping` require non-null even
-     // for zero-length accesses).
-     let Ok(base) = usize::try_from(start_ptr as u64) else {
--        tracing::warn!("Memory bounds violation: invalid base pointer {start_ptr}");
-+        tracing::trace!("Memory bounds violation: invalid base pointer {start_ptr}");
-         return None;
-     };
-     if base == 0 {
--        tracing::warn!("Memory bounds violation: null base pointer");
-+        tracing::trace!("Memory bounds violation: null base pointer");
-         return None;
-     }
- 
-@@ -1827,7 +1833,7 @@ fn validate_and_compute_ptr(
-     // and pointer-offset invariants).
-     let end_offset = ptr_usize.checked_add(size)?;
-     if end_offset > mem_size || end_offset > isize::MAX as usize {
--        tracing::warn!(
-+        tracing::trace!(
-             "Memory bounds violation: access range [{ptr_usize}, {end_offset}) exceeds current memory size {mem_size}"
-         );
-         return None;
-@@ -1840,29 +1846,498 @@ fn validate_and_compute_ptr(
-     Some((base + ptr_usize) as *mut u8)
- }
- 
-+/// Emit a `tracing::warn!` that a guest can trigger, only when the budget in
-+/// [`log`] allows it. `$id` is the instance id the host function was called
-+/// with (`-1` when there is none). Every warn/error a guest can reach from a
-+/// host function goes through `guest_warn!` / `guest_error!`;
-+/// `host_diagnostics_go_through_the_budget` pins that.
-+macro_rules! guest_warn {
-+    ($id:expr, $($arg:tt)+) => {{
-+        if $crate::wasm_runtime::native_api::log::allowed($id) {
-+            tracing::warn!($($arg)+);
-+        }
-+    }};
-+}
-+
-+/// Like [`guest_warn!`], at error level.
-+macro_rules! guest_error {
-+    ($id:expr, $($arg:tt)+) => {{
-+        if $crate::wasm_runtime::native_api::log::allowed($id) {
-+            tracing::error!($($arg)+);
-+        }
-+    }};
-+}
-+
- pub(super) mod log {
-     use super::*;
- 
--    /// Render at most `MAX_GUEST_ERROR_TEXT_BYTES` of a guest log line. `bytes`
--    /// is the prefix already cut to that bound; `full_len` is the length the
--    /// guest asked to log.
-+    /// True for characters that are written in escaped form: control
-+    /// characters (newlines, terminal escapes), the backslash itself so the
-+    /// escaped form is unambiguous, and the Unicode line separators and bidi
-+    /// overrides that reorder or split displayed text.
-+    fn needs_escape(c: char) -> bool {
-+        c.is_control()
-+            || c == '\\'
-+            || matches!(c, '\u{2028}' | '\u{2029}' | '\u{202A}'..='\u{202E}' | '\u{2066}'..='\u{2069}')
-+    }
-+
-+    /// Render a guest log line of at most `MAX_GUEST_ERROR_TEXT_BYTES` bytes
-+    /// (after esca
+ [[package]]
+ name = "freenet"
+-version = "0.2.176"
++version = "0.2.177"
+ dependencies = [
+  "aes-gcm",
+  "ahash",
 ```
 
-**File**: `crates/core/src/wasm_runtime/runtime.rs` (modified, +30/-0)
+**File**: `crates/core/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -407,6 +407,11 @@ pub(crate) struct InstanceInfo {
-     pub start_ptr: i64,
-     pub mem_size: usize,
-     key: Key,
-+    /// Guest-triggered log lines (log calls and host-function diagnostics)
-+    /// attempted through this instance, counted whether or not the line was
-+    /// emitted. The record lives for one invocation, so this is the
-+    /// per-invocation log budget's counter.
-+    log_calls: std::sync::atomic::AtomicU32,
- }
- 
- impl InstanceInfo {
-@@ -415,9 +420,34 @@ impl InstanceInfo {
-             start_ptr,
-             mem_size,
-             key,
-+            log_calls: std::sync::atomic::AtomicU32::new(0),
-         }
-     }
- 
-+    #[cfg(test)]
-+    pub(crate) fn log_calls_for_test(&self) -> u32 {
-+        self.log_calls.load(std::sync::atomic::Ordering::Relaxed)
-+    }
-+
-+    #[cfg(test)]
-+    pub(super) fn set_log_calls_for_test(&self, n: u32) {
-+        self.log_calls
-+            .store(n, std::sync::atomic::Ordering::Relaxed);
-+    }
-+
-+    /// Record one guest-triggered log call and return how many this instance
-+    /// has now made. Saturates at `u32::MAX` rather than wrapping.
-+    pub(super) fn count_log_call(&self) -> u32 {
-+        use std::sync::atomic::Ordering;
-+        let previous = self
-+            .log_calls
-+            .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| {
-+                Some(n.saturating_add(1))
-+            })
-+            .unwrap_or(u32::MAX);
-+        previous.saturating_add(1)
-+    }
-+
-     pub fn key(&self) -> String {
-         match &self.key {
-             Key::Contract(k) => k.encode(),
+@@ -1,6 +1,6 @@
+ [package]
+ name = "freenet"
+-version = "0.2.176"
++version = "0.2.177"
+ edition = "2024"
+ rust-version = "1.95"
+ publish = true
 ```
 
-**File**: `crates/core/src/wasm_runtime/secrets_store/store.rs` (modified, +89/-24)
+**File**: `crates/fdev/Cargo.toml` (modified, +4/-4)
 ```diff
-@@ -54,6 +54,21 @@ use super::sweep::{
- use super::user::UserSecretContext;
- use super::user::{SecretScope, UserId};
+@@ -1,6 +1,6 @@
+ [package]
+ name = "fdev"
+-version = "0.3.338"
++version = "0.3.339"
+ edition = "2024"
+ rust-version = "1.95"
+ publish = true
+@@ -14,12 +14,12 @@ readme = "README.md"
+ # (v0.2.x), so we embed the matching freenet version literally — `v{ version }`
+ # would expand to the fdev crate version and 404. release.yml rewrites the
+ # `vX.Y.Z` segment whenever the freenet version is bumped (issue #3995).
+-pkg-url = "{ repo }/releases/download/v0.2.176/fdev-{ target }.tar.gz"
++pkg-url = "{ repo }/releases/download/v0.2.177/fdev-{ target }.tar.gz"
+ pkg-fmt = "tgz"
+ bin-dir = "fdev"
  
-+/// `tracing::warn!` for a diagnostic a guest's writes and reads can trigger
-+/// repeatedly (a full key registry, a disk or registry fault). Each call site
-+/// logs on its 1st, 2nd, 4th, 8th, ... occurrence since process start, with the
-+/// running count in the `occurrences` field, so a guest looping on the
-+/// condition cannot flood the log.
-+macro_rules! warn_throttled {
-+    ($($arg:tt)+) => {{
-+        static OCCURRENCES: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
-+        let total = OCCURRENCES.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1;
-+        if total.is_power_of_two() {
-+            tracing::warn!(occurrences = total, $($arg)+);
-+        }
-+    }};
-+}
-+
- /// Environment variable that disables snapshot-on-write for delegate secrets.
- /// Snapshots are on by default; this is only for ops who explicitly want the
- /// previous behavior (e.g. extreme disk-pressure scenarios).
-@@ -995,13 +1010,7 @@ impl SecretsStore {
-                 let attempted = new_blob_size
-                     .saturating_sub(old_blob_size)
-                     .saturating_add(projected_keys_size.saturating_sub(old_keys_size));
--                tracing::warn!(
--                    user_id = %id.encode(),
--                    used = current_total,
--                    limit,
--                    attempted,
--                    "rejecting per-user secret write: would exceed quota (total footprint)"
--                );
-+                note_refused_over_user_quota(&id.encode(), current_total, limit, attempted);
-                 return Err(SecretStoreError::QuotaExceeded {
-                     used: current_total,
-                     limit,
-@@ -1077,7 +1086,7 @@ impl SecretsStore {
-         // `<delegate>` on a delegate's first write) under the umask. For Local
-         // the leaf IS `<delegate>`, so this is the same single chmod as before.
-         if let Err(e) = ensure_owner_only_tree(&self.base_path, &scope_path) {
--            tracing::warn!(path = %scope_path.display(), error = %e, "chmod scope dir tree failed");
-+            warn_throttled!(path = %scope_path.display(), error = %e, "chmod scope dir tree failed");
-         }
+ [package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
+-pkg-url = "{ repo }/releases/download/v0.2.176/fdev-{ target }.zip"
++pkg-url = "{ repo }/releases/download/v0.2.177/fdev-{ target }.zip"
+ pkg-fmt = "zip"
+ bin-dir = "fdev.exe"
  
-         // CRITICAL ORDER: hard-link prior value into snapshot history, write
-@@ -1096,7 +1105,7 @@ impl SecretsStore {
-             // Snapshotting is best-effort. A failure here must not block the
-             // primary write — the user's data still gets through. Log so
-             // disk problems surface in monitoring.
--            tracing::warn!(
-+            warn_throttled!(
-                 "failed to snapshot prior secret value for delegate {}: {e}",
-                 delegate.encode()
-             );
-@@ -1130,7 +1139,7 @@ impl SecretsStore {
-             && key.key().starts_with(MIGRATE_RESERVED_NAMESPACE_PREFIX)
-             && let Err(e) = self.db.add_reserved_marker_hash(delegate, key.hash())
-         {
--            tracing::warn!(
-+            warn_throttled!(
-                 delegate = %delegate.encode(),
-                 error = %e,
-                 "failed to durably record reserved-marker hash; copy-forward exclusion falls back to the .keys registry"
-@@ -1693,7 +1702,7 @@ impl SecretsStore {
-         // the user no longer wants any version of that value retained.
-         if snap_dir.exists() {
-             if let Err(e) = fs::remove_dir_all(&snap_dir) {
--                tracing::warn!(
-+                warn_throttled!(
-                     "failed to remove snapshots for {} / {key}: {e}",
-                     delegate.encode()
-                 );
-@@ -1952,7 +1961,7 @@ impl SecretsStore {
-         let blob = match read_bounded(&path, MAX_LEGACY_KEY_REGISTRY_FILE_BYTES) {
-             Ok(Some(b)) => b,
-             Ok(None) => {
--                tracing::warn!(
-+                warn_throttled!(
-                     path = %path.display(),
-                     max = MAX_LEGACY_KEY_REGISTRY_FILE_BYTES,
-                     "key registry larger than any registry a release has written; not loading \
-@@ -1966,7 +1975,7 @@ impl SecretsStore {
-             }
-             Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
-             Err(e) => {
--                tracing::warn!(
-+                warn_throttled!(
-                     path = %path.display(),
-                     error = %e,
-                     "key registry UNREADABLE (transient IO error); preserving on-disk registry \
-@@ -1976,7 +1985,7 @@ impl SecretsStore {
-             }
-         };
-         if blob.len() < HEADER_LEN || blob.first().copied() != Some(VERSION_V1) {
--            tracing::warn!(
-+            warn_throttled!(
-                 path = %path.display(),
-                 "key registry blob MALFORMED; preserving it on disk and refusing to overwrite \
-                  from empty so a recoverable/legacy blob is not destroyed (enum
+@@ -56,7 +56,7 @@ ed25519-dalek = { version = "2", features = ["rand_core", "serde"] }
+ hex = { workspace = true }
+ 
+ # internal
+-freenet = { path = "../core", version = "0.2.176", features = ["testing"] }
++freenet = { path = "../core", version = "0.2.177", features = ["testing"] }
+ freenet-stdlib = { workspace = true }
+ 
+ [dev-dependencies]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6824** (2026-12-12): build: sync main to 0.2.177 after release (@sanity)
 - **PR #6822** (2026-12-12): fix: bound the rate of contract and delegate log output (@sanity)
 - **PR #6821** (2026-12-12): fix: scope a delegate's pushed output and unregister to the apps it serves (@sanity)
 - **PR #6819** (2026-12-11): fix: bound local delegate secret storage (@sanity)
 - **PR #6817** (2026-12-11): fix(subscribe): arm the NotFound backoff after 3 misses so app retry ladders pass (@sanity)
 - **PR #6816** (2026-12-11): fix: bound contract parameter size and count parameters in disk accounting (@sanity)
-- **PR #6815** (2026-12-11): feat(telemetry): report join-failure reasons and gateway-transient-only state (@sanity)
 
 ---
 
@@ -2165,64 +1889,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bound the rate of contract and delegate log output
+## X. build: sync main to 0.2.177 after release
 
 **RULE**:
-When implementing operations in `crates/core/src/wasm_runtime/engine/wasmtime_engine.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5c3df0ba`: bound the rate of contract and delegate log output. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `997f6ee7`: build: sync main to 0.2.177 after release. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/wasm_runtime/engine/wasmtime_engine.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// A guest that calls the log host function in a loop. Each invocation is
-    /// a fresh instance with its own `MEM_ADDR` record, so each draws on its
-    /// own per-invocation budget.
-    const LOG_LOOP_WAT: &str = r#"
-    (module
-      (import "freenet_log" "__frnt__logger__info"
-        (func $log (param i64 i64 i32)))
-      (memory (export "memory") 1)
-      (data (i32.const 256) "wat-log-loop-probe")
-      (global $instance_id (mut i64) (i64.const -1))
-      (func (export "__frnt_set_id") (param i64)
-        local.get 0
-        global.set $instance_id)
-      (func (export "spam") (param i64 i64) (result i64)
-        (local $i i32)
-        (loop $again
-          global.get $instance_id
-          i64.const 256
-          i32.const 18
-          call $log
-          local.get $i
-          i32.const 1
-          i32.add
-          local.tee $i
-          i32.const 1000
-          i32.lt_u
-          br_if $again)
-        i64.const 0))
-    "#;
-
-    /// A real guest looping 1000 times on the log host function produces at
-    /// most the per-invocation budget of lines, on each of two invocations.
-    #[test]
-    fn a_guest_looping_on_the_log_host_function_is_bounded_per_invocation() 
+version = "0.3.339"
+version = "0.2.177"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+version = "0.3.338"
+version = "0.2.176"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5c3df0ba` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `997f6ee7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

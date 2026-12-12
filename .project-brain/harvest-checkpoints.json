@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T20:56:17.081Z",
+  "last_updated": "2026-12-12T21:18:23.242Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4281,14 +4281,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-xerj-org-xerj",
-      "content_hash": "f8b990e17e3a8821f559374a44764d7d938735c4e3aae09a4e43934bc77a18fd",
-      "verified_at": "2026-12-11T20:15:29.834Z",
+      "content_hash": "d7d471ff213cb677d9c638d81401505f5b3ec31c42fbe0b9e7dbd88958fb414f",
+      "verified_at": "2026-12-12T21:18:23.242Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T20:15:29.834Z"
+      "last_updated": "2026-12-12T21:18:23.242Z"
     },
     "markmead/hyperui": {
       "repository": "markmead/hyperui",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "36dd930754f6733fab5a63e448d2c379966b59fe6fc1540a39632629c5baa557",
-      "verified_at": "2026-12-12T15:17:30.352Z",
+      "content_hash": "9116dececbdfbafdce2bf1630ac3add1a23984ff2b92aebca5ef0d924ba1c495",
+      "verified_at": "2026-12-12T21:18:22.564Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T15:17:30.352Z"
+      "last_updated": "2026-12-12T21:18:22.564Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -19776,14 +19776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dosco-deeporg",
-      "content_hash": "d093b7f2ffa7d6f5bc91bd4431f32cc306a09b2ea6110f42d5a5990b93d7cc30",
-      "verified_at": "2026-12-12T10:30:34.754Z",
+      "content_hash": "15026f9b66e2f98e19ff79a2675849cfb16baadff6aafd976eca7211d8315d00",
+      "verified_at": "2026-12-12T21:18:19.823Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T10:30:34.754Z"
+      "last_updated": "2026-12-12T21:18:19.823Z"
     },
     "openai/clip-vit-large-patch14": {
       "repository": "openai/clip-vit-large-patch14",
@@ -22379,6 +22379,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-12T18:40:14.668Z"
+    },
+    "SteelmanLabs/Dexter-1-0.8B": {
+      "repository": "SteelmanLabs/Dexter-1-0.8B",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-steelmanlabs-dexter-1-0-8b",
+      "content_hash": "5c3504a96f7e08d0155f6aa72cb19e594982e27dedae44e5f1825533ae659ce0",
+      "verified_at": "2026-12-12T21:18:05.757Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-12T21:18:05.757Z"
     }
   },
   "repos": {

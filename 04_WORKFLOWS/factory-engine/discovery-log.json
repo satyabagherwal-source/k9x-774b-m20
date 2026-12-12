@@ -24064,5 +24064,17 @@
     "qualityScore": 1559,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-12T18:39:27.108Z"
+  },
+  {
+    "name": "SteelmanLabs/Dexter-1-0.8B",
+    "fullName": "SteelmanLabs/Dexter-1-0.8B",
+    "url": "https://huggingface.co/SteelmanLabs/Dexter-1-0.8B",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: SteelmanLabs/Dexter-1-0.8B (203 likes, 624 downloads)",
+    "likes": 203,
+    "downloads": 624,
+    "qualityScore": 2654,
+    "discoveredAt": "2026-12-12T21:15:50.626Z"
   }
 ]

@@ -18514,3 +18514,8 @@
 | `CYCLE-20261212-A6DY` | `2026-12-12T20:56:13.270Z` | `davo20019/seo-analysis` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13756` | Yes (`c00116ed...`) |
 | `CYCLE-20261212-A9BA` | `2026-12-12T20:56:17.062Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13757` | Yes (`02df2856...`) |
 | `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T20:57:01.174Z` | `peerdb-io-peerdb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-F896567E` [Domain L] | Yes (`ce35e13a...`) |
+| `CYCLE-20261212-2B3H` | `2026-12-12T21:18:05.741Z` | `SteelmanLabs/Dexter-1-0.8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-steelmanlabs-dexter-1-0.8b-learnings.md` | Yes (`5c3504a9...`) |
+| `CYCLE-20261212-2LY8` | `2026-12-12T21:18:19.808Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13758` | Yes (`15026f9b...`) |
+| `CYCLE-20261212-2O2E` | `2026-12-12T21:18:22.550Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13759` | Yes (`9116dece...`) |
+| `CYCLE-20261212-2OL7` | `2026-12-12T21:18:23.227Z` | `xerj-org/xerj` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13760` | Yes (`d7d471ff...`) |
+| `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T21:18:58.426Z` | `hf-steelmanlabs-dexter-1-0.8b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-56C4E85B` [Domain D] | Yes (`e4fb7589...`) |

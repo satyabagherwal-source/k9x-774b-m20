@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-12T20:57:01.169Z",
+  "updated_at": "2026-12-12T21:18:58.421Z",
   "statistics": {
-    "total_nodes": 929,
-    "total_edges": 339,
+    "total_nodes": 930,
+    "total_edges": 340,
     "domain_distribution": {
-      "D": 484,
+      "D": 485,
       "M": 1,
       "H": 222,
       "J": 28,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 328,
+      "CONSTRAINED_BY_ARCHITECTURE": 329,
       "VERIFIED_BY_TEST": 7,
       "STYLED_BY_DESIGN": 4
     }
@@ -20714,6 +20714,29 @@
       ],
       "created_at": "2026-12-12T20:57:01.169Z",
       "updated_at": "2026-12-12T20:57:01.169Z"
+    },
+    "DOM-D-56C4E85B": {
+      "id": "DOM-D-56C4E85B",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): SteelmanLabs/Dexter-1-0.8B",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-steelmanlabs-dexter-1-0.8b-learnings.md`  \n> **Source**: huggingface ([https://hu -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-steelmanlabs-dexter-1-0.8b-learnings.md`  \n> **Source**: huggingface ([https://hu",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-steelmanlabs-dexter-1-0.8b/hf-steelmanlabs-dexter-1-0.8b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T21:18:27.356Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-steelmanlabs-dexter-1-0.8b)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence",
+        "M"
+      ],
+      "created_at": "2026-12-12T21:18:58.421Z",
+      "updated_at": "2026-12-12T21:18:58.421Z"
     }
   },
   "edges": [
@@ -24106,6 +24129,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-L-F896567E [L] with Domain G",
       "created_at": "2026-12-12T20:57:01.169Z"
+    },
+    {
+      "id": "EDGE-6F93CB422E42",
+      "sourceId": "DOM-D-56C4E85B",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-D-56C4E85B [D] with Domain M",
+      "created_at": "2026-12-12T21:18:58.421Z"
     }
   ]
 }

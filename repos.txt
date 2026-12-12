@@ -5924,3 +5924,7 @@ https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base
 # --- Automatically Discovered by AI Scout Engine [2026-12-12T18:40:03.009Z] ---
 # [DATABASE-STORAGE-ENGINES] ShayanAbbas1/dbdelve (1559 score) - Fast and lightweight DB Client made in Rust and GPUI.
 https://github.com/ShayanAbbas1/dbdelve
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-12T21:17:58.981Z] ---
+# [HUGGINGFACE-AI-MODELS] SteelmanLabs/Dexter-1-0.8B (2654 score) - Verified Hugging Face Model: SteelmanLabs/Dexter-1-0.8B (203 likes, 624 download
+https://huggingface.co/SteelmanLabs/Dexter-1-0.8B

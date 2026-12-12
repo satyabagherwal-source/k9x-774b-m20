@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T21:07:17.191Z",
+  "last_updated": "2026-12-12T21:19:02.322Z",
   "directives": [
     {
       "id": "CD-001",
@@ -140457,6 +140457,59 @@
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-5E3D6D-project-learning-record-full-spectrum-fo.md",
       "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-3HO9",
+      "directive_title": "test(eval): watch-disable case drops \"in production\" and requires the watch chan",
+      "source_repo": "dosco-graphjin-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3HO9-test-eval-watch-disable-case-drops-in-production-and-requires-the-watch-chan.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-2OC4",
+      "directive_title": "sync main to 0.2.177 after release",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "997f6ee7",
+      "staged_file": "11_INBOX/candidate-directives/CD-2OC4-sync-main-to-0-2-177-after-release.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-2OVC",
+      "directive_title": "release(rc.106): the #3925 no-model-load fix in the notes; exact refusal log lin",
+      "source_repo": "xerj-org/xerj",
+      "source_commit": "3067f6fa",
+      "staged_file": "11_INBOX/candidate-directives/CD-2OVC-release-rc-106-the-3925-no-model-load-fix-in-the-notes-exact-refusal-log-lin.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-A0C62E",
+      "directive_title": "test(eval): watch-disable case drops \"in production\" and requires the watch chan",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dosco-graphjin",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A0C62E-test-eval-watch-disable-case-drops-in-pr.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-3IQU",
+      "directive_title": "build: sync main to 0.2.177 after release",
+      "source_repo": "freenet-freenet-core-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3IQU-build-sync-main-to-0-2-177-after-release.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
     }
   ]
 }

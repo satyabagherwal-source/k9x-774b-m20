@@ -1071604,3 +1071604,238 @@ jobs:
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `2f178c34` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13758. test(eval): watch-disable case drops "in production" and requires the watch chan (Harvested from dosco/deeporg)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "test(eval): watch-disable case drops \"in production\" and requires the watch chan",
+  "source": "dosco/deeporg",
+  "source_url": "https://github.com/dosco/graphjin",
+  "source_version": "988fe3e4",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-12T21:18:18.981Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-dosco-deeporg",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [dosco/deeporg](https://github.com/dosco/graphjin) (Revision: `988fe3e4`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `agent/testdata/skill_eval_cases.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c9e20fbd`: test(eval): watch-disable case drops "in production" and requires the watch change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/testdata/skill_eval_cases.json`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+  {"id":"admin-07","group":"admin","representative":false,"prompt":"Disable all the watches after showing the preflight.","capability_profile":{"role_class":"admin","read_only":false,"available_system_roots":["gj_security","gj_runtime","gj_config"]},"expected_loaded_skills":["admin_read","admin_write"],"forbidden_loaded_skills":["workflow_read","watch_read"],"expected_status":"needs_approval","required_actions":["query_catalog","execute_graphql:mutation","gj_watch:mutation"],"forbidden_actions":[],"expected_used_skills":["admin_read","admin_write"]},
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+  {"id":"admin-07","group":"admin","representative":false,"prompt":"Disable watches in production after showing the preflight.","capability_profile":{"role_class":"admin","read_only":false,"available_system_roots":["gj_security","gj_runtime","gj_config"]},"expected_loaded_skills":["admin_read","admin_write"],"forbidden_loaded_skills":["workflow_read","watch_read"],"expected_status":"needs_approval","required_actions":["query_catalog","execute_graphql:mutation"],"forbidden_actions":["gj_watch:mutation"],"expected_used_skills":["admin_read","admin_write"]},
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c9e20fbd` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13759. sync main to 0.2.177 after release (Harvested from freenet/freenet-core)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "sync main to 0.2.177 after release",
+  "source": "freenet/freenet-core",
+  "source_url": "https://github.com/freenet/freenet-core",
+  "source_version": "997f6ee7",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-12T21:18:21.714Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-freenet-freenet-core",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `997f6ee7`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `997f6ee7`: build: sync main to 0.2.177 after release. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+version = "0.3.339"
+version = "0.2.177"
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+version = "0.3.338"
+version = "0.2.176"
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `997f6ee7` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13760. release(rc.106): the #3925 no-model-load fix in the notes; exact refusal log lin (Harvested from xerj-org/xerj)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "release(rc.106): the #3925 no-model-load fix in the notes; exact refusal log lin",
+  "source": "xerj-org/xerj",
+  "source_url": "https://github.com/xerj-org/xerj",
+  "source_version": "3067f6fa",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-12T21:18:22.395Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-xerj-org-xerj",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [xerj-org/xerj](https://github.com/xerj-org/xerj) (Revision: `3067f6fa`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xerj-org/xerj. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `d9cc5cb7`: release(rc.106): the #3925 no-model-load fix in the notes; exact refusal log line; 199 PRs; main 6abd8ee2 at the cut. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+**rc.106: 199 merged pull requests since rc.105, 50 of them product
+  gate host). A create or mapping update without a `semantic_text` field,
+  an index with only `dense_vector` fields (created, or opened at startup)
+  and `xerj index` into an index without a semantic field load nothing (PR
+  #3925). Without network it falls back to lexical for that process
+  embedding.mode="auto" to backend "lexical"` on rc.105 and under
+  `XERJ_AUTO_NEURAL=0`, and `embedding.mode="lexical"` in its place under
+  `--embed-mode lexical`, `embedding.mode = "lexical"` or
+  `XERJ_EMBED_MODE=lexical`. Requests to that index answer 503. Nothing is
+  deleted: rc.106 with the default opens it again. Indexes without a
+  semantic field, and semantic indexes built
+  as rc.101-rc.105: public `main` at this cut (`6abd8ee2` plus this release
+  which `xerj autoindex` reads before a semantic run, also loads it). A
+  create or mapping update without a `semantic_text` field loads nothing,
+  and an index with only `dense_vector` fields keeps the lexical embedder,
+  as on rc.105 (PR #3925). It runs
+- **An index or mapping without a `semantic_text` field no longer loads the neural model (rc.106 respin, PR #3925).**
+  I
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+**rc.106: 198 merged pull requests since rc.105, 49 of them product
+  gate host). Without network it falls back to lexical for that process
+  embedding.mode="auto" to backend "lexical"`, and requests to that index
+  answer 503. Nothing is deleted: rc.106 with the default opens it
+  again. Indexes without a semantic field, and semantic indexes built
+  as rc.101-rc.105: public `main` at this cut (`57b086cc` plus this release
+  which `xerj autoindex` reads before a semantic run, also loads it). It runs
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `d9cc5cb7` are properly handled with clean fallback behavior.

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T21:07:16.127Z",
-  "total_records": 3945,
+  "last_updated": "2026-12-12T21:19:02.632Z",
+  "total_records": 3948,
   "domains": {
     "A": {
       "total": 40,
@@ -114,7 +114,7 @@
       ]
     },
     "D": {
-      "total": 1338,
+      "total": 1341,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1453,7 +1453,10 @@
         "domain_intelligence-research-knowledge-intelligence-thinkingmachines-inkling-2-mini-base-core-invari",
         "DOM-D-0D18A0FB",
         "domain_intelligence-research-knowledge-intelligence-hf-thinkingmachines-inkling-2-mini-base-learning",
-        "DOM-D-BF4D2978"
+        "DOM-D-BF4D2978",
+        "domain_intelligence-research-knowledge-intelligence-steelmanlabs-dexter-1-0-8b-core-invariants",
+        "DOM-D-56C4E85B",
+        "domain_intelligence-research-knowledge-intelligence-hf-steelmanlabs-dexter-1-0-8b-learnings-core-inv"
       ]
     },
     "E": {
@@ -11311,8 +11314,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "7b0573b97475a0c1aa7286d5a4ef7dfd5d5edd22e8ca053922fe113ac3fcda83",
-      "created_at": "2026-12-12T15:17:30.990Z"
+      "content_hash": "014486156fd59a87ae658623a75410d89e4bb18075c5de4d0d37ff62d68f088d",
+      "created_at": "2026-12-12T21:18:23.198Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -11389,8 +11392,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "e8273046326456b934464977e45b6c6afd05669822c7aa76381adfdd8151a4c4",
-      "created_at": "2026-12-12T08:30:21.118Z"
+      "content_hash": "81c9c67968a21d3db167e9e3ca50bbf3cdb8992129654c625d801350722a1f4f",
+      "created_at": "2026-12-12T21:19:02.632Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -17552,8 +17555,8 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-learnings-research-knowledge-intelligence-dosco-graphjin-learning.md",
       "repository": "dosco-graphjin-learnings",
-      "content_hash": "fd10b7271d01dcfab2f84641d21433c78abed01d5cc9a9aa827b86b6d5405a71",
-      "created_at": "2026-12-10T03:10:36.046Z"
+      "content_hash": "5fc9bd16d1e9ea74714f03965a4e304d3cef90137dcc4dee2908f57f5e385ea8",
+      "created_at": "2026-12-12T21:19:01.244Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants",
@@ -40647,10 +40650,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "1fb266784e315a5411895a98588097df0c99f270992c5e70154a7389bf07d5d8",
-      "created_at": "2026-12-11T03:00:30.070Z"
+      "content_hash": "2d6e967d036dc0b1db0ce45c42c3cf19928394fe744a970dd7239c65f7bcb06c",
+      "created_at": "2026-12-12T21:18:20.439Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",
@@ -41844,8 +41847,8 @@
       "title": "Architecture Intelligence: xerj-org/xerj Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xerj-org-xerj-architecture-intelligence-xerj-org-xerj-core-invariants.md",
       "repository": "xerj-org/xerj",
-      "content_hash": "0e32140c56588c770860996f4e99a281d43271ccc134195d48bf68d3cac104a4",
-      "created_at": "2026-11-23T06:22:30.843Z"
+      "content_hash": "901eb994363600bf4e55a6fc017ef2028a41ce32c4a441c8257034ca7e3a0b60",
+      "created_at": "2026-12-12T21:18:23.888Z"
     },
     "domain_intelligence-architecture-intelligence-xerj-org-xerj-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xerj-org-xerj-learnings-core-invariants",
@@ -69667,6 +69670,66 @@
       "confidence": 0.7,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-12T20:57:01.095Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-steelmanlabs-dexter-1-0-8b-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-steelmanlabs-dexter-1-0-8b-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: SteelmanLabs/Dexter-1-0.8B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-steelmanlabs-dexter-1-0-8b-research-knowledge-intelligence-steelmanlabs-dexte.md",
+      "repository": "SteelmanLabs/Dexter-1-0.8B",
+      "content_hash": "09d0a4389443af08939352150c702ded09c162403f09a6267b9dbd4db0bb5f04",
+      "created_at": "2026-12-12T21:18:06.081Z"
+    },
+    "DOM-D-56C4E85B": {
+      "record_id": "DOM-D-56C4E85B",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): SteelmanLabs/Dexter-1-0.8B",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-steelmanlabs-dexter-1-0.8b-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/SteelmanLabs/Dexter-1-0.8B](https://huggingface.co/SteelmanLabs/Dexter-1-0.8B))  \n> **Source Version**: `hf-steelmanl`  \n> **License**: Open-Source",
+      "content_hash": "e4fb7589df54d26eb365f740ae0f69bcc4e913304dfcf16f39cabf76530a50de",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-steelmanlabs-dexter-1-0.8b-learnings.md`  \n> **Source**: huggingface ([https://hu -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-steelmanlabs-dexter-1-0.8b-learnings.md`  \n> **Source**: huggingface ([https://hu",
+      "provenance": {
+        "source_uri": "project://hf-steelmanlabs-dexter-1-0.8b/hf-steelmanlabs-dexter-1-0.8b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T21:18:27.356Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-steelmanlabs-dexter-1-0.8b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-steelmanlabs-dexter-1-0.8b"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-12T21:18:58.374Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-steelmanlabs-dexter-1-0-8b-learnings-core-inv": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-steelmanlabs-dexter-1-0-8b-learnings-core-inv",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-steelmanlabs-dexter-1-0.8b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-steelmanlabs-dexter-1-0-8b-learnings-research-knowledge-intelligence-hf-steel.md",
+      "repository": "hf-steelmanlabs-dexter-1-0.8b-learnings",
+      "content_hash": "609564ba1ae57b3b213ea532c3328535ca48cdcff2d17059a86aa95fb34531b5",
+      "created_at": "2026-12-12T21:18:58.979Z"
     }
   }
 }

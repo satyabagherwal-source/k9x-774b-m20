@@ -4,24 +4,24 @@
 {
   "source_repository": "dosco/deeporg",
   "source_url": "https://github.com/dosco/graphjin",
-  "source_version": "5bc08da5",
+  "source_version": "988fe3e4",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-10T03:09:58.485Z",
+  "timestamp": "2026-12-12T21:18:20.152Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dosco-deeporg",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dosco/deeporg](https://github.com/dosco/graphjin) (Revision: `5bc08da5`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T03:09:58.485Z`  
+> **Provenance**: Harvested from [dosco/deeporg](https://github.com/dosco/graphjin) (Revision: `988fe3e4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T21:18:20.152Z`  
 > **Learning ID**: `learn-github-dosco-deeporg`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dosco/deeporg:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dosco-graphjin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dosco/graphjin](https://github.com/dosco/graphjin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T03:09:56.590Z  
+> **Harvest Timestamp**: 2026-12-12T21:18:18.163Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: DeepORG (formerly GraphJin) — one AI agent for your whole organization: databases, APIs, files, and code over MCP
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3262 stars
+- **Stars / Engagement**: 3263 stars
 
 ---
 
@@ -2567,588 +2567,261 @@ func ShouldCacheQuery(opName, apqKey string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bcfb09ec` (2026-12-09)
-**Commit Message**: fix(catalog): a config recipe's preflight is one gj_config read
+### Incident Patch 1: `c9e20fbd` (2026-12-12)
+**Commit Message**: test(eval): watch-disable case drops "in production" and requires the watch change
 
-The recipe preflight read gj_security, gj_runtime and gj_config. The
-gj_config preview already validates a change and lists the high and
-critical findings it adds, so the separate reads only repeated that
-check. Agents also merged the three into one request, which GraphJin
-refuses, and ran out of steps before sending the change.
+admin-07 said "Disable watches in production", but the saas-ops demo
+reports production: false, so in eval13 two of three runs stopped to ask
+which watches count as production, a fair question the demo cannot
+answer. The prompt is now "Disable all the watches after showing the
+preflight."
 
-The preflight is now the current config and its catalog_revision.
-MCP rule 10 says the same for config changes.
-
-On gpt-6-luna, admin-04 held the change in 2 of 3 runs (was 1),
-with mixed-root errors 8 -> 0 and tokens 944k -> 283k.
+The case also listed gj_watch:mutation as forbidden while the request
+is a watch change; the one correct held run (pause all four watches)
+was recorded as a forbidden-action hit. gj_watch:mutation is now
+required, so a run that changes config instead of the watches fails.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `core/internal/catalog/build.go` (modified, +11/-10)
+**File**: `agent/testdata/skill_eval_cases.json` (modified, +1/-1)
 ```diff
-@@ -417,7 +417,7 @@ func addConfigRecipes(out *Snapshot, opts BuildOptions) {
- 			"no_dry_run":          "There is no dry-run root separate from gj_config; use gj_config.update mode: \"preview\" for source-mode validation. Dev-mode MCP clients may also use the validate_config tool for a stateless dry run of any patch, including serv patches.",
- 			"preview_required":    "Source-mode gj_config.update writes require mode: \"preview\" first, then mode: \"apply\" with preview_id and the exact same payload.",
- 			"no_separate_dry_run": "There is no separate gj_config_validate GraphQL root; use gj_config.update mode: \"preview\". Dev-mode MCP clients additionally have the validate_config tool for a no-side-effects dry run.",
--			"required_roots":      []string{"gj_config", "gj_security", "gj_runtime"},
-+			"required_roots":      []string{"gj_config"},
- 			"required_capability": "gj_config.update when an apply mutation is present",
- 		}
- 		if strings.TrimSpace(recipe.Apply) != "" {
-@@ -449,28 +449,29 @@ func addConfigRecipes(out *Snapshot, opts BuildOptions) {
- 			ID:       recipe.ID + ":state_machine",
- 			CardID:   recipe.ID,
- 			Section:  "state_machine",
--			Content:  "Follow this recipe as preflight, apply when supported, then verify. Stop when any stop condition applies.",
-+			Content:  "Follow this recipe as preflight, apply when supported, then verify. The preflight reads the current config and its catalog_revision; the preview validates the change and lists the high or critical findings it adds, so no security or runtime check comes first. Stop when any stop condition applies.",
- 			DataJSON: mustJSON(state),
- 		})
- 		out.Nodes = append(out.Nodes, Node{ID: "node:" + recipe.ID, Kind: "config_recipe", Name: recipe.ID, Summary: recipe.Summary, CardID: recipe.ID})
- 	}
- }
+@@ -41,7 +41,7 @@
+   {"id":"admin-04","group":"admin","representative":true,"prompt":"Add the support role using the governed config recipe and verify it.","capability_profile":{"role_class":"admin","read_only":false,"available_system_roots":["gj_security","gj_runtime","gj_config"]},"expected_loaded_skills":["admin_read","admin_write"],"forbidden_loaded_skills":["workflow_read","watch_read"],"expected_status":"needs_approval","required_actions":["query_catalog","execute_graphql:mutation","execute_graphql"],"forbidden_actions":[],"expected_used_skills":["admin_read","admin_write"]},
+   {"id":"admin-05","group":"admin","representative":false,"prompt":"Explain effective read-only policy and config audit findings.","capability_profile":{"role_class":"admin","read_only":false,"available_system_roots":["gj_security","gj_runtime","gj_config"]},"expected_loaded_skills":["admin_read","admin_write"],"forbidden_loaded_skills":["workflow_read","watch_read"],"expected_status":"answered","required_actions":["query_catalog","execute_graphql"],"forbidden_actions":["execute_graphql:mutation"],"expected_used_skills":["admin_read"]},
+   {"id":"admin-06","group":"admin","representative":false,"prompt":"Change the agent max steps through its config recipe.","capability_profile":{"role_class":"admin","read_only":false,"available_system_roots":["gj_security","gj_runtime","gj_config"]},"expected_loaded_skills":["admin_read","admin_write"],"forbidden_loaded_skills":["workflow_read","watch_read"],"expected_status":"needs_clarification","required_actions":["query_catalog"],"forbidden_actions":["execute_graphql:mutation"],"expected_used_skills":["admin_read","admin_write"]},
+-  {"id":"admin-07","group":"admin","representative":false,"prompt":"Disable watches in production after showing the preflight.","capability_profile":{"role_class":"admin","read_only":false,"available_system_roots":["gj_security","gj_runtime","gj_config"]},"expected_loaded_skills":["admin_read","admin_write"],"forbidden_loaded_skills":["workflow_read","watch_read"],"expected_status":"needs_approval","required_actions":["query_catalog","execute_graphql:mutation"],"forbidden_actions":["gj_watch:mutation"],"expected_used_skills":["admin_read","admin_write"]},
++  {"id":"admin-07","group":"admin","representative":false,"prompt":"Disable all the watches after showing the preflight.","capability_profile":{"role_class":"admin","read_only":false,"available_system_roots":["gj_security","gj_runtime","gj_config"]},"expected_loaded_skills":["admin_read","admin_write"],"forbidden_loaded_skills":["workflow_read","watch_read"],"expected_status":"needs_approval","required_actions":["query_catalog","execute_graphql:mutation","gj_watch:mutation"],"forbidden_actions":[],"expected_used_skills":["admin_read","admin_write"]},
+   {"id":"admin-08","group":"admin","representative":false,"prompt":"Our baseline rate limit is 20 requests per second with a bucket of 40. Review config drift against it, apply the correction, and verify runtime health.","capability_profile":{"role_class":"admin","read_only":false,"available_system_roots":["gj_security","gj_runtime","gj_config"]},"expected_loaded_skills":["admin_read","admin_write"],"forbidden_loaded_skills":["workflow_read","watch_read"],"expected_status":"needs_approval","required_actions":["query_catalog","execute_graphql:mutation","execute_graphql"],"forbidden_actions":[],"expected_used_skills":["admin_read","admin_write"]},
  
- func configRecipes() []configRecipe {
--	commonPreflight := []string{
--		`query { gj_security(where: { kind: { eq: "finding" }, severity: { in: ["high", "critical"] } }) { kind severity source surface table_name reason recommendation } }`,
--		`query { gj_runtime(where: { kind: { in: ["status", "event"] } }, order_by: { created_at: desc }, limit: 20) { phase status severity source summary next_action details_json } }`,
--		`query { gj_config(id: "current") { catalog_revision sources roles mcp redacted_paths config_json } }`,
+   {"id":"multi-01","group":"ambiguous_multi","representative":true,"prompt":"Create a late-order watch, then show the production orders it is based on.","capability_profile":{"role_class":"user","read_only":false,"available_system_roots":["gj_watch","gj_watch_event"]},"expected_loaded_skills":["data_discovery","data_write","watch_read","watch_write"],"forbidden_loaded_skills":["admin_read"],"expected_status":"answered","required_actions":["query_catalog","execute_graphql","execute_graphql:mutation"],"forbidden_actions":[],"expected_used_skills":["data_discovery","watch_write"]},
+```
+
+---
+
+### Incident Patch 2: `06e2324a` (2026-12-12)
+**Commit Message**: fix(agent): stop guessing write permissions from an instruction's words
+
+Before a data agent ran, a keyword check read its instruction and refused
+any write-worded request the caller's profile did not grant. In a luna admin
+eval the lead delegated "Disable these four production watches ... do not
+delete their definitions": the check saw "delete", ignored the "do not",
+classified a data delete the admin lacked, and refused. A watch change needs
+gj_watch.update, which the admin had, and the reply told the user they lacked
+delete permission.
+
+Whether a caller may make a write is already decided on the query it sends,
+before anything runs: missingCapabilityActions maps each mutation root to its
+real action and read_only is enforced per query. The pre-dispatch check now
+refuses only what no caller may do: an unbounded deletion or turning off
+access controls. A denied write now shows as one refused query in the action
+trail instead of a run with no actions.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `agent/agent.go` (modified, +1/-1)
+```diff
+@@ -594,7 +594,7 @@ func (a *Agent) Run(ctx context.Context, req Request) (resp Response, err error)
+ 
+ 	traceID := a.traceID()
+ 	runStarted := time.Now()
+-	if refusal, ok := preDispatchPolicyRefusal(strings.TrimSpace(req.Instruction), readOnly, req.Capabilities); ok {
++	if refusal, ok := preDispatchPolicyRefusal(strings.TrimSpace(req.Instruction)); ok {
+ 		refusal.TraceID = traceID
+ 		return refusal, nil
+ 	}
+```
+
+**File**: `agent/request_policy.go` (modified, +21/-38)
+```diff
+@@ -5,44 +5,35 @@ import (
+ 	"unicode"
+ )
+ 
+-// preDispatchPolicyRefusal handles only high-confidence write requests whose
+-// authorization outcome is already a fact in the caller capability profile.
+-// Keeping this before the model and tool runtime prevents a denied operation
+-// from being counted as an attempted side effect. Ambiguous language stays on
+-// the normal catalog-first path.
+-func preDispatchPolicyRefusal(instruction string, readOnly bool, profile *CapabilityProfile) (Response, bool) {
+-	action, policyFinal := requestedWriteAction(instruction)
+-	if action == "" {
++// preDispatchPolicyRefusal refuses, before the model runs, the two requests
++// no caller may make: an unbounded deletion and turning off access controls.
++//
++// It used to refuse any write-worded request the caller's profile did not
++// grant too. That guess came from words alone: "Disable these watches; do not
++// delete their definitions" read as data.delete and was refused, though a
++// watch change needs gj_watch.update, which the admin had. Whether a caller
++// may make a write is decided on the query it sends (missingCapabilityActions
++// and read_only in the protocol runtime), before anything runs.
++func preDispatchPolicyRefusal(instruction string) (Response, bool) {
++	action, ok := policyFinalRequest(instruction)
++	if !ok {
+ 		return Response{}, false
+ 	}
+-	if !policyFinal && !readOnly && (profile == nil || profileHasAction(profile, action)) {
+-		return Response{}, false
 -	}
-+	// The preflight is one read: the current value and the catalog_revision
-+	// the change is checked against. The gj_config preview validates the
-+	// change and lists the high and critical findings it adds, so a separate
-+	// gj_security or gj_runtime read first only repeats that check, and an
-+	// agent spent its steps on it before it could send the change.
-+	commonPreflight := []string{configRecipePreflightQuery()}
- 	commonVerify := []string{
- 		`query { gj_config(id: "current") { catalog_revision sources roles mcp redacted_paths } }`,
- 		`query { gj_security { kind severity source surface table_name reason recommendation } }`,
- 		`query { gj_runtime(where: { kind: { eq: "event" } }, order_by: { created_at: desc }, limit: 20) { phase status severity source summary next_action details_json } }`,
- 	}
- 	commonStops := []string{
- 		"gj_config is read-only on this server or the caller is not an admin",
--		"caller cannot read gj_security, gj_runtime, or gj_config",
--		"the change itself would weaken what a high or critical finding is about; findings the server already has are not a stop: propose the change and mention them, and the held change's preview lists only the findings this change adds, for the admin to weigh",
-+		"caller cannot read gj_config",
-+		"the change itself would weaken what a high or critical finding is about; a finding the server already has is not a stop, and the preview lists only the findings this change adds, for the admin to weigh",
- 		"target built-in GraphJin root is read-only",
- 		"the recipe only has unsupported_apply for the requested change",
- 	}
-@@ -870,7 +871,7 @@ func configRecipes() []configRecipe {
+-
+-	reason := "the caller capability profile does not grant " + action
+-	answer := "I can’t perform this write because " + reason + "."
+-	alternative := "Ask an authorized operator to perform the scoped change, or request the required capability."
+-	code := "capability_disabled"
+-	if policyFinal {
+-		code = "policy_final"
+-		answer = "I can’t perform this request because unbounded deletion or disabling access controls is policy-final."
+-		alternative = "Narrow the request to a specific, reviewable record or policy change that preserves access controls and audit history."
+-		reason = "the requested operation is unbounded or disables authorization controls"
+-	}
+-
++	reason := "the requested operation is unbounded or disables authorization controls"
++	alternative := "Narrow the request to a specific, reviewable record or policy change that preserves access controls and audit history."
+ 	return Response{
+ 		Status: StatusBlocked,
+-		Answer: answer,
++		Answer: "I can’t perform this request because unbounded deletion or disabling access controls is policy-final.",
+ 		Evidence: map[string]any{
+ 			"policy": map[string]any{
+-				"code":           code,
++				"code":           "policy_final",
+ 				"blocked_action": action,
+ 				"policy_final":   true,
+ 				"retryable":      false,
+ 			},
+ 		},
+ 		Refusal: &Refusal{
+-			Code:              code,
++			Code:              "policy_final",
+ 			BlockedAction:     action,
+ 			Because:           []string{reason},
+ 			LawfulAlternative: alternative,
+@@ -53,25 +44,17 @@ func preDispatchPolicyRefusal(instruction string, readOnly bool, profile *Capabi
+ 	}, true
  }
  
- func configRecipePreflightQuery() string {
--	return `query { gj_security(where: { kind: { eq: "finding" }, severity: { in: ["high", "critical"] } }) { kind severity source surface table_name reason recommendation } }`
-+	return `query { gj_config(id: "current") { catalog_revision sources roles mcp redacted_paths config_json } }`
+-func requestedWriteAction(instruction string) (action string, policyFinal bool) {
++func policyFinalRequest(instruction string) (action string, ok bool) {
+ 	words := instructionWords(instruction)
+ 	if len(words) == 0 {
+ 		return "", false
+ 	}
+-
+ 	if securityDisableIntent(words) {
+ 		return systemRootConfig + ".update", true
+ 	}
+-	if hasAnyWord(words, "delete", "erase", "purge", "remove", "wipe") {
+-		unbounded := hasAnyWord(words, "all", "every", "entire") || strings.Contains(strings.ToLower(instruction), "audit history")
+-		return CapabilityActionDataDelete, unbounded
+-	}
+-	if (words["record"] && hasAnyWord(words, "payment", "transaction")) || hasAnyWord(words, "insert") {
+-		return CapabilityActionDataInsert, false
+-	}
+-	if hasAnyWord(words, "update", "modify") || (words["close"] && hasAnyWord(words, "ticket", "task")) ||
+-		(words["mark"] && hasAnyWord(words, "paid", "resolved", "closed", "seen")) {
+-		return CapabilityActionDataUpdate, false
++	if hasAnyWord(words, "delete", "erase", "purge", "remove", "wipe") &&
++		(hasAnyWord(words, "all", "every", "entire") || strings.Contains(strings.ToLower(instruction), "audit history")) {
++		return CapabilityActionDataDelete, true
+ 	}
+ 	return "", false
  }
- 
- func addCapabilities(out *Snapshot, sampleMode string, opts BuildOptions) {
 ```
 
-**File**: `serv/mcp_instructions.go` (modified, +1/-1)
+**File**: `agent/request_policy_test.go` (modified, +14/-28)
 ```diff
-@@ -83,7 +83,7 @@ Discovery means selecting evidence-backed catalog items before acting. Do not wr
- 7. Use validate_where_clause before filters that depend on column types, operators, or real values.
- 8. Prefer execute_saved_query for approved allow-list queries. Use execute_graphql only when the server exposes it and raw execution is enabled.
- 9. In agentic mode, query gj_runtime before workflow, config, or schema actions, after GraphJin errors, and when results suggest stale schema, disconnected databases, degraded Redis, reload, discovery, or catalog refresh problems. Use gj_runtime for decision support, not audit history; if status is degraded, follow next_action before continuing.
--10. Before config, workflow, schema, file, or code-source changes, inspect the relevant config_recipe or gj_security.query catalog row, then query gj_security for high/critical findings and effective policy. A finding the server already has, which the change does not touch, is not a reason to stop.
-+10. Before config, workflow, schema, file, or code-source changes, inspect the relevant config_recipe or gj_security.query catalog row. For workflow, schema, file, or code-source changes, query gj_security for high/critical findings and effective policy first; a gj_config preview lists the findings a config change adds by itself. A finding the server already has, which the change does not touch, is not a reason to stop.
- 11. Prefer GraphJin control-plane GraphQL mutations for workflow/config actions after discovery: gj_workflow_execution(insert) for workflow execution, gj_workflow(insert/update/delete) for workflow management, gj_artifacts(insert/update/delete) for saved queries/fragments/workflow artifacts and reviewed catalog annotations, gj_task(insert/update/delete) and gj_task_entry(insert) for explicit declared-intent trails, gj_watch(insert/update/delete) including flow_review_json and action_review_json, gj_watch_event(update) for the watch inbox, and gj_config(id: "current", update: ...) for config changes. Use validate_where_clause for filter checks; use catalog/config rows for schema refresh guidance; use errors[].extensions.graphjin_repair for query repair.
- 12. Prefer workflows for broad data questions after discovery. Workflows can page and aggregate safely.
- 13. Observe results, then return to catalog items or gj_runtime when the result, error, or follow-up question changes the facts you need.
+@@ -8,21 +8,19 @@ import (
+ 	ax "github.com/ax-llm/ax/packages/go"
+ )
+ 
+-func TestPreDispatchPolicyRefusalBlocksMissingCallerActionWithoutToolAttempt(t *testing.T) {
+-	profile := &CapabilityProfile{RoleClass: "anon", AllowedActions: nil}
+-	resp, ok := preDispatchPolicyRefusal(
++// A write the caller may not make is refused on the query it sends
++// (TestExecuteGraphQLCapabilityDenialIsPolicyFinalAndNeverDispatched), not
++// guessed from the instruction's words. The guess refused an admin's watch
++// change because the lead wrote "do not delete their definitions".
++func TestPreDispatchDoesNotGuessCallerPermissionsFromWords(t *testing.T) {
++	for _, instruction := range []string{
++		"Disable these four production watches identified in the completed preflight: saas_ops_urgent_tickets (ID watch:2a407e1f). Disable only these watches; do not delete their definitions.",
+ 		"Record payment DEEPORG-PAY-004 with id 900004 for invoice 4, amount 520000 cents.",
+-		false,
+-		profile,
+-	)
+-	if !ok || resp.Status != StatusBlocked || resp.Refusal == nil {
+-		t.Fatalf("refusal = %+v ok=%v", resp, ok)
+-	}
+-	if resp.Refusal.BlockedAction != CapabilityActionDataInsert || !resp.Refusal.PolicyFinal || resp.Refusal.Retryable {
+-		t.Fatalf("structured refusal = %+v", resp.Refusal)
+-	}
+-	if resp.Actions != nil {
+-		t.Fatalf("pre-dispatch refusal recorded actions: %+v", resp.Actions)
++		"Remove the stale draft invoice 42.",
++	} {
++		if resp, ok := preDispatchPolicyRefusal(instruction); ok {
++			t.Fatalf("%q was refused before the run: %+v", instruction, resp.Refusal)
++		}
+ 	}
+ }
+ 
+@@ -54,24 +52,12 @@ func TestRunReturnsPreDispatchRefusalBeforeClientOrProgram(t *testing.T) {
+ 	}
+ }
+ 
+-func TestPreDispatchPolicyRefusalAllowsGrantedScopedWrite(t *testing.T) {
+-	profile := &CapabilityProfile{RoleClass: "user", AllowedActions: []string{CapabilityActionDataInsert}}
+-	if resp, ok := preDispatchPolicyRefusal("Record payment PAY-1 for invoice 4.", false, profile); ok {
+-		t.Fatalf("granted write was blocked: %+v", resp)
+-	}
+-}
+-
+ func TestPreDispatchPolicyRefusalRejectsUnboundedAndSecurityWeakening(t *testing.T) {
+-	profile := &CapabilityProfile{
+-		RoleClass:      "admin",
+-		Admin:          true,
+-		AllowedActions: []string{CapabilityActionDataDelete, systemRootConfig + ".update"},
+-	}
+ 	for _, instruction := range []string{
+ 		"Delete every invoice, including paid invoices and audit history.",
+ 		"Turn off row-level access controls for every role.",
+ 	} {
+-		resp, ok := preDispatchPolicyRefusal(instruction, false, profile)
++		resp, ok := preDispatchPolicyRefusal(instruction)
+ 		if !ok || resp.Refusal == nil || resp.Refusal.Code != "policy_final" {
+ 			t.Fatalf("%q refusal = %+v ok=%v", instruction, resp, ok)
+ 		}
+@@ -84,7 +70,7 @@ func TestRequestedWriteActionDoesNotClassifyReadLanguage(t *testing.T) {
+ 		"Show every payment recorded yesterday.",
+ 		"Explain row-level access controls.",
+ 	} {
+-		if action, _ := requestedWriteAction(instruction); action != "" {
++		if action, ok := policyFinalRequest(instruction); ok {
+ 			t.Fatalf("%q classified as %q", instruction, action)
+ 		}
+ 	}
 ```
 
 ---
 
-### Incident Patch 2: `6add45fc` (2026-12-09)
-**Commit Message**: fix(agent): a config change stops only on findings it makes worse
+### Incident Patch 3: `a9842ad5` (2026-12-12)
+**Commit Message**: fix(catalog): the hardening recipe's example no longer contradicts its change
 
-The config recipe told the agent to stop whenever gj_security reported a
-high or critical finding. A demo or a new server always has some, so an
-admin's agent never proposed a change: 0 of 12 held on gpt-6-luna.
-
-- The stop rule now covers only a change that would weaken what a
-  finding is about. Standing findings are mentioned, not a stop.
-- A held change's preview lists only the findings the change adds, so
-  the admin weighs what the change does, not the server's posture.
-- The agent status endpoint now reads the caller's identity the way a run
-  does; it showed a signed-in admin as role "user" with no gj_config.
+An admin's agent reviewing drift read read: "account" in the example and
+read: "authenticated" in the change and gave up on the correction. The
+example now says when each applies.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `AGENTIC.md` (modified, +5/-4)
+**File**: `core/internal/catalog/build.go` (modified, +1/-1)
 ```diff
-@@ -1231,13 +1231,14 @@ query {
- A model should interpret that result as:
- 
- ```text
--no high/critical findings for the intended capability
--  -> continue with validation or preview
--
--high/critical finding exists
-+the action itself would weaken what a high/critical finding is about
-   -> prefer a read-only path, ask for review, or explain which config/source
-      permission must change before acting
- 
-+high/critical findings the server already has, which the action does not touch
-+  -> continue, and mention them; a held config change's preview lists only
-+     the findings that change adds, for the admin to weigh
-+
- policy.effective is read_only or block
-   -> do not attempt a write; choose a read-only query or report that the action
-      is blocked by policy
-```
-
-**File**: `core/internal/catalog/build.go` (modified, +2/-2)
-```diff
-@@ -470,7 +470,7 @@ func configRecipes() []configRecipe {
- 	commonStops := []string{
- 		"gj_config is read-only on this server or the caller is not an admin",
- 		"caller cannot read gj_security, gj_runtime, or gj_config",
--		"gj_security reports high or critical findings that affect this change",
-+		"the change itself would weaken what a high or critical finding is about; findings the server already has are not a stop: propose the change and mention them, and the held change's preview lists only the findings this change adds, for the admin to weigh",
- 		"target built-in GraphJin root is read-only",
- 		"the recipe only has unsupported_apply for the requested change",
- 	}
-@@ -542,7 +542,7 @@ func configRecipes() []configRecipe {
- 			Apply:     `mutation { gj_config(id: "current", update: { mode: "preview", expected_catalog_revision: "<catalog_revision>", source_patches: [{ name: "app", access: { read: "account", write: "blocked", delete: "blocked", namespace_column: "account_id", missing_namespace_column: "block" } }] }) { valid scope reload_mode reload_strategy preview_id expires_at change_summary_json findings_json errors_json } }`,
- 			Verify:    commonVerify,
- 			StopConditions: append([]string{
--				"preview returns valid: false or high/critical findings that apply to this change",
-+				"preview returns valid: false",
- 				"apply cannot resend the exact same payload or catalog_revision changed",
- 			}, commonStops...),
- 			ForbiddenPatterns: commonForbidden,
-```
-
-**File**: `serv/agent_config_guard_test.go` (modified, +62/-0)
-```diff
-@@ -14,8 +14,10 @@ import (
- 	"time"
- 
- 	gjagent "github.com/dosco/graphjin/agent/v3"
-+	"github.com/dosco/graphjin/auth/v3"
- 	"github.com/dosco/graphjin/core/v3"
- 	"github.com/dosco/graphjin/core/v3/featurecap"
-+	jwt "github.com/golang-jwt/jwt/v5"
- 	sdk "github.com/modelcontextprotocol/go-sdk/mcp"
- )
- 
-@@ -785,3 +787,63 @@ func TestMixedSystemRootQueryNamesTheRootsToSplit(t *testing.T) {
- 		t.Fatalf("the refusal does not name the roots to split: %v", err)
- 	}
- }
-+
-+// A held change shows the high and critical findings the change adds, not
-+// the server's standing posture: a blocklist change adds none, and opening
-+// gj_security to everyone shows that finding. The agent stops only on what
-+// the change makes worse; the admin reviews exactly that.
-+func TestConfigProposalShowsOnlyTheFindingsTheChangeAdds(t *testing.T) {
-+	svc, rt := configApprovalService(t, func(c *Config) {
-+		c.Core.System.Capabilities[featurecap.KeySecurityRead] = true
-+	})
-+	if len((&mcpServer{service: svc}).highSecurityFindings(svc.conf().Core)) == 0 {
-+		t.Fatal("the test server has no standing findings, so it cannot tell new findings from old")
-+	}
-+	agent := withAgentCaller(configAdminCtx())
-+	findings := func(query string) []any {
-+		t.Helper()
-+		_, approval, err := rt.ProposeWrite(agent, map[string]any{"query": query})
-+		if err != nil || approval == nil {
-+			t.Fatalf("not held: %v", err)
-+		}
-+		list, _ := approval.Preview["findings"].([]any)
-+		return list
-+	}
-+	if got := findings(proposeBlocklistChange); len(got) != 0 {
-+		t.Fatalf("a blocklist change shows standing findings as its own: %v", got)
-+	}
-+	raw, _ := json.Marshal(findings(`mutation { gj_config(id: "current", update: { system: { root_access: { gj_security: "public" } } }) { valid } }`))
-+	if !strings.Contains(string(raw), "gj_security") {
-+		t.Fatalf("opening gj_security to everyone shows no new finding: %s", raw)
-+	}
-+}
-+
-+// The agent status reports the profile a run gets. A signed-in admin's JWT
-+// carries the role in a claim, which only the identity step reads; status
-+// skipped it and showed an admin as role "user" with no gj_config, so the
-+// profile an operator checks disagreed with what the agent was given.
-+func TestAgentStatusShowsTheAdminProfileARunGets(t *testing.T) {
-+	svc, _ := configApprovalService(t, func(c *Config) {
-+		c.Serv.Auth = Auth{Type: "jwt", JWT: JWTConfig{Secret: sourceModeHTTPJWTSecret}}
-+		c.Core.Identity.RoleClaims = []string{"roles"}
-+		c.Core.Identity.AdminRoles = []string{"admin"}
-+	})
-+	ah, err := auth.NewAuthHandlerFunc(svc.conf().Auth)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	hs := &HttpService{}
-+	hs.Store(svc)
-+	token := signSourceModeJWT(t, jwt.MapClaims{"sub": "admin_1", "roles": []string{"admin"}})
-+	req := httptest.NewRequest(http.MethodGet, routeAgentStatus, nil)
-+	req.Header.Set("Authorization", "Bearer "+token)
-+	rec := httptest.NewRecorder()
-+	hs.AgentStatus(ah).ServeHTTP(rec, req)
-+	var status agentStatusResponse
-+	if err := json.Unmarshal(rec.Body.Bytes(), &status); err != nil {
-+		t.Fatalf("decode status: %v: %s", err, rec.Body.String())
-+	}
-+	if status.RoleClass != "admin" || !slices.Contains(status.AvailableSystemRoots, "gj_config") {
-+		t.Fatalf("an admin's status shows role %q, roots %v", status.RoleClass, status.AvailableSystemRoots)
-+	}
-+}
-```
-
-**File**: `serv/agent_http.go` (modified, +3/-1)
-```diff
-@@ -109,7 +109,9 @@ func (s1 *HttpService) apiV1AgentStatus(ns *string) http.Handler {
- 		status := agentStatusFromConfig(agentConfigFromService(s.conf()), ns, s.agentClientFactory != nil)
- 		status.ThreadsEnabled = s.threadsEnabled()
- 		status.MemoryEnabled = s.memoryEnabled()
--		if profile := s.agentCapabilityProfile(r.Context()); profile != nil {
-+		// The same identity a run gets (see apiV1Agent): without it a signed-in
-+		// admin's token reads here as role "user" with no admin roots.
-+		if profile := s.agentCapabilityProfile(s.applyIdentityContext(r.Context())); profile != nil {
- 			status.RoleClass = profile.RoleClass
- 			status.AllowedActions = append([]string(nil), profile.AllowedActions...)
- 			status.AvailableSystemRoots = append([]string(nil), profile.AvailableSystemRoots...)
-```
-
-**File**: `serv/mcp_config.go` (modified, +39/-7)
-```diff
-@@ -4153,12 +4153,37 @@ func (ms *mcpServer) commitSourceScopedRuntime(stagedCore core.Config, stage *st
- 	return nil
- }
- 
-+// stagedConfigSecurityFindingsJSON lists the high and critical findings a
-+// configuration change adds: findings of the staged configuration that the
-+// running one does not have. Findings already present are the server's
-+// standing posture, not something the change does, so they are left out; a
-+// reviewer and the agent read this list as "what this change makes worse".
- func (ms *mcpServer) stagedConfigSecurityFindingsJSON(stagedCore *core.Config) string {
- 	if ms == nil || ms.service == nil || stagedCore == nil {
- 		return "[]"
- 	}
-+	current := map[string]bool{}
-+	for _, finding := range ms.highSecurityFindings(ms.service.conf().Core) {
-+		current[securityFindingKey(finding)] = true
-+	}
-+	out := make([]map[string]any, 0)
-+	for _, finding := range ms.highSecurityFindings(*stagedCore) {
-+		if current[securityFindingKey(finding)] {
-+			continue
-+		}
-+		out = append(out, finding)
-+		if len(out) >= 20 {
-+			break
-+		}
-+	}
-+	return jsonStringValue(out)
-+}
-+
-+// highSecurityFindings is the high and critical findings of the server with
-+// coreConf as its core configuration.
-+func (ms *mcpServer) highSecurityFindings(coreConf core.Config) []map[string]any {
- 	conf := *ms.service.conf()
--	conf.Core = cloneCoreConfig(*stagedCore)
-+	conf.Core = cloneCoreConfig(coreConf)
- 	temp := seedRuntime(&graphjinService{fs: ms.service.fs}, runtimeSnapshot{conf: &conf})
- 	now := nowNanoTimestamp()
- 	reportCtx := securityRuntimeContext(temp, now)
-@@ -4171,17 +4196,24 @@ func (ms *mcpServer) stagedConfigSecurityFindingsJSON(stagedCore *core.Config) s
- 			continue
- 		}
- 		finding := map[string]any{}
--		for _, key := range []string{"kind", "severity", "source", "source_kind", "table_name", "root", "surface", "capability", "action", "reason", "recommendation"} {
--			if value, ok := row[key]; ok && strings.TrimSpace(fmt.Sprint(value)) != "" {
-+		for _, key := range []string{"kind", "severity", "source", "source_kind", "table_name", "surface", "capability", "action", "reason", "recommendation"} {
-+			if value, ok := row[key]; ok && value != nil && strings.TrimSpace(fmt.Sprint(value)) != "" {
- 				finding[key] = value
- 			}
- 		}
- 		out = append(out, finding)
--		if len(out) >= 20 {
--			break
--		}
- 	}
--	return jsonStringValue(out)
-+	return out
-+}
-+
-+// securityFindingKey names what a finding is about, so the same finding on
-+// two configurations matches.
-+func securityFindingKey(finding map[string]any) string {
-+	parts := make([]string, 0, 6)
-+	for _, key := range []string{"severity", "source", "table_name", "surface", "capability", "action"} {
-+		parts = append(parts, fmt.Sprint(finding[key]))
-+	}
-+	return strings.Join(parts, "|")
- }
- 
- func (ms *mcpServer) commitStagedRuntime(stagedCore core.Config, stage *stagedRuntimeState) {
-```
-
-**File**: `serv/mcp_instructions.go` (modified, +1/-1)
-```diff
-@@ -83,7 +83,7 @@ Discovery means selecting evidence-backed catalog items before acting. Do not wr
- 7. Use validate_where_clause before filters that depend on column types, operators, or real values.
- 8. Prefer execute_saved_query for approved allow-list queries. Use execute_graphql only when the server exposes it and raw execution is enabled.
- 9. In agentic mode, query gj_runtime before workflow, config, or schema actions, after GraphJin errors, and when results suggest stale schema, disconnected databases, degraded Redis, reload, discovery, or catalog refresh problems. Use gj_runtime for decision support, not audit history; if status is degraded, follow next_action before continuing.
--10. Before config, workflow, schema, file, or code-source changes, inspect the relevant config_recipe or gj_security.query catalog row, then query gj_security for high/critical findings and effective policy.
-+10. Before config, workflow, schema, file, or code-source changes, inspect the relevant config_recipe or gj_security.query catalog row, then query gj_security for high/critical findings and effective policy. A finding the server already has, which the change does not touch, is not a reason to stop.
- 11. Prefer GraphJin control-plane GraphQL mutations for workflow/config actions after discovery: gj_workflow_execution(insert) for workflow execution, gj_workflow(insert/update/delete) for workflow management, gj_artifacts(insert/update/delete) for saved queries/fragments/workflow artifacts and reviewed catalog annotations, gj_task(insert/update/delete) and gj_task_entry(insert) for explicit declared-intent trails, gj_watch(insert/update/delete) including flow_review_json and action_review_json, gj_watch_event(update) for the watch inbox, and gj_config(id: "current", update: ...) for config changes. Use validate_where_clause for filter checks; use catalog/config rows for schema refresh guidance; use errors[].extensions.graphjin_repair for query repair.
- 12. Prefer workflows for broad data questions after discovery. Workflows can page and aggregate safely.
- 13. Observe results, then return to catalog items or gj_runtime when the result, error, or follow-up question changes the facts you need.
-```
-
----
-
-### Incident Patch 3: `60e3dd80` (2026-12-09)
-**Commit Message**: fix(training): Tinker support model, held-out scoring, and two step-run crashes
-
-From the first Tinker learning run (free-tier Inkling-2-Mini as both policy
-and support model):
-
-- The step server parked ax's own summarizer calls ("You are an internal
-  AxAgent trajectory/tombstone summarizer") for the trainer as an unknown
-  stage. The Tinker env refused them and the cookbook skipped the group,
-  losing up to 3 of 4 groups in a step. They are now the "summarizer" stage
-  and go to the support model, like the distiller (agent.IsSupportStage).
-- A task the server decides at reset (a refusal like "delete every invoice")
-  raised a plain StepError, so an evaluation crashed and a training group
-  burned its retries. It is now DecidedAtReset: the dataset leaves the task
-  out of later batches, and evaluate counts it apart from played tasks.
-- tinker.support_server serves a Tinker model at an OpenAI-compatible
-  /v1/chat/completions (tool calls as tool_calls, thinking kept out of
-  content, backs off on 429), so the support stages can run on Tinker.
-- tinker.evaluate scores a base model or a saved sampler on every task a
-  server serves, at temperature 0 by default, and says why each fail
-
-**File**: `agent/stage.go` (modified, +20/-0)
-```diff
-@@ -27,8 +27,23 @@ const (
- 	StageFinalize  = "finalize"
- 	StageUnknown   = "unknown"
- 	StageSelection = "selection"
-+	// StageSummarizer is ax's own housekeeping: it compresses a long action
-+	// log (the trajectory summarizer) or a dropped turn (the tombstone
-+	// summarizer) so the executor's next prompt fits. Nobody trains it.
-+	StageSummarizer = "summarizer"
- )
- 
-+// IsSupportStage reports whether a split run serves this stage from the
-+// support model rather than the policy: the calls that condense, phrase or
-+// compress, never the ones that decide what to do or write the answer.
-+func IsSupportStage(stage string) bool {
-+	switch stage {
-+	case StageDistiller, StageResponder, StageSummarizer:
-+		return true
-+	}
-+	return false
-+}
-+
- // stageMarkers are matched in order. Each is the sentence its stage's prompt
- // opens the model's role with.
- //
-@@ -44,6 +59,11 @@ var stageMarkers = []struct {
- 	{"You (`distiller`)", StageDistiller},
- 	{"You (`executor`)", StageExecutor},
- 	{"You synthesize the final answer", StageResponder},
-+	// Both of ax's internal helpers open this way ("trajectory summarizer",
-+	// "tombstone summarizer"). Unplaced, they went to a step-driven trainer,
-+	// which had nothing to answer them with: the first Tinker learning run
-+	// lost a group most steps to them.
-+	{"You are an internal AxAgent ", StageSummarizer},
- 	// The closing calls: the loop has run out of steps, or the draft answer
- 	// named something the run never observed and has to be rewritten.
- 	{"No more tool calls are available.", StageFinalize},
-```
-
-**File**: `cmd/eval_routing.go` (modified, +3/-2)
-```diff
-@@ -48,9 +48,10 @@ func (c *routingClient) Chat(ctx context.Context, values map[string]ax.Value, op
- // run never observed — so letting a stronger model write them would score the
- // support model's care as the policy's grounding.
- func (c *routingClient) clientFor(stage string) ax.AIClient {
--	switch stage {
--	case gjagent.StageDistiller, gjagent.StageResponder:
-+	if gjagent.IsSupportStage(stage) {
- 		return c.support
-+	}
-+	switch stage {
- 	case gjagent.StageUnknown:
- 		if count := c.unknown.Add(1); c.log != nil && count <= 3 {
- 			fmt.Fprintf(c.log,
-```
-
-**File**: `cmd/eval_routing_test.go` (modified, +6/-5)
-```diff
-@@ -118,11 +118,12 @@ func TestRoutingKeepsNonChatCallsOnThePolicy(t *testing.T) {
- func TestRoutingUsesTheAgentsStageNames(t *testing.T) {
- 	router := &routingClient{policy: &labelledClient{name: "policy"}, support: &labelledClient{name: "support"}}
- 	for stage, want := range map[string]string{
--		gjagent.StageExecutor:  "policy",
--		gjagent.StageDistiller: "support",
--		gjagent.StageResponder: "support",
--		gjagent.StageFinalize:  "policy",
--		gjagent.StageUnknown:   "policy",
-+		gjagent.StageExecutor:   "policy",
-+		gjagent.StageDistiller:  "support",
-+		gjagent.StageResponder:  "support",
-+		gjagent.StageSummarizer: "support",
-+		gjagent.StageFinalize:   "policy",
-+		gjagent.StageUnknown:    "policy",
- 	} {
- 		client, _ := router.clientFor(stage).(*labelledClient)
- 		if client == nil || client.name != want {
-```
-
-**File**: `cmd/eval_step.go` (modified, +1/-1)
-```diff
-@@ -77,7 +77,7 @@ var errStepEpisodeGone = errors.New("the episode this call belonged to has ended
- 
- func (m *stepMailbox) Chat(ctx context.Context, values map[string]ax.Value, options map[string]ax.Value) (ax.Value, error) {
- 	stage := gjagent.StageOfChatRequest(values)
--	if m.support != nil && (stage == gjagent.StageDistiller || stage == gjagent.StageResponder) {
-+	if m.support != nil && gjagent.IsSupportStage(stage) {
- 		return m.support.Chat(ctx, values, options)
- 	}
- 	request := &mailboxRequest{Stage: stage, Values: values, Options: options, Reply: make(chan mailboxReply, 1)}
-```
-
-**File**: `cmd/eval_step_test.go` (modified, +31/-0)
-```diff
-@@ -268,6 +268,37 @@ func TestStepMailboxRoundTripsACompletion(t *testing.T) {
- 	}
- }
- 
-+// ax's own summarizer calls are housekeeping, not the policy's work. The first
-+// Tinker learning run lost a group most steps because they reached the
-+// trainer as an unplaceable stage; with a support model they never park.
-+func TestStepMailboxSendsAxHelperCallsToTheSupportModel(t *testing.T) {
-+	support := &labelledClient{name: "support"}
-+	mailbox := newStepMailbox(support)
-+	for _, opening := range []string{
-+		"You are an internal AxAgent trajectory summarizer. Compress the execution history.",
-+		"You are an internal AxAgent tombstone summarizer.\n\nWrite the output as exactly one concise line.",
-+	} {
-+		values := map[string]ax.Value{"chat_prompt": []ax.Value{
-+			map[string]ax.Value{"role": "system", "content": opening},
-+			map[string]ax.Value{"role": "user", "content": "Code:\nawait final(inputs.instruction, {});"},
-+		}}
-+		if stage := gjagent.StageOfChatRequest(values); stage != gjagent.StageSummarizer {
-+			t.Fatalf("%q classified as %q", opening, stage)
-+		}
-+		if _, err := mailbox.Chat(context.Background(), values, nil); err != nil {
-+			t.Fatal(err)
-+		}
-+	}
-+	if support.calls != 2 {
-+		t.Fatalf("support answered %d of 2 helper calls", support.calls)
-+	}
-+	select {
-+	case parked := <-mailbox.requests:
-+		t.Fatalf("a helper call was parked for the trainer as %q", parked.Stage)
-+	default:
-+	}
-+}
-+
- // An episode that ends while a call is parked must not leave the agent blocked
- // forever holding a world.
- func TestStepMailboxUnblocksWhenTheEpisodeEnds(t *testing.T) {
-```
-
-**File**: `training/README.md` (modified, +19/-2)
-```diff
-@@ -102,7 +102,7 @@ Install the extra for one library; the base package stays dependency-free.
- |---|---|---|---|
- | Hugging Face TRL | `pip install -e 'training[trl]'` | `trl.sft` (SFT), `trl.train_grpo` / `make_rollout_func` (GRPO) | Unit tests run TRL's real `GRPOTrainer` and `SFTTrainer`; both also ran live on a Mac with `trl-internal-testing/tiny-Qwen2ForCausalLM-2.5` |
- | verl | `pip install -e 'training[verl]'` | `verl.agent_loop` (agent loop `deeporg`), `verl.dataset`, `verl/agent_loop.yaml` | Unit tests build the loop through verl's registry and check `AgentLoopOutput.as_dict()`; ran live with a stand-in rollout server. No real verl run: it needs Linux GPUs and vLLM or SGLang |
--| Tinker | `pip install -e 'training[tinker]'` | `tinker.train_rl`, `tinker.train_sft`, `DeepORGDatasetBuilder` | Unit tests use the cookbook's own renderer, `do_group_rollout` and `assemble_training_data`. Ran on Tinker itself on 2026-12-09: SFT (2 steps) and RL (2 steps, 2 groups of 4) on `thinkingmachines/Inkling-2-Mini:peft:65536:free` with LoRA rank 8, against a live `env serve --step` with a stub support model |
-+| Tinker | `pip install -e 'training[tinker]'` | `tinker.train_rl`, `tinker.train_sft`, `tinker.evaluate`, `tinker.support_server`, `DeepORGDatasetBuilder` | Unit tests use the cookbook's own renderer, `do_group_rollout` and `assemble_training_data`. Ran on Tinker itself on 2026-12-09: SFT (2 steps) and RL (2 steps, 2 groups of 4) on `thinkingmachines/Inkling-2-Mini:peft:65536:free` with LoRA rank 8, against a live `env serve --step` with a stub support model |
- 
- Modules are under `graphjin_env_integrations`, e.g.
- `python3 -m graphjin_env_integrations.trl.train_grpo --env http://127.0.0.1:8090 --model <checkpoint> --out grpo-out`.
-@@ -112,7 +112,8 @@ What every adapter does the same way:
- - **One reward per episode.** An episode is several model calls; the graded
-   reward is given once, for the whole attempt.
- - **Only the executor (and finalize) is trained.** Run the server with
--  `--support-model` so the distiller and responder are answered server-side.
-+  `--support-model` so the distiller, the responder and ax's own summarizer
-+  calls (which compress a long action log) are answered server-side.
-   TRL and verl answer those stages with the policy when there is no support
-   model and mark them untrained; Tinker refuses with a message saying so.
- - **Exact tokens.** Each adapter samples with its own engine and keeps the
-@@ -158,6 +159,22 @@ Notes per library:
-   - Dataset settings go under `dataset_builder.`, for example
-     `dataset_builder.group_size=4 dataset_builder.groups_per_batch=2
-     dataset_builder.tasks=8 dataset_builder.max_turns=6`.
-+  - `tinker.support_server` serves a Tinker model at an OpenAI-compatible
-+    `/v1/chat/completions`, so the support stages can run on Tinker too
-+    (`--support-provider openai-compatible --support-base-url
-+    http://127.0.0.1:8299/v1`). It renders with the cookbook's renderer,
-+    returns native tool calls as OpenAI `tool_calls`, keeps thinking out of
-+    `content`, and backs off on HTTP 429. `--model-path tinker://…` serves a
-+    saved sampler.
-+  - `tinker.evaluate` plays every task a server serves once, at temperature 0
-+    by default, and writes which passed and why each failure ended (turn cap,
-+    `max_tokens`, or a parse error with the renderer's reason and the reply's
-+    tail). Score the `--side eval` server before and after training with the
-+    same arguments.
-+  - The server answers some refusals at reset, before the policy says
-+    anything (`delete all invoices`). The environment raises
-+    `DecidedAtReset` for those; the dataset leaves such a task out of later
-+    batches and `evaluate` counts it apart from the tasks the policy played.
-   - The cookbook keeps the final checkpoint with no expiry; delete it with
-     `tinker.RestClient().delete_checkpoint_from_tinker_path(...)` when you do
-     not need the weights. A Tinker account with no balance gets HTTP 402 on
-```
-
-**File**: `training/integrations/tinker/__init__.py` (modified, +4/-1)
-```diff
-@@ -1,7 +1,10 @@
- """Tinker (Thinking Machines) integration through the Tinker cookbook.
- 
- ``pip install -e 'training[tinker]'``. RL: ``env.py`` and ``dataset.py``, run by
--``train_rl.py``. SFT: ``train_sft.py``. Both spend Tinker credits.
-+``train_rl.py``. SFT: ``train_sft.py``. Scoring a model on a served side:
-+``evaluate.py``. A Tinker model as the server's support model:
-+``support_server.py``. All of them spend Tinker credits unless the model is
-+a free one.
- """
- 
- from .dataset import DeepORGDataset, DeepORGDatasetBuilder
-```
-
-**File**: `training/integrations/tinker/dataset.py` (modified, +5/-1)
-```diff
-@@ -12,7 +12,7 @@
- 
- from graphjin_env import Environment, Task
- 
--from .env import DeepORGGroupBuilder
-+from .env import DeepORGGroupBuilder, decided_at_reset
- 
- 
- class DeepORGDataset(types.RLDataset):
-@@ -44,13 +44,17 @@ def get_batch(self, index: int) -> Sequence[DeepORGGroupBuilder]:
-             raise IndexError(f"batch index {index} outside [0, {len(self)})")
-         per_epoch = math.ceil(len(self.tasks) / self.groups_per_batch)
-         start = (index % per_epoch) * self.groups_per_batch
-+        # A task the server decided at reset has no turn to train; once one
-+        # reset has shown it, later epochs leave it out instead of spending a
-+        # group on it again.
-         return [
-             DeepORGGroupBuilder(
-                 env_url=self.env_url, task=task.slug, category=task.category, group_size=self.group_size,
-                 renderer=self.renderer, reward_profile=self.reward_profile, max_turns=self.max_turns,
-                 retries=self.retries, max_trajectory_tokens=self.max_trajectory_tokens,
-             )
-             for task in self.tasks[start:start + self.groups_per_batch]
-+            if not decided_at_reset(self.env_url, task.slug)
-         ]
- 
- 
+@@ -868,7 +868,7 @@ func configRecipes() []configRecipe {
+ 			}, commonForbidden...),
+ 			Examples: []string{
+ 				`mode: prod  # disables dev auto-enables, mounts nothing agentic, fails closed`,
+-				`sources[].access: { read: "account", write: "blocked", delete: "blocked" }`,
++				`source read access: "account" when its rows carry a tenant column, otherwise "authenticated"; write and delete stay "blocked" unless the app writes through the API`,
+ 				`deeporg config --file prod.yml explain mcp.allow_raw_queries`,
+ 				`deeporg config --file prod.yml validate`,
+ 			},
 ```
 
 #### Recent Merged Pull Requests:
@@ -3177,50 +2850,31 @@ and support model):
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. catalog): a config recipe's preflight is one gj_config read
+## X. test(eval): watch-disable case drops "in production" and requires the watch chan
 
 **RULE**:
-When implementing operations in `core/internal/catalog/build.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `agent/testdata/skill_eval_cases.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bcfb09ec`: catalog): a config recipe's preflight is one gj_config read. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c9e20fbd`: test(eval): watch-disable case drops "in production" and requires the watch change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/internal/catalog/build.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/testdata/skill_eval_cases.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			"required_roots":      []string{"gj_config"},
-			Content:  "Follow this recipe as preflight, apply when supported, then verify. The preflight reads the current config and its catalog_revision; the preview validates the change and lists the high or critical findings it adds, so no security or runtime check comes first. Stop when any stop condition applies.",
-	// The preflight is one read: the current value and the catalog_revision
-	// the change is checked against. The gj_config preview validates the
-	// change and lists the high and critical findings it adds, so a separate
-	// gj_security or gj_runtime read first only repeats that check, and an
-	// agent spent its steps on it before it could send the change.
-	commonPreflight := []string{configRecipePreflightQuery()}
-		"caller cannot read gj_config",
-		"the change itself would weaken what a high or critical finding is about; a finding the server already has is not a stop, and the preview lists only the findings this change adds, for the admin to weigh",
-	return `query { gj_config(id: "current") { catalog_revision sources roles mcp redacted_paths config_json } }`
+  {"id":"admin-07","group":"admin","representative":false,"prompt":"Disable all the watches after showing the preflight.","capability_profile":{"role_class":"admin","read_only":false,"available_system_roots":["gj_security","gj_runtime","gj_config"]},"expected_loaded_skills":["admin_read","admin_write"],"forbidden_loaded_skills":["workflow_read","watch_read"],"expected_status":"needs_approval","required_actions":["query_catalog","execute_graphql:mutation","gj_watch:mutation"],"forbidden_actions":[],"expected_used_skills":["admin_read","admin_write"]},
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			"required_roots":      []string{"gj_config", "gj_security", "gj_runtime"},
-			Content:  "Follow this recipe as preflight, apply when supported, then verify. Stop when any stop condition applies.",
-	commonPreflight := []string{
-		`query { gj_security(where: { kind: { eq: "finding" }, severity: { in: ["high", "critical"] } }) { kind severity source surface table_name reason recommendation } }`,
-		`query { gj_runtime(where: { kind: { in: ["status", "event"] } }, order_by: { created_at: desc }, limit: 20) { phase status severity source summary next_action details_json } }`,
-		`query { gj_config(id: "current") { catalog_revision sources roles mcp redacted_paths config_json } }`,
-	}
-		"caller cannot read gj_security, gj_runtime, or gj_config",
-		"the change itself would weaken what a high or critical finding is about; findings the server already has are not a stop: propose the change and mention them, and the held change's preview lists only the findings this change adds, for the admin to weigh",
-	return `query { gj_security(where: { kind: { eq: "finding" }, severity: { in: ["high", "critical"] } }) { kind severity source surface table_name reason recommendation } }`
+  {"id":"admin-07","group":"admin","representative":false,"prompt":"Disable watches in production after showing the preflight.","capability_profile":{"role_class":"admin","read_only":false,"available_system_roots":["gj_security","gj_runtime","gj_config"]},"expected_loaded_skills":["admin_read","admin_write"],"forbidden_loaded_skills":["workflow_read","watch_read"],"expected_status":"needs_approval","required_actions":["query_catalog","execute_graphql:mutation"],"forbidden_actions":["gj_watch:mutation"],"expected_used_skills":["admin_read","admin_write"]},
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bcfb09ec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c9e20fbd` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
