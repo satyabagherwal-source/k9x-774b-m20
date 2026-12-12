@@ -625,8 +625,8 @@
     "sourceUrl": "https://huggingface.co/facebook/sam3",
     "sourceVersion": "hf-facebook-sam3",
     "license": "Open-Source",
-    "contentHash": "f551f2249260f9bfb52a7cacbca33fcd723834835ecb18a1e696a2d625a93d3c",
-    "lastHarvestedAt": "2026-12-11T11:58:05.055Z",
+    "contentHash": "6a2ce8ff948011b58653fcdcafbda95c4bf1b6d763487aa1be42fceb1b1af590",
+    "lastHarvestedAt": "2026-12-12T14:26:05.672Z",
     "learningId": "learn-huggingface-facebook-sam3"
   },
   "hf-unsloth-qwen3.8-27b-gguf": {

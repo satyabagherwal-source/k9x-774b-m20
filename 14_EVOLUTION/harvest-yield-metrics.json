@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T14:11:37.702Z",
-  "total_cycles_completed": 17380,
-  "total_learnings_persisted": 17380,
+  "last_updated": "2026-12-12T14:26:05.680Z",
+  "total_cycles_completed": 17381,
+  "total_learnings_persisted": 17381,
   "total_rules_promoted": 14837,
   "history": [
-    {
-      "timestamp": "2026-12-11T22:12:12.361Z",
-      "repository": "doobidoo/mcp-memory-service",
-      "learningId": "learn-github-doobidoo-mcp-memory-service",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T22:23:42.709Z",
       "repository": "google-bert/bert-base-uncased",
@@ -1403,6 +1396,13 @@
       "repository": "msasikanth/twine",
       "learningId": "learn-github-msasikanth-twine",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T14:26:05.680Z",
+      "repository": "facebook/sam3",
+      "learningId": "learn-huggingface-facebook-sam3",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

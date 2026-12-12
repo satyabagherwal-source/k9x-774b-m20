@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T14:11:44.756Z",
+  "last_updated": "2026-12-12T14:26:21.639Z",
   "total_verified_learnings": 9298,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d82b1ee7fbaef6b2dc2426ef2a78df776e1e188e69797da60978a3a9b1c53569",
+      "content_hash": "acc1ed825f4d50dfa7f9f21a2a507cf68b522f26cb9b314b450dda3c545fd9f3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T12:19:01.776Z"
+      "persisted_at": "2026-12-12T14:26:21.287Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ae4b504a1ec8d60cee9aabeed00ae53e8024dd6334633948b9740381e2113271",
+      "content_hash": "709fdd257166694de138beb2689016161b17c68c59026b3f0fd42f089cb00bfc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T12:19:02.045Z"
+      "persisted_at": "2026-12-12T14:26:21.639Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -221798,9 +221798,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "cce0f4bb81873341f4b6fee967c3283e5f1c6618a31f26ea99671439ad152183",
+      "content_hash": "b777fdf6c7f141ab8f8acabcdf8924af6f94a35c23c8b1a609b892982f04cd6f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T23:11:32.039Z"
+      "persisted_at": "2026-12-12T14:26:19.276Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221810,9 +221810,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "47a63bf49d0c52d328642bdecdd48799dbdc235e113e3188578592cfc473d823",
+      "content_hash": "957096b49ae05fbe2cb955781b9f9bc09e8caa48449a192b7969cf1a5fe2e883",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T23:11:32.357Z"
+      "persisted_at": "2026-12-12T14:26:19.627Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -249851,7 +249851,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/facebook/sam3",
       "source_version": "hf-facebook-sam3",
-      "content_hash": "f551f2249260f9bfb52a7cacbca33fcd723834835ecb18a1e696a2d625a93d3c",
+      "content_hash": "6a2ce8ff948011b58653fcdcafbda95c4bf1b6d763487aa1be42fceb1b1af590",
       "dossier_path": "07_PROJECT_LEARNING/hf-facebook-sam3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-facebook-sam3-learnings.md",
       "promoted_rules": [],
@@ -249860,7 +249860,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T11:58:04.636Z",
+      "verified_at": "2026-12-12T14:26:05.262Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249877,9 +249877,9 @@
       "title": "Research & Knowledge Intelligence: facebook/sam3 Core Invariants",
       "repository": "facebook/sam3",
       "source_version": "hf-facebook-sam3",
-      "content_hash": "c6d7d95238e2dfe00b9053212586c89f9796d30a1b9d1d6a061444cbc51b812f",
+      "content_hash": "260b32f475c6fa9e888f8376db9d681dd922f5e1349572cd19cd1682eb38e941",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T11:58:05.508Z"
+      "persisted_at": "2026-12-12T14:26:06.124Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-facebook-sam3-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-facebook-sam3-learnings-core-invariants",
@@ -249889,9 +249889,9 @@
       "title": "Research & Knowledge Intelligence: hf-facebook-sam3-learnings Core Invariants",
       "repository": "hf-facebook-sam3-learnings",
       "source_version": "HEAD",
-      "content_hash": "59432d3098d0508000d6d65a608db6117c3068125693fb5e6b27e16e77143f38",
+      "content_hash": "b45cc20fde4be0549aaaa7df71846acf1af336d40f0137e5257bb52bc5d346ff",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T11:58:21.245Z"
+      "persisted_at": "2026-12-12T14:26:17.750Z"
     },
     "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-learnings-core-invaria",
@@ -475363,13 +475363,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-OBY3-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-CR58-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "120f96a5be1fe34983b4a97916527496de693f3d7c4002f3b06653b19e8df50f",
+      "content_hash": "bde5749c28ec6e5bbf99e4d73d5aaa7122e27708e76d948084a26e14fd2f187e",
       "domain_letter": "I",
-      "persisted_at": "2026-12-11T23:11:31.708Z"
+      "persisted_at": "2026-12-12T14:26:18.861Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -478857,13 +478857,13 @@
       "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-T23I-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-CSPS-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "title": "web): screen local serve-web requests by host and origin",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a645d91618f716953d500e32ea76010f7655b7ae88690dab1ffe646d7016ae09",
+      "content_hash": "01057c2cc2ff1a16a8ce5e6313e2b5c0f92c8f81e92ed521ce70ddb2c5d09e8a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T12:19:01.474Z"
+      "persisted_at": "2026-12-12T14:26:20.903Z"
     },
     "rule-13582": {
       "learning_id": "rule-13582",
