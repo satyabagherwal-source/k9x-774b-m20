@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-IQ20",
-    "timestamp": "2026-12-11T16:35:15.432Z",
-    "repository": "XingChen-AGI/Xing4.0-29B-A4B",
-    "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
-    "contentHash": "d99f621828565f0f85276e745d7dcdcf32637f89a3cbbc1dcc776a0f6d0887ca",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-IZON",
     "timestamp": "2026-12-11T16:35:27.911Z",
     "repository": "zama-ai/tfhe-rs",
@@ -7492,6 +7477,21 @@
     "contentHash": "7be940d7a977ab7fece49e94e637fc0508a8db863bab2cb87f96e05f8f39fd41",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-GVT8",
+    "timestamp": "2026-12-13T16:09:10.412Z",
+    "repository": "PSRben/VisionHOPE",
+    "learningId": "learn-huggingface-psrben-visionhope",
+    "contentHash": "1dbdfbe1579690a48c7c46c7d3803f290a8797698936f62903205d8add8817f3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

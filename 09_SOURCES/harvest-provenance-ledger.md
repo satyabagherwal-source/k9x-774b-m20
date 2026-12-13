@@ -18706,3 +18706,5 @@ Every entry in this ledger must capture:
 | `learn-github-o2sh-onefetch` | `https://github.com/o2sh/onefetch` | `a1b03e41` | Multi-dimensional audit evidence | 2026-12-13T15:49:34.188Z |
 | `learn-github-xerj-org-xerj` | `https://github.com/xerj-org/xerj` | `897e3b0d` | Multi-dimensional audit evidence | 2026-12-13T15:49:47.963Z |
 | `learn-dom-d-51d0a6c7` | `project://o2sh-onefetch` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md` | 2026-12-13T15:50:25.701Z |
+| `learn-huggingface-psrben-visionhope` | `https://huggingface.co/PSRben/VisionHOPE` | `hf-psrben-` | Multi-dimensional audit evidence | 2026-12-13T16:09:10.418Z |
+| `learn-dom-f-8f513874` | `project://hf-psrben-visionhope` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-psrben-visionhope-learnings.md` | 2026-12-13T16:09:43.406Z |

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-13T15:50:28.526Z",
+  "updated_at": "2026-12-13T16:09:43.550Z",
   "stats": {
-    "total_discovered": 17920,
-    "approved_pending_harvest": 17051,
+    "total_discovered": 17921,
+    "approved_pending_harvest": 17052,
     "harvested_count": 0,
     "rejected_count": 869,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16989,
+      "COMMUNITY_AND_EXPERT": 16990,
       "OFFICIAL_DOCUMENTATION": 533,
       "STANDARDS_AND_SPECIFICATIONS": 222,
       "ENGINEERING_BLOGS": 9,
@@ -388187,6 +388187,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
         "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-1A19023E40BD": {
+      "id": "SRC-1A19023E40BD",
+      "url": "https://huggingface.co/PSRben/VisionHOPE/resolve/main/visionhope_small.pth%60",
+      "title": "https://huggingface.co/PSRben/VisionHOPE/resolve/main/visionhope_small.pth%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T16:09:43.550Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-psrben-visionhope-learnings.md",
+        "fileName": "hf-psrben-visionhope-learnings.md"
       }
     }
   }

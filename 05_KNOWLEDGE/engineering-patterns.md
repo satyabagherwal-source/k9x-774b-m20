@@ -1083385,3 +1083385,269 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `91670111` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13875. Multi-Stage Pyramid Key-Alignment & Strict Deserialization (Harvested from PSRben/VisionHOPE)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Multi-Stage Pyramid Key-Alignment & Strict Deserialization",
+  "source": "PSRben/VisionHOPE",
+  "source_url": "https://huggingface.co/PSRben/VisionHOPE",
+  "source_version": "hf-psrben-visionhope",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-13T16:09:08.798Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-psrben-visionhope",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [PSRben/VisionHOPE](https://huggingface.co/PSRben/VisionHOPE) (Revision: `hf-psrben-`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When deserializing multi-stage PyTorch model checkpoints targeting heterogeneous downstream frameworks (e.g., Hugging Face, TorchHub, MMDetection, MMSegmentation), deserializers MUST execute a three-phase validation sequence: (1) Namespace/prefix sanitation (stripping `backbone.`, `module.`, or `model.`), (2) Tensor shape dimensional assertion against the target architectural manifest before mutation, and (3) Explicit detection and rejection of unmapped keys with zero silent parameter swallowing. Deserialization MUST NOT invoke `torch.load` without explicitly setting `weights_only=True`.
+
+**WHY**:
+Unchecked checkpoint deserialization creates two fatal failure modes: Remote Code Execution (RCE) via Python `pickle` deserialization gadgets, and silent structural corruption where keys prefixed by distributed wrappers (`module.`) or detection wrappers (`backbone.`) fail to bind into the raw model instance while `strict=False` suppresses the missing keys error, rendering the network randomly initialized at inference.
+
+**WHEN TO APPLY**:
+Apply in any computer vision or multimodal inference pipeline, model checkpoint loader, model hub serialization interface, or deployment engine bridging PyTorch checkpoints to task-specific heads (MMDet Mask R-CNN, MMSeg UPerNet).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+from typing import Dict, Any, Set
+import torch
+import torch.nn as nn
+
+def safe_load_backbone_state_dict(
+    model: nn.Module,
+    checkpoint_path: str,
+    allowed_prefixes: tuple[str, ...] = ("backbone.", "module.", "model.")
+) -> dict[str, Any]:
+    """
+    Safely loads weights into a multi-stage vision backbone, handling upstream framework
+    prefix mangling and validating layer-by-layer tensor dimensions against runtime allocations.
+    """
+    # Invariant 1: Prevent arbitrary pickle deserialization exploits
+    state_dict = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
+    
+    # Handle state_dict wrapped in secondary metadata envelopes
+    if "state_dict" in state_dict:
+        raw_dict = state_dict["state_dict"]
+    elif "model" in state_dict:
+        raw_dict = state_dict["model"]
+    else:
+        raw_dict = state_dict
+
+    # Invariant 2: Deterministic prefix stripping
+    cleaned_dict: dict[str, torch.Tensor] = {}
+    for k, v in raw_dict.items():
+        curr_key = k
+        for prefix in allowed_prefixes:
+            if curr_key.startswith(prefix):
+                curr_key = curr_key[len(prefix):]
+                break
+        cleaned_dict[curr_key] = v
+
+    model_state = model.state_dict()
+    matched_keys: set[str] = set()
+    mismatched_keys: list[str] = []
+
+    # Invariant 3: Explicit shape matching and shape assertion prior to loading
+    for name, param in model_state.items():
+        if name in cleaned_dict:
+            src_shape = cleaned_dict[name].shape
+            dst_shape = param.shape
+            if src_shape != dst_shape:
+                mismatched_keys.append(
+                    f"Shape mismatch at '{name}': target expects {dst_shape}, source provides {src_shape}"
+                )
+            else:
+                matched_keys.add(name)
+
+    if mismatched_keys:
+        raise ValueError(
+            f"Checkpoint compatibility failure. Mismatches detected:\n" + "\n".join(mismatched_keys)
+        )
+
+    # Invariant 4: Prevent silent unmapped initializations
+    missing_keys = set(model_state.keys()) - matched_keys
+    if missing_keys:
+        raise KeyError(
+            f"Failed to resolve {len(missing_keys)} required model parameters from checkpoint: {missing_keys}"
+        )
+
+    # Invariant 5: Safe mutation without runtime dictionary pollution
+    model.load_state_dict({k: cleaned_dict[k] for k in matched_keys}, strict=True)
+    return {"loaded_parameters_count": len(matched_keys)}
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: NEVER load checkpoints unsafely or suppress missing keys blindly
+def load_checkpoint_bad(model, path):
+    # CRITICAL SECURITY HAZARD: Arbitrary code execution via unsafe unpickler
+    ckpt = torch.load(path) 
+    # CRITICAL ARCHITECTURAL DEFECT: Silent failure to load prefixed keys;
+    # model silently remains randomly initialized without raising errors!
+    model.load_state_dict(ckpt, strict=False) 
+    return model
+```
+
+**VERIFICATION METHOD**:
+Enforce via unit tests validating that an input checkpoint wrapped in `backbone.` with mismatched Stage-3 channels triggers a validated `ValueError` during deserialization rather than running downstream inference with corrupted weights.
+
+---
+
+
+---
+
+## 13876. Dimensionally Locked Mixer Projection Invariants (Harvested from PSRben/VisionHOPE)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Dimensionally Locked Mixer Projection Invariants",
+  "source": "PSRben/VisionHOPE",
+  "source_url": "https://huggingface.co/PSRben/VisionHOPE",
+  "source_version": "hf-psrben-visionhope",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-13T16:09:09.576Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-psrben-visionhope",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [PSRben/VisionHOPE](https://huggingface.co/PSRben/VisionHOPE) (Revision: `hf-psrben-`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+In hierarchical neural architectures pairing primary embedding dimensions (`embed_dims`) with internal channel mixer sub-spaces (`mixer_dims`), forward operations and layer initialization MUST mathematically enforce that:
+1. `mixer_dim <= embed_dim`, 
+2. `embed_dim % mixer_dim == 0` (or `mixer_dim` is an exact divisor of multi-head group allocations), and
+3. Tensor rank and stride alignments are asserted at block construction time.
+
+**WHY**:
+Failure to enforce strict divisibility or dimension boundaries causes runtime `RuntimeError: shape invalid for input of size` during dynamic spatial downsampling, breaks tensor core memory alignments (requiring sub-optimal memory padding during mixed-precision FP16/BF16 matrix multiplication), and causes silent channel-slicing artifacts where non-divisible features are truncated.
+
+**WHEN TO APPLY**:
+Any token-mixer, self-attention, channel-mixing, or MLP bottleneck layer within custom vision backbone blocks or multi-scale architectures.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+import torch.nn as nn
+
+class VisionHOPEMixerBlock(nn.Module):
+    def __init__(self, embed_dim: int, mixer_dim: int, spatial_tokens: int) -> None:
+        super().__init__()
+        # Invariant 1: Mixer bottleneck constraint
+        if mixer_dim > embed_dim:
+            raise ValueError(
+                f"Mixer dimension ({mixer_dim}) cannot exceed embedding dimension ({embed_dim})"
+            )
+        
+        # Invariant 2: Hardware-friendly alignment invariant
+        if embed_dim % mixer_dim != 0:
+            raise ValueError(
+                f"Embedding dimension ({embed_dim}) must be cleanly divisible by mixer dimension ({mixer_dim})"
+            )
+
+        self.embed_dim = embed_dim
+        self.mixer_dim = mixer_dim
+        self.spatial_tokens = spatial_tokens
+
+        # Compression & expansion projections
+        self.compress = nn.Linear(embed_dim, mixer_dim, bias=False)
+        self.mixer_act = nn.GELU()
+        self.expand = nn.Linear(mixer_dim, embed_dim, bias=False)
+        self.norm = nn.LayerNorm(embed_dim)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        # Expected input shape: [B, N, C] where C == embed_dim
+        B, N, C = x.shape
+        if C != self.embed_dim:
+            raise RuntimeError(
+                f"Channel dimension mismatch: Expected {self.embed_dim}, encountered {C}"
+            )
+        
+        residual = x
+        out = self.norm(x)
+        out = self.compress(out)  # [B, N, mixer_dim]
+        out = self.mixer_act(out)
+        out = self.expand(out)    # [B, N, embed_dim]
+        return residual + out
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Dynamic linear projections with unconstrained dimensions
+class BadMixerBlock(nn.Module):
+    def __init__(self, embed_dim, mixer_dim):
+        super().__init__()
+        # Anti-pattern: No validation of embed_dim vs mixer_dim
+        self.proj = nn.Linear(embed_dim, mixer_dim)
+        # Anti-pattern: Hardcoded assumption that inverse projection matches
+        self.inv_proj = nn.Linear(mixer_dim, 512) # Static hardcoding breaks multi-stage scaling!
+
+    def forward(self, x):
+        return x + self.inv_proj(self.proj(x)) # Will crash if x.shape[-1] != 512
+```
+
+**VERIFICATION METHOD**:
+Execute property-based assertions over all manifest variants (`visionhope_tiny`, `visionhope_small`, `visionhope_base`) verifying:
+$$\forall i \in \{0, 1, 2, 3\}, \quad \text{embed\_dims}[i] \ge \text{mixer\_dims}[i] \quad \land \quad (\text{embed\_dims}[i] \pmod{\text{mixer\_dims}[i]} == 0)$$
+
+---

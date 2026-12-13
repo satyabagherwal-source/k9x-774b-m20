@@ -18673,3 +18673,5 @@
 | `CYCLE-20261213-RO86` | `2026-12-13T15:49:34.182Z` | `o2sh/onefetch` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md` | Yes (`5bcd6a31...`) |
 | `CYCLE-20261213-RYUT` | `2026-12-13T15:49:47.957Z` | `xerj-org/xerj` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13874` | Yes (`7be940d7...`) |
 | `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T15:50:25.701Z` | `o2sh-onefetch` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-51D0A6C7` [Domain D] | Yes (`c207c552...`) |
+| `CYCLE-20261213-GVT8` | `2026-12-13T16:09:10.412Z` | `PSRben/VisionHOPE` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13875, Rule 13876` | Yes (`1dbdfbe1...`) |
+| `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T16:09:43.406Z` | `hf-psrben-visionhope` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-8F513874` [Domain F] | Yes (`da177f7a...`) |
