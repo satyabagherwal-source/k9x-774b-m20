@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-6YUA",
-    "timestamp": "2026-12-11T08:58:13.090Z",
-    "repository": "authzed/spicedb",
-    "learningId": "learn-github-authzed-spicedb",
-    "contentHash": "2b6f277e4ee1971db51e98c596a6a40ca67c1a2d475437d17e3128d10300d7e0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-73GQ",
-    "timestamp": "2026-12-11T08:58:19.082Z",
-    "repository": "pixeltable/pixeltable",
-    "learningId": "learn-github-pixeltable-pixeltable",
-    "contentHash": "43bb9566e70ffcc7fac891795992ea2b35a6cf098e0eb159d33f39336e309d5d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-8KFF",
-    "timestamp": "2026-12-11T08:59:27.723Z",
-    "repository": "canberkkkkkk/ema-lightning",
-    "learningId": "learn-huggingface-canberkkkkkk-ema-lightning",
-    "contentHash": "cff0a88617e27f010c8d3947eea4d459de557215fd7a92ce269cf72549ab97ad",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-N137",
-    "timestamp": "2026-12-11T09:10:42.499Z",
-    "repository": "GitoxideLabs/gitoxide",
-    "learningId": "learn-github-gitoxidelabs-gitoxide",
-    "contentHash": "f09c4c4daaf5cea664c8edf9e44a78db33ce1cb23e1e9e9f91a20ce531c05efd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-OP2R",
     "timestamp": "2026-12-11T09:12:00.243Z",
     "repository": "unsloth/embeddinggemma-2-GGUF",
@@ -7490,6 +7430,66 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "74a0f0b579b784ed3f21acbbb79f86217de320ab56255578e0fbae4c1089c3d9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-ZU00",
+    "timestamp": "2026-12-13T02:52:05.664Z",
+    "repository": "Kuddev/pebrel",
+    "learningId": "learn-github-kuddev-pebrel",
+    "contentHash": "e629859a6b598e4b281578fbff33fd7c52d40e3fc0b8f56c329bab574ea34f75",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-ZWAN",
+    "timestamp": "2026-12-13T02:52:08.639Z",
+    "repository": "melbahja/seo",
+    "learningId": "learn-github-melbahja-seo",
+    "contentHash": "7f6c036029adf0ef9845f23f55ae8a8b58564422e6866414bcc5c41b1932aefb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-ZYQF",
+    "timestamp": "2026-12-13T02:52:11.799Z",
+    "repository": "EhPanda-Team/EhPanda",
+    "learningId": "learn-github-ehpanda-team-ehpanda",
+    "contentHash": "b3287113ef353fc8f93e294035c0a0448a0308c551dd90a753e8b5fa47249a54",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-02WF",
+    "timestamp": "2026-12-13T02:52:17.199Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "0131b613dc0028590e9be064c57fa828cd8fdb831f239e7ac5ba2341d8288466",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

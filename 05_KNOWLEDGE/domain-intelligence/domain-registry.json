@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T02:41:21.207Z",
-  "total_records": 3965,
+  "last_updated": "2026-12-13T02:53:01.983Z",
+  "total_records": 3968,
   "domains": {
     "A": {
       "total": 40,
@@ -3552,7 +3552,7 @@
       ]
     },
     "J": {
-      "total": 84,
+      "total": 87,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -3637,7 +3637,10 @@
         "domain_intelligence-search-distribution-intelligence-seo-skills-seo-audit-skill-core-invariants",
         "domain_intelligence-search-distribution-intelligence-seo-skills-seo-audit-skill-learnings-core-invar",
         "domain_intelligence-search-distribution-intelligence-crawlseo-crawlseo-core-invariants",
-        "domain_intelligence-search-distribution-intelligence-crawlseo-crawlseo-learnings-core-invariants"
+        "domain_intelligence-search-distribution-intelligence-crawlseo-crawlseo-learnings-core-invariants",
+        "domain_intelligence-search-distribution-intelligence-melbahja-seo-core-invariants",
+        "DOM-J-604E00C6",
+        "domain_intelligence-search-distribution-intelligence-melbahja-seo-learnings-core-invariants"
       ]
     },
     "K": {
@@ -11331,8 +11334,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "014486156fd59a87ae658623a75410d89e4bb18075c5de4d0d37ff62d68f088d",
-      "created_at": "2026-12-12T21:18:23.198Z"
+      "content_hash": "bdbe71b3bcf2bcafd94ecd9550011b7f2ebac40f0e3e59c75b98e3466bf12972",
+      "created_at": "2026-12-13T02:52:17.833Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -24719,8 +24722,8 @@
       "title": "Architecture Intelligence: EhPanda-Team/EhPanda Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ehpanda-team-ehpanda-architecture-intelligence-ehpanda-team-ehpanda-core-invaria.md",
       "repository": "EhPanda-Team/EhPanda",
-      "content_hash": "bdb9136dcc7ba6fd1f4293f08d72af3abcda4b7f5d6de39fd27af8dc151f03f4",
-      "created_at": "2026-12-08T05:12:01.131Z"
+      "content_hash": "dbe493f001ab0290c2ac2e66dd3d2f29cd31e0a4346bd24781ce37760ae39bb3",
+      "created_at": "2026-12-13T02:52:12.430Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apache-shardingsphere-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-apache-shardingsphere-core-invariants",
@@ -24746,8 +24749,8 @@
       "title": "Architecture Intelligence: ehpanda-team-ehpanda-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ehpanda-team-ehpanda-learnings-architecture-intelligence-ehpanda-team-ehpanda-le.md",
       "repository": "ehpanda-team-ehpanda-learnings",
-      "content_hash": "61aad778fa87a1a5cfcad2dd8853f6f9f5800bae8ed042f55dbd476418d3879f",
-      "created_at": "2026-12-08T05:12:16.077Z"
+      "content_hash": "fed604f319ce26f16e465a7ceec452d1355fdfe1bffca36cf3371a414c4c0668",
+      "created_at": "2026-12-13T02:53:01.983Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apache-shardingsphere-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-apache-shardingsphere-learnings-core-invariants",
@@ -39626,8 +39629,8 @@
       "title": "Research & Knowledge Intelligence: Kuddev/pebrel Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-kuddev-pebrel-research-knowledge-intelligence-kuddev-pebrel-core-invariants.md",
       "repository": "Kuddev/pebrel",
-      "content_hash": "ae62a9fe7024692dd4512385c99af134037658c8cf86bf7d26877cdec3b5666f",
-      "created_at": "2026-12-02T18:08:02.318Z"
+      "content_hash": "fda6880882adb080c20270ad3897cd6ee42672dc2b73a40d164e274a2d8c4965",
+      "created_at": "2026-12-13T02:52:06.441Z"
     },
     "domain_intelligence-research-knowledge-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -39635,8 +39638,8 @@
       "title": "Research & Knowledge Intelligence: kuddev-pebrel-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-kuddev-pebrel-learnings-research-knowledge-intelligence-kuddev-pebrel-learnings-.md",
       "repository": "kuddev-pebrel-learnings",
-      "content_hash": "5b79e3d414366d11e7cee659faf7bc8d6b978040da41e74644124921a9439e49",
-      "created_at": "2026-12-02T18:08:15.199Z"
+      "content_hash": "00f41afb0f58eb60c4248c42848a0ae795d61f8726b3cf84e9a697fed5660b89",
+      "created_at": "2026-12-13T02:52:22.304Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nanbeige-nanbeige4-3-33b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nanbeige-nanbeige4-3-33b-core-invariants",
@@ -69991,6 +69994,66 @@
       "repository": "wrong-nebula-sculta-learnings",
       "content_hash": "999a41fc3b3de3dc88de87961f7ae7b6033fee0aa8aa4cb19855cff0c9a186a1",
       "created_at": "2026-12-13T02:28:58.594Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-melbahja-seo-core-invariants": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-melbahja-seo-core-invariants",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: melbahja/seo Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-melbahja-seo-search-distribution-intelligence-melbahja-seo-core-invariants.md",
+      "repository": "melbahja/seo",
+      "content_hash": "d2d87216cac5c095fd68d66f882b3d98474bc9267aa24ce5bbc22acc866368f1",
+      "created_at": "2026-12-13T02:52:09.279Z"
+    },
+    "DOM-J-604E00C6": {
+      "record_id": "DOM-J-604E00C6",
+      "domain_letter": "J",
+      "domain_id": "search_distribution",
+      "domain_name": "Search & Distribution Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "Sitemap: add stylesheet, enhance URL utils and fix SitemapException namespace",
+      "content": "When implementing operations in `src/Sitemap.php`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in melbahja/seo. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "a9a97dadf4ef94e9468695ce4469d4252d248238fe3d0b961929b7a495cbd695",
+      "summary": "Prevents defects observed in production commit `ceb41bae`: Sitemap: add stylesheet, enhance URL utils and fix SitemapException namespace. Un -> When implementing operations in `src/Sitemap.php`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/c",
+      "provenance": {
+        "source_uri": "project://melbahja-seo/melbahja-seo-learnings.md",
+        "source_version": "dbcb380b",
+        "observed_at": "2026-12-13T02:52:07.013Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (melbahja-seo)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of melbahja-seo"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-13T02:52:55.675Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-melbahja-seo-learnings-core-invariants": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-melbahja-seo-learnings-core-invariants",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: melbahja-seo-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-melbahja-seo-learnings-search-distribution-intelligence-melbahja-seo-learnings-c.md",
+      "repository": "melbahja-seo-learnings",
+      "content_hash": "5d55c866fc9087c6705752bb6afdb71e36c0fed4f81b97aad07553c74464606c",
+      "created_at": "2026-12-13T02:53:00.301Z"
     }
   }
 }

@@ -4,22 +4,22 @@
 {
   "source_repository": "EhPanda-Team/EhPanda",
   "source_url": "https://github.com/EhPanda-Team/EhPanda",
-  "source_version": "61312719",
+  "source_version": "95aa506a",
   "license": "MIT",
-  "timestamp": "2026-12-08T05:12:00.720Z",
+  "timestamp": "2026-12-13T02:52:12.136Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ehpanda-team-ehpanda",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [EhPanda-Team/EhPanda](https://github.com/EhPanda-Team/EhPanda) (Revision: `61312719`).  
-> **License**: MIT | **Timestamp**: `2026-12-08T05:12:00.720Z`  
+> **Provenance**: Harvested from [EhPanda-Team/EhPanda](https://github.com/EhPanda-Team/EhPanda) (Revision: `95aa506a`).  
+> **License**: MIT | **Timestamp**: `2026-12-13T02:52:12.136Z`  
 > **Learning ID**: `learn-github-ehpanda-team-ehpanda`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `EhPanda-Team/EhPanda` (Commit: `61312719`)
+- **Target Repository**: `EhPanda-Team/EhPanda` (Commit: `95aa506a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ehpanda-team-ehpanda-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/EhPanda-Team/EhPanda](https://github.com/EhPanda-Team/EhPanda))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T05:11:58.415Z  
+> **Harvest Timestamp**: 2026-12-13T02:52:10.646Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: An unofficial E-Hentai App for iOS built with SwiftUI & TCA.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4095 stars
+- **Stars / Engagement**: 4103 stars
 
 ---
 
@@ -1103,145 +1103,505 @@ public enum AppInfo {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `61312719` (2026-12-07)
-**Commit Message**: Merge pull request #482 from EhPanda-Team/fix/pal-rating-error-listing
+### Incident Patch 1: `8e41239a` (2026-11-30)
+**Commit Message**: ci(20-15): tag the release once on the built commit
 
-feat(pal): point the listing to the rating error steps
+Deploy checks the release tag before the build, tags github.sha through the release step, verifies it before the sources are written and no longer moves it. The tests allow no tag-move exception (D-27).
 
-**File**: `AltStorePAL.json` (modified, +7/-7)
+**File**: `.github/workflows/deploy.yml` (modified, +26/-13)
 ```diff
-@@ -42,14 +42,14 @@
-         "zh-Hans": "一款专为 iPhone 和 iPad 匠心打造的 E-Hentai App。",
-         "zh-Hant": "一款專為 iPhone 與 iPad 匠心打造的 E-Hentai App。"
-       },
--      "localizedDescription": "EhPanda is a free, open-source app for E-Hentai on iPhone and iPad.\n\nSearch by category, rating, tag or page count, and save the searches you use often. Open a gallery to see its tags, rating, previews and comments, and find similar ones.\n\nRead by scrolling or turning pages, one or two pages at a time, with zoom, auto-play and Live Text translation. Download galleries to read offline, even in the background.\n\nSign in to use your favorites and watched tags. Toplists, tag translation, Hath archives and torrents are there too. If your network blocks E-Hentai, one switch in Settings gets you through.\n\nEhPanda is not affiliated with or endorsed by E-Hentai.",
-+      "localizedDescription": "EhPanda is a free, open-source app for E-Hentai on iPhone and iPad.\n\nSearch by category, rating, tag or page count, and save the searches you use often. Open a gallery to see its tags, rating, previews and comments, and find similar ones.\n\nRead by scrolling or turning pages, one or two pages at a time, with zoom, auto-play and Live Text translation. Download galleries to read offline, even in the background.\n\nSign in to use your favorites and watched tags. Toplists, tag translation, Hath archives and torrents are there too. If your network blocks E-Hentai, one switch in Settings gets you through.\n\nIf EhPanda won't install and shows \"rating that exceeds this device's restrictions\", see https://ehpanda.app/download/#rating-error for steps to fix it.\n\nEhPanda is not affiliated with or endorsed by E-Hentai.",
-       "localizedDescriptions": {
--        "en": "EhPanda is a free, open-source app for E-Hentai on iPhone and iPad.\n\nSearch by category, rating, tag or page count, and save the searches you use often. Open a gallery to see its tags, rating, previews and comments, and find similar ones.\n\nRead by scrolling or turning pages, one or two pages at a time, with zoom, auto-play and Live Text translation. Download galleries to read offline, even in the background.\n\nSign in to use your favorites and watched tags. Toplists, tag translation, Hath archives and torrents are there too. If your network blocks E-Hentai, one switch in Settings gets you through.\n\nEhPanda is not affiliated with or endorsed by E-Hentai.",
--        "de": "EhPanda ist eine kostenlose Open-Source-App für E-Hentai auf iPhone und iPad.\n\nSuche nach Kategorie, Bewertung, Tag oder Seitenzahl und speichere Suchen, die du oft nutzt. Öffne eine Galerie, um Tags, Bewertung, Vorschauen und Kommentare zu sehen und ähnliche Galerien zu finden.\n\nLies durch Scrollen oder Blättern, eine oder zwei Seiten auf einmal, mit Zoom, automatischem Blättern und Übersetzung per Live Text. Lade Galerien zum Offline-Lesen herunter, auch im Hintergrund.\n\nMelde dich an, um deine Favoriten und beobachteten Tags zu nutzen. Toplisten, Tag-Übersetzung, Hath-Archive und Torrents sind ebenfalls dabei. Wenn dein Netzwerk E-Hentai blockiert, hilft ein Schalter in den Einstellungen.\n\nEhPanda steht in keiner Verbindung zu E-Hentai und wird nicht von E-Hentai unterstützt.",
--        "ja": "EhPanda は、iPhone と iPad で E-Hentai を楽しめる、無料のオープンソースアプリです。\n\nカテゴリ、評価、タグ、ページ数で検索でき、よく使う検索は保存しておけます。ギャラリーを開くと、タグ、評価、プレビュー、コメントを確認でき、似たギャラリーも探せます。\n\nスクロールでもページめくりでも読め、1 ページずつでも見開きでも表示できます。拡大、自動再生、テキスト認識表示による翻訳にも対応。ギャラリーをダウンロードしてオフラインで読め、ダウンロードはバックグラウンドでも続きます。\n\nログインすると、お気に入りやフォロー中のタグを使えます。ランキング、タグ翻訳、Hath アーカイブ、トレントにも対応。ネットワークで E-Hentai がブロックされていても、設定のスイッチをひとつオンにするだけです。\n\nEhPanda は E-Hentai と提携しておらず、E-Hentai の承認も受けていません。",
--        "ko": "EhPanda는 iPhone과 iPad에서 E-Hentai를 이용할 수 있는 무료 오픈 소스 앱입니다.\n\n카테고리, 평점, 태그, 페이지 수로 검색하고, 자주 쓰는 검색은 저장해 둘 수 있습니다. 갤러리를 열면 태그, 평점, 미리보기, 댓글을 확인하고 비슷한 갤러리도 찾을 수 있습니다.\n\n스크롤하거나 페이지를 넘기며 읽을 수 있고, 한 페이지씩 또는 두 페이지씩 볼 수 있습니다. 확대, 자동 넘기기, 라이브 텍스트 번역도 지원합니다. 갤러리를 다운로드해 오프라인으로 읽을 수 있으며, 다운로드는 백그라운드에서도 계속됩니다.\n\n로그인하면 즐겨찾기와 관심 태그를 사용할 수 있습니다. 상위 목록, 태그 번역, Hath 아카이브, 토렌트도 지원합니다. 네트워크에서 E-Hentai가 차단되어 있어도 설정의 스위치 하나면 됩니다.\n\nEhPanda는 E-Hentai와 제휴 관계가 없으며 E-Hentai의 승인을 받지 않았습니다.",
--        "zh-Hans": "EhPanda 是一款免费的开源应用，让你在 iPhone 和 iPad 上浏览 E-Hentai。\n\n可按分类、评分、标签或页数搜索，常用的搜索可以保存下来。打开画廊即可查看标签、评分、预览和评论，还能找到相似的画廊。\n\n可以滚动阅读或翻页阅读，单页或双页显示，支持缩放、自动翻页和实况文本翻译。下载画廊即可离线阅读，切到后台也能继续下载。\n\n登录后即可使用收藏和关注的标签。排行榜、标签翻译、Hath 归档和种子也都支持。即使网络屏蔽了 E-Hentai，在设置中打开一个开关就能访问。\n\nEhPanda 与 E-Hentai 无关，也未获得 E-Hentai 的认可。",
--        "zh-Hant": "EhPanda 是一款免費的開源 App，讓你在 iPhone 和 iPad 上瀏覽 E-Hentai。\n\n可依分類、評分、標籤或頁數搜尋，常用的搜尋可以儲存下來。打開畫廊即可查看標籤、評分、預覽和留言，還能找到相似的畫廊。\n\n可以捲動閱讀或翻頁閱讀，單頁或雙頁顯示，支援縮放、自動翻頁和原況文字翻譯。下載畫廊即可離線閱讀，切到背景也能繼續下載。\n\n登入後即可使用收藏和追蹤中的標籤。排行榜、標籤翻譯、Hath 存檔和種子也都支援。即使網路封鎖了 E-Hentai，在設定中打開一個開關就能連線。\n\nEhPanda 與 E-Hentai 無關，也未獲得 E-Hentai 的認可。"
-+        "en": "EhPanda is a free, open-source app for E-Hentai on iPhone and iPad.\n\nSearch by category, rating, tag or page count, and save the searches you use often. Open 
+@@ -11,6 +11,8 @@ name: Deploy
+ # with the release's version and build number (D-26), uploads it to App Store Connect and submits it for notarization
+ # (`submit: true`; owner decisions, 2026-11-26). marketplace-upload.yml lists its environment (`app-marketplace`,
+ # D-07) and secrets; it receives the repository secrets through `secrets: inherit`.
++# The release's tag names the commit it was built from, and the source update commit is not tagged: the tag is created
++# once, on `github.sha`, and never moved (D-27).
+ on:
+   workflow_dispatch:
+ env:
+@@ -19,6 +21,7 @@ env:
+   SIDESTORE_JSON_PATH: './SideStore.json'
+   ALTSTORE_BETA_JSON_PATH: './AltStoreBeta.json'
+   CHECK_BUILD_NUMBER_SCRIPT_PATH: './actions-tool/check-build-number.sh'
++  RELEASE_TAG_SCRIPT_PATH: './actions-tool/release-tag.sh'
+   SIDESTORE_TEMPLATE_PATH: './actions-tool/sidestore.template.json'
+   SOURCE_FILTER_PATH: './actions-tool/altstore-add-version.jq'
+   PACKAGE_CHANNEL_SCRIPT_PATH: './actions-tool/package-channel.sh'
+@@ -101,6 +104,19 @@ jobs:
+           bash "$CHECK_BUILD_NUMBER_SCRIPT_PATH" "$build_version" "$published_path"/*.json
+       - name: Check release notes
+         run: python3 "$RELEASE_NOTES_TOOL_PATH" check
++      # Before anything is built: the version's tag may be created on this run's commit only, so a tag already on
++      # another commit (a beta's, or a stale one) stops the run here. A release tag is never moved.
++      - name: Check the release tag
++        id: release-tag
++        run: |
++          set -euo pipefail
++          # The version, read from the project as the build gets it: every app and extension target carries the same
++          # MARKETING_VERSION; test targets carry 1.0.
++          versions="$(grep -Eo 'MARKETING_VERSION = [0-9]+\.[0-9]+\.[0-9]+;' EhPanda.xcodeproj/project.pbxproj | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+' | sort -u)"
++          [[ "$versions" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::The project's targets do not share one MARKETING_VERSION: '$(tr '\n' ' ' <<< "$versions")'."; exit 1; }
++          version="$versions"
++          bash "$RELEASE_TAG_SCRIPT_PATH" release "$version" "$GITHUB_SHA"
++          echo "version=$version" >> "$GITHUB_OUTPUT"
+       - name: Install iOS 27 Platform
+         uses: nick-fields/retry@v4
+         with:
+@@ -210,6 +226,7 @@ jobs:
+           RELEASE_MIN_OS_VERSION: ${{ steps.retrieve-data.outputs.min_os_version }}
+           RELEASE_DATE: ${{ steps.retrieve-data.outputs.version_date }}
+           RELEASE_PRIVACY: ${{ steps.retrieve-data.outputs.privacy }}
++          RELEASE_TAG_VERSION: ${{ steps.release-tag.outputs.version }}
+         run: |
+           [[ ! -z "$RELEASE_TITLE" ]] || exit 1
+           [[ -f "$RELEASE_NOTES_PATH" ]] || exit 1
+@@ -220,6 +237,8 @@ jobs:
+           [[ ! -z "$RELEASE_MIN_OS_VERSION" ]] || exit 1
+           [[ ! -z "$RELEASE_DATE" ]] || exit 1
+           printf '%s' "$RELEASE_PRIVACY" | jq -e 'type == "object"' >/dev/null
++          # The tag was checked for the project's version before the build; the build must carry the same one.
++          [[ "$RELEASE_VERSION" == "$RELEASE_TAG_VERSION" ]] || { echo "::error::The build is version '$RELEASE_VERSION' but the release tag was checked for '$RELEASE_TAG_VERSION'."; exit 1; }
+       - name: Release to GitHub
+         id: release
+         uses: softprops/action-gh-release@v3
+@@ -233,11 +252,15 @@ jobs:
+          body_path: ${{ env.GITHUB_RELEASE_BODY_PATH }}
+          name: ${{ steps.retrieve-data.outputs.title }}
+          tag_name: ${{ steps.retrieve-data.outputs.version }}
+-         # The version's release is published as a normal, latest release (a beta of the same version may have
+-         # made it a pre-release). The tag is first created on main's HEAD and
+-         # moved onto the source update commit by the commit step below.
++         # A regular release, the latest, tagged once on the commit this run built and never moved (D-27).
++         target_commitish: ${{ github.sha }}
+          prerelease: false
+          make_latest: 'true'
++      # Before the sources name this release's files: the tag is on the commit this run built.
++      - name: Check the release tag on the built commit
++        env:
++          RELEASE_VERSION: ${{ steps.retrieve-data.outputs.version }}
++        run: bash "$RELEASE_TAG_SCRIPT_PATH" verify "$RELEASE_VERSION" "$GITHUB_SHA"
+       - name: Update AltStore.json and SideStore.json
+         env:
+           RELEASE_ASSETS: ${{ steps.release.outputs.assets }}
+@@ -306,21 +329,11 @@ jobs:
+           fi
+           add_version "$sidestore_source" "$SIDESTORE_JSON_PATH" "$SIDESTORE_IPA_PATH" null
+       - name: Commit update AltStore.json and SideStore.json
+-        env:
+-          RELEASE_VERSION: ${{ steps.retrieve-data.outputs.version }}
+         run: |
+           set -euo pipefail
+           git add "$ALTSTORE_JSON_PATH" "$SIDESTORE_JSON_PATH"
+           git commit -m "Update AltStore.json and SideStore.json"
+           git push origin HEAD
+-    
 ```
 
-**File**: `actions-tool/altstore-pal.template.json` (modified, +7/-7)
+**File**: `actions-tool/tests/test_workflows.py` (modified, +60/-33)
 ```diff
-@@ -42,14 +42,14 @@
-         "zh-Hans": "一款专为 iPhone 和 iPad 匠心打造的 E-Hentai App。",
-         "zh-Hant": "一款專為 iPhone 與 iPad 匠心打造的 E-Hentai App。"
-       },
--      "localizedDescription": "EhPanda is a free, open-source app for E-Hentai on iPhone and iPad.\n\nSearch by category, rating, tag or page count, and save the searches you use often. Open a gallery to see its tags, rating, previews and comments, and find similar ones.\n\nRead by scrolling or turning pages, one or two pages at a time, with zoom, auto-play and Live Text translation. Download galleries to read offline, even in the background.\n\nSign in to use your favorites and watched tags. Toplists, tag translation, Hath archives and torrents are there too. If your network blocks E-Hentai, one switch in Settings gets you through.\n\nEhPanda is not affiliated with or endorsed by E-Hentai.",
-+      "localizedDescription": "EhPanda is a free, open-source app for E-Hentai on iPhone and iPad.\n\nSearch by category, rating, tag or page count, and save the searches you use often. Open a gallery to see its tags, rating, previews and comments, and find similar ones.\n\nRead by scrolling or turning pages, one or two pages at a time, with zoom, auto-play and Live Text translation. Download galleries to read offline, even in the background.\n\nSign in to use your favorites and watched tags. Toplists, tag translation, Hath archives and torrents are there too. If your network blocks E-Hentai, one switch in Settings gets you through.\n\nIf EhPanda won't install and shows \"rating that exceeds this device's restrictions\", see https://ehpanda.app/download/#rating-error for steps to fix it.\n\nEhPanda is not affiliated with or endorsed by E-Hentai.",
-       "localizedDescriptions": {
--        "en": "EhPanda is a free, open-source app for E-Hentai on iPhone and iPad.\n\nSearch by category, rating, tag or page count, and save the searches you use often. Open a gallery to see its tags, rating, previews and comments, and find similar ones.\n\nRead by scrolling or turning pages, one or two pages at a time, with zoom, auto-play and Live Text translation. Download galleries to read offline, even in the background.\n\nSign in to use your favorites and watched tags. Toplists, tag translation, Hath archives and torrents are there too. If your network blocks E-Hentai, one switch in Settings gets you through.\n\nEhPanda is not affiliated with or endorsed by E-Hentai.",
--        "de": "EhPanda ist eine kostenlose Open-Source-App für E-Hentai auf iPhone und iPad.\n\nSuche nach Kategorie, Bewertung, Tag oder Seitenzahl und speichere Suchen, die du oft nutzt. Öffne eine Galerie, um Tags, Bewertung, Vorschauen und Kommentare zu sehen und ähnliche Galerien zu finden.\n\nLies durch Scrollen oder Blättern, eine oder zwei Seiten auf einmal, mit Zoom, automatischem Blättern und Übersetzung per Live Text. Lade Galerien zum Offline-Lesen herunter, auch im Hintergrund.\n\nMelde dich an, um deine Favoriten und beobachteten Tags zu nutzen. Toplisten, Tag-Übersetzung, Hath-Archive und Torrents sind ebenfalls dabei. Wenn dein Netzwerk E-Hentai blockiert, hilft ein Schalter in den Einstellungen.\n\nEhPanda steht in keiner Verbindung zu E-Hentai und wird nicht von E-Hentai unterstützt.",
--        "ja": "EhPanda は、iPhone と iPad で E-Hentai を楽しめる、無料のオープンソースアプリです。\n\nカテゴリ、評価、タグ、ページ数で検索でき、よく使う検索は保存しておけます。ギャラリーを開くと、タグ、評価、プレビュー、コメントを確認でき、似たギャラリーも探せます。\n\nスクロールでもページめくりでも読め、1 ページずつでも見開きでも表示できます。拡大、自動再生、テキスト認識表示による翻訳にも対応。ギャラリーをダウンロードしてオフラインで読め、ダウンロードはバックグラウンドでも続きます。\n\nログインすると、お気に入りやフォロー中のタグを使えます。ランキング、タグ翻訳、Hath アーカイブ、トレントにも対応。ネットワークで E-Hentai がブロックされていても、設定のスイッチをひとつオンにするだけです。\n\nEhPanda は E-Hentai と提携しておらず、E-Hentai の承認も受けていません。",
--        "ko": "EhPanda는 iPhone과 iPad에서 E-Hentai를 이용할 수 있는 무료 오픈 소스 앱입니다.\n\n카테고리, 평점, 태그, 페이지 수로 검색하고, 자주 쓰는 검색은 저장해 둘 수 있습니다. 갤러리를 열면 태그, 평점, 미리보기, 댓글을 확인하고 비슷한 갤러리도 찾을 수 있습니다.\n\n스크롤하거나 페이지를 넘기며 읽을 수 있고, 한 페이지씩 또는 두 페이지씩 볼 수 있습니다. 확대, 자동 넘기기, 라이브 텍스트 번역도 지원합니다. 갤러리를 다운로드해 오프라인으로 읽을 수 있으며, 다운로드는 백그라운드에서도 계속됩니다.\n\n로그인하면 즐겨찾기와 관심 태그를 사용할 수 있습니다. 상위 목록, 태그 번역, Hath 아카이브, 토렌트도 지원합니다. 네트워크에서 E-Hentai가 차단되어 있어도 설정의 스위치 하나면 됩니다.\n\nEhPanda는 E-Hentai와 제휴 관계가 없으며 E-Hentai의 승인을 받지 않았습니다.",
--        "zh-Hans": "EhPanda 是一款免费的开源应用，让你在 iPhone 和 iPad 上浏览 E-Hentai。\n\n可按分类、评分、标签或页数搜索，常用的搜索可以保存下来。打开画廊即可查看标签、评分、预览和评论，还能找到相似的画廊。\n\n可以滚动阅读或翻页阅读，单页或双页显示，支持缩放、自动翻页和实况文本翻译。下载画廊即可离线阅读，切到后台也能继续下载。\n\n登录后即可使用收藏和关注的标签。排行榜、标签翻译、Hath 归档和种子也都支持。即使网络屏蔽了 E-Hentai，在设置中打开一个开关就能访问。\n\nEhPanda 与 E-Hentai 无关，也未获得 E-Hentai 的认可。",
--        "zh-Hant": "EhPanda 是一款免費的開源 App，讓你在 iPhone 和 iPad 上瀏覽 E-Hentai。\n\n可依分類、評分、標籤或頁數搜尋，常用的搜尋可以儲存下來。打開畫廊即可查看標籤、評分、預覽和留言，還能找到相似的畫廊。\n\n可以捲動閱讀或翻頁閱讀，單頁或雙頁顯示，支援縮放、自動翻頁和原況文字翻譯。下載畫廊即可離線閱讀，切到背景也能繼續下載。\n\n登入後即可使用收藏和追蹤中的標籤。排行榜、標籤翻譯、Hath 存檔和種子也都支援。即使網路封鎖了 E-Hentai，在設定中打開一個開關就能連線。\n\nEhPanda 與 E-Hentai 無關，也未獲得 E-Hentai 的認可。"
-+        "en": "EhPanda is a free, open-source app for E-Hentai on iPhone and iPad.\n\nSearch by category, rating, tag or page count, and save the searches you use often. Open 
+@@ -23,13 +23,9 @@
+ WORKFLOWS = ROOT / ".github" / "workflows"
+ RUBY = shutil.which("ruby")
+ 
+-# Tag and release operations no workflow may run (D-03): the only tag a release makes is the one
+-# `softprops/action-gh-release` creates from `tag_name`. The one exception: deploy.yml's commit step moves that tag
+-# onto the source update commit afterwards, with exactly these two commands (added in 61148435f). The owner did not
+-# ask for this way of doing it, and whether it stays is an open owner discussion (2026-11-30); until then the
+-# exception names the commands exactly, so no other tag operation can pass beside them.
+-TAG_MOVE = (("deploy.yml", "Commit update AltStore.json and SideStore.json"),
+-            ('git tag -f "$RELEASE_VERSION" HEAD', 'git push -f origin "refs/tags/$RELEASE_VERSION"'))
++# Tag and release operations no workflow may run (D-03, D-27): the only tags are the ones `softprops/action-gh-release`
++# creates from `tag_name`, on the commit the run built (`target_commitish: ${{ github.sha }}`), and no step creates,
++# moves, deletes or force-pushes a tag. There is no exception.
+ FORBIDDEN = [
+     r"\bgit\s+tag\b",
+     r"\bgit\s+push\b[^\n]*--tags\b",
+@@ -160,31 +156,63 @@ def test_the_sources_are_pushed_to_main_with_the_deploy_key(self):
+         self.assertIn("git push origin HEAD", [line.strip() for line in
+                                                self.run_text("Commit update AltStore.json and SideStore.json").splitlines()])
+ 
+-    def test_the_release_tag_is_moved_onto_the_source_update_commit(self):
+-        # Owner request: the tag softprops/action-gh-release creates on main's HEAD ends up on the commit that
+-        # updates the store sources, which is the commit users' clones and the release page point at.
+-        step = step_named(self.release, "Commit update AltStore.json and SideStore.json")
+-        self.assertEqual(step["env"]["RELEASE_VERSION"], "${{ steps.retrieve-data.outputs.version }}")
+-        lines = [line.strip() for line in self.run_text("Commit update AltStore.json and SideStore.json").splitlines()]
+-        self.assertEqual(lines[0], "set -euo pipefail")
+-        push, tag, push_tag = (lines.index(line) for line in (
+-            "git push origin HEAD", 'git tag -f "$RELEASE_VERSION" HEAD',
+-            'git push -f origin "refs/tags/$RELEASE_VERSION"'))
+-        self.assertLess(lines.index('git commit -m "Update AltStore.json and SideStore.json"'), push)
+-        self.assertLess(push, tag)
+-        self.assertLess(tag, push_tag)
+-        run = "\n".join(lines)
+-        remote = run.index('git ls-remote origin "refs/tags/$RELEASE_VERSION"')
+-        self.assertGreater(remote, run.index('git push -f origin "refs/tags/$RELEASE_VERSION"'))
+-        self.assertIn('git rev-parse HEAD', run[remote:])
+-        verification = run[remote:]
+-        self.assertIn("::error::", verification)
+-        self.assertIn("exit 1", verification)
+-
+-    def test_the_release_step_comment_says_the_tag_is_moved_afterwards(self):
++    # D-27: the release's tag is created once, on the commit this run built (the IPA's commit, which the AltStore PAL
++    # build shares), and never moved; the source update commit made afterwards is not tagged.
++    def test_the_release_is_tagged_once_on_the_built_commit(self):
++        self.assertEqual(self.env["RELEASE_TAG_SCRIPT_PATH"], "./actions-tool/release-tag.sh")
++        names = [step.get("name") for step in self.release["steps"]]
++        for earlier, later in (("Check release notes", "Check the release tag"),
++                               ("Check the release tag", "Xcode archive"),
++                               ("Release to GitHub", "Check the release tag on the built commit"),
++                               ("Check the release tag on the built commit", "Update AltStore.json and SideStore.json")):
++            with self.subTest(earlier=earlier, later=later):
++                self.assertLess(names.index(earlier), names.index(later))
++        self.assertEqual(step_named(self.release, "Check release notes")["run"],
++                         'python3 "$RELEASE_NOTES_TOOL_PATH" check')
++
++        check = step_named(self.release, "Check the release tag")
++        self.assertEqual(check["id"], "release-tag")
++        run = code(check["run"])
++        self.assertIn("set -euo pipefail", run)
++        self.assertIn("MARKETING_VERSION = [0-9]+\\.[0-9]+\\.[0-9]+;", run)
++        self.assertIn("EhPanda.xcodeproj/project.pbxproj", run)
++        self.assertIn("::error::", run)
++        self.assertIn('bash "$RELEASE_TAG_SCRIPT_PATH" release "$version" "$GITHUB_SHA"', run)
++        self.assertIn('echo "version=$version"', run)
++        self.assertIn('"$GITHUB_OUTPUT"', run)
++
++        validate = step_named(self.release, "Validate data")
++        self.assertEqual(validate["env"]["RELEASE_TAG_VERSION"], "${{ steps.release-tag.outputs.version }}")
++        self.assertRegex(validate["run"], r'\[\[ "\$RELEASE_VERSION" == "\$RELEASE_TAG_VERSION" \]\] \|\| \{
 ```
 
-**File**: `actions-tool/tests/test_source_templates.py` (modified, +276/-8)
+---
+
+### Incident Patch 2: `877cc017` (2026-12-04)
+**Commit Message**: fix: publish the deltas an update's PAL ADP lists
+
+An update's ADP also carries delta packages: Apple's manifest.json lists
+them under "deltas", each with its own assetPath (delta/<publicId>.ipa),
+next to the variants. The publish check compared every .ipa with the
+variants only, so the 3.1.0 ADP was refused. It now holds the files to
+the manifest's variants and deltas together and still refuses a package
+the manifest does not list, a listed one the ADP lacks, and a path
+listed twice. The deltas are published unchanged with the rest of the
+ADP (D-19), and the source's size is now always a variant's, never a
+delta's.
+
+**File**: `actions-tool/altstore-add-version.jq` (modified, +1/-1)
 ```diff
-@@ -20,6 +20,7 @@
- SIDESTORE = json.loads((TOOLS / "sidestore.template.json").read_text(encoding="utf-8"))
- BETA = json.loads((TOOLS / "altstore-beta.template.json").read_text(encoding="utf-8"))
- PAL = json.loads((TOOLS / "altstore-pal.template.json").read_text(encoding="utf-8"))
-+PUBLISHED_PAL = json.loads((TOOLS.parent / "AltStorePAL.json").read_text(encoding="utf-8"))
- ALTSTORE = json.loads((TOOLS.parent / "AltStore.json").read_text(encoding="utf-8"))
- ALTSTORE_BETA = json.loads((TOOLS.parent / "AltStoreBeta.json").read_text(encoding="utf-8"))
- ICON_URL = f"{languages.ASSETS_URL}app-marketplace/icon.png"
-@@ -59,6 +60,10 @@ def assets_checkout():
- }
- # Owner decision: no external links in a source's or its app's description, in any language.
- A_LINK = re.compile(r"https?://|www\.|[\w-]+\.(?:com|org|net|io|app|dev|me)\b|\b[\w-]+\.[a-z]{2,}/", re.IGNORECASE)
-+# One exception: this address is allowed in one paragraph of the AltStore PAL listing, the rating help line
-+# (PAL_RATING_HELP), and nowhere else. Every other description has no link: other sources, other paragraphs, other
-+# addresses (see links_in_descriptions).
-+RATING_HELP_ADDRESS = "https://ehpanda.app/download/#rating-error"
- DESCRIPTION_KEYS = {"description", "localizedDescriptions", "localizedDescription"}
- SOURCE_TEXT_KEYS = {"name", "subtitle", "description", "localizedSubtitles", "localizedDescriptions",
-                     "localizedDescription", "tintColor", "website"}
-@@ -80,6 +85,75 @@ def walk(where, value):
-             yield from walk(f"{app['bundleIdentifier']}.{key}", app[key])
+@@ -19,7 +19,7 @@
+ #                               that shows English only (SideStore).
+ #
+ # AltStore PAL only (Research §4); a call that passes none of these writes what it always did:
+-#   --argjson assetURLs         {"manifest": url, "signature": url, "<variant>": url}: each ADP file
++#   --argjson assetURLs         {"manifest": url, "signature": url, "<variant or delta>": url}: each ADP file
+ #                               name without its extension, to its GitHub release asset. Every value is
+ #                               an https URL and "manifest" must equal $downloadURL. The entry then
+ #                               carries assetURLs and no sha256.
+```
+
+**File**: `actions-tool/pal_publish.py` (modified, +46/-11)
+```diff
+@@ -28,13 +28,17 @@
+       write; the source it would write is left in <work>/AltStorePAL.json.
+ 
+ An ADP is `manifest.json`, `signature` and one `.ipa` per variant, in any folders (the real 3.0.0 ADP has them in
+-`variant/`; 20-08). AltStore asks that no file be changed, "DO NOT modify the manifest.json in any way", so every
++`variant/`; 20-08), and for an update one `.ipa` per delta as well: the manifest's `deltas` list each one's
++`assetPath` (the real 3.1.0 ADP has them in `delta/`), and a device with an earlier version installs one instead of
++a variant (Apple, "Ingesting an alternative distribution package"). Deltas are part of the ADP and are published
++with it. AltStore asks that no file be changed, "DO NOT modify the manifest.json in any way", so every
+ file is only ever copied as bytes and its hash is compared at download, at staging and after upload. `assetURLs`
+ maps each file name without its extension to its asset's URL, which is how AltStore takes an ADP hosted on GitHub
+ Releases.
+ 
+-Apple encrypts the variants, so nothing is read from them. The version, build, bundle ID, minimum iOS version and
+-the app's Apple ID come from `manifest.json`. The Apple ID must be `--marketplace-id`, and the bundle ID must be the
++Apple encrypts the variants and deltas, so nothing is read from them. The version, build, bundle ID, minimum iOS
++version and the app's Apple ID come from `manifest.json`, which must list exactly the ADP's variants and deltas.
++The source's `size` is a variant's. The Apple ID must be `--marketplace-id`, and the bundle ID must be the
+ PAL source's (`altstore-add-version.jq` refuses another). The source's permissions come from the project (owner
+ decision, 20-08): the keys of each `--entitlements` file (a bundle's CODE_SIGN_ENTITLEMENTS) and the usage descriptions of each
+ `--info-plist` file (a bundle's INFOPLIST_FILE). The entitlements Apple's signing adds, such as `get-task-allow`
+@@ -213,8 +217,8 @@ def check_files(relative_paths):
+             raise PublishError(f"The ADP has two files named {name}: {names[name]} and {relative}.")
+         names[name] = relative
+         if adp_role(name) is None:
+-            raise PublishError(f"The ADP has an unexpected file {relative}: only manifest.json, signature and .ipa "
+-                               f"variants are published.")
++            raise PublishError(f"The ADP has an unexpected file {relative}: only manifest.json, signature and the "
++                               f".ipa variants and deltas are published.")
+     for required in ("manifest.json", "signature"):
+         if required not in names:
+             raise PublishError(f"The ADP has no {required}.")
+@@ -299,9 +303,28 @@ def fetch(args):
+ 
+ # The manifest --------------------------------------------------------------------------------------------------
+ 
++def manifest_packages(manifest, key):
++    """The `assetPath` of each entry in the manifest's `variants` or `deltas` list. A missing list is empty: an
++    app's first version has no deltas."""
++    entries = manifest.get(key)
++    if entries is None:
++        return []
++    if not isinstance(entries, list):
++        raise PublishError(f"The ADP's manifest.json has a {key} that is not a list.")
++    paths = []
++    for entry in entries:
++        path = entry.get("assetPath") if isinstance(entry, dict) else None
++        if not isinstance(path, str) or not path.endswith(".ipa"):
++            raise PublishError(f"The ADP's manifest.json has an entry in {key} without an .ipa assetPath.")
++        paths.append(path)
++    return paths
++
++
+ def manifest_facts(adp_dir, files, marketplace_id):
+     """The version's facts from Apple's manifest.json, the only readable record of the build: the variants are
+-    encrypted. The manifest must list exactly the variants the ADP has, and be the app the marketplace ID names."""
++    encrypted. The manifest must list exactly the packages the ADP has, its variants and, for an update, its deltas
++    (Apple, "Ingesting an alternative distribution package"), and be the app the marketplace ID names. The facts
++    carry the manifest's variants under "variants"."""
+     try:
+         manifest = json.loads((adp_dir / "adp" / "manifest.json").read_bytes())
+     except (OSError, ValueError) as error:
+@@ -316,11 +339,23 @@ def manifest_facts(adp_dir, files, marketplace_id):
+             raise PublishError(f"The ADP's manifest.json has no {key}.")
+     if facts["appleItemId"] != marketplace_id:
+         raise PublishError(f"The ADP is the app {facts['appleItemId']}, not the marketplace ID {marketplace_id}.")
+-    listed = {variant.get("assetPath") for variant in manifest.get("variants") or [] if isinstance(variant, dict)}
++    variants = manifest_packages(manifest, "variants")
++    deltas = manifest_packages(manifest, "deltas")
++    if not variants:
++        raise PublishError("The ADP's manifest.json lists no variant.")
++    listed = variants + deltas
++    twice = sorted({path for path in listed if
+```
+
+**File**: `actions-tool/tests/fixtures/adp-delta/manifest.json` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++{"manifestSchemaVersion":"1.0","distributionPackageRevision":2,"appleItemId":"6448401697","bundleId":"app.ehpanda.store","shortVersionString":"3.0.0","bundleVersion":"159","minimumSystemVersions":{"ios":"27.0"},"variants":[{"publicId":"fb855afc-8ce8-39b7-877e-63444105c95c","assetPath":"variant/fb855afc-8ce8-39b7-877e-63444105c95c.ipa","variantDetails":{"compressedSize":4096}}],"deltas":[{"publicId":"5d0e1f2a-0000-4000-8000-00000000de17","assetPath":"delta/5d0e1f2a-0000-4000-8000-00000000de17.ipa","sourceVariant":{"installTargets":[{"device":"iPhone17,1","os":"27"}],"appleVersionId":"100000001","version":"2.9.0"},"targetVariantAssetPath":"variant/fb855afc-8ce8-39b7-877e-63444105c95c.ipa","deltaDetails":{"compressedSize":1024}}],"note":"synthetic fixture of an update ADP; Apple lists deltas after the variants"}
+\ No newline at end of file
+```
+
+**File**: `actions-tool/tests/test_pal_publish.py` (modified, +85/-2)
+```diff
+@@ -9,8 +9,9 @@
+ 
+ The ADP is synthetic (`fixtures/adp/`) and has the layout of the real 3.0.0 ADP (20-08): `manifest.json`, with
+ Apple's field names and fixed bytes, `signature`, and `variant/<publicId>.ipa`, whose bytes are opaque because Apple
+-encrypts the variants. The entitlements and privacy keys come from the project's files, so the publish tests write
+-a small project of their own.
++encrypts the variants. `fixtures/adp-delta/` is the manifest of an update's ADP, which, like the real 3.1.0 one, also
++lists a `deltas` entry whose `delta/<publicId>.ipa` it carries. The entitlements and privacy keys come from the
++project's files, so the publish tests write a small project of their own.
+ """
+ 
+ import hashlib
+@@ -34,6 +35,7 @@
+ TOOL = TOOLS / "pal_publish.py"
+ FIXTURES = pathlib.Path(__file__).resolve().parent / "fixtures"
+ ADP_FIXTURE = FIXTURES / "adp"
++DELTA_ADP_FIXTURE = FIXTURES / "adp-delta"
+ FAKE_GH = FIXTURES / "fake-gh" / "gh"
+ NOTES = FIXTURES / "release-notes" / "9.9.9.md"
+ sys.path.insert(0, str(TOOLS))
+@@ -48,8 +50,12 @@
+ MARKETPLACE_ID = "6448401697"
+ PREFIX = "EhPanda-AltStorePAL-"
+ VARIANT_PATH = f"variant/{VARIANT}.ipa"
++DELTA = "5d0e1f2a-0000-4000-8000-00000000de17"
++DELTA_PATH = f"delta/{DELTA}.ipa"
+ # Like Apple's encrypted variants, these bytes are no zip and nothing can be read from them.
+ OPAQUE_VARIANT = b"".join(hashlib.sha256(bytes([index])).digest() for index in range(128))
++# A delta is smaller than the variant it updates to, so a source `size` taken from it would show.
++OPAQUE_DELTA = OPAQUE_VARIANT[:1024][::-1]
+ JQ = shutil.which("jq")
+ GIT = shutil.which("git")
+ 
+@@ -68,6 +74,16 @@ def build_adp(directory):
+     return adp
  
  
-+def is_a_description(where):
-+    return where.split(".")[-1] in DESCRIPTION_KEYS or where.split(".")[-2:-1] == ["localizedDescriptions"]
++def build_delta_adp(directory):
++    """The synthetic ADP of an update: the fixture's variant and signature, the update's manifest.json and
++    delta/<publicId>.ipa."""
++    adp = build_adp(directory)
++    shutil.copyfile(DELTA_ADP_FIXTURE / "manifest.json", adp / "manifest.json")
++    (adp / "delta").mkdir()
++    (adp / DELTA_PATH).write_bytes(OPAQUE_DELTA)
++    return adp
 +
 +
-+def rating_help_allowed_at(source, where):
-+    """The rating help line that `where` of `source` may carry with its link, or None where no link is allowed.
-+    Only the description of the PAL app in the AltStore PAL source (the template and the published file), and in each
-+    language only its own line: the plain localizedDescription is the English one."""
-+    if source["identifier"] != PAL["identifier"]:
-+        return None
-+    prefix = f"{source['apps'][0]['bundleIdentifier']}."
-+    if where == f"{prefix}localizedDescription":
-+        return PAL_RATING_HELP["en"]
-+    if where.startswith(f"{prefix}localizedDescriptions."):
-+        return PAL_RATING_HELP.get(where[len(f"{prefix}localizedDescriptions."):])
-+    return None
+ def write_plist(path, value):
+     path.parent.mkdir(parents=True, exist_ok=True)
+     path.write_bytes(plistlib.dumps(value))
+@@ -246,6 +262,17 @@ def test_fetch_times_out_with_the_adp_id_and_altstores_status(self):
+         self.assertIn("processing", self.output)
+         self.assertIn("timed out", self.output)
+ 
++    def test_an_updates_adp_keeps_its_deltas_unchanged(self):
++        adp = build_delta_adp(self.tmp / "update-source")
++        self.altstore.zip_path = zip_adp(adp, self.tmp / "update.zip")
++        self.altstore.statuses = [{"status": "completed", "downloadURL": "ZIP"}]
++        out = self.tmp / "update-fetched"
++        result = self.run_tool("fetch", "--adp-id", ADP_ID, "--out", str(out), "--interval", "0")
++        self.assertEqual(result.returncode, 0, self.output)
++        names = ("manifest.json", "signature", VARIANT_PATH, DELTA_PATH)
++        self.assertEqual(json.loads((out / "adp-files.json").read_text()),
++                         {name: sha256(adp / name) for name in names})
++
+     def test_a_zip_and_a_directory_give_the_same_files(self):
+         from_zip = self.tmp / "from-zip"
+         from_dir = self.tmp / "from-dir"
+@@ -464,6 +491,62 @@ def test_a_variant_the_manifest_does_not_list_is_refused(self):
+         self.assertEqual(self.run_tool("fetch", "--from", str(adp), "--out", str(fetched)).returncode, 0, self.output)
+         self.assert_refused_before_upload(self.publish(adp=fetched), "0b1c2d3e-0000-4000-8000-000000000000")
+ 
++    def fetched_adp(self, adp):
++        fetched = self.tmp / f"{adp.name}-fetched"
++        self.assertEqual(self.run_tool("fetch", "--from", str(adp), "--out", str(fetched)).returncode, 0, self.output)
++        return fetched
++
++    def test_an_updates_adp_publishes_its_deltas_with_its_variants(self):
++        # An update's ADP also carries the deltas its manifest lists (the real 3.1.0 one): a device with an earlier
++        # version installs one, so each is published unchanged with the rest of the ADP (D-19).
++        fetched = self.fetched_adp(build_delta_adp(self.tmp / "update"))
++        result = self.publish(adp=fetched)
++        self.assertEqual(result.returncode, 0, self.output)
++        uploads = [call for call in self.gh_calls() if call[:2] == ["release", "upload"]]
++        self.assertEqual(sorted(pathlib.Path(arg).name for arg in uploads[0][3:] if arg.startswith("/")),
++                         sorted([f"{PREFIX}manifest.json", f"{PREFIX}signature", f"{PREFIX}{VARIANT}.ipa",
++                                 f"{PREFIX}{DELTA}.ipa"]))
++        stored = self.gh_state / "assets" / VERSION
++        self.assertEqual(sha256(stored / f"{PREFIX}{DELTA}.ipa"), sha256(fetched / "adp" / DELTA_PATH))
++        self.assertEqual(sha256(stored / f"{PREFIX}manifest.json"), sha256(DELTA_ADP_FIXTURE / "manifest.json"))
++
++        entry = self.main_source()["apps"][0]["versions"][0]
++        base = f"https://github.com/{
+```
+
+---
+
+### Incident Patch 3: `0dd76306` (2026-11-30)
+**Commit Message**: fix: show apple's associated errors in asc failures
+
+**File**: `actions-tool/asc.py` (modified, +31/-3)
+```diff
+@@ -62,7 +62,9 @@
+ submitted one as done, and sends the call once more only if the submission is still open.
+ A certificate that does not verify (a bad chain, a TLS-intercepting proxy) is never sent again: it fails at once.
+ 
+-A list that goes on (`links.next`) is read to its end, and only at the API's own host.
++A list that goes on (`links.next`) is read to its end, and only at the API's own host. An error answer is shown with
++Apple's code, title and detail and, when it has them, the errors associated with other resources
++(`meta.associatedErrors`) that say why it was refused.
+ 
+ The client refuses every endpoint outside `ALLOWED`, which holds exactly the calls these commands make. In particular it
+ can never create an app, bundle ID, certificate, profile, user or key: those are account actions for the collaborator
+@@ -426,11 +428,37 @@ def describe_errors(payload):
+     errors = payload.get("errors") if isinstance(payload, dict) else None
+     if not isinstance(errors, list):
+         return "no details"
+-    parts = [" ".join(str(error.get(key)) for key in ("code", "title", "detail") if error.get(key))
+-             for error in errors if isinstance(error, dict)]
++    parts = [describe_error(error) for error in errors if isinstance(error, dict)]
+     return "; ".join(part for part in parts if part) or "no details"
+ 
+ 
++def error_text(error):
++    return " ".join(str(error.get(key)) for key in ("code", "title", "detail") if error.get(key))
 +
 +
-+def links_in_descriptions(source):
-+    """[(where, links)] for the descriptions of `source` that have a link. No description has one, with one
-+    exception: the address RATING_HELP_ADDRESS may be in the rating help line of the AltStore PAL listing. The
-+    exception takes out one whole paragraph, and only a paragraph that is that language's PAL_RATING_HELP to the
-+    letter, in that language's description of the PAL source. A second copy, another address, the line reworded or
-+    joined to another paragraph, or the line anywhere else keeps its link in the text that is looked at."""
-+    found = []
-+    for where, text in source_texts(source):
-+        if not is_a_description(where):
-+            continue
-+        paragraphs = text.split("\n\n")
-+        allowed = rating_help_allowed_at(source, where)
-+        if allowed in paragraphs:
-+            paragraphs.remove(allowed)
-+        links = A_LINK.findall("\n\n".join(paragraphs))
-+        if links:
-+            found.append((where, links))
-+    return found
++def describe_error(error):
++    """One error of an answer: its code, title and detail, then, when Apple gives them, the errors it associates with
++    other resources (`meta.associatedErrors`: a resource path mapped to a list of errors), which hold the reason a call
++    such as adding a version to a review submission was refused. Only what Apple's answer holds is shown."""
++    text = error_text(error)
++    meta = error.get("meta")
++    associated = meta.get("associatedErrors") if isinstance(meta, dict) else None
++    if not isinstance(associated, dict):
++        return text
++    entries = []
++    for resource, listed in associated.items():
++        if isinstance(listed, dict):
++            listed = [listed]
++        reasons = [error_text(entry) for entry in listed if isinstance(entry, dict)] if isinstance(listed, list) else []
++        reasons = [reason for reason in reasons if reason]
++        if reasons:
++            entries.append(f"{resource}: {' | '.join(reasons)}")
++    if not entries:
++        return text
++    detail = "associated errors: " + "; ".join(entries)
++    return f"{text} ({detail})" if text else detail
 +
 +
-+def in_the_descriptions(source, change, languages=None):
-+    """A copy of `source` with `change(text, language)` applied to its app's description in each of `languages`
-+    (all of them if None); the plain localizedDescription is the English one."""
-+    mutated = copy.deepcopy(source)
-+    app = mutated["apps"][0]
-+    if languages is None or "en" in languages:
-+        app["localizedDescription"] = change(app["localizedDescription"], "en")
-+    for code in app["localizedDescriptions"]:
-+        if languages is None or code in languages:
-+            app["localizedDescriptions"][code] = change(app["localizedDescriptions"][code], code)
-+    return mutated
+ class Tolerance:
+     """Lets a poll survive a few failed attempts in a row. A call that fails in transit (`AscTransientError`) is
+     logged and answers None; the one after `limit` failures in a row is raised. Any other error is raised at once, and
+```
+
+**File**: `actions-tool/tests/test_asc.py` (modified, +45/-0)
+```diff
+@@ -999,6 +999,32 @@ def test_an_errors_list_that_is_not_made_of_objects_is_still_described(self):
+                 self.assertEqual(asc.describe_errors(payload), "no details")
+         self.assertEqual(asc.describe_errors({"errors": ["boom", {"code": "A", "title": "T"}]}), "A T")
+ 
++    def test_associated_errors_are_rendered_with_their_resource(self):
++        payload = {"errors": [{
++            "status": "409", "code": "STATE_ERROR.ENTITY_STATE_INVALID", "title": "The request cannot be fulfilled",
++            "detail": "appStoreVersions with id 'v-1' is not in valid state.",
++            "meta": {"associatedErrors": {
++                "/v1/appStoreVersions/v-1": [
++                    {"code": "ENTITY_ERROR.ATTRIBUTE.REQUIRED", "title": "Missing", "detail": "No contact phone."},
++                    {"code": "ENTITY_ERROR.RELATIONSHIP.REQUIRED", "title": "Needed", "detail": "No build."}],
++                "/v1/apps/1/appInfos": [{"code": "ENTITY_ERROR", "detail": "Age rating missing."}]}}}]}
++        text = asc.describe_errors(payload)
++        self.assertEqual(text, (
++            "STATE_ERROR.ENTITY_STATE_INVALID The request cannot be fulfilled appStoreVersions with id 'v-1' is not "
++            "in valid state. (associated errors: /v1/appStoreVersions/v-1: ENTITY_ERROR.ATTRIBUTE.REQUIRED Missing "
++            "No contact phone. | ENTITY_ERROR.RELATIONSHIP.REQUIRED Needed No build.; /v1/apps/1/appInfos: "
++            "ENTITY_ERROR Age rating missing.)"))
 +
++    def test_associated_errors_of_an_unexpected_shape_are_ignored_not_fatal(self):
++        base = {"code": "A", "title": "T"}
++        for meta in ({"associatedErrors": None}, {"associatedErrors": []}, {"associatedErrors": "x"},
++                     {"associatedErrors": {"/p": "x"}}, {"associatedErrors": {"/p": [None, 3, {}]}},
++                     {"associatedErrors": {}}, {"other": 1}, "meta", None):
++            with self.subTest(meta=meta):
++                self.assertEqual(asc.describe_errors({"errors": [{**base, "meta": meta}]}), "A T")
++        self.assertEqual(asc.describe_errors({"errors": [{"meta": {"associatedErrors": {
++            "/p": {"code": "C", "detail": "D"}}}}]}), "associated errors: /p: C D")
 +
-+def replaced(text, old, new):
-+    assert old in text, f"{old!r} is not in {text!r}"
-+    return text.replace(old, new)
+     def test_main_reports_a_lost_connection_as_an_error_annotation_not_a_traceback(self):
+         server = self.served("drop")
+         with tempfile.TemporaryDirectory() as directory:
+@@ -1715,6 +1741,25 @@ def test_submit_adds_the_version_to_an_open_submission_without_it(self):
+         self.assertEqual(result.returncode, 0, result.stderr)
+         self.assertEqual([r["path"] for r in self.calls("POST")], ["/v1/reviewSubmissionItems"])
+ 
++    def test_a_refused_item_lists_the_errors_apple_associates_with_it(self):
++        self.fake.routes[("GET", "/v1/reviewSubmissions")] = [(200, {"data": []})]
++        self.fake.routes[("POST", "/v1/reviewSubmissions")] = [
++            (201, {"data": self.submission("s-1", "READY_FOR_REVIEW")})]
++        self.fake.routes[("POST", "/v1/reviewSubmissionItems")] = [
++            (409, {"errors": [{
++                "status": "409", "code": "STATE_ERROR.ENTITY_STATE_INVALID", "title": "The request cannot be "
++                "fulfilled because of the state of another resource.",
++                "detail": "appStoreVersions with id 'v-1' is not in valid state. This resource cannot be reviewed.",
++                "meta": {"associatedErrors": {"/v1/appStoreVersions/v-1": [
++                    {"code": "ENTITY_ERROR.ATTRIBUTE.REQUIRED", "title": "Missing attribute",
++                     "detail": "You must provide a value for the attribute 'contactPhone'."}]}}}]})]
++        result = self.run_asc("submit", "--app", APP_ID, "--version-id", "v-1")
++        self.assertEqual(result.returncode, 1)
++        self.assertIn("409", result.stderr)
++        self.assertIn("is not in valid state", result.stderr)
++        self.assertIn("associated errors: /v1/appStoreVersions/v-1: ENTITY_ERROR.ATTRIBUTE.REQUIRED", result.stderr)
++        self.assertIn("contactPhone", result.stderr)
 +
-+
-+def one_character_apart(a, b):
-+    """a is b with one character changed, added or dropped."""
-+    if len(a) == len(b):
-+        return sum(x != y for x, y in zip(a, b)) == 1
-+    short, long = sorted([a, b], key=len)
-+    return len(long) == len(short) + 1 and any(long[:i] + long[i + 1:] == short for i in range(len(long)))
-+
-+
-+def paragraph_after_the_first(text, paragraph):
-+    first, rest = text.split("\n\n", 1)
-+    return f"{first}\n\n{paragraph}\n\n{rest}"
-+
-+
- class SourceTemplateTests(unittest.TestCase):
-     def test_both_templates_are_readable_sources_without_versions(self):
-         # The first release adds the first version; neither source is ever written without one.
-@@ 
+     def open_submission_with(self, items, **extra):
+         self.fake.routes[("GET", "/v1/reviewSubmissions")] = [
+             (200, {"data": [self.submission("s-9", "READY_FOR_REVIEW")]})]
 ```
 
 #### Recent Merged Pull Requests:
@@ -1270,33 +1630,51 @@ feat(pal): point the listing to the rating error steps
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in AltStorePAL.json
+## X. ci(20-15): tag the release once on the built commit
 
 **RULE**:
-When implementing operations in `AltStorePAL.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in EhPanda-Team/EhPanda. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/deploy.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in EhPanda-Team/EhPanda. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `61312719`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8e41239a`: ci(20-15): tag the release once on the built commit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `AltStorePAL.json`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/deploy.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-      "localizedDescription": "EhPanda is a free, open-source app for E-Hentai on iPhone and iPad.\n\nSearch by category, rating, tag or page count, and save the searches you use often. Open a gallery to see its tags, rating, previews and comments, and find similar ones.\n\nRead by scrolling or turning pages, one or two pages at a time, with zoom, auto-play and Live Text translation. Download galleries to read offline, even in the background.\n\nSign in to use your favorites and watched tags. Toplists, tag translation, Hath archives and torrents are there too. If your network blocks E-Hentai, one switch in Settings gets you through.\n\nIf EhPanda won't install and shows \"rating that exceeds this device's restrictions\", see https://ehpanda.app/download/#rating-error for steps to fix it.\n\nEhPanda is not affiliated with or endorsed by E-Hentai.",
-        "en": "EhPanda is a free, open-source app for E-Hentai on iPhone and iPad.\n\nSearch by category, rating, tag or page count, and save the searches you use often. Open 
+# The release's tag names the commit it was built from, and the source update commit is not tagged: the tag is created
+# once, on `github.sha`, and never moved (D-27).
+  RELEASE_TAG_SCRIPT_PATH: './actions-tool/release-tag.sh'
+      # Before anything is built: the version's tag may be created on this run's commit only, so a tag already on
+      # another commit (a beta's, or a stale one) stops the run here. A release tag is never moved.
+      - name: Check the release tag
+        id: release-tag
+        run: |
+          set -euo pipefail
+          # The version, read from the project as the build gets it: every app and extension target carries the same
+          # MARKETING_VERSION; test targets carry 1.0.
+          versions="$(grep -Eo 'MARKETING_VERSION = [0-9]+\.[0-9]+\.[0-9]+;' EhPanda.xcodeproj/project.pbxproj | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+' | sort -u)"
+          [[ "$versions" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::The project's targets do not share one MARKETING_VERSION: '$(tr '\n' ' ' <<< "$versions")'."; exit 1; }
+          version="$versions"
+          bash "$RELEASE_TAG_SCRIPT_PATH" release "$version" "$GITHUB_SHA"
+          echo "version=$version" >> "$G
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-      "localizedDescription": "EhPanda is a free, open-source app for E-Hentai on iPhone and iPad.\n\nSearch by category, rating, tag or page count, and save the searches you use often. Open a gallery to see its tags, rating, previews and comments, and find similar ones.\n\nRead by scrolling or turning pages, one or two pages at a time, with zoom, auto-play and Live Text translation. Download galleries to read offline, even in the background.\n\nSign in to use your favorites and watched tags. Toplists, tag translation, Hath archives and torrents are there too. If your network blocks E-Hentai, one switch in Settings gets you through.\n\nEhPanda is not affiliated with or endorsed by E-Hentai.",
-        "en": "EhPanda is a free, open-source app for E-Hentai on iPhone and iPad.\n\nSearch by category, rating, tag or page count, and save the searches you use often. Open a gallery to see its tags, rating, previews and comments, and find similar ones.\n\nRead by scrolling or turning pages, one or two pages at a time, with zoom, auto-play and Live Text translation. Download galleries to read offline, even in the background.\n\nSign in to use your favorites and watched tags. Toplists, tag tr
+         # The version's release is published as a normal, latest release (a beta of the same version may have
+         # made it a pre-release). The tag is first created on main's HEAD and
+         # moved onto the source update commit by the commit step below.
+        env:
+          RELEASE_VERSION: ${{ steps.retrieve-data.outputs.version }}
+    
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `61312719` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8e41239a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

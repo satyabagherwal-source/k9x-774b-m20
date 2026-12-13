@@ -4,22 +4,22 @@
 {
   "source_repository": "Kuddev/pebrel",
   "source_url": "https://github.com/Kuddev/pebrel",
-  "source_version": "45ba1323",
+  "source_version": "81a9745a",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-11T18:00:39.006Z",
+  "timestamp": "2026-12-13T02:52:06.109Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kuddev-pebrel",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Kuddev/pebrel](https://github.com/Kuddev/pebrel) (Revision: `45ba1323`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-11T18:00:39.006Z`  
+> **Provenance**: Harvested from [Kuddev/pebrel](https://github.com/Kuddev/pebrel) (Revision: `81a9745a`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-13T02:52:06.109Z`  
 > **Learning ID**: `learn-github-kuddev-pebrel`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Kuddev/pebrel` (Commit: `45ba1323`)
+- **Target Repository**: `Kuddev/pebrel` (Commit: `81a9745a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T18:00:36.860Z  
+> **Harvest Timestamp**: 2026-12-13T02:52:04.759Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A fast, GPU-accelerated cross-platform terminal, SSH workspace, and native home for AI CLI workflows, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4103 stars
+- **Stars / Engagement**: 4112 stars
 
 ---
 
@@ -956,6 +956,7 @@ def encode_envelope(header, payload):
 
 
 def send(source, native, mode, payload, token, owner=None, route=None, deadline=None):
+    payload.pop("pebrel_truncated_output", None)
     owner = owner or process_identity(source)
     with stream_state(token, owner or source) as state:
         state.seek(0)
@@ -979,73 +980,57 @@ def send(source, native, mode, payload, token, owner=None, route=None, deadline=
         if len(envelope) > MAX_ENVELOPE:
             keep = ("hook_event_name", "type", "kind", "session_id", "session_file", "transcript_path", "thread-id", "turn_id", "turn-id", "source", "bridge_instance", "bridge_sequence", "event_id", "notification_type", "permission_mode", "stop_reason", "error", "background_tasks", "agent_id", "agent_type")
             compact = {key: payload[key] for key in keep if key in payload}
+            prompt_id = payload.get("prompt_id")
+            if source == "claude" and isinstance(prompt_id, str) and re.fullmatch(r"[a-zA-Z0-9_-]{1,128}", prompt_id):
+                compact["prompt_id"] = prompt_id
             if payload.get("tool_name") in ("request_user_input", "request_user_input_async", "AskUserQuestion") and payload.get("tool_input") is not None:
                 compact.update(tool_name=payload["tool_name"], tool_input=payload["tool_input"])
             if source == "opencode" and payload.get("outcome") in ("succeeded", "failed", "cancelled"):
                 compact["outcome"] = payload["outcome"]
             envelope = encode_envelope(header, compact)
+            if len(envelope) > MAX_ENVELOPE and compact.get("hook_event_name") == "StopFailure":
+                # StopFailure alone signals failure. Never lose the turn boundary
+                # because the optional provider diagnostic filled the frame.
+                error = compact.pop("error", None)
+                envelope = encode_envelope(header, compact)
+                if isinstance(error, str) and len(error) > 512:
+                    preview = encode_envelope(header, {**compact, "error": error[:512] + " [truncated]"})
+                    if len(preview) <= MAX_ENVELOPE:
+                        envelope = preview
             field = completion_field(source, native, payload)
             answer = payload.get(field)
-            if field and isinstance(answer, str) and len(answer) <= MAX_ENVELOPE - len(envelope):
-                compact[field] = answer
-                with_answer = encode_envelope(header, compact)
-                if len(with_answer) <= MAX_ENVELOPE:
+            if field and isinstance(answer, str):
+                with_answer = None
+                if len(answer) <= MAX_ENVELOPE - len(envelope):
+                    with_answer = encode_envelope(header, {**compact, field: answer})
+                if with_answer and len(with_answer) <= MAX_ENVELOPE:
                     envelope = with_answer
+                elif len(answer) > 4000:
+                    # Never put a prefix in a field consumed as the complete answer.
+                    preview = encode_envelope(header, {**compact, "pebrel_truncated_output": answer[:4000]})
+                    if len(preview) <= MAX_ENVELOPE:
+                        envelope = preview
         if len(envelope) > MAX_ENVELOPE:
             return
         osc = b"\x1b]777;nebula-hook;" + token.encode() + b";" + base64.b64encode(envelope) + b"\x07"
-        exit_owner = owner if source == "claude" and payload.get("hook_event_name") == "SessionEnd" else None
-        write_terminal(osc, source, route, deadline, exit_owner=exit_owner)
+        recover = source == "codex" or (source == "claude" and payload.get("hook_event_name") == "SessionEnd")
+        write_terminal(osc, source, route, deadline, terminal_owner=owner if recover else None)
 
 
-def open_claude_exit_terminal(owner, flags):
-    """A detached SessionEnd can still reach Claude's verified Linux terminal."""
-    if sys.platform != "linux" or not owner:
+def open_foreground_terminal(source, owner, flags):
+    """Recover a detached hook's foreground Linux PTY, never a payload-supplied PID."""
+    if sys.platform != "linux" or source not in ("claude", "codex") or not owner:
         return None
     pid, _, epoch = owner.partition(":")
+    if not pid.isdecimal() or not epoch.isdecimal():
+        return None
     proc = Path("/proc") / pid
     stdin = proc / "fd/0"
     try:
-        tty = stdin.readlink()
-        if not re.fullmatch(r"/dev/pts/[0-9]+", str(tty)):
-            return None
-        fd = os.open(tty, flags | os.O_NOCTTY)
-    except OSError:
-        return None
-    try:
-        info = os.fstat(fd)
-        raw = (proc / "stat").read_text(encoding="utf-8")
-        fields = raw[raw.rfind(")") + 2:].split()
-        if (stat.S_ISCHR(info.st_mode) and info.st_uid == os.geteuid()
-                and fields[19] == epoch and int(fields[2]) > 0 and fields[2] == fields[5]
-                and info.st_rdev == (int(fields[4]) & 0xffffffff)
-                and os.path.samestat(info, stdin.stat())):
-            return fd
-    except (OSError, ValueError, IndexError):
-        pass
-    os.close(fd)
-    return None
-
-
-def write_terminal(osc, source=None, route=None, deadline=None, *, exit_owner=None):
-    flags = os.O_WRONLY | os.O_NONBLOCK | os.O_NOFOLLOW
-    try:
-        fd = os.open(route["tty"] if route else "/dev/tty", flags)
-    except OSError as error:
-        if route or source != "claude" or error.errno != errno.ENXIO:
-            raise
-        fd = open_claude_exit_terminal(exit_owner, flags)
-        if fd is None:
-            # Interactive Claude consumes terminalSequence for other hooks but
-            # does not relay it during SessionEnd.
-            print(json.dumps({"terminalSequence": osc.decode("ascii")}), flush=True)
-            return
-    offset = 0
-    deadline = min(deadline or float("inf"), time.monotonic() + 0.5)
-    try:
-        if route:
-            info = os.fstat(fd)
-            if not stat.S_ISCHR(info.st_mode) or info.st_rdev != route["devic
+        if source == "codex":
+            # Only the installed native binary can use this fallback. An argv
+            # match alone also finds wrappers and unrelated commands.
+            ins
 ```
 
 ### Core Architecture Module: `pebrel_app/res/hooks/remote_files.py`
@@ -1147,31 +1132,41 @@ def locations():
     return root, paths
 
 
-def snapshot(detect_codex=False):
+def snapshot(detect_codex=False, automatic=False):
     if sys.version_info < (3, 8):
         raise ValueError("Python 3.8 or later is required")
     root, paths = locations()
     files = {}
-    for name, path in paths.items():
+    result = {
+        "version": 1, "root": str(root), "python": sys.executable,
+        "shell": os.environ.get("SHELL", "/bin/sh"), "files": files,
+        "providers": {}, "codex_version": "", "codex_features": "",
+    }
+
+    def record(name, path):
         content = read_file(path)
         files[name] = {
             "path": str(path), "sha256": digest(content),
             "content": content.decode("utf-8") if content is not None else None,
         }
-    codex = find_program("codex")
-    has_codex = paths["codex"].parent.is_dir() or (detect_codex and codex is not None)
-    return {
-        "version": 1, "root": str(root), "python": sys.executable,
-        "shell": os.environ.get("SHELL", "/bin/sh"), "files": files,
-        "providers": {
-            "claude": paths["claude"].parent.is_dir(),
-            "codex": has_codex,
-            "opencode": paths["opencode"].parent.parent.is_dir(),
-            "pi": paths["pi"].parent.parent.is_dir(),
-        },
-        "codex_version": capture(codex, "--version") if has_codex else "",
-        "codex_features": capture(codex, "features", "list") if has_codex else "",
+
+    record("disabled", paths.pop("disabled"))
+    if automatic and files["disabled"]["content"] is not None:
+        return result
+    for name, path in paths.items():
+        record(name, path)
+    configured = paths["codex"].parent.is_dir()
+    codex = find_program("codex") if configured or detect_codex else None
+    result["providers"] = {
+        "claude": paths["claude"].parent.is_dir(),
+        "codex": configured or (detect_codex and codex is not None),
+        "opencode": paths["opencode"].parent.parent.is_dir(),
+        "pi": paths["pi"].parent.parent.is_dir(),
     }
+    if codex:
+        result["codex_version"] = capture(codex, "--version")
+        result["codex_features"] = capture(codex, "features", "list")
+    return result
 
 
 def replace(path, content, executable=False):
@@ -1239,7 +1234,8 @@ def run(request):
     try:
         action = request.get("action", "snapshot")
         if action == "snapshot":
-            result = snapshot(request.get("detect_codex") is True)
+            result = snapshot(detect_codex=request.get("detect_codex") is True,
+                              automatic=request.get("automatic") is True)
         elif action == "apply":
             result = apply(request["files"])
         else:
@@ -1537,8 +1533,8 @@ def destinations(owner, deadline):
 - **Issue #1230** (2026-12-11): **[Bug] 备份失败**
   *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  Windows 10 22H2  ### Pebrel version / 版本号  2.6.7  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  Not sure / 不确定  ### Program running in the pane / 面板里正在跑的程序  Claude Code  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Other / 其他  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  <img width="1667" height="1331" alt="image" src="https://github.com/user-attachments/assets/f98a45de-f2ea-4abd-a7d1-68b71f5c633c" />  点击备份，备份失败  ### Expected behavior / 期望结果  备份成功  ### Actual behavior / 实际结果  备份失败  ### Logs / screenshots / 日志或截图  Reported from Pebrel Settings (Pebrel 2.6.7).  Platform: windows x86_64 Build: release  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
 
-- **Issue #1178** (2026-12-10): **[Bug]  终端样式显示有问题**
-  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  Windows 11 26H2  ### Pebrel version / 版本号  v2.6.6  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  PowerShell 7 (pwsh)  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Settings / theme / layout / blur — 设置页、主题、布局、模糊背景  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  <img width="999" height="391" alt="屏幕截图 2026-12-06 224139" src="https://github.com/user-attachments/assets/cbd31038-fd57-4e30-9d1c-5e4a63d0980f" />  <img width="1002" height="381" alt="屏幕截图 2026-12-06 224106" src="https://github.com/user-attachments/assets/e09987ae-3b27-4851-a87a-0850d9f08e8a" />  两个界面内阴影不一致  ### Expected behavior / 期望结果  期望结果不同界面应该内阴影是一样的  ### Actual behavior / 实际结果  实际结果不同界面内阴影不一样  ### Logs / screenshots / 日志或截图  <img width="999" height="391" alt="屏幕截图 2026-12-06 224139" src="https://github.com/user-attachments/assets/98afdce4-0c99-4c9c-a2b4-2bae58e18832" />  <img width="1002" height="381" alt="屏幕截图 2026-12-06 224106" src="https://github.com/user-attachments/assets/674ba625-0031-4e1a-8350-8305bab95d6e" />  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issu
+- **Issue #1229** (2026-12-12): **[Bug] 命令页变成了纯透明的**
+  *Symptoms*: ### Operating system / 操作系统  macOS  ### OS version and display / 系统版本与显示  macos27  ### Pebrel version / 版本号  2.6.7  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  zsh  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Other / 其他  ### Affected area / 影响范围  Settings / theme / layout / blur — 设置页、主题、布局、模糊背景  ### Did it work in a previous version? / 旧版本是否正常？  Yes, it worked before / 旧版本正常，新版本坏了  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  1、安装带有图片的主题 2、移除图片 3、命令页变为透明的了  ### Expected behavior / 期望结果  1、能恢复改为不透明的选项 2、能删除主题   ### Actual behavior / 实际结果  使用不了一点，纯透明了  ### Logs / screenshots / 日志或截图  Reported from Pebrel Settings (Pebrel 2.6.7).  Platform: macos aarch64 Build: release  ### Non-default settings / 改过的设置  <img width="1314" height="630" alt="image" src="https://github.com/user-attachments/assets/4c08b503-448a-4aab-bba2-a0eab89efc26" />  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1555,1190 +1551,656 @@ def destinations(owner, deadline):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0c1d5a03` (2026-12-11)
-**Commit Message**: fix(backup): address review findings and prevent duplicate dashboard error
+### Incident Patch 1: `0dfa539f` (2026-12-12)
+**Commit Message**: fix(terminal): retry transient lock contention during hidden scrollback compaction
 
-- Hide dashboard backup_status_view while a backup drawer is open so errors do
-  not render twice.
-- Clear backup_status when save_backup_passphrase completes synchronously.
-- Open BackupSheet::Backup automatically if perform_backup hits a passphrase
-  mismatch while no drawer is open (e.g. from the 4-step setup wizard).
-- Reset rotated_passphrase on unlock_backup success/auth failure.
-- Disable entering a new passphrase while remote snapshots are still loading
-  or failed to list.
-- Guard backup config file in GPUI regression tests with lock and restore guard.
-
-**File**: `pebrel_app/src/gpui_shell/settings_pane/backup/operations.rs` (modified, +6/-0)
+**File**: `architecture/notes/pebrel_app/gpui_shell/terminal/view/2026-12-12-hidden-history-contention.md` (added, +49/-0)
 ```diff
-@@ -152,6 +152,9 @@ impl SettingsPane {
-                     this.backup_ui.passphrase_mismatch = true;
-                     this.backup_ui.allow_new_passphrase = false;
-                     this.backup_ui.rotated_passphrase = false;
-+                    if this.backup_ui.sheet.is_none() {
-+                        this.open_backup_sheet(BackupSheet::Backup, window, cx);
-+                    }
-                     this.backup_status = Some(BackupStatus::PassphraseMismatch);
-                     this.backup_pass_input.update(cx, |input, cx| input.focus(window, cx));
-                 } else {
-@@ -175,6 +178,7 @@ impl SettingsPane {
-         let Some(name) = existing else {
-             cx.set_global(BackupPassword(Some(pass)));
-             self.backup_ui.rotated_passphrase = allow_new;
-+            self.backup_status = None;
-             self.close_backup_sheet(window, cx);
-             self.clear_backup_inputs(window, cx);
-             return;
-@@ -306,13 +310,15 @@ impl SettingsPane {
-                     );
-                 }
-                 cx.set_global(BackupPassword(Some(pass.clone())));
-+                this.reset_backup_passphrase_override();
-                 this.backup_ui.opened = Some(archive);
-                 this.backup_ui.restore_pass = Some(pass);
-                 this.clear_backup_inputs(window, cx);
-             },
-             |this, error, window, cx| {
-                 if archive::is_auth_failed_error(&error) {
-                     cx.set_global(BackupPassword::default());
-+                    this.reset_backup_passphrase_override();
-                     this.backup_status = Some(BackupStatus::UnlockFailed);
-                     this.backup_pass_input.update(cx, |input, cx| input.focus(window, cx));
-                 } else {
+@@ -0,0 +1,49 @@
++# Retry transient contention during hidden history compaction
++
++## Status
++
++Accepted.
++
++## Context
++
++A hidden terminal schedules one background pass after the configured sleep
++interval. The worker uses a weak reference and never waits for the PTY lock.
++
++## Evidence
++
++If another task owned the lock at the deadline, the pass ended before
++compacting any row. A wakeup during the pass could not schedule another one,
++and a quiet terminal might never receive a subsequent wakeup.
++
++## Decision
++
++The [scheduler](../../../../../../pebrel_app/src/gpui_shell/terminal/view.rs)
++allows three extra nonblocking attempts per pass. A miss leaves the row
++offset unchanged and reuses the two-millisecond delay between batches.
++Never keep a terminal reference or a guard across that delay.
++
++## Rejected alternatives
++
++Waiting on the mutex could interfere with input or outlive the pane. Resetting
++the retry budget after every batch would multiply retries by history size.
++
++## Consequences
++
++Each pass can schedule at most three extra timers, independent of scrollback
++size. Persistent contention still yields to the busy terminal. Visibility
++changes and cancellation use the existing task owner.
++
++## Validation
++
++The [simulated-clock tests](../../../../../../pebrel_app/src/gpui_shell/terminal/view/output_tests.rs)
++exercise a single lock miss followed by two batches, continuous contention,
++visibility cancellation and reuse of the live session.
++
++## Supersedes
++
++Only the first-miss exit decision in
++[cold scrollback](../../../../pebrel_terminal/grid/2026-12-12-cold-scrollback.md).
++
++## Revisit when
++
++Measurements show repeated abandoned passes on otherwise idle panes.
 ```
 
-**File**: `pebrel_app/src/gpui_shell/settings_pane/backup/tests.rs` (modified, +52/-0)
+**File**: `pebrel_app/src/gpui_shell/terminal/view.rs` (modified, +13/-5)
 ```diff
-@@ -481,6 +481,40 @@ fn backup_provider_rows_contain_titles_and_wrapped_hints(cx: &mut gpui::TestAppC
-     }
+@@ -658,14 +658,22 @@ impl TerminalView {
+             executor
+                 .spawn(async move {
+                     let mut offset = 0;
++                    // A brief lock collision may be the last activity of an idle pane.
++                    // Bound retries across the entire pass, not per batch.
++                    let mut retries = 3;
+                     loop {
+-                        // A busy PTY takes precedence. Neither the lock nor the session
+-                        // is retained across the cancellation point between batches.
+                         {
+                             let Some(term) = terminal.upgrade() else { break };
+-                            let Some(mut term) = term.try_lock_unfair() else { break };
+-                            let Some(next) = term.compact_scrollback_batch(offset) else { break };
+-                            offset = next;
++                            if let Some(mut term) = term.try_lock_unfair() {
++                                let Some(next) = term.compact_scrollback_batch(offset) else {
++                                    break;
++                                };
++                                offset = next;
++                            } else if retries > 0 {
++                                retries -= 1;
++                            } else {
++                                break;
++                            }
+                         }
+                         clock.timer(std::time::Duration::from_millis(2)).await;
+                     }
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/output_tests.rs` (modified, +35/-0)
+```diff
+@@ -161,6 +161,41 @@ fn hidden_history_compaction_is_opt_in_cancelable_and_keeps_the_session(cx: &mut
+     });
  }
  
-+fn lock_backup_config() -> std::sync::MutexGuard<'static, ()> {
-+    static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
-+    LOCK.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
-+}
-+
-+struct BackupConfigBytesGuard {
-+    path: std::path::PathBuf,
-+    original: Option<Vec<u8>>,
-+}
-+
-+impl BackupConfigBytesGuard {
-+    fn capture() -> Self {
-+        let path = remote::config_path();
-+        let original = std::fs::read(&path).ok();
-+        Self { path, original }
-+    }
-+}
-+
-+impl Drop for BackupConfigBytesGuard {
-+    fn drop(&mut self) {
-+        match &self.original {
-+            Some(bytes) => {
-+                if let Some(parent) = self.path.parent() {
-+                    let _ = std::fs::create_dir_all(parent);
-+                }
-+                let _ = std::fs::write(&self.path, bytes);
-+            },
-+            None => {
-+                let _ = std::fs::remove_file(&self.path);
-+            },
++#[gpui::test]
++fn hidden_compaction_retries_a_busy_terminal_without_polling_indefinitely(cx: &mut TestAppContext) {
++    use std::time::Duration;
++    let (view, window, _receiver) = open(cx);
++    let terminal = view.update(window, |view, cx| {
++        cx.global_mut::<Settings>().tab_sleep = pebrel_settings::TabSleep::FiveMinutes;
++        // Two batches at 80 columns, with no more output to reschedule a missed pass.
++        feed(view, &b"scrollback\r\n".repeat(80));
++        view.session.as_ref().unwrap().term.clone()
++    });
++    let pending =
++        |view: &mut TerminalView, _: &mut Context<TerminalView>| view.history_compaction.is_some();
++    for hold_lock in [false, true] {
++        view.update(window, |view, cx| view.set_output_visible(false, cx));
++        window.run_until_parked();
++        window.executor().advance_clock(Duration::from_secs(299));
++        window.run_until_parked();
++        let mut guard = Some(terminal.lock());
++        window.executor().advance_clock(Duration::from_secs(1));
++        window.run_until_parked();
++        assert!(view.update(window, pending), "one missed lock must not abandon the pass");
++        if !hold_lock {
++            drop(guard.take());
 +        }
++        for retry in 1..=3 {
++            window.executor().advance_clock(Duration::from_millis(2));
++            window.run_until_parked();
++            let finished_at = if hold_lock { 3 } else { 2 };
++            assert_eq!(view.update(window, pending), retry < finished_at);
++        }
++        drop(guard);
++        view.update(window, |view, cx| view.set_output_visible(true, cx));
 +    }
 +}
 +
- fn seed_folder_snapshot(folder: &std::path::Path, passphrase: &str) -> Snapshot {
-     let archive = archive::collect(recommended()).unwrap();
-     let packet = archive::seal(&archive, passphrase).unwrap();
-@@ -493,6 +527,8 @@ fn seed_folder_snapshot(folder: &std::path::Path, passphrase: &str) -> Snapshot
- fn issue_1230_wrong_cached_passphrase_clears_cache_shows_localized_error_and_recovers(
-     cx: &mut gpui::TestAppContext,
- ) {
-+    let _lock = lock_backup_config();
-+    let _config_guard = BackupConfigBytesGuard::capture();
-     cx.update(|cx| {
-         gpui_component::init(cx);
-         cx.set_reduce_motion(true);
-@@ -542,6 +578,10 @@ fn issue_1230_wrong_cached_passphrase_clears_cache_shows_localized_error_and_rec
- 
-     let drawer = cx.debug_bounds("backup-drawer").unwrap();
-     let status_bounds = cx.debug_bounds("backup-drawer-status").unwrap();
-+    assert!(
-+        cx.debug_bounds("backup-dashboard-status").is_none(),
-+        "dashboard must not duplicate drawer status while a drawer is open"
-+    );
-     assert!(
-         status_bounds.bottom() <= drawer.bottom(),
-         "drawer error must remain visible in sticky footer: {status_bounds:?} vs {drawer:?}"
-@@ -578,6 +618,8 @@ fn issue_1230_wrong_cached_passphrase_clears_cache_shows_localized_error_and_rec
- fn issue_1230_password_sheet_verifies_existing_snapshot_and_supports_opt_in_rotation(
-     cx: &mut gpui::TestAppContext,
- ) {
-+    let _lock = lock_backup_config();
-+    let _config_guard = BackupConfigBytesGuard::capture();
-     cx.update(|cx| {
-         gpui_component::init(cx);
-         cx.set_reduce_motion(true);
-@@ -627,6 +669,14 @@ fn issue_1230_password_sheet_verifies_existing_snapshot_and_supports_opt_in_rota
-     click(cx, "backup-allow-new-passphrase");
-     click(cx, "backup-confirm");
-     assert!(cx.debug_bounds("backup-drawer").is_none(), "confirmed new passphrase should save");
-+    assert!(
-+        pane.read_with(cx, |p, _| p.backup_status.is_none()),
-+        "saving confirmed new passphrase must clear stale mismatch error"
-+    );
-+    assert!(
-+        cx.debug_bounds("backup-dashboard-status").is_none(),
-+        "stale error must not leak onto dashboard after closing password drawer"
-+    );
-     assert_eq!(
-         cx.read(|cx| cx
-             .try_global::<BackupPassword>()
-@@ -656,6 +706,8 @@ fn issue_1230_password_sheet_verifies_existing_snapshot_and_supports_opt_in_rota
- fn issue_1230_unlock_wrong_passphrase_clears_cache_and_shows_localized_error(
-     cx: &mut gpui::TestAppContext,
- ) {
-+    let _lock = lock_backup_config();
-+    let _config_guard = BackupConfigBytesGuard::capture();
-     cx.update(|cx| {
-         gpui_component::init(cx);
-         cx.set_reduce_motion(true);
-```
-
-**File**: `pebrel_app/src/gpui_shell/settings_pane/backup/view.rs` (modified, +15/-2)
-```diff
-@@ -108,7 +108,12 @@ impl SettingsPane {
-                 )
-             })
-             .child(if off { self.backup_wizard(window, cx) } else { self.backup_dashboard(cx) })
--            .when(!off, |d| d.children(self.backup_status_view(cx)))
-+            .when(!off && self.backup_ui.sheet.is_none(), |d| {
-+                d.children(
-+                    self.backup_status_view(cx)
-+                        .map(|status| status.debug_selector(|| "backup-dashboard-status".into())),
-+                )
-+            })
-             .when(!off, |d| d.child(self.backup_encryption_row(cx)))
-             .when(!off, |d| d.child(self.backup_file_rows(cx)))
-     }
-@@ -416,7 +421,15 @@ impl SettingsPane {
-                                                     button, false, cx,
-                                                 )
-                                             })
--                                            .disabled(self.backup_busy)
-+                                            .disabled(
-+                                                self.backup_busy
-+                                                    || (!ready
-+                                                        && (self.backup_ui.listing
-+                                                            || self
-+                                                                .backup_ui
-+                                                                .list_error
-+                                                                .is_some())),
-+                                            )
-                                             .on_click(cx.listener(move |this, _, window, cx| {
-                                                 if ready {
-                                                     cx.set_global(BackupPassword::default());
+ #[gpui::test]
+ fn hidden_output_keeps_the_latest_grid_without_notifying_observers(cx: &mut TestAppContext) {
+     let (view, window, _) = open(cx);
 ```
 
 ---
 
-### Incident Patch 2: `a5de8cd0` (2026-12-11)
-**Commit Message**: fix(backup): verify passphrase against existing snapshots and allow recovery/rotation
+### Incident Patch 2: `ce49708e` (2026-12-12)
+**Commit Message**: Merge pull request #1262 from Kuddev/fix/sync-settings-timestamp-20261212
 
-Fixes #1230
+fix(sync): 按有效设置与修改时间合并，先校验历史再取最新记录
 
-- Verify passphrases entered in the backup password drawer against the latest
-  existing snapshot instead of blindly caching an unverified passphrase.
-- Clear stale cached passphrases on authentication failure in backup/unlock
-  flows, localize authentication failure errors, and display drawer status in
-  the non-scrolling footer so errors stay visible.
-- Provide an explicit opt-in confirmation to continue backing up with a new
-  passphrase when rotating or replacing a forgotten passphrase.
-- Add GPUI regression tests for stale cache recovery, password verification
-  with opt-in rotation, and unlock authentication errors.
-
-**File**: `pebrel_app/i18n/en-US.json` (modified, +5/-1)
+**File**: `architecture/notes/pebrel_app/sync/2026-12-12-history-window-eligibility.md` (added, +54/-0)
 ```diff
-@@ -1823,7 +1823,11 @@
-     "restored": "Backup restored. Your previous files were saved separately.",
-     "undo": "Undo",
-     "undone": "Restore undone. The original files have been restored.",
--    "selection_save_failed": "Backup completed, but the selection could not be saved: {error}"
-+    "selection_save_failed": "Backup completed, but the selection could not be saved: {error}",
-+    "auth_failed_existing": "This passphrase does not match the latest existing backup. Re-enter the previous passphrase, or confirm below to continue with a new passphrase.",
-+    "auth_failed_unlock": "Incorrect backup passphrase. Re-enter the passphrase used to encrypt this backup.",
-+    "use_new_passphrase": "Continue with this new passphrase (older backups will still require their original passphrase)",
-+    "use_new_passphrase_hint": "Only check this if you are rotating or no longer have the previous passphrase. Skips checking the latest archive."
-   },
-   "mobile": {
-     "title": "Phone Remote",
+@@ -0,0 +1,54 @@
++# Check record eligibility before selecting the history window
++
++## Status
++Accepted.
++
++## Context
++The history loader rejects entries filed under the wrong category. Sync
++previously flattened all local files before validation, losing that check.
++On merge, rows unreadable by the loader could occupy the bounded transfer
++window before the write path rejected them.
++
++## Evidence
++With one valid and one misplaced row in each of two files, the outgoing
++tail had four rows instead of two. In a separate offline merge, 2,000
++malformed rows with later timestamps evicted the only valid command.
++
++InstaBox x86_64 Linux, Rust 1.97.1 release: selecting 2,000 of 50,000
++synthetic local entries with 1,250 distinct out-of-order timestamps used
++402,017 allocation or growth calls before and 202,011 after. Cumulative
++requested bytes fell from 67,784,426 to 32,629,392. Live allocation growth
++was 109,558 bytes in both runs. Each version was measured once, excluding
++file I/O, input construction and the reference sort.
++
++## Decision
++The [loader](../../../../pebrel_app/src/nebula_history.rs) and transfer
++selection share command and scope validation. An outbound local row must
++also agree with its source file. An incoming record must fit on one physical
++JSONL line; escaped newlines in a command remain valid.
++
++Reuse the bounded ranking heap for the newest eligible rows, ordering by
++timestamp and then input position. Reverse its result to emit oldest first.
++[Merge](../../../../pebrel_app/src/sync.rs) still deduplicates exact lines
++before selecting the tail. Local reads retain repeated submissions.
++
++## Rejected alternatives
++Filtering after truncation leaves gaps that cannot be filled without another
++pass. Reclassifying misplaced local rows would upload commands that do not
++participate in local history.
++
++## Consequences
++Selection parses each candidate once and retains at most 2,000 ranked
++references. File buffers, the exact-line merge set and writeback ordering
++have separate costs. The on-disk format and transfer limit do not change.
++
++## Validation
++The sync regressions compare against a stable full sort across files and
++exercise malformed, misplaced, repeated and multiline inputs. The VM
++comparison also matched the reference sort for all 2,000 returned lines.
++
++## Supersedes
++None. Extends [local retention](2026-12-12-history-retention.md).
++
++## Revisit when
++Record identity, tie ordering or per-file retention policies change.
 ```
 
-**File**: `pebrel_app/i18n/zh-CN.json` (modified, +5/-1)
+**File**: `architecture/notes/pebrel_app/sync/2026-12-12-settings-snapshot-time.md` (added, +47/-0)
 ```diff
-@@ -1823,7 +1823,11 @@
-     "restored": "已从备份恢复。恢复前的文件已另存一份。",
-     "undo": "撤回",
-     "undone": "已撤回恢复，原文件已还原。",
--    "selection_save_failed": "备份已完成，但保存内容选择失败：{error}"
-+    "selection_save_failed": "备份已完成，但保存内容选择失败：{error}",
-+    "auth_failed_existing": "备份密码与已有加密备份不一致。请重新输入旧密码，或勾选下方选项改用新密码继续备份。",
-+    "auth_failed_unlock": "备份密码不正确，无法解开这份备份，请重新输入。",
-+    "use_new_passphrase": "使用新密码继续备份（旧备份仍需原密码才能恢复）",
-+    "use_new_passphrase_hint": "仅在你更换或忘记旧密码时勾选；勾选后将跳过旧备份校验并按新密码加密。"
-   },
-   "mobile": {
-     "title": "手机远程",
+@@ -0,0 +1,47 @@
++# Use the settings file time when comparing local and remote preferences
++
++## Status
++Accepted.
++
++## Context
++The [sync client](../../../../pebrel_app/src/sync.rs) compares two snapshot
++timestamps. Newer scalar and key binding values win. Previously, building
++the local payload during a pull stamped it with the time of the read. Any
++remote update from an earlier second lost even if local preferences had
++not changed for days.
++
++## Evidence
++An isolated Linux fixture set the remote timestamp to 1,700,000,000 and
++varied the local file modification time by -60, 0 and +60 seconds relative
++to it. Both snapshots set the same scalar and key combination to different
++values. The old code chose the local values all three times. The existing
++merge ordering calls for remote, remote and local respectively.
++
++## Decision
++Read the modification time and text from the same open file. Use whole
++Unix seconds to match the wire format. A missing file is empty at time
++zero. Fail the read on a metadata or text error. Retain the remote tie
++break, the timestamp assigned at upload and the retry rule for a
++precondition failure.
++
++## Rejected alternatives
++Always accepting the remote snapshot on pull would discard newer local
++edits. A per-setting clock requires tracking deletions and new persistent
++state across all writers.
++
++## Consequences
++This is still a file-level comparison. A change to a machine-specific
++preference also advances the file time. Clock skew between devices and
++edits within one second cannot be distinguished by this format.
++
++## Validation
++The timestamp regression passed all three orderings with real temporary
++files. An offline fixture with no history also verified the local snapshot,
++merged settings text, missing file and invalid UTF-8 handling.
++
++## Supersedes
++None. See also [snapshot consistency](2026-12-12-local-input-consistency.md).
++
++## Revisit when
++The payload tracks individual revisions or file changes independently
++of the local filesystem clock.
 ```
 
-**File**: `pebrel_app/src/encrypted_backup.rs` (modified, +7/-1)
+**File**: `pebrel_app/src/nebula_history.rs` (modified, +47/-29)
 ```diff
-@@ -212,6 +212,12 @@ pub(crate) fn open(packet: &[u8], passphrase: &str) -> Result<BackupArchive, Str
-     Ok(archive)
+@@ -76,10 +76,10 @@ struct HistoryRank {
+     position: u64,
  }
  
-+pub(crate) const AUTH_FAILED_ERROR: &str = "backup authentication failed";
-+
-+pub(crate) fn is_auth_failed_error(error: &str) -> bool {
-+    error == AUTH_FAILED_ERROR
-+}
-+
- fn decrypt_bytes(packet: &[u8], passphrase: &str) -> Result<zeroize::Zeroizing<Vec<u8>>, String> {
-     validate_passphrase(passphrase)?;
-     let header_len = MAGIC.len() + SALT_LEN + NONCE_LEN;
-@@ -226,7 +232,7 @@ fn decrypt_bytes(packet: &[u8], passphrase: &str) -> Result<zeroize::Zeroizing<V
-             &Nonce::try_from(nonce).map_err(|_| "invalid backup nonce".to_owned())?,
-             Payload { msg: &packet[header_len..], aad: MAGIC },
-         )
--        .map_err(|_| "backup authentication failed".to_owned())?;
-+        .map_err(|_| AUTH_FAILED_ERROR.to_owned())?;
-     Ok(zeroize::Zeroizing::new(plaintext))
- }
+-fn ranked_commands<'a>(
+-    candidates: impl Iterator<Item = (HistoryRank, &'a str)>,
++fn ranked_commands<'a, Rank: Ord>(
++    candidates: impl Iterator<Item = (Rank, &'a str)>,
+     limit: usize,
+-) -> impl Iterator<Item = &'a str> {
++) -> impl DoubleEndedIterator<Item = &'a str> {
+     let mut best = BinaryHeap::new();
+     for candidate in candidates {
+         if best.len() < limit {
+@@ -354,50 +354,68 @@ fn append(directory: &Path, scope: &HistoryScope, cmd: &str, cwd: &str) {
  
-```
-
-**File**: `pebrel_app/src/gpui_shell/settings_pane/backup.rs` (modified, +24/-1)
-```diff
-@@ -54,6 +54,9 @@ pub(super) struct BackupUiState {
-     source: Option<RestoreSource>,
-     opened: Option<BackupArchive>,
-     restore_pass: Option<Zeroizing<String>>,
-+    passphrase_mismatch: bool,
-+    allow_new_passphrase: bool,
-+    rotated_passphrase: bool,
-     undo: Option<(archive::recovery::RestorePoint, Zeroizing<String>)>,
-     known: std::collections::HashMap<String, (usize, String)>,
-     task: Option<Task<()>>,
-@@ -178,6 +181,19 @@ impl SettingsPane {
-         cx: &mut Context<Self>,
-         work: impl std::future::Future<Output = Result<T, String>> + Send + 'static,
-         done: impl FnOnce(&mut Self, T, &mut Window, &mut Context<Self>) + 'static,
-+    ) {
-+        self.backup_task_with_error(window, cx, work, done, |this, error, _, _| {
-+            this.backup_status = Some(BackupStatus::Error(error));
-+        });
-+    }
-+
-+    fn backup_task_with_error<T: Send + 'static>(
-+        &mut self,
-+        window: &mut Window,
-+        cx: &mut Context<Self>,
-+        work: impl std::future::Future<Output = Result<T, String>> + Send + 'static,
-+        done: impl FnOnce(&mut Self, T, &mut Window, &mut Context<Self>) + 'static,
-+        on_error: impl FnOnce(&mut Self, String, &mut Window, &mut Context<Self>) + 'static,
-     ) {
-         self.backup_seq = self.backup_seq.wrapping_add(1);
-         let seq = self.backup_seq;
-@@ -194,14 +210,20 @@ impl SettingsPane {
-                 this.backup_status = None;
-                 match result {
-                     Ok(value) => done(this, value, window, cx),
--                    Err(error) => this.backup_status = Some(BackupStatus::Error(error)),
-+                    Err(error) => on_error(this, error, window, cx),
-                 }
-                 cx.notify();
-             });
-         }));
-         cx.notify();
+ fn parse_record(category: &HistoryScope, line: &str) -> Option<(HistoryScope, String)> {
+     let value = serde_json::from_str::<serde_json::Value>(line).ok()?;
+-    let cmd = value.get("cmd")?.as_str()?.trim();
+-    if cmd.is_empty() {
++    let (file, cmd) = record_fields(&value)?;
++    if file != category.file_name() {
+         return None;
      }
- 
-+    fn reset_backup_passphrase_override(&mut self) {
-+        self.backup_ui.passphrase_mismatch = false;
-+        self.backup_ui.allow_new_passphrase = false;
-+        self.backup_ui.rotated_passphrase = false;
-+    }
-+
-     fn refresh_backup_snapshots(&mut self, cx: &mut Context<Self>) {
-         if self.backup_ui.listing || self.backup_remote.protocol == BackupProtocol::Off {
-             return;
-@@ -363,6 +385,7 @@ impl SettingsPane {
-                 this.backup_remote = config;
-                 this.backup_ui.snapshots = std::mem::take(&mut this.backup_ui.draft_snapshots);
-                 this.backup_ui.list_error = None;
-+                this.reset_backup_passphrase_override();
-                 this.close_backup_sheet(window, cx);
-                 this.clear_backup_inputs(window, cx);
-                 this.backup_status = Some(BackupStatus::RemoteConfigSaved);
-```
-
-**File**: `pebrel_app/src/gpui_shell/settings_pane/backup/drawer.rs` (modified, +34/-8)
-```diff
-@@ -73,7 +73,10 @@ impl SettingsPane {
-                 )
-                 .child(self.backup_content_picker(false, false, cx))
-                 .child(caption(l.text(Message::BackupFlowExcluded), cx))
--                .when(!cached, |d| d.child(self.backup_password_field(cx))),
-+                .when(!cached, |d| d.child(self.backup_password_field(cx)))
-+                .when(sheet == BackupSheet::Backup && self.backup_ui.passphrase_mismatch, |d| {
-+                    d.child(self.backup_new_passphrase_option(cx))
-+                }),
-             BackupSheet::Restore => {
-                 let source = match &self.backup_ui.source {
-                     Some(RestoreSource::File(path)) => {
-@@ -102,9 +105,12 @@ impl SettingsPane {
-                     )
-                 }
-             },
--            BackupSheet::Password => body.child(self.backup_password_field(cx)),
-+            BackupSheet::Password => body
-+                .child(self.backup_password_field(cx))
-+                .when(self.backup_ui.passphrase_mismatch, |d| {
-+                    d.child(self.backup_new_passphrase_option(cx))
-+                }),
-         };
--        body = body.children(self.backup_status_view(cx));
-         let disabled = self.backup_busy
-             || match sheet {
-                 BackupSheet::Backup | BackupSheet::Export => self.backup_selection.is_empty(),
-@@ -181,6 +187,10 @@ impl SettingsPane {
-                             )
-                         },
-                     )
-+                    .children(
-+                        self.backup_status_view(cx)
-+                            .map(|status| status.debug_selector(|| "backup-drawer-status".into())),
-+                    )
-                     .child(
-                         h_flex()
-                             .justify_end()
-@@ -225,11 +235,7 @@ impl SettingsPane {
-                                                 this.restore_selected_backup(window, cx)
-                                             },
-                                             BackupSheet::Password => {
--                                                if let Some(pass) = this.backup_passphrase(cx) {
--                                                    cx.set_global(BackupPassword(Some(pass)));
--                                                    this.close_backup_sheet(window, cx);
--                                                    this.clear_backup_inputs(window, cx);
--                                                }
-+                                                this.save_backup_passphrase(window, cx)
-                                             },
-                                         },
-                                     )),
-@@ -271,10 +277,30 @@ impl SettingsPane {
-     fn backup_password_field(&self, cx: &App) -> gpui::Div {
-         let l = crate::gpui_shell::config::ui_language(cx);
-         v_flex()
-+            .debug_selector(|| "backup-pass-input".into())
-             .w_full()
-             .gap_2()
-             .child(l.text(Message::CloudPassphrase))
-             .child(Input::new(&self.backup_pass_input).h(px(34.0)).disabled(self.backup_busy))
-             .child(caption(l.text(Message::BackupFlowPasswordHint), cx))
-     }
-+
-+    fn backup_new_passphrase_option(&self, cx: &mut Context<Self>) -> Checkbox {
-+        let l = crate::gpui_shell::config::ui_language(cx);
-+        Checkbox::new("backup-allow-new-passphrase")
-+            .debug_selector(|| "backup-allow-new-passphrase".into())
-+            .w_full()
-+            .py_2()
-+            .px_2()
-+            .rounded_md()
-+            .hover(|d| d.bg(cx.theme().muted))
-+            .label(l.text(Message::BackupFlowUseNewPassphrase))
-+            .checked(self.backup_ui.allow_new_passphrase)
-+            .disabled(self.backup_busy)
-+            .child(caption(l.text(Message::BackupFlowUseNewPassphraseHint), cx))
-+            .on_click(cx.listener(|this, checked: &bool, _, cx| {
-+                this.backup_ui.allow_new_passphrase = *checked;
-+                cx.notify();
-+            }))
-+    }
+-    // Only a missing scope denotes a legacy local record. A malformed scope
+-    // must not turn a rejected remote entry into a local suggestion.
+-    let record_scope = match value.get("scope") {
+-        Some(scope) => Some(scope.as_str()?),
+-        None => None,
+-    };
+-    let target = value.get("target").and_then(serde_json::Value::as_str).unwrap_or_default();
+     let scope = match category {
+-        HistoryScope::Local if record_scope.is_none() => HistoryScope::Local,
+-        HistoryScope::Wsl(_) if record_scope == Some("wsl") && !target.trim().is_empty() => {
+-            HistoryScope::Wsl(target.to_owned())
++        HistoryScope::Local => HistoryScope::Local,
++        HistoryScope::Wsl(_) => HistoryScope::Wsl(normalize_identity(value["target"].as_str()?)),
++        HistoryScope::Ssh(_) => {
++            HistoryScope::Ssh(normalize_ssh_identity(value["target"].as_str()?))
+         },
+-        HistoryScope::Ssh(_) if record_scope == Some("ssh") && !target.trim().is_empty() => {
+-            HistoryScope::Ssh(target.to_owned())
+-        },
+-        _ => return None,
+-    }
+-    .normalized();
++    };
+     Some((scope, cmd.to_owned()))
  }
-```
-
-**File**: `pebrel_app/src/gpui_shell/settings_pane/backup/operations.rs` (modified, +88/-5)
-```diff
-@@ -17,6 +17,10 @@ impl SettingsPane {
-         self.backup_selection = self.backup_remote.selection;
-         self.backup_ui.opened = None;
-         self.backup_ui.restore_pass = None;
-+        self.backup_ui.allow_new_passphrase = false;
-+        if !matches!(sheet, BackupSheet::Backup | BackupSheet::Password) {
-+            self.backup_ui.passphrase_mismatch = false;
-+        }
-         self.clear_backup_inputs(window, cx);
-         if sheet == BackupSheet::Storage {
-             self.backup_ui.draft = self.backup_remote.clone();
-@@ -29,7 +33,11 @@ impl SettingsPane {
+ 
+-pub(crate) fn record_category_file(line: &str) -> Option<&'static str> {
+-    let value = serde_json::from_str::<serde_json::Value>(line).ok()?;
+-    if value.get("cmd")?.as_str()?.trim().is_empty() {
++fn record_fields(value: &serde_json::Value) -> Option<(&'static str, &str)> {
++    let cmd = value.get("cmd")?.as_str()?.trim();
++    if cmd.is_empty() {
+         return None;
+     }
+-    match value.get("scope") {
+-        None => Some(LOCAL_HISTORY_FILE),
++    // Only a missing scope denotes a legacy local record.
++    let file = match value.get("scope") {
++        None => LOCAL_HISTORY_FILE,
+         Some(scope) => {
+             let target = value.get("target")?.as_str()?.trim();
+             if target.is_empty() {
+                 return None;
              }
-             self.load_backup_summary(cx);
-         }
--        self.backup_ui.sheet_focus.as_ref().unwrap().focus(window, cx);
-+        if sheet == BackupSheet::Password {
-+            self.backup_pass_input.update(cx, |input, cx| input.focus(window, cx));
-+        } else {
-+            self.backup_ui.sheet_focus.as_ref().unwrap().focus(window, cx);
-+        }
-         cx.notify();
-     }
- 
-@@ -41,6 +49,8 @@ impl SettingsPane {
-         self.backup_ui.opened = None;
-         self.backup_ui.restore_pass = None;
-         self.backup_ui.source = None;
-+        self.backup_ui.passphrase_mismatch = false;
-+        self.backup_ui.allow_new_passphrase = false;
-         if let Some(focus) = self.backup_ui.previous_focus.take() {
-             focus.focus(window, cx);
-         }
-@@ -70,15 +80,18 @@ impl SettingsPane {
-             return;
-         };
-         let selection = self.backup_selection;
--        let existing =
--            (!export).then(|| self.backup_ui.snapshots.first().map(|s| s.name.clone())).flatten();
-+        let skip_existing_check =
-+            export || self.backup_ui.allow_new_passphrase || self.backup_ui.rotated_passphrase;
-+        let existing = (!skip_existing_check)
-+            .then(|| self.backup_ui.snapshots.first().map(|s| s.name.clone()))
-+            .flatten();
-         let mut config = self.backup_remote.clone();
-         config.selection = selection;
-         // 文件选择取消时不写配置、不加密，也不改变上一次选择。
-         let path = export.then(|| {
-             cx.prompt_for_new_path(&crate::display::nebula_data_dir(), Some("pebrel.pebrel-backup"))
-         });
--        self.backup_task(
-+        self.backup_task_with_error(
-             window,
-             cx,
-             async move {
-@@ -114,6 +127,7 @@ impl SettingsPane {
-                 };
-                 this.backup_remote = config;
-                 cx.set_global(BackupPassword(Some(pass)));
-+                this.reset_backup_passphrase_override();
-                 if let Some(snapshot) = snapshot {
-                     this.backup_ui.known.insert(
-                         snapshot.name.clone(),
-@@ -132,6 +146,66 @@ impl SettingsPane {
-                     ),
-                 });
-             },
-+            |this, error, window, cx| {
-+                if archive::is_auth_failed_error(&error) {
-+                    cx.set_global(BackupPassword::default());
-+                    this.backup_ui.passphrase_mismatch = true;
-+                    this.backup_ui.allow_new_passphrase = false;
-+                    this.backup_ui.rotated_passphrase = false;
-+                    this.backup_status = Some(BackupStatus::PassphraseMismatch);
-+                    this.backup_pass_input.update(cx, |input, cx| input.focus(window, cx));
-+                } else {
-+                    this.backup_status = Some(BackupStatus::Error(error));
-+                }
-+            },
-+        );
-+    }
+             match scope.as_str()? {
+-                "wsl" => Some(WSL_HISTORY_FILE),
+-                "ssh" => Some(SSH_HISTORY_FILE),
+-                _ => None,
++                "wsl" => WSL_HISTORY_FILE,
++                "ssh" => SSH_HISTORY_FILE,
++                _ => return None,
+             }
+         },
++    };
++    Some((file, cmd))
++}
 +
-+    pub(super) fn save_backup_passphrase(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-+        if self.backup_busy {
-+            return;
-+        }
-+        let Some(pass) = self.backup_passphrase(cx) else {
-+            return;
-+        };
-+        let allow_new = self.backup_ui.allow_new_passphrase;
-+        let existing = (!allow_new)
-+            .then(|| self.backup_ui.snapshots.first().map(|s| s.name.clone()))
-+            .flatten();
-+        let Some(name) = existing else {
-+            cx.set_global(BackupPassword(Some(pass)));
-+            self.backup_ui.rotated_passphrase = allow_new;
-+            self.close_backup_sheet(window, cx);
-+            self.clear_backup_inputs(window, cx);
-+            return;
-+        };
-+        let config = self.backup_remote.clone();
-+        self.backup_task_with_error(
-+            window,
-+            cx,
-+            async move {
-+                let (_, previous) = remote::pull_from(&config, Some(&name))?;
-+                archive::open(&previous, &pass)?;
-+                Ok(pass)
-+            },
-+            |this, pass, window, cx| {
-+                cx.set_global(BackupPassword(Some(pass)));
-+                this.reset_backup_passphrase_override();
-+                this.close_backup_sheet(window, cx);
-+                this.clear_backup_inputs(window, cx);
-+            },
-+            |this, error, window, cx| {
-+                if archive::is_auth_failed_error(&error) {
-+                    cx.set_global(BackupPassword::default
-```
-
-**File**: `pebrel_app/src/gpui_shell/settings_pane/backup/tests.rs` (modified, +212/-0)
-```diff
-@@ -480,3 +480,215 @@ fn backup_provider_rows_contain_titles_and_wrapped_hints(cx: &mut gpui::TestAppC
-         }
++fn sync_record(line: &str) -> Option<(&'static str, u64)> {
++    // An imported record must survive a single JSONL append and reload.
++    if line.contains('\n') {
++        return None;
      }
++    let value = serde_json::from_str::<serde_json::Value>(line).ok()?;
++    let (file, _) = record_fields(&value)?;
++    Some((file, value["ts"].as_u64().unwrap_or(0)))
++}
++
++pub(crate) fn record_category_file(line: &str) -> Option<&'static str> {
++    sync_record(line).map(|(file, _)| file)
++}
++
++/// Local rows must match their file. Merged packets have no source file.
++pub(crate) fn newest_sync_records<'a>(
++    lines: impl Iterator<Item = (Option<&'a str>, &'a str)>,
++    limit: usize,
++) -> Vec<String> {
++    let candidates = lines.enumerate().filter_map(|(position, (source, line))| {
++        let (file, timestamp) = sync_record(line)?;
++        // A later submission wins ties, exactly as in a stable sort followed by a tail.
++        source.is_none_or(|name| name == file).then_some(((timestamp, position), line))
++    });
++    ranked_commands(candidates, limit).rev().map(str::to_owned).collect()
  }
-+
-+fn seed_folder_snapshot(folder: &std::path::Path, passphrase: &str) -> Snapshot {
-+    let archive = archive::collect(recommended()).unwrap();
-+    let packet = archive::seal(&archive, passphrase).unwrap();
-+    let name = "pebrel-backup-20260101-000000.nbk".to_owned();
-+    std::fs::write(folder.join(&name), &packet).unwrap();
-+    Snapshot { name, bytes: Some(packet.len() as u64) }
-+}
-+
-+#[gpui::test]
-+fn issue_1230_wrong_cached_passphrase_clears_cache_shows_localized_error_and_recovers(
-+    cx: &mut gpui::TestAppContext,
-+) {
-+    cx.update(|cx| {
-+        gpui_component::init(cx);
-+        cx.set_reduce_motion(true);
-+        let mut settings = crate::gpui_shell::config::Settings::load(ThemeName::Nord);
-+        settings.ui_language = crate::display::UiLanguage::ZhCn;
-+        cx.set_global(settings);
-+        cx.set_global(BackupPassword(Some(Zeroizing::new("wrong-pass-5678".into()))));
-+    });
-+    let folder = tempfile::tempdir().unwrap();
-+    let existing = seed_folder_snapshot(folder.path(), "old-pass-1234");
-+    let mut pane = None;
-+    let (_, cx) = cx.add_window_view(|window, cx| {
-+        let view = cx.new(|cx| SettingsPane::new(window, cx));
-+        view.update(cx, |p, cx| {
-+            p.backup_remote = BackupRemoteConfig::default();
-+            p.initialize_backup(window, cx);
-+            p.backup_remote.protocol = BackupProtocol::Folder;
-+            p.backup_remote.folder_path = folder.path().to_string_lossy().into_owned();
-+            p.backup_remote.selection = recommended();
-+            p.backup_ui.snapshots = vec![existing.clone()];
-+            p.active_section = 9;
-+        });
-+        pane = Some(view.clone());
-+        gpui_component::Root::new(view, window, cx)
-+    });
-+    let pane = pane.unwrap();
-+    cx.simulate_resize(gpui::size(px(1200.0), px(800.0)));
-+    draw(cx);
-+
-+    click(cx, "backup-now");
-+    assert!(cx.debug_bounds("backup-pass-input").is_none());
-+
-+    click(cx, "backup-confirm");
-+    assert!(
-+        cx.read(|cx| cx.try_global::<BackupPassword>().and_then(|p| p.0.clone()).is_none()),
-+        "failed passphrase check must clear stale cached passphrase"
-+    );
-+    let status = pane.read_with(cx, |p, _| p.backup_status.clone());
-+    assert!(
-+        matches!(status, Some(BackupStatus::PassphraseMismatch)),
-+        "unexpected status: {status:?}"
-+    );
-+    let zh = status.as_ref().unwrap().text(crate::display::UiLanguage::ZhCn);
-+    let en = status.as_ref().unwrap().text(crate::display::UiLanguage::EnUs);
-+    assert!(!zh.contains("backup authentication failed"), "raw English leaked: {zh}");
-+    assert!(!en.contains("backup authentication failed"), "raw English leaked: {en}");
-+
-+    let drawer = cx.debug_bounds("backup-drawer").unwrap();
-+    let status_bounds = cx.debug_bounds("backup-drawer-status").unwrap();
-+    assert!(
-+        status_bounds.bottom() <= drawer.bottom(),
-+        "drawer error must remain visible in sticky footer: {status_bounds:?} vs {drawer:?}"
-+    );
-+    assert!(
-+        cx.debug_bounds("backup-pass-input").is_some(),
-+        "password input must reappear immediately after auth failure"
-+    );
-+    assert!(
-+        cx.debug_bounds("backup-allow-new-passphrase").is_some(),
-+        "opt-in new passphrase checkbox must appear after auth failure"
-+    );
-+
-+    cx.update(|window, cx| {
-+        pane.update(cx, |p, cx| {
-+            p.backup_pass_input
-+                .update(cx, |input, cx| input.set_value("old-pass-1234", window, cx));
-+        })
-+    });
-+    draw(cx);
-+    click(cx, "backup-confirm");
-+    assert!(cx.debug_bounds("backup-drawer").is_none(), "backup should succeed and close drawer");
-+    assert_eq!(
-+        cx.read(|cx| cx
-+            .try_global::<BackupPassword>()
-+            .and_then(|p| p.0.clone())
-+            .map(|s| s.to_string())),
-+        Some("old-pass-1234".to_owned())
-+    );
-+    assert!(pane.read_with(cx, |p, _| !p.backup_ui.passphrase_mismatch));
-+}
-+
-+#[gpui::test]
-+fn issue_1230_password_sheet_verifies_existing_snapshot_and_supports_opt_in_rotation(
-+    cx: &mut gpui::TestAppContext,
-+) {
-+    cx.update(|cx| {
-+        gpui_component::init(cx);
-+        cx.set_reduce_motion(true);
-+        cx.set_global(crate::gpui_shell::config::Settings::load(ThemeName::Nord));
-+        cx.set_global(BackupPassword::default());
-+    });
-+    let folder = tempfile::tempdir().unwrap();
-+    let existing = seed_folder_snapshot(folder.path(), "old-pass-1234");
-+    let mut pane = None;
-+    let (_, cx) = cx.add_window_view(|window, cx| {
-+        let view = cx.new(|cx| SettingsPane::new(window, cx));
-+        view.update(cx, |p, cx| {
-+            p.backup_remote = BackupRemoteConfig::default();
-+            p.initialize_backup(window, cx);
-+            p.backup_remote.protocol = BackupProtocol::Folder;
-+            p.backup_remote.folder_path = folder.pat
+ 
+ #[cfg(test)]
 ```
 
-**File**: `pebrel_app/src/gpui_shell/settings_pane/backup/view.rs` (modified, +1/-0)
+**File**: `pebrel_app/src/sync.rs` (modified, +166/-65)
 ```diff
-@@ -420,6 +420,7 @@ impl SettingsPane {
-                                             .on_click(cx.listener(move |this, _, window, cx| {
-                                                 if ready {
-                                                     cx.set_global(BackupPassword::default());
-+                                                    this.reset_backup_passphrase_override();
-                                                     this.clear_backup_inputs(window, cx);
-                                                     cx.notify();
-                                                 } else {
+@@ -367,21 +367,25 @@ fn now_unix() -> u64 {
+ }
+ 
+ /// 从 `nebula_settings.txt` 原文筛出同步集（历史另行读取）。
+-pub fn payload_from_settings_text(text: &str, history: Vec<String>) -> SyncPayload {
+-    let mut settings = Vec::new();
+-    let mut keybinds = Vec::new();
++fn payload_from_settings_text(text: &str, modified: u64, history: Vec<String>) -> SyncPayload {
++    // Match RawSettings' last entry, including an explicit empty value.
++    let mut values = HashMap::new();
+     for line in text.lines() {
+         let Some((key, value)) = line.split_once('=') else { continue };
+         let key = key.trim();
+-        if key == "keybind" {
+-            if let Some((combo, action)) = value.split_once(':') {
+-                keybinds.push((combo.trim().to_lowercase(), action.trim().to_owned()));
+-            }
+-        } else if SYNC_KEYS.contains(&key) {
+-            settings.push((key.to_owned(), value.trim().to_owned()));
++        if let Some(&name) = SYNC_KEYS.iter().find(|name| name.eq_ignore_ascii_case(key)) {
++            values.insert(name, value.trim());
+         }
+     }
+-    SyncPayload { modified: now_unix(), device: device_name(), settings, keybinds, history }
++    let settings = SYNC_KEYS
++        .iter()
++        .filter_map(|&key| values.get(key).map(|&value| (key.to_owned(), value.to_owned())))
++        .collect();
++    let keybinds = pebrel_settings::keybind_pairs_from_text(text)
++        .into_iter()
++        .map(|(combo, action)| (combo.to_lowercase(), action))
++        .collect();
++    SyncPayload { modified, device: device_name(), settings, keybinds, history }
+ }
+ 
+ fn payload_to_json(payload: &SyncPayload) -> Vec<u8> {
+@@ -412,18 +416,24 @@ fn payload_from_json(bytes: &[u8]) -> Result<SyncPayload, String> {
+         for (key, val) in map {
+             // 白名单在读取侧再过滤一次：远端旧版本或恶意包都不能借同步
+             // 写进机器相关键（shell=evil.exe 这类）。
+-            if SYNC_KEYS.contains(&key.as_str()) {
+-                if let Some(text) = val.as_str() {
+-                    settings.push((key.clone(), text.to_owned()));
+-                }
++            if SYNC_KEYS.contains(&key.as_str())
++                && let Some(text) = val.as_str()
++                && !text.contains(['\r', '\n'])
++            {
++                settings.push((key.clone(), text.to_owned()));
+             }
+         }
+     }
+     let mut keybinds = Vec::new();
+     if let Some(list) = value["keybinds"].as_array() {
+         for entry in list {
+-            if let (Some(combo), Some(action)) = (entry[0].as_str(), entry[1].as_str()) {
+-                keybinds.push((combo.to_lowercase(), action.to_owned()));
++            if let (Some(combo), Some(action)) = (entry[0].as_str(), entry[1].as_str())
++                && !combo.contains(['\r', '\n', ':'])
++                && !action.contains(['\r', '\n'])
++                && !combo.trim().is_empty()
++                && !action.trim().is_empty()
++            {
++                keybinds.push((combo.trim().to_lowercase(), action.trim().to_owned()));
+             }
+         }
+     }
+@@ -456,15 +466,9 @@ fn history_timestamp(line: &str) -> u64 {
+ /// 历史整行去重并集，按 ts 升序（保 load 的 newest-last 语义），cap 取最新。
+ fn merge_history(a: &[String], b: &[String]) -> Vec<String> {
+     let mut seen = HashSet::new();
+-    let mut merged: Vec<(u64, String)> = Vec::new();
+-    for line in a.iter().chain(b.iter()) {
+-        if seen.insert(line) {
+-            merged.push((history_timestamp(line), line.clone()));
+-        }
+-    }
+-    merged.sort_by_key(|(ts, _)| *ts);
+-    let start = merged.len().saturating_sub(HISTORY_SYNC_CAP);
+-    merged[start..].iter().map(|(_, line)| line.clone()).collect()
++    let unique =
++        a.iter().chain(b).filter(|&line| seen.insert(line)).map(|line| (None, line.as_str()));
++    crate::nebula_history::newest_sync_records(unique, HISTORY_SYNC_CAP)
+ }
+ 
+ /// 类型感知合并（spec 003）。
+@@ -497,34 +501,10 @@ pub fn merge(local: &SyncPayload, remote: &SyncPayload) -> SyncPayload {
+ /// 把合并结果写回 `nebula_settings.txt` 原文：白名单键行替换、`keybind=`
+ /// 行整体重写，其余（shell、目录、字体……）原样保留。
+ pub fn apply_to_settings_text(payload: &SyncPayload, current: &str) -> String {
+-    let values: HashMap<&str, &str> =
+-        payload.settings.iter().map(|(k, v)| (k.as_str(), v.as_str())).collect();
+-    let mut out = String::new();
+-    for line in current.lines() {
+-        match line.split_once('=') {
+-            Some(("keybind", _)) => continue,
+-            Some((key, _)) if values.contains_key(key.trim()) => {
+-                out.push_str(&format!("{}={}\n", key.trim(), values[key.trim()]));
+-            },
+-            _ if line.trim().is_empty() => continue,
+-            _ => {
+-                out.push_str(line);
+-                out.push('\n');
+-            },
+-        }
+-    }
+-    // 本地文件缺的白名单键（远端新增设置）追加到尾部。
+-    let existing: Vec<&str> =
+-        current.lines().filter_map(|l| l.split_once('=').map(|(k, _)| k.trim())).collect();
+-    for (key, value) in &payload.settings {
+-        if !existing.contains(&key.as_str()) {
+-            o
 ```
 
 ---
 
-### Incident Patch 3: `45ba1323` (2026-12-11)
-**Commit Message**: Merge pull request #1233 from Kuddev/fix/issue-1230-backup-passphrase-recovery
+### Incident Patch 3: `c6a55f7c` (2026-12-12)
+**Commit Message**: fix(sync): compare local preference edits by file time instead of read time
 
-fix(backup): verify passphrase against existing snapshots and allow recovery/rotation
-
-**File**: `pebrel_app/i18n/en-US.json` (modified, +5/-1)
+**File**: `architecture/notes/pebrel_app/sync/2026-12-12-settings-snapshot-time.md` (added, +47/-0)
 ```diff
-@@ -1823,7 +1823,11 @@
-     "restored": "Backup restored. Your previous files were saved separately.",
-     "undo": "Undo",
-     "undone": "Restore undone. The original files have been restored.",
--    "selection_save_failed": "Backup completed, but the selection could not be saved: {error}"
-+    "selection_save_failed": "Backup completed, but the selection could not be saved: {error}",
-+    "auth_failed_existing": "This passphrase does not match the latest existing backup. Re-enter the previous passphrase, or confirm below to continue with a new passphrase.",
-+    "auth_failed_unlock": "Incorrect backup passphrase. Re-enter the passphrase used to encrypt this backup.",
-+    "use_new_passphrase": "Continue with this new passphrase (older backups will still require their original passphrase)",
-+    "use_new_passphrase_hint": "Only check this if you are rotating or no longer have the previous passphrase. Skips checking the latest archive."
-   },
-   "mobile": {
-     "title": "Phone Remote",
+@@ -0,0 +1,47 @@
++# Use the settings file time when comparing local and remote preferences
++
++## Status
++Accepted.
++
++## Context
++The [sync client](../../../../pebrel_app/src/sync.rs) compares two snapshot
++timestamps. Newer scalar and key binding values win. Previously, building
++the local payload during a pull stamped it with the time of the read. Any
++remote update from an earlier second lost even if local preferences had
++not changed for days.
++
++## Evidence
++An isolated Linux fixture set the remote timestamp to 1,700,000,000 and
++varied the local file modification time by -60, 0 and +60 seconds relative
++to it. Both snapshots set the same scalar and key combination to different
++values. The old code chose the local values all three times. The existing
++merge ordering calls for remote, remote and local respectively.
++
++## Decision
++Read the modification time and text from the same open file. Use whole
++Unix seconds to match the wire format. A missing file is empty at time
++zero. Fail the read on a metadata or text error. Retain the remote tie
++break, the timestamp assigned at upload and the retry rule for a
++precondition failure.
++
++## Rejected alternatives
++Always accepting the remote snapshot on pull would discard newer local
++edits. A per-setting clock requires tracking deletions and new persistent
++state across all writers.
++
++## Consequences
++This is still a file-level comparison. A change to a machine-specific
++preference also advances the file time. Clock skew between devices and
++edits within one second cannot be distinguished by this format.
++
++## Validation
++The timestamp regression passed all three orderings with real temporary
++files. An offline fixture with no history also verified the local snapshot,
++merged settings text, missing file and invalid UTF-8 handling.
++
++## Supersedes
++None. See also [snapshot consistency](2026-12-12-local-input-consistency.md).
++
++## Revisit when
++The payload tracks individual revisions or file changes independently
++of the local filesystem clock.
 ```
 
-**File**: `pebrel_app/i18n/zh-CN.json` (modified, +5/-1)
+**File**: `pebrel_app/src/sync.rs` (modified, +45/-8)
 ```diff
-@@ -1823,7 +1823,11 @@
-     "restored": "已从备份恢复。恢复前的文件已另存一份。",
-     "undo": "撤回",
-     "undone": "已撤回恢复，原文件已还原。",
--    "selection_save_failed": "备份已完成，但保存内容选择失败：{error}"
-+    "selection_save_failed": "备份已完成，但保存内容选择失败：{error}",
-+    "auth_failed_existing": "备份密码与已有加密备份不一致。请重新输入旧密码，或勾选下方选项改用新密码继续备份。",
-+    "auth_failed_unlock": "备份密码不正确，无法解开这份备份，请重新输入。",
-+    "use_new_passphrase": "使用新密码继续备份（旧备份仍需原密码才能恢复）",
-+    "use_new_passphrase_hint": "仅在你更换或忘记旧密码时勾选；勾选后将跳过旧备份校验并按新密码加密。"
-   },
-   "mobile": {
-     "title": "手机远程",
-```
-
-**File**: `pebrel_app/src/encrypted_backup.rs` (modified, +7/-1)
-```diff
-@@ -212,6 +212,12 @@ pub(crate) fn open(packet: &[u8], passphrase: &str) -> Result<BackupArchive, Str
-     Ok(archive)
+@@ -367,7 +367,7 @@ fn now_unix() -> u64 {
  }
  
-+pub(crate) const AUTH_FAILED_ERROR: &str = "backup authentication failed";
-+
-+pub(crate) fn is_auth_failed_error(error: &str) -> bool {
-+    error == AUTH_FAILED_ERROR
-+}
-+
- fn decrypt_bytes(packet: &[u8], passphrase: &str) -> Result<zeroize::Zeroizing<Vec<u8>>, String> {
-     validate_passphrase(passphrase)?;
-     let header_len = MAGIC.len() + SALT_LEN + NONCE_LEN;
-@@ -226,7 +232,7 @@ fn decrypt_bytes(packet: &[u8], passphrase: &str) -> Result<zeroize::Zeroizing<V
-             &Nonce::try_from(nonce).map_err(|_| "invalid backup nonce".to_owned())?,
-             Payload { msg: &packet[header_len..], aad: MAGIC },
-         )
--        .map_err(|_| "backup authentication failed".to_owned())?;
-+        .map_err(|_| AUTH_FAILED_ERROR.to_owned())?;
-     Ok(zeroize::Zeroizing::new(plaintext))
+ /// 从 `nebula_settings.txt` 原文筛出同步集（历史另行读取）。
+-pub fn payload_from_settings_text(text: &str, history: Vec<String>) -> SyncPayload {
++fn payload_from_settings_text(text: &str, modified: u64, history: Vec<String>) -> SyncPayload {
+     // Match RawSettings' last entry, including an explicit empty value.
+     let mut values = HashMap::new();
+     for line in text.lines() {
+@@ -385,7 +385,7 @@ pub fn payload_from_settings_text(text: &str, history: Vec<String>) -> SyncPaylo
+         .into_iter()
+         .map(|(combo, action)| (combo.to_lowercase(), action))
+         .collect();
+-    SyncPayload { modified: now_unix(), device: device_name(), settings, keybinds, history }
++    SyncPayload { modified, device: device_name(), settings, keybinds, history }
  }
  
-```
-
-**File**: `pebrel_app/src/gpui_shell/settings_pane/backup.rs` (modified, +24/-1)
-```diff
-@@ -54,6 +54,9 @@ pub(super) struct BackupUiState {
-     source: Option<RestoreSource>,
-     opened: Option<BackupArchive>,
-     restore_pass: Option<Zeroizing<String>>,
-+    passphrase_mismatch: bool,
-+    allow_new_passphrase: bool,
-+    rotated_passphrase: bool,
-     undo: Option<(archive::recovery::RestorePoint, Zeroizing<String>)>,
-     known: std::collections::HashMap<String, (usize, String)>,
-     task: Option<Task<()>>,
-@@ -178,6 +181,19 @@ impl SettingsPane {
-         cx: &mut Context<Self>,
-         work: impl std::future::Future<Output = Result<T, String>> + Send + 'static,
-         done: impl FnOnce(&mut Self, T, &mut Window, &mut Context<Self>) + 'static,
-+    ) {
-+        self.backup_task_with_error(window, cx, work, done, |this, error, _, _| {
-+            this.backup_status = Some(BackupStatus::Error(error));
-+        });
-+    }
-+
-+    fn backup_task_with_error<T: Send + 'static>(
-+        &mut self,
-+        window: &mut Window,
-+        cx: &mut Context<Self>,
-+        work: impl std::future::Future<Output = Result<T, String>> + Send + 'static,
-+        done: impl FnOnce(&mut Self, T, &mut Window, &mut Context<Self>) + 'static,
-+        on_error: impl FnOnce(&mut Self, String, &mut Window, &mut Context<Self>) + 'static,
-     ) {
-         self.backup_seq = self.backup_seq.wrapping_add(1);
-         let seq = self.backup_seq;
-@@ -194,14 +210,20 @@ impl SettingsPane {
-                 this.backup_status = None;
-                 match result {
-                     Ok(value) => done(this, value, window, cx),
--                    Err(error) => this.backup_status = Some(BackupStatus::Error(error)),
-+                    Err(error) => on_error(this, error, window, cx),
-                 }
-                 cx.notify();
-             });
-         }));
-         cx.notify();
-     }
- 
-+    fn reset_backup_passphrase_override(&mut self) {
-+        self.backup_ui.passphrase_mismatch = false;
-+        self.backup_ui.allow_new_passphrase = false;
-+        self.backup_ui.rotated_passphrase = false;
-+    }
-+
-     fn refresh_backup_snapshots(&mut self, cx: &mut Context<Self>) {
-         if self.backup_ui.listing || self.backup_remote.protocol == BackupProtocol::Off {
-             return;
-@@ -363,6 +385,7 @@ impl SettingsPane {
-                 this.backup_remote = config;
-                 this.backup_ui.snapshots = std::mem::take(&mut this.backup_ui.draft_snapshots);
-                 this.backup_ui.list_error = None;
-+                this.reset_backup_passphrase_override();
-                 this.close_backup_sheet(window, cx);
-                 this.clear_backup_inputs(window, cx);
-                 this.backup_status = Some(BackupStatus::RemoteConfigSaved);
-```
-
-**File**: `pebrel_app/src/gpui_shell/settings_pane/backup/drawer.rs` (modified, +34/-8)
-```diff
-@@ -73,7 +73,10 @@ impl SettingsPane {
-                 )
-                 .child(self.backup_content_picker(false, false, cx))
-                 .child(caption(l.text(Message::BackupFlowExcluded), cx))
--                .when(!cached, |d| d.child(self.backup_password_field(cx))),
-+                .when(!cached, |d| d.child(self.backup_password_field(cx)))
-+                .when(sheet == BackupSheet::Backup && self.backup_ui.passphrase_mismatch, |d| {
-+                    d.child(self.backup_new_passphrase_option(cx))
-+                }),
-             BackupSheet::Restore => {
-                 let source = match &self.backup_ui.source {
-                     Some(RestoreSource::File(path)) => {
-@@ -102,9 +105,12 @@ impl SettingsPane {
-                     )
-                 }
-             },
--            BackupSheet::Password => body.child(self.backup_password_field(cx)),
-+            BackupSheet::Password => body
-+                .child(self.backup_password_field(cx))
-+                .when(self.backup_ui.passphrase_mismatch, |d| {
-+                    d.child(self.backup_new_passphrase_option(cx))
-+                }),
-         };
--        body = body.children(self.backup_status_view(cx));
-         let disabled = self.backup_busy
-             || match sheet {
-                 BackupSheet::Backup | BackupSheet::Export => self.backup_selection.is_empty(),
-@@ -181,6 +187,10 @@ impl SettingsPane {
-                             )
-                         },
-                     )
-+                    .children(
-+                        self.backup_status_view(cx)
-+                            .map(|status| status.debug_selector(|| "backup-drawer-status".into())),
-+                    )
-                     .child(
-                         h_flex()
-                             .justify_end()
-@@ -225,11 +235,7 @@ impl SettingsPane {
-                                                 this.restore_selected_backup(window, cx)
-                                             },
-                                             BackupSheet::Password => {
--                                                if let Some(pass) = this.backup_passphrase(cx) {
--                                                    cx.set_global(BackupPassword(Some(pass)));
--                                                    this.close_backup_sheet(window, cx);
--                                                    this.clear_backup_inputs(window, cx);
--                                                }
-+                                                this.save_backup_passphrase(window, cx)
-                                             },
-                                         },
-                                     )),
-@@ -271,10 +277,30 @@ impl SettingsPane {
-     fn backup_password_field(&self, cx: &App) -> gpui::Div {
-         let l = crate::gpui_shell::config::ui_language(cx);
-         v_flex()
-+            .debug_selector(|| "backup-pass-input".into())
-             .w_full()
-             .gap_2()
-             .child(l.text(Message::CloudPassphrase))
-             .child(Input::new(&self.backup_pass_input).h(px(34.0)).disabled(self.backup_busy))
-             .child(caption(l.text(Message::BackupFlowPasswordHint), cx))
-     }
-+
-+    fn backup_new_passphrase_option(&self, cx: &mut Context<Self>) -> Checkbox {
-+        let l = crate::gpui_shell::config::ui_language(cx);
-+        Checkbox::new("backup-allow-new-passphrase")
-+            .debug_selector(|| "backup-allow-new-passphrase".into())
-+            .w_full()
-+            .py_2()
-+            .px_2()
-+            .rounded_md()
-+            .hover(|d| d.bg(cx.theme().muted))
-+            .label(l.text(Message::BackupFlowUseNewPassphrase))
-+            .checked(self.backup_ui.allow_new_passphrase)
-+            .disabled(self.backup_busy)
-+            .child(caption(l.text(Message::BackupFlowUseNewPassphraseHint), cx))
-+            .on_click(cx.listener(|this, checked: &bool, _, cx| {
-+                this.backup_ui.allow_new_passphrase = *checked;
-+                cx.notify();
-+            }))
-+    }
- }
-```
-
-**File**: `pebrel_app/src/gpui_shell/settings_pane/backup/operations.rs` (modified, +94/-5)
-```diff
-@@ -17,6 +17,10 @@ impl SettingsPane {
-         self.backup_selection = self.backup_remote.selection;
-         self.backup_ui.opened = None;
-         self.backup_ui.restore_pass = None;
-+        self.backup_ui.allow_new_passphrase = false;
-+        if !matches!(sheet, BackupSheet::Backup | BackupSheet::Password) {
-+            self.backup_ui.passphrase_mismatch = false;
-+        }
-         self.clear_backup_inputs(window, cx);
-         if sheet == BackupSheet::Storage {
-             self.backup_ui.draft = self.backup_remote.clone();
-@@ -29,7 +33,11 @@ impl SettingsPane {
-             }
-             self.load_backup_summary(cx);
-         }
--        self.backup_ui.sheet_focus.as_ref().unwrap().focus(window, cx);
-+        if sheet == BackupSheet::Password {
-+            self.backup_pass_input.update(cx, |input, cx| input.focus(window, cx));
-+        } else {
-+            self.backup_ui.sheet_focus.as_ref().unwrap().focus(window, cx);
-+        }
-         cx.notify();
-     }
- 
-@@ -41,6 +49,8 @@ impl SettingsPane {
-         self.backup_ui.opened = None;
-         self.backup_ui.restore_pass = None;
-         self.backup_ui.source = None;
-+        self.backup_ui.passphrase_mismatch = false;
-+        self.backup_ui.allow_new_passphrase = false;
-         if let Some(focus) = self.backup_ui.previous_focus.take() {
-             focus.focus(window, cx);
-         }
-@@ -70,15 +80,18 @@ impl SettingsPane {
-             return;
-         };
-         let selection = self.backup_selection;
--        let existing =
--            (!export).then(|| self.backup_ui.snapshots.first().map(|s| s.name.clone())).flatten();
-+        let skip_existing_check =
-+            export || self.backup_ui.allow_new_passphrase || self.backup_ui.rotated_passphrase;
-+        let existing = (!skip_existing_check)
-+            .then(|| self.backup_ui.snapshots.first().map(|s| s.name.clone()))
-+            .flatten();
-         let mut config = self.backup_remote.clone();
-         config.selection = selection;
-         // 文件选择取消时不写配置、不加密，也不改变上一次选择。
-         let path = export.then(|| {
-             cx.prompt_for_new_path(&crate::display::nebula_data_dir(), Some("pebrel.pebrel-backup"))
-         });
--        self.backup_task(
-+        self.backup_task_with_error(
-             window,
-             cx,
-             async move {
-@@ -114,6 +127,7 @@ impl SettingsPane {
-                 };
-                 this.backup_remote = config;
-                 cx.set_global(BackupPassword(Some(pass)));
-+                this.reset_backup_passphrase_override();
-                 if let Some(snapshot) = snapshot {
-                     this.backup_ui.known.insert(
-                         snapshot.name.clone(),
-@@ -132,6 +146,70 @@ impl SettingsPane {
-                     ),
-                 });
-             },
-+            |this, error, window, cx| {
-+                if archive::is_auth_failed_error(&error) {
-+                    cx.set_global(BackupPassword::default());
-+                    this.backup_ui.passphrase_mismatch = true;
-+                    this.backup_ui.allow_new_passphrase = false;
-+                    this.backup_ui.rotated_passphrase = false;
-+                    if this.backup_ui.sheet.is_none() {
-+                        this.open_backup_sheet(BackupSheet::Backup, window, cx);
-+                    }
-+                    this.backup_status = Some(BackupStatus::PassphraseMismatch);
-+                    this.backup_pass_input.update(cx, |input, cx| input.focus(window, cx));
-+                } else {
-+                    this.backup_status = Some(BackupStatus::Error(error));
-+                }
-+            },
-+        );
-+    }
-+
-+    pub(super) fn save_backup_passphrase(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-+        if self.backup_busy {
-+            return;
-+        }
-+        let Some(pass) = self.backup_passphrase(cx) else {
-+            return;
-+        };
-+        let allow_new = self.backup_ui.allow_new_passphrase;
-+        let existing = (!allow_new)
-+            .then(|| self.backup_ui.snapshots.first().map(|s| s.name.clone()))
-+            .flatten();
-+        let Some(name) = existing else {
-+            cx.set_global(BackupPassword(Some(pass)));
-+            self.backup_ui.rotated_passphrase = allow_new;
-+            self.backup_status = None;
-+            self.close_backup_sheet(window, cx);
-+            self.clear_backup_inputs(window, cx);
-+            return;
-+        };
-+        let config = self.backup_remote.clone();
-+        self.backup_task_with_error(
-+            window,
-+            cx,
-+            async move {
-+                let (_, previous) = remote::pull_from(&config, Some(&name))?;
-+                archive::open(&previous, &pass)?;
-+                Ok(pass)
-+            },
-+            |this, pass, window, cx| {
-+                cx.set_global(BackupPassword(Some(pass)));
-+                this.reset_backup_passphrase_override();
-+                this.close_backup_sheet(window, cx);
-+                this.clear_
-```
-
-**File**: `pebrel_app/src/gpui_shell/settings_pane/backup/tests.rs` (modified, +264/-0)
-```diff
-@@ -480,3 +480,267 @@ fn backup_provider_rows_contain_titles_and_wrapped_hints(cx: &mut gpui::TestAppC
-         }
+ fn payload_to_json(payload: &SyncPayload) -> Vec<u8> {
+@@ -525,6 +525,20 @@ fn read_local_text(path: &std::path::Path) -> Result<String, String> {
      }
  }
-+
-+fn lock_backup_config() -> std::sync::MutexGuard<'static, ()> {
-+    static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
-+    LOCK.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
+ 
++/// Reading preferences is not a local edit. Use the same open file for the
++/// timestamp and the text, even if the path is replaced during the read.
++fn read_settings_snapshot(path: &std::path::Path) -> Result<(String, u64), String> {
++    let error = |err: std::io::Error| format!("读取同步文件失败：{}：{err}", path.display());
++    let file = match std::fs::File::open(path) {
++        Ok(file) => file,
++        Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok((String::new(), 0)),
++        Err(err) => return Err(error(err)),
++    };
++    let modified = file.metadata().and_then(|meta| meta.modified()).map_err(error)?;
++    let text = std::io::read_to_string(file).map_err(error)?;
++    Ok((text, modified.duration_since(UNIX_EPOCH).unwrap_or_default().as_secs()))
 +}
 +
-+struct BackupConfigBytesGuard {
-+    path: std::path::PathBuf,
-+    original: Option<Vec<u8>>,
-+}
-+
-+impl BackupConfigBytesGuard {
-+    fn capture() -> Self {
-+        let path = remote::config_path();
-+        let original = std::fs::read(&path).ok();
-+        Self { path, original }
-+    }
-+}
-+
-+impl Drop for BackupConfigBytesGuard {
-+    fn drop(&mut self) {
-+        match &self.original {
-+            Some(bytes) => {
-+                if let Some(parent) = self.path.parent() {
-+                    let _ = std::fs::create_dir_all(parent);
-+                }
-+                let _ = std::fs::write(&self.path, bytes);
-+            },
-+            None => {
-+                let _ = std::fs::remove_file(&self.path);
-+            },
+ fn read_history_files() -> Result<Vec<(&'static str, String)>, String> {
+     crate::nebula_history::history_file_names()
+         .into_iter()
+@@ -668,8 +682,8 @@ pub struct SyncOutcome {
+ }
+ 
+ fn local_payload() -> Result<(SyncPayload, String), String> {
+-    let text = read_local_text(&settings_file_path())?;
+-    let payload = payload_from_settings_text(&text, history_tail(&read_history_files()?));
++    let (text, modified) = read_settings_snapshot(&settings_file_path())?;
++    let payload = payload_from_settings_text(&text, modified, history_tail(&read_history_files()?));
+     Ok((payload, text))
+ }
+ 
+@@ -808,7 +822,7 @@ mod tests {
+     #[test]
+     fn payload_respects_whitelist() {
+         let text = "theme=nebula-dark\nshell=pwsh\nstartup_directory=C:\\x\nfont_family=Maple\nsaved_hosts=root@10.0.0.1\nkeybind=ctrl+shift+t:CreateNewTab\nopacity=0.95\n";
+-        let payload = payload_from_settings_text(text, Vec::new());
++        let payload = payload_from_settings_text(text, 1, Vec::new());
+         let keys: Vec<&str> = payload.settings.iter().map(|(k, _)| k.as_str()).collect();
+         assert!(keys.contains(&"theme"));
+         assert!(keys.contains(&"opacity"));
+@@ -825,8 +839,7 @@ mod tests {
+     fn sync_uses_the_effective_scalar_and_replaces_all_keybind_spellings_once() {
+         let current = "# keep\nshell=pwsh\n\ntheme=old\n THEME = recent\nopacity=1\nOpacity=\n\
+                        keybind = F1:First\n KEYBIND = F2:Second\nkeybind=:invalid\n";
+-        let mut local = payload_from_settings_text(current, Vec::new());
+-        local.modified = 1;
++        let local = payload_from_settings_text(current, 1, Vec::new());
+         let exported = payload_from_json(&payload_to_json(&local)).unwrap();
+         let effective = pebrel_settings::RawSettings::from_text(current);
+         assert_eq!(exported.settings.len(), 2);
+@@ -941,6 +954,30 @@ mod tests {
+         );
+     }
+ 
++    #[test]
++    fn reading_settings_does_not_make_older_preferences_win_a_merge() {
++        let directory = tempfile::tempdir().unwrap();
++        let path = directory.path().join("settings.txt");
++        assert_eq!(read_settings_snapshot(&path).unwrap(), (String::new(), 0));
++        let at = 1_700_000_000;
++        let remote = payload_from_settings_text("theme=remote\nkeybind=F1:remote\n", at, vec![]);
++        for (modified, expected) in [(at - 60, "remote"), (at, "remote"), (at + 60, "local")] {
++            std::fs::write(&path, "theme=local\nkeybind=F1:local\n").unwrap();
++            std::fs::File::options()
++                .write(true)
++                .open(&path)
++                .unwrap()
++                .set_modified(UNIX_EPOCH + Duration::from_secs(modified))
++                .unwrap();
++            let (text, timestamp) = read_settings_snapshot(&path).unwrap();
++            assert_eq!(timestamp, modified);
++            let local = payload_from_settings_text(&text, timestamp, vec![]);
++            let merged = merge(&local, &remote);
++            assert_eq!(merged.settings[0].1, expected);
++            assert_eq!(merged.keybinds[0].1, expected);
 +        }
 +    }
-+}
 +
-+fn seed_folder_snapshot(folder: &std::path::Path, passphrase: &str) -> Snapshot {
-+    let archive = archive::collect(recommended()).unwrap();
-+    let packet = archive::seal(&archive, passphrase).unwrap();
-+    let name = "pebrel-backup-20260101-000000.nbk".to_owned();
-+    std::fs::write(folder.join(&name), &packet).unwrap();
-+    Snapshot { name, bytes: Some(packet.len() as u64) }
-+}
-+
-+#[gpui::test]
-+fn issue_1230_wrong_cached_passphrase_clears_cache_shows_localized_error_and_recovers(
-+    cx: &mut gpui::TestAppContext,
-+) {
-+    let _lock = lock_backup_config();
-+    let _config_guard = BackupConfigBytesGuard::capture();
-+    cx.update(|cx| {
-+        gpui_component::init(cx);
-+        cx.set_reduce_motion(true);
-+        let mut settings = crate::gpui_shell::config::Settings::load(ThemeName::Nord);
-+        settings.ui_language = crate::display::UiLanguage::ZhCn;
-+        cx.set_global(settings);
-+        cx.set_global(BackupPassword(Some(Zeroizing::new("wrong-pass-5678".into()))));
-+    });
-+    let folder = tempfile::tempdir().unwrap();
-+    let existing = seed_folder_snapshot(folder.path(), "old-pass-1234");
-+    let mut pane = None;
-+    let (_, cx) = cx.add_window_view(|window, cx| {
-+        let view = cx.new(|cx| SettingsPane::new(window, cx));
-+        view.update(cx, |p, cx| {
-+            p.backup_remote = BackupRemoteConfig::default();
-+            p.initialize_backup(window, cx);
-+            p.backup_remote.protocol = BackupProtocol::Folder;
-+            p.backup_remote.folder_path = folder.path().to_string_lossy().into_owned();
-+            p.backup_remote.selection = recommended();
-+            p.backup_ui.snapshots = vec![existing.clone()];
-+            p.active_section = 9;
-+        });
-+        pane = Some(view.clone());
-+        gpui_component::Root::new(view, window, cx)
-+    });
-+    let pane = pane.unwrap();
-+    cx.simulate_resize(gpui::size(px(1200.0), px(800.0)));
-+    draw(cx);
-+
-+    click(cx, "backup-now");
-+    assert!(cx.debug_bounds("backup-pass-input").is_none());
-+
-+    click(cx, "backup-confirm");
-+    assert!(
-+        cx.read(|cx| cx.try_global::<BackupPassword>().and_then(|p| p.0.clone()).is_none()),
-+        "failed passphrase check must clear stale cached passphrase"
-+    );
-+    let status = pane.read_with(cx, |p, _| p.backup_status.clone());
-+    assert!(
-+        matches!(status, Some(BackupStatus::PassphraseMismatch)),
-+        "unexpected status: {status:?}"
-+    );
-+    let zh = status.as_ref().unwrap().text(crate::display::UiLanguage::ZhCn);
-+    let en = status.as_ref().unwrap().text(crate::display::UiLanguage::EnUs);
-+    assert!(!zh.contains("backup authentication failed"), "raw English leaked: {zh}");
-+    assert!(!en.contains("backup authentication failed"), "raw English leaked: {en}");
-+
-+    let drawer = cx.debug_bounds("backup-drawer").unwrap();
-+    let status_bounds = cx.debug_bounds("backup-drawer-status").unwrap();
-+    assert!(
-+        cx.debug_bounds("backup-dashboard-status").is_none(),
-+        "dashboard must not duplicate drawer status while a drawer is open"
-+    );
-+    assert!(
-+        status_bounds.bottom() <= drawer.bottom(),
-+        "drawer error must remain visible in sticky footer: {status_bounds:?} vs {drawer:?}"
-+    );
-+    assert!(
-+        cx.debug_bounds("backup-pass-input").is_some(),
-+        "password input must reappear immediately after auth failure"
-+    );
-+    assert!(
-+        cx.debug_bounds("backup-allow-new-passphrase").is_some(),
-+        "opt-in new passphrase checkbox must appear after auth failure"
-+    );
-+
-+    cx.update(|window, cx| {
-+        pane.update(cx, |p, cx| {
-+            p.backup_pass_input
-+                .update(cx, |input, cx| input.set_value("old-pass-1234", window, cx));
-+        })
-+    });
-+    draw(cx);
-+    click(cx, "backup-confirm");
-+    assert!(cx.debug_bounds("backup-drawer").is_none(), "backup should 
-```
-
-**File**: `pebrel_app/src/gpui_shell/settings_pane/backup/view.rs` (modified, +16/-2)
-```diff
-@@ -108,7 +108,12 @@ impl SettingsPane {
-                 )
-             })
-             .child(if off { self.backup_wizard(window, cx) } else { self.backup_dashboard(cx) })
--            .when(!off, |d| d.children(self.backup_status_view(cx)))
-+            .when(!off && self.backup_ui.sheet.is_none(), |d| {
-+                d.children(
-+                    self.backup_status_view(cx)
-+                        .map(|status| status.debug_selector(|| "backup-dashboard-status".into())),
-+                )
-+            })
-             .when(!off, |d| d.child(self.backup_encryption_row(cx)))
-             .when(!off, |d| d.child(self.backup_file_rows(cx)))
-     }
-@@ -416,10 +421,19 @@ impl SettingsPane {
-                                                     button, false, cx,
-                                                 )
-                                             })
--                                            .disabled(self.backup_busy)
-+                                            .disabled(
-+                                                self.backup_busy
-+                                                    || (!ready
-+                                                        && (self.backup_ui.listing
-+                                                            || self
-+                                                                .backup_ui
-+                                                                .list_error
-+                                                                .is_some())),
-+                                            )
-                                             .on_click(cx.listener(move |this, _, window, cx| {
-                                                 if ready {
-                                                     cx.set_global(BackupPassword::default());
-+                                                    this.reset_backup_passphrase_override();
-                                                     this.clear_backup_inputs(window, cx);
-                                                     cx.notify();
-                                                 } else {
+     #[test]
+     fn sync_rejects_unreadable_inputs_and_changed_settings_before_writing() {
+         const CHILD:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1233** (2026-12-11): fix(backup): verify passphrase against existing snapshots and allow recovery/rotation (@Kuddev)
-- **PR #1227** (2026-12-10): docs: refresh README structure and clean outdated copy (@Kuddev)
-- **PR #1222** (2026-12-10): Use swangle_indirect GPU backend for headless Android 15 emulator (@Kuddev)
-- **PR #1221** (2026-12-10): Avoid offscreen backdrop recording in Translucent glass mode (@Kuddev)
-- **PR #1219** (2026-12-10): Use Java 21 and Android SDK 36 in Android release workflow (@Kuddev)
-- **PR #1218** (2026-12-10): Fix Windows package test crate name and Robolectric Maven mirror (@Kuddev)
+- **PR #1264** (2026-12-12): perf(completion): 按需加载命令历史并减少索引和评分分配 (@Kuddev)
+- **PR #1262** (2026-12-12): fix(sync): 按有效设置与修改时间合并，先校验历史再取最新记录 (@Kuddev)
+- **PR #1261** (2026-12-12): perf(terminal): 保留历史压缩状态并减少 Agent 状态采样分配 (@Kuddev)
+- **PR #1260** (2026-12-12): perf(startup): 复用启动设置并固定同一交接请求的窗口策略 (@Kuddev)
+- **PR #1259** (2026-12-12): perf(terminal): 合并重复光标通知并取消隐藏标签的定时任务 (@Kuddev)
+- **PR #1258** (2026-12-12): perf(terminal): 减少调整列宽与重绘定位时的历史遍历分配 (@Kuddev)
 
 ---
 
@@ -2758,26 +2220,58 @@ fix(backup): verify passphrase against existing snapshots and allow recovery/rot
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. backup): address review findings and prevent duplicate dashboard error
+## X. terminal): retry transient lock contention during hidden scrollback compaction
 
 **RULE**:
-When implementing operations in `pebrel_app/src/gpui_shell/settings_pane/backup/operations.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `architecture/notes/pebrel_app/gpui_shell/terminal/view/2026-12-12-hidden-history-contention.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0c1d5a03`: backup): address review findings and prevent duplicate dashboard error. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0dfa539f`: terminal): retry transient lock contention during hidden scrollback compaction. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pebrel_app/src/gpui_shell/settings_pane/backup/operations.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `architecture/notes/pebrel_app/gpui_shell/terminal/view/2026-12-12-hidden-history-contention.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                    if this.backup_ui.sheet.is_none() {
-                        this.open_backup_sheet(BackupSheet::Backup, window, cx);
-                    }
-            self.backup_status = None;
-                this.reset_backup_passphrase_override();
-                    this.reset_backup_passphrase_override();
+# Retry transient contention during hidden history compaction
+
+## Status
+
+Accepted.
+
+## Context
+
+A hidden terminal schedules one background pass after the configured sleep
+interval. The worker uses a weak reference and never waits for the PTY lock.
+
+## Evidence
+
+If another task owned the lock at the deadline, the pass ended before
+compacting any row. A wakeup during the pass could not schedule another one,
+and a quiet terminal might never receive a subsequent wakeup.
+
+## Decision
+
+The [scheduler](../../../../../../pebrel_app/src/gpui_shell/terminal/view.rs)
+allows three extra nonblocking attempts per pass. A miss leaves the row
+offset unchanged and reuses the two-millisecond delay between batches.
+Never keep a terminal reference or a guard across that delay.
+
+## Rejected alternatives
+
+Waiting on the mutex could interfere with input or outlive the pane. Resetting
+the retry budget after every batch would multiply retries by history size.
+
+## Consequences
+
+Each pass can schedule at most three extra timers, independent of scrollback
+size. Persistent contention still yields to the busy terminal. Visibility
+changes and cancellation use the existing task owner.
+
+## Validation
+
+The [simula
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2787,7 +2281,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0c1d5a03` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0dfa539f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

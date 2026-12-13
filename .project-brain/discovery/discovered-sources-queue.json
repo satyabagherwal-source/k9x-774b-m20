@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-13T02:41:18.674Z",
+  "updated_at": "2026-12-13T02:52:59.534Z",
   "stats": {
-    "total_discovered": 17771,
-    "approved_pending_harvest": 16905,
+    "total_discovered": 17789,
+    "approved_pending_harvest": 16923,
     "harvested_count": 0,
     "rejected_count": 866,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16846,
+      "COMMUNITY_AND_EXPERT": 16864,
       "OFFICIAL_DOCUMENTATION": 531,
       "STANDARDS_AND_SPECIFICATIONS": 222,
       "ENGINEERING_BLOGS": 9,
@@ -384930,6 +384930,402 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-DC2A5EE6BE9D": {
+      "id": "SRC-DC2A5EE6BE9D",
+      "url": "https://github.com/user-attachments/assets/4c08b503-448a-4aab-bba2-a0eab89efc26",
+      "title": "https://github.com/user-attachments/assets/4c08b503-448a-4aab-bba2-a0eab89efc26",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T02:52:21.575Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
+        "fileName": "kuddev-pebrel-learnings.md"
+      }
+    },
+    "SRC-DD3436456E19": {
+      "id": "SRC-DD3436456E19",
+      "url": "https://github.com/melbahja/seo",
+      "title": "https://github.com/melbahja/seo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T02:52:55.824Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melbahja-seo-learnings.md",
+        "fileName": "melbahja-seo-learnings.md"
+      }
+    },
+    "SRC-BC2AD177E442": {
+      "id": "SRC-BC2AD177E442",
+      "url": "https://git.io/phpseo",
+      "title": "https://git.io/phpseo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T02:52:55.976Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melbahja-seo-learnings.md",
+        "fileName": "melbahja-seo-learnings.md"
+      }
+    },
+    "SRC-4D29CBFDC1E9": {
+      "id": "SRC-4D29CBFDC1E9",
+      "url": "https://example.com/%D8%A7/%D9%87%D9%84%D8%A7",
+      "title": "https://example.com/%D8%A7/%D9%87%D9%84%D8%A7",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T02:52:56.122Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melbahja-seo-learnings.md",
+        "fileName": "melbahja-seo-learnings.md"
+      }
+    },
+    "SRC-E9B6043FFB21": {
+      "id": "SRC-E9B6043FFB21",
+      "url": "https://example.com/%D8%A7%D9%87%D9%84%D8%A7-%D8%A8%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85",
+      "title": "https://example.com/%D8%A7%D9%87%D9%84%D8%A7-%D8%A8%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T02:52:56.266Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melbahja-seo-learnings.md",
+        "fileName": "melbahja-seo-learnings.md"
+      }
+    },
+    "SRC-C431DAD60392": {
+      "id": "SRC-C431DAD60392",
+      "url": "https://example.com:8080/posts/1",
+      "title": "https://example.com:8080/posts/1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T02:52:56.411Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melbahja-seo-learnings.md",
+        "fileName": "melbahja-seo-learnings.md"
+      }
+    },
+    "SRC-58D932CF51AF": {
+      "id": "SRC-58D932CF51AF",
+      "url": "https://example.com/%D8%A7",
+      "title": "https://example.com/%D8%A7",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T02:52:57.727Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melbahja-seo-learnings.md",
+        "fileName": "melbahja-seo-learnings.md"
+      }
+    },
+    "SRC-210BCCD5D5CD": {
+      "id": "SRC-210BCCD5D5CD",
+      "url": "https://example.com/sitemap.xsl?a=1&b=2",
+      "title": "https://example.com/sitemap.xsl?a=1&b=2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T02:52:57.887Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melbahja-seo-learnings.md",
+        "fileName": "melbahja-seo-learnings.md"
+      }
+    },
+    "SRC-B365536B3DA8": {
+      "id": "SRC-B365536B3DA8",
+      "url": "https://example.com/sitemap.xsl?a=1&amp%3Bb=2",
+      "title": "https://example.com/sitemap.xsl?a=1&amp%3Bb=2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T02:52:58.074Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melbahja-seo-learnings.md",
+        "fileName": "melbahja-seo-learnings.md"
+      }
+    },
+    "SRC-B083A0929BAF": {
+      "id": "SRC-B083A0929BAF",
+      "url": "https://avatars3.githubusercontent.com/u/8259014",
+      "title": "https://avatars3.githubusercontent.com/u/8259014",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T02:52:58.218Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melbahja-seo-learnings.md",
+        "fileName": "melbahja-seo-learnings.md"
+      }
+    },
+    "SRC-A055CAA3F0E2": {
+      "id": "SRC-A055CAA3F0E2",
+      "url": "https://example.com/sitemap.xsl",
+      "title": "https://example.com/sitemap.xsl",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T02:52:58.362Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melbahja-seo-learnings.md",
+        "fileName": "melbahja-seo-learnings.md"
+      }
+    },
+    "SRC-F15DBECB1B0F": {
+      "id": "SRC-F15DBECB1B0F",
+      "url": "https://www.evoludata.com/display208",
+      "title": "https://www.evoludata.com/display208",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T02:52:58.507Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melbahja-seo-learnings.md",
+        "fileName": "melbahja-seo-learnings.md"
+      }
+    },
+    "SRC-F034A520876E": {
+      "id": "SRC-F034A520876E",
+      "url": "https://www.evoludata.com/",
+      "title": "https://www.evoludata.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T02:52:58.652Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melbahja-seo-learnings.md",
+        "fileName": "melbahja-seo-learnings.md"
+      }
+    },
+    "SRC-74FF8C7879A9": {
+      "id": "SRC-74FF8C7879A9",
+      "url": "https://evoludata.com/display22",
+      "title": "https://evoludata.com/display22",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T02:52:58.797Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melbahja-seo-learnings.md",
+        "fileName": "melbahja-seo-learnings.md"
+      }
+    },
+    "SRC-2E1E906F9623": {
+      "id": "SRC-2E1E906F9623",
+      "url": "https://m.example.com/",
+      "title": "https://m.example.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T02:52:58.945Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melbahja-seo-learnings.md",
+        "fileName": "melbahja-seo-learnings.md"
+      }
+    },
+    "SRC-ECE10A36CC2A": {
+      "id": "SRC-ECE10A36CC2A",
+      "url": "https://apm.example.com/",
+      "title": "https://apm.example.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T02:52:59.093Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melbahja-seo-learnings.md",
+        "fileName": "melbahja-seo-learnings.md"
+      }
+    },
+    "SRC-FB3A1FA59F9E": {
+      "id": "SRC-FB3A1FA59F9E",
+      "url": "https://example.com/es",
+      "title": "https://example.com/es",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T02:52:59.242Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melbahja-seo-learnings.md",
+        "fileName": "melbahja-seo-learnings.md"
+      }
+    },
+    "SRC-7C501515472B": {
+      "id": "SRC-7C501515472B",
+      "url": "https://example.com/image2.jpg",
+      "title": "https://example.com/image2.jpg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T02:52:59.534Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melbahja-seo-learnings.md",
+        "fileName": "melbahja-seo-learnings.md"
       }
     }
   }

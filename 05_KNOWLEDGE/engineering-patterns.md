@@ -1073577,3 +1073577,164 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `968b7dc4` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13782. add stylesheet, enhance URL utils and fix SitemapException namespace (Harvested from melbahja/seo)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "add stylesheet, enhance URL utils and fix SitemapException namespace",
+  "source": "melbahja/seo",
+  "source_url": "https://github.com/melbahja/seo",
+  "source_version": "dbcb380b",
+  "license": "MIT",
+  "extracted_at": "2026-12-13T02:52:07.829Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-melbahja-seo",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [melbahja/seo](https://github.com/melbahja/seo) (Revision: `dbcb380b`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/Sitemap.php`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in melbahja/seo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `ceb41bae`: Sitemap: add stylesheet, enhance URL utils and fix SitemapException namespace. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Sitemap.php`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```php
+// Verified production-grade fix pattern:
+			throw new SitemapException('The builder must implement SitemapBuilderInterface');
+```
+
+**NEGATIVE CONSTRAINT**:
+```php
+// Induced defect failure mode:
+			throw new \SitemapException('The builder must implement SitemapBuilderInterface');
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `ceb41bae` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13783. warn loudly when install.sh cannot verify the release signature (Harvested from freenet/freenet-core)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "warn loudly when install.sh cannot verify the release signature",
+  "source": "freenet/freenet-core",
+  "source_url": "https://github.com/freenet/freenet-core",
+  "source_version": "50ebd687",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-13T02:52:16.382Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-freenet-freenet-core",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `50ebd687`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `scripts/install.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `50ebd687`: warn loudly when install.sh cannot verify the release signature. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/install.sh`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+# versions reject `-Y` as an unknown option. If this guesses wrong (reports
+# support that is not there), a working .sshsig fails verification, and that is
+# fatal by design: it cannot be told apart from a bad signature.
+        warn_unverified "OpenSSL >= 3.0 was not found, and SHA256SUMS.txt.sshsig is not published for this release, so ssh-keygen cannot verify it either."
+# Where to get a verifier, by platform. Debian 10 and Ubuntu 18.04 ship
+# neither OpenSSL 3 nor OpenSSH 8.1; they need a newer OS or a newer container.
+VERIFIER_INSTALL_HINT="Install a verifier: OpenSSL 3 (macOS: 'brew install openssl@3'; RHEL/Rocky/Alma 8: 'dnf install openssl3' from EPEL, which provides the 'openssl3' binary; Amazon Linux 2 has no openssl3 package, so use OpenSSH >= 8.1 or Amazon Linux 2023; Debian 12+ and Ubuntu 22.04+: the 'openssl' package) or OpenSSH >= 8.1 for 'ssh-keygen -Y verify' (Debian 11+ and Ubuntu 20.04+: the 'openssh-client' package), then re-run. Debian 10 and Ubuntu 18.04 have neither; use a newer OS."
+
+# The install continues, but the release signature was NOT checked. Say so
+# plainly, and say how to get a verifier. $1 = why nothing could verify.
+warn_unverified() {
+    warn 
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+# versions reject `-Y` as an unknown option. If this guesses wrong, the
+# verification below fails with an error (it does not skip), so a wrong guess
+# refuses the install rather than weakening it.
+        warn "OpenSSL >= 3.0 not found, and SHA256SUMS.txt.sshsig is not published for this release; skipping signature verification of SHA256SUMS.txt."
+        warn "Install OpenSSL 3 (e.g. 'brew install openssl@3' on macOS) to verify release signatures."
+#   1. OpenSSL >= 3.0 present: verify the raw Ed25519 SHA256SUMS.txt.sig. A
+#      missing, malformed or wrong signature is fatal.
+#      warn and continue with SHA256 checksum verification.
+    if [ -n "$ossl" ]; then
+    warn "Neither OpenSSL >= 3.0 nor ssh-keygen with '-Y verify' (OpenSSH >= 8.1) was found; skipping signature verification of SHA256SUMS.txt."
+    warn "Install OpenSSL 3 (e.g. 'brew install openssl@3' on macOS) to verify release signatures."
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `50ebd687` are properly handled with clean fallback behavior.

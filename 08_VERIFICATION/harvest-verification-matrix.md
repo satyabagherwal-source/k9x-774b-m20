@@ -18551,3 +18551,8 @@
 | `CYCLE-20261213-604R` | `2026-12-13T02:28:53.931Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13780` | Yes (`0381b58c...`) |
 | `CYCLE-20261213-LNAE` | `2026-12-13T02:41:03.783Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 10818` | Yes (`f14064ea...`) |
 | `CYCLE-20261213-LR8J` | `2026-12-13T02:41:08.899Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13781` | Yes (`74a0f0b5...`) |
+| `CYCLE-20261213-ZU00` | `2026-12-13T02:52:05.664Z` | `Kuddev/pebrel` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md` | Yes (`e629859a...`) |
+| `CYCLE-20261213-ZWAN` | `2026-12-13T02:52:08.639Z` | `melbahja/seo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13782` | Yes (`7f6c0360...`) |
+| `CYCLE-20261213-ZYQF` | `2026-12-13T02:52:11.799Z` | `EhPanda-Team/EhPanda` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11537` | Yes (`b3287113...`) |
+| `CYCLE-20261213-02WF` | `2026-12-13T02:52:17.199Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13783` | Yes (`0131b613...`) |
+| `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T02:52:55.743Z` | `melbahja-seo` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-604E00C6` [Domain J] | Yes (`a9a97dad...`) |

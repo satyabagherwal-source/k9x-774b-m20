@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-13T02:06:13.819Z",
+  "updated_at": "2026-12-13T02:52:55.738Z",
   "statistics": {
-    "total_nodes": 933,
-    "total_edges": 342,
+    "total_nodes": 934,
+    "total_edges": 343,
     "domain_distribution": {
       "D": 487,
       "M": 1,
       "H": 222,
-      "J": 28,
+      "J": 29,
       "K": 80,
       "L": 22,
       "G": 1,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 331,
+      "CONSTRAINED_BY_ARCHITECTURE": 332,
       "VERIFIED_BY_TEST": 7,
       "STYLED_BY_DESIGN": 4
     }
@@ -20805,6 +20805,29 @@
       ],
       "created_at": "2026-12-13T02:06:13.818Z",
       "updated_at": "2026-12-13T02:06:13.818Z"
+    },
+    "DOM-J-604E00C6": {
+      "id": "DOM-J-604E00C6",
+      "domain": "J",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Sitemap: add stylesheet, enhance URL utils and fix SitemapException namespace",
+      "summary": "Prevents defects observed in production commit `ceb41bae`: Sitemap: add stylesheet, enhance URL utils and fix SitemapException namespace. Un -> When implementing operations in `src/Sitemap.php`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/c",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://melbahja-seo/melbahja-seo-learnings.md",
+        "source_version": "dbcb380b",
+        "observed_at": "2026-12-13T02:52:07.013Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (melbahja-seo)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "J",
+        "Search & Distribution Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-13T02:52:55.737Z",
+      "updated_at": "2026-12-13T02:52:55.737Z"
     }
   },
   "edges": [
@@ -24227,6 +24250,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-C8017691 [D] with Domain M",
       "created_at": "2026-12-13T02:06:13.819Z"
+    },
+    {
+      "id": "EDGE-D9DB40EE1748",
+      "sourceId": "DOM-J-604E00C6",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-J-604E00C6 [J] with Domain G",
+      "created_at": "2026-12-13T02:52:55.738Z"
     }
   ]
 }

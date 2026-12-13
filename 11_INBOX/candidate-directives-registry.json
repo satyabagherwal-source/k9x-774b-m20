@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T02:41:20.901Z",
+  "last_updated": "2026-12-13T02:53:01.670Z",
   "directives": [
     {
       "id": "CD-001",
@@ -88537,14 +88537,14 @@
       "staged_date": "2026-12-01"
     },
     {
-      "id": "CD-BSZ8",
+      "id": "CD-117E",
       "directive_title": "ci(20-15): tag the release once on the built commit",
       "source_repo": "ehpanda-team-ehpanda-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-BSZ8-ci-20-15-tag-the-release-once-on-the-built-commit.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-117E-ci-20-15-tag-the-release-once-on-the-built-commit.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-01",
+      "date_staged": "2026-12-13",
       "domain_letter": "G"
     },
     {
@@ -141473,6 +141473,70 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7FCDE6-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-ZUC9",
+      "directive_title": "retry transient lock contention during hidden scrollback compaction",
+      "source_repo": "Kuddev/pebrel",
+      "source_commit": "81a9745a",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZUC9-retry-transient-lock-contention-during-hidden-scrollback-compaction.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-13",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-ZWK7",
+      "directive_title": "add stylesheet, enhance URL utils and fix SitemapException namespace",
+      "source_repo": "melbahja/seo",
+      "source_commit": "dbcb380b",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZWK7-add-stylesheet-enhance-url-utils-and-fix-sitemapexception-namespace.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-13",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-035U",
+      "directive_title": "warn loudly when install.sh cannot verify the release signature",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "50ebd687",
+      "staged_file": "11_INBOX/candidate-directives/CD-035U-warn-loudly-when-install-sh-cannot-verify-the-release-signature.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-13",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-06LO",
+      "directive_title": "terminal): retry transient lock contention during hidden scrollback compaction",
+      "source_repo": "kuddev-pebrel-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-06LO-terminal-retry-transient-lock-contention-during-hidden-scrollback-compaction.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-0ZWN",
+      "directive_title": "Sitemap: add stylesheet, enhance URL utils and fix SitemapException namespace",
+      "source_repo": "melbahja-seo-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0ZWN-sitemap-add-stylesheet-enhance-url-utils-and-fix-sitemapexception-namespace.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-REV-36BA2B",
+      "directive_title": "ci(20-15): tag the release once on the built commit",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ehpanda-team-ehpanda",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-36BA2B-ci-20-15-tag-the-release-once-on-the-bui.md",
       "staged_date": "2026-12-13"
     }
   ]

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T02:41:21.823Z",
+  "last_updated": "2026-12-13T02:53:02.564Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-13T02:17:52.324Z",
@@ -488,9 +488,9 @@
       "staged_for_review": 1
     },
     "kuddev-pebrel-learnings.md": {
-      "processed_at": "2026-12-11T18:01:29.221Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-13T02:52:21.372Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "moby-buildkit-learnings.md": {
       "processed_at": "2026-12-08T23:29:36.502Z",
@@ -3098,7 +3098,7 @@
       "staged_for_review": 1
     },
     "ehpanda-team-ehpanda-learnings.md": {
-      "processed_at": "2026-12-08T05:12:14.883Z",
+      "processed_at": "2026-12-13T02:53:00.932Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4831,9 +4831,14 @@
       "processed_at": "2026-12-13T02:28:57.840Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "melbahja-seo-learnings.md": {
+      "processed_at": "2026-12-13T02:52:55.743Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 10293,
-  "total_canonical_promoted": 924,
-  "total_staged_for_review": 7638
+  "total_dossiers_evaluated": 10296,
+  "total_canonical_promoted": 925,
+  "total_staged_for_review": 7640
 }

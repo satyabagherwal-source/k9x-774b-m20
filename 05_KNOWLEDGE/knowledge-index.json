@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T02:41:21.505Z",
-  "total_verified_learnings": 9308,
+  "last_updated": "2026-12-13T02:53:02.290Z",
+  "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34905,
+  "total_items": 34917,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "997f6ee7",
-      "content_hash": "014486156fd59a87ae658623a75410d89e4bb18075c5de4d0d37ff62d68f088d",
+      "source_version": "50ebd687",
+      "content_hash": "bdbe71b3bcf2bcafd94ecd9550011b7f2ebac40f0e3e59c75b98e3466bf12972",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T21:18:23.198Z"
+      "persisted_at": "2026-12-13T02:52:17.833Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "5c3df0ba",
-      "content_hash": "de588b51d515ee4fb423ab0fe7aee0b31310fa444a067bc0c23b660a5f689bd1",
+      "source_version": "50ebd687",
+      "content_hash": "98bbe6aa6ec0d75461901d253ec43a1f30177be101f7d348fd79206b9af5ca07",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T15:17:31.257Z"
+      "persisted_at": "2026-12-13T02:52:18.356Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -223962,8 +223962,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "997f6ee7",
-      "content_hash": "9116dececbdfbafdce2bf1630ac3add1a23984ff2b92aebca5ef0d924ba1c495",
+      "source_version": "50ebd687",
+      "content_hash": "0131b613dc0028590e9be064c57fa828cd8fdb831f239e7ac5ba2341d8288466",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -224461,6 +224461,11 @@
           "number": 13759,
           "title": "sync main to 0.2.177 after release",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13783,
+          "title": "warn loudly when install.sh cannot verify the release signature",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224468,7 +224473,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T21:18:22.195Z",
+      "verified_at": "2026-12-13T02:52:16.852Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255013,8 +255018,8 @@
       "slug": "kuddev-pebrel",
       "platform": "github",
       "source_url": "https://github.com/Kuddev/pebrel",
-      "source_version": "45ba1323",
-      "content_hash": "79112295fa7ea23c26cf3e12ec9a987627caeb9fc2da92da8abb615ac779c74c",
+      "source_version": "81a9745a",
+      "content_hash": "e629859a6b598e4b281578fbff33fd7c52d40e3fc0b8f56c329bab574ea34f75",
       "dossier_path": "07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
       "promoted_rules": [
@@ -255094,7 +255099,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T18:00:38.142Z",
+      "verified_at": "2026-12-13T02:52:05.306Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255134,10 +255139,10 @@
       "relative_path": "08_VERIFICATION/kuddev-pebrel-verification-protocol-empirical-defect-shield-for-kuddev-pebrel.md",
       "title": "Verification Protocol: Empirical Defect Shield for Kuddev/pebrel",
       "repository": "Kuddev/pebrel",
-      "source_version": "45ba1323",
-      "content_hash": "969193a8a115ba783d52370b2d695facefda67a7e047f7fd9d199291a7b350ef",
+      "source_version": "81a9745a",
+      "content_hash": "e312e32525e438221125107c03597bd3a3dc40e795691c2f2c18c5fb7b033397",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T18:00:39.807Z"
+      "persisted_at": "2026-12-13T02:52:06.744Z"
     },
     "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -255159,9 +255164,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kuddev-pebrel-learnings",
       "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "f0a432e4572c6f721e840afccfdda79381e119b9bbb38b382582e0e244bf5370",
+      "content_hash": "17477c5840a991f0389fc22a85b5aa66b3efbb1cd31b4b2a7ccf1086889d2f40",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T18:01:32.519Z"
+      "persisted_at": "2026-12-13T02:52:22.576Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-comfy-le": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-comfy-le",
@@ -266155,8 +266160,8 @@
       "slug": "ehpanda-team-ehpanda",
       "platform": "github",
       "source_url": "https://github.com/EhPanda-Team/EhPanda",
-      "source_version": "61312719",
-      "content_hash": "be575717f8b02fb3b3649824d4d6b78eb35ad2ccc825d36b10571a7a1033b80d",
+      "source_version": "95aa506a",
+      "content_hash": "b3287113ef353fc8f93e294035c0a0448a0308c551dd90a753e8b5fa47249a54",
       "dossier_path": "07_PROJECT_LEARNING/ehpanda-team-ehpanda-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ehpanda-team-ehpanda-learnings.md",
       "promoted_rules": [
@@ -266173,7 +266178,7 @@
         {
           "number": 11537,
           "title": "ci(20-15): tag the release once on the built commit",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 12373,
@@ -266191,7 +266196,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T05:11:59.889Z",
+      "verified_at": "2026-12-13T02:52:11.451Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -266233,10 +266238,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ehpanda-team-ehpanda-architecture-intelligence-ehpanda-team-ehpanda-core-invaria.md",
       "title": "Architecture Intelligence: EhPanda-Team/EhPanda Core Invariants",
       "repository": "EhPanda-Team/EhPanda",
-      "source_version": "61312719",
-      "content_hash": "bdb9136dcc7ba6fd1f4293f08d72af3abcda4b7f5d6de39fd27af8dc151f03f4",
+      "source_version": "95aa506a",
+      "content_hash": "dbe493f001ab0290c2ac2e66dd3d2f29cd31e0a4346bd24781ce37760ae39bb3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T05:12:01.131Z"
+      "persisted_at": "2026-12-13T02:52:12.430Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ehpanda-team-ehpanda": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ehpanda-team-ehpanda",
@@ -266245,10 +266250,10 @@
       "relative_path": "08_VERIFICATION/ehpanda-team-ehpanda-verification-protocol-empirical-defect-shield-for-ehpanda-t.md",
       "title": "Verification Protocol: Empirical Defect Shield for EhPanda-Team/EhPanda",
       "repository": "EhPanda-Team/EhPanda",
-      "source_version": "61312719",
-      "content_hash": "7170503326fc33d06bf177858b77dd49d363583a649c3b736fab0fb6777001ba",
+      "source_version": "95aa506a",
+      "content_hash": "cb93b87f20a61af40534c15bbaef33dc3a5444f18b2bb6d8fcb57310e4a513d3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T05:12:01.781Z"
+      "persisted_at": "2026-12-13T02:52:12.706Z"
     },
     "learn-github-apache-shardingsphere": {
       "learning_id": "learn-github-apache-shardingsphere",
@@ -266492,9 +266497,9 @@
       "title": "Architecture Intelligence: ehpanda-team-ehpanda-learnings Core Invariants",
       "repository": "ehpanda-team-ehpanda-learnings",
       "source_version": "HEAD",
-      "content_hash": "61aad778fa87a1a5cfcad2dd8853f6f9f5800bae8ed042f55dbd476418d3879f",
+      "content_hash": "fed604f319ce26f16e465a7ceec452d1355fdfe1bffca36cf3371a414c4c0668",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T05:12:16.077Z"
+      "persisted_at": "2026-12-13T02:53:01.983Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ehpanda-team-ehpanda-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ehpanda-team-ehpanda-learnings",
@@ -266504,9 +266509,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ehpanda-team-ehpanda-learnings",
       "repository": "ehpanda-team-ehpanda-learnings",
       "source_version": "HEAD",
-      "content_hash": "559986427125d20dca7a7479146fbf427727101e975fefc7d7851e8991eb7a1d",
+      "content_hash": "1b65584a6b57b9c6dcab345b596b30e7b6eb4b71c8db25c9b6893b59206ed53a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T05:12:16.705Z"
+      "persisted_at": "2026-12-13T02:53:02.290Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apache-shardingsphere-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-apache-shardingsphere-learnings-core-invariants",
@@ -292649,10 +292654,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/freenet-freenet-core-agent-contract-freenet-freenet-core-autonomous-specialist-p.md",
       "title": "Agent Contract: freenet/freenet-core Autonomous Specialist Persona",
       "repository": "freenet/freenet-core",
-      "source_version": "92d07b46",
-      "content_hash": "4ffd8529b35f631e6c85b81d0fd5f7cb82da5e5601859743db53ffc336ec871b",
+      "source_version": "50ebd687",
+      "content_hash": "5046d6f263c261eef2c767a93647d2c825a97b9f8edb16aa3dea6341cd336809",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T15:27:06.704Z"
+      "persisted_at": "2026-12-13T02:52:18.112Z"
     },
     "candidate_directive-show-read-only-wiki-conflict-metadata-in-the-editor": {
       "item_id": "candidate_directive-show-read-only-wiki-conflict-metadata-in-the-editor",
@@ -332943,10 +332948,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-kuddev-pebrel-research-knowledge-intelligence-kuddev-pebrel-core-invariants.md",
       "title": "Research & Knowledge Intelligence: Kuddev/pebrel Core Invariants",
       "repository": "Kuddev/pebrel",
-      "source_version": "bbba1e1c",
-      "content_hash": "ae62a9fe7024692dd4512385c99af134037658c8cf86bf7d26877cdec3b5666f",
+      "source_version": "81a9745a",
+      "content_hash": "fda6880882adb080c20270ad3897cd6ee42672dc2b73a40d164e274a2d8c4965",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T18:08:02.318Z"
+      "persisted_at": "2026-12-13T02:52:06.441Z"
     },
     "rule-9804": {
       "learning_id": "rule-9804",
@@ -333008,9 +333013,9 @@
       "title": "Research & Knowledge Intelligence: kuddev-pebrel-learnings Core Invariants",
       "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "5b79e3d414366d11e7cee659faf7bc8d6b978040da41e74644124921a9439e49",
+      "content_hash": "00f41afb0f58eb60c4248c42848a0ae795d61f8726b3cf84e9a697fed5660b89",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T18:08:15.199Z"
+      "persisted_at": "2026-12-13T02:52:22.304Z"
     },
     "candidate_directive-text-input-place-accessories-and-label-correctly-in-rtl": {
       "item_id": "candidate_directive-text-input-place-accessories-and-label-correctly-in-rtl",
@@ -402239,25 +402244,25 @@
       "rule_number": 11537,
       "title": "ci(20-15): tag the release once on the built commit",
       "source_url": "https://github.com/EhPanda-Team/EhPanda",
-      "source_version": "3b2ab842",
+      "source_version": "95aa506a",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-01T08:45:03.909Z"
+      "verified_at": "2026-12-13T02:52:11.451Z"
     },
     "candidate_directive-ci-20-15-tag-the-release-once-on-the-built-commit": {
       "item_id": "candidate_directive-ci-20-15-tag-the-release-once-on-the-built-commit",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BSZ8-ci-20-15-tag-the-release-once-on-the-built-commit.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-117E-ci-20-15-tag-the-release-once-on-the-built-commit.md",
       "title": "ci(20-15): tag the release once on the built commit",
       "repository": "ehpanda-team-ehpanda-learnings",
       "source_version": "HEAD",
-      "content_hash": "90d9169d6d97bd2c23f727196ac86e085a20ce56ac292033e67bfd117d5d7133",
+      "content_hash": "9359d73f3aa00ef60114c2fe32f92553bd37fc7332e5c696f399c361f031711a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T08:45:16.539Z"
+      "persisted_at": "2026-12-13T02:53:01.670Z"
     },
     "rule-11538": {
       "learning_id": "rule-11538",
@@ -487572,6 +487577,175 @@
       "content_hash": "e6a326a6e6fce431a4a952241ca0c3072ba9742c45a5357712f70c8c902d5a4f",
       "domain_letter": "G",
       "persisted_at": "2026-12-13T02:41:19.132Z"
+    },
+    "candidate_directive-retry-transient-lock-contention-during-hidden-scrollback-compaction": {
+      "item_id": "candidate_directive-retry-transient-lock-contention-during-hidden-scrollback-compaction",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZUC9-retry-transient-lock-contention-during-hidden-scrollback-compaction.md",
+      "title": "retry transient lock contention during hidden scrollback compaction",
+      "repository": "Kuddev/pebrel",
+      "source_version": "81a9745a",
+      "content_hash": "8ea7d840d86c42e13c922b8d7eb8920a7d33ba66b66a7160afe619af9519f90b",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-13T02:52:06.109Z"
+    },
+    "learn-github-melbahja-seo": {
+      "learning_id": "learn-github-melbahja-seo",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "melbahja/seo",
+      "repository": "melbahja/seo",
+      "slug": "melbahja-seo",
+      "platform": "github",
+      "source_url": "https://github.com/melbahja/seo",
+      "source_version": "dbcb380b",
+      "content_hash": "7f6c036029adf0ef9845f23f55ae8a8b58564422e6866414bcc5c41b1932aefb",
+      "dossier_path": "07_PROJECT_LEARNING/melbahja-seo-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/melbahja-seo-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 13782,
+          "title": "add stylesheet, enhance URL utils and fix SitemapException namespace",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-13T02:52:08.293Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-13782": {
+      "learning_id": "rule-13782",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13782,
+      "title": "add stylesheet, enhance URL utils and fix SitemapException namespace",
+      "source_url": "https://github.com/melbahja/seo",
+      "source_version": "dbcb380b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T02:52:08.293Z"
+    },
+    "candidate_directive-add-stylesheet-enhance-url-utils-and-fix-sitemapexception-namespace": {
+      "item_id": "candidate_directive-add-stylesheet-enhance-url-utils-and-fix-sitemapexception-namespace",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZWK7-add-stylesheet-enhance-url-utils-and-fix-sitemapexception-namespace.md",
+      "title": "add stylesheet, enhance URL utils and fix SitemapException namespace",
+      "repository": "melbahja/seo",
+      "source_version": "dbcb380b",
+      "content_hash": "62cbefcb410aa1a6ee4e152f2346a19a0ab0e414db6c3cd0c5ebb4a2a099abff",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-13T02:52:08.984Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-melbahja-seo-core-invariants": {
+      "item_id": "domain_intelligence-search-distribution-intelligence-melbahja-seo-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-melbahja-seo-search-distribution-intelligence-melbahja-seo-core-invariants.md",
+      "title": "Search & Distribution Intelligence: melbahja/seo Core Invariants",
+      "repository": "melbahja/seo",
+      "source_version": "dbcb380b",
+      "content_hash": "d2d87216cac5c095fd68d66f882b3d98474bc9267aa24ce5bbc22acc866368f1",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-13T02:52:09.279Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-melbahja-seo": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-melbahja-seo",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/melbahja-seo-verification-protocol-empirical-defect-shield-for-melbahja-seo.md",
+      "title": "Verification Protocol: Empirical Defect Shield for melbahja/seo",
+      "repository": "melbahja/seo",
+      "source_version": "dbcb380b",
+      "content_hash": "6f1a6faf02f88f72c5607397659405618aff7267f475d0460c952fea2abacd74",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-13T02:52:09.556Z"
+    },
+    "rule-13783": {
+      "learning_id": "rule-13783",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13783,
+      "title": "warn loudly when install.sh cannot verify the release signature",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "50ebd687",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T02:52:16.852Z"
+    },
+    "candidate_directive-warn-loudly-when-install-sh-cannot-verify-the-release-signature": {
+      "item_id": "candidate_directive-warn-loudly-when-install-sh-cannot-verify-the-release-signature",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-035U-warn-loudly-when-install-sh-cannot-verify-the-release-signature.md",
+      "title": "warn loudly when install.sh cannot verify the release signature",
+      "repository": "freenet/freenet-core",
+      "source_version": "50ebd687",
+      "content_hash": "cd39e2b776b61e7347dbb5f9fb6727f0ce164673038b952d2cfd4007ab6fb04c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T02:52:17.543Z"
+    },
+    "candidate_directive-terminal-retry-transient-lock-contention-during-hidden-scrollback-compaction": {
+      "item_id": "candidate_directive-terminal-retry-transient-lock-contention-during-hidden-scrollback-compaction",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-06LO-terminal-retry-transient-lock-contention-during-hidden-scrollback-compaction.md",
+      "title": "terminal): retry transient lock contention during hidden scrollback compaction",
+      "repository": "kuddev-pebrel-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ed813dd6c8653ecee25ea440d87585ac7fc36857c15032fbc95073ae131e521a",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-13T02:52:22.001Z"
+    },
+    "candidate_directive-sitemap-add-stylesheet-enhance-url-utils-and-fix-sitemapexception-namespace": {
+      "item_id": "candidate_directive-sitemap-add-stylesheet-enhance-url-utils-and-fix-sitemapexception-namespace",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0ZWN-sitemap-add-stylesheet-enhance-url-utils-and-fix-sitemapexception-namespace.md",
+      "title": "Sitemap: add stylesheet, enhance URL utils and fix SitemapException namespace",
+      "repository": "melbahja-seo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6ad89e61f483977f3ae249eff6348ab92bdc5272a75e275bd76819b56926383f",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-13T02:52:59.976Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-melbahja-seo-learnings-core-invariants": {
+      "item_id": "domain_intelligence-search-distribution-intelligence-melbahja-seo-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-melbahja-seo-learnings-search-distribution-intelligence-melbahja-seo-learnings-c.md",
+      "title": "Search & Distribution Intelligence: melbahja-seo-learnings Core Invariants",
+      "repository": "melbahja-seo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5d55c866fc9087c6705752bb6afdb71e36c0fed4f81b97aad07553c74464606c",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-13T02:53:00.301Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-melbahja-seo-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-melbahja-seo-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/melbahja-seo-learnings-verification-protocol-empirical-defect-shield-for-melbahj.md",
+      "title": "Verification Protocol: Empirical Defect Shield for melbahja-seo-learnings",
+      "repository": "melbahja-seo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "351ec62c61894ad68ecb6d8689cb6ea253f8ea4588a35d11db00f01ed3335a87",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-13T02:53:00.609Z"
     }
   },
   "ai-builder-brain": {

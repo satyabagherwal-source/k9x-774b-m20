@@ -4,24 +4,24 @@
 {
   "source_repository": "Kuddev/pebrel",
   "source_url": "https://github.com/Kuddev/pebrel",
-  "source_version": "bbba1e1c",
+  "source_version": "81a9745a",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-02T18:08:02.066Z",
+  "timestamp": "2026-12-13T02:52:06.105Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kuddev-pebrel",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Kuddev/pebrel](https://github.com/Kuddev/pebrel) (Revision: `bbba1e1c`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-02T18:08:02.066Z`  
+> **Provenance**: Harvested from [Kuddev/pebrel](https://github.com/Kuddev/pebrel) (Revision: `81a9745a`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-13T02:52:06.105Z`  
 > **Learning ID**: `learn-github-kuddev-pebrel`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Kuddev/pebrel:
@@ -31,17 +31,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T18:08:00.710Z  
+> **Harvest Timestamp**: 2026-12-13T02:52:04.759Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `Kuddev/pebrel`
-- **Description**: AI-native, GPU-accelerated terminal emulator for Windows with SSH, persistent sessions, split panes, and first-class AI CLI workflows.
+- **Description**: A fast, GPU-accelerated cross-platform terminal, SSH workspace, and native home for AI CLI workflows, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3996 stars
+- **Stars / Engagement**: 4112 stars
 
 ---
 
@@ -63,6 +63,30 @@ fun desktopOsIcon(os: String): String = when (val normalized = os.lowercase(java
     "macos", "darwin" -> "macos"
     "linux", "ubuntu", "debian", "centos", "rhel", "fedora", "rocky", "alpine", "arch", "suse", "nixos", "kali", "freebsd" -> normalized
     else -> "term"
+}
+
+/** Icons that name a system; a host showing one of these (or the default) follows what its server reports. */
+val systemOsIcons = setOf("term", "linux", "ubuntu", "debian", "centos", "rhel", "fedora", "rocky", "alpine", "arch", "suse",
+    "nixos", "kali", "freebsd", "macos", "windows")
+
+/** Same mapping as the desktop's `detected_os::icon_for`: the distribution first, then the families it declares. */
+fun remoteOsIcon(uname: String, osRelease: String): String {
+    when (val system = uname.trim().lowercase(java.util.Locale.ROOT)) {
+        "linux" -> Unit
+        else -> return desktopOsIcon(system)
+    }
+    fun field(key: String) = osRelease.lineSequence().firstOrNull { it.startsWith("$key=") }
+        ?.substringAfter('=')?.trim()?.trim('"', '\'')?.lowercase(java.util.Locale.ROOT).orEmpty()
+    for (candidate in listOf(field("ID")) + field("ID_LIKE").split(' ').filter(String::isNotBlank)) {
+        when {
+            candidate == "raspbian" -> return "rpi"
+            candidate == "redhat" -> return "rhel"
+            candidate == "archarm" -> return "arch"
+            candidate == "sles" || candidate.startsWith("opensuse") -> return "suse"
+            candidate in systemOsIcons && candidate != "term" -> return candidate
+        }
+    }
+    return "linux"
 }
 
 data class DesktopPane(
@@ -935,6 +959,7 @@ def encode_envelope(header, payload):
 
 
 def send(source, native, mode, payload, token, owner=None, route=None, deadline=None):
+    payload.pop("pebrel_truncated_output", None)
     owner = owner or process_identity(source)
     with stream_state(token, owner or source) as state:
         state.seek(0)
@@ -958,74 +983,57 @@ def send(source, native, mode, payload, token, owner=None, route=None, deadline=
         if len(envelope) > MAX_ENVELOPE:
             keep = ("hook_event_name", "type", "kind", "session_id", "session_file", "transcript_path", "thread-id", "turn_id", "turn-id", "source", "bridge_instance", "bridge_sequence", "event_id", "notification_type", "permission_mode", "stop_reason", "error", "background_tasks", "agent_id", "agent_type")
             compact = {key: payload[key] for key in keep if key in payload}
-            if payload.get("tool_name") in ("request_user_input", "AskUserQuestion") and payload.get("tool_input") is not None:
+            prompt_id = payload.get("prompt_id")
+            if source == "claude" and isinstance(prompt_id, str) and re.fullmatch(r"[a-zA-Z0-9_-]{1,128}", prompt_id):
+                compact["prompt_id"] = prompt_id
+            if payload.get("tool_name") in ("request_user_input", "request_user_input_async", "AskUserQuestion") and payload.get("tool_input") is not None:
                 compact.update(tool_name=payload["tool_name"], tool_input=payload["tool_input"])
             if source == "opencode" and payload.get("outcome") in ("succeeded", "failed", "cancelled"):
                 compact["outcome"] = payload["outcome"]
             envelope = encode_envelope(header, compact)
+            if len(envelope) > MAX_ENVELOPE and compact.get("hook_event_name") == "StopFailure":
+                # StopFailure alone signals failure. Never lose the turn boundary
+                # because the optional provider diagnostic filled the frame.
+                error = compact.pop("error", None)
+                envelope = encode_envelope(header, compact)
+                if isinstance(error, str) and len(error) > 512:
+                    preview = encode_envelope(header, {**compact, "error": error[:512] + " [truncated]"})
+                    if len(preview) <= MAX_ENVELOPE:
+                        envelope = preview
             field = completion_field(source, native, payload)
             answer = payload.get(field)
-            if field and isinstance(answer, str) and len(answer) <= MAX_ENVELOPE - len(envelope):
-                compact[field] = answer
-                with_answer = encode_envelope(header, compact)
-                if len(with_answer) <= MAX_ENVELOPE:
+            if field and isinstance(answer, str):
+                with_answer = None
+                if len(answer) <= MAX_ENVELOPE - len(envelope):
+                    with_answer = encode_envelope(header, {**compact, field: answer})
+                if with_answer and len(with_answer) <= MAX_ENVELOPE:
                     envelope = with_answer
+                elif len(answer) > 4000:
+                    # Never put a prefix in a field consumed as the complete answer.
+                    preview = encode_envelope(header, {**compact, "pebrel_truncated_output": answer[:4000]})
+                    if len(preview) <= MAX_ENVELOPE:
+                        envelope = preview
         if len(envelope) > MAX_ENVELOPE:
             return
         osc = b"\x1b]777;nebula-hook;" + token.encode() + b";" + base64.b64encode(envelope) + b"\x07"
-        exit_owner = owner if source == "claude" and payload.get("hook_event_name") == "SessionEnd" else None
-        write_terminal(osc, source, route, deadline, exit_owner=exit_owner)
+        recover = source == "codex" or (source == "claude" and payload.get("hook_event_name") == "SessionEnd")
+        write_terminal(osc, source, route, deadline, terminal_owner=owner if recover else None)
 
 
-def open_claude_exit_terminal(owner, flags):
-    """A detached SessionEnd can still reach Claude's verified Linux terminal."""
-    if sys.platform != "linux" or not owner:
+def open_foreground_terminal(source, owner, flags):
+    """Recover a detached hook's foreground Linux PTY, never a payload-supplied PID."""
+    if sys.platform != "linux" or source not in ("claude", "codex") or not owner:
         return None
     pid, _, epoch = owner.partition(":")
+    if not pid.isdecimal() or not epoch.isdecimal():
+        return None
     proc = Path("/proc") / pid
     stdin = proc / "fd/0"
     try:
-        tty = stdin.readlink()
-        if not re.fullmatch(r"/dev/pts/[0-9]+", str(tty)):
-            return None
-        fd = os.open(tty, flags | os.O_NOCTTY)
-    except OSError:
-        return None
-    try:
-        info = os.fstat(fd)
-        raw = (proc / "stat").read_text(encoding="utf-8")
-        fields = raw[raw.rfind(")") + 2:].split()
-        if (stat.S_ISCHR(info.st_mode) and info.st_uid == os.geteuid()
-                and fields[19] == epoch and int(fields[2]) > 0 and fields[2] == fields[5]
-                and info.st_rdev == (int(fields[4]) & 0xffffffff)
-                and os.path.samestat(info, stdin.stat())):
-            return fd
-    except (OSError, ValueError, IndexError):
-        pass
-    os.close(fd)
-    return None
-
-
-def write_terminal(osc, source=None, route=None, deadline=None, *, exit_owner=None):
-    flags = os.O_WRONLY | os.O_NONBLOCK | os.O_NOFOLLOW
-    try:
-        fd = os.open(route["tty"] if route else "/dev/tty", flags)
-    except OSError as error:
-        if route or source != "claude" or error.errno != errno.ENXIO:
-            raise
-        fd = open_claude_exit_terminal(exit_owner, flags)
-        if fd is None:
-            # Interactive Claude consumes terminalSequence for other hooks but
-            # does not relay it during SessionEnd.
-            print(json.dumps({"terminalSequence": osc.decode("ascii")}), flush=True)
-            return
-    offset = 0
-    deadline = min(deadline or float("inf"), time.monotonic() + 0.5)
-    try:
-        if route:
-            info = os.fstat(fd)
-            if not stat.S_ISCHR(info.st_mode) or info.st_rdev != route["device"]:
-                raise V
+        if source == "codex":
+            # Only the installed native binary can use this fallback. An argv
+            # match alone also finds wrappers and unrelated commands.
+            ins
 ```
 
 ### Core Architecture Module: `pebrel_app/res/hooks/remote_files.py`
@@ -1127,30 +1135,41 @@ def locations():
     return root, paths
 
 
-def snapshot():
+def snapshot(detect_codex=False, automatic=False):
     if sys.version_info < (3, 8):
         raise ValueError("Python 3.8 or later is required")
     root, paths = locations()
     files = {}
-    for name, path in paths.items():
+    result = {
+        "version": 1, "root": str(root), "python": sys.executable,
+        "shell": os.environ.get("SHELL", "/bin/sh"), "files": files,
+        "providers": {}, "codex_version": "", "codex_features": "",
+    }
+
+    def record(name, path):
         content = read_file(path)
         files[name] = {
             "path": str(path), "sha256": digest(content),
             "content": content.decode("utf-8") if content is not None else None,
         }
-    codex = find_program("codex")
-    return {
-        "version": 1, "root": str(root), "python": sys.executable,
-        "shell": os.environ.get("SHELL", "/bin/sh"), "files": files,
-        "providers": {
-            "claude": paths["claude"].parent.is_dir(),
-            "codex": paths["codex"].parent.is_dir(),
-            "opencode": paths["opencode"].parent.parent.is_dir(),
-            "pi": paths["pi"].parent.parent.is_dir(),
-        },
-        "codex_version": capture(codex, "--version") if paths["codex"].parent.is_dir() else "",
-        "codex_features": capture(codex, "features", "list") if paths["codex"].parent.is_dir() else "",
+
+    record("disabled", paths.pop("disabled"))
+    if automatic and files["disabled"]["content"] is not None:
+        return result
+    for name, path in paths.items():
+        record(name, path)
+    configured = paths["codex"].parent.is_dir()
+    codex = find_program("codex") if configured or detect_codex else None
+    result["providers"] = {
+        "claude": paths["claude"].parent.is_dir(),
+        "codex": configured or (detect_codex and codex is not None),
+        "opencode": paths["opencode"].parent.parent.is_dir(),
+        "pi": paths["pi"].parent.parent.is_dir(),
     }
+    if codex:
+        result["codex_version"] = capture(codex, "--version")
+        result["codex_features"] = capture(codex, "features", "list")
+    return result
 
 
 def replace(path, content, executable=False):
@@ -1218,7 +1237,8 @@ def run(request):
     try:
         action = request.get("action", "snapshot")
         if action == "snapshot":
-            result = snapshot()
+            result = snapshot(detect_codex=request.get("detect_codex") is True,
+                              automatic=request.get("automatic") is True)
         elif action == "apply":
             result = apply(request["files"])
         else:
@@ -1513,11 +1533,11 @@ def destinations(owner, deadline):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1146** (2026-12-01): **[Bug] codex恢复会话不带-p参数**
-  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  indows 11 Pro 26H2 (Build 26300.9974), 100% scaling, 1 monitor  ### Pebrel version / 版本号  2.6.4  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  Not sure / 不确定  ### Program running in the pane / 面板里正在跑的程序  Codex CLI  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Tabs / splits / session restore / window size — 标签页、分屏、会话恢复、窗口尺寸  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  使用codex -p xxx启动codex后 问一个问题 然后直接关闭终端程序 然后打开时会触发会话恢复 但恢复是用的是默认配置，而不是上一次启动的xxx配置 （两者的模型供应商名字相同，但实际配置的baseurl和key都不相同，可以直接/model查看）  ### Expected behavior / 期望结果  恢复的是xxx配置  ### Actual behavior / 实际结果  恢复是用的是默认配置  ### Logs / screenshots / 日志或截图  codex -p 启动的  <img width="1094" height="686" alt="image" src="https://github.com/user-attachments/assets/5527eb01-b32c-4c29-ad4c-69c60a3f9074" />  关闭后恢复会话  <img width="1110" height="665" alt="image" src="https://github.com/user-attachments/assets/2ea447dd-9c61-4abc-8091-32ad4feb8c23" />  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
+- **Issue #1230** (2026-12-11): **[Bug] 备份失败**
+  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  Windows 10 22H2  ### Pebrel version / 版本号  2.6.7  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  Not sure / 不确定  ### Program running in the pane / 面板里正在跑的程序  Claude Code  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Other / 其他  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  <img width="1667" height="1331" alt="image" src="https://github.com/user-attachments/assets/f98a45de-f2ea-4abd-a7d1-68b71f5c633c" />  点击备份，备份失败  ### Expected behavior / 期望结果  备份成功  ### Actual behavior / 实际结果  备份失败  ### Logs / screenshots / 日志或截图  Reported from Pebrel Settings (Pebrel 2.6.7).  Platform: windows x86_64 Build: release  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
 
-- **Issue #1131** (2026-11-30): **[Bug] window打开这个软件 右侧一直出不来目录 只有光标**
-  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  window11  ### Pebrel version / 版本号  v2.6.3  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  cmd  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Other / 其他  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  右侧打不开路径  ### Expected behavior / 期望结果  可以看到路径  ### Actual behavior / 实际结果  看不到路径  ### Logs / screenshots / 日志或截图  <img width="1562" height="878" alt="image" src="https://github.com/user-attachments/assets/8d982fc0-568e-4a64-9c80-185b066e7d4a" />  ### Non-default settings / 改过的设置  无  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
+- **Issue #1229** (2026-12-12): **[Bug] 命令页变成了纯透明的**
+  *Symptoms*: ### Operating system / 操作系统  macOS  ### OS version and display / 系统版本与显示  macos27  ### Pebrel version / 版本号  2.6.7  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  zsh  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Other / 其他  ### Affected area / 影响范围  Settings / theme / layout / blur — 设置页、主题、布局、模糊背景  ### Did it work in a previous version? / 旧版本是否正常？  Yes, it worked before / 旧版本正常，新版本坏了  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  1、安装带有图片的主题 2、移除图片 3、命令页变为透明的了  ### Expected behavior / 期望结果  1、能恢复改为不透明的选项 2、能删除主题   ### Actual behavior / 实际结果  使用不了一点，纯透明了  ### Logs / screenshots / 日志或截图  Reported from Pebrel Settings (Pebrel 2.6.7).  Platform: macos aarch64 Build: release  ### Non-default settings / 改过的设置  <img width="1314" height="630" alt="image" src="https://github.com/user-attachments/assets/4c08b503-448a-4aab-bba2-a0eab89efc26" />  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1534,329 +1554,656 @@ def destinations(owner, deadline):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c9fa5060` (2026-12-01)
-**Commit Message**: Drain the private PTY fixture group before reaping its leader
+### Incident Patch 1: `0dfa539f` (2026-12-12)
+**Commit Message**: fix(terminal): retry transient lock contention during hidden scrollback compaction
 
-**File**: `scripts/tests/test_shell_integration.py` (modified, +11/-31)
+**File**: `architecture/notes/pebrel_app/gpui_shell/terminal/view/2026-12-12-hidden-history-contention.md` (added, +49/-0)
 ```diff
-@@ -13,6 +13,8 @@
- from unittest import mock
- from urllib.parse import quote
- 
-+from scripts.conformance import posix_process
+@@ -0,0 +1,49 @@
++# Retry transient contention during hidden history compaction
 +
- SCRIPTS = Path(__file__).resolve().parents[2] / "pebrel_app/res/shell"
- # Hosted runners ship group/world-writable fpath directories; a native compinit would
- # stop at compaudit's prompt there too. Drop what compaudit rejects (the directory,
-@@ -70,24 +72,7 @@ def close(self) -> None:
-             os.close(self.master)
-             self.master = -1
-         if self.process.returncode is None:
--            # start_new_session gives the fixture its own group. Signal it before
--            # reaping the leader so its PID cannot be reused for another group.
--            try:
--                os.killpg(self.process.pid, signal.SIGKILL)
--            except ProcessLookupError:
--                pass
--            except PermissionError:
--                # Accept a denied signal only if both the leader and group are
--                # gone. After reaping, probe only: the group ID may be reused.
--                if self.process.poll() is None:
--                    raise
--                try:
--                    os.killpg(self.process.pid, 0)
--                except ProcessLookupError:
--                    pass
--                else:
--                    raise
--        self.process.wait(timeout=5)
-+            posix_process.stop_group(self.process, force=True, timeout=5)
++## Status
++
++Accepted.
++
++## Context
++
++A hidden terminal schedules one background pass after the configured sleep
++interval. The worker uses a weak reference and never waits for the PTY lock.
++
++## Evidence
++
++If another task owned the lock at the deadline, the pass ended before
++compacting any row. A wakeup during the pass could not schedule another one,
++and a quiet terminal might never receive a subsequent wakeup.
++
++## Decision
++
++The [scheduler](../../../../../../pebrel_app/src/gpui_shell/terminal/view.rs)
++allows three extra nonblocking attempts per pass. A miss leaves the row
++offset unchanged and reuses the two-millisecond delay between batches.
++Never keep a terminal reference or a guard across that delay.
++
++## Rejected alternatives
++
++Waiting on the mutex could interfere with input or outlive the pane. Resetting
++the retry budget after every batch would multiply retries by history size.
++
++## Consequences
++
++Each pass can schedule at most three extra timers, independent of scrollback
++size. Persistent contention still yields to the busy terminal. Visibility
++changes and cancellation use the existing task owner.
++
++## Validation
++
++The [simulated-clock tests](../../../../../../pebrel_app/src/gpui_shell/terminal/view/output_tests.rs)
++exercise a single lock miss followed by two batches, continuous contention,
++visibility cancellation and reuse of the live session.
++
++## Supersedes
++
++Only the first-miss exit decision in
++[cold scrollback](../../../../pebrel_terminal/grid/2026-12-12-cold-scrollback.md).
++
++## Revisit when
++
++Measurements show repeated abandoned passes on otherwise idle panes.
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view.rs` (modified, +13/-5)
+```diff
+@@ -658,14 +658,22 @@ impl TerminalView {
+             executor
+                 .spawn(async move {
+                     let mut offset = 0;
++                    // A brief lock collision may be the last activity of an idle pane.
++                    // Bound retries across the entire pass, not per batch.
++                    let mut retries = 3;
+                     loop {
+-                        // A busy PTY takes precedence. Neither the lock nor the session
+-                        // is retained across the cancellation point between batches.
+                         {
+                             let Some(term) = terminal.upgrade() else { break };
+-                            let Some(mut term) = term.try_lock_unfair() else { break };
+-                            let Some(next) = term.compact_scrollback_batch(offset) else { break };
+-                            offset = next;
++                            if let Some(mut term) = term.try_lock_unfair() {
++                                let Some(next) = term.compact_scrollback_batch(offset) else {
++                                    break;
++                                };
++                                offset = next;
++                            } else if retries > 0 {
++                                retries -= 1;
++                            } else {
++                                break;
++                            }
+                         }
+                         clock.timer(std::time::Duration::from_millis(2)).await;
+                     }
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/output_tests.rs` (modified, +35/-0)
+```diff
+@@ -161,6 +161,41 @@ fn hidden_history_compaction_is_opt_in_cancelable_and_keeps_the_session(cx: &mut
+     });
+ }
  
- 
- @unittest.skipUnless(os.name == "posix", "requires Unix PTYs")
-@@ -116,27 +101,22 @@ def test_close_releases_a_child_still_holding_the_pty(self) -> None:
-                 self.assertEqual(peer.recv(1), b"")
- 
-     def test_close_accepts_a_denied_signal_only_after_the_group_is_gone(self) -> None:
--        for leader_status, probe, succeeds in (
--            (0, ProcessLookupError(), True),
--            (None, None, False),
--            (0, None, False),
--            (0, PermissionError(), False),
--        ):
--            with self.subTest(leader=leader_status, probe=probe):
-+        for leader_status, live, succeeds in ((0, [], True), (None, [41], False), (0, [42], False)):
-+            with self.subTest(leader=leader_status, live=live):
-                 session = ShellSession.__new__(ShellSession)
-                 session.master = -1
-                 session.process = mock.Mock(pid=41, returncode=None)
--                session.process.poll.return_value = leader_status
--                with mock.patch.object(os, "killpg", side_effect=[PermissionError(), probe]) as send:
-+                with mock.patch.object(os, "killpg", side_effect=PermissionError()) as send, \
-+                     mock.patch.object(posix_process, "poll_exit", return_value=leader_status), \
-+                     mock.patch.object(posix_process, "_live_group_members", return_value=live):
-                     if succeeds:
-                         session.close()
-+                        session.process.wait.assert_called_once()
-                     else:
-                         with self.assertRaises(PermissionError):
-                             session.close()
--                calls = [mock.call(41, signal.SIGKILL)]
--                if leader_status is not None:
--                    calls.append(mock.call(41, 0))
--                self.assertEqual(send.call_args_list, calls)
-+                        session.process.wait.assert_not_called()
-+                send.assert_called_once_with(41, signal.SIGKILL)
- 
-     def start(self, shell: str, rc: str = "", original_zdotdir: Path | None = None,
-               user_files: bool = True, global_rcs: bool = False, profile: str = "",
++#[gpui::test]
++fn hidden_compaction_retries_a_busy_terminal_without_polling_indefinitely(cx: &mut TestAppContext) {
++    use std::time::Duration;
++    let (view, window, _receiver) = open(cx);
++    let terminal = view.update(window, |view, cx| {
++        cx.global_mut::<Settings>().tab_sleep = pebrel_settings::TabSleep::FiveMinutes;
++        // Two batches at 80 columns, with no more output to reschedule a missed pass.
++        feed(view, &b"scrollback\r\n".repeat(80));
++        view.session.as_ref().unwrap().term.clone()
++    });
++    let pending =
++        |view: &mut TerminalView, _: &mut Context<TerminalView>| view.history_compaction.is_some();
++    for hold_lock in [false, true] {
++        view.update(window, |view, cx| view.set_output_visible(false, cx));
++        window.run_until_parked();
++        window.executor().advance_clock(Duration::from_secs(299));
++        window.run_until_parked();
++        let mut guard = Some(terminal.lock());
++        window.executor().advance_clock(Duration::from_secs(1));
++        window.run_until_parked();
++        assert!(view.update(window, pending), "one missed lock must not abandon the pass");
++        if !hold_lock {
++            drop(guard.take());
++        }
++        for retry in 1..=3 {
++            window.executor().advance_clock(Duration::from_millis(2));
++            window.run_until_parked();
++            let finished_at = if hold_lock { 3 } else { 2 };
++            assert_eq!(view.update(window, pending), retry < finished_at);
++        }
++        drop(guard);
++        view.update(window, |view, cx| view.set_output_visible(true, cx));
++    }
++}
++
+ #[gpui::test]
+ fn hidden_output_keeps_the_latest_grid_without_notifying_observers(cx: &mut TestAppContext) {
+     let (view, window, _) = open(cx);
 ```
 
 ---
 
-### Incident Patch 2: `bbba1e1c` (2026-12-02)
-**Commit Message**: Merge pull request #1153 from Life-go-on/fix/provider-svg-line-endings
+### Incident Patch 2: `ce49708e` (2026-12-12)
+**Commit Message**: Merge pull request #1262 from Kuddev/fix/sync-settings-timestamp-20261212
 
-fix(assets): normalize provider SVG line endings
+fix(sync): 按有效设置与修改时间合并，先校验历史再取最新记录
 
-**File**: `pebrel_app/assets/icons/nebula-provider-anthropic.svg` (modified, +1/-1)
+**File**: `architecture/notes/pebrel_app/sync/2026-12-12-history-window-eligibility.md` (added, +54/-0)
 ```diff
-@@ -1 +1 @@
--<svg fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Anthropic</title><path d="M13.827 3.52h3.603L24 20h-3.603l-6.57-16.48zm-7.258 0h3.767L16.906 20h-3.674l-1.343-3.461H5.017l-1.344 3.46H0L6.57 3.522zm4.132 9.959L8.453 7.687 6.205 13.48H10.7z"></path></svg>
-+<svg fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Anthropic</title><path d="M13.827 3.52h3.603L24 20h-3.603l-6.57-16.48zm-7.258 0h3.767L16.906 20h-3.674l-1.343-3.461H5.017l-1.344 3.46H0L6.57 3.522zm4.132 9.959L8.453 7.687 6.205 13.48H10.7z"></path></svg>
+@@ -0,0 +1,54 @@
++# Check record eligibility before selecting the history window
++
++## Status
++Accepted.
++
++## Context
++The history loader rejects entries filed under the wrong category. Sync
++previously flattened all local files before validation, losing that check.
++On merge, rows unreadable by the loader could occupy the bounded transfer
++window before the write path rejected them.
++
++## Evidence
++With one valid and one misplaced row in each of two files, the outgoing
++tail had four rows instead of two. In a separate offline merge, 2,000
++malformed rows with later timestamps evicted the only valid command.
++
++InstaBox x86_64 Linux, Rust 1.97.1 release: selecting 2,000 of 50,000
++synthetic local entries with 1,250 distinct out-of-order timestamps used
++402,017 allocation or growth calls before and 202,011 after. Cumulative
++requested bytes fell from 67,784,426 to 32,629,392. Live allocation growth
++was 109,558 bytes in both runs. Each version was measured once, excluding
++file I/O, input construction and the reference sort.
++
++## Decision
++The [loader](../../../../pebrel_app/src/nebula_history.rs) and transfer
++selection share command and scope validation. An outbound local row must
++also agree with its source file. An incoming record must fit on one physical
++JSONL line; escaped newlines in a command remain valid.
++
++Reuse the bounded ranking heap for the newest eligible rows, ordering by
++timestamp and then input position. Reverse its result to emit oldest first.
++[Merge](../../../../pebrel_app/src/sync.rs) still deduplicates exact lines
++before selecting the tail. Local reads retain repeated submissions.
++
++## Rejected alternatives
++Filtering after truncation leaves gaps that cannot be filled without another
++pass. Reclassifying misplaced local rows would upload commands that do not
++participate in local history.
++
++## Consequences
++Selection parses each candidate once and retains at most 2,000 ranked
++references. File buffers, the exact-line merge set and writeback ordering
++have separate costs. The on-disk format and transfer limit do not change.
++
++## Validation
++The sync regressions compare against a stable full sort across files and
++exercise malformed, misplaced, repeated and multiline inputs. The VM
++comparison also matched the reference sort for all 2,000 returned lines.
++
++## Supersedes
++None. Extends [local retention](2026-12-12-history-retention.md).
++
++## Revisit when
++Record identity, tie ordering or per-file retention policies change.
 ```
 
-**File**: `pebrel_app/assets/icons/nebula-provider-azure.svg` (modified, +1/-1)
+**File**: `architecture/notes/pebrel_app/sync/2026-12-12-settings-snapshot-time.md` (added, +47/-0)
 ```diff
-@@ -1 +1 @@
--<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Azure</title><path d="M7.242 1.613A1.11 1.11 0 018.295.857h6.977L8.03 22.316a1.11 1.11 0 01-1.052.755h-5.43a1.11 1.11 0 01-1.053-1.466L7.242 1.613z" fill="url(#lobe-icons-azure-fill-0)"></path><path d="M18.397 15.296H7.4a.51.51 0 00-.347.882l7.066 6.595c.206.192.477.298.758.298h6.226l-2.706-7.775z" fill="#0078D4"></path><path d="M15.272.857H7.497L0 23.071h7.775l1.596-4.73 5.068 4.73h6.665l-2.707-7.775h-7.998L15.272.857z" fill="url(#lobe-icons-azure-fill-1)"></path><path d="M17.193 1.613a1.11 1.11 0 00-1.052-.756h-7.81.035c.477 0 .9.304 1.052.756l6.748 19.992a1.11 1.11 0 01-1.052 1.466h-.12 7.895a1.11 1.11 0 001.052-1.466L17.193 1.613z" fill="url(#lobe-icons-azure-fill-2)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-0" x1="8.247" x2="1.002" y1="1.626" y2="23.03"><stop stop-color="#114A8B"></stop><stop offset="1" stop-color="#0669BC"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-1" x1="14.042" x2="12.324" y1="15.302" y2="15.888"><stop stop-opacity=".3"></stop><stop offset=".071" stop-opacity=".2"></stop><stop offset=".321" stop-opacity=".1"></stop><stop offset=".623" stop-opacity=".05"></stop><stop offset="1" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-2" x1="12.841" x2="20.793" y1="1.626" y2="22.814"><stop stop-color="#3CCBF4"></stop><stop offset="1" stop-color="#2892DF"></stop></linearGradient></defs></svg>
-+<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Azure</title><path d="M7.242 1.613A1.11 1.11 0 018.295.857h6.977L8.03 22.316a1.11 1.11 0 01-1.052.755h-5.43a1.11 1.11 0 01-1.053-1.466L7.242 1.613z" fill="url(#lobe-icons-azure-fill-0)"></path><path d="M18.397 15.296H7.4a.51.51 0 00-.347.882l7.066 6.595c.206.192.477.298.758.298h6.226l-2.706-7.775z" fill="#0078D4"></path><path d="M15.272.857H7.497L0 23.071h7.775l1.596-4.73 5.068 4.73h6.665l-2.707-7.775h-7.998L15.272.857z" fill="url(#lobe-icons-azure-fill-1)"></path><path d="M17.193 1.613a1.11 1.11 0 00-1.052-.756h-7.81.035c.477 0 .9.304 1.052.756l6.748 19.992a1.11 1.11 0 01-1.052 1.466h-.12 7.895a1.11 1.11 0 001.052-1.466L17.193 1.613z" fill="url(#lobe-icons-azure-fill-2)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-0" x1="8.247" x2="1.002" y1="1.626" y2="23.03"><stop stop-color="#114A8B"></stop><stop offset="1" stop-color="#0669BC"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-1" x1="14.042" x2="12.324" y1="15.302" y2="15.888"><stop stop-opacity=".3"></stop><stop offset=".071" stop-opacity=".2"></stop><stop offset=".321" stop-opacity=".1"></stop><stop offset=".623" stop-opacity=".05"></stop><stop offset="1" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-2" x1="12.841" x2="20.793" y1="1.626" y2="22.814"><stop stop-color="#3CCBF4"></stop><stop offset="1" stop-color="#2892DF"></stop></linearGradient></defs></svg>
+@@ -0,0 +1,47 @@
++# Use the settings file time when comparing local and remote preferences
++
++## Status
++Accepted.
++
++## Context
++The [sync client](../../../../pebrel_app/src/sync.rs) compares two snapshot
++timestamps. Newer scalar and key binding values win. Previously, building
++the local payload during a pull stamped it with the time of the read. Any
++remote update from an earlier second lost even if local preferences had
++not changed for days.
++
++## Evidence
++An isolated Linux fixture set the remote timestamp to 1,700,000,000 and
++varied the local file modification time by -60, 0 and +60 seconds relative
++to it. Both snapshots set the same scalar and key combination to different
++values. The old code chose the local values all three times. The existing
++merge ordering calls for remote, remote and local respectively.
++
++## Decision
++Read the modification time and text from the same open file. Use whole
++Unix seconds to match the wire format. A missing file is empty at time
++zero. Fail the read on a metadata or text error. Retain the remote tie
++break, the timestamp assigned at upload and the retry rule for a
++precondition failure.
++
++## Rejected alternatives
++Always accepting the remote snapshot on pull would discard newer local
++edits. A per-setting clock requires tracking deletions and new persistent
++state across all writers.
++
++## Consequences
++This is still a file-level comparison. A change to a machine-specific
++preference also advances the file time. Clock skew between devices and
++edits within one second cannot be distinguished by this format.
++
++## Validation
++The timestamp regression passed all three orderings with real temporary
++files. An offline fixture with no history also verified the local snapshot,
++merged settings text, missing file and invalid UTF-8 handling.
++
++## Supersedes
++None. See also [snapshot consistency](2026-12-12-local-input-consistency.md).
++
++## Revisit when
++The payload tracks individual revisions or file changes independently
++of the local filesystem clock.
 ```
 
-**File**: `pebrel_app/assets/icons/nebula-provider-deepseek.svg` (modified, +1/-1)
+**File**: `pebrel_app/src/nebula_history.rs` (modified, +47/-29)
 ```diff
-@@ -1 +1 @@
--<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>DeepSeek</title><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z" fill="#4D6BFE"></path></svg>
-+<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>DeepSeek</title><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z" fill="#4D6BFE"></path></svg>
+@@ -76,10 +76,10 @@ struct HistoryRank {
+     position: u64,
+ }
+ 
+-fn ranked_commands<'a>(
+-    candidates: impl Iterator<Item = (HistoryRank, &'a str)>,
++fn ranked_commands<'a, Rank: Ord>(
++    candidates: impl Iterator<Item = (Rank, &'a str)>,
+     limit: usize,
+-) -> impl Iterator<Item = &'a str> {
++) -> impl DoubleEndedIterator<Item = &'a str> {
+     let mut best = BinaryHeap::new();
+     for candidate in candidates {
+         if best.len() < limit {
+@@ -354,50 +354,68 @@ fn append(directory: &Path, scope: &HistoryScope, cmd: &str, cwd: &str) {
+ 
+ fn parse_record(category: &HistoryScope, line: &str) -> Option<(HistoryScope, String)> {
+     let value = serde_json::from_str::<serde_json::Value>(line).ok()?;
+-    let cmd = value.get("cmd")?.as_str()?.trim();
+-    if cmd.is_empty() {
++    let (file, cmd) = record_fields(&value)?;
++    if file != category.file_name() {
+         return None;
+     }
+-    // Only a missing scope denotes a legacy local record. A malformed scope
+-    // must not turn a rejected remote entry into a local suggestion.
+-    let record_scope = match value.get("scope") {
+-        Some(scope) => Some(scope.as_str()?),
+-        None => None,
+-    };
+-    let target = value.get("target").and_then(serde_json::Value::as_str).unwrap_or_default();
+     let scope = match category {
+-        HistoryScope::Local if record_scope.is_none() => HistoryScope::Local,
+-        HistoryScope::Wsl(_) if record_scope == Some("wsl") && !target.trim().is_empty() => {
+-            HistoryScope::Wsl(target.to_owned())
++        HistoryScope::Local => HistoryScope::Local,
++        HistoryScope::Wsl(_) => HistoryScope::Wsl(normalize_identity(value["target"].as_str()?)),
++        HistoryScope::Ssh(_) => {
++            HistoryScope::Ssh(normalize_ssh_identity(value["target"].as_str()?))
+         },
+-        HistoryScope::Ssh(_) if record_scope == Some("ssh") && !target.trim().is_empty() => {
+-            HistoryScope::Ssh(target.to_owned())
+-        },
+-        _ => return None,
+-    }
+-    .normalized();
++    };
+     Some((scope, cmd.to_owned()))
+ }
+ 
+-pub(crate) fn record_category_file(line: &str) -> Option<&'static str> {
+-    let value = serde_json::from_str::<serde_json::Value>(line).ok()?;
+-    if value.get("cmd")?.as_str()?.trim().is_empty() {
++fn record_fields(value: &serde_json::Value) -> Option<(&'static str, &str)> {
++    let cmd = value.get("cmd")?.as_str()?.trim();
++    if cmd.is_empty() {
+         return None;
+     }
+-    match value.get("scope") {
+-        None => Some(LOCAL_HISTORY_FILE),
++    // Only a missing scope denotes a legacy local record.
++    let file = match value.get("scope") {
++        None => LOCAL_HISTORY_FILE,
+         Some(scope) => {
+             let target = value.get("target")?.as_str()?.trim();
+             if target.is_empty() {
+                 return None;
+             }
+             match scope.as_str()? {
+-                "wsl" => Some(WSL_HISTORY_FILE),
+-                "ssh" => Some(SSH_HISTORY_FILE),
+-                _ => None,
++                "wsl" => WSL_HISTORY_FILE,
++                "ssh" => SSH_HISTORY_FILE,
++                _ => return None,
+             }
+         },
++    };
++    Some((file, cmd))
++}
++
++fn sync_record(line: &str) -> Option<(&'static str, u64)> {
++    // An imported record must survive a single JSONL append and reload.
++    if line.contains('\n') {
++        return None;
+     }
++    let value = serde_json::from_str::<serde_json::Value>(line).ok()?;
++    let (file, _) = record_fields(&value)?;
++    Some((file, value["ts"].as_u64().unwrap_or(0)))
++}
++
++pub(crate) fn record_category_file(line: &str) -> Option<&'static str> {
++    sync_record(line).map(|(file, _)| file)
++}
++
++/// Local rows must match their file. Merged packets have no source file.
++pub(crate) fn newest_sync_records<'a>(
++    lines: impl Iterator<Item = (Option<&'a str>, &'a str)>,
++    limit: usize,
++) -> Vec<String> {
++    let candidates = lines.enumerate().filter_map(|(position, (source, line))| {
++        let (file, timestamp) = sync_record(line)?;
++        // A later submission wins ties, exactly as in a stable sort followed by a tail.
++        source.is_none_or(|name| name == file).then_some(((timestamp, position), line))
++    });
++    ranked_commands(candidates, limit).rev().map(str::to_owned).collect()
+ }
+ 
+ #[cfg(test)]
 ```
 
-**File**: `pebrel_app/assets/icons/nebula-provider-doubao.svg` (modified, +1/-1)
+**File**: `pebrel_app/src/sync.rs` (modified, +166/-65)
 ```diff
-@@ -1 +1 @@
--<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Doubao</title><path d="M5.31 15.756c.172-3.75 1.883-5.999 2.549-6.739-3.26 2.058-5.425 5.658-6.358 8.308v1.12C1.501 21.513 4.226 24 7.59 24a6.59 6.59 0 002.2-.375c.353-.12.7-.248 1.039-.378.913-.899 1.65-1.91 2.243-2.992-4.877 2.431-7.974.072-7.763-4.5l.002.001z" fill="#1E37FC"></path><path d="M22.57 10.283c-1.212-.901-4.109-2.404-7.397-2.8.295 3.792.093 8.766-2.1 12.773a12.782 12.782 0 01-2.244 2.992c3.764-1.448 6.746-3.457 8.596-5.219 2.82-2.683 3.353-5.178 3.361-6.66a2.737 2.737 0 00-.216-1.084v-.002z" fill="#37E1BE"></path><path d="M14.303 1.867C12.955.7 11.248 0 9.39 0 7.532 0 5.883.677 4.545 1.807 2.791 3.29 1.627 5.557 1.5 8.125v9.201c.932-2.65 3.097-6.25 6.357-8.307.5-.318 1.025-.595 1.569-.829 1.883-.801 3.878-.932 5.746-.706-.222-2.83-.718-5.002-.87-5.617h.001z" fill="#A569FF"></path><path d="M17.305 4.961a199.47 199.47 0 01-1.08-1.094c-.202-.213-.398-.419-.586-.622l-1.333-1.378c.151.615.648 2.786.869 5.617 3.288.395 6.185 1.898 7.396 2.8-1.306-1.275-3.475-3.487-5.266-5.323z" fill="#1E37FC"></path></svg>
-+<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Doubao</title><path d="M5.31 15.756c.172-3.75 1.883-5.999 2.549-6.739-3.26 2.058-5.425 5.658-6.358 8.308v1.12C1.501 21.513 4.226 24 7.59 24a6.59 6.59 0 002.2-.375c.353-.12.7-.248 1.039-.378.913-.899 1.65-1.91 2.243-2.992-4.877 2.431-7.974.072-7.763-4.5l.002.001z" fill="#1E37FC"></path><path d="M22.57 10.283c-1.212-.901-4.109-2.404-7.397-2.8.295 3.792.093 8.766-2.1 12.773a12.782 12.782 0 01-2.244 2.992c3.764-1.448 6.746-3.457 8.596-5.219 2.82-2.683 3.353-5.178 3.361-6.66a2.737 2.737 0 00-.216-1.084v-.002z" fill="#37E1BE"></path><path d="M14.303 1.867C12.955.7 11.248 0 9.39 0 7.532 0 5.883.677 4.545 1.807 2.791 3.29 1.627 5.557 1.5 8.125v9.201c.932-2.65 3.097-6.25 6.357-8.307.5-.318 1.025-.595 1.569-.829 1.883-.801 3.878-.932 5.746-.706-.222-2.83-.718-5.002-.87-5.617h.001z" fill="#A569FF"></path><path d="M17.305 4.961a199.47 199.47 0 01-1.08-1.094c-.202-.213-.398-.419-.586-.622l-1.333-1.378c.151.615.648 2.786.869 5.617 3.288.395 6.185 1.898 7.396 2.8-1.306-1.275-3.475-3.487-5.266-5.323z" fill="#1E37FC"></path></svg>
-```
-
-**File**: `pebrel_app/assets/icons/nebula-provider-gemini.svg` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Gemini</title><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-0)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-1)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-2)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-fill-0" x1="7" x2="11" y1="15.5" y2="12"><stop stop-color="#08B962"></stop><stop offset="1" stop-color="#08B962" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-fill-1" x1="8" x2="11.5" y1="5.5" y2="11"><stop stop-color="#F94543"></stop><stop offset="1" stop-color="#F94543" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-fill-2" x1="3.5" x2="17.5" y1="13.5" y2="12"><stop stop-color="#FABC12"></stop><stop offset=".46" stop-color="#FABC12" stop-opacity="0"></stop></linearGradient></defs></svg>
-+<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Gemini</title><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-0)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-1)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-2)"></path><defs><linearGradie
+@@ -367,21 +367,25 @@ fn now_unix() -> u64 {
+ }
+ 
+ /// 从 `nebula_settings.txt` 原文筛出同步集（历史另行读取）。
+-pub fn payload_from_settings_text(text: &str, history: Vec<String>) -> SyncPayload {
+-    let mut settings = Vec::new();
+-    let mut keybinds = Vec::new();
++fn payload_from_settings_text(text: &str, modified: u64, history: Vec<String>) -> SyncPayload {
++    // Match RawSettings' last entry, including an explicit empty value.
++    let mut values = HashMap::new();
+     for line in text.lines() {
+         let Some((key, value)) = line.split_once('=') else { continue };
+         let key = key.trim();
+-        if key == "keybind" {
+-            if let Some((combo, action)) = value.split_once(':') {
+-                keybinds.push((combo.trim().to_lowercase(), action.trim().to_owned()));
+-            }
+-        } else if SYNC_KEYS.contains(&key) {
+-            settings.push((key.to_owned(), value.trim().to_owned()));
++        if let Some(&name) = SYNC_KEYS.iter().find(|name| name.eq_ignore_ascii_case(key)) {
++            values.insert(name, value.trim());
+         }
+     }
+-    SyncPayload { modified: now_unix(), device: device_name(), settings, keybinds, history }
++    let settings = SYNC_KEYS
++        .iter()
++        .filter_map(|&key| values.get(key).map(|&value| (key.to_owned(), value.to_owned())))
++        .collect();
++    let keybinds = pebrel_settings::keybind_pairs_from_text(text)
++        .into_iter()
++        .map(|(combo, action)| (combo.to_lowercase(), action))
++        .collect();
++    SyncPayload { modified, device: device_name(), settings, keybinds, history }
+ }
+ 
+ fn payload_to_json(payload: &SyncPayload) -> Vec<u8> {
+@@ -412,18 +416,24 @@ fn payload_from_json(bytes: &[u8]) -> Result<SyncPayload, String> {
+         for (key, val) in map {
+             // 白名单在读取侧再过滤一次：远端旧版本或恶意包都不能借同步
+             // 写进机器相关键（shell=evil.exe 这类）。
+-            if SYNC_KEYS.contains(&key.as_str()) {
+-                if let Some(text) = val.as_str() {
+-                    settings.push((key.clone(), text.to_owned()));
+-                }
++            if SYNC_KEYS.contains(&key.as_str())
++                && let Some(text) = val.as_str()
++                && !text.contains(['\r', '\n'])
++            {
++                settings.push((key.clone(), text.to_owned()));
+             }
+         }
+     }
+     let mut keybinds = Vec::new();
+     if let Some(list) = value["keybinds"].as_array() {
+         for entry in list {
+-            if let (Some(combo), Some(action)) = (entry[0].as_str(), entry[1].as_str()) {
+-                keybinds.push((combo.to_lowercase(), action.to_owned()));
++            if let (Some(combo), Some(action)) = (entry[0].as_str(), entry[1].as_str())
++                && !combo.contains(['\r', '\n', ':'])
++                && !action.contains(['\r', '\n'])
++                && !combo.trim().is_empty()
++                && !action.trim().is_empty()
++            {
++                keybinds.push((combo.trim().to_lowercase(), action.trim().to_owned()));
+             }
+         }
+     }
+@@ -456,15 +466,9 @@ fn history_timestamp(line: &str) -> u64 {
+ /// 历史整行去重并集，按 ts 升序（保 load 的 newest-last 语义），cap 取最新。
+ fn merge_history(a: &[String], b: &[String]) -> Vec<String> {
+     let mut seen = HashSet::new();
+-    let mut merged: Vec<(u64, String)> = Vec::new();
+-    for line in a.iter().chain(b.iter()) {
+-        if seen.insert(line) {
+-            merged.push((history_timestamp(line), line.clone()));
+-        }
+-    }
+-    merged.sort_by_key(|(ts, _)| *ts);
+-    let start = merged.len().saturating_sub(HISTORY_SYNC_CAP);
+-    merged[start..].iter().map(|(_, line)| line.clone()).collect()
++    let unique =
++        a.iter().chain(b).filter(|&line| seen.insert(line)).map(|line| (None, line.as_str()));
++    crate::nebula_history::newest_sync_records(unique, HISTORY_SYNC_CAP)
+ }
+ 
+ /// 类型感知合并（spec 003）。
+@@ -497,34 +501,10 @@ pub fn merge(local: &SyncPayload, remote: &SyncPayload) -> SyncPayload {
+ /// 把合并结果写回 `nebula_settings.txt` 原文：白名单键行替换、`keybind=`
+ /// 行整体重写，其余（shell、目录、字体……）原样保留。
+ pub fn apply_to_settings_text(payload: &SyncPayload, current: &str) -> String {
+-    let values: HashMap<&str, &str> =
+-        payload.settings.iter().map(|(k, v)| (k.as_str(), v.as_str())).collect();
+-    let mut out = String::new();
+-    for line in current.lines() {
+-        match line.split_once('=') {
+-            Some(("keybind", _)) => continue,
+-            Some((key, _)) if values.contains_key(key.trim()) => {
+-                out.push_str(&format!("{}={}\n", key.trim(), values[key.trim()]));
+-            },
+-            _ if line.trim().is_empty() => continue,
+-            _ => {
+-                out.push_str(line);
+-                out.push('\n');
+-            },
+-        }
+-    }
+-    // 本地文件缺的白名单键（远端新增设置）追加到尾部。
+-    let existing: Vec<&str> =
+-        current.lines().filter_map(|l| l.split_once('=').map(|(k, _)| k.trim())).collect();
+-    for (key, value) in &payload.settings {
+-        if !existing.contains(&key.as_str()) {
+-            o
 ```
 
 ---
 
-### Incident Patch 3: `642dfd83` (2026-12-02)
-**Commit Message**: Merge branch 'main' into fix/provider-svg-line-endings
+### Incident Patch 3: `c6a55f7c` (2026-12-12)
+**Commit Message**: fix(sync): compare local preference edits by file time instead of read time
 
-**File**: `architecture/notes/pebrel_app/platform/2026-12-01-bash-login-prompt.md` (added, +39/-0)
+**File**: `architecture/notes/pebrel_app/sync/2026-12-12-settings-snapshot-time.md` (added, +47/-0)
 ```diff
-@@ -0,0 +1,39 @@
-+# Restore shell command boundaries in macOS Bash
+@@ -0,0 +1,47 @@
++# Use the settings file time when comparing local and remote preferences
 +
 +## Status
-+Implemented; desktop acceptance is tracked separately from shell tests.
++Accepted.
 +
 +## Context
-+The default Darwin terminal can launch Bash through `login`. The Linux `--rcfile`
-+adapter is not a replacement for a login shell and its profile startup.
++The [sync client](../../../../pebrel_app/src/sync.rs) compares two snapshot
++timestamps. Newer scalar and key binding values win. Previously, building
++the local payload during a pull stamped it with the time of the read. Any
++remote update from an earlier second lost even if local preferences had
++not changed for days.
 +
 +## Evidence
-+In the macOS profile restore comparison, both the input mirror and the echoed
-+line contained the complete synthetic launch. Enter classified it as input to
-+the preceding command, so neither hook nor native thread identification had a
-+launch profile to save. The same input was captured on Linux and Windows.
++An isolated Linux fixture set the remote timestamp to 1,700,000,000 and
++varied the local file modification time by -60, 0 and +60 seconds relative
++to it. Both snapshots set the same scalar and key combination to different
++values. The old code chose the local values all three times. The existing
++merge ordering calls for remote, remote and local respectively.
 +
 +## Decision
-+For an uncustomized macOS Bash launch, install the existing shell lifecycle
-+reports from the first prompt. Keep the login invocation, let profiles run, and
-+do not source the user's rc file a second time. An inherited prompt command or
-+a profile that replaces it retains ownership.
++Read the modification time and text from the same open file. Use whole
++Unix seconds to match the wire format. A missing file is empty at time
++zero. Fail the read on a metadata or text error. Retain the remote tie
++break, the timestamp assigned at upload and the retry rule for a
++precondition failure.
 +
 +## Rejected alternatives
-+Accepting a command-shaped line from a foreground process could persist input
-+that was never a shell launch. Forcing a different shell would change startup.
++Always accepting the remote snapshot on pull would discard newer local
++edits. A per-setting clock requires tracking deletions and new persistent
++state across all writers.
 +
 +## Consequences
-+An owner-supplied prompt hook can still leave the shell without lifecycle
-+reports. Foreground input remains subject to the existing capture boundary.
++This is still a file-level comparison. A change to a machine-specific
++preference also advances the file time. Clock skew between devices and
++edits within one second cannot be distinguished by this format.
 +
 +## Validation
-+`scripts/tests/test_shell_integration.py` checks login status, consecutive command
-+boundaries, foreground `read`, exit status, and custom prompt ownership over a PTY.
++The timestamp regression passed all three orderings with real temporary
++files. An offline fixture with no history also verified the local snapshot,
++merged settings text, missing file and invalid UTF-8 handling.
 +
 +## Supersedes
-+None.
++None. See also [snapshot consistency](2026-12-12-local-input-consistency.md).
 +
 +## Revisit when
-+Bash provides a login-safe startup hook that can coexist with arbitrary prompt
-+commands without rewriting user startup files.
++The payload tracks individual revisions or file changes independently
++of the local filesystem clock.
 ```
 
-**File**: `architecture/notes/pebrel_app/session/2026-12-01-agent-launch-options.md` (added, +58/-0)
+**File**: `pebrel_app/src/sync.rs` (modified, +45/-8)
 ```diff
-@@ -0,0 +1,58 @@
-+# Restore the launch mode of the exact foreground conversation
-+
-+## Status
-+
-+Candidate for desktop cold restore.
-+
-+## Context
-+
-+A provider's resume verb selects a conversation. It does not necessarily select
-+the model, sandbox, tool restrictions, or print mode used by the original process.
-+
-+## Evidence
-+
-+`claude -p` selects print mode; `codex -p work` selects a named profile. A single
-+interpretation of `-p` cannot restore both. A Claude hook may report a permission
-+mode different from the one requested when its process started.
-+
-+## Decision
-+
-+Capture a direct CLI's recognized literal options on shell submission. Bind them
-+to the foreground provider and discard them at command end. Restore them only
-+with the saved identity. Prefer the most recent same-session Claude hook mode to
-+a startup mode; a missing mode is not a revocation. A bare Codex profile can still
-+open the native chooser. Sandbox and approval options require the exact thread.
-+
-+A Claude print session needs fresh input. Stage its resume command at the restored
-+prompt without sending Enter. This avoids replaying an old request or resuming a
-+deferred tool without new input. Editing the line into a different command releases
-+the staged session identity.
-+
-+## Rejected alternatives
-+
-+Saving the entire command could replay a prompt or a second command. Dropping
-+an unknown restriction could restart with more permission than the user chose.
-+An unrecognized option on a supported direct invocation makes automatic replay
-+unavailable instead. The application does not modify OS privileges.
-+
-+## Consequences
-+
-+The optional snapshot field is separate from the previous Codex profile field.
-+Older snapshots still use the existing recovery path. The current option grammar
-+applies to Claude, Codex, Gemini, and OpenCode; other clients retain their native
-+session-specific resume adapters. Explicit executable tabs retain their literal argv.
-+
-+## Validation
-+
-+The launch option tests check the two meanings of `-p`, mode changes, tool filters,
-+unsupported input, and isolation by provider. The GPUI regression serializes a
-+Claude pane, reloads it, and checks the bytes sent to the new shell.
-+
-+## Supersedes
-+
-+None. Extends the [Codex profile decision](2026-12-01-codex-profile-restore.md).
-+
-+## Revisit when
-+
-+A provider can report its effective launch state and exact session identity directly,
-+or supports resuming a mode that is not represented in the literal grammar.
-```
-
-**File**: `pebrel_app/AGENTS.md` (modified, +1/-0)
-```diff
-@@ -50,3 +50,4 @@
+@@ -367,7 +367,7 @@ fn now_unix() -> u64 {
+ }
  
- - Windows 管理员自动会话使用独立受保护目录，普通/管理员存储选择及更新快照边界见 [`管理员会话`](../architecture/notes/pebrel_app/platform/session_storage/2026-12-01-administrator-workspace-store.md)。
- - Codex 冷恢复保存 profile 名的边界见[会话快照](../architecture/notes/pebrel_app/session/2026-12-01-codex-profile-restore.md)。
-+- 多种 CLI 启动选项与同会话权限的恢复边界见[启动模式](../architecture/notes/pebrel_app/session/2026-12-01-agent-launch-options.md)。
-```
-
-**File**: `pebrel_app/res/shell/bash-login-prompt` (added, +11/-0)
-```diff
-@@ -0,0 +1,11 @@
-+if [[ -n ${PEBREL_BASH_LOGIN_INIT-} ]]; then
-+    __pebrel_login_init=$PEBREL_BASH_LOGIN_INIT
-+    unset PEBREL_BASH_LOGIN_INIT
-+    export -n PROMPT_COMMAND
-+    builtin source "$__pebrel_login_init" --after-login-profile
-+    unset __pebrel_login_init
-+    if declare -F _nebula_precmd >/dev/null; then
-+        _nebula_last_status=0
-+        _nebula_precmd
-+    fi
-+fi
-```
-
-**File**: `pebrel_app/res/shell/bashrc` (modified, +3/-1)
-```diff
-@@ -5,7 +5,9 @@ if [[ ${__pebrel_integration_pid:-} == ${BASHPID:-$$} ]]; then
- fi
- __pebrel_integration_pid=${BASHPID:-$$}
+ /// 从 `nebula_settings.txt` 原文筛出同步集（历史另行读取）。
+-pub fn payload_from_settings_text(text: &str, history: Vec<String>) -> SyncPayload {
++fn payload_from_settings_text(text: &str, modified: u64, history: Vec<String>) -> SyncPayload {
+     // Match RawSettings' last entry, including an explicit empty value.
+     let mut values = HashMap::new();
+     for line in text.lines() {
+@@ -385,7 +385,7 @@ pub fn payload_from_settings_text(text: &str, history: Vec<String>) -> SyncPaylo
+         .into_iter()
+         .map(|(combo, action)| (combo.to_lowercase(), action))
+         .collect();
+-    SyncPayload { modified: now_unix(), device: device_name(), settings, keybinds, history }
++    SyncPayload { modified, device: device_name(), settings, keybinds, history }
+ }
  
--if [[ ${PEBREL_REMOTE_LOGIN:-0} == 1 ]]; then
-+if [[ ${1-} == --after-login-profile && ${__pebrel_login_init-} == "${BASH_SOURCE[0]}" ]]; then
-+    : # The real login shell has already run the user's profile.
-+elif [[ ${PEBREL_REMOTE_LOGIN:-0} == 1 ]]; then
-     # Startup source observation: Copyright 2026 l0ng-ai, Apache-2.0.
-     # See THIRD-PARTY-NOTICES; Pebrel supplies the lifecycle/prompt integration.
-     unset PEBREL_REMOTE_LOGIN
-```
-
-**File**: `pebrel_app/src/ai_hook/native_events.rs` (modified, +2/-0)
-```diff
-@@ -693,6 +693,7 @@ mod tests {
-         )
-         .unwrap();
-         let saved = crate::session::AgentSession {
-+            launch_options: None,
-             codex_profile: None,
-             permission_mode: None,
-             source: event.source,
-@@ -718,6 +719,7 @@ mod tests {
-         for id in [None, Some(""), Some("x; calc"), Some("$(id)"), Some("two words"), Some("x\ny")]
-         {
-             let saved = crate::session::AgentSession {
-+                launch_options: None,
-                 codex_profile: None,
-                 permission_mode: None,
-                 source: "antigravity".into(),
-```
-
-**File**: `pebrel_app/src/ai_hook/native_events/subagent_tests.rs` (modified, +1/-0)
-```diff
-@@ -202,6 +202,7 @@ fn antigravity_in_process_subagents_never_hijack_primary_conversation_or_turn()
-         assert_eq!(active_session.as_deref(), Some(root_id));
+ fn payload_to_json(payload: &SyncPayload) -> Vec<u8> {
+@@ -525,6 +525,20 @@ fn read_local_text(path: &std::path::Path) -> Result<String, String> {
+     }
+ }
  
-         let saved = crate::session::AgentSession {
-+            launch_options: None,
-             codex_profile: None,
-             permission_mode: None,
-             source: "antigravity".into(),
-```
-
-**File**: `pebrel_app/src/ai_hook/native_tests.rs` (modified, +1/-0)
-```diff
-@@ -194,6 +194,7 @@ fn codex_native_hooks_resume_the_transcript_thread_not_the_runtime_group() {
-             assert_eq!(event.session_id.as_deref(), Some(THREAD));
-             assert_eq!(event.session_file.as_deref(), Some(transcript.as_str()));
-             let target = crate::session::AgentSession {
-+                launch_options: None,
-                 codex_profile: None,
-                 permission_mode: None,
-                 source: event.source,
++/// Reading preferences is not a local edit. Use the same open file for the
++/// timestamp and the text, even if the path is replaced during the read.
++fn read_settings_snapshot(path: &std::path::Path) -> Result<(String, u64), String> {
++    let error = |err: std::io::Error| format!("读取同步文件失败：{}：{err}", path.display());
++    let file = match std::fs::File::open(path) {
++        Ok(file) => file,
++        Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok((String::new(), 0)),
++        Err(err) => return Err(error(err)),
++    };
++    let modified = file.metadata().and_then(|meta| meta.modified()).map_err(error)?;
++    let text = std::io::read_to_string(file).map_err(error)?;
++    Ok((text, modified.duration_since(UNIX_EPOCH).unwrap_or_default().as_secs()))
++}
++
+ fn read_history_files() -> Result<Vec<(&'static str, String)>, String> {
+     crate::nebula_history::history_file_names()
+         .into_iter()
+@@ -668,8 +682,8 @@ pub struct SyncOutcome {
+ }
+ 
+ fn local_payload() -> Result<(SyncPayload, String), String> {
+-    let text = read_local_text(&settings_file_path())?;
+-    let payload = payload_from_settings_text(&text, history_tail(&read_history_files()?));
++    let (text, modified) = read_settings_snapshot(&settings_file_path())?;
++    let payload = payload_from_settings_text(&text, modified, history_tail(&read_history_files()?));
+     Ok((payload, text))
+ }
+ 
+@@ -808,7 +822,7 @@ mod tests {
+     #[test]
+     fn payload_respects_whitelist() {
+         let text = "theme=nebula-dark\nshell=pwsh\nstartup_directory=C:\\x\nfont_family=Maple\nsaved_hosts=root@10.0.0.1\nkeybind=ctrl+shift+t:CreateNewTab\nopacity=0.95\n";
+-        let payload = payload_from_settings_text(text, Vec::new());
++        let payload = payload_from_settings_text(text, 1, Vec::new());
+         let keys: Vec<&str> = payload.settings.iter().map(|(k, _)| k.as_str()).collect();
+         assert!(keys.contains(&"theme"));
+         assert!(keys.contains(&"opacity"));
+@@ -825,8 +839,7 @@ mod tests {
+     fn sync_uses_the_effective_scalar_and_replaces_all_keybind_spellings_once() {
+         let current = "# keep\nshell=pwsh\n\ntheme=old\n THEME = recent\nopacity=1\nOpacity=\n\
+                        keybind = F1:First\n KEYBIND = F2:Second\nkeybind=:invalid\n";
+-        let mut local = payload_from_settings_text(current, Vec::new());
+-        local.modified = 1;
++        let local = payload_from_settings_text(current, 1, Vec::new());
+         let exported = payload_from_json(&payload_to_json(&local)).unwrap();
+         let effective = pebrel_settings::RawSettings::from_text(current);
+         assert_eq!(exported.settings.len(), 2);
+@@ -941,6 +954,30 @@ mod tests {
+         );
+     }
+ 
++    #[test]
++    fn reading_settings_does_not_make_older_preferences_win_a_merge() {
++        let directory = tempfile::tempdir().unwrap();
++        let path = directory.path().join("settings.txt");
++        assert_eq!(read_settings_snapshot(&path).unwrap(), (String::new(), 0));
++        let at = 1_700_000_000;
++        let remote = payload_from_settings_text("theme=remote\nkeybind=F1:remote\n", at, vec![]);
++        for (modified, expected) in [(at - 60, "remote"), (at, "remote"), (at + 60, "local")] {
++            std::fs::write(&path, "theme=local\nkeybind=F1:local\n").unwrap();
++            std::fs::File::options()
++                .write(true)
++                .open(&path)
++                .unwrap()
++                .set_modified(UNIX_EPOCH + Duration::from_secs(modified))
++                .unwrap();
++            let (text, timestamp) = read_settings_snapshot(&path).unwrap();
++            assert_eq!(timestamp, modified);
++            let local = payload_from_settings_text(&text, timestamp, vec![]);
++            let merged = merge(&local, &remote);
++            assert_eq!(merged.settings[0].1, expected);
++            assert_eq!(merged.keybinds[0].1, expected);
++        }
++    }
++
+     #[test]
+     fn sync_rejects_unreadable_inputs_and_changed_settings_before_writing() {
+         const CHILD:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1154** (2026-12-02): Fix app icon synchronization for 2.6.5 (@Kuddev)
-- **PR #1153** (2026-12-02): fix(assets): normalize provider SVG line endings (@Life-go-on)
-- **PR #1149** (2026-12-01): Preserve launch profiles after short commands in macOS Bash (@Kuddev)
-- **PR #1148** (2026-12-02): Restore the CLI launch mode and permissions of the same desktop session (@Kuddev)
-- **PR #1147** (2026-12-01): Restore Codex sessions with their original launch profile (@Kuddev)
-- **PR #1144** (2026-12-01): Wait for a rendered Android selection baseline before comparing copied text (@Kuddev)
+- **PR #1264** (2026-12-12): perf(completion): 按需加载命令历史并减少索引和评分分配 (@Kuddev)
+- **PR #1262** (2026-12-12): fix(sync): 按有效设置与修改时间合并，先校验历史再取最新记录 (@Kuddev)
+- **PR #1261** (2026-12-12): perf(terminal): 保留历史压缩状态并减少 Agent 状态采样分配 (@Kuddev)
+- **PR #1260** (2026-12-12): perf(startup): 复用启动设置并固定同一交接请求的窗口策略 (@Kuddev)
+- **PR #1259** (2026-12-12): perf(terminal): 合并重复光标通知并取消隐藏标签的定时任务 (@Kuddev)
+- **PR #1258** (2026-12-12): perf(terminal): 减少调整列宽与重绘定位时的历史遍历分配 (@Kuddev)
 
 ---
 
@@ -1876,67 +2223,68 @@ fix(assets): normalize provider SVG line endings
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Drain the private PTY fixture group before reaping its leader
+## X. terminal): retry transient lock contention during hidden scrollback compaction
 
 **RULE**:
-When implementing operations in `scripts/tests/test_shell_integration.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `architecture/notes/pebrel_app/gpui_shell/terminal/view/2026-12-12-hidden-history-contention.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c9fa5060`: Drain the private PTY fixture group before reaping its leader. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0dfa539f`: terminal): retry transient lock contention during hidden scrollback compaction. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/tests/test_shell_integration.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `architecture/notes/pebrel_app/gpui_shell/terminal/view/2026-12-12-hidden-history-contention.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-from scripts.conformance import posix_process
+# Retry transient contention during hidden history compaction
 
-            posix_process.stop_group(self.process, force=True, timeout=5)
-        for leader_status, live, succeeds in ((0, [], True), (None, [41], False), (0, [42], False)):
-            with self.subTest(leader=leader_status, live=live):
-                with mock.patch.object(os, "killpg", side_effect=PermissionError()) as send, \
-                     mock.patch.object(posix_process, "poll_exit", return_value=leader_status), \
-                     mock.patch.object(posix_process, "_live_group_members", return_value=live):
-                        session.process.wait.assert_called_once()
-                        session.process.wait.assert_not_called()
-                send.assert_called_once_with(41, signal.SIGKILL)
+## Status
+
+Accepted.
+
+## Context
+
+A hidden terminal schedules one background pass after the configured sleep
+interval. The worker uses a weak reference and never waits for the PTY lock.
+
+## Evidence
+
+If another task owned the lock at the deadline, the pass ended before
+compacting any row. A wakeup during the pass could not schedule another one,
+and a quiet terminal might never receive a subsequent wakeup.
+
+## Decision
+
+The [scheduler](../../../../../../pebrel_app/src/gpui_shell/terminal/view.rs)
+allows three extra nonblocking attempts per pass. A miss leaves the row
+offset unchanged and reuses the two-millisecond delay between batches.
+Never keep a terminal reference or a guard across that delay.
+
+## Rejected alternatives
+
+Waiting on the mutex could interfere with input or outlive the pane. Resetting
+the retry budget after every batch would multiply retries by history size.
+
+## Consequences
+
+Each pass can schedule at most three extra timers, independent of scrollback
+size. Persistent contention still yields to the busy terminal. Visibility
+changes and cancellation use the existing task owner.
+
+## Validation
+
+The [simula
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            # start_new_session gives the fixture its own group. Signal it before
-            # reaping the leader so its PID cannot be reused for another group.
-            try:
-                os.killpg(self.process.pid, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
-            except PermissionError:
-                # Accept a denied signal only if both the leader and group are
-                # gone. After reaping, probe only: the group ID may be reused.
-                if self.process.poll() is None:
-                    raise
-                try:
-                    os.killpg(self.process.pid, 0)
-                except ProcessLookupError:
-                    pass
-                else:
-                    raise
-        self.process.wait(timeout=5)
-        for leader_status, probe, succeeds in (
-            (0, ProcessLookupError(), True),
-            (None, None, False),
-            (0, None, False),
-            (0, PermissionError(), False),
-        ):
-            with self.subTest(leader=leader_status, probe=probe):
-                session.process.poll.return_value = leader_status
-                with mock.patch.object(os, "killpg", side_effect=[
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c9fa5060` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0dfa539f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

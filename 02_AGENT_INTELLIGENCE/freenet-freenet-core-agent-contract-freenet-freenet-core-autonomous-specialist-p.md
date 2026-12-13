@@ -4,17 +4,17 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "92d07b46",
+  "source_version": "50ebd687",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-11T15:27:05.755Z",
+  "timestamp": "2026-12-13T02:52:17.542Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `92d07b46`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-11T15:27:05.755Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `50ebd687`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-13T02:52:17.542Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T15:27:03.591Z  
+> **Harvest Timestamp**: 2026-12-13T02:52:15.543Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3141 stars
+- **Stars / Engagement**: 3142 stars
 
 ---
 
@@ -1750,14 +1750,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6815** (2026-12-11): **feat(telemetry): report join-failure reasons and gateway-transient-only state**
-  *Symptoms*: ## Problem About 1% of peers reach the gateways only through transient connections and never get a ring connection (#6813). Telemetry cannot show how many peers are in that state, or whether their CONNECTs are being rejected.  ## Approach Three additive `Option<u64>` fields on the existing `router_snapshot` event (serde defaults, no new event type):  - `connect_rejected_received_total`: explicit CONNECT `Rejected` messages this node received for its own CONNECT attempts. Per attempt, counted since process start (resets on restart), and includes maintenance CONNECTs while healthy, not only joins. The message carries no reject reason, so this is one bucket. - `connect_rejected_while_isolated_total`: the subset received while the node had zero ring connections, decided at the receive site in `operations/connect/op_ctx_task.rs`. - `transient_gateway_connections`: gauge of transient connections to configured gateways (addresses compared in IPv4-mapped-normalised form). With `ring_connections == 0` it identifies a peer connected to gateways only through transients; the collector can follow how long from consecutive snapshots.  Already reported elsewhere, so not duplicated: outbound hole-punch failures (deadline and send error) are `nat_fail_*` on `transport_snapshot`; native setup timeout is `native_setup_outcome`; accepted-but-never-promoted is `bootstrap_transient_expired`.  Counts and gauges only; no addresses or ids. Existing fields are unchanged.  ## Testing - `transient_gatew
-  **Post-Mortem & Fix Analysis**:
-  > <!-- claude-rule-review --> ### Rule Review: One INFO finding, no warnings  **Rules checked:** git-workflow.md, code-style.md, testing.md, operations.md, ring.md **Files reviewed:** 7  The PR is a `feat(telemetry)` change, so the regression-test requirement for `fix:` PRs doesn't apply. The new code adds no `.unwrap()` outside tests, no spawns, no retry loops, no `biased;` selects and no network sends. The commit subjects are conventional. I couldn't check the PR description sections because only the title and commit list were provided.  Checks against the rules: - **Telemetry mirroring:** `ring.md` says `telemetry.rs` is hand-mirrored and that a new `RouterSnapshotInfo` field is invisible to the collector unless it is added there. The PR adds all three fields to `event_kind_to_json`. It also adds a pin test, `router_snapshot_json_includes_join_failure_fields`. - **Constructor coverage:** `Router::snapshot()` is the only place that builds the struct literally, and the diff updates it. 
-  > ## ⚠️ Extended Benchmark Regressions Detected  Some extended benchmarks show performance regressions.  **Note**: Extended benchmarks include high-latency and packet-loss scenarios which have higher variance than standard CI benchmarks.  [View full results](https://github.com/freenet/freenet-core/actions/runs/48772437771)  [View full benchmark summary](https://github.com/freenet/freenet-core/actions/runs/48772437771)
+- **Issue #6829** (2026-12-13): **fix: warn loudly when install.sh cannot verify the release signature**
+  *Symptoms*: ## Problem  When `scripts/install.sh` could not verify the release signature, it installed with one short warning. That covers hosts without OpenSSL 3, and hosts whose `ssh-keygen` cannot check the `.sshsig` added in #6826. The warning did not make clear that the downloads were checked only against an unauthenticated checksum list. It also did not say how to get a verifier.  The script also refused to install when `SHA256SUMS.txt.sig` could not be downloaded, even on hosts with no verifier to use it.  ## Approach  - **No verifier available:** the install continues, as before. The warning now says plainly that the release signature was NOT verified, explains why that matters, and names what to install on each platform (macOS, EL8, Amazon Linux 2, Debian, Ubuntu). - **Missing or undownloadable `.sig`:** this is now a warning on every host. With OpenSSL 3 and no `.sig`, the script checks the `.sshsig` through `ssh-keygen` if it can. - **When the install stops:** only when a signature is present and does not verify. That means a `.sig` of the wrong length, empty, or rejected by OpenSSL, or a `.sshsig` rejected by `ssh-keygen`. - **What is unchanged:** the node binary and the updater.  ## Testing  `scripts/test-install-sh.sh` covers: - the warning text and the per-platform hints; - a missing `.sig`, with and without OpenSSL; - the `.sshsig` fallback when the `.sig` is missing, with a good and a bad signature; - an empty `.sig` and an empty `.sshsig` being fatal; - `main()` run wit
 
-- **Issue #6812** (2026-12-11): **fix(contract-store): load the contract and delegate index past a corrupted row**
-  *Symptoms*: ## Problem  A corrupted row in the contract or delegate index (a key or value of the wrong length) made the whole index load fail. Nothing in the network can write such a row: the only writers take typed 32-byte ids and hashes, so it comes from local storage corruption. When it happened:  - `load_all_contract_index` returned an error, so startup left the in-memory contract index empty. Every contract on the node then failed to resolve its code until restart, and the same thing happened again on the next restart. - Every `remove_contract` failed its reference scan, so no code blob was ever reclaimed. - `load_all_delegate_index` failed on a value of the wrong length. Delegates without a `.reg` file then dropped out of the in-memory index, and the secret snapshot sweep lost its registered-delegate set.  ## Approach  **Startup.** Both loaders skip and report corrupted rows instead of failing. Startup loads every valid row, keeps the corrupted rows in ReDb (nothing is deleted), and logs one warning with the count. For up to 16 rows the warning gives the key in hex and the value length.  **Delegate rows.** A kept delegate row with a 64-byte key still reads as unknown to a registration check, so boot restore keeps that delegate's persisted subscriptions.  **`remove_contract` reference scan.** - A corrupted row whose value is still a 32-byte code hash (only its key is bad) counts as a reference to that hash. No code path can overwrite or remove such a row, so treating it as unknown w
+- **Issue #6828** (2026-12-13): **fix(test): stop a lib test installing the global DEBUG logger**
+  *Symptoms*: ## Problem  `cargo test -p freenet --lib` on main wrote about **12 GB** of output (101 million lines) during the 0.2.177 pre-release lib-test run (#6823).  `large_get_body_outlasting_relay_deadline_succeeds_through_relays_6606` (added in #6721) called `crate::config::set_logger(None, None, None)`. That installs a process-global fmt subscriber at the test default of DEBUG, writing straight to stdout, which libtest's output capture does not intercept. Every test that ran after it in the same process then logged DEBUG output. CI runs `cargo nextest`, one process per test, so CI never showed it; plain `cargo test`, which AGENTS.md tells contributors to run, did.  ## Approach  - Remove the call. The test asserts nothing about logs, so removing it does not weaken the test. - Add `config::tests::global_logger_is_installed_only_by_binary_entry_points`, a source scan of `crates/core/src`. It flags every way into a global install, not just the call that caused this:   - `set_logger(` and `set_cli_logger(` anywhere outside `src/bin/`, including `config.rs`'s own tests;   - `init_tracer(` and `init_cli_stderr_tracer(` outside `config.rs`;   - `set_global_default(` outside `tracing/tracer.rs`.    Comments and string and char literals are stripped first, so the module's existing source-scrape tests that name these functions in strings do not count. A test that needs logs uses `test_utils::TestLogger`, which is scoped to the test. The scan asserts it walked more than 100 files, so a broken 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1774,1254 +1771,786 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `92d07b46` (2026-12-11)
-**Commit Message**: fix(subscribe): back off client SUBSCRIBE/GET for a key the network just reported NotFound (#6807)
+### Incident Patch 1: `50ebd687` (2026-12-13)
+**Commit Message**: fix: warn loudly when install.sh cannot verify the release signature (#6829)
 
-**File**: `crates/core/src/operations.rs` (modified, +1/-0)
+**File**: `scripts/install.sh` (modified, +39/-13)
 ```diff
-@@ -20,6 +20,7 @@ pub(crate) mod connect;
- #[cfg(any(test, feature = "testing"))]
- pub(crate) mod findability_probe;
- pub(crate) mod get;
-+pub(crate) mod not_found_backoff;
- pub(crate) mod op_ctx;
- pub(crate) mod orphan_streams;
- pub(crate) mod put;
-```
-
-**File**: `crates/core/src/operations/get/op_ctx_task.rs` (modified, +558/-0)
-```diff
-@@ -507,6 +507,27 @@ async fn drive_client_get_inner(
-     // GET that outlives the start-time map's retention still reports its
-     // real duration (a 23 min GET reported 0).
-     let _tx_start_pin = op_manager.ring.pin_tx_start(client_tx);
-+    // #6782: the network reported this key NotFound within the backoff
-+    // window. The client gets the same response an exhausted search gives,
-+    // without sending anything. No terminal telemetry event or op-stats
-+    // result is emitted: the request never left the node, and the router
-+    // snapshot counts it (`not_found_backoff_suppressed_total`).
-+    if let Some(remaining) = crate::operations::not_found_backoff::suppress_if_recently_not_found(
-+        op_manager,
-+        instance_id,
-+    )
-+    .await
-+    {
-+        tracing::info!(
-+            tx = %client_tx,
-+            %instance_id,
-+            remaining_secs = remaining.as_secs(),
-+            "GET client: key reported NotFound recently; returning NotFound without searching"
-+        );
-+        return Ok(DriverOutcome::Publish(Ok(HostResponse::ContractResponse(
-+            freenet_stdlib::client_api::ContractResponse::NotFound { instance_id },
-+        ))));
-+    }
-     let htl = op_manager.ring.max_hops_to_live;
+@@ -407,9 +407,9 @@ write_release_pubkey_der() {
  
-     // Pre-select initial target for the driver's retry state. Actual
-@@ -570,6 +591,7 @@ async fn drive_client_get_inner(
-         request_sent_at: None,
-         response_received_at: None,
-         saw_not_found: false,
-+        absence: Default::default(),
-         requests_sent: 0,
-         exhaustion_reason: None,
-         recorder: RouteAttemptRecorder::new(
-@@ -896,6 +918,12 @@ async fn drive_client_get_inner(
-                 .await;
-             }
+ # Return 0 if `ssh-keygen` exists and supports `-Y verify` (OpenSSH >= 8.1).
+ # OpenSSH 8.0 answers `-Y verify` with "Unsupported operation", and older
+-# versions reject `-Y` as an unknown option. If this guesses wrong, the
+-# verification below fails with an error (it does not skip), so a wrong guess
+-# refuses the install rather than weakening it.
++# versions reject `-Y` as an unknown option. If this guesses wrong (reports
++# support that is not there), a working .sshsig fails verification, and that is
++# fatal by design: it cannot be told apart from a bad signature.
+ ssh_keygen_supports_verify() {
+     has_cmd ssh-keygen || return 1
+     probe=$(ssh-keygen -Y verify 2>&1 </dev/null || true)
+@@ -464,8 +464,7 @@ verify_manifest_signature_sshsig() {
+     sshsig_file=$2
  
-+            // The contract exists: end any NotFound backoff for it (#6782)
-+            // before the subscribe hand-off below asks for it.
-+            if matches!(outcome, GetTerminalOutcome::Success) {
-+                op_manager.ring.not_found_backoff().clear(&instance_id);
-+            }
+     if [ -z "$sshsig_file" ] || [ ! -e "$sshsig_file" ]; then
+-        warn "OpenSSL >= 3.0 not found, and SHA256SUMS.txt.sshsig is not published for this release; skipping signature verification of SHA256SUMS.txt."
+-        warn "Install OpenSSL 3 (e.g. 'brew install openssl@3' on macOS) to verify release signatures."
++        warn_unverified "OpenSSL >= 3.0 was not found, and SHA256SUMS.txt.sshsig is not published for this release, so ssh-keygen cannot verify it either."
+         return 0
+     fi
+ 
+@@ -485,15 +484,32 @@ verify_manifest_signature_sshsig() {
+     fi
+ }
+ 
++# Where to get a verifier, by platform. Debian 10 and Ubuntu 18.04 ship
++# neither OpenSSL 3 nor OpenSSH 8.1; they need a newer OS or a newer container.
++VERIFIER_INSTALL_HINT="Install a verifier: OpenSSL 3 (macOS: 'brew install openssl@3'; RHEL/Rocky/Alma 8: 'dnf install openssl3' from EPEL, which provides the 'openssl3' binary; Amazon Linux 2 has no openssl3 package, so use OpenSSH >= 8.1 or Amazon Linux 2023; Debian 12+ and Ubuntu 22.04+: the 'openssl' package) or OpenSSH >= 8.1 for 'ssh-keygen -Y verify' (Debian 11+ and Ubuntu 20.04+: the 'openssh-client' package), then re-run. Debian 10 and Ubuntu 18.04 have neither; use a newer OS."
 +
-             // Explicit-subscribe hand-off. Mirrors PUT 3a's
-             // `maybe_subscribe_child` — subscribe is never handled in
-             // the terminal-result construction to avoid double-subscribe
-@@ -968,6 +996,11 @@ async fn drive_client_get_inner(
-             // (only a `tracing::info!` fired before). `not_found` vs
-             // `timeout_exhausted` is distinguished by whether any reachable
-             // peer answered NotFound (`driver.saw_not_found`).
-+            crate::operations::not_found_backoff::record_if_conclusive(
-+                op_manager,
-+                instance_id,
-+                &driver.absence,
-+            );
-             emit_get_terminal_event(
-                 op_manager,
-                 client_tx,
-@@ -1206,6 +1239,10 @@ struct GetRetryDriver<'a> {
-     /// the `RetryLoopOutcome::Exhausted` string does not carry that
-     /// structural distinction.
-     saw_not_found: bool,
-+    /// Whether every attempt was answered by a NotFound for this key (#6782).
-+    /// Stricter than `saw_not_found`, which one NotFound among timeouts or a
-+    /// wrong-key reply also sets: only this decides the not-found backoff.
-+    absence: crate::operations::not_found_backoff::AbsenceEvidence,
-     /// Count of GET requests actually SENT for this client op, incremented
-     /// once per `build_request`. This is the `attempts` reported by the
-     /// terminal-telemetry event — NOT `retries`, which `advance_to_next_peer`
-@@ -1707,6 +1744,14 @@ impl RetryDriver for GetRetryDriver<'_> {
++# The install continues, but the release signature was NOT checked. Say so
++# plainly, and say how to get a verifier. $1 = why nothing could verify.
++warn_unverified() {
++    warn "!!! The release signature was NOT verified !!!"
++    warn "$1"
++    warn "The downloaded files are checked only against a checksum list that is itself"
++    warn "unauthenticated, so anyone able to alter the download can make this install"
++    warn "run their code. Continuing without verification."
++    warn "$VERIFIER_INSTALL_HINT"
++}
++
+ # Verify the release signature over SHA256SUMS.txt.
+-#   1. OpenSSL >= 3.0 present: verify the raw Ed25519 SHA256SUMS.txt.sig. A
+-#      missing, malformed or wrong signature is fatal.
++#   1. OpenSSL >= 3.0 present and a SHA256SUMS.txt.sig present: verify the raw
++#      Ed25519 signature. A malformed, empty or wrong one is fatal. A missing
++#      one continues with step 2 (then 3), as if OpenSSL were absent.
+ #   2. Otherwise, `ssh-keygen -Y verify` available (OpenSSH >= 8.1, e.g. stock
+ #      macOS, or Linux distributions still on OpenSSL 1.1.1): verify
+ #      SHA256SUMS.txt.sshsig, the same key's OpenSSH signature. A signature
+ #      that is published but does not verify is fatal.
+ #   3. Otherwise (no verifier, or a release that does not publish a .sshsig):
+-#      warn and continue with SHA256 checksum verification.
++#      warn loudly (warn_unverified) and continue with SHA256 checksum
++#      verification. This never refuses an install for lack of a verifier.
+ #   $1 = SHA256SUMS.txt, $2 = SHA256SUMS.txt.sig, $3 = SHA256SUMS.txt.sshsig
+ #   ($3 may be empty or a missing file when the release does not publish one).
+ verify_manifest_signature() {
+@@ -506,7 +522,10 @@ verify_manifest_signature() {
+     fi
  
-     fn on_not_found_hop(&mut self, hop: Option<&PeerKeyLocation>) {
-         self.first_hops.mark_not_found();
-+        // Absence evidence counts only a NotFound from a peer this attempt was
-+        // forwarded to. With no hop recorded, the loopback relay answered
-+        // without asking the network (an isolated node), which says nothing
-+        // about whether the contract exists. `last_reply_wrong_key` is still
-+        // set here: `retry_failure_label` takes it after this call.
-+        if hop.is_some() && !self.last_reply_wrong_key {
-+            self.absence.not_found_reply();
-+        }
-         if let Some(addr) = hop.and_then(|h| h.socket_addr()) {
-             if !self.not_found_hops.contains(&addr) {
-                 self.not_found_hops.push(addr);
-@@ -1760,6 +1805,12 @@ impl RetryDriver for GetRetryDriver<'_> {
+     ossl=$(find_openssl_v3 || true)
+-    if [ -n "$ossl" ]; then
++    # A raw .sig that is there is checked, and a bad one is fatal. One that is
++    # missing (the release does not publish it, or it could not be downloaded)
++    # is not a bad signature: fall through to the other verifier.
++    if [ -n "$ossl" ] && [ -f "$sig_file" ]; then
+         verify_manifest_signature_openssl "$ossl" "$manifest_file" "$sig_file"
+         return 0
+     fi
+@@ -516,8 +535,11 @@ verify_manifest_signature() {
+         return 0
+     fi
  
-     fn on_attempt_hop(&mut self, hop: Option<&PeerKeyLocation>) {
-         self.first_hops.record_attempt(hop);
-+        // Every attempt counts as sent, whether or not a hop was recorded: a
-+        // timeout can fire before the loopback relay records its hop (#5657),
-+        // and that attempt must still keep the search inconclusive. Only a
-+        // NotFound needs a recorded hop to count (`on_not_found_hop`), so a
-+        // NotFound the node answered itself leaves the search inconclusive.
-+        self.absence.attempt_sent();
-         if let Some(addr) = hop.and_then(|h| h.socket_a
+-    warn "Neither OpenSSL >= 3.0 nor ssh-keygen with '-Y verify' (OpenSSH >= 8.1) was found; skipping signature verification of SHA256SUMS.txt."
+-    warn "Install OpenSSL 3 (e.g. 'brew install openssl@3' on macOS) to verify release signatures."
++    if [ -n "$ossl" ]; then
++        warn_unverified "SHA256SUMS.txt.sig is not available, and ssh-keygen with '-Y verify' (OpenSSH >= 8.1) was not found."
++    else
++        warn_unverified "Neither OpenSSL >= 3.0 nor ssh-keygen with '-Y verify' (OpenSSH >= 8.1) was found."
++    fi
+     return 0
+ }
+ 
+@@ -1399,8 +1421,12 @@ main() {
+ 
+     info "Downloading release signature..."
+     sig_url="htt
 ```
 
-**File**: `crates/core/src/operations/not_found_backoff.rs` (added, +833/-0)
+**File**: `scripts/test-install-sh.sh` (modified, +88/-9)
 ```diff
-@@ -0,0 +1,833 @@
-+//! Originator-side backoff for SUBSCRIBE and GET of a contract the network
-+//! has just reported NotFound (#6782).
-+//!
-+//! # Problem
-+//!
-+//! A local app (on 2026-12-10, through a delegate) asked for a contract that
-+//! was never PUT, about once a minute, for hours. Each request cost one GET
-+//! (4 attempts) and one SUBSCRIBE (about 23 attempts), and every attempt
-+//! walked the full HTL before answering NotFound. One client produced about
-+//! 30k `subscribe_request` events an hour across 235 peers. Nothing at the
-+//! originating node remembered the previous NotFound.
-+//!
-+//! # What this does
-+//!
-+//! After an originator GET or SUBSCRIBE for key K ends with conclusive
-+//! evidence of absence, K is remembered for a window. Conclusive means every
-+//! attempt the search sent was answered by a genuine NotFound for K
-+//! ([`AbsenceEvidence`]): a search in which any attempt timed out, failed to
-+//! send, lost its peer, or got a reply for another key records nothing,
-+//! whatever the other attempts said. Only attempts this node actually
-+//! forwarded to a remote peer count: a NotFound the node produced itself
-+//! because it had no peer to ask (an isolated node) is not evidence. GET and
-+//! SUBSCRIBE apply the same rule. A later request for K from THIS node's
-+//! clients or delegates within the window is answered NotFound locally,
-+//! without sending anything. The window doubles on each NotFound recorded
-+//! after the previous window ended, while the key is remembered
-+//! ([`BASE_WINDOW`] up to [`MAX_WINDOW`]), with jitter, and the strike count
-+//! starts over once the key has gone [`FORGET_AFTER`] without a NotFound. A
-+//! NotFound recorded while the window is still running (a search that
-+//! started before the window did) leaves the window as it is.
-+//!
-+//! Concurrent SUBSCRIBEs for one key from this node are coalesced: one walks
-+//! the network, the others wait for it to end (at most [`FOLLOWER_WAIT_MAX`])
-+//! and then re-check ([`SubscribeFlights`]). Without that, N requests issued
-+//! together all walk before the first NotFound is recorded. A waiter that
-+//! finds nothing recorded walks itself, in parallel with the other waiters;
-+//! it does not queue behind them. So when the leader's search was
-+//! inconclusive, there is no coalescing for that round, by design: the
-+//! leader learned nothing that would let the waiters skip their own search,
-+//! and the backoff, not the coalescing, is what bounds repeated requests. A
-+//! contract held locally is never coalesced.
-+//!
-+//! # What it does not do
-+//!
-+//! It never answers for another node. Relays are untouched, so a contract
-+//! PUT anywhere is findable network-wide as soon as it is stored (hosting
-+//! invariant 5); only this node's own repeat requests wait. It never
-+//! suppresses a request for a contract held locally: the gate checks the
-+//! local store first and clears the entry if a copy is there, so anything
-+//! that brings the contract to this node (a local PUT, a GET, an UPDATE
-+//! fetch, a subscription) ends the backoff immediately. A PUT of K
-+//! elsewhere is seen by this node's next request after the window ends, so
-+//! the longest this node can keep answering NotFound for a contract that now
-+//! exists is [`MAX_WINDOW`].
-+//!
-+//! Renewals and directed subscribes are not gated and do not record: both
-+//! are sent by a node that already knows the contract exists.
-+//!
-+//! A SUBSCRIBE on a node with no peers to ask ends (`NoHostingPeers`) before
-+//! it searches. That exit is deliberately not counted as an inconclusive
-+//! search: no search ran, so there is nothing to count.
-+//!
-+//! # Limits that come with it
-+//!
-+//! - A relay also answers NotFound when it refuses a request for overload or
-+//!   admission, and the wire does not say which. Requiring EVERY attempt to
-+//!   be a NotFound (up to four for a GET, several for a SUBSCRIBE) makes a
-+//!   record from overload alone unlikely, but not impossible.
-+//! - A NotFound caused by a PUT still in flight on another node counts as
-+//!   absence. The first window is [`BASE_WINDOW`] with jitter, 24 to 36 s, so
-+//!   an app that asks for a contract a moment before another node finishes
-+//!   PUTting it may wait that long. A PUT from this node clears the entry.
-+//! - The cache is per node, not per client: one local app's NotFound backs
-+//!   off every local app asking for the same key.
-+//! - A request answered locally emits no GET/SUBSCRIBE terminal telemetry
-+//!   event and no `record_op_result`: it never left the node, and counting it
-+//!   as a network outcome would skew the success and not-found rates. It is
-+//!   counted instead in the router snapshot's
-+//!   `not_found_backoff_suppressed_total`. Fleet not-found counts drop by
-+//!   the requests this suppresses.
-+//! - The rule that every attempt must be a NotFound can miss a repeating
-+//!   request for a missing key, for example when one attempt per search
-+//!   times
-```
-
-**File**: `crates/core/src/operations/put/op_ctx_task.rs` (modified, +8/-0)
-```diff
-@@ -78,6 +78,14 @@ pub(crate) async fn start_client_put(
-     // fails or silently succeeds. Mirrors the receive-side drop in
-     // node.rs added by PR #4299.
-     crate::operations::reject_if_contract_banned(&op_manager, contract.key().id())?;
-+    // A local PUT of the key ends any NotFound backoff for it (#6782): this
-+    // node's clients may ask for it again at once. This runs before the PUT
-+    // is known to succeed; if it then fails, the next request searches once
-+    // more and a conclusive NotFound records the key again.
-+    op_manager
-+        .ring
-+        .not_found_backoff()
-+        .clear(contract.key().id());
+@@ -651,8 +651,18 @@ if [ -n "$OSSL" ] \
+     check_eq "verify_manifest_signature: 65-byte signature fails closed" "1" \
+         "$(run_lib_status "RELEASE_PUBKEY_HEX='$KEY1_HEX'; verify_manifest_signature '$MANIFEST' '$SIG_LONG'")"
  
-     tracing::debug!(
-         tx = %client_tx,
+-    check_eq "verify_manifest_signature: missing signature fails closed" "1" \
+-        "$(run_lib_status "RELEASE_PUBKEY_HEX='$KEY1_HEX'; verify_manifest_signature '$MANIFEST' '$TEST_TMP/no-such.sig'")"
++    # A MISSING raw signature is not a bad one: with OpenSSL 3 and no
++    # ssh-keygen verifier it warns that nothing was verified and continues.
++    missing_sig_out=$(run_lib_output "RELEASE_PUBKEY_HEX='$KEY1_HEX'; ssh_keygen_supports_verify() { return 1; }; verify_manifest_signature '$MANIFEST' '$TEST_TMP/no-such.sig'; echo RC=\$?")
++    case "$missing_sig_out" in
++        *"was NOT verified"*"SHA256SUMS.txt.sig is not available"*"RC=0"*)
++            pass "verify_manifest_signature: OpenSSL 3 but no .sig and no ssh verifier warns loudly and continues" ;;
++        *) fail "verify_manifest_signature: OpenSSL 3 but no .sig and no ssh verifier warns loudly and continues" "output was: $missing_sig_out" ;;
++    esac
++    # A signature that is there but empty is still a bad one.
++    : > "$TEST_TMP/empty.sig"
++    check_eq "verify_manifest_signature: an empty .sig is fatal" "1" \
++        "$(run_lib_status "RELEASE_PUBKEY_HEX='$KEY1_HEX'; verify_manifest_signature '$MANIFEST' '$TEST_TMP/empty.sig'")"
+ 
+     check_eq "verify_manifest_signature: missing manifest fails closed" "1" \
+         "$(run_lib_status "RELEASE_PUBKEY_HEX='$KEY1_HEX'; verify_manifest_signature '$TEST_TMP/no-such.txt' '$SIG_GOOD'")"
+@@ -737,12 +747,12 @@ print(base64.b64encode(s(b"ssh-ed25519") + s(k)).decode())'
+         check_eq "verify_manifest_signature: control: the same key in the release namespace verifies" "0" \
+             "$(run_lib_status "find_openssl_v3() { return 1; }; RELEASE_PUBKEY_SSH_ED25519='$NSKEY_SSH'; verify_manifest_signature '$MANIFEST' '$SIG_GOOD' '$TEST_TMP/ns-right.sshsig'")"
+ 
+-        # Not fail-closed yet: a release that publishes no .sshsig (or a call
+-        # without one) warns and continues, as before; the installer then
+-        # relies on the SHA256 checks alone.
++        # Warn-only: a release that publishes no .sshsig (or a call without
++        # one) warns loudly and continues; the installer then relies on the
++        # SHA256 checks alone. It never refuses for lack of a verifier.
+         missing_out=$(run_lib_output "$NO_OSSL; verify_manifest_signature '$MANIFEST' '$SIG_GOOD' '$TEST_TMP/no-such.sshsig'; echo RC=\$?")
+         case "$missing_out" in
+-            *"SHA256SUMS.txt.sshsig is not published"*"RC=0"*)
++            *"was NOT verified"*"SHA256SUMS.txt.sshsig is not published"*"RC=0"*)
+                 pass "verify_manifest_signature: no OpenSSL 3, missing .sshsig warns and continues"
+                 ;;
+             *)
+@@ -752,6 +762,17 @@ print(base64.b64encode(s(b"ssh-ed25519") + s(k)).decode())'
+         check_eq "verify_manifest_signature: no OpenSSL 3, no .sshsig argument warns and continues" "0" \
+             "$(run_lib_status "$NO_OSSL; verify_manifest_signature '$MANIFEST' '$SIG_GOOD'")"
+ 
++        # OpenSSL 3 present but the raw .sig missing: the .sshsig is tried
++        # through ssh-keygen. A good one verifies; a bad one stays fatal.
++        HAS_OSSL="RELEASE_PUBKEY_HEX='$KEY1_HEX'; RELEASE_PUBKEY_SSH_ED25519='$KEY1_SSH'"
++        sshsig_fallback_out=$(run_lib_output "$HAS_OSSL; verify_manifest_signature '$MANIFEST' '$TEST_TMP/no-such.sig' '$SSHSIG_GOOD'; echo RC=\$?")
++        case "$sshsig_fallback_out" in
++            *"Verified SHA256SUMS.txt.sshsig"*"RC=0"*) pass "verify_manifest_signature: OpenSSL 3, no .sig, good .sshsig verifies through ssh-keygen" ;;
++            *) fail "verify_manifest_signature: OpenSSL 3, no .sig, good .sshsig verifies through ssh-keygen" "output was: $sshsig_fallback_out" ;;
++        esac
++        check_eq "verify_manifest_signature: OpenSSL 3, no .sig, bad .sshsig is fatal" "1" \
++            "$(run_lib_status "$HAS_OSSL; verify_manifest_signature '$MANIFEST' '$TEST_TMP/no-such.sig' '$TEST_TMP/ns-other.sshsig'")"
++
+         # OpenSSL 3 present: its verdict is final. A bad raw .sig must NOT fall
+         # back to a good .sshsig.
+         check_eq "verify_manifest_signature: OpenSSL 3 rejects bad .sig even with a good .sshsig" "1" \
+@@ -797,11 +818,11 @@ OLDSSH
+     NO_VERIFIER="PATH='$TEST_TMP/minpath'; find_openssl_v3() { return 1; }"
+     none_out=$(run_lib_output "$NO_VERIFIER; verify_manifest_signature '$MANIFEST' '$SIG_GOOD' '$TEST_TMP/no-such.sshsig'; echo RC=\$?")
+     case "$none_out" in
+-        *"Neither OpenSSL >= 3.0 nor ssh-keygen"*"RC=0"*)
+-            pass "verify_manifest_signature: no verifier available warns clearly and continues"
++        *"was NOT verified"*"Neither OpenSSL >= 3.0 nor ssh-keygen"*"brew install openssl@3"*"openssl3"*"EPEL"*"Amazon Linux 2023"*"OpenSSH >= 8.1"*"Debian 10"*"
 ```
 
-**File**: `crates/core/src/operations/subscribe/op_ctx_task.rs` (modified, +752/-0)
+---
+
+### Incident Patch 2: `825ee447` (2026-12-13)
+**Commit Message**: fix(test): stop a lib test installing the global DEBUG logger (#6828)
+
+**File**: `crates/core/src/config.rs` (modified, +190/-0)
 ```diff
-@@ -632,6 +632,31 @@ async fn drive_client_subscribe_inner(
-     // resolving, leaving this peer subscribed-but-bodyless. `None` for ordinary
-     // (non-directed) subscribes, which keep the greedy fetch.
-     let directed_holder = first_hop.clone();
-+    // Originator NotFound backoff and coalescing (#6782). Renewals and
-+    // directed subscribes are sent by a node that already knows the contract
-+    // exists, so they are neither gated nor recorded. The lease is held for
-+    // the rest of this function or until the outcome is known, whichever is
-+    // first, so a follower wakes only after this subscribe has recorded (or
-+    // cleared) its outcome, and does not wait out the post-subscribe
-+    // finalisation.
-+    let gated = !is_renewal && directed_holder.is_none();
-+    let mut flight_lease = if gated {
-+        match originator_gate(op_manager, instance_id).await {
-+            Ok(lease) => lease,
-+            Err(remaining) => {
-+                return Ok(DriverOutcome::Publish(Err(ErrorKind::OperationError {
-+                    cause: crate::operations::not_found_backoff::suppressed_cause(
-+                        &instance_id,
-+                        remaining,
-+                    )
-+                    .into(),
+@@ -9330,6 +9330,196 @@ pub(crate) fn event_log_test_args(dir: &std::path::Path, mode: OperationMode) ->
+ mod tests {
+     use httptest::{Expectation, Server, matchers::*, responders::*};
+ 
++    /// #6823: a global tracing subscriber writes to stdout or stderr directly,
++    /// which libtest's output capture does not intercept. Installed from a lib
++    /// test, it turns on DEBUG output for every test that runs after it in the
++    /// same process: one `set_logger(None, None, None)` in a #6721 simulation
++    /// test made `cargo test -p freenet --lib` write about 12 GB. CI's nextest
++    /// runs each test in its own process, so it never sees this. A test that
++    /// needs log output uses `test_utils::TestLogger`, which is scoped to the
++    /// test.
++    ///
++    /// Every way into a global install is checked: the two public entry points
++    /// (callable only from `src/bin/`), the tracer functions behind them
++    /// (callable only from those entry points in this file), and the
++    /// `set_global_default` calls inside the tracer. Definitions, comments and
++    /// string literals (this module's source-scrape tests name the functions)
++    /// do not count.
++    #[test]
++    fn global_logger_is_installed_only_by_binary_entry_points() {
++        use std::path::{Path, PathBuf};
++
++        fn walk(dir: &Path, out: &mut Vec<PathBuf>) {
++            for entry in std::fs::read_dir(dir).expect("read src dir") {
++                let path = entry.expect("dir entry").path();
++                if path.is_dir() {
++                    walk(&path, out);
++                } else if path.extension().is_some_and(|e| e == "rs") {
++                    out.push(path);
 +                }
-+                .into())));
 +            }
 +        }
-+    } else {
-+        None
-+    };
-     let initial = prepare_initial_request(
-         op_manager,
-         client_tx,
-@@ -745,6 +770,9 @@ async fn drive_client_subscribe_inner(
-         crate::operations::route_attempt::AttemptOrigin::Originator,
-     );
- 
-+    // Whether every attempt of this search was answered NotFound (#6782).
-+    let mut absence = crate::operations::not_found_backoff::AbsenceEvidence::default();
 +
-     loop {
-         // For renewals, clamp this attempt's wait to the budget remaining until
-         // the task deadline (capped at `RENEWAL_PER_ATTEMPT_TIMEOUT`). When the
-@@ -835,6 +863,12 @@ async fn drive_client_subscribe_inner(
-         // time rather than wall-clock — matches the rest of
-         // `crates/core/`'s timing primitives.
-         let request_sent_at = tokio::time::Instant::now();
-+        // Every SUBSCRIBE attempt goes straight to `current_target_addr`, a
-+        // remote peer (a node with none ends at `NoHostingPeers` before this
-+        // loop), so each one counts as absence evidence. GET differs: its
-+        // loopback relay may answer without forwarding (`GetRetryDriver::
-+        // on_attempt_hop`).
-+        absence.attempt_sent();
-         let round_trip = tokio::time::timeout(
-             attempt_timeout,
-             ctx.send_to_and_await(current_target_addr, NetMessage::from(request)),
-@@ -918,6 +952,15 @@ async fn drive_client_subscribe_inner(
-                         continue;
-                     }
-                     None => {
-+                        if gated {
-+                            // Inconclusive by construction (this attempt got
-+                            // no NotFound); counted as such.
-+                            crate::operations::not_found_backoff::record_if_conclusive(
-+                                op_manager,
-+                                instance_id,
-+                                &absence,
-+                            );
++        /// The source with comments removed and string and char literal
++        /// contents blanked, keeping line breaks so line numbers still match.
++        fn code_only(src: &str) -> String {
++            let c: Vec<char> = src.chars().collect();
++            let mut out = String::with_capacity(src.len());
++            let mut i = 0;
++            while i < c.len() {
++                let ch = c[i];
++                let next = c.get(i + 1).copied();
++                if ch == '/' && next == Some('/') {
++                    while i < c.len() && c[i] != '\n' {
++                        i += 1;
++                    }
++                } else if ch == '/' && next == Some('*') {
++                    // Rust block comments nest.
++                    i += 2;
++                    let mut depth = 1;
++                    while i < c.len() && depth > 0 {
++                        if c[i] == '/' && c.get(i + 1) == Some(&'*') {
++                            depth += 1;
++                            i += 2;
++                        } else if c[i] == '*' && c.get(i + 1) == Some(&'/') {
++                            depth -= 1;
++                            i += 2;
++                        } else {
++                            if c[i] == '\n' {
++                                out.push('\n');
++                            }
++                            i += 1;
 +                        }
-                         return Ok(DriverOutcome::Publish(Err(ErrorKind::OperationError {
-                             cause: format!(
-                                 "subscribe to {instance_id} failed after {} rounds (last peer error: {err})",
-@@ -993,6 +1036,15 @@ async fn drive_client_subscribe_inner(
-                         continue;
-                     }
-                     None => {
-+                        if gated {
-+                            // Inconclusive by construction (this attempt got
-+                            // no NotFound); counted as such.
-+                            crate::operations::not_found_backoff::record_if_conclusive(
-+                                op_manager,
-+                                instance_id,
-+                                &absence,
-+                            );
++                    }
++                } else if ch == 'r' && matches!(next, Some('"') | Some('#')) {
++                    let mut j = i + 1;
++                    let mut hashes = 0;
++                    while c.get(j) == Some(&'#') {
++                        hashes += 1;
++                        j += 1;
++                    }
++                    if c.get(j) != Some(&'"') {
++                        out.push(ch);
++                        i += 1;
++                        continue;
++                    }
++                    i = j + 1;
++                    out.push('"');
++                    while i < c.len() {
++                        if c[i] == '"' && (1..=hashes).all(|k| c.get(i + k) == Some(&'#')) {
++                            i += 1 + hashes;
++                            break;
 +                        }
-                         // #3445: emit a terminal telemetry event so a
-                         // timed-out client subscribe is no longer invisible
-                         // on the dashboard. Keyed on `client_tx` (the same
-@@ -1073,6 +1125,10 @@ async fn drive_client_subscribe_inner(
-                         .await;
-                 }
-                 op_manager.ring.routing_finished(route_event);
-+                // The contract exists: end any NotFound backoff for it, and
-+                // release waiting SUBSCRIBEs before the finalisation below.
-+                op_manager.ring.not_found_backoff().clear(&instance_id);
-+                drop(flight_lease.take());
-                 // Run originator-side finalization. This is the single
-                 // place that owns the post-Subscribed side effects:
-                 //
++                        if c[i] == '\n' {
++                            out.push('\n');
++                        }
++                        i += 1;
++                    }
++                    out.push('"');
++                } else if ch == '"' {
++                    i += 1;
++                    out.push('"');
++                    while i < c.len() && c[i] != '"' {
++                        if c[i] == '\\' {
++                            // Skip the escaped character, but keep a line
++                            // break (a `\` line continuation) so line
++                            // numbers stay right.
++                            i += 1;
++                        }
++                        if c.get(i) == Some(&'\n') {
++                            out.push('\n');
++                        }
++                        i += 1;
++                    }
++                    i += 1;
++                    out.push('"');
++                } else if ch == '\'' && next == Some('\\') {
++                    // An escaped char literal such as '\'' or '\n': sk
 ```
 
-**File**: `crates/core/src/ring.rs` (modified, +18/-0)
+**File**: `crates/core/src/node/testing_impl.rs` (modified, +0/-1)
 ```diff
-@@ -512,6 +512,10 @@ pub(crate) struct Ring {
-     /// started, peer-back, not-back, and client-visible successes after a wait.
-     /// Kept per-node on `Ring` so simulations and parallel tests stay isolated.
-     get_lost_route_wait_metrics: crate::operations::get::op_ctx_task::GetLostRouteWaitMetrics,
-+    /// Per-node memory of keys the network just reported NotFound, so this
-+    /// node's own clients cannot re-walk the network for them in a loop
-+    /// (#6782). Per-node on `Ring` for the same reason as the metrics above.
-+    not_found_backoff: crate::operations::not_found_backoff::NotFoundBackoff,
-     /// Shutdown signal for the long-lived background tasks spawned in
-     /// [`Ring::new`]. Triggered once on node teardown (via
-     /// [`Ring::trigger_shutdown`], fired from `ShutdownTeardown::drop`).
-@@ -987,6 +991,7 @@ impl Ring {
-             ),
-             get_lost_route_wait_metrics:
-                 crate::operations::get::op_ctx_task::GetLostRouteWaitMetrics::default(),
-+            not_found_backoff: crate::operations::not_found_backoff::NotFoundBackoff::default(),
-             shutdown,
-         };
- 
-@@ -1184,6 +1189,14 @@ impl Ring {
-         &self.get_lost_route_wait_metrics
-     }
- 
-+    /// Per-node NotFound backoff for originator GET/SUBSCRIBE (#6782).
-+    #[inline]
-+    pub(crate) fn not_found_backoff(
-+        &self,
-+    ) -> &crate::operations::not_found_backoff::NotFoundBackoff {
-+        &self.not_found_backoff
-+    }
-+
-     /// Signal the long-lived background tasks (spawned in [`Ring::new`]) to
-     /// shut down. Idempotent and thread-safe — calling it more than once, or
-     /// from multiple threads, is a no-op after the first call.
-@@ -2513,6 +2526,7 @@ impl Ring {
-                 ring.get_lost_route_wait_metrics()
-                     .snapshot()
-                     .fill_router_snapshot(&mut snapshot);
-+                ring.not_found_backoff().fill_router_snapshot(&mut snapshot);
-             }
- 
-             // Packet loss on this node's links (`link_quality`).
-@@ -3028,6 +3042,10 @@ impl Ring {
-                 get_lost_route_wait_peer_back_total = ?snapshot.get_lost_route_wait_peer_back_total,
-                 get_lost_route_wait_not_back_total = ?snapshot.get_lost_route_wait_not_back_total,
-                 get_lost_route_wait_success_total = ?snapshot.get_lost_route_wait_success_total,
-+                not_found_backoff_suppressed_total =
-+                    ?snapshot.not_found_backoff_suppressed_total,
-+                not_found_backoff_inconclusive_total =
-+                    ?snapshot.not_found_backoff_inconclusive_total,
-                 "router_snapshot"
-             );
- 
-```
-
-**File**: `crates/core/src/router.rs` (modified, +15/-0)
-```diff
-@@ -1635,6 +1635,19 @@ pub(crate) struct RouterSnapshotInfo {
-     /// Appended last with `serde(default)`.
-     #[serde(default)]
-     pub get_lost_route_wait_success_total: Option<u64>,
-+    /// Originator GET/SUBSCRIBE requests answered NotFound locally because
-+    /// the network reported the key NotFound within the backoff window
-+    /// (#6782, `operations::not_found_backoff`). Counted where that decision
-+    /// is made. Appended last with `serde(default)`.
-+    #[serde(default)]
-+    pub not_found_backoff_suppressed_total: Option<u64>,
-+    /// Exhausted originator GET/SUBSCRIBE searches covered by the backoff
-+    /// that recorded nothing because not every attempt was a NotFound from a
-+    /// remote peer (#6782). Shows a repeated request for a missing key that
-+    /// the strict rule does not catch. Counted where that decision is made.
-+    /// Appended last with `serde(default)`.
-+    #[serde(default)]
-+    pub not_found_backoff_inconclusive_total: Option<u64>,
- }
- 
- /// Plain-data lognormality check for one hierarchical log stage (#4485).
-@@ -4579,6 +4592,8 @@ impl Router {
-             get_lost_route_wait_peer_back_total: None,
-             get_lost_route_wait_not_back_total: None,
-             get_lost_route_wait_success_total: None,
-+            not_found_backoff_suppressed_total: None,
-+            not_found_backoff_inconclusive_total: None,
-         }
-     }
- 
-```
-
-**File**: `crates/core/src/tracing/aof.rs` (modified, +19/-16)
-```diff
-@@ -2027,9 +2027,9 @@ mod tests {
- 
-         let tx = Transaction::new::<GetMsg>();
-         let router = Router::new(&[]);
--        // Set the field immediately preceding the 22 appended Option fields to
-+        // Set the field immediately preceding the 24 appended Option fields to
-         // `Some(1)` so the trailing-bytes assertion pins exact tail placement
--        // (not just 22 zeroes absorbed by earlier None fields).
-+        // (not just 24 zeroes absorbed by earlier None fields).
-         let record = || {
-             let mut snap = router.snapshot();
-             snap.ghost_ring_entries_removed_by_sweep_total = Some(1);
-@@ -2044,29 +2044,29 @@ mod tests {
-         let good = record();
-         let (good_header, good_bytes) = LogFile::encode_log(&good)?;
- 
--        // Old layout == the new record minus its 22 trailing `None` option tags.
-+        // Old layout == the new record minus its 24 trailing `None` option tags.
-         let (mut old_header, mut old_bytes) = LogFile::encode_log(&record())?;
-         assert!(
--            old_bytes.ends_with(&[0u8; 22]),
--            "the 22 trailing Option fields must encode as 22 trailing zero tag bytes"
-+            old_bytes.ends_with(&[0u8; 24]),
-+            "the 24 trailing Option fields must encode as 24 trailing zero tag bytes"
-         );
--        // The byte immediately before the 22 trailing None tags is the last
-+        // The byte immediately before the 24 trailing None tags is the last
-         // byte of `ghost_ring_entries_removed_by_sweep_total = Some(1)` (little-
-         // endian u64: `[1, 0, 0, 0, 0, 0, 0, 0]` preceded by tag `1`), so the
--        // 9-byte span right before the 22 trailing zeroes starts with `[1, 1]`.
--        let pre_tail_start = old_bytes.len() - 22 - 9;
-+        // 9-byte span right before the 24 trailing zeroes starts with `[1, 1]`.
-+        let pre_tail_start = old_bytes.len() - 24 - 9;
-         assert_eq!(
-             &old_bytes[pre_tail_start..pre_tail_start + 2],
-             &[1u8, 1u8],
--            "the 22 trailing None tags must sit immediately after ghost_ring_entries_removed_by_sweep_total"
-+            "the 24 trailing None tags must sit immediately after ghost_ring_entries_removed_by_sweep_total"
-         );
--        old_bytes.truncate(old_bytes.len() - 22);
-+        old_bytes.truncate(old_bytes.len() - 24);
-         DefaultEndian::write_u32(&mut old_header, old_bytes.len() as u32);
- 
-         // Also verify strict tail placement after the immediately-prior field
-         // (`ghost_ring_entries_same_key_relocated_total = Some(1)`), modeling a
-         // record written by `origin/main` before the 4 GET lost-route wait
--        // fields were appended (#6722).
-+        // fields were appended (#6723).
-         let (mut prev_header, mut prev_bytes) = {
-             let mut snap = router.snapshot();
-             snap.ghost_ring_entries_same_key_relocated_total = Some(1);
-@@ -2077,17 +2077,20 @@ mod tests {
-                 kind: EventKind::RouterSnapshot(Box::new(snap)),
-             })?
-         };
-+        // 6 trailing tags: the 4 GET lost-route wait fields plus
-+        // `not_found_backoff_suppressed_total` and
-+        // `not_found_backoff_inconclusive_total` (#6782), all appended after it.
-         assert!(
--            prev_bytes.ends_with(&[0u8; 4]),
--            "the 4 appended GET lost-route wait Option fields must encode as 4 trailing zero tag bytes"
-+            prev_bytes.ends_with(&[0u8; 6]),
-+            "the 6 appended Option fields must encode as 6 trailing zero tag bytes"
-         );
--        let prev_anchor_start = prev_bytes.len() - 4 - 9;
-+        let prev_anchor_start = prev_bytes.len() - 6 - 9;
-         assert_eq!(
-             &prev_bytes[prev_anchor_start..prev_anchor_start + 2],
-             &[1u8, 1u8],
--            "the 4 trailing None tags must sit immediately after ghost_ring_entries_same_key_relocated_total"
-+            "the 6 trailing None tags must sit immediately after ghost_ring_entries_same_key_relocated_total"
-         );
--        prev_bytes.truncate(prev_bytes.len() - 4);
-+        prev_bytes.truncate(prev_bytes.len() - 6);
-         DefaultEndian::write_u32(&mut prev_header, prev_bytes.len() as u32);
- 
-         // Also verify forward/downgrade compatibility end-to-end through
+@@ -11313,7 +11313,6 @@ mod tests {
+         const STATE_BYTES: usize = 3 << 20;
+         const CAP_BYTES_PER_SEC: usize = 48 * 1024;
+         let network = "large-get-relay-pipe-6606";
+-        crate::config::set_logger(None, None, None);
+         let rt = tokio::runtime::Builder::new_current_thread()
+             .enable_all()
+             .build()
 ```
 
 ---
 
-### Incident Patch 2: `5d81c5c7` (2026-12-11)
-**Commit Message**: fix: give freenet local its own config.toml so it cannot move the service (#6797)
+### Incident Patch 3: `c5f6a27a` (2026-12-12)
+**Commit Message**: fix: verify release signatures with ssh-keygen when OpenSSL 3 is unavailable (#6826)
 
-**File**: `crates/core/src/bin/commands/open_link.rs` (modified, +71/-4)
+**File**: `.github/workflows/ci.yml` (modified, +1/-1)
 ```diff
-@@ -318,6 +318,14 @@ fn default_config_dir() -> Option<PathBuf> {
-     }
+@@ -482,7 +482,7 @@ jobs:
+       # clean when they landed but were not actually in this list, so nothing
+       # held them to it. `-x` because the two test scripts `source` the canary.
+       - name: Lint install/uninstall scripts (shellcheck)
+-        run: shellcheck -x scripts/check-x86-64-baseline.sh scripts/check-x86-64-baseline_test.sh scripts/check-no-testing-feature.sh scripts/check-no-testing-feature_test.sh scripts/rustsec-watch_test.sh scripts/install.sh scripts/uninstall.sh scripts/test-install-sh.sh scripts/test-uninstall-sh.sh scripts/macos-url-scheme-e2e.sh scripts/auto-update-canary.sh scripts/auto-update-canary_test.sh scripts/auto-update-canary_lifecycle_test.sh scripts/release_wait_for_binaries_test.sh scripts/release_canary_wiring_test.sh scripts/rule_lint_shell_assertion_counter_test.sh scripts/release.sh scripts/pr-backlog-sweep.sh scripts/pr-backlog-sweep_test.sh scripts/release-rollback.sh scripts/release_rollback_test.sh scripts/resolve_release_mode.sh scripts/release_dry_run_test.sh nix/freenet-node.sh scripts/nix-node-wrapper_test.sh scripts/wan-bench-classify.sh scripts/wan-bench-classify_test.sh scripts/cache_warm_parity_test.sh scripts/simulation_schedule_test.sh scripts/check_quic_data_ramp_t0.sh scripts/check_quic_data_ramp_t0_test.sh scripts/check_release_preflight.sh scripts/check_release_preflight_test.sh scripts/apply_version_bump.sh scripts/release_lib.sh scripts/resolve_release_ship.sh scripts/resolve_release_ship_test.sh scripts/wait_for_release_ci.sh scripts/wait_for_release_ci_test.sh scripts/release_sync.sh scripts/release_sync_test.sh scripts/verify_release_checkout.sh scripts/release_mergequeue_test.sh scripts/release_publish_steps_test.sh scripts/check_crate_size.sh scripts/check_crate_size_test.sh scripts/gateway_joins_below_floor.sh scripts/gateway_joins_below_floor_test.sh scripts/gateway-auto-update.sh scripts/release-agent/gateway-auto-update_test.sh scripts/release-agent/verify-version-decision.sh scripts/release-agent/verify-version-decision_test.sh docker/freenet-gateway/freenet-gateway-startup.sh docker/freenet-gateway/generate-keypair.sh docker/freenet-gateway/generate-keypair_test.sh docker/freenet-gateway/gateway-docker_test.sh
++        run: shellcheck -x scripts/check-x86-64-baseline.sh scripts/check-x86-64-baseline_test.sh scripts/check-no-testing-feature.sh scripts/check-no-testing-feature_test.sh scripts/rustsec-watch_test.sh scripts/install.sh scripts/release-sshsig-sign.sh scripts/uninstall.sh scripts/test-install-sh.sh scripts/test-uninstall-sh.sh scripts/macos-url-scheme-e2e.sh scripts/auto-update-canary.sh scripts/auto-update-canary_test.sh scripts/auto-update-canary_lifecycle_test.sh scripts/release_wait_for_binaries_test.sh scripts/release_canary_wiring_test.sh scripts/rule_lint_shell_assertion_counter_test.sh scripts/release.sh scripts/pr-backlog-sweep.sh scripts/pr-backlog-sweep_test.sh scripts/release-rollback.sh scripts/release_rollback_test.sh scripts/resolve_release_mode.sh scripts/release_dry_run_test.sh nix/freenet-node.sh scripts/nix-node-wrapper_test.sh scripts/wan-bench-classify.sh scripts/wan-bench-classify_test.sh scripts/cache_warm_parity_test.sh scripts/simulation_schedule_test.sh scripts/check_quic_data_ramp_t0.sh scripts/check_quic_data_ramp_t0_test.sh scripts/check_release_preflight.sh scripts/check_release_preflight_test.sh scripts/apply_version_bump.sh scripts/release_lib.sh scripts/resolve_release_ship.sh scripts/resolve_release_ship_test.sh scripts/wait_for_release_ci.sh scripts/wait_for_release_ci_test.sh scripts/release_sync.sh scripts/release_sync_test.sh scripts/verify_release_checkout.sh scripts/release_mergequeue_test.sh scripts/release_publish_steps_test.sh scripts/check_crate_size.sh scripts/check_crate_size_test.sh scripts/gateway_joins_below_floor.sh scripts/gateway_joins_below_floor_test.sh scripts/gateway-auto-update.sh scripts/release-agent/gateway-auto-update_test.sh scripts/release-agent/verify-version-decision.sh scripts/release-agent/verify-version-decision_test.sh docker/freenet-gateway/freenet-gateway-startup.sh docker/freenet-gateway/generate-keypair.sh docker/freenet-gateway/generate-keypair_test.sh docker/freenet-gateway/gateway-docker_test.sh
+       # The PR-backlog sweep reports stalled PRs (see
+       # .github/workflows/pr-backlog-sweep.yml). Its self-test drives the ABORT
+       # paths -- failed query, empty listing the REST probe contradicts,
+```
+
+**File**: `.github/workflows/cross-compile.yml` (modified, +58/-2)
+```diff
+@@ -918,6 +918,32 @@ jobs:
+             exit 1
+           fi
+ 
++      # The same Ed25519 release key as the `.sig` above, as an OpenSSH SSHSIG
++      # signature (namespace "freenet-release"). scripts/install.sh verifies it
++      # with `ssh-keygen -Y verify` where OpenSSL >= 3.0 is unavailable (stock
++      # macOS, Linux distributions still on OpenSSL 1.1.1). The `.sig` and its step
++      # are unchanged.
++      # ssh-keygen cannot load the PKCS#8 PEM secret, so the script converts it
++      # to an OpenSSH key in a 0700 temp dir, signs, deletes it, and verifies the
++      # result against the release public key pinned in install.sh.
++      # What the key signs here is the SSHSIG structure ("SSHSIG" magic,
++      # namespace, and the SHA-512 of SHA256SUMS.txt), never attacker-chosen text.
++      - name: Sign SHA256SUMS.txt (OpenSSH signature for install.sh)
++        env:
++          FREENET_RELEASE_SIGNING_KEY: ${{ secrets.FREENET_RELEASE_SIGNING_KEY }}
++        run: |
++          set -euo pipefail
++          if [ -z "${FREENET_RELEASE_SIGNING_KEY:-}" ]; then
++            echo "::error::FREENET_RELEASE_SIGNING_KEY is not set."
++            exit 1
++          fi
++          PUBKEY_HEX="$(sed -n 's/^RELEASE_PUBKEY_HEX="\([0-9a-f]\{64\}\)"$/\1/p' _src/scripts/install.sh)"
++          KEY_FILE="$(mktemp)"
++          chmod 600 "$KEY_FILE"
++          trap 'shred -u "$KEY_FILE" 2>/dev/null || rm -f "$KEY_FILE"' EXIT
++          printf '%s\n' "$FREENET_RELEASE_SIGNING_KEY" > "$KEY_FILE"
++          bash _src/scripts/release-sshsig-sign.sh "$KEY_FILE" SHA256SUMS.txt SHA256SUMS.txt.sshsig "$PUBKEY_HEX"
++
+       # #6564. The hybrid signature set the updater requires: Ed25519 (the same
+       # release key as above, over the framed message) and ML-DSA-87 (from
+       # FREENET_RELEASE_PQ_SIGNING_SEED). The PEM never
+@@ -979,6 +1005,7 @@ jobs:
+             *.dmg
+             SHA256SUMS.txt
+             SHA256SUMS.txt.sig
++            SHA256SUMS.txt.sshsig
+           if-no-files-found: ignore
+           retention-days: 14
+           # A "Re-run failed jobs" attempt fails here again; replace the
+@@ -1021,6 +1048,12 @@ jobs:
+             exit 1
+           fi
+           ASSETS="$ASSETS SHA256SUMS.txt.sigset"
++          # install.sh needs it where OpenSSL >= 3.0 is unavailable.
++          if [ ! -s SHA256SUMS.txt.sshsig ]; then
++            echo "::error::SHA256SUMS.txt.sshsig is missing or empty; refusing to upload."
++            exit 1
++          fi
++          ASSETS="$ASSETS SHA256SUMS.txt.sshsig"
+ 
+           # Upload all available archives and checksums to the release
+           gh release upload "$TAG_NAME" $ASSETS \
+@@ -1050,6 +1083,13 @@ jobs:
+           # here. The 0.2.172 cut failed at this step with exit 126.
+           chmod +x "$BIN_DIR/freenet"
+           "$BIN_DIR/freenet" verify-release "$DRAFT_DIR" --expect release
++          # The OpenSSH signature install.sh uses where OpenSSL 3 is missing,
++          # checked through install.sh's own verifier on the ssh-keygen path,
++          # as served by the draft.
++          [ -s "$DRAFT_DIR/SHA256SUMS.txt.sshsig" ] \
++            || { echo "::error::the draft serves no SHA256SUMS.txt.sshsig"; exit 1; }
++          FREENET_INSTALL_SH_LIB=1 sh -c '. _src/scripts/install.sh; find_openssl_v3() { return 1; }; verify_manifest_signature "$1" /dev/null "$2"' \
++            _ "$DRAFT_DIR/SHA256SUMS.txt" "$DRAFT_DIR/SHA256SUMS.txt.sshsig"
+ 
+       # #6564. The fleet updates FROM the previous release, so ITS verifier
+       # decides whether nodes can install this one. This is the gate against a
+@@ -1483,13 +1523,13 @@ jobs:
+           set -euo pipefail
+           TAG_NAME="${GITHUB_REF#refs/tags/}"
+           NAMES="$(gh release view "$TAG_NAME" --repo ${{ github.repository }} --json assets --jq '.assets[].name')"
+-          for want in SHA256SUMS.txt SHA256SUMS.txt.sigset SHA256SUMS.txt.sig; do
++          for want in SHA256SUMS.txt SHA256SUMS.txt.sigset SHA256SUMS.txt.sig SHA256SUMS.txt.sshsig; do
+             if [[ $'\n'"$NAMES"$'\n' != *$'\n'"$want"$'\n'* ]]; then
+               echo "::error::published release $TAG_NAME does not list $want; nodes since #6564 cannot install it."
+               exit 1
+             fi
+           done
+-          echo "OK: $TAG_NAME lists SHA256SUMS.txt, .sigset and .sig."
++          echo "OK: $TAG_NAME lists SHA256SUMS.txt, .sigset, .sig and .sshsig."
+ 
+       # Exit 75 (EX_TEMPFAIL, EXIT_UNVERIFIED_ENVIRONMENTAL in the canary) means
+       # the run was environmental -- the previous release's binary could not
+@@ -1727,6 +1767,22 @@ jobs:
+           "$SIGN" show --keyset "$KEYS/release-keyset.bin" > "$OUT/release-keyset.txt"
+           echo "✅ Hybrid signing secrets match the committed release key set."
+ 
++      - name: OpenSSH signature round-trip with the release signing key
++        env:
++          FREENET_RELEASE_SIGNING_KEY: ${{ secrets.FREENET_RELEASE_SIGNING_KEY }}
++        run: |
++          set -euo pipefail
++          PUBKEY_HEX="$(sed 
+```
+
+**File**: `AGENTS.md` (modified, +6/-2)
+```diff
+@@ -286,7 +286,7 @@ cascade to fire automatically.
+ 
+ ## Release artifact signing (`FREENET_RELEASE_SIGNING_KEY`, `FREENET_RELEASE_PQ_SIGNING_SEED`)
+ 
+-`cross-compile.yml` publishes two signatures over the release `SHA256SUMS.txt`:
++`cross-compile.yml` publishes three signatures over the release `SHA256SUMS.txt`:
+ 
+ - `SHA256SUMS.txt.sigset` (#6564): a signature set that must verify under ONE
+   key set baked into the binary for BOTH Ed25519 and ML-DSA-87
+@@ -299,6 +299,10 @@ cascade to fire automatically.
+   (`recovery-keyset.bin`) comes from a separate offline seed Ian holds and is
+   used only if the release key material is lost (`docs/RELEASING.md`,
+   "Recovery signing" and "Rotation after a loss").
++- `SHA256SUMS.txt.sshsig`: the same Ed25519 key's OpenSSH SSHSIG signature
++  (namespace `freenet-release`, `scripts/release-sshsig-sign.sh`), which
++  `scripts/install.sh` verifies with `ssh-keygen -Y verify` when OpenSSL >= 3.0
++  is unavailable.
+ - `SHA256SUMS.txt.sig`: the raw Ed25519 signature, for nodes older than #6564,
+   `scripts/install.sh`, `scripts/install.ps1`, `scripts/gateway-auto-update.sh`,
+   the Docker builds, and `.github/workflows/install-e2e.yml`. Keep it published
+@@ -324,7 +328,7 @@ key: the baked-in `FREENET_RELEASE_PUBKEY`, the Ed25519 entry of
+ `release-keyset.bin` (re-derive it, then re-sign `release-keys/fixture/release`
+ through the `verify-signing-key` job), `docker/freenet-node/release-signing-key.der` (also read by `.github/workflows/install-e2e.yml`),
+ `docker/freenet-gateway/release-signing-key.der`, `RELEASE_PUBKEY_HEX` in
+-`scripts/gateway-auto-update.sh`, `RELEASE_PUBKEY_HEX` in `scripts/install.sh`,
++`scripts/gateway-auto-update.sh`, `RELEASE_PUBKEY_HEX` and `RELEASE_PUBKEY_SSH_ED25519` in `scripts/install.sh`,
+ `$releasePubkeyHex` in `scripts/install.ps1`, and `EXPECTED_PUBKEY_HEX` in
+ `.github/workflows/cross-compile.yml` (plus syncing the mirrored copies of
+ `install.sh` and `install.ps1` in `freenet/web` under `hugo-site/static/`).
+```
+
+**File**: `docs/RELEASING.md` (modified, +16/-7)
+```diff
+@@ -106,7 +106,7 @@ published.
+ | `MATRIX_ACCESS_TOKEN` | release-announce.yml | Matrix job warns + skips. |
+ | `RELEASE_AGENT_HMAC_NOVA` | gateway-update.yml, release-announce.yml | nova update + River announce fail (HTTP 401). |
+ | `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID` | cross-compile.yml `build-x86_64-windows` (Authenticode signing) | **Does NOT degrade gracefully — this one fails the release.** See "Windows code signing" below. |
+-| `FREENET_RELEASE_SIGNING_KEY` | cross-compile.yml (`Sign SHA256SUMS.txt`) | **Fails the release** in `attach-to-release`, while it is still a draft. Clients (`REQUIRE_RELEASE_SIGNATURE = true`), Docker image builds, and gateway rollouts require a verified manifest signature and refuse an unsigned or mis-signed release. `scripts/install.sh` requires a 64-byte `SHA256SUMS.txt.sig` and verifies it with OpenSSL >= 3.0 (warning when OpenSSL >= 3.0 is unavailable, such as stock macOS LibreSSL); `scripts/install.ps1` requires a 64-byte `SHA256SUMS.txt.sig`, verifies it when OpenSSL >= 3.0 is on `PATH`, and verifies Windows Authenticode signatures. PEM-encoded ed25519 private key. Its public half has eight in-repo copies that must all change on rotation: `update.rs` `FREENET_RELEASE_PUBKEY` (the node's updater), the Ed25519 entry of `crates/core/src/bin/commands/update/release-keys/release-keyset.bin` (re-derive it and re-sign `release-keys/fixture/release` through the `verify-signing-key` job; see "Hybrid release signing" below), `docker/freenet-node/release-signing-key.der` (image builds and `.github/workflows/install-e2e.yml`) and `docker/freenet-gateway/release-signing-key.der` (image builds), `RELEASE_PUBKEY_HEX` in `scripts/gateway-auto-update.sh` (gateway rollouts), `RELEASE_PUBKEY_HEX` in `scripts/install.sh` (Unix installer), `$releasePubkeyHex` in `scripts/install.ps1` (Windows installer), and `EXPECTED_PUBKEY_HEX` in `.github/workflows/cross-compile.yml` (dry-run verification); also sync the mirrored copies of `install.sh` and `install.ps1` in `freenet/web` (`hugo-site/static/`). Tests fail if the in-repo copies drift. |
++| `FREENET_RELEASE_SIGNING_KEY` | cross-compile.yml (`Sign SHA256SUMS.txt`) | **Fails the release** in `attach-to-release`, while it is still a draft. Clients (`REQUIRE_RELEASE_SIGNATURE = true`), Docker image builds, and gateway rollouts require a verified manifest signature and refuse an unsigned or mis-signed release. `scripts/install.sh` verifies the 64-byte `SHA256SUMS.txt.sig` with OpenSSL >= 3.0; where OpenSSL >= 3.0 is unavailable (stock macOS LibreSSL, OpenSSL 1.1.1 distributions) it verifies `SHA256SUMS.txt.sshsig`, the same key's OpenSSH signature made by `scripts/release-sshsig-sign.sh`, with `ssh-keygen -Y verify` (OpenSSH >= 8.1); with neither verifier it warns and continues with the SHA256 checks; `scripts/install.ps1` requires a 64-byte `SHA256SUMS.txt.sig`, verifies it when OpenSSL >= 3.0 is on `PATH`, and verifies Windows Authenticode signatures. PEM-encoded ed25519 private key. Its public half has eight in-repo copies that must all change on rotation: `update.rs` `FREENET_RELEASE_PUBKEY` (the node's updater), the Ed25519 entry of `crates/core/src/bin/commands/update/release-keys/release-keyset.bin` (re-derive it and re-sign `release-keys/fixture/release` through the `verify-signing-key` job; see "Hybrid release signing" below), `docker/freenet-node/release-signing-key.der` (image builds and `.github/workflows/install-e2e.yml`) and `docker/freenet-gateway/release-signing-key.der` (image builds), `RELEASE_PUBKEY_HEX` in `scripts/gateway-auto-update.sh` (gateway rollouts), `RELEASE_PUBKEY_HEX` and its OpenSSH form `RELEASE_PUBKEY_SSH_ED25519` in `scripts/install.sh` (Unix installer), `$releasePubkeyHex` in `scripts/install.ps1` (Windows installer), and `EXPECTED_PUBKEY_HEX` in `.github/workflows/cross-compile.yml` (dry-run verification); also sync the mirrored copies of `install.sh` and `install.ps1` in `freenet/web` (`hugo-site/static/`). Tests fail if the in-repo copies drift. |
+ 
+ To validate `FREENET_RELEASE_SIGNING_KEY` without cutting a release, run the
+ `Build and Cross-Compile` workflow via `workflow_dispatch`: its
+@@ -221,8 +221,10 @@ check cannot fetch its verifier and every later release fails at "Verify the
+ draft's signature set with the previous release's binary". Fix it by
+ re-uploading that tarball (the exact bytes its `SHA256SUMS.txt` names), or by
+ turning the release back into a draft, which removes it from the check.
+-All of that runs before the crates.io publish. Gate B asserts the published
+-release lists `SHA256SUMS.txt`, `.sigset` and `.sig`.
++All of that runs before the crates.io publish, including a check of the
++served `SHA256SUMS.txt.sshsig` with `ssh-keygen -Y verify` through install.sh's
++own verifier. The Gate B step "Published release lists the hybrid signature set" asserts the
++published release lists `SHA256SUMS.txt`, `.sigset`, `.sig` and `.sshsig`.
+ 
+ A release without `.sigset` 
+```
+
+**File**: `scripts/install.sh` (modified, +110/-20)
+```diff
+@@ -41,6 +41,17 @@ set -eu
+ # Assigned unconditionally, never from the environment.
+ RELEASE_PUBKEY_HEX="eb2986604e34a3f985279a7e70852f3764d3347fe82074d92b1e4bc6336f8664"
+ 
++# The same Ed25519 public key in OpenSSH form (the base64 of the
++# "ssh-ed25519" wire blob), used to check SHA256SUMS.txt.sshsig with
++# `ssh-keygen -Y verify` when OpenSSL >= 3.0 is unavailable. It MUST encode the
++# same 32 bytes as RELEASE_PUBKEY_HEX; scripts/test-install-sh.sh decodes it
++# and fails if they drift. The namespace and principal must match
++# scripts/release-sshsig-sign.sh. Assigned unconditionally, never from the
++# environment.
++RELEASE_PUBKEY_SSH_ED25519="AAAAC3NzaC1lZDI1NTE5AAAAIOsphmBONKP5hSeafnCFLzdk0zR/6CB02SseS8Yzb4Zk"
++RELEASE_SSHSIG_NAMESPACE="freenet-release"
++RELEASE_SSHSIG_PRINCIPAL="freenet-release"
++
+ # Colors for output (if terminal supports it)
+ if [ -t 1 ]; then
+     RED='\033[0;31m'
+@@ -337,6 +348,12 @@ find_openssl_v3() {
+         printf '%s\n' "openssl"
+         return 0
+     fi
++    # RHEL/Rocky/Alma 8 provide OpenSSL 3 as the `openssl3` package (EPEL),
++    # whose binary is `openssl3`, beside a 1.1.1 `openssl`.
++    if has_cmd openssl3 && is_openssl_v3 openssl3; then
++        printf '%s\n' "openssl3"
++        return 0
++    fi
+     for candidate in \
+         /opt/homebrew/opt/openssl@3/bin/openssl \
+         /usr/local/opt/openssl@3/bin/openssl
+@@ -388,22 +405,31 @@ write_release_pubkey_der() {
+     fi
  }
  
-+/// Whether a `config.toml` body says `mode = "local"`.
-+fn mode_is_local(content: &str) -> bool {
-+    toml::from_str::<toml::Value>(content)
-+        .ok()
-+        .and_then(|v| v.get("mode").and_then(|m| m.as_str().map(|m| m == "local")))
-+        .unwrap_or(false)
+-# Verify detached ed25519 signature over SHA256SUMS.txt.
+-# Fails closed if the manifest is missing/empty, if the signature is missing
+-# or not exactly 64 bytes, or if OpenSSL >= 3.0 rejects the signature.
+-# Only when OpenSSL >= 3.0 is unavailable (e.g. stock macOS with LibreSSL)
+-# does this warn clearly and continue with SHA256 checksum verification.
+-verify_manifest_signature() {
+-    manifest_file=$1
+-    sig_file=$2
++# Return 0 if `ssh-keygen` exists and supports `-Y verify` (OpenSSH >= 8.1).
++# OpenSSH 8.0 answers `-Y verify` with "Unsupported operation", and older
++# versions reject `-Y` as an unknown option. If this guesses wrong, the
++# verification below fails with an error (it does not skip), so a wrong guess
++# refuses the install rather than weakening it.
++ssh_keygen_supports_verify() {
++    has_cmd ssh-keygen || return 1
++    probe=$(ssh-keygen -Y verify 2>&1 </dev/null || true)
++    case "$probe" in
++        *[Uu]nsupported*|*"illegal option"*|*"unknown option"*|*"invalid option"*)
++            return 1
++            ;;
++    esac
++    return 0
 +}
 +
- /// `ws-api-port` from a `config.toml` body, if present and valid.
- fn port_from_config_toml(content: &str) -> Option<u16> {
-     let value: toml::Value = toml::from_str(content).ok()?;
-@@ -326,17 +334,42 @@ fn port_from_config_toml(content: &str) -> Option<u16> {
++# Verify the raw 64-byte Ed25519 signature SHA256SUMS.txt.sig with OpenSSL >= 3.0.
++verify_manifest_signature_openssl() {
++    ossl=$1
++    manifest_file=$2
++    sig_file=$3
+ 
+-    if [ ! -s "$manifest_file" ]; then
+-        error "SHA256SUMS.txt is missing or empty; refusing to install."
+-    fi
+     if [ ! -f "$sig_file" ]; then
+         error "SHA256SUMS.txt.sig is missing; refusing to install an unverified release."
+     fi
+-
+     sig_size=$(wc -c < "$sig_file" | tr -d '[:space:]')
+     case "$sig_size" in
+         ''|*[!0-9]*)
+@@ -414,13 +440,6 @@ verify_manifest_signature() {
+         error "SHA256SUMS.txt.sig has invalid length (${sig_size} bytes, expected 64); refusing to install."
+     fi
+ 
+-    ossl=$(find_openssl_v3 || true)
+-    if [ -z "$ossl" ]; then
+-        warn "OpenSSL >= 3.0 not found; skipping ed25519 signature verification of SHA256SUMS.txt."
+-        warn "Install OpenSSL 3 (e.g. 'brew install openssl@3' on macOS) to verify release signatures."
+-        return 0
+-    fi
+-
+     key_dir=$(mktemp -d)
+     pubkey_der="$key_dir/release-pubkey.der"
+     if ! write_release_pubkey_der "$pubkey_der" "$RELEASE_PUBKEY_HEX"; then
+@@ -438,6 +457,70 @@ verify_manifest_signature() {
+     fi
  }
  
- /// The port the local node serves its HTTP API on: `ws-api-port` from the
--/// config in `config_dir` (or the default config directory), else
--/// [`DEFAULT_PORT`].
-+/// config in `config_dir` (or the default config directory, see
-+/// [`node_config_content`]), else [`DEFAULT_PORT`].
- pub fn configured_port(config_dir: Option<&Path>) -> u16 {
--    config_dir
-+    let Some(dir) = config_dir
-         .map(Path::to_path_buf)
-         .or_else(default_config_dir)
--        .and_then(|dir| std::fs::read_to_string(dir.join("config.toml")).ok())
-+    else {
-+        return DEFAULT_PORT;
-+    };
-+    node_config_content(&dir)
-         .and_then(|content| port_from_config_toml(&content))
-         .unwrap_or(DEFAULT_PORT)
- }
- 
-+/// The `config.toml` of the node running on this machine, from config
-+/// directory `dir`. The shared `config.toml` is the installed service's. The
-+/// local node's own file (#6779) is read instead when there is no shared
-+/// file, or when the shared one is a `mode = "local"` file an older
-+/// `freenet local` left behind (no service has written it). `None` when
-+/// neither can be read.
-+pub fn node_config_content(dir: &Path) -> Option<String> {
-+    let local_file = dir
-+        .join(freenet::config::LOCAL_CONFIG_SUBDIR)
-+        .join("config.toml");
-+    match std::fs::read_to_string(dir.join("config.toml")) {
-+        Ok(content) if mode_is_local(&content) => {
-+            std::fs::read_to_string(&local_file).ok().or(Some(content))
-+        }
-+        Ok(content) => Some(content),
-+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
-+            std::fs::read_to_string(&local_file).ok()
-+        }
-+        Err(_) => None,
-+    }
++# Verify the OpenSSH signature SHA256SUMS.txt.sshsig with `ssh-keygen -Y verify`
++# against the pinned release key, namespace and principal.
++verify_manifest_signature_sshsig() {
++    manifest_file=$1
++    sshsig_file=$2
++
++    if [ -z "$sshsig_file" ] || [ ! -e "$sshsig_file" ]; then
++        warn "OpenSSL >= 3.0 not found, and SHA256SUMS.txt.sshsig is not published for this release; skipping signature verification of SHA256SUMS.txt."
++        warn "Install OpenSSL 3 (e.g. 'brew install openssl@3' on macOS) to verify release signatures."
++        return 0
++    fi
++
++    key_dir=$(mktemp -d)
++    allowed="$key_dir/allowed_signers"
++    printf '%s namespaces="%s" ssh-ed25519 %s\n' \
++        "$RELEASE_SSHSIG_PRINCIPAL" "$RELEASE_SSHSIG_NAMESPACE" "$RELEASE_PUBKEY_SSH_ED25519" > "$allowed"
++
++    if ssh-keygen -Y verify -f "$allowed" -I "$RELEASE_SSHSIG_PRINCIPAL" \
++        -n "$RELEASE_SSHSIG_NAMESPACE" -s "$sshsig_file" < "$manifest_file" >/dev/null 2>&1; then
++        rm -rf "$key_dir"
++        info "Verified SHA256SUMS.txt.sshsig with ssh-keygen (OpenSSL >= 3.0 not found)."
++        info "Release manifest signature verified."
++    else
++        rm -rf "$key_dir"
++        error "Release signature verification failed for SHA256SU
+```
+
+**File**: `scripts/release-sigset-gate_test.sh` (modified, +1/-1)
+```diff
+@@ -155,7 +155,7 @@ for bin in ./target/x86_64-unknown-linux-musl/release/freenet ./target/aarch64-u
+ done
+ has "$W" '^[[:space:]]*runs-on: macos-15-intel$' "x86_64 macOS verifies on a native Intel runner"
+ has "$W" '^[[:space:]]*needs: \[.*verify-x86_64-macos.*\]$' "attach-to-release needs verify-x86_64-macos"
+-has "$W" '^[[:space:]]*for want in SHA256SUMS\.txt SHA256SUMS\.txt\.sigset SHA256SUMS\.txt\.sig; do$' "Gate B requires all three manifest assets"
++has "$W" '^[[:space:]]*for want in SHA256SUMS\.txt SHA256SUMS\.txt\.sigset SHA256SUMS\.txt\.sig SHA256SUMS\.txt\.sshsig; do$' "Gate B requires all four manifest assets"
+ has "$W" '^[[:space:]]*name: unsigned-release-assets$' "a failed signing step keeps the unsigned assets for manual recovery"
+ keep="$(awk '/- name: Keep the unsigned release assets for manual recovery signing$/{f=1} f && /^[[:space:]]*overwrite: true$/{print "yes"; exit} f && /^      - name:/ && !/Keep the unsigned/{exit}' "$W")"
+ [ "$keep" = yes ] && ok "the unsigned-assets artifact is overwritten on a re-run attempt" || bad "the unsigned-assets artifact lacks overwrite: true"
+```
+
+**File**: `scripts/release-sshsig-sign.sh` (added, +122/-0)
+```diff
+@@ -0,0 +1,122 @@
++#!/usr/bin/env bash
++# Produce SHA256SUMS.txt.sshsig: an OpenSSH SSHSIG signature (namespace
++# "freenet-release") over the release manifest, made with the SAME Ed25519
++# release key that produces the raw SHA256SUMS.txt.sig.
++#
++# Why: scripts/install.sh verifies the raw .sig with `openssl pkeyutl -rawin`,
++# which needs OpenSSL >= 3.0. Stock macOS (LibreSSL) and Linux distributions
++# still on OpenSSL 1.1.1 lack that, but ship an OpenSSH whose
++# `ssh-keygen -Y verify` can check this signature instead.
++#
++# The release secret FREENET_RELEASE_SIGNING_KEY is a PKCS#8 PEM Ed25519 key,
++# which ssh-keygen cannot load. This script converts it to an unencrypted
++# OpenSSH private key in a 0700 temp directory, signs, removes the temp key,
++# and verifies the result against the EXPECTED public key, so a signature made
++# with the wrong key never leaves this step.
++#
++# Usage: scripts/release-sshsig-sign.sh <pkcs8-pem-key> <manifest> <out> <expected-pubkey-hex>
++# Needs: openssl (>= 1.1.1, for Ed25519 PEM parsing), ssh-keygen (>= 8.1),
++# python3, od, base64.
++set -euo pipefail
++# Never trace this script: it handles the release signing key, and `set -x`
++# would echo the key material and the seed into the CI log. Do not remove.
++set +x
++
++NAMESPACE="freenet-release"
++PRINCIPAL="freenet-release"
++
++if [ "$#" -ne 4 ]; then
++  echo "usage: $0 <pkcs8-pem-key> <manifest> <out> <expected-pubkey-hex>" >&2
++  exit 2
++fi
++key_pem=$1
++manifest=$2
++out=$3
++expected_hex=$4
++
++case "$expected_hex" in
++  *[!0123456789abcdef]*) echo "::error::expected public key is not lowercase hex" >&2; exit 1 ;;
++esac
++if [ "${#expected_hex}" -ne 64 ]; then
++  echo "::error::expected public key must be 64 hex chars" >&2
++  exit 1
++fi
++if [ ! -s "$manifest" ]; then
++  echo "::error::$manifest is missing or empty; refusing to sign." >&2
++  exit 1
++fi
++
++work="$(mktemp -d)"
++chmod 700 "$work"
++cleanup() {
++  if [ -f "$work/id" ]; then shred -u "$work/id" 2>/dev/null || rm -f "$work/id"; fi
++  rm -rf "$work"
 +}
++trap cleanup EXIT
 +
- /// Whether a Freenet node answers on `127.0.0.1:<port>`, polling until `wait`
- /// has elapsed (at least one attempt is always made).
- pub fn node_is_listening(port: u16, wait: Duration) -> bool {
-@@ -1016,6 +1049,40 @@ mod tests {
-         assert_eq!(configured_port(Some(empty.path())), DEFAULT_PORT);
-     }
- 
-+    /// #6779: `freenet local` keeps its config in `local/`. With no shared
-+    /// file (only `freenet local` has run) its port is used; with one, the
-+    /// service's port wins even when the shared file names no port.
-+    #[test]
-+    fn configured_port_reads_the_local_file_only_without_a_shared_one() {
-+        let dir = tempfile::tempdir().unwrap();
-+        let local = dir.path().join(freenet::config::LOCAL_CONFIG_SUBDIR);
-+        std::fs::create_dir_all(&local).unwrap();
-+        std::fs::write(local.join("config.toml"), "ws-api-port = 7510\n").unwrap();
-+        assert_eq!(configured_port(Some(dir.path())), 7510);
++# PKCS#8 Ed25519 private key DER: a fixed 16-byte prefix, then the 32-byte seed.
++priv_hex="$(openssl pkey -in "$key_pem" -outform DER | od -An -v -tx1 | tr -d ' \n')"
++case "$priv_hex" in
++  302e020100300506032b657004220420*) ;;
++  *) echo "::error::signing key is not a PKCS#8 Ed25519 private key" >&2; exit 1 ;;
++esac
++if [ "${#priv_hex}" -ne 96 ]; then
++  echo "::error::unexpected PKCS#8 Ed25519 key length" >&2
++  exit 1
++fi
++pub_hex="$(openssl pkey -in "$key_pem" -pubout -outform DER | tail -c 32 | od -An -v -tx1 | tr -d ' \n')"
++if [ "$pub_hex" != "$expected_hex" ]; then
++  echo "::error::signing key does not match the expected release public key" >&2
++  exit 1
++fi
 +
-+        std::fs::write(dir.path().join("config.toml"), "mode = \"network\"\n").unwrap();
-+        assert_eq!(configured_port(Some(dir.path())), DEFAULT_PORT);
++# Build the openssh-key-v1 container. Key material goes through stdin, never
++# argv, so it is not visible in the process list.
++umask 077
++printf '%s %s\n' "${priv_hex:32}" "$pub_hex" | python3 -I -c '
++import base64, os, struct, sys
++seed_hex, pub_hex = sys.stdin.read().split()
++seed, pub = bytes.fromhex(seed_hex), bytes.fromhex(pub_hex)
++def s(b): return struct.pack(">I", len(b)) + b
++pubblob = s(b"ssh-ed25519") + s(pub)
++check = os.urandom(4)
++priv = check + check + s(b"ssh-ed25519") + s(pub) + s(seed + pub) + s(b"freenet-release")
++i = 1
++while len(priv) % 8:
++    priv += bytes([i]); i += 1
++blob = b"openssh-key-v1\0" + s(b"none") + s(b"none") + s(b"") + struct.pack(">I", 1) + s(pubblob) + s(priv)
++b64 = base64.b64encode(blob).decode()
++lines = [b64[j:j + 70] for j in range(0, len(b64), 70)]
++fd = os.open(sys.argv[1], os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
++with os.fdopen(fd, "w") as f:
++    f.write("-----BEGIN OPENSSH PRIVATE KEY-----\n" + "\n".join(lines) + "\n-----END OPENSSH PRIVATE KEY-----\n")
++' "$work/id"
 +
-+        // A shared file an older `freenet local` left behind is not the
-+        // service's: the local node's current port wins.
-+        std::fs::write(
-+            dir.path().join("config.toml"),
-+            "mode = \"local\"\nws-api-port = 7600\n",
-+        )
-+        .unwrap();
-+        assert_eq!(configured_port(Some(dir.path())), 7510);
++# The public form of the EXPECTED key, independent of the converted file.
++expected_ssh_pub="$(printf '%s' "$expected_hex" | python3 -I -c '
++import base64, struct, sys
++k = bytes.fromhex(sys.stdin.read().strip())
++def s(b): return struct.pack(">I", len(b)) + b
++print("ssh-ed25519 " + base64.b64encode(s(b"ssh-ed25519") + s(k)).decode())
++')"
++derived_ssh_pub="$(ssh-keygen -y -f "$work/id" | awk '{print $1" "$2}')"
++if [ "$derived_ssh_pub" != "$expected_ssh_pub" ]; then
++  echo "::error::converted OpenSSH key does not match the expected release public key" >&2
++  exit 1
++fi
 +
-+        // That leftover file before any upgraded `freenet local` has run (no
-+        // `local/` yet): its own port is the one in use.
-+        let upgraded = tempfile::tempdir().unwrap();
-+        std::fs::write(
-+            upgraded.path().join("config.toml"),
-+            "mode = \"local\"\nws-api-port = 7600\n",
-+        )
-+        .unwrap();
-+        assert_eq!(configured_port(Some(upgraded.path())), 7600);
-+    }
++# Sign stdin to stdout. Never pass the manifest as a file argument:
++# `ssh-keygen -Y sign FILE` writes FILE.sig, which would overwrite the raw
++# SHA256SUMS.txt.sig.
++ssh-keygen -q -Y sign -f "$work/id" -n "$NAMESPACE" < "$manifest" > "$work/out.sshsig"
++cleanup_key() { shred -u "$work/id" 2>/dev/null || rm -f "$work/id"; }
++cleanup_key
 +
-     #[test]
-     fn fallback_pages_escape_and_carry_no_link_text() {
-         let page = render_fallback_page(&FallbackPage::NotRunning { port: 7509 });
++printf '%s namespaces="%s" %s\n' "$PRINCIPAL" "$NAMESPACE" "$expected_ssh_pub" > "$work/allowed_signers"
++if ! ssh-keygen -Y verify -f "$work/allowed_signers" -I "$PRINCIPAL" -n "$NAMESPACE" \
++    -s "$work/out.sshsig" < "$manifest" >/dev/null; then
++  echo "::error::the SSHSIG signature does not ve
 ```
 
-**File**: `crates/core/src/bin/commands/report.rs` (modified, +39/-1)
+**File**: `scripts/release_publish_steps_test.sh` (modified, +25/-1)
 ```diff
-@@ -406,9 +406,13 @@ impl ReportCommand {
-     }
+@@ -71,6 +71,15 @@ case "$1 $2" in
+             *" --latest ") exit "${LATEST_RC:-0}" ;;
+         esac ;;
+     "api *"|api*) printf '%s\n' "${API_OUT:-notes}" ;;
++    "release download")
++        # DOWNLOAD_FILES: space-separated names written into --dir, each with
++        # a line of content, standing in for the draft's assets.
++        dir=""
++        while [ $# -gt 0 ]; do
++            [ "$1" = --dir ] && { dir="$2"; break; }
++            shift
++        done
++        for f in ${DOWNLOAD_FILES:-}; do printf 'stand-in %s\n' "$f" > "$dir/$f"; done ;;
+ esac
+ exit 0
+ EOF
+@@ -509,11 +518,26 @@ if load_step "$CROSS_YML" attach-to-release "Verify the draft's signature set wi
+         "$VERIFY/ran" > "$VERIFY/pack/freenet"
+     chmod 0644 "$VERIFY/pack/freenet"
+     tar -czf "$VERIFY/work/freenet-x86_64-unknown-linux-musl.tar.gz" -C "$VERIFY/pack" freenet
+-    rc=$(run_step "$VERIFY" GITHUB_REF=refs/tags/v0.2.99 GITHUB_ENV="$VERIFY/github_env")
++    # The step verifies the served .sshsig through install.sh's own verifier,
++    # sourced from the checkout. A stand-in records the arguments it was given.
++    mkdir -p "$VERIFY/work/_src/scripts"
++    printf 'verify_manifest_signature() { printf "%%s\\n" "$*" > "%s"; }\n' \
++        "$VERIFY/sshsig_args" > "$VERIFY/work/_src/scripts/install.sh"
++    rc=$(run_step "$VERIFY" GITHUB_REF=refs/tags/v0.2.99 GITHUB_ENV="$VERIFY/github_env" \
++        DOWNLOAD_FILES="SHA256SUMS.txt SHA256SUMS.txt.sigset SHA256SUMS.txt.sig SHA256SUMS.txt.sshsig")
+     check "Verify draft: runs the extracted 0644 binary (exit status)" "$rc" 0
++    check "Verify draft: the served .sshsig is checked through install.sh's verifier" \
++        "$(sed -E 's#[^ ]*/(SHA256SUMS[^ ]*)#DIR/\1#g' "$VERIFY/sshsig_args" 2>/dev/null)" \
++        "DIR/SHA256SUMS.txt /dev/null DIR/SHA256SUMS.txt.sshsig"
+     check "Verify draft: the binary was invoked as verify-release --expect release" \
+         "$(sed -E 's#verify-release [^ ]+ #verify-release DIR #' "$VERIFY/ran" 2>/dev/null)" \
+         "verify-release DIR --expect release"
++    rm -f "$VERIFY/sshsig_args"
++    rc=$(run_step "$VERIFY" GITHUB_REF=refs/tags/v0.2.99 GITHUB_ENV="$VERIFY/github_env" \
++        DOWNLOAD_FILES="SHA256SUMS.txt SHA256SUMS.txt.sigset SHA256SUMS.txt.sig")
++    check "Verify draft: a draft serving no .sshsig fails the step" "$rc" 1
++    check "Verify draft: names the missing .sshsig" \
++        "$(grep -c 'the draft serves no SHA256SUMS.txt.sshsig' "$VERIFY/out")" "1"
+ fi
  
-     fn collect_config(&self, config_dir: &Path) -> Option<String> {
-+        // The node's file in the given config dir: the service's shared
-+        // file, or `freenet local`'s own when there is no service (#6779).
-+        if let Some(content) = super::open_link::node_config_content(config_dir) {
-+            return Some(content);
-+        }
-         // Try standard config locations
-         let config_paths = [
--            Some(config_dir.join("config.toml")),
-             dirs::config_dir().map(|p| p.join("freenet").join("config.toml")),
-             dirs::home_dir().map(|p| p.join(".config").join("freenet").join("config.toml")),
-         ];
-@@ -1650,6 +1654,40 @@ mod tests {
-             .await
-     }
- 
-+    /// #6779: on a machine that has only run `freenet local`, the report
-+    /// collects the local node's own config, so its port is probed.
-+    #[test]
-+    fn collect_config_reads_the_local_file_without_a_shared_one() {
-+        let dir = tempfile::tempdir().unwrap();
-+        let local = dir.path().join(freenet::config::LOCAL_CONFIG_SUBDIR);
-+        std::fs::create_dir_all(&local).unwrap();
-+        std::fs::write(
-+            local.join("config.toml"),
-+            "mode = \"local\"\nws-api-port = 7510\n",
-+        )
-+        .unwrap();
-+        let command = ReportCommand {
-+            local: None,
-+            message: None,
-+            no_message: true,
-+            server: String::new(),
-+            yes: false,
-+        };
-+        let content = command
-+            .collect_config(dir.path())
-+            .expect("the local file is collected");
-+        assert!(content.contains("ws-api-port = 7510"), "{content}");
-+
-+        // With a service's shared file present, that one is collected.
-+        std::fs::write(
-+            dir.path().join("config.toml"),
-+            "mode = \"network\"\nws-api-port = 7509\n",
-+        )
-+        .unwrap();
-+        let content = command.collect_config(dir.path()).unwrap();
-+        assert!(content.contains("ws-api-port = 7509"), "{content}");
-+    }
-+
-     /// The upload reads its reply through the cap. Leading whitespace is valid
-     /// JSON, so only a capped read can fail on this reply.
-     #[tokio::test]
-```
-
-**File**: `crates/core/src/config.rs` (modified, +949/-58)
-```diff
-@@ -50,6 +50,11 @@ pub const DEFAULT_PEER_TOTAL_BANDWIDTH_LIMIT: usize = 1_000_000;
- pub const DEFAULT_GATEWAY_MAX_CONNECTIONS: usize =
-     crate::ring::Ring::DEFAULT_GATEWAY_MAX_CONNECTIONS;
- 
-+/// Subdirectory of the config dir holding `freenet local`'s own `config.toml`
-+/// and `gateways.toml`, so a local run never rewrites the files the network
-+/// service reads (#6779).
-+pub const LOCAL_CONFIG_SUBDIR: &str = "local";
-+
- /// Prior non-gateway default persisted into `config.toml` by releases `<= 0.2.168`.
- /// Skipped when merging `config.toml` for non-gateway peers (unless overridden by
- /// CLI/env) so upgrading peers automatically adopt [`DEFAULT_MAX_CONNECTIONS`] (64).
-@@ -753,6 +758,36 @@ impl ConfigArgs {
-         Ok(located)
-     }
- 
-+    /// Read the configuration a node in `mode` starts from (#6779).
-+    ///
-+    /// `freenet local` keeps its own `config.toml` under
-+    /// [`LOCAL_CONFIG_SUBDIR`], because `build()` persists the effective
-+    /// config and the installed service (`freenet network`, no flags) reads
-+    /// the shared file, so a local run's flags (`--ws-api-port 7510`, say)
-+    /// must not land there and move the service. Until the local file exists,
-+    /// a local node reads the shared file so choices made there still apply;
-+    /// it then writes only its own file. Seeding happens once: a later change
-+    /// to the shared file does not reach a local node that already has its
-+    /// own file, except `telemetry-enabled = false`, which `build()` applies
-+    /// on every local boot.
-+    ///
-+    /// With no mode on the command line (bare `freenet`), the mode is the
-+    /// shared file's, or local when there is no shared file but a local one
-+    /// that does not name network mode, so a node that resolves to local mode
-+    /// reads the same file it writes.
-+    fn read_mode_config(
-+        dir: &Path,
-+        mode: Option<OperationMode>,
-+        cli: CliRoles,
-+    ) -> std::io::Result<Option<(Config, ConfigFileMeta)>> {
-+        if let Some(local_dir) = local_config_dir_with_file(dir, mode) {
-+            if let Some(found) = Self::read_config_with_meta(&local_dir, cli)? {
-+                return Ok(Some(found));
-+            }
-+        }
-+        Self::read_config_with_meta(dir, cli)
-+    }
-+
-     /// Reads the configuration file from `dir`, also reporting whether
-     /// `max-number-of-connections` was explicitly present in the file (as
-     /// opposed to populated by serde's field default).
-@@ -1001,7 +1036,7 @@ impl ConfigArgs {
-                 )));
-             }
- 
--            Self::read_config_with_meta(path, cli_roles)?
-+            Self::read_mode_config(path, self.mode, cli_roles)?
-         } else {
-             // find default application dir to see if there is a config file
-             let (config, data, is_temp_dir) = {
-@@ -1023,7 +1058,7 @@ impl ConfigArgs {
-             if is_temp_dir {
-                 None
-             } else {
--                Self::read_config_with_meta(&config, cli_roles)?.inspect(|_| {
-+                Self::read_mode_config(&config, self.mode, cli_roles)?.inspect(|_| {
-                     tracing::debug!("Found configuration file in default directory");
-                 })
-             }
-@@ -1057,6 +1092,14 @@ impl ConfigArgs {
-         // the node still runs with as choices (#6675).
-         let mut file_values = toml::Table::new();
-         let mut config_read_fallback = None;
-+        // Whether this boot started from a config file. If it did, failing to
-+        // write this node's file is a failed rewrite, not a failed first
-+        // write: a local node that seeded from the shared file (#6779) starts
-+        // from that file again next time.
-+        let read_a_config_file = cfg.is_some();
-+        // The command line's or environment's `telemetry-enabled`, `None` when
-+        // neither chose one (#6785).
-+        let cli_telemetry_enabled = self.telemetry.enabled;
- 
-         // merge the configuration from the file with the command line arguments
-         if let Some((cfg, file_meta)) = cfg {
-@@ -1508,7 +1551,7 @@ impl ConfigArgs {
-                     (addr, port).into(),
-                 )
-             });
--        let gateways_file = config_paths.config_dir.join("gateways.toml");
-+        let gateways_file = config_paths.config_file_dir(mode).join("gateways.toml");
- 
-         // #5552: an explicitly empty list reads like a request for isolation,
-         // but without --skip-load-from-network the network's gateway list
-@@ -2135,20 +2178,32 @@ impl ConfigArgs {
-             },
-         };
- 
--        fs::create_dir_all(this.config_dir())?;
-+        // A local node's own config dir may not exist yet (#6779), and the
-+        // config dir may be read-only.
-+        let config_dir_ready = match fs::create_dir_all(this.config_file_dir()) {
-+            Ok(()) => Ok(()),
-+            Err(e) if read_a_config_file => Err(format!(
-+                "could not create {}: {e}",
-+                this.config_fi
-```
-
-**File**: `crates/core/src/node/network_bridge/p2p_protoc.rs` (modified, +1/-1)
-```diff
-@@ -1780,7 +1780,7 @@ impl P2pConnManager {
-                     let control =
-                         Arc::new(crate::transport::live_bandwidth::LiveBandwidthControl::new(
-                             Arc::clone(manager),
--                            Some(config.config.config_dir().join("config.toml")),
-+                            Some(config.config.config_file_dir().join("config.toml")),
-                             max_connections,
-                             min_per_connection,
-                         ));
-```
-
-**File**: `docs/client-api-exposure.md` (modified, +3/-2)
-```diff
-@@ -57,7 +57,8 @@ refused. The node also refuses to serve web app and dashboard pages for a
- 
- ## Keep the flag in the invocation
- 
--A node persists its resolved configuration to `config.toml` on every boot. That
-+A node persists its resolved configuration to `config.toml` (`local/config.toml`
-+under the config directory for `freenet local`) on every boot. That
- means a wildcard or loopback `ws-api-address` sitting in that file is just as
- likely to be the node's own past output as your choice, and the two are
- indistinguishable by value. So those values are **re-derived on every boot**
-@@ -106,7 +107,7 @@ Three messages, all after the logger is up:
- 
- ## Rolling back
- 
--The narrowed `ws-api-address` stays in `config.toml`. An older binary reads it
-+The narrowed `ws-api-address` stays in the node's `config.toml`. An older binary reads it
- as an explicit choice, so a rolled-back node comes back loopback-only and has no
- message explaining why. Nothing fails to parse — no key changed — but the
- previous reachability is not restored automatically. Add `--ws-api-address ::`
-```
-
----
-
-### Incident Patch 3: `5f7fa696` (2026-12-11)
-**Commit Message**: feat: quic floor-gate loss filter on a 10% connection share (#6701)
-
-**File**: `.claude/rules/transport.md` (modified, +9/-1)
-```diff
-@@ -477,13 +477,21 @@ Upgrade driver (`quic/upgrade/driver.rs`)
- 
- QuicSocket / config
- - `QuicSocket::receive` reads the ingress queue only and NEVER returns an error (quinn's driver stops on one). Send: with a cap `try_take` first (short -> WouldBlock, nothing charged; socket WouldBlock returns the take); other send errors are counted and reported as sent. `UdpPoller` is Ready only if the socket can send AND `poll_admit(1200)`.
--- `config.rs` pins every quinn/rustls value. Must hold: `grease_quic_bit(false)` (demux depends on it), version 1, key exchange groups X25519MLKEM768 first then ring's classical groups (`hybrid_kx.rs`; keep the classical ones while older releases exist, and never add aws-lc-rs for it), MTU 1200, no MTU discovery/GSO/migration/NEW_TOKEN (Retry only), one ALPN per attempt (`freenet-quic/1` upgrade, `/2` native), Cubic behind `recycle::loss_gate::LossGate` (`without_loss_gate` is test-only).
-+- `config.rs` pins every quinn/rustls value. Must hold: `grease_quic_bit(false)` (demux depends on it), version 1, key exchange groups X25519MLKEM768 first then ring's classical groups (`hybrid_kx.rs`; keep the classical ones while older releases exist, and never add aws-lc-rs for it), MTU 1200, no MTU discovery/GSO/migration/NEW_TOKEN (Retry only), one ALPN per attempt (`freenet-quic/1` upgrade, `/2` native), Cubic behind `recycle::loss_gate::LossGate`, or behind `recycle::floor_gate::FloorGate` on the connections `quic-floor-gate-percent` selects (`without_loss_gate` is test-only).
- - Reset, token and CID keys come from OS entropy, NEVER GlobalRng; quinn's `rng_seed` and CID nonces stay on GlobalRng. CIDs (`quic/cid.rs`) carry a keyed BLAKE3 MAC; do not use quinn's hashed generator (spoofable).
- - `accept` never awaits the handshake (`QuicIncoming::establish`); QUIC integration tests use the `bounded` watchdog.
- 
- QUIC loss gate (`quic/recycle/loss_gate.rs`)
- - Min RTT is NEVER forgotten (a windowed minimum makes the gate's own queue the baseline). Do NOT raise the queue threshold, add a cap or a windowed min RTT without lab cells for jitter, AQM and shallow queues (#6185, #6183): each was tried and broke one.
- 
-+QUIC FloorGate (`quic/recycle/floor_gate.rs`, #6641)
-+- Chosen per connection by each end for its own sending (`recycle::floor_selected`: BLAKE3 of own key and remote address, `quic-floor-gate-percent`, default `floor_gate::DEFAULT_ROLLOUT_PERCENT` 10). 0 is the off switch and runs the loss gate everywhere, not plain Cubic. Unset is the default; a value that is not a whole number 0-100 reads as 0 (off) with one WARN per process, never as on.
-+- A round is empty only when its median is within thr of the lowest round median of the last 10 s AND within `LONG_SLACK` (10 ms) of the lowest round median ever judged on the connection. The 10 s minimum keeps jitter from reading as a queue; the never-forgotten one stops a queue that builds and stays flat, however long, from becoming the baseline (`a_queue_that_builds_and_stays_flat_is_not_read_as_empty`). Do NOT make the long reference forget: a window shorter than a full drop-tail buffer another flow keeps full makes FloorGate excuse drops in that buffer. The known limit, shared with the production LossGate (which never forgets its minimum RTT either): after a lasting RTT rise on the same addresses (route change) every round reads busy and the connection runs as Cubic (`a_lasting_rtt_rise_is_not_learned`); connection migration is off, so an address change starts a fresh connection. A queue standing before the connection's first round is NOT detected (`a_queue_standing_from_the_start_is_not_detected`).
-+- Sent and lost are read as full-size datagrams (bytes / MTU): sent at the MTU in force when each datagram was sent, lost at the MTU in force when the loss is reported (across an MTU change the two can differ for about a round trip). Never an average of `on_sent` sizes: quinn passes ACK-only datagrams to `on_sent` but reports lost bytes of ack-eliciting packets only (`one_lost_datagram_after_ack_only_sends_counts_as_one_packet`). What a round excuses is bounded by `p0 * sent + 3 sqrt(p0 * sent)`; in a small round that is a large share (2 of 10 at p0 6%). A `2 * p0 * sent + 1` cap was A/B tested in the lab and rejected: it doubled completion time at 2% random loss (`a_small_round_excuses_exactly_its_margin` pins the margin). Any unexcused excess is one Cubic congestion event, a full window cut whatever its bytes ("partial" is budget accounting, not a proportional response). Persistent congestion, ECN marks (no lost bytes) and a loss from a round no longer kept ALWAYS pass whole.
-+- The policer veto and the queue-correlation cap are what stop it treating a policer or an AQM as random loss; nothing is learned while the veto holds, and the totals start again after 10 s with no empty round. Do NOT remove any of these, or change a constant, without the lab rows (`scripts/lab_floor_regression.sh` on the `lab/floor-gate-regression-v2` branch, not on mai
-```
-
-**File**: `apps/freenet-ping/app/tests/common/mod.rs` (modified, +1/-0)
-```diff
-@@ -189,6 +189,7 @@ pub async fn base_node_test_config_with_rng<R: Rng>(
-             quic_max_paths: None,
-             quic_data_percent: None,
-             quic_ignore_crash_breaker: None,
-+            quic_floor_gate_percent: None,
-         },
-         config_paths: freenet::config::ConfigPathsArgs {
-             config_dir: Some(temp_dir.path().to_path_buf()),
-```
-
-**File**: `crates/core/src/config.rs` (modified, +186/-0)
-```diff
-@@ -377,6 +377,7 @@ impl Default for ConfigArgs {
-                 transport_quic: None,      // Default: prefer on every platform
-                 quic_max_paths: None,      // Default: the node's connection limit
-                 quic_data_percent: None,   // Default: this release's share of pairs
-+                quic_floor_gate_percent: None, // Default: floor_gate::DEFAULT_ROLLOUT_PERCENT
-                 quic_ignore_crash_breaker: None,
-             },
-             ws_api: WebsocketApiArgs {
-@@ -1281,6 +1282,11 @@ impl ConfigArgs {
-             if let Some(percent) = cfg.network_api.quic_data_percent.clone() {
-                 self.network_api.quic_data_percent.get_or_insert(percent);
-             }
-+            if let Some(percent) = cfg.network_api.quic_floor_gate_percent.clone() {
-+                self.network_api
-+                    .quic_floor_gate_percent
-+                    .get_or_insert(percent);
-+            }
-             if cfg.network_api.quic_ignore_crash_breaker {
-                 self.network_api
-                     .quic_ignore_crash_breaker
-@@ -1951,6 +1957,7 @@ impl ConfigArgs {
-                 transport_quic: self.network_api.transport_quic.clone(),
-                 quic_max_paths: self.network_api.quic_max_paths.clone(),
-                 quic_data_percent: self.network_api.quic_data_percent.clone(),
-+                quic_floor_gate_percent: self.network_api.quic_floor_gate_percent.clone(),
-                 quic_ignore_crash_breaker: self
-                     .network_api
-                     .quic_ignore_crash_breaker
-@@ -2563,6 +2570,29 @@ pub struct Config {
-     pub persist_failed: Option<String>,
- }
- 
-+/// `quic-floor-gate-percent` as set: the value when it is a whole number
-+/// from 0 to 100, otherwise 0 (off), with a warning the first time `warned`
-+/// is unset.
-+fn floor_gate_percent_from(raw: &str, warned: &AtomicBool) -> u8 {
-+    match raw.trim().parse::<u8>() {
-+        Ok(percent) if percent <= 100 => percent,
-+        _ => {
-+            if first_warning(warned) {
-+                tracing::warn!(
-+                    value = raw,
-+                    "quic-floor-gate-percent is not a whole number from 0 to 100; FloorGate is off"
-+                );
-+            }
-+            0
-+        }
-+    }
-+}
-+
-+/// True the first time it is called with `warned`, false after.
-+fn first_warning(warned: &AtomicBool) -> bool {
-+    !warned.swap(true, std::sync::atomic::Ordering::Relaxed)
-+}
-+
- /// Default graceful-shutdown drain window.
- fn default_shutdown_drain_secs() -> u64 {
-     30
-@@ -4106,6 +4136,28 @@ pub struct NetworkArgs {
-     )]
-     pub quic_data_percent: Option<String>,
- 
-+    /// The share of QUIC connections, from 0 to 100, whose congestion control
-+    /// does not take the path's measured random-loss floor as congestion
-+    /// (FloorGate, #6641). The rest use the loss gate. Chosen per connection
-+    /// from this node's key and the peer's address. Applies only while the
-+    /// node may carry data on QUIC (`transport-quic` prefer with a data share
-+    /// above 0). Unset means the default (10). 0 turns FloorGate off, and so
-+    /// does a value that cannot be read (`off`, `false`, `-1`, `100%`, or an
-+    /// empty string), with a warning in the log.
-+    #[arg(
-+        long = "quic-floor-gate-percent",
-+        env = "FREENET_QUIC_FLOOR_GATE_PERCENT",
-+        value_name = "PERCENT"
-+    )]
-+    #[serde(
-+        default,
-+        rename = "quic-floor-gate-percent",
-+        skip_serializing_if = "Option::is_none",
-+        deserialize_with = "lenient_count::deserialize",
-+        serialize_with = "lenient_count::serialize"
-+    )]
-+    pub quic_floor_gate_percent: Option<String>,
-+
-     /// Run QUIC even when the crash-loop breaker would keep it off.
-     ///
-     /// After two short runs in a row that each panicked in QUIC code, a
-@@ -4486,6 +4538,18 @@ pub struct NetworkApiConfig {
-     )]
-     pub quic_data_percent: Option<String>,
- 
-+    /// The share of QUIC connections that run FloorGate (#6641), stored as
-+    /// text like `quic_max_paths`. Read through
-+    /// `NetworkApiConfig::quic_floor_gate_percent`.
-+    #[serde(
-+        default,
-+        rename = "quic-floor-gate-percent",
-+        skip_serializing_if = "Option::is_none",
-+        deserialize_with = "lenient_count::deserialize",
-+        serialize_with = "lenient_count::serialize"
-+    )]
-+    pub quic_floor_gate_percent: Option<String>,
-+
-     /// Run QUIC even when the crash-loop breaker would keep it off
-     /// (`transport::quic::breaker`). Default false.
-     #[serde(
-@@ -4648,6 +4712,15 @@ impl NetworkApiConfig {
-             rate_limit: Default::default(),
-             hello_version: None,
-             link_quality: None,
-+            // FloorGate's slot pool is paid for out of the QUIC buffer
-+            // budget (`quic::config::quic_window_budget_for`), which is in
-+            // the data-carrying memory bound only; the shadow bound has no
-+            // budget. So it
-```
-
-**File**: `crates/core/src/config/report_redaction.rs` (modified, +1/-0)
-```diff
-@@ -58,6 +58,7 @@ pub const SAFE_CONFIG_KEYS: &[&str] = &[
-     "transport-quic",
-     "quic-max-paths",
-     "quic-data-percent",
-+    "quic-floor-gate-percent",
-     "quic-ignore-crash-breaker",
-     "skip-load-from-network",
-     "ws-api-port",
-```
-
-**File**: `crates/core/src/contract/executor.rs` (modified, +23/-0)
-```diff
-@@ -3564,6 +3564,12 @@ mod tests {
-                  which declared_caches_plus_hosting_budget_leave_room_for_the_runtime \
-                  adds to these caches and the hosting budget",
-             ),
-+            (
-+                "FLOOR_GATE_STATE_BYTES",
-+                "the bound on ONE FloorGate's estimator state (one QUIC connection's \
-+                 congestion controller); the node holds at most quic_floor_slots of them, \
-+                 paid for out of the QUIC buffer budget (quic_window_budget_for)",
-+            ),
-             (
-                 "quic_buffer_budget_for",
-                 "the node-wide QUIC buffer budget (memory / 16): the data paths' \
-@@ -3572,6 +3578,23 @@ mod tests {
-                  (quic::config::quic_memory_ceiling) with the fixed charge and floor \
-                  grant per connection at the QUIC connection cap",
-             ),
-+            (
-+                "quic_floor_slots",
-+                "a COUNT of FloorGate slots, not bytes; their bytes are \
-+                 quic_floor_pool_bytes",
-+            ),
-+            (
-+                "quic_floor_pool_bytes",
-+                "the FloorGate slot pool's bytes, taken out of quic_buffer_budget_for \
-+                 (quic_window_budget_for is the rest), so already inside the QUIC \
-+                 transport share",
-+            ),
-+            (
-+                "quic_window_budget_for",
-+                "the part of quic_buffer_budget_for the data paths' windows grow into \
-+                 (the budget less the FloorGate pool); a split of that budget, not \
-+                 memory on top of it",
-+            ),
-             (
-                 "QUIC_ACK_WAIT_BYTES",
-                 "a measurement of one QUIC acknowledgement wait (task, boxed stopped() \
-```
-
-**File**: `crates/core/src/tracing/aof.rs` (modified, +88/-0)
-```diff
-@@ -1923,6 +1923,94 @@ mod tests {
-         Ok(())
-     }
- 
-+    /// Upgrade behaviour: a transfer event whose QUIC send detail was
-+    /// written before `floor_p0_ppm` existed is one option tag shorter, in
-+    /// the middle of the record. `read_all_events` must skip it (warn), not
-+    /// read the following fields shifted by a byte, and still return the
-+    /// records around it.
-+    #[tokio::test]
-+    async fn old_layout_quic_send_record_is_skipped_not_fatal() -> anyhow::Result<()> {
-+        use crate::operations::get::GetMsg;
-+        use crate::tracing::{
-+            QuicSendDetail, QuicTransferDetail, QuicTransferSide, TransferDirection, TransferEvent,
-+            TransferTransport,
-+        };
-+
-+        ensure_records_ts();
-+        let dir = tempfile::tempdir()?;
-+        let log_path = dir.path().join("event_log");
-+
-+        let tx = Transaction::new::<GetMsg>();
-+        let record = |floor_p0_ppm: Option<u64>| NetLogMessage {
-+            tx,
-+            datetime: chrono::Utc::now() + chrono::Duration::seconds(5),
-+            peer_id: PeerId::random(),
-+            kind: EventKind::Transfer(TransferEvent::Failed {
-+                stream_id: 7,
-+                peer_addr: "127.0.0.1:4000".parse().expect("an address"),
-+                bytes_transferred: 1 << 20,
-+                reason: "test".to_string(),
-+                elapsed_ms: 10,
-+                direction: TransferDirection::Send,
-+                transport: TransferTransport::Quic,
-+                lost_packets: Some(3),
-+                sent_packets: Some(900),
-+                fell_back_to_udp: false,
-+                quic: Some(Box::new(QuicTransferDetail {
-+                    side: QuicTransferSide::Send(QuicSendDetail {
-+                        controller: "cubic_gate".to_string(),
-+                        floor_p0_ppm,
-+                        ..Default::default()
-+                    }),
-+                    ..Default::default()
-+                })),
-+                timestamp: 1,
-+            }),
-+        };
-+
-+        let good = record(None);
-+        let (good_header, good_bytes) = LogFile::encode_log(&good)?;
-+        // The new field's option tag is the first byte where a `None` and a
-+        // `Some` record differ; the old layout is the record without it.
-+        let (_, some_bytes) = LogFile::encode_log(&NetLogMessage {
-+            kind: record(Some(1)).kind,
-+            ..good.clone()
-+        })?;
-+        let tag_at = good_bytes
-+            .iter()
-+            .zip(&some_bytes)
-+            .position(|(a, b)| a != b)
-+            .expect("the records differ at the tag");
-+        assert_eq!(good_bytes[tag_at], 0, "premise: a None tag");
-+        let mut old_bytes = good_bytes.clone();
-+        old_bytes.remove(tag_at);
-+        let mut old_header = good_header;
-+        DefaultEndian::write_u32(&mut old_header, old_bytes.len() as u32);
-+        assert!(
-+            bincode::deserialize::<NetLogMessage>(&old_bytes).is_err(),
-+            "premise: the old layout does not decode as the new one"
-+        );
-+
-+        let mut payload = Vec::new();
-+        for (h, b) in [
-+            (good_header, good_bytes.clone()),
-+            (old_header, old_bytes),
-+            (good_header, good_bytes),
-+        ] {
-+            payload.extend_from_slice(&h);
-+            payload.extend_from_slice(&b);
-+        }
-+        std::fs::write(&log_path, &payload)?;
-+
-+        let events = LogFile::read_all_events(&log_path).await?;
-+        assert_eq!(
-+            events.len(),
-+            2,
-+            "the old-layout record is skipped, its neighbours are read"
-+        );
-+        Ok(())
-+    }
-+
-     /// Upgrade behaviour: a `RouterSnapshot` record written before the 22
-     /// trailing hosting/ghost/GET-wait telemetry `Option` fields were appended
-     /// has a shorter positional bincode layout (22 fewer trailing `None` option
-```
-
-**File**: `crates/core/src/tracing/event_kind.rs` (modified, +20/-5)
-```diff
-@@ -1948,8 +1948,8 @@ impl TransferTransport {
- /// - Loss and RTT: on a send event the event's `lost_packets` /
- ///   `sent_packets`, and on both `srtt_*_ms` / `min_rtt_*_ms` at the start
- ///   and end.
--/// - Which controller and how it judged (send): `controller` and
--///   `gate_verdicts`.
-+/// - Which controller and how it judged (send): `controller`,
-+///   `gate_verdicts` and, for FloorGate, `floor_p0_ppm`.
- #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
- #[cfg_attr(test, derive(arbitrary::Arbitrary))]
- pub struct QuicTransferDetail {
-@@ -1997,7 +1997,8 @@ impl Default for QuicTransferSide {
- #[cfg_attr(test, derive(arbitrary::Arbitrary))]
- pub struct QuicSendDetail {
-     /// The congestion controller: `cubic_gate` (`CappedCubic` around the
--    /// loss gate), `cubic` (`CappedCubic` around plain Cubic) or `other`.
-+    /// loss gate), `cubic_floor` (around FloorGate), `cubic` (`CappedCubic`
-+    /// around plain Cubic) or `other`.
-     pub controller: String,
-     /// Congestion window (after our cap) at the start, the lowest seen at an
-     /// acknowledgement batch while the transfer ran, the batch-weighted mean,
-@@ -2033,9 +2034,23 @@ pub struct QuicSendDetail {
-     /// A piped relay's time waiting for bytes from its inbound stream.
-     /// `None` when not a pipe. Transfer.
-     pub source_wait_ms: Option<u64>,
--    /// The loss gate's verdicts while the transfer ran, as
--    /// `(label, count)`. Empty when the controller is not a gate. Connection.
-+    /// The loss filter's decisions while the transfer ran, as
-+    /// `(label, count)`: the loss gate's verdicts (`queue`, `ignored`, ...),
-+    /// or FloorGate's counts as `floor_<label>` (`floor_excused`,
-+    /// `floor_passed`, ...). Empty for plain Cubic. Connection.
-     pub gate_verdicts: Vec<(String, u64)>,
-+    /// FloorGate's random-loss floor `p0` as of its latest judged round or
-+    /// loss event (rounds are judged about once per RTT while
-+    /// acknowledgements arrive), in parts per million, read when the
-+    /// transfer ended. `None` unless the controller is FloorGate. Connection.
-+    ///
-+    /// Defaulted, so JSON from before it decodes. The local event log
-+    /// (`tracing::aof`) is bincode, where the default does nothing: a
-+    /// transfer event with QUIC detail written before this field existed
-+    /// does not decode and is skipped with a warning, as for earlier added
-+    /// fields (`aof::tests::old_layout_quic_send_record_is_skipped_not_fatal`).
-+    #[serde(default)]
-+    pub floor_p0_ppm: Option<u64>,
- }
- 
- /// What the receiving end reports of a large QUIC transfer.
-```
-
-**File**: `crates/core/src/tracing/telemetry.rs` (modified, +9/-1)
-```diff
-@@ -642,6 +642,7 @@ fn quic_transfer_detail_json(
-         "stream_data_blocked_sent": send.map(|s| s.stream_data_blocked_sent),
-         "source_wait_ms": send.and_then(|s| s.source_wait_ms),
-         "gate_verdicts": gate_verdicts,
-+        "floor_p0_ppm": send.and_then(|s| s.floor_p0_ppm),
-         "data_blocked_received": receive.map(|r| r.data_blocked_received),
-         "stream_data_blocked_received": receive.map(|r| r.stream_data_blocked_received),
-         "longest_gap_ms": receive.and_then(|r| r.longest_gap_ms),
-@@ -7684,7 +7685,7 @@ mod tests {
-     /// Every detail key, as the collector sees it, for each direction. A key
-     /// added to the detail without a JSON field (or the other way round)
-     /// fails here.
--    const DETAIL_KEYS: [&str; 28] = [
-+    const DETAIL_KEYS: [&str; 29] = [
-         "tx_id",
-         "peer_key",
-         "srtt_start_ms",
-@@ -7708,6 +7709,7 @@ mod tests {
-         "stream_data_blocked_sent",
-         "source_wait_ms",
-         "gate_verdicts",
-+        "floor_p0_ppm",
-         "data_blocked_received",
-         "stream_data_blocked_received",
-         "longest_gap_ms",
-@@ -7770,6 +7772,7 @@ mod tests {
-                 stream_data_blocked_sent: 22,
-                 source_wait_ms: Some(23),
-                 gate_verdicts: vec![("queue".into(), 24), ("ignored".into(), 25)],
-+                floor_p0_ppm: Some(26),
-             }),
-         );
-         let large = worker.transfer_event_to_telemetry(completed_transfer(
-@@ -7808,6 +7811,7 @@ mod tests {
-             "stream_data_blocked_sent": 22,
-             "source_wait_ms": 23,
-             "gate_verdicts": {"queue": 24, "ignored": 25},
-+            "floor_p0_ppm": 26,
-             "data_blocked_received": null,
-             "stream_data_blocked_received": null,
-             "longest_gap_ms": null,
-@@ -7864,6 +7868,7 @@ mod tests {
-             "stream_data_blocked_sent",
-             "source_wait_ms",
-             "gate_verdicts",
-+            "floor_p0_ppm",
-         ] {
-             assert_eq!(json[key], serde_json::Value::Null, "{key} on a receive");
-         }
-@@ -7979,6 +7984,7 @@ mod tests {
-                         .iter()
-                         .map(|label| ((*label).to_string(), wide))
-                         .collect(),
-+                    floor_p0_ppm: Some(wide),
-                 }),
-             )
-         };
-@@ -9818,6 +9824,8 @@ mod tests {
-         data.path_tx_bps = (1131..1137).collect();
-         data.late_end_judged = (1137..1140).collect();
-         data.short_dropped = (1140..1152).collect();
-+        data.floor_loss = (1152..1160).collect();
-+        data.floor_pool_full = 1160;
-         let want: std::collections::BTreeMap<String, u64> =
-             snapshot.quic_data.keys().into_iter().collect();
-         assert!(want.values().all(|value| *value != 0));
+ # Every place cross-compile.yml extracts freenet from a release archive must, as
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6815** (2026-12-11): feat(telemetry): report join-failure reasons and gateway-transient-only state (@sanity)
-- **PR #6812** (2026-12-11): fix(contract-store): load the contract and delegate index past a corrupted row (@sanity)
-- **PR #6807** (2026-12-11): fix(subscribe): back off client SUBSCRIBE/GET for a key the network just reported NotFound (@sanity)
-- **PR #6806** (2026-12-11): test: make the connection-drop test reach its assertions (@sanity)
-- **PR #6805** (2026-12-11): fix: stop telemetry worker spinning on a closed transfer channel (@sanity)
-- **PR #6802** (2026-12-11): fix(client): cap concurrent streaming PUTs per client (#6679) (@sanity)
+- **PR #6829** (2026-12-13): fix: warn loudly when install.sh cannot verify the release signature (@sanity)
+- **PR #6828** (2026-12-13): fix(test): stop a lib test installing the global DEBUG logger (@sanity)
+- **PR #6826** (2026-12-13): fix: verify release signatures with ssh-keygen when OpenSSL 3 is unavailable (@sanity)
+- **PR #6824** (2026-12-12): build: sync main to 0.2.177 after release (@sanity)
+- **PR #6822** (2026-12-12): fix: bound the rate of contract and delegate log output (@sanity)
+- **PR #6821** (2026-12-12): fix: scope a delegate's pushed output and unregister to the apps it serves (@sanity)
 
 ---
 
@@ -3041,31 +2570,52 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. subscribe): back off client SUBSCRIBE/GET for a key the network just reported No
+## X. warn loudly when install.sh cannot verify the release signature
 
 **RULE**:
-When implementing operations in `crates/core/src/operations.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/install.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `92d07b46`: subscribe): back off client SUBSCRIBE/GET for a key the network just reported NotFound. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `50ebd687`: warn loudly when install.sh cannot verify the release signature. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/operations.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/install.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-pub(crate) mod not_found_backoff;
+# versions reject `-Y` as an unknown option. If this guesses wrong (reports
+# support that is not there), a working .sshsig fails verification, and that is
+# fatal by design: it cannot be told apart from a bad signature.
+        warn_unverified "OpenSSL >= 3.0 was not found, and SHA256SUMS.txt.sshsig is not published for this release, so ssh-keygen cannot verify it either."
+# Where to get a verifier, by platform. Debian 10 and Ubuntu 18.04 ship
+# neither OpenSSL 3 nor OpenSSH 8.1; they need a newer OS or a newer container.
+VERIFIER_INSTALL_HINT="Install a verifier: OpenSSL 3 (macOS: 'brew install openssl@3'; RHEL/Rocky/Alma 8: 'dnf install openssl3' from EPEL, which provides the 'openssl3' binary; Amazon Linux 2 has no openssl3 package, so use OpenSSH >= 8.1 or Amazon Linux 2023; Debian 12+ and Ubuntu 22.04+: the 'openssl' package) or OpenSSH >= 8.1 for 'ssh-keygen -Y verify' (Debian 11+ and Ubuntu 20.04+: the 'openssh-client' package), then re-run. Debian 10 and Ubuntu 18.04 have neither; use a newer OS."
+
+# The install continues, but the release signature was NOT checked. Say so
+# plainly, and say how to get a verifier. $1 = why nothing could verify.
+warn_unverified() {
+    warn 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+# versions reject `-Y` as an unknown option. If this guesses wrong, the
+# verification below fails with an error (it does not skip), so a wrong guess
+# refuses the install rather than weakening it.
+        warn "OpenSSL >= 3.0 not found, and SHA256SUMS.txt.sshsig is not published for this release; skipping signature verification of SHA256SUMS.txt."
+        warn "Install OpenSSL 3 (e.g. 'brew install openssl@3' on macOS) to verify release signatures."
+#   1. OpenSSL >= 3.0 present: verify the raw Ed25519 SHA256SUMS.txt.sig. A
+#      missing, malformed or wrong signature is fatal.
+#      warn and continue with SHA256 checksum verification.
+    if [ -n "$ossl" ]; then
+    warn "Neither OpenSSL >= 3.0 nor ssh-keygen with '-Y verify' (OpenSSH >= 8.1) was found; skipping signature verification of SHA256SUMS.txt."
+    warn "Install OpenSSL 3 (e.g. 'brew install openssl@3' on macOS) to verify release signatures."
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `92d07b46` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `50ebd687` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions
