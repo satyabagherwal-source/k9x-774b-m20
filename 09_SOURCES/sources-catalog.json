@@ -475,8 +475,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1",
     "sourceVersion": "hf-comfy-org-qwen-image-2.1",
     "license": "Open-Source",
-    "contentHash": "fed6e9379e22e722617828bc4ae3a90b5e4b713ed88a6d3b26293edab7b27f39",
-    "lastHarvestedAt": "2026-12-11T18:13:26.522Z",
+    "contentHash": "bf449f296b1c376ecefc85225a36fbd1395f1134a1ee2d80757b175d8dc446bf",
+    "lastHarvestedAt": "2026-12-13T13:21:12.998Z",
     "learningId": "learn-huggingface-comfy-org-qwen-image-2-1"
   },
   "hf-akhilaaa3-jev-omni": {

@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T13:06:40.651Z",
-  "total_cycles_completed": 17582,
-  "total_learnings_persisted": 17582,
+  "last_updated": "2026-12-13T13:21:13.005Z",
+  "total_cycles_completed": 17583,
+  "total_learnings_persisted": 17583,
   "total_rules_promoted": 15007,
   "history": [
-    {
-      "timestamp": "2026-12-12T14:40:54.321Z",
-      "repository": "codewhale-hq/Codewhale",
-      "learningId": "learn-github-codewhale-hq-codewhale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T14:51:28.199Z",
       "repository": "speridlabs/iris-3b",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-13T13:06:40.651Z",
       "repository": "TaichuAI/ZDTaichu5.0-9B",
       "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T13:21:13.005Z",
+      "repository": "Comfy-Org/Qwen-Image-2.1",
+      "learningId": "learn-huggingface-comfy-org-qwen-image-2-1",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

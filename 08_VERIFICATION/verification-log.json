@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-MRDO",
-    "timestamp": "2026-12-11T15:14:24.924Z",
-    "repository": "clockworklabs/SpacetimeDB",
-    "learningId": "learn-github-clockworklabs-spacetimedb",
-    "contentHash": "b7010e164fd86d484ec03848da96f6572dfd7779ba9755bbf1c3dfcff50bfe0f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-2Q08",
     "timestamp": "2026-12-11T15:26:49.640Z",
     "repository": "Qwen/Qwen-Image-2.1",
@@ -7490,6 +7475,21 @@
     "repository": "TaichuAI/ZDTaichu5.0-9B",
     "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b",
     "contentHash": "a8a75f04110e672e57323e92e7da1b24eaa86f8eaec880d73c088a498dd240b1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-GW0W",
+    "timestamp": "2026-12-13T13:21:12.992Z",
+    "repository": "Comfy-Org/Qwen-Image-2.1",
+    "learningId": "learn-huggingface-comfy-org-qwen-image-2-1",
+    "contentHash": "bf449f296b1c376ecefc85225a36fbd1395f1134a1ee2d80757b175d8dc446bf",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

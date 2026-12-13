@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T13:06:40.655Z",
+  "last_updated": "2026-12-13T13:21:13.010Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -575,14 +575,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-comfy-org-qwen-image-2-1",
-      "content_hash": "fed6e9379e22e722617828bc4ae3a90b5e4b713ed88a6d3b26293edab7b27f39",
-      "verified_at": "2026-12-11T18:13:26.531Z",
+      "content_hash": "bf449f296b1c376ecefc85225a36fbd1395f1134a1ee2d80757b175d8dc446bf",
+      "verified_at": "2026-12-13T13:21:13.009Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T18:13:26.531Z"
+      "last_updated": "2026-12-13T13:21:13.009Z"
     },
     "akhilaaa3/Jev-Omni": {
       "repository": "akhilaaa3/Jev-Omni",
