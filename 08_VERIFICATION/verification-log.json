@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-B8QL",
-    "timestamp": "2026-12-11T17:25:25.629Z",
-    "repository": "HemmingwayAI/Hemmingway-1",
-    "learningId": "learn-huggingface-altworld-hemmingway-1",
-    "contentHash": "5f3ebc03cd7254c047057ef0d9988e94e8b0ab2fddb8a0ec7840a4fc08070fb4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-BDXR",
     "timestamp": "2026-12-11T17:25:32.367Z",
     "repository": "FaridSafi/react-native-gifted-chat",
@@ -7492,6 +7477,21 @@
     "contentHash": "db36fb44faabae37c442631642faeb61b67a132401190f87b0ddb0bf1446827d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-UAZK",
+    "timestamp": "2026-12-13T18:11:35.072Z",
+    "repository": "google-bert/bert-base-uncased",
+    "learningId": "learn-huggingface-google-bert-bert-base-uncased",
+    "contentHash": "aea9c0c1d631a512e3b7c216704086a3b8db77d3cd94f2b2b73ac05ebfa0e97f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

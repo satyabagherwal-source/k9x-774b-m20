@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T17:55:23.460Z",
-  "total_cycles_completed": 17616,
-  "total_learnings_persisted": 17616,
+  "last_updated": "2026-12-13T18:11:35.085Z",
+  "total_cycles_completed": 17617,
+  "total_learnings_persisted": 17617,
   "total_rules_promoted": 15023,
   "history": [
-    {
-      "timestamp": "2026-12-12T17:09:04.588Z",
-      "repository": "google/tcmalloc",
-      "learningId": "learn-github-google-tcmalloc",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T17:09:15.685Z",
       "repository": "cilium/cilium",
@@ -1403,6 +1396,13 @@
       "repository": "doobidoo/mcp-memory-service",
       "learningId": "learn-github-doobidoo-mcp-memory-service",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T18:11:35.085Z",
+      "repository": "google-bert/bert-base-uncased",
+      "learningId": "learn-huggingface-google-bert-bert-base-uncased",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

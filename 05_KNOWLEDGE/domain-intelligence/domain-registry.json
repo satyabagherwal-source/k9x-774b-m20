@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T17:55:32.569Z",
+  "last_updated": "2026-12-13T18:11:51.414Z",
   "total_records": 4018,
   "domains": {
     "A": {
@@ -12599,8 +12599,8 @@
       "title": "Research & Knowledge Intelligence: google-bert/bert-base-uncased Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-bert-bert-base-uncased-research-knowledge-intelligence-google-bert-ber.md",
       "repository": "google-bert/bert-base-uncased",
-      "content_hash": "8d323f6654f5b59e6035db05906ee88753b1489f4effdb6b7f4e97bbde16d04c",
-      "created_at": "2026-12-11T22:23:43.086Z"
+      "content_hash": "eb832ead6dd5832278efe644febc5292e7c87d17746f02b22f3df69cc338c82f",
+      "created_at": "2026-12-13T18:11:35.467Z"
     },
     "domain_intelligence-technical-construction-intelligence-pubkey-rxdb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-pubkey-rxdb-core-invariants",
@@ -12668,8 +12668,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-bert-bert-base-uncased-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-bert-bert-base-uncased-learnings-research-knowledge-intelligence-hf-go.md",
       "repository": "hf-google-bert-bert-base-uncased-learnings",
-      "content_hash": "185df67fc948f7f603a1603172e11eb8974d173bdee53e008ca691cd0570f229",
-      "created_at": "2026-12-11T22:23:58.015Z"
+      "content_hash": "6847c45148d530dd0040ef0ba848f9147709faa1fa4d1df042077320e88d2a71",
+      "created_at": "2026-12-13T18:11:47.004Z"
     },
     "DOM-K-30566771": {
       "record_id": "DOM-K-30566771",
@@ -16809,8 +16809,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "d6bda24e8ebdd8546ab7bb65f995670280dd1653ddceb933157e2c664ee83fd1",
-      "created_at": "2026-12-13T17:16:43.135Z"
+      "content_hash": "b1a6220f29f7cf5d98cdd683e27736ff7a03e2396ccc88ed4609043e6110f6fc",
+      "created_at": "2026-12-13T18:11:51.414Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -19668,8 +19668,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "ff05dfddf4c2ca1871bc51f6aed010a79be71457fdddb886d635c887d9321aef",
-      "created_at": "2026-12-13T17:31:03.280Z"
+      "content_hash": "e485d7d0786e0d6056ba0a476ca888e5a00e8c95eb7c573a9801988550ffcdea",
+      "created_at": "2026-12-13T18:11:49.675Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
