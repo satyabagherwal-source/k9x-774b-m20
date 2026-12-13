@@ -425,8 +425,8 @@
     "sourceUrl": "https://huggingface.co/fastino/GLiNER2.5-Decide",
     "sourceVersion": "hf-fastino-gliner2.5-decide",
     "license": "Open-Source",
-    "contentHash": "84b2e4d540b3f0a49b5fab7dab92ee9f87476f6a50bec45e109f0757eea5a065",
-    "lastHarvestedAt": "2026-12-11T17:14:21.456Z",
+    "contentHash": "263a5d67821f7fd6516e6f160cf30fe385f1ff12dc596b416fbebe351d45c70f",
+    "lastHarvestedAt": "2026-12-13T12:09:02.418Z",
     "learningId": "learn-huggingface-fastino-gliner2-5-decide"
   },
   "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf": {
@@ -3183,10 +3183,10 @@
     "repository": "fallow-rs/fallow",
     "platform": "github",
     "sourceUrl": "https://github.com/fallow-rs/fallow",
-    "sourceVersion": "8911a42d",
+    "sourceVersion": "a0576825",
     "license": "MIT",
-    "contentHash": "ebd7c3418c75f80b8a6b29e8b02bc8995da13d50b39dfa0e4de8b53baa1373be",
-    "lastHarvestedAt": "2026-12-13T01:39:00.529Z",
+    "contentHash": "cdb6071754a44b40ff9ba3858076713421a66fe9591298c184e94040a04a290e",
+    "lastHarvestedAt": "2026-12-13T12:09:04.273Z",
     "learningId": "learn-github-fallow-rs-fallow"
   },
   "expo-create-react-native-app": {
@@ -7433,10 +7433,10 @@
     "repository": "lancedb/lancedb",
     "platform": "github",
     "sourceUrl": "https://github.com/lancedb/lancedb",
-    "sourceVersion": "be93e566",
+    "sourceVersion": "d7575307",
     "license": "Apache-2.0",
-    "contentHash": "210aafd0194857ba9b5947d828cd0ba59c2ba9048ab3c4b75846f8e7c7f5d35f",
-    "lastHarvestedAt": "2026-12-12T18:11:27.733Z",
+    "contentHash": "a65ebeddd64236da16d0670324e33f9a0953b09ec14b9c805f5bf030b3ff3076",
+    "lastHarvestedAt": "2026-12-13T12:09:17.229Z",
     "learningId": "learn-github-lancedb-lancedb"
   },
   "agent-of-empires-agent-of-empires": {

@@ -18643,3 +18643,6 @@
 | `CYCLE-20261213-BKL4` | `2026-12-13T11:53:06.040Z` | `apple/LensVLM-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-apple-lensvlm-9b-learnings.md` | Yes (`87e5c7ca...`) |
 | `CYCLE-20261213-BQBR` | `2026-12-13T11:53:13.479Z` | `streetwriters/notesnook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13859` | Yes (`50b1e57e...`) |
 | `CYCLE-20261213-BUQ3` | `2026-12-13T11:53:19.179Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13860` | Yes (`896f5b36...`) |
+| `CYCLE-20261213-W2J0` | `2026-12-13T12:09:02.412Z` | `fastino/GLiNER2.5-Decide` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fastino-gliner2.5-decide-learnings.md` | Yes (`263a5d67...`) |
+| `CYCLE-20261213-W3YJ` | `2026-12-13T12:09:04.267Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md` | Yes (`cdb60717...`) |
+| `CYCLE-20261213-WDYF` | `2026-12-13T12:09:17.223Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13861` | Yes (`a65ebedd...`) |

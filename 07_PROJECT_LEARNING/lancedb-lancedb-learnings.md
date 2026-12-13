@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source**: github ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
-> **Source Version**: `be93e566`  
+> **Source Version**: `d7575307`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T18:11:25.791Z  
+> **Timestamp**: 2026-12-13T12:09:15.257Z  
 > **Learning ID**: `learn-github-lancedb-lancedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T18:11:25.785Z  
+> **Harvest Timestamp**: 2026-12-13T12:09:15.251Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12076 stars
+- **Stars / Engagement**: 12079 stars
 
 ---
 
@@ -239,6 +239,36 @@ pub fn schema_to_buffer(schema: &Schema) -> napi::Result<Buffer> {
     Ok(Buffer::from(writer.into_inner().map_err(|e| {
         napi::Error::from_reason(format!("Failed to get IPC file: {}", e))
     })?))
+}
+
+#[cfg(test)]
+mod tests {
+    use std::collections::HashMap;
+
+    use arrow_schema::{DataType, Field, Schema};
+
+    use super::{schema_to_buffer, validate_arrow_extension_schemas};
+
+    #[test]
+    fn validate_arrow_extension_schemas_checks_ipc_declarations() {
+        let schema = |extension: &str| {
+            let field = Field::new("payload", DataType::Binary, true).with_metadata(HashMap::from(
+                [("ARROW:extension:name".to_owned(), extension.to_owned())],
+            ));
+            schema_to_buffer(&Schema::new(vec![field])).unwrap()
+        };
+
+        validate_arrow_extension_schemas(schema("test.source"), schema("test.source")).unwrap();
+
+        let error = validate_arrow_extension_schemas(schema("test.source"), schema("test.target"))
+            .expect_err("conflicting extension declarations must be rejected");
+        assert!(
+            error
+                .reason
+                .contains("conflicting Arrow extension for field 'payload'"),
+            "{error}"
+        );
+    }
 }
 
 ```
@@ -1358,11 +1388,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5675** (2026-12-12): **fix(python): preserve embeddings on staged overwrite**
-  *Symptoms*: ## Summary  Python staged overwrites on Embedded discarded the table's embedding configuration. A text-only write could commit successfully and remove the vector column. This is the staged counterpart to the ordinary overwrite fix in #5568.  Reuse ordinary overwrite preprocessing for Embedded staged writes, including reopened worker handles. Enterprise staged overwrites still skip embedding inheritance because their upload requires empty top-level schema metadata.  ## Validation  - Both regression cases failed on main with a freshly built native extension. - Embedding and staged-write suites plus two local Enterprise mock checks passed with the fix (212 passed, 12 skipped). - Ruff format and lint passed for the changed files. Repository-wide Ruff and Python type check reported the same diagnostics as main. 
+- **Issue #5722** (2026-12-13): **fix(python): respect embedding batch size for keyword inputs**
+  *Symptoms*: Passing texts by keyword bypassed the batch limit. Split those inputs just like positional inputs and forward the other arguments to each batch.  Fixes #5727
 
-- **Issue #5674** (2026-12-12): **fix(python): skip null texts in OpenAI reranking**
-  *Symptoms*: Filter null text before numbering documents so scores stay with the right rows. If every text is null, skip the request.  Built from source. Reranker and query tests passed locally, with 783 passed and 27 skipped. One slow test was excluded.  Fixes #5672 
+- **Issue #5721** (2026-12-13): **fix(python): reject mismatched OCI embedding counts**
+  *Symptoms*: Check each OCI response before assigning vectors. A short response could leave a valid input without an embedding, while extra vectors were silently dropped.  Fixes #5726
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1379,474 +1409,387 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4f0cb355` (2026-12-12)
-**Commit Message**: fix(python): validate limit and offset in async queries (#5661)
+### Incident Patch 1: `439e1f1b` (2026-12-13)
+**Commit Message**: fix(delta): preserve scan schema for empty row streams (#5705)
 
 ## Summary
 
-`AsyncStandardQuery.limit()` and `offset()` now validate their argument
-in Python before it reaches the native `u32` methods, following the
-contract `max_results()` already uses on the same builder. `True` is no
-longer accepted as `1`, and floats, negative values and values above
-`4294967295` get an error that names the option.
+An empty row delta used the table schema for Blob V2 columns. A nonempty
+delta ending at the same version returned Blob descriptors instead.
+Consumers combining these Arrow streams could get a schema mismatch.
 
-Fixes #5660
-
-## What changed
-
-- New `_validate_u32_query_option(value, name)` next to
-`_validate_max_results` in `python/python/lancedb/query.py`:
-`ValueError("<name> must be a non-negative integer")` for bools,
-non-integers and negatives; `OverflowError("<name> exceeds maximum
-supported value (4294967295)")` above `u32`. Integer-like values
-(`operator.index`, e.g. `numpy.int64`) are still accepted.
-- `AsyncStandardQuery.limit` and `offset` call it before changing
-builder state, so a rejected call leaves the query usable.
-- Tests in `python/python/tests/test_query.py`: each rejected value for
-both methods with the exact message (and a later valid `limit(1)` still
-runs), plus accepted values `0`, `2**32 - 1` and `numpy.int64(3)`.
+Build the empty stream's schema with the row-change projection and an
+empty fragment list. The regression test checks inserted, updated, and
+upserted streams.
 
 ## Testing
 
-- New tests on main without the fix: 8 f
+- The public API repro failed on main at `59ef4f3d8`.
+- Six delta unit tests and the checkpoint example passed with the fix.
+- Blob-filtered unit tests passed (147 passed, 5 ignored).
+- `cargo fmt --all --check` and `cargo clippy --offline --locked
+--profile ci -p lancedb --lib` passed. Clippy emitted four existing
+warnings.
 
-**File**: `python/python/lancedb/query.py` (modified, +17/-0)
+**File**: `rust/lancedb/src/table/delta.rs` (modified, +48/-17)
 ```diff
-@@ -1166,6 +1166,7 @@ def _inner_query_projection(inner: Any) -> QueryProjection:
+@@ -14,7 +14,9 @@ use lance::Dataset;
+ use lance::dataset::delta::{DatasetDelta, DatasetDeltaBuilder};
+ use lance::dataset::scanner::DatasetRecordBatchStream;
+ use lance::dataset::transaction::{Operation, Transaction};
+-use lance_core::{ROW_CREATED_AT_VERSION_FIELD, ROW_ID_FIELD, ROW_LAST_UPDATED_AT_VERSION_FIELD};
++use lance_core::{
++    ROW_CREATED_AT_VERSION, ROW_ID, ROW_ID_FIELD, ROW_LAST_UPDATED_AT_VERSION, WILDCARD,
++};
  
+ use crate::error::{Error, Result};
  
- _U64_MAX = (1 << 64) - 1
-+_U32_MAX = (1 << 32) - 1
- _USIZE_MAX = min(_U64_MAX, sys.maxsize * 2 + 1)
- _REMOTE_SCAN_MEMORY_ERROR = (
-     "local scan memory bounds (io_buffer_size, batch_readahead, "
-@@ -1221,6 +1222,20 @@ def _validate_max_results(max_results: int) -> int:
-     return max_results
- 
- 
-+def _validate_u32_query_option(value: int, name: str) -> int:
-+    if isinstance(value, bool):
-+        raise ValueError(f"{name} must be a non-negative integer")
-+    try:
-+        value = _as_index(value)
-+    except TypeError:
-+        raise ValueError(f"{name} must be a non-negative integer") from None
-+    if value < 0:
-+        raise ValueError(f"{name} must be a non-negative integer")
-+    if value > _U32_MAX:
-+        raise OverflowError(f"{name} exceeds maximum supported value ({_U32_MAX})")
-+    return value
-+
-+
- def _has_scan_memory_bounds(
-     io_buffer_size: Optional[int],
-     batch_readahead: Optional[int],
-@@ -7177,6 +7192,7 @@ def limit(self, limit: int) -> Self:
-         By default, a plain search has no limit.  If this method is not
-         called then every valid row from the table will be returned.
-         """
-+        limit = _validate_u32_query_option(limit, "limit")
-         self._explicit_limit = True
-         self._inner.limit(limit)
-         return self
-@@ -7190,6 +7206,7 @@ def offset(self, offset: int) -> Self:
-         offset: int
-             The offset to start fetching results from.
-         """
-+        offset = _validate_u32_query_option(offset, "offset")
-         self._explicit_offset = True
-         self._inner.offset(offset)
-         return self
-```
-
-**File**: `python/python/tests/test_query.py` (modified, +58/-0)
-```diff
-@@ -2132,6 +2132,64 @@ async def check_query(
-         assert num_rows == expected_num_rows
- 
- 
-+@pytest.mark.asyncio
-+@pytest.mark.parametrize(
-+    ("method", "value", "error", "message"),
-+    [
-+        ("limit", True, ValueError, "limit must be a non-negative integer"),
-+        ("limit", 1.5, ValueError, "limit must be a non-negative integer"),
-+        ("limit", -1, ValueError, "limit must be a non-negative integer"),
-+        (
-+            "limit",
-+            2**32,
-+            OverflowError,
-+            "limit exceeds maximum supported value (4294967295)",
-+        ),
-+        ("offset", True, ValueError, "offset must be a non-negative integer"),
-+        ("offset", 1.5, ValueError, "offset must be a non-negative integer"),
-+        ("offset", -1, ValueError, "offset must be a non-negative integer"),
-+        (
-+            "offset",
-+            2**32,
-+            OverflowError,
-+            "offset exceeds maximum supported value (4294967295)",
-+        ),
-+    ],
-+)
-+async def test_async_query_limit_offset_validation(
-+    table_async: AsyncTable, method, value, error, message
-+):
-+    query = table_async.query()
-+    with pytest.raises(error) as exc_info:
-+        getattr(query, method)(value)
-+    assert str(exc_info.value) == message
-+
-+    result = await query.limit(1).to_arrow()
-+    assert result.num_rows == 1
-+
-+
-+@pytest.mark.asyncio
-+@pytest.mark.parametrize(
-+    ("method", "value"),
-+    [
-+        ("limit", 0),
-+        ("limit", 2**32 - 1),
-+        ("limit", np.int64(3)),
-+        ("offset", 0),
-+        ("offset", 2**32 - 1),
-+        ("offset", np.int64(3)),
-+    ],
-+)
-+async def test_async_query_limit_offset_accepts_u32_values(table_async, method, value):
-+    query = table_async.query()
-+    assert getattr(query, method)(value) is query
-+
-+    if value == np.int64(3):
-+        result = await query.to_arrow()
-+        expected_num_rows = 2 if method == "limit" else 0
-+        assert result.num_rows == expected_num_rows
-+
-+
- @pytest.mark.asyncio
- async def test_query_async(table_async: AsyncTable):
-     await check_query(
-```
-
----
-
-### Incident Patch 2: `733cbc26` (2026-12-12)
-**Commit Message**: fix(rust): reject SQL computed columns reading Function assignment columns during planning (#5645)
-
-## Summary
-Internal Function assignment columns (`__function_assignment_*`,
-identified by `binding.assignment()` or
-`FUNCTION_ASSIGNMENT_OUTPUT_ORDINAL`) are server/framework bookkeeping
-columns that user-declared computed columns must not read. While
-`ensure_declarations_are_planned` and `plan_function_application` both
-reject reading assignment columns, `plan_declarations` (and therefore
-`validate_declarations` and `Table::add_columns().computed(...)`) did
-not.
-
-As a result, declaring a SQL computed column that reads an assignment
-column succeeded during planning and commit, producing a schema that
-`ensure_declarations_are_planned` later rejects and blocking
-`drop_columns` when retiring the Function binding.
-
-## Changes
-- Extract shared helper `assignment_column_names(schema)` in
-`rust/lancedb/src/table/computed_columns.rs` covering both
-`function_bindings(schema)` (`binding.assignment().output_name`) and
-field-level `FUNCTION_ASSIGNMENT_OUTPUT_ORDINAL`.
-- Use `assignment_column_names` in both
-`ensure_declarations_are_planned` and `plan_declarations` so
-`validate_declarations`, `pl
-
-**File**: `rust/lancedb/src/table/computed_columns.rs` (modified, +106/-20)
-```diff
-@@ -2176,6 +2176,28 @@ pub(crate) fn ensure_batch_writes_no_computed_values(
-     Ok(())
+@@ -81,7 +83,6 @@ pub struct TableDelta {
+     delta: DatasetDelta,
+     transactions: Vec<Transaction>,
+     row_change_error: Option<String>,
+-    row_schema: SchemaRef,
+     deleted_schema: SchemaRef,
  }
  
-+fn assignment_column_names(schema: &ArrowSchema) -> HashSet<String> {
-+    let mut names: HashSet<String> = function_bindings(schema)
-+        .unwrap_or_default()
-+        .into_iter()
-+        .filter_map(|binding| {
-+            binding
-+                .assignment()
-+                .map(|assignment| assignment.output_name.clone())
-+        })
-+        .collect();
-+    for column in computed_columns(schema) {
-+        if matches!(
-+            column.kind,
-+            ComputedColumnKind::Function { output_ordinal, .. }
-+                if output_ordinal == FUNCTION_ASSIGNMENT_OUTPUT_ORDINAL
-+        ) {
-+            names.insert(column.name);
-+        }
-+    }
-+    names
-+}
-+
- /// Validate every computed-column declaration `schema` carries against the
- /// schema itself: every field with declaration metadata is a complete
- /// declaration, a SQL declaration re-plans to the field it declares, a
-@@ -2205,15 +2227,7 @@ pub(crate) fn ensure_declarations_are_planned(
-         .iter()
-         .map(|column| (column.name.as_str(), column))
-         .collect();
--    let assignment_columns: HashSet<String> = function_bindings(schema)
--        .unwrap_or_default()
--        .into_iter()
--        .filter_map(|binding| {
--            binding
--                .assignment()
--                .map(|assignment| assignment.output_name.clone())
--        })
--        .collect();
-+    let assignment_columns = assignment_column_names(schema);
-     for column in &columns {
-         let field = schema.field_with_name(&column.name)?;
-         if !field.is_nullable() {
-@@ -2237,17 +2251,7 @@ pub(crate) fn ensure_declarations_are_planned(
-                     session,
-                 )?;
-                 for input in &bound.roots {
--                    let is_assignment = assignment_columns.contains(input)
--                        || declared_by_name
--                            .get(input.as_str())
--                            .is_some_and(|upstream| {
--                                matches!(
--                                    upstream.kind,
--                                    ComputedColumnKind::Function { output_ordinal, .. }
--                                        if output_ordinal == FUNCTION_ASSIGNMENT_OUTPUT_ORDINAL
--                                )
--                            });
--                    if is_assignment {
-+                    if assignment_columns.contains(input) {
-                         return Err(invalid(format!(
-                             "computed column '{}' reads internal Function assignment column \
-                              '{input}'",
-@@ -2714,6 +2718,7 @@ fn plan_declarations(
-         });
-     }
+@@ -137,7 +138,6 @@ impl TableDelta {
+         };
  
-+    let assignment_columns = assignment_column_names(schema.as_ref());
-     let mut schema = schema;
-     let mut fields = Vec::with_capacity(columns.len());
+         Ok(Self {
+-            row_schema: row_change_schema(&end),
+             deleted_schema: deleted_row_ids_schema(),
+             begin,
+             end,
+@@ -210,7 +210,16 @@ impl TableDelta {
  
-@@ -2723,6 +2728,16 @@ fn plan_declarations(
+     async fn scan_rows(&self, change: DeltaRowChange) -> Result<DatasetRecordBatchStream> {
+         if self.begin_version == self.end_version {
+-            return Ok(empty_stream(self.row_schema.clone()));
++            // Use the row-change scan projection so the empty stream exposes
++            // the same Blob descriptors and metadata as a nonempty range.
++            let mut scanner = self.end.scan();
++            scanner.with_fragments(Vec::new()).project(&[
++                WILDCARD,
++                ROW_ID,
++                ROW_CREATED_AT_VERSION,
++                ROW_LAST_UPDATED_AT_VERSION,
++            ])?;
++            return Ok(empty_stream(scanner.schema().await?));
          }
- 
-         let bound = bind(schema.clone(), name, expression, session)?;
-+        for input in &bound.roots {
-+            if assignment_columns.contains(input) {
-+                return Err(Error::InvalidInput {
-+                    message: format!(
-+                        "computed column '{name}' reads internal Function assignment column \
-+                         '{input}'"
-+                    ),
-+                });
-+            }
-+        }
- 
-         // Declared columns start entirely null, so nullability is a property
-         // of the declaration rather than of what the expression yields.
-@@ -6574,4 +6589,75 @@ mod tests {
-             "{err:?}"
-         );
-     }
-+
-+    #[tokio::test]
-+    #[cfg_attr(
-+        not(feature = "experimental-functions"),
-+        ignore = "requires experimental-functions"
-+    )]
-+    async fn test_validate_and_declare_reject_reading_assignment_column() {
-+        let mut raw = serde_json::from_str::<Value>(include_str!(
-+            "../../tests/fixtures/first_class_functions/v1/remote_function_binding.json"
-+        ))
-+        .unwrap();
-+        let assignment_name = "__function_assignment_fb_01K3TEXT";
-+        raw["assignment"] = serde_json::json!({
-+            "output_name": assignment_name,
-+            "output_field_id": -1,
-+        });
-+        raw["outputs"][0]["nullable"] = Value::Bool(true);
-+        raw["outputs"][1]["nullable"] = Value::Bool(true);
-+        raw["output_schema"]["fields"]
-+            .as_array_mut()
-+            .unwrap()
-+            .push(serde_json::json!({
-+                "name": assignment_name,
-+                "nullable": true,
-+                "type": {"type": "bool"},
-+            }));
-+        let binding: FunctionBinding = serde_json::from_value(raw).unwrap();
-+        let schema = Arc::new(ArrowSchema::new_with_metadata(
-+            valid_function_binding_schema(true, true, &binding)
-+                .fields()
-+                .to_vec(),
-+            HashMap::from([(
-+                FUNCTIO
-```
-
----
-
-### Incident Patch 3: `7aee5103` (2026-12-12)
-**Commit Message**: fix(query): honor projection options with namespace pushdown (#5642)
-
-## Summary
-
-With namespace pushdown enabled, dynamic projections fail, and full-text
-queries can return `_score` even when automatic scoring columns are
-disabled.
-
-## Changes
-
-Fall back to Embedded execution for these queries. Add a regression test
-for each case.
-
-## Verification
-
-- `cargo +stable fmt --all -- --check`
-- `cargo +stable test --locked --offline -p lancedb --lib namespace` (86
-passed)
-- `cargo +stable clippy --locked --offline -p lancedb --features remote
---lib --tests` (existing warnings only)
-
-**File**: `rust/lancedb/src/connection.rs` (modified, +4/-3)
-```diff
-@@ -2606,9 +2606,10 @@ impl ConnectNamespaceBuilder {
-     /// the result. For example, `when_not_matched_by_source_delete` can delete
-     /// a row whose match appears in another call.
-     ///
--    /// Some query options cannot be represented in the namespace request. A query
--    /// with a nonempty `order_by` executes locally and requires client access to
--    /// the table storage.
-+    /// Queries with a nonempty `order_by` or a dynamic projection
-+    /// (`Select::dynamic`) run in Embedded. This also applies to vector and
-+    /// full-text searches with `disable_scoring_autoprojection` set.
-+    /// These queries require the client to have read access to the table storage.
-     ///
-     /// By default, no operations are pushed down (all executed locally).
-     pub fn pushdown_operation(mut self, operation: NamespaceClientPushdownOperation) -> Self {
-```
-
-**File**: `rust/lancedb/src/table/query.rs` (modified, +92/-0)
-```diff
-@@ -191,6 +191,15 @@ async fn can_execute_namespace_query(table: &NativeTable, query: &AnyQuery) -> R
+         self.ensure_row_changes_allowed()?;
+         let rows = match change {
+@@ -403,18 +412,6 @@ fn branch_label(branch: Option<&str>) -> &str {
+     branch.unwrap_or("main")
  }
  
- fn requires_local_namespace_execution(query: &AnyQuery) -> bool {
-+    let base = query.base();
-+    // QueryTable rejects dynamic projections and always auto-projects search scores.
-+    if matches!(&base.select, Select::Dynamic(_))
-+        || (base.disable_scoring_autoprojection
-+            && (base.full_text_search.is_some() || matches!(query, AnyQuery::VectorQuery(_))))
-+    {
-+        return true;
-+    }
-+
-     // The namespace QueryTable request cannot represent approx_mode, search_effort,
-     // query_parallelism, use_rte, order_by, scan_in_order or row addresses.
-     // RTE read routing lives only in `create_plan`, so a pushed-down query would
-@@ -2649,6 +2658,89 @@ mod tests {
+-fn row_change_schema(end: &Dataset) -> SchemaRef {
+-    let base = ArrowSchema::from(end.schema());
+-    let mut fields = base.fields().to_vec();
+-    fields.push(Arc::new((*ROW_ID_FIELD).clone()));
+-    fields.push(Arc::new((*ROW_CREATED_AT_VERSION_FIELD).clone()));
+-    fields.push(Arc::new((*ROW_LAST_UPDATED_AT_VERSION_FIELD).clone()));
+-    Arc::new(ArrowSchema::new_with_metadata(
+-        fields,
+-        base.metadata().clone(),
+-    ))
+-}
+-
+ fn deleted_row_ids_schema() -> SchemaRef {
+     Arc::new(ArrowSchema::new(vec![Arc::new((*ROW_ID_FIELD).clone())]))
+ }
+@@ -428,7 +425,7 @@ fn empty_stream(schema: SchemaRef) -> DatasetRecordBatchStream {
+ mod tests {
+     use std::sync::Arc;
+ 
+-    use arrow_array::{Array, Int32Array, RecordBatch, UInt64Array};
++    use arrow_array::{Array, Int32Array, RecordBatch, UInt64Array, record_batch};
+     use arrow_schema::{DataType, Field, Schema as ArrowSchema};
+     use futures::TryStreamExt;
+     use lance::dataset::WriteParams;
+@@ -512,6 +509,40 @@ mod tests {
          }
      }
  
 +    #[tokio::test]
-+    async fn test_dynamic_projection_with_namespace_pushdown_runs_locally() {
-+        let db = crate::connect("memory://").execute().await.unwrap();
-+        let batch = RecordBatch::try_from_iter([(
-+            "id",
-+            Arc::new(Int32Array::from(vec![1, 2])) as ArrayRef,
-+        )])
-+        .unwrap();
-+        let table = db
-+            .create_table("dynamic_projection", batch)
++    async fn test_empty_delta_matches_blob_scan_schema() -> Result<()> {
++        let tmp_dir = tempdir().unwrap();
++        let conn = connect(tmp_dir.path().to_str().unwrap()).execute().await?;
++        let schema = Arc::new(ArrowSchema::new(vec![
++            Field::new("id", DataType::Int32, false),
++            crate::blob::blob("payload", true),
++        ]));
++        let table = conn
++            .create_empty_table("items", schema)
++            .storage_option("new_table_enable_stable_row_ids", "true")
 +            .execute()
-+            .await
-+            .unwrap();
-+        let namespace = Arc::new(CountingNamespaceClient::default());
-+        let mut native = table.as_native().unwrap().clone();
-+        native.namespace_client = Some(namespace.clone());
-+        native
-+            .pushdown_operations
-+            .insert(NamespaceClientPushdownOperation::QueryTable);
-+        let table = crate::Table::new(Arc::new(native), table.database().clone());
++            .await?;
++        let before = table.version().await?;
++        let batch = record_batch!(
++            ("id", Int32, [1]),
++            ("payload", Binary, [b"hello".as_slice()])
++        )?;
++        table.add(batch).execute().await?;
++        let after = table.version().await?;
 +
-+        let batches = table
-+            .query()
-+            .select(Select::dynamic(&[("doubled", "CAST(id * 2 AS INT)")]))
-+            .execute()
-+            .await
-+            .unwrap()
-+            .try_collect::<Vec<_>>()
-+            .await
-+            .unwrap();
-+        assert_eq!(batches[0].schema().field(0).name(), "doubled");
-+        assert_eq!(collect_i32(&batches), [2, 4]);
-+        assert_eq!(namespace.query_table_calls.load(Ordering::SeqCst), 0);
-+    }
-+
-+    #[tokio::test]
-+    async fn test_fts_without_score_with_namespace_pushdown_runs_locally() {
-+        use crate::query::HasQuery;
-+
-+        let db = crate::connect("memory://").execute().await.unwrap();
-+        let batch = RecordBatch::try_from_iter([
-+            ("id", Arc::new(Int32Array::from(vec![1, 2])) as ArrayRef),
-+            (
-+                "text",
-+                Arc::new(StringArray::from(vec!["dog", "cat"])) as ArrayRef,
-+            ),
-+        ])
-+        .unwrap();
-+        let table = db
-+            .create_table("fts_without_score", batch)
-+            .execute()
-+            .await
-+            .unwrap();
-+        table
-+            .create_index(&["text"], crate::index::Index::FTS(Default::default()))
-+            .execute()
-+            .await
-+            .unwrap();
-+        let namespace = Arc::new(CountingNamespaceClient::default());
-+        let mut native = table.as_native().unwrap().clone();
-+        native.namespace_client = Some(namespace.clone());
-+        native
-+            .pushdown_operations
-+            .insert(NamespaceClientPushdownOperation::QueryTable);
-+        let table = crate::Table::new(Arc::new(native), table.database().clone());
-+
-+        let mut query = table
-+            .query()
-+            .full_text_search(FullTextSearchQuery::new("dog".into()))
-+            .select(Select::columns(&["id"]));
-+        query.mut_query().disable_scoring_autoprojection = true;
-+        let batches = query
-+            .execute()
-+            .await
-+            .unwrap()
-+            .try_collect::<Vec<_>>()
-+            .await
-+            .unwrap();
-+        assert_eq!(collect_i32(&batches), [1]);
-+        assert_eq!(batches[0].num_columns(), 1);
-+        assert_eq!(namespace.query_table_calls.load(Ordering::SeqCst), 0);
++        let empty = table.delta(after, None).await?;
++        let changed = table.delta(before, None).await?;
++        for (empty, changed) in [
++            (empty.inserted_rows().await?, changed.inserted_rows().await?),
++            (empty.updated_rows().await?, changed.updated_rows().await?),
++            (empty.upserted_rows().await?, changed.upserted_rows().await?),
++        ] {
++            assert_eq!(empty.schema(), changed.schema());
++            assert!(empty.try_collect::<Vec<_>>().await?.is_empty());
++        }
++        Ok(())
 +    }
 +
      #[tokio::test]
-     async fn test_fts_reranks_namespace_query_table_candidates_once() {
-         use crate::rerankers::{Reranker, rrf::RRFReranker};
+     async fn test_delta_streams_versions_tags_and_checkout() {
+         let tmp_dir = tempdir().unwrap();
+```
+
+---
+
+### Incident Patch 2: `2b8d9943` (2026-12-13)
+**Commit Message**: fix(nodejs): validate offset in queries (#5696)
+
+This PR fixes [issue
+#5695](https://github.com/lancedb/lancedb/issues/5695).
+
+## Summary
+
+`StandardQueryBase.offset()` now calls `validateU32Integer(offset,
+"offset")` before the native `offset(u32)` call, the same check
+`limit()` already uses. Fractional, negative, `NaN` and out-of-range
+offsets used to be truncated or wrapped silently by the N-API conversion
+(for example `offset(-1)` returned no rows and `offset(4294967297)`
+skipped one row); they now throw `offset must be an integer between 0
+and 4294967295`. `Query`, `VectorQuery` and `AutoQuery` all share this
+method.
+
+The `offset()` TSDoc gains a `@throws` line, and `docs/src/js` is
+regenerated (`npm run docs`, which runs the typedoc post-process step);
+only the three query class pages change.
+
+## How callers adapt
+
+This tightens the contract: values that were previously truncated or
+wrapped now throw. Pass a non-negative integer up to 4294967295. If a
+caller relied on truncation, convert explicitly first, for example
+`query.offset(Math.floor(value))`.
+
+## Testing
+
+From `nodejs/`, with a local debug napi build (the native query code is
+identical to this base):
+
+```text
+npx jest
+
+**File**: `docs/src/js/classes/AutoQuery.md` (modified, +4/-0)
+```diff
+@@ -305,6 +305,10 @@ This is useful for pagination.
+ 
+ `this`
+ 
++#### Throws
++
++Error if `offset` is not an integer between 0 and 4294967295.
++
+ #### Inherited from
+ 
+ `StandardQueryBase.offset`
+```
+
+**File**: `docs/src/js/classes/Query.md` (modified, +4/-0)
+```diff
+@@ -379,6 +379,10 @@ This is useful for pagination.
+ 
+ `this`
+ 
++#### Throws
++
++Error if `offset` is not an integer between 0 and 4294967295.
++
+ #### Inherited from
+ 
+ `StandardQueryBase.offset`
+```
+
+**File**: `docs/src/js/classes/VectorQuery.md` (modified, +4/-0)
+```diff
+@@ -570,6 +570,10 @@ This is useful for pagination.
+ 
+ `this`
+ 
++#### Throws
++
++Error if `offset` is not an integer between 0 and 4294967295.
++
+ #### Inherited from
+ 
+ `StandardQueryBase.offset`
+```
+
+**File**: `nodejs/__test__/table.test.ts` (modified, +24/-0)
+```diff
+@@ -5604,6 +5604,30 @@ describe("query option validation", () => {
+     // limit(0) still returns no rows from a plain query.
+     expect(await table.query().limit(0).toArray()).toHaveLength(0);
+   });
++
++  it("checks offset against the native u32 range", async () => {
++    const conn = await connect(tmpDir.name);
++    const table = await conn.createTable("my_table", [
++      { id: 1n, vector: [0.1, 0.2] },
++      { id: 2n, vector: [0.3, 0.4] },
++    ]);
++    const invalidOffsets = [2.5, -1, NaN, 4294967296];
++    for (const offset of invalidOffsets) {
++      expect(() => table.query().offset(offset)).toThrow(
++        "offset must be an integer between 0 and 4294967295",
++      );
++      expect(() => table.vectorSearch([0.1, 0.2]).offset(offset)).toThrow(
++        "offset must be an integer between 0 and 4294967295",
++      );
++    }
++    expect(() => table.query().offset(4294967295)).not.toThrow();
++    expect(() =>
++      table.vectorSearch([0.1, 0.2]).offset(4294967295),
++    ).not.toThrow();
++    expect(() => table.query().offset(0)).not.toThrow();
++    expect(() => table.vectorSearch([0.1, 0.2]).offset(0)).not.toThrow();
++    expect(await table.query().offset(1).toArray()).toHaveLength(1);
++  });
+ });
+ 
+ describe("when dealing with branches", () => {
+```
+
+**File**: `nodejs/lancedb/query.ts` (modified, +5/-0)
+```diff
+@@ -1308,8 +1308,13 @@ export class StandardQueryBase<
+    * Set the number of rows to skip before returning results.
+    *
+    * This is useful for pagination.
++   *
++   * @throws Error if `offset` is not an integer between 0 and 4294967295.
+    */
+   offset(offset: number): this {
++    // The native side takes a u32; anything fractional or out of range would
++    // be silently truncated or wrapped by the N-API conversion.
++    validateU32Integer(offset, "offset");
+     this.doCall((inner: NativeQueryType) => inner.offset(offset));
+     return this;
+   }
+```
+
+---
+
+### Incident Patch 3: `5d5816d8` (2026-12-13)
+**Commit Message**: fix(python): serialize Expr filters to SQL in namespace query pushdown (#5694)
+
+## Summary
+
+Serialize `Expr` filters to SQL in `_query_to_namespace_request()`
+before constructing `QueryTableRequest`.
+
+### Root Cause
+
+`_query_to_namespace_request()` in `python/python/lancedb/namespace.py`
+assigned `kwargs["filter"] = query.filter` directly. Because
+`Query.filter` accepts both SQL strings and `lancedb.expr.Expr` objects
+(e.g. `table.search().where(col("id") >= 2)`), passing an `Expr` with
+`QueryTable` namespace pushdown enabled raised a Pydantic
+`ValidationError` (`Input should be a valid string`) when constructing
+`QueryTableRequest`.
+
+### Fix
+
+- Reuse `lancedb.query._filter_to_sql()` in
+`_query_to_namespace_request()` so `Expr` filters are serialized to SQL
+while string filters remain unchanged.
+- Add regression test `test_namespace_pushdown_expr_filter` in
+`python/python/tests/test_namespace.py` verifying both the transmitted
+SQL predicate and returned rows.
+
+### Verification
+
+- `pytest python/python/tests/test_namespace.py -k "pushdown or
+expr_filter"`: 44 passed (new test fails before fix with
+`ValidationError` and passes after)
+- `ruff check` and `ruff format --check`: passed
+
+
+
+**File**: `python/python/lancedb/namespace.py` (modified, +2/-2)
+```diff
+@@ -137,7 +137,7 @@ def _query_to_namespace_request(
+     QueryTableRequest
+         The namespace QueryTableRequest
+     """
+-    from lancedb.query import Query
++    from lancedb.query import Query, _filter_to_sql
+ 
+     if not isinstance(query, Query):
+         raise TypeError(f"Expected Query, got {type(query)}")
+@@ -238,7 +238,7 @@ def _query_to_namespace_request(
+     if query.vector_column is not None:
+         kwargs["vector_column"] = query.vector_column
+     if query.filter is not None:
+-        kwargs["filter"] = query.filter
++        kwargs["filter"] = _filter_to_sql(query.filter)
+     if prefilter is not None:
+         kwargs["prefilter"] = prefilter
+     if full_text_query_request is not None:
+```
+
+**File**: `python/python/tests/test_namespace.py` (modified, +27/-0)
+```diff
+@@ -2354,6 +2354,33 @@ def describe_table(self, request):
+         return self._inner.describe_table(request)
+ 
+ 
++def test_namespace_pushdown_expr_filter(tmp_path):
++    from lancedb.expr import col
++
++    source = lancedb.connect(tmp_path).create_table("t", data=PUSHDOWN_DATA)
++    filters = []
++
++    class QueryNamespace(LanceNamespace):
++        def namespace_id(self):
++            return f"expr-filter:{tmp_path}"
++
++        def describe_table(self, request):
++            return DescribeTableResponse(location=str(tmp_path / "t.lance"))
++
++        def query_table(self, request):
++            filters.append(request.filter)
++            return _ipc_file(source.search().where(request.filter).to_arrow())
++
++    table = LanceNamespaceDBConnection(
++        QueryNamespace(), namespace_client_pushdown_operations=["QueryTable"]
++    ).open_table("t")
++    predicate = (col("id") >= 2) & (col("id") < 3)
++    result = table.search().where(predicate).to_arrow()
++
++    assert filters == [predicate.to_sql()]
++    assert result.to_pylist() == [{"id": 2, "text": "row-2"}]
++
++
+ def test_query_result_uses_custom_namespace_route(tmp_path):
+     from lancedb.exceptions import UnsupportedMetadata
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5675** (2026-12-12): fix(python): preserve embeddings on staged overwrite (@yashwanth1208)
-- **PR #5674** (2026-12-12): fix(python): skip null texts in OpenAI reranking (@biru-codeastromer)
-- **PR #5673** (2026-12-12): fix(python): reject null row IDs in hybrid rank fusion (@biru-codeastromer)
-- **PR #5670** (2026-12-12): fix(python): reject NaN weight and K in linear-combination and RRF rerankers (@leninworld)
-- **PR #5667** (2026-12-12): fix(python): accept pydantic models as update() values (@Nafay-0)
-- **PR #5666** (2026-12-12): fix(python): validate select column lists in sync queries (@leninworld)
+- **PR #5722** (2026-12-13): fix(python): respect embedding batch size for keyword inputs (@biru-codeastromer)
+- **PR #5721** (2026-12-13): fix(python): reject mismatched OCI embedding counts (@biru-codeastromer)
+- **PR #5720** (2026-12-13): fix(python): exclude null scores from hybrid rank normalization (@biru-codeastromer)
+- **PR #5719** (2026-12-13): fix(python): preserve Arrow metadata on empty hybrid results (@biru-codeastromer)
+- **PR #5717** (2026-12-13): fix(python): lower Expr projections to SQL in namespace QueryTable pushdown (@LeoLin990405)
+- **PR #5714** (2026-12-13): fix(rust): avoid panics on incompatible float and list coercions in coerce_schema (@LeoLin990405)
 
 ---
 
@@ -1866,44 +1809,69 @@ passed)
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. python): validate limit and offset in async queries
+## X. delta): preserve scan schema for empty row streams
 
 **RULE**:
-When implementing operations in `python/python/lancedb/query.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust/lancedb/src/table/delta.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4f0cb355`: python): validate limit and offset in async queries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `439e1f1b`: delta): preserve scan schema for empty row streams. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/lancedb/query.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/lancedb/src/table/delta.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-_U32_MAX = (1 << 32) - 1
-def _validate_u32_query_option(value: int, name: str) -> int:
-    if isinstance(value, bool):
-        raise ValueError(f"{name} must be a non-negative integer")
-    try:
-        value = _as_index(value)
-    except TypeError:
-        raise ValueError(f"{name} must be a non-negative integer") from None
-    if value < 0:
-        raise ValueError(f"{name} must be a non-negative integer")
-    if value > _U32_MAX:
-        raise OverflowError(f"{name} exceeds maximum supported value ({_U32_MAX})")
-    return value
-
-
-        limit = _validate_u32_query_option(limit, "limit")
-        offset = _validate_u32_query_option(offset, "offset")
+use lance_core::{
+    ROW_CREATED_AT_VERSION, ROW_ID, ROW_ID_FIELD, ROW_LAST_UPDATED_AT_VERSION, WILDCARD,
+};
+            // Use the row-change scan projection so the empty stream exposes
+            // the same Blob descriptors and metadata as a nonempty range.
+            let mut scanner = self.end.scan();
+            scanner.with_fragments(Vec::new()).project(&[
+                WILDCARD,
+                ROW_ID,
+                ROW_CREATED_AT_VERSION,
+                ROW_LAST_UPDATED_AT_VERSION,
+            ])?;
+            return Ok(empty_stream(scanner.schema().await?));
+    use arrow_array::{Array, Int32Array, RecordBatch, UInt64Array, record_batch};
+    #[tokio::test]
+    async fn test_empty_delta_matches_blob_scan_schema() -> Result<()> {
+        let tmp_dir = tempdir().unwrap();
+        let conn = connect(tmp_dir.path().to_str().unwrap()).execute().await?;
+        let schema = Arc::new(ArrowSchema::new(vec![
+            Field::new("id", DataType::Int32, false),
+            crate::blob::blob("payload", true),
+        ]));
+        let table = conn
+            .create_empty_table("items", schema)
+            .storage_option("new_table_enable_stable_row_ids", "true")
+          
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+use lance_core::{ROW_CREATED_AT_VERSION_FIELD, ROW_ID_FIELD, ROW_LAST_UPDATED_AT_VERSION_FIELD};
+    row_schema: SchemaRef,
+            row_schema: row_change_schema(&end),
+            return Ok(empty_stream(self.row_schema.clone()));
+fn row_change_schema(end: &Dataset) -> SchemaRef {
+    let base = ArrowSchema::from(end.schema());
+    let mut fields = base.fields().to_vec();
+    fields.push(Arc::new((*ROW_ID_FIELD).clone()));
+    fields.push(Arc::new((*ROW_CREATED_AT_VERSION_FIELD).clone()));
+    fields.push(Arc::new((*ROW_LAST_UPDATED_AT_VERSION_FIELD).clone()));
+    Arc::new(ArrowSchema::new_with_metadata(
+        fields,
+        base.metadata().clone(),
+    ))
+}
+
+    use arrow_array::{Array, Int32Array, RecordBatch, UInt64Array};
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4f0cb355` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `439e1f1b` are properly handled with clean fallback behavior.

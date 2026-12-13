@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-BAAI",
-    "timestamp": "2026-12-11T14:37:29.946Z",
-    "repository": "weaviate/weaviate",
-    "learningId": "learn-github-weaviate-weaviate",
-    "contentHash": "8878825722d749f6f84dfdcdfbc2682d1e390c6bef12d56bc4d58dd495d5ddd4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-RCTW",
-    "timestamp": "2026-12-11T14:49:59.732Z",
-    "repository": "stabilityai/stable-diffusion-xl-base-1.0",
-    "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
-    "contentHash": "e4346e7b7d50936bb39401b0366f87a0b6a66fd717a45c0c7e41ef81578bdf16",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-RKGP",
-    "timestamp": "2026-12-11T14:50:09.625Z",
-    "repository": "mattermost/mattermost",
-    "learningId": "learn-github-mattermost-mattermost",
-    "contentHash": "25d1c62a240840b2e3e1199aba7e2b38b8b1e12a5673765b6c8ee48939f2d68e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-RLCN",
     "timestamp": "2026-12-11T14:50:10.775Z",
     "repository": "Kong/kubernetes-ingress-controller",
@@ -7490,6 +7445,51 @@
     "repository": "cilium/cilium",
     "learningId": "learn-github-cilium-cilium",
     "contentHash": "896f5b361042b7e2f390cc3cf5a0dc90d662fd62eb0df3c8cd0986ca317b3e90",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-W2J0",
+    "timestamp": "2026-12-13T12:09:02.412Z",
+    "repository": "fastino/GLiNER2.5-Decide",
+    "learningId": "learn-huggingface-fastino-gliner2-5-decide",
+    "contentHash": "263a5d67821f7fd6516e6f160cf30fe385f1ff12dc596b416fbebe351d45c70f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-W3YJ",
+    "timestamp": "2026-12-13T12:09:04.267Z",
+    "repository": "fallow-rs/fallow",
+    "learningId": "learn-github-fallow-rs-fallow",
+    "contentHash": "cdb6071754a44b40ff9ba3858076713421a66fe9591298c184e94040a04a290e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-WDYF",
+    "timestamp": "2026-12-13T12:09:17.223Z",
+    "repository": "lancedb/lancedb",
+    "learningId": "learn-github-lancedb-lancedb",
+    "contentHash": "a65ebeddd64236da16d0670324e33f9a0953b09ec14b9c805f5bf030b3ff3076",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -18676,3 +18676,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-apple-lensvlm-9b` | `https://huggingface.co/apple/LensVLM-9B` | `hf-apple-l` | Multi-dimensional audit evidence | 2026-12-13T11:53:06.047Z |
 | `learn-github-streetwriters-notesnook` | `https://github.com/streetwriters/notesnook` | `3acd8f70` | Multi-dimensional audit evidence | 2026-12-13T11:53:13.485Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `debef23d` | Multi-dimensional audit evidence | 2026-12-13T11:53:19.184Z |
+| `learn-huggingface-fastino-gliner2-5-decide` | `https://huggingface.co/fastino/GLiNER2.5-Decide` | `hf-fastino` | Multi-dimensional audit evidence | 2026-12-13T12:09:02.418Z |
+| `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `a0576825` | Multi-dimensional audit evidence | 2026-12-13T12:09:04.273Z |
+| `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `d7575307` | Multi-dimensional audit evidence | 2026-12-13T12:09:17.229Z |

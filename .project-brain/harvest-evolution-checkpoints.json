@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T11:53:28.593Z",
+  "last_updated": "2026-12-13T12:09:26.679Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-13T10:37:32.156Z",
@@ -448,7 +448,7 @@
       "staged_for_review": 1
     },
     "fallow-rs-fallow-learnings.md": {
-      "processed_at": "2026-12-13T01:39:09.487Z",
+      "processed_at": "2026-12-13T12:09:21.657Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1268,7 +1268,7 @@
       "staged_for_review": 0
     },
     "lancedb-lancedb-learnings.md": {
-      "processed_at": "2026-12-12T18:12:13.050Z",
+      "processed_at": "2026-12-13T12:09:24.841Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1933,7 +1933,7 @@
       "staged_for_review": 1
     },
     "hf-fastino-gliner2.5-decide-learnings.md": {
-      "processed_at": "2026-12-11T17:14:42.983Z",
+      "processed_at": "2026-12-13T12:09:23.904Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4838,7 +4838,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 10413,
+  "total_dossiers_evaluated": 10416,
   "total_canonical_promoted": 938,
-  "total_staged_for_review": 7730
+  "total_staged_for_review": 7732
 }

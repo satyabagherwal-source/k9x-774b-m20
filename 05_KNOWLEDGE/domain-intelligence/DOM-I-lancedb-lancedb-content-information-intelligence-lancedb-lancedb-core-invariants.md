@@ -4,24 +4,24 @@
 {
   "source_repository": "lancedb/lancedb",
   "source_url": "https://github.com/lancedb/lancedb",
-  "source_version": "bc92217b",
+  "source_version": "d7575307",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T17:14:37.106Z",
+  "timestamp": "2026-12-13T12:09:17.727Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lancedb-lancedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `bc92217b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T17:14:37.106Z`  
+> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `d7575307`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T12:09:17.727Z`  
 > **Learning ID**: `learn-github-lancedb-lancedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lancedb/lancedb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T17:14:35.414Z  
+> **Harvest Timestamp**: 2026-12-13T12:09:15.251Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12071 stars
+- **Stars / Engagement**: 12079 stars
 
 ---
 
@@ -216,7 +216,19 @@ export class TTLCache {
 use arrow_ipc::writer::FileWriter;
 use arrow_schema::Schema;
 use lancedb::DistanceType;
+use lancedb::ipc::ipc_file_to_schema;
+use lancedb::table::datafusion::cast::validate_schema_cast_extensions;
 use napi::bindgen_prelude::Buffer;
+use napi_derive::napi;
+
+use crate::error::NapiErrorExt;
+
+#[napi]
+pub fn validate_arrow_extension_schemas(source: Buffer, target: Buffer) -> napi::Result<()> {
+    let source = ipc_file_to_schema(source.to_vec()).default_error()?;
+    let target = ipc_file_to_schema(target.to_vec()).default_error()?;
+    validate_schema_cast_extensions(&source, &target).default_error()
+}
 
 pub fn parse_distance_type(distance_type: impl AsRef<str>) -> napi::Result<DistanceType> {
     match distance_type.as_ref().to_lowercase().as_str() {
@@ -241,6 +253,36 @@ pub fn schema_to_buffer(schema: &Schema) -> napi::Result<Buffer> {
     Ok(Buffer::from(writer.into_inner().map_err(|e| {
         napi::Error::from_reason(format!("Failed to get IPC file: {}", e))
     })?))
+}
+
+#[cfg(test)]
+mod tests {
+    use std::collections::HashMap;
+
+    use arrow_schema::{DataType, Field, Schema};
+
+    use super::{schema_to_buffer, validate_arrow_extension_schemas};
+
+    #[test]
+    fn validate_arrow_extension_schemas_checks_ipc_declarations() {
+        let schema = |extension: &str| {
+            let field = Field::new("payload", DataType::Binary, true).with_metadata(HashMap::from(
+                [("ARROW:extension:name".to_owned(), extension.to_owned())],
+            ));
+            schema_to_buffer(&Schema::new(vec![field])).unwrap()
+        };
+
+        validate_arrow_extension_schemas(schema("test.source"), schema("test.source")).unwrap();
+
+        let error = validate_arrow_extension_schemas(schema("test.source"), schema("test.target"))
+            .expect_err("conflicting extension declarations must be rejected");
+        assert!(
+            error
+                .reason
+                .contains("conflicting Arrow extension for field 'payload'"),
+            "{error}"
+        );
+    }
 }
 
 ```
@@ -812,6 +854,7 @@ from urllib.parse import urlparse
 import numpy as np
 import pyarrow as pa
 import pyarrow.fs as pa_fs
+import pydantic
 
 from ._lancedb import validate_table_name as native_validate_table_name
 from .dependencies import _check_for_pandas, pandas as pd
@@ -1111,8 +1154,7 @@ def _validate_query_vector(query: Any) -> None:
         if (
             query.dtype == object
             and query.ndim == 1
-            and len(query) > 0
-            
+            and len(query) 
 ```
 
 ### Core Architecture Module: `python/src/util.rs`
@@ -1360,11 +1402,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5626** (2026-12-11): **fix(node): also reject unknown fields in struct map keys and Map values**
-  *Symptoms*: Follow-up to #5622, which was merged before I pushed the fixes for the two gaps found in its review. Unknown fields are still dropped without an error in two cases:  - a struct used as a map key: `new Map([[{ id: 2, title: "b" }, 1]])` - a JavaScript `Map` or class instance given for a struct inside a list or map. Arrow's struct builder reads both like an object.  Map keys are now checked as well as values, and the struct check reads the entries of a `Map` and the own properties of a class instance. An object key has no readable form, so the error names its position, for example `Found field not in schema: keyed[0].title at row 1`.  **Behavior change:** as in #5622, these writes now fail instead of losing the value. The ingestion guide now says how to adapt such data.  ## Testing  - The test from #5622 has new cases for struct keys and for a `Map` given for a struct. They fail on main and pass with this change. I checked class instances with a script. - Full Jest run: 2479 passed, 76 failed. The same 76 fail on main here, because I ran this on Windows with the published 0.43.0-beta.9 native module, which is older than main, not a fresh native build. - Biome is clean.  AI disclosure: the fix, tests and this description were written with Claude Code (Claude Opus 5.5).  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #5722** (2026-12-13): **fix(python): respect embedding batch size for keyword inputs**
+  *Symptoms*: Passing texts by keyword bypassed the batch limit. Split those inputs just like positional inputs and forward the other arguments to each batch.  Fixes #5727
 
-- **Issue #5625** (2026-12-11): **fix(python): pool only ColPali page embeddings and drop padding rows**
-  *Symptoms*: Thank you for the ColPali integration (#2170) and its pooling strategies (#2719). This PR fixes two things in how `ColPaliEmbeddings` builds its vectors.  **Queries are pooled.** `_process_embeddings` pools whenever `pooling_strategy` is set, and it also runs on queries, so with the defaults (`"hierarchical"`, `pool_factor=2`) each query keeps about half of its vectors. Token pooling is meant for the stored pages: colpali-engine's README pools image embeddings, and the [multivector tutorial](https://github.com/lancedb/lancedb/blob/main/docs/web/tutorials/search/multivector-needle-in-a-haystack.mdx) pools the pages and searches with the full query.  **Padding rows are stored.** The ColPali models return an all-zero row for each padding position, and `_process_embeddings` stores the padded batch (re-padded after pooling). So a page batched with a longer one (the default `batch_size=2`) gets extra zero vectors, and what a page stores depends on its batch partner. Cosine search ignores them. With no metric set, as in the ColPali example in the docs, a zero row caps a query vector's distance, so it can lift pages that match the query poorly.  The fix keeps each input's own rows (by the attention mask) and pools only images, passing the pooler a list so nothing is re-padded. `ndims()` no longer pools its probe query. The docstring and the integration page say queries are not pooled. Settings are unchanged, and existing tables are not rewritten.  `vidore/colSmol-256M` on the first 1
+- **Issue #5721** (2026-12-13): **fix(python): reject mismatched OCI embedding counts**
+  *Symptoms*: Check each OCI response before assigning vectors. A short response could leave a valid input without an embedding, while extra vectors were silently dropped.  Fixes #5726
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1381,702 +1423,387 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `91b6a763` (2026-12-11)
-**Commit Message**: fix(python): checkout pinned branch snapshot for StreamingDataset checkpoint provenance (#5592)
+### Incident Patch 1: `439e1f1b` (2026-12-13)
+**Commit Message**: fix(delta): preserve scan schema for empty row streams (#5705)
 
 ## Summary
 
-Fixes `StreamingDataset` cross-branch snapshot checkout and checkpoint
-provenance so `table_generation` and `_output_schema_fingerprint` are
-always resolved from the pinned target branch rather than the caller's
-original branch handle.
+An empty row delta used the table schema for Blob V2 columns. A nonempty
+delta ending at the same version returned Blob descriptors instead.
+Consumers combining these Arrow streams could get a schema mismatch.
+
+Build the empty stream's schema with the row-change projection and an
+empty fragment list. The regression test checks inserted, updated, and
+upserted streams.
+
+## Testing
+
+- The public API repro failed on main at `59ef4f3d8`.
+- Six delta unit tests and the checkpoint example passed with the fix.
+- Blob-filtered unit tests passed (147 passed, 5 ignored).
+- `cargo fmt --all --check` and `cargo clippy --offline --locked
+--profile ci -p lancedb --lib` passed. Clippy emitted four existing
+warnings.
+
+**File**: `rust/lancedb/src/table/delta.rs` (modified, +48/-17)
+```diff
+@@ -14,7 +14,9 @@ use lance::Dataset;
+ use lance::dataset::delta::{DatasetDelta, DatasetDeltaBuilder};
+ use lance::dataset::scanner::DatasetRecordBatchStream;
+ use lance::dataset::transaction::{Operation, Transaction};
+-use lance_core::{ROW_CREATED_AT_VERSION_FIELD, ROW_ID_FIELD, ROW_LAST_UPDATED_AT_VERSION_FIELD};
++use lance_core::{
++    ROW_CREATED_AT_VERSION, ROW_ID, ROW_ID_FIELD, ROW_LAST_UPDATED_AT_VERSION, WILDCARD,
++};
+ 
+ use crate::error::{Error, Result};
+ 
+@@ -81,7 +83,6 @@ pub struct TableDelta {
+     delta: DatasetDelta,
+     transactions: Vec<Transaction>,
+     row_change_error: Option<String>,
+-    row_schema: SchemaRef,
+     deleted_schema: SchemaRef,
+ }
+ 
+@@ -137,7 +138,6 @@ impl TableDelta {
+         };
+ 
+         Ok(Self {
+-            row_schema: row_change_schema(&end),
+             deleted_schema: deleted_row_ids_schema(),
+             begin,
+             end,
+@@ -210,7 +210,16 @@ impl TableDelta {
+ 
+     async fn scan_rows(&self, change: DeltaRowChange) -> Result<DatasetRecordBatchStream> {
+         if self.begin_version == self.end_version {
+-            return Ok(empty_stream(self.row_schema.clone()));
++            // Use the row-change scan projection so the empty stream exposes
++            // the same Blob descriptors and metadata as a nonempty range.
++            let mut scanner = self.end.scan();
++            scanner.with_fragments(Vec::new()).project(&[
++                WILDCARD,
++                ROW_ID,
++                ROW_CREATED_AT_VERSION,
++                ROW_LAST_UPDATED_AT_VERSION,
++            ])?;
++            return Ok(empty_stream(scanner.schema().await?));
+         }
+         self.ensure_row_changes_allowed()?;
+         let rows = match change {
+@@ -403,18 +412,6 @@ fn branch_label(branch: Option<&str>) -> &str {
+     branch.unwrap_or("main")
+ }
+ 
+-fn row_change_schema(end: &Dataset) -> SchemaRef {
+-    let base = ArrowSchema::from(end.schema());
+-    let mut fields = base.fields().to_vec();
+-    fields.push(Arc::new((*ROW_ID_FIELD).clone()));
+-    fields.push(Arc::new((*ROW_CREATED_AT_VERSION_FIELD).clone()));
+-    fields.push(Arc::new((*ROW_LAST_UPDATED_AT_VERSION_FIELD).clone()));
+-    Arc::new(ArrowSchema::new_with_metadata(
+-        fields,
+-        base.metadata().clone(),
+-    ))
+-}
+-
+ fn deleted_row_ids_schema() -> SchemaRef {
+     Arc::new(ArrowSchema::new(vec![Arc::new((*ROW_ID_FIELD).clone())]))
+ }
+@@ -428,7 +425,7 @@ fn empty_stream(schema: SchemaRef) -> DatasetRecordBatchStream {
+ mod tests {
+     use std::sync::Arc;
+ 
+-    use arrow_array::{Array, Int32Array, RecordBatch, UInt64Array};
++    use arrow_array::{Array, Int32Array, RecordBatch, UInt64Array, record_batch};
+     use arrow_schema::{DataType, Field, Schema as ArrowSchema};
+     use futures::TryStreamExt;
+     use lance::dataset::WriteParams;
+@@ -512,6 +509,40 @@ mod tests {
+         }
+     }
+ 
++    #[tokio::test]
++    async fn test_empty_delta_matches_blob_scan_schema() -> Result<()> {
++        let tmp_dir = tempdir().unwrap();
++        let conn = connect(tmp_dir.path().to_str().unwrap()).execute().await?;
++        let schema = Arc::new(ArrowSchema::new(vec![
++            Field::new("id", DataType::Int32, false),
++            crate::blob::blob("payload", true),
++        ]));
++        let table = conn
++            .create_empty_table("items", schema)
++            .storage_option("new_table_enable_stable_row_ids", "true")
++            .execute()
++            .await?;
++        let before = table.version().await?;
++        let batch = record_batch!(
++            ("id", Int32, [1]),
++            ("payload", Binary, [b"hello".as_slice()])
++        )?;
++        table.add(batch).execute().await?;
++        let after = table.version().await?;
++
++        let empty = table.delta(after, None).await?;
++        let changed = table.delta(before, None).await?;
++        for (empty, changed) in [
++            (empty.inserted_rows().await?, changed.inserted_rows().await?),
++            (empty.updated_rows().await?, changed.updated_rows().await?),
++            (empty.upserted_rows().await?, changed.upserted_rows().await?),
++        ] {
++            assert_eq!(empty.schema(), changed.schema());
++            assert!(empty.try_collect::<Vec<_>>().await?.is_empty());
++        }
++        Ok(())
++    }
++
+     #[tokio::test]
+     async fn test_delta_streams_versions_tags_and_checkout() {
+         let tmp_dir = tempdir().unwrap();
+```
+
+---
+
+### Incident Patch 2: `2b8d9943` (2026-12-13)
+**Commit Message**: fix(nodejs): validate offset in queries (#5696)
+
+This PR fixes [issue
+#5695](https://github.com/lancedb/lancedb/issues/5695).
+
+## Summary
+
+`StandardQueryBase.offset()` now calls `validateU32Integer(offset,
+"offset")` before the native `offset(u32)` call, the same check
+`limit()` already uses. Fractional, negative, `NaN` and out-of-range
+offsets used to be truncated or wrapped silently by the N-API conversion
+(for example `offset(-1)` returned no rows and `offset(4294967297)`
+skipped one row); they now throw `offset must be an integer between 0
+and 4294967295`. `Query`, `VectorQuery` and `AutoQuery` all share this
+method.
+
+The `offset()` TSDoc gains a `@throws` line, and `docs/src/js` is
+regenerated (`npm run docs`, which runs the typedoc post-process step);
+only the three query class pages change.
+
+## How callers adapt
+
+This tightens the contract: values that were previously truncated or
+wrapped now throw. Pass a non-negative integer up to 4294967295. If a
+caller relied on truncation, convert explicitly first, for example
+`query.offset(Math.floor(value))`.
+
+## Testing
+
+From `nodejs/`, with a local debug napi build (the native query code is
+identical to this base):
+
+```text
+npx jest
+
+**File**: `docs/src/js/classes/AutoQuery.md` (modified, +4/-0)
+```diff
+@@ -305,6 +305,10 @@ This is useful for pagination.
+ 
+ `this`
+ 
++#### Throws
++
++Error if `offset` is not an integer between 0 and 4294967295.
++
+ #### Inherited from
+ 
+ `StandardQueryBase.offset`
+```
+
+**File**: `docs/src/js/classes/Query.md` (modified, +4/-0)
+```diff
+@@ -379,6 +379,10 @@ This is useful for pagination.
+ 
+ `this`
+ 
++#### Throws
++
++Error if `offset` is not an integer between 0 and 4294967295.
++
+ #### Inherited from
+ 
+ `StandardQueryBase.offset`
+```
+
+**File**: `docs/src/js/classes/VectorQuery.md` (modified, +4/-0)
+```diff
+@@ -570,6 +570,10 @@ This is useful for pagination.
+ 
+ `this`
+ 
++#### Throws
++
++Error if `offset` is not an integer between 0 and 4294967295.
++
+ #### Inherited from
+ 
+ `StandardQueryBase.offset`
+```
+
+**File**: `nodejs/__test__/table.test.ts` (modified, +24/-0)
+```diff
+@@ -5604,6 +5604,30 @@ describe("query option validation", () => {
+     // limit(0) still returns no rows from a plain query.
+     expect(await table.query().limit(0).toArray()).toHaveLength(0);
+   });
++
++  it("checks offset against the native u32 range", async () => {
++    const conn = await connect(tmpDir.name);
++    const table = await conn.createTable("my_table", [
++      { id: 1n, vector: [0.1, 0.2] },
++      { id: 2n, vector: [0.3, 0.4] },
++    ]);
++    const invalidOffsets = [2.5, -1, NaN, 4294967296];
++    for (const offset of invalidOffsets) {
++      expect(() => table.query().offset(offset)).toThrow(
++        "offset must be an integer between 0 and 4294967295",
++      );
++      expect(() => table.vectorSearch([0.1, 0.2]).offset(offset)).toThrow(
++        "offset must be an integer between 0 and 4294967295",
++      );
++    }
++    expect(() => table.query().offset(4294967295)).not.toThrow();
++    expect(() =>
++      table.vectorSearch([0.1, 0.2]).offset(4294967295),
++    ).not.toThrow();
++    expect(() => table.query().offset(0)).not.toThrow();
++    expect(() => table.vectorSearch([0.1, 0.2]).offset(0)).not.toThrow();
++    expect(await table.query().offset(1).toArray()).toHaveLength(1);
++  });
+ });
+ 
+ describe("when dealing with branches", () => {
+```
+
+**File**: `nodejs/lancedb/query.ts` (modified, +5/-0)
+```diff
+@@ -1308,8 +1308,13 @@ export class StandardQueryBase<
+    * Set the number of rows to skip before returning results.
+    *
+    * This is useful for pagination.
++   *
++   * @throws Error if `offset` is not an integer between 0 and 4294967295.
+    */
+   offset(offset: number): this {
++    // The native side takes a u32; anything fractional or out of range would
++    // be silently truncated or wrapped by the N-API conversion.
++    validateU32Integer(offset, "offset");
+     this.doCall((inner: NativeQueryType) => inner.offset(offset));
+     return this;
+   }
+```
+
+---
+
+### Incident Patch 3: `5d5816d8` (2026-12-13)
+**Commit Message**: fix(python): serialize Expr filters to SQL in namespace query pushdown (#5694)
+
+## Summary
+
+Serialize `Expr` filters to SQL in `_query_to_namespace_request()`
+before constructing `QueryTableRequest`.
 
 ### Root Cause
-1. In `python/python/lancedb/streaming.py`,
-`_checkout_private_snapshot(table, version, branch)` called
-`table._conn.open_table(table.name, namespace=..., branch=branch)`
-whenever `branch != table.current_branch()`. `open_table` takes
-`namespace_path`, not `namespace`, so cross-branch checkouts always
-raised `TypeError`, which the outer `try/except Exception:` silently
-swallowed and returned the caller's wrong-branch `table` handle.
-2. `StreamingDataset.__init__()` passed `table` (the caller's branch) to
-`_compute_table_identity(table, self._table_version)` instead of the
-pinned `provenance_table`, causing `self._table_generation` to look up
-`self._table_version` in the wrong branch's version history (returning
-`None` or the wrong branch's timestamp).
-3. `_ensure_output_schema_fingerprint()` hashed
-`_resolve_output_schema(self.
 
-**File**: `python/python/lancedb/streaming.py` (modified, +45/-17)
+`_query_to_namespace_request()` in `python/python/lancedb/namespace.py`
+assigned `kwargs["filter"] = query.filter` directly. Because
+`Query.filter` accepts both SQL strings and `lancedb.expr.Expr` objects
+(e.g. `table.search().where(col("id") >= 2)`), passing an `Expr` with
+`QueryTable` namespace pushdown enabled raised a Pydantic
+`ValidationError` (`Input should be a valid string`) when constructing
+`QueryTableRequest`.
+
+### Fix
+
+- Reuse `lancedb.query._filter_to_sql()` in
+`_query_to_namespace_request()` so `Expr` filters are serialized to SQL
+while string filters remain unchanged.
+- Add regression test `test_namespace_pushdown_expr_filter` in
+`python/python/tests/test_namespace.py` verifying both the transmitted
+SQL predicate and returned rows.
+
+### Verification
+
+- `pytest python/python/tests/test_namespace.py -k "pushdown or
+expr_filter"`: 44 passed (new test fails before fix with
+`ValidationError` and passes after)
+- `ruff check` and `ruff format --check`: passed
+
+
+
+**File**: `python/python/lancedb/namespace.py` (modified, +2/-2)
 ```diff
-@@ -238,7 +238,7 @@ def _generation_for_version(table, version: int) -> Optional[str]:
- 
- 
- def _compute_table_identity(
--    table, pinned_version: int
-+    table, pinned_version: int, *, generation_table=None
- ) -> tuple[Optional[str], Optional[str]]:
-     """Compute a credential-free backend URI fingerprint and snapshot generation.
- 
-@@ -314,7 +314,10 @@ def _compute_table_identity(
-             json.dumps([backend_coord, table_id], separators=(",", ":")).encode("utf-8")
-         ).hexdigest()
- 
--    generation = _generation_for_version(table, pinned_version)
-+    generation = _generation_for_version(
-+        generation_table if generation_table is not None else table,
-+        pinned_version,
-+    )
-     return uri_fp, generation
- 
- 
-@@ -352,18 +355,35 @@ def _checkout_private_snapshot(table, version: Optional[int], branch: Optional[s
-     conn_uri = getattr(getattr(table, "_conn", None), "uri", "")
-     if str(conn_uri).startswith("memory://"):
-         return table
-+    if isinstance(table, LanceTable):
-+        if branch != table.current_branch():
-+            # Do not fall back to the caller's handle across branches: reading
-+            # generation or schema from the wrong branch would poison saved
-+            # checkpoints.
-+            return type(table)._open_from_pickle_state(
-+                table._conn,
-+                {
-+                    **table._reopen_state(),
-+                    "branch": branch,
-+                    "tracking_branch": branch,
-+                    "tracking_branch_identifier": None,
-+                    "checkout_version": version,
-+                    "namespace_client": table._table_namespace_client(),
-+                },
-+            )
-+        try:
-+            handle = table._private_copy()
-+            handle.checkout(version)
-+            return handle
-+        except Exception:
-+            return table
-+
-+    current_branch_fn = getattr(table, "current_branch", None)
-+    current_branch = current_branch_fn() if callable(current_branch_fn) else None
-+    if branch != current_branch:
-+        return table.branches.checkout(branch or "main", version)
-     try:
--        if isinstance(table, LanceTable):
--            if branch != table.current_branch():
--                handle = table._conn.open_table(
--                    table.name,
--                    namespace=getattr(table, "namespace", None) or None,
--                    branch=branch,
--                )
--            else:
--                handle = table._private_copy()
--        else:
--            handle = deepcopy(table)
-+        handle = deepcopy(table)
-         handle.checkout(version)
-         return handle
-     except Exception:
-@@ -2166,10 +2186,15 @@ def __init__(
- 
-         # Derive backend/source identity from the caller's original table (so
-         # private memory:// snapshot copies don't mint fresh connection IDs or
--        # timestamps), while reading version, branch, and output schema from
--        # the pinned snapshot handle.
-+        # timestamps), while reading version, branch, generation, and output
-+        # schema from the pinned snapshot handle on non-memory backends.
-+        is_memory_table = str(
-+            getattr(getattr(table, "_conn", None), "uri", "")
-+        ).startswith("memory://")
-         self._table_uri_fingerprint, self._table_generation = _compute_table_identity(
--            table, self._table_version
-+            table,
-+            self._table_version,
-+            generation_table=table if is_memory_table else provenance_table,
-         )
-         try:
-             self._output_schema_fingerprint: Optional[str] = _schema_fingerprint(
-@@ -3700,8 +3725,11 @@ def _check_plan_checkpoint_identity(self, state: dict, source: str) -> None:
- 
-     def _ensure_output_schema_fingerprint(self) -> str:
-         if self._output_schema_fingerprint is None:
-+            provenance_table = _checkout_private_snapshot(
-+                self._table, self._table_version, self._table_branch
-+            )
-             self._output_schema_fingerprint = _schema_fingerprint(
--                _resolve_output_schema(self._table, self._columns)
-+                _resolve_output_schema(provenance_table, self._columns)
-             )
-         return self._output_schema_fingerprint
- 
-```
-
-**File**: `python/python/tests/test_elastic_dataloader.py` (modified, +241/-0)
-```diff
-@@ -6647,3 +6647,244 @@ def test_latency_summary_warmup_after_history_rollover(tmp_path):
-     assert summary.count == 4
-     assert summary.warmup_skipped == 0
-     assert summary.overall.consumer_wait_ms.count == 4
-+
-+
-+def test_checkpoint_provenance_cross_branch_external_plan(tmp_path):
-+    """Cross-branch plans resolve schema and generation on the plan's branch."""
-+    from lancedb.permutation import permutation_builder
-+
-+    db = lancedb.connect(tmp_path)
-+    main_tbl = db.create_table("items", pa.table({"id": list(range(8))}))
-+    exp_tbl = main_tbl.branches.create("exp")
-+    exp_tbl.add_columns({"doubled": "id * 2"})
-+    # Advance main to v2 with a different schema so both branches have v2.
-+    main_tbl.add_columns({"tripled": "id * 3"})
-+    assert main_tbl.version == 2
-+    assert exp_tbl.version == 2
-+
-+    permutation_builder(exp_tbl).split_sequential(fixed=2).persist(
-+        db, "plan_exp"
-+    ).execute()
-+    permutation_builder(main_tbl).split_sequential(fixed=2).persist(
-+        db, "plan_main"
-+    ).execute()
-+
-+    # 1. Direct snapshot checkout works in both directions without mutating caller.
-+    snap_exp = streaming._checkout_private_snapshot(main_tbl, exp_tbl.version, "exp")
-+    assert snap_exp is not main_tbl
-+    assert snap_exp.current_branch() == "exp"
-+    assert snap_exp.version == 2
-+    assert snap_exp.schema.names == ["id", "doubled"]
-+    assert main_tbl.current_branch() is None
-+    assert main_tbl.version == 2
-+    assert main_tbl.schema.names == ["id", "tripled"]
-+
-+    snap_main = streaming._checkout_private_snapshot(exp_tbl, main_tbl.version, None)
-+    assert snap_main is not exp_tbl
-+    assert snap_main.current_branch() is None
-+    assert snap_main.version == 2
-+    assert snap_main.schema.names == ["id", "tripled"]
-+    assert exp_tbl.current_branch() == "exp"
-+    assert exp_tbl.version == 2
-+
-+    # 2. main_tbl + plan_exp matches exp_tbl + plan_exp (distinct v2 generation).
-+    ds_main_on_exp = StreamingDataset(
-+        main_tbl, permutation_table=db.open_table("plan_exp")
-+    )
-+    ds_exp_on_exp = StreamingDataset(
-+        exp_tbl, permutation_table=db.open_table("plan_exp")
-+    )
-+    state_main = ds_main_on_exp.state_dict()
-+    state_exp = ds_exp_on_exp.state_dict()
-+
-+    assert state_main["table_branch"] == "exp"
-+    assert state_main["table_version"] == 2
-+    assert state_main["table_generation"] is not None
-+    assert state_main["table_generation"] == state_exp["table_generation"]
-+    assert (
-+        state_main["output_schema_fingerprint"]
-+        == state_exp["output_schema_fingerprint"]
-+    )
-+    ds_exp_on_exp.load_state_dict(state_main)
-+    ds_main_on_exp.load_state_dict(state_exp)
-+
-+    # 3. Branch-only column works for state_dict() and lazy fingerprint fallback.
-+    ds_cols = StreamingDataset(
-+        main_tbl,
-+        permutation_table=db.open_table("plan_exp"),
-+        columns=["id", "doubled"],
-+    )
-+    cols_state = ds_cols.state_dict()
-+    ds_cols._output_schema_fingerprint = None
-+    assert (
-+        ds_cols._ensure_output_schema_fingerprint()
-+        == cols_state["output_schema_fingerprint"]
-+    )
-+
-+    # 4. Reverse direction: exp_tbl + plan_main matches main_tbl + plan_main provenance.
-+    ds_exp_on_main = StreamingDataset(
-+        exp_tbl, permutation_table=db.open_table("plan_main")
-+    )
-+    ds_main_on_main = StreamingDataset(
-+        main_tbl, permutation_table=db.open_table("plan_main")
-+    )
-+    s_e2m = ds_exp_on_main.state_dict()
-+    s_m2m = ds_main_on_main.state_dict()
-+    assert s_e2m["table_branch"] is None
-+    assert s_e2m["table_generation"] == s_m2m["table_generation"]
-+    assert s_e2m["table_generation"] != state_exp["table_generation"]
-+    assert s_e2m["output_schema_fingerprint"] == s_m2m["output_schema_fingerprint"]
-+    ds_main_on_main.load_state_dict(s_e2m)
-+
-+
-+def test_checkpoint_provenance_enterprise_cross_branch_external_plan(tmp_path):
-+    """Enterprise handles pin plan branch and version to exchange checkpoints."""
-+    import http.server
-+    from urllib.parse import parse_qs, urlsplit
-+
-+    from lancedb.permutation import permutation_builder
-+    from utils import _make_handler, start_server_thread
-+
-+    class _BranchVersionServer(MockPermutationServer):
-+        def __init__(self, **kwargs):
-+            super().__init__(**kwargs)
-+            self.branch_ts = {None: 1770000000000, "exp": 1770000123000}
-+
-+        def __call__(self, request):
-+            parsed = urlsplit(request.path)
-+            branch = parse_qs(parsed.query).get("branch", [None])[0]
-+            if parsed.path == f"/v1/table/{self.name}/branches/list/":
-+                self._read_body(request)
-+                return self._json(
-+                    request,
-+                    {
-+                        "branches": {
-+                            "exp": {
-+                                "parentBranch": "main",
-+                                "parentVersion": 1,
-+                    
-```
-
----
-
-### Incident Patch 2: `bc92217b` (2026-12-11)
-**Commit Message**: fix(python): pool only ColPali page embeddings and drop padding rows (#5625)
-
-Thank you for the ColPali integration (#2170) and its pooling strategies
-(#2719). This PR fixes two things in how `ColPaliEmbeddings` builds its
-vectors.
-
-**Queries are pooled.** `_process_embeddings` pools whenever
-`pooling_strategy` is set, and it also runs on queries, so with the
-defaults (`"hierarchical"`, `pool_factor=2`) each query keeps about half
-of its vectors. Token pooling is meant for the stored pages:
-colpali-engine's README pools image embeddings, and the [multivector
-tutorial](https://github.com/lancedb/lancedb/blob/main/docs/web/tutorials/search/multivector-needle-in-a-haystack.mdx)
-pools the pages and searches with the full query.
-
-**Padding rows are stored.** The ColPali models return an all-zero row
-for each padding position, and `_process_embeddings` stores the padded
-batch (re-padded after pooling). So a page batched with a longer one
-(the default `batch_size=2`) gets extra zero vectors, and what a page
-stores depends on its batch partner. Cosine search ignores them. With no
-metric set, as in the ColPali example in the docs, a zero row caps a
-query vector's distance, so it can lift pa
-
-**File**: `docs/web/integrations/embedding/colpali.mdx` (modified, +1/-1)
-```diff
-@@ -30,7 +30,7 @@ Supported parameters (to be passed in `create` method) are:
- | `model_name` | `str` | `"Metric-AI/ColQwen2.5-3b-multilingual-v1.0"` | The name of the model to use. |
- | `device` | `str` | `"auto"` | The device for inference. Can be `"auto"`, `"cpu"`, `"cuda"`, or `"mps"`. |
- | `dtype` | `str` | `"bfloat16"` | Data type for model weights (bfloat16, float16, float32, float64). |
--| `pooling_strategy` | `str` | `"hierarchical"` | Token pooling strategy: `"hierarchical"`, `"lambda"`, or `None`. |
-+| `pooling_strategy` | `str` | `"hierarchical"` | Token pooling strategy for image embeddings: `"hierarchical"`, `"lambda"`, or `None`. Query embeddings are not pooled. |
- | `pool_factor` | `int` | `2` | Factor to reduce sequence length when pooling is enabled. |
- | `batch_size` | `int` | `2` | Batch size for processing inputs. |
- | `quantization_config` | `Optional[BitsAndBytesConfig]` | `None` | Quantization configuration for the model (requires bitsandbytes). |
-```
-
-**File**: `python/python/lancedb/embeddings/colpali.py` (modified, +29/-34)
-```diff
-@@ -43,7 +43,8 @@ class ColPaliEmbeddings(ImageEmbeddingFunction):
-     use_token_pooling : bool
-         DEPRECATED. Whether to use token pooling. Use `pooling_strategy` instead.
-     pooling_strategy : str, optional
--        The token pooling strategy to use, by default "hierarchical".
-+        The token pooling strategy for image embeddings, by default
-+        "hierarchical". Query embeddings are not pooled.
-         - "hierarchical": Progressively pools tokens to reduce sequence length.
-         - "lambda": A simpler pooling that uses a custom `pooling_func`.
-     pooling_func : typing.Callable, optional
-@@ -212,48 +213,34 @@ def ndims(self):
-             with torch.no_grad():
-                 query_embeddings = self._model(**batch_queries)
- 
--            if self.pooling_strategy and self._token_pooler is not None:
--                query_embeddings = self._token_pooler.pool_embeddings(
--                    query_embeddings,
--                    pool_factor=self.pool_factor,
--                    padding=True,
--                    padding_side=self._processor.tokenizer.padding_side,
--                )
--
-             self._vector_dim = query_embeddings[0].shape[-1]
-         return self._vector_dim
- 
--    def _process_embeddings(self, embeddings):
-+    def _process_embeddings(self, embeddings, attention_mask, pool=False):
-         """
--        Format model embeddings into List[List[float]].
--        Use token pooling if enabled.
-+        Format model embeddings into List[List[float]], keeping only the rows
-+        of each input's own tokens, not the batch padding. Use token pooling
-+        if `pool` is set and pooling is enabled.
-         """
-         torch = attempt_import_or_raise("torch", "torch")
--        if self.pooling_strategy and self._token_pooler is not None:
-+        mask = attention_mask.bool()
-+        embeddings = [item[item_mask] for item, item_mask in zip(embeddings, mask)]
-+        if pool and self.pooling_strategy and self._token_pooler is not None:
-             if self.pooling_strategy == "hierarchical":
-                 embeddings = self._token_pooler.pool_embeddings(
--                    embeddings,
--                    pool_factor=self.pool_factor,
--                    padding=True,
--                    padding_side=self._processor.tokenizer.padding_side,
-+                    embeddings, pool_factor=self.pool_factor
-                 )
-             elif self.pooling_strategy == "lambda":
--                embeddings = self._token_pooler.pool_embeddings(
--                    embeddings,
--                    padding=True,
--                    padding_side=self._processor.tokenizer.padding_side,
--                )
-+                embeddings = self._token_pooler.pool_embeddings(embeddings)
- 
--        if isinstance(embeddings, torch.Tensor):
--            tensors = embeddings.detach().cpu()
--            if tensors.dtype == torch.bfloat16:
--                tensors = tensors.to(torch.float32)
--            return (
--                tensors.numpy()
--                .astype(np.float64 if self.dtype == "float64" else np.float32)
--                .tolist()
--            )
--        return []
-+        dtype = np.float64 if self.dtype == "float64" else np.float32
-+        result = []
-+        for item in embeddings:
-+            item = item.detach().cpu()
-+            if item.dtype == torch.bfloat16:
-+                item = item.to(torch.float32)
-+            result.append(item.numpy().astype(dtype).tolist())
-+        return result
- 
-     def generate_text_embeddings(self, text: TEXT) -> List[List[List[float]]]:
-         """
-@@ -271,7 +258,11 @@ def generate_text_embeddings(self, text: TEXT) -> List[List[List[float]]]:
-             with torch.no_grad():
-                 query_embeddings = self._model(**batch_queries)
-             query_embeddings = torch.nan_to_num(query_embeddings)
--            all_embeddings.extend(self._process_embeddings(query_embeddings))
-+            all_embeddings.extend(
-+                self._process_embeddings(
-+                    query_embeddings, batch_queries["attention_mask"]
-+                )
-+            )
-         return all_embeddings
- 
-     def _prepare_images(self, images: IMAGES) -> List:
-@@ -319,7 +310,11 @@ def generate_image_embeddings(self, images: IMAGES) -> List[List[List[float]]]:
-             with torch.no_grad():
-                 image_embeddings = self._model(**batch_images)
-             image_embeddings = torch.nan_to_num(image_embeddings)
--            all_embeddings.extend(self._process_embeddings(image_embeddings))
-+            all_embeddings.extend(
-+                self._process_embeddings(
-+                    image_embeddings, batch_images["attention_mask"], pool=True
-+                )
-+            )
-         return all_embeddings
- 
-     def compute_query_embeddings(
-```
-
-**File**: `python/python/tests/test_embeddings.py` (modified, +82/-0)
-```diff
-@@ -2224,6 +2224,88 @@ def generate_image_embeddings(self, images):
-     ]
- 
- 
-+class _FakeColPaliBatch(dict):
-+    def to(self, device):
-+        return self
-+
-+
-+def _fake_colpali_batch(lengths):
-+    import torch
-+
-+    # ColPali processors pad on the left.
-+    width = max(lengths)
-+    mask = [[0] * (width - n) + [1] * n for n in lengths]
-+    return _FakeColPaliBatch(attention_mask=torch.tensor(mask))
-+
-+
-+class _FakeColPaliModel:
-+    device = "cpu"
-+
-+    def __call__(self, attention_mask):
-+        import torch
-+
-+        # Token k of an input of n tokens embeds as [n, k + 1]. Like the
-+        # ColPali models, padding positions come out as zero rows.
-+        lengths = attention_mask.sum(dim=1, keepdim=True)
-+        positions = attention_mask.cumsum(dim=1)
-+        rows = torch.stack([lengths.expand_as(positions), positions], dim=-1)
-+        return (rows * attention_mask.unsqueeze(-1)).float()
-+
-+
-+@pytest.fixture
-+def fake_colpali(monkeypatch):
-+    pytest.importorskip("torch")
-+    from lancedb.embeddings import colpali
-+
-+    # Fake images are token counts; fake queries have one token per word.
-+    processor = SimpleNamespace(
-+        tokenizer=SimpleNamespace(padding_side="left"),
-+        process_images=_fake_colpali_batch,
-+        process_queries=lambda texts: _fake_colpali_batch(
-+            [len(text.split()) for text in texts]
-+        ),
-+    )
-+    pooler = MagicMock()
-+    pooler.pool_embeddings.side_effect = lambda embeddings, **_: [
-+        item[::2] for item in embeddings
-+    ]
-+
-+    monkeypatch.setattr(
-+        colpali.ColPaliEmbeddings,
-+        "_load_model",
-+        lambda *_: (_FakeColPaliModel(), processor, pooler),
-+    )
-+    return pooler
-+
-+
-+def test_colpali_does_not_pool_queries(fake_colpali):
-+    func = get_registry().get("colpali").create(device="cpu", max_retries=0)
-+
-+    embeddings = func.compute_query_embeddings("three word query")
-+    fake_colpali.pool_embeddings.assert_not_called()
-+    assert embeddings == [[[3.0, 1.0], [3.0, 2.0], [3.0, 3.0]]]
-+
-+
-+@pytest.mark.parametrize(
-+    "pooling_strategy, short_rows, long_rows",
-+    [(None, [1, 2, 3], [1, 2, 3, 4, 5]), ("hierarchical", [1, 3], [1, 3, 5])],
-+)
-+def test_colpali_pages_store_only_their_own_rows(
-+    fake_colpali, pooling_strategy, short_rows, long_rows
-+):
-+    func = (
-+        get_registry()
-+        .get("colpali")
-+        .create(device="cpu", pooling_strategy=pooling_strategy, max_retries=0)
-+    )
-+
-+    # The pages share one batch, so the shorter one is padded by two rows.
-+    short_page, long_page = func.generate_image_embeddings([3, 5])
-+    assert short_page == [[3.0, k] for k in short_rows]
-+    assert long_page == [[5.0, k] for k in long_rows]
-+    assert func.generate_image_embeddings([3]) == [short_page]
-+
-+
- def test_open_clip_model_in_eval_mode():
+@@ -137,7 +137,7 @@ def _query_to_namespace_request(
+     QueryTableRequest
+         The namespace QueryTableRequest
      """
-     open_clip.create_model_and_transforms returns the model in training mode,
+-    from lancedb.query import Query
++    from lancedb.query import Query, _filter_to_sql
+ 
+     if not isinstance(query, Query):
+         raise TypeError(f"Expected Query, got {type(query)}")
+@@ -238,7 +238,7 @@ def _query_to_namespace_request(
+     if query.vector_column is not None:
+         kwargs["vector_column"] = query.vector_column
+     if query.filter is not None:
+-        kwargs["filter"] = query.filter
++        kwargs["filter"] = _filter_to_sql(query.filter)
+     if prefilter is not None:
+         kwargs["prefilter"] = prefilter
+     if full_text_query_request is not None:
 ```
 
-**File**: `python/python/tests/test_embeddings_slow.py` (modified, +11/-7)
+**File**: `python/python/tests/test_namespace.py` (modified, +27/-0)
 ```diff
-@@ -937,27 +937,31 @@ class MediaItems(LanceModel):
-     reason="colpali_engine not installed",
- )
- def test_colpali_pooling(tmp_path):
-+    from PIL import Image
+@@ -2354,6 +2354,33 @@ def describe_table(self, request):
+         return self._inner.describe_table(request)
+ 
+ 
++def test_namespace_pushdown_expr_filter(tmp_path):
++    from lancedb.expr import col
 +
-     registry = get_registry()
-     model_name = "vidore/colSmol-256M"
-+    image = Image.linear_gradient("L").convert("RGB")
-     test_sentence = "a test sentence for pooling"
++    source = lancedb.connect(tmp_path).create_table("t", data=PUSHDOWN_DATA)
++    filters = []
++
++    class QueryNamespace(LanceNamespace):
++        def namespace_id(self):
++            return f"expr-filter:{tmp_path}"
++
++        def describe_table(self, request):
++            return DescribeTableResponse(location=str(tmp_path / "t.lance"))
++
++        def query_table(self, request):
++            filters.append(request.filter)
++            return _ipc_file(source.search().where(request.filter).to_arrow())
++
++    table = LanceNamespaceDBConnection(
++        QueryNamespace(), namespace_client_pushdown_operations=["QueryTable"]
++    ).open_table("t")
++    predicate = (col("id") >= 2) & (col("id") < 3)
++    result = table.search().where(predicate).to_arrow()
++
++    assert filters == [predicate.to_sql()]
++    assert result.to_pylist() == [{"id": 2, "text": "row-2"}]
++
++
+ def test_query_result_uses_custom_namespace_route(tmp_path):
+     from lancedb.exceptions import UnsupportedMetadata
  
-     # 1. Get embeddings with no pooling
-     func_no_pool = registry.get("colpali").create(
-         model_name=model_name, pooling_strategy=None
-     )
--    unpooled_embeddings = func_no_pool.generate_text_embeddings([test_sentence])[0]
-+    unpooled_embeddings = func_no_pool.generate_image_embeddings([image])[0]
-     original_length = len(unpooled_embeddings)
-     assert original_length > 1
-+    query_length = len(func_no_pool.generate_text_embeddings([test_sentence])[0])
- 
-     # 2. Test hierarchical pooling
-     func_hierarchical = registry.get("colpali").create(
-         model_name=model_name, pooling_strategy="hierarchical", pool_factor=2
-     )
--    hierarchical_embeddings = func_hierarchical.generate_text_embeddings(
--        [test_sentence]
--    )[0]
--    expected_hierarchical_length = (original_length + 1) // 2
--    assert len(hierarchical_embeddings) == expected_hierarchical_length
-+    hierarchical_embeddings = func_hierarchical.generate_image_embeddings([image])[0]
-+    assert len(hierarchical_embeddings) == original_length // 2
-+    # Queries are not pooled.
-+    query_embeddings = func_hierarchical.generate_text_embeddings([test_sentence])
-+    assert len(query_embeddings[0]) == query_length
- 
-     # 3. Test lambda pooling
-     def simple_pool_func(tensor):
-@@ -968,7 +972,7 @@ def simple_pool_func(tensor):
-         pooling_strategy="lambda",
-         pooling_func=simple_pool_func,
-     )
--    lambda_embeddings = func_lambda.generate_text_embeddings([test_sentence])[0]
-+    lambda_embeddings = func_lambda.generate_image_embeddings([image])[0]
-     expected_lambda_length = (original_length + 1) // 2
-     assert len(lambda_embeddings) == expected_lambda_length
- 
-```
-
----
-
-### Incident Patch 3: `1683ea87` (2026-12-11)
-**Commit Message**: fix(remote): invalidate schema cache on empty-body schema mutation responses (#5624)
-
-## Summary
-Five schema-mutating methods on `RemoteTable` (`add_columns`,
-`add_computed_columns`, `submit_function_declarations` for
-`add_function_columns`/`add_function_bindings`, `alter_columns`, and
-`drop_columns`) support older LanceDB Enterprise servers that return an
-empty HTTP 200 body by returning `version: 0`.
-
-Previously, all five returned early inside `if body.trim().is_empty()`
-before calling `self.invalidate_schema_cache()`. As a result, subsequent
-`table.schema()` (and writes/index calls relying on the cached schema)
-continued serving the stale pre-mutation `Arc<Schema>` until cache TTL
-expiry.
-
-## Changes
-- Remove the early returns in `submit_function_declarations`,
-`add_columns`, `add_computed_columns`, `alter_columns`, and
-`drop_columns` in `rust/lancedb/src/remote/table.rs`, letting empty-body
-200 responses fall through to `self.invalidate_schema_cache()` and
-`self.track_write_version(freshness_request, result.version)` (which
-already ignores `version == 0`).
-- Add parameterized regression test
-`test_schema_cache_invalidation_after_empty_body_operation` covering all
-five operation
-
-**File**: `rust/lancedb/src/remote/table.rs` (modified, +142/-45)
-```diff
-@@ -1255,15 +1255,15 @@ impl<S: HttpSend> RemoteTable<S> {
-             .inspect_err(|error| self.handle_error_invalidation(error))?;
-         let body = response.text().await.err_to_http(request_id.clone())?;
- 
--        if body.trim().is_empty() {
--            return Ok(AddColumnsResult { version: 0 });
--        }
--
--        let result: AddColumnsResult = serde_json::from_str(&body).map_err(|e| Error::Http {
--            source: format!("Failed to parse add Function columns response: {e}").into(),
--            request_id,
--            status_code: None,
--        })?;
-+        let result: AddColumnsResult = if body.trim().is_empty() {
-+            AddColumnsResult { version: 0 }
-+        } else {
-+            serde_json::from_str(&body).map_err(|e| Error::Http {
-+                source: format!("Failed to parse add Function columns response: {e}").into(),
-+                request_id,
-+                status_code: None,
-+            })?
-+        };
- 
-         self.invalidate_schema_cache();
-         self.track_write_version(freshness_request, result.version);
-@@ -5127,16 +5127,16 @@ impl<S: HttpSend> BaseTable for RemoteTable<S> {
-         let response = self.check_table_response(&request_id, response).await?;
-         let body = response.text().await.err_to_http(request_id.clone())?;
- 
--        if body.trim().is_empty() {
-+        let result: AddColumnsResult = if body.trim().is_empty() {
-             // Backward compatible with old servers
--            return Ok(AddColumnsResult { version: 0 });
--        }
--
--        let result: AddColumnsResult = serde_json::from_str(&body).map_err(|e| Error::Http {
--            source: format!("Failed to parse add_columns response: {}", e).into(),
--            request_id,
--            status_code: None,
--        })?;
-+            AddColumnsResult { version: 0 }
-+        } else {
-+            serde_json::from_str(&body).map_err(|e| Error::Http {
-+                source: format!("Failed to parse add_columns response: {}", e).into(),
-+                request_id,
-+                status_code: None,
-+            })?
-+        };
- 
-         self.invalidate_schema_cache();
-         self.track_write_version(freshness_request, result.version);
-@@ -5195,16 +5195,16 @@ impl<S: HttpSend> BaseTable for RemoteTable<S> {
-         let response = self.check_table_response(&request_id, response).await?;
-         let body = response.text().await.err_to_http(request_id.clone())?;
- 
--        if body.trim().is_empty() {
-+        let result: AddColumnsResult = if body.trim().is_empty() {
-             // Backward compatible with old servers
--            return Ok(AddColumnsResult { version: 0 });
--        }
--
--        let result: AddColumnsResult = serde_json::from_str(&body).map_err(|e| Error::Http {
--            source: format!("Failed to parse add_columns response: {}", e).into(),
--            request_id,
--            status_code: None,
--        })?;
-+            AddColumnsResult { version: 0 }
-+        } else {
-+            serde_json::from_str(&body).map_err(|e| Error::Http {
-+                source: format!("Failed to parse add_columns response: {}", e).into(),
-+                request_id,
-+                status_code: None,
-+            })?
-+        };
- 
-         self.invalidate_schema_cache();
-         self.track_write_version(freshness_request, result.version);
-@@ -5489,16 +5489,16 @@ impl<S: HttpSend> BaseTable for RemoteTable<S> {
-         let response = self.check_table_response(&request_id, response).await?;
-         let body = response.text().await.err_to_http(request_id.clone())?;
- 
--        if body.trim().is_empty() {
-+        let result: AlterColumnsResult = if body.trim().is_empty() {
-             // Backward compatible with old servers
--            return Ok(AlterColumnsResult { version: 0 });
--        }
--
--        let result: AlterColumnsResult = serde_json::from_str(&body).map_err(|e| Error::Http {
--            source: format!("Failed to parse alter_columns response: {}", e).into(),
--            request_id,
--            status_code: None,
--        })?;
-+            AlterColumnsResult { version: 0 }
-+        } else {
-+            serde_json::from_str(&body).map_err(|e| Error::Http {
-+                source: format!("Failed to parse alter_columns response: {}", e).into(),
-+                request_id,
-+                status_code: None,
-+            })?
-+        };
- 
-         self.invalidate_schema_cache();
-         self.track_write_version(freshness_request, result.version);
-@@ -5554,16 +5554,16 @@ impl<S: HttpSend> BaseTable for RemoteTable<S> {
-         let response = self.check_table_response(&request_id, response).await?;
-         let body = response.text().await.err_to_http(request_id.clone())?;
- 
--        if body.trim().is_empty() {
-+        let result: DropColumnsResult = if body.trim().is_empty() {
-             // Backward compatible with old servers
--            return Ok(DropColumnsResult { version: 0 });
--        }
--
--        let result: DropColumnsResult = serde_js
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5626** (2026-12-11): fix(node): also reject unknown fields in struct map keys and Map values (@AsadullahMaliyawala)
-- **PR #5625** (2026-12-11): fix(python): pool only ColPali page embeddings and drop padding rows (@XiaoyuanWang111)
-- **PR #5624** (2026-12-11): fix(remote): invalidate schema cache on empty-body schema mutation responses (@LeoLin990405)
-- **PR #5622** (2026-12-11): fix(node): reject unknown fields of structs inside lists and maps (@AsadullahMaliyawala)
-- **PR #5620** (2026-12-11): fix(rust): validate projected Blob v2 computed columns in ensure_declarations_are_planned (@LeoLin990405)
-- **PR #5619** (2026-12-11): fix(rust): filter rows to evaluate in refresh_column instead of null-masking (@LeoLin990405)
+- **PR #5722** (2026-12-13): fix(python): respect embedding batch size for keyword inputs (@biru-codeastromer)
+- **PR #5721** (2026-12-13): fix(python): reject mismatched OCI embedding counts (@biru-codeastromer)
+- **PR #5720** (2026-12-13): fix(python): exclude null scores from hybrid rank normalization (@biru-codeastromer)
+- **PR #5719** (2026-12-13): fix(python): preserve Arrow metadata on empty hybrid results (@biru-codeastromer)
+- **PR #5717** (2026-12-13): fix(python): lower Expr projections to SQL in namespace QueryTable pushdown (@LeoLin990405)
+- **PR #5714** (2026-12-13): fix(rust): avoid panics on incompatible float and list coercions in coerce_schema (@LeoLin990405)
 
 ---
 
@@ -2096,76 +1823,72 @@ five operation
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. python): checkout pinned branch snapshot for StreamingDataset checkpoint provena
+## X. delta): preserve scan schema for empty row streams
 
 **RULE**:
-When implementing operations in `python/python/lancedb/streaming.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust/lancedb/src/table/delta.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `91b6a763`: python): checkout pinned branch snapshot for StreamingDataset checkpoint provenance. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `439e1f1b`: delta): preserve scan schema for empty row streams. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/lancedb/streaming.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/lancedb/src/table/delta.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    table, pinned_version: int, *, generation_table=None
-    generation = _generation_for_version(
-        generation_table if generation_table is not None else table,
-        pinned_version,
-    )
-    if isinstance(table, LanceTable):
-        if branch != table.current_branch():
-            # Do not fall back to the caller's handle across branches: reading
-            # generation or schema from the wrong branch would poison saved
-            # checkpoints.
-            return type(table)._open_from_pickle_state(
-                table._conn,
-                {
-                    **table._reopen_state(),
-                    "branch": branch,
-                    "tracking_branch": branch,
-                    "tracking_branch_identifier": None,
-                    "checkout_version": version,
-                    "namespace_client": table._table_namespace_client(),
-                },
-            )
-        try:
-            handle = table._private_copy()
-            handle.checkout(version)
-            return handle
-        except Exception:
-            return table
-
-    current_branch_fn = getattr(table, "current_branch", None)
-    current_branch = current_branch_fn() if callable(curren
+use lance_core::{
+    ROW_CREATED_AT_VERSION, ROW_ID, ROW_ID_FIELD, ROW_LAST_UPDATED_AT_VERSION, WILDCARD,
+};
+            // Use the row-change scan projection so the empty stream exposes
+            // the same Blob descriptors and metadata as a nonempty range.
+            let mut scanner = self.end.scan();
+            scanner.with_fragments(Vec::new()).project(&[
+                WILDCARD,
+                ROW_ID,
+                ROW_CREATED_AT_VERSION,
+                ROW_LAST_UPDATED_AT_VERSION,
+            ])?;
+            return Ok(empty_stream(scanner.schema().await?));
+    use arrow_array::{Array, Int32Array, RecordBatch, UInt64Array, record_batch};
+    #[tokio::test]
+    async fn test_empty_delta_matches_blob_scan_schema() -> Result<()> {
+        let tmp_dir = tempdir().unwrap();
+        let conn = connect(tmp_dir.path().to_str().unwrap()).execute().await?;
+        let schema = Arc::new(ArrowSchema::new(vec![
+            Field::new("id", DataType::Int32, false),
+            crate::blob::blob("payload", true),
+        ]));
+        let table = conn
+            .create_empty_table("items", schema)
+            .storage_option("new_table_enable_stable_row_ids", "true")
+          
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    table, pinned_version: int
-    generation = _generation_for_version(table, pinned_version)
-        if isinstance(table, LanceTable):
-            if branch != table.current_branch():
-                handle = table._conn.open_table(
-                    table.name,
-                    namespace=getattr(table, "namespace", None) or None,
-                    branch=branch,
-                )
-            else:
-                handle = table._private_copy()
-        else:
-            handle = deepcopy(table)
-        # timestamps), while reading version, branch, and output schema from
-        # the pinned snapshot handle.
-            table, self._table_version
-                _resolve_output_schema(self._table, self._columns)
+use lance_core::{ROW_CREATED_AT_VERSION_FIELD, ROW_ID_FIELD, ROW_LAST_UPDATED_AT_VERSION_FIELD};
+    row_schema: SchemaRef,
+            row_schema: row_change_schema(&end),
+            return Ok(empty_stream(self.row_schema.clone()));
+fn row_change_schema(end: &Dataset) -> SchemaRef {
+    let base = ArrowSchema::from(end.schema());
+    let mut fields = base.fields().to_vec();
+    fields.push(Arc::new((*ROW_ID_FIELD).clone()));
+    fields.push(Arc::new((*ROW_CREATED_AT_VERSION_FIELD).clone()));
+    fields.push(Arc::new((*ROW_LAST_UPDATED_AT_VERSION_FIELD).clone()));
+    Arc::new(ArrowSchema::new_with_metadata(
+        fields,
+        base.metadata().clone(),
+    ))
+}
+
+    use arrow_array::{Array, Int32Array, RecordBatch, UInt64Array};
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `91b6a763` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `439e1f1b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

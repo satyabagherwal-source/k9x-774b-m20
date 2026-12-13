@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T11:53:28.099Z",
+  "last_updated": "2026-12-13T12:09:25.984Z",
   "total_records": 4010,
   "domains": {
     "A": {
@@ -10089,8 +10089,8 @@
       "title": "Research & Knowledge Intelligence: fastino/GLiNER2.5-Decide Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fastino-gliner2-5-decide-research-knowledge-intelligence-fastino-gliner2-5-de.md",
       "repository": "fastino/GLiNER2.5-Decide",
-      "content_hash": "c4f1b419e4e8945faee508f58525bc3881dd5d6ff654b5f1e78ddfeab3002540",
-      "created_at": "2026-12-11T17:14:21.772Z"
+      "content_hash": "720e0ba343e06253fdf42ce7613c02733aa6593e1ad055822ec85eac8bc04059",
+      "created_at": "2026-12-13T12:09:02.859Z"
     },
     "domain_intelligence-content-information-intelligence-iliyami-macsai-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-iliyami-macsai-core-invariants",
@@ -10167,8 +10167,8 @@
       "title": "Research & Knowledge Intelligence: hf-fastino-gliner2.5-decide-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fastino-gliner2-5-decide-learnings-research-knowledge-intelligence-hf-fastino.md",
       "repository": "hf-fastino-gliner2.5-decide-learnings",
-      "content_hash": "6d16e843ea6b8c3bebe067ccd7fddc5e60127730ad6640679f03893c193d849f",
-      "created_at": "2026-12-11T17:14:43.316Z"
+      "content_hash": "cb80048d239e729a7500751ce62e85e3fed606559837665554b1386f7d0ef6b6",
+      "created_at": "2026-12-13T12:09:24.415Z"
     },
     "domain_intelligence-content-information-intelligence-iliyami-macsai-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-iliyami-macsai-learnings-core-invariants",
@@ -12765,8 +12765,8 @@
       "title": "Content & Information Intelligence: lancedb/lancedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-lancedb-lancedb-content-information-intelligence-lancedb-lancedb-core-invariants.md",
       "repository": "lancedb/lancedb",
-      "content_hash": "86b90bd08c39a09bb88769e9ab960744273b9ccc0718f821a662f3128dc0270a",
-      "created_at": "2026-12-11T17:14:37.551Z"
+      "content_hash": "cf6ca63a184d35b34042c9faf924f5171b5f2c1d9d426077ef99e563f5a42c04",
+      "created_at": "2026-12-13T12:09:18.116Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants",
@@ -52162,8 +52162,8 @@
       "title": "Architecture Intelligence: fallow-rs/fallow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fallow-rs-fallow-architecture-intelligence-fallow-rs-fallow-core-invariants.md",
       "repository": "fallow-rs/fallow",
-      "content_hash": "cd009d2ec1bad9173988ed77bddb2e1d0b23d4ba56509dc33c58b4fbda8c7833",
-      "created_at": "2026-12-13T01:39:01.365Z"
+      "content_hash": "a46645d7fa54a3f9fe18227b68ee5ea6dc6887da38f5fdc9448216c317ccc778",
+      "created_at": "2026-12-13T12:09:05.221Z"
     },
     "domain_intelligence-architecture-intelligence-fallow-rs-fallow-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-fallow-rs-fallow-learnings-core-invariants",
@@ -52171,8 +52171,8 @@
       "title": "Architecture Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fallow-rs-fallow-learnings-architecture-intelligence-fallow-rs-fallow-learnings-.md",
       "repository": "fallow-rs-fallow-learnings",
-      "content_hash": "01df63922dccd890fde1ce9aa41614b06a488554a26019397027006d05110053",
-      "created_at": "2026-12-13T01:39:11.163Z"
+      "content_hash": "130c82e273544ef59fff96cb14392b0c0a018465f5e50bb4bdf6ca528d617e45",
+      "created_at": "2026-12-13T12:09:23.198Z"
     },
     "domain_intelligence-content-information-intelligence-pingcap-autoflow-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pingcap-autoflow-core-invariants",
@@ -56057,8 +56057,8 @@
       "title": "Content & Information Intelligence: lancedb-lancedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-lancedb-lancedb-learnings-content-information-intelligence-lancedb-lancedb-learn.md",
       "repository": "lancedb-lancedb-learnings",
-      "content_hash": "ded561a2a23b9517b43e5422d50ae9768efe159327c57bc9abea20da473e0645",
-      "created_at": "2026-12-07T07:15:35.785Z"
+      "content_hash": "4fd876a859fc18eeaa9e351e460c64bb27a47bc3a60578c6787dcbaf258ad30e",
+      "created_at": "2026-12-13T12:09:25.984Z"
     },
     "domain_intelligence-technical-construction-intelligence-scrapinghub-dateparser-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-scrapinghub-dateparser-core-invariants",
