@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-13T11:07:12.435Z",
+  "updated_at": "2026-12-13T11:37:40.180Z",
   "stats": {
-    "total_discovered": 17886,
-    "approved_pending_harvest": 17019,
+    "total_discovered": 17888,
+    "approved_pending_harvest": 17021,
     "harvested_count": 0,
     "rejected_count": 867,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16955,
+      "COMMUNITY_AND_EXPERT": 16957,
       "OFFICIAL_DOCUMENTATION": 533,
       "STANDARDS_AND_SPECIFICATIONS": 222,
       "ENGINEERING_BLOGS": 9,
@@ -387453,6 +387453,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
         "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-D21B7719426D": {
+      "id": "SRC-D21B7719426D",
+      "url": "https://127.0.0.1:9669/",
+      "title": "https://127.0.0.1:9669/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T11:37:40.058Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
+        "fileName": "metalbear-co-mirrord-learnings.md"
+      }
+    },
+    "SRC-7185BC491DD9": {
+      "id": "SRC-7185BC491DD9",
+      "url": "https://{address/",
+      "title": "https://{address/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T11:37:40.180Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
+        "fileName": "metalbear-co-mirrord-learnings.md"
       }
     }
   }

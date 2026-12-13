@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T11:23:55.768Z",
-    "lastVerified": "2026-12-13T11:23:55.768Z",
+    "lastChecked": "2026-12-13T11:37:39.666Z",
+    "lastVerified": "2026-12-13T11:37:39.666Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -100,9 +100,9 @@
   "dathere-qsv": {
     "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
-    "lastChecked": "2026-12-13T10:37:31.281Z",
+    "lastChecked": "2026-12-13T11:37:39.659Z",
     "revisionIdentifier": "968b7dc4",
-    "lastVerified": "2026-12-13T10:37:31.281Z"
+    "lastVerified": "2026-12-13T11:37:39.659Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -1335,5 +1335,67 @@
     "lastChecked": "2026-12-13T11:23:03.527Z",
     "revisionIdentifier": "0dadec64",
     "lastVerified": "2026-12-13T11:23:03.527Z"
+  },
+  "metalbear-co-mirrord": {
+    "name": "metalbear-co/mirrord",
+    "officialUrl": "https://github.com/metalbear-co/mirrord",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-13T11:37:27.676Z",
+    "lastVerified": "2026-12-13T11:37:27.676Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-metalbear-co-mirrord",
+    "contentHash": "db840af14a970f7d19660f7f1f0ed58037c90b49f9f7427b5f2920e569fcabf6",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-supersoniclabs-julia-1": {
+    "name": "SupersonicLabs/Julia-1",
+    "officialUrl": "https://huggingface.co/SupersonicLabs/Julia-1",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T11:37:27.218Z",
+    "lastVerified": "2026-12-13T11:37:27.218Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-supersoniclabs-julia-1",
+    "contentHash": "daf9c13e57a0e773a1b331d98ee7b0889b09abadfe63b860716e85678feff76e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "feathersjs-feathers": {
+    "name": "feathers",
+    "officialUrl": "https://github.com/feathersjs/feathers",
+    "lastChecked": "2026-12-13T11:37:29.876Z",
+    "revisionIdentifier": "29fdb7f0",
+    "lastVerified": "2026-12-13T11:37:29.876Z"
+  },
+  "siderolabs-talos": {
+    "name": "talos",
+    "officialUrl": "https://github.com/siderolabs/talos",
+    "lastChecked": "2026-12-13T11:37:32.300Z",
+    "revisionIdentifier": "322dbaec",
+    "lastVerified": "2026-12-13T11:37:32.300Z"
+  },
+  "sigstore-cosign": {
+    "name": "cosign",
+    "officialUrl": "https://github.com/sigstore/cosign",
+    "lastChecked": "2026-12-13T11:37:34.657Z",
+    "revisionIdentifier": "0958676c",
+    "lastVerified": "2026-12-13T11:37:34.657Z"
+  },
+  "langchain4j-langchain4j": {
+    "name": "langchain4j",
+    "officialUrl": "https://github.com/langchain4j/langchain4j",
+    "lastChecked": "2026-12-13T11:37:37.132Z",
+    "revisionIdentifier": "779187cb",
+    "lastVerified": "2026-12-13T11:37:37.132Z"
   }
 }

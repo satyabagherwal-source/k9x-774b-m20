@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T11:23:51.599Z",
-  "total_cycles_completed": 17567,
-  "total_learnings_persisted": 17567,
-  "total_rules_promoted": 15000,
+  "last_updated": "2026-12-13T11:37:29.070Z",
+  "total_cycles_completed": 17569,
+  "total_learnings_persisted": 17569,
+  "total_rules_promoted": 15001,
   "history": [
-    {
-      "timestamp": "2026-12-12T13:03:24.150Z",
-      "repository": "Mintplex-Labs/anything-llm",
-      "learningId": "learn-github-mintplex-labs-anything-llm",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T13:18:23.701Z",
-      "repository": "Qwen/Qwen-Image-2.1-Turbo",
-      "learningId": "learn-huggingface-qwen-qwen-image-2-1-turbo",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T13:18:31.344Z",
       "repository": "microsoft/react-native-windows",
@@ -1403,6 +1389,20 @@
       "repository": "XingChen-AGI/Xing4.0-29B-A4B",
       "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T11:37:28.107Z",
+      "repository": "SupersonicLabs/Julia-1",
+      "learningId": "learn-huggingface-supersoniclabs-julia-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T11:37:29.070Z",
+      "repository": "metalbear-co/mirrord",
+      "learningId": "learn-github-metalbear-co-mirrord",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

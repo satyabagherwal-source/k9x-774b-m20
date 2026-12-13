@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T11:24:30.910Z",
+  "last_updated": "2026-12-13T11:37:43.279Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35124,
+  "total_items": 35127,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112275,9 +112275,9 @@
       "title": "Research & Knowledge Intelligence: hf-supersoniclabs-julia-1-learnings Core Invariants",
       "repository": "hf-supersoniclabs-julia-1-learnings",
       "source_version": "HEAD",
-      "content_hash": "9030fbc7a8204a53c741353ff2318b5f964dfdf054b79e3b5aac04eb14679af4",
+      "content_hash": "5b82b7f4de06eb6a9e272115d105f0137b445f19c1aa4af8507843525025546a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T16:48:43.163Z"
+      "persisted_at": "2026-12-13T11:37:41.782Z"
     },
     "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-learnings-core-invaria",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "3f0a4b49d07d4b4d9ff6c600ffc7aca29d532ab3bf4e7471cc73e25461ea2296",
+      "content_hash": "6cac88a52ba29509b684bff3eb504b2605b49594e2a5d942688c68460651b2a2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T08:11:46.116Z"
+      "persisted_at": "2026-12-13T11:37:42.966Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "40e1cf62f02afa18517b7381fe20854c13648ae7300025bf738e0cf1b2f57758",
+      "content_hash": "0b23a0aa8fa18a3b97d7a9c860efd733498ba481ff8e9f30dfd4a2374c3e65c7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T08:11:46.381Z"
+      "persisted_at": "2026-12-13T11:37:43.279Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -253094,8 +253094,8 @@
       "slug": "metalbear-co-mirrord",
       "platform": "github",
       "source_url": "https://github.com/metalbear-co/mirrord",
-      "source_version": "5c9ec222",
-      "content_hash": "1c4d9e558b94163b8b6cf3512b088b26e32cddbd32e20c4d88f0832dc46ecbc9",
+      "source_version": "29e07bb4",
+      "content_hash": "db840af14a970f7d19660f7f1f0ed58037c90b49f9f7427b5f2920e569fcabf6",
       "dossier_path": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "promoted_rules": [
@@ -253213,6 +253213,11 @@
           "number": 13774,
           "title": "Remove --force from the preview environment docs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13858,
+          "title": "look up workloads the way each service's session connects (INT-1335)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -253220,7 +253225,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T01:13:16.700Z",
+      "verified_at": "2026-12-13T11:37:28.772Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253262,10 +253267,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "repository": "metalbear-co/mirrord",
-      "source_version": "5c9ec222",
-      "content_hash": "c4cd1466ad6578d9c541500c3df74d8a56b3d445e490f0915e8e2d7324dee97f",
+      "source_version": "29e07bb4",
+      "content_hash": "6af626a1a605601a9c1097854ae85589ad89e8c00d36726a24cbf9ada050967d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T01:13:17.698Z"
+      "persisted_at": "2026-12-13T11:37:29.777Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord",
@@ -253274,10 +253279,10 @@
       "relative_path": "08_VERIFICATION/metalbear-co-mirrord-verification-protocol-empirical-defect-shield-for-metalbear.md",
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co/mirrord",
       "repository": "metalbear-co/mirrord",
-      "source_version": "5c9ec222",
-      "content_hash": "090689ff68893933803f93c06e3c89ac9b9c8e8d690f25a8124538d9efea2cf2",
+      "source_version": "29e07bb4",
+      "content_hash": "250d9c036158b284c188a08063526244cdfb1d6eff82dae0e9b1b99ce3d69214",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T01:13:18.033Z"
+      "persisted_at": "2026-12-13T11:37:30.027Z"
     },
     "learn-github-run-llama-llama_index": {
       "learning_id": "learn-github-run-llama-llama_index",
@@ -253448,9 +253453,9 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "1645d7cff3b5b75f462d49aa8b8ff70ae39988e4adcad050351512378c19556f",
+      "content_hash": "7643f1f698f17934082b8dda3dcbbb2da286767937b12cfee3516d5275a39c86",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T01:13:35.394Z"
+      "persisted_at": "2026-12-13T11:37:40.883Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings",
@@ -253460,9 +253465,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co-mirrord-learnings",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "d194a02317a4d7c2a1ad2c9658764a169496cda031bd233e63aa4a96a74ec66b",
+      "content_hash": "6de978916fa1b90280adb0d47d474039e7bc6f14c2d93e8ec9f315ce940e1f2d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T01:13:35.620Z"
+      "persisted_at": "2026-12-13T11:37:41.229Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -300692,7 +300697,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/SupersonicLabs/Julia-1",
       "source_version": "hf-supersoniclabs-julia-1",
-      "content_hash": "0c4aef03e5bf61e0e9bb6f4affa473365b89bea7734b6fcee97a2036ef3f6db6",
+      "content_hash": "daf9c13e57a0e773a1b331d98ee7b0889b09abadfe63b860716e85678feff76e",
       "dossier_path": "07_PROJECT_LEARNING/hf-supersoniclabs-julia-1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-supersoniclabs-julia-1-learnings.md",
       "promoted_rules": [
@@ -300712,7 +300717,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T16:48:24.279Z",
+      "verified_at": "2026-12-13T11:37:27.787Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -479592,13 +479597,13 @@
       "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-EXIT-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-RS3W-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "title": "web): screen local serve-web requests by host and origin",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "8f2f3d2dbd8654b058e3762e29643bb32cc3d4708b9ebe76a8ff7a0c24b55e5c",
+      "content_hash": "42efcf367fc6c5137cc01cbbc7fa0ffeb554c20561a54dd972af272073233c0c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T08:11:45.853Z"
+      "persisted_at": "2026-12-13T11:37:42.675Z"
     },
     "rule-13582": {
       "learning_id": "rule-13582",
@@ -490758,6 +490763,44 @@
       "content_hash": "862e657cc4792a8da9dfeb2377f86dd4a5b06293a70320e2fa104e928e5228c3",
       "domain_letter": "K",
       "persisted_at": "2026-12-13T11:24:26.672Z"
+    },
+    "rule-13858": {
+      "learning_id": "rule-13858",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13858,
+      "title": "look up workloads the way each service's session connects (INT-1335)",
+      "source_url": "https://github.com/metalbear-co/mirrord",
+      "source_version": "29e07bb4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T11:37:28.772Z"
+    },
+    "candidate_directive-look-up-workloads-the-way-each-service-s-session-connects-int-1335": {
+      "item_id": "candidate_directive-look-up-workloads-the-way-each-service-s-session-connects-int-1335",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RHV1-look-up-workloads-the-way-each-service-s-session-connects-int-1335.md",
+      "title": "look up workloads the way each service's session connects (INT-1335)",
+      "repository": "metalbear-co/mirrord",
+      "source_version": "29e07bb4",
+      "content_hash": "537b5bf3a4fd4c9821e57af8def9be7bcba7c5615933cf20bf3f504a7c009331",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T11:37:29.398Z"
+    },
+    "candidate_directive-up-look-up-workloads-the-way-each-service-s-session-connects-int-1335": {
+      "item_id": "candidate_directive-up-look-up-workloads-the-way-each-service-s-session-connects-int-1335",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RQI6-up-look-up-workloads-the-way-each-service-s-session-connects-int-1335.md",
+      "title": "up: look up workloads the way each service's session connects (INT-1335)",
+      "repository": "metalbear-co-mirrord-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b7064edf61fb3faf02676051b6676d94029f2efd4f1efa9f0355fc52dd71813c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T11:37:40.597Z"
     }
   },
   "ai-builder-brain": {

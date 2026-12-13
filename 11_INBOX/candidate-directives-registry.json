@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T11:24:30.316Z",
+  "last_updated": "2026-12-13T11:37:42.675Z",
   "directives": [
     {
       "id": "CD-001",
@@ -136727,11 +136727,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-EXIT",
+      "id": "CD-RS3W",
       "directive_title": "web): screen local serve-web requests by host and origin",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-EXIT-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-RS3W-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-13",
@@ -143138,6 +143138,37 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D844EC-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-RHV1",
+      "directive_title": "look up workloads the way each service's session connects (INT-1335)",
+      "source_repo": "metalbear-co/mirrord",
+      "source_commit": "29e07bb4",
+      "staged_file": "11_INBOX/candidate-directives/CD-RHV1-look-up-workloads-the-way-each-service-s-session-connects-int-1335.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-13",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-RQI6",
+      "directive_title": "up: look up workloads the way each service's session connects (INT-1335)",
+      "source_repo": "metalbear-co-mirrord-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RQI6-up-look-up-workloads-the-way-each-service-s-session-connects-int-1335.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-D3DC9E",
+      "directive_title": "web): screen local serve-web requests by host and origin",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D3DC9E-web-screen-local-serve-web-requests-by-h.md",
       "staged_date": "2026-12-13"
     }
   ]

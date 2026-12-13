@@ -18638,3 +18638,5 @@
 | `CYCLE-20261213-OAW3` | `2026-12-13T11:07:00.771Z` | `Viggle/Qwen-Image-2.1-viggle-turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-viggle-qwen-image-2.1-viggle-turbo-learnings.md` | Yes (`fc358dee...`) |
 | `CYCLE-20261213-9YUB` | `2026-12-13T11:23:51.587Z` | `XingChen-AGI/Xing4.0-29B-A4B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13855, Rule 13856, Rule 13857` | Yes (`b668ceb2...`) |
 | `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T11:24:24.308Z` | `hf-xingchen-agi-xing4.0-29b-a4b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-8739E7EE` [Domain H] | Yes (`883837cb...`) |
+| `CYCLE-20261213-RGV4` | `2026-12-13T11:37:28.096Z` | `SupersonicLabs/Julia-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-supersoniclabs-julia-1-learnings.md` | Yes (`daf9c13e...`) |
+| `CYCLE-20261213-RHLX` | `2026-12-13T11:37:29.061Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13858` | Yes (`db840af1...`) |

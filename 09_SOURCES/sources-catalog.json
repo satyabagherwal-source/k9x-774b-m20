@@ -395,8 +395,8 @@
     "sourceUrl": "https://huggingface.co/SupersonicLabs/Julia-1",
     "sourceVersion": "hf-supersoniclabs-julia-1",
     "license": "Open-Source",
-    "contentHash": "0c4aef03e5bf61e0e9bb6f4affa473365b89bea7734b6fcee97a2036ef3f6db6",
-    "lastHarvestedAt": "2026-12-11T16:48:24.637Z",
+    "contentHash": "daf9c13e57a0e773a1b331d98ee7b0889b09abadfe63b860716e85678feff76e",
+    "lastHarvestedAt": "2026-12-13T11:37:28.101Z",
     "learningId": "learn-huggingface-supersoniclabs-julia-1"
   },
   "hf-apple-lensvlm-9b": {
@@ -3013,10 +3013,10 @@
     "repository": "metalbear-co/mirrord",
     "platform": "github",
     "sourceUrl": "https://github.com/metalbear-co/mirrord",
-    "sourceVersion": "5c9ec222",
+    "sourceVersion": "29e07bb4",
     "license": "MIT",
-    "contentHash": "1c4d9e558b94163b8b6cf3512b088b26e32cddbd32e20c4d88f0832dc46ecbc9",
-    "lastHarvestedAt": "2026-12-13T01:13:17.054Z",
+    "contentHash": "db840af14a970f7d19660f7f1f0ed58037c90b49f9f7427b5f2920e569fcabf6",
+    "lastHarvestedAt": "2026-12-13T11:37:29.065Z",
     "learningId": "learn-github-metalbear-co-mirrord"
   },
   "openkruise-kruise": {

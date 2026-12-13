@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md`  
 > **Source**: github ([https://github.com/metalbear-co/mirrord](https://github.com/metalbear-co/mirrord))  
-> **Source Version**: `5c9ec222`  
+> **Source Version**: `29e07bb4`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T01:13:15.671Z  
+> **Timestamp**: 2026-12-13T11:37:27.681Z  
 > **Learning ID**: `learn-github-metalbear-co-mirrord`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/metalbear-co/mirrord](https://github.com/metalbear-co/mirrord))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T01:13:15.476Z  
+> **Harvest Timestamp**: 2026-12-13T11:37:27.676Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Run any process, on your machine or in an AI agent's environment, as if it were a pod in your Kubernetes cluster: real env vars, DNS, network, traffic.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 5456 stars
+- **Stars / Engagement**: 5457 stars
 
 ---
 
@@ -1492,71 +1492,579 @@ impl TargetRoot {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5c9ec222` (2026-12-11)
-**Commit Message**: Remove --force from the preview environment docs (#5502)
+### Incident Patch 1: `29e07bb4` (2026-12-13)
+**Commit Message**: up: look up workloads the way each service's session connects (INT-1335) (#5465)
 
-From CLI 3.233.0, mirrord preview start replaces a preview with the
-same key and target by default, and --force is deprecated and has no
-effect. The docs still told users to pass --force. State the version
-behavior and drop the flag from the examples.
+* up: look up workloads with each service's certificate setting (INT-1335)
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+The kubeconfig lookup of a service without `target.path` read
+`accept_invalid_certificates` from `common` only, so a self-signed API
+server accepted only in a service's `config_patch` stopped the run
+before any service started.
 
-**File**: `docs/docs/use-cases/preview-environments-in-ci.md` (modified, +4/-5)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* up: look up workloads with the service's kubeconfig and context too
+
+The lookup took the service's certificate setting from its config_patch
+but kept the default kubeconfig and the shared context, so a patch that
+points at another cluster and accepts its certificate made the lookup
+skip verification on the default cluster.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* up: share the config_patch setting rule, serialize the env test cases
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* skills: raise the plugin version above main
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* skills: raise the plugin version above main
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAI
+
+**File**: `changelog.d/+up-lookup-service-connection.fixed.md` (added, +1/-0)
 ```diff
-@@ -228,11 +228,10 @@ mirrord preview start \
-   -f mirrord-preview.json \
-   -i "ghcr.io/org/my-app:preview-pr-123-abc1234" \
-   -k "pr-123" \
--  --force \
-   --timeout 600
- ```
- 
--The `--force` flag makes repeat runs with the same key replace the existing preview pod — which is exactly what you want when a PR gets a new push (see below).
-+From CLI 3.233.0, a repeat run with the same key and target replaces the existing preview pod. Thus a new push to a PR replaces its preview (see below).
- 
- ## CI Workflow Best Practices
- 
-@@ -243,11 +242,11 @@ The `--force` flag makes repeat runs with the same key replace the existing prev
-     cancel-in-progress: true
-   ```
- 
--- **New pushes:** Pass `--force` to `mirrord preview start` so a push to an open PR replaces the existing preview pod with the new image. Without it, the CLI refuses to start a session when one already exists for the same key and target.
-+- **New pushes:** A push to an open PR runs `mirrord preview start` again with the same key, and the CLI replaces the existing preview pod with the new image. This needs CLI 3.233.0 or later. On CLI 3.194.0 to 3.232.x, pass `--force` to get the same behavior. In later versions, `--force` is deprecated and has no effect.
- 
- - **Image tags:** Include both PR number and commit SHA for traceability, e.g. `preview-pr-123-abc1234`.
- 
--- **TTL:** Set `ttl_mins` comfortably longer than your typical review session. The TTL is a leak guard, not the primary cleanup — the PR-close job is. Each push replaces the preview (see `--force` above), which also resets the TTL, but a preview on an untouched PR expires quietly once the TTL elapses; re-run the workflow to bring it back. If you want the preview to live exactly as long as the PR, set `"ttl_mins": "infinite"` and rely on the PR-close job for cleanup — just be aware there's no leak guard if that job ever fails to run.
-+- **TTL:** Set `ttl_mins` comfortably longer than your typical review session. The TTL is a leak guard, not the primary cleanup — the PR-close job is. Each push replaces the preview (see **New pushes** above), which also resets the TTL, but a preview on an untouched PR expires quietly once the TTL elapses; re-run the workflow to bring it back. If you want the preview to live exactly as long as the PR, set `"ttl_mins": "infinite"` and rely on the PR-close job for cleanup — just be aware there's no leak guard if that job ever fails to run.
- 
- - **Idle previews:** Tests work against an [idle](preview-environments.md#auto-scaling-idle-mode) preview, but its first requests wait until its pods start. To skip that wait, run `mirrord preview wake` before the tests. It starts the pods and returns when they're ready. See [Waking Idle Previews](preview-environments.md#waking-idle-previews).
-   ```bash
-@@ -275,7 +274,7 @@ The `--force` flag makes repeat runs with the same key replace the existing prev
- | Symptom | Cause and fix |
- |---------|---------------|
- | `ErrImagePull`, `failed to authorize` / `401 Unauthorized` | The cluster can't pull the preview image. Push preview tags to the same registry and repository the target already pulls from — see [Registry Authentication](#registry-authentication). One common trap: a brand-new `ghcr.io` package created by a workflow's `GITHUB_TOKEN` starts out private. |
--| `preview start` refuses because a session already exists for the key and target | A previous run's session is still alive. Pass `--force` to replace it. |
-+| `preview start` refuses because a session already exists for the key and target | A previous run's session is still alive, and the CLI is older than 3.233.0. Upgrade the CLI, which replaces the session by default. On CLI 3.194.0 to 3.232.x, you can also pass `--force`. |
- | The preview fails or times out and the reason is in the application, not mirrord | `preview start` prints the last output from the preview pods alongside the error, which usually names the cause — a missing config file, a failed connection, a stack trace. If the job's log has scrolled away, `mirrord preview logs --key <key>` prints the same output for as long as the failed session is retained. |
- | Preview pod never shows `Ready` | Intentional — mirrord inserts a readiness gate that never passes, so the target's Service doesn't route unfiltered traffic to the preview pod. See [Readiness](preview-environments.md#readiness). Use `mirrord preview status` to check the session's actual state. |
- | Preview worked, then disappeared before the PR closed | Two causes look the same from the outside. Either the session's TTL elapsed, or the session failed and the Operator deleted it after `operator.preview.cleanupAfterMins`. While the failed session is still retained, `mirrord preview status --failed` lists it with its failure message. A common one is `no live mirrord-agent`: the target lost all its pods, for example when a spot node was reclaimed, and no replacement was ready within `noPodTargetsSessionTimeoutMillis`; see [What happens to an active
+@@ -0,0 +1 @@
++`mirrord up` and `mirrord preview up` look up a service's workload the way its session connects: with the `kubeconfig`, `kube_context` and `accept_invalid_certificates` its `config_patch` sets, and with `MIRRORD_ACCEPT_INVALID_CERTIFICATES`.
 ```
 
-**File**: `docs/docs/use-cases/preview-environments.md` (modified, +2/-2)
+**File**: `docs/docs/using-mirrord/multiple-concurrent-sessions.md` (modified, +2/-0)
 ```diff
-@@ -128,10 +128,10 @@ one cannot answer the command.
- mirrord preview stop --key <environment-key>
- ```
+@@ -305,6 +305,8 @@ While you are logged in to an Operator with `mirrord login --url`, contexts have
+ | set            | unset           | unset       | common context            |
+ | unset          | unset           | unset       | default (current context) |
  
--4. **Replace:** Re-run `mirrord preview start` with the same key and target using `--force` (for example, after changing the image):
-+4. **Replace:** Re-run `mirrord preview start` with the same key and target (for example, after changing the image). From CLI 3.233.0, the new start replaces the existing preview. On CLI 3.194.0 to 3.232.x, add `--force`. In later versions, `--force` is deprecated and has no effect.
++A `kube_context` in a service's `config_patch` takes precedence over all of these for that service.
++
+ ### Config file (`mirrord-up.yaml`)
  
- ```bash
--mirrord preview start -f <mirrord.json> -i <image> -k <key> --force
-+mirrord preview start -f <mirrord.json> -i <image> -k <key>
- ```
+ #### `common`
+```
+
+**File**: `mirrord/cli/src/error.rs` (modified, +5/-89)
+```diff
+@@ -1800,30 +1800,10 @@ fn write_rows(f: &mut std::fmt::Formatter<'_>, rows: &[(&str, &str)]) -> std::fm
  
- ### GitHub Action
+ #[cfg(test)]
+ mod tests {
+-    use std::{
+-        net::{Ipv4Addr, SocketAddr},
+-        sync::Arc,
+-    };
+-
+-    use http_body_util::Full;
+-    use hyper::{
+-        Request, Response,
+-        body::{Bytes, Incoming},
+-        service::service_fn,
+-    };
+-    use hyper_util::{
+-        rt::{TokioExecutor, TokioIo},
+-        server::conn::auto::Builder,
+-    };
+     use k8s_openapi::api::core::v1::Pod;
+     use kube::{Api, api::ListParams};
+-    use rustls::{
+-        ServerConfig,
+-        crypto::aws_lc_rs::default_provider,
+-        pki_types::{CertificateDer, PrivateKeyDer, pem::PemObject},
+-    };
+-    use tokio::{net::TcpListener, sync::Notify};
+-    use tokio_rustls::TlsAcceptor;
++
++    use crate::tls_test_server::self_signed_https_server;
+ 
+     /// With this test we're trying to `assert` that our [`kube`] crate is (somewhat)
+     /// version-synced with [`rustls`]. To give a friendlier error message on kube requests
+@@ -1849,20 +1829,10 @@ mod tests {
+     async fn kube_service_error_dependency_is_in_sync() {
+         use kube::{Client, Config};
+ 
+-        let provider = default_provider();
+-        provider.install_default().unwrap();
+-
+-        let notify = Arc::new(Notify::new());
+-        let wait_notify = notify.clone();
+-
+-        tokio::spawn(async move {
+-            run_hyper_tls_server(notify).await;
+-        });
+-
+-        // Wait until the server is listening before we start connecting.
+-        wait_notify.notified().await;
++        // Any request is supposed to fail on the certificate, so the answer does not matter.
++        let address = self_signed_https_server(|_| String::new()).await;
+ 
+-        let kube_config = Config::new("https://127.0.0.1:9669".parse().unwrap());
++        let kube_config = Config::new(format!("https://{address}").parse().unwrap());
+         let client = Client::try_from(kube_config).unwrap();
+ 
+         // Manage pods
+@@ -1877,60 +1847,6 @@ mod tests {
+             "We were expecting an error with `InvalidCertificate`, but got {list:?}!"
+         );
+     }
+-
+-    /// Creates an [`hyper`] server with a broken certificate and a _catch-all_ route on
+-    /// `localhost:9669`.
+-    ///
+-    /// The certificate is generated here with [`rcgen::generate_simple_self_signed`].
+-    async fn run_hyper_tls_server(notify: Arc<Notify>) {
+-        use rcgen::generate_simple_self_signed;
+-
+-        let addr = SocketAddr::new(Ipv4Addr::LOCALHOST.into(), 9669);
+-
+-        let incoming = TcpListener::bind(&addr).await.unwrap();
+-
+-        // Generate a certificate that should not work with kube.
+-        let cert_key = generate_simple_self_signed(vec!["mieszko.i".to_owned()]).unwrap();
+-        let cert_pem = cert_key.cert.pem().into_bytes();
+-        let cert = CertificateDer::from_pem_slice(&cert_pem).unwrap();
+-
+-        let key_pem = cert_key.signing_key.serialize_pem().into_bytes();
+-        let key = PrivateKeyDer::from_pem_slice(&key_pem).unwrap();
+-
+-        // Build TLS configuration.
+-        let mut server_config = ServerConfig::builder()
+-            .with_no_client_auth()
+-            .with_single_cert(vec![cert], key)
+-            .unwrap();
+-
+-        server_config.alpn_protocols =
+-            vec![b"h2".to_vec(), b"http/1.1".to_vec(), b"http/1.0".to_vec()];
+-        let tls_acceptor = TlsAcceptor::from(Arc::new(server_config));
+-
+-        /// Catch-all handler, we don't care about the response, any request is supposed
+-        /// to fail due to `InvalidCertificate`.
+-        async fn handle_any_route(
+-            _: Request<Incoming>,
+-        ) -> Result<Response<Full<Bytes>>, hyper::Error> {
+-            Ok(Response::new(Full::default()))
+-        }
+-
+-        let service = service_fn(handle_any_route);
+-
+-        // We're ready for the client side to start.
+-        notify.notify_waiters();
+-        let (tcp_stream, _remote_addr) = incoming.accept().await.unwrap();
+-
+-        let tls_acceptor = tls_acceptor.clone();
+-        tokio::spawn(async move {
+-            let tls_stream = tls_acceptor.accept(tcp_stream).await.unwrap();
+-
+-            Builder::new(TokioExecutor::new())
+-                .serve_connection(TokioIo::new(tls_stream), service)
+-                .await
+-                .unwrap();
+-        });
+-    }
+ }
+ 
+ #[cfg(test)]
+```
+
+**File**: `mirrord/cli/src/main.rs` (modified, +2/-0)
+```diff
+@@ -389,6 +389,8 @@ mod replay;
+ mod session;
+ mod subscribe;
+ mod teams;
++#[cfg(test)]
++mod tls_test_server;
+ mod tui;
+ mod ui;
+ mod up;
+```
+
+**File**: `mirrord/cli/src/tls_test_server.rs` (added, +71/-0)
+```diff
+@@ -0,0 +1,71 @@
++//! An HTTPS server with a self-signed certificate, for the tests of the CLI's kube clients: a
++//! client that verifies certificates fails its handshake, and one that accepts them unverified
++//! gets the server's answers.
++
++use std::{net::SocketAddr, sync::Arc};
++
++use http_body_util::Full;
++use hyper::{
++    Request, Response,
++    body::{Bytes, Incoming},
++    service::service_fn,
++};
++use hyper_util::{
++    rt::{TokioExecutor, TokioIo},
++    server::conn::auto::Builder,
++};
++use rustls::{
++    ServerConfig,
++    crypto::aws_lc_rs::default_provider,
++    pki_types::{CertificateDer, PrivateKeyDer, PrivatePkcs8KeyDer},
++};
++use tokio::net::TcpListener;
++use tokio_rustls::TlsAcceptor;
++
++/// Starts the server on a free loopback port and returns its address once it is listening. Every
++/// request is answered with `200 OK` and the body `body` gives for the request's path.
++pub(crate) async fn self_signed_https_server(body: fn(&str) -> String) -> SocketAddr {
++    // Under `cargo test` the tests share one process, so another may have installed it already.
++    let _ = default_provider().install_default();
++
++    let cert_key = rcgen::generate_simple_self_signed(vec!["127.0.0.1".to_owned()])
++        .expect("generate a certificate");
++    let mut server_config = ServerConfig::builder()
++        .with_no_client_auth()
++        .with_single_cert(
++            vec![CertificateDer::from(cert_key.cert.der().to_vec())],
++            PrivateKeyDer::Pkcs8(PrivatePkcs8KeyDer::from(
++                cert_key.signing_key.serialize_der(),
++            )),
++        )
++        .expect("a valid certificate and key");
++    server_config.alpn_protocols = vec![b"h2".to_vec(), b"http/1.1".to_vec()];
++    let acceptor = TlsAcceptor::from(Arc::new(server_config));
++
++    let listener = TcpListener::bind("127.0.0.1:0")
++        .await
++        .expect("bind a loopback port");
++    let address = listener.local_addr().expect("a bound address");
++
++    tokio::spawn(async move {
++        while let Ok((stream, _)) = listener.accept().await {
++            let acceptor = acceptor.clone();
++            tokio::spawn(async move {
++                // A client that rejects the certificate fails the handshake here.
++                let Ok(stream) = acceptor.accept(stream).await else {
++                    return;
++                };
++                let service = service_fn(move |request: Request<Incoming>| async move {
++                    Ok::<_, hyper::Error>(Response::new(Full::<Bytes>::from(body(
++                        request.uri().path(),
++                    ))))
++                });
++                let _ = Builder::new(TokioExecutor::new())
++                    .serve_connection(TokioIo::new(stream), service)
++                    .await;
++            });
++        }
++    });
++
++    address
++}
+```
+
+**File**: `mirrord/cli/src/up.rs` (modified, +147/-1)
+```diff
+@@ -716,14 +716,20 @@ fn record_outcome(result: &Result<(), UpCliError>, analytics: &mut Analytics) {
+ #[cfg(test)]
+ #[allow(clippy::indexing_slicing)]
+ mod tests {
+-    use std::process::ExitStatus;
++    use std::{
++        path::{Path, PathBuf},
++        process::ExitStatus,
++        str::FromStr,
++    };
+ 
+     use mirrord_config::target::TargetType;
+     use mirrord_up::{
+         IncompatibleTarget, OutputFormat, SelectError, ServiceMode, TargetValidationError,
+     };
++    use tokio::sync::Mutex;
+ 
+     use super::*;
++    use crate::tls_test_server::self_signed_https_server;
+ 
+     /// The services of the up file `yaml` as `mirrord up` assembles them. Every target is named,
+     /// so nothing is looked up in a cluster.
+@@ -809,6 +815,146 @@ mod tests {
+         );
+     }
+ 
++    /// Starts an API server with a self-signed certificate that lists one available
++    /// `deployment/api` and nothing else, and returns a kubeconfig whose `self-signed` context
++    /// points at it with nothing that trusts the certificate. Its current context points at a
++    /// closed port, so only a lookup that takes the context from the service reaches the server.
++    async fn self_signed_api_server(directory: &Path) -> PathBuf {
++        let address = self_signed_https_server(|path| {
++            let items = if path.ends_with("/deployments") {
++                r#"[{"metadata":{"name":"api"},"status":{"availableReplicas":1}}]"#
++            } else {
++                "[]"
++            };
++            format!(r#"{{"apiVersion":"v1","kind":"List","metadata":{{}},"items":{items}}}"#)
++        })
++        .await;
++
++        let kubeconfig = directory.join("kubeconfig");
++        std::fs::write(
++            &kubeconfig,
++            format!(
++                "apiVersion: v1
++kind: Config
++clusters:
++- name: self-signed
++  cluster:
++    server: https://{address}
++- name: closed
++  cluster:
++    server: https://127.0.0.1:1
++users:
++- name: dev
++  user:
++    token: dev-token
++contexts:
++- name: self-signed
++  context:
++    cluster: self-signed
++    user: dev
++- name: closed
++  context:
++    cluster: closed
++    user: dev
++current-context: closed
++"
++            ),
++        )
++        .expect("write a kubeconfig");
++        kubeconfig
++    }
++
++    /// Held by each case of [`kubeconfig_lookup_connects_as_the_services_session`] while it sets
++    /// `MIRRORD_ACCEPT_INVALID_CERTIFICATES` and reads it back through `mirrord up`.
++    static ACCEPT_INVALID_CERTIFICATES_ENV: Mutex<()> = Mutex::const_new(());
++
++    /// A service without `target.path` is looked up through the kubeconfig the way its own
++    /// session connects: the kubeconfig and kube context its `config_patch` names, and the
++    /// certificate setting of `common` and the environment, overridden by the `config_patch`.
++    /// Against an API server with a self-signed certificate, only a service whose setting accepts
++    /// it finds its workload; the others fail the run on the certificate, as their sessions
++    /// would.
++    #[rstest::rstest]
++    #[case::accepted_by_the_config_patch_only(None, None, Some(true), true)]
++    #[case::accepted_by_the_environment(Some(true), None, None, true)]
++    #[case::verified_with_no_setting(None, None, None, false)]
++    #[case::verified_when_the_config_patch_overrides_common(None, Some(true), Some(false), false)]
++    #[tokio::test]
++    async fn kubeconfig_lookup_connects_as_the_services_session(
++        #[case] environment: Option<bool>,
++        #[case] common: Option<bool>,
++        #[case] config_patch: Option<bool>,
++        #[case] found: bool,
++    ) {
++        // The cases take turns on the variable, also under a plain `cargo test`, which runs
++        // them as threads of one process.
++        let _environment = ACCEPT_INVALID_CERTIFICATES_ENV.lock().await;
++        let directory = tempfile::tempdir().expect("create a temp dir");
++        let kubeconfig = self_signed_api_server(directory.path()).await;
++        // SAFETY: `cargo xtask test-ut` runs the tests with nextest, which gives each test its
++        // own process, so no other thread reads the environment meanwhile. The variable is set
++        // or removed in every case, so the shell's value never decides one.
++        unsafe {
++            match environment {
++                Some(accept) => {
++                    std::env::set_var("MIRRORD_ACCEPT_INVALID_CERTIFICATES", accept.to_string())
++                }
++                None => std::env::remove_var("MIRRORD_ACCEPT_INVALID_CERTIFICATES"),
++            }
++        }
++
++        let common = common
++            .map(|accept| format!("common: {{ accept_invalid_certificates: {accept} }}"))
++            .unwrap_or_default();
++        let accept = config_patch
++            .map(|accept| format!("accept_invalid_certificates: {accept}"))
++            .unwrap_or_default();
++        // A JSON string is a YAML string, whatever characters the temp path holds.
++        let kubeconfig = serde_json::to_string(&kub
+```
+
+**File**: `mirrord/up/src/config.rs` (modified, +22/-22)
+```diff
+@@ -32,7 +32,7 @@ use mirrord_config::{
+ use schemars::{JsonSchema, Schema, SchemaGenerator, json_schema};
+ use serde::{
+     Deserialize, Serialize,
+-    de::{MapAccess, Unexpected, Visitor, value::MapAccessDeserializer},
++    de::{DeserializeOwned, MapAccess, Unexpected, Visitor, value::MapAccessDeserializer},
+ };
+ use strum::VariantArray;
+ use strum_macros::{Display, IntoStaticStr, VariantArray};
+@@ -1318,23 +1318,6 @@ impl ServiceConfig {
+         })
+     }
+ 
+-    /// The `accept_invalid_certificates` this service's session runs with, `base` being what
+-    /// `common` and the environment set. The `config_patch` is merged after them, so a value it
+-    /// sets wins, and a `null` clears it, as in [`apply_config_patch`]. A value of another type
+-    /// leaves `base` for the lookup; the service's session refuses that patch when its config is
+-    /// assembled, after the lookup.
+-    pub(crate) fn accept_invalid_certificates(&self, base: Option<bool>) -> Option<bool> {
+-        match self
+-            .config_patch
+-            .as_ref()
+-            .and_then(|patch| patch.get("accept_invalid_certificates"))
+-        {
+-            Some(serde_json::Value::Bool(accept)) => Some(*accept),
+-            Some(serde_json::Value::Null) => None,
+-            _ => base,
+-        }
+-    }
+-
+     /// `true` when this service's `config_patch` sets `feature.db_branches` to something the
+     /// operator provisions: inline branches other than local Redis ones, or a `"*"` / ids request
+     /// for it to look up. The patch is the only place a service without a target gets branches
+@@ -1469,6 +1452,23 @@ enum ConfigPatchErrorKind {
+     PreviewImage,
+ }
+ 
++/// A top-level setting that a service's `config_patch` sets, read without merging the patch:
++/// `None` when the patch leaves it alone, `Some(None)` when a `null` clears it and
++/// `Some(Some(value))` when the patch sets it. A value of another type counts as left alone, since
++/// [`apply_config_patch`] refuses that patch when the service's config is assembled.
++///
++/// [`apply_config_patch`] merges the patch last, so a setting read here wins over what `common`,
++/// the environment and the context flags set.
++pub(crate) fn config_patch_setting<T: DeserializeOwned>(
++    config_patch: Option<&serde_json::Value>,
++    key: &str,
++) -> Option<Option<T>> {
++    match config_patch?.get(key)? {
++        serde_json::Value::Null => Some(None),
++        value => T::deserialize(value).ok().map(Some),
++    }
++}
++
+ /// Here we merge the `config` with the `patch` (`config_patch` from the `mirrord-up.yaml` config
+ /// file) for the service.
+ ///
+@@ -1815,10 +1815,10 @@ impl UpConfig {
+     /// The mirrord config every service starts from, before its own settings, read with
+     /// `context`: what the operator login's lookup clients are built from, so they send
+     /// `common.baggage` and what `context` takes from the environment (`BAGGAGE`), as the
+-    /// services' configs do when [`crate::resolve_services`] assembles them. Its
+-    /// `accept_invalid_certificates` (from `common` or `MIRRORD_ACCEPT_INVALID_CERTIFICATES`) is
+-    /// the default each service's lookup starts from, before the service's own `config_patch`
+-    /// (`ServiceConfig::accept_invalid_certificates`).
++    /// services' configs do when [`crate::resolve_services`] assembles them. Its `kubeconfig` and
++    /// `accept_invalid_certificates` (from `common` or the environment, such as
++    /// `MIRRORD_ACCEPT_INVALID_CERTIFICATES`) are what each service's lookup starts from, on the
++    /// kubeconfig path and the operator login alike, before the service's own `config_patch`.
+     pub fn common_layer_config(
+         &self,
+         context: &mut ConfigContext,
+```
+
+**File**: `mirrord/up/src/lib.rs` (modified, +36/-36)
+```diff
+@@ -66,7 +66,10 @@ use yamlpath::{Document, route};
+ pub use workloads::{OperatorTargets, WorkloadSource};
+ 
+ pub use crate::output::{OutputFormat, Printer, SESSION_OUTPUT_ENV, SESSION_OUTPUT_JSON};
+-use crate::{kube_context::UpKubeContext, workloads::Lister};
++use crate::{
++    kube_context::UpKubeContext,
++    workloads::{KubeConnection, Lister},
++};
+ 
+ mod config;
+ mod init;
+@@ -677,8 +680,10 @@ enum Resolution {
+ /// When no workload matches, [`Resolution::Prompt`] has a wizard let the user
+ /// pick a different namespace and workload, or exit. Otherwise that fails.
+ ///
+-/// With [`WorkloadSource::Kubeconfig`], the kube context the user specified via `--context`,
+-/// `config.services.*.context` or `config.common.context` picks the cluster to look in. With
++/// With [`WorkloadSource::Kubeconfig`], each service is looked up the way its session connects
++/// (see [`KubeConnection::of_service`]): the kube context from `--context`,
++/// `config.services.*.context` or `config.common.context`, and the kubeconfig and certificate
++/// setting of `common` and the environment, all overridden by the service's `config_patch`. With
+ /// [`WorkloadSource::Operator`], the operator lists the targets and contexts are not used.
+ async fn resolve_unresolved_workloads(
+     up_config: &UpConfig,
+@@ -697,49 +702,44 @@ async fn resolve_unresolved_workloads(
+         return Ok(HashMap::new());
+     }
+ 
++    // Kubeconfig clients, keyed by the connection each was built from, shared by the services
++    // whose connections are equal.
+     let mut clients = HashMap::new();
+     // What `common` and the environment set, which a service's `config_patch` can override.
+-    let common_accept_invalid_certificates = match source {
+-        WorkloadSource::Operator(_) => {
+-            up_config
+-                .common_layer_config(&mut ConfigContext::default())?
+-                .accept_invalid_certificates
+-        }
+-        WorkloadSource::Kubeconfig => None,
+-    };
++    let base = up_config.common_layer_config(&mut ConfigContext::default())?;
+ 
+     let mut map = HashMap::new();
+     for unresolved_target in unresolved {
++        // The way the service's session reaches the cluster, so a setting in its `config_patch`
++        // holds for the lookup that has to succeed first.
++        let connection = KubeConnection::of_service(
++            &base,
++            up_context
++                .clone()
++                .get_context(unresolved_target.kube_context.clone()),
++            up_config
++                .services
++                .get(&unresolved_target.workload_name)
++                .and_then(|service| service.config_patch.as_ref()),
++        );
+         let (lister, kube_context) = match source {
+-            // Looked up the way the service's session reaches the operator, so a certificate
+-            // setting in its `config_patch` holds for the lookup that has to succeed first.
+-            WorkloadSource::Operator(targets) => {
+-                let accept_invalid_certificates = up_config
+-                    .services
+-                    .get(&unresolved_target.workload_name)
+-                    .map_or(common_accept_invalid_certificates, |service| {
+-                        service.accept_invalid_certificates(common_accept_invalid_certificates)
+-                    });
+-                (
+-                    Lister::Operator(
+-                        targets.as_ref(),
+-                        accept_invalid_certificates.unwrap_or(false),
+-                    ),
+-                    None,
+-                )
+-            }
++            WorkloadSource::Operator(targets) => (
++                Lister::Operator(
++                    targets.as_ref(),
++                    connection.accept_invalid_certificates.unwrap_or(false),
++                ),
++                None,
++            ),
+             WorkloadSource::Kubeconfig => {
+-                let kube_context = up_context
+-                    .clone()
+-                    .get_context(unresolved_target.kube_context.clone());
+-                let client = match clients.entry(kube_context.clone()) {
++                let kube_context = connection.kube_context.clone();
++                let client = match clients.entry(connection) {
+                     Entry::Occupied(client) => client.into_mut(),
+                     Entry::Vacant(vacant_entry) => {
+-                        // create the client we need and add it to the HashMap
++                        let connection = vacant_entry.key();
+                         let kube_config = create_kube_config(
+-                            up_config.common.accept_invalid_certificates,
+-                            None::<&str>,
+-                            kube_context.as_deref().map(Into::into),
++                            connection.accept_invalid_certificates,
++                            connection.kubeconfig.as_deref(),
++                            connection.kube_context.clone(),
+                         )
+                 
 ```
 
 #### Recent Merged Pull Requests:
@@ -1585,35 +2093,28 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Remove --force from the preview environment docs
+## X. up: look up workloads the way each service's session connects (INT-1335)
 
 **RULE**:
-When implementing operations in `docs/docs/use-cases/preview-environments-in-ci.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/+up-lookup-service-connection.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5c9ec222`: Remove --force from the preview environment docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `29e07bb4`: up: look up workloads the way each service's session connects (INT-1335). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/use-cases/preview-environments-in-ci.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/+up-lookup-service-connection.fixed.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-From CLI 3.233.0, a repeat run with the same key and target replaces the existing preview pod. Thus a new push to a PR replaces its preview (see below).
-- **New pushes:** A push to an open PR runs `mirrord preview start` again with the same key, and the CLI replaces the existing preview pod with the new image. This needs CLI 3.233.0 or later. On CLI 3.194.0 to 3.232.x, pass `--force` to get the same behavior. In later versions, `--force` is deprecated and has no effect.
-- **TTL:** Set `ttl_mins` comfortably longer than your typical review session. The TTL is a leak guard, not the primary cleanup — the PR-close job is. Each push replaces the preview (see **New pushes** above), which also resets the TTL, but a preview on an untouched PR expires quietly once the TTL elapses; re-run the workflow to bring it back. If you want the preview to live exactly as long as the PR, set `"ttl_mins": "infinite"` and rely on the PR-close job for cleanup — just be aware there's no leak guard if that job ever fails to run.
-| `preview start` refuses because a session already exists for the key and target | A previous run's session is still alive, and the CLI is older than 3.233.0. Upgrade the CLI, whic
+`mirrord up` and `mirrord preview up` look up a service's workload the way its session connects: with the `kubeconfig`, `kube_context` and `accept_invalid_certificates` its `config_patch` sets, and with `MIRRORD_ACCEPT_INVALID_CERTIFICATES`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  --force \
-The `--force` flag makes repeat runs with the same key replace the existing preview pod — which is exactly what you want when a PR gets a new push (see below).
-- **New pushes:** Pass `--force` to `mirrord preview start` so a push to an open PR replaces the existing preview pod with the new image. Without it, the CLI refuses to start a session when one already exists for the same key and target.
-- **TTL:** Set `ttl_mins` comfortably longer than your typical review session. The TTL is a leak guard, not the primary cleanup — the PR-close job is. Each push replaces the preview (see `--force` above), which also resets the TTL, but a preview on an untouched PR expires quietly once the TTL elapses; re-run the workflow to bring it back. If you want the preview to live exactly as long as the PR, set `"ttl_mins": "infinite"` and rely on the PR-close job for cleanup — just be aware there's no leak guard if that job ever fails to run.
-| `preview start` refuses because a session already exists for the key and target | A previous run's session is still alive. Pass `--force` to replace it. |
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5c9ec222` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `29e07bb4` are properly handled with clean fallback behavior.
