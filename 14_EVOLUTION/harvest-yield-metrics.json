@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T05:44:27.685Z",
-  "total_cycles_completed": 17517,
-  "total_learnings_persisted": 17517,
-  "total_rules_promoted": 14938,
+  "last_updated": "2026-12-13T05:57:42.998Z",
+  "total_cycles_completed": 17520,
+  "total_learnings_persisted": 17520,
+  "total_rules_promoted": 14939,
   "history": [
-    {
-      "timestamp": "2026-12-12T08:59:36.772Z",
-      "repository": "BAAI/bge-large-en-v1.5",
-      "learningId": "learn-huggingface-baai-bge-large-en-v1-5",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T08:59:46.565Z",
-      "repository": "temporalio/temporal",
-      "learningId": "learn-github-temporalio-temporal",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T08:59:51.638Z",
-      "repository": "RediSearch/RediSearch",
-      "learningId": "learn-github-redisearch-redisearch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T09:13:36.659Z",
       "repository": "zai-org/GLM-5.3",
@@ -1403,6 +1382,27 @@
       "repository": "arangodb/arangodb",
       "learningId": "learn-github-arangodb-arangodb",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T05:57:32.242Z",
+      "repository": "tmolavi/siteprobe",
+      "learningId": "learn-github-tmolavi-siteprobe",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T05:57:34.557Z",
+      "repository": "yshrsmz/BuildKonfig",
+      "learningId": "learn-github-yshrsmz-buildkonfig",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T05:57:42.998Z",
+      "repository": "trinodb/trino",
+      "learningId": "learn-github-trinodb-trino",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-13T05:44:35.049Z",
+  "updated_at": "2026-12-13T05:57:51.321Z",
   "stats": {
-    "total_discovered": 17803,
-    "approved_pending_harvest": 16936,
+    "total_discovered": 17825,
+    "approved_pending_harvest": 16958,
     "harvested_count": 0,
     "rejected_count": 867,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16874,
-      "OFFICIAL_DOCUMENTATION": 531,
+      "COMMUNITY_AND_EXPERT": 16895,
+      "OFFICIAL_DOCUMENTATION": 532,
       "STANDARDS_AND_SPECIFICATIONS": 222,
       "ENGINEERING_BLOGS": 9,
       "SECURITY_ADVISORIES": 147,
@@ -385627,6 +385627,490 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/arangodb-arangodb-learnings.md",
         "fileName": "arangodb-arangodb-learnings.md"
+      }
+    },
+    "SRC-BA8B4355C3CA": {
+      "id": "SRC-BA8B4355C3CA",
+      "url": "https://molavi.pro/ar/notes/ai-visibility-audit-checklist-2026",
+      "title": "https://molavi.pro/ar/notes/ai-visibility-audit-checklist-2026",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T05:57:46.984Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md",
+        "fileName": "tmolavi-siteprobe-learnings.md"
+      }
+    },
+    "SRC-5AC5F4F875A3": {
+      "id": "SRC-5AC5F4F875A3",
+      "url": "https://molavi.pro/ar/notes/what-is-geo",
+      "title": "https://molavi.pro/ar/notes/what-is-geo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T05:57:47.188Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md",
+        "fileName": "tmolavi-siteprobe-learnings.md"
+      }
+    },
+    "SRC-BB39B6477E60": {
+      "id": "SRC-BB39B6477E60",
+      "url": "https://molavi.pro/ar/tools/web-intelligence",
+      "title": "https://molavi.pro/ar/tools/web-intelligence",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T05:57:47.420Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md",
+        "fileName": "tmolavi-siteprobe-learnings.md"
+      }
+    },
+    "SRC-F488AA5BB47D": {
+      "id": "SRC-F488AA5BB47D",
+      "url": "https://molavi.pro/az/notes/ai-visibility-audit-checklist-2026",
+      "title": "https://molavi.pro/az/notes/ai-visibility-audit-checklist-2026",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T05:57:47.620Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md",
+        "fileName": "tmolavi-siteprobe-learnings.md"
+      }
+    },
+    "SRC-5DDFA0E5026F": {
+      "id": "SRC-5DDFA0E5026F",
+      "url": "https://molavi.pro/az/notes/what-is-geo",
+      "title": "https://molavi.pro/az/notes/what-is-geo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T05:57:47.825Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md",
+        "fileName": "tmolavi-siteprobe-learnings.md"
+      }
+    },
+    "SRC-ACD33402DF07": {
+      "id": "SRC-ACD33402DF07",
+      "url": "https://molavi.pro/az/tools/web-intelligence",
+      "title": "https://molavi.pro/az/tools/web-intelligence",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T05:57:48.046Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md",
+        "fileName": "tmolavi-siteprobe-learnings.md"
+      }
+    },
+    "SRC-745EECC0650F": {
+      "id": "SRC-745EECC0650F",
+      "url": "https://molavi.pro/fa/notes/ai-visibility-audit-checklist-2026",
+      "title": "https://molavi.pro/fa/notes/ai-visibility-audit-checklist-2026",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T05:57:48.241Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md",
+        "fileName": "tmolavi-siteprobe-learnings.md"
+      }
+    },
+    "SRC-AD83817E78F1": {
+      "id": "SRC-AD83817E78F1",
+      "url": "https://molavi.pro/fa/notes/what-is-geo",
+      "title": "https://molavi.pro/fa/notes/what-is-geo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T05:57:48.436Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md",
+        "fileName": "tmolavi-siteprobe-learnings.md"
+      }
+    },
+    "SRC-C89ADB336FBA": {
+      "id": "SRC-C89ADB336FBA",
+      "url": "https://molavi.pro/fa/tools/web-intelligence",
+      "title": "https://molavi.pro/fa/tools/web-intelligence",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T05:57:48.635Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md",
+        "fileName": "tmolavi-siteprobe-learnings.md"
+      }
+    },
+    "SRC-F8DB64EFFF09": {
+      "id": "SRC-F8DB64EFFF09",
+      "url": "https://github.com/tmolavi/siteprobe/actions/workflows/ci.yml/badge.svg",
+      "title": "https://github.com/tmolavi/siteprobe/actions/workflows/ci.yml/badge.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T05:57:48.838Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md",
+        "fileName": "tmolavi-siteprobe-learnings.md"
+      }
+    },
+    "SRC-764685AB43CC": {
+      "id": "SRC-764685AB43CC",
+      "url": "https://github.com/tmolavi/siteprobe/actions",
+      "title": "https://github.com/tmolavi/siteprobe/actions",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T05:57:49.041Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md",
+        "fileName": "tmolavi-siteprobe-learnings.md"
+      }
+    },
+    "SRC-740C5C7EA78B": {
+      "id": "SRC-740C5C7EA78B",
+      "url": "https://molavi.pro/notes/ai-visibility-audit-checklist-2026",
+      "title": "https://molavi.pro/notes/ai-visibility-audit-checklist-2026",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T05:57:49.240Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md",
+        "fileName": "tmolavi-siteprobe-learnings.md"
+      }
+    },
+    "SRC-C3FEAF1A5F99": {
+      "id": "SRC-C3FEAF1A5F99",
+      "url": "https://molavi.pro/notes/what-is-geo",
+      "title": "https://molavi.pro/notes/what-is-geo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T05:57:49.447Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md",
+        "fileName": "tmolavi-siteprobe-learnings.md"
+      }
+    },
+    "SRC-572DA7A846FB": {
+      "id": "SRC-572DA7A846FB",
+      "url": "https://molavi.pro/tools/web-intelligence",
+      "title": "https://molavi.pro/tools/web-intelligence",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T05:57:49.659Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md",
+        "fileName": "tmolavi-siteprobe-learnings.md"
+      }
+    },
+    "SRC-4579B486933B": {
+      "id": "SRC-4579B486933B",
+      "url": "https://molavi.pro/tr/notes/ai-visibility-audit-checklist-2026",
+      "title": "https://molavi.pro/tr/notes/ai-visibility-audit-checklist-2026",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T05:57:49.892Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md",
+        "fileName": "tmolavi-siteprobe-learnings.md"
+      }
+    },
+    "SRC-FADC28D047C5": {
+      "id": "SRC-FADC28D047C5",
+      "url": "https://molavi.pro/tr/notes/what-is-geo",
+      "title": "https://molavi.pro/tr/notes/what-is-geo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T05:57:50.087Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md",
+        "fileName": "tmolavi-siteprobe-learnings.md"
+      }
+    },
+    "SRC-FF18AF74227D": {
+      "id": "SRC-FF18AF74227D",
+      "url": "https://molavi.pro/tr/tools/web-intelligence",
+      "title": "https://molavi.pro/tr/tools/web-intelligence",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T05:57:50.289Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md",
+        "fileName": "tmolavi-siteprobe-learnings.md"
+      }
+    },
+    "SRC-18AC1D6FBFFE": {
+      "id": "SRC-18AC1D6FBFFE",
+      "url": "https://github.com/tmolavi",
+      "title": "https://github.com/tmolavi",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T05:57:50.493Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md",
+        "fileName": "tmolavi-siteprobe-learnings.md"
+      }
+    },
+    "SRC-E19BC8E7290B": {
+      "id": "SRC-E19BC8E7290B",
+      "url": "https://api.openai.com/v1/chat/completions%60",
+      "title": "https://api.openai.com/v1/chat/completions%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T05:57:50.706Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md",
+        "fileName": "tmolavi-siteprobe-learnings.md"
+      }
+    },
+    "SRC-D6E173F76D88": {
+      "id": "SRC-D6E173F76D88",
+      "url": "https://platform.openai.com/docs",
+      "title": "https://platform.openai.com/docs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T05:57:50.911Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md",
+        "fileName": "tmolavi-siteprobe-learnings.md"
+      }
+    },
+    "SRC-B72775D2DD1C": {
+      "id": "SRC-B72775D2DD1C",
+      "url": "https://api.anthropic.com/v1/messages%60",
+      "title": "https://api.anthropic.com/v1/messages%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T05:57:51.116Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md",
+        "fileName": "tmolavi-siteprobe-learnings.md"
+      }
+    },
+    "SRC-414EFAB696F7": {
+      "id": "SRC-414EFAB696F7",
+      "url": "https://docs.anthropic.com/",
+      "title": "https://docs.anthropic.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T05:57:51.321Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md",
+        "fileName": "tmolavi-siteprobe-learnings.md"
       }
     }
   }

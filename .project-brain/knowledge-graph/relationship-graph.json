@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-13T03:29:58.324Z",
+  "updated_at": "2026-12-13T05:59:18.801Z",
   "statistics": {
-    "total_nodes": 935,
-    "total_edges": 344,
+    "total_nodes": 937,
+    "total_edges": 346,
     "domain_distribution": {
-      "D": 487,
+      "D": 488,
       "M": 1,
-      "H": 222,
+      "H": 223,
       "J": 29,
       "K": 80,
       "L": 22,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 333,
+      "CONSTRAINED_BY_ARCHITECTURE": 335,
       "VERIFIED_BY_TEST": 7,
       "STYLED_BY_DESIGN": 4
     }
@@ -20851,6 +20851,52 @@
       ],
       "created_at": "2026-12-13T03:29:58.323Z",
       "updated_at": "2026-12-13T03:29:58.323Z"
+    },
+    "DOM-H-254230BE": {
+      "id": "DOM-H-254230BE",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "compiler): fail the build when writing a generated file fails",
+      "summary": "Prevents defects observed in production commit `872abf40`: compiler): fail the build when writing a generated file fails. Unvalidated execut -> When implementing operations in `buildkonfig-compiler/src/main/kotlin/com/codingfeline/buildkonfig/compiler/BuildKonfigEnvironment.kt`, engi",
+      "confidence": 0.66,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://yshrsmz-buildkonfig/yshrsmz-buildkonfig-learnings.md",
+        "source_version": "f37692b4",
+        "observed_at": "2026-12-13T05:57:32.425Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (yshrsmz-buildkonfig)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "G",
+        "I"
+      ],
+      "created_at": "2026-12-13T05:58:30.833Z",
+      "updated_at": "2026-12-13T05:58:30.833Z"
+    },
+    "DOM-D-ED791678": {
+      "id": "DOM-D-ED791678",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): trinodb/trino",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  \n> **Source**: github ([https://github.com/trinodb/trin -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  \n> **Source**: github ([https://github.com/trinodb/trin",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://trinodb-trino/trinodb-trino-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T05:58:32.897Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (trinodb-trino)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-13T05:59:18.801Z",
+      "updated_at": "2026-12-13T05:59:18.801Z"
     }
   },
   "edges": [
@@ -24293,6 +24339,26 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-F-6A929595 [F] with Domain G",
       "created_at": "2026-12-13T03:29:58.324Z"
+    },
+    {
+      "id": "EDGE-B3FB1CA85089",
+      "sourceId": "DOM-H-254230BE",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-254230BE [H] with Domain G",
+      "created_at": "2026-12-13T05:58:30.834Z"
+    },
+    {
+      "id": "EDGE-2FB489F72BB0",
+      "sourceId": "DOM-H-254230BE",
+      "targetId": "NODE-I-domain-bridge-i",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-254230BE [H] with Domain I",
+      "created_at": "2026-12-13T05:58:30.834Z"
     }
   ]
 }

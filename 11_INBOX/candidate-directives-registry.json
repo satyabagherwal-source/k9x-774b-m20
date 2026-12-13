@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T05:44:37.381Z",
+  "last_updated": "2026-12-13T05:58:31.560Z",
   "directives": [
     {
       "id": "CD-001",
@@ -142060,6 +142060,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-693445-web-screen-local-serve-web-requests-by-h.md",
       "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-MBOL",
+      "directive_title": "add 5-language READMEs, AI/API standard, and localized molavi.pro links",
+      "source_repo": "tmolavi/siteprobe",
+      "source_commit": "788203cb",
+      "staged_file": "11_INBOX/candidate-directives/CD-MBOL-add-5-language-readmes-ai-api-standard-and-localized-molavi-pro-links.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-13",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-MDFM",
+      "directive_title": "fail the build when writing a generated file fails",
+      "source_repo": "yshrsmz/BuildKonfig",
+      "source_commit": "f37692b4",
+      "staged_file": "11_INBOX/candidate-directives/CD-MDFM-fail-the-build-when-writing-a-generated-file-fails.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-13",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-MQFX",
+      "directive_title": "docs: add 5-language READMEs, AI/API standard, and localized molavi.pro links",
+      "source_repo": "tmolavi-siteprobe-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MQFX-docs-add-5-language-readmes-ai-api-standard-and-localized-molavi-pro-links.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-NL3B",
+      "directive_title": "compiler): fail the build when writing a generated file fails",
+      "source_repo": "yshrsmz-buildkonfig-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NL3B-compiler-fail-the-build-when-writing-a-generated-file-fails.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "H"
     }
   ]
 }

@@ -18573,3 +18573,8 @@
 | `CYCLE-20261213-P7A7` | `2026-12-13T05:31:47.359Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 10818` | Yes (`16e355a8...`) |
 | `CYCLE-20261213-5B00` | `2026-12-13T05:44:18.672Z` | `prof18/feed-flow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13795` | Yes (`9164692e...`) |
 | `CYCLE-20261213-5HY0` | `2026-12-13T05:44:27.672Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13796` | Yes (`2d35b2e9...`) |
+| `CYCLE-20261213-MB8A` | `2026-12-13T05:57:32.122Z` | `tmolavi/siteprobe` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md` | Yes (`39513974...`) |
+| `CYCLE-20261213-MD3J` | `2026-12-13T05:57:34.543Z` | `yshrsmz/BuildKonfig` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13797` | Yes (`669ef765...`) |
+| `CYCLE-20261213-MJLZ` | `2026-12-13T05:57:42.983Z` | `trinodb/trino` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/trinodb-trino-learnings.md` | Yes (`6361fd65...`) |
+| `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T05:58:30.840Z` | `yshrsmz-buildkonfig` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-254230BE` [Domain H] | Yes (`0a666d1a...`) |
+| `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T05:59:18.807Z` | `trinodb-trino` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-ED791678` [Domain D] | Yes (`27040208...`) |

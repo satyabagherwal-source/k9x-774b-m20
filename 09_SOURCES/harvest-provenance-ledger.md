@@ -18606,3 +18606,8 @@ Every entry in this ledger must capture:
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `9e6cf268` | Multi-dimensional audit evidence | 2026-12-13T05:31:47.365Z |
 | `learn-github-prof18-feed-flow` | `https://github.com/prof18/feed-flow` | `394a9b54` | Multi-dimensional audit evidence | 2026-12-13T05:44:18.678Z |
 | `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `ce358568` | Multi-dimensional audit evidence | 2026-12-13T05:44:27.678Z |
+| `learn-github-tmolavi-siteprobe` | `https://github.com/tmolavi/siteprobe` | `788203cb` | Multi-dimensional audit evidence | 2026-12-13T05:57:32.128Z |
+| `learn-github-yshrsmz-buildkonfig` | `https://github.com/yshrsmz/BuildKonfig` | `f37692b4` | Multi-dimensional audit evidence | 2026-12-13T05:57:34.549Z |
+| `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `0d7327c9` | Multi-dimensional audit evidence | 2026-12-13T05:57:42.990Z |
+| `learn-dom-h-254230be` | `project://yshrsmz-buildkonfig` | `f37692b4` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/yshrsmz-buildkonfig-learnings.md` | 2026-12-13T05:58:30.840Z |
+| `learn-dom-d-ed791678` | `project://trinodb-trino` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trinodb-trino-learnings.md` | 2026-12-13T05:59:18.807Z |

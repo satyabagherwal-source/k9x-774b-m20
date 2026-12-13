@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T05:44:37.737Z",
-  "total_records": 3971,
+  "last_updated": "2026-12-13T05:59:19.933Z",
+  "total_records": 3977,
   "domains": {
     "A": {
       "total": 40,
@@ -114,7 +114,7 @@
       ]
     },
     "D": {
-      "total": 1347,
+      "total": 1348,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1462,7 +1462,8 @@
         "domain_intelligence-research-knowledge-intelligence-hf-facebook-grog3d-learnings-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-bilgem-ai-bilge-9b-base-core-invariants",
         "DOM-D-C8017691",
-        "domain_intelligence-research-knowledge-intelligence-hf-bilgem-ai-bilge-9b-base-learnings-core-invari"
+        "domain_intelligence-research-knowledge-intelligence-hf-bilgem-ai-bilge-9b-base-learnings-core-invari",
+        "DOM-D-ED791678"
       ]
     },
     "E": {
@@ -2283,7 +2284,7 @@
       ]
     },
     "H": {
-      "total": 1025,
+      "total": 1028,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3309,7 +3310,10 @@
         "domain_intelligence-technical-construction-intelligence-vasu-devs-justhireme-core-invariants",
         "domain_intelligence-technical-construction-intelligence-vasu-devs-justhireme-learnings-core-invarian",
         "domain_intelligence-technical-construction-intelligence-bernaferrari-figmatocode-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-bernaferrari-figmatocode-learnings-core-inva"
+        "domain_intelligence-technical-construction-intelligence-bernaferrari-figmatocode-learnings-core-inva",
+        "domain_intelligence-technical-construction-intelligence-yshrsmz-buildkonfig-core-invariants",
+        "DOM-H-254230BE",
+        "domain_intelligence-technical-construction-intelligence-yshrsmz-buildkonfig-learnings-core-invariant"
       ]
     },
     "I": {
@@ -3555,7 +3559,7 @@
       ]
     },
     "J": {
-      "total": 87,
+      "total": 89,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -3643,7 +3647,9 @@
         "domain_intelligence-search-distribution-intelligence-crawlseo-crawlseo-learnings-core-invariants",
         "domain_intelligence-search-distribution-intelligence-melbahja-seo-core-invariants",
         "DOM-J-604E00C6",
-        "domain_intelligence-search-distribution-intelligence-melbahja-seo-learnings-core-invariants"
+        "domain_intelligence-search-distribution-intelligence-melbahja-seo-learnings-core-invariants",
+        "domain_intelligence-search-distribution-intelligence-tmolavi-siteprobe-core-invariants",
+        "domain_intelligence-search-distribution-intelligence-tmolavi-siteprobe-learnings-core-invariants"
       ]
     },
     "K": {
@@ -18229,8 +18235,8 @@
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "repository": "trinodb/trino",
-      "content_hash": "89cd242903d8e4cad2c16b45707c57ad267402e26c8ff9637e45ab37b5f1a33b",
-      "created_at": "2026-12-12T05:02:12.284Z"
+      "content_hash": "36647f232ce841bea11ca11ff083fb274313a5f8531e582967f8164caa34ed36",
+      "created_at": "2026-12-13T05:57:43.397Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -24911,8 +24917,8 @@
       "title": "Architecture Intelligence: trinodb-trino-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-learnings-architecture-intelligence-trinodb-trino-learnings-core-i.md",
       "repository": "trinodb-trino-learnings",
-      "content_hash": "948ba1eb985c83e2674bfcd8cae14c46389b1c7057069f7d2c055c4c383873b8",
-      "created_at": "2026-12-12T05:02:18.438Z"
+      "content_hash": "c79c0fa32ca60ce65c339be9af3f0e8447df9d7d1b2034a6a04016be210883a3",
+      "created_at": "2026-12-13T05:59:19.933Z"
     },
     "domain_intelligence-content-information-intelligence-adobe-structured-data-validator-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-adobe-structured-data-validator-core-invariants",
@@ -70117,6 +70123,132 @@
       "repository": "prof18-feed-flow-learnings",
       "content_hash": "2f0d14bd8ff847acbfd644c0c642bd6d0f4c0b80229a85dae7d28d4bd2aacbab",
       "created_at": "2026-12-13T05:44:33.033Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-tmolavi-siteprobe-core-invariants": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-tmolavi-siteprobe-core-invariants",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: tmolavi/siteprobe Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-tmolavi-siteprobe-search-distribution-intelligence-tmolavi-siteprobe-core-invari.md",
+      "repository": "tmolavi/siteprobe",
+      "content_hash": "7f00335eec172151ecf99273a5d872b8ecd0ccc24f5d3afc04932887f3551775",
+      "created_at": "2026-12-13T05:57:33.243Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-yshrsmz-buildkonfig-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-yshrsmz-buildkonfig-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: yshrsmz/BuildKonfig Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yshrsmz-buildkonfig-technical-construction-intelligence-yshrsmz-buildkonfig-core.md",
+      "repository": "yshrsmz/BuildKonfig",
+      "content_hash": "e5c374c3a16ba56b85312db1f45ff09663ba06c0959cf135dc7e1520e6a5acfd",
+      "created_at": "2026-12-13T05:57:35.431Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-tmolavi-siteprobe-learnings-core-invariants": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-tmolavi-siteprobe-learnings-core-invariants",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: tmolavi-siteprobe-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-tmolavi-siteprobe-learnings-search-distribution-intelligence-tmolavi-siteprobe-l.md",
+      "repository": "tmolavi-siteprobe-learnings",
+      "content_hash": "a29dc673de094cc0056b24bee8d278ff440bef697e3d20e1c735bc5a46278e87",
+      "created_at": "2026-12-13T05:57:52.244Z"
+    },
+    "DOM-H-254230BE": {
+      "record_id": "DOM-H-254230BE",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        },
+        {
+          "letter": "I",
+          "id": "content_information",
+          "name": "Content & Information Intelligence"
+        }
+      ],
+      "title": "compiler): fail the build when writing a generated file fails",
+      "content": "When implementing operations in `buildkonfig-compiler/src/main/kotlin/com/codingfeline/buildkonfig/compiler/BuildKonfigEnvironment.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yshrsmz/BuildKonfig. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "0a666d1a0887d8f21c3d55a10e76611b478c7c6750aa6b686597c3ffc189b507",
+      "summary": "Prevents defects observed in production commit `872abf40`: compiler): fail the build when writing a generated file fails. Unvalidated execut -> When implementing operations in `buildkonfig-compiler/src/main/kotlin/com/codingfeline/buildkonfig/compiler/BuildKonfigEnvironment.kt`, engi",
+      "provenance": {
+        "source_uri": "project://yshrsmz-buildkonfig/yshrsmz-buildkonfig-learnings.md",
+        "source_version": "f37692b4",
+        "observed_at": "2026-12-13T05:57:32.425Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (yshrsmz-buildkonfig)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of yshrsmz-buildkonfig"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G",
+          "I"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.66,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-13T05:58:30.755Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-yshrsmz-buildkonfig-learnings-core-invariant": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-yshrsmz-buildkonfig-learnings-core-invariant",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: yshrsmz-buildkonfig-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yshrsmz-buildkonfig-learnings-technical-construction-intelligence-yshrsmz-buildk.md",
+      "repository": "yshrsmz-buildkonfig-learnings",
+      "content_hash": "4fa0bcd9dec9d36a746881c0ee76dbd3a3d5c340f3badf856053c68d13a8005b",
+      "created_at": "2026-12-13T05:58:32.055Z"
+    },
+    "DOM-D-ED791678": {
+      "record_id": "DOM-D-ED791678",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): trinodb/trino",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  \n> **Source**: github ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  \n> **Source Version**: `0d7327c9`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structural-synthesizer",
+      "content_hash": "270402086f453a8629347af0790d97eef5a609519ffdb754ef7b09bfd66f96f3",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  \n> **Source**: github ([https://github.com/trinodb/trin -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  \n> **Source**: github ([https://github.com/trinodb/trin",
+      "provenance": {
+        "source_uri": "project://trinodb-trino/trinodb-trino-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T05:58:32.897Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (trinodb-trino)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of trinodb-trino"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-13T05:59:18.738Z"
     }
   }
 }

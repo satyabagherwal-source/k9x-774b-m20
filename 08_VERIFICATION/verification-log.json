@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-XPRF",
-    "timestamp": "2026-12-11T10:15:00.267Z",
-    "repository": "kgateway-dev/kgateway",
-    "learningId": "learn-github-kgateway-dev-kgateway",
-    "contentHash": "ccca0dc801ae8c516c7b04b2bac46d50e14269fc22f5169a31ddf64b24800c45",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-XU5Z",
-    "timestamp": "2026-12-11T10:15:05.975Z",
-    "repository": "trailbaseio/trailbase",
-    "learningId": "learn-github-trailbaseio-trailbase",
-    "contentHash": "aa84927cb57f8948700a292a93e47bef361e385a3cf09a48f9066295c88f872e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-C5S5",
-    "timestamp": "2026-12-11T10:26:14.213Z",
-    "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
-    "learningId": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
-    "contentHash": "01d8c16a5b44743931fbc1c6f1ae24554b1924334286e722d7468f71000f314d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-OHJ1",
     "timestamp": "2026-12-11T10:35:49.309Z",
     "repository": "Qwen/Qwen3-4B",
@@ -7492,6 +7447,51 @@
     "contentHash": "2d35b2e9c718b3e3fd2156e44d409cee21a06dda161d3347f7f5174b1373b524",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-MB8A",
+    "timestamp": "2026-12-13T05:57:32.122Z",
+    "repository": "tmolavi/siteprobe",
+    "learningId": "learn-github-tmolavi-siteprobe",
+    "contentHash": "3951397437df864f00b66c41833ac5ab663a5e2d9c7a73234f672d4af275e407",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-MD3J",
+    "timestamp": "2026-12-13T05:57:34.543Z",
+    "repository": "yshrsmz/BuildKonfig",
+    "learningId": "learn-github-yshrsmz-buildkonfig",
+    "contentHash": "669ef7658bebd5ed18d8d34351a9534113bced48ec7d99b7f5266e3561369ef1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-MJLZ",
+    "timestamp": "2026-12-13T05:57:42.983Z",
+    "repository": "trinodb/trino",
+    "learningId": "learn-github-trinodb-trino",
+    "contentHash": "6361fd65db6216d0fbb52aaadac40b03cea4c4c8a6f792fb288334a4086af945",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

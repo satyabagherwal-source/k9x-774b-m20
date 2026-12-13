@@ -1074838,3 +1074838,134 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `ce358568` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13797. fail the build when writing a generated file fails (Harvested from yshrsmz/BuildKonfig)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "fail the build when writing a generated file fails",
+  "source": "yshrsmz/BuildKonfig",
+  "source_url": "https://github.com/yshrsmz/BuildKonfig",
+  "source_version": "f37692b4",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-13T05:57:33.516Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-yshrsmz-buildkonfig",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [yshrsmz/BuildKonfig](https://github.com/yshrsmz/BuildKonfig) (Revision: `f37692b4`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `buildkonfig-compiler/src/main/kotlin/com/codingfeline/buildkonfig/compiler/BuildKonfigEnvironment.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yshrsmz/BuildKonfig. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `872abf40`: compiler): fail the build when writing a generated file fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `buildkonfig-compiler/src/main/kotlin/com/codingfeline/buildkonfig/compiler/BuildKonfigEnvironment.kt`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// Verified production-grade fix pattern:
+    fun generateConfigs(logger: BuildKonfigLogger) {
+    private fun compileCommonObject(data: BuildKonfigData, writer: FileAppender, logger: BuildKonfigLogger) {
+        BuildKonfigCompiler.compileCommonObject(
+            data.packageName,
+            data.objectName,
+            data.exposeObject,
+            data.commonConfig,
+            data.hasJsTarget,
+            writer,
+            logger
+        )
+    private fun compileExpectActual(data: BuildKonfigData, writer: FileAppender, logger: BuildKonfigLogger) {
+        BuildKonfigCompiler.compileCommon(
+            data.packageName,
+            data.objectName,
+            data.exposeObject,
+            data.commonConfig,
+            writer,
+            logger
+        )
+                BuildKonfigCompiler.compileTarget(
+                    data.packageName,
+                    data.objectName,
+                    data.exposeObject,
+                    config,
+                    writer,
+                    logger
+                )
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// Induced defect failure mode:
+    sealed class CompilationStatus {
+        object Success : CompilationStatus()
+        class Failure(val errors: List<String>) : CompilationStatus()
+    }
+
+    fun generateConfigs(logger: BuildKonfigLogger): CompilationStatus {
+        val errors = ArrayList<String>()
+
+
+        return if (errors.isEmpty()) {
+            CompilationStatus.Success
+        } else {
+            CompilationStatus.Failure(errors)
+        }
+    private fun compileCommonObject(data: BuildKonfigData, writer: FileAppender, logger: BuildKonfigLogger): List<String> {
+        val errors = mutableListOf<String>()
+        try {
+            BuildKonfigCompiler.compileCommonObject(
+                data.packageName,
+                data.objectName,
+                data.exposeObject,
+                data.commonConfig,
+                data.hasJsTarget,
+                writer,
+                logger
+            )
+        } catch (e: Throwable) {
+            e.message?.let { errors.add(it) }
+        }
+        return errors
+    private fun compileExpectActual(data: BuildKonfigData, writer: FileAppender, logger: BuildKonfigLogger): List<String> {
+        val errors = mutableListOf<String>()
+
+        try {
+            B
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `872abf40` are properly handled with clean fallback behavior.
