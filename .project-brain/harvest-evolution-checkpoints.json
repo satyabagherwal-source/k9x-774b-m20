@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T00:24:50.037Z",
+  "last_updated": "2026-12-13T00:37:43.512Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-13T00:24:46.869Z",
+      "processed_at": "2026-12-13T00:37:39.383Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-13T00:13:29.050Z",
+      "processed_at": "2026-12-13T00:37:37.319Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3663,9 +3663,9 @@
       "staged_for_review": 0
     },
     "watchexec-watchexec-learnings.md": {
-      "processed_at": "2026-12-11T04:05:28.802Z",
+      "processed_at": "2026-12-13T00:37:35.394Z",
       "promoted_canonical": 0,
-      "staged_for_review": 1
+      "staged_for_review": 0
     },
     "hf-atomicchat-inkling-2-mini-uncensored-gguf-learnings.md": {
       "processed_at": "2026-12-09T13:18:59.975Z",
@@ -4823,7 +4823,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10260,
+  "total_dossiers_evaluated": 10263,
   "total_canonical_promoted": 923,
-  "total_staged_for_review": 7607
+  "total_staged_for_review": 7609
 }

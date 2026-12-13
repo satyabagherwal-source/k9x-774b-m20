@@ -2823,10 +2823,10 @@
     "repository": "watchexec/watchexec",
     "platform": "github",
     "sourceUrl": "https://github.com/watchexec/watchexec",
-    "sourceVersion": "5ced9993",
+    "sourceVersion": "5c0ca1a7",
     "license": "Apache-2.0",
-    "contentHash": "659f97fa18036693eac9527bd462e427388a80f9e34a072dff68cfa1e16462e8",
-    "lastHarvestedAt": "2026-12-11T04:05:08.793Z",
+    "contentHash": "6d2142646223d8522d3454063a414715df04147a0df6b9baecb537ec89fe42bd",
+    "lastHarvestedAt": "2026-12-13T00:37:25.908Z",
     "learningId": "learn-github-watchexec-watchexec"
   },
   "streetwriters-notesnook": {

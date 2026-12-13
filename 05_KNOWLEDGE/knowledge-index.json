@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T00:24:49.795Z",
+  "last_updated": "2026-12-13T00:37:43.189Z",
   "total_verified_learnings": 9306,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34874,
+  "total_items": 34876,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "dff042727e3682debbc65965a19acbe1da0e6a90e44f29cc38fdffe0b98e12d4",
+      "content_hash": "9abd5e1a24764ccb9a2ebeb93908af8edb9b5b4c2601194423c07c75b9b18e25",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T00:24:49.795Z"
+      "persisted_at": "2026-12-13T00:37:43.189Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "26a365106d439f776a2b0954c786ed15f262d0eabb31c5a7e118ae9828eea736",
+      "content_hash": "6a9e110743b489eb16c9aa2fc948e7f3616a0f1c151f454c6116166ceed0e1ac",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T00:13:30.459Z"
+      "persisted_at": "2026-12-13T00:37:38.618Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "4c966ea9a6116c19fffdbd1800f68f4bc340f6bce9508fd190124b861d28bae5",
+      "content_hash": "bbb28f12c55b304043f8dfb57e6fe68cbd61792b5cd16edc8e668fb3dd5e36b9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T00:13:30.869Z"
+      "persisted_at": "2026-12-13T00:37:39.001Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -306522,9 +306522,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ede48d4dd313393c51b8e2ba965844524b253a31e5a326764c296ef6499455a",
+      "content_hash": "2d24dadecfa73fdede8d04accdb5d6308e5dcc1b58afe22d38dd37e4573011f0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T00:24:49.261Z"
+      "persisted_at": "2026-12-13T00:37:42.488Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -332272,8 +332272,8 @@
       "slug": "watchexec-watchexec",
       "platform": "github",
       "source_url": "https://github.com/watchexec/watchexec",
-      "source_version": "5ced9993",
-      "content_hash": "659f97fa18036693eac9527bd462e427388a80f9e34a072dff68cfa1e16462e8",
+      "source_version": "5c0ca1a7",
+      "content_hash": "6d2142646223d8522d3454063a414715df04147a0df6b9baecb537ec89fe42bd",
       "dossier_path": "07_PROJECT_LEARNING/watchexec-watchexec-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/watchexec-watchexec-learnings.md",
       "promoted_rules": [
@@ -332296,6 +332296,11 @@
           "number": 13388,
           "title": "build mac-x86-64 release on macos-15 (macos-14 runners retired)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13773,
+          "title": "Empirical Invariant Guard in CITATION.cff",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -332303,7 +332308,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T04:05:08.398Z",
+      "verified_at": "2026-12-13T00:37:25.474Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -332345,10 +332350,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-watchexec-watchexec-architecture-intelligence-watchexec-watchexec-core-invariant.md",
       "title": "Architecture Intelligence: watchexec/watchexec Core Invariants",
       "repository": "watchexec/watchexec",
-      "source_version": "5ced9993",
-      "content_hash": "516c469c948be6496c3a28b4c5a9b0ca3c07fdd51ada91da8559eba0cf9ebb3c",
+      "source_version": "5c0ca1a7",
+      "content_hash": "34f7b3319fcc2de82bfd0412b2b9eb5032f70f69d138ce90abd8467e8cdc056c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T04:05:09.505Z"
+      "persisted_at": "2026-12-13T00:37:26.734Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-watchexec-watchexec": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-watchexec-watchexec",
@@ -332357,10 +332362,10 @@
       "relative_path": "08_VERIFICATION/watchexec-watchexec-verification-protocol-empirical-defect-shield-for-watchexec-.md",
       "title": "Verification Protocol: Empirical Defect Shield for watchexec/watchexec",
       "repository": "watchexec/watchexec",
-      "source_version": "5ced9993",
-      "content_hash": "f01f8e8a99e9ea22b8a47f6e59e41623ef0dca15a9c3ff62f4571408e5481850",
+      "source_version": "5c0ca1a7",
+      "content_hash": "0f3bc4ccbcbecc5bf7cc2e38d4acf73977367529688d8c32917aaed9b6440637",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T04:05:09.831Z"
+      "persisted_at": "2026-12-13T00:37:27.098Z"
     },
     "rule-9789": {
       "learning_id": "rule-9789",
@@ -332460,9 +332465,9 @@
       "title": "Architecture Intelligence: watchexec-watchexec-learnings Core Invariants",
       "repository": "watchexec-watchexec-learnings",
       "source_version": "HEAD",
-      "content_hash": "0be979164ffae63aaacc57f47d7c19cbe3062a000306bf36380e77087cc5f049",
+      "content_hash": "2dd4bc2bce5aa2141148fb17f031b5f140e03c0e11e10ceadec709f028e2afc9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T04:05:29.709Z"
+      "persisted_at": "2026-12-13T00:37:36.551Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-watchexec-watchexec-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-watchexec-watchexec-learnings",
@@ -332472,9 +332477,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for watchexec-watchexec-learnings",
       "repository": "watchexec-watchexec-learnings",
       "source_version": "HEAD",
-      "content_hash": "36416e871349fa8e1828764754712f835721a66f5d7159d66e865d593ae6934d",
+      "content_hash": "c7613ee5fd159796e0b9a316927d9a69d70a7ae3bb51add56c2feed92ac97808",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T04:05:30.019Z"
+      "persisted_at": "2026-12-13T00:37:36.935Z"
     },
     "candidate_directive-mobile-stop-saving-a-sheet-from-crashing-the-app": {
       "item_id": "candidate_directive-mobile-stop-saving-a-sheet-from-crashing-the-app",
@@ -463270,9 +463275,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "4d65cbcd858128186b5443e8174707ae484fdf33933cfcbbc0b5a85087f73f5e",
+      "content_hash": "863fb1342c2bf65d591ab8487fa7908c6df202b6a1174de452dc80682371ba87",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T00:24:49.555Z"
+      "persisted_at": "2026-12-13T00:37:42.869Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -476769,13 +476774,13 @@
       "item_id": "candidate_directive-requirements-replace-orjson-with-meteorjson",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-QFK7-requirements-replace-orjson-with-meteorjson.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-704A-requirements-replace-orjson-with-meteorjson.md",
       "title": "requirements: Replace orjson with meteorjson.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "711747d84710465d42735f03193caaa96878c426098e32ec2f06fd76b27fdbf5",
+      "content_hash": "3e4a45d91c720ad61ca4730e73863d24fa4f0405593fd65deb407cc23d751ba2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T00:24:48.972Z"
+      "persisted_at": "2026-12-13T00:37:42.115Z"
     },
     "candidate_directive-portal-preserve-role-list-sorting-after-refresh": {
       "item_id": "candidate_directive-portal-preserve-role-list-sorting-after-refresh",
@@ -479167,13 +479172,13 @@
       "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BVNN-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-6X4R-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "title": "web): screen local serve-web requests by host and origin",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "960ce163acb0afbce63eb19020b9a425a67f17ad1cae8564ff5d96c148b77b76",
+      "content_hash": "3820e7c2d23ee2b7237d6d343ba455bf4c70f1eb8829b9d68a59e6b7b23ebf4c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T00:13:29.991Z"
+      "persisted_at": "2026-12-13T00:37:38.242Z"
     },
     "rule-13582": {
       "learning_id": "rule-13582",
@@ -487106,6 +487111,32 @@
       "content_hash": "09b172c484b854bdc418f709f20060b8e8279eb0bac150b393a774be5f6aca1e",
       "domain_letter": "J",
       "persisted_at": "2026-12-13T00:24:44.065Z"
+    },
+    "rule-13773": {
+      "learning_id": "rule-13773",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13773,
+      "title": "Empirical Invariant Guard in CITATION.cff",
+      "source_url": "https://github.com/watchexec/watchexec",
+      "source_version": "5c0ca1a7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T00:37:25.474Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-citation-cff": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-citation-cff",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6VJ9-empirical-invariant-guard-in-citation-cff.md",
+      "title": "Empirical Invariant Guard in CITATION.cff",
+      "repository": "watchexec-watchexec-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6cb117e73d127da3f4167020993b9bfde47b78b350126bb25470a7157b0b152a",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-13T00:37:36.166Z"
     }
   },
   "ai-builder-brain": {

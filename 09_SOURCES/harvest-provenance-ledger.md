@@ -18571,3 +18571,4 @@ Every entry in this ledger must capture:
 | `learn-github-buresdv-cork` | `https://github.com/buresdv/Cork` | `3db58136` | Multi-dimensional audit evidence | 2026-12-13T00:13:22.609Z |
 | `learn-github-crawlseo-crawlseo` | `https://github.com/crawlseo/crawlseo` | `e60997df` | Multi-dimensional audit evidence | 2026-12-13T00:24:27.787Z |
 | `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `b30f3716` | Multi-dimensional audit evidence | 2026-12-13T00:24:38.946Z |
+| `learn-github-watchexec-watchexec` | `https://github.com/watchexec/watchexec` | `5c0ca1a7` | Multi-dimensional audit evidence | 2026-12-13T00:37:25.908Z |

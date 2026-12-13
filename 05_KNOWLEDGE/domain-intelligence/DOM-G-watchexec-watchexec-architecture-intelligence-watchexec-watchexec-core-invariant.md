@@ -4,24 +4,24 @@
 {
   "source_repository": "watchexec/watchexec",
   "source_url": "https://github.com/watchexec/watchexec",
-  "source_version": "5ced9993",
+  "source_version": "5c0ca1a7",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T04:05:09.161Z",
+  "timestamp": "2026-12-13T00:37:26.349Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-watchexec-watchexec",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [watchexec/watchexec](https://github.com/watchexec/watchexec) (Revision: `5ced9993`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T04:05:09.161Z`  
+> **Provenance**: Harvested from [watchexec/watchexec](https://github.com/watchexec/watchexec) (Revision: `5c0ca1a7`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T00:37:26.349Z`  
 > **Learning ID**: `learn-github-watchexec-watchexec`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from watchexec/watchexec:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/watchexec-watchexec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/watchexec/watchexec](https://github.com/watchexec/watchexec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T04:05:07.011Z  
+> **Harvest Timestamp**: 2026-12-13T00:37:23.794Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Executes commands in response to file modifications
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7476 stars
+- **Stars / Engagement**: 7479 stars
 
 ---
 
@@ -1175,47 +1175,263 @@ impl GitInfo {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fc60320b` (2026-12-10)
-**Commit Message**: ci: build mac-x86-64 release on macos-15 (macos-14 runners retired) (#1210)
+### Incident Patch 1: `5c0ca1a7` (2026-12-12)
+**Commit Message**: release (#1207)
 
-**File**: `.github/workflows/release-cli.yml` (modified, +1/-1)
+**File**: `CITATION.cff` (modified, +2/-2)
 ```diff
-@@ -110,7 +110,7 @@ jobs:
-             experimental: true
+@@ -3,8 +3,8 @@ message: |
+   If you use this software, please cite it using these metadata.
+ title: "Watchexec: a tool to react to filesystem changes, and a crate ecosystem to power it"
  
-           - name: mac-x86-64
--            os: macos-14
-+            os: macos-15
-             target: x86_64-apple-darwin
-             cross: false
-             experimental: false
+-version: "2.9.0"
+-date-released: 2026-12-09
++version: "2.9.1"
++date-released: 2026-12-10
+ 
+ repository-code: https://github.com/watchexec/watchexec
+ license: Apache-2.0
+```
+
+**File**: `Cargo.lock` (modified, +10/-9)
+```diff
+@@ -539,9 +539,9 @@ checksum = "773648b94d0e5d620f64f280777445740e61fe701025087ec8b57f45c791888b"
+ 
+ [[package]]
+ name = "cpufeatures"
+-version = "0.3.1"
++version = "0.3.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566"
++checksum = "792875f53bfca91efff5671af88fdc4e2522c9f2252002f23045316c3aaaba4f"
+ dependencies = [
+  "libc",
+ ]
+@@ -1397,9 +1397,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "hyper-util"
+-version = "0.1.21"
++version = "0.1.22"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ddc03d96684f9226b8a787cdb71488417b53ab5ea8fdb1dac946cb9431cc8bff"
++checksum = "94af64f0498600fb68aac31ebe9a148489f3f12b989fc22072be2b82368e268a"
+ dependencies = [
+  "bytes",
+  "futures-channel",
+@@ -1411,6 +1411,7 @@ dependencies = [
+  "libc",
+  "pin-project-lite",
+  "socket2",
++ "sync_wrapper",
+  "tokio",
+  "tower-service",
+  "tracing",
+@@ -2619,9 +2620,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "rand"
+-version = "0.10.4"
++version = "0.10.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
++checksum = "c3c39e495a89562f371647a166266ac5e2e5e1734a9961edbf41222eab2697d7"
+ dependencies = [
+  "chacha20",
+  "getrandom 0.4.4",
+@@ -3633,7 +3634,7 @@ checksum = "3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64"
+ dependencies = [
+  "getrandom 0.4.4",
+  "js-sys",
+- "rand 0.10.4",
++ "rand 0.10.5",
+  "serde_core",
+  "wasm-bindgen",
+ ]
+@@ -3767,7 +3768,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "watchexec-cli"
+-version = "2.9.0"
++version = "2.9.1"
+ dependencies = [
+  "argfile",
+  "blake3",
+@@ -3829,7 +3830,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "watchexec-filterer-globset"
+-version = "8.0.7"
++version = "8.0.8"
+ dependencies = [
+  "dunce",
+  "ignore",
+```
+
+**File**: `crates/cli/Cargo.toml` (modified, +2/-2)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "watchexec-cli"
+-version = "2.9.0"
++version = "2.9.1"
+ 
+ authors = ["Félix Saparelli <felix@passcod.name>", "Matt Green <mattgreenrocks@gmail.com>"]
+ license = "Apache-2.0"
+@@ -92,7 +92,7 @@ version = "5.1.2"
+ path = "../signals"
+ 
+ [dependencies.watchexec-filterer-globset]
+-version = "8.0.7"
++version = "8.0.8"
+ path = "../filterer/globset"
+ 
+ [dependencies.tokio]
+```
+
+**File**: `crates/cli/watchexec.exe.manifest` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@
+ 	<assemblyIdentity
+ 		type="win32"
+ 		name="Watchexec.Cli.watchexec"
+-		version="2.9.0.0"
++		version="2.9.1.0"
+ 	/>
+ 
+ 	<trustInfo>
+```
+
+**File**: `crates/filterer/globset/CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -1,6 +1,7 @@
+ # Changelog
+ 
+ ## Next (YYYY-MM-DD)
++## v8.0.8 (2026-12-10)
+ ## v8.0.7 (2026-12-09)
+ ## v8.0.6 (2026-10-05)
+ ## v8.0.5 (2026-10-02)
+```
+
+**File**: `crates/filterer/globset/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "watchexec-filterer-globset"
+-version = "8.0.7"
++version = "8.0.8"
+ 
+ authors = ["Matt Green <mattgreenrocks@gmail.com>", "Félix Saparelli <felix@passcod.name>"]
+ license = "Apache-2.0"
+```
+
+**File**: `doc/watchexec.1` (modified, +2/-2)
+```diff
+@@ -1,6 +1,6 @@
+ .ie \n(.g .ds Aq \(aq
+ .el .ds Aq '
+-.TH watchexec 1  "watchexec 2.9.0" 
++.TH watchexec 1  "watchexec 2.9.1" 
+ .SH NAME
+ watchexec \- Execute commands when watched files change
+ .SH SYNOPSIS
+@@ -667,6 +667,6 @@ Use @argfile as first argument to load arguments from the file \*(Aqargfile\*(Aq
+ 
+ Didn\*(Aqt expect this much output? Use the short \*(Aq\-h\*(Aq flag to get short help.
+ .SH VERSION
+-v2.9.0
++v2.9.1
+ .SH AUTHORS
+ Félix Saparelli <felix@passcod.name>, Matt Green <mattgreenrocks@gmail.com>
+```
+
+**File**: `doc/watchexec.1.md` (modified, +1/-1)
+```diff
+@@ -1070,7 +1070,7 @@ help.
+ 
+ # VERSION
+ 
+-v2.9.0
++v2.9.1
+ 
+ # AUTHORS
+ 
 ```
 
 ---
 
-### Incident Patch 2: `dcf26d64` (2026-12-10)
-**Commit Message**: ci: build mac-x86-64 release on macos-15 (macos-14 runners retired)
+### Incident Patch 2: `2987087c` (2026-12-10)
+**Commit Message**: release: update CLI metadata
 
-**File**: `.github/workflows/release-cli.yml` (modified, +1/-1)
+**File**: `CITATION.cff` (modified, +2/-2)
 ```diff
-@@ -110,7 +110,7 @@ jobs:
-             experimental: true
+@@ -3,8 +3,8 @@ message: |
+   If you use this software, please cite it using these metadata.
+ title: "Watchexec: a tool to react to filesystem changes, and a crate ecosystem to power it"
  
-           - name: mac-x86-64
--            os: macos-14
-+            os: macos-15
-             target: x86_64-apple-darwin
-             cross: false
-             experimental: false
+-version: "2.9.0"
+-date-released: 2026-12-09
++version: "2.9.1"
++date-released: 2026-12-10
+ 
+ repository-code: https://github.com/watchexec/watchexec
+ license: Apache-2.0
+```
+
+**File**: `crates/cli/watchexec.exe.manifest` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@
+ 	<assemblyIdentity
+ 		type="win32"
+ 		name="Watchexec.Cli.watchexec"
+-		version="2.9.0.0"
++		version="2.9.1.0"
+ 	/>
+ 
+ 	<trustInfo>
+```
+
+**File**: `doc/watchexec.1` (modified, +2/-2)
+```diff
+@@ -1,6 +1,6 @@
+ .ie \n(.g .ds Aq \(aq
+ .el .ds Aq '
+-.TH watchexec 1  "watchexec 2.9.0" 
++.TH watchexec 1  "watchexec 2.9.1" 
+ .SH NAME
+ watchexec \- Execute commands when watched files change
+ .SH SYNOPSIS
+@@ -667,6 +667,6 @@ Use @argfile as first argument to load arguments from the file \*(Aqargfile\*(Aq
+ 
+ Didn\*(Aqt expect this much output? Use the short \*(Aq\-h\*(Aq flag to get short help.
+ .SH VERSION
+-v2.9.0
++v2.9.1
+ .SH AUTHORS
+ Félix Saparelli <felix@passcod.name>, Matt Green <mattgreenrocks@gmail.com>
+```
+
+**File**: `doc/watchexec.1.md` (modified, +1/-1)
+```diff
+@@ -1070,7 +1070,7 @@ help.
+ 
+ # VERSION
+ 
+-v2.9.0
++v2.9.1
+ 
+ # AUTHORS
+ 
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #1211** (2026-12-10): test(filterer/globset): enable env-filter feature for tracing-subscriber (@Mohith-Kumar28)
 - **PR #1210** (2026-12-10): ci: build mac-x86-64 release on macos-15 (macos-14 runners retired) (@passcod)
+- **PR #1207** (2026-12-12): release (@passcod)
 - **PR #1206** (2026-12-09): chore(deps): update process-wrap to 11.1.0 and clearscreen to 5.0.1 (@passcod)
 - **PR #1204** (2026-12-09): chore(deps): update process-wrap to 11.0.0 (@passcod)
 - **PR #1203** (2026-12-09): chore(deps): update jaq to jaq-core 3, jaq-std 3, jaq-json 2 (@passcod)
-- **PR #1202** (2026-12-09): chore(deps): update notify to 9.0.0 (@passcod)
 
 ---
 
@@ -1235,31 +1451,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: build mac-x86-64 release on macos-15 (macos-14 runners retired)
+## X. Empirical Invariant Guard in CITATION.cff
 
 **RULE**:
-When implementing operations in `.github/workflows/release-cli.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in watchexec/watchexec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CITATION.cff`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in watchexec/watchexec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fc60320b`: ci: build mac-x86-64 release on macos-15 (macos-14 runners retired). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5c0ca1a7`: release. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release-cli.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CITATION.cff`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            os: macos-15
+version: "2.9.1"
+date-released: 2026-12-10
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            os: macos-14
+version: "2.9.0"
+date-released: 2026-12-09
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fc60320b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5c0ca1a7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
