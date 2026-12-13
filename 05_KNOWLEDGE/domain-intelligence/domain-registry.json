@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T17:16:44.596Z",
-  "total_records": 4017,
+  "last_updated": "2026-12-13T17:31:03.280Z",
+  "total_records": 4018,
   "domains": {
     "A": {
       "total": 40,
@@ -114,7 +114,7 @@
       ]
     },
     "D": {
-      "total": 1350,
+      "total": 1351,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1465,7 +1465,8 @@
         "domain_intelligence-research-knowledge-intelligence-hf-bilgem-ai-bilge-9b-base-learnings-core-invari",
         "DOM-D-ED791678",
         "DOM-D-0857ED2B",
-        "DOM-D-51D0A6C7"
+        "DOM-D-51D0A6C7",
+        "DOM-D-440A3095"
       ]
     },
     "E": {
@@ -12301,8 +12302,8 @@
       "title": "Research & Knowledge Intelligence: Cloudflare/clef-flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cloudflare-clef-flash-research-knowledge-intelligence-cloudflare-clef-flash-c.md",
       "repository": "Cloudflare/clef-flash",
-      "content_hash": "efa1498bc1def52980794845e56735d7690ffd292bba236868392fc9f515ea0c",
-      "created_at": "2026-12-11T21:44:23.290Z"
+      "content_hash": "883f17df3469756ccc7e0c258de71d7b4abdb9ca5ae144b41252693f014874d3",
+      "created_at": "2026-12-13T17:30:03.104Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-core-invariants",
@@ -12388,8 +12389,8 @@
       "title": "Research & Knowledge Intelligence: hf-cloudflare-clef-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cloudflare-clef-flash-learnings-research-knowledge-intelligence-hf-cloudflare.md",
       "repository": "hf-cloudflare-clef-flash-learnings",
-      "content_hash": "79e276cd9d3bc7091ecdcee63def05e2f6361d95f5d934068a19d4945dfcd564",
-      "created_at": "2026-12-11T21:44:47.722Z"
+      "content_hash": "c782676d970a9b92e5d6476287cb8f1f6f2bf1875d2333e4fbce64fa89afcf1f",
+      "created_at": "2026-12-13T17:30:21.899Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mi": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mi",
@@ -19667,8 +19668,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "41a68f47d2da4d006395f296a5df30ac0046b9e1626ec62f7efbca1ec0109207",
-      "created_at": "2026-12-13T15:02:10.239Z"
+      "content_hash": "ff05dfddf4c2ca1871bc51f6aed010a79be71457fdddb886d635c887d9321aef",
+      "created_at": "2026-12-13T17:31:03.280Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -23587,8 +23588,8 @@
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "repository": "matrixorigin/matrixone",
-      "content_hash": "cee4b5c61864d323c0666555cb13d16442480fd006d989afea54a6bf5df31124",
-      "created_at": "2026-12-12T22:43:14.547Z"
+      "content_hash": "5d93dfb7e16bc4fae2ff3a40e80db6d2e942610439827e431b4256d534cd40b1",
+      "created_at": "2026-12-13T17:30:18.315Z"
     },
     "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian": {
       "record_id": "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian",
@@ -23596,8 +23597,8 @@
       "title": "Quality & Verification Intelligence: matrixorigin-matrixone-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-learnings-quality-verification-intelligence-matrixorigin-.md",
       "repository": "matrixorigin-matrixone-learnings",
-      "content_hash": "17c312e5349fa4fc91729c0ea6adc9218bf11b3c89222ac4dce7042a34762b11",
-      "created_at": "2026-12-12T22:43:22.038Z"
+      "content_hash": "c6aa083e522a6fea254503397011026114a351bb6f9f569b3fdbdf8eb34c5fe7",
+      "created_at": "2026-12-13T17:30:58.814Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-large-4-1t-a52b-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-large-4-1t-a52b-core-invariant",
@@ -71095,6 +71096,48 @@
       "confidence": 0.71,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-13T16:50:02.271Z"
+    },
+    "DOM-D-440A3095": {
+      "record_id": "DOM-D-440A3095",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): matrixorigin/matrixone",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  \n> **Source**: github ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  \n> **Source Version**: `a4c19d9e`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clo",
+      "content_hash": "03a0561b6deaa6411f9549f7d63d1e81e1d1d217460482a88367e38728734bb8",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  \n> **Source**: github ([https://github.com/mat -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  \n> **Source**: github ([https://github.com/mat",
+      "provenance": {
+        "source_uri": "project://matrixorigin-matrixone/matrixorigin-matrixone-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T17:30:22.290Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (matrixorigin-matrixone)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of matrixorigin-matrixone"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-13T17:30:57.989Z"
     }
   }
 }

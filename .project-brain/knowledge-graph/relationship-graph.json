@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-13T16:50:02.332Z",
+  "updated_at": "2026-12-13T17:30:58.144Z",
   "statistics": {
-    "total_nodes": 953,
+    "total_nodes": 954,
     "total_edges": 349,
     "domain_distribution": {
-      "D": 490,
+      "D": 491,
       "M": 1,
       "H": 234,
       "J": 29,
@@ -21252,6 +21252,28 @@
       ],
       "created_at": "2026-12-13T16:50:02.332Z",
       "updated_at": "2026-12-13T16:50:02.332Z"
+    },
+    "DOM-D-440A3095": {
+      "id": "DOM-D-440A3095",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): matrixorigin/matrixone",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  \n> **Source**: github ([https://github.com/mat -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  \n> **Source**: github ([https://github.com/mat",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://matrixorigin-matrixone/matrixorigin-matrixone-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T17:30:22.290Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (matrixorigin-matrixone)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-13T17:30:58.144Z",
+      "updated_at": "2026-12-13T17:30:58.144Z"
     }
   },
   "edges": [

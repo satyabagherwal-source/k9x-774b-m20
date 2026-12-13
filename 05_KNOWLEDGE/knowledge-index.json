@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T17:16:44.895Z",
+  "last_updated": "2026-12-13T17:31:03.280Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -216386,7 +216386,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Cloudflare/clef-flash",
       "source_version": "hf-cloudflare-clef-flash",
-      "content_hash": "d20b54fd155f33426894a0cacdb3c5e9ae42dd814baafa6e34eaa69ed4c011a9",
+      "content_hash": "c68a3d14c3bec7cddcb0a6cd5ae3cc2d211962a7e9d6afc7bb77697675bceeb1",
       "dossier_path": "07_PROJECT_LEARNING/hf-cloudflare-clef-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-cloudflare-clef-flash-learnings.md",
       "promoted_rules": [],
@@ -216395,7 +216395,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T21:44:22.421Z",
+      "verified_at": "2026-12-13T17:30:02.240Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216412,9 +216412,9 @@
       "title": "Research & Knowledge Intelligence: Cloudflare/clef-flash Core Invariants",
       "repository": "Cloudflare/clef-flash",
       "source_version": "hf-cloudflare-clef-flash",
-      "content_hash": "efa1498bc1def52980794845e56735d7690ffd292bba236868392fc9f515ea0c",
+      "content_hash": "883f17df3469756ccc7e0c258de71d7b4abdb9ca5ae144b41252693f014874d3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T21:44:23.290Z"
+      "persisted_at": "2026-12-13T17:30:03.104Z"
     },
     "learn-github-salvo-rs-salvo": {
       "learning_id": "learn-github-salvo-rs-salvo",
@@ -216867,9 +216867,9 @@
       "title": "Research & Knowledge Intelligence: hf-cloudflare-clef-flash-learnings Core Invariants",
       "repository": "hf-cloudflare-clef-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "79e276cd9d3bc7091ecdcee63def05e2f6361d95f5d934068a19d4945dfcd564",
+      "content_hash": "c782676d970a9b92e5d6476287cb8f1f6f2bf1875d2333e4fbce64fa89afcf1f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T21:44:47.722Z"
+      "persisted_at": "2026-12-13T17:30:21.899Z"
     },
     "candidate_directive-puppet-fix-postgresql-failing-to-start-on-new-installs": {
       "item_id": "candidate_directive-puppet-fix-postgresql-failing-to-start-on-new-installs",
@@ -227611,8 +227611,8 @@
       "slug": "matrixorigin-matrixone",
       "platform": "github",
       "source_url": "https://github.com/matrixorigin/matrixone",
-      "source_version": "b9713d56",
-      "content_hash": "367def2026e8eb5e1782e8b4ca070a14b98c00a632df57e60af965d3752be620",
+      "source_version": "a4c19d9e",
+      "content_hash": "9f41d34d05613970b9da7e52eecebc6eb2280b7cc240319bf2303394f9ec5078",
       "dossier_path": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "promoted_rules": [
@@ -227757,7 +227757,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T22:43:13.413Z",
+      "verified_at": "2026-12-13T17:30:17.411Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247179,9 +247179,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "41a68f47d2da4d006395f296a5df30ac0046b9e1626ec62f7efbca1ec0109207",
+      "content_hash": "ff05dfddf4c2ca1871bc51f6aed010a79be71457fdddb886d635c887d9321aef",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T15:02:10.239Z"
+      "persisted_at": "2026-12-13T17:31:03.280Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -262399,10 +262399,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "repository": "matrixorigin/matrixone",
-      "source_version": "b9713d56",
-      "content_hash": "cee4b5c61864d323c0666555cb13d16442480fd006d989afea54a6bf5df31124",
+      "source_version": "a4c19d9e",
+      "content_hash": "5d93dfb7e16bc4fae2ff3a40e80db6d2e942610439827e431b4256d534cd40b1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T22:43:14.547Z"
+      "persisted_at": "2026-12-13T17:30:18.315Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone",
@@ -262448,9 +262448,9 @@
       "title": "Quality & Verification Intelligence: matrixorigin-matrixone-learnings Core Invariants",
       "repository": "matrixorigin-matrixone-learnings",
       "source_version": "HEAD",
-      "content_hash": "17c312e5349fa4fc91729c0ea6adc9218bf11b3c89222ac4dce7042a34762b11",
+      "content_hash": "c6aa083e522a6fea254503397011026114a351bb6f9f569b3fdbdf8eb34c5fe7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T22:43:22.038Z"
+      "persisted_at": "2026-12-13T17:30:58.814Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone-learnings",

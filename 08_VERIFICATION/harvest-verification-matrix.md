@@ -18685,3 +18685,6 @@
 | `CYCLE-20261213-F07V` | `2026-12-13T17:03:42.043Z` | `DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings.md` | Yes (`380d4855...`) |
 | `CYCLE-20261213-F7OS` | `2026-12-13T17:03:51.724Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13877` | Yes (`dc972be7...`) |
 | `CYCLE-20261213-VGHN` | `2026-12-13T17:16:29.627Z` | `Cloudflare/clef` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cloudflare-clef-learnings.md` | Yes (`f104947e...`) |
+| `CYCLE-20261213-CVV1` | `2026-12-13T17:30:02.701Z` | `Cloudflare/clef-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cloudflare-clef-flash-learnings.md` | Yes (`c68a3d14...`) |
+| `CYCLE-20261213-D7JQ` | `2026-12-13T17:30:17.846Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md` | Yes (`9f41d34d...`) |
+| `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T17:30:58.150Z` | `matrixorigin-matrixone` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-440A3095` [Domain D] | Yes (`03a0561b...`) |

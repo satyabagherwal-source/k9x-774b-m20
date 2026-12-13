@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T17:16:45.140Z",
+  "last_updated": "2026-12-13T17:31:03.665Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-13T16:38:29.244Z",
@@ -13,7 +13,7 @@
       "staged_for_review": 1
     },
     "zleap-ai-sag-learnings.md": {
-      "processed_at": "2026-12-13T15:02:08.104Z",
+      "processed_at": "2026-12-13T17:30:59.272Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -363,9 +363,9 @@
       "staged_for_review": 1
     },
     "matrixorigin-matrixone-learnings.md": {
-      "processed_at": "2026-12-12T22:43:20.953Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-13T17:30:58.150Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "arkivanov-decompose-learnings.md": {
       "processed_at": "2026-12-12T11:48:44.468Z",
@@ -2143,7 +2143,7 @@
       "staged_for_review": 0
     },
     "hf-cloudflare-clef-flash-learnings.md": {
-      "processed_at": "2026-12-11T21:44:47.230Z",
+      "processed_at": "2026-12-13T17:30:21.414Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4838,7 +4838,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 10479,
-  "total_canonical_promoted": 941,
-  "total_staged_for_review": 7776
+  "total_dossiers_evaluated": 10482,
+  "total_canonical_promoted": 942,
+  "total_staged_for_review": 7777
 }

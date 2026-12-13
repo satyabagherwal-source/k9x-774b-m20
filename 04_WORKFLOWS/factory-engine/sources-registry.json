@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T17:16:41.191Z",
-    "lastVerified": "2026-12-13T17:16:41.191Z",
+    "lastChecked": "2026-12-13T17:30:21.182Z",
+    "lastVerified": "2026-12-13T17:30:21.182Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -102,8 +102,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-13T16:38:23.260Z",
-    "lastVerified": "2026-12-13T16:38:23.260Z",
+    "lastChecked": "2026-12-13T17:30:13.561Z",
+    "lastVerified": "2026-12-13T17:30:13.561Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1141,9 +1141,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-13T10:37:26.316Z",
+    "lastChecked": "2026-12-13T17:30:08.601Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-13T10:37:26.316Z"
+    "lastVerified": "2026-12-13T17:30:08.601Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -2663,5 +2663,60 @@
     "lastChecked": "2026-12-13T17:16:38.668Z",
     "revisionIdentifier": "70e0f299",
     "lastVerified": "2026-12-13T17:16:38.668Z"
+  },
+  "mfontanini-presenterm": {
+    "name": "presenterm",
+    "officialUrl": "https://github.com/mfontanini/presenterm",
+    "lastChecked": "2026-12-13T17:29:58.537Z",
+    "revisionIdentifier": "aa667f91",
+    "lastVerified": "2026-12-13T17:29:58.537Z"
+  },
+  "hf-cloudflare-clef-flash": {
+    "name": "Cloudflare/clef-flash",
+    "officialUrl": "https://huggingface.co/Cloudflare/clef-flash",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T17:30:01.527Z",
+    "lastVerified": "2026-12-13T17:30:01.527Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-cloudflare-clef-flash",
+    "contentHash": "c68a3d14c3bec7cddcb0a6cd5ae3cc2d211962a7e9d6afc7bb77697675bceeb1",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "aws-amplify-amplify-js": {
+    "name": "amplify-js",
+    "officialUrl": "https://github.com/aws-amplify/amplify-js",
+    "lastChecked": "2026-12-13T17:30:03.932Z",
+    "revisionIdentifier": "7356a57f",
+    "lastVerified": "2026-12-13T17:30:03.932Z"
+  },
+  "dragonflyoss-dragonfly": {
+    "name": "dragonfly",
+    "officialUrl": "https://github.com/dragonflyoss/dragonfly",
+    "lastChecked": "2026-12-13T17:30:06.112Z",
+    "revisionIdentifier": "b2d3d85e",
+    "lastVerified": "2026-12-13T17:30:06.112Z"
+  },
+  "matrixorigin-matrixone": {
+    "name": "matrixorigin/matrixone",
+    "officialUrl": "https://github.com/matrixorigin/matrixone",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-13T17:30:16.951Z",
+    "lastVerified": "2026-12-13T17:30:16.951Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-matrixorigin-matrixone",
+    "contentHash": "9f41d34d05613970b9da7e52eecebc6eb2280b7cc240319bf2303394f9ec5078",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 15,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

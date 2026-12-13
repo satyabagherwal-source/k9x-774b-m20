@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T17:16:44.294Z",
+  "last_updated": "2026-12-13T17:30:59.248Z",
   "directives": [
     {
       "id": "CD-001",
@@ -143821,6 +143821,15 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-6F8B1A-docs-fix-typos-in-readme.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-REV-0E02D1",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0E02D1-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-13"
     }
   ]

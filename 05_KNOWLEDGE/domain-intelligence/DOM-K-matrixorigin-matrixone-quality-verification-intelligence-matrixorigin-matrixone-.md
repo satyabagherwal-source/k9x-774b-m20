@@ -4,24 +4,24 @@
 {
   "source_repository": "matrixorigin/matrixone",
   "source_url": "https://github.com/matrixorigin/matrixone",
-  "source_version": "b9713d56",
+  "source_version": "a4c19d9e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-12T22:43:14.200Z",
+  "timestamp": "2026-12-13T17:30:18.307Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-matrixorigin-matrixone",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [matrixorigin/matrixone](https://github.com/matrixorigin/matrixone) (Revision: `b9713d56`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T22:43:14.200Z`  
+> **Provenance**: Harvested from [matrixorigin/matrixone](https://github.com/matrixorigin/matrixone) (Revision: `a4c19d9e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T17:30:18.307Z`  
 > **Learning ID**: `learn-github-matrixorigin-matrixone`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from matrixorigin/matrixone:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T22:43:12.161Z  
+> **Harvest Timestamp**: 2026-12-13T17:30:16.951Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2388,11 +2388,11 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #34509** (2026-12-12): **fileservice: wait for queued whole-object prefetch workers to exit**
-  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [x] BUG - [ ] Improvement - [ ] Documentation - [ ] Feature - [ ] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Related to #33543.  ## What this PR does / why we need it:  [UT Racing on #34482](https://github.com/matrixorigin/matrixone/actions/runs/49012382284/job/150754618837) observed 134 ended prefetches when it expected 135. The download can finish its fill and decrement the cache wait group before the worker records the cancellation. That lets a drain or `Close` return while the worker is still running.  Use the existing wait group's `Go` method to track queued whole-object workers through return. Readers still see the fill finish as soon as its download ends, including the original storage error. Range fills and direct downloads retain their existing accounting.  Verified locally with Go 1.27.1 on macOS arm64 at `998af6ed814e`. The subsequent merge of `main` left `pkg/fileservice` unchanged.  - The new `synctest` holds a real worker after download and verifies that `Close` waits for release. It failed 3/3 times on the base. It and both delete regressions each passed 100 times under `-race`. - With a local barrier immediately before the cancellation counter update, the base drained early 5/5 times. The fix waited for exactly one increment 5/5 times. A separate one-shot failure reached the joined reader with zero retry reads in 10/10 trials. These probes used temporary Go overlays. - Five affected tes
+- **Issue #34553** (2026-12-13): **test: cover grouped scalar correlations in aggregate arguments**
+  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [ ] BUG - [ ] Improvement - [ ] Documentation - [ ] Feature - [x] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  issue #34401  ## What this PR does / why we need it:  Extend the nested-aggregate BVT on `main` to cover a scalar subquery correlated on an outer grouping key from inside an aggregate argument. The planner fixes are already merged on `main` (#34493) and `4.2-dev` (#34492). This PR adds SQL and expected results on `main`.  - Require the reported query and its independently materialized control to both return `(1, 40)`. - Assert the four exact rows from the multi-key `GROUP BY` and `HAVING` case. This covers duplicate outer rows, missing and NULL keys, and a correlation in the grouped projection. - Use a dedicated database with a pre-run drop and final cleanup.  Validation:  - Ubuntu Linux amd64 at `e314cf3a53da0871b0da83ccc1c380f0e128597d` against `main@8152861d7aa2`. The BVT runner used the checked-out commit, ran the exact-row SQL oracle and invoked `io.mo.Tester` with `method=run rate=100 nometa` for `test/distributed/cases/subquery/nested-aggregate-subquery.sql` and `test/distributed/cases/subquery/correlated_aggregate_membership.sql`. Both cases passed in each iteration (27 and 43 checks per iteration). `SAME_INSTANCE_PASS=2/2 POST_RUN1_CLEANUP_VERIFIED=true`. - The report records error 1064 on `1889f229a77e`. The tested `main` base already includes the planner fix. The SQL oracle passed for
 
-- **Issue #34505** (2026-12-12): **[4.2-dev] test: isolate the checkpoint timeout in the ENUM/SET restore test**
-  *Symptoms*: ## What type of PR is this?  - [x] Test and CI  ## Which issue(s) this PR fixes:  Related to #32744 and #32814. Observed in [the Ubuntu UT job for #34492](https://github.com/matrixorigin/matrixone/actions/runs/49016205145/job/150766918363).  ## What this PR does / why we need it:  The first failure in `TestBinaryEnumAssignment32814` was a read timeout in `restore_SET_CSV_bitmaps` while waiting for `mo_ctl('dn','checkpoint','')`. The TN completed the checkpoint successfully in 25.309 seconds, including 24.510 seconds of flushing. The MySQL driver had already timed out after 25 seconds. Subsequent subtests reused the invalid connection, and missing setup tables caused a further failure after restart.  Run the single TN-wide checkpoint through a separate SQL connection governed by the fixture's existing four-minute SQL context. The TN still enforces its own checkpoint timeout. All regular statements keep the original read and write timeouts. The test still flushes the target table, reads the checkpoint, restores the CSV and verifies all four rows and their stored values. Production code is unchanged.  ## Validation  Linux amd64, Go 1.26.4, head `1745810bbbb8` on base `81e1157078e0`.  - A local Go overlay delayed the TN checkpoint handler by 26 seconds. The original `restore_SET_CSV_bitmaps` subtest failed at the same checkpoint call with a MySQL read timeout and `invalid connection` after 25.58 seconds. With the same overlay, the modified subtest completed the checkpoint, dump, 
+- **Issue #34552** (2026-12-13): **test(fileservice): unblock publisher on assertion failure**
+  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [ ] BUG - [ ] Improvement - [ ] Documentation - [ ] Feature - [x] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Fixes #34547  ## What this PR does / why we need it:  `publication_in_flight` intentionally blocks a cache publication while the loader indexes the directories it found. Previously, the fatal hold assertion ran before the test released and joined that publisher; if the assertion failed, deferred cache close waited on the still-blocked publication. This change snapshots the hold predicate in the indexing hook, releases and joins before load completion, and asserts the saved value afterward. A once-only fallback cleanup also releases and joins before cache close. The loader hook now handles either publication reaching its barrier or the `Put` finishing early, and reports any `Put` error on the test goroutine. The original hold assertion and cache-content checks remain.  Validation: - `mo-cgo-test -race -json -count=100 -timeout 120s -run '^TestIndexFileCacheLoadWithUnknownTrash$' ./pkg/fileservice` — passed; all five subtests ran and passed 100 times, with no failures or skips. - After rebasing on current `main`, `mo-cgo-test -race -json -count=1 -timeout 30s -run '^TestIndexFileCacheLoadWithUnknownTrash$' ./pkg/fileservice` — passed; all five subtests ran and passed. - A temporary forced-false assertion probe produced the expected `the load holds publications` failure without a test-timeout panic
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2409,8 +2409,8 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d371acfd` (2026-12-12)
-**Commit Message**: fix(plan): preserve HEX/BIT values in explicit DECIMAL casts (#32942)
+### Incident Patch 1: `a80dd130` (2026-12-13)
+**Commit Message**: fix(plan): preserve correlated aggregate rows in quantified comparisons (#34493)
 
 ## What type of PR is this?
 
@@ -2424,955 +2424,512 @@ Observed empirical fixes and code patches:
 
 ## Which issue(s) this PR fixes:
 
-Fixes #31816.
+Related to #34484, #34470 and #34471.
 
 ## What this PR does / why we need it:
 
-The binder treated HEX and BIT literals passed directly to `CAST(... AS
-DECIMAL(p,s))` as unscaled decimal coefficients. For example, `X'41'`
-represents 65. With scale 1, the old cast returned 6.5. The binder now
-converts the unsigned integer value to the declared precision and scale.
+Pulling a correlated predicate through an aggregate can drop its
+implicit row on empty input or split an original group by the inner
+correlation key. A MARK join then compares against the wrong set. In
+#34470 that lets UPDATE and DELETE touch key 3 as well as key 2.
 
-| Expression | Before | After |
-| --- | --- | --- |
-| `CAST(X'41' AS DECIMAL(5,1))` | `6.5` | `65.0` |
-| `CAST(B'1000001' AS DECIMAL(6,2))` | `0.65` | `65.00` |
-| `CAST(0x0100 AS DECIMAL(10,3))` | `0.256` | `256.000` |
+- Preserve the input relation for IN, NOT IN, ANY and ALL. Reduce
+exactly one row to a scalar comparison only when the executor defines
+how to recover an empty group. A grouped or filtered aggregate can
+return zero rows.
+- For ranges that split a group, group matches by outer occurrence. For
+eligible COUNT queries, count repeated inner keys before joining, sum
+the partial counts and restore the original type and empty-input result.
+Keep all join and group keys. A declared unique key, high estimated
+cardinality or a large input with missing statistics blocks the
+optimization. Drop 
 
-The cast keeps its own bounds and result metadata even when the
-destination column is wider. Strict writes reject overflow atomically.
-Loose and `IGNORE` writes clip at the cast's bound and emit warning
-1264. Binary columns, parameters and direct `INSERT ... VALUES`
-assignments keep their existing conversion rules.
-
-### Stored SQL and upgrades
-
-- New views, SQL routines and table 
-
-**File**: `pkg/frontend/authenticate.go` (modified, +8/-4)
+**File**: `pkg/container/types/testdata/typeswitch_baseline.txt` (modified, +0/-2)
 ```diff
-@@ -13011,13 +13011,13 @@ func InitFunction(ses *Session, execCtx *ExecCtx, tenant *TenantInfo, cf *tree.C
- 	)
- }
- 
--// Store definition metadata only when the body binds POW itself. Calls to
--// other SQL functions are bound with the callee's own persisted policy.
-+// Calls to other SQL functions bind with the callee's own persisted policy.
- func encodeSQLUdfDefinitionBody(body, sqlMode string) string {
-+	radix := plan2.SQLBodyReferencesRadix(body, sqlMode)
- 	if plan2.SQLUdfBodyReferencesPower(body, sqlMode) {
--		return function.EncodeSQLUdfBody(body)
-+		body = function.EncodeSQLUdfBody(body)
- 	}
--	return body
-+	return function.EncodeSQLRadixBody(body, radix)
- }
- 
- func escapeSQLStringForDoubleQuotes(s string) string {
-@@ -13752,6 +13752,9 @@ func newStoredProcedureDefinition(ctx context.Context, ses *Session, cp *tree.Cr
- 		return storedProcedureDefinition{}, err
- 	}
- 	definition.args = string(argsJSON)
-+	if definition.lang == string(tree.SQL) {
-+		definition.body = function.EncodeSQLRadixBody(definition.body, plan2.SQLProcedureBodyReferencesRadix(definition.body, definition.sqlMode))
-+	}
- 	return definition, nil
- }
- 
-@@ -14265,6 +14268,7 @@ func doInterpretCall(
- 
- 	switch spLang {
- 	case "sql":
-+		spBody, interpreter.radixMagnitude = function.DecodeSQLRadixBody(spBody)
- 		stmt, err := parseStoredProcedureBody(ctx, ses, spBody, spSQLMode)
- 		if err != nil {
- 			return nil, err
+@@ -253,8 +253,6 @@ pkg/sql/plan/build_load.go	isDirectParallelLoadType	vector chain	1	T_array_bf16,
+ pkg/sql/plan/build_util.go	buildDefaultExprWithColumnsForceDomain	temporal	1	T_time,T_year
+ pkg/sql/plan/build_util.go	zeroTemporalDefaultLiteral	temporal	1	T_time,T_year
+ pkg/sql/plan/build_vector_index_util.go	ivfEntryRewritePlan	vector chain	1	T_array_bf16,T_array_float16,T_array_float32,T_array_float4,T_array_float64,T_array_float8
+-pkg/sql/plan/cte_reuse.go	cteAggregateIsTotal	decimal	1	T_decimal256
+-pkg/sql/plan/cte_reuse.go	cteAggregateIsTotal	float	1	T_bf16,T_float16,T_float4,T_float8
+ pkg/sql/plan/expr_opt.go	compositeRangeOrderPreserving	temporal	1	T_year
+ pkg/sql/plan/expr_opt.go	numericComparisonWitness	float	1	T_bf16,T_float16,T_float4,T_float8
+ pkg/sql/plan/function/arithmetic.go	divOperatorSupports	float	1	T_bf16,T_float16,T_float4,T_float8
 ```
 
-**File**: `pkg/frontend/authenticate_test.go` (modified, +62/-0)
+**File**: `pkg/sql/colexec/dependent/program.go` (modified, +4/-6)
 ```diff
-@@ -19930,3 +19930,65 @@ func TestUnusedTableChangesWindowDiagnosticsAndCatalogValidation(t *testing.T) {
- 		}
- 	}
- }
-+
-+func TestStoredSQLRadixDefinitionPolicy(t *testing.T) {
-+	for _, tc := range []struct {
-+		body, mode   string
-+		radix, power bool
-+	}{
-+		{"cast(X'41' as decimal(6,4))", "", true, false},
-+		{"select power(cast(b'1000001' as decimal(6,4)), 1)", "", true, true},
-+		{"select cast(0x0041 as decimal(6,4))", "", true, false},
-+		{"select CAST(0b1000001 AS DECIMAL(6,4))", "", true, false},
-+		{"select \"cast(X'41' as decimal(6,4))\"", "", false, false},
-+		{"select `a`.`x` from t as a", "", false, false},
-+		{"/* X'41' */ select $1", "", false, false},
-+		{"select 1; select cast(X'41' as decimal(6,4))", "", true, false},
-+	} {
-+		t.Run(tc.body, func(t *testing.T) {
-+			raw := encodeSQLUdfDefinitionBody(tc.body, tc.mode)
-+			sql, power, radix := function.DecodeSQLUdfBodyWithRadix(raw)
-+			require.Equal(t, tc.body, sql)
-+			require.Equal(t, tc.power, power)
-+			require.Equal(t, tc.radix, radix)
-+			if !tc.power && !tc.radix {
-+				require.Equal(t, tc.body, raw)
-+			}
-+			sql, legacyPower, magnitude := function.DecodeUdfCatalogBodyWithRadix("sql", raw)
-+			require.Equal(t, tc.body, sql)
-+			require.Equal(t, !tc.power, legacyPower)
-+			require.Equal(t, tc.radix, magnitude)
-+			sql, legacyPower, magnitude = function.DecodeUdfCatalogBodyWithRadix("sql", tc.body)
-+			require.Equal(t, tc.body, sql)
-+			require.True(t, legacyPower)
-+			require.False(t, magnitude)
-+		})
-+	}
-+}
-+
-+func TestStoredProcedureRadixDefinitionPolicy(t *testing.T) {
-+	for _, tc := range []struct {
-+		body, mode string
-+		magnitude  bool
-+	}{
-+		{"begin prepare s from 'select cast(0x41 as decimal(6,4))'; execute s; end", "", true},
-+		{"begin prepare s from @runtime_sql; execute s; end", "", true},
-+		{"begin select cast(x'41' as decimal(6,4)); end", "", true},
-+		{"begin select 'prepare s from @sql'; end", "", false},
-+		{"/* prepare */ begin select 1; end", "", false},
-+		// BEGIN followed by a comment yields a scanner error; keep the
-+		// existing conservative marker instead of risking a false negative.
-+		{"begin /* prepare */ select 1; end", "", true},
-+		{"begin execute retained; end", "", false},
-+	} {
-+		t.Run(tc.body, func(t *testing.T) {
-+			encoded := function.EncodeSQLRadixBody(tc.body, plan2.SQLProcedureBodyReferencesRadix(tc.body, tc.mode))
-+			body, magnitude := function.DecodeSQLRadixBody(encoded)
-+			require.Equal(t, tc.body, body)
-+			require.Equal(t, tc.magnitude, magnitude)
-+			// Released catalog text remains marker-free.
-+			_, historicalMagnitude := function.DecodeSQLRadixBody(tc.body)
-+			require.False(t, historicalMagnitude)
-+		})
-+	}
-+}
-```
-
-**File**: `pkg/frontend/clone_database_source.go` (modified, +7/-4)
-```diff
-@@ -482,6 +482,8 @@ func collectCloneRoutineReferences(
- 
- 	if isFunction {
- 		body, _ = function.DecodeSQLUdfBody(body)
-+	} else {
-+		body, _ = function.DecodeSQLRadixBody(body)
- 	}
- 	statements, parseAsExpression, err := parseCloneRoutineBody(ctx, body, sqlMode, lowerCaseTableNames, isFunction)
- 	if err != nil {
-@@ -993,9 +995,10 @@ func rewriteCloneStoredProcedureBodies(
- 		if !strings.EqualFold(rewritten[i].lang, string(tree.SQL)) {
+@@ -1328,9 +1328,8 @@ func (t *pullTask) step(ctx context.Context) (vm.ContinuationStep, error) {
+ 				count++
+ 			}
+ 			for c.boundPC < count {
+-				value, err := c.boundFrame.Value(c.boundPC)
+-				if err != nil {
+-					task, err := c.boundFrame.Task(c.boundPC)
++				value, task, err := c.boundFrame.ValueOrTask(c.boundPC)
++				if err != nil || task != nil {
+ 					return vm.ContinuationStep{Child: task}, err
+ 				}
+ 				if value.Length() != 1 || value.IsNull(0) || value.GetType().Oid != types.T_uint64 {
+@@ -1486,9 +1485,8 @@ func (t *pullTask) step(ctx context.Context) (vm.ContinuationStep, error) {
  			continue
  		}
-+		sql, magnitude := function.DecodeSQLRadixBody(rewritten[i].body)
- 		body, err := rewriteCloneSQLRoutineBody(
- 			ctx,
--			rewritten[i].body,
-+			sql,
- 			rewritten[i].sqlMode,
- 			srcDBName,
- 			dstDBName,
-@@ -1005,7 +1008,7 @@ func rewriteCloneStoredProcedureBodies(
- 		if err != nil {
- 			return nil, err
- 		}
--		rewritten[i].body = body
-+		rewritten[i].body = function.EncodeSQLRadixBody(body, magnitude)
- 	}
- 	return rewritten, nil
- }
-@@ -1046,7 +1049,7 @@ func rewriteCloneSQLFunctionBody(
- 	dstDBName string,
- 	lowerCaseTableNames int64,
- ) (string, error) {
--	sql, nullOnNonFinite := function.DecodeSQLUdfBody(body)
-+	sql, nullOnNonFinite, magnitude := function.DecodeSQLUdfBodyWithRadix(body)
- 	rewritten, err := plan2.RewriteSQLUdfBodyPreservingArguments(sql, sqlMode, dstDBName, func(protected string) (string, error) {
- 		return rewriteCloneSQLRoutineBody(ctx, protected, sqlMode, srcDBName, dstDBName, lowerCaseTableNames, true)
- 	})
-@@ -1056,7 +1059,7 @@ func rewriteCloneSQLFunctionBody(
- 	if nullOnNonFinite {
- 		rewritten = function.EncodeSQLUdfBody(rewritten)
- 	}
--	return rewritten, nil
-+	return function.EncodeSQLRadixBody(rewritten, magnitude), nil
- }
- 
- func rewriteCloneSQLRoutineBody(
-```
-
-**File**: `pkg/frontend/clone_database_source_test.go` (modified, +33/-0)
-```diff
-@@ -1617,3 +1617,36 @@ func TestCloneSQLUdfArgumentMarkerDoesNotCaptureTargetDatabase(t *testing.T) {
- 	require.NoError(t, err)
- 	require.Equal(t, "select $1, $2 from `"+target+"`.`nation`", rewritten)
- }
-+
-+func TestCloneSQLRoutineRetainsRadixAuthoringPolicy(t *testing.T) {
-+	ctx := t.Context()
-+	const expression = "select cast(X'41' as decimal(6,4)) from src.t"
-+	for _, magnitude := range []bool{false, true} {
-+		for _, power := range []bool{false, true} {
-+			body := expression
-+			if power {
-+				body = function.EncodeSQLUdfBody(body)
-+			}
-+			body = function.EncodeSQLRadixBody(body, magnitude)
-+			got, err := rewriteCloneSQLFunctionBody(ctx, body, "", "src", "dst", 1)
-+			require.NoError(t, err)
-+			text, actualPower, actualMagnitude := function.DecodeSQLUdfBodyWithRadix(got)
-+			require.Contains(t, text, "dst")
-+			require.NotContains(t, text, "src")
-+			require.Equal(t, power, actualPower)
-+			require.Equal(t, magnitude, actualMagnitude)
-+		}
-+		body := function.EncodeSQLRadixBody(expression, magnitude)
-+		got, err := rewriteCloneStoredProcedureBodies(ctx, []storedProcedureDefinition{{lang: "sql", body: body}}, "src", "dst", 1)
-+		require.NoError(t, err)
-+		require.Len(t, got, 1)
-+		text, actualMagnitude := function.DecodeSQLRadixBody(got[0].body)
-+		require.Contains(t, text, "dst")
-+		require.NotContains(t, text, "src")
-+		require.Equal(t, magnitude, actualMagnitude)
-+		refs, state, err := collectCloneRoutineReferences(ctx, got[0].body, "sql", "", "dst", 1, false)
-+		require.NoError(t, err)
-+		require.Equal(t, cloneRoutineDependenciesInspected, state)
-+		require.Contains(t, refs.tables, cloneDatabaseObjectKey("dst", "t", 1))
-+	}
-+}
-```
-
-**File**: `pkg/frontend/compiler_context.go` (modified, +1/-1)
-```diff
-@@ -1254,7 +1254,7 @@ func (tcc *TxnCompilerContext) resolveUdfInDatabase(name string, args []*plan.Ex
+ 		if c.expr < nexprs {
+-			value, err := c.frame.Value(c.expr)
+-			if err != nil {
+-				child, err := c.frame.Task(c.expr)
++			value, child, err := c.frame.ValueOrTask(c.expr)
++			if err != nil || child != nil {
+ 				return vm.ContinuationStep{Child: child}, err
  			}
- 			// Keep revision validation on the catalog bytes. Decode only the
- 			// authoritative executable body after selecting the active revision.
--			udf.Body, udf.LegacyPower = function.DecodeUdfCatalogBody(udf.Language, udf.Body)
-+			udf.Body, udf.LegacyPower, udf.RadixMagnitude = function.DecodeUdfCatalogBodyWithRadix(udf.Language, udf.Body)
- 			// Known legacy rows contribute their logical signature to overload
- 			// ranking. Their body is never eligible for execution.
- 			legacyPython := udf.Language == string(tree.PYTHON) && udf.Revision == 0
+ 			if c.expr < nfilters && (value.IsNull(0) || !vector.GetFixedAtNoTypeCheck[bool](value, 0)) {
 ```
 
-**File**: `pkg/frontend/compiler_context_test.go` (modified, +6/-3)
+**File**: `pkg/sql/colexec/dependent/program_test.go` (modified, +8/-1)
 ```diff
-@@ -298,10 +298,12 @@ func TestResolveUdfDecodesActiveSQLPowerRevision(t *testing.T) {
+@@ -16,6 +16,7 @@ package dependent_test
  
- 	for _, tc := range []struct {
- 		name, baseBody, revisionBody string
--		legacy                       bool
-+		legacy, radix                bool
- 	}{
--		{"released revision", function.EncodeSQLUdfBody(sql), sql, true},
--		{"current revision", sql, function.EncodeSQLUdfBody(sql), false},
-+		{"released revision", function.EncodeSQLUdfBody(sql), sql, true, false},
-+		{"current revision", sql, function.EncodeSQLUdfBody(sql), false, false},
-+		{"current radix and power revision", sql, function.EncodeSQLRadixBody(function.EncodeSQLUdfBody(sql), true), false, true},
-+		{"radix only revision", function.EncodeSQLUdfBody(sql), function.EncodeSQLRadixBody(sql, true), true, true},
- 	} {
- 		t.Run(tc.name, func(t *testing.T) {
- 			background.sql2result[candidateSQL] = resolveUdfCatalogResult(
-@@ -321,6 +323,7 @@ func TestResolveUdfDecodesActiveSQLPowerRevision(t *testing.T) {
- 			require.Equal(t, uint64(1), resolved.Revision)
- 			require.Equal(t, sql, resolved.Body)
- 			require.Equal(t, tc.legacy, resolved.LegacyPower)
-+			require.Equal(t, tc.radix, resolved.RadixMagnitude)
- 			require.Equal(t, fingerprint, resolved.DefinitionFingerprint)
- 			require.NotNil(t, resolved.SQLMode)
- 			require.Equal(t, "ANSI_QUOTES", *resolved.SQLMode)
-```
-
-**File**: `pkg/frontend/computation_wrapper.go` (modified, +34/-6)
-```diff
-@@ -614,6 +614,7 @@ func (cwft *TxnComputationWrapper) Compile(any any, fill func(*batch.Batch, *per
- 				preparedRetry,
- 				cwft.preparedStmt.groupConcatMaxLenFloor,
- 				nil,
-+				&cwft.preparedStmt.legacyRadixBinding,
- 			)
+ import (
+ 	"context"
++	"sync/atomic"
+ 	"testing"
  
- 			if err != nil {
-@@ -639,6 +640,7 @@ func (cwft *TxnComputationWrapper) Compile(any any, fill func(*batch.Batch, *per
- 				cwft.preparedStmt.defaultDatabase,
- 				true,
- 				nil,
-+				&cwft.preparedStmt.legacyRadixBinding,
- 			))
- 			retComp.SetPlanGenerationReused(cwft.planGenerationReused)
- 			// originSQL is the prepared statement text here; the wrapper carries
-@@ -690,7 +692,9 @@ func (cwft *TxnComputationWrapper) Compile(any any, fill func(*batch.Batch, *per
- 			}
- 		}
- 		var planSnapshotTS *timestamp.Timestamp
-+		var preparedRadixBinding *bool
- 		if cwft.preparedStmt != nil {
-+			preparedRadixBinding = &cwft.preparedStmt.legacyRadixBinding
- 			// Executable EXPLAIN uses the already bound prepared plan. Carry the
- 			// binding's diagnostic proof and snapshot into Compile as EXECUTE does.
- 			preparedExprRetry = cwft.preparedExecutionRetry()
-@@ -722,6 +726,7 @@ func (cwft *TxnComputationWrapper) Compile(any any, fill func(*batch.Batch, *per
- 				preparedExprRetry,
- 				0,
- 				cwft.validatedExecutionIntent(),
-+				preparedRadixBinding,
- 			)
- 		}
- 		cwft.compile, err = compileCurrentPlan()
-@@ -1052,12 +1057,14 @@ func rebuildPreparePlan(
- 		if warningContext == nil {
- 			warningContext = execCtx.reqCtx
- 		}
-+		warningContext = function.WithPersistedRadixBinding(warningContext, prepareStmt.legacyRadixBinding)
- 		compilerCtx.SetContext(plan2.WithJSONMergeWarningOrigin(
- 			warningContext, plan2.JSONMergeWarningInternalReprepare))
- 		defer compilerCtx.SetContext(currentContext)
- 		compilerCtx.SetDatabase(prepareStmt.defaultDatabase)
- 		defer compilerCtx.SetDatabase(currentDatabase)
--		newPlan, err = buildFn(execCtx.reqCtx, executionSes, compilerCtx, originPrepareStmt)
-+		bindingContext := function.WithPersistedRadixBinding(execCtx.reqCtx, prepareStmt.legacyRadixBinding)
-+		newPlan, err = buildFn(bindingContext, executionSes, compilerCtx, originPrepareStmt)
- 		return err
- 	})
- 	return newPlan, err
-@@ -1769,6 +1776,7 @@ func initExecuteStmtParamWithResolverInSession(
- 					nil,
- 					groupConcatMaxLenFloor,
- 					nil,
-+					&prepareStmt.legacyRadixBinding,
- 				)
- 				if err != nil {
- 					if !moerr.IsMoErrCode(err, moerr.ErrCantCompileForPrepare) {
-@@ -1942,9 +1950,9 @@ func initExecuteStmtParamWithResolverInSession(
- 				compiler.SetDatabase(prepareStmt.defaultDatabase)
- 				defer compiler.SetDatabase(database)
- 				var buildErr error
--				planningCtx := reqCtx
-+				planningCtx := function.WithPersistedRadixBinding(reqCtx, prepareStmt.legacyRadixBinding)
- 				if strings.IndexByte(originSQL, '@') >= 0 {
--					planningCtx = plan2.WithPreparedUserVariableBindings(reqCtx, preparePlan.Plan)
-+					planningCtx = plan2.WithPreparedUserVariableBindings(planningCtx, preparePlan.Plan)
- 				}
- 				build := func(history *plan2.PreparedFieldTypes) (*plan2.PreparedExecutionPlan, error) {
- 					ctx := plan2.WithPreparedFieldTypes(planningCtx, history, preparePlan.Plan)
-@@ -1977,7 +1985,11 @@ func initExecuteStmtParamWithResolverInSession(
- 			key = preparedTemporalBindingKey(preparedFieldBindingKey(bindingKey, fieldTypes), temporalTypes)
- 			runtimePlanApplied = true
- 			cwft.preparedJoinDiagnosticFree = bound.DiagnosticFree
--			cacheable := bound.DiagnosticFree && !bound.ValueDependent && planReuse(false, bound.Plan, ordinaryPlanGeneration).reusable &&
-+			// The retained handle can outlive a procedure's background session.
-+			// A physical specialization built there retains its process and
-+			// compiler callbacks; never publish that topology on the caller's
-+			// handle. The caller can cache a fresh specialization itself.
-+			cacheable := !executionSes.IsBackgroundSession() && bound.DiagnosticFree && !bound.ValueDependent && planReuse(false, bound.Plan, ordinaryPlanGeneration).reusable &&
- 				!prepareStmt.hasPaginationParams && !prepareStmt.hasPercentileParams && !prepareStmt.hasEwmParams
- 			switch prepareStmt.PrepareStmt.(type) {
- 			case *tree.ExplainStmt, *tree.ExplainAnalyze, *tree.ExplainPhyPlan:
-@@ -3114,6 +3126,7 @@ func createCompile(
- 	preparedRetry *preparedExecutionRetry,
- 	groupConcatMaxLenFloor uint64,
- 	executionIntent *plan2.ExecutionIntent,
-+	preparedRadixBinding *bool,
- ) (retCompile *compile.Compile, err error) {
- 
- 	if executionIntent != nil {
-@@ -3228,9 +3241,9 @@ func createCompile(
- 	}
- 	forcePrepare := execCtx.input.isPreparedExpr()
- 	retCompile.SetBuildPlanFunc(preparedExecutionBuildPlanFunc(
--		ses, stmt, forcePrepare, preparedRetry, databaseName, usePreparedDatabase, executionIntent))
-+		ses, stmt, forcePrepare, preparedRetry, databaseName, usePreparedDatabase, executionIntent, preparedRadixBinding))
- 	if executionIntent != nil {
--		buildSafe := preparedExecutionBuildPlanFunc(ses, stmt, forcePrepare, preparedRetry, databaseName, usePreparedDatabase, nil)
-+		b
-```
-
-**File**: `pkg/frontend/computation_wrapper_test.go` (modified, +59/-0)
-```diff
-@@ -7707,3 +7707,62 @@ func TestDatabaseDefaultDependencyDispatchIsMarkerBased(t *testing.T) {
- 	require.True(t, plan2.IsDatabaseDefaultDependency(
- 		&plan.ObjectRef{ObjName: "mo_database_defaults", Obj: plan2.DatabaseDefaultDependencyObjID}))
- }
-+
-+func TestRebuildPreparePlanRetainsRadixBinding(t *testing.T) {
-+	for _, legacy := range []bool{false, true} {
-+		t.Run(fmt.Sprint(legacy), func(t *testing.T) {
-+			ses, prepared, _, execCtx := newPreparedExecuteEnv(t, 121)
-+			defer prepared.Close()
-+			prepared.legacyRadixBinding = legacy
-+			caller := function.WithPersistedRadixBinding(execCtx.reqCtx, !legacy)
-+			ses.GetTxnCompileCtx().SetContext(caller)
-+			for _, reject := range []bool{false, true} {
-+				_, err := rebuildPreparePlan(execCtx, ses, prepared, func(ctx context.Context, _ FeSession, compiler plan2.CompilerContext, _ tree.Statement) (*plan2.Plan, error) {
-+					require.Equal(t, legacy, function.LegacyPersistedRadixBinding(ctx))
-+					require.Equal(t, legacy, function.LegacyPersistedRadixBinding(compiler.GetContext()))
-+					if reject {
-+						return nil, moerr.NewInternalErrorNoCtx("rebuild rejected")
-+					}
-+					return &plan2.Plan{}, nil
-+				})
-+				if reject {
-+					require.Error(t, err)
-+				} else {
-+					require.NoError(t, err)
-+				}
-+				require.Same(t, caller, execCtx.reqCtx)
-+				require.Same(t, caller, ses.GetTxnCompileCtx().GetContext())
-+			}
-+		})
-+	}
-+}
-+
-+func TestPreparedCompileRetryRetainsRadixBinding(t *testing.T) {
-+	for _, legacy := range []bool{false, true} {
-+		t.Run(fmt.Sprint(legacy), func(t *testing.T) {
-+			ses, prepared, _, execCtx := newPreparedExecuteEnvForSQL(t, 122, "select cast(0x41 as decimal(6,4))")
-+			defer prepared.Close()
-+			caller := function.WithPersistedRadixBinding(execCtx.reqCtx, !legacy)
-+			ses.GetTxnCompileCtx().SetContext(caller)
-+			owner := legacy
-+			retry := preparedExecutionBuildPlanFunc(ses, prepared.PrepareStmt, false, nil, "", false, nil, &owner)
-+			owner = !owner // the callback captured a value, not a retained handle
-+			p, err := retry(caller)
-+			require.NoError(t, err)
-+			var coeffs []int64
-+			for _, n := range p.GetQuery().GetNodes() {
-+				for _, e := range n.ProjectList {
-+					if d := e.GetLit().GetDecimal64Val(); d != nil {
-+						coeffs = append(coeffs, d.A)
-+					}
-+				}
-+			}
-+			expected := int64(650000)
-+			if legacy {
-+				expected = 65
-+			}
-+			require.Contains(t, coeffs, expected)
-+			require.Same(t, caller, execCtx.reqCtx)
-+		})
-+	}
-+}
-```
-
----
-
-### Incident Patch 2: `44451ded` (2026-12-12)
-**Commit Message**: Fix SQL temporal locales and UNIX_TIMESTAMP bounds (#30794)
-
-## What type of PR is this?
-
-- [x] BUG
-
-## Which issue(s) this PR fixes:
-
-Addresses #28597
-Fixes #28143
-
-## What this PR does / why we need it:
-
-Use the shared `lc_time_names` registry for zh_CN, ru_RU, tr_TR and
-ar_EG. Match MySQL's leading space in Japanese abbreviated months while
-recognizing saved defaults with the earlier spelling.
-
-New `UNIX_TIMESTAMP(argument)` calls return zero outside the supported
-range, including the fractional epoch and pre-epoch inputs from #28143.
-Existing stored calls retain their overload IDs and NULL behavior.
-
-## Restoring historical defaults
-
-The v1 archive stores SQL without the bound expression. When LOAD TABLE
-has verified the release, manifest checksum and schema, the producer
-determines the UNIX_TIMESTAMP registry for the whole expression. The
-current binding can still establish that the destination matches. It
-cannot be a second possible author of the archive. In v4.2.9 the
-TIMESTAMP overload returned integer seconds even on TIMESTAMP(6).
-Preserve that distinction on restore and subsequent dumps.
-
-Unqualified v1 input still needs independent evidence. Bound payloads
-still require 
-
-**File**: `pkg/frontend/variables.go` (modified, +2/-1)
-```diff
-@@ -35,6 +35,7 @@ import (
- 	"github.com/matrixorigin/matrixone/pkg/fulltext2"
- 	planpb "github.com/matrixorigin/matrixone/pkg/pb/plan"
+ 	"github.com/matrixorigin/matrixone/pkg/common/mpool"
+@@ -29,6 +30,7 @@ import (
+ 	"github.com/matrixorigin/matrixone/pkg/sql/parsers/dialect/mysql"
  	plan2 "github.com/matrixorigin/matrixone/pkg/sql/plan"
-+	"github.com/matrixorigin/matrixone/pkg/sql/plan/function"
- 	"github.com/matrixorigin/matrixone/pkg/util/gpumode"
+ 	"github.com/matrixorigin/matrixone/pkg/testutil"
++	"github.com/matrixorigin/matrixone/pkg/util/errutil"
+ 	"github.com/matrixorigin/matrixone/pkg/vm"
  	"github.com/matrixorigin/matrixone/pkg/vm/process"
- )
-@@ -1011,7 +1012,7 @@ func (SystemVariableLocaleType) ConvertFromString(value string) (interface{}, er
- 
- func normalizeTimeLocale(value string) (string, error) {
- 	value = strings.TrimSpace(value)
--	for _, locale := range []string{"en_US", "fr_FR", "de_DE", "ja_JP"} {
-+	for _, locale := range function.TemporalLocaleNames() {
- 		if strings.EqualFold(value, locale) {
- 			return locale, nil
- 		}
+ 	"github.com/stretchr/testify/require"
+@@ -57,7 +59,7 @@ func TestPublicDependentStreamingExecution(t *testing.T) {
+ 	defer rt.SetGlobalVariables(moruntime.MOProtocolVersion, previous)
+ 	rt.SetGlobalVariables(moruntime.MOProtocolVersion, defines.MORPCVersion119)
+ 	optimizer := plan2.NewMockOptimizer(true, proc)
+-	stmts, err := mysql.Parse(proc.Ctx, `SELECT n1.N_NATIONKEY, (SELECT (SELECT n1.N_NATIONKEY + n2.N_REGIONKEY FROM NATION n3 WHERE n3.N_NATIONKEY = n2.N_NATIONKEY) FROM NATION n2 WHERE n2.N_NATIONKEY = n1.N_NATIONKEY) FROM NATION n1`, 1)
++	stmts, err := mysql.Parse(proc.Ctx, `SELECT n1.N_NATIONKEY, (SELECT (SELECT n1.N_NATIONKEY + n2.N_REGIONKEY FROM NATION n3 WHERE n3.N_NATIONKEY = n2.N_NATIONKEY) FROM NATION n2 WHERE n2.N_NATIONKEY = n1.N_NATIONKEY) FROM NATION n1 LIMIT 5`, 1)
+ 	require.NoError(t, err)
+ 	defer stmts[0].Free()
+ 	p, err := plan2.BuildPlan(optimizer.CurrentContext(), stmts[0], false, nil)
+@@ -105,6 +107,10 @@ func TestPublicDependentStreamingExecution(t *testing.T) {
+ 	})
+ 	require.NoError(t, err)
+ 	require.Empty(t, opened)
++	// Demanding a limit or row expression for the first time is not an error.
++	var reports atomic.Int64
++	defer errutil.SetErrorReporter(errutil.GetReportErrorFunc())
++	errutil.SetErrorReporter(func(context.Context, error, int) { reports.Add(1) })
+ 	for range 2 {
+ 		func() {
+ 			op := &dependent.Operator{Template: template}
+@@ -146,4 +152,5 @@ func TestPublicDependentStreamingExecution(t *testing.T) {
+ 		}()
+ 	}
+ 	require.Equal(t, map[int32]int{0: 2, 1: 8, 3: 6}, opened)
++	require.Zero(t, reports.Load())
+ }
 ```
 
-**File**: `pkg/frontend/variables_test.go` (modified, +6/-0)
+**File**: `pkg/sql/colexec/dependent_expression.go` (modified, +31/-7)
 ```diff
-@@ -25,6 +25,7 @@ import (
- 	"github.com/stretchr/testify/assert"
+@@ -253,15 +253,38 @@ func (p *DependentExpressionProgram) NewFrame(proc *process.Process, inputs []De
+ 	return &DependentExpressionFrame{program: p, proc: proc, factory: factory, allocation: allocation, budget: budget, inputs: append([]DependentInput(nil), inputs...), cells: make([]dependentExprCell, len(p.instructions)), charged: size}, nil
+ }
  
- 	"github.com/matrixorigin/matrixone/pkg/container/types"
-+	"github.com/matrixorigin/matrixone/pkg/sql/plan/function"
- 	"github.com/smartystreets/goconvey/convey"
- )
- 
-@@ -444,6 +445,11 @@ func TestSystemVariableLocaleType(t *testing.T) {
- 	got, err = typ.ConvertFromString(" fr_fr ")
- 	assert.NoError(t, err)
- 	assert.Equal(t, "fr_FR", got)
-+	for _, locale := range function.TemporalLocaleNames() {
-+		got, err = typ.ConvertFromString(locale)
-+		assert.NoError(t, err, locale)
-+		assert.Equal(t, locale, got)
+-func (f *DependentExpressionFrame) Task(root int) (vm.Continuation, error) {
++func (f *DependentExpressionFrame) rootIndex(root int) (int, error) {
+ 	if f.closed || root < 0 || root >= len(f.program.roots) {
+-		return nil, moerr.NewInternalErrorNoCtx("invalid dependent root")
++		return 0, moerr.NewInternalErrorNoCtx("invalid dependent root")
+ 	}
+ 	if f.failure != nil {
+-		return nil, f.failure
++		return 0, f.failure
 +	}
- 	_, err = typ.Convert(1)
- 	assert.Error(t, err)
- 	_, err = typ.ConvertFromString("xx_XX")
++	return f.program.roots[root], nil
++}
++
++func (f *DependentExpressionFrame) Task(root int) (vm.Continuation, error) {
++	index, err := f.rootIndex(root)
++	if err != nil {
++		return nil, err
+ 	}
+-	return f.task(f.program.roots[root])
++	return f.task(index)
+ }
++
++// ValueOrTask returns a memoized result or the continuation needed to
++// compute it. A first demand is normal and must not create a diagnostic.
++func (f *DependentExpressionFrame) ValueOrTask(root int) (*vector.Vector, vm.Continuation, error) {
++	index, err := f.rootIndex(root)
++	if err != nil {
++		return nil, nil, err
++	}
++	if cell := &f.cells[index]; cell.ready {
++		return cell.value, nil, nil
++	}
++	task, err := f.task(index)
++	return nil, task, err
++}
++
+ func (f *DependentExpressionFrame) task(index int) (vm.Continuation, error) {
+ 	size := uint64(unsafe.Sizeof(dependentExpressionTask{}))
+ 	if err := f.budget.AcquireAllocationCapacity(size); err != nil {
+@@ -270,10 +293,11 @@ func (f *DependentExpressionFrame) task(index int) (vm.Continuation, error) {
+ 	return &dependentExpressionTask{frame: f, index: index, charged: size}, nil
+ }
+ func (f *DependentExpressionFrame) Value(root int) (*vector.Vector, error) {
+-	if f.closed || f.failure != nil || root < 0 || root >= len(f.program.roots) {
+-		return nil, moerr.NewInternalErrorNoCtx("dependent frame has no successful result")
++	index, err := f.rootIndex(root)
++	if err != nil {
++		return nil, err
+ 	}
+-	cell := &f.cells[f.program.roots[root]]
++	cell := &f.cells[index]
+ 	if !cell.ready {
+ 		return nil, moerr.NewInternalErrorNoCtx("dependent result not ready")
+ 	}
 ```
 
-**File**: `pkg/sql/plan/bound_expression_compare.go` (modified, +25/-0)
+**File**: `pkg/sql/colexec/dependent_expression_test.go` (modified, +9/-2)
 ```diff
-@@ -29,6 +29,8 @@ const (
- 	boundExpressionLegacyOrigin
- 	boundExpressionCatalogColumnScope
- 	boundExpressionPreviousMainRegistry
-+	boundExpressionStableUnixTimestamp
-+	boundExpressionSavedUnixTimestamp
- )
+@@ -126,11 +126,14 @@ func TestDependentExpressionDemandAndResume(t *testing.T) {
+ 			defer frame.Close()
+ 			budget, err := proc.GetExecutionResourceBudget()
+ 			require.NoError(t, err)
+-			root, err := frame.Task(0)
++			value, root, err := frame.ValueOrTask(0)
+ 			require.NoError(t, err)
++			require.Nil(t, value)
++			require.NotNil(t, root)
+ 			require.NoError(t, vm.RunContinuation(proc.Ctx, budget, root, nil))
+-			value, err := frame.Value(0)
++			value, root, err = frame.ValueOrTask(0)
+ 			require.NoError(t, err)
++			require.Nil(t, root)
+ 			require.Equal(t, int64(7), vector.GetFixedAtNoTypeCheck[int64](value, 0))
+ 			require.Equal(t, []uint32{7}, factory.opened)
+ 			require.Equal(t, []uint32{7}, factory.closed)
+@@ -193,6 +196,10 @@ func TestDependentExpressionCaptureAndCleanupFailure(t *testing.T) {
+ 			require.ErrorIs(t, err, sentinel)
+ 			_, err = frame.Value(0)
+ 			require.Error(t, err)
++			value, retry, err := frame.ValueOrTask(0)
++			require.ErrorIs(t, err, sentinel)
++			require.Nil(t, value)
++			require.Nil(t, retry)
+ 		}
+ 		require.Equal(t, []uint32{1}, factory.closed)
+ 		frame.Close()
+```
+
+**File**: `pkg/sql/plan/base_binder.go` (modified, +51/-49)
+```diff
+@@ -1211,7 +1211,8 @@ func (b *baseBinder) joinOnNamespaceResolved(db, table string) bool {
+ }
  
- // sameProjectedBoundExpression compares read-only views instead of cloning whole
-@@ -80,6 +82,10 @@ func sameProjectedBoundExpression(a, b *planpb.Expr, projection boundExpressionP
- 					rf.Func = &ref
+ func (b *baseBinder) correlatedGroupByColPos(depth int32, astName, table, col string) (int32, bool) {
+-	if depth == 0 || b.ctx == nil || len(b.ctx.groupByAst) == 0 {
++	// An aggregate argument runs on input rows, before the group tag exists.
++	if depth == 0 || b.aggregateInputCorrelation || b.ctx == nil || len(b.ctx.groupByAst) == 0 {
+ 		return 0, false
+ 	}
+ 	if pos, ok := b.ctx.groupByAst[astName]; ok && int(pos) < len(b.ctx.groups) {
+@@ -3306,20 +3307,7 @@ func (b *baseBinder) bindComparisonExpr(astExpr *tree.ComparisonExpr, depth int3
+ 						return nil, moerr.NewInvalidInput(b.GetContext(), "subquery returns more than 1 column")
+ 					}
+ 				}
+-				leftArg, err = b.useStoredMySQLSpecialTypesForNumericSubquery(leftArg, rightArg)
+-				if err != nil {
+-					return nil, err
+-				}
+-
+-				subquery.Typ = plan.SubqueryRef_IN
+-				subquery.Child = leftArg
+-
+-				rightArg.Typ = plan.Type{
+-					Id:          int32(types.T_bool),
+-					NotNullable: leftArg.Typ.NotNullable && rightArg.Typ.NotNullable,
+-				}
+-
+-				return rightArg, nil
++				return b.bindQuantifiedComparison(leftArg, rightArg, plan.SubqueryRef_IN, "=")
+ 			} else {
+ 				return BindFuncExprImplByPlanExpr(b.GetContext(), "in", []*plan.Expr{leftArg, rightArg})
+ 			}
+@@ -3359,20 +3347,7 @@ func (b *baseBinder) bindComparisonExpr(astExpr *tree.ComparisonExpr, depth int3
+ 						return nil, moerr.NewInvalidInput(b.GetContext(), "subquery should return 1 column")
+ 					}
+ 				}
+-				leftArg, err = b.useStoredMySQLSpecialTypesForNumericSubquery(leftArg, rightArg)
+-				if err != nil {
+-					return nil, err
+-				}
+-
+-				subquery.Typ = plan.SubqueryRef_NOT_IN
+-				subquery.Child = leftArg
+-
+-				rightArg.Typ = plan.Type{
+-					Id:          int32(types.T_bool),
+-					NotNullable: leftArg.Typ.NotNullable && rightArg.Typ.NotNullable,
+-				}
+-
+-				return rightArg, nil
++				return b.bindQuantifiedComparison(leftArg, rightArg, plan.SubqueryRef_NOT_IN, "<>")
+ 			} else {
+ 				expr, err := BindFuncExprImplByPlanExpr(b.GetContext(), "in", []*plan.Expr{leftArg, rightArg})
+ 				if err != nil {
+@@ -3422,27 +3397,11 @@ func (b *baseBinder) bindComparisonExpr(astExpr *tree.ComparisonExpr, depth int3
+ 					return nil, moerr.NewInvalidInput(b.GetContext(), "subquery should return 1 column")
  				}
  			}
-+			if projection == boundExpressionStableUnixTimestamp || projection == boundExpressionSavedUnixTimestamp {
-+				projectUnixTimestampCall(&lf, projection)
-+				projectUnixTimestampCall(&rf, projection)
+-			child, err = b.useStoredMySQLSpecialTypesForNumericSubquery(child, expr)
+-			if err != nil {
+-				return nil, err
+-			}
+-
+-			subquery.Op = op
+-			subquery.Child = child
+-
+-			switch astExpr.SubOp {
+-			case tree.ANY, tree.SOME:
+-				subquery.Typ = plan.SubqueryRef_ANY
+-			case tree.ALL:
+-				subquery.Typ = plan.SubqueryRef_ALL
++			kind := plan.SubqueryRef_ANY
++			if astExpr.SubOp == tree.ALL {
++				kind = plan.SubqueryRef_ALL
+ 			}
+-
+-			expr.Typ = plan.Type{
+-				Id:          int32(types.T_bool),
+-				NotNullable: expr.Typ.NotNullable && child.Typ.NotNullable,
+-			}
+-
+-			return expr, nil
++			return b.bindQuantifiedComparison(child, expr, kind, op)
+ 		} else {
+ 			return nil, moerr.NewInvalidInputf(b.GetContext(), "subquery '%s' is not a quantifying subquery", astExpr.SubOp.ToString())
+ 		}
+@@ -3460,6 +3419,46 @@ func (b *baseBinder) bindComparisonExpr(astExpr *tree.ComparisonExpr, depth int3
+ 	return b.bindFuncExprImplByAstExpr(op, args, depth)
+ }
+ 
++func (b *baseBinder) bindQuantifiedComparison(left, right *Expr, kind plan.SubqueryRef_Type, op string) (*Expr, error) {
++	left, err := b.useStoredMySQLSpecialTypesForNumericSubquery(left, right)
++	if err != nil {
++		return nil, err
++	}
++
++	// All four quantifiers over exactly one row reduce to a comparison,
++	// including UNKNOWN. Bind before decorrelation so the scalar path owns
++	// empty aggregate input and range reaggregation. At most one is not enough.
++	sub := right.GetSub()
++	_, inner := b.subqueryNodeAndContext(right)
++	if sub.Typ == plan.SubqueryRef_SCALAR && sub.RowSize == 1 && inner != nil && inner.isCorrelated &&
++		left.GetList() == nil && b.builder.exactlyOneRow(sub.NodeId) && !hasSubquery(left) &&
++		canRestoreAggregateResults(inner.aggregates) && !b.builder.planSubtreeContainsVolatile(sub.NodeId) {
++		inner.scalarizedQuantifier = true
++		// A positive literal LIMIT with no offset cannot discard this row.
++		// Remove it before scalar decorrelation tries to partition the input.
++		for id := sub.NodeId; ; {
++			n := b.builder.qry.Nodes[id]
++			n.Limit, n.Offset = nil, nil
++			if n.NodeType == plan.Node_AGG {
++				break
 +			}
- 			lf.Args, rf.Args = nil, nil
- 			if projection == boundExpressionLegacyOrigin {
- 				// The old marker recovery did not descend through a missing Func.
-@@ -124,6 +130,25 @@ func sameProjectedBoundExpression(a, b *planpb.Expr, projection boundExpressionP
- 	return true
- }
- 
-+// The caller passes a shallow function copy. Project only the two new
-+// string IDs onto their released counterparts, keeping the operands intact.
-+func projectUnixTimestampCall(fn *planpb.Function, projection boundExpressionProjection) {
-+	if fn.Func == nil || len(fn.Args) == 0 || fn.Args[0].GetLit() == nil || fn.RoutineCall != nil {
-+		return
-+	}
-+	id, overload := function.DecodeOverloadID(fn.Func.Obj)
-+	if id != function.UNIX_TIMESTAMP || (overload != 6 && overload != 7) {
-+		return
-+	}
-+	if projection == boundExpressionStableUnixTimestamp &&
-+		!function.UnixTimestampLiteralStableAcrossTimeZones(fn.Args[0].GetLit().GetSval()) {
-+		return
-+	}
-+	ref := *fn.Func
-+	ref.Obj = function.EncodeOverloadID(id, overload-4)
-+	fn.Func = &ref
-+}
-+
- func normalizeBoundExpressionType(typ *planpb.Type) {
- 	// Table is catalog lineage; TIME Scale remains the execution precision.
- 	typ.Table = ""
-```
-
-**File**: `pkg/sql/plan/function/func_binary_test.go` (modified, +35/-0)
-```diff
-@@ -455,6 +455,41 @@ func TestDateFormatUsesTemporalLocaleForGenericPatterns(t *testing.T) {
- 	require.True(t, succeeded, info)
- }
- 
-+func TestDateFormatReportedLocales(t *testing.T) {
-+	proc := testutil.NewProcess(t)
-+	locale := "en_US"
-+	proc.SetResolveVariableFunc(func(name string, _, _ bool) (interface{}, error) {
-+		if name == "lc_time_names" {
-+			return locale, nil
++			id = n.Children[0]
 +		}
-+		return "", nil
-+	})
-+	date := types.DatetimeFromClock(2024, 3, 1, 0, 0, 0, 0)
-+	for _, tc := range []struct {
-+		locale string
-+		want   string
-+	}{
-+		{"zh_CN", "星期五|三月|五| 3月"},
-+		{"ru_RU", "Пятница|Марта|Птн|Мар"},
-+		{"tr_TR", "Cuma|Mart|Cum|Mar"},
-+		{"ar_EG", "الجمعة|مارس|ج|مار"},
-+		{"ja_JP", "金曜日|3月|金| 3月"},
-+	} {
-+		t.Run(tc.locale, func(t *testing.T) {
-+			locale = tc.locale
-+			caseTest := NewFunctionTestCase(proc,
-+				[]FunctionTestInput{
-+					NewFunctionTestInput(types.T_datetime.ToType(), []types.Datetime{date}, nil),
-+					NewFunctionTestInput(types.T_varchar.ToType(), []string{"%W|%M|%a|%b"}, nil),
-+				},
-+				NewFunctionTestResult(types.T_varchar.ToType(), false, []string{tc.want}, nil),
-+				DateFormat)
-+			ok, info := caseTest.RunAndFree()
-+			require.True(t, ok, info)
-+		})
++		return b.builder.generateRowComparisonWithSource(op, left, []*Expr{right}, true, inner)
 +	}
++
++	sub.Typ = kind
++	sub.Child = left
++	if kind == plan.SubqueryRef_ANY || kind == plan.SubqueryRef_ALL {
++		sub.Op = op
++	}
++	right.Typ = plan.Type{
++		Id:          int32(types.T_bool),
++		NotNullable: left.Typ.NotNullable && right.Typ.NotNullable,
++	}
++	return right, nil
 +}
 +
- func TestTimestampWindowBoundaryLordHoweFold(t *testing.T) {
- 	zone, err := time.LoadLocation("Australia/Lord_Howe")
- 	require.NoError(t, err)
+ // bindRowScalarSubqueryComparison preserves a direct row comparison until the
+ // scalar subq
 ```
 
-**File**: `pkg/sql/plan/function/func_builtin.go` (modified, +152/-174)
+**File**: `pkg/sql/plan/bind_context.go` (modified, +4/-0)
 ```diff
-@@ -3137,7 +3137,71 @@ func unswapUUIDTimeParts(u types.Uuid) types.Uuid {
- 	}
- }
+@@ -96,6 +96,10 @@ func NewBindContext(builder *QueryBuilder, parent *BindContext) *BindContext {
+ 		bc.mysqlConditionalBooleanContractsValid = parent.mysqlConditionalBooleanContractsValid
+ 		bc.existentialBlock = parent.existentialBlock
+ 		bc.subqueryNestingDepth = parent.subqueryNestingDepth
++		// Like parentQuery, skip scopes without a binder (set operations, WITH).
++		if parent.binder == nil {
++			bc.aggregateInputParent = parent.aggregateInputParent
++		}
+ 		bc.lower = parent.lower
+ 		bc.defaultDatabase = parent.defaultDatabase
+ 		bc.cteName = parent.cteName
+```
+
+**File**: `pkg/sql/plan/correlation_range.go` (modified, +297/-0)
+```diff
+@@ -17,9 +17,306 @@ package plan
+ import (
+ 	"github.com/matrixorigin/matrixone/pkg/common/moerr"
+ 	"github.com/matrixorigin/matrixone/pkg/pb/plan"
++	"github.com/matrixorigin/matrixone/pkg/sql/colexec/aggexec"
+ 	"github.com/matrixorigin/matrixone/pkg/sql/plan/function"
+ )
  
-+// Persisted defaults retain their bound overload ID across upgrades. Earlier
-+// UNIX_TIMESTAMP overloads accepted every post-epoch value; new bindings use
-+// the corrected MySQL range without changing those saved expressions.
-+type unixTimestampBounds struct{ lower, upper int64 }
-+
-+// Check the signed value before converting to seconds or unsigned decimal storage.
-+func (bounds unixTimestampBounds) microsecondsOrZero(value types.Timestamp) int64 {
-+	micros := int64(value) - int64(types.UnixToTimestamp(0))
-+	if micros < bounds.lower || micros > bounds.upper {
-+		return 0
++// The scalar rewrite must be able to restore every missing group.
++func canRestoreAggregateResults(aggregates []*plan.Expr) bool {
++	for _, agg := range aggregates {
++		fn := agg.GetF()
++		if fn == nil || fn.Func == nil ||
++			aggexec.GetEmptyResultKind(fn.Func.Obj&function.DistinctMask) == aggexec.EmptyResultUnsupported {
++			return false
++		}
 +	}
-+	return micros
++	return true
 +}
 +
-+func currentUnixTimestampBounds() unixTimestampBounds {
-+	return unixTimestampBounds{
-+		lower: types.MicroSecsPerSec,
-+		upper: maxUnixTimestampInt*types.MicroSecsPerSec + types.MicroSecsPerSec - 1,
-+	}
-+}
-+
-+// UnixTimestampLiteralStableAcrossTimeZones reports whether the old and new
-+// string overloads agree for this constant under every supported session
-+// timezone. A two-day margin covers fixed offsets and named-zone transitions;
-+// values near either changed range boundary remain version-sensitive.
-+func UnixTimestampLiteralStableAcrossTimeZones(value string) bool {
-+	timestamp, invalid := parseTimestampForUnix(time.UTC, value)
-+	if invalid {
++// Pull-up can evaluate a whole group before the outer row asks for it.
++// Check the expressions feeding and consuming the aggregate as well as the
++// operation itself. A total MIN, for example, does not make ABS(MIN(x)) total.
++func (builder *QueryBuilder) aggregateEvaluationIsTotal(n *plan.Node) bool {
++	if len(n.WinSpecList) != 0 {
 +		return false
 +	}
-+	if timestamp == types.ZeroTimestamp {
++	valueTotal := func(expr *plan.Expr) bool {
++		return builder.existentialValueIsTotal(expr, nil) || localCTEWidenedAbsIsTotal(expr)
++	}
++	for _, list := range [][]*plan.Expr{n.ProjectList, n.GroupBy} {
++		for _, expr := range list {
++			if !valueTotal(expr) {
++				return false
++			}
++		}
++	}
++	for _, list := range [][]*plan.Expr{n.FilterList, n.OnList} {
++		for _, expr := range list {
++			if !builder.aggregatePredicateIsTotal(correlationProofExpr(expr)) {
++				return false
++			}
++		}
++	}
++	for _, order := range n.OrderBy {
++		if !valueTotal(order.Expr) {
++			return false
++		}
++	}
++	for _, agg := range n.AggList {
++		fn := agg.GetF()
++		if fn == nil || fn.Func == nil ||
++			(!aggregateOperationIsTotal(fn.Func.Obj&function.DistinctMask, fn.Args) && !builder.groupedMeasureTotalSum(agg)) {
++			return false
++		}
++		for _, arg := range fn.Args {
++			if !valueTotal(arg) {
++				return false
++			}
++		}
++	}
++	return true
++}
++
++func (builder *QueryBuilder) aggregatePredicateIsTotal(expr *plan.Expr) bool {
++	// Null-safe equality has the same non-NULL operand domain as equality.
++	if fn := expr.GetF(); fn != nil && fn.Func != nil && fn.Func.ObjName == "<=>" {
++		return len(fn.Args) == 2 && fn.Args[0].Typ.Id == fn.Args[1].Typ.Id &&
++			isTruncationSafeComparison(function.EQUAL, fn.Args)
++	}
++	return builder.existentialPredicateIsTotal(expr, nil) || localCTEGuardedPredicateSafe(expr)
++}
++
++// prepareCorrelatedAggregate returns true when the original relation must
++// run in its invocation. Otherwise pull-up is safe, possibly after grouping
++// the matching input by outer row identity.
++func (builder *QueryBuilder) prepareCorrelatedAggregate(outerID int32, sub *plan.SubqueryRef, ctx *BindContext, guarded bool) bool {
++	inner := builder.ctxByNode[sub.NodeId]
++	scalar := sub.Typ == plan.SubqueryRef_SCALAR
++	if inner == nil || (scalar && !inner.scalarizedQuantifier) || (!scalar && sub.Child == nil) {
 +		return false
 +	}
-+	bounds := currentUnixTimestampBounds()
-+	micro := bounds.microsecondsOrZero(timestamp)
-+	const margin = 48 * 60 * 60 * types.MicroSecsPerSec
-+	return micro >= bounds.lower+margin && micro <= bounds.upper-margin
-+}
 +
-+func legacyUnixTimestampBounds() unixTimestampBounds {
-+	return unixTimestampBounds{lower: 0, upper: math.MaxInt64}
-+}
-+
- func builtInUnixTimestamp(parameters []*vector.Vector, result vector.FunctionResultWrapper, proc *process.Process, length int) error {
-+	return executeUnixTimestamp(parameters, result, proc, length, currentUnixTimestampBounds())
-+}
-+
-+func builtInUnixTimestampLegacy(parameters []*vector.Vector, result vector.FunctionResultWrapper, proc *process.Process, length int) error {
-+	if len(parameters) != 0 && result.GetResultVector().GetType().Oid == types.T_int64 {
-+		return executeUnixTimestampReleasedInt64(parameters, result, length)
-+	}
-+	return executeUnixTimestamp(parameters, result, proc, length, legacyUnixTimestampBounds())
-+}
-+
-+// Saved integer TIMESTAMP overloads use the v4.2.9 NULL and second rounding
-+// behavior. In particular, Timestamp.Unix truncates a fractional negative
-+// second toward zero, while a whole negative second returns NULL.
-+func executeUnixTimestampReleasedInt64(parameters []*vector.Vector, result vector.FunctionResultWrapper, length int) error {
-+	return opUnaryFixedToFixedWithNullCheck(parameters, result, length, func(value types.Timestamp) (int64, bool) {
-+		seconds := value.Unix()
-+		return seconds, seconds < 0
-+	})
-+}
-+
-+func executeUnixTimestamp(parameters []*vector.Vector, result vector.FunctionResultWrapper, proc *process.Process, length int, bounds unixTimestampBounds) error {
- 	if len(parameters) == 0 {
- 		rs := vector.MustFunctionResult[int64](result)
- 		// The executor stores the query timestamp here, including the session
-@@ -3153,105 +3217,39 @@ func builtInUnixTimestamp(parameters []*vector.Vector, result vector.FunctionRes
- 		return nil
- 	}
- 
--	p1 := vector.GenerateFunctionFixedTypeParameter[types.Timestamp](parameters[0])
- 	if result.GetResultVector().GetType().Oid == types.T_decimal128 {
--		rs := vector.MustFunctionResult[types.Decimal128](result)
--		var zero types.Decimal128
--		for i := uint64(0); i < uint64(length); i++ {
--			v1, null1 := p1.GetValue(i)
--			unixMicro := int64(v1) - int64(types.UnixToTimestamp(0))
--			if null1 {
--				if err := rs.Append(zero, true); err != nil {
--					return err
--				}
--			} else if v1 == types.ZeroTimestamp {
--				if err := rs.Append(zero, true); err != nil {
--					return err
--				}
--			} else if unixMicro < 0 {
--				if err := rs.Append(zero, false); err != nil {
--					return err
--				}
--			} else {
--				val := types.Decimal128{B0_63: uint64(unixMicro), B64_127: 0}
--				if err := rs.Append(val, false); err != nil {
--					return err
--				}
--			}
--		}
--		return nil
--	}
--
--	rs := vector.MustFunctionResult[int64](result)
--	for i := uint64(0); i < uint64(length); i++ {
--		v1, null1 := p1.GetValue(i)
--		val := v1.Unix()
--		if null1 {
--			if err := rs.Append(0, true); err != nil {
--				return err
--			}
--		} else if v1 == types.ZeroTimestamp {
--			if err := rs.Append(0, true); err != nil {
--				return err
--			}
--		} else if val < 0 {
--			if err := rs.Append(0, false); err != nil {
--				return err
--			}
--		} else {
--			if err := rs.Append(val, false); err != nil {
--				return err
--			}
--		}
-+		return opUnaryFixedToFixedWithNullCheck(parameters, result, length, func(value types.Timestamp) (types.Decimal128, bool) {
-+			micros := bounds.microsecondsOrZero(value)
-+			return types.Decimal128{B0_63: uint6
-```
-
-**File**: `pkg/sql/plan/function/func_cast_zero_temporal_test.go` (modified, +191/-63)
-```diff
-@@ -619,62 +619,6 @@ func runStringTemporalCast(
- 	return out
- }
- 
--func TestUnixTimestampZeroValueReturnsNull(t *testing.T) {
--	proc := testutil.NewProcess(t)
--	proc.GetSessionInfo().TimeZone = time.UTC
--	varcharInput := []FunctionTestInput{
--		NewFunctionTestInput(types.T_varchar.ToType(), []string{"0000-00-00 00:00:00"}, nil),
--	}
--
--	for _, tc := range []struct {
--		name   string
--		inputs []FunctionTestInput
--		expect FunctionTestResult
--		fn     executeLogicOfOverload
--	}{
--		{
--			name: "typed timestamp",
--			inputs: []FunctionTestInput{
--				NewFunctionTestInput(types.T_timestamp.ToType(), []types.Timestamp{types.ZeroTimestamp}, nil),
--			},
--			expect: NewFunctionTestResult(types.T_int64.ToType(), false, []int64{0}, []bool{true}),
--			fn:     builtInUnixTimestamp,
--		},
--		{
--			name: "typed timestamp decimal",
--			inputs: []FunctionTestInput{
--				NewFunctionTestInput(types.T_timestamp.ToTypeWithScale(6), []types.Timestamp{types.ZeroTimestamp}, nil),
--			},
--			expect: NewFunctionTestResult(types.New(types.T_decimal128, 38, 6), false, []types.Decimal128{{}}, []bool{true}),
--			fn:     builtInUnixTimestamp,
--		},
--		{
--			name:   "varchar int64",
--			inputs: varcharInput,
--			expect: NewFunctionTestResult(types.T_int64.ToType(), false, []int64{0}, []bool{true}),
--			fn:     builtInUnixTimestampVarcharToInt64,
--		},
--		{
--			name:   "varchar float64",
--			inputs: varcharInput,
--			expect: NewFunctionTestResult(types.T_float64.ToType(), false, []float64{0}, []bool{true}),
--			fn:     builtInUnixTimestampVarcharToFloat64,
--		},
--		{
--			name:   "varchar decimal128",
--			inputs: varcharInput,
--			expect: NewFunctionTestResult(types.New(types.T_decimal128, 38, 6), false, []types.Decimal128{{}}, []bool{true}),
--			fn:     builtInUnixTimestampVarcharToDecimal128,
--		},
--	} {
--		t.Run(tc.name, func(t *testing.T) {
--			fcTC := NewFunctionTestCase(proc, tc.inputs, tc.expect, tc.fn)
--			succeed, info := fcTC.RunAndFree()
--			require.True(t, succeed, info)
--		})
--	}
--}
--
- func TestUnixTimestampInvalidPreEpochAndNull(t *testing.T) {
- 	proc := testutil.NewProcess(t)
- 	proc.GetSessionInfo().TimeZone = time.UTC
-@@ -702,6 +646,21 @@ func TestUnixTimestampInvalidPreEpochAndNull(t *testing.T) {
- 		expect FunctionTestResult
- 		fn     executeLogicOfOverload
- 	}{
-+		{
-+			name: "constant zero date",
-+			inputs: []FunctionTestInput{NewFunctionTestConstInput(types.T_timestamp.ToType(),
-+				[]types.Timestamp{types.ZeroTimestamp, types.ZeroTimestamp}, nil)},
-+			expect: NewFunctionTestResult(types.T_int64.ToType(), false, []int64{0, 0}, []bool{true, true}),
-+			fn:     builtInUnixTimestamp,
-+		},
-+		{
-+			name: "constant fractional timestamp",
-+			inputs: []FunctionTestInput{NewFunctionTestConstInput(types.T_timestamp.ToTypeWithScale(6),
-+				[]types.Timestamp{postEpoch, postEpoch}, nil)},
-+			expect: NewFunctionTestResult(types.New(types.T_decimal128, 38, 6), false,
-+				[]types.Decimal128{mustDecimal128(t, "1.500000", 38, 6), mustDecimal128(t, "1.500000", 38, 6)}, nil),
-+			fn: builtInUnixTimestamp,
-+		},
- 		{
- 			name: "typed integer",
- 			inputs: []FunctionTestInput{NewFunctionTestInput(types.T_timestamp.ToType(),
-@@ -728,13 +687,6 @@ func TestUnixTimestampInvalidPreEpochAndNull(t *testing.T) {
- 				[]int64{0, 0, 0, 0, 0, 1, 0}, []bool{false, false, true, false, false, false, true}),
- 			fn: builtInUnixTimestampVarcharToInt64,
- 		},
--		{
--			name:   "string float",
--			inputs: []FunctionTestInput{NewFunctionTestInput(types.T_varchar.ToType(), stringValues, stringNulls)},
--			expect: NewFunctionTestResult(types.T_float64.ToType(), false,
--				[]float64{0, 0, 0, 0, 0, 1.5, 0}, []bool{false, false, true, false, false, false, true}),
--			fn: builtInUnixTimestampVarcharToFloat64,
--		},
- 		{
- 			name:   "string decimal",
- 			inputs: []FunctionTestInput{NewFunctionTestInput(types.T_varchar.ToType(), stringValues, stringNulls)},
-@@ -765,6 +717,182 @@ func TestUnixTimestampPreEpochWholeSecondIsNonNullZero(t *testing.T) {
- 	require.True(t, ok, info)
- }
- 
-+func TestUnixTimestampArgumentBounds(t *testing.T) {
-+	proc := testutil.NewProcess(t)
-+	proc.GetSessionInfo().TimeZone = time.UTC
-+	values := []string{
-+		"1970-01-01 00:00:00.000000",
-+		"1970-01-01 00:00:00.000001",
-+		"1970-01-01 00:00:00.999999",
-+		"1970-01-01 00:00:01.000000",
-+		"3001-01-18 23:59:59.999998",
-+		"3001-01-18 23:59:59.999999",
-+		"3001-01-19 00:00:00.000000",
-+		"9999-12-31 23:59:59.000000",
-+	}
-+	stamps := make([]types.Timestamp, len(values))
-+	datetimes := make([]types.Datetime, len(values))
-+	for i, value := range values {
-+		var err error
-+		stamps[i], err = types.ParseTimestamp(time.UTC, value, 6)
-+		require.NoError(t, err)
-+		datetimes[i], err = types.ParseDatetime(value, 6)
-+		require.NoError(t, err)
-+	}
-+	intValues := []int64{0, 0, 0, 1, 32536771199, 32536771199, 0, 0}
-+	decimalValues := []types.Decimal128{
-+		{}, {}, {}, mustDecimal128(t, "1.000000", 38, 6),
-+		mustDecimal128(t, "32536771199.999998", 38, 6),
-+		mustDecimal128(t, "32536771199.999999
-```
-
-**File**: `pkg/sql/plan/function/function.go` (modified, +14/-2)
-```diff
-@@ -716,8 +716,15 @@ func getFunctionByName(
- 	} else if LegacyDecimalIntermediatePrecision(ctx) {
- 		check = legacyDecimalPrecisionCheck(r.fid, args, check)
- 	}
--	if r.fid == UNIX_TIMESTAMP && LegacyUnixTimestampDatetime(ctx) {
--		check = fixedTypeMatch(f.Overloads[:4], args)
-+	var unixBinding UnixTimestampBinding
-+	if r.fid == UNIX_TIMESTAMP {
-+		unixBinding = UnixTimestampBindingFromContext(ctx)
-+		switch unixBinding {
-+		case UnixTimestampV42, UnixTimestampBeforeDatetime:
-+			check = fixedTypeMatch(f.Overloads[:4], args)
-+		case UnixTimestampBeforeBounds:
-+			check = legacyUnixTimestampTypeMatch(f.Overloads, args)
++	// Follow only the child edges used by pullupCorrelatedPredicates. A
++	// predicate above an independent aggregate does not cross that aggregate.
++	var crossed *plan.Node
++	var split, hasAggregate, correlatedAbove bool
++	total := true
++	var visit func(int32, *plan.Node, bool) bool
++	visit = func(id int32, agg *plan.Node, paginated bool) bool {
++		n := builder.qry.Nodes[id]
++		paginated = paginated || n.Limit != nil || n.Offset != nil
++		input := agg != nil
++		if n.NodeType == plan.Node_AGG {
++			agg = n
++			hasAggregate = true
 +		}
- 	}
- 	if r.fid == POW {
- 		if LegacyPowerForTableDump(ctx) {
-@@ -800,6 +807,11 @@ func getFunctionByName(
- 		if releasedRandomBytes {
- 			r.retType.Charset = types.CharsetLegacy
- 		}
-+		// v4.2 returned whole seconds even for TIMESTAMP(6). A later
-+		// registry reused overload 1 with a scale-dependent result.
-+		if unixBinding == UnixTimestampV42 && r.overloadId == 1 {
-+			r.retType = types.T_int64.ToType()
++		if n.NodeType == plan.Node_FILTER {
++			for _, pred := range n.FilterList {
++				if !hasCorrCol(pred) {
++					continue
++				}
++				if agg == nil {
++					correlatedAbove = true
++					continue
++				}
++				if crossed != nil && crossed != agg {
++					return true
++				}
++				crossed = agg
++				if !collectCorrelatedPaginationPartitionKeys(pred, nil) &&
++					(paginated || !predicateUsesGroupKeys(pred, agg.GroupBy)) {
++					split = true
++				}
++			}
 +		}
- 		if LegacyDecimalIntermediatePrecision(ctx) {
- 			r.applyLegacyDecimalArithmeticReturnType(args)
- 		}
-```
-
-**File**: `pkg/sql/plan/function/function_test.go` (modified, +3/-3)
-```diff
-@@ -840,18 +840,18 @@ func TestUnixTimestampDatetimeOverloadDoesNotAdmitTime(t *testing.T) {
- 
- 	current, err := GetFunctionByName(ctx, "unix_timestamp", []types.Type{types.T_datetime.ToTypeWithScale(6)})
- 	require.NoError(t, err)
--	require.Equal(t, int32(4), current.overloadId)
-+	require.Equal(t, int32(8), current.overloadId)
- 	require.False(t, current.needCast)
- 
--	legacy, err := GetFunctionByName(WithLegacyUnixTimestampDatetime(ctx), "unix_timestamp", []types.Type{types.T_datetime.ToTypeWithScale(6)})
-+	legacy, err := GetFunctionByName(WithUnixTimestampBinding(ctx, UnixTimestampBeforeDatetime), "unix_timestamp", []types.Type{types.T_datetime.ToTypeWithScale(6)})
- 	require.NoError(t, err)
- 	require.Equal(t, int32(1), legacy.overloadId)
- 	require.True(t, legacy.needCast)
- 	require.Equal(t, types.T_timestamp, legacy.targetTypes[0].Oid)
- 
- 	// The verifier's legacy context must not alter ordinary overload families.
- 	for _, input := range []types.T{types.T_timestamp, types.T_varchar} {
--		_, err := GetFunctionByName(WithLegacyUnixTimestampDatetime(ctx), "unix_timestamp", []types.Type{input.ToType()})
-+		_, err := GetFunctionByName(WithUnixTimestampBinding(ctx, UnixTimestampBeforeDatetime), "unix_timestamp", []types.Type{input.ToType()})
- 		require.NoError(t, err)
- 	}
- }
++		for _, child := range n.Children {
++			if visit(child, agg, paginated) {
++				return true
++			}
++		}
++		if (crossed == nil && !correlatedAbove) || !hasAggregate {
++			return false
++		}
++		// Only the scalar result is restored after the join. Extra
++		// projections such as ORDER BY keys still run inside.
++		if scalar && id == sub.NodeId && n.NodeType == plan.Node_PROJECT && len(n.ProjectList) == 1 {
++			return false
++		}
++		// Filters below the aggregate can be pushed below a domain join.
++		// Restricting group keys cannot protect a throwing input filter.
++		if input {
++			// A second aggregate is independent only if no predicate
++			// was pulled through it on the way to the enclosing group.
++			return n == crossed || !builder.aggregateEvaluationIsTotal(n)
++		}
++		total = total && builder.aggregateEvaluationIsTotal(n)
++		return false
++	}
++	if visit(sub.NodeId, nil, false) {
++		return true
++	}
++	if !hasAggregate || (crossed == nil && !correlatedAbove) {
++		return false
++	}
++	// MARK evaluates the bound comparison, including implicit casts.
 ```
 
 ---
 
-### Incident Patch 3: `70b78cb3` (2026-12-12)
-**Commit Message**: fix(sql): preserve DATE integer casts in temporal CASE and IF (#34461)
+### Incident Patch 2: `a4c19d9e` (2026-12-13)
+**Commit Message**: fix(plan): handle cyclic foreign key cascades in REPLACE (#34510)
 
 ## What type of PR is this?
 
@@ -3386,157 +2943,1228 @@ still require
 
 ## Which issue(s) this PR fixes:
 
-issue #34403
+issue #33667
 
 ## What this PR does / why we need it:
 
-Apply the selected branch's temporal-to-integer conversion when casting
-mixed DATE/DATETIME CASE and IF expressions to SIGNED or UNSIGNED. A
-DATE branch now produces `20240229` where the implicit DATETIME
-alignment previously produced `20240229000000`. A DATETIME branch keeps
-its existing fractional-second carry behavior.
+Fix single-row `REPLACE` on a cross-table cyclic `ON DELETE CASCADE`
+graph. The previous planner could fail with `invalid set operation input
+schema before remap`.
 
-Explicit DATETIME casts, ordinary selector output and its DATETIME
-metadata, and casts of derived-column values retain their existing
-semantics.
+- Traverse the cascade to completion and deduplicate deletions by table
+and row ID. Keep the replacement row separate from the recursive delete
+set.
+- Reject a replacement whose foreign key would lose its last matching
+parent. A surviving parent with the same referenced key prefix still
+satisfies the constraint.
+- Drain the current recursive feedback round when a lock retry requires
+it so the statement can return the retry error without stranding the
+pipeline.
 
-QA required: yes. This changes user-visible SQL results. Verify the
-reported two-row CASE query and the related IF, explicit-widening, and
-projected-value cases on the target QA build.
+Reject multiple logical input rows before cyclic foreign-key actions,
+including prepared input and `REPLACE SELECT`. Maintain FULLTEXT,
+IVF_FLAT, and MASTER indexes when the cascade deletes another row of the
+target table.
 
-Validation at `ecbbc9d71784e32c855ad034f7c17ff23d1da10c` on linux/amd64:
+The fix covers cycles made entirely of `
 
-- Counterfactual on base `8f79f6b214adfc718f3ba3c5cfe806fa64ff300c`:
-reversing only the planner fix with the final regression fixture
-produced two expected fai
-
-**File**: `pkg/sql/plan/temporal_integer_cast.go` (modified, +28/-10)
+**File**: `pkg/sql/colexec/lockop/lock_op.go` (modified, +6/-0)
 ```diff
-@@ -69,6 +69,31 @@ func isTemporalIntegerPolicyCast(expr *Expr) bool {
- 	return id == function.CAST && overload == function.TemporalCastIntegerOverload
- }
- 
-+func unwrapTemporalIntegerWidening(expr *Expr, selectorArm bool) *Expr {
-+	for temporalIntegerSource(expr) {
-+		cast := expr.GetF()
-+		if cast == nil || cast.Func == nil || cast.Func.ObjName != "cast" ||
-+			len(cast.Args) != 2 || cast.GetSyntaxExplicitCast() {
-+			break
-+		}
-+		if _, overload := function.DecodeOverloadID(cast.Func.Obj); overload != 0 {
-+			break
-+		}
-+		source := cast.Args[0]
-+		// CASE/IF temporarily align DATE arms to the common DATETIME type.
-+		// The integer consumer of the selector still uses that arm's DATE policy.
-+		if selectorArm && types.T(source.Typ.Id) == types.T_date && types.T(expr.Typ.Id) == types.T_datetime {
-+			return source
-+		}
-+		// Same-type precision widening preserves the underlying policy.
-+		if source.Typ.Id != expr.Typ.Id || source.Typ.Scale > expr.Typ.Scale {
-+			break
-+		}
-+		expr = source
-+	}
-+	return expr
-+}
-+
- // Lower integer evaluation at its value owner, before selection and subquery
- // materialization erase the distinction between storage values and expressions.
- // A selector forwards one branch's policy; a common-value producer owns its own
-@@ -77,6 +102,7 @@ func appendTemporalIntegerCast(ctx context.Context, expr *Expr, target Type, bin
- 	if (types.T(target.Id) != types.T_int64 && types.T(target.Id) != types.T_uint64) || !temporalIntegerSource(expr) {
- 		return appendCastBeforeExprWithOverload(ctx, expr, target, 1)
- 	}
-+	expr = unwrapTemporalIntegerWidening(expr, false)
- 	if node, subCtx, program := temporalIntegerScalarOutput(expr, binder); node != nil {
- 		if len(node.ProjectList) > 0 && subCtx != nil && len(subCtx.results) > 0 {
- 			// A final result projection above DISTINCT/SORT is a different owner
-@@ -115,22 +141,14 @@ func appendTemporalIntegerCast(ctx context.Context, expr *Expr, target Type, bin
- 	fn := expr.GetF()
- 	if fn != nil && fn.Func != nil {
- 		name := fn.Func.ObjName
--		if name == "cast" && len(fn.Args) == 2 && !isExplicitPreparedCast(expr) {
--			_, id := function.DecodeOverloadID(fn.Func.Obj)
--			source := fn.Args[0]
--			// Representation-only widening inserted by the conditional resolver does
--			// not own a new integer policy. Do not strip narrowing or zone conversions.
--			if id == 0 && source.Typ.Id == expr.Typ.Id && source.Typ.Scale <= expr.Typ.Scale {
--				return appendTemporalIntegerCast(ctx, source, target, binder)
--			}
--		}
- 		if isExplicitPreparedCast(expr) || name == "coalesce" || name == "least" || name == "greatest" || expr.GetPreparedNumeric().GetIfnullCommonValue() {
- 			return appendCastBeforeExprWithOverload(ctx, expr, target, function.TemporalCastIntegerOverload)
+@@ -314,6 +314,12 @@ func callNonBlocking(
+ 			}
+ 			return result, lockOp.ctr.retryError
  		}
- 		if name == "case" || name == "if" || name == "iff" {
- 			args := append([]*Expr(nil), fn.Args...)
- 			for _, i := range controlFlowValueIndexes(name, len(args)) {
--				converted, err := appendTemporalIntegerCast(ctx, args[i], target, binder)
-+				source := unwrapTemporalIntegerWidening(args[i], true)
-+				converted, err := appendTemporalIntegerCast(ctx, source, target, binder)
- 				if err != nil {
- 					return nil, err
++		// A feedback round marker bypasses row locking.
++		// If a retry is pending, a read past it would wait on this same round.
++		if result.Batch.Last() {
++			return result, lockOp.ctr.retryError
++		}
++
+ 		if !result.Batch.IsEmpty() {
+ 			lockOp.ctr.lockCount += int64(result.Batch.RowCount())
+ 			if err := performLock(result.Batch, proc, lockOp, analyzer, -1); err != nil {
+```
+
+**File**: `pkg/sql/colexec/lockop/lock_op_retry_test.go` (modified, +11/-1)
+```diff
+@@ -56,11 +56,13 @@ func TestLockOpRetryBeforeOutput(t *testing.T) {
+ 		retry      bool
+ 		definition bool
+ 		childError error
++		feedback   bool
+ 		cancel     bool
+ 	}{
+ 		{name: "streaming without conflict", limit: 1},
+ 		{name: "retry without limit", retry: true},
+ 		{name: "retry with limit", limit: 1, retry: true},
++		{name: "retry at feedback round boundary", retry: true, feedback: true},
+ 		{name: "definition change overrides row retry", limit: 1, retry: true, definition: true},
+ 		{name: "child error while draining", limit: 1, retry: true, childError: assert.AnError},
+ 		{name: "cancellation while draining", limit: 1, retry: true, cancel: true},
+@@ -83,6 +85,14 @@ func TestLockOpRetryBeforeOutput(t *testing.T) {
+ 						batches = append(batches, batch.EmptyBatch)
+ 					}
+ 				}
++				if tc.feedback {
++					marker := batch.NewWithSize(1)
++					marker.Vecs[0] = testutil.MakeVarcharVector([]string{"round marker"}, nil, proc.Mp())
++					marker.SetRowCount(1)
++					marker.SetLast()
++					defer marker.Clean(proc.Mp())
++					batches = append(batches, marker)
++				}
+ 				pulled, ended := 0, false
+ 				child := &lockRetryErrorChild{MockOperator: colexec.NewMockOperator().WithBatchs(batches).
+ 					WithBatchCallback(func(index int) {
+@@ -163,7 +173,7 @@ func TestLockOpRetryBeforeOutput(t *testing.T) {
+ 					require.Equal(t, 1, locks)
+ 					lockedKeys = lockedKeys[:1]
+ 				} else {
+-					require.True(t, ended)
++					require.Equal(t, !tc.feedback, ended)
+ 					require.Equal(t, len(batches), pulled, "finish locking the input before retrying")
+ 					require.Equal(t, 2, locks)
  				}
 ```
 
-**File**: `test/distributed/cases/dtype/temporal_integer_cast.result` (modified, +20/-0)
+**File**: `pkg/sql/plan/bind_insert.go` (modified, +11/-4)
 ```diff
-@@ -294,6 +294,26 @@ execute temporal_alias_order;
- 2  ¦  2024-02-29 23:59:59.500000000
- deallocate prepare temporal_alias_order;
- drop table temporal_text_values;
-+create table mixed_temporal_values(id int primary key, d date, dt6 datetime(6));
-+insert into mixed_temporal_values values (1,'2024-02-29','2024-02-29 23:59:59.500000'), (2,'2024-01-31','2024-01-31 23:59:59.500000');
-+select id, cast(case when id=1 then d else dt6 end as signed) as outer_cast, case when id=1 then cast(d as signed) else cast(dt6 as signed) end as branch_cast from mixed_temporal_values order by id;
-+➤ id[4,32,0]  ¦  outer_cast[-5,64,0]  ¦  branch_cast[-5,64,0]  𝄀
-+1  ¦  20240229  ¦  20240229  𝄀
-+2  ¦  20240201000000  ¦  20240201000000
-+select cast(case when id=1 then cast(d as datetime(6)) else dt6 end as signed) as widened, case when id=1 then d else dt6 end as raw_case from mixed_temporal_values where id=1;
-+➤ widened[-5,64,0]  ¦  raw_case[93,26,0]  𝄀
-+20240229000000  ¦  2024-02-29 00:00:00
-+select id, cast(if(id=2,dt6,d) as unsigned) as mixed_if, cast(case when id=1 then d when id=0 then cast(cast(9223372036854775807 + cast(id as signed) as char) as datetime(6)) end as unsigned) as guarded_case from mixed_temporal_values order by id;
-+➤ id[4,32,0]  ¦  mixed_if[-5,64,0]  ¦  guarded_case[-5,64,0]  𝄀
-+1  ¦  20240229  ¦  20240229  𝄀
-+2  ¦  20240201000000  ¦  null
-+select cast(raw_case as char) as raw_case, cast(raw_case as signed) as projected_cast from (select case when id=1 then d else dt6 end as raw_case from mixed_temporal_values where id=1) as q;
-+➤ raw_case[12,65535,0]  ¦  projected_cast[-5,64,0]  𝄀
-+2024-02-29 00:00:00.000000  ¦  20240229000000
-+create table mixed_temporal_output as select case when id=1 then d else dt6 end as raw_case from mixed_temporal_values;
-+select column_type, datetime_precision from information_schema.columns where table_schema=database() and table_name='mixed_temporal_output';
-+➤ column_type[12,65535,0]  ¦  datetime_precision[-5,64,0]  𝄀
-+datetime(6)  ¦  6
- drop database temporal_integer_cast;
- set time_zone = @temporal_integer_saved_zone;
- set session sql_mode = @temporal_integer_saved_mode;
+@@ -155,7 +155,7 @@ func (builder *QueryBuilder) bindInsert(stmt *tree.Insert, bindCtx *BindContext)
+ 
+ 	irregularIndexes := getIrregularIndexes(tableDef)
+ 
+-	lastNodeID, colName2Idx, skipUniqueIdx, autoIncrementGeneratedColumn, err := builder.initInsertReplaceStmt(bindCtx, rowsForBinding, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], false, false)
++	lastNodeID, colName2Idx, skipUniqueIdx, autoIncrementGeneratedColumn, err := builder.initInsertReplaceStmt(bindCtx, rowsForBinding, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], false, false, false)
+ 	if err != nil {
+ 		return 0, err
+ 	}
+@@ -5676,7 +5676,7 @@ func (builder *QueryBuilder) stripGeneratedDefaultCols(astCols tree.IdentifierLi
+ 	return newCols, &newRowsAST, nil
+ }
+ 
+-func (builder *QueryBuilder) initInsertReplaceStmt(bindCtx *BindContext, astRows *tree.Select, astCols tree.IdentifierList, objRef *plan.ObjectRef, tableDef *plan.TableDef, isReplace bool, colRefAsDefault bool) (int32, map[string]int32, []bool, int32, error) {
++func (builder *QueryBuilder) initInsertReplaceStmt(bindCtx *BindContext, astRows *tree.Select, astCols tree.IdentifierList, objRef *plan.ObjectRef, tableDef *plan.TableDef, isReplace, colRefAsDefault, cyclicReplace bool) (int32, map[string]int32, []bool, int32, error) {
+ 	var (
+ 		lastNodeID int32
+ 		err        error
+@@ -5819,7 +5819,7 @@ func (builder *QueryBuilder) initInsertReplaceStmt(bindCtx *BindContext, astRows
+ 	}
+ 
+ 	_, typedValues := rowsForInsert.Select.(*tree.ValuesClause)
+-	return builder.appendInsertReplaceSourceCasts(bindCtx, lastNodeID, insertColumns, objRef, tableDef, isReplace, typedValues)
++	return builder.appendInsertReplaceSourceCasts(bindCtx, lastNodeID, insertColumns, objRef, tableDef, isReplace, typedValues, cyclicReplace)
+ }
+ 
+ // insertDecimalRadixAssignment uses the visible SELECT field rather than
+@@ -5888,7 +5888,7 @@ func (builder *QueryBuilder) castInsertSourceColumn(projExpr, sourceExpr *plan.E
+ // pre-insert nodes (defaults, auto-increment, composite keys, ...) plus the
+ // per-table dedup/write nodes. It is shared by single-table INSERT/REPLACE and
+ // by every target of a multi-table INSERT.
+-func (builder *QueryBuilder) appendInsertReplaceSourceCasts(bindCtx *BindContext, lastNodeID int32, insertColumns []string, objRef *plan.ObjectRef, tableDef *plan.TableDef, isReplace, typedValues bool) (int32, map[string]int32, []bool, int32, error) {
++func (builder *QueryBuilder) appendInsertReplaceSourceCasts(bindCtx *BindContext, lastNodeID int32, insertColumns []string, objRef *plan.ObjectRef, tableDef *plan.TableDef, isReplace, typedValues, cyclicReplace bool) (int32, map[string]int32, []bool, int32, error) {
+ 	var err error
+ 	lastNode := builder.qry.Nodes[lastNodeID]
+ 	if len(insertColumns) != len(lastNode.ProjectList) {
+@@ -5927,6 +5927,13 @@ func (builder *QueryBuilder) appendInsertReplaceSourceCasts(bindCtx *BindContext
+ 		insertColToExpr[column] = projExpr
+ 	}
+ 
++	if cyclicReplace {
++		lastNodeID, err = builder.guardCyclicReplaceSource(bindCtx, lastNodeID)
++		if err != nil {
++			return 0, nil, nil, -1, err
++		}
++	}
++
+ 	if isReplace {
+ 		lastNodeID, colName2Idx, skipUniqueIdx, err := builder.appendNodesForReplaceStmt(bindCtx, lastNodeID, tableDef, objRef, insertColToExpr)
+ 		return lastNodeID, colName2Idx, skipUniqueIdx, -1, err
 ```
 
-**File**: `test/distributed/cases/dtype/temporal_integer_cast.sql` (modified, +9/-0)
+**File**: `pkg/sql/plan/bind_multi_insert.go` (modified, +1/-1)
 ```diff
-@@ -192,6 +192,15 @@ execute temporal_alias_order;
- deallocate prepare temporal_alias_order;
- drop table temporal_text_values;
+@@ -588,7 +588,7 @@ func (builder *QueryBuilder) bindMultiInsertGroup(
+ 			return err
+ 		}
+ 		lastNodeID, colName2Idx, skipUniqueIdx, autoIncrementGeneratedColumn, err = builder.appendInsertReplaceSourceCasts(
+-			tCtx, lastNodeID, branch.insertColumns, objRef, tableDef, false, false)
++			tCtx, lastNodeID, branch.insertColumns, objRef, tableDef, false, false, false)
+ 		if err != nil {
+ 			return err
+ 		}
+```
+
+**File**: `pkg/sql/plan/bind_replace.go` (modified, +12/-3)
+```diff
+@@ -72,13 +72,17 @@ func (builder *QueryBuilder) bindReplace(stmt *tree.Replace, bindCtx *BindContex
+ 	}
  
-+-- An integer consumer of mixed DATE/DATETIME selectors keeps the selected branch's policy.
-+create table mixed_temporal_values(id int primary key, d date, dt6 datetime(6));
-+insert into mixed_temporal_values values (1,'2024-02-29','2024-02-29 23:59:59.500000'), (2,'2024-01-31','2024-01-31 23:59:59.500000');
-+select id, cast(case when id=1 then d else dt6 end as signed) as outer_cast, case when id=1 then cast(d as signed) else cast(dt6 as signed) end as branch_cast from mixed_temporal_values order by id;
-+select cast(case when id=1 then cast(d as datetime(6)) else dt6 end as signed) as widened, case when id=1 then d else dt6 end as raw_case from mixed_temporal_values where id=1;
-+select id, cast(if(id=2,dt6,d) as unsigned) as mixed_if, cast(case when id=1 then d when id=0 then cast(cast(9223372036854775807 + cast(id as signed) as char) as datetime(6)) end as unsigned) as guarded_case from mixed_temporal_values order by id;
-+select cast(raw_case as char) as raw_case, cast(raw_case as signed) as projected_cast from (select case when id=1 then d else dt6 end as raw_case from mixed_temporal_values where id=1) as q;
-+create table mixed_temporal_output as select case when id=1 then d else dt6 end as raw_case from mixed_temporal_values;
-+select column_type, datetime_precision from information_schema.columns where table_schema=database() and table_name='mixed_temporal_output';
- drop database temporal_integer_cast;
- set time_zone = @temporal_integer_saved_zone;
- set session sql_mode = @temporal_integer_saved_mode;
+ 	irregularIndexes := getIrregularIndexes(tableDef)
++	cascade, err := builder.findCyclicReplaceCascade(bindCtx, dmlCtx.objRefs[0], tableDef)
++	if err != nil {
++		return 0, err
++	}
+ 
+-	lastNodeID, colName2Idx, skipUniqueIdx, _, err := builder.initInsertReplaceStmt(bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], true, stmt.IsSetFormat)
++	lastNodeID, colName2Idx, skipUniqueIdx, _, err := builder.initInsertReplaceStmt(bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], true, stmt.IsSetFormat, cascade != nil)
+ 	if err != nil {
+ 		return 0, err
+ 	}
+ 
+-	return builder.appendDedupAndMultiUpdateNodesForBindReplace(bindCtx, dmlCtx, lastNodeID, colName2Idx, skipUniqueIdx, irregularIndexes)
++	return builder.appendDedupAndMultiUpdateNodesForBindReplace(bindCtx, dmlCtx, lastNodeID, colName2Idx, skipUniqueIdx, irregularIndexes, cascade)
+ }
+ 
+ func (builder *QueryBuilder) appendReplaceConflictLookup(
+@@ -486,6 +490,7 @@ func (builder *QueryBuilder) appendDedupAndMultiUpdateNodesForBindReplace(
+ 	colName2Idx map[string]int32,
+ 	skipUniqueIdx []bool,
+ 	irregularIndexes []*plan.IndexDef,
++	cascade *replaceCascadeGraph,
+ ) (int32, error) {
+ 	objRef := dmlCtx.objRefs[0]
+ 	tableDef := dmlCtx.tableDefs[0]
+@@ -1352,7 +1357,11 @@ func (builder *QueryBuilder) appendDedupAndMultiUpdateNodesForBindReplace(
+ 		delCtx.sourceStep = actionStep
+ 		delCtx.rowIdPos = int(tableDef.Name2ColIndex[catalog.Row_ID])
+ 		delCtx.skipTargetDelete = true
+-		err := buildDeletePlans(builder.compCtx, builder, bindCtx, delCtx)
++		if cascade != nil {
++			err = builder.buildCyclicReplaceCascade(bindCtx, delCtx, actionTag, sharedStep, cascade)
++		} else {
++			err = buildDeletePlans(builder.compCtx, builder, bindCtx, delCtx)
++		}
+ 		putDmlPlanCtx(delCtx)
+ 		if err != nil {
+ 			return 0, err
+```
+
+**File**: `pkg/sql/plan/build_dml_util.go` (modified, +23/-18)
+```diff
+@@ -118,6 +118,7 @@ type dmlPlanCtx struct {
+ 	// whose base-table delete is owned by another operator (modern REPLACE).
+ 	// Recursive child actions still build their normal delete/update branches.
+ 	skipTargetDelete               bool
++	cascadeClosureResolved         bool
+ 	preserveUpdateSourceProjection bool
+ 	// fkSetNullColumns records columns that are unconditionally NULL in every
+ 	// row of this recursive FK update source. An index representation that
+@@ -999,7 +1000,7 @@ func buildDeletePlans(ctx CompilerContext, builder *QueryBuilder, bindCtx *BindC
+ 	// DELETE-driven updates lock their referenced keys during match discovery.
+ 	isUpdate := delCtx.updateColLength > 0
+ 	resolvedUpdate := isUpdate && builder.deleteFKActions != nil
+-	if delCtx.isFkRecursionCall && len(delCtx.tableDef.RefChildTbls) > 0 && !resolvedUpdate {
++	if delCtx.isFkRecursionCall && len(delCtx.tableDef.RefChildTbls) > 0 && !resolvedUpdate && !delCtx.cascadeClosureResolved {
+ 		lockedSourceID := appendDeleteSourceScan()
+ 		lockTag := delCtx.sourceTag
+ 		var err error
+@@ -1165,7 +1166,7 @@ func buildDeletePlans(ctx CompilerContext, builder *QueryBuilder, bindCtx *BindC
+ 	}
+ 
+ 	// if some table references to this table
+-	if enabled && len(delCtx.tableDef.RefChildTbls) > 0 {
++	if enabled && len(delCtx.tableDef.RefChildTbls) > 0 && !delCtx.cascadeClosureResolved {
+ 		nameTypMap := make(map[string]*plan.Type)
+ 		idNameMap := make(map[uint64]string)
+ 		nameIdxMap := make(map[string]int32)
+@@ -2628,22 +2629,8 @@ func appendSelfReferCascadeSource(
+ 	builder.preserveSinkProjection[recursiveSinkID] = struct{}{}
+ 	recursiveSourceStep := builder.appendStep(recursiveSinkID)
+ 
+-	cteScanID := builder.appendNode(&Node{
+-		NodeType: plan.Node_RECURSIVE_CTE,
+-		SourceStep: []int32{
+-			initialSourceStep,
+-			recursiveSourceStep,
+-		},
+-		ProjectList:            getProjectionByLastNodeWithTag(builder, initialSinkID, cteTag),
+-		BindingTags:            []int32{cteTag},
+-		RecursiveUnionDistinct: true,
+-	}, bindCtx)
+-	cteSourceStep := int32(len(builder.qry.Steps))
+-	builder.qry.Nodes[recursiveScanID].SourceStep[0] = cteSourceStep
+-	cteSinkID := appendSinkNodeWithTag(builder, bindCtx, cteScanID, cteTag)
+-	builder.qry.Nodes[cteSinkID].RecursiveSink = true
+-	builder.preserveSinkProjection[cteSinkID] = struct{}{}
+-	cteSourceStep = builder.appendStep(cteSinkID)
++	cteSourceStep := builder.finishTaggedCascadeClosure(bindCtx, cteTag,
++		[]int32{initialSourceStep, recursiveSourceStep}, []int32{recursiveScanID})
+ 
+ 	lastNodeID := builder.appendTaggedSinkScan(bindCtx, cteSourceStep, cteTag)
+ 	if builder.preserveScanProjection == nil {
+@@ -2665,6 +2652,24 @@ func appendSelfReferCascadeSource(
+ 	return lastNodeID, nil
+ }
+ 
++// finishTaggedCascadeClosure gives self and cross-table cascades the same
++// recursive UNION DISTINCT output and feedback wiring.
++func (builder *QueryBuilder) finishTaggedCascadeClosure(bindCtx *BindContext, tag int32, steps, feedback []int32) int32 {
++	anchor := builder.qry.Steps[steps[0]]
++	read := builder.appendNode(&Node{
++		NodeType: plan.Node_RECURSIVE_CTE, SourceStep: steps, RecursiveUnionDistinct: true,
++		ProjectList: getProjectionByLastNodeWithTag(builder, anchor, tag), BindingTags: []int32{tag},
++	}, bindCtx)
++	sink := appendSinkNodeWithTag(builder, bindCtx, read, tag)
++	builder.qry.Nodes[sink].RecursiveSink = true
++	builder.preserveSinkProjection[sink] = struct{}{}
++	source := builder.appendStep(sink)
++	for _, scan := range feedback {
++		builder.qry.Nodes[scan].SourceStep[0] = source
++	}
++	return source
++}
++
+ // appendSelfReferCascadeSourceLocal builds the legacy DELETE recursive branch
+ // after createQuery has already remapped the main query. Every expression uses
+ // execution-local input positions; no later global-tag remap is available.
+```
+
+**File**: `pkg/sql/plan/build_replace_cascade.go` (added, +373/-0)
+```diff
+@@ -0,0 +1,373 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package plan
++
++import (
++	"github.com/matrixorigin/matrixone/pkg/common/moerr"
++	"github.com/matrixorigin/matrixone/pkg/pb/plan"
++	"github.com/matrixorigin/matrixone/pkg/sql/internal/materialized"
++)
++
++type cascadeTable struct {
++	ref *ObjectRef
++	def *TableDef
++}
++
++type replaceCascadeGraph struct {
++	tables []cascadeTable
++	edges  map[uint64][]updateParentForeignKey
++}
++
++// Only cross-table cycles made entirely of CASCADE edges use snapshot closure.
++func (builder *QueryBuilder) findCyclicReplaceCascade(
++	bindCtx *BindContext, ref *ObjectRef, def *TableDef,
++) (*replaceCascadeGraph, error) {
++	if len(def.RefChildTbls) == 0 {
++		return nil, nil
++	}
++	if enabled, err := IsForeignKeyChecksEnabled(builder.compCtx); err != nil || !enabled {
++		return nil, err
++	}
++	tables := []cascadeTable{{ref, def}}
++	edges := make(map[uint64][]updateParentForeignKey)
++	active := make(map[uint64]bool)
++	var cycle, otherAction bool
++	var visit func(*TableDef) error
++	visit = func(table *TableDef) error {
++		active[table.TblId] = true
++		defer delete(active, table.TblId)
++		cols := make(map[uint64]struct{}, len(table.Cols))
++		for _, col := range table.Cols {
++			cols[col.ColId] = struct{}{}
++		}
++		children, err := builder.collectUpdateForeignKeyEdges(bindCtx, table, cols, false)
++		if err != nil {
++			return err
++		}
++		edges[table.TblId] = children
++		for _, edge := range children {
++			child := edge.childTableDef
++			if edge.fk.OnDelete != plan.ForeignKeyDef_CASCADE {
++				otherAction = true
++				continue
++			}
++			if active[child.TblId] && child.TblId != table.TblId {
++				cycle = true
++			}
++			if _, seen := edges[child.TblId]; !seen {
++				tables = append(tables, cascadeTable{edge.childObjRef, child})
++				if err := visit(child); err != nil {
++					return err
++				}
++			}
++		}
++		return nil
++	}
++	if err := visit(def); err != nil || !cycle || otherAction {
++		return nil, err
++	}
++	return &replaceCascadeGraph{tables: tables, edges: edges}, nil
++}
++
++func (builder *QueryBuilder) guardCyclicReplaceSource(bindCtx *BindContext, inputID int32) (int32, error) {
++	ctx := builder.GetContext()
++	count, err := BindFuncExprImplByPlanExpr(ctx, "count", []*Expr{makePlan2Int64ConstExprWithType(1)})
++	if err != nil {
++		return 0, err
++	}
++	tag := builder.genNewBindTag()
++	atMostOne, err := BindFuncExprImplByPlanExpr(ctx, "<=", []*Expr{
++		GetColExpr(count.Typ, tag, 0), makePlan2Int64ConstExprWithType(1),
++	})
++	if err != nil {
++		return 0, err
++	}
++	check, err := BindFuncExprImplByPlanExpr(ctx, "assert", []*Expr{
++		atMostOne,
++		makePlan2StringConstExprWithType("multi-row REPLACE on cyclic foreign key CASCADE"),
++		makePlan2StringConstExprWithType("unsupported_dml"),
++	})
++	if err != nil {
++		return 0, err
++	}
++
++	// Count at most two offered rows before defaults, auto-increment and
++	// conflict lookup. The whole partition must be read before any row passes.
++	// A separate LIMIT preserves pagination already bound on the source.
++	limited := builder.appendNode(&plan.Node{
++		NodeType: plan.Node_SORT, Children: []int32{inputID}, Limit: makePlan2Uint64ConstExprWithType(2),
++	}, bindCtx)
++	window := builder.appendNode(&plan.Node{
++		NodeType: plan.Node_WINDOW, Children: []int32{limited}, BindingTags: []int32{tag},
++		WinSpecList: []*Expr{{
++			Typ: count.Typ,
++			Expr: &plan.Expr_W{W: &plan.WindowSpec{
++				WindowFunc: count,
++				Name:       "count",
++				Frame: &plan.FrameClause{
++					Type:  plan.FrameClause_ROWS,
++					Start: &plan.FrameBound{Type: plan.FrameBound_PRECEDING, UnBounded: true},
++					End:   &plan.FrameBound{Type: plan.FrameBound_FOLLOWING, UnBounded: true},
++				},
++			}},
++		}},
++	}, bindCtx)
++	return builder.appendNode(&plan.Node{
++		NodeType: plan.Node_ASSERT, Children: []int32{window}, FilterList: []*Expr{check},
++	}, bindCtx), nil
++}
++
++// Discover (table ID, row ID) pairs before assigning one delete writer per table.
++func (builder *QueryBuilder) buildCyclicReplaceCascade(
++	bindCtx *BindContext, root *dmlPlanCtx, rootTag, replaceStep int32, graph *replaceCascadeGraph,
++) error {
++	tables, edges := graph.tables, graph.edges
++
++	// These streams feed both discovery and the writes that depend on it.
++	builder.qry.Nodes[builder.qry.Steps[root.sourceStep]].ExtraOptions = materialized.CTESinkOption
++	builder.qry.Nodes[builder.qry.Steps[replaceStep]].ExtraOptions = materialized.CTESinkOption
++	cteTag :=
+```
+
+**File**: `pkg/sql/plan/index_table_dml_test.go` (modified, +13/-13)
+```diff
+@@ -150,7 +150,7 @@ func TestAppendDedupAndMultiUpdateNodesForBindInsert_CompositeUniqueLockKeyMater
+ 	dmlCtx.tableDefs = []*planpb.TableDef{tableDef}
+ 
+ 	lastNodeID, colName2Idx, skipUniqueIdx, _, err := builder.initInsertReplaceStmt(
+-		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], false, false,
++		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], false, false, false,
+ 	)
+ 	require.NoError(t, err)
+ 
+@@ -190,7 +190,7 @@ func TestAppendDedupAndMultiUpdateNodesForBindInsert_SingleUniqueMissingCol(t *t
+ 	dmlCtx.tableDefs = []*planpb.TableDef{tableDef}
+ 
+ 	lastNodeID, colName2Idx, skipUniqueIdx, _, err := builder.initInsertReplaceStmt(
+-		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], false, false,
++		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], false, false, false,
+ 	)
+ 	require.NoError(t, err)
+ 
+@@ -223,7 +223,7 @@ func TestAppendDedupAndMultiUpdateNodesForBindInsert_CompositeUniqueMissingPartI
+ 	dmlCtx.tableDefs = []*planpb.TableDef{tableDef}
+ 
+ 	lastNodeID, colName2Idx, skipUniqueIdx, _, err := builder.initInsertReplaceStmt(
+-		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], false, false,
++		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], false, false, false,
+ 	)
+ 	require.NoError(t, err)
+ 
+@@ -264,7 +264,7 @@ func TestAppendDedupAndMultiUpdateNodesForBindInsert_CompositeUniqueMissingPartI
+ 	dmlCtx.tableDefs = []*planpb.TableDef{tableDef}
+ 
+ 	lastNodeID, colName2Idx, skipUniqueIdx, _, err := builder.initInsertReplaceStmt(
+-		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], false, false,
++		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], false, false, false,
+ 	)
+ 	require.NoError(t, err)
+ 
+@@ -303,7 +303,7 @@ func TestAppendDedupAndMultiUpdateNodesForBindInsert_SecondaryIndexMissingPart(t
+ 	dmlCtx.tableDefs = []*planpb.TableDef{tableDef}
+ 
+ 	lastNodeID, colName2Idx, skipUniqueIdx, _, err := builder.initInsertReplaceStmt(
+-		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], false, false,
++		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], false, false, false,
+ 	)
+ 	require.NoError(t, err)
+ 
+@@ -475,12 +475,12 @@ func TestBindReplaceWithUniqueSecondaryIndex(t *testing.T) {
+ 	require.True(t, hasUnique, "dept table is expected to have a unique secondary index")
+ 
+ 	lastNodeID, colName2Idx, skipUniqueIdx, _, err := builder.initInsertReplaceStmt(
+-		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], true, false,
++		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], true, false, false,
+ 	)
+ 	require.NoError(t, err)
+ 
+ 	rootID, err := builder.appendDedupAndMultiUpdateNodesForBindReplace(
+-		bindCtx, dmlCtx, lastNodeID, colName2Idx, skipUniqueIdx, nil,
++		bindCtx, dmlCtx, lastNodeID, colName2Idx, skipUniqueIdx, nil, nil,
+ 	)
+ 	require.NoError(t, err)
+ 	require.NotZero(t, rootID)
+@@ -511,12 +511,12 @@ func TestBindReplaceWithCompositeUniqueIndex(t *testing.T) {
+ 	dmlCtx.tableDefs = []*planpb.TableDef{tableDef}
+ 
+ 	lastNodeID, colName2Idx, skipUniqueIdx, _, err := builder.initInsertReplaceStmt(
+-		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], true, false,
++		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], true, false, false,
+ 	)
+ 	require.NoError(t, err)
+ 
+ 	rootID, err := builder.appendDedupAndMultiUpdateNodesForBindReplace(
+-		bindCtx, dmlCtx, lastNodeID, colName2Idx, skipUniqueIdx, nil,
++		bindCtx, dmlCtx, lastNodeID, colName2Idx, skipUniqueIdx, nil, nil,
+ 	)
+ 	require.NoError(t, err)
+ 	require.NotZero(t, rootID)
+@@ -546,14 +546,14 @@ func TestBindReplaceSkipsUniqueIndexForStaticNull(t *testing.T) {
+ 	require.True(t, tableDef.Indexes[0].Unique)
+ 
+ 	lastNodeID, colName2Idx, skipUniqueIdx, _, err := builder.initInsertReplaceStmt(
+-		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], true, false,
++		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], true, false, false,
+ 	)
+ 	require.NoError(t, err)
+ 	require.Len(t, skipUniqueIdx, 1)
+ 	require.True(t, skipUniqueIdx[0], "unique index should be skipped when a UK part is static NULL")
+ 
+ 	rootID, err := builder.appendDedupAndMultiUpdateNodesForBindReplace(
+-		bindCtx, dmlCtx, lastNodeID, colName2Idx, skipUniqueIdx, getIrregularIndexes(tableDef),
++		bindCtx, dmlCtx, lastNodeID, colName2Idx, skipUniqueIdx, getIrregularIndexes(tableDef), nil,
+ 	)
+ 	require.NoError(t, err)
+ 	require.NotZero(t, rootID)
+@@ -608,14 +608,14 @@ func TestBindReplaceSkipsCompositeUniqueIndexForAnyStaticNull(t *testing.T) {
+ 			require.True(t, tableDef.Indexes[0].Unique)
+ 
+ 			lastNodeID, colName2Idx, skipUniqueIdx, _, err := builder.initInsertReplaceStmt(
+-				bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], true, false,
++				bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0]
+```
+
+---
+
+### Incident Patch 3: `625f83b4` (2026-12-13)
+**Commit Message**: fix(shuffle): record the shuffle's blocking waits as wait time (#34512)
+
+## What type of PR is this?
+
+- [ ] API-change
+- [x] BUG
+- [ ] Improvement
+- [ ] Documentation
+- [ ] Feature
+- [ ] Test and CI
+- [ ] Code Refactoring
+
+## Which issue(s) this PR fixes:
+
+Fixes #34511
+
+## What this PR does / why we need it:
+
+A local shuffle's consumer blocks until its producer has a batch, but never recorded that wait. The idle time counted as active time, so `EXPLAIN ANALYZE` added it to the `timeConsumed` of the join or aggregate above the shuffle. On TPC-H SF100 Q21 the joins reported 34.1 s, where a CPU profile shows about 4.0 s. The same number feeds the statement's CPU time and CU.
+
+- **Waits:** the operator's three blocking waits are now wait time: the local consumer (`callLocal`), a synchronous worker waiting for the other workers, and one waiting for room in the pool.
+- **Producer work:** the producer goroutine's partitioning (key evaluation, hashing or range lookup, writing to the pool) was not measured; it was hidden in the consumer's wait. It is now timed and added to the shuffle's active time in `Reset`, after the producer has been joined, where its row counts are already merged. The 
+
+**File**: `pkg/sql/colexec/shuffle/shuffle.go` (modified, +66/-17)
+```diff
+@@ -21,6 +21,7 @@ import (
+ 	"fmt"
+ 	"math"
+ 	"slices"
++	"time"
+ 
+ 	"github.com/matrixorigin/matrixone/pkg/common/hashmap/keycodec"
+ 	moerr "github.com/matrixorigin/matrixone/pkg/common/moerr"
+@@ -31,6 +32,7 @@ import (
+ 	"github.com/matrixorigin/matrixone/pkg/container/vector"
+ 	"github.com/matrixorigin/matrixone/pkg/pb/plan"
+ 	"github.com/matrixorigin/matrixone/pkg/sql/colexec"
++	"github.com/matrixorigin/matrixone/pkg/util/resource"
+ 	"github.com/matrixorigin/matrixone/pkg/vm"
+ 	routing "github.com/matrixorigin/matrixone/pkg/vm/engine/shuffle"
+ 	"github.com/matrixorigin/matrixone/pkg/vm/message"
+@@ -164,6 +166,9 @@ func (shuffle *Shuffle) Call(proc *process.Process) (vm.CallResult, error) {
+ 
+ func (shuffle *Shuffle) callSynchronous(proc *process.Process) (vm.CallResult, error) {
+ 	analyzer := shuffle.OpAnalyzer
++	defer func() {
++		process.StopAnalyzerWaitDuration(analyzer, shuffle.takeLockWait(), resource.WaitOther)
++	}()
+ 
+ 	// Put old buf back to pool after cleaning data
+ 	if shuffle.ctr.buf != nil {
+@@ -172,9 +177,12 @@ func (shuffle *Shuffle) callSynchronous(proc *process.Process) (vm.CallResult, e
+ 		shuffle.ctr.buf = nil
+ 	}
+ 
+-	getFull := shuffle.ctr.shufflePool.getAnyFullBatch
+-	getLast := shuffle.ctr.shufflePool.getAnyStoppedBatch
+-	wait := func() { shuffle.ctr.shufflePool.waitAnyBatchOrEnd(proc) }
++	getFull := func() *batch.Batch { return shuffle.ctr.shufflePool.getAnyFullBatch(&shuffle.ctr.lockWait) }
++	getLast := func() *batch.Batch { return shuffle.ctr.shufflePool.getAnyStoppedBatch(&shuffle.ctr.lockWait) }
++	wait := func() {
++		defer analyzer.WaitStop(time.Now())
++		shuffle.ctr.shufflePool.waitAnyBatchOrEnd(proc)
++	}
+ 
+ 	for {
+ 		result := vm.NewCallResult()
+@@ -205,10 +213,7 @@ func (shuffle *Shuffle) callSynchronous(proc *process.Process) (vm.CallResult, e
+ 				result.Batch = tmpBat
+ 				return result, nil
+ 			}
+-			select {
+-			case <-spaceWaiter:
+-			case <-shuffle.ctr.shufflePool.endingWaiter:
+-			case <-proc.Ctx.Done():
++			if !shuffle.waitSpace(proc, spaceWaiter) {
+ 				return vm.CancelResult, nil
+ 			}
+ 			continue
+@@ -274,42 +279,74 @@ func (shuffle *Shuffle) callSynchronous(proc *process.Process) (vm.CallResult, e
+ 	}
+ }
+ 
++// waitSpace blocks until the pool has room for the pending batch or is ending.
++// It returns false when the pipeline is canceled.
++func (shuffle *Shuffle) waitSpace(proc *process.Process, spaceWaiter <-chan struct{}) bool {
++	defer shuffle.OpAnalyzer.WaitStop(time.Now())
++	select {
++	case <-spaceWaiter:
++	case <-shuffle.ctr.shufflePool.endingWaiter:
++	case <-proc.Ctx.Done():
++		return false
++	}
++	return true
++}
++
+ // callLocal is the consumer half of the fixed-bucket local exchange. Its
+ // producer runs independently, so bounded pool writes cannot prevent this
+ // goroutine from draining its bucket, including when local shuffles nest.
+ func (shuffle *Shuffle) callLocal(proc *process.Process) (vm.CallResult, error) {
++	// ctr.lockWait belongs to the producer goroutine.
++	var lockWait time.Duration
++	defer func() {
++		process.StopAnalyzerWaitDuration(shuffle.OpAnalyzer, lockWait, resource.WaitOther)
++	}()
+ 	shuffle.releasePreviousLocalBatch(proc)
+ 	shuffle.startLocalProducer(proc)
+ 
+ 	for {
+-		if bat := shuffle.ctr.shufflePool.getFullBatch(shuffle.CurrentShuffleIdx); bat != nil {
++		if bat := shuffle.ctr.shufflePool.getFullBatch(shuffle.CurrentShuffleIdx, &lockWait); bat != nil {
+ 			return shuffle.returnLocalBatch(proc, bat, true)
+ 		}
+ 
+ 		if shuffle.ctr.shufflePool.allStop() {
+ 			if err := shuffle.ctr.shufflePool.terminalError(); err != nil {
+ 				return vm.CancelResult, err
+ 			}
+-			if bat := shuffle.ctr.shufflePool.getStoppedBatch(shuffle.CurrentShuffleIdx); bat != nil {
++			if bat := shuffle.ctr.shufflePool.getStoppedBatch(shuffle.CurrentShuffleIdx, &lockWait); bat != nil {
+ 				return shuffle.returnLocalBatch(proc, bat, true)
+ 			}
+ 			return vm.CancelResult, nil
+ 		}
+ 
+-		select {
+-		case handoff := <-shuffle.ctr.directBatches:
++		handoff, stopped, err := shuffle.waitLocalBatch(proc)
++		if stopped {
++			return vm.CancelResult, err
++		}
++		if handoff.bat != nil {
+ 			shuffle.ctr.directAck = handoff.ack
+ 			return shuffle.returnLocalBatch(proc, handoff.bat, false)
+-		case <-shuffle.ctr.shufflePool.batchWaiters[shuffle.CurrentShuffleIdx]:
+-		case <-shuffle.ctr.shufflePool.endingWaiters[shuffle.CurrentShuffleIdx]:
+-		case <-shuffle.ctr.consumerDone:
+-			return vm.CancelResult, nil
+-		case <-proc.Ctx.Done():
+-			return vm.CancelResult, context.Cause(proc.Ctx)
+ 		}
+ 	}
+ }
+ 
++// waitLocalBatch blocks until this bucket has a batch or the pool is ending.
++// The producer runs concurrently, so the time spent here is wait time, not
++// work of this operator. handoff is empty when the batch is in the pool.
++func (shuffle *Shuffle) waitLocalBatch(proc *process.Process) (handoff directHandoff, stopped bool, err error) {
++	defer shuffle.OpAnalyzer.WaitStop(time.Now())
++	select {
++	case handoff = <-shuffle.ctr.directBatches:
++	case <-shuffle.ctr.shufflePool.batchWai
+```
+
+**File**: `pkg/sql/colexec/shuffle/shuffle_test.go` (modified, +2/-2)
+```diff
+@@ -865,7 +865,7 @@ func TestEvalAndShuffleConstRoutesForeignBucketThroughPool(t *testing.T) {
+ 	require.NoError(t, err)
+ 	require.Nil(t, output)
+ 	require.Empty(t, arg.ctr.sels[0], "whole-bucket routing must not construct identity indices")
+-	pooled := arg.ctr.shufflePool.getLastBatch(0)
++	pooled := arg.ctr.shufflePool.getLastBatch(0, nil)
+ 	require.NotNil(t, pooled)
+ 	require.Equal(t, int32(0), pooled.ShuffleIDX)
+ 	require.Equal(t, input.RowCount(), pooled.RowCount())
+@@ -939,7 +939,7 @@ func TestEvalAndShuffleSingleBucketExpressionRoutesForeignBucketThroughPool(t *t
+ 	output, err := arg.evalAndShuffle(input, proc)
+ 	require.NoError(t, err)
+ 	require.Nil(t, output)
+-	pooled := arg.ctr.shufflePool.getLastBatch(targetBucket)
++	pooled := arg.ctr.shufflePool.getLastBatch(targetBucket, nil)
+ 	require.NotNil(t, pooled)
+ 	require.Equal(t, targetBucket, pooled.ShuffleIDX)
+ 	require.Equal(t, input.RowCount(), pooled.RowCount())
+```
+
+**File**: `pkg/sql/colexec/shuffle/shufflepool.go` (modified, +41/-20)
+```diff
+@@ -19,6 +19,7 @@ import (
+ 	"math"
+ 	"sync"
+ 	"sync/atomic"
++	"time"
+ 	"unsafe"
+ 
+ 	"github.com/matrixorigin/matrixone/pkg/common/moerr"
+@@ -746,8 +747,11 @@ func (sp *ShufflePool) publishReady(bucket int32, count int) {
+ 	}
+ }
+ 
+-func (sp *ShufflePool) getFullBatch(shuffleIDX int32) *batch.Batch {
+-	sp.batchLocks[shuffleIDX].Lock()
++// The functions that take batches out of the pool add the time they were
++// blocked on bucket locks to lockWait, as tryWriteMode does.
++
++func (sp *ShufflePool) getFullBatch(shuffleIDX int32, lockWait *time.Duration) *batch.Batch {
++	sp.lockBucket(int(shuffleIDX), lockWait)
+ 	var bat *batch.Batch
+ 	if !sp.closed[shuffleIDX] {
+ 		bat = sp.popReadyBatchLocked(shuffleIDX)
+@@ -759,7 +763,7 @@ func (sp *ShufflePool) getFullBatch(shuffleIDX int32) *batch.Batch {
+ 	return bat
+ }
+ 
+-func (sp *ShufflePool) getAnyFullBatch() *batch.Batch {
++func (sp *ShufflePool) getAnyFullBatch(lockWait *time.Duration) *batch.Batch {
+ 	if !sp.drainAll {
+ 		return nil
+ 	}
+@@ -769,7 +773,7 @@ func (sp *ShufflePool) getAnyFullBatch() *batch.Batch {
+ 		case <-sp.anyBatchWaiter:
+ 		default:
+ 		}
+-		bat := sp.popReadyBatch(bucket)
++		bat := sp.popReadyBatch(bucket, lockWait)
+ 		if len(sp.readyBuckets) > 0 {
+ 			sp.notifyAnyBatch()
+ 		}
+@@ -779,8 +783,8 @@ func (sp *ShufflePool) getAnyFullBatch() *batch.Batch {
+ 	}
+ }
+ 
+-func (sp *ShufflePool) popReadyBatch(bucket int32) *batch.Batch {
+-	sp.batchLocks[bucket].Lock()
++func (sp *ShufflePool) popReadyBatch(bucket int32, lockWait *time.Duration) *batch.Batch {
++	sp.lockBucket(int(bucket), lockWait)
+ 	bat := sp.popReadyBatchLocked(bucket)
+ 	sp.batchLocks[bucket].Unlock()
+ 	if bat == nil {
+@@ -806,8 +810,8 @@ func (sp *ShufflePool) popReadyBatchLocked(bucket int32) *batch.Batch {
+ 	return bat
+ }
+ 
+-func (sp *ShufflePool) getLastBatch(shuffleIDX int32) *batch.Batch {
+-	sp.batchLocks[shuffleIDX].Lock()
++func (sp *ShufflePool) getLastBatch(shuffleIDX int32, lockWait *time.Duration) *batch.Batch {
++	sp.lockBucket(int(shuffleIDX), lockWait)
+ 	defer sp.batchLocks[shuffleIDX].Unlock()
+ 	if sp.closed[shuffleIDX] {
+ 		return nil
+@@ -823,28 +827,28 @@ func (sp *ShufflePool) getLastBatch(shuffleIDX int32) *batch.Batch {
+ 	return nil
+ }
+ 
+-func (sp *ShufflePool) getStoppedBatch(shuffleIDX int32) *batch.Batch {
++func (sp *ShufflePool) getStoppedBatch(shuffleIDX int32, lockWait *time.Duration) *batch.Batch {
+ 	// The caller's earlier ready check can race with the final publication.
+ 	// Once all producers stop, recheck ready batches before draining tails.
+-	if bat := sp.getFullBatch(shuffleIDX); bat != nil {
++	if bat := sp.getFullBatch(shuffleIDX, lockWait); bat != nil {
+ 		return bat
+ 	}
+-	return sp.getLastBatch(shuffleIDX)
++	return sp.getLastBatch(shuffleIDX, lockWait)
+ }
+ 
+-func (sp *ShufflePool) getAnyStoppedBatch() *batch.Batch {
++func (sp *ShufflePool) getAnyStoppedBatch(lockWait *time.Duration) *batch.Batch {
+ 	// Claim the ready token normally; getAnyLastBatch must not steal a full
+ 	// batch whose token another consumer has already claimed.
+-	if bat := sp.getAnyFullBatch(); bat != nil {
++	if bat := sp.getAnyFullBatch(lockWait); bat != nil {
+ 		return bat
+ 	}
+-	return sp.getAnyLastBatch()
++	return sp.getAnyLastBatch(lockWait)
+ }
+ 
+ // getLastPartialBatch claims only a non-ready tail. Full batches remain owned
+ // by their ready queue tokens, including tokens already claimed by a consumer.
+-func (sp *ShufflePool) getLastPartialBatch(shuffleIDX, producer int32) *batch.Batch {
+-	sp.batchLocks[shuffleIDX].Lock()
++func (sp *ShufflePool) getLastPartialBatch(shuffleIDX, producer int32, lockWait *time.Duration) *batch.Batch {
++	sp.lockBucket(int(shuffleIDX), lockWait)
+ 	defer sp.batchLocks[shuffleIDX].Unlock()
+ 	bs := sp.batchSets[shuffleIDX][producer]
+ 	if bs.Length() == bs.ReadyCount() {
+@@ -855,7 +859,7 @@ func (sp *ShufflePool) getLastPartialBatch(shuffleIDX, producer int32) *batch.Ba
+ 	return bat
+ }
+ 
+-func (sp *ShufflePool) getAnyLastBatch() *batch.Batch {
++func (sp *ShufflePool) getAnyLastBatch(lockWait *time.Duration) *batch.Batch {
+ 	producerLanes := uint32(max(1, int(sp.maxHolders)))
+ 	if sp.producerBatchMaxRows < objectio.BlockMaxRows {
+ 		producerLanes++ // include the shared same-provenance tail
+@@ -868,7 +872,7 @@ func (sp *ShufflePool) getAnyLastBatch() *batch.Batch {
+ 		}
+ 		bucket := int32(idx / producerLanes)
+ 		producer := int32(idx % producerLanes)
+-		if bat := sp.getLastPartialBatch(bucket, producer); bat != nil {
++		if bat := sp.getLastPartialBatch(bucket, producer, lockWait); bat != nil {
+ 			return bat
+ 		}
+ 	}
+@@ -899,15 +903,32 @@ func (sp *ShufflePool) tryWrite(
+ 	startOffset int,
+ 	proc *process.Process,
+ ) (nextPosition int, nextOffset int, wait <-chan struct{}, done bool, err error) {
+-	return sp.tryWriteMode(srcBatch, sels, producer, startPosition, startOffset, false, proc)
++	return sp.tryWriteMode(srcBatch, sels, producer, startPosition, startOffset, false, nil, proc)
++}
++
++// lockBucket locks a bucket and adds the time it was blocked to lockWai
+```
+
+**File**: `pkg/sql/colexec/shuffle/shufflepool_rotation_test.go` (modified, +10/-10)
+```diff
+@@ -84,7 +84,7 @@ func TestShufflePoolRotatedMixedResume(t *testing.T) {
+ 				require.Equal(t, 4, offset)
+ 				require.NotNil(t, waiter)
+ 				physical := int32((1 + position) % 3)
+-				consume(physical, sp.getFullBatch(physical))
++				consume(physical, sp.getFullBatch(physical, nil))
+ 				select {
+ 				case <-waiter:
+ 				default:
+@@ -105,10 +105,10 @@ func TestShufflePoolRotatedMixedResume(t *testing.T) {
+ 			require.Zero(t, offset)
+ 			require.Nil(t, waiter)
+ 			for bucket := int32(0); bucket < 3; bucket++ {
+-				for output := sp.getFullBatch(bucket); output != nil; output = sp.getFullBatch(bucket) {
++				for output := sp.getFullBatch(bucket, nil); output != nil; output = sp.getFullBatch(bucket, nil) {
+ 					consume(bucket, output)
+ 				}
+-				if output := sp.getLastBatch(bucket); output != nil {
++				if output := sp.getLastBatch(bucket, nil); output != nil {
+ 					consume(bucket, output)
+ 				}
+ 				var want []int64
+@@ -133,24 +133,24 @@ func TestShufflePoolWholeResumeKeepsPhysicalBucket(t *testing.T) {
+ 		got = append(got, vector.MustFixedColNoTypeCheck[int64](output.Vecs[0])...)
+ 		sp.discardBatch(output, proc.Mp())
+ 	}
+-	position, offset, waiter, done, err := sp.tryWriteMode(input, nil, 1, 2, 0, true, proc)
++	position, offset, waiter, done, err := sp.tryWriteMode(input, nil, 1, 2, 0, true, nil, proc)
+ 	require.NoError(t, err)
+ 	for !done {
+ 		require.Equal(t, 2, position)
+ 		require.NotNil(t, waiter)
+-		consume(sp.getFullBatch(2))
+-		position, offset, waiter, done, err = sp.tryWriteMode(input, nil, 1, position, offset, true, proc)
++		consume(sp.getFullBatch(2, nil))
++		position, offset, waiter, done, err = sp.tryWriteMode(input, nil, 1, position, offset, true, nil, proc)
+ 		require.NoError(t, err)
+ 	}
+-	for output := sp.getFullBatch(2); output != nil; output = sp.getFullBatch(2) {
++	for output := sp.getFullBatch(2, nil); output != nil; output = sp.getFullBatch(2, nil) {
+ 		consume(output)
+ 	}
+-	if output := sp.getLastBatch(2); output != nil {
++	if output := sp.getLastBatch(2, nil); output != nil {
+ 		consume(output)
+ 	}
+ 	require.Equal(t, []int64{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13}, got)
+ 	for bucket := int32(0); bucket < 2; bucket++ {
+-		require.Nil(t, sp.getFullBatch(bucket))
+-		require.Nil(t, sp.getLastBatch(bucket))
++		require.Nil(t, sp.getFullBatch(bucket, nil))
++		require.Nil(t, sp.getLastBatch(bucket, nil))
+ 	}
+ }
+```
+
+**File**: `pkg/sql/colexec/shuffle/shufflepool_test.go` (modified, +34/-34)
+```diff
+@@ -91,11 +91,11 @@ func TestShufflePoolStopDrainsReadyPublishedAfterEmptyRead(t *testing.T) {
+ 
+ 			var readReady, readStopped func() *batch.Batch
+ 			if tc.drainAll {
+-				readReady = sp.getAnyFullBatch
+-				readStopped = sp.getAnyStoppedBatch
++				readReady = func() *batch.Batch { return sp.getAnyFullBatch(nil) }
++				readStopped = func() *batch.Batch { return sp.getAnyStoppedBatch(nil) }
+ 			} else {
+-				readReady = func() *batch.Batch { return sp.getFullBatch(0) }
+-				readStopped = func() *batch.Batch { return sp.getStoppedBatch(0) }
++				readReady = func() *batch.Batch { return sp.getFullBatch(0, nil) }
++				readStopped = func() *batch.Batch { return sp.getStoppedBatch(0, nil) }
+ 			}
+ 
+ 			// The producer may publish its last full batch after this empty read
+@@ -138,12 +138,12 @@ func TestShufflePoolDrainAllBucketsIsFair(t *testing.T) {
+ 	}
+ 
+ 	for expected := int32(0); expected < 3; expected++ {
+-		bat := sp.getAnyLastBatch()
++		bat := sp.getAnyLastBatch(nil)
+ 		require.NotNil(t, bat)
+ 		require.Equal(t, expected, bat.ShuffleIDX)
+ 		bat.Clean(proc.Mp())
+ 	}
+-	require.Nil(t, sp.getAnyLastBatch())
++	require.Nil(t, sp.getAnyLastBatch(nil))
+ 	sp.abort(proc.Mp())
+ 	require.Equal(t, int64(0), proc.Mp().CurrNB())
+ }
+@@ -217,7 +217,7 @@ func TestShufflePoolBoundsReadyBatchesAndResumes(t *testing.T) {
+ 	require.Equal(t, sp.readyLimit, sp.readyCount)
+ 
+ 	for !done {
+-		first := sp.getAnyFullBatch()
++		first := sp.getAnyFullBatch(nil)
+ 		require.NotNil(t, first)
+ 		sp.discardBatch(first, proc.Mp())
+ 		select {
+@@ -232,10 +232,10 @@ func TestShufflePoolBoundsReadyBatchesAndResumes(t *testing.T) {
+ 	require.True(t, done)
+ 	require.LessOrEqual(t, sp.readyCount, sp.readyLimit)
+ 
+-	for bat := sp.getAnyFullBatch(); bat != nil; bat = sp.getAnyFullBatch() {
++	for bat := sp.getAnyFullBatch(nil); bat != nil; bat = sp.getAnyFullBatch(nil) {
+ 		sp.discardBatch(bat, proc.Mp())
+ 	}
+-	last := sp.getAnyLastBatch()
++	last := sp.getAnyLastBatch(nil)
+ 	if last != nil {
+ 		sp.discardBatch(last, proc.Mp())
+ 	}
+@@ -253,13 +253,13 @@ func TestShufflePoolWholeBucketResumesWithoutSelection(t *testing.T) {
+ 	require.True(t, sp.hold())
+ 	input := testutil.NewBatch([]types.Type{types.T_int64.ToType()}, false, objectio.BlockMaxRows*4, proc.Mp())
+ 	defer input.Clean(proc.Mp())
+-	bucket, offset, waiter, done, err := sp.tryWriteMode(input, nil, 0, 0, 0, true, proc)
++	bucket, offset, waiter, done, err := sp.tryWriteMode(input, nil, 0, 0, 0, true, nil, proc)
+ 	require.NoError(t, err)
+ 	require.False(t, done)
+ 	require.Equal(t, objectio.BlockMaxRows*2, offset)
+ 	rows := 0
+ 	for !done {
+-		ready := sp.getAnyFullBatch()
++		ready := sp.getAnyFullBatch(nil)
+ 		require.NotNil(t, ready)
+ 		rows += ready.RowCount()
+ 		sp.discardBatch(ready, proc.Mp())
+@@ -268,14 +268,14 @@ func TestShufflePoolWholeBucketResumesWithoutSelection(t *testing.T) {
+ 		default:
+ 			t.Fatal("freeing a ready batch did not wake the range writer")
+ 		}
+-		bucket, offset, waiter, done, err = sp.tryWriteMode(input, nil, 0, bucket, offset, true, proc)
++		bucket, offset, waiter, done, err = sp.tryWriteMode(input, nil, 0, bucket, offset, true, nil, proc)
+ 		require.NoError(t, err)
+ 	}
+-	for ready := sp.getAnyFullBatch(); ready != nil; ready = sp.getAnyFullBatch() {
++	for ready := sp.getAnyFullBatch(nil); ready != nil; ready = sp.getAnyFullBatch(nil) {
+ 		rows += ready.RowCount()
+ 		sp.discardBatch(ready, proc.Mp())
+ 	}
+-	if last := sp.getAnyLastBatch(); last != nil {
++	if last := sp.getAnyLastBatch(nil); last != nil {
+ 		rows += last.RowCount()
+ 		sp.discardBatch(last, proc.Mp())
+ 	}
+@@ -320,14 +320,14 @@ func TestShufflePoolKeepsIndependentProducerTails(t *testing.T) {
+ 
+ 	require.Zero(t, sp.readyCount,
+ 		"switching producers must not publish their independent partial tails")
+-	require.Nil(t, sp.getFullBatch(0))
++	require.Nil(t, sp.getFullBatch(0, nil))
+ 	for range inputs {
+-		tail := sp.getLastBatch(0)
++		tail := sp.getLastBatch(0, nil)
+ 		require.NotNil(t, tail)
+ 		require.Equal(t, 2, tail.RowCount())
+ 		sp.discardBatch(tail, mp)
+ 	}
+-	require.Nil(t, sp.getLastBatch(0))
++	require.Nil(t, sp.getLastBatch(0, nil))
+ 
+ 	fullSels := make([]int64, objectio.BlockMaxRows)
+ 	for producer, input := range inputs {
+@@ -350,12 +350,12 @@ func TestShufflePoolKeepsIndependentProducerTails(t *testing.T) {
+ 	}
+ 	require.Equal(t, 2, sp.readyCount)
+ 	for range inputs {
+-		output := sp.getFullBatch(0)
++		output := sp.getFullBatch(0, nil)
+ 		require.NotNil(t, output)
+ 		require.Equal(t, objectio.BlockMaxRows, output.RowCount())
+ 		sp.discardBatch(output, mp)
+ 	}
+-	require.Nil(t, sp.getFullBatch(0))
++	require.Nil(t, sp.getFullBatch(0, nil))
+ 	require.Zero(t, sp.readyCount)
+ }
+ 
+@@ -373,9 +373,9 @@ func TestShufflePoolMatchingProducersCoalesce(t *testing.T) {
+ 			defer proc.Free()
+ 			sp := NewShufflePool(1, producers, tc.drainAll)
+ 			defer sp.abort(proc.Mp())
+-			getFull := func() *batch.Batch { return sp.getFullBatch(0) }
++			getFull := func() *batch.Batch { return sp.getFullBatch(0, nil) }
+ 			if 
+```
+
+**File**: `pkg/sql/colexec/shuffle/types.go` (modified, +10/-0)
+```diff
+@@ -17,6 +17,7 @@ package shuffle
+ import (
+ 	"context"
+ 	"sync"
++	"time"
+ 
+ 	"github.com/matrixorigin/matrixone/pkg/common/mpool"
+ 	"github.com/matrixorigin/matrixone/pkg/common/reuse"
+@@ -116,6 +117,12 @@ type container struct {
+ 	producerDone    chan struct{}
+ 	producerRows    int64
+ 	producerSize    int64
++	// producerActive is the producer's own partitioning time. The analyzer
++	// belongs to the consumer goroutine, so Reset adds it after the join.
++	producerActive time.Duration
++	// lockWait is the time a local shuffle's producer, or a synchronous
++	// worker, was blocked on bucket locks, until takeLockWait accounts for it.
++	lockWait time.Duration
+ 
+ 	directBatches chan directHandoff
+ 	directAck     chan struct{}
+@@ -236,6 +243,7 @@ func (shuffle *Shuffle) Reset(proc *process.Process, pipelineFailed bool, err er
+ 			stats := shuffle.OpAnalyzer.GetOpStats()
+ 			stats.InputRows += shuffle.ctr.producerRows
+ 			stats.InputSize += shuffle.ctr.producerSize
++			stats.TimeConsumed += int64(shuffle.ctr.producerActive)
+ 		}
+ 	} else if !pipelineFailed && err == nil {
+ 		shuffle.stopWritingOnce()
+@@ -284,6 +292,8 @@ func (shuffle *Shuffle) Reset(proc *process.Process, pipelineFailed bool, err er
+ 	shuffle.ctr.producerDone = nil
+ 	shuffle.ctr.producerRows = 0
+ 	shuffle.ctr.producerSize = 0
++	shuffle.ctr.producerActive = 0
++	shuffle.ctr.lockWait = 0
+ 	shuffle.ctr.directBatches = nil
+ 	shuffle.ctr.directAck = nil
+ 	shuffle.ctr.consumerDone = nil
+```
+
+**File**: `pkg/sql/colexec/shuffle/wait_time_test.go` (added, +391/-0)
+```diff
+@@ -0,0 +1,391 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package shuffle
++
++import (
++	"context"
++	"fmt"
++	"sync"
++	"testing"
++	"testing/synctest"
++	"time"
++
++	"github.com/stretchr/testify/require"
++
++	"github.com/matrixorigin/matrixone/pkg/common/bitmap"
++	"github.com/matrixorigin/matrixone/pkg/common/mpool"
++	"github.com/matrixorigin/matrixone/pkg/container/batch"
++	"github.com/matrixorigin/matrixone/pkg/container/types"
++	"github.com/matrixorigin/matrixone/pkg/container/vector"
++	"github.com/matrixorigin/matrixone/pkg/objectio"
++	"github.com/matrixorigin/matrixone/pkg/pb/plan"
++	"github.com/matrixorigin/matrixone/pkg/sql/colexec"
++	"github.com/matrixorigin/matrixone/pkg/testutil"
++	"github.com/matrixorigin/matrixone/pkg/util/resource"
++	"github.com/matrixorigin/matrixone/pkg/vm"
++	routing "github.com/matrixorigin/matrixone/pkg/vm/engine/shuffle"
++	"github.com/matrixorigin/matrixone/pkg/vm/process"
++)
++
++// The tests in this file run on synctest's fake clock. It advances only while
++// every goroutine is blocked, so each sleep below is the only elapsed time.
++
++// slowChild takes delay to produce each batch and the end of input.
++type slowChild struct {
++	*colexec.MockOperator
++	delay time.Duration
++}
++
++func (c *slowChild) Call(proc *process.Process) (vm.CallResult, error) {
++	time.Sleep(c.delay)
++	return c.MockOperator.Call(proc)
++}
++
++// slowKey is a key expression that takes delay to evaluate column 0. It
++// reports lockWait of that as time blocked on a bucket lock: a goroutine
++// blocked on a mutex would stop the fake clock.
++type slowKey struct {
++	colexec.ExpressionExecutor
++	shuffle         *Shuffle
++	delay, lockWait time.Duration
++}
++
++func (e *slowKey) Eval(_ *process.Process, bats []*batch.Batch, _ *bitmap.Bitmap) (*vector.Vector, error) {
++	time.Sleep(e.delay)
++	e.shuffle.ctr.lockWait += e.lockWait
++	return bats[0].Vecs[0], nil
++}
++
++func (e *slowKey) Free() {}
++
++// onFakeClock runs fn in a synctest bubble with n processes that share mp, and
++// checks that fn returned all memory. The processes' background services start
++// outside the bubble, which would otherwise wait for them; their pipeline
++// contexts belong to it.
++func onFakeClock(t *testing.T, n int, fn func(t *testing.T, mp *mpool.MPool, procs []*process.Process)) {
++	mp := mpool.MustNewZero()
++	parent := testutil.NewProcessWithOwnedMPool(t, "", mp)
++	defer parent.Free()
++	synctest.Test(t, func(t *testing.T) {
++		procs := make([]*process.Process, n)
++		for i := range procs {
++			procs[i] = parent.NewNoContextChildProc(0)
++			procs[i].BuildPipelineContext(parent.GetTopContext())
++			defer procs[i].Cancel(nil)
++		}
++		fn(t, mp, procs)
++	})
++	require.Zero(t, mp.CurrNB())
++}
++
++// keysForBucket returns n distinct int64 keys that hash to bucket.
++func keysForBucket(bucket, bucketNum uint64, n int) []int64 {
++	keys := make([]int64, 0, n)
++	for v := int64(0); len(keys) < n; v++ {
++		if routing.SimpleInt64HashToRange(uint64(v), bucketNum) == bucket {
++			keys = append(keys, v)
++		}
++	}
++	return keys
++}
++
++func newKeyBatch(mp *mpool.MPool, keys []int64) *batch.Batch {
++	bat := batch.NewWithSize(1)
++	bat.Vecs[0] = testutil.NewInt64Vector(len(keys), types.T_int64.ToType(), mp, false, nil, keys)
++	bat.SetRowCount(len(keys))
++	return bat
++}
++
++func newHashShuffle(bucketNum, idx int32, pool *ShufflePool, child vm.Operator) *Shuffle {
++	arg := NewArgument()
++	arg.BucketNum = bucketNum
++	arg.CurrentShuffleIdx = idx
++	arg.ShuffleType = int32(plan.ShuffleType_Hash)
++	arg.SetShufflePool(pool)
++	arg.AppendChild(child)
++	return arg
++}
++
++func drainRows(t *testing.T, arg *Shuffle, proc *process.Process) (rows int) {
++	for {
++		result, err := vm.Exec(arg, proc)
++		require.NoError(t, err)
++		if result.Batch == nil || result.Status == vm.ExecStop {
++			return rows
++		}
++		rows += result.Batch.RowCount()
++	}
++}
++
++// A local shuffle's consumer is idle while its producer runs the child, and
++// the producer's partitioning is the shuffle's only work.
++func TestLocalShuffleSeparatesWaitFromWork(t *testing.T) {
++	const childDelay, keyDelay, lockWait = time.Second, 5 * time.Second, 2 * time.Second
++
++	for _, tc := range []struct {
++		name   string
++		bucket uint64 // bucket of the input rows; the consumer drains bucket 0
++		rows   int
++	}{
++		{"direct handoff", 0, 4},
++		{"other bucket", 1, 0},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			onFakeClock(t, 1, func(t *testing.T, mp *mpool.MPool, procs [
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #34509** (2026-12-12): fileservice: wait for queued whole-object prefetch workers to exit (@XuPeng-SH)
-- **PR #34505** (2026-12-12): [4.2-dev] test: isolate the checkpoint timeout in the ENUM/SET restore test (@XuPeng-SH)
-- **PR #34503** (2026-12-12): [4.2-dev] test: synchronize role-rule migration and cross-CN write checks (@XuPeng-SH)
-- **PR #34502** (2026-12-12): fix(ci): roll out coverage support for MatrixOne without libmo (@fengttt)
-- **PR #34501** (2026-12-12): refactor(skills): share MatrixOne development and review checks (@XuPeng-SH)
-- **PR #34500** (2026-12-12): test(fileservice): wait for column fills before checking request release (@XuPeng-SH)
+- **PR #34553** (2026-12-13): test: cover grouped scalar correlations in aggregate arguments (@VioletQwQ-0)
+- **PR #34552** (2026-12-13): test(fileservice): unblock publisher on assertion failure (@XuPeng-SH)
+- **PR #34551** (closed): [4.2.9-hotfix] fix: reduce bulk insert fragmentation and improve range scans (backport #34236) (@LeftHandCold)
+- **PR #34550** (closed): [4.2.9-hotfix] fix: preserve SUM semantics across join pushdown (backport #34206) (@LeftHandCold)
+- **PR #34549** (2026-12-13): perf(plan, readutil): reduce repeated session analysis and PK filter test work (@XuPeng-SH)
+- **PR #34546** (2026-12-13): fix(fileservice): avoid unbounded staging links on exclusive local writes (@LeftHandCold)
 
 ---
 
@@ -3550,47 +4178,6 @@ produced two expected fai
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. plan): preserve HEX/BIT values in explicit DECIMAL casts
-
-**RULE**:
-When implementing operations in `pkg/frontend/authenticate.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `d371acfd`: plan): preserve HEX/BIT values in explicit DECIMAL casts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/frontend/authenticate.go`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```go
-// Verified production-grade fix pattern:
-// Calls to other SQL functions bind with the callee's own persisted policy.
-	radix := plan2.SQLBodyReferencesRadix(body, sqlMode)
-		body = function.EncodeSQLUdfBody(body)
-	return function.EncodeSQLRadixBody(body, radix)
-	if definition.lang == string(tree.SQL) {
-		definition.body = function.EncodeSQLRadixBody(definition.body, plan2.SQLProcedureBodyReferencesRadix(definition.body, definition.sqlMode))
-	}
-		spBody, interpreter.radixMagnitude = function.DecodeSQLRadixBody(spBody)
-```
-
-**NEGATIVE CONSTRAINT**:
-```go
-// Induced defect failure mode:
-// Store definition metadata only when the body binds POW itself. Calls to
-// other SQL functions are bound with the callee's own persisted policy.
-		return function.EncodeSQLUdfBody(body)
-	return body
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d371acfd` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
