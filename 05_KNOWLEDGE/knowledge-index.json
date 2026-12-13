@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T16:24:52.295Z",
+  "last_updated": "2026-12-13T16:38:30.614Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "5647118258180090f9b9b2ce2a0496197109250e96b671ed6e99ed6347b19569",
+      "content_hash": "b0648a08bb3a194ae852576714e8a7d7e96e8902277819ae9ee9f51d07fa6f84",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T16:09:48.975Z"
+      "persisted_at": "2026-12-13T16:38:30.097Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "b25d907fa21d8cd57f639ef23411622abe1fc36a6fe4e7b9f76c40bc455502b6",
+      "content_hash": "501f2327a4b9433c53e94012b3197f14f70e646fdfd22e88b666d9b0ef3d7428",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T16:09:49.554Z"
+      "persisted_at": "2026-12-13T16:38:30.614Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -112823,25 +112823,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "9e6cf268",
-      "content_hash": "8900ff8c4746e2ba4b9c3c83c9e74bc857d197197e89f7ac1e6feb5e6bc05982",
+      "source_version": "05e457a4",
+      "content_hash": "8925f8bd813719ac91b4986a6eeb95f05a79b76504b28d9722f19a8d77a27d3c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T05:31:48.237Z"
+      "persisted_at": "2026-12-13T16:38:24.112Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
+      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "9e6cf268",
-      "content_hash": "3cc4096af35f7175e58d68c3831115658531de7322ae884f8c1fdbe193fbada2",
+      "source_version": "05e457a4",
+      "content_hash": "9df1aa685efb7e3a1d5fd45e67be891722f1633b1039dcc4277d338bdf3d1859",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T05:31:48.590Z"
+      "persisted_at": "2026-12-13T16:38:24.376Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -114603,9 +114603,9 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ba32f4744603cd059ca865acb2f68b227993b13fc76a6fc94241609d606ccd5",
+      "content_hash": "a9b96aa8bd4768be3f4260e6d11ce015c6f7964c4da1a7e1d527fface826a16e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T02:41:14.072Z"
+      "persisted_at": "2026-12-13T16:38:28.709Z"
     },
     "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_": {
       "item_id": "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_",
@@ -213650,7 +213650,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf",
-      "content_hash": "3ab250aa4bf79cf891e235de18ca085d40d1a9115f1505e2ae5e9af2babeeeed",
+      "content_hash": "b0c3ccd0b1bcc22c051902117ecefd6a63df3c30deaa935c416223082e3d265b",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings.md",
       "promoted_rules": [
@@ -213670,7 +213670,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T20:50:56.854Z",
+      "verified_at": "2026-12-13T16:38:11.321Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213687,9 +213687,9 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF Core Invariants",
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf",
-      "content_hash": "66d7cdb741dd6aaa4b9499e9578c897a6c23051f39a3288a4ef9e9ebea7a002b",
+      "content_hash": "33c45ce3847f62b449dd65c7550226c448af97167142bb3789d9e4fab07b1f8e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T20:50:57.746Z"
+      "persisted_at": "2026-12-13T16:38:11.978Z"
     },
     "learn-github-nervjs-taro": {
       "learning_id": "learn-github-nervjs-taro",
@@ -214613,9 +214613,9 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings Core Invariants",
       "repository": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "c0b5cda3326caa2d41673314745e852e344323b6f26bc23019a764f4d7ae4301",
+      "content_hash": "181a7ba80708a27f5e64d6a8f2d35257fe57f207f867f590c6b092ede1c7ada1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T20:51:09.291Z"
+      "persisted_at": "2026-12-13T16:38:27.672Z"
     },
     "candidate_directive-taro-components-advanced-avoid-updating-state-while-virtualwaterfall-virtualli": {
       "item_id": "candidate_directive-taro-components-advanced-avoid-updating-state-while-virtualwaterfall-virtualli",
@@ -217720,13 +217720,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "aleo-labs-protocol-snarkos",
+      "slug": "provablehq-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "9e6cf268",
-      "content_hash": "16e355a8781ab1f40e4432fdc253f26c62318f6560b2a6fc8b71a7b30a6c8fe4",
-      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "05e457a4",
+      "content_hash": "1094d492ed9e5d9e6ff499fc77d513286e3d27d198db0957fab79c5598ca6839",
+      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -217944,7 +217944,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T05:31:46.918Z",
+      "verified_at": "2026-12-13T16:38:23.169Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223744,9 +223744,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for provablehq-snarkos-learnings",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "c1ffe0e901f9a2d2306d53d500bf8626269d27b123d1e998ab84b5d98b30acd6",
+      "content_hash": "b1c4406d8dfbd037bf61cf9e24f0a2047f53be7ee9a57d5047a857e06d6ac507",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T02:41:14.402Z"
+      "persisted_at": "2026-12-13T16:38:28.981Z"
     },
     "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions": {
       "item_id": "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions",
@@ -413043,26 +413043,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 11814,
       "title": "Empirical Invariant Guard in primary.rs",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "c8366000",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "05e457a4",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-02T20:07:03.564Z"
+      "verified_at": "2026-12-13T16:38:23.169Z"
     },
     "candidate_directive-empirical-invariant-guard-in-primary-rs": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-primary-rs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-4J1S-empirical-invariant-guard-in-primary-rs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-IKB9-empirical-invariant-guard-in-primary-rs.md",
       "title": "Empirical Invariant Guard in primary.rs",
-      "repository": "aleo-labs-protocol-snarkos-learnings",
+      "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "68c829f6d3a7303a59270e125350883451ef534342b2e2bf4fceb04827e670ed",
+      "content_hash": "e4627f1ebe2700248fa70cce9132cb5783d09251a5bd6d8e60050f689d6ac723",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T20:07:07.894Z"
+      "persisted_at": "2026-12-13T16:38:28.441Z"
     },
     "rule-11815": {
       "learning_id": "rule-11815",
@@ -463792,9 +463792,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f1c717a37d665e2f7ec00be0c37d6298d4495e11a6fd455566d96eebea0f399",
+      "content_hash": "6cbbda75a97290451d1423299ca1c916ac573d97aefee8d1ac8ebaa9a082602c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T16:09:49.280Z"
+      "persisted_at": "2026-12-13T16:38:30.379Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -490552,13 +490552,13 @@
       "item_id": "candidate_directive-stream_popover-fix-missing-archive-icon-for-archived-channels",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-HPBH-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ILDQ-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "title": "stream_popover: Fix missing archive icon for archived channels.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f33211933f50519d6af13a1f48400a1d0cd7702cca27c021102bba908f294f5e",
+      "content_hash": "e1c982db07bef978388f55d57c7253c261efb6e4193251fc4ffb8743841eded5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T16:09:48.654Z"
+      "persisted_at": "2026-12-13T16:38:29.823Z"
     },
     "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes": {
       "item_id": "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes",

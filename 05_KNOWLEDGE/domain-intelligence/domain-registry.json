@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T16:24:51.057Z",
+  "last_updated": "2026-12-13T16:38:30.097Z",
   "total_records": 4016,
   "domains": {
     "A": {
@@ -9831,8 +9831,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "5647118258180090f9b9b2ce2a0496197109250e96b671ed6e99ed6347b19569",
-      "created_at": "2026-12-13T16:09:48.975Z"
+      "content_hash": "b0648a08bb3a194ae852576714e8a7d7e96e8902277819ae9ee9f51d07fa6f84",
+      "created_at": "2026-12-13T16:38:30.097Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10120,10 +10120,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "8900ff8c4746e2ba4b9c3c83c9e74bc857d197197e89f7ac1e6feb5e6bc05982",
-      "created_at": "2026-12-13T05:31:48.237Z"
+      "content_hash": "8925f8bd813719ac91b4986a6eeb95f05a79b76504b28d9722f19a8d77a27d3c",
+      "created_at": "2026-12-13T16:38:24.112Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -11355,8 +11355,8 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-learnings-architecture-intelligence-provablehq-snarkos-learni.md",
       "repository": "provablehq-snarkos-learnings",
-      "content_hash": "6ba32f4744603cd059ca865acb2f68b227993b13fc76a6fc94241609d606ccd5",
-      "created_at": "2026-12-13T02:41:14.072Z"
+      "content_hash": "a9b96aa8bd4768be3f4260e6d11ce015c6f7964c4da1a7e1d527fface826a16e",
+      "created_at": "2026-12-13T16:38:28.709Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari",
@@ -11838,8 +11838,8 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-research-knowledge-intelligence-i.md",
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
-      "content_hash": "66d7cdb741dd6aaa4b9499e9578c897a6c23051f39a3288a4ef9e9ebea7a002b",
-      "created_at": "2026-12-11T20:50:57.746Z"
+      "content_hash": "33c45ce3847f62b449dd65c7550226c448af97167142bb3789d9e4fab07b1f8e",
+      "created_at": "2026-12-13T16:38:11.978Z"
     },
     "domain_intelligence-technical-construction-intelligence-nervjs-taro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nervjs-taro-core-invariants",
@@ -11925,8 +11925,8 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-learnings-research-knowledge-inte.md",
       "repository": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings",
-      "content_hash": "c0b5cda3326caa2d41673314745e852e344323b6f26bc23019a764f4d7ae4301",
-      "created_at": "2026-12-11T20:51:09.291Z"
+      "content_hash": "181a7ba80708a27f5e64d6a8f2d35257fe57f207f867f590c6b092ede1c7ada1",
+      "created_at": "2026-12-13T16:38:27.672Z"
     },
     "domain_intelligence-technical-construction-intelligence-nervjs-taro-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nervjs-taro-learnings-core-invariants",

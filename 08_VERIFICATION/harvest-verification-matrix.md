@@ -18677,3 +18677,5 @@
 | `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T16:09:43.406Z` | `hf-psrben-visionhope` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-8F513874` [Domain F] | Yes (`da177f7a...`) |
 | `CYCLE-20261213-0LQ0` | `2026-12-13T16:24:30.456Z` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings.md` | Yes (`b0892474...`) |
 | `CYCLE-20261213-0WLY` | `2026-12-13T16:24:44.566Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7277` | Yes (`1e8d0c77...`) |
+| `CYCLE-20261213-I7CX` | `2026-12-13T16:38:11.649Z` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings.md` | Yes (`b0c3ccd0...`) |
+| `CYCLE-20261213-IGHS` | `2026-12-13T16:38:23.488Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11814` | Yes (`1094d492...`) |

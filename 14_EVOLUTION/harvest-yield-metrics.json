@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T16:24:44.583Z",
-  "total_cycles_completed": 17604,
-  "total_learnings_persisted": 17604,
-  "total_rules_promoted": 15020,
+  "last_updated": "2026-12-13T16:38:23.498Z",
+  "total_cycles_completed": 17606,
+  "total_learnings_persisted": 17606,
+  "total_rules_promoted": 15021,
   "history": [
-    {
-      "timestamp": "2026-12-12T16:15:05.239Z",
-      "repository": "thaw-app/Thaw",
-      "learningId": "learn-github-thaw-app-thaw",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T16:15:12.348Z",
-      "repository": "tursodatabase/turso",
-      "learningId": "learn-github-tursodatabase-turso",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T16:31:14.487Z",
       "repository": "fishaudio/drama-3",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-13T16:24:44.583Z",
       "repository": "lioensky/VCPToolBox",
       "learningId": "learn-github-lioensky-vcptoolbox",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T16:38:11.660Z",
+      "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+      "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T16:38:23.498Z",
+      "repository": "aleo-labs-protocol/snarkOS",
+      "learningId": "learn-github-aleo-labs-protocol-snarkos",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
