@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T14:05:14.153Z",
+  "last_updated": "2026-12-13T14:17:41.636Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-13T13:33:09.461Z",
@@ -218,9 +218,9 @@
       "staged_for_review": 1
     },
     "ontos-ai-knowhere-learnings.md": {
-      "processed_at": "2026-12-12T20:09:55.567Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-13T14:17:39.059Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "hf-comfy-org-relayvsr-learnings.md": {
       "processed_at": "2026-12-09T01:08:05.249Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-13T14:05:12.734Z",
+      "processed_at": "2026-12-13T14:17:40.246Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3378,7 +3378,7 @@
       "staged_for_review": 0
     },
     "hf-deepseek-ai-deepseek-v4.1-flash-learnings.md": {
-      "processed_at": "2026-12-11T19:07:06.510Z",
+      "processed_at": "2026-12-13T14:17:38.353Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4838,7 +4838,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 10440,
+  "total_dossiers_evaluated": 10443,
   "total_canonical_promoted": 938,
-  "total_staged_for_review": 7748
+  "total_staged_for_review": 7750
 }

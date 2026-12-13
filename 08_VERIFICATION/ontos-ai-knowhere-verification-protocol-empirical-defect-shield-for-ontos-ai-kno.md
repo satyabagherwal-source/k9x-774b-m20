@@ -4,22 +4,22 @@
 {
   "source_repository": "Ontos-AI/knowhere",
   "source_url": "https://github.com/Ontos-AI/knowhere",
-  "source_version": "fade7ecd",
+  "source_version": "57846864",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T04:05:24.444Z",
+  "timestamp": "2026-12-13T14:17:34.847Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ontos-ai-knowhere",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere) (Revision: `fade7ecd`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T04:05:24.444Z`  
+> **Provenance**: Harvested from [Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere) (Revision: `57846864`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T14:17:34.847Z`  
 > **Learning ID**: `learn-github-ontos-ai-knowhere`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Ontos-AI/knowhere` (Commit: `fade7ecd`)
+- **Target Repository**: `Ontos-AI/knowhere` (Commit: `57846864`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T04:05:21.836Z  
+> **Harvest Timestamp**: 2026-12-13T14:17:32.966Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Knowhere extracts, parses, and outputs structured chunks ready for AI Agents and RAG.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4311 stars
+- **Stars / Engagement**: 4321 stars
 
 ---
 
@@ -1013,1478 +1013,667 @@ class ApiTelemetryMiddleware:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fade7ecd` (2026-12-11)
-**Commit Message**: Merge pull request #623 from Ontos-AI/fix/wangbinqi/bound-document-worker-batches
+### Incident Patch 1: `0b0022db` (2026-12-13)
+**Commit Message**: Potential fix for pull request finding 'CodeQL / Unused global variable'
 
-Bound document worker subprocesses and unblock publication
+Co-authored-by: Copilot Autofix powered by AI <62310815+github-advanced-security[bot]@users.noreply.github.com>
 
-**File**: `apps/api/tests/contract/test_lexical_input_budget_contract.py` (modified, +45/-3)
+**File**: `deploy/progressive-e2e/replay-result-archive.py` (modified, +1/-1)
 ```diff
-@@ -30,7 +30,7 @@ def admit(*, scope: LexicalScope, native: object, updateWarmIndexRecency: bool =
-     monkeypatch.setattr(getattr(worker, "coordination"), "ensureIndex", admit)
- 
- 
--@pytest.mark.parametrize("shape", ["content", "metadata", "legacy_search", "empty_rows"])
-+@pytest.mark.parametrize("shape", ["content", "metadata", "empty_rows"])
- def test_native_raw_input_budget_rejects_before_any_canonical_orm_load(
-     parsedRuntime: tuple[Engine, str], monkeypatch: pytest.MonkeyPatch, shape: str,
- ) -> None:
-@@ -48,8 +48,6 @@ def test_native_raw_input_budget_rejects_before_any_canonical_orm_load(
-             chunk.content = "A" * 40_000
-         elif shape == "metadata":
-             chunk.chunk_metadata = {"empty_values": [""] * 4_000}
--        elif shape == "legacy_search":
--            chunk.term_search_text = "legacy" * 16_384
-         else:
-             db.add_all([DocumentChunk(id=f"empty-{number}", chunk_id=f"empty-{number}",
-                 user_id=chunk.user_id, namespace=chunk.namespace, document_id=chunk.document_id,
-@@ -90,6 +88,50 @@ def rejectLaterStage(*arguments: object, **options: object) -> None:
-         assert "hydration budget" in str(attempt.errorMessage)
- 
- 
-+def test_native_source_reads_only_the_budgeted_compiler_fields(
-+    parsedRuntime: tuple[Engine, str], monkeypatch: pytest.MonkeyPatch,
-+) -> None:
-+    from shared.core.config import settings
-+    from shared.models.database.document import DocumentChunk
-+    from shared.services.retrieval.lexical.opensearch import OpenSearchLexicalIndex
-+    from shared.services.retrieval.lexical.worker import IndexingWorker, _Context
-+
-+    engine, jobId = parsedRuntime
-+    unusedSearchText: str = "legacy " * 16_384
-+    with Session(engine) as db:
-+        chunk = db.scalars(select(DocumentChunk)).one()
-+        chunk.content_search_text = unusedSearchText
-+        chunk.path_search_text = unusedSearchText
-+        chunk.term_search_text = unusedSearchText
-+        expectedContent: str = chunk.content or ""
-+        expectedMetadata: dict[str, object] = dict(chunk.chunk_metadata or {})
-+        db.commit()
-+    monkeypatch.setattr(settings, "KNOWHERE_INDEXING_INPUT_MAXIMUM_BYTES", 32_768)
-+    worker: IndexingWorker = IndexingWorker(sessionFactory=sessionmaker(engine, expire_on_commit=False))
-+    _admitNative(worker, engine, monkeypatch)
-+    context = worker._readContext(jobId)
-+    assert isinstance(context, _Context)
-+    ownerToken = worker._startExecution(context)
-+    assert ownerToken is not None
-+    indexUuid, epoch = worker.coordination.ensureIndex(scope=context.scope, native=cast(OpenSearchLexicalIndex, None))
-+    claim = worker._claim(context, ownerToken=ownerToken, indexUuid=indexUuid, epoch=epoch)
-+    assert claim is not None
-+
-+    def rejectUnusedFields(connection: object, cursor: object, statement: str,
-+                           parameters: object, executionContext: object, isMany: bool) -> None:
-+        for field in ("content_search_text", "path_search_text", "term_search_text"):
-+            assert field not in statement
-+
-+    event.listen(engine, "before_cursor_execute", rejectUnusedFields)
-+    try:
-+        source = worker._readInputSource(claim)
-+    finally:
-+        event.remove(engine, "before_cursor_execute", rejectUnusedFields)
-+    assert len(source.chunks) == 1
-+    assert source.chunks[0].content == expectedContent
-+    assert source.chunks[0].metadata == expectedMetadata
-+
-+
- def test_assigned_native_source_reads_only_bounded_section_id_projection(
-     parsedRuntime: tuple[Engine, str], monkeypatch: pytest.MonkeyPatch,
- ) -> None:
-```
-
-**File**: `apps/worker/app/services/document_agent/page_screen/contact_sheet.py` (modified, +34/-19)
-```diff
-@@ -10,6 +10,7 @@
- import base64
- import math
- import os
-+import time
- from pathlib import Path
- from typing import Any
- 
-@@ -18,6 +19,9 @@
- from app.services.document_agent.page_screen.config import GridLayout
- from app.services.document_agent.visual import render_pages, visual_output_dir
- from app.services.document_parser.formats.pdf.pymupdf_subprocess import (
-+    PDF_BATCH_PAGES,
-+    PDF_BATCH_TIMEOUT_SECONDS,
-+    PDF_STAGE_TIMEOUT_SECONDS,
-     run_in_child_process,
-     worker,
- )
-@@ -55,31 +59,40 @@ def __init__(self, ctx: Any, *, folder_name: str) -> None:
- 
-     def grids(self, pages: list[int], layout: GridLayout, *, name: str) -> list[str]:
-         """Tile ``pages`` into as many grids as needed; return base64 PNGs."""
--        self._render(pages, layout.thumb_width)
-+        deadline: float = time.monotonic() + PDF_STAGE_TIMEOUT_SECONDS
-+        self._render(pages, layout.thumb_width, deadline=deadline)
-         sheets: list[GridCells] = [
-             [
-                 (page, self._paths[(layout.thumb_width, page)])
-                 for page in pages[start : start + layout.cells]
-             ]
-             for start in range(0, len(pages), layout.cells)
-         ]
--        if not sheets:
--            return []
--        result = run_in_child_process(
--            _tile_grids_worker,
--            sheets,
--            layout.cols,
--            layout.thumb_width,
--            self._out_dir,
--            name,
--            timeout=max(
--                _TILE_TIMEOUT_MIN_SECONDS,
--                _TILE_TIMEOUT_PER_GRID_SECONDS * len(sheets),
--            ),
--        )
--        return [_file_base64(path) for path in result["paths"]]
--
--    def _render(self, pages: list[int], width: int) -> None:
-+        grids_per_batch: int = max(1, PDF_BATCH_PAGES // layout.cells)
-+        images: list[str] = []
-+        for offset in range(0, len(sheets), grids_per_batch):
-+            batch: list[GridCells] = sheets[offset : offset + grids_per_batch]
-+            timeout: int = min(
-+                PDF_BATCH_TIMEOUT_SECONDS,
-+                max(_TILE_TIMEOUT_MIN_SECONDS, _TILE_TIMEOUT_PER_GRID_SECONDS * len(batch)),
-+            )
-+            result: dict[str, Any] = run_in_child_process(
-+                _tile_grids_worker,
-+                batch,
-+                layout.cols,
-+                layout.thumb_width,
-+                self._out_dir,
-+                name,
-+                offset + 1,
-+                timeout=timeout,
-+                deadline=deadline,
-+            )
-+            images.extend(_file_base64(path) for path in result["paths"])
-+        if time.monotonic() >= deadline:
-+            raise TimeoutError("PDF contact sheet rendering exceeded its total time budget")
-+        return images
-+
-+    def _render(self, pages: list[int], width: int, *, deadline: float) -> None:
-         missing = [page for page in pages if (width, page) not in self._paths]
-         if not missing:
-             return
-@@ -91,6 +104,7 @@ def _render(self, pages: list[int], width: int) -> None:
-             folder_name=self._folder_name,
-             prefix=f"w{width}",
-             dpi=dpi,
-+            deadline=deadline,
-         ):
-             self._paths[(width, int(item["page"]))] = str(item["png_path"])
- 
-@@ -103,10 +117,11 @@ def _tile_grids_worker(
-     width: int,
-     out_dir: str,
-     name: str,
-+    first_grid: int,
- ) -> None:
-     """Tile and save each grid once; the parent reads the saved PNG bytes."""
-     paths: list[str] = []
--    for index, cells in enumerate(sheets, start=1):
-+    for index, cells in enumerate(sheets, start=first_grid):
-         path = os.path.join(out_dir, f"{name}_{index:02d}.png")
-         _tile(cells, cols, width).save(path)
-         paths.append(path)
-```
-
-**File**: `apps/worker/app/services/document_agent/pdf_text.py` (modified, +9/-8)
-```diff
-@@ -11,6 +11,7 @@
- 
- from app.services.document_parser.formats.pdf.pymupdf_subprocess import (
-     run_in_child_process,
-+    run_pdf_page_batches,
-     worker,
- )
- from app.services.document_parser.structure.body_boundary import (
-@@ -323,12 +324,14 @@ def _read_page_texts_worker(queue, pdf_path: str, pages: list[int]) -> None:
-     import pymupdf  # type: ignore[import]
- 
-     texts: dict[int, str] = {}
-+    page_count: int = 0
-     doc = None
-     try:
-         doc = pymupdf.open(pdf_path)
-+        page_count = doc.page_count
-         for page in pages:
-             idx = page - 1
--            if 0 <= idx < doc.page_count:
-+            if 0 <= idx < page_count:
-                 texts[page] = str(doc[idx].get_text() or "")
-     finally:
-         if doc is not None:
-@@ -337,7 +340,7 @@ def _read_page_texts_worker(queue, pdf_path: str, pages: list[int]) -> None:
-             except Exception as exc:
-                 print(f"Failed to close PDF document in _read_page_texts_worker: {exc}")
-         gc.collect()
--    queue.put({"ok": True, "texts": texts})
-+    queue.put({"ok": True, "page_count": page_count, "texts": texts})
- 
- 
- @worker
-@@ -380,20 +383,18 @@ def coerce_page_text_cache(raw: Any) -> dict[int, str]:
- 
- def read_page_texts(
-     pdf_path: str,
--    pages: list[int],
-+    pages: list[int] | None = None,
-     *,
-     timeout: int = 180,
- ) -> dict[int, str]:
--    """Plain ``get_text()`` map for call sites that need a one-shot full dump.
-+    """Read plain page text in bounded batches, defaulting to the whole PDF.
- 
-     PROFILE text-scan uses :func:`read_page_text_bands` instead.
-     """
--    if not pages:
--        return {}
--    result = run_in_child_process(
-+    results = run_pdf_page_batches(
-         _read_page_texts_worker, pdf_path, pages, timeout=timeout
-     )
--    return {int(k): str(v) for k, v in (result.get("texts") or {}).items()}
-+    return {int(page): str(text) for result in results for page, text in result["texts"].items()}
- 
- 
- def read_page_text_bands(
-```
-
-**File**: `apps/worker/app/services/document_agent/tools/extract_toc_with_boundaries.py` (modified, +7/-0)
-```diff
-@@ -23,6 +23,7 @@
-     vlm_entries_to_toc_hierarchies,
- )
- from app.services.document_parser.formats.pdf.pymupdf_subprocess import (
-+    PDF_STAGE_TIMEOUT_SECONDS,
-     run_in_child_process,
-     worker,
- )
-@@ -301,6 +302,7 @@ def _render_toc_page_batch(
-     anchor_page: int,
-     batch_pages: list[int],
-     render_lock: Any,
-+    render_deadline: float,
-     reuse_png_by_page: dict[int, str] | None = None,
- ) -> list[tuple[int, str]]:
-     """Render one expand window under the Phase2 global render lock.
-@@ -329,6 +331,7 @@ def _render_toc_page_batch(
-                 dpi,
-                 anchor_page,
-                 timeout=120,
-+                deadline=render_deadline,
-             )
-             for item in result.get("results") or []:
-                 planned[int(item["page"])] = str(item["png_path"])
-@@ -391,6 +394,7 @@ def _extract_region_for_anchor(
-     dpi: int,
-     model: str,
-     render_lock: Any,
-+    render_deadline: float,
- ) -> _TocRegionResult:
-     """Expand + extract for one confirmed TOC start.
- 
-@@ -447,6 +451,7 @@ def _extract_region_for_anchor(
-                 anchor_page=anchor_page,
-                 batch_pages=batch_pages,
-                 render_lock=render_lock,
-+                render_deadline=render_deadline,
-                 reuse_png_by_page=reuse_png_by_page,
-             )
- 
-@@ -558,6 +563,7 @@ def _extract_regions_for_confirmed_anchors(
- 
-     pool_size = min(TOC_VLM_CONCURRENCY, len(confirmed))
-     render_lock = Semaphore(1)
-+    render_deadline: float = time.monotonic() + PDF_STAGE_TIMEOUT_SECONDS
-     logger.info(
-         "[extract.toc] Phase 2 extract: {} confirmed starts, "
-         "vlm_concurrency={}, render=serial",
-@@ -583,6 +589,7 @@ def _extract_regions_for_confirmed_anchors(
-                 dpi=dpi,
-                 model=model,
-                 render_lock=render_lock,
-+                render_deadline=render_deadline,
-             )
-         )
-     pool.join()
-```
-
-**File**: `apps/worker/app/services/document_agent/tools/find_toc_anchor_pages.py` (modified, +10/-47)
-```diff
-@@ -3,11 +3,8 @@
- 
- from __future__ import annotations
- 
--import gc
--import os
- import time
- from collections import defaultdict
--from pathlib import Path
- from typing import Any, Literal
- 
- from app.services.document_agent.manifest import TocAnchorPage, ToolContext, ToolResult
-@@ -21,10 +18,8 @@
-     ECONOMY_BUSINESS_FINANCE_CODE,
- )
- from app.services.document_parser.structure.body_boundary import normalize_match_text
--from app.services.document_parser.formats.pdf.pymupdf_subprocess import (
--    run_in_child_process,
--    worker,
--)
-+from app.services.document_agent.visual import render_pages
-+from gevent import sleep
- from loguru import logger
- 
- # CJK and English TOC keywords used for first-pass anchor detection.
-@@ -190,6 +185,7 @@ def _scan_toc_matches(
-     keywords = _all_scan_keywords(prefix_keywords=prefix_keywords)
-     matches: list[dict[str, Any]] = []
-     for page in range(1, page_count + 1):
-+        sleep(0)
-         bands = bands_by_page.get(page)
-         if bands is None:
-             continue
-@@ -342,34 +338,6 @@ def _anchor_source(
-     return "text_scan"
- 
- 
--@worker
--def _render_pages_worker(
--    queue, pdf_path: str, pages: list[int], output_dir: str, dpi: int
--) -> None:
--    import pymupdf  # type: ignore[import]
--
--    results: list[dict[str, Any]] = []
--    try:
--        doc = pymupdf.open(pdf_path)
--        for page_num in pages:
--            idx = page_num - 1
--            if 0 <= idx < doc.page_count:
--                page = doc[idx]
--                mat = pymupdf.Matrix(dpi / 72.0, dpi / 72.0)
--                pix = page.get_pixmap(matrix=mat)
--                png_name = f"toc_anchor_page_{page_num}.png"
--                png_path = os.path.join(output_dir, png_name)
--                pix.save(png_path)
--                results.append({"page": page_num, "png_path": png_path})
--    finally:
--        try:
--            doc.close()
--        except Exception:
--            pass
--        gc.collect()
--    queue.put({"ok": True, "results": results})
--
--
- @register_tool(
-     name="find.toc_anchor_pages",
-     description=(
-@@ -427,21 +395,16 @@ def find_toc_anchor_pages(ctx: ToolContext, _args: dict[str, Any]) -> ToolResult
-             output_summary={"anchor_count": 0, "pages": [], "narrowing": narrowing},
-         )
- 
--    # Render candidate pages as PNGs for downstream VLM confirmation
--    sorted_pages = sorted(anchor_pages)
--    output_dir = str(
--        Path(ctx.output_dir or os.path.expanduser("~/.knowhere/_debug_profile"))
--        / "toc_pages"
--    )
--    os.makedirs(output_dir, exist_ok=True)
--
--    dpi = int(ctx.settings.get("toc_png_dpi", "144"))
--    result = run_in_child_process(
--        _render_pages_worker, ctx.pdf_path, sorted_pages, output_dir, dpi, timeout=120
-+    rendered = render_pages(
-+        ctx,
-+        sorted(anchor_pages),
-+        folder_name="toc_pages",
-+        prefix="toc_anchor",
-+        dpi=int(ctx.settings.get("toc_png_dpi", "144")),
-     )
- 
-     anchors: list[TocAnchorPage] = []
--    for item in result.get("results") or []:
-+    for item in rendered:
-         page = int(item["page"])
-         source = _anchor_source(
-             page,
-```
-
-**File**: `apps/worker/app/services/document_agent/tools/probe_page_features.py` (modified, +16/-7)
-```diff
-@@ -15,7 +15,9 @@
- 
- from app.services.document_agent.manifest import PageFeature, ToolContext, ToolResult
- from app.services.document_parser.formats.pdf.pymupdf_subprocess import (
-+    PDF_STAGE_TIMEOUT_SECONDS,
-     run_in_child_process,
-+    run_pdf_page_batches,
-     worker,
- )
- from loguru import logger
-@@ -413,6 +415,7 @@ def _probe_text_worker(queue, pdf_path: str, first_page: int, last_page: int) ->
- def _probe_assets_worker(
-     queue,
-     pdf_path: str,
-+    pages: list[int],
-     header_y: float | None,
-     footer_y: float | None,
- ) -> None:
-@@ -421,13 +424,13 @@ def _probe_assets_worker(
-     assets: list[dict[str, Any]] = []
-     try:
-         doc = pymupdf.open(pdf_path)
--        for idx in range(int(doc.page_count)):
--            page = doc[idx]
-+        for page_number in pages:
-+            page = doc[page_number - 1]
-             area = max(_rect_area(page.rect), 1.0)
-             visual = _probe_visual_assets(
-                 page, area, header_y=header_y, footer_y=footer_y
-             )
--            assets.append({"page": idx + 1, **visual})
-+            assets.append({"page": page_number, **visual})
-     finally:
-         try:
-             doc.close()
-@@ -538,19 +541,25 @@ def probe_page_assets(ctx: ToolContext, _args: dict[str, Any]) -> ToolResult:
-     header_y = getattr(profile, "header_y", None) if profile else None
-     footer_y = getattr(profile, "footer_y", None) if profile else None
-     try:
--        result = run_in_child_process(
-+        pages: list[int] = [feature.page for feature in ctx.blackboard.page_features]
-+        results = run_pdf_page_batches(
-             _probe_assets_worker,
-             ctx.pdf_path,
-+            pages,
-             header_y,
-             footer_y,
--            timeout=300,
-+            deadline=start + PDF_STAGE_TIMEOUT_SECONDS,
-         )
-         by_page = {
--            int(item["page"]): item for item in (result.get("assets") or [])
-+            int(item["page"]): item
-+            for result in results
-+            for item in result["assets"]
-         }
-+        if set(by_page) != set(pages):
-+            raise RuntimeError("PDF resource probe returned incomplete page results")
-         updated: list[PageFeature] = []
-         for feature in ctx.blackboard.page_features:
--            visual = by_page.get(feature.page) or {}
-+            visual = by_page[feature.page]
-             has_asset = bool(visual.get("has_asset"))
-             updated.append(
-                 PageFeature(
-```
-
-**File**: `apps/worker/app/services/document_agent/visual.py` (modified, +11/-6)
-```diff
-@@ -5,13 +5,17 @@
- import gc
- import os
- import shutil
-+import time
- from pathlib import Path
- from typing import Any
- 
- from loguru import logger
- 
- from app.services.document_agent.manifest import ToolContext
- from app.services.document_parser.formats.pdf.pymupdf_subprocess import (
-+    PDF_BATCH_PAGES,
-+    PDF_BATCH_TIMEOUT_SECONDS,
-+    PDF_STAGE_TIMEOUT_SECONDS,
-     run_in_child_process,
-     worker,
- )
-@@ -35,7 +39,6 @@
-     "calibration_inspect",
- }
- _PAGE_MEMORY_VISUAL_DIRS = {"pages", "asset_annotate"}
--_RENDER_BATCH_PAGES: int = 100
- 
- 
- def visual_debug_enabled() -> bool:
-@@ -119,19 +122,21 @@ def render_pages(
-     timeout: int = 120,
-     deadline: float | None = None,
- ) -> list[dict[str, Any]]:
--    """Render sorted pages, batching work when given a shared monotonic deadline."""
-+    """Render sorted pages in batches under a shared monotonic deadline."""
-     if not pages:
-         return []
-     page_count = max(int(ctx.blackboard.page_count or 0), 0)
-     bounded_pages = sorted({page for page in pages if 1 <= page <= page_count})
-     if not bounded_pages:
-         return []
-+    if deadline is None:
-+        deadline = time.monotonic() + PDF_STAGE_TIMEOUT_SECONDS
-     output_dir = visual_output_dir(ctx, folder_name=folder_name)
-     effective_dpi = dpi or int(ctx.settings.get("profile_png_dpi", "144"))
--    batch_size: int = _RENDER_BATCH_PAGES if deadline is not None else len(bounded_pages)
-+    batch_timeout: int = min(timeout, PDF_BATCH_TIMEOUT_SECONDS)
-     results: list[dict[str, Any]] = []
--    for offset in range(0, len(bounded_pages), batch_size):
--        batch_pages: list[int] = bounded_pages[offset : offset + batch_size]
-+    for offset in range(0, len(bounded_pages), PDF_BATCH_PAGES):
-+        batch_pages: list[int] = bounded_pages[offset : offset + PDF_BATCH_PAGES]
-         with logger.contextualize(
-             render_first_page=batch_pages[0],
-             render_last_page=batch_pages[-1],
-@@ -143,7 +148,7 @@ def render_pages(
-                 output_dir,
-                 effective_dpi,
-                 prefix,
--                timeout=timeout,
-+                timeout=batch_timeout,
-                 deadline=deadline,
-             )
-         results.extend(result.get("results") or [])
-```
-
-**File**: `apps/worker/app/services/document_parser/formats/docx/baseline.py` (modified, +4/-34)
-```diff
-@@ -2,7 +2,6 @@
- 
- from __future__ import annotations
- 
--import gc
- import json
- import os
- import shutil
-@@ -12,17 +11,16 @@
- import pandas as pd
- from pandas import Index
- 
--from app.services.document_agent.pdf_text import coerce_page_text_cache
-+from app.services.document_agent.pdf_text import (
-+    coerce_page_text_cache,
-+    read_page_texts as _read_rendered_page_texts,
-+)
- from app.services.document_parser.conversion.legacy_converter import (
-     _convert_with_libreoffice,
- )
- from app.services.document_parser.formats.docx.tracked_changes import (
-     accept_tracked_changes,
- )
--from app.services.document_parser.formats.pdf.pymupdf_subprocess import (
--    run_in_child_process,
--    worker,
--)
- from app.services.document_parser.support.identifiers import gen_str_codes, get_str_time
- from app.services.document_parser.support.parser_rows import PARSER_DF_COLUMNS, ParsedRow
- from shared.services.chunks.path_segments import join_document_path
-@@ -31,26 +29,6 @@
- PAGE_TEXT_CACHE_REL = "page_text_cache.json"
- 
- 
--@worker
--def _read_rendered_pdf_texts_worker(queue, pdf_path: str) -> None:
--    import pymupdf  # type: ignore[import]
--
--    texts: dict[int, str] = {}
--    document = None
--    try:
--        document = pymupdf.open(pdf_path)
--        for index in range(document.page_count):
--            texts[index + 1] = str(document[index].get_text() or "")
--    finally:
--        if document is not None:
--            try:
--                document.close()
--            except Exception as exc:
--                print(f"Failed to close rendered PDF in DOCX baseline: {exc}")
--        gc.collect()
--    queue.put({"ok": True, "texts": texts})
--
--
- def parse_docx_baseline(
-     docx_path: str,
-     output_dir: str,
-@@ -101,14 +79,6 @@ def load_page_text_cache(output_dir: str) -> dict[int, str]:
-     return coerce_page_text_cache(raw)
- 
- 
--def _read_rendered_page_texts(pdf_path: str) -> dict[int, str]:
--    result = run_in_child_process(_read_rendered_pdf_texts_worker, pdf_path)
--    return {
--        int(page): str(text or "")
--        for page, text in (result.get("texts") or {}).items()
--    }
--
--
- def _build_page_rows(*, filename: str, page_texts: dict[int, str]) -> pd.DataFrame:
-     timestamp = get_str_time()
-     pages = sorted(page_texts)
+@@ -146,4 +146,4 @@ def observe() -> None:
+ if __name__ == "__main__":
+     parser = argparse.ArgumentParser()
+     parser.add_argument("--size-mib", type=int, default=96, choices=(96, 1612))
+-    arguments = parser.parse_args()
++    _unused_arguments = parser.parse_args()
 ```
 
 ---
 
-### Incident Patch 2: `085c2366` (2026-12-10)
-**Commit Message**: Merge pull request #621 from Ontos-AI/fix/wangbinqi/pdf-text-probe-timeout
+### Incident Patch 2: `57846864` (2026-12-13)
+**Commit Message**: Merge pull request #625 from Ontos-AI/fix/wangbinqi/expired-parse-refund
 
-Batch PDF text probing under a shared deadline
+Protect worker leases, stream result archives and refund expired jobs
 
-**File**: `apps/worker/app/services/document_agent/tools/probe_page_features.py` (modified, +59/-8)
+**File**: `.github/workflows/pr-ci.yml` (modified, +3/-0)
 ```diff
-@@ -36,6 +36,9 @@
- _DENSE_IMAGE_LIMIT = 200
- # MuPDF ``page.get_texttrace()`` type matching PDF text rendering mode ``3 Tr``.
- _INVISIBLE_TEXT_TRACE_TYPE = 3
-+_TEXT_PROBE_BATCH_PAGES: int = 100
-+_TEXT_PROBE_BATCH_TIMEOUT_SECONDS: int = 300
-+_TEXT_PROBE_TOTAL_TIMEOUT_SECONDS: int = 1800
+@@ -119,5 +119,8 @@ jobs:
+       - name: Run API tests
+         run: uv run pytest apps/api/tests -q
  
- 
- def _trace_ucs_char(value: object) -> str:
-@@ -387,15 +390,15 @@ def _probe_text_one(page: Any, page_number: int) -> dict[str, Any]:
- 
- 
- @worker
--def _probe_text_worker(queue, pdf_path: str) -> None:
-+def _probe_text_worker(queue, pdf_path: str, first_page: int, last_page: int) -> None:
-     import pymupdf  # type: ignore[import]
- 
-     features: list[dict[str, Any]] = []
-     page_count = 0
-     try:
-         doc = pymupdf.open(pdf_path)
-         page_count = int(doc.page_count)
--        for idx in range(page_count):
-+        for idx in range(first_page - 1, min(last_page, page_count)):
-             features.append(_probe_text_one(doc[idx], idx + 1))
-     finally:
-         try:
-@@ -434,12 +437,57 @@ def _probe_assets_worker(
-     queue.put({"ok": True, "assets": assets})
- 
- 
-+def _probe_text_in_batches(
-+    ctx: ToolContext, deadline: float
-+) -> tuple[int, list[dict[str, Any]]]:
-+    page_count: int | None = None
-+    first_page: int = 1
-+    features: list[dict[str, Any]] = []
-+    while page_count is None or first_page <= page_count:
-+        last_page: int = first_page + _TEXT_PROBE_BATCH_PAGES - 1
-+        if page_count is not None:
-+            last_page = min(last_page, page_count)
-+        with logger.contextualize(
-+            job_id=ctx.job_id,
-+            text_probe_first_page=first_page,
-+            text_probe_last_page=last_page,
-+        ):
-+            try:
-+                result: dict[str, Any] = run_in_child_process(
-+                    _probe_text_worker,
-+                    ctx.pdf_path,
-+                    first_page,
-+                    last_page,
-+                    timeout=_TEXT_PROBE_BATCH_TIMEOUT_SECONDS,
-+                    deadline=deadline,
-+                )
-+            except Exception as exc:
-+                raise RuntimeError(
-+                    f"PDF text probe failed on pages {first_page}-{last_page}: {exc}"
-+                ) from exc
++      - name: Check parser diagnostics and publication scheduling
++        run: uv run pytest apps/worker/tests/unit/test_processing_metadata_persist.py packages/shared-python/shared/tests/test_publication_scheduling.py -q
 +
-+        observed_page_count: int = int(result["page_count"])
-+        if page_count is None:
-+            page_count = observed_page_count
-+        batch_features: list[dict[str, Any]] = result["features"]
-+        expected_count: int = max(0, min(last_page, page_count) - first_page + 1)
-+        if observed_page_count != page_count or len(batch_features) != expected_count:
-+            raise RuntimeError(
-+                f"PDF text probe returned inconsistent results for pages {first_page}-{last_page}"
-+            )
-+        features.extend(batch_features)
-+        first_page = last_page + 1
-+
-+    return page_count or 0, features
-+
-+
- def probe_page_features(ctx: ToolContext, _args: dict[str, Any]) -> ToolResult:
-     """Text and image-coverage page probe used before coarse VLM classification."""
--    start = time.monotonic()
-+    start: float = time.monotonic()
-+    deadline: float = start + _TEXT_PROBE_TOTAL_TIMEOUT_SECONDS
-     try:
--        result = run_in_child_process(_probe_text_worker, ctx.pdf_path, timeout=300)
--        features = [
-+        page_count, text_features = _probe_text_in_batches(ctx, deadline)
-+        features: list[PageFeature] = [
-             PageFeature(
-                 page=int(item["page"]),
-                 raw_text_length=int(item.get("raw_text_length") or 0),
-@@ -455,10 +503,13 @@ def probe_page_features(ctx: ToolContext, _args: dict[str, Any]) -> ToolResult:
-                 is_blank_like=bool(item.get("is_blank_like")),
-                 invisible_text_length=int(item.get("invisible_text_length") or 0),
-             )
--            for item in (result.get("features") or [])
-+            for item in text_features
-         ]
--        ctx.blackboard.page_features = sorted(features, key=lambda f: f.page)
--        ctx.blackboard.page_count = int(result.get("page_count") or len(features))
-+        features.sort(key=lambda feature: feature.page)
-+        if time.monotonic() >= deadline:
-+            raise TimeoutError("PDF text probe exceeded its total time budget")
-+        ctx.blackboard.page_features = features
-+        ctx.blackboard.page_count = page_count
-         ctx.blackboard.global_signals["assets_probed"] = False
-         logger.info("[document_agent] probed text on {} pages", ctx.blackboard.page_count)
-         return ToolResult(
+       - name: Run worker contract tests
+         run: uv run pytest apps/worker/tests/contract -q
 ```
 
-**File**: `apps/worker/app/services/document_parser/formats/pdf/pymupdf_subprocess.py` (modified, +65/-11)
+**File**: `apps/api/app/api/v1/routes/retrieval.py` (modified, +6/-4)
 ```diff
-@@ -5,7 +5,7 @@
- This module provides a single entry point that:
-   1. Schedules work through a shared gevent ThreadPool capped per pod
-   2. Each scheduled job still gets its own multiprocessing("spawn") child
--  3. Queued time is outside the child timeout budget
-+  3. An optional deadline includes pool wait and bounds all child attempts
- 
- Worker contract:
-   - Must be a top-level function (picklable by spawn)
-@@ -78,9 +78,12 @@ def _wait_for_child_result(
-     proc: BaseProcess,
-     result_queue: MultiprocessingQueue,
-     timeout: int,
-+    *,
-+    deadline: float | None = None,
- ) -> _ChildWaitResult:
-     """Read the child queue before join() so large payloads cannot self-timeout."""
--    deadline = time.monotonic() + timeout
-+    if deadline is None:
-+        deadline = time.monotonic() + timeout
- 
-     while True:
-         remaining = deadline - time.monotonic()
-@@ -177,13 +180,19 @@ def _run_worker_in_spawned_process(
-     worker_fn,
-     args: tuple,
-     timeout: int,
-+    *,
-+    deadline: float | None = None,
- ) -> dict:
-     """Spawn an isolated child, retrying once if the result queue is dropped."""
-+    if deadline is not None:
-+        deadline = min(deadline, time.monotonic() + timeout)
-     last_empty_exit: PDFParsingException | None = None
-     attempts = 1 + EMPTY_QUEUE_EXIT_RETRIES
-     for attempt in range(1, attempts + 1):
-         try:
--            return _run_worker_in_spawned_process_once(worker_fn, args, timeout)
-+            return _run_worker_in_spawned_process_once(
-+                worker_fn, args, timeout, deadline=deadline
-+            )
-         except PDFParsingException as exc:
-             if attempt < attempts and _is_empty_queue_exit(exc):
-                 logger.warning(
-@@ -202,24 +211,33 @@ def _run_worker_in_spawned_process_once(
-     worker_fn,
-     args: tuple,
-     timeout: int,
-+    *,
-+    deadline: float | None = None,
- ) -> dict:
-     """Spawn one isolated child process, but only after a pooled slot is available."""
-+    if deadline is not None and time.monotonic() >= deadline:
-+        raise _make_deadline_error(worker_fn.__name__)
-+
-     ctx = PROCESS_POOL_CONTEXT
-     result_queue = ctx.Queue()
-     proc = ctx.Process(target=worker_fn, args=(result_queue, *args))
- 
--    t0 = time.monotonic()
-+    t0: float = time.monotonic()
-+    if deadline is not None and t0 >= deadline:
-+        _close_result_queue(result_queue)
-+        raise _make_deadline_error(worker_fn.__name__)
-     proc.start()
-     child_pid = proc.pid
-+    timeout_seconds: float = timeout if deadline is None else deadline - t0
-     child_log = logger.bind(
-         pymupdf_function=worker_fn.__name__,
-         child_pid=child_pid,
--        child_timeout_seconds=timeout,
-+        child_timeout_seconds=timeout_seconds,
-         child_spawn_ms=round((time.monotonic() - t0) * 1_000),
-     )
-     child_log.info(f"[pymupdf-subprocess] started pid={child_pid} fn={worker_fn.__name__}")
- 
--    wait_result = _wait_for_child_result(proc, result_queue, timeout)
-+    wait_result = _wait_for_child_result(proc, result_queue, timeout, deadline=deadline)
- 
-     if wait_result.status == "timeout" and not proc.is_alive():
-         wait_result = _ChildWaitResult(status="crash")
-@@ -237,11 +255,11 @@ def _run_worker_in_spawned_process_once(
-             **child_observation,
-         ).error(
-             f"[pymupdf-subprocess] TIMEOUT pid={child_pid} fn={worker_fn.__name__} "
--            f"after {timeout}s elapsed={elapsed:.1f}s — child killed"
-+            f"after {timeout_seconds:g}s elapsed={elapsed:.1f}s — child killed"
-         )
-         raise TimeoutException(
-             internal_message=(
--                f"pymupdf child timed out after {timeout}s: "
-+                f"pymupdf child timed out after {timeout_seconds:g}s: "
-                 f"fn={worker_fn.__name__}, pid={child_pid}"
-             ),
-             retry_after=30,
-@@ -338,6 +356,7 @@ def _run_worker_in_spawned_process_safe(
-     args: tuple,
-     timeout: int,
-     queued_at: float,
-+    deadline: float | None,
- ) -> _ThreadPoolTaskResult:
-     """Return exceptions to the caller greenlet so gevent does not log them as thread failures."""
-     with logger.contextualize(
-@@ -347,7 +366,9 @@ def _run_worker_in_spawned_process_safe(
-     ):
-         try:
-             return _ThreadPoolTaskResult(
--                result=_run_worker_in_spawned_process(worker_fn, args, timeout)
-+                result=_run_worker_in_spawned_process(
-+                    worker_fn, args, timeout, deadline=deadline
-+                )
-             )
-         except Exception as exc:
-             return _ThreadPoolTaskResult(error=exc)
-@@ -417,17 +438,27 @@ def put(self, payload: object) -> None:
-         self._queue.put(payload)  # type: ignore[attr-defined]
- 
- 
-+def _make_deadline_error(worker_name: str) -> TimeoutException:
-+    return TimeoutException(
-+        internal_message=f"PyMuPDF deadline exceeded: fn={worker_name}",
-+        retry_after=30,
-+    )
-+
-+
- 
-```
-
-**File**: `apps/worker/tests/unit/test_probe_visible_text.py` (modified, +62/-0)
-```diff
-@@ -3,9 +3,14 @@
- from __future__ import annotations
- 
- from pathlib import Path
-+from types import SimpleNamespace
- 
- import fitz
-+import pytest
- 
-+from app.services.document_agent.manifest import ToolContext, ToolResult
-+from app.services.document_agent.state import ProfileBlackboard
-+from app.services.document_agent.tools import probe_page_features as page_feature_probe
- from app.services.document_agent.tools.probe_page_features import (
-     _probe_text_lengths,
-     _probe_text_one,
-@@ -15,6 +20,63 @@
- _INVISIBLE_SAMPLE = "InvisibleOCRLayer"
- 
- 
-+@pytest.mark.parametrize("has_failed_batch", [False, True])
-+def test_probe_page_features_scans_batches_with_one_deadline(
-+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, has_failed_batch: bool
-+) -> None:
-+    blackboard: ProfileBlackboard = ProfileBlackboard()
-+    context: ToolContext = ToolContext(
-+        pdf_path=str(tmp_path / "long.pdf"),
-+        job_id="long-text-probe",
-+        blackboard=blackboard,
-+        trace=None,
-+    )
-+
-+    calls: list[tuple[int, int, int, float]] = []
-+
-+    def complete_text_probe(
-+        _worker: object,
-+        _pdf_path: str,
-+        first_page: int,
-+        last_page: int,
-+        *,
-+        timeout: int,
-+        deadline: float,
-+    ) -> dict[str, object]:
-+        calls.append((first_page, last_page, timeout, deadline))
-+        if has_failed_batch and first_page == 3:
-+            raise TimeoutError("Simulated batch timeout")
-+        return {
-+            "page_count": 5,
-+            "features": [{"page": page} for page in range(first_page, last_page + 1)],
-+        }
-+
-+    monkeypatch.setattr(
-+        page_feature_probe, "run_in_child_process", complete_text_probe
-+    )
-+    monkeypatch.setattr(page_feature_probe, "_TEXT_PROBE_BATCH_PAGES", 2)
-+    monkeypatch.setattr(
-+        page_feature_probe, "time", SimpleNamespace(monotonic=lambda: 10.0)
-+    )
-+
-+    result: ToolResult = page_feature_probe.probe_page_features(context, {})
-+
-+    if has_failed_batch:
-+        assert result.status == "error"
-+        assert result.error == (
-+            "PDF text probe failed on pages 3-4: Simulated batch timeout"
-+        )
-+        assert calls == [(1, 2, 300, 1810.0), (3, 4, 300, 1810.0)]
-+        assert blackboard.page_features == []
-+        assert blackboard.page_count == 0
-+        return
-+
-+    assert result.status == "ok", result.error
-+    assert calls == [(1, 2, 300, 1810.0), (3, 4, 300, 1810.0), (5, 5, 300, 1810.0)]
-+    assert [feature.page for feature in blackboard.page_features] == [1, 2, 3, 4, 5]
-+    assert blackboard.page_count == 5
-+
-+
- def _write_mixed_visibility_pdf(path: Path) -> None:
-     doc = fitz.open()
-     page = doc.new_page(width=600, height=300)
-```
-
-**File**: `apps/worker/tests/unit/test_pymupdf_subprocess_queue.py` (modified, +56/-9)
-```diff
-@@ -2,8 +2,14 @@
- 
- from __future__ import annotations
- 
-+from threading import Event
-+from types import SimpleNamespace
-+
-+import pytest
-+from gevent.threadpool import ThreadPool
-+
- import app.services.document_parser.formats.pdf.pymupdf_subprocess as subprocess_mod
--from shared.core.exceptions.domain_exceptions import PDFParsingException
-+from shared.core.exceptions.domain_exceptions import PDFParsingException, TimeoutException
- 
- 
- class _FakeQueue:
-@@ -76,8 +82,16 @@ def test_nonzero_crash_is_not_retryable() -> None:
-     assert subprocess_mod._is_empty_queue_exit(exc) is False
- 
- 
--def test_empty_queue_exit_retries_once(monkeypatch: object) -> None:
--    calls = {"n": 0}
-+@pytest.mark.parametrize(
-+    ("overall_deadline", "expected_batch_deadline"),
-+    [(None, None), (1900.0, 1300.0), (1120.0, 1120.0)],
-+)
-+def test_empty_queue_exit_retries_once_with_same_batch_budget(
-+    monkeypatch: pytest.MonkeyPatch,
-+    overall_deadline: float | None,
-+    expected_batch_deadline: float | None,
-+) -> None:
-+    attempt_deadlines: list[float | None] = []
-     crash = PDFParsingException(
-         user_message="Failed to process your document. Please try again.",
-         reason="SUBPROCESS_CRASH",
-@@ -87,16 +101,49 @@ def test_empty_queue_exit_retries_once(monkeypatch: object) -> None:
+@@ -102,8 +102,9 @@ class RetrievalQueryRequest(BaseModel):
+     include_images: bool = Field(
+         True,
+         description=(
+-            "Whether evidence carries image bytes. true (default): each image "
+-            "and page image is an image part. false: each keeps its place as "
++            "Whether evidence carries image bytes. true (default): images are "
++            "inlined up to 24 MiB of Base64 per result set, with references for "
++            "remaining images. false: each keeps its place as "
+             "a reference line, [Image: ...] or [Page image: ...], and no image "
+             "is downloaded, for callers that open images on demand."
+         ),
+@@ -148,8 +149,9 @@ class RetrievalQueryResponse(BaseModel):
+         description=(
+             "Grouped evidence blocks. Each group starts with "
+             "[E1] [§ source_file_name / parent_path]. Text and table HTML "
+-            "stay as text parts; images stay as image parts at their "
+-            "placeholder positions."
++            "stay as text parts. Images retain their positions as image parts "
++            "or text references when include_images is false or the response "
++            "reaches the 24 MiB Base64 budget."
          ),
      )
+     evidence_text: str = Field(
+```
+
+**File**: `apps/worker/app/core/tasks/base_task.py` (modified, +3/-1)
+```diff
+@@ -10,6 +10,8 @@
  
--    def _once(_worker_fn: object, _args: tuple, _timeout: int) -> dict:
--        calls["n"] += 1
--        if calls["n"] == 1:
-+    def run_attempt(
-+        _worker_fn: object, _args: tuple, _timeout: int, *, deadline: float | None
-+    ) -> dict[str, object]:
-+        attempt_deadlines.append(deadline)
-+        if len(attempt_deadlines) == 1:
-             raise crash
-         return {"ok": True, "assets": []}
+ from shared.core.exceptions.domain_exceptions import (
+     InvalidByokConfigException,
++    TextParsingException,
++    ImageParsingException,
+     UnknownException,
+ )
+ from shared.core.exceptions.knowhere_exception import KnowhereException
+@@ -20,7 +22,7 @@ class DocumentIngestionBaseTask(Task):
+     """Base task class for worker-side Document Ingestion error handling."""
  
--    monkeypatch.setattr(subprocess_mod, "_run_worker_in_spawned_process_once", _once)
--    result = subprocess_mod._run_worker_in_spawned_process(lambda: None, (), 10)
-+    monkeypatch.setattr(subprocess_mod, "time", SimpleNamespace(monotonic=lambda: 1000.0))
-+    monkeypatch.setattr(subprocess_mod, "_run_worker_in_spawned_process_once", run_attempt)
-+    result: dict[str, object] = subprocess_mod._run_worker_in_spawned_process(
-+        lambda: None, (), 300, deadline=overall_deadline
-+    )
-     assert result == {"ok": True, "assets": []}
--    assert calls["n"] == 2
-+    assert attempt_deadlines == [expected_batch_deadline, expected_batch_deadline]
+     finalize_job_on_failure: bool = True
+-    throws: tuple[type[Exception], ...] = (InvalidByokConfigException,)
++    throws: tuple[type[Exception], ...] = (InvalidByokConfigException, TextParsingException, ImageParsingException)
+ 
+     def on_success(self, retval, task_id, args, kwargs):
+         """Task success callback."""
+```
+
+**File**: `apps/worker/app/core/tasks/stale_job_sweeper.py` (modified, +39/-13)
+```diff
+@@ -11,7 +11,7 @@
+     sweep_guarded_uploads,
+ )
+ from loguru import logger
+-from sqlalchemy import and_, or_
++from sqlalchemy import and_, func, or_
+ from sqlalchemy import select as sa_select
+ 
+ from shared.core.celery_app import get_celery_app
+@@ -23,6 +23,8 @@
+     JobStatus,
+ )
+ from shared.models.database.job import Job
++from shared.services.jobs.lifecycle.failure_finalizer import SyncJobFailureFinalizer
++from shared.services.jobs.lifecycle.post_commit_effects import PostCommitEffectPlan, SyncJobPostCommitEffectRunner
+ from shared.services.jobs.upload_parse_dispatch import within_upload_parse_dispatch_window
+ from shared.services.redis.periodic_task_lock import periodic_task_lock
+ from shared.services.retrieval.lexical.settlement import IndexingSettlement
+@@ -75,6 +77,15 @@ def expire_stale_jobs() -> dict:
+             expired_count += guarded_expired
+             skipped_count += guarded_skipped
+ 
++            with get_sync_db_context() as session:
++                outstanding = session.scalar(sa_select(func.count()).select_from(Job).where(
++                    Job.status == JobStatus.FAILED.value, Job.billing_status == "charged",
++                    Job.credits_charged > 0, Job.updated_at >= now - timedelta(hours=1),
++                ))
++                if outstanding:
++                    logger.bind(failed_charged_jobs=outstanding).error(
++                        "Failed jobs still charged in the last hour"
++                    )
+             if expired_count > 0:
+                 logger.info(
+                     f"Stale job sweeper completed: expired={expired_count}, "
+@@ -121,18 +132,33 @@ def _expire_other_stale_jobs(
+             .with_for_update(skip_locked=True)
+         ).all()
+ 
++        finalizer = SyncJobFailureFinalizer(state_machine=state_machine)
++        settled: list[PostCommitEffectPlan] = []
++        refunded_count = 0
+         for job in expired_jobs:
+-            outcome = state_machine.mark_failed_outcome(
+-                db,
+-                job.job_id,
+-                error_message=JOB_EXPIRED_ERROR_MESSAGE,
+-                error_code=JOB_EXPIRED_ERROR_CODE,
+-                metadata={"sweeper": True, "stale_status": job.status},
+-            )
+-            if outcome.succeeded:
+-                expired_count += 1
+-                logger.info(f"Expired stale job {job.job_id} (was {job.status})")
+-            else:
++            job_id = job.job_id
++            was_charged = job.billing_status == "charged"
++            try:
++                # The locked query rechecks eligibility. Isolate failures so one
++                # broken account cannot prevent unrelated jobs from settling.
++                with db.begin_nested():
++                    outcome = finalizer.finalize_expired(
++                        db, locked_job=job, error_message=JOB_EXPIRED_ERROR_MESSAGE,
++                        error_code=JOB_EXPIRED_ERROR_CODE,
++                    )
++                    if not outcome.succeeded:
++                        raise RuntimeError("Expiration transition rejected")
++            except Exception:
+                 skipped_count += 1
+-                logger.debug(f"Job {job.job_id} was not expired: reason={outcome.reason}")
++                logger.exception("Stale job settlement rolled back for {}", job_id)
++                continue
++            refunded_count += int(was_charged and job.billing_status == "refunded")
++            settled.append(outcome.post_commit_effects)
++            expired_count += 1
++
++    runner = SyncJobPostCommitEffectRunner()
++    for effects in settled:
++        runner.run(effects)
++    logger.bind(expired_count=expired_count, refunded_count=refunded_count,
++                settlement_failures=skipped_count).info("Stale job settlement committed")
+     return expired_count, skipped_count
+```
+
+**File**: `apps/worker/app/services/document_ingestion/chunk_enrichment_service.py` (modified, +35/-40)
+```diff
+@@ -105,9 +105,9 @@
+ from shared.services.retrieval.publication_scope_content import _invalidate_namespace_after_commit
+ from shared.services.retrieval.publication_service import RetrievalPublicationService
+ from shared.services.storage.job_file_storage import JobFileStorage
+-from shared.services.storage.result_storage import ResultStorage, get_result_storage
++from shared.services.storage.result_storage import stage_result_uploads, ResultStorage, get_result_storage
+ from shared.utils.utc_now import utc_now_naive
+-from shared.services.storage.zip_result_service import ZipResultService
++from app.services.document_ingestion.parse_result_package import generate_package
+ 
+ 
+ @dataclass(frozen=True)
+@@ -219,24 +219,25 @@ def execute_chunk_final_enrichment(
+         is_native: bool = settings.KNOWHERE_LEXICAL_BACKEND == "opensearch"
+         if not is_native:
+             publish_final()
+-        snapshot, zip_size = _upload_final_package(
+-            job_result_id=job_result_id,
+-            target=target,
+-            chunks=chunks,
+-            add_dir=add_dir,
+-            workspace_dir=workspace_dir,
+-            storage=storage,
+-        )
+-        if is_native:
+-            publish_final(complete=partial(
+-                _complete_final_snapshot, target=target, snapshot=snapshot,
+-                zip_size=zip_size, claim_token=claim_token,
+-            ))
+-        else:
+-            _commit_final_snapshot(
+-                job_result_id=job_result_id, target=target, snapshot=snapshot,
+-                zip_size=zip_size, claim_token=claim_token,
++        with stage_result_uploads(storage, target.job_id) as attempt:
++            snapshot, zip_size = _upload_final_package(
++                job_result_id=job_result_id,
++                target=target,
++                chunks=chunks,
++                add_dir=add_dir,
++                workspace_dir=workspace_dir,
++                storage=attempt.storage,
+             )
++            if is_native:
++                publish_final(complete=partial(
++                    _complete_final_snapshot, target=target, snapshot=snapshot,
++                    zip_size=zip_size, claim_token=claim_token, on_commit_start=attempt.keep,
++                ))
++            else:
++                _commit_final_snapshot(
++                    job_result_id=job_result_id, target=target, snapshot=snapshot,
++                    zip_size=zip_size, claim_token=claim_token, on_commit_start=attempt.keep,
++                )
+         return {
+             "status": "success",
+             "job_result_id": job_result_id,
+@@ -694,37 +695,25 @@ def _upload_final_package(
+     artifact_refs = collect_referenced_artifact_refs(chunks)
+     if add_dir and os.path.isfile(os.path.join(add_dir, "source.pdf")):
+         artifact_refs.add("source.pdf")
+-    zip_path, checksum, _statistics, zip_size = ZipResultService().generate_zip_package(
+-        job_id=target.job_id,
+-        chunks=chunks,
+-        add_dir=add_dir,
++    snapshot_id = f"snapshot_{uuid4().hex}"
++    package = generate_package(
++        storage=storage, storage_id=target.job_id, snapshot_id=snapshot_id,
++        job_id=target.job_id, chunks=chunks, add_dir=add_dir,
+         source_file_name=target.source_file_name,
+         data_id=JobMetadataHelper.get_data_id(target.job_metadata),
+-        job_metadata=target.job_metadata,
+-        temp_dir=workspace_dir,
+-    )
+-    snapshot_id = f"snapshot_{uuid4().hex}"
+-    bundle = storage.upload(
+-        job_id=target.job_id,
+-        result_dir=add_dir,
+-        zip_file_path=zip_path,
+-        artifact_refs=artifact_refs,
+-        snapshot_id=snapshot_id,
+-    )
+-    checksum_value = (
+-        str(checksum.get("value") or "")
+-        if isinstance(checksum, dict)
+-        else str(checksum or "")
++        job_metadata=target.job_metadata, temp_dir=workspace_dir,
+     )
++    bundle = package.upload(storage, job_id=target.job_id, result_dir=add_dir,
++                            artifact_refs=artifact_refs, snapshot_id=snapshot_id)
+     return StoredSnapshot(
+         snapshot_id=snapshot_id,
+         stage="final",
+         job_id=target.job_id,
+         job_result_id=job_result_id,
+         document_id=target.document_id,
+-        checksum=checksum_value,
++        checksum=package.checksum_value,
+         archive_key=bundle.zip_key,
+-    ), zip_size
++    ), package.zip_size
+ 
+ 
+ def _commit_final_snapshot(
+@@ -734,6 +723,7 @@ def _commit_final_snapshot(
+     snapshot: StoredSnapshot,
+     zip_size: int,
+     claim_token: str,
++    on_commit_start: Callable[[], None] | None = None,
+ ) -> None:
+     with get_sync_db_context() as db:
+         document = db.execute(
+@@ -756,6 +746,7 @@ def _commit_final_snapshot(
+             raise ValueError("Final commit lost the claimed revision")
+         event = _complete_final_snapshot(
+             db, result, target=target, snapshot=snapshot, zip_size=zip_size, claim_token=claim_token,
++            on_commit_start=on_commit_start,
+         )
+     SyncJobWebho
+```
+
+**File**: `apps/worker/app/services/document_ingestion/parse_result_package.py` (modified, +36/-1)
+```diff
+@@ -9,6 +9,9 @@
+ 
+ from shared.core.exceptions.domain_exceptions import WorkerHandlingException
+ from shared.services.chunks.dataframe_chunk_converter import dataframe_to_chunks
++from shared.services.storage.result_storage import JobResultStorage, ResultStorage, UploadedResultBundle
++from shared.services.storage.streaming_archive import StreamedArchive
++from shared.services.storage.zip_result_service import ZipResultService
+ 
+ 
+ @dataclass(frozen=True)
+@@ -29,10 +32,42 @@ class ParseResultPackage:
+ 
+ @dataclass(frozen=True)
+ class GeneratedResultPackage:
+-    zip_file_path: str
++    zip_file_path: str | None
+     checksum_value: str
+     statistics: dict[str, Any]
+     zip_size: int
++    streamed: StreamedArchive | None = None
++
++    def upload(self, storage: ResultStorage, *, job_id: str, result_dir: str,
++               artifact_refs: set[str], snapshot_id: str | None) -> UploadedResultBundle:
++        if self.streamed is not None and isinstance(storage, JobResultStorage):
++            return storage.upload(job_id=job_id, result_dir=result_dir, zip_file_path=self.streamed,
++                                  artifact_refs=artifact_refs, snapshot_id=snapshot_id)
++        if self.zip_file_path is None:
++            raise ValueError("Missing local result archive")
++        options = {"snapshot_id": snapshot_id} if snapshot_id else {}
++        return storage.upload(job_id=job_id, result_dir=result_dir, zip_file_path=self.zip_file_path,
++                              artifact_refs=artifact_refs, **options)
 +
 +
-+def test_deadline_expires_while_waiting_for_process_pool(
-+    monkeypatch: pytest.MonkeyPatch,
-+) -> None:
-+    executor: ThreadPool = ThreadPool(maxsize=1)
-+    release_slot: Event = Event()
-+    late_starts: list[bool] = []
-+    executor.spawn(release_slot.wait)
-+    monkeypatch.setattr(subprocess_mod, "_get_process_pool_executor", lambda: executor)
-+    # Model the hub timer waking before the next monotonic clock tick.
-+    monkeypatch.setattr(subprocess_mod, "time", SimpleNamespace(monotonic=lambda: 1000.0))
-+
-+    def reject_late_process(*_args: object, **_kwargs: object) -> None:
-+        late_starts.append(True)
-+        raise AssertionError("An expired batch must not start a child process")
-+
-+    monkeypatch.setattr(subprocess_mod.PROCESS_POOL_CONTEXT, "Process", reject_late_process)
-+    try:
-+        with pytest.raises(TimeoutException, match="PyMuPDF deadline"):
-+            subprocess_mod.run_in_child_process(
-+                reject_late_process, timeout=300, deadline=1000.05
-+            )
++def generate_package(
++    *, storage: ResultStorage, storage_id: str, snapshot_id: str | None,
++    job_id: str, chunks: list[dict[str, Any]], add_dir: str, source_file_name: str,
++    data_id: str | None, job_metadata: dict[str, Any], temp_dir: str,
++) -> GeneratedResultPackage:
++    service = ZipResultService()
++    if isinstance(storage, JobResultStorage) and storage.can_stream_archive():
++        request, statistics = service.prepare(
++            job_id=job_id, chunks=chunks, add_dir=add_dir, source_file_name=source_file_name,
++            data_id=data_id, job_metadata=job_metadata, temp_dir=temp_dir,
++        )
++        identity = f"{job_id}/snapshots/{snapshot_id}" if snapshot_id else storage_id
++        archive = storage.stream_archive(request, storage_id=identity)
++        return GeneratedResultPackage(None, archive.digest, statistics, archive.size, archive)
++    return build_generated_result_package(*service.generate_zip_package(
++        job_id=job_id, chunks=chunks, add_dir=add_dir, source_file_name=source_file_name,
++        data_id=data_id, job_metadata=job_metadata, temp_dir=temp_dir,
++    ))
+ 
+ 
+ def build_parse_result_package(
+```
+
+**File**: `apps/worker/app/services/document_ingestion/processing_run.py` (modified, +27/-14)
+```diff
+@@ -54,6 +54,7 @@
+ from shared.services.ai.token_tracking import cleanup_token_tracker, init_token_tracker
+ from shared.services.jobs.lifecycle.service import get_sync_job_lifecycle_service
+ from shared.services.jobs.parsing import ParsingOwnership
++from shared.services.jobs.parse_checkpoint import check_parse_ownership, lost_parse_ownership
+ from shared.services.jobs.parsing_error import ParsingOwnerError
+ from shared.services.redis.distributed_lock import RedisJobLock
+ from shared.services.redis.redis_sync_service import (
+@@ -92,13 +93,14 @@ def execute(self, job_id: str, user_id: str | None, *, onParsingClaim: Callable[
+         try:
+             ownerToken: str = uuid4().hex
+             with RedisJobLock(job_context.redis_service, job_id, ownerToken=ownerToken,
+-                             onRenew=lambda: ownership.renew(job_id, ownerToken)):
++                             onRenew=lambda: ownership.renew(job_id, ownerToken)) as lock:
+                 if not ownership.claim(job_id, ownerToken):
+                     return {"status": "skipped", "job_id": job_id,
+                         "reason": "parsing_already_completed" if ownership.getDisposition(job_id) != "parse" else "job_already_processing"}
+                 job_context = replace(job_context, parsingOwnerToken=ownerToken)
+                 if onParsingClaim is not None:
+                     onParsingClaim(ownerToken)
++                token = lost_parse_ownership.set(getattr(lock, "ownership_lost", None))
+                 task_workspace: TemporaryParseWorkspace | None = None
+                 try:
+                     task_workspace = TemporaryParseWorkspace.create(job_id)
+@@ -109,6 +111,7 @@ def execute(self, job_id: str, user_id: str | None, *, onParsingClaim: Callable[
+                         task_workspace=task_workspace,
+                     )
+                 finally:
++                    lost_parse_ownership.reset(token)
+                     if task_workspace is not None:
+                         task_workspace.cleanup()
+                     try:
+@@ -155,8 +158,8 @@ def _run_parse_job(
+     if llm_config is not None:
+         validate_byok_config(llm_config)
+     lifecycle_service.update_progress(job_id, progress=10, message="Parsing document...")
+-    token_usage_dict = init_token_tracker()
+-    stage_timing_dict = init_stage_tracker()
++    token_usage = init_token_tracker()
++    stage_timing = init_stage_tracker()
+     init_llm_overrides(llm_config)
+ 
+     try:
+@@ -166,6 +169,7 @@ def _run_parse_job(
+             input_dir=task_workspace.input_dir,
+         )
+ 
++        check_parse_ownership()
+         workload_estimate = PageEstimator.estimate_workload(prepared_source.local_file_path)
+         page_count = workload_estimate.page_count
+         logger.info(
+@@ -234,6 +238,7 @@ def _run_parse_job(
+             progress=30,
+             message="Parse completed, preparing chunks...",
+         )
++        check_parse_ownership()
+         result_package = build_parse_result_package(
+             job_id=job_id,
+             filename=prepared_source.source_file_name,
+@@ -249,6 +254,7 @@ def _run_parse_job(
+             f"Chunks prepared: job_id={job_id}, count={len(result_package.chunks)}"
+         )
+ 
++        check_parse_ownership()
+         return finalize_parse_success(
+             result_package=result_package,
+             job_context=job_context,
+@@ -258,22 +264,29 @@ def _run_parse_job(
+             task_workspace_dir=task_workspace.root_dir,
+             result_storage_factory=get_result_storage,
+         )
+-    finally:
+-        stages = {
+-            "timing_ms": dict(stage_timing_dict),
+-            "token_usage": dict(token_usage_dict),
+-        }
+-        job_context.job_metadata["stages"] = stages
++    except ParsingOwnerError:
++        raise
++    except Exception:
++        # A failed parse may never reach packaging. Keep its diagnostics, but
++        # never replace the original failure with a telemetry or lease error.
+         try:
++            check_parse_ownership()
++            previous_stages = job_context.job_metadata.get("stages")
+             persist_job_metadata_updates(
+                 job_id=job_id,
+                 job_context=job_context,
+-                metadata_updates={"stages": stages},
+-            )
+-        except Exception as exc:
+-            logger.warning(
+-                f"Failed to persist processing stages: job_id={job_id}, error={exc}"
++                metadata_updates={"stages": {
++                    **(previous_stages if isinstance(previous_stages, dict) else {}),
++                    "timing_ms": dict(stage_timing),
++                    "token_usage": dict(token_usage),
++                }},
+             )
++        except ParsingOwnerError:
++            pass
++        except Exception as error:
++            logger.warning("Failed to record parse diagnostics for {} ({})", job_id, type(error).__name__)
++        raise
 +    finally:
-+        release_slot.set()
-+        executor.join()
-+        executor.kill()
-+    assert late_starts == []
+         cleanup_llm_overrides()
+         cleanup_token_tracker()
+
+```
+
+**File**: `apps/worker/app/services/document_ingestion/scope_refinement.py` (modified, +74/-83)
+```diff
+@@ -60,8 +60,8 @@
+ from shared.services.retrieval.lexical.progressivepublication import ProgressivePublication
+ from shared.services.retrieval.publication_scope_content import _invalidate_namespace_after_commit
+ from shared.services.retrieval.publication_models import DocumentPublicationScope
+-from shared.services.storage.result_storage import ResultStorage
+-from shared.services.storage.zip_result_service import ZipResultService
++from shared.services.storage.result_storage import stage_result_uploads, ResultStorage
++from app.services.document_ingestion.parse_result_package import generate_package
+ from shared.utils.utc_now import utc_now_naive
  
  
- def test_worker_called_in_process_keeps_the_caller_priority() -> None:
+@@ -453,72 +453,75 @@ def finalize_all_scopes_refined(
+     if state is not None and token is None:
+         return
+     try:
+-        snapshot, zip_size = regenerate_and_upload_full_package(
+-            job_result_id=job_result_id,
+-            target=target,
+-            storage=storage,
+-            workspace_dir=workspace_dir,
+-            snapshot_id=f"snapshot_{uuid4().hex}",
+-            package_refs=package_refs,
+-        )
+-        if snapshot is None:
+-            raise ValueError("Final document package contains no chunks")
+-        with get_sync_db_context() as db:
+-            document = db.execute(
+-                select(Document)
+-                .where(Document.document_id == target.document_id)
+-                .with_for_update()
+-            ).scalar_one_or_none()
+-            result = db.execute(
+-                select(JobResult)
+-                .options(noload("*"))
+-                .where(JobResult.id == job_result_id)
+-                .with_for_update(of=JobResult)
+-            ).scalar_one_or_none()
+-            if (
+-                document is None
+-                or result is None
+-                or document.status != "active"
+-                or document.current_job_result_id != job_result_id
+-            ):
+-                return
+-            if state is not None:
+-                current = read_progressive_state(result.document_metadata)
+-                if current is None:
+-                    return
+-                stages: dict[str, EnhancementStage] = dict(current.stages)
+-                stage: EnhancementStage = {**stages.get("finalization", {})}
++        with stage_result_uploads(storage, target.job_id) as attempt:
++            snapshot, zip_size = regenerate_and_upload_full_package(
++                job_result_id=job_result_id,
++                target=target,
++                storage=attempt.storage,
++                workspace_dir=workspace_dir,
++                snapshot_id=f"snapshot_{uuid4().hex}",
++                package_refs=package_refs,
++            )
++            if snapshot is None:
++                raise ValueError("Final document package contains no chunks")
++            with get_sync_db_context() as db:
++                document = db.execute(
++                    select(Document)
++                    .where(Document.document_id == target.document_id)
++                    .with_for_update()
++                ).scalar_one_or_none()
++                result = db.execute(
++                    select(JobResult)
++                    .options(noload("*"))
++                    .where(JobResult.id == job_result_id)
++                    .with_for_update(of=JobResult)
++                ).scalar_one_or_none()
+                 if (
+-                    stage.get("claim_generation") != token
+-                    or stage.get("status") != "running"
+-                    or current.enhancement.status == "failed"
++                    document is None
++                    or result is None
++                    or document.status != "active"
++                    or document.current_job_result_id != job_result_id
+                 ):
+                     return
+-                stage["status"] = "complete"
+-                stages["finalization"] = stage
+-                current.stages = stages
+-                result.document_metadata = write_progressive_state(
+-                    result.document_metadata, current
+-                )
+-                event = commit_final_completion(
+-                    db, job_id=target.job_id, job_result=result, snapshot=snapshot
+-                )
+-            else:
+-                result.result_s3_key = snapshot.archive_key
+-                result.inline_payload = {"checksum": snapshot.checksum}
+-                result.document_metadata = {
+-                    **dict(result.document_metadata or {}),
++                if state is not None:
++                    current = read_progressive_state(result.document_metadata)
++                    if current is None:
++                        return
++                    stages: dict[str, EnhancementStage] = dict(current.stages)
++                    stage: EnhancementStage = {**stages.get("finalization", {})}
++                    if (
++                        stage.get("claim_generation") != token
++                        or stage.get("status") != "running"
 ```
 
 ---
 
-### Incident Patch 3: `ce017342` (2026-12-10)
-**Commit Message**: Merge pull request #622 from Ontos-AI/fix/wangbinqi/pdf-text-scan-batches
+### Incident Patch 3: `08fe8f57` (2026-12-12)
+**Commit Message**: Resolve ownership context after the worker contract fixture resets modules
 
-Batch PDF body text scanning under a shared deadline
-
-**File**: `apps/worker/app/services/document_agent/pdf_text.py` (modified, +30/-14)
+**File**: `apps/worker/tests/contract/test_page_asset_scheduling.py` (modified, +17/-10)
 ```diff
-@@ -4,6 +4,7 @@
+@@ -6,23 +6,23 @@
+ from gevent.event import Event
+ from PIL import Image
  
- import gc
- import re
-+import time
- from collections.abc import Iterable
- from dataclasses import asdict, dataclass
- from typing import Any, Literal
-@@ -15,6 +16,7 @@
- from app.services.document_parser.structure.body_boundary import (
-     normalize_match_text,
- )
-+from loguru import logger
+-from app.services.document_agent.coarse_profile.prompts import COARSE_PROFILE_INSTRUCTIONS
+-from app.services.page_memory.page_assets import extract_page_assets_from_renders
+-from app.services.page_memory.page_renderer import PageRenderResult
+-from app.services.page_memory.phase_a import build_coarse_text_dataframe
+-from shared.services.ai.llm_mock import build_mock_chat_completion_response
+-from shared.services.jobs.parse_checkpoint import lost_parse_ownership
+-from shared.services.jobs.parsing_error import ParsingOwnerError
+-
  
- LineRegion = Literal["header", "footer", "body"]
- 
-@@ -25,6 +27,8 @@
- # Height / font size are stored at this precision so float jitter from the same
- # PDF style yields equal values, and fingerprints can compare them directly.
- _GEOMETRY_DECIMALS = 2
-+_TEXT_SCAN_BATCH_PAGES: int = 100
-+_TEXT_SCAN_TOTAL_TIMEOUT_SECONDS: int = 1800
- 
- 
- def sanitize_line_text(text: str) -> str:
-@@ -400,19 +404,31 @@ def read_page_text_bands(
-     footer_y: float | None = None,
-     timeout: int = 180,
- ) -> dict[int, PageTextBands]:
--    """Ordered line records for PROFILE text scan."""
-+    """Scan sequential page batches under a deadline that includes pool waits."""
-     if not pages:
-         return {}
--    result = run_in_child_process(
--        _read_page_text_bands_worker,
--        pdf_path,
--        pages,
--        header_y,
--        footer_y,
--        timeout=timeout,
--    )
--    raw_bands = result.get("bands") or {}
--    return {
--        int(page): PageTextBands.from_any(value)
--        for page, value in raw_bands.items()
--    }
-+    deadline: float = time.monotonic() + _TEXT_SCAN_TOTAL_TIMEOUT_SECONDS
-+    bands: dict[int, PageTextBands] = {}
-+    for offset in range(0, len(pages), _TEXT_SCAN_BATCH_PAGES):
-+        batch_pages: list[int] = pages[offset : offset + _TEXT_SCAN_BATCH_PAGES]
-+        with logger.contextualize(
-+            text_scan_first_page=batch_pages[0],
-+            text_scan_last_page=batch_pages[-1],
-+        ):
-+            result: dict[str, Any] = run_in_child_process(
-+                _read_page_text_bands_worker,
-+                pdf_path,
-+                batch_pages,
-+                header_y,
-+                footer_y,
-+                timeout=timeout,
-+                deadline=deadline,
-+            )
-+        raw_bands: dict[int, Any] = result.get("bands") or {}
-+        bands.update(
-+            (int(page), PageTextBands.from_any(value))
-+            for page, value in raw_bands.items()
-+        )
-+    if time.monotonic() >= deadline:
-+        raise TimeoutError("PDF text scan exceeded its total time budget")
-+    return bands
-```
-
-**File**: `apps/worker/app/services/document_agent/visual.py` (modified, +25/-10)
-```diff
-@@ -8,6 +8,8 @@
- from pathlib import Path
- from typing import Any
- 
-+from loguru import logger
+ def test_offline_pdf_profile_has_a_valid_route() -> None:
++    from app.services.document_agent.coarse_profile.prompts import COARSE_PROFILE_INSTRUCTIONS
++    from shared.services.ai.llm_mock import build_mock_chat_completion_response
 +
- from app.services.document_agent.manifest import ToolContext
- from app.services.document_parser.formats.pdf.pymupdf_subprocess import (
-     run_in_child_process,
-@@ -33,6 +35,7 @@
-     "calibration_inspect",
- }
- _PAGE_MEMORY_VISUAL_DIRS = {"pages", "asset_annotate"}
-+_RENDER_BATCH_PAGES: int = 100
+     response = build_mock_chat_completion_response(
+         [{"role": "user", "content": COARSE_PROFILE_INSTRUCTIONS}], "offline"
+     )
+     assert json.loads(response)["routing_category"] == "generic"
  
  
- def visual_debug_enabled() -> bool:
-@@ -114,7 +117,9 @@ def render_pages(
-     prefix: str = "visual",
-     dpi: int | None = None,
-     timeout: int = 120,
-+    deadline: float | None = None,
- ) -> list[dict[str, Any]]:
-+    """Render sorted pages, batching work when given a shared monotonic deadline."""
-     if not pages:
-         return []
-     page_count = max(int(ctx.blackboard.page_count or 0), 0)
-@@ -123,13 +128,23 @@ def render_pages(
-         return []
-     output_dir = visual_output_dir(ctx, folder_name=folder_name)
-     effective_dpi = dpi or int(ctx.settings.get("profile_png_dpi", "144"))
--    result = run_in_child_process(
--        _render_pages_worker,
--        ctx.pdf_path,
--        bounded_pages,
--        output_dir,
--        effective_dpi,
--        prefix,
--        timeout=timeout,
--    )
--    return list(result.get("results") or [])
-+    batch_size: int = _RENDER_BATCH_PAGES if deadline is not None else len(bounded_pages)
-+    results: list[dict[str, Any]] = []
-+    for offset in range(0, len(bounded_pages), batch_size):
-+        batch_pages: list[int] = bounded_pages[offset : offset + batch_size]
-+        with logger.contextualize(
-+            render_first_page=batch_pages[0],
-+            render_last_page=batch_pages[-1],
-+        ):
-+            result: dict[str, Any] = run_in_child_process(
-+                _render_pages_worker,
-+                ctx.pdf_path,
-+                batch_pages,
-+                output_dir,
-+                effective_dpi,
-+                prefix,
-+                timeout=timeout,
-+                deadline=deadline,
-+            )
-+        results.extend(result.get("results") or [])
-+    return results
-```
-
-**File**: `apps/worker/app/services/page_memory/page_renderer.py` (modified, +22/-23)
-```diff
-@@ -7,6 +7,7 @@
- 
- from __future__ import annotations
- 
-+import time
- from dataclasses import dataclass
- 
- from loguru import logger
-@@ -16,6 +17,10 @@
- from shared.core.constants.processing import ProcessingConstants
- 
- 
-+_RENDER_BATCH_TIMEOUT_SECONDS: int = 300
-+_RENDER_TOTAL_TIMEOUT_SECONDS: int = 1800
+ def test_asset_scan_stops_on_lease_loss_without_network_io(tmp_path: Path) -> None:
++    from app.services.page_memory.page_assets import extract_page_assets_from_renders
++    from app.services.page_memory.page_renderer import PageRenderResult
++    from shared.services.jobs.parse_checkpoint import lost_parse_ownership
++    from shared.services.jobs.parsing_error import ParsingOwnerError
 +
-+
- @dataclass(frozen=True)
- class PageRenderResult:
-     """Output of rendering a single page."""
-@@ -50,7 +55,7 @@ def render_document_pages(
-     page_texts: dict[int, str] | None = None,
-     ctx: ToolContext | None = None,
-     dpi: int = ProcessingConstants.PAGE_RENDER_DPI,
--    timeout: int = 300,
-+    timeout: int = _RENDER_BATCH_TIMEOUT_SECONDS,
- ) -> list[PageRenderResult]:
-     """Render every page in *pdf_path* as PNG + raw text.
+     pages = [
+         PageRenderResult(i, str(tmp_path / f"{i}.png"), "", 800, 1200, False)
+         for i in range(1, 142)
+@@ -47,20 +47,24 @@ def test_asset_scan_stops_on_lease_loss_without_network_io(tmp_path: Path) -> No
+ def test_lease_loss_during_page_copy_stops_publication(
+     tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+ ) -> None:
++    # The contract runtime reloads app and shared.services.jobs between tests.
+     from app.services.page_memory import asset_copy
+-    from shared.services.jobs.parse_checkpoint import check_parse_ownership
++    from app.services.page_memory.phase_a import build_coarse_text_dataframe
++    from shared.services.jobs.parse_checkpoint import check_parse_ownership, lost_parse_ownership
++    from shared.services.jobs.parsing_error import ParsingOwnerError
  
-@@ -80,7 +85,8 @@ def render_document_pages(
-     dpi:
-         Full-resolution DPI (default 144).
-     timeout:
--        PyMuPDF subprocess timeout in seconds.
-+        PyMuPDF timeout per batch, capped at 300 seconds. All batches and
-+        their pool waits share one 30-minute budget.
+     source = tmp_path / "render.png"
+     Image.new("RGB", (1200, 800)).save(source, compress_level=0)
+     lost = Event()
+     token = lost_parse_ownership.set(lost)
+     target = tmp_path / "page_citation_assets"
++    observed_sizes: list[int] = []
  
-     Returns
-     -------
-@@ -99,41 +105,32 @@ def render_document_pages(
-     if not requested_pages:
-         return []
+     def expire_after_first_block() -> None:
+         # Inject on the owning greenlet, once a partial file exists on disk.
+         for partial in target.glob("*.part"):
+             if partial.stat().st_size:
+-                assert partial.stat().st_size < source.stat().st_size
++                observed_sizes.append(partial.stat().st_size)
+                 lost.set()
+         check_parse_ownership()
  
-+    deadline: float = time.monotonic() + _RENDER_TOTAL_TIMEOUT_SECONDS
-     texts = page_texts or {}
-     folder_name = f"pages/{resolved_scope}"
- 
--    # ── full-resolution PNGs ──────────────────────────────────────────
--    # Empty prefix → ``page-{n}.png`` (see visual._render_pages_worker).
--    if ctx is not None:
--        pngs = render_pages(
--            ctx,
--            requested_pages,
--            folder_name=folder_name,
--            prefix="",
--            dpi=dpi,
--            timeout=timeout,
--        )
--    else:
-+    if ctx is None:
-         from app.services.document_agent.state import ProfileBlackboard
- 
-         blackboard = ProfileBlackboard()
-         blackboard.page_count = page_count
--        tmp_ctx = ToolContext(
-+        ctx = ToolContext(
-             pdf_path=pdf_path,
-             job_id="page_renderer",
-             blackboard=blackboard,
-             trace=None,
-             output_dir=output_dir,
-             settings={"profile_png_dpi": str(dpi)},
-         )
--        pngs = render_pages(
--            tmp_ctx,
--            requested_pages,
--            folder_name=folder_name,
--            prefix="",
--            dpi=dpi,
--            timeout=timeout,
--        )
-+    pngs = render_pages(
-+        ctx,
-+        requested_pages,
-+        folder_name=folder_name,
-+        prefix="",
-+        dpi=dpi,
-+        timeout=min(timeout, _RENDER_BATCH_TIMEOUT_SECONDS),
-+        deadline=deadline,
-+    )
- 
-     png_map: dict[int, str] = {
-         item["page"]: item["png_path"] for item in pngs if item.get("png_path")
-@@ -162,6 +159,8 @@ def render_document_pages(
+@@ -72,12 +76,15 @@ def expire_after_first_block() -> None:
+                 image_path_by_page={1: str(source)}, output_dir=str(tmp_path),
              )
-         )
- 
-+    if time.monotonic() >= deadline:
-+        raise TimeoutError("PDF page rendering exceeded its total time budget")
-     logger.info(
-         "[page_renderer] rendered {} pages ({} PNGs)",
-         len(results),
-```
-
-**File**: `apps/worker/tests/contract/test_doc_profile_anatomy_contract.py` (modified, +57/-0)
-```diff
-@@ -15,6 +15,7 @@
- os.environ.setdefault("S3_TEMP_PATH", "/tmp")
- 
- from app.services.document_agent import coordinator as coordinator_module
-+from app.services.document_agent import pdf_text
- from app.services.document_agent.coordinator import ProfileCoordinator
- from app.services.document_agent.trace import ParseRunRecorder
- from app.services.document_agent.manifest import (
-@@ -508,6 +509,62 @@ def fake_route() -> None:
-     assert calls == (["page_screen", "route"] if screened else ["route"])
+         assert lost.is_set()
++        assert len(observed_sizes) == 1 and 0 < observed_sizes[0] < source.stat().st_size
+         assert not list(target.iterdir())
+     finally:
+         lost_parse_ownership.reset(token)
  
  
-+@pytest.mark.parametrize("fails_on_second_batch", [False, True])
-+def test_read_page_text_bands_scans_sequential_batches_under_one_deadline(
-+    monkeypatch: pytest.MonkeyPatch, fails_on_second_batch: bool
-+) -> None:
-+    calls: list[tuple[list[int], float | None, float | None, int, float]] = []
-+    timeout_error = TimeoutError("text scan timed out")
+ def test_page_copy_yields_and_keeps_the_original_bytes(tmp_path: Path) -> None:
++    from app.services.page_memory.phase_a import build_coarse_text_dataframe
 +
-+    def read_batch(
-+        worker_fn: object,
-+        pdf_path: str,
-+        pages: list[int],
-+        header_y: float | None,
-+        footer_y: float | None,
-+        *,
-+        timeout: int,
-+        deadline: float,
-+    ) -> dict[str, object]:
-+        assert worker_fn is pdf_text._read_page_text_bands_worker
-+        assert pdf_path == "report.pdf"
-+        calls.append((pages, header_y, footer_y, timeout, deadline))
-+        if fails_on_second_batch and pages[0] == 3:
-+            raise timeout_error
-+        return {
-+            "bands": {
-+                page: pdf_text.PageTextBands.from_text(f"Body {page}").to_dict()
-+                for page in pages
-+            }
-+        }
-+
-+    monkeypatch.setattr(pdf_text, "_TEXT_SCAN_BATCH_PAGES", 2)
-+    monkeypatch.setattr(pdf_text, "time", SimpleNamespace(monotonic=lambda: 10.0))
-+    monkeypatch.setattr(pdf_text, "run_in_child_process", read_batch)
-+
-+    expected = [
-+        ([1, 2], 0.06, 0.95, 300, 1810.0),
-+        ([3, 4], 0.06, 0.95, 300, 1810.0),
-+        ([5], 0.06, 0.95, 300, 1810.0),
-+    ]
-+    if fails_on_second_batch:
-+        with pytest.raises(TimeoutError) as error:
-+            pdf_text.read_page_text_bands(
-+                "report.pdf", [1, 2, 3, 4, 5], header_y=0.06, footer_y=0.95, timeout=300
-+            )
-+        assert error.value is timeout_error
-+        assert calls == expected[:2]
-+        return
-+
-+    bands = pdf_text.read_page_text_bands(
-+        "report.pdf", [1, 2, 3, 4, 5], header_y=0.06, footer_y=0.95, timeout=300
-+    )
-+    assert calls == expected
-+    assert {page: record.content for page, record in bands.items()} == {
-+        page: f"Body {page}" for page in range(1, 6)
-+    }
-+
-+
- def test_run_text_scan_native_uses_read_page_text_bands(
-     monkeypatch,
-     tmp_path: Path,
-```
-
-**File**: `apps/worker/tests/contract/test_page_memory_page_renderer_scope_path_contract.py` (modified, +80/-1)
-```diff
-@@ -12,9 +12,11 @@
- os.environ.setdefault("S3_TEMP_PATH", "/tmp")
- 
- from pathlib import Path
-+from types import SimpleNamespace
- 
- import pytest
- 
-+import app.services.document_agent.visual as visual
- import app.services.page_memory.page_renderer as page_renderer
- 
- 
-@@ -60,5 +62,82 @@ def _fake_render_pages(ctx, pages, **kwargs):
-     assert captured["folder_name"] == "pages/p58-60"
-     assert captured["prefix"] == ""
-     assert len(results) == 1
--    assert results[0].image_path.endswith("/pages/p58-60/page-60.png")
-+    assert Path(results[0].image_path) == tmp_path / "pages" / "p58-60" / "page-60.png"
-     assert Path(results[0].image_path).is_file()
-+
-+
-+def test_render_document_pages_batches_pages_under_one_deadline(
-+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-+) -> None:
-+    calls: list[tuple[list[int], int, float | None]] = []
-+
-+    def render_batch(
-+        worker,
-+        pdf_path: str,
-+        pages: list[int],
-+        output_dir: str,
-+        dpi: int,
-+        prefix: str,
-+        *,
-+        timeout: int,
-+        deadline: float | None = None,
-+    ) -> dict[str, list[dict[str, int | str]]]:
-+        assert worker is visual._render_pages_worker
-+        assert pdf_path == str(tmp_path / "doc.pdf")
-+        assert Path(output_dir) == tmp_path / "pages" / "m0"
-+        assert dpi == 144
-+        assert prefix == ""
-+        assert len(pages) <= 100
-+        calls.append((pages, timeout, deadline))
-+        return {
-+            "results": [
-+                {"page": page, "png_path": f"{output_dir}/page-{page}.png"}
-+                for page in pages
-+            ]
-+        }
-+
-+    monkeypatch.setattr(visual, "run_in_child_process", render_batch)
-+    monkeypatch.setattr(page_renderer, "time", SimpleNamespace(monotonic=lambda: 50.0))
-+    results = page_renderer.render_document_pages(
-+        pdf_path=str(tmp_path / "doc.pdf"),
-+        page_count=201,
-+        output_dir=str(tmp_path),
-+        scope_id="m0",
-+        pages=[*range(201, 0, -1), 0, 201, 202],
-+        page_texts={101: "body text"},
-+        dpi=144,
-+        timeout=900,
-+    )
-+
-+    assert calls == [
-+        (list(range(1, 101)), 300, 1850.0),
-+        (list(range(101, 201)), 300, 1850.0),
-+        ([201], 300, 1850.0),
-+    ]
-+    assert [page.page_index for page in results] == list(range(1, 202))
-+    assert results[100].raw_text == "body text"
-+    assert Path(results[-1].image_path).name == "page-201.png"
-+
-+
-+def test_render_document_pages_aborts_after_a_batch_timeout(
-+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-+) -> None:
-+    attempted: list[int] = []
-+
-+    def render_batch(worker, pdf_path, pages, output_dir, dpi, prefix, **kwargs):
-+        attempted.append(pages[0])
-+        if pages[0] >= 101:
-+            raise TimeoutError("render batch timed out")
-+        return {"results": []}
-+
-+    monkeypatch.setattr(visual, "run_in_child_process", render_batch)
-+
-+    with pytest.raises(TimeoutError, match="render batch timed out"):
-+        page_renderer.render_document_pages(
-+            pdf_path=str(tmp_path / "doc.pdf"),
-+            page_count=201,
-+            output_dir=str(tmp_path),
-+            scope_id="m0",
-+        )
-+
-+    assert attempted == [1, 101]
+     source = tmp_path / "render.png"
+     Image.new("RGB", (1200, 800)).save(source, compress_level=0)
+     heartbeat = gevent.spawn(lambda: True)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #625** (2026-12-13): Protect worker leases, stream result archives and refund expired jobs (@suguanYang)
+- **PR #624** (2026-12-12): Validate BYOK endpoints and retry only transient failures (@suguanYang)
 - **PR #623** (2026-12-11): Bound document worker subprocesses and unblock publication (@suguanYang)
 - **PR #622** (2026-12-10): Batch PDF body text scanning under a shared deadline (@suguanYang)
 - **PR #621** (2026-12-10): Batch PDF text probing under a shared deadline (@suguanYang)
 - **PR #619** (2026-12-10): Recover PDF TOC when extraction rejects the confirmed start (@suguanYang)
-- **PR #617** (2026-12-09): chore: promote main to staging (retrieval without image bytes, DOCX asset filenames, pool cancellation) (@EricNGOntos)
-- **PR #616** (2026-12-09): Let retrieval callers skip downloading image bytes (@EricNGOntos)
 
 ---
 
@@ -2504,55 +1693,31 @@ Batch PDF body text scanning under a shared deadline
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in test_lexical_input_budget_contract.py
+## X. Potential fix for pull request finding 'CodeQL / Unused global variable'
 
 **RULE**:
-When implementing operations in `apps/api/tests/contract/test_lexical_input_budget_contract.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `deploy/progressive-e2e/replay-result-archive.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fade7ecd`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0b0022db`: Potential fix for pull request finding 'CodeQL / Unused global variable'. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/api/tests/contract/test_lexical_input_budget_contract.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `deploy/progressive-e2e/replay-result-archive.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-@pytest.mark.parametrize("shape", ["content", "metadata", "empty_rows"])
-def test_native_source_reads_only_the_budgeted_compiler_fields(
-    parsedRuntime: tuple[Engine, str], monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    from shared.core.config import settings
-    from shared.models.database.document import DocumentChunk
-    from shared.services.retrieval.lexical.opensearch import OpenSearchLexicalIndex
-    from shared.services.retrieval.lexical.worker import IndexingWorker, _Context
-
-    engine, jobId = parsedRuntime
-    unusedSearchText: str = "legacy " * 16_384
-    with Session(engine) as db:
-        chunk = db.scalars(select(DocumentChunk)).one()
-        chunk.content_search_text = unusedSearchText
-        chunk.path_search_text = unusedSearchText
-        chunk.term_search_text = unusedSearchText
-        expectedContent: str = chunk.content or ""
-        expectedMetadata: dict[str, object] = dict(chunk.chunk_metadata or {})
-        db.commit()
-    monkeypatch.setattr(settings, "KNOWHERE_INDEXING_INPUT_MAXIMUM_BYTES", 32_768)
-    worker: IndexingWorker = IndexingWorker(sessionFactory=sessionmaker(engine, expire_on_commit=False))
-    _admitNative(worker, engine, monkeypatch)
- 
+    _unused_arguments = parser.parse_args()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-@pytest.mark.parametrize("shape", ["content", "metadata", "legacy_search", "empty_rows"])
-        elif shape == "legacy_search":
-            chunk.term_search_text = "legacy" * 16_384
+    arguments = parser.parse_args()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fade7ecd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0b0022db` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

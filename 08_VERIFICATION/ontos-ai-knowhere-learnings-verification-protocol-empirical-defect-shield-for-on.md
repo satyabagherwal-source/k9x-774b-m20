@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T16:16:02.582Z",
+  "timestamp": "2026-12-13T14:17:39.265Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ontos-ai-knowhere-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ontos-ai-knowhere-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T16:16:02.582Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T14:17:39.265Z`  
 > **Learning ID**: `LEARN-EVO-ontos-ai-knowhere-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source**: github ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
-> **Source Version**: `870cbdbc`  
+> **Source Version**: `57846864`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T16:15:11.384Z  
+> **Timestamp**: 2026-12-13T14:17:32.971Z  
 > **Learning ID**: `learn-github-ontos-ai-knowhere`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T16:15:11.377Z  
+> **Harvest Timestamp**: 2026-12-13T14:17:32.966Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Knowhere extracts, parses, and outputs structured chunks ready for AI Agents and RAG.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4293 stars
+- **Stars / Engagement**: 4321 stars
 
 ---
 
@@ -1006,11 +1006,11 @@ class ApiTelemetryMiddleware:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #618** (2026-12-10): **[Bug]: PDF ingestion aborts when TOC extraction rejects the confirmed start page**
+  *Symptoms*: ### Affected area  Worker, document parsing  ### What happened  A PDF processed with the Page Memory track failed during document profiling before indexing began. The TOC confirmation pass accepted page 2 as the start. The extraction pass scanned pages 2–6, classified page 2 as non-TOC, and returned 23 TOC entries from page 3. The boundary check stopped at page 2 and discarded all 23 entries. The job surfaced as an `UNKNOWN` parse failure.  ```text RuntimeError: VLM TOC extractor returned no entries for confirmed TOC pages ```  ### What I expected  When the two passes disagree on the start page, the worker should recover a verified TOC start or continue with the existing no-TOC behavior so the PDF can finish parsing and become searchable.  ### Reproduction steps  Use a PDF profiling fixture with stubbed VLM responses to reproduce the sequence observed in the worker logs.  1. Return page 2 as the confirmed TOC start. 2. For the extraction batch over pages 2–6, mark page 3 as TOC with entries and mark pages 2, 4, 5, and 6 as non-TOC. 3. Run Page Memory profiling. The boundary check keeps zero TOC entries, and the document-processing job fails before indexing.  ### Additional context  Observed on a hosted production retry on December 9, 2026. Related issue #321 records a JSON decoding error with the same final exception.
+
 - **Issue #501** (2026-11-06): **[Bug]: V2 full ingestion omits page images for short scanned PDFs**
   *Symptoms*: ## Affected area  REST API, Worker, Document parsing  ## Summary  A one-page, image-only PDF without a table of contents completed a V2 full ingestion job with status `done`. Knowhere classified it as scanned, then used the whole-document path. The result contained one `page` chunk with an empty body, zero page images, and no page asset references. A downstream agent received no content from which to read the scanned fields.  Scanned PDFs should use page-based processing regardless of page count and expose readable page images with page references. A short, text-based PDF without a table of contents can continue to use the whole-document path.  ## Reproduction steps  1. Create a one-page PDF containing only a raster image with legible synthetic text. Use a PDF without a table of contents or a selectable text layer. 2. Submit it through `POST /v2/jobs` with `ingestion_mode: "full"` and complete the file upload. 3. Wait for `done`, then inspect the result archive and published document chunks. Check whether the page chunk contains a page image reference and whether the referenced image is readable.  ## Acceptance criteria  - A one-page scanned PDF produces a readable image for page 1, with its reference available in the published chunks and its image included in the result archive. - Scanned PDFs use page-based processing on both sides of the five-page threshold. - A short, text-based PDF without a table of contents still returns its original text through the whole-document pat
-
-- **Issue #399** (2026-09-09): **Fix retrieval 500 caused by idle-in-transaction connection termination**
-  *Symptoms*: ## Summary  Production retrieval requests can return HTTP 500 when the request-scoped async SQLAlchemy session holds an idle PostgreSQL transaction while the agentic retrieval episode waits on an external LLM/agent call.  ## Production evidence  - Alert window: 2026-09-09 09:49:44–10:24:46 CST - Failing endpoint: `POST /v1/retrieval/query` - Failing API task: `dfeb34741b2748c190c73d0f9d57d1fe` - Task private IP: `10.0.136.212` - Trace: `01a083eb5f607c35931721077dafb81b` - Failure time: 2026-09-09 10:08:27 CST (`02:08:27 UTC`) - HTTP result: `500 Internal Server Error`  Aurora PostgreSQL logged 12 seconds before the API error:  ```text 2026-09-09 02:08:15 UTC:10.0.136.212(...):postgres@knowhere:...:FATAL: terminating connection due to idle-in-transaction timeout ```  The API then attempted the final document hydration query using that closed connection:  ```text asyncpg.exceptions._base.InterfaceError: connection is closed ```  The API invalidated the connection and established a replacement connection about four seconds later. The task remained healthy and was not restarted. No Aurora failover or restart event was found.  ## Root cause  The retrieval route receives a request-scoped `AsyncSession` from `get_db()` and passes it through the retrieval pipeline. In the agentic path:  1. The route performs initial database work. 2. `_run_agent_explore_route()` waits for `harness.run_episode(...)`. 3. The episode took 71.575 seconds in the failing request. 4. The same session/transa
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1027,407 +1027,667 @@ class ApiTelemetryMiddleware:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `870cbdbc` (2026-12-08)
-**Commit Message**: Merge pull request #612 from Ontos-AI/fix/wangbinqi/docx-asset-filename-limit
+### Incident Patch 1: `0b0022db` (2026-12-13)
+**Commit Message**: Potential fix for pull request finding 'CodeQL / Unused global variable'
 
-Fix overlong DOCX asset filenames
+Co-authored-by: Copilot Autofix powered by AI <62310815+github-advanced-security[bot]@users.noreply.github.com>
 
-**File**: `apps/worker/app/services/document_ingestion/scope_refinement.py` (modified, +11/-4)
+**File**: `deploy/progressive-e2e/replay-result-archive.py` (modified, +1/-1)
 ```diff
-@@ -27,6 +27,9 @@
- from app.services.document_ingestion.processing_context import (
-     merge_persisted_job_token_usage,
- )
-+from app.services.document_parser.support.filename_limits import (
-+    truncate_internal_filename,
-+)
- from shared.core.database_sync import get_sync_db_context
- from shared.models.database.document import (
-     Document,
-@@ -681,10 +684,14 @@ def freeze_scope_artifacts(
-     """
-     if not output.artifact_refs:
-         return output
--    artifact_mapping: dict[str, str] = {
--        reference: f"{reference.split('/', 1)[0]}/{claim_generation}-{sha256(reference.encode()).hexdigest()[:12]}-{Path(reference).name}"
--        for reference in output.artifact_refs
--    }
-+    artifact_mapping: dict[str, str] = {}
-+    for reference in output.artifact_refs:
-+        directory: str = reference.split("/", 1)[0]
-+        reference_hash: str = sha256(reference.encode("utf-8")).hexdigest()[:12]
-+        filename: str = truncate_internal_filename(
-+            f"{claim_generation}-{reference_hash}-{Path(reference).name}"
-+        )
-+        artifact_mapping[reference] = f"{directory}/{filename}"
-     if add_dir is None:
-         add_dirs = [path for path in Path(workspace_dir).iterdir() if path.is_dir()]
-         if not add_dirs:
+@@ -146,4 +146,4 @@ def observe() -> None:
+ if __name__ == "__main__":
+     parser = argparse.ArgumentParser()
+     parser.add_argument("--size-mib", type=int, default=96, choices=(96, 1612))
+-    arguments = parser.parse_args()
++    _unused_arguments = parser.parse_args()
 ```
 
-**File**: `apps/worker/app/services/document_parser/formats/docx/asset_store.py` (modified, +28/-22)
+---
+
+### Incident Patch 2: `57846864` (2026-12-13)
+**Commit Message**: Merge pull request #625 from Ontos-AI/fix/wangbinqi/expired-parse-refund
+
+Protect worker leases, stream result archives and refund expired jobs
+
+**File**: `.github/workflows/pr-ci.yml` (modified, +3/-0)
 ```diff
-@@ -4,6 +4,10 @@
- import shutil
- from dataclasses import dataclass
+@@ -119,5 +119,8 @@ jobs:
+       - name: Run API tests
+         run: uv run pytest apps/api/tests -q
  
-+from app.services.document_parser.support.filename_limits import (
-+    truncate_internal_filename,
-+)
++      - name: Check parser diagnostics and publication scheduling
++        run: uv run pytest apps/worker/tests/unit/test_processing_metadata_persist.py packages/shared-python/shared/tests/test_publication_scheduling.py -q
 +
+       - name: Run worker contract tests
+         run: uv run pytest apps/worker/tests/contract -q
+```
+
+**File**: `apps/api/app/api/v1/routes/retrieval.py` (modified, +6/-4)
+```diff
+@@ -102,8 +102,9 @@ class RetrievalQueryRequest(BaseModel):
+     include_images: bool = Field(
+         True,
+         description=(
+-            "Whether evidence carries image bytes. true (default): each image "
+-            "and page image is an image part. false: each keeps its place as "
++            "Whether evidence carries image bytes. true (default): images are "
++            "inlined up to 24 MiB of Base64 per result set, with references for "
++            "remaining images. false: each keeps its place as "
+             "a reference line, [Image: ...] or [Page image: ...], and no image "
+             "is downloaded, for callers that open images on demand."
+         ),
+@@ -148,8 +149,9 @@ class RetrievalQueryResponse(BaseModel):
+         description=(
+             "Grouped evidence blocks. Each group starts with "
+             "[E1] [§ source_file_name / parent_path]. Text and table HTML "
+-            "stay as text parts; images stay as image parts at their "
+-            "placeholder positions."
++            "stay as text parts. Images retain their positions as image parts "
++            "or text references when include_images is false or the response "
++            "reaches the 24 MiB Base64 budget."
+         ),
+     )
+     evidence_text: str = Field(
+```
+
+**File**: `apps/worker/app/core/tasks/base_task.py` (modified, +3/-1)
+```diff
+@@ -10,6 +10,8 @@
+ 
+ from shared.core.exceptions.domain_exceptions import (
+     InvalidByokConfigException,
++    TextParsingException,
++    ImageParsingException,
+     UnknownException,
+ )
+ from shared.core.exceptions.knowhere_exception import KnowhereException
+@@ -20,7 +22,7 @@ class DocumentIngestionBaseTask(Task):
+     """Base task class for worker-side Document Ingestion error handling."""
+ 
+     finalize_job_on_failure: bool = True
+-    throws: tuple[type[Exception], ...] = (InvalidByokConfigException,)
++    throws: tuple[type[Exception], ...] = (InvalidByokConfigException, TextParsingException, ImageParsingException)
+ 
+     def on_success(self, retval, task_id, args, kwargs):
+         """Task success callback."""
+```
+
+**File**: `apps/worker/app/core/tasks/stale_job_sweeper.py` (modified, +39/-13)
+```diff
+@@ -11,7 +11,7 @@
+     sweep_guarded_uploads,
+ )
+ from loguru import logger
+-from sqlalchemy import and_, or_
++from sqlalchemy import and_, func, or_
+ from sqlalchemy import select as sa_select
+ 
+ from shared.core.celery_app import get_celery_app
+@@ -23,6 +23,8 @@
+     JobStatus,
+ )
+ from shared.models.database.job import Job
++from shared.services.jobs.lifecycle.failure_finalizer import SyncJobFailureFinalizer
++from shared.services.jobs.lifecycle.post_commit_effects import PostCommitEffectPlan, SyncJobPostCommitEffectRunner
+ from shared.services.jobs.upload_parse_dispatch import within_upload_parse_dispatch_window
+ from shared.services.redis.periodic_task_lock import periodic_task_lock
+ from shared.services.retrieval.lexical.settlement import IndexingSettlement
+@@ -75,6 +77,15 @@ def expire_stale_jobs() -> dict:
+             expired_count += guarded_expired
+             skipped_count += guarded_skipped
+ 
++            with get_sync_db_context() as session:
++                outstanding = session.scalar(sa_select(func.count()).select_from(Job).where(
++                    Job.status == JobStatus.FAILED.value, Job.billing_status == "charged",
++                    Job.credits_charged > 0, Job.updated_at >= now - timedelta(hours=1),
++                ))
++                if outstanding:
++                    logger.bind(failed_charged_jobs=outstanding).error(
++                        "Failed jobs still charged in the last hour"
++                    )
+             if expired_count > 0:
+                 logger.info(
+                     f"Stale job sweeper completed: expired={expired_count}, "
+@@ -121,18 +132,33 @@ def _expire_other_stale_jobs(
+             .with_for_update(skip_locked=True)
+         ).all()
+ 
++        finalizer = SyncJobFailureFinalizer(state_machine=state_machine)
++        settled: list[PostCommitEffectPlan] = []
++        refunded_count = 0
+         for job in expired_jobs:
+-            outcome = state_machine.mark_failed_outcome(
+-                db,
+-                job.job_id,
+-                error_message=JOB_EXPIRED_ERROR_MESSAGE,
+-                error_code=JOB_EXPIRED_ERROR_CODE,
+-                metadata={"sweeper": True, "stale_status": job.status},
+-            )
+-            if outcome.succeeded:
+-                expired_count += 1
+-                logger.info(f"Expired stale job {job.job_id} (was {job.status})")
+-            else:
++            job_id = job.job_id
++            was_charged = job.billing_status == "charged"
++            try:
++                # The locked query rechecks eligibility. Isolate failures so one
++                # broken account cannot prevent unrelated jobs from settling.
++                with db.begin_nested():
++                    outcome = finalizer.finalize_expired(
++                        db, locked_job=job, error_message=JOB_EXPIRED_ERROR_MESSAGE,
++                        error_code=JOB_EXPIRED_ERROR_CODE,
++                    )
++                    if not outcome.succeeded:
++                        raise RuntimeError("Expiration transition rejected")
++            except Exception:
+                 skipped_count += 1
+-                logger.debug(f"Job {job.job_id} was not expired: reason={outcome.reason}")
++                logger.exception("Stale job settlement rolled back for {}", job_id)
++                continue
++            refunded_count += int(was_charged and job.billing_status == "refunded")
++            settled.append(outcome.post_commit_effects)
++            expired_count += 1
++
++    runner = SyncJobPostCommitEffectRunner()
++    for effects in settled:
++        runner.run(effects)
++    logger.bind(expired_count=expired_count, refunded_count=refunded_count,
++                settlement_failures=skipped_count).info("Stale job settlement committed")
+     return expired_count, skipped_count
+```
+
+**File**: `apps/worker/app/services/document_ingestion/chunk_enrichment_service.py` (modified, +35/-40)
+```diff
+@@ -105,9 +105,9 @@
+ from shared.services.retrieval.publication_scope_content import _invalidate_namespace_after_commit
+ from shared.services.retrieval.publication_service import RetrievalPublicationService
+ from shared.services.storage.job_file_storage import JobFileStorage
+-from shared.services.storage.result_storage import ResultStorage, get_result_storage
++from shared.services.storage.result_storage import stage_result_uploads, ResultStorage, get_result_storage
+ from shared.utils.utc_now import utc_now_naive
+-from shared.services.storage.zip_result_service import ZipResultService
++from app.services.document_ingestion.parse_result_package import generate_package
+ 
  
  @dataclass(frozen=True)
- class StoredDocxAsset:
-@@ -24,36 +28,38 @@ def reset(self) -> None:
-         self._reset_dir(self.image_dir)
- 
-     def write_image(self, name: str, extension: str, data: bytes) -> StoredDocxAsset:
--        absolute_path = os.path.join(self.image_dir, f"{name}{extension}")
--        with open(absolute_path, "wb") as image_file:
-+        asset: StoredDocxAsset = self._build_asset(self.image_dir, name, extension)
-+        with open(asset.absolute_path, "wb") as image_file:
-             image_file.write(data)
--        return StoredDocxAsset(
--            absolute_path=absolute_path,
--            relative_path=f"images/{name}{extension}",
--            name=name,
--            extension=extension,
+@@ -219,24 +219,25 @@ def execute_chunk_final_enrichment(
+         is_native: bool = settings.KNOWHERE_LEXICAL_BACKEND == "opensearch"
+         if not is_native:
+             publish_final()
+-        snapshot, zip_size = _upload_final_package(
+-            job_result_id=job_result_id,
+-            target=target,
+-            chunks=chunks,
+-            add_dir=add_dir,
+-            workspace_dir=workspace_dir,
+-            storage=storage,
 -        )
-+        return asset
- 
-     def rename_image(self, asset: StoredDocxAsset, new_name: str) -> StoredDocxAsset:
--        new_absolute_path = os.path.join(self.image_dir, f"{new_name}{asset.extension}")
--        if asset.absolute_path != new_absolute_path:
--            os.rename(asset.absolute_path, new_absolute_path)
--        return StoredDocxAsset(
--            absolute_path=new_absolute_path,
--            relative_path=f"images/{new_name}{asset.extension}",
--            name=new_name,
--            extension=asset.extension,
-+        renamed_asset: StoredDocxAsset = self._build_asset(
-+            self.image_dir, new_name, asset.extension
-         )
-+        if asset.absolute_path != renamed_asset.absolute_path:
-+            os.rename(asset.absolute_path, renamed_asset.absolute_path)
-+        return renamed_asset
- 
-     def write_table(self, name: str, html: str) -> StoredDocxAsset:
--        absolute_path = os.path.join(self.table_dir, f"{name}.html")
--        with open(absolute_path, "w", encoding="utf-8") as table_file:
-+        asset: StoredDocxAsset = self._build_asset(self.table_dir, name, ".html")
-+        with open(asset.absolute_path, "w", encoding="utf-8") as table_file:
-             table_file.write(html)
-+        return asset
-+
-+    @staticmethod
-+    def _build_asset(directory: str, name: str, extension: str) -> StoredDocxAsset:
-+        original_filename: str = f"{name}{extension}"
-+        filename: str = truncate_internal_filename(original_filename)
-+        stored_name: str = name
-+        stored_extension: str = extension
-+        if filename != original_filename:
-+            stored_name, stored_extension = os.path.splitext(filename)
-         return StoredDocxAsset(
--            absolute_path=absolute_path,
--            relative_path=f"tables/{name}.html",
--            name=name,
--            extension=".html",
-+            absolute_path=os.path.join(directory, filename),
-+            relative_path=f"{os.path.basename(directory)}/{filename}",
-+            name=stored_name,
-+            extension=stored_extension,
-         )
- 
-     @staticmethod
-```
-
-**File**: `apps/worker/app/services/document_parser/formats/docx/image_summary_scheduler.py` (modified, +6/-2)
-```diff
-@@ -15,6 +15,9 @@
-     build_asset_file_stem,
-     parse_asset_file_index,
- )
-+from app.services.document_parser.support.filename_limits import (
-+    truncate_internal_filename,
-+)
- from app.services.document_parser.support.parser_rows import (
-     COL_ASSET_TITLE,
-     COL_ENTITIES,
-@@ -224,14 +227,15 @@ def _resolve_relative_path(
- 
-         image_dir = os.path.dirname(task.image_path)
-         image_extension = os.path.splitext(task.image_path)[1]
--        new_absolute_path = os.path.join(image_dir, f"{new_name}{image_extension}")
-+        new_filename: str = truncate_internal_filename(f"{new_name}{image_extension}")
-+        new_absolute_path = os.path.join(image_dir, new_filename)
-         if task.image_path != new_absolute_path:
-             if not os.path.exists(task.image_path):
-                 return current_relative_path
-             os.rename(task.image_path, new_absolute_path)
- 
-         relative_dir = os.path.dirname(current_relative_path)
--        new_relative_path = f"{new_name}{image_extension}"
-+        new_relative_path = new_filename
-         if relative_dir:
-             new_relative_path = f"{relative_dir}/{new_relative_path}"
-         self._relative_paths_by_hash[image_hash] = new_relative_path
-```
-
-**File**: `apps/worker/tests/contract/test_docx_image_summary_contract.py` (modified, +103/-1)
-```diff
-@@ -15,7 +15,7 @@
- import gevent  # noqa: E402
- from docx import Document  # noqa: E402
- from PIL import Image  # noqa: E402
--from pytest import MonkeyPatch  # noqa: E402
-+from pytest import MonkeyPatch, mark  # noqa: E402
- 
- from app.services.document_parser.formats.docx.asset_store import (  # noqa: E402
-     DocxAssetStore,
-@@ -27,6 +27,9 @@
-     handle_image,
-     handle_table,
- )
-+from app.services.document_parser.support.filename_limits import (  # noqa: E402
-+    MAX_INTERNAL_FILENAME_BYTES,
-+)
- from shared.core.config import settings  # noqa: E402
- from shared.services.ai.summary.model import AssetSummary  # noqa: E402
- 
-@@ -115,6 +118,61 @@ def fake_summarize(**_: Any) -> AssetSummary:
-     assert (tmp_path / relative_path).exists()
- 
- 
-+@mark.parametrize("has_long_heading", [False, True])
-+def test_docx_long_image_names_keep_their_number_and_title(
-+    tmp_path: Path, monkeypatch: MonkeyPatch, has_long_heading: bool
-+) -> None:
-+    descriptor: str = "\u6587" * 12 + "\U0001f680" * 80
-+    title: str = f"Asset {descriptor}"
-+    heading: str = f"Heading {descriptor}" if has_long_heading else "Heading"
-+
-+    def fake_summarize(**_: Any) -> AssetSummary:
-+        return AssetSummary(summary="Image summary", title=title)
-+
-+    monkeypatch.setattr("shared.services.ai.summary.engine.summarize", fake_summarize)
-+    asset_store: DocxAssetStore = _create_asset_store(tmp_path)
-+    headings_stack: list[dict[str, Any]] = _create_headings_stack()
-+    seen_images: dict[str, dict[str, str]] = {}
-+    rows: list[list[object]] = []
-+    scheduler: DocxImageSummaryScheduler = DocxImageSummaryScheduler(
-+        should_summarize=True
-+    )
-+    initial_paths: list[Path] = []
-+    for image_count in (99, 100):
-+        _, rows, is_new_image = handle_image(
-+            rows,
-+            _create_image_meta(image_count),
-+            asset_store,
-+            headings_stack,
-+            heading,
-+            image_count,
-+            smart_summary=True,
-+            seen_images=seen_images,
-+            image_summary_scheduler=scheduler,
-+        )
-+        assert is_new_image
-+        initial_path: Path = tmp_path / str(rows[-1][1])
-+        assert initial_path.is_file()
-+        assert len(initial_path.name.encode("utf-8")) <= MAX_INTERNAL_FILENAME_BYTES
-+        assert initial_path.name.startswith(f"image-[{image_count + 1}] Heading")
-+        initial_paths.append(initial_path)
-+
-+    scheduler.run_all()
-+
-+    for image_number, row, initial_path in zip(
-+        (100, 101), rows, initial_paths, strict=True
-+    ):
-+        renamed_path: Path = tmp_path / str(row[1])
-+        assert renamed_path.is_file()
-+        assert not initial_path.exists()
-+        assert len(renamed_path.name.encode("utf-8")) <= MAX_INTERNAL_FILENAME_BYTES
-+        assert renamed_path.name.startswith(f"image-[{image_number}] Asset")
-+        assert renamed_path.suffix == ".png"
-+        assert str(row[1]) in str(row[0])
-+        assert row[5] == f"image-[{image_number}]\nImage summary"
-+        assert row[12] == title
-+
-+
- def test_docx_duplicate_images_share_one_summary_call(
-     tmp_path: Path,
-     monkeypatch: MonkeyPatch,
-@@ -255,6 +313,50 @@ def fake_summarize(**kwargs: Any) -> AssetSummary:
-     assert "<td>first</td><td>second<br/><em>[table cell summary]</em></td>" in table_html
- 
- 
-+def test_docx_long_table_names_keep_written_asset_references(
-+    tmp_path: Path, monkeypatch: MonkeyPatch
-+) -> None:
-+    descriptor: str = "\u6587" * 12 + "\U0001f680" * 80
-+    title: str = f"Table {descriptor}"
-+
-+    def fake_summarize(**_: Any) -> AssetSummary:
-+        return AssetSummary(summary="Table summary", title=title)
-+
-+    monkeypatch.setattr("shared.services.ai.summary.engine.summarize", fake_summarize)
-+    asset_store: DocxAssetStore = _create_asset_store(tmp_path)
-+    headings_stack: list[dict[str, Any]] = _create_headings_stack()
-+    table: Any = _create_docx_table()
-+
-+    _, rows, _ = handle_table(
-+        [],
-+        table,
-+        asset_store,
-+        headings_stack,
-+        f"Heading {descriptor}",
-+        0,
-+        summary_table=True,
-+        summary_image=False,
-+        cell_images={(0, 1): [_create_image_meta(1)]},
-+        img_count=0,
-+        seen_images={},
-+    )
-+
-+    image_row, table_row = rows
-+    image_path: Path = tmp_path / str(image_row[1])
-+    table_path: Path = tmp_path / str(table_row[1])
-+    assert len(image_path.name.encode("utf-8")) <= MAX_INTERNAL_FILENAME_BYTES
-+    assert len(table_path.name.encode("utf-8")) <= MAX_INTERNAL_FILENAME_BYTES
-+    assert image_path.name.startswith("table-[1]-image-[1] Heading")
-+    assert table_path.name.startswith("table-[1] Table")
-+    assert image_path.suffix == ".png"
-+    assert table_path.suffix == ".html"
-+    assert image_path.read_bytes() == _create_image_bytes(1)
-+    assert "<td>second" in table_path.read_text(encoding="utf-8")
-+    assert str(image_row[1]) in str(image_row[0])
-+    assert f"[{table_row[1]}]" in headings_stack[-1]["c
-```
-
-**File**: `apps/worker/tests/contract/test_progressive_asset_origin_contract.py` (modified, +62/-11)
-```diff
-@@ -346,28 +346,63 @@ def test_another_worker_packages_inherited_baseline_assets_with_published_assets
-         assert not any("final-retry" in key for key in objects.uploaded)
- 
- 
-+@pytest.mark.parametrize(
-+    ("image_name", "original_name_bytes"),
-+    [
-+        pytest.param("figure.png", 10, id="short-name"),
-+        pytest.param(
-+            "image-[23] ab" + "\u6587" * 67 + ".png", 218, id="268-byte-target"
-+        ),
-+        pytest.param(
-+            "image-[23] " + "\u6587" * 65 + ".png", 210, id="260-byte-target"
-+        ),
-+    ],
-+)
- def test_partial_fine_assets_are_readable_without_mutating_baseline_snapshot(
--    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-+    tmp_path: Path,
-+    monkeypatch: pytest.MonkeyPatch,
-+    image_name: str,
-+    original_name_bytes: int,
- ) -> None:
-+    from app.services.document_parser.support.filename_limits import (
-+        MAX_INTERNAL_FILENAME_BYTES,
-+    )
-     from app.services.page_memory import scope_enrichment_service as service
-     from shared.services.retrieval.hydration import assets, evidence_compose, table_grid
-     from shared.services.storage.result_storage import JobResultStorage
- 
-     root: Path = tmp_path / "document"
-     (root / "images").mkdir(parents=True)
-     (root / "tables").mkdir()
--    (root / "images/figure.jpg").write_bytes(b"fine image")
--    (root / "tables/table.html").write_text("<table><tr><td>Fine</td></tr></table>")
-+    image_reference: str = f"images/{image_name}"
-+    image_token: str = f"[{image_reference}]"
-+    table_reference: str = "tables/table.html"
-+    claim_generation: str = "a7a98975-dff6-479d-aeb3-fd85858c0341"
-+    assert len(image_name.encode("utf-8")) == original_name_bytes
-+    (root / image_reference).write_bytes(b"fine image")
-+    (root / table_reference).write_text(
-+        f'<table><tr><td>Fine<img src="../{image_reference}"></td></tr></table>',
-+        encoding="utf-8",
-+    )
-     chunks: list[dict[str, object]] = [
-         {
-             "chunk_id": "figure",
-             "type": "image",
--            "metadata": {"file_path": "images/figure.jpg"},
-+            "metadata": {"file_path": image_reference},
-         },
-         {
-             "chunk_id": "table",
-             "type": "table",
--            "metadata": {"file_path": "tables/table.html"},
-+            "content": f"Before {image_token} after",
-+            "metadata": {
-+                "file_path": table_reference,
-+                "connect_to": [
-+                    {
-+                        "ref": image_token,
-+                        "position": {"start": 7, "end": 7 + len(image_token)},
-+                    }
-+                ],
-+            },
-         },
-     ]
-     output = service.freeze_scope_artifacts(
-@@ -376,13 +411,28 @@ def test_partial_fine_assets_are_readable_without_mutating_baseline_snapshot(
-             dataframe=pd.DataFrame(),
-             chunks=chunks,
-             section_summaries={},
--            artifact_refs={"images/figure.jpg", "tables/table.html"},
-+            artifact_refs={image_reference, table_reference},
-         ),
-         workspace_dir=str(tmp_path),
--        claim_generation="claim",
-+        claim_generation=claim_generation,
-         raw_prefix="results/job/",
-         serving_raw_prefix="results/job/snapshots/baseline/",
+-        if is_native:
+-            publish_final(complete=partial(
+-                _complete_final_snapshot, target=target, snapshot=snapshot,
+-                zip_size=zip_size, claim_token=claim_token,
+-            ))
+-        else:
+-            _commit_final_snapshot(
+-                job_result_id=job_result_id, target=target, snapshot=snapshot,
+-                zip_size=zip_size, claim_token=claim_token,
++        with stage_result_uploads(storage, target.job_id) as attempt:
++            snapshot, zip_size = _upload_final_package(
++                job_result_id=job_result_id,
++                target=target,
++                chunks=chunks,
++                add_dir=add_dir,
++                workspace_dir=workspace_dir,
++                storage=attempt.storage,
+             )
++            if is_native:
++                publish_final(complete=partial(
++                    _complete_final_snapshot, target=target, snapshot=snapshot,
++                    zip_size=zip_size, claim_token=claim_token, on_commit_start=attempt.keep,
++                ))
++            else:
++                _commit_final_snapshot(
++                    job_result_id=job_result_id, target=target, snapshot=snapshot,
++                    zip_size=zip_size, claim_token=claim_token, on_commit_start=attempt.keep,
++                )
+         return {
+             "status": "success",
+             "job_result_id": job_result_id,
+@@ -694,37 +695,25 @@ def _upload_final_package(
+     artifact_refs = collect_referenced_artifact_refs(chunks)
+     if add_dir and os.path.isfile(os.path.join(add_dir, "source.pdf")):
+         artifact_refs.add("source.pdf")
+-    zip_path, checksum, _statistics, zip_size = ZipResultService().generate_zip_package(
+-        job_id=target.job_id,
+-        chunks=chunks,
+-        add_dir=add_dir,
++    snapshot_id = f"snapshot_{uuid4().hex}"
++    package = generate_package(
++        storage=storage, storage_id=target.job_id, snapshot_id=snapshot_id,
++        job_id=target.job_id, chunks=chunks, add_dir=add_dir,
+         source_file_name=target.source_file_name,
+         data_id=JobMetadataHelper.get_data_id(target.job_metadata),
+-        job_metadata=target.job_metadata,
+-        temp_dir=workspace_dir,
+-    )
+-    snapshot_id = f"snapshot_{uuid4().hex}"
+-    bundle = storage.upload(
+-        job_id=target.job_id,
+-        result_dir=add_dir,
+-        zip_file_path=zip_path,
+-        artifact_refs=artifact_refs,
+-        snapshot_id=snapshot_id,
+-    )
+-    checksum_value = (
+-        str(checksum.get("value") or "")
+-        if isinstance(checksum, dict)
+-        else str(checksum or "")
++        job_metadata=target.job_metadata, temp_dir=workspace_dir,
      )
-+    image_chunk, table_chunk = output.chunks
-+    published_image: str = image_chunk["metadata"]["file_path"]
-+    published_name: str = Path(published_image).name
-+    reference_hash: str = hashlib.sha256(image_reference.encode("utf-8")).hexdigest()[:12]
-+    assert published_name.startswith(f"{claim_generation}-{reference_hash}-")
-+    assert Path(published_name).suffix == ".png"
-+    assert len(published_name.encode("utf-8")) <= MAX_INTERNAL_FILENAME_BYTES
-+    assert published_image in output.artifact_refs
-+    connection = table_chunk["metadata"]["connect_to"][0]
-+    position = connection["position"]
-+    assert (
-+        table_chunk["content"][position["start"] : position["end"]]
-+        == connection["ref"]
-+        == f"[{published_image}]"
-+    )
-     baseline_prefix: str = "results/job/snapshots/baseline/"
-     objects: MemoryObjects = MemoryObjects()
-     objects.objects = {
-@@ -403,7 +453,6 @@ def test_partial_fine_assets_are_readable_without_mutating_baseline_snapshot(
-     monkeypatch.setattr(assets, "get_result_storage", lambda: storage)
-     monkeypatch.setattr(evidence_compose, "get_result_storage", lambda: storage)
-     monkeypatch.setattr(table_grid, "get_result_storage", lambda: storage)
--    image_chunk, table_chunk = output.chunks
-     image_row: dict[str, object] = {
-         "job_id": "job",
-         "chunk_type": "image",
-@@ -412,14 +461,14 @@ def test_partial_fine_assets_are_readable_without_mutating_baseline_snapshot(
-         "chunk_metadata": image_chunk["metadata"],
-     }
-     image = evidence_compose._try_read_image_artifact(
--        image_row, str(image_row["file_path"]), media_type="image/jpeg"
-+        image_row,
++    bundle = package.upload(storage, job_id=target.job_id, result_dir=add_dir,
++                            artifact_refs=artifact_refs, snapshot_id=snapshot_id)
+     return StoredSnapshot(
+         snapshot_id=snapshot_id,
+         stage="final",
+         job_id=target.job_id,
+         job_result_id=job_result_id,
+         document_id=target.document_id,
+-        checksum=checksum_value,
++        checksum=package.checksum_value,
+         archive_key=bundle.zip_key,
+-    ), zip_size
++    ), package.zip_size
+ 
+ 
+ def _commit_final_snapshot(
+@@ -734,6 +723,7 @@ def _commit_final_snapshot(
+     snapshot: StoredSnapshot,
+     zip_size: int,
+     claim_token: str,
++    on_commit_start: Callable[[], None] | None = None,
+ ) -> None:
+     with get_sync_db_context() as db:
+         document = db.execute(
+@@ -756,6 +746,7 @@ def _commit_final_snapshot(
+             raise ValueError("Final commit lost the claimed revision")
+         event = _complete_final_snapshot(
+             db, result, target=target, snapshot=snapshot, zip_size=zip_size, claim_token=claim_token,
++            on_commit_start=on_commit_start,
+         )
+     SyncJobWebho
+```
+
+**File**: `apps/worker/app/services/document_ingestion/parse_result_package.py` (modified, +36/-1)
+```diff
+@@ -9,6 +9,9 @@
+ 
+ from shared.core.exceptions.domain_exceptions import WorkerHandlingException
+ from shared.services.chunks.dataframe_chunk_converter import dataframe_to_chunks
++from shared.services.storage.result_storage import JobResultStorage, ResultStorage, UploadedResultBundle
++from shared.services.storage.streaming_archive import StreamedArchive
++from shared.services.storage.zip_result_service import ZipResultService
+ 
+ 
+ @dataclass(frozen=True)
+@@ -29,10 +32,42 @@ class ParseResultPackage:
+ 
+ @dataclass(frozen=True)
+ class GeneratedResultPackage:
+-    zip_file_path: str
++    zip_file_path: str | None
+     checksum_value: str
+     statistics: dict[str, Any]
+     zip_size: int
++    streamed: StreamedArchive | None = None
++
++    def upload(self, storage: ResultStorage, *, job_id: str, result_dir: str,
++               artifact_refs: set[str], snapshot_id: str | None) -> UploadedResultBundle:
++        if self.streamed is not None and isinstance(storage, JobResultStorage):
++            return storage.upload(job_id=job_id, result_dir=result_dir, zip_file_path=self.streamed,
++                                  artifact_refs=artifact_refs, snapshot_id=snapshot_id)
++        if self.zip_file_path is None:
++            raise ValueError("Missing local result archive")
++        options = {"snapshot_id": snapshot_id} if snapshot_id else {}
++        return storage.upload(job_id=job_id, result_dir=result_dir, zip_file_path=self.zip_file_path,
++                              artifact_refs=artifact_refs, **options)
++
++
++def generate_package(
++    *, storage: ResultStorage, storage_id: str, snapshot_id: str | None,
++    job_id: str, chunks: list[dict[str, Any]], add_dir: str, source_file_name: str,
++    data_id: str | None, job_metadata: dict[str, Any], temp_dir: str,
++) -> GeneratedResultPackage:
++    service = ZipResultService()
++    if isinstance(storage, JobResultStorage) and storage.can_stream_archive():
++        request, statistics = service.prepare(
++            job_id=job_id, chunks=chunks, add_dir=add_dir, source_file_name=source_file_name,
++            data_id=data_id, job_metadata=job_metadata, temp_dir=temp_dir,
++        )
++        identity = f"{job_id}/snapshots/{snapshot_id}" if snapshot_id else storage_id
++        archive = storage.stream_archive(request, storage_id=identity)
++        return GeneratedResultPackage(None, archive.digest, statistics, archive.size, archive)
++    return build_generated_result_package(*service.generate_zip_package(
++        job_id=job_id, chunks=chunks, add_dir=add_dir, source_file_name=source_file_name,
++        data_id=data_id, job_metadata=job_metadata, temp_dir=temp_dir,
++    ))
+ 
+ 
+ def build_parse_result_package(
+```
+
+**File**: `apps/worker/app/services/document_ingestion/processing_run.py` (modified, +27/-14)
+```diff
+@@ -54,6 +54,7 @@
+ from shared.services.ai.token_tracking import cleanup_token_tracker, init_token_tracker
+ from shared.services.jobs.lifecycle.service import get_sync_job_lifecycle_service
+ from shared.services.jobs.parsing import ParsingOwnership
++from shared.services.jobs.parse_checkpoint import check_parse_ownership, lost_parse_ownership
+ from shared.services.jobs.parsing_error import ParsingOwnerError
+ from shared.services.redis.distributed_lock import RedisJobLock
+ from shared.services.redis.redis_sync_service import (
+@@ -92,13 +93,14 @@ def execute(self, job_id: str, user_id: str | None, *, onParsingClaim: Callable[
+         try:
+             ownerToken: str = uuid4().hex
+             with RedisJobLock(job_context.redis_service, job_id, ownerToken=ownerToken,
+-                             onRenew=lambda: ownership.renew(job_id, ownerToken)):
++                             onRenew=lambda: ownership.renew(job_id, ownerToken)) as lock:
+                 if not ownership.claim(job_id, ownerToken):
+                     return {"status": "skipped", "job_id": job_id,
+                         "reason": "parsing_already_completed" if ownership.getDisposition(job_id) != "parse" else "job_already_processing"}
+                 job_context = replace(job_context, parsingOwnerToken=ownerToken)
+                 if onParsingClaim is not None:
+                     onParsingClaim(ownerToken)
++                token = lost_parse_ownership.set(getattr(lock, "ownership_lost", None))
+                 task_workspace: TemporaryParseWorkspace | None = None
+                 try:
+                     task_workspace = TemporaryParseWorkspace.create(job_id)
+@@ -109,6 +111,7 @@ def execute(self, job_id: str, user_id: str | None, *, onParsingClaim: Callable[
+                         task_workspace=task_workspace,
+                     )
+                 finally:
++                    lost_parse_ownership.reset(token)
+                     if task_workspace is not None:
+                         task_workspace.cleanup()
+                     try:
+@@ -155,8 +158,8 @@ def _run_parse_job(
+     if llm_config is not None:
+         validate_byok_config(llm_config)
+     lifecycle_service.update_progress(job_id, progress=10, message="Parsing document...")
+-    token_usage_dict = init_token_tracker()
+-    stage_timing_dict = init_stage_tracker()
++    token_usage = init_token_tracker()
++    stage_timing = init_stage_tracker()
+     init_llm_overrides(llm_config)
+ 
+     try:
+@@ -166,6 +169,7 @@ def _run_parse_job(
+             input_dir=task_workspace.input_dir,
+         )
+ 
++        check_parse_ownership()
+         workload_estimate = PageEstimator.estimate_workload(prepared_source.local_file_path)
+         page_count = workload_estimate.page_count
+         logger.info(
+@@ -234,6 +238,7 @@ def _run_parse_job(
+             progress=30,
+             message="Parse completed, preparing chunks...",
+         )
++        check_parse_ownership()
+         result_package = build_parse_result_package(
+             job_id=job_id,
+             filename=prepared_source.source_file_name,
+@@ -249,6 +254,7 @@ def _run_parse_job(
+             f"Chunks prepared: job_id={job_id}, count={len(result_package.chunks)}"
+         )
+ 
++        check_parse_ownership()
+         return finalize_parse_success(
+             result_package=result_package,
+             job_context=job_context,
+@@ -258,22 +264,29 @@ def _run_parse_job(
+             task_workspace_dir=task_workspace.root_dir,
+             result_storage_factory=get_result_storage,
+         )
+-    finally:
+-        stages = {
+-            "timing_ms": dict(stage_timing_dict),
+-            "token_usage": dict(token_usage_dict),
+-        }
+-        job_context.job_metadata["stages"] = stages
++    except ParsingOwnerError:
++        raise
++    except Exception:
++        # A failed parse may never reach packaging. Keep its diagnostics, but
++        # never replace the original failure with a telemetry or lease error.
+         try:
++            check_parse_ownership()
++            previous_stages = job_context.job_metadata.get("stages")
+             persist_job_metadata_updates(
+                 job_id=job_id,
+                 job_context=job_context,
+-                metadata_updates={"stages": stages},
+-            )
+-        except Exception as exc:
+-            logger.warning(
+-                f"Failed to persist processing stages: job_id={job_id}, error={exc}"
++                metadata_updates={"stages": {
++                    **(previous_stages if isinstance(previous_stages, dict) else {}),
++                    "timing_ms": dict(stage_timing),
++                    "token_usage": dict(token_usage),
++                }},
+             )
++        except ParsingOwnerError:
++            pass
++        except Exception as error:
++            logger.warning("Failed to record parse diagnostics for {} ({})", job_id, type(error).__name__)
++        raise
++    finally:
+         cleanup_llm_overrides()
+         cleanup_token_tracker()
+
+```
+
+**File**: `apps/worker/app/services/document_ingestion/scope_refinement.py` (modified, +74/-83)
+```diff
+@@ -60,8 +60,8 @@
+ from shared.services.retrieval.lexical.progressivepublication import ProgressivePublication
+ from shared.services.retrieval.publication_scope_content import _invalidate_namespace_after_commit
+ from shared.services.retrieval.publication_models import DocumentPublicationScope
+-from shared.services.storage.result_storage import ResultStorage
+-from shared.services.storage.zip_result_service import ZipResultService
++from shared.services.storage.result_storage import stage_result_uploads, ResultStorage
++from app.services.document_ingestion.parse_result_package import generate_package
+ from shared.utils.utc_now import utc_now_naive
+ 
+ 
+@@ -453,72 +453,75 @@ def finalize_all_scopes_refined(
+     if state is not None and token is None:
+         return
+     try:
+-        snapshot, zip_size = regenerate_and_upload_full_package(
+-            job_result_id=job_result_id,
+-            target=target,
+-            storage=storage,
+-            workspace_dir=workspace_dir,
+-            snapshot_id=f"snapshot_{uuid4().hex}",
+-            package_refs=package_refs,
+-        )
+-        if snapshot is None:
+-            raise ValueError("Final document package contains no chunks")
+-        with get_sync_db_context() as db:
+-            document = db.execute(
+-                select(Document)
+-                .where(Document.document_id == target.document_id)
+-                .with_for_update()
+-            ).scalar_one_or_none()
+-            result = db.execute(
+-                select(JobResult)
+-                .options(noload("*"))
+-                .where(JobResult.id == job_result_id)
+-                .with_for_update(of=JobResult)
+-            ).scalar_one_or_none()
+-            if (
+-                document is None
+-                or result is None
+-                or document.status != "active"
+-                or document.current_job_result_id != job_result_id
+-            ):
+-                return
+-            if state is not None:
+-                current = read_progressive_state(result.document_metadata)
+-                if current is None:
+-                    return
+-                stages: dict[str, EnhancementStage] = dict(current.stages)
+-                stage: EnhancementStage = {**stages.get("finalization", {})}
++        with stage_result_uploads(storage, target.job_id) as attempt:
++            snapshot, zip_size = regenerate_and_upload_full_package(
++                job_result_id=job_result_id,
++                target=target,
++                storage=attempt.storage,
++                workspace_dir=workspace_dir,
++                snapshot_id=f"snapshot_{uuid4().hex}",
++                package_refs=package_refs,
++            )
++            if snapshot is None:
++                raise ValueError("Final document package contains no chunks")
++            with get_sync_db_context() as db:
++                document = db.execute(
++                    select(Document)
++                    .where(Document.document_id == target.document_id)
++                    .with_for_update()
++                ).scalar_one_or_none()
++                result = db.execute(
++                    select(JobResult)
++                    .options(noload("*"))
++                    .where(JobResult.id == job_result_id)
++                    .with_for_update(of=JobResult)
++                ).scalar_one_or_none()
+                 if (
+-                    stage.get("claim_generation") != token
+-                    or stage.get("status") != "running"
+-                    or current.enhancement.status == "failed"
++                    document is None
++                    or result is None
++                    or document.status != "active"
++                    or document.current_job_result_id != job_result_id
+                 ):
+                     return
+-                stage["status"] = "complete"
+-                stages["finalization"] = stage
+-                current.stages = stages
+-                result.document_metadata = write_progressive_state(
+-                    result.document_metadata, current
+-                )
+-                event = commit_final_completion(
+-                    db, job_id=target.job_id, job_result=result, snapshot=snapshot
+-                )
+-            else:
+-                result.result_s3_key = snapshot.archive_key
+-                result.inline_payload = {"checksum": snapshot.checksum}
+-                result.document_metadata = {
+-                    **dict(result.document_metadata or {}),
++                if state is not None:
++                    current = read_progressive_state(result.document_metadata)
++                    if current is None:
++                        return
++                    stages: dict[str, EnhancementStage] = dict(current.stages)
++                    stage: EnhancementStage = {**stages.get("finalization", {})}
++                    if (
++                        stage.get("claim_generation") != token
++                        or stage.get("status") != "running"
+```
+
+---
+
+### Incident Patch 3: `08fe8f57` (2026-12-12)
+**Commit Message**: Resolve ownership context after the worker contract fixture resets modules
+
+**File**: `apps/worker/tests/contract/test_page_asset_scheduling.py` (modified, +17/-10)
+```diff
+@@ -6,23 +6,23 @@
+ from gevent.event import Event
+ from PIL import Image
+ 
+-from app.services.document_agent.coarse_profile.prompts import COARSE_PROFILE_INSTRUCTIONS
+-from app.services.page_memory.page_assets import extract_page_assets_from_renders
+-from app.services.page_memory.page_renderer import PageRenderResult
+-from app.services.page_memory.phase_a import build_coarse_text_dataframe
+-from shared.services.ai.llm_mock import build_mock_chat_completion_response
+-from shared.services.jobs.parse_checkpoint import lost_parse_ownership
+-from shared.services.jobs.parsing_error import ParsingOwnerError
+-
+ 
+ def test_offline_pdf_profile_has_a_valid_route() -> None:
++    from app.services.document_agent.coarse_profile.prompts import COARSE_PROFILE_INSTRUCTIONS
++    from shared.services.ai.llm_mock import build_mock_chat_completion_response
++
+     response = build_mock_chat_completion_response(
+         [{"role": "user", "content": COARSE_PROFILE_INSTRUCTIONS}], "offline"
+     )
+     assert json.loads(response)["routing_category"] == "generic"
+ 
+ 
+ def test_asset_scan_stops_on_lease_loss_without_network_io(tmp_path: Path) -> None:
++    from app.services.page_memory.page_assets import extract_page_assets_from_renders
++    from app.services.page_memory.page_renderer import PageRenderResult
++    from shared.services.jobs.parse_checkpoint import lost_parse_ownership
++    from shared.services.jobs.parsing_error import ParsingOwnerError
++
+     pages = [
+         PageRenderResult(i, str(tmp_path / f"{i}.png"), "", 800, 1200, False)
+         for i in range(1, 142)
+@@ -47,20 +47,24 @@ def test_asset_scan_stops_on_lease_loss_without_network_io(tmp_path: Path) -> No
+ def test_lease_loss_during_page_copy_stops_publication(
+     tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+ ) -> None:
++    # The contract runtime reloads app and shared.services.jobs between tests.
+     from app.services.page_memory import asset_copy
+-    from shared.services.jobs.parse_checkpoint import check_parse_ownership
++    from app.services.page_memory.phase_a import build_coarse_text_dataframe
++    from shared.services.jobs.parse_checkpoint import check_parse_ownership, lost_parse_ownership
++    from shared.services.jobs.parsing_error import ParsingOwnerError
+ 
+     source = tmp_path / "render.png"
+     Image.new("RGB", (1200, 800)).save(source, compress_level=0)
+     lost = Event()
+     token = lost_parse_ownership.set(lost)
+     target = tmp_path / "page_citation_assets"
++    observed_sizes: list[int] = []
+ 
+     def expire_after_first_block() -> None:
+         # Inject on the owning greenlet, once a partial file exists on disk.
+         for partial in target.glob("*.part"):
+             if partial.stat().st_size:
+-                assert partial.stat().st_size < source.stat().st_size
++                observed_sizes.append(partial.stat().st_size)
+                 lost.set()
+         check_parse_ownership()
+ 
+@@ -72,12 +76,15 @@ def expire_after_first_block() -> None:
+                 image_path_by_page={1: str(source)}, output_dir=str(tmp_path),
+             )
+         assert lost.is_set()
++        assert len(observed_sizes) == 1 and 0 < observed_sizes[0] < source.stat().st_size
+         assert not list(target.iterdir())
+     finally:
+         lost_parse_ownership.reset(token)
+ 
+ 
+ def test_page_copy_yields_and_keeps_the_original_bytes(tmp_path: Path) -> None:
++    from app.services.page_memory.phase_a import build_coarse_text_dataframe
++
+     source = tmp_path / "render.png"
+     Image.new("RGB", (1200, 800)).save(source, compress_level=0)
+     heartbeat = gevent.spawn(lambda: True)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #612** (2026-12-08): Fix overlong DOCX asset filenames (@suguanYang)
-- **PR #611** (2026-12-06): Return cancelled database connections to the pool (@suguanYang)
-- **PR #610** (2026-12-04): Fix the execution-timeout test budget on slow runners (@EricNGOntos)
-- **PR #609** (2026-12-04): chore: promote main to staging (page screen gating, scan evidence in coarse profile, PDF CPU off event loop) (@EricNGOntos)
-- **PR #608** (closed): Time only the cancellation in the indexing execution-timeout test (@suguanYang)
-- **PR #607** (2026-12-04): Give the coarse profile scanning evidence and probe images in one pass (@EricNGOntos)
+- **PR #625** (2026-12-13): Protect worker leases, stream result archives and refund expired jobs (@suguanYang)
+- **PR #624** (2026-12-12): Validate BYOK endpoints and retry only transient failures (@suguanYang)
+- **PR #623** (2026-12-11): Bound document worker subprocesses and unblock publication (@suguanYang)
+- **PR #622** (2026-12-10): Batch PDF body text scanning under a shared deadline (@suguanYang)
+- **PR #621** (2026-12-10): Batch PDF text probing under a shared deadline (@suguanYang)
+- **PR #619** (2026-12-10): Recover PDF TOC when extraction rejects the confirmed start (@suguanYang)
 
 ---
 
@@ -1447,44 +1707,31 @@ Fix overlong DOCX asset filenames
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in scope_refinement.py
+## X. Potential fix for pull request finding 'CodeQL / Unused global variable'
 
 **RULE**:
-When implementing operations in `apps/worker/app/services/document_ingestion/scope_refinement.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `deploy/progressive-e2e/replay-result-archive.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `870cbdbc`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0b0022db`: Potential fix for pull request finding 'CodeQL / Unused global variable'. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/worker/app/services/document_ingestion/scope_refinement.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `deploy/progressive-e2e/replay-result-archive.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-from app.services.document_parser.support.filename_limits import (
-    truncate_internal_filename,
-)
-    artifact_mapping: dict[str, str] = {}
-    for reference in output.artifact_refs:
-        directory: str = reference.split("/", 1)[0]
-        reference_hash: str = sha256(reference.encode("utf-8")).hexdigest()[:12]
-        filename: str = truncate_internal_filename(
-            f"{claim_generation}-{reference_hash}-{Path(reference).name}"
-        )
-        artifact_mapping[reference] = f"{directory}/{filename}"
+    _unused_arguments = parser.parse_args()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    artifact_mapping: dict[str, str] = {
-        reference: f"{reference.split('/', 1)[0]}/{claim_generation}-{sha256(reference.encode()).hexdigest()[:12]}-{Path(reference).name}"
-        for reference in output.artifact_refs
-    }
+    arguments = parser.parse_args()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `870cbdbc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0b0022db` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

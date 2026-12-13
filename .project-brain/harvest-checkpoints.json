@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T14:05:00.524Z",
+  "last_updated": "2026-12-13T14:17:34.522Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -635,14 +635,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash",
-      "content_hash": "644b55b768c1e911b1835e7e69f1b3d49a4616bbaf91825bd8632ccdbabf3f4d",
-      "verified_at": "2026-12-11T19:06:46.239Z",
+      "content_hash": "2d13e860b2fbdd55d0f4a3bf5ff06441a66ca36201f867cdb4089822273b95f2",
+      "verified_at": "2026-12-13T14:17:19.516Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T19:06:46.239Z"
+      "last_updated": "2026-12-13T14:17:19.516Z"
     },
     "akatz-ai/MiniMax-H3-Character-Swap-LoRA": {
       "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
@@ -3576,14 +3576,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ontos-ai-knowhere",
-      "content_hash": "de0b1009725b05a7b98bea4bc1194bfc846f5997ffbcb25a1322ee1cdee9e3c7",
-      "verified_at": "2026-12-12T20:09:10.294Z",
+      "content_hash": "541b9bdbd6d35522f350ebfb8a29920ccca0cf3ca42ee3c31c47937510095a29",
+      "verified_at": "2026-12-13T14:17:34.521Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T20:09:10.294Z"
+      "last_updated": "2026-12-13T14:17:34.522Z"
     },
     "Bitterbot-AI/bitterbot-desktop": {
       "repository": "Bitterbot-AI/bitterbot-desktop",

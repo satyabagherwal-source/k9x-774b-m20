@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-13T13:21:23.902Z",
+    "lastChecked": "2026-12-13T14:17:30.757Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-13T13:21:23.902Z"
+    "lastVerified": "2026-12-13T14:17:30.757Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T14:05:10.419Z",
-    "lastVerified": "2026-12-13T14:05:10.419Z",
+    "lastChecked": "2026-12-13T14:17:38.151Z",
+    "lastVerified": "2026-12-13T14:17:38.151Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -284,9 +284,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-13T07:22:01.285Z",
+    "lastChecked": "2026-12-13T14:17:25.759Z",
     "revisionIdentifier": "e41bf4e1",
-    "lastVerified": "2026-12-13T07:22:01.285Z"
+    "lastVerified": "2026-12-13T14:17:25.759Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -1987,5 +1987,60 @@
     "lastChecked": "2026-12-13T14:05:07.944Z",
     "revisionIdentifier": "1616bdb6",
     "lastVerified": "2026-12-13T14:05:07.944Z"
+  },
+  "rigellute-spotify-tui": {
+    "name": "spotify-tui",
+    "officialUrl": "https://github.com/Rigellute/spotify-tui",
+    "lastChecked": "2026-12-13T14:17:15.744Z",
+    "revisionIdentifier": "c4dcf6b9",
+    "lastVerified": "2026-12-13T14:17:15.744Z"
+  },
+  "hf-deepseek-ai-deepseek-v4.1-flash": {
+    "name": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T14:17:18.606Z",
+    "lastVerified": "2026-12-13T14:17:18.606Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash",
+    "contentHash": "2d13e860b2fbdd55d0f4a3bf5ff06441a66ca36201f867cdb4089822273b95f2",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "invertase-react-native-firebase": {
+    "name": "react-native-firebase",
+    "officialUrl": "https://github.com/invertase/react-native-firebase",
+    "lastChecked": "2026-12-13T14:17:20.962Z",
+    "revisionIdentifier": "db5fbf8f",
+    "lastVerified": "2026-12-13T14:17:20.962Z"
+  },
+  "easegress-io-easegress": {
+    "name": "easegress",
+    "officialUrl": "https://github.com/easegress-io/easegress",
+    "lastChecked": "2026-12-13T14:17:23.264Z",
+    "revisionIdentifier": "c8c3cdf6",
+    "lastVerified": "2026-12-13T14:17:23.264Z"
+  },
+  "ontos-ai-knowhere": {
+    "name": "Ontos-AI/knowhere",
+    "officialUrl": "https://github.com/Ontos-AI/knowhere",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-13T14:17:32.966Z",
+    "lastVerified": "2026-12-13T14:17:32.966Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-ontos-ai-knowhere",
+    "contentHash": "541b9bdbd6d35522f350ebfb8a29920ccca0cf3ca42ee3c31c47937510095a29",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

@@ -515,8 +515,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
     "sourceVersion": "hf-deepseek-ai-deepseek-v4.1-flash",
     "license": "Open-Source",
-    "contentHash": "644b55b768c1e911b1835e7e69f1b3d49a4616bbaf91825bd8632ccdbabf3f4d",
-    "lastHarvestedAt": "2026-12-11T19:06:46.228Z",
+    "contentHash": "2d13e860b2fbdd55d0f4a3bf5ff06441a66ca36201f867cdb4089822273b95f2",
+    "lastHarvestedAt": "2026-12-13T14:17:19.507Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash"
   },
   "hf-akatz-ai-minimax-h3-character-swap-lora": {
@@ -2293,10 +2293,10 @@
     "repository": "Ontos-AI/knowhere",
     "platform": "github",
     "sourceUrl": "https://github.com/Ontos-AI/knowhere",
-    "sourceVersion": "0cce2091",
+    "sourceVersion": "57846864",
     "license": "Apache-2.0",
-    "contentHash": "de0b1009725b05a7b98bea4bc1194bfc846f5997ffbcb25a1322ee1cdee9e3c7",
-    "lastHarvestedAt": "2026-12-12T20:09:10.282Z",
+    "contentHash": "541b9bdbd6d35522f350ebfb8a29920ccca0cf3ca42ee3c31c47937510095a29",
+    "lastHarvestedAt": "2026-12-13T14:17:34.513Z",
     "learningId": "learn-github-ontos-ai-knowhere"
   },
   "bitterbot-ai-bitterbot-desktop": {
