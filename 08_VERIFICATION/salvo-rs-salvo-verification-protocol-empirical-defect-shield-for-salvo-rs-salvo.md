@@ -4,22 +4,22 @@
 {
   "source_repository": "salvo-rs/salvo",
   "source_url": "https://github.com/salvo-rs/salvo",
-  "source_version": "2fd19ddf",
+  "source_version": "15c8c958",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T13:45:33.487Z",
+  "timestamp": "2026-12-13T22:36:20.435Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-salvo-rs-salvo",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [salvo-rs/salvo](https://github.com/salvo-rs/salvo) (Revision: `2fd19ddf`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T13:45:33.487Z`  
+> **Provenance**: Harvested from [salvo-rs/salvo](https://github.com/salvo-rs/salvo) (Revision: `15c8c958`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T22:36:20.435Z`  
 > **Learning ID**: `learn-github-salvo-rs-salvo`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `salvo-rs/salvo` (Commit: `2fd19ddf`)
+- **Target Repository**: `salvo-rs/salvo` (Commit: `15c8c958`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/salvo-rs/salvo](https://github.com/salvo-rs/salvo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T13:45:32.395Z  
+> **Harvest Timestamp**: 2026-12-13T22:36:17.967Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A powerful web framework built with a simplified design.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4483 stars
+- **Stars / Engagement**: 4484 stars
 
 ---
 
@@ -62,8 +62,7 @@ use std::hint::black_box;
 
 use criterion::{Criterion, criterion_group, criterion_main};
 use salvo_core::routing::PathState;
-use salvo_core::test::TestClient;
-use salvo_core::{Router, handler};
+use salvo_core::{Request, Router, handler};
 
 #[handler]
 async fn goal() -> &'static str {
@@ -74,7 +73,8 @@ fn bench_detect(c: &mut Criterion, name: &str, router: &Router, url: &str) {
     let rt = tokio::runtime::Builder::new_current_thread()
         .build()
         .expect("build runtime");
-    let mut req = TestClient::get(url).build();
+    let mut req = Request::default();
+    *req.uri_mut() = url.parse().expect("valid benchmark uri");
     let path = req.uri().path().to_owned();
     c.bench_function(name, |b| {
         b.iter(|| {
@@ -198,8 +198,8 @@ criterion_main!(router_detect);
 use std::hint::black_box;
 
 use criterion::{Criterion, criterion_group, criterion_main};
+use salvo_core::http::Method;
 use salvo_core::prelude::*;
-use salvo_core::test::TestClient;
 
 #[handler]
 async fn hello() -> &'static str {
@@ -209,13 +209,20 @@ async fn hello() -> &'static str {
 #[handler]
 async fn noop_hoop() {}
 
+fn build_request(method: Method, url: &str) -> Request {
+    let mut req = Request::default();
+    *req.method_mut() = method;
+    *req.uri_mut() = url.parse().expect("valid benchmark uri");
+    req
+}
+
 fn bench_dispatch(c: &mut Criterion, name: &str, service: &Service, url: &str) {
     let rt = tokio::runtime::Builder::new_current_thread()
         .build()
         .expect("build runtime");
     c.bench_function(name, |b| {
         b.iter(|| {
-            let res = rt.block_on(async { TestClient::get(url).send(service).await });
+            let res = rt.block_on(service.handle(build_request(Method::GET, url)));
             assert_eq!(res.status_code, Some(StatusCode::OK));
             black_box(res);
         });
@@ -295,7 +302,7 @@ fn negative_routes(c: &mut Criterion) {
                 let url = format!("http://t.dev/{path}");
                 group.bench_function(format!("{count}/{multi}/{position}"), |b| {
                     b.iter(|| {
-                        let res = rt.block_on(TestClient::delete(&url).send(&service));
+                        let res = rt.block_on(service.handle(build_request(Method::DELETE, &url)));
                         assert_eq!(res.status_code, Some(status));
                         black_box(res);
                     })
@@ -1897,270 +1904,490 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2fd19ddf` (2026-12-07)
-**Commit Message**: Release 1.3.0
+### Incident Patch 1: `5b11c530` (2026-12-12)
+**Commit Message**: Require a single lock-aware tus expiration operation (#2080)
 
-**File**: `CHANGELOG.md` (modified, +38/-0)
+**File**: `crates/tus/src/handlers/patch.rs` (modified, +4/-0)
 ```diff
-@@ -6,12 +6,50 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+@@ -377,6 +377,10 @@ mod tests {
+             Ok(self.info.clone())
+         }
  
- ## [Unreleased]
- 
-+## [1.3.0] - 2026-12-07
++        async fn delete_expired(&self, _: &dyn crate::Locker) -> crate::TusResult<u32> {
++            Ok(0)
++        }
 +
-+### Added
-+
-+- Expose `Request::normalized_path()` and re-export `HyperHandler` for custom
-+  middleware and `Coupler` implementations.
-+- Add sharded, self-healing Tower layer compatibility with `compat_sharded`.
-+- Support optional per-response CSRF token masking and keyed `BcryptCipher`.
-+- Add `without_signing` session constructors for stores that already authenticate
-+  their payloads or use high-entropy server-side tokens.
-+- Support Subresource Integrity for Scalar, RapiDoc, and ReDoc assets, and add
-+  expiration sweeping for the TUS disk store.
-+
- ### Changed
- 
- - Upgrade session support to saysion 0.5. Custom session stores use native async
-   trait methods and structured `SessionError` values. Read-only session renewal
-   uses `touch_session` to preserve concurrent data writes; malformed tokens and
-   lifecycle conflicts use saysion's error predicates.
-+- Upgrade multipart parsing to multra 2.0 and enforce stage and part-count limits.
-+- Align `#[endpoint]` extraction, return types, and parameter destructuring with
-+  `#[handler]`; preserve handler identity and OpenAPI metadata through wrappers.
-+- Reduce routing allocations with inline path segments and unboxed built-in
-+  filters, deduplicate directory scans, and avoid copying OpenAPI response bodies.
-+- Parse `#[craft]` attributes with syn to preserve spans and remove regex usage.
-+
-+### Fixed
-+
-+- Fall back from HEAD to GET routes, guard dot segments, reap idle connection
-+  tasks, and preserve middleware short-circuiting on 400, 404, and 405 responses.
-+- Validate HTTP/1.1 transport schemes and request-target forms, handle complete
-+  HTTP/3 buffers, and correct WebSocket version and upgrade negotiation.
-+- Bound range parsing and cached body reads, validate JSON extraction shapes,
-+  and preserve body failures when extracting `Option<T>`.
-+- Harden OIDC refresh budgets, session cookie parsing and HMAC name binding,
-+  CSRF proof verification, and embedded SVG content disposition.
-+- Correct CORS preflight grants and cache variation, bound blocking compression
-+  tasks, skip compression for default SSE responses, and preserve flash on 3xx.
-+- Honor custom rustls providers, avoid unsupported native-tls HTTP/2 negotiation,
-+  harden ACME renewal, and fix proxy URL and status handling.
-+- Preserve OpenTelemetry propagator context and avoid counting rejected requests
-+  or clock jumps in rate guards; bound TUS metadata parsing and Moka store limits.
-+- Omit connection-specific headers on HTTP/2 and HTTP/3 timeouts and discard
-+  partially parsed cookies after errors.
- 
- ## [1.2.2] - 2026-12-02
+         async fn declare_upload_length(
+             &self,
+             _id: &str,
+```
+
+**File**: `crates/tus/src/lib.rs` (modified, +1/-1)
+```diff
+@@ -448,7 +448,7 @@ impl Tus {
+     /// returns the number of removed uploads.
+     pub async fn delete_expired(&self) -> TusResult<u32> {
+         self.store
+-            .delete_expired_with_locker(self.options.locker.as_ref())
++            .delete_expired(self.options.locker.as_ref())
+             .await
+     }
  
 ```
 
-**File**: `Cargo.toml` (modified, +22/-22)
+**File**: `crates/tus/src/stores/disk.rs` (modified, +11/-38)
 ```diff
-@@ -3,7 +3,7 @@ members = ["crates/*"]
- resolver = "3"
+@@ -132,20 +132,10 @@ impl From<MetaUpload> for UploadInfo {
+ pub struct DiskStore {
+     root: PathBuf,
+     expiration: Option<std::time::Duration>,
+-    locker: Option<StoreLocker>,
+     #[cfg(test)]
+     checkpoint: Option<std::sync::Arc<CancellationCheckpoint>>,
+ }
  
- [workspace.package]
--version = "1.2.2"
-+version = "1.3.0"
- authors = ["Chris Young <chris@veco.id>"]
- edition = "2024"
- rust-version = "1.95"
-@@ -25,28 +25,28 @@ categories = [
+-#[derive(Clone)]
+-struct StoreLocker(std::sync::Arc<dyn crate::Locker>);
+-
+-impl std::fmt::Debug for StoreLocker {
+-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+-        f.write_str("<locker>")
+-    }
+-}
+-
+ #[cfg(test)]
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+ enum CommitStage {
+@@ -178,7 +168,6 @@ impl DiskStore {
+         Self {
+             root: "./tus-upload-files".into(),
+             expiration: None,
+-            locker: None,
+             #[cfg(test)]
+             checkpoint: None,
+         }
+@@ -203,15 +192,6 @@ impl DiskStore {
+         self
+     }
  
- [workspace.dependencies]
- # Internal crate requirements track workspace.package.version.
--salvo_macros = { version = "1.2.2", path = "crates/macros", default-features = false }
--salvo_core = { version = "1.2.2", path = "crates/core", default-features = false }
--salvo_extra = { version = "1.2.2", path = "crates/extra", default-features = false }
--salvo-acme = { version = "1.2.2", path = "crates/acme", default-features = false }
--salvo-compression = { version = "1.2.2", path = "crates/compression", default-features = false }
--salvo-cache = { version = "1.2.2", path = "crates/cache", default-features = false }
--salvo-cors = { version = "1.2.2", path = "crates/cors", default-features = false }
--salvo-csrf = { version = "1.2.2", path = "crates/csrf", default-features = false }
--salvo-flash = { version = "1.2.2", path = "crates/flash", default-features = false }
-+salvo_macros = { version = "1.3.0", path = "crates/macros", default-features = false }
-+salvo_core = { version = "1.3.0", path = "crates/core", default-features = false }
-+salvo_extra = { version = "1.3.0", path = "crates/extra", default-features = false }
-+salvo-acme = { version = "1.3.0", path = "crates/acme", default-features = false }
-+salvo-compression = { version = "1.3.0", path = "crates/compression", default-features = false }
-+salvo-cache = { version = "1.3.0", path = "crates/cache", default-features = false }
-+salvo-cors = { version = "1.3.0", path = "crates/cors", default-features = false }
-+salvo-csrf = { version = "1.3.0", path = "crates/csrf", default-features = false }
-+salvo-flash = { version = "1.3.0", path = "crates/flash", default-features = false }
- salvo-http3 = { version = "0.7.0", default-features = false }
--salvo-jwt-auth = { version = "1.2.2", path = "crates/jwt-auth", default-features = false }
--salvo-oapi = { version = "1.2.2", path = "./crates/oapi", default-features = false }
--salvo-oapi-macros = { version = "1.2.2", path = "crates/oapi-macros", default-features = false }
--salvo-otel = { version = "1.2.2", path = "crates/otel", default-features = false }
--salvo-proxy = { version = "1.2.2", path = "crates/proxy", default-features = false }
--salvo-rate-limiter = { version = "1.2.2", path = "crates/rate-limiter", default-features = false }
--salvo-serde-util = { version = "1.2.2", path = "crates/serde-util", default-features = true }
--salvo-serve-static = { version = "1.2.2", path = "crates/serve-static", default-features = false }
--salvo-session = { version = "1.2.2", path = "crates/session", default-features = false }
--salvo-craft = { version = "1.2.2", path = "crates/craft", default-features = false }
--salvo-craft-macros = { version = "1.2.2", path = "crates/craft-macros", default-features = false }
--salvo-tus = { version = "1.2.2", path = "crates/tus", default-features = false }
-+salvo-jwt-auth = { version = "1.3.0", path = "crates/jwt-auth", default-features = false }
-+salvo-oapi = { version = "1.3.0", path = "./crates/oapi", default-features = false }
-+salvo-oapi-macros = { version = "1.3.0", path = "crates/oapi-macros", default-features = false }
-+salvo-otel = { version = "1.3.0", path = "crates/otel", default-features = false }
-+salvo-proxy = { version = "1.3.0", path = "crates/proxy", default-features = false }
-+salvo-rate-limiter = { version = "1.3.0", path = "crates/rate-limiter", default-features = false }
-+salvo-serde-util = { version = "1.3.0", path = "crates/serde-util", default-features = true }
-+salvo-serve-static = { version = "1.3.0", path = "crates/serve-static", default-features = false }
-+salvo-session = { version = "1.3.0", path = "crates/session", default-features = false }
-+salvo-craft = { version = "1.3.0", path = "crates/craft", default-features = false }
-+salvo-craft-macros = { version = "1.3.0", path = "crates/craft-macros", default-features = false }
-+salvo-tus = { version = "1.3.0", path = "crates/tus", default-features = false }
+-    /// Sets the [`Locker`](crate::Locker) used by [`DataStore::delete_expired`]
+-    /// when sweeping standalone [`DiskStore`] instances outside
+-    /// [`Tus::delete_expired`](crate::Tus::delete_expired).
+-    #[must_use]
+-    pub fn locker(mut self, locker: impl crate::Locker) -> Self {
+-        self.locker = Some(StoreLocker(std::sync::Arc::new(locker)));
+-        self
+-    }
+-
+     #[cfg(test)]
+     async fn at_commit_stage(&self, stage: CommitStage) {
+         if let Some(checkpoint) = &self.checkpoint
+@@ -617,7 +597,7 @@ impl DiskStore {
+         self.remove_meta_owned_files(id, meta).await
+     }
  
- certon = "0.4"
+-    async fn sweep_expired(&self, locker: Option<&dyn crate::Locker>) -> TusResult<u32> {
++    async fn sweep_expired(&self, locker: &dyn crate::Locker) -> TusResult<u32> {
+         if self.expiration.is_none() {
+             return Ok(0);
+         }
+@@ -671,15 +651,12 @@ impl DiskStore {
+                 continue;
+             }
  
+-            let _guard = match locker {
+-                Some(locker) => match locker.write_lock(id).await {
+-                    Ok(guard) => Some(guard),
+-                    Err(err) => {
+-                        warn!(id, error = %err, "failed to lock expired tus upload for cleanup");
+-                        continue;
+-                    }
+-                },
+-                None => None,
++            let _guard = match locker.write_lock(id).await {
++                Ok(guard) => guard,
++                Err(err) => {
++                    warn!(id, error = %err, "failed to lock expired tus upload for cleanup");
++                    continue;
++                }
+             };
+ 
+             match self.remove_if_still_expired(id).await {
+@@ -890,14 +867,9 @@ impl DataStore for DiskStore {
+         self.expiration
+     }
+ 
+-    async fn delete_expired(&self) -> TusResult<u32> {
+-        let locker = self.locker.as_ref().map(|l| l.0.as_ref());
++    async fn delete_expired(&self, locker: &dyn crate::Locker) -> TusResult<u32> {
+         self.sweep_expired(locker).await
+     }
+-
+-    async fn delete_expired_with_locker(&self, locker: &dyn crate::Locker) -> TusResult<u32> {
+-        self.sweep_expired(Some(locker)).await
+-    }
+ }
+ 
+ #[cfg(test)]
+@@ -2533,8 +2505,9 @@ mod tests {
+             DiskStore::new().expiration(Duration::ZERO).get_expiration(),
+             None
+         );
++        let locker = crate::MemoryLocker::new();
+         // Empty root before creation returns 0 cleanly.
+-        assert_eq!(store.delete_expired().await.unwrap(), 0);
++        assert_eq!(store.delete_expired(&locker).await.unwrap(), 0);
+ 
+         let now = chrono::Utc::now();
+         let expired_unfinished = UploadInfo {
+@@ -2566,7 +2539,7 @@ mod tests {
+         store.create(active_unfinished).await.unwrap();
+         store.create(old_completed).await.unwrap();
+ 
+-        let deleted = store.delete_expired().await.unwrap();
++        let deleted = store.delete_expired(&locker).await.unwrap();
+         assert_eq!(deleted, 1);
+ 
+         assert!(matches!(
 ```
 
-**File**: `benchmarks/http-server-size/Cargo.lock` (modified, +4/-4)
+**File**: `crates/tus/src/stores/mod.rs` (modified, +7/-11)
 ```diff
-@@ -691,14 +691,14 @@ checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+@@ -193,17 +193,13 @@ pub trait DataStore: Send + Sync + 'static {
+     /// Declares the final upload length for an upload created with deferred length.
+     async fn declare_upload_length(&self, id: &str, length: u64) -> TusResult<()>;
  
- [[package]]
- name = "salvo"
--version = "1.2.2"
-+version = "1.3.0"
- dependencies = [
-  "salvo_core",
- ]
- 
- [[package]]
- name = "salvo-serde-util"
--version = "1.2.2"
-+version = "1.3.0"
- dependencies = [
-  "proc-macro2",
-  "quote",
-@@ -707,7 +707,7 @@ dependencies = [
- 
- [[package]]
- name = "salvo_core"
--version = "1.2.2"
-+version = "1.3.0"
- dependencies = [
-  "async-trait",
-  "base64 0.23.1",
-@@ -747,7 +747,7 @@ dependencies = [
- 
- [[package]]
- name = "salvo_macros"
--version = "1.2.2"
-+version = "1.3.0"
- dependencies = [
-  "proc-macro-crate",
-  "proc-macro2",
+-    /// Deletes expired uploads and returns the number of removed uploads.
+-    async fn delete_expired(&self) -> TusResult<u32> {
+-        Ok(0)
+-    }
+-
+-    /// Deletes expired unfinished uploads while coordinating per-upload exclusive
+-    /// locks through `locker` so in-flight writes cannot race with removal.
+-    async fn delete_expired_with_locker(&self, locker: &dyn crate::Locker) -> TusResult<u32> {
+-        let _ = locker;
+-        self.delete_expired().await
+-    }
++    /// Deletes expired unfinished uploads and returns the number removed.
++    ///
++    /// Acquire the service's exclusive lock for each candidate and check expiry
++    /// and completion again under that lock before removal. Backends with a
++    /// single atomic conditional delete may provide equivalent coordination.
++    /// Stores without expiration support should explicitly return `Ok(0)`.
++    async fn delete_expired(&self, locker: &dyn crate::Locker) -> TusResult<u32>;
+     /// Returns the expiration duration for unfinished uploads.
+     ///
+     /// Completed resource retention is a separate backend policy. The tus
 ```
 
-**File**: `examples/mcp/README.md` (modified, +1/-1)
+**File**: `crates/tus/tests/capabilities.rs` (modified, +4/-0)
 ```diff
-@@ -35,7 +35,7 @@ For a standalone application, enable these features:
+@@ -37,6 +37,10 @@ impl DataStore for ConcatStore {
+         unreachable!("capability requests do not read stored uploads")
+     }
  
- ```toml
- [dependencies]
--salvo = { version = "1.2.2", features = ["tower-compat"] }
-+salvo = { version = "1.3.0", features = ["tower-compat"] }
- rmcp = { version = "3.5.1", features = ["server", "transport-streamable-http-server"] }
- tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
- ```
++    async fn delete_expired(&self, _: &dyn salvo_tus::Locker) -> TusResult<u32> {
++        Ok(0)
++    }
++
+     async fn declare_upload_length(&self, _: &str, _: u64) -> TusResult<()> {
+         Ok(())
+     }
+```
+
+**File**: `crates/tus/tests/expiration.rs` (modified, +4/-0)
+```diff
+@@ -40,6 +40,10 @@ impl DataStore for ExpiringStore {
+         Ok(self.info.clone())
+     }
+ 
++    async fn delete_expired(&self, _: &dyn salvo_tus::Locker) -> TusResult<u32> {
++        Ok(0)
++    }
++
+     async fn declare_upload_length(&self, _: &str, _: u64) -> TusResult<()> {
+         Ok(())
+     }
+```
+
+**File**: `crates/tus/tests/upload_finish.rs` (modified, +4/-0)
+```diff
+@@ -463,6 +463,10 @@ async fn creation_removes_upload_when_final_metadata_cannot_be_read() {
+         async fn get_upload_file_info(&self, _id: &str) -> Result<UploadInfo, TusError> {
+             Err(TusError::Internal("metadata unavailable".into()))
+         }
++        async fn delete_expired(&self, _: &dyn salvo_tus::Locker) -> salvo_tus::TusResult<u32> {
++            Ok(0)
++        }
++
+         async fn declare_upload_length(&self, _id: &str, _length: u64) -> Result<(), TusError> {
+             Err(TusError::Internal("unexpected length declaration".into()))
+         }
 ```
 
 ---
 
-### Incident Patch 2: `2722f1a5` (2026-12-07)
-**Commit Message**: docs: remove CLI and learn more sections from READMEs
+### Incident Patch 2: `563d0977` (2026-12-12)
+**Commit Message**: Allow reentrant path builders and isolated wisp registries (#2077)
 
-**File**: `README.md` (modified, +0/-16)
+* Release path registry guards before running application code
+
+* Allow applications to compile paths with isolated wisp registries
+
+* Show registered rule names in WispRegistry debug output
+
+**File**: `crates/core/src/routing/filters/path.rs` (modified, +112/-24)
 ```diff
-@@ -164,22 +164,6 @@ let listener = TcpListener::new("0.0.0.0:443")
-     .quinn("0.0.0.0:443"); // HTTP/3 support
- ```
+@@ -57,13 +57,49 @@ pub trait WispBuilder: Send + Sync {
+     fn build(&self, name: String, sign: String, args: Vec<String>) -> Result<WispKind, String>;
+ }
  
--## CLI Tool
--
--```bash
--cargo install salvo-cli
--salvo new my_project
--```
--
--## Learn More
--
--- [Official Website](https://salvo.rs)
--- [API Documentation](https://docs.rs/salvo)
--- [Examples](./examples/)
--- [mTLS authentication and certificate-based authorization](./examples/mtls-rustls/)
--- [MCP server using the Rust SDK and Tower compatibility](./examples/mcp/)
--- [Feature-specific crates](./crates/)
--
- ## Performance
+-type WispBuilderMap = RwLock<HashMap<String, Arc<dyn WispBuilder>>>;
+-static WISP_BUILDERS: LazyLock<WispBuilderMap> = LazyLock::new(|| {
+-    let mut map: HashMap<String, Arc<dyn WispBuilder>> = HashMap::with_capacity(8);
+-    map.insert("num".into(), Arc::new(CharsWispBuilder::builtin(is_num)));
+-    map.insert("hex".into(), Arc::new(CharsWispBuilder::builtin(is_hex)));
+-    RwLock::new(map)
+-});
++/// An isolated set of named rules for parsing path filters.
++///
++/// Each registry starts with the built-in num and hex rules and is independent
++/// of registrations on [PathFilter]. Use [Self::parse] when building routes
++/// and pass the resulting filter to [crate::Router::filter].
++#[derive(Clone)]
++pub struct WispRegistry {
++    builders: HashMap<String, Arc<dyn WispBuilder>>,
++}
++
++impl Debug for WispRegistry {
++    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
++        f.debug_set().entries(self.builders.keys()).finish()
++    }
++}
++
++impl Default for WispRegistry {
++    fn default() -> Self {
++        let mut builders: HashMap<String, Arc<dyn WispBuilder>> = HashMap::with_capacity(8);
++        builders.insert("num".into(), Arc::new(CharsWispBuilder::builtin(is_num)));
++        builders.insert("hex".into(), Arc::new(CharsWispBuilder::builtin(is_hex)));
++        Self { builders }
++    }
++}
++
++impl WispRegistry {
++    /// Register or replace a named rule in this registry only.
++    pub fn register(
++        &mut self,
++        name: impl Into<String>,
++        builder: impl WispBuilder + 'static,
++    ) -> &mut Self {
++        self.builders.insert(name.into(), Arc::new(builder));
++        self
++    }
++
++    /// Parse a filter using only this registry. The returned filter owns its matchers.
++    pub fn parse(&self, pattern: impl Into<String>) -> Result<PathFilter, String> {
++        PathFilter::parse(pattern.into(), Some(self))
++    }
++}
++
++static WISP_BUILDERS: LazyLock<RwLock<WispRegistry>> = LazyLock::new(RwLock::default);
  
- Salvo consistently ranks among the fastest Rust web frameworks:
+ #[inline]
+ fn is_num(ch: char) -> bool {
+@@ -889,7 +925,7 @@ impl PathParser {
+             }
+         }
+     }
+-    fn scan_wisps(&mut self) -> Result<Vec<WispKind>, String> {
++    fn scan_wisps(&mut self, registry: Option<&WispRegistry>) -> Result<Vec<WispKind>, String> {
+         let mut ch = self
+             .curr()
+             .ok_or_else(|| "current position is out of index when scan part".to_owned())?;
+@@ -953,13 +989,12 @@ impl PathParser {
+                             self.offset
+                         ));
+                     };
+-                    let builders = WISP_BUILDERS.read();
+-                    let builder = builders
+-                        .get(&sign)
+-                        .ok_or_else(|| {
+-                            format!("WISP_BUILDERS does not contains fn part with sign {sign}")
+-                        })?
+-                        .clone();
++                    // Drop the read guard before a custom builder can register another rule.
++                    let builder = match registry {
++                        Some(registry) => registry.builders.get(&sign).cloned(),
++                        None => WISP_BUILDERS.read().builders.get(&sign).cloned(),
++                    }
++                    .ok_or_else(|| format!("unknown path wisp builder {sign}"))?;
+ 
+                     wisps.push(builder.build(name, sign, args)?);
+                 } else if ch == '|' {
+@@ -1008,7 +1043,11 @@ impl PathParser {
+         Ok(wisps)
+     }
+ 
++    #[cfg(test)]
+     fn parse(&mut self) -> Result<Vec<WispKind>, String> {
++        self.parse_with(None)
++    }
++    fn parse_with(&mut self, registry: Option<&WispRegistry>) -> Result<Vec<WispKind>, String> {
+         let mut wisps: Vec<WispKind> = vec![];
+         if self.path.is_empty() {
+             return Ok(wisps);
+@@ -1021,7 +1060,7 @@ impl PathParser {
+                     self.offset
+                 ));
+             }
+-            let mut scanned = self.scan_wisps()?;
++            let mut scanned = self.scan_wisps(registry)?;
+             if scanned.len() > 1 {
+                 #[cfg(feature = "routing-regex")]
+                 wisps.push(CombWisp::new(scanned)?.into());
+@@ -1257,14 +1296,14 @@ impl Filter for PathFilter {
+ }
+ impl PathFilter {
+     #[inline]
+-    fn parse(raw_value: String) -> Result<Self, String> {
++    fn parse(raw_value: String, registry: Option<&WispRegistry>) -> Result<Self, String> {
+         if raw_value.is_empty() {
+             tracing::warn!("you should not add empty string as path filter");
+         } else if raw_value == "/" {
+             tracing::warn!("you should not add '/' as path filter");
+         }
+         let mut parser = PathParser::new(&raw_value);
+-        let path_wisps = match parser.parse() {
++        let path_wisps = match parser.parse_with(registry) {
+             Ok(path_wisps) => path_wisps,
+    
 ```
 
-**File**: `README.zh-hant.md` (modified, +0/-15)
+---
+
+### Incident Patch 3: `c58a08c4` (2026-12-12)
+**Commit Message**: Make atomic verification the only required RateStore operation (#2079)
+
+**File**: `crates/rate-limiter/src/lib.rs` (modified, +2/-25)
 ```diff
-@@ -165,21 +165,6 @@ let listener = TcpListener::new("0.0.0.0:443")
-     .quinn("0.0.0.0:443"); // HTTP/3 支援
- ```
+@@ -96,7 +96,6 @@
+ #![doc(html_logo_url = "https://salvo.rs/images/logo.svg")]
+ #![cfg_attr(docsrs, feature(doc_cfg))]
  
--## CLI 工具
+-use std::borrow::Borrow;
+ use std::collections::HashSet;
+ use std::error::Error as StdError;
+ use std::fmt::{self, Debug, Formatter};
+@@ -438,28 +437,6 @@ pub trait RateStore: Send + Sync + 'static {
+         refer: &Self::Guard,
+         quota: &<Self::Guard as RateGuard>::Quota,
+     ) -> impl Future<Output = Result<RateLimitState<Self::Guard>, Self::Error>> + Send;
 -
--```bash
--cargo install salvo-cli
--salvo new my_project
--```
--
--## 了解更多
--
--- [官方網站](https://salvo.rs)
--- [API 文件](https://docs.rs/salvo)
--- [範例程式碼](./examples/)
--- [mTLS 認證與基於用戶端憑證的授權](./examples/mtls-rustls/)
--- [按功能拆分的 crate](./crates/)
--
- ## 推薦專案
+-    /// Get the guard from the store.
+-    ///
+-    /// This is a low-level operation. Quota enforcement should use
+-    /// [`RateStore::verify_guard`] so verification and update can be atomic.
+-    fn load_guard<Q>(
+-        &self,
+-        key: &Q,
+-        refer: &Self::Guard,
+-    ) -> impl Future<Output = Result<Self::Guard, Self::Error>> + Send
+-    where
+-        Self::Key: Borrow<Q>,
+-        Q: Hash + Eq + Sync;
+-    /// Save the guard from the store.
+-    ///
+-    /// This is a low-level operation. Quota enforcement should use
+-    /// [`RateStore::verify_guard`] so verification and update can be atomic.
+-    fn save_guard(
+-        &self,
+-        key: Self::Key,
+-        guard: Self::Guard,
+-    ) -> impl Future<Output = Result<(), Self::Error>> + Send;
+ }
  
- - **[Savhub](https://github.com/savhub-ai/savhub)** - 輕鬆管理你的 AI 技能。基於 Salvo 構建的 AI 能力管理和分享平台。
+ /// `RateLimiter` is the main struct to used limit user request.
+@@ -636,7 +613,7 @@ mod tests {
+ 
+             async fn get<Q>(&self, key: &Q) -> Result<Self::Quota, Self::Error>
+             where
+-                String: Borrow<Q>,
++                String: std::borrow::Borrow<Q>,
+                 Q: Hash + Eq + Sync,
+             {
+                 USER_QUOTAS
+@@ -716,7 +693,7 @@ mod tests {
+ 
+             async fn get<Q>(&self, key: &Q) -> Result<Self::Quota, Self::Error>
+             where
+-                String: Borrow<Q>,
++                String: std::borrow::Borrow<Q>,
+                 Q: Hash + Eq + Sync,
+             {
+                 USER_QUOTAS
 ```
 
-**File**: `README.zh.md` (modified, +0/-15)
+**File**: `crates/rate-limiter/src/moka_store.rs` (modified, +2/-30)
 ```diff
-@@ -167,21 +167,6 @@ let listener = TcpListener::new("0.0.0.0:443")
-     .quinn("0.0.0.0:443"); // HTTP/3 支持
- ```
+@@ -1,4 +1,3 @@
+-use std::borrow::Borrow;
+ use std::convert::Infallible;
+ use std::hash::Hash;
+ use std::time::{Duration, Instant};
+@@ -150,7 +149,8 @@ where
+             .inner
+             .entry(key)
+             .and_compute_with(|entry| async move {
+-                let mut guard = entry.map_or_else(|| refer.clone(), |entry| entry.into_value().guard);
++                let mut guard =
++                    entry.map_or_else(|| refer.clone(), |entry| entry.into_value().guard);
+                 let verified = guard.verify(quota).await;
+                 let retain_for = if expires {
+                     // reset() is expressed in whole Unix seconds. Retain through
+@@ -181,34 +181,6 @@ where
+             guard: entry.into_value().guard,
+         })
+     }
+-
+-    async fn load_guard<Q>(&self, key: &Q, refer: &Self::Guard) -> Result<Self::Guard, Self::Error>
+-    where
+-        Self::Key: Borrow<Q>,
+-        Q: Hash + Eq + Sync,
+-    {
+-        let guard = self.inner.get(key).await;
+-        if let Some(guard) = guard {
+-            Ok(guard.guard)
+-        } else {
+-            Ok(refer.clone())
+-        }
+-    }
+-
+-    async fn save_guard(&self, key: Self::Key, guard: Self::Guard) -> Result<(), Self::Error> {
+-        // This low-level method has no quota from which to calculate reset;
+-        // quota enforcement should use verify_guard instead.
+-        self.inner
+-            .insert(
+-                key,
+-                StoredGuard {
+-                    guard,
+-                    retain_for: self.time_to_idle.unwrap_or_default(),
+-                },
+-            )
+-            .await;
+-        Ok(())
+-    }
+ }
  
--## CLI 工具
--
--```bash
--cargo install salvo-cli
--salvo new my_project
--```
--
--## 了解更多
--
--- [官方网站](https://salvo.rs)
--- [API 文档](https://docs.rs/salvo)
--- [示例代码](./examples/)
--- [mTLS 认证与基于客户端证书的授权](./examples/mtls-rustls/)
--- [按功能拆分的 crate](./crates/)
--
- ## 推荐项目
- 
- - **[Savhub](https://github.com/savhub-ai/savhub)** - 轻松管理你的 AI 技能。基于 Salvo 构建的 AI 能力管理和分享平台。
+ #[cfg(all(test, feature = "fixed-guard"))]
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2070** (2026-12-06): Bump softprops/action-gh-release from 3.0.4 to 3.0.5 (@dependabot[bot])
-- **PR #2063** (2026-12-06): fix(session): use saysion 0.5 renewal and structured errors (@chrislearn)
-- **PR #2062** (2026-12-06): feat(core): publicly re-export HyperHandler for custom Coupler implementations (@chrislearn)
-- **PR #2061** (2026-12-06): fix(craft-macros): avoid requiring syn extra-traits Debug under -Z avoid-dev-deps (@chrislearn)
-- **PR #2060** (2026-12-06): Add sharded self-healing TowerLayerCompat and CSRF BREACH token masking (@chrislearn)
-- **PR #2059** (2026-12-06): Inline PathState segments with SmallVec and deduplicate static directory scans (@chrislearn)
+- **PR #2092** (2026-12-12): Prepare Salvo 2.0.0-rc.1 (@chrislearn)
+- **PR #2091** (2026-12-12): Upgrade MIME, multipart, HTTP/3, session and ACME dependencies (@chrislearn)
+- **PR #2090** (2026-12-12): Delegate ordinary ACME renewal to certon and retry only missing certificates (@chrislearn)
+- **PR #2089** (2026-12-12): Return structured diagnostics from OpenAPI router merges (@chrislearn)
+- **PR #2088** (2026-12-12): Derive OpenAPI path templates during route parsing (@chrislearn)
+- **PR #2087** (2026-12-12): Share handler invocation code generation across procedural macros (@chrislearn)
 
 ---
 
@@ -2180,44 +2407,24 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Release 1.3.0
+## X. Require a single lock-aware tus expiration operation
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in salvo-rs/salvo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/tus/src/handlers/patch.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in salvo-rs/salvo. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2fd19ddf`: Release 1.3.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5b11c530`: Require a single lock-aware tus expiration operation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/tus/src/handlers/patch.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## [1.3.0] - 2026-12-07
+        async fn delete_expired(&self, _: &dyn crate::Locker) -> crate::TusResult<u32> {
+            Ok(0)
+        }
 
-### Added
-
-- Expose `Request::normalized_path()` and re-export `HyperHandler` for custom
-  middleware and `Coupler` implementations.
-- Add sharded, self-healing Tower layer compatibility with `compat_sharded`.
-- Support optional per-response CSRF token masking and keyed `BcryptCipher`.
-- Add `without_signing` session constructors for stores that already authenticate
-  their payloads or use high-entropy server-side tokens.
-- Support Subresource Integrity for Scalar, RapiDoc, and ReDoc assets, and add
-  expiration sweeping for the TUS disk store.
-
-- Upgrade multipart parsing to multra 2.0 and enforce stage and part-count limits.
-- Align `#[endpoint]` extraction, return types, and parameter destructuring with
-  `#[handler]`; preserve handler identity and OpenAPI metadata through wrappers.
-- Reduce routing allocations with inline path segments and unboxed built-in
-  filters, deduplicate directory scans, and avoid copying OpenAPI response bodies.
-- Parse `#[craft]` attributes with syn to preserve spans and remove regex usage.
-
-### Fixed
-
-- Fall back from HEAD to GET routes, guard dot segments, reap idle connection
-  tasks, and preserve middleware short-circuitin
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2227,7 +2434,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2fd19ddf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5b11c530` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

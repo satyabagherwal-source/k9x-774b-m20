@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T22:23:03.879Z",
-    "lastVerified": "2026-12-13T22:23:03.879Z",
+    "lastChecked": "2026-12-13T22:36:25.000Z",
+    "lastVerified": "2026-12-13T22:36:25.000Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -102,8 +102,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-13T21:49:43.183Z",
-    "lastVerified": "2026-12-13T21:49:43.183Z",
+    "lastChecked": "2026-12-13T22:36:24.991Z",
+    "lastVerified": "2026-12-13T22:36:24.991Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -861,12 +861,12 @@
     "lastVerified": "2026-12-13T09:32:48.818Z"
   },
   "provablehq-snarkos": {
-    "name": "aleo-labs-protocol/snarkOS",
+    "name": "snarkOS",
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-13T16:38:22.375Z",
-    "lastVerified": "2026-12-13T16:38:22.375Z",
+    "lastChecked": "2026-12-13T22:36:20.003Z",
+    "lastVerified": "2026-12-13T22:36:20.003Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -875,7 +875,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "05e457a4"
   },
   "clockworklabs-spacetimedb": {
     "name": "SpacetimeDB",
@@ -3925,5 +3926,60 @@
     "lastChecked": "2026-12-13T22:23:01.524Z",
     "revisionIdentifier": "f2bebfad",
     "lastVerified": "2026-12-13T22:23:01.524Z"
+  },
+  "salvo-rs-salvo": {
+    "name": "salvo-rs/salvo",
+    "officialUrl": "https://github.com/salvo-rs/salvo",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-13T22:36:17.967Z",
+    "lastVerified": "2026-12-13T22:36:17.967Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-salvo-rs-salvo",
+    "contentHash": "b40ffaa4926eb964e52ce58e9b5e1d87dbbc709dc944d9f2705168c239b455d5",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-stabilityai-stable-diffusion-3-medium": {
+    "name": "stabilityai/stable-diffusion-3-medium",
+    "officialUrl": "https://huggingface.co/stabilityai/stable-diffusion-3-medium",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T22:36:12.600Z",
+    "lastVerified": "2026-12-13T22:36:12.600Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
+    "contentHash": "8e5d50cd257398570157e8ac8b879acd89f9ac7b95db0ba9bec4c3d44c9419bf",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "react-native-modal-react-native-modal": {
+    "name": "react-native-modal",
+    "officialUrl": "https://github.com/react-native-modal/react-native-modal",
+    "lastChecked": "2026-12-13T22:36:15.032Z",
+    "revisionIdentifier": "3e413c4c",
+    "lastVerified": "2026-12-13T22:36:15.032Z"
+  },
+  "saltstack-salt": {
+    "name": "salt",
+    "officialUrl": "https://github.com/saltstack/salt",
+    "lastChecked": "2026-12-13T22:36:17.929Z",
+    "revisionIdentifier": "e25996f4",
+    "lastVerified": "2026-12-13T22:36:17.929Z"
+  },
+  "tako8ki-gobang": {
+    "name": "gobang",
+    "officialUrl": "https://github.com/TaKO8Ki/gobang",
+    "lastChecked": "2026-12-13T22:36:22.852Z",
+    "revisionIdentifier": "7b1b5f7e",
+    "lastVerified": "2026-12-13T22:36:22.852Z"
   }
 }

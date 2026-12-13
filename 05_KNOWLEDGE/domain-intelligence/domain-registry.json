@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T22:23:10.544Z",
+  "last_updated": "2026-12-13T22:36:30.563Z",
   "total_records": 4026,
   "domains": {
     "A": {
@@ -10759,8 +10759,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "60973334efcebff62092b6158a06867e314e26e2e555a38c90e40b68fbd8fb16",
-      "created_at": "2026-12-13T22:13:26.242Z"
+      "content_hash": "81c0d8ec8238efe538d0d7156f86055ab46c85e7219f97ffc5914c8fc3f0d6fc",
+      "created_at": "2026-12-13T22:36:30.563Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -12319,8 +12319,8 @@
       "title": "Technical Construction Intelligence: salvo-rs/salvo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-salvo-rs-salvo-technical-construction-intelligence-salvo-rs-salvo-core-invariant.md",
       "repository": "salvo-rs/salvo",
-      "content_hash": "9f4adc3042090a70cf67d97153ab64780233381a33262a85c9f4c3f721350a53",
-      "created_at": "2026-12-09T21:24:11.444Z"
+      "content_hash": "8e1efdbe80a6c792cd4300588b407bda366a979c94d10908ff864cabd7b60076",
+      "created_at": "2026-12-13T22:36:20.808Z"
     },
     "domain_intelligence-architecture-intelligence-zulip-zulip-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zulip-zulip-core-invariants",
@@ -12346,8 +12346,8 @@
       "title": "Technical Construction Intelligence: salvo-rs-salvo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-salvo-rs-salvo-learnings-technical-construction-intelligence-salvo-rs-salvo-lear.md",
       "repository": "salvo-rs-salvo-learnings",
-      "content_hash": "c17c346e80e2f076a8e8746d809b010119d024f441dae032e15728a4d01e85f6",
-      "created_at": "2026-12-09T21:24:57.119Z"
+      "content_hash": "06de22d120cc6af77654cc4338510313641592b5138a385fc65437673b95f027",
+      "created_at": "2026-12-13T22:36:27.220Z"
     },
     "DOM-D-A812096F": {
       "record_id": "DOM-D-A812096F",
@@ -14949,8 +14949,8 @@
       "title": "Research & Knowledge Intelligence: stabilityai/stable-diffusion-3-medium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-stabilityai-stable-diffusion-3-medium-research-knowledge-intelligence-stabili.md",
       "repository": "stabilityai/stable-diffusion-3-medium",
-      "content_hash": "be34f33255f7e6ecb8d476ae45460af3b5cb35d9d1c17d1580b3da17e0822128",
-      "created_at": "2026-12-12T02:35:29.771Z"
+      "content_hash": "95f2d292576170c7bf13939fa6d92fe6467d0e3c1b2bf0733333dddc56a3ef36",
+      "created_at": "2026-12-13T22:36:15.007Z"
     },
     "domain_intelligence-quality-verification-intelligence-sceneview-sceneview-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-sceneview-sceneview-core-invariants",
@@ -15027,8 +15027,8 @@
       "title": "Research & Knowledge Intelligence: hf-stabilityai-stable-diffusion-3-medium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-stabilityai-stable-diffusion-3-medium-learnings-research-knowledge-intelligen.md",
       "repository": "hf-stabilityai-stable-diffusion-3-medium-learnings",
-      "content_hash": "8108f9af35a656839be3ea401ad58479b586db7d0935ee164405a5f97c4e4072",
-      "created_at": "2026-12-12T02:35:43.781Z"
+      "content_hash": "18eb75e15adad8e65c16c4cd76ecb2cf2e605c374dbac6b4801c45cad42f3a38",
+      "created_at": "2026-12-13T22:36:28.754Z"
     },
     "domain_intelligence-quality-verification-intelligence-sceneview-sceneview-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-sceneview-sceneview-learnings-core-invariants",

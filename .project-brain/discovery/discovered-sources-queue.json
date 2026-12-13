@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-13T22:23:08.631Z",
+  "updated_at": "2026-12-13T22:36:26.171Z",
   "stats": {
-    "total_discovered": 18037,
-    "approved_pending_harvest": 17163,
+    "total_discovered": 18038,
+    "approved_pending_harvest": 17164,
     "harvested_count": 0,
     "rejected_count": 874,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17097,
+      "COMMUNITY_AND_EXPERT": 17098,
       "OFFICIAL_DOCUMENTATION": 540,
       "STANDARDS_AND_SPECIFICATIONS": 224,
       "ENGINEERING_BLOGS": 9,
@@ -390726,6 +390726,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
         "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-6ED0D0737353": {
+      "id": "SRC-6ED0D0737353",
+      "url": "https://salvo.rs/images/logo.svg",
+      "title": "https://salvo.rs/images/logo.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:36:26.171Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
+        "fileName": "salvo-rs-salvo-learnings.md"
       }
     }
   }

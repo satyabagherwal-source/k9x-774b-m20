@@ -935,8 +935,8 @@
     "sourceUrl": "https://huggingface.co/stabilityai/stable-diffusion-3-medium",
     "sourceVersion": "hf-stabilityai-stable-diffusion-3-medium",
     "license": "Open-Source",
-    "contentHash": "3a5e5d1e1dfd32edd51f97ab83f8629e166f3815982eaccb4519ce7cb987550b",
-    "lastHarvestedAt": "2026-12-12T02:35:29.451Z",
+    "contentHash": "8e5d50cd257398570157e8ac8b879acd89f9ac7b95db0ba9bec4c3d44c9419bf",
+    "lastHarvestedAt": "2026-12-13T22:36:14.554Z",
     "learningId": "learn-huggingface-stabilityai-stable-diffusion-3-medium"
   },
   "hf-bigscience-bloom": {
@@ -5483,10 +5483,10 @@
     "repository": "salvo-rs/salvo",
     "platform": "github",
     "sourceUrl": "https://github.com/salvo-rs/salvo",
-    "sourceVersion": "6370d5b5",
+    "sourceVersion": "15c8c958",
     "license": "Apache-2.0",
-    "contentHash": "05b9d91ba9fbeb48b0ac985cdd8c337b51622ea4b87d1827da5dccf4b2b26fb9",
-    "lastHarvestedAt": "2026-12-09T21:24:11.118Z",
+    "contentHash": "b40ffaa4926eb964e52ce58e9b5e1d87dbbc709dc944d9f2705168c239b455d5",
+    "lastHarvestedAt": "2026-12-13T22:36:19.980Z",
     "learningId": "learn-github-salvo-rs-salvo"
   },
   "react-metro": {

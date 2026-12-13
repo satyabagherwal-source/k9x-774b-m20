@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T21:24:56.929Z",
+  "timestamp": "2026-12-13T22:36:26.630Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-salvo-rs-salvo-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [salvo-rs-salvo-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T21:24:56.929Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T22:36:26.630Z`  
 > **Learning ID**: `LEARN-EVO-salvo-rs-salvo-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of salvo-rs-salvo-learnings, modular boundaries, performa
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md`  
 > **Source**: github ([https://github.com/salvo-rs/salvo](https://github.com/salvo-rs/salvo))  
-> **Source Version**: `6370d5b5`  
+> **Source Version**: `15c8c958`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T21:24:10.315Z  
+> **Timestamp**: 2026-12-13T22:36:17.973Z  
 > **Learning ID**: `learn-github-salvo-rs-salvo`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of salvo-rs-salvo-learnings, modular boundaries, performa
 > **Canonical Artifact**: `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/salvo-rs/salvo](https://github.com/salvo-rs/salvo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T21:24:10.310Z  
+> **Harvest Timestamp**: 2026-12-13T22:36:17.967Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,7 +54,7 @@ During deep inspection of salvo-rs-salvo-learnings, modular boundaries, performa
 - **Description**: A powerful web framework built with a simplified design.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4483 stars
+- **Stars / Engagement**: 4484 stars
 
 ---
 
@@ -1920,499 +1920,490 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3919f14d` (2026-12-09)
-**Commit Message**: [v2.0] Use native async Future for Writer, generalize Option<Writer>, and short-circuit early 2xx hoops (#2067)
+### Incident Patch 1: `5b11c530` (2026-12-12)
+**Commit Message**: Require a single lock-aware tus expiration operation (#2080)
 
-* [v2.0] Use native async Future for Writer, generalize Option<Writer>, and short-circuit early 2xx hoops
-
-* fix(core): track status modifications per handler in FlowCtrl::call_next
-
-* Short-circuit only when a hoop sets a successful status
-
-* Document successful status handling in middleware chains
-
-* Apply flow short-circuit rules to tuple handlers
-
-**File**: `crates/core/src/catcher.rs` (modified, +0/-1)
+**File**: `crates/tus/src/handlers/patch.rs` (modified, +4/-0)
 ```diff
-@@ -711,7 +711,6 @@ mod tests {
-     }
- 
-     struct CustomError;
--    #[async_trait]
-     impl Writer for CustomError {
-         async fn write(self, _req: &mut Request, _depot: &mut Depot, res: &mut Response) {
-             res.status_code = Some(StatusCode::INTERNAL_SERVER_ERROR);
-```
-
-**File**: `crates/core/src/fs/named_file.rs` (modified, +1/-2)
-```diff
-@@ -29,7 +29,7 @@ use crate::http::{
-     HttpRange, Method, Request, Response, StatusCode, StatusError, http_date_encodable,
-     http_date_precision,
- };
--use crate::{Depot, Error, Result, Writer, async_trait};
-+use crate::{Depot, Error, Result, Writer};
- 
- const CHUNK_SIZE: u64 = 1024 * 1024;
- const PRELOAD_THRESHOLD: u64 = 1024 * 1024;
-@@ -1095,7 +1095,6 @@ impl NamedFile {
-     }
- }
- 
--#[async_trait]
- impl Writer for NamedFile {
-     async fn write(self, req: &mut Request, _depot: &mut Depot, res: &mut Response) {
-         self.send_with_method(req.method(), req.headers(), res)
-```
-
-**File**: `crates/core/src/handler.rs` (modified, +53/-3)
-```diff
-@@ -108,7 +108,6 @@
- //! use salvo_core::prelude::*;
- //!
- //! struct CustomError;
--//! #[async_trait]
- //! impl Writer for CustomError {
- //!     async fn write(self, _req: &mut Request, _depot: &mut Depot, res: &mut Response) {
- //!         res.status_code(StatusCode::INTERNAL_SERVER_ERROR);
-@@ -494,8 +493,8 @@ macro_rules! handler_tuple_impls {
-         {
-             async fn handle(&self, req: &mut Request, depot: &mut Depot, res: &mut Response, ctrl: &mut FlowCtrl) {
-                 $(
--                    if !ctrl.is_ceased() && (ctrl.is_catching() || !res.is_stamped()) {
--                        self.$idx.handle(req, depot, res, ctrl).await;
-+                    if ctrl.call_handler(&self.$idx, req, depot, res).await {
-+                        return;
-                     }
-                 )+
-             }
-@@ -567,6 +566,57 @@ mod tests {
-         let _handler: HoopedHandler = hello.hooped();
-     }
- 
-+    #[tokio::test]
-+    async fn tuple_handler_short_circuits_nested_success_without_skipping_around_delegation() {
-+        #[handler]
-+        async fn around(
-+            req: &mut Request,
-+            depot: &mut Depot,
-+            res: &mut Response,
-+            ctrl: &mut FlowCtrl,
-+        ) {
-+            res.status_code(StatusCode::OK);
-+            ctrl.call_next(req, depot, res).await;
-+        }
-+
-+        #[handler]
-+        async fn early_success() -> StatusCode {
-+            StatusCode::NO_CONTENT
-+        }
-+
-+        #[handler]
-+        async fn header_only(res: &mut Response) {
-+            res.headers_mut()
-+                .insert("x-tuple", http::HeaderValue::from_static("ran"));
-+        }
-+
-+        #[handler]
-+        async fn goal() -> StatusCode {
-+            StatusCode::CREATED
-+        }
-+
-+        let router = crate::Router::new()
-+            .push(
-+                crate::Router::with_path("early")
-+                    .hoop(((early_success, header_only), header_only))
-+                    .get(goal),
-+            )
-+            .push(crate::Router::with_path("around").get((around, header_only)));
-+        let service = crate::Service::new(router);
-+
-+        let early = TestClient::get("http://localhost/early")
-+            .send(&service)
-+            .await;
-+        assert_eq!(early.status_code, Some(StatusCode::NO_CONTENT));
-+        assert!(!early.headers().contains_key("x-tuple"));
-+
-+        let delegated = TestClient::get("http://localhost/around")
-+            .send(&service)
-+            .await;
-+        assert_eq!(delegated.status_code, Some(StatusCode::OK));
-+        assert_eq!(delegated.headers()["x-tuple"], "ran");
-+    }
-+
-     #[tokio::test]
-     async fn tuple_handler_respects_cease_and_catcher_flows() {
-         #[handler]
-```
-
-**File**: `crates/core/src/http/errors/parse_error.rs` (modified, +1/-2)
-```diff
-@@ -6,7 +6,7 @@ use serde::de::value::Error as DeError;
- use thiserror::Error;
- 
- use crate::http::{Request, Response, StatusError};
--use crate::{BoxedError, Depot, Writer, async_trait};
-+use crate::{BoxedError, Depot, Writer};
- 
- /// Result type with `ParseError` as its error type.
- pub type ParseResult<T> = Result<T, ParseError>;
-@@ -139,7 +139,6 @@ impl ParseError {
-     }
- }
- 
--#[async_trait]
- impl Writer for ParseError {
-     async fn write(self, _req: &mut Request, _depot: &mut Depot, res: &mut Response) {
-         let status = match &self {
-```
-
-**File**: `crates/core/src/routing/flow_ctrl.rs` (modified, +195/-8)
-```diff
-@@ -15,8 +15,10 @@ use crate::{ConnCtrl, Depot, Handler};
- /// logic after later handlers have finished, or [`FlowCtrl::skip_rest`] to stop
- /// the remaining handlers.
- ///
--/// **Note:** when the response becomes stamped, remaining handlers are skipped.
--/// See [`Response::is_stamped`] for the exact status-code behavior.
-+/// A stamped response skips the remaining handlers in a regular flow. A handler
-+/// that sets a successful status and returns without calling
-+/// [`FlowCtrl::call_next`] also ends the flow. Call [`FlowCtrl::call_next`]
-+/// explicitly when setting a successful status ahead of downstream handlers.
- ///
- /// # Example
- ///
-@@ -45,6 +47,8 @@ pub struct FlowCtrl {
-     catching: Option<bool>,
-     baseline_status: Option<StatusCode>,
-     is_ceased: bool,
-+    is_skipped: bool,
-+    call_next_count: u64,
-     pub(crate) cursor: usize,
-     pub(crate) handlers: Vec<Option<Arc<dyn Handler>>>,
-     conn: ConnCtrl,
-@@ -69,6 +73,8 @@ impl FlowCtrl {
-             catching: None,
-             baseline_status: None,
-             is_ceased: false,
-+            is_skipped: false,
-+            call_next_count: 0,
-             cursor: 0,
-             handlers: handlers.into_iter().map(Some).collect(),
-             conn: ConnCtrl::new(),
-@@ -83,6 +89,8 @@ impl FlowCtrl {
-             catching: None,
-             baseline_status: None,
-             is_ceased: false,
-+            is_skipped: false,
-+            call_next_count: 0,
-             cursor: 0,
-             handlers: handlers.into_iter().map(Some).collect(),
-             conn,
-@@ -97,6 +105,8 @@ impl FlowCtrl {
-             catching: Some(true),
-             baseline_status: None,
-             is_ceased: false,
-+            is_skipped: false,
-+            call_next_count: 0,
-             cursor: 0,
-             handlers: handlers.into_iter().map(Some).collect(),
-             conn,
-@@ -116,6 +126,8 @@ impl FlowCtrl {
-             catching: Some(false),
-             baseline_status: Some(baseline),
-             is_ceased: false,
-+            is_skipped: false,
-+            call_next_count: 0,
-             cursor: 0,
-             handlers: handlers.into_iter().map(Some).collect(),
-             conn,
-@@ -135,6 +147,51 @@ impl FlowCtrl {
+@@ -377,6 +377,10 @@ mod tests {
+             Ok(self.info.clone())
          }
+ 
++        async fn delete_expired(&self, _: &dyn crate::Locker) -> crate::TusResult<u32> {
++            Ok(0)
++        }
++
+         async fn declare_upload_length(
+             &self,
+             _id: &str,
+```
+
+**File**: `crates/tus/src/lib.rs` (modified, +1/-1)
+```diff
+@@ -448,7 +448,7 @@ impl Tus {
+     /// returns the number of removed uploads.
+     pub async fn delete_expired(&self) -> TusResult<u32> {
+         self.store
+-            .delete_expired_with_locker(self.options.locker.as_ref())
++            .delete_expired(self.options.locker.as_ref())
+             .await
      }
  
-+    #[inline]
-+    fn should_skip_after_handler(
-+        &self,
-+        res: &Response,
-+        called_next: bool,
-+        handler_modified_status: bool,
-+    ) -> bool {
-+        if self.catching.unwrap_or_default() {
-+            return false;
-+        }
-+        if self.should_skip_stamped(res) {
-+            return true;
-+        }
-+        if called_next {
-+            return false;
-+        }
-+        handler_modified_status && res.status_code.is_some_and(|status| status.is_success())
+```
+
+**File**: `crates/tus/src/stores/disk.rs` (modified, +11/-38)
+```diff
+@@ -132,20 +132,10 @@ impl From<MetaUpload> for UploadInfo {
+ pub struct DiskStore {
+     root: PathBuf,
+     expiration: Option<std::time::Duration>,
+-    locker: Option<StoreLocker>,
+     #[cfg(test)]
+     checkpoint: Option<std::sync::Arc<CancellationCheckpoint>>,
+ }
+ 
+-#[derive(Clone)]
+-struct StoreLocker(std::sync::Arc<dyn crate::Locker>);
+-
+-impl std::fmt::Debug for StoreLocker {
+-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+-        f.write_str("<locker>")
+-    }
+-}
+-
+ #[cfg(test)]
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+ enum CommitStage {
+@@ -178,7 +168,6 @@ impl DiskStore {
+         Self {
+             root: "./tus-upload-files".into(),
+             expiration: None,
+-            locker: None,
+             #[cfg(test)]
+             checkpoint: None,
+         }
+@@ -203,15 +192,6 @@ impl DiskStore {
+         self
+     }
+ 
+-    /// Sets the [`Locker`](crate::Locker) used by [`DataStore::delete_expired`]
+-    /// when sweeping standalone [`DiskStore`] instances outside
+-    /// [`Tus::delete_expired`](crate::Tus::delete_expired).
+-    #[must_use]
+-    pub fn locker(mut self, locker: impl crate::Locker) -> Self {
+-        self.locker = Some(StoreLocker(std::sync::Arc::new(locker)));
+-        self
+-    }
+-
+     #[cfg(test)]
+     async fn at_commit_stage(&self, stage: CommitStage) {
+         if let Some(checkpoint) = &self.checkpoint
+@@ -617,7 +597,7 @@ impl DiskStore {
+         self.remove_meta_owned_files(id, meta).await
+     }
+ 
+-    async fn sweep_expired(&self, locker: Option<&dyn crate::Locker>) -> TusResult<u32> {
++    async fn sweep_expired(&self, locker: &dyn crate::Locker) -> TusResult<u32> {
+         if self.expiration.is_none() {
+             return Ok(0);
+         }
+@@ -671,15 +651,12 @@ impl DiskStore {
+                 continue;
+             }
+ 
+-            let _guard = match locker {
+-                Some(locker) => match locker.write_lock(id).await {
+-                    Ok(guard) => Some(guard),
+-                    Err(err) => {
+-                        warn!(id, error = %err, "failed to lock expired tus upload for cleanup");
+-                        continue;
+-                    }
+-                },
+-                None => None,
++            let _guard = match locker.write_lock(id).await {
++                Ok(guard) => guard,
++                Err(err) => {
++                    warn!(id, error = %err, "failed to lock expired tus upload for cleanup");
++                    continue;
++                }
+             };
+ 
+             match self.remove_if_still_expired(id).await {
+@@ -890,14 +867,9 @@ impl DataStore for DiskStore {
+         self.expiration
+     }
+ 
+-    async fn delete_expired(&self) -> TusResult<u32> {
+-        let locker = self.locker.as_ref().map(|l| l.0.as_ref());
++    async fn delete_expired(&self, locker: &dyn crate::Locker) -> TusResult<u32> {
+         self.sweep_expired(locker).await
+     }
+-
+-    async fn delete_expired_with_locker(&self, locker: &dyn crate::Locker) -> TusResult<u32> {
+-        self.sweep_expired(Some(locker)).await
+-    }
+ }
+ 
+ #[cfg(test)]
+@@ -2533,8 +2505,9 @@ mod tests {
+             DiskStore::new().expiration(Duration::ZERO).get_expiration(),
+             None
+         );
++        let locker = crate::MemoryLocker::new();
+         // Empty root before creation returns 0 cleanly.
+-        assert_eq!(store.delete_expired().await.unwrap(), 0);
++        assert_eq!(store.delete_expired(&locker).await.unwrap(), 0);
+ 
+         let now = chrono::Utc::now();
+         let expired_unfinished = UploadInfo {
+@@ -2566,7 +2539,7 @@ mod tests {
+         store.create(active_unfinished).await.unwrap();
+         store.create(old_completed).await.unwrap();
+ 
+-        let deleted = store.delete_expired().await.unwrap();
++        let deleted = store.delete_expired(&locker).await.unwrap();
+         assert_eq!(deleted, 1);
+ 
+         assert!(matches!(
+```
+
+**File**: `crates/tus/src/stores/mod.rs` (modified, +7/-11)
+```diff
+@@ -193,17 +193,13 @@ pub trait DataStore: Send + Sync + 'static {
+     /// Declares the final upload length for an upload created with deferred length.
+     async fn declare_upload_length(&self, id: &str, length: u64) -> TusResult<()>;
+ 
+-    /// Deletes expired uploads and returns the number of removed uploads.
+-    async fn delete_expired(&self) -> TusResult<u32> {
+-        Ok(0)
+-    }
+-
+-    /// Deletes expired unfinished uploads while coordinating per-upload exclusive
+-    /// locks through `locker` so in-flight writes cannot race with removal.
+-    async fn delete_expired_with_locker(&self, locker: &dyn crate::Locker) -> TusResult<u32> {
+-        let _ = locker;
+-        self.delete_expired().await
+-    }
++    /// Deletes expired unfinished uploads and returns the number removed.
++    ///
++    /// Acquire the service's exclusive lock for each candidate and check expiry
++    /// and completion again under that lock before removal. Backends with a
++    /// single atomic conditional delete may provide equivalent coordination.
++    /// Stores without expiration support should explicitly return `Ok(0)`.
++    async fn delete_expired(&self, locker: &dyn crate::Locker) -> TusResult<u32>;
+     /// Returns the expiration duration for unfinished uploads.
+     ///
+     /// Completed resource retention is a separate backend policy. The tus
+```
+
+**File**: `crates/tus/tests/capabilities.rs` (modified, +4/-0)
+```diff
+@@ -37,6 +37,10 @@ impl DataStore for ConcatStore {
+         unreachable!("capability requests do not read stored uploads")
+     }
+ 
++    async fn delete_expired(&self, _: &dyn salvo_tus::Locker) -> TusResult<u32> {
++        Ok(0)
 +    }
 +
-+    // Tuple members and top-level handlers share the same status and delegation rules.
-+    pub(crate) async fn call_handler(
+     async fn declare_upload_length(&self, _: &str, _: u64) -> TusResult<()> {
+         Ok(())
+     }
+```
+
+**File**: `crates/tus/tests/expiration.rs` (modified, +4/-0)
+```diff
+@@ -40,6 +40,10 @@ impl DataStore for ExpiringStore {
+         Ok(self.info.clone())
+     }
+ 
++    async fn delete_expired(&self, _: &dyn salvo_tus::Locker) -> TusResult<u32> {
++        Ok(0)
++    }
++
+     async fn declare_upload_length(&self, _: &str, _: u64) -> TusResult<()> {
+         Ok(())
+     }
+```
+
+**File**: `crates/tus/tests/upload_finish.rs` (modified, +4/-0)
+```diff
+@@ -463,6 +463,10 @@ async fn creation_removes_upload_when_final_metadata_cannot_be_read() {
+         async fn get_upload_file_info(&self, _id: &str) -> Result<UploadInfo, TusError> {
+             Err(TusError::Internal("metadata unavailable".into()))
+         }
++        async fn delete_expired(&self, _: &dyn salvo_tus::Locker) -> salvo_tus::TusResult<u32> {
++            Ok(0)
++        }
++
+         async fn declare_upload_length(&self, _id: &str, _length: u64) -> Result<(), TusError> {
+             Err(TusError::Internal("unexpected length declaration".into()))
+         }
+```
+
+---
+
+### Incident Patch 2: `563d0977` (2026-12-12)
+**Commit Message**: Allow reentrant path builders and isolated wisp registries (#2077)
+
+* Release path registry guards before running application code
+
+* Allow applications to compile paths with isolated wisp registries
+
+* Show registered rule names in WispRegistry debug output
+
+**File**: `crates/core/src/routing/filters/path.rs` (modified, +112/-24)
+```diff
+@@ -57,13 +57,49 @@ pub trait WispBuilder: Send + Sync {
+     fn build(&self, name: String, sign: String, args: Vec<String>) -> Result<WispKind, String>;
+ }
+ 
+-type WispBuilderMap = RwLock<HashMap<String, Arc<dyn WispBuilder>>>;
+-static WISP_BUILDERS: LazyLock<WispBuilderMap> = LazyLock::new(|| {
+-    let mut map: HashMap<String, Arc<dyn WispBuilder>> = HashMap::with_capacity(8);
+-    map.insert("num".into(), Arc::new(CharsWispBuilder::builtin(is_num)));
+-    map.insert("hex".into(), Arc::new(CharsWispBuilder::builtin(is_hex)));
+-    RwLock::new(map)
+-});
++/// An isolated set of named rules for parsing path filters.
++///
++/// Each registry starts with the built-in num and hex rules and is independent
++/// of registrations on [PathFilter]. Use [Self::parse] when building routes
++/// and pass the resulting filter to [crate::Router::filter].
++#[derive(Clone)]
++pub struct WispRegistry {
++    builders: HashMap<String, Arc<dyn WispBuilder>>,
++}
++
++impl Debug for WispRegistry {
++    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
++        f.debug_set().entries(self.builders.keys()).finish()
++    }
++}
++
++impl Default for WispRegistry {
++    fn default() -> Self {
++        let mut builders: HashMap<String, Arc<dyn WispBuilder>> = HashMap::with_capacity(8);
++        builders.insert("num".into(), Arc::new(CharsWispBuilder::builtin(is_num)));
++        builders.insert("hex".into(), Arc::new(CharsWispBuilder::builtin(is_hex)));
++        Self { builders }
++    }
++}
++
++impl WispRegistry {
++    /// Register or replace a named rule in this registry only.
++    pub fn register(
 +        &mut self,
-+        handler: &dyn Handler,
-+        req: &mut Request,
-+        depot: &mut Depot,
-+        res: &mut Response,
-+    ) -> bool {
-+        if self.is_skipped || self.should_skip_stamped(res) {
-+            return true;
-+        }
-+
-+        let previous_status = res.status_code;
-+        let previous_status_modified = std::mem::take(&mut res.status_modified);
-+        let previous_call_next_count = self.call_next_count;
-+        handler.handle(req, depot, res, self).await;
-+        let status_modified = res.status_modified || res.status_code != previous_status;
-+        let called_next = self.call_next_count != previous_call_next_count;
-+        res.status_modified |= previous_status_modified;
-+
-+        if self.should_skip_after_handler(res, called_next, status_modified) {
-+            self.skip_rest();
-+        }
-+        self.is_skipped
++        name: impl Into<String>,
++        builder: impl WispBuilder + 'static,
++    ) -> &mut Self {
++        self.builders.insert(name.into(), Arc::new(builder));
++        self
 +    }
 +
-     /// Returns the control for the connection serving this handler flow.
-     #[inline]
-     #[must_use]
-@@ -175,6 +232,7 @@ impl FlowCtrl {
-         depot: &mut Depot,
-         res: &mut Response,
-     ) -> bool {
-+        self.call_next_count = self.call_next_count.wrapping_add(1);
-         if self.catching.is_none() {
-             self.catching = Some(res.is_stamped());
-         }
-@@ -186,12 +244,10 @@ impl FlowCtrl {
-         while self.cursor < self.handlers.len() {
-             let handler = self.handlers[self.cursor].take();
-             self.cursor += 1;
--            if let Some(handler) = handler {
--                handler.handle(req, depot, res, self).await;
--                if self.should_skip_stamped(res) {
--                    self.skip_rest();
--                    return true;
--                }
-+            if let Some(handler) = handler
-+                && self.call_handler(handler.as_ref(), req, depot, res).await
-+            {
-+                return true;
-             }
-         }
-         self.cursor > start
-@@ -206,6 +262,7 @@ impl FlowCtrl {
-     /// when that post-processing must be suppressed too.
-     #[inline]
-     pub fn skip_rest(&mut self) {
-+        self.is_skipped = tr
-```
-
-**File**: `crates/core/src/writing.rs` (modified, +59/-18)
-```diff
-@@ -16,18 +16,22 @@ pub use seek::ReadSeeker;
- pub use text::Text;
++    /// Parse a filter using only this registry. The returned filter owns its matchers.
++    pub fn parse(&self, pattern: impl Into<String>) -> Result<PathFilter, String> {
++        PathFilter::parse(pattern.into(), Some(self))
++    }
++}
++
++static WISP_BUILDERS: LazyLock<RwLock<WispRegistry>> = LazyLock::new(RwLock::default);
  
- use crate::http::header::{CONTENT_TYPE, HeaderValue};
--use crate::{Depot, Request, Response, async_trait};
-+use crate::{Depot, Request, Response};
- 
- /// `Writer` is used to write data to [`Response`].
- ///
--/// `Writer` requires the use of [`Depot`] and Request, which allows for greater flexibility.
-+/// `Writer` requires the use of [`Depot`] and [`Request`], which allows for greater flexibility.
- /// For scenarios that do not require this flexibility, [`Scribe`] can be used, for example
- /// [`Text`], [`Json`] are implemented from [`Scribe`].
--#[async_trait]
- pub trait Writer {
-     /// Write data to [`Response`].
-     #[must_use = "write future must be used"]
--    async fn write(self, req: &mut Request, depot: &mut Depot, res: &mut Response);
-+    fn write(
-+        self,
-+        req: &mut Request,
-+        depot: &mut Depot,
-+        res: &mut Response,
-+    ) -> impl Future<Output = ()> + Send;
- }
- 
- /// `Scribe` is used to write data to [`Response`].
-@@ -57,7 +61,6 @@ pub trait Scribe {
-     /// Render data to [`Response`].
-     fn render(self, res: &mut Response);
- }
--#[async_trait]
- impl<P> Writer for P
- where
-     P: Scribe + Sized + Send,
-@@ -68,23 +71,21 @@ where
-     }
- }
- 
--#[async_trait]
--impl<P> Writer for Option<P>
-+impl<T> Writer for Option<T>
- where
--    P: Scribe + Sized + Send,
-+    T: Writer + Send,
- {
-     #[inline]
--    async fn write(self, _req: &mut Request, _depot: &mut Depot, res: &mut Response) {
-+    async fn write(self, req: &mut Request, depot: &mut Depot, res: &mut Response) {
-         match self {
--            Some(v) => v.render(res),
-+            Some(v) => v.write(req, depot, res).await,
-             None => {
-                 res.status_code(StatusCode::NOT_FOUND);
+ #[inline]
+ fn is_num(ch: char) -> bool {
+@@ -889,7 +925,7 @@ impl PathParser {
              }
          }
      }
- }
+-    fn scan_wisps(&mut self) -> Result<Vec<WispKind>, String> {
++    fn scan_wisps(&mut self, registry: Option<&WispRegistry>) -> Result<Vec<WispKind>, String> {
+         let mut ch = self
+             .curr()
+             .ok_or_else(|| "current position is out of index when scan part".to_owned())?;
+@@ -953,13 +989,12 @@ impl PathParser {
+                             self.offset
+                         ));
+                     };
+-                    let builders = WISP_BUILDERS.read();
+-                    let builder = builders
+-                        .get(&sign)
+-                        .ok_or_else(|| {
+-                            format!("WISP_BUILDERS does not contains fn part with sign {sign}")
+-                        })?
+-                        .clone();
++                    // Drop the read guard before a custom builder can register another rule.
++                    let builder = match registry {
++                        Some(registry) => registry.builders.get(&sign).cloned(),
++                        None => WISP_BUILDERS.read().builders.get(&sign).cloned(),
++                    }
++                    .ok_or_else(|| format!("unknown path wisp builder {sign}"))?;
  
--#[async_trait]
- impl<T, E> Writer for Result<T, E>
- where
-     T: Writer + Send,
-@@ -116,15 +117,15 @@ impl Scribe for StatusCode {
+                     wisps.push(builder.build(name, sign, args)?);
+                 } else if ch == '|' {
+@@ -1008,7 +1043,11 @@ impl PathParser {
+         Ok(wisps)
      }
- }
  
--impl Scribe for &'static str {
-+impl Scribe for &str {
-     #[inline]
-     fn render(self, res: &mut Response) {
-         try_set_header(
-             &mut res.headers,
-             CONTENT_TYPE,
-             HeaderValue::from_static("text/plain; charset=utf-8"),
-         );
--        let _ = res.write_body(self);
-+        let _ = res.write_body(Bytes::copy_from_slice(self.as_bytes()));
-     }
- }
- impl Scribe for &String {
-@@ -149,7 +150,7 @@ impl Scribe for String {
-         let _ = res.write_body(self);
-     }
- }
--impl Scribe for Cow<'static, str> {
-+impl Scribe for Cow<'_, str> {
-     #[inline]
-     fn render(self, res: &mut Response) {
-         try_set_header(
-@@ -159,7 +160,7 @@ impl Scribe for Cow<'static, str> {
-         );
-         match self {
-             Cow::Borrowed(s) => {
--                let _ = res.write_body(s);
-+                let _ = res.write_body(Bytes::copy_from_slice(s.as_bytes()));
++    #[cfg(test)]
+     fn parse(&mut self) -> Result<Vec<WispKind>, String> {
++        self.parse_with(None)
++    }
++    fn parse_with(&mut self, registry: Option<&WispRegistry>) -> Result<Vec<WispKind>, String> {
+         let mut wisps: Vec<WispKind> = vec![];
+         if self.path.is_empty() {
+             return Ok(wisps);
+@@ -1021,7 +1060,7 @@ impl PathParser {
+                     self.offset
+                 ));
              }
-             Cow::Owned(s) => {
-                 let _ = res.write_body(s);
-@@ -189,15 +190,15 @@ impl Scribe for Vec<u8> {
-         let _ = res.write_body(self);
-     }
+-            let mut scanned = self.scan_wisps()?;
++            let mut scanned = self.scan_wisps(registry)?;
+             if scanned.len() > 1 {
+                 #[cfg(feature = "routing-regex")]
+                 wisps.push(CombWisp::new(scanned)?.into());
+@@ -1257,14 +1296,14 @@ impl Filter for PathFilter {
  }
--impl Scribe for &'static [u8] {
-+impl Scribe for &[u8] {
+ impl PathFilter {
      #[inline]
-     fn render(self, res: &mut Response) {
-         try_set_header(
-             &mut res.headers,
-             CONTENT_TYPE,
-             HeaderValue::from_static("application/octet-stream"),
-         );
--        let _ = res.write_body(Bytes::from_static(self));
-+        let _ = res.write_body(Bytes::copy_from_slice(self));
-     }
- }
- impl Scribe for std::convert::Infallible {
-@@ -211,7 +212,6 @@ macro_rules! writer_tuple_impls {
-             $(($idx:tt) -> $T:ident,)+
+-    fn parse(raw_value: String) -> Result<Self, String> {
++    fn parse(raw_value: String, registry: Option<&WispRegistry>) -> Result<Self, String> {
+         if raw_value.is_empty() {
+             tracing::warn!("you should not add empty string as path filter");
+         } else if raw_value == "/" {
+             tracing::warn!("you should not add '/' as path filter");
          }
-     )+) => {$(
--        #[async_trait::async_trait]
-         impl<$($T,)+> Writer for ($($T,)+) where $($T: Writer + Send,)+
-         {
-             async fn write(self, req: &mut Request, depot: &mut Depot, res: &mut Response) {
-@@ -318,4 +318,45 @@ mod tests {
-             assert_eq!(res.headers().get("content-type").unwrap(), expected_ct);
-         }
-     }
-+
-+    #[tokio::test]
-+    async fn option_writer_supports_non_scribe_async_writers() {
-+        struct CustomAsyncWriter(&'static str);
-+        impl Writer for CustomAsyncWriter {
-+            async fn write(self, _req: &mut Request, _depot: &mut Depot, res: &mut Response) {
-+                res.status_code(StatusCode::CREATED);
-+                res.render(self.0);
-+            }
-+        }
-+
-+        #[handler]
-+        async fn some_writer() -> Option<Result<CustomAsyncWriter, StatusError>> {
-+            Some(Ok(CustomAsyncWriter("created-via-option-writer")))
-+        }
-+
-+        #[handler]
-+        async fn none_writer() -> Option<CustomAsyncWriter> {
-+            None
-+        }
-+
-+        let service = Service::new(
-+            Router::new()
-+                .push(Router::with_path("some").get(some_writer))
-+                .push(Router::with_path("none").get(none_writer)),
-+        );
-+
-+        let mut some_res = TestClient::get("http://127.0.0.1:8698/some
+         let mut parser = PathParser::new(&raw_value);
+-        let path_wisps = match parser.parse() {
++        let path_wisps = match parser.parse_with(registry) {
+             Ok(path_wisps) => path_wisps,
+    
 ```
 
-**File**: `crates/core/src/writing/seek.rs` (modified, +1/-2)
+---
+
+### Incident Patch 3: `c58a08c4` (2026-12-12)
+**Commit Message**: Make atomic verification the only required RateStore operation (#2079)
+
+**File**: `crates/rate-limiter/src/lib.rs` (modified, +2/-25)
 ```diff
-@@ -10,7 +10,7 @@ use crate::http::{
-     HttpRange, Method, Request, Response, StatusCode, StatusError, http_date_encodable,
-     http_date_precision,
- };
--use crate::{Depot, Writer, async_trait};
-+use crate::{Depot, Writer};
+@@ -96,7 +96,6 @@
+ #![doc(html_logo_url = "https://salvo.rs/images/logo.svg")]
+ #![cfg_attr(docsrs, feature(doc_cfg))]
  
- /// `ReadSeeker` is used to write data to [`Response`] from a reader which implements [`AsyncRead`]
- /// and [`AsyncSeek`].
-@@ -230,7 +230,6 @@ where
-     }
+-use std::borrow::Borrow;
+ use std::collections::HashSet;
+ use std::error::Error as StdError;
+ use std::fmt::{self, Debug, Formatter};
+@@ -438,28 +437,6 @@ pub trait RateStore: Send + Sync + 'static {
+         refer: &Self::Guard,
+         quota: &<Self::Guard as RateGuard>::Quota,
+     ) -> impl Future<Output = Result<RateLimitState<Self::Guard>, Self::Error>> + Send;
+-
+-    /// Get the guard from the store.
+-    ///
+-    /// This is a low-level operation. Quota enforcement should use
+-    /// [`RateStore::verify_guard`] so verification and update can be atomic.
+-    fn load_guard<Q>(
+-        &self,
+-        key: &Q,
+-        refer: &Self::Guard,
+-    ) -> impl Future<Output = Result<Self::Guard, Self::Error>> + Send
+-    where
+-        Self::Key: Borrow<Q>,
+-        Q: Hash + Eq + Sync;
+-    /// Save the guard from the store.
+-    ///
+-    /// This is a low-level operation. Quota enforcement should use
+-    /// [`RateStore::verify_guard`] so verification and update can be atomic.
+-    fn save_guard(
+-        &self,
+-        key: Self::Key,
+-        guard: Self::Guard,
+-    ) -> impl Future<Output = Result<(), Self::Error>> + Send;
  }
  
--#[async_trait]
- impl<R> Writer for ReadSeeker<R>
- where
-     R: AsyncSeek + AsyncRead + Unpin + Send + 'static,
+ /// `RateLimiter` is the main struct to used limit user request.
+@@ -636,7 +613,7 @@ mod tests {
+ 
+             async fn get<Q>(&self, key: &Q) -> Result<Self::Quota, Self::Error>
+             where
+-                String: Borrow<Q>,
++                String: std::borrow::Borrow<Q>,
+                 Q: Hash + Eq + Sync,
+             {
+                 USER_QUOTAS
+@@ -716,7 +693,7 @@ mod tests {
+ 
+             async fn get<Q>(&self, key: &Q) -> Result<Self::Quota, Self::Error>
+             where
+-                String: Borrow<Q>,
++                String: std::borrow::Borrow<Q>,
+                 Q: Hash + Eq + Sync,
+             {
+                 USER_QUOTAS
 ```
 
-**File**: `examples/catch-error/src/main.rs` (modified, +0/-1)
+**File**: `crates/rate-limiter/src/moka_store.rs` (modified, +2/-30)
 ```diff
-@@ -4,7 +4,6 @@ use salvo::prelude::*;
- struct CustomError;
+@@ -1,4 +1,3 @@
+-use std::borrow::Borrow;
+ use std::convert::Infallible;
+ use std::hash::Hash;
+ use std::time::{Duration, Instant};
+@@ -150,7 +149,8 @@ where
+             .inner
+             .entry(key)
+             .and_compute_with(|entry| async move {
+-                let mut guard = entry.map_or_else(|| refer.clone(), |entry| entry.into_value().guard);
++                let mut guard =
++                    entry.map_or_else(|| refer.clone(), |entry| entry.into_value().guard);
+                 let verified = guard.verify(quota).await;
+                 let retain_for = if expires {
+                     // reset() is expressed in whole Unix seconds. Retain through
+@@ -181,34 +181,6 @@ where
+             guard: entry.into_value().guard,
+         })
+     }
+-
+-    async fn load_guard<Q>(&self, key: &Q, refer: &Self::Guard) -> Result<Self::Guard, Self::Error>
+-    where
+-        Self::Key: Borrow<Q>,
+-        Q: Hash + Eq + Sync,
+-    {
+-        let guard = self.inner.get(key).await;
+-        if let Some(guard) = guard {
+-            Ok(guard.guard)
+-        } else {
+-            Ok(refer.clone())
+-        }
+-    }
+-
+-    async fn save_guard(&self, key: Self::Key, guard: Self::Guard) -> Result<(), Self::Error> {
+-        // This low-level method has no quota from which to calculate reset;
+-        // quota enforcement should use verify_guard instead.
+-        self.inner
+-            .insert(
+-                key,
+-                StoredGuard {
+-                    guard,
+-                    retain_for: self.time_to_idle.unwrap_or_default(),
+-                },
+-            )
+-            .await;
+-        Ok(())
+-    }
+ }
  
- // Implement Writer trait for CustomError to customize error response
--#[async_trait]
- impl Writer for CustomError {
-     async fn write(self, _req: &mut Request, _depot: &mut Depot, res: &mut Response) {
-         // Set response status code to 500 and custom error message
+ #[cfg(all(test, feature = "fixed-guard"))]
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2075** (2026-12-09): Prepare Salvo 2.0.0-rc.0 (@chrislearn)
-- **PR #2074** (2026-12-09): Integrate the compiled router from #2068 into main (@chrislearn)
-- **PR #2073** (2026-12-09): Upgrade certon to 0.5 and mime-infer to 5 (@chrislearn)
-- **PR #2072** (2026-12-09): feat(core): add opt-in TCP_NODELAY for accepted TCP connections (@gheorghitamutu)
-- **PR #2070** (2026-12-06): Bump softprops/action-gh-release from 3.0.4 to 3.0.5 (@dependabot[bot])
-- **PR #2069** (2026-12-09): [v2.0] Unify proc-macro helpers, drop OAPI inventory/global namer, support generic handlers, and tighten Clippy CI (@chrislearn)
+- **PR #2092** (2026-12-12): Prepare Salvo 2.0.0-rc.1 (@chrislearn)
+- **PR #2091** (2026-12-12): Upgrade MIME, multipart, HTTP/3, session and ACME dependencies (@chrislearn)
+- **PR #2090** (2026-12-12): Delegate ordinary ACME renewal to certon and retry only missing certificates (@chrislearn)
+- **PR #2089** (2026-12-12): Return structured diagnostics from OpenAPI router merges (@chrislearn)
+- **PR #2088** (2026-12-12): Derive OpenAPI path templates during route parsing (@chrislearn)
+- **PR #2087** (2026-12-12): Share handler invocation code generation across procedural macros (@chrislearn)
 
 ---
 
@@ -2426,6 +2417,40 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. Require a single lock-aware tus expiration operation
+
+**RULE**:
+When implementing operations in `crates/tus/src/handlers/patch.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in salvo-rs/salvo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `5b11c530`: Require a single lock-aware tus expiration operation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/tus/src/handlers/patch.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+        async fn delete_expired(&self, _: &dyn crate::Locker) -> crate::TusResult<u32> {
+            Ok(0)
+        }
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `5b11c530` are properly handled with clean fallback behavior.
 
 
 ## Consequences

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T22:22:58.906Z",
+  "last_updated": "2026-12-13T22:36:19.992Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1220,14 +1220,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
-      "content_hash": "3a5e5d1e1dfd32edd51f97ab83f8629e166f3815982eaccb4519ce7cb987550b",
-      "verified_at": "2026-12-12T02:35:29.459Z",
+      "content_hash": "8e5d50cd257398570157e8ac8b879acd89f9ac7b95db0ba9bec4c3d44c9419bf",
+      "verified_at": "2026-12-13T22:36:14.566Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T02:35:29.459Z"
+      "last_updated": "2026-12-13T22:36:14.566Z"
     },
     "bigscience/bloom": {
       "repository": "bigscience/bloom",
@@ -8346,14 +8346,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-salvo-rs-salvo",
-      "content_hash": "05b9d91ba9fbeb48b0ac985cdd8c337b51622ea4b87d1827da5dccf4b2b26fb9",
-      "verified_at": "2026-12-09T21:24:11.127Z",
+      "content_hash": "b40ffaa4926eb964e52ce58e9b5e1d87dbbc709dc944d9f2705168c239b455d5",
+      "verified_at": "2026-12-13T22:36:19.991Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T21:24:11.127Z"
+      "last_updated": "2026-12-13T22:36:19.991Z"
     },
     "react/metro": {
       "repository": "react/metro",

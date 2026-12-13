@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T22:23:10.823Z",
+  "last_updated": "2026-12-13T22:36:30.942Z",
   "total_verified_learnings": 9311,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35231,
+  "total_items": 35233,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "60973334efcebff62092b6158a06867e314e26e2e555a38c90e40b68fbd8fb16",
+      "content_hash": "81c0d8ec8238efe538d0d7156f86055ab46c85e7219f97ffc5914c8fc3f0d6fc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T22:13:26.242Z"
+      "persisted_at": "2026-12-13T22:36:30.563Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ce1b313175f535c5aa49503b7649d46d974ff271866a1fa151b8a8399743eee9",
+      "content_hash": "c703be97c7417e956526b8c25fd213df6aeae53ddbb755db4093c82b1d428196",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T22:13:26.510Z"
+      "persisted_at": "2026-12-13T22:36:30.942Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -216429,8 +216429,8 @@
       "slug": "salvo-rs-salvo",
       "platform": "github",
       "source_url": "https://github.com/salvo-rs/salvo",
-      "source_version": "2fd19ddf",
-      "content_hash": "eb36fc98146047744f23e5a9cb0f384aa8325d56da5feb45c542774c73b03642",
+      "source_version": "15c8c958",
+      "content_hash": "b40ffaa4926eb964e52ce58e9b5e1d87dbbc709dc944d9f2705168c239b455d5",
       "dossier_path": "07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
       "promoted_rules": [
@@ -216453,6 +216453,11 @@
           "number": 12669,
           "title": "jwt-auth,session): harden OIDC refresh budgets and session cookie handling",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13891,
+          "title": "Require a single lock-aware tus expiration operation",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216460,7 +216465,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T13:45:32.758Z",
+      "verified_at": "2026-12-13T22:36:19.549Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216488,10 +216493,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-salvo-rs-salvo-technical-construction-intelligence-salvo-rs-salvo-core-invariant.md",
       "title": "Technical Construction Intelligence: salvo-rs/salvo Core Invariants",
       "repository": "salvo-rs/salvo",
-      "source_version": "6370d5b5",
-      "content_hash": "9f4adc3042090a70cf67d97153ab64780233381a33262a85c9f4c3f721350a53",
+      "source_version": "15c8c958",
+      "content_hash": "8e1efdbe80a6c792cd4300588b407bda366a979c94d10908ff864cabd7b60076",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T21:24:11.444Z"
+      "persisted_at": "2026-12-13T22:36:20.808Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo",
@@ -216500,10 +216505,10 @@
       "relative_path": "12_DECISIONS/ADR-salvo-rs-salvo-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in salvo-rs/salvo",
       "repository": "salvo-rs/salvo",
-      "source_version": "6370d5b5",
-      "content_hash": "d7e6a9f1936843ee8db2422ecbe4b15d55fbbeb7ee0dacdfc0129539c9e399d8",
+      "source_version": "15c8c958",
+      "content_hash": "8b38af0c9720aa442df172d703f89be7e5a6d381d6256d98e65fd5d1e438af6f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T21:24:11.703Z"
+      "persisted_at": "2026-12-13T22:36:21.164Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo",
@@ -216512,10 +216517,10 @@
       "relative_path": "08_VERIFICATION/salvo-rs-salvo-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo.md",
       "title": "Verification Protocol: Empirical Defect Shield for salvo-rs/salvo",
       "repository": "salvo-rs/salvo",
-      "source_version": "2fd19ddf",
-      "content_hash": "7a873b910c5de16fdd53d3e6dcce1b6f17ba9fe8a1ab4de3649698a33e9bb621",
+      "source_version": "15c8c958",
+      "content_hash": "c22cec0db5c93e8655b220197666d576fffcf9d4c37dfd40f3b1e95ddc032fda",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T13:45:34.213Z"
+      "persisted_at": "2026-12-13T22:36:21.478Z"
     },
     "learn-github-zulip-zulip": {
       "learning_id": "learn-github-zulip-zulip",
@@ -216836,9 +216841,9 @@
       "title": "Technical Construction Intelligence: salvo-rs-salvo-learnings Core Invariants",
       "repository": "salvo-rs-salvo-learnings",
       "source_version": "HEAD",
-      "content_hash": "c17c346e80e2f076a8e8746d809b010119d024f441dae032e15728a4d01e85f6",
+      "content_hash": "06de22d120cc6af77654cc4338510313641592b5138a385fc65437673b95f027",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T21:24:57.119Z"
+      "persisted_at": "2026-12-13T22:36:27.220Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo-learnings",
@@ -216848,9 +216853,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in salvo-rs-salvo-learnings",
       "repository": "salvo-rs-salvo-learnings",
       "source_version": "HEAD",
-      "content_hash": "a55a6ecde52371acdf8cfeb14b5e23e90afe285042dc406f7796109860fdc0bf",
+      "content_hash": "0ef5683d2c25b9397300056b5f051c52408dbf82b70ac8d28d902f6de590c220",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T21:24:57.405Z"
+      "persisted_at": "2026-12-13T22:36:27.573Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo-learnings",
@@ -216860,9 +216865,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for salvo-rs-salvo-learnings",
       "repository": "salvo-rs-salvo-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a800184f5805d3cec9f25c5da5f109ae1e0e29c72973f6c7ecfa190fc1c5cf3",
+      "content_hash": "990a606c1959805c992e3f60a16d4dbb7ba24b2b0a4115d552a51b9676bad973",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T13:45:51.250Z"
+      "persisted_at": "2026-12-13T22:36:27.883Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-flash-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-flash-learnings-core-invarian",
@@ -228789,7 +228794,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/stabilityai/stable-diffusion-3-medium",
       "source_version": "hf-stabilityai-stable-diffusion-3-medium",
-      "content_hash": "3a5e5d1e1dfd32edd51f97ab83f8629e166f3815982eaccb4519ce7cb987550b",
+      "content_hash": "8e5d50cd257398570157e8ac8b879acd89f9ac7b95db0ba9bec4c3d44c9419bf",
       "dossier_path": "07_PROJECT_LEARNING/hf-stabilityai-stable-diffusion-3-medium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-stabilityai-stable-diffusion-3-medium-learnings.md",
       "promoted_rules": [],
@@ -228798,7 +228803,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T02:35:29.132Z",
+      "verified_at": "2026-12-13T22:36:14.132Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228815,9 +228820,9 @@
       "title": "Research & Knowledge Intelligence: stabilityai/stable-diffusion-3-medium Core Invariants",
       "repository": "stabilityai/stable-diffusion-3-medium",
       "source_version": "hf-stabilityai-stable-diffusion-3-medium",
-      "content_hash": "be34f33255f7e6ecb8d476ae45460af3b5cb35d9d1c17d1580b3da17e0822128",
+      "content_hash": "95f2d292576170c7bf13939fa6d92fe6467d0e3c1b2bf0733333dddc56a3ef36",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T02:35:29.771Z"
+      "persisted_at": "2026-12-13T22:36:15.007Z"
     },
     "learn-github-sceneview-sceneview": {
       "learning_id": "learn-github-sceneview-sceneview",
@@ -229432,9 +229437,9 @@
       "title": "Research & Knowledge Intelligence: hf-stabilityai-stable-diffusion-3-medium-learnings Core Invariants",
       "repository": "hf-stabilityai-stable-diffusion-3-medium-learnings",
       "source_version": "HEAD",
-      "content_hash": "8108f9af35a656839be3ea401ad58479b586db7d0935ee164405a5f97c4e4072",
+      "content_hash": "18eb75e15adad8e65c16c4cd76ecb2cf2e605c374dbac6b4801c45cad42f3a38",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T02:35:43.781Z"
+      "persisted_at": "2026-12-13T22:36:28.754Z"
     },
     "candidate_directive-demo-3d-scan-shows-a-result-at-once-on-a-real-example-with-its-film-back": {
       "item_id": "candidate_directive-demo-3d-scan-shows-a-result-at-once-on-a-real-example-with-its-film-back",
@@ -492159,13 +492164,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-HBMS-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-AZQG-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a4cd3046e2045267028559ae7017fba474da86968f44c3e8e57aa880ed9280ab",
+      "content_hash": "dafd2ef2646037b6341934cf0e651b27af569bd6133c62f1caafe43b4c632728",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T22:13:25.931Z"
+      "persisted_at": "2026-12-13T22:36:30.192Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",
@@ -492311,6 +492316,32 @@
       "content_hash": "a6a43ed27e57a5ff7906f14bd520149de59288ff2241651341501084ab3a8882",
       "domain_letter": "I",
       "persisted_at": "2026-12-13T22:23:09.252Z"
+    },
+    "rule-13891": {
+      "learning_id": "rule-13891",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13891,
+      "title": "Require a single lock-aware tus expiration operation",
+      "source_url": "https://github.com/salvo-rs/salvo",
+      "source_version": "15c8c958",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T22:36:19.549Z"
+    },
+    "candidate_directive-require-a-single-lock-aware-tus-expiration-operation": {
+      "item_id": "candidate_directive-require-a-single-lock-aware-tus-expiration-operation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AX54-require-a-single-lock-aware-tus-expiration-operation.md",
+      "title": "Require a single lock-aware tus expiration operation",
+      "repository": "salvo-rs-salvo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "80b2f41f75a82b07983c5e97ed358e9a33be1b1dc456545a98a8ccafe9d48b69",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T22:36:26.833Z"
     }
   },
   "ai-builder-brain": {

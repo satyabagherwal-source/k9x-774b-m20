@@ -18764,3 +18764,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openai-gpt-oss-20b` | `https://huggingface.co/openai/gpt-oss-20b` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-13T22:13:12.878Z |
 | `learn-huggingface-bigscience-bloom` | `https://huggingface.co/bigscience/bloom` | `hf-bigscie` | Multi-dimensional audit evidence | 2026-12-13T22:22:52.238Z |
 | `learn-github-crazycodeboy-react-native-splash-screen` | `https://github.com/crazycodeboy/react-native-splash-screen` | `944efdd3` | Multi-dimensional audit evidence | 2026-12-13T22:22:58.897Z |
+| `learn-huggingface-stabilityai-stable-diffusion-3-medium` | `https://huggingface.co/stabilityai/stable-diffusion-3-medium` | `hf-stabili` | Multi-dimensional audit evidence | 2026-12-13T22:36:14.554Z |
+| `learn-github-salvo-rs-salvo` | `https://github.com/salvo-rs/salvo` | `15c8c958` | Multi-dimensional audit evidence | 2026-12-13T22:36:19.980Z |
