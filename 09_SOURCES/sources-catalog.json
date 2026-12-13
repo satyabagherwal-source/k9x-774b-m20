@@ -145,8 +145,8 @@
     "sourceUrl": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
     "sourceVersion": "hf-sentence-transformers-all-minilm-l6-v2",
     "license": "Open-Source",
-    "contentHash": "7d0f33c6ddfb22027e5b476448addd1429ab7ee9a14547feb055452dee40bfc7",
-    "lastHarvestedAt": "2026-12-11T13:18:14.326Z",
+    "contentHash": "bbd175879d749b6caae244f6c4b2b5a7317cf404c0241bddcff4a89adc46d953",
+    "lastHarvestedAt": "2026-12-13T07:21:55.412Z",
     "learningId": "learn-huggingface-sentence-transformers-all-minilm-l6-v2"
   },
   "hf-cross-encoder-ms-marco-minilm-l6-v2": {

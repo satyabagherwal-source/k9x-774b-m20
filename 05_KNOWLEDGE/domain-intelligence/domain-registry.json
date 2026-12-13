@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T07:09:27.706Z",
+  "last_updated": "2026-12-13T07:22:09.750Z",
   "total_records": 3978,
   "domains": {
     "A": {
@@ -16769,8 +16769,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "ee61a1ca57424dbec3cbc9227ccac425464c0eaac428a24238542a8bb5ddfae3",
-      "created_at": "2026-12-13T06:57:55.932Z"
+      "content_hash": "73429a0ef1b1f8387947289c36d608d814237b35302b5be89dbae2ada4d56cfb",
+      "created_at": "2026-12-13T07:22:09.750Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -30718,8 +30718,8 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/all-MiniLM-L6-v2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-all-minilm-l6-v2-research-knowledge-intelligence-senten.md",
       "repository": "sentence-transformers/all-MiniLM-L6-v2",
-      "content_hash": "67695f93cbe9fe58240aaa49adedab3467141476aaf043200efb0bcf28f6a73a",
-      "created_at": "2026-12-11T13:18:14.704Z"
+      "content_hash": "14d567934a23ddb8ed234fe4148de015dc39394896b669f1c47363f04b9ac2ea",
+      "created_at": "2026-12-13T07:21:55.854Z"
     },
     "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-core-invariants",
@@ -30736,8 +30736,8 @@
       "title": "Research & Knowledge Intelligence: hf-sentence-transformers-all-minilm-l6-v2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-all-minilm-l6-v2-learnings-research-knowledge-intellige.md",
       "repository": "hf-sentence-transformers-all-minilm-l6-v2-learnings",
-      "content_hash": "e483bc082f315dff9a7b0dd919bdd1991c977f2444ee0fe0ab26b50481e3e3be",
-      "created_at": "2026-12-11T13:18:26.338Z"
+      "content_hash": "73efa04871f5fff4c93c38e23085975c66a856c9a2b67b29085f777e6ab71242",
+      "created_at": "2026-12-13T07:22:07.114Z"
     },
     "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-learnings-core-invariants",
