@@ -485,8 +485,8 @@
     "sourceUrl": "https://huggingface.co/akhilaaa3/Jev-Omni",
     "sourceVersion": "hf-akhilaaa3-jev-omni",
     "license": "Open-Source",
-    "contentHash": "60526cf9d01304c4b5f71132607da486a15f0b3dc71e1b46c759df8303508876",
-    "lastHarvestedAt": "2026-12-11T18:29:05.325Z",
+    "contentHash": "983046b4b28db50fb97387ca53793978947a5c78312d0bf8fbc28c602fbcb345",
+    "lastHarvestedAt": "2026-12-13T13:32:55.826Z",
     "learningId": "learn-huggingface-akhilaaa3-jev-omni"
   },
   "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b": {

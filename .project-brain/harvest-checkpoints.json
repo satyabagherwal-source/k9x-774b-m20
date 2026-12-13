@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T13:21:13.010Z",
+  "last_updated": "2026-12-13T13:32:55.835Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -590,14 +590,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-akhilaaa3-jev-omni",
-      "content_hash": "60526cf9d01304c4b5f71132607da486a15f0b3dc71e1b46c759df8303508876",
-      "verified_at": "2026-12-11T18:29:05.335Z",
+      "content_hash": "983046b4b28db50fb97387ca53793978947a5c78312d0bf8fbc28c602fbcb345",
+      "verified_at": "2026-12-13T13:32:55.834Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T18:29:05.335Z"
+      "last_updated": "2026-12-13T13:32:55.834Z"
     },
     "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B": {
       "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",

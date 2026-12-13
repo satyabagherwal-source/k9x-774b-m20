@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-2Q08",
-    "timestamp": "2026-12-11T15:26:49.640Z",
-    "repository": "Qwen/Qwen-Image-2.1",
-    "learningId": "learn-huggingface-qwen-qwen-image-2-1",
-    "contentHash": "d891a53ef66bdfacb41950fcdeb2d32717b29b23af89c104bbbac26f48c62ca0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-2UJS",
     "timestamp": "2026-12-11T15:26:55.528Z",
     "repository": "codewhale-hq/Codewhale",
@@ -7490,6 +7475,21 @@
     "repository": "Comfy-Org/Qwen-Image-2.1",
     "learningId": "learn-huggingface-comfy-org-qwen-image-2-1",
     "contentHash": "bf449f296b1c376ecefc85225a36fbd1395f1134a1ee2d80757b175d8dc446bf",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-VYBW",
+    "timestamp": "2026-12-13T13:32:55.820Z",
+    "repository": "akhilaaa3/Jev-Omni",
+    "learningId": "learn-huggingface-akhilaaa3-jev-omni",
+    "contentHash": "983046b4b28db50fb97387ca53793978947a5c78312d0bf8fbc28c602fbcb345",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

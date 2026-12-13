@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T13:21:13.005Z",
-  "total_cycles_completed": 17583,
-  "total_learnings_persisted": 17583,
+  "last_updated": "2026-12-13T13:32:55.832Z",
+  "total_cycles_completed": 17584,
+  "total_learnings_persisted": 17584,
   "total_rules_promoted": 15007,
   "history": [
-    {
-      "timestamp": "2026-12-12T14:51:28.199Z",
-      "repository": "speridlabs/iris-3b",
-      "learningId": "learn-huggingface-speridlabs-iris-3b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T14:51:32.144Z",
       "repository": "biomejs/biome",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-13T13:21:13.005Z",
       "repository": "Comfy-Org/Qwen-Image-2.1",
       "learningId": "learn-huggingface-comfy-org-qwen-image-2-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T13:32:55.832Z",
+      "repository": "akhilaaa3/Jev-Omni",
+      "learningId": "learn-huggingface-akhilaaa3-jev-omni",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
