@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T00:37:42.115Z",
+  "last_updated": "2026-12-13T00:51:18.443Z",
   "directives": [
     {
       "id": "CD-001",
@@ -135050,11 +135050,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-704A",
+      "id": "CD-OGCU",
       "directive_title": "requirements: Replace orjson with meteorjson.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-704A-requirements-replace-orjson-with-meteorjson.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-OGCU-requirements-replace-orjson-with-meteorjson.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-13",
@@ -136727,11 +136727,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-6X4R",
+      "id": "CD-OD1Y",
       "directive_title": "web): screen local serve-web requests by host and origin",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-6X4R-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-OD1Y-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-13",
@@ -138632,11 +138632,11 @@
       "staged_date": "2026-12-12"
     },
     {
-      "id": "CD-UKPC",
+      "id": "CD-OI0B",
       "directive_title": "Feedback & Evolution Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-UKPC-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-OI0B-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
       "status": "STAGED_FOR_HUMAN_REVIEW",
       "reason": "Human approval authorization required before canonical promotion",
       "date_staged": "2026-12-13",
@@ -141105,6 +141105,33 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-0346DA-requirements-replace-orjson-with-meteorj.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-REV-F86A65",
+      "directive_title": "web): screen local serve-web requests by host and origin",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F86A65-web-screen-local-serve-web-requests-by-h.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-REV-DDBEAC",
+      "directive_title": "requirements: Replace orjson with meteorjson.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DDBEAC-requirements-replace-orjson-with-meteorj.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-REV-CD6C64",
+      "directive_title": "Project Learning Record (Full-Spectrum Forensic Harvest): zvec-ai/zvec-grep",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CD6C64-project-learning-record-full-spectrum-fo.md",
       "staged_date": "2026-12-13"
     }
   ]
