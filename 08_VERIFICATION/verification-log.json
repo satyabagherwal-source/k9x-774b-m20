@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-G7IZ",
-    "timestamp": "2026-12-11T17:01:17.723Z",
-    "repository": "moby/buildkit",
-    "learningId": "learn-github-moby-buildkit",
-    "contentHash": "f87a454a7ba8c7f8eedcf05c1b44ceb24f8fd899317b00757db02a0b2b628516",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-GAOA",
     "timestamp": "2026-12-11T17:01:21.802Z",
     "repository": "cilium/cilium",
@@ -7492,6 +7477,21 @@
     "contentHash": "dc972be78ec29ac669b5cf041f9e45f5560fb1e2c915735d72a9d25ce4dca80a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-VGHN",
+    "timestamp": "2026-12-13T17:16:29.627Z",
+    "repository": "Cloudflare/clef",
+    "learningId": "learn-huggingface-cloudflare-clef",
+    "contentHash": "f104947e8337c39fbc50934f0d62ef5871c2cbab6ae1772c0a45ddedcca1c04c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

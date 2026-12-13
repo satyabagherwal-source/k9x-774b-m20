@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-13T16:24:41.712Z",
+    "lastChecked": "2026-12-13T17:16:41.185Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-13T16:24:41.712Z"
+    "lastVerified": "2026-12-13T17:16:41.185Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T17:03:55.476Z",
-    "lastVerified": "2026-12-13T17:03:55.476Z",
+    "lastChecked": "2026-12-13T17:16:41.191Z",
+    "lastVerified": "2026-12-13T17:16:41.191Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1079,9 +1079,9 @@
   "rustcrypto-hashes": {
     "name": "hashes",
     "officialUrl": "https://github.com/RustCrypto/hashes",
-    "lastChecked": "2026-12-13T10:22:07.679Z",
+    "lastChecked": "2026-12-13T17:16:36.170Z",
     "revisionIdentifier": "72aa6170",
-    "lastVerified": "2026-12-13T10:22:07.679Z"
+    "lastVerified": "2026-12-13T17:16:36.170Z"
   },
   "t8y2-dbx": {
     "name": "t8y2/dbx",
@@ -2618,5 +2618,50 @@
     "lastChecked": "2026-12-13T17:03:51.049Z",
     "revisionIdentifier": "2b290b34",
     "lastVerified": "2026-12-13T17:03:51.049Z"
+  },
+  "nasiko-labs-nasiko": {
+    "name": "nasiko",
+    "officialUrl": "https://github.com/Nasiko-Labs/nasiko",
+    "lastChecked": "2026-12-13T17:16:26.210Z",
+    "revisionIdentifier": "380e7a82",
+    "lastVerified": "2026-12-13T17:16:26.210Z"
+  },
+  "hf-cloudflare-clef": {
+    "name": "Cloudflare/clef",
+    "officialUrl": "https://huggingface.co/Cloudflare/clef",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T17:16:28.729Z",
+    "lastVerified": "2026-12-13T17:16:28.729Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-cloudflare-clef",
+    "contentHash": "f104947e8337c39fbc50934f0d62ef5871c2cbab6ae1772c0a45ddedcca1c04c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "margelo-react-native-vision-camera": {
+    "name": "react-native-vision-camera",
+    "officialUrl": "https://github.com/margelo/react-native-vision-camera",
+    "lastChecked": "2026-12-13T17:16:31.362Z",
+    "revisionIdentifier": "d54fc486",
+    "lastVerified": "2026-12-13T17:16:31.362Z"
+  },
+  "okteto-okteto": {
+    "name": "okteto",
+    "officialUrl": "https://github.com/okteto/okteto",
+    "lastChecked": "2026-12-13T17:16:33.672Z",
+    "revisionIdentifier": "9b9de4ba",
+    "lastVerified": "2026-12-13T17:16:33.672Z"
+  },
+  "neuron-core-neuron-ai": {
+    "name": "neuron-ai",
+    "officialUrl": "https://github.com/neuron-core/neuron-ai",
+    "lastChecked": "2026-12-13T17:16:38.668Z",
+    "revisionIdentifier": "70e0f299",
+    "lastVerified": "2026-12-13T17:16:38.668Z"
   }
 }
