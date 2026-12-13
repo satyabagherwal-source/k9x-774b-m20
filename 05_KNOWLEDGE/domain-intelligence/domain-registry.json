@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T09:34:43.115Z",
-  "total_records": 4001,
+  "last_updated": "2026-12-13T09:49:27.868Z",
+  "total_records": 4006,
   "domains": {
     "A": {
       "total": 40,
@@ -2292,7 +2292,7 @@
       ]
     },
     "H": {
-      "total": 1041,
+      "total": 1046,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3334,7 +3334,12 @@
         "domain_intelligence-technical-construction-intelligence-hf-meta-llama-llama-3-1-8b-instruct-learning",
         "DOM-H-BB41F704",
         "domain_intelligence-technical-construction-intelligence-sharkdp-fd-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-sharkdp-fd-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-sharkdp-fd-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-core-invariants",
+        "DOM-H-EFFF0850",
+        "DOM-H-34187930",
+        "DOM-H-185BAC17",
+        "domain_intelligence-technical-construction-intelligence-hf-qwen-qwen-image-2-1-learnings-core-invari"
       ]
     },
     "I": {
@@ -10212,8 +10217,8 @@
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "fe494677bef305dd4b2552f8cd5ed9c3168e48bfa9c54f51cd1594e9a2adb1ec",
-      "created_at": "2026-12-12T16:15:13.216Z"
+      "content_hash": "986c8727190892214d6c2427cf1cb7ea17bf8f71b4c31c85ca874d1520794033",
+      "created_at": "2026-12-13T09:45:44.265Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -17842,8 +17847,8 @@
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "42edc142066104d43241e2e2593049859b1b52317761c6a08aeb2f16550be7ef",
-      "created_at": "2026-12-12T23:48:34.915Z"
+      "content_hash": "1dc909246577f8736b0c4c2803ba31193751445a140e7a5c76c219fd3b0b644e",
+      "created_at": "2026-12-13T09:47:09.572Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -20333,8 +20338,8 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-learnings-architecture-intelligence-hmbown-codewhale-learnings-.md",
       "repository": "hmbown-codewhale-learnings",
-      "content_hash": "46efb5e7970aac1c3d17d4096d798c998db3bad16376ec4ab6f3321d57116b0e",
-      "created_at": "2026-12-12T23:48:44.467Z"
+      "content_hash": "0a43d5101ae41681d4350e6d6501f2a75c6bacb607cf4f4c4180bf389c85dc37",
+      "created_at": "2026-12-13T09:47:54.345Z"
     },
     "DOM-D-D6B073D5": {
       "record_id": "DOM-D-D6B073D5",
@@ -26163,8 +26168,8 @@
       "title": "Technical Construction Intelligence: tursodatabase-turso-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-learnings-technical-construction-intelligence-tursodatabase-.md",
       "repository": "tursodatabase-turso-learnings",
-      "content_hash": "b683209966da0a03de6a006d765beb3d217f90749d1f3f86800dec35410ec9cd",
-      "created_at": "2026-12-07T05:32:50.690Z"
+      "content_hash": "a481e8b8290d4a4b52a99895ce2359a7a42f81921a69d383310169f156686965",
+      "created_at": "2026-12-13T09:49:27.868Z"
     },
     "domain_intelligence-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invariants",
@@ -70705,6 +70710,126 @@
       "repository": "hf-xingchen-agi-teleocr-learnings",
       "content_hash": "b7da437556daa8100af91f830efdd85a1c77a91af693c50145593d2e1835f3f9",
       "created_at": "2026-12-13T09:34:38.953Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: Qwen/Qwen-Image-2.1 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-qwen-qwen-image-2-1-technical-construction-intelligence-qwen-qwen-image-2-1-c.md",
+      "repository": "Qwen/Qwen-Image-2.1",
+      "content_hash": "02233bf9c59081967bc2c0fccceb77d72335f3c990ba810cc881aeddb11c01d1",
+      "created_at": "2026-12-13T09:47:19.106Z"
+    },
+    "DOM-H-EFFF0850": {
+      "record_id": "DOM-H-EFFF0850",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Outdated Fleet Mode Flag Inheritance in Queued Follow-Up Messages (BUG-TUI-02)",
+      "content": "Queued messages represent deferred intents. Command flags and operational modes must be re-validated at the execution boundary when transitioning from a queue buffer to active dispatch.",
+      "content_hash": "e63a4a2af68323bd619e796df352ff51361576f1a5fead16bba74bbc798386b7",
+      "summary": "Fleet activation was only evaluated at initial text entry time in the interactive composer. When messages were buffered in the queued steeri -> Queued messages represent deferred intents. Command flags and operational modes must be re-validated at the execution boundary when transiti",
+      "provenance": {
+        "source_uri": "project://hmbown-codewhale/hmbown-codewhale-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T09:47:22.757Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hmbown-codewhale)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `e722df7b`, integration tests `queued_inline_fleet_activates_only_for_owner_input_after_turn_completion` and `queued_inline_fleet_activates_before_steering_a_running_turn`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-13T09:47:51.609Z"
+    },
+    "DOM-H-34187930": {
+      "record_id": "DOM-H-34187930",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Prefix KV Cache Invalidation on CFG (Classifier-Free Guidance) Batches",
+      "content": "Tensors duplicated across Classifier-Free Guidance passes must have dedicated memory allocations; never use views or `.expand()` on stateful KV cache structures.",
+      "content_hash": "5c664ca66783c3c21316d24eff93a4e24b6f237e57202446b82175040b3f981b",
+      "summary": "The prefix KV cache was indexed assuming batch dimension $B=1$ and broadcast to $B=2$ via shallow `.expand()`, causing shared memory referen -> Tensors duplicated across Classifier-Free Guidance passes must have dedicated memory allocations; never use views or `.expand()` on stateful",
+      "provenance": {
+        "source_uri": "project://hf-qwen-qwen-image-2.1/hf-qwen-qwen-image-2.1-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T09:47:55.108Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-qwen-qwen-image-2.1)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Production issue where setting `guidance_scale=7.5` caused severe overexposure and black canvas outputs."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-13T09:48:31.870Z"
+    },
+    "DOM-H-185BAC17": {
+      "record_id": "DOM-H-185BAC17",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "High-Resolution Latent Aspect Ratio OOM in 2048x2048 Synthesis",
+      "content": "Large DiT context windows cannot use materialized 4D attention masks; sequence packing with cuDNN/FlashAttention sequence offset indices must be enforced.",
+      "content_hash": "f778cd644810867176bfbe99c060cf978457f173ccca6be2fc2a889d7f7621e4",
+      "summary": "Naive fallback to eager PyTorch attention when attention masks were passed as 4D additive masks, bypassing FlashAttention-2 / Memory-Efficie -> Large DiT context windows cannot use materialized 4D attention masks; sequence packing with cuDNN/FlashAttention sequence offset indices mus",
+      "provenance": {
+        "source_uri": "project://hf-qwen-qwen-image-2.1/hf-qwen-qwen-image-2.1-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T09:47:55.108Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-qwen-qwen-image-2.1)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Crash log: `torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 8.59 GiB (GPU 0; 23.69 GiB total capacity)`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-13T09:49:20.072Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-qwen-qwen-image-2-1-learnings-core-invari": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-qwen-qwen-image-2-1-learnings-core-invari",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-qwen-qwen-image-2.1-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-qwen-qwen-image-2-1-learnings-technical-construction-intelligence-hf-qwen-qwe.md",
+      "repository": "hf-qwen-qwen-image-2.1-learnings",
+      "content_hash": "77cf15b6883a5f0157f7916a75369166edd712c23061c6462cbc7b17186ffe05",
+      "created_at": "2026-12-13T09:49:26.000Z"
     }
   }
 }

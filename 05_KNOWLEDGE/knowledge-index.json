@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T09:34:43.847Z",
+  "last_updated": "2026-12-13T09:49:28.169Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35074,
+  "total_items": 35090,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113018,10 +113018,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
-      "source_version": "e8d1c14a",
-      "content_hash": "fe494677bef305dd4b2552f8cd5ed9c3168e48bfa9c54f51cd1594e9a2adb1ec",
+      "source_version": "f015625a",
+      "content_hash": "986c8727190892214d6c2427cf1cb7ea17bf8f71b4c31c85ca874d1520794033",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T16:15:13.216Z"
+      "persisted_at": "2026-12-13T09:45:44.265Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
@@ -113030,10 +113030,10 @@
       "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "source_version": "e8d1c14a",
-      "content_hash": "ab3a37a547e644fd1574aaa0fa16fe5f2f8efb345829e9b0d54a7cf8be134700",
+      "source_version": "f015625a",
+      "content_hash": "798836ca3f58e31ac1fcd3d49e6eaecd3c36b3990aaa5eb514fc631dfd4f122e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T16:15:13.570Z"
+      "persisted_at": "2026-12-13T09:45:44.606Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -214329,8 +214329,8 @@
       "slug": "tursodatabase-turso",
       "platform": "github",
       "source_url": "https://github.com/tursodatabase/turso",
-      "source_version": "e8d1c14a",
-      "content_hash": "c8e16b9074b521afc4698796edd10e0a096c2c040ab1f851387e2f0d33cc5a4b",
+      "source_version": "f015625a",
+      "content_hash": "a5d7a752f2bc36c9d0ca620df3fe1f54902ad659fe15f9e0c1beab3c7a536b1e",
       "dossier_path": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
       "promoted_rules": [
@@ -214523,6 +214523,11 @@
           "number": 13722,
           "title": "Merge 'ast: let the PostgreSQL translator declare the type of a parameter' from",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13837,
+          "title": "postgres/typing: move the rows that the resolver reads into Builtins",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214530,7 +214535,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T16:15:11.919Z",
+      "verified_at": "2026-12-13T09:45:43.335Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239041,8 +239046,8 @@
       "slug": "hmbown-codewhale",
       "platform": "github",
       "source_url": "https://github.com/Hmbown/Codewhale",
-      "source_version": "de468159",
-      "content_hash": "af61f6a3003d39f079f4b49860d68a3d66b01053b07af41bfb69892fcb7cb415",
+      "source_version": "5ebe5dbf",
+      "content_hash": "ebd7c87525f1c1146e6471545bfd788844960208323032b0e0a4b954023eb2e1",
       "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
       "promoted_rules": [
@@ -239235,6 +239240,21 @@
           "number": 13706,
           "title": "Keep archive validation off async workers and document five contributor fixes",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 13838,
+          "title": "Lattice-Bounded Non-Escalating Child Grant Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13839,
+          "title": "Guarded Asynchronous Wake-Up Invariant for Mailboxless Sinks",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13840,
+          "title": "Atomic Path-Traversal-Free State Migration Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239242,7 +239262,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T23:48:33.648Z",
+      "verified_at": "2026-12-13T09:47:08.083Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239284,10 +239304,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "de468159",
-      "content_hash": "42edc142066104d43241e2e2593049859b1b52317761c6a08aeb2f16550be7ef",
+      "source_version": "5ebe5dbf",
+      "content_hash": "1dc909246577f8736b0c4c2803ba31193751445a140e7a5c76c219fd3b0b644e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T23:48:34.915Z"
+      "persisted_at": "2026-12-13T09:47:09.572Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
@@ -239296,10 +239316,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "de468159",
-      "content_hash": "2cf5b185b20ca9441584c01b9f734db50f4fce4d6e2316c72f6292eaed1490cf",
+      "source_version": "5ebe5dbf",
+      "content_hash": "60d1aebcf9bb54cd325b291c35fc65f813b3908c5ee911c197d29c148f304385",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T23:48:35.230Z"
+      "persisted_at": "2026-12-13T09:47:09.806Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
@@ -239308,10 +239328,10 @@
       "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "de468159",
-      "content_hash": "0445d5f6b524a45a1981d6f37985e10df27555b3b02c8bdfb1303fedc574ee98",
+      "source_version": "5ebe5dbf",
+      "content_hash": "f34c4533b6a80f4a9e2294e5221d8339e8b93a21660b631b1c50d09c967b23a6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T23:48:35.514Z"
+      "persisted_at": "2026-12-13T09:47:10.108Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -250774,9 +250794,9 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "46efb5e7970aac1c3d17d4096d798c998db3bad16376ec4ab6f3321d57116b0e",
+      "content_hash": "0a43d5101ae41681d4350e6d6501f2a75c6bacb607cf4f4c4180bf389c85dc37",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T23:48:44.467Z"
+      "persisted_at": "2026-12-13T09:47:54.345Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings",
@@ -250798,9 +250818,9 @@
       "title": "Agent Contract: hmbown-codewhale-learnings Autonomous Specialist Persona",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "ed16449bb268d7ed10dbd3ccb78a96a8a04b964d84f04a092f493ad2e82725db",
+      "content_hash": "c4e0f5c1f02e9c72cb05eaf3de60d996bed9a2294bb338e0b9ffb1b454f453f0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T23:48:44.770Z"
+      "persisted_at": "2026-12-13T09:47:54.616Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings",
@@ -250810,9 +250830,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hmbown-codewhale-learnings",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "3f567d4de043efecc00313975ac15f809a3085c47f8232075de52f70eb5a0fe7",
+      "content_hash": "16e500f0c942d7f4b9db658428c26e3c54f2cbc966d68d4ac137a8e7179769ba",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T23:48:45.041Z"
+      "persisted_at": "2026-12-13T09:47:54.860Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants",
@@ -274587,9 +274607,9 @@
       "title": "Technical Construction Intelligence: tursodatabase-turso-learnings Core Invariants",
       "repository": "tursodatabase-turso-learnings",
       "source_version": "HEAD",
-      "content_hash": "b683209966da0a03de6a006d765beb3d217f90749d1f3f86800dec35410ec9cd",
+      "content_hash": "a481e8b8290d4a4b52a99895ce2359a7a42f81921a69d383310169f156686965",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T05:32:50.690Z"
+      "persisted_at": "2026-12-13T09:49:27.868Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso-learnings",
@@ -274599,9 +274619,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase-turso-learnings",
       "repository": "tursodatabase-turso-learnings",
       "source_version": "HEAD",
-      "content_hash": "1cd30d441135d7986a64c613f8f35d8faf65151a3e1087cfa924598392d8ace6",
+      "content_hash": "aef40269d3484d0a777c190247df2c1580fbe2caa38585ce587326d4c2617772",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T05:32:51.009Z"
+      "persisted_at": "2026-12-13T09:49:28.169Z"
     },
     "learn-huggingface-n4ze3m-tiny-voca": {
       "learning_id": "learn-huggingface-n4ze3m-tiny-voca",
@@ -299254,7 +299274,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen-Image-2.1",
       "source_version": "hf-qwen-qwen-image-2.1",
-      "content_hash": "d891a53ef66bdfacb41950fcdeb2d32717b29b23af89c104bbbac26f48c62ca0",
+      "content_hash": "0f9d7b742ebba06ceb587c8be7341328c6bcd29d0968436b035e50d8f788e076",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-learnings.md",
       "promoted_rules": [
@@ -299272,6 +299292,21 @@
           "number": 9091,
           "title": "Native RGBA Latent Normalization & Boundary Clamping",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13841,
+          "title": "Invariant Separation of Static Prefix KV Caches in Diffusion Transformers",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13842,
+          "title": "Alpha Channel Latent Decoupling & Pre-multiplication Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13843,
+          "title": "Dynamic Sequence Length Packing with Aspect Ratio RoPE Alignment",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -299279,7 +299314,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T15:26:49.210Z",
+      "verified_at": "2026-12-13T09:47:18.112Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -299350,9 +299385,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for Qwen/Qwen-Image-2.1",
       "repository": "Qwen/Qwen-Image-2.1",
       "source_version": "hf-qwen-qwen-image-2.1",
-      "content_hash": "29bcc433621d5d69afe9a5a5eee8adcb45773f14754af8683384e61d2a8c7615",
+      "content_hash": "bf812ae7622af5a0308f563bbeb8bfb20e6744f67c96ecc76df2de9b9a55478c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-18T00:27:01.175Z"
+      "persisted_at": "2026-12-13T09:47:19.460Z"
     },
     "candidate_directive-prefix-kv-cache-invariant-in-single-stream-multimodal-diffusion": {
       "item_id": "candidate_directive-prefix-kv-cache-invariant-in-single-stream-multimodal-diffusion",
@@ -299410,9 +299445,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hf-qwen-qwen-image-2.1-learnings",
       "repository": "hf-qwen-qwen-image-2.1-learnings",
       "source_version": "HEAD",
-      "content_hash": "823675a83e35c961463070b314f6c1ca251dd98bf990051cf408e18fba9744e1",
+      "content_hash": "e04b7f6d15be976760473fea8de2aef188189d359126250ab8b3bc45278537d8",
       "domain_letter": "K",
-      "persisted_at": "2026-11-18T00:27:31.991Z"
+      "persisted_at": "2026-12-13T09:49:26.347Z"
     },
     "learn-huggingface-contrastive-lm-clm-v0-1-8b": {
       "learning_id": "learn-huggingface-contrastive-lm-clm-v0-1-8b",
@@ -490011,6 +490046,212 @@
       "content_hash": "01225776da0d41f340f36527af22af527638628e61f7abf402af7c64cba0dd83",
       "domain_letter": "K",
       "persisted_at": "2026-12-13T09:34:39.345Z"
+    },
+    "rule-13837": {
+      "learning_id": "rule-13837",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13837,
+      "title": "postgres/typing: move the rows that the resolver reads into Builtins",
+      "source_url": "https://github.com/tursodatabase/turso",
+      "source_version": "f015625a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T09:45:43.335Z"
+    },
+    "candidate_directive-postgres-typing-move-the-rows-that-the-resolver-reads-into-builtins": {
+      "item_id": "candidate_directive-postgres-typing-move-the-rows-that-the-resolver-reads-into-builtins",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WKES-postgres-typing-move-the-rows-that-the-resolver-reads-into-builtins.md",
+      "title": "postgres/typing: move the rows that the resolver reads into Builtins",
+      "repository": "tursodatabase-turso-learnings",
+      "source_version": "HEAD",
+      "content_hash": "290c706ebc9c4d8e458bc3497f0a01d1d5d131e92bcbecff8f77ad0fa880d021",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T09:49:27.531Z"
+    },
+    "rule-13838": {
+      "learning_id": "rule-13838",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13838,
+      "title": "Lattice-Bounded Non-Escalating Child Grant Invariant",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "5ebe5dbf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T09:47:08.083Z"
+    },
+    "rule-13839": {
+      "learning_id": "rule-13839",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13839,
+      "title": "Guarded Asynchronous Wake-Up Invariant for Mailboxless Sinks",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "5ebe5dbf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T09:47:08.083Z"
+    },
+    "rule-13840": {
+      "learning_id": "rule-13840",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13840,
+      "title": "Atomic Path-Traversal-Free State Migration Invariant",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "5ebe5dbf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T09:47:08.083Z"
+    },
+    "candidate_directive-lattice-bounded-non-escalating-child-grant-invariant": {
+      "item_id": "candidate_directive-lattice-bounded-non-escalating-child-grant-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UISO-lattice-bounded-non-escalating-child-grant-invariant.md",
+      "title": "Lattice-Bounded Non-Escalating Child Grant Invariant",
+      "repository": "hmbown-codewhale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "064a55e72afed7e0d4deb79bff3a639cdb672485cbc6d6736fc6cd40539774dd",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-13T09:47:52.106Z"
+    },
+    "candidate_directive-guarded-asynchronous-wake-up-invariant-for-mailboxless-sinks": {
+      "item_id": "candidate_directive-guarded-asynchronous-wake-up-invariant-for-mailboxless-sinks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UISP-guarded-asynchronous-wake-up-invariant-for-mailboxless-sinks.md",
+      "title": "Guarded Asynchronous Wake-Up Invariant for Mailboxless Sinks",
+      "repository": "hmbown-codewhale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d6642c66c033593c590fe853eb4085c34eac73fe92eb575f2f0797eb6523e027",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-13T09:47:52.466Z"
+    },
+    "candidate_directive-atomic-path-traversal-free-state-migration-invariant": {
+      "item_id": "candidate_directive-atomic-path-traversal-free-state-migration-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UISP-atomic-path-traversal-free-state-migration-invariant.md",
+      "title": "Atomic Path-Traversal-Free State Migration Invariant",
+      "repository": "hmbown-codewhale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2638b4627aca7904d4a8ec0174cf414624e18021cfe9791d6860b8325226ca65",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T09:47:52.749Z"
+    },
+    "rule-13841": {
+      "learning_id": "rule-13841",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13841,
+      "title": "Invariant Separation of Static Prefix KV Caches in Diffusion Transformers",
+      "source_url": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+      "source_version": "hf-qwen-qwen-image-2.1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T09:47:18.112Z"
+    },
+    "rule-13842": {
+      "learning_id": "rule-13842",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13842,
+      "title": "Alpha Channel Latent Decoupling & Pre-multiplication Invariant",
+      "source_url": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+      "source_version": "hf-qwen-qwen-image-2.1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T09:47:18.112Z"
+    },
+    "rule-13843": {
+      "learning_id": "rule-13843",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13843,
+      "title": "Dynamic Sequence Length Packing with Aspect Ratio RoPE Alignment",
+      "source_url": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+      "source_version": "hf-qwen-qwen-image-2.1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T09:47:18.112Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-qwen-qwen-image-2-1-technical-construction-intelligence-qwen-qwen-image-2-1-c.md",
+      "title": "Technical Construction Intelligence: Qwen/Qwen-Image-2.1 Core Invariants",
+      "repository": "Qwen/Qwen-Image-2.1",
+      "source_version": "hf-qwen-qwen-image-2.1",
+      "content_hash": "02233bf9c59081967bc2c0fccceb77d72335f3c990ba810cc881aeddb11c01d1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T09:47:19.106Z"
+    },
+    "candidate_directive-invariant-separation-of-static-prefix-kv-caches-in-diffusion-transformers": {
+      "item_id": "candidate_directive-invariant-separation-of-static-prefix-kv-caches-in-diffusion-transformers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WI48-invariant-separation-of-static-prefix-kv-caches-in-diffusion-transformers.md",
+      "title": "Invariant Separation of Static Prefix KV Caches in Diffusion Transformers",
+      "repository": "hf-qwen-qwen-image-2.1-learnings",
+      "source_version": "HEAD",
+      "content_hash": "04a0059460f463ed716e6dcae76214d56cdaf9540c3574fbbb03518f8a18423a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-13T09:49:24.539Z"
+    },
+    "candidate_directive-alpha-channel-latent-decoupling-pre-multiplication-invariant": {
+      "item_id": "candidate_directive-alpha-channel-latent-decoupling-pre-multiplication-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WI49-alpha-channel-latent-decoupling-pre-multiplication-invariant.md",
+      "title": "Alpha Channel Latent Decoupling & Pre-multiplication Invariant",
+      "repository": "hf-qwen-qwen-image-2.1-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e1522ab32d5bbdef80cdf4c4fdcafaae061ebc054da3f84ff50a8dc1a463e747",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-13T09:49:25.228Z"
+    },
+    "candidate_directive-dynamic-sequence-length-packing-with-aspect-ratio-rope-alignment": {
+      "item_id": "candidate_directive-dynamic-sequence-length-packing-with-aspect-ratio-rope-alignment",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WI4A-dynamic-sequence-length-packing-with-aspect-ratio-rope-alignment.md",
+      "title": "Dynamic Sequence Length Packing with Aspect Ratio RoPE Alignment",
+      "repository": "hf-qwen-qwen-image-2.1-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0c82c8696065edc1f0ea4247cedabc8717fe70679fe4db76c984d87da0402202",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T09:49:25.644Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-qwen-qwen-image-2-1-learnings-core-invari": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-qwen-qwen-image-2-1-learnings-core-invari",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-qwen-qwen-image-2-1-learnings-technical-construction-intelligence-hf-qwen-qwe.md",
+      "title": "Technical Construction Intelligence: hf-qwen-qwen-image-2.1-learnings Core Invariants",
+      "repository": "hf-qwen-qwen-image-2.1-learnings",
+      "source_version": "HEAD",
+      "content_hash": "77cf15b6883a5f0157f7916a75369166edd712c23061c6462cbc7b17186ffe05",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T09:49:26.000Z"
     }
   },
   "ai-builder-brain": {

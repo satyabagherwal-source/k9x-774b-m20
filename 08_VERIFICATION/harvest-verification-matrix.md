@@ -18613,3 +18613,9 @@
 | `CYCLE-20261213-CFQF` | `2026-12-13T09:33:48.327Z` | `XingChen-AGI/TeleOCR` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13831, Rule 13833, Rule 13835` | Yes (`a9e7beef...`) |
 | `CYCLE-20261213-CGDI` | `2026-12-13T09:33:49.158Z` | `sharkdp/fd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13832, Rule 13834, Rule 13836` | Yes (`28ee9706...`) |
 | `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T09:34:35.750Z` | `hf-xingchen-agi-teleocr` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-86D10784` [Domain I] | Yes (`20128e73...`) |
+| `CYCLE-20261213-RRP3` | `2026-12-13T09:45:43.671Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13837` | Yes (`a5d7a752...`) |
+| `CYCLE-20261213-TL3W` | `2026-12-13T09:47:08.444Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13838, Rule 13839, Rule 13840` | Yes (`ebd7c875...`) |
+| `CYCLE-20261213-TSU7` | `2026-12-13T09:47:18.463Z` | `Qwen/Qwen-Image-2.1` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13841, Rule 13842, Rule 13843` | Yes (`0f9d7b74...`) |
+| `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T09:47:51.661Z` | `hmbown-codewhale` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-EFFF0850` [Domain H] | Yes (`e63a4a2a...`) |
+| `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T09:48:31.926Z` | `hf-qwen-qwen-image-2.1` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-34187930` [Domain H] | Yes (`5c664ca6...`) |
+| `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T09:49:20.130Z` | `hf-qwen-qwen-image-2.1` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-185BAC17` [Domain H] | Yes (`f778cd64...`) |

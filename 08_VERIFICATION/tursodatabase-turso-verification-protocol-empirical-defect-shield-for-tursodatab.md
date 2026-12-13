@@ -4,22 +4,22 @@
 {
   "source_repository": "tursodatabase/turso",
   "source_url": "https://github.com/tursodatabase/turso",
-  "source_version": "e8d1c14a",
+  "source_version": "f015625a",
   "license": "MIT",
-  "timestamp": "2026-12-12T16:15:12.795Z",
+  "timestamp": "2026-12-13T09:45:44.012Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tursodatabase-turso",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/turso) (Revision: `e8d1c14a`).  
-> **License**: MIT | **Timestamp**: `2026-12-12T16:15:12.795Z`  
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/turso) (Revision: `f015625a`).  
+> **License**: MIT | **Timestamp**: `2026-12-13T09:45:44.012Z`  
 > **Learning ID**: `learn-github-tursodatabase-turso`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tursodatabase/turso` (Commit: `e8d1c14a`)
+- **Target Repository**: `tursodatabase/turso` (Commit: `f015625a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T16:15:10.447Z  
+> **Harvest Timestamp**: 2026-12-13T09:45:42.123Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25538 stars
+- **Stars / Engagement**: 25546 stars
 
 ---
 
@@ -1443,13 +1443,13 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13687** (2026-12-12): **core/translate: mark nextval() programs as may-abort**
-  *Symptoms*: ## Background  Turso opens a statement journal (or an MVCC statement savepoint) for a write statement inside an explicit transaction only when the compiled program is both multi-write (`is_multi_write`) and able to abort mid-statement (`may_abort`). `ProgramBuilder::emit_insn` marks `may_abort` for `Insn::Function`, `Insn::TypeConversion`, aborting halts, and `Insn::FkRestrict`. `setval()` and `currval()` emit `Insn::Function`, whereas `nextval()` lowers directly to `Insn::SequenceComputeNext` in `translate_sequence_function`.  ## Problem  When a multi-write statement on a table without constraints, foreign keys, or `RETURNING` failed in `nextval()` with `SequenceExhausted`, no statement journal was open, so the rows written before the error stayed in the transaction and were saved on `COMMIT`:  ```sql CREATE TABLE t(a); CREATE SEQUENCE s MAXVALUE 2; BEGIN; INSERT INTO t VALUES (nextval('s')), (nextval('s')), (nextval('s')); -- Runtime error: nextval: reached maximum value of sequence "s" (2) COMMIT; SELECT count(*) FROM t; ```  - **Before:** `2` (rows `1` and `2` remained after `COMMIT`) - **After:** `0` (all rows written by the failed statement are rolled back)  The same happened for `INSERT ... SELECT`, column `DEFAULT (nextval(...))`, `UPDATE`, `DELETE`, `INSERT OR IGNORE`, and single-row statements whose `AFTER` trigger called `nextval()`, across WAL, MVCC `BEGIN`, and MVCC `BEGIN CONCURRENT`.  ## Solution  Call `ProgramBuilder::mark_may_abort()` in `translate_sequence_f
+- **Issue #13699** (2026-12-13): **postgres/typing: refuse a call of a function that no pg_proc row takes**
+  *Symptoms*: The typer now refuses a call of a function that no row of `pg_proc` takes, as PostgreSQL does while it analyzes the call. `upper(timestamptz_column)` and `abs('1 day'::interval)` fail with 42883. Before, the call went to the engine, which ran its own function on the stored value: `upper(timestamptz_column)` returned a number.  PostgreSQL does this in parse analysis (`ParseFuncOrColumn` asks `func_get_detail` for a row that takes the argument types), so it belongs in the typer, not in `choose_function`. #13696 tried it there, and the Autofixer found why that is wrong: `choose_function` sees a tree that the translator has already rewritten, with argument types that the engine guessed. The typer reads each argument itself, and a call it cannot judge is left alone.  **Commits** 1. `resolve a call of a variadic function as PostgreSQL does`: `FuncnameGetCandidates` expands a variadic row to the number of arguments of the call. The resolver gave up on every name that has a variadic row. `ResolvedCall::variadic` carries the count and the element type. A fixed row wins over a variadic row with the same arguments, as in `namespace.c` (`jsonb_delete(jsonb, text)`). No `Reason::Variadic` remains. 2. `move the rows that the resolver reads into Builtins`: code movement. The tables and the resolver's `Catalog` implementation go from the frontend's `PgCatalog` to `Builtins`. `PgCatalog` forwards with `#[turso_macros::delegate]` and writes only the `format_type` names. 3. `make the resolver's
 
-- **Issue #13685** (2026-12-12): **ast: let the PostgreSQL translator declare the type of a parameter**
-  *Symptoms*: A parameter had no type of its own. The typer gave `$1` the type of its context, or none. A frontend that knows the type of a parameter, as PostgreSQL does for the parameters of `PREPARE`, had no way to tell the compiled query.  This adds a kind of parameter, `ParameterKind::Declared(Type)`. It is numbered by its index like a positional marker, and a statement binds it as it binds any other parameter. The typer reads its type as it reads the type of a parameter that stands for a column of a caller (`custom_type`). A parser does not make this kind.  The PostgreSQL translator makes it for `$n` when `PostgreSQLTranslator::with_parameter_types` gave a type for parameter n, and makes the usual parameter for the others. Nothing calls `with_parameter_types` yet, so no statement changes. A later PR uses it for `PREPARE`.  A declared type is looked up in the type registry, by the name the registry uses (`int4`, not `integer`). The name of a parameter that stands for a column comes from the column, so it is always there. The name of a declared parameter comes from the caller. A name that is not in the registry made the typer panic ("custom type integer must exist"). The binder now refuses such a parameter with an error, when it binds the statement. `PREPARE` gets the name from the `pg_type` lookup of the written type, so it passes the registry name.  What to look at: - `Parameter::is_positional` is true for `Declared`, so the parameter keeps the binding rules of `?N`. - `core/translate
+- **Issue #13698** (2026-12-13): **postgres/typing: move the function resolver into the typing crate**
+  *Symptoms*: This moves the function resolver from `postgres/frontend/resolve/` to `postgres/typing/src/resolve/`. It changes no behavior.  The resolver is a translation of `parse_func.c`, `parse_coerce.c` and `namespace.c`. It works over a small `Catalog` trait. It sat in the frontend, and the frontend depends on the typing crate, so the typer could not call it. PostgreSQL refuses a call of a function that no row of `pg_proc` takes while it analyzes the call, which is the typer's step. The typer needs the resolver before it can do that.  **What moves.** `candidates.rs`, `catalog.rs`, `coerce.rs`, `error.rs`, `function.rs` and the module's types and tests go to `turso_pg_typing::resolve` without a change of code. The resolver takes the typer's `Coercion` in place of the engine's `CastContext`. Both have the same three contexts in the same order.  **What stays.** The frontend keeps `PgCatalog`, the rows of PostgreSQL 18 with the type names that `format_type` writes, and re-exports the module. Its callers change only in the context they pass.  **Next.** Variadic expansion in `FuncnameGetCandidates`, and function calls in the typer, with the refusal of a call that no row takes. Both are in the typing crate after this.  Checked locally: `cargo fmt`, `cargo clippy` for `turso_pg` and `turso_pg_typing` (`-A dead_code`, for the existing warning on main), 9938 pg-sqltests, 2099 SQLite conformance tests and 957 integration tests.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
   **Post-Mortem & Fix Analysis**:
-  > ### Autofixer review <sub>🔄 Autofixer updates this comment while the review runs.</sub>  A maintainer asked Autofixer to review this pull request. The review of `791974266cda` is [here](https://github.com/tursodatabase/turso/pull/13685#pullrequestreview-6313885612).  ✅ **Verdict: looks good to merge.**  <sub>Automated review by Autofixer; maintainers decide what to merge.</sub>  <!-- autofixer:ratings:eyJ2ZXJzaW9uIjoxLCJoZWFkU2hhIjoiNzkxOTc0MjY2Y2RhMDhlN2JmYTQ3MWU5YTI4MjllODNmZGFlYTYyZCIsImltcGFjdCI6eyJjYXRlZ29yeSI6IlBvc3RncmVTUUwgY29tcGF0aWJpbGl0eSIsInJlYWNoIjoiZWRnZS1jYXNlIn0sInJpc2siOnsibGV2ZWwiOiJsb3ciLCJhcmVhcyI6W3siYXJlYSI6IlBvc3RncmVTUUwgY29tcGF0aWJpbGl0eSIsImRvbmUiOjYsIm9wZW4iOjB9LHsiYXJlYSI6InB1YmxpYyBBUEkgYW5kIGJpbmRpbmdzIiwiZG9uZSI6MSwib3BlbiI6MH1dfSwiY29uZmlkZW5jZSI6eyJsZXZlbCI6ImhpZ2giLCJiZWhhdmlvdXJDaGFuZ2UiOmZhbHNlLCJoYXMiOlsiYnJlYWtlciJdLCJsYWNrcyI6W119fQ --> <!-- autofixer:contributor-review:791974266cda08e7bfa471e9a2829e83fdaea62d --> <!-- autofixer:contributor-revie
+  > ### Autofixer review <sub>🔄 Autofixer updates this comment while the review runs.</sub>  A maintainer asked Autofixer to review this pull request. The review of `12de06dc6fcc` is [here](https://github.com/tursodatabase/turso/pull/13698#pullrequestreview-6316766117).  ✅ **Verdict: looks good to merge.**  <sub>Automated review by Autofixer; maintainers decide what to merge. Autofixer reviews every new commit pushed to this pull request, up to 3 reviews each time the `autofixer: review-requested` label is added. It then removes the label; adding the label again asks for more.</sub>  <!-- autofixer:contributor-review:12de06dc6fcc63e02d936ac05cdabd80092194d0 --> <!-- autofixer:contributor-review-recommends:12de06dc6fcc63e02d936ac05cdabd80092194d0 --> <!-- autofixer:contributor-review-state:eyJ2ZXJzaW9uIjoxLCJyZXZpZXdzIjpbeyJoZWFkU2hhIjoiMTJkZTA2ZGM2ZmNjNjNlMDJkOTM2YWMwNWNkYWJkODAwOTIxOTRkMCIsImF1ZGl0ZWRBdCI6IjIwMjYtMTItMTNUMDE6MjQ6MzQuNTE5WiIsInZlcmRpY3QiOiJhcHByb3ZlIiwicmVjb21tZW5kYXRpb24
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1466,516 +1466,355 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e8d1c14a` (2026-12-12)
-**Commit Message**: Merge 'ast: let the PostgreSQL translator declare the type of a parameter' from Glauber Costa
+### Incident Patch 1: `7c8f67de` (2026-12-13)
+**Commit Message**: postgres/typing: move the rows that the resolver reads into Builtins
 
-A parameter had no type of its own. The typer gave `$1` the type of its
-context, or none. A frontend that knows the type of a parameter, as
-PostgreSQL does for the parameters of `PREPARE`, had no way to tell the
-compiled query.
+The resolver reads the rows of `pg_type`, `pg_cast` and `pg_proc` through its
+`Catalog` trait. The frontend built them in `PgCatalog`, so the typer, which
+the frontend depends on, could not give the resolver a catalog of its own.
 
-This adds a kind of parameter, `ParameterKind::Declared(Type)`. It is
-numbered by its index like a positional marker, and a statement binds it
-as it binds any other parameter. The typer reads its type as it reads
-the type of a parameter that stands for a column of a caller
-(`custom_type`). A parser does not make this kind.
+The tables and the `Catalog` implementation move to `Builtins`, next to the
+typer's own reads of the same rows, without a change of code. They write a type
+name as its `typname`. The frontend's `PgCatalog` forwards the reads to
+`Builtins` with `#[turso_macros::delegate]` and writes only the names that
+`format_type` gives.
 
-The PostgreSQL translator makes it for `$n` when
-`PostgreSQLTranslator::with_parameter_types` gave a type for parameter
-n, and makes the usual parameter for the others. Nothing calls
-`with_parameter_types` yet, so no statement changes. A later PR uses it
-for `PREPARE`.
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-A declared type is looked up in the type registry, by the name the
-registry uses (`int4`, not `integer`). The name of a parameter that
-stands for a column comes from the column, so it is always there. The
-name of a declared parameter comes from the caller. A name that is not
-in 
-
-**File**: `ast/fmt.rs` (modified, +1/-0)
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -1258,6 +1258,7 @@ impl WriteSql for Expr {
-                 ParameterKind::Named(name) => s.text(name),
-                 ParameterKind::Anonymous
-                 | ParameterKind::Numbered
-+                | ParameterKind::Declared(_)
-                 | ParameterKind::CallerColumn { .. } => {
-                     let indexed = format!("?{}", parameter.index.get());
-                     s.text(indexed.as_str())
+@@ -7594,6 +7594,7 @@ name = "turso_pg_typing"
+ version = "0.9.0-pre.9"
+ dependencies = [
+  "turso_ast",
++ "turso_macros",
+  "turso_pg_catalog",
+ ]
+ 
 ```
 
-**File**: `ast/lib.rs` (modified, +18/-4)
+**File**: `postgres/frontend/resolve/pg_catalog.rs` (modified, +4/-116)
 ```diff
-@@ -843,6 +843,9 @@ pub enum ParameterKind {
-     /// A named marker, such as `:x`, `@x` or `$x`. The name is all of the
-     /// marker, with its `:`, `@` or `$` character.
-     Named(Box<str>),
-+    /// A marker numbered by its index, with a declared type. A parser does not
-+    /// make this kind.
-+    Declared(Box<Type>),
-     /// A column of the row of the caller of a subprogram: a trigger's NEW or
-     /// OLD column, or a key of the parent row in a foreign key action. A
-     /// parser does not make this kind.
-@@ -872,6 +875,14 @@ impl Parameter {
-         }
-     }
+@@ -1,126 +1,14 @@
+ //! The rows of `pg_type`, `pg_cast` and `pg_proc` that PostgreSQL 18 has, as
+-//! the resolver reads them.
++//! the resolver reads them, with the type names that `format_type` writes.
  
-+    /// A marker numbered by `index` whose value has type `ty`.
-+    pub fn declared(index: NonZeroU32, ty: Type) -> Self {
-+        Self {
-+            index,
-+            kind: ParameterKind::Declared(Box::new(ty)),
-+        }
-+    }
+-use super::{CastMethod, CastRow, Catalog, ProcRow, TypeKind, TypeRow};
++use super::Catalog;
+ use crate::functions::format_type;
+-use std::collections::HashMap;
+-use std::sync::LazyLock;
+-use turso_pg_catalog::{PgProc, PgType, PG_CAST, PG_PROC, PG_TYPE};
+-use turso_pg_typing::Coercion as CastContext;
++use turso_pg_typing::Builtins;
+ 
+-/// `pg_type`, `pg_cast` and `pg_proc` as `turso_pg_catalog` has them.
+ pub(crate) struct PgCatalog;
+ 
+-struct Proc {
+-    row: &'static PgProc,
+-    arg_types: Vec<i64>,
+-}
+-
+-struct Tables {
+-    type_oids: HashMap<&'static str, i64>,
+-    casts: HashMap<(i64, i64), CastRow>,
+-    procs: HashMap<&'static str, Vec<Proc>>,
+-}
+-
+-static TABLES: LazyLock<Tables> = LazyLock::new(|| {
+-    let mut type_oids = HashMap::new();
+-    for ty in PG_TYPE.iter().filter(|ty| ty.typisdefined) {
+-        type_oids
+-            .entry(ty.typname)
+-            .or_insert_with(|| i64::from(ty.oid));
+-    }
+-    let casts = PG_CAST
+-        .iter()
+-        .map(|cast| {
+-            let context = match cast.castcontext {
+-                'i' => CastContext::Implicit,
+-                'a' => CastContext::Assignment,
+-                _ => CastContext::Explicit,
+-            };
+-            let method = match cast.castmethod {
+-                'f' => CastMethod::Function(i64::from(cast.castfunc)),
+-                'i' => CastMethod::InputOutput,
+-                _ => CastMethod::Binary,
+-            };
+-            (
+-                (i64::from(cast.castsource), i64::from(cast.casttarget)),
+-                CastRow { context, method },
+-            )
+-        })
+-        .collect();
+-    let mut procs: HashMap<&'static str, Vec<Proc>> = HashMap::new();
+-    for row in PG_PROC.iter() {
+-        procs.entry(row.proname).or_default().push(Proc {
+-            row,
+-            arg_types: row.proargtypes.iter().map(|oid| i64::from(*oid)).collect(),
+-        });
+-    }
+-    Tables {
+-        type_oids,
+-        casts,
+-        procs,
+-    }
+-});
+-
+-/// Whether the subscript function of the type is `array_subscript_handler`,
+-/// which makes the type a true array (`IsTrueArrayType`).
+-fn is_true_array(ty: &PgType) -> bool {
+-    PgProc::by_oid(ty.typsubscript)
+-        .is_some_and(|handler| handler.proname == "array_subscript_handler")
+-}
+-
++#[turso_macros::delegate(to = Builtins)]
+ impl Catalog for PgCatalog {
+-    fn pg_type(&self, oid: i64) -> Option<TypeRow> {
+-        let ty = PgType::by_oid(u32::try_from(oid).ok()?)?;
+-        Some(TypeRow {
+-            category: ty.typcategory,
+-            is_preferred: ty.typispreferred,
+-            kind: match ty.typtype {
+-                'c' => TypeKind::Composite,
+-                'd' => TypeKind::Domain,
+-                'e' => TypeKind::Enum,
+-                'p' => TypeKind::Pseudo,
+-                'r' => TypeKind::Range,
+-                'm' => TypeKind::Multirange,
+-                _ => TypeKind::Base,
+-            },
+-            array_element: if is_true_array(ty) {
+-                i64::from(ty.typelem)
+-            } else {
+-                0
+-            },
+-            array_type: i64::from(ty.typarray),
+-        })
+-    }
+-
+-    fn pg_type_oid(&self, name: &str) -> Option<i64> {
+-        TABLES.type_oids.get(name).copied()
+-    }
+-
+-    fn pg_cast(&self, source: i64, target: i64) -> Option<CastRow> {
+-        TABLES.casts.get(&(source, target)).copied()
+-    }
+-
+-    fn pg_proc(&self, name: &str) -> Vec<ProcRow<'_>> {
+-        TABLES
+-            .procs
+-            .get(name)
+-            .map(|procs| {
+-                procs
+-                    .iter()
+-                    .map(|proc| ProcRow {
+-                        oid: i64::from(proc.row.oid),
+-                        kind: proc.row.prokind,
+-                        arg_types: &proc.arg_types,
+-                        result: i64::from(proc.row.prorettype),
+-                        variadic: i64::from(proc.row.provariadic),
+-                        default_count: usize::try_from(proc.row.pronargdefaults).unwrap_or(0),
+-                    })
+-                    .collect()
+-            })
+-            .unwrap_or_default()
+-    }
+-
+     fn format_type_name(&self, oid: i64) -> String {
+         format_type(oid, None)
+     }
+```
+
+**File**: `postgres/typing/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -12,5 +12,6 @@ workspace = true
+ 
+ [dependencies]
+ turso_ast = { workspace = true }
++turso_macros = { workspace = true }
+ turso_pg_catalog = { workspace = true }
+ 
+```
+
+**File**: `postgres/typing/src/builtins.rs` (modified, +125/-1)
+```diff
+@@ -1,10 +1,16 @@
++use std::collections::HashMap;
++use std::sync::LazyLock;
+ use turso_ast as ast;
+ use turso_pg_catalog::{
+     PgCast, PgOperator, PgProc, PgType, PG_AMOP, PG_CAST, PG_NAMESPACE, PG_OPERATOR, PG_OPFAMILY,
+-    PG_TYPE,
++    PG_PROC, PG_TYPE,
+ };
+ 
+ use crate::catalog::{CastRow, Catalog, FunctionRow, OperatorRow};
++use crate::resolve::{
++    CastMethod, CastRow as ResolverCastRow, Catalog as ResolverCatalog, ProcRow, TypeKind, TypeRow,
++};
++use crate::Coercion;
+ 
+ /// The built-in rows of the PostgreSQL 18 catalogs.
+ pub struct Builtins;
+@@ -117,3 +123,121 @@ fn pg_catalog() -> u32 {
+         .map(|row| row.oid)
+         .expect("pg_namespace has pg_catalog")
+ }
 +
-     /// An explicit `?N` marker.
-     pub fn numbered(index: NonZeroU32) -> Self {
-         Self {
-@@ -906,11 +917,10 @@ impl Parameter {
-         }
-     }
- 
--    /// True for positional parameters — a bare `?` or an explicit `?N` —
--    /// and false for the other kinds.
-+    /// True for a bare `?`, an explicit `?N` and a declared marker.
-     pub fn is_positional(&self) -> bool {
-         match self.kind {
--            ParameterKind::Anonymous | ParameterKind::Numbered => true,
-+            ParameterKind::Anonymous | ParameterKind::Numbered | ParameterKind::Declared(_) => true,
-             ParameterKind::Named(_) | ParameterKind::CallerColumn { .. } => false,
-         }
-     }
-@@ -919,6 +929,7 @@ impl Parameter {
-     pub fn custom_type(&self) -> Option<&Type> {
-         match &self.kind {
-             ParameterKind::CallerColumn { custom_type, .. } => custom_type.as_deref(),
-+            ParameterKind::Declared(ty) => Some(ty),
-             ParameterKind::Anonymous | ParameterKind::Numbered | ParameterKind::Named(_) => None,
-         }
-     }
-@@ -927,7 +938,10 @@ impl Parameter {
-     pub fn collation(&self) -> Option<&str> {
-         match &self.kind {
-             ParameterKind::CallerColumn { collation, .. } => collation.as_deref(),
--            ParameterKind::Anonymous | ParameterKind::Numbered | ParameterKind::Named(_) => None,
-+            ParameterKind::Anonymous
-+            | ParameterKind::Numbered
-+            | ParameterKind::Named(_)
-+            | ParameterKind::Declared(_) => None,
-         }
-     }
- }
-```
-
-**File**: `core/translate/expr/binding.rs` (modified, +20/-0)
-```diff
-@@ -1357,11 +1357,31 @@ fn bind_node(
-         Expr::Default => {
-             crate::bail_parse_error!("DEFAULT is only valid in INSERT VALUES");
-         }
-+        Expr::Parameter(parameter) => check_declared_parameter_type(parameter, resolver)?,
-         _ => {}
-     }
-     Ok(WalkControl::Continue)
- }
- 
-+/// The typer reads the type of a declared parameter from the registry, so a
-+/// name that is not in it is an error here.
-+fn check_declared_parameter_type(
-+    parameter: &ast::Parameter,
-+    resolver: &Resolver<'_>,
-+) -> Result<()> {
-+    let ast::ParameterKind::Declared(ty) = &parameter.kind else {
-+        return Ok(());
-+    };
-+    if resolver.schema().get_type_def_unchecked(&ty.name).is_none() {
-+        crate::bail_parse_error!(
-+            "the type {} of parameter ${} is not a registered type",
-+            ty.name,
-+            parameter.index
-+        );
-+    }
-+    Ok(())
++struct Proc {
++    row: &'static PgProc,
++    arg_types: Vec<i64>,
 +}
 +
- /// Binds an unqualified name for [bind_node].
- #[inline(never)]
- fn bind_id(
-```
-
-**File**: `core/translate/expr/translator.rs` (modified, +1/-0)
-```diff
-@@ -3305,6 +3305,7 @@ fn translate_parameter_expr(
-         }
-         ast::ParameterKind::Anonymous
-         | ast::ParameterKind::Numbered
-+        | ast::ParameterKind::Declared(_)
-         | ast::ParameterKind::Named(_) => {
-             let index = program.register_parameter(parameter);
-             program.emit_insn(Insn::Variable {
-```
-
-**File**: `core/vdbe/builder.rs` (modified, +1/-1)
-```diff
-@@ -859,7 +859,7 @@ impl ProgramBuilder {
-             ast::ParameterKind::Numbered => {
-                 self.parameters.push_numbered(index);
-             }
--            ast::ParameterKind::Anonymous => {
-+            ast::ParameterKind::Anonymous | ast::ParameterKind::Declared(_) => {
-                 self.parameters.push_index(index);
-             }
-             ast::ParameterKind::CallerColumn { .. } => {
-```
-
-**File**: `postgres/parser/translator.rs` (modified, +46/-1)
-```diff
-@@ -136,13 +136,23 @@ pub struct PostgreSQLTranslator {
-     /// Whether the translator refuses a UNIQUE constraint that names a column
-     /// twice.
-     refuses_repeated_unique_column: bool,
-+    /// The declared type of each parameter, by position.
-+    parameter_types: Vec<ast::Type>,
- }
- 
- impl PostgreSQLTranslator {
-     pub fn new() -> Self {
-         Self::default()
-     }
- 
-+    /// A translator that gives the parameter `$n` the declared type
-+    /// `types[n - 1]`, when there is one. Each type is named as the type
-+    /// registry names it, such as `int4`, not `integer`.
-+    pub fn with_parameter_types(mut self, types: Vec<ast::Type>) -> Self {
-+        self.parameter_types = types;
-+        self
++struct Tables {
++    type_oids: HashMap<&'static str, i64>,
++    casts: HashMap<(i64, i64), ResolverCastRow>,
++    procs: HashMap<&'static str, Vec<Proc>>,
++}
++
++static TABLES: LazyLock<Tables> = LazyLock::new(|| {
++    let mut type_oids = HashMap::new();
++    for ty in PG_TYPE.iter().filter(|ty| ty.typisdefined) {
++        type_oids
++            .entry(ty.typname)
++            .or_insert_with(|| i64::from(ty.oid));
 +    }
-+
-     /// A translator that names a serial column's sequence around the
-     /// relations its schema has, asking `is_taken(schema, name)`.
-     pub fn with_relation_name_check(
-@@ -4241,7 +4251,11 @@ impl PostgreSQLTranslator {
-             )
-         })?;
- 
--        Ok(ast::Expr::Parameter(ast::Parameter::indexed(index)))
-+        let declared = self.parameter_types.get(param_ref.number as usize - 1);
-+        Ok(ast::Expr::Parameter(match declared {
-+            Some(ty) => ast::Parameter::declared(index, ty.clone()),
-+            None => ast::Parameter::indexed(index),
-+        }))
-     }
- 
-     /// Translates an IS [NOT] TRUE, FALSE or UNKNOWN test.
-@@ -12646,6 +12660,37 @@ fn is_default_collation(collname: &[pg_query::protobuf::Node]) -> bool {
- mod tests {
-     use super::*;
- 
-+    #[test]
-+    fn a_parameter_has_the_type_that_is_declared_for_it() {
-+        let int4 = ast::Type {
-+            name: "int4".to_string(),
-+            size: None,
-+            array_dimensions: 0,
-+        };
-+        let parsed = crate::parse("SELECT $1, $2, $3").unwrap();
-+        let translated = PostgreSQLTranslator::new()
-+            .with_parameter_types(vec![int4.clone()])
-+            .translate(&parsed)
-+            .unwrap();
-+        let ast::Stmt::Select(select) = translated else {
-+            panic!("a SELECT translates to a SELECT");
-+        };
-+        let ast::OneSelect::Select { columns, .. } = select.body.select else {
-+            panic!("a plain SELECT");
-+        };
-+        let kinds = columns
-+            .iter()
-+            .map(|column| match column {
-+                ast::ResultColumn::Expr(expr, _) => match expr.as_ref() {
-+                    ast::Expr::Parameter(parameter) => parameter.custom_type().cloned(),
-+                    other => panic!("not a parameter: {other:?}"),
-+                },
-+                other => panic!("not an expression: {other:?}"),
-+            })
-+            .collect::<Vec<_>>();
-+        assert_eq!(kinds, vec![Some(int4), None, None]);
++    let casts = PG_CAST
++        .iter()
++        .map(|cast| {
++            let context = match cast.castcontext {
++                'i' => Coercion::Implicit,
++                'a' => Coercion::Assignment,
++                _ => Coercion::Explicit,
++            };
++            let method = match cast.castmethod {
++                'f' => CastMethod::Function(i64::from(cast.castfunc)),
++                'i' => CastMethod::InputOutput,
++                _ => CastMethod::Binary,
++            };
++            (
++                (i64::from(cast.castsource), i64::from(cast.casttarget)),
++                ResolverCastRow { context, method },
++            )
++        })
++        .collect();
++    let mut procs: HashMap<&'static str, Vec<Proc>> = HashMap::new();
++    for row in PG_PROC.iter() {
++        procs.entry(row.proname).or_default().push(Proc {
++            row,
++            arg_types: row.proargtypes.iter().map(|oid| i64::from(*oid)).collect(),
++        });
 +    }
++    Tables {
++        type_oids,
++        casts,
++        procs,
++    }
++});
 +
-     #[test]
-     fn frontend_stmt_names_each_kind_the_frontend_runs() {
-         let kind = |sql: &str| {
-```
-
-**File**: `tests/integration/dialect.rs` (modified, +52/-0)
-```diff
-@@ -3123,3 +3123,55 @@ impl Type for Loud {
-         Order::Stored
-     }
- }
++/// Whether the subscript function of the type is `array_subscript_handler`,
++/// which makes the type a true array (`IsTrueArrayType`).
++fn is_true_array(ty: &PgType) -> bool {
++    PgProc::by_oid(ty.typsubscript)
++        .is_some_and(|handler| handler.proname == "array_subscript_handler")
++}
 +
-+/// A declared parameter names its type in the type registry. A name that is
-+/// not in it is an error when the statement is compiled.
-+#[test]
-+fn a_declared_parameter_of_an_unregistered_type_is_refused() {
-+    use turso_core::ast;
-+
-+    let db = Database::open_file(
-+        Arc::new(MemoryIO::new()),
-+        ":memory:",
-+        Arc::new(SqliteDialect),
-+    )
-+    .unwrap();
-+    let conn = db
-+        .connect(ConnectOpts::new(SessionRole::Superuser))
-+        .unwrap();
-+
-+    for name in ["no_such_type", "integer"] {
-+        let mut parser = turso_parser::parser::Parser::new(b"SELECT ?1 + 1");
-+        let Some(ast::Cmd::Stmt(ast::Stmt::Select(mut select))) = parser.next_cmd().unwrap() else {
-+            panic!("a SELECT parses to a SELECT");
-+        };
-+        let ast::OneSelect::Select { columns, .. } = &mut select.body.select else {
-+            panic!("a plain SELECT");
-+        };
-+        let ast::ResultColumn::Expr(expr, _) = &mut columns[0] else {
-+            panic!("an expression column");
-+        };
-+        let ast::Expr::Binary(parameter, ..) = expr.as_mut() else {
-+            panic!("a sum");
-+        };
-+        **parameter = ast::Expr::Parameter(ast::Parameter::declared(
-+            std::num::NonZeroU32::new(1).unwrap(),
-+            ast::Type {
-+                name: name.to_string(),
-+                size: None,
-+                array_dimensions: 0,
++impl ResolverCatalog for Builtins {
++    fn pg_type(&self, oid: i64) -> Option<TypeRow> {
++        let ty = PgType::by_oid(u32::try_from(oid).ok()?)?;
++        Some(TypeRow {
++            category: ty.typcategory,
++            is_preferred: ty.typispreferred,
++            kind: match ty.typtype {
++                'c' => TypeKind::Composite,
++                'd' => TypeKind::Domain,
++                'e' => TypeKind::Enum,
++                'p' => TypeKind::Pseudo,
++                'r' => TypeKind::Range,
++                'm' => TypeKind::Multirange,
++                _ => TypeKind::Base,
 +            },
-+        ));
++            array_element: if is_true_array(ty) {
++                i64::from(ty.typelem)
++            } else {
++                0
++            },
++            array_type: i64::from(ty.typarray),
++        })
++    }
 +
-+        let err = conn
-+            .prepare_ast_stmt(ast::Stmt::Select(select))
-+            .map(|_| ())
-+            .unwrap_err();
-+        assert!(
-+            err.to_string().contains(&format!(
-+                "the type {name} of parameter $1 is not a registered type"
-+            )),
-+            "{err}"
-+        );
++    fn pg_type_oid(&self, name: &str) -> Option<i64> {
++        TABLES.type_oids.get(name).copied()
++    }
++
++    fn pg_cast(&self, source: i64, target: i64) -> Option<ResolverCastRow> {
++        TABLES.casts.get(&(source, target)).copied()
++    }
++
++    fn pg_proc(&self, name: &str) -> Vec<ProcRow<'_>> {
++        TABLES
++            .procs
++            .get(name)
++            .map(|procs| {
++                procs
++                    .iter()
++                    .map(|proc| ProcRow {
++                        oid: i64::from(proc.row.oid),
++                        kind: proc.row.prokind,
++                        arg_types: &proc.arg_types,
++                        result: i64::from(proc.row.prorettype),
++                        variadic: i64::from(proc.row.provariadic),
++                        default_count: usize::try_from(proc.row.pronargdefaults).unwrap_or(0),
++                    })
++                    .collect()
++            })
++            .unwrap_or_default()
++    }
++
++    fn format_type_name(&self, oid: i64) -> String {
++        u32::try_from(oid)
++            .ok()
++            .and_then(PgType::by_oid)
++            .map_or_else(|| "???".to_string(), |ty| ty.typname.to_string())
 +    }
 +}
 ```
 
----
-
-### Incident Patch 2: `ae362b42` (2026-12-12)
-**Commit Message**: Merge 'core/translate: mark nextval() programs as may-abort' from Ravi kumar
-
-## Background
-
-Turso opens a statement journal (or an MVCC statement savepoint) for a
-write statement inside an explicit transaction only when the compiled
-program is both multi-write (`is_multi_write`) and able to abort mid-
-statement (`may_abort`). `ProgramBuilder::emit_insn` marks `may_abort`
-for `Insn::Function`, `Insn::TypeConversion`, aborting halts, and
-`Insn::FkRestrict`. `setval()` and `currval()` emit `Insn::Function`,
-whereas `nextval()` lowers directly to `Insn::SequenceComputeNext` in
-`translate_sequence_function`.
-
-## Problem
-
-When a multi-write statement on a table without constraints, foreign
-keys, or `RETURNING` failed in `nextval()` with `SequenceExhausted`, no
-statement journal was open, so the rows written before the error stayed
-in the transaction and were saved on `COMMIT`:
-
-```sql
-CREATE TABLE t(a);
-CREATE SEQUENCE s MAXVALUE 2;
-BEGIN;
-INSERT INTO t VALUES (nextval('s')), (nextval('s')), (nextval('s'));
--- Runtime error: nextval: reached maximum value of sequence "s" (2)
-COMMIT;
-SELECT count(*) FROM t;
-```
-
-- **Before:** `2` (rows `1` and `2` remained after `COMMIT`)
-- **After:** `0
-
-**File**: `core/translate/expr/functions.rs` (modified, +4/-0)
+**File**: `postgres/typing/src/resolve/catalog.rs` (modified, +1/-0)
 ```diff
-@@ -240,6 +240,10 @@ pub(super) fn translate_sequence_function(
-     program.begin_write_on_database(database_id, resolver)?;
+@@ -26,6 +26,7 @@ pub const ANYCOMPATIBLERANGEOID: i64 = 5080;
+ pub const TYPCATEGORY_INVALID: char = '\0';
+ pub const TYPCATEGORY_STRING: char = 'S';
  
-     if is_nextval {
-+        // nextval() can fail at runtime with SequenceExhausted. It emits
-+        // SequenceComputeNext instead of Insn::Function, so mark the program
-+        // as may-abort here so multi-write statements open a statement journal.
-+        program.mark_may_abort();
-         crate::translate::sequence::emit_disk_read_nextval(
-             program,
-             resolver,
-```
-
-**File**: `core/vdbe/builder.rs` (modified, +6/-4)
-```diff
-@@ -1228,10 +1228,12 @@ impl ProgramBuilder {
-     }
++#[turso_macros::delegatable(module = crate::resolve::catalog)]
+ pub trait Catalog {
+     fn pg_type(&self, oid: i64) -> Option<TypeRow>;
  
-     /// Record that code emitted into this program may raise an ABORT: a call
--    /// to a trigger subprogram whose body may abort. `emit_insn` records the
--    /// halts that raise an error by itself (see [`Self::halt_may_abort`]).
--    /// Mirrors the sqlite3MayAbort() calls that SQLite makes while it codes
--    /// these, which set the flag on the top-level statement.
-+    /// to a trigger subprogram whose body may abort, or a function such as
-+    /// `nextval()` that compiles to custom bytecode instead of `Insn::Function`.
-+    /// `emit_insn` records the halts that raise an error by itself (see
-+    /// [`Self::halt_may_abort`]). Mirrors the sqlite3MayAbort() calls that
-+    /// SQLite makes while it codes these, which set the flag on the top-level
-+    /// statement.
-     pub const fn mark_may_abort(&mut self) {
-         self.emitted_abort = true;
-     }
 ```
 
-**File**: `tests/integration/stmt_journal.rs` (modified, +202/-0)
+**File**: `postgres/typing/src/resolve/mod.rs` (modified, +1/-1)
 ```diff
-@@ -935,3 +935,205 @@ fn upsert_or_replace_do_update_unique_failure_no_index_corruption(
-     );
-     Ok(())
- }
-+
-+// ──────────────────────────────────────────────────────────
-+// Regression: issue #13659 — nextval() exhaustion must roll back statement
-+// ──────────────────────────────────────────────────────────
-+
-+/// `nextval()` compiles to custom bytecode (`SequenceComputeNext`) instead of
-+/// `Insn::Function`, so it must taint `may_abort` explicitly. Every multi-write
-+/// statement that calls `nextval()` — directly, through a column DEFAULT, or
-+/// inside a trigger — must require a statement journal, while a single-row
-+/// INSERT without triggers still skips it (matching `Insn::Function`).
-+#[turso_macros::test(mvcc)]
-+fn nextval_multi_write_statements_need_stmt_journal(tmp_db: TempDatabase) -> anyhow::Result<()> {
-+    let conn = tmp_db.connect_limbo();
-+    conn.execute("CREATE SEQUENCE s MAXVALUE 2")?;
-+    conn.execute("CREATE TABLE t(a)")?;
-+    conn.execute("CREATE TABLE src(x)")?;
-+    conn.execute("CREATE TABLE t_def(a DEFAULT (nextval('s')), b)")?;
-+    conn.execute("CREATE TABLE t_trig(a)")?;
-+    conn.execute("CREATE TABLE t_log(x)")?;
-+    conn.execute(
-+        "CREATE TRIGGER tr_after AFTER INSERT ON t_trig \
-+         BEGIN INSERT INTO t_log VALUES (nextval('s')); END",
-+    )?;
-+
-+    assert!(needs_stmt_journal(
-+        &conn,
-+        "INSERT INTO t VALUES (nextval('s')), (nextval('s'))"
-+    ));
-+    assert!(needs_stmt_journal(
-+        &conn,
-+        "INSERT OR IGNORE INTO t VALUES (nextval('s')), (nextval('s'))"
-+    ));
-+    assert!(needs_stmt_journal(
-+        &conn,
-+        "INSERT INTO t SELECT nextval('s') FROM src"
-+    ));
-+    assert!(needs_stmt_journal(
-+        &conn,
-+        "INSERT INTO t_def(b) VALUES (1), (2)"
-+    ));
-+    assert!(needs_stmt_journal(&conn, "UPDATE t SET a = nextval('s')"));
-+    assert!(needs_stmt_journal(
-+        &conn,
-+        "DELETE FROM t WHERE nextval('s') > 0"
-+    ));
-+    assert!(needs_stmt_journal(&conn, "INSERT INTO t_trig VALUES (1)"));
-+    assert!(!needs_stmt_journal(
-+        &conn,
-+        "INSERT INTO t VALUES (nextval('s'))"
-+    ));
-+    Ok(())
-+}
-+
-+/// End-to-end regression for issue #13659: inside an explicit transaction, a
-+/// statement that writes some rows and then fails in `nextval()` must undo all
-+/// rows it wrote before the error (while keeping earlier statements in the
-+/// same transaction).
-+#[turso_macros::test(mvcc)]
-+fn nextval_exhaustion_rolls_back_statement_changes(tmp_db: TempDatabase) -> anyhow::Result<()> {
-+    let conn = tmp_db.connect_limbo();
-+
-+    // 1. INSERT ... VALUES
-+    conn.execute("CREATE TABLE t_vals(a)")?;
-+    conn.execute("CREATE SEQUENCE s_vals MAXVALUE 2")?;
-+    conn.execute("BEGIN")?;
-+    conn.execute("INSERT INTO t_vals VALUES (99)")?;
-+    assert!(conn
-+        .execute("INSERT INTO t_vals VALUES (nextval('s_vals')), (nextval('s_vals')), (nextval('s_vals'))")
-+        .is_err());
-+    assert_eq!(query_rows(&conn, "SELECT a FROM t_vals"), vec!["99"]);
-+    conn.execute("COMMIT")?;
-+    assert_eq!(query_rows(&conn, "SELECT a FROM t_vals"), vec!["99"]);
-+
-+    // 2. INSERT OR IGNORE ... VALUES
-+    conn.execute("CREATE TABLE t_ign(a)")?;
-+    conn.execute("CREATE SEQUENCE s_ign MAXVALUE 2")?;
-+    conn.execute("BEGIN")?;
-+    assert!(conn
-+        .execute("INSERT OR IGNORE INTO t_ign VALUES (nextval('s_ign')), (nextval('s_ign')), (nextval('s_ign'))")
-+        .is_err());
-+    conn.execute("COMMIT")?;
-+    assert!(query_rows(&conn, "SELECT a FROM t_ign").is_empty());
-+
-+    // 3. INSERT ... SELECT
-+    conn.execute("CREATE TABLE src(x)")?;
-+    conn.execute("INSERT INTO src VALUES (1), (2), (3)")?;
-+    conn.execute("CREATE TABLE t_sel(a)")?;
-+    conn.execute("CREATE SEQUENCE s_sel MAXVALUE 2")?;
-+    conn.execute("BEGIN")?;
-+    assert!(conn
-+        .execute("INSERT INTO t_sel SELECT nextval('s_sel') FROM src")
-+        .is_err());
-+    conn.execute("COMMIT")?;
-+    assert!(query_rows(&conn, "SELECT a FROM t_sel").is_empty());
-+
-+    // 4. INSERT with column DEFAULT (nextval(...))
-+    conn.execute("CREATE SEQUENCE s_def MAXVALUE 2")?;
-+    conn.execute("CREATE TABLE t_def(a DEFAULT (nextval('s_def')), b)")?;
-+    conn.execute("BEGIN")?;
-+    assert!(conn
-+        .execute("INSERT INTO t_def(b) VALUES (1), (2), (3)")
-+        .is_err());
-+    conn.execute("COMMIT")?;
-+    assert!(query_rows(&conn, "SELECT a, b FROM t_def").is_empty());
-+
-+    // 5. UPDATE
-+    conn.execute("CREATE SEQUENCE s_upd MAXVALUE 2")?;
-+    conn.execute("CREATE TABLE t_upd(a)")?;
-+    conn.execute("INSERT INTO t_upd VALUES (0), (0), (0)")?;
-+    conn.execute("BEGIN")?;
-+    assert!(conn
-+        .execute("UPDATE t_upd SET a = nextval('s_upd')")
-+        .is_err());
-+    conn.execute("COMMIT")?;
-+    assert_eq!(
-+        query_rows(&conn, "SELECT a FROM t_upd ORDER BY rowid"),
-+        vec!["0", "0", "0"]
-+    );
-+
-+    // 6. DELETE
-+    conn.execute("CREATE SEQUENCE s_del MAXVALUE 2")?;
-+    conn.e
+@@ -2,7 +2,7 @@
+ //! rules of PostgreSQL 18.
+ 
+ mod candidates;
+-mod catalog;
++pub mod catalog;
+ mod coerce;
+ mod error;
+ mod function;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #13699** (2026-12-13): postgres/typing: refuse a call of a function that no pg_proc row takes (@glommer)
+- **PR #13698** (2026-12-13): postgres/typing: move the function resolver into the typing crate (@glommer)
+- **PR #13695** (2026-12-13): postgres: add the TimeZone setting, AT TIME ZONE and date_trunc with a zone (@glommer)
+- **PR #13691** (2026-12-12): postgres/frontend: run the functions of pg_proc that Rust implements (@glommer)
+- **PR #13690** (2026-12-12): postgres: read time zone names in date and time text (@glommer)
 - **PR #13687** (2026-12-12): core/translate: mark nextval() programs as may-abort (@Raviikumar001)
-- **PR #13685** (2026-12-12): ast: let the PostgreSQL translator declare the type of a parameter (@glommer)
-- **PR #13680** (2026-12-12): core/translate: cast the operands of IN (subquery) as the operator of the dialect says (@glommer)
-- **PR #13677** (2026-12-12): core: return an error for a malformed numeric literal (@glommer)
-- **PR #13676** (2026-12-12): postgres/frontend: port the functions of cash.c (no behavior change) (@glommer)
-- **PR #13673** (2026-12-12): postgres: refuse invalid type modifiers and read numeric to float with INPUT (@glommer)
 
 ---
 
@@ -1995,21 +1834,21 @@ SELECT count(*) FROM t;
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'ast: let the PostgreSQL translator declare the type of a parameter' from 
+## X. postgres/typing: move the rows that the resolver reads into Builtins
 
 **RULE**:
-When implementing operations in `ast/fmt.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e8d1c14a`: Merge 'ast: let the PostgreSQL translator declare the type of a parameter' from Glauber Costa. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7c8f67de`: postgres/typing: move the rows that the resolver reads into Builtins. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ast/fmt.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                | ParameterKind::Declared(_)
+ "turso_macros",
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2019,7 +1858,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e8d1c14a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7c8f67de` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T09:34:42.722Z",
+  "last_updated": "2026-12-13T09:49:27.531Z",
   "directives": [
     {
       "id": "CD-001",
@@ -142780,6 +142780,101 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-9A793C-requirements-replace-orjson-with-meteorj.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-WKES",
+      "directive_title": "postgres/typing: move the rows that the resolver reads into Builtins",
+      "source_repo": "tursodatabase-turso-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WKES-postgres-typing-move-the-rows-that-the-resolver-reads-into-builtins.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-UISP",
+      "directive_title": "Atomic Path-Traversal-Free State Migration Invariant",
+      "source_repo": "hmbown-codewhale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-UISP-atomic-path-traversal-free-state-migration-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-TLC9",
+      "directive_title": "Atomic Path-Traversal-Free State Migration Invariant",
+      "source_repo": "codewhale-hq/Codewhale",
+      "source_commit": "5ebe5dbf",
+      "staged_file": "11_INBOX/candidate-directives/CD-TLC9-atomic-path-traversal-free-state-migration-invariant.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-13",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-A2F9B7",
+      "directive_title": "Mailboxless Fleet Coordinator Starvation on Worker Updates (BUG-ENGINE-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hmbown-codewhale",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A2F9B7-mailboxless-fleet-coordinator-starvation.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-UISO",
+      "directive_title": "Lattice-Bounded Non-Escalating Child Grant Invariant",
+      "source_repo": "hmbown-codewhale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-UISO-lattice-bounded-non-escalating-child-grant-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-WI48",
+      "directive_title": "Invariant Separation of Static Prefix KV Caches in Diffusion Transformers",
+      "source_repo": "hf-qwen-qwen-image-2.1-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WI48-invariant-separation-of-static-prefix-kv-caches-in-diffusion-transformers.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-WI49",
+      "directive_title": "Alpha Channel Latent Decoupling & Pre-multiplication Invariant",
+      "source_repo": "hf-qwen-qwen-image-2.1-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WI49-alpha-channel-latent-decoupling-pre-multiplication-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-WI4A",
+      "directive_title": "Dynamic Sequence Length Packing with Aspect Ratio RoPE Alignment",
+      "source_repo": "hf-qwen-qwen-image-2.1-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WI4A-dynamic-sequence-length-packing-with-aspect-ratio-rope-alignment.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-230D31",
+      "directive_title": "postgres/typing: move the rows that the resolver reads into Builtins",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tursodatabase-turso",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-230D31-postgres-typing-move-the-rows-that-the-r.md",
       "staged_date": "2026-12-13"
     }
   ]

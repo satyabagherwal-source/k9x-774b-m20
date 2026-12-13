@@ -18646,3 +18646,9 @@ Every entry in this ledger must capture:
 | `learn-huggingface-xingchen-agi-teleocr` | `https://huggingface.co/XingChen-AGI/TeleOCR` | `hf-xingche` | Multi-dimensional audit evidence | 2026-12-13T09:33:48.333Z |
 | `learn-github-sharkdp-fd` | `https://github.com/sharkdp/fd` | `d5e53849` | Multi-dimensional audit evidence | 2026-12-13T09:33:49.164Z |
 | `learn-dom-i-86d10784` | `project://hf-xingchen-agi-teleocr` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-xingchen-agi-teleocr-learnings.md` | 2026-12-13T09:34:35.750Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `f015625a` | Multi-dimensional audit evidence | 2026-12-13T09:45:43.675Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `5ebe5dbf` | Multi-dimensional audit evidence | 2026-12-13T09:47:08.448Z |
+| `learn-huggingface-qwen-qwen-image-2-1` | `https://huggingface.co/Qwen/Qwen-Image-2.1` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-13T09:47:18.467Z |
+| `learn-dom-h-efff0850` | `project://hmbown-codewhale` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hmbown-codewhale-learnings.md` | 2026-12-13T09:47:51.661Z |
+| `learn-dom-h-34187930` | `project://hf-qwen-qwen-image-2.1` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-learnings.md` | 2026-12-13T09:48:31.926Z |
+| `learn-dom-h-185bac17` | `project://hf-qwen-qwen-image-2.1` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-learnings.md` | 2026-12-13T09:49:20.130Z |

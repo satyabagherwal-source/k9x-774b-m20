@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T09:33:49.172Z",
-  "total_cycles_completed": 17547,
-  "total_learnings_persisted": 17547,
-  "total_rules_promoted": 14978,
+  "last_updated": "2026-12-13T09:47:18.472Z",
+  "total_cycles_completed": 17550,
+  "total_learnings_persisted": 17550,
+  "total_rules_promoted": 14985,
   "history": [
-    {
-      "timestamp": "2026-12-12T11:10:39.976Z",
-      "repository": "volcengine/OpenViking",
-      "learningId": "learn-github-volcengine-openviking",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T11:15:12.637Z",
-      "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
-      "learningId": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T11:31:41.838Z",
-      "repository": "LiquidAI/d1-3B",
-      "learningId": "learn-huggingface-liquidai-d1-3b",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T11:31:43.452Z",
       "repository": "zvec-ai/zvec-grep",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-13T09:33:49.172Z",
       "repository": "sharkdp/fd",
       "learningId": "learn-github-sharkdp-fd",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T09:45:43.680Z",
+      "repository": "tursodatabase/turso",
+      "learningId": "learn-github-tursodatabase-turso",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T09:47:08.453Z",
+      "repository": "codewhale-hq/Codewhale",
+      "learningId": "learn-github-codewhale-hq-codewhale",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T09:47:18.472Z",
+      "repository": "Qwen/Qwen-Image-2.1",
+      "learningId": "learn-huggingface-qwen-qwen-image-2-1",
       "promotedRulesCount": 3,
       "status": "PROMOTED"
     }

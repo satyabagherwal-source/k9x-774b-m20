@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T09:33:49.177Z",
+  "last_updated": "2026-12-13T09:47:18.476Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -365,14 +365,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen-image-2-1",
-      "content_hash": "d891a53ef66bdfacb41950fcdeb2d32717b29b23af89c104bbbac26f48c62ca0",
-      "verified_at": "2026-12-11T15:26:49.655Z",
+      "content_hash": "0f9d7b742ebba06ceb587c8be7341328c6bcd29d0968436b035e50d8f788e076",
+      "verified_at": "2026-12-13T09:47:18.475Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T15:26:49.655Z"
+      "last_updated": "2026-12-13T09:47:18.475Z"
     },
     "Contrastive-LM/CLM-v0.1-8B": {
       "repository": "Contrastive-LM/CLM-v0.1-8B",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "af61f6a3003d39f079f4b49860d68a3d66b01053b07af41bfb69892fcb7cb415",
-      "verified_at": "2026-12-12T23:48:34.111Z",
+      "content_hash": "ebd7c87525f1c1146e6471545bfd788844960208323032b0e0a4b954023eb2e1",
+      "verified_at": "2026-12-13T09:47:08.455Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T23:48:34.111Z"
+      "last_updated": "2026-12-13T09:47:08.455Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "c8e16b9074b521afc4698796edd10e0a096c2c040ab1f851387e2f0d33cc5a4b",
-      "verified_at": "2026-12-12T16:15:12.351Z",
+      "content_hash": "a5d7a752f2bc36c9d0ca620df3fe1f54902ad659fe15f9e0c1beab3c7a536b1e",
+      "verified_at": "2026-12-13T09:45:43.683Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T16:15:12.351Z"
+      "last_updated": "2026-12-13T09:45:43.683Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",

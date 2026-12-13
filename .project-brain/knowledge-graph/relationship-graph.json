@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-13T09:34:35.741Z",
+  "updated_at": "2026-12-13T09:49:20.126Z",
   "statistics": {
-    "total_nodes": 945,
+    "total_nodes": 948,
     "total_edges": 347,
     "domain_distribution": {
       "D": 489,
       "M": 1,
-      "H": 228,
+      "H": 231,
       "J": 29,
       "K": 80,
       "L": 22,
@@ -21074,6 +21074,72 @@
       ],
       "created_at": "2026-12-13T09:34:35.741Z",
       "updated_at": "2026-12-13T09:34:35.741Z"
+    },
+    "DOM-H-EFFF0850": {
+      "id": "DOM-H-EFFF0850",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Outdated Fleet Mode Flag Inheritance in Queued Follow-Up Messages (BUG-TUI-02)",
+      "summary": "Fleet activation was only evaluated at initial text entry time in the interactive composer. When messages were buffered in the queued steeri -> Queued messages represent deferred intents. Command flags and operational modes must be re-validated at the execution boundary when transiti",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hmbown-codewhale/hmbown-codewhale-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T09:47:22.757Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hmbown-codewhale)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-13T09:47:51.657Z",
+      "updated_at": "2026-12-13T09:47:51.657Z"
+    },
+    "DOM-H-34187930": {
+      "id": "DOM-H-34187930",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Prefix KV Cache Invalidation on CFG (Classifier-Free Guidance) Batches",
+      "summary": "The prefix KV cache was indexed assuming batch dimension $B=1$ and broadcast to $B=2$ via shallow `.expand()`, causing shared memory referen -> Tensors duplicated across Classifier-Free Guidance passes must have dedicated memory allocations; never use views or `.expand()` on stateful",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-qwen-qwen-image-2.1/hf-qwen-qwen-image-2.1-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T09:47:55.108Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-qwen-qwen-image-2.1)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-13T09:48:31.922Z",
+      "updated_at": "2026-12-13T09:48:31.922Z"
+    },
+    "DOM-H-185BAC17": {
+      "id": "DOM-H-185BAC17",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "High-Resolution Latent Aspect Ratio OOM in 2048x2048 Synthesis",
+      "summary": "Naive fallback to eager PyTorch attention when attention masks were passed as 4D additive masks, bypassing FlashAttention-2 / Memory-Efficie -> Large DiT context windows cannot use materialized 4D attention masks; sequence packing with cuDNN/FlashAttention sequence offset indices mus",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-qwen-qwen-image-2.1/hf-qwen-qwen-image-2.1-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T09:47:55.108Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-qwen-qwen-image-2.1)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-13T09:49:20.126Z",
+      "updated_at": "2026-12-13T09:49:20.126Z"
     }
   },
   "edges": [
