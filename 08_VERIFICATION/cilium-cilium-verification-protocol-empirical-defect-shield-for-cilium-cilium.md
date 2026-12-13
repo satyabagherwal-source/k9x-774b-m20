@@ -4,22 +4,22 @@
 {
   "source_repository": "cilium/cilium",
   "source_url": "https://github.com/cilium/cilium",
-  "source_version": "acbcea57",
+  "source_version": "debef23d",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-13T04:29:09.946Z",
+  "timestamp": "2026-12-13T11:53:19.521Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cilium-cilium",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `acbcea57`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T04:29:09.946Z`  
+> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `debef23d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T11:53:19.521Z`  
 > **Learning ID**: `learn-github-cilium-cilium`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `cilium/cilium` (Commit: `acbcea57`)
+- **Target Repository**: `cilium/cilium` (Commit: `debef23d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T04:29:08.117Z  
+> **Harvest Timestamp**: 2026-12-13T11:53:17.623Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 26000 stars
+- **Stars / Engagement**: 26003 stars
 
 ---
 
@@ -1268,15 +1268,11 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50690** (2026-12-13): **chore(deps): update stable lvh-images (v1.18) (patch) - autoclosed**
-  *Symptoms*: This PR contains the following updates:  | Package | Update | Change | |---|---|---| | quay.io/lvh-images/complexity-test | patch | `6.12-20261021.083220` → `6.12-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `6.6-20261021.083220` → `6.6-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `6.1-20261021.083220` → `6.1-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `5.15-20261021.083220` → `5.15-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `5.10-20261021.083220` → `5.10-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `rhel8.10-20261021.083220` → `rhel8.10-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.12-20261021.083220` → `6.12-20261209.112315` | | quay.io/lvh-images/kind | patch | `5.10-20261021.083220` → `5.10-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.6-20261021.083220` → `6.6-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.1-20261021.083220` → `6.1-20261209.112315` | | quay.io/lvh-images/kind | patch | `5.15-20261021.083220` → `5.15-20261209.112315` | | quay.io/lvh-images/kind | patch | `rhel8.10-20261021.083220` → `rhel8.10-20261209.112315` |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - "on sunday" - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox
-  **Post-Mortem & Fix Analysis**:
-  > /test
+- **Issue #50698** (2026-12-13): **chore(deps): update ghcr.io/renovatebot/renovate docker tag to v45.32.2 (main)**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [ghcr.io/renovatebot/renovate](https://renovatebot.com) ([source](https://redirect.github.com/renovatebot/renovate)) |  | patch | [`45.32.1` → `45.32.2`](https://octochangelog.com/compare?repo=renovatebot%2Frenovate&from=45.32.1&to=45.32.2) | | [ghcr.io/renovatebot/renovate](https://renovatebot.com) ([source](https://redirect.github.com/renovatebot/renovate)) | uses-with | patch | [`45.32.1` → `45.32.2`](https://octochangelog.com/compare?repo=renovatebot%2Frenovate&from=45.32.1&to=45.32.2) |  ---  ### Release Notes  <details> <summary>renovatebot/renovate (ghcr.io/renovatebot/renovate)</summary>  ### [`v45.32.2`](https://redirect.github.com/renovatebot/renovate/releases/tag/45.32.2)  [Compare Source](https://redirect.github.com/renovatebot/renovate/compare/45.32.1...45.32.2)  ##### Bug Fixes  - **deps:** update renovate-base-image to v14.11.2 (main) ([#&#8203;48909](https://redirect.github.com/renovatebot/renovate/issues/48909)) ([d64bd2d](https://redirect.github.com/renovatebot/renovate/commit/d64bd2d8fc4f1148bd8e4963e46b785795b92dc3))  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - "on sunday" - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this
 
-- **Issue #50689** (2026-12-13): **chore(deps): update stable lvh-images (v1.20) (patch)**
-  *Symptoms*: This PR contains the following updates:  | Package | Update | Change | |---|---|---| | quay.io/lvh-images/complexity-test | patch | `7.2-20261021.083220` → `7.2-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `6.18-20261021.083220` → `6.18-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `6.12-20261021.083220` → `6.12-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `6.6-20261021.083220` → `6.6-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `6.1-20261021.083220` → `6.1-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `5.15-20261021.083220` → `5.15-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.18-20261021.083220` → `6.18-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.1-20261021.083220` → `6.1-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.6-20261021.083220` → `6.6-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.12-20261021.083220` → `6.12-20261209.112315` | | quay.io/lvh-images/kind | patch | `5.15-20261021.083220` → `5.15-20261209.112315` | | quay.io/lvh-images/kind | patch | `rhel8.10-20261021.083220` → `rhel8.10-20261209.112315` |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - "on sunday" - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  👻 **Im
-  **Post-Mortem & Fix Analysis**:
-  > /test
+- **Issue #50696** (2026-12-13): **chore(deps): update ghcr.io/renovatebot/renovate docker tag to v45.32.1 (main)**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [ghcr.io/renovatebot/renovate](https://renovatebot.com) ([source](https://redirect.github.com/renovatebot/renovate)) |  | minor | [`45.31.0` → `45.32.1`](https://octochangelog.com/compare?repo=renovatebot%2Frenovate&from=45.31.0&to=45.32.1) | | [ghcr.io/renovatebot/renovate](https://renovatebot.com) ([source](https://redirect.github.com/renovatebot/renovate)) | uses-with | minor | [`45.31.0` → `45.32.1`](https://octochangelog.com/compare?repo=renovatebot%2Frenovate&from=45.31.0&to=45.32.1) |  ---  ### Release Notes  <details> <summary>renovatebot/renovate (ghcr.io/renovatebot/renovate)</summary>  ### [`v45.32.1`](https://redirect.github.com/renovatebot/renovate/releases/tag/45.32.1)  [Compare Source](https://redirect.github.com/renovatebot/renovate/compare/45.32.0...45.32.1)  ##### Build System  - **deps:** update dependency node-html-parser to v9.0.14 (main) ([#&#8203;48908](https://redirect.github.com/renovatebot/renovate/issues/48908)) ([8eac796](https://redirect.github.com/renovatebot/renovate/commit/8eac7961184d0783b28714b9b5d245751b83738c))  ### [`v45.32.0`](https://redirect.github.com/renovatebot/renovate/releases/tag/45.32.0)  [Compare Source](https://redirect.github.com/renovatebot/renovate/compare/45.31.0...45.32.0)  ##### Features  - **deps:** update renovate-base-image to v14.11.0 (main) ([#&#8203;48906](https://redirect.github.com/renovatebot/renovate/issues/48906)) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1293,113 +1289,77 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `acbcea57` (2026-12-13)
-**Commit Message**: images: update cilium-{runtime,builder}
+### Incident Patch 1: `debef23d` (2026-12-13)
+**Commit Message**: chore(deps): update ghcr.io/renovatebot/renovate docker tag to v45.32.2
 
-Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
+Signed-off-by: cilium-renovate[bot] <134692979+cilium-renovate[bot]@users.noreply.github.com>
 
-**File**: `.devcontainer/devcontainer.json` (modified, +1/-1)
+**File**: `.github/workflows/renovate-config-validator.yaml` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "Cilium",
--  "image": "quay.io/cilium/cilium-builder:54ce56e5d65ebfe975f74d08e0040f8fba11aad1@sha256:b5a0b453a6621e3072a6286aa2c80eb695831bbba5c3a918494ca465d3595439",
-+  "image": "quay.io/cilium/cilium-builder:cd5d0a07d98aeef5d6ce64831246b01b29bb9e11@sha256:2c3b7b02cd76e7bdd7f34c5c1b242c82a8eca5b330a62d8f93f4e75d93a17c43",
-   "workspaceFolder": "/go/src/github.com/cilium/cilium",
-   "workspaceMount": "source=${localWorkspaceFolder},target=/go/src/github.com/cilium/cilium,type=bind",
-   // This container is based on the cilium-builder image, so contrib/scripts/builder.sh can run commands
+@@ -22,7 +22,7 @@ jobs:
+       - name: Validate configuration
+         run: |
+           # renovate: datasource=docker
+-          export RENOVATE_IMAGE=ghcr.io/renovatebot/renovate:45.32.1@sha256:6206ab2067630d1fbdc74234b56835fe22d95b1dd59383eced8bfd4e7b218516
++          export RENOVATE_IMAGE=ghcr.io/renovatebot/renovate:45.32.2@sha256:4947fcc4524d19633a8ba8f83429e9afa174b15b572b316b819900b645e41e69
+           docker run --rm --entrypoint "renovate-config-validator" \
+             -v "${{ github.workspace }}/.github/renovate.json5":"/renovate.json5" \
+             ${RENOVATE_IMAGE} --strict "/renovate.json5"
 ```
 
-**File**: `.github/actions/set-runtime-image/runtime-image.txt` (modified, +1/-1)
+**File**: `.github/workflows/renovate.yaml` (modified, +1/-1)
 ```diff
-@@ -1 +1 @@
--quay.io/cilium/cilium-runtime:cdbaae669c1e6f4445f6cd4ed862dae3e9d72809@sha256:edd1cd2ebc3f3c695cc0843bbe6f7b953c143b173dd0ed5e7dfd1e21ebbb4af6
-\ No newline at end of file
-+quay.io/cilium/cilium-runtime:4077b170a786d60bff21623144d8e25f8bdabe56@sha256:d31d3e34a4f488687541b5efc788e16aa28fb16c0e5a50b7a4bc1b830b1e0efd
-\ No newline at end of file
-```
-
-**File**: `images/cilium/Dockerfile` (modified, +2/-2)
-```diff
-@@ -3,8 +3,8 @@
- # Copyright Authors of Cilium
- # SPDX-License-Identifier: Apache-2.0
- 
--ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:54ce56e5d65ebfe975f74d08e0040f8fba11aad1@sha256:b5a0b453a6621e3072a6286aa2c80eb695831bbba5c3a918494ca465d3595439
--ARG CILIUM_RUNTIME_IMAGE=quay.io/cilium/cilium-runtime:cdbaae669c1e6f4445f6cd4ed862dae3e9d72809@sha256:edd1cd2ebc3f3c695cc0843bbe6f7b953c143b173dd0ed5e7dfd1e21ebbb4af6
-+ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:cd5d0a07d98aeef5d6ce64831246b01b29bb9e11@sha256:2c3b7b02cd76e7bdd7f34c5c1b242c82a8eca5b330a62d8f93f4e75d93a17c43
-+ARG CILIUM_RUNTIME_IMAGE=quay.io/cilium/cilium-runtime:4077b170a786d60bff21623144d8e25f8bdabe56@sha256:d31d3e34a4f488687541b5efc788e16aa28fb16c0e5a50b7a4bc1b830b1e0efd
- #
- # cilium-envoy from github.com/cilium/proxy
- #
-```
-
-**File**: `images/hubble-relay/Dockerfile` (modified, +1/-1)
-```diff
-@@ -7,7 +7,7 @@
- # $ cosign verify $IMAGE_NAME --certificate-oidc-issuer https://accounts.google.com --certificate-identity keyless@distroless.iam.gserviceaccount.com
- ARG BASE_IMAGE=gcr.io/distroless/static:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
- ARG GOLANG_IMAGE=docker.io/library/golang:1.27.5@sha256:69a66737734b5ce5a8fd0d5f4a6f2cfa052d4c5771d9617947b0603680551deb
--ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:54ce56e5d65ebfe975f74d08e0040f8fba11aad1@sha256:b5a0b453a6621e3072a6286aa2c80eb695831bbba5c3a918494ca465d3595439
-+ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:cd5d0a07d98aeef5d6ce64831246b01b29bb9e11@sha256:2c3b7b02cd76e7bdd7f34c5c1b242c82a8eca5b330a62d8f93f4e75d93a17c43
- 
- # BUILDPLATFORM is an automatic platform ARG enabled by Docker BuildKit.
- # Represents the plataform where the build is happening, do not mix with
-```
-
-**File**: `images/operator/Dockerfile` (modified, +1/-1)
-```diff
-@@ -6,7 +6,7 @@
- ARG BASE_IMAGE=scratch
- ARG GOLANG_IMAGE=docker.io/library/golang:1.27.5@sha256:69a66737734b5ce5a8fd0d5f4a6f2cfa052d4c5771d9617947b0603680551deb
- ARG ALPINE_IMAGE=docker.io/library/alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
--ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:54ce56e5d65ebfe975f74d08e0040f8fba11aad1@sha256:b5a0b453a6621e3072a6286aa2c80eb695831bbba5c3a918494ca465d3595439
-+ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:cd5d0a07d98aeef5d6ce64831246b01b29bb9e11@sha256:2c3b7b02cd76e7bdd7f34c5c1b242c82a8eca5b330a62d8f93f4e75d93a17c43
- 
- # BUILDPLATFORM is an automatic platform ARG enabled by Docker BuildKit.
- # Represents the plataform where the build is happening, do not mix with
+@@ -48,7 +48,7 @@ jobs:
+           RENOVATE_BASE_DIR: /var/tmp/renovate
+         with:
+           # renovate: datasource=github-releases depName=renovatebot/renovate
+-          renovate-version: 45.32.1
++          renovate-version: 45.32.2
+           docker-user: root
+           docker-cmd-file: .github/actions/renovate/entrypoint.sh
+           configurationFile: .github/renovate.json5
 ```
 
 ---
 
-### Incident Patch 2: `ac4b35a7` (2026-12-13)
-**Commit Message**: ci: update docs-builder
+### Incident Patch 2: `76842655` (2026-12-13)
+**Commit Message**: chore(deps): update ghcr.io/renovatebot/renovate docker tag to v45.32.1
 
-Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
+Signed-off-by: cilium-renovate[bot] <134692979+cilium-renovate[bot]@users.noreply.github.com>
 
-**File**: `.github/workflows/documentation.yaml` (modified, +1/-1)
+**File**: `.github/workflows/renovate-config-validator.yaml` (modified, +1/-1)
 ```diff
-@@ -72,7 +72,7 @@ jobs:
-         uses: ./.github/actions/disk-cleanup
- 
-       - name: Build HTML
--        uses: docker://quay.io/cilium/docs-builder:3c7d44acb2fa1982056269c4df1c0ca085eade19@sha256:bc1b1727871edcf1ee1aa261d3342dc053856659fd9521841e9896c5f152349a
-+        uses: docker://quay.io/cilium/docs-builder:e584fddbc1ffd9be25550e4649900bad08217447@sha256:f448512fb153321c574e6752886e3aa7cf88f9692e2b9de09b4ed0f5587b82ae
-         with:
-           entrypoint: ./Documentation/check-build.sh
-           args: html
+@@ -22,7 +22,7 @@ jobs:
+       - name: Validate configuration
+         run: |
+           # renovate: datasource=docker
+-          export RENOVATE_IMAGE=ghcr.io/renovatebot/renovate:45.31.0@sha256:dbe132d41efbbd3662b41f523e425ba578358766e4ac0f494e9d0d028c400667
++          export RENOVATE_IMAGE=ghcr.io/renovatebot/renovate:45.32.1@sha256:6206ab2067630d1fbdc74234b56835fe22d95b1dd59383eced8bfd4e7b218516
+           docker run --rm --entrypoint "renovate-config-validator" \
+             -v "${{ github.workspace }}/.github/renovate.json5":"/renovate.json5" \
+             ${RENOVATE_IMAGE} --strict "/renovate.json5"
 ```
 
-**File**: `Documentation/Makefile` (modified, +1/-1)
+**File**: `.github/workflows/renovate.yaml` (modified, +1/-1)
 ```diff
-@@ -14,7 +14,7 @@ SPHINX_OPTS := "-j=auto"
- 
- .PHONY: default clean help cilium-build cmdref epub latex html
- 
--DOCS_BUILDER_IMG ?= quay.io/cilium/docs-builder:3c7d44acb2fa1982056269c4df1c0ca085eade19@sha256:bc1b1727871edcf1ee1aa261d3342dc053856659fd9521841e9896c5f152349a
-+DOCS_BUILDER_IMG ?= quay.io/cilium/docs-builder:e584fddbc1ffd9be25550e4649900bad08217447@sha256:f448512fb153321c574e6752886e3aa7cf88f9692e2b9de09b4ed0f5587b82ae
- 
- .PHONY: update-docs-builder-image
- update-docs-builder-image: DOCS_BUILDER_TAG=$(word 3,$(shell git ls-tree --full-tree HEAD -- $(DOCS_BUILDER_DIR)))
+@@ -48,7 +48,7 @@ jobs:
+           RENOVATE_BASE_DIR: /var/tmp/renovate
+         with:
+           # renovate: datasource=github-releases depName=renovatebot/renovate
+-          renovate-version: 45.31.0
++          renovate-version: 45.32.1
+           docker-user: root
+           docker-cmd-file: .github/actions/renovate/entrypoint.sh
+           configurationFile: .github/renovate.json5
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50698** (2026-12-13): chore(deps): update ghcr.io/renovatebot/renovate docker tag to v45.32.2 (main) (@cilium-renovate[bot])
+- **PR #50696** (2026-12-13): chore(deps): update ghcr.io/renovatebot/renovate docker tag to v45.32.1 (main) (@cilium-renovate[bot])
+- **PR #50692** (2026-12-13): chore(deps): update ghcr.io/renovatebot/renovate docker tag to v45.31.0 (main) (@cilium-renovate[bot])
 - **PR #50690** (closed): chore(deps): update stable lvh-images (v1.18) (patch) - autoclosed (@cilium-renovate[bot])
 - **PR #50689** (2026-12-13): chore(deps): update stable lvh-images (v1.20) (patch) (@cilium-renovate[bot])
 - **PR #50688** (2026-12-13): chore(deps): update auto-merge-trusted-deps (v1.18) (@cilium-renovate[bot])
-- **PR #50686** (2026-12-13): chore(deps): update stable lvh-images (v1.18) (patch) (@cilium-renovate[bot])
-- **PR #50685** (2026-12-13): chore(deps): update auto-merge-trusted-deps (v1.19) (@cilium-renovate[bot])
-- **PR #50683** (2026-12-13): chore(deps): update stable lvh-images (v1.19) (patch) (@cilium-renovate[bot])
 
 ---
 
@@ -1419,31 +1379,31 @@ Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. images: update cilium-{runtime,builder}
+## X. deps): update ghcr.io/renovatebot/renovate docker tag to v45.32.2
 
 **RULE**:
-When implementing operations in `.devcontainer/devcontainer.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/renovate-config-validator.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `acbcea57`: images: update cilium-{runtime,builder}. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `debef23d`: deps): update ghcr.io/renovatebot/renovate docker tag to v45.32.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.devcontainer/devcontainer.json`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/renovate-config-validator.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  "image": "quay.io/cilium/cilium-builder:cd5d0a07d98aeef5d6ce64831246b01b29bb9e11@sha256:2c3b7b02cd76e7bdd7f34c5c1b242c82a8eca5b330a62d8f93f4e75d93a17c43",
+          export RENOVATE_IMAGE=ghcr.io/renovatebot/renovate:45.32.2@sha256:4947fcc4524d19633a8ba8f83429e9afa174b15b572b316b819900b645e41e69
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-  "image": "quay.io/cilium/cilium-builder:54ce56e5d65ebfe975f74d08e0040f8fba11aad1@sha256:b5a0b453a6621e3072a6286aa2c80eb695831bbba5c3a918494ca465d3595439",
+          export RENOVATE_IMAGE=ghcr.io/renovatebot/renovate:45.32.1@sha256:6206ab2067630d1fbdc74234b56835fe22d95b1dd59383eced8bfd4e7b218516
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `acbcea57` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `debef23d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

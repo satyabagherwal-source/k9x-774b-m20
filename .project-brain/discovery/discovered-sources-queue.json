@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-13T11:37:40.180Z",
+  "updated_at": "2026-12-13T11:53:27.432Z",
   "stats": {
-    "total_discovered": 17888,
-    "approved_pending_harvest": 17021,
+    "total_discovered": 17901,
+    "approved_pending_harvest": 17034,
     "harvested_count": 0,
     "rejected_count": 867,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16957,
+      "COMMUNITY_AND_EXPERT": 16970,
       "OFFICIAL_DOCUMENTATION": 533,
       "STANDARDS_AND_SPECIFICATIONS": 222,
       "ENGINEERING_BLOGS": 9,
@@ -387497,6 +387497,292 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
         "fileName": "metalbear-co-mirrord-learnings.md"
+      }
+    },
+    "SRC-7EA238668075": {
+      "id": "SRC-7EA238668075",
+      "url": "https://octochangelog.com/compare?repo=renovatebot%2Frenovate&from=45.32.1&to=45.32.2",
+      "title": "https://octochangelog.com/compare?repo=renovatebot%2Frenovate&from=45.32.1&to=45.32.2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T11:53:25.748Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-0FC1EFC4C0F4": {
+      "id": "SRC-0FC1EFC4C0F4",
+      "url": "https://redirect.github.com/renovatebot/renovate/releases/tag/45.32.2",
+      "title": "https://redirect.github.com/renovatebot/renovate/releases/tag/45.32.2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T11:53:25.885Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-31F556A23C57": {
+      "id": "SRC-31F556A23C57",
+      "url": "https://redirect.github.com/renovatebot/renovate/compare/45.32.1...45.32.2",
+      "title": "https://redirect.github.com/renovatebot/renovate/compare/45.32.1...45.32.2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T11:53:26.019Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-891563AAA885": {
+      "id": "SRC-891563AAA885",
+      "url": "https://redirect.github.com/renovatebot/renovate/issues/48909",
+      "title": "https://redirect.github.com/renovatebot/renovate/issues/48909",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T11:53:26.174Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-B89349E8F6CE": {
+      "id": "SRC-B89349E8F6CE",
+      "url": "https://redirect.github.com/renovatebot/renovate/commit/d64bd2d8fc4f1148bd8e4963e46b785795b92dc3",
+      "title": "https://redirect.github.com/renovatebot/renovate/commit/d64bd2d8fc4f1148bd8e4963e46b785795b92dc3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T11:53:26.308Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-A33BE6AFA2CB": {
+      "id": "SRC-A33BE6AFA2CB",
+      "url": "https://octochangelog.com/compare?repo=renovatebot%2Frenovate&from=45.31.0&to=45.32.1",
+      "title": "https://octochangelog.com/compare?repo=renovatebot%2Frenovate&from=45.31.0&to=45.32.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T11:53:26.462Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-899609905AFB": {
+      "id": "SRC-899609905AFB",
+      "url": "https://redirect.github.com/renovatebot/renovate/releases/tag/45.32.1",
+      "title": "https://redirect.github.com/renovatebot/renovate/releases/tag/45.32.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T11:53:26.597Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-B620B0828977": {
+      "id": "SRC-B620B0828977",
+      "url": "https://redirect.github.com/renovatebot/renovate/compare/45.32.0...45.32.1",
+      "title": "https://redirect.github.com/renovatebot/renovate/compare/45.32.0...45.32.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T11:53:26.731Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-96A3D4C8506C": {
+      "id": "SRC-96A3D4C8506C",
+      "url": "https://redirect.github.com/renovatebot/renovate/issues/48908",
+      "title": "https://redirect.github.com/renovatebot/renovate/issues/48908",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T11:53:26.887Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-A91B998217BD": {
+      "id": "SRC-A91B998217BD",
+      "url": "https://redirect.github.com/renovatebot/renovate/commit/8eac7961184d0783b28714b9b5d245751b83738c",
+      "title": "https://redirect.github.com/renovatebot/renovate/commit/8eac7961184d0783b28714b9b5d245751b83738c",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T11:53:27.019Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-FF578B58FDC1": {
+      "id": "SRC-FF578B58FDC1",
+      "url": "https://redirect.github.com/renovatebot/renovate/releases/tag/45.32.0",
+      "title": "https://redirect.github.com/renovatebot/renovate/releases/tag/45.32.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T11:53:27.175Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-6B3E2F120FB8": {
+      "id": "SRC-6B3E2F120FB8",
+      "url": "https://redirect.github.com/renovatebot/renovate/compare/45.31.0...45.32.0",
+      "title": "https://redirect.github.com/renovatebot/renovate/compare/45.31.0...45.32.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T11:53:27.304Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-5030EF7361E2": {
+      "id": "SRC-5030EF7361E2",
+      "url": "https://redirect.github.com/renovatebot/renovate/issues/48906",
+      "title": "https://redirect.github.com/renovatebot/renovate/issues/48906",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T11:53:27.432Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
       }
     }
   }

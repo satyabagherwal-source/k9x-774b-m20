@@ -18673,3 +18673,6 @@ Every entry in this ledger must capture:
 | `learn-dom-h-8739e7ee` | `project://hf-xingchen-agi-xing4.0-29b-a4b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-xingchen-agi-xing4.0-29b-a4b-learnings.md` | 2026-12-13T11:24:24.308Z |
 | `learn-huggingface-supersoniclabs-julia-1` | `https://huggingface.co/SupersonicLabs/Julia-1` | `hf-superso` | Multi-dimensional audit evidence | 2026-12-13T11:37:28.101Z |
 | `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `29e07bb4` | Multi-dimensional audit evidence | 2026-12-13T11:37:29.065Z |
+| `learn-huggingface-apple-lensvlm-9b` | `https://huggingface.co/apple/LensVLM-9B` | `hf-apple-l` | Multi-dimensional audit evidence | 2026-12-13T11:53:06.047Z |
+| `learn-github-streetwriters-notesnook` | `https://github.com/streetwriters/notesnook` | `3acd8f70` | Multi-dimensional audit evidence | 2026-12-13T11:53:13.485Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `debef23d` | Multi-dimensional audit evidence | 2026-12-13T11:53:19.184Z |

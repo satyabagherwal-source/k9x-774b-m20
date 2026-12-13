@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T11:37:29.074Z",
+  "last_updated": "2026-12-13T11:53:19.194Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -485,14 +485,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-apple-lensvlm-9b",
-      "content_hash": "41bb7c261635219ad6750f006e024d54d9345e5c4b6ca3f0526d158dfec98a72",
-      "verified_at": "2026-12-11T17:01:04.979Z",
+      "content_hash": "87e5c7ca10dd8ca9e638eb89553c939e22d68ad46f746f912522348b5f4bf2ab",
+      "verified_at": "2026-12-13T11:53:06.056Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T17:01:04.980Z"
+      "last_updated": "2026-12-13T11:53:06.056Z"
     },
     "Altworld/Hemmingway-1": {
       "repository": "Altworld/Hemmingway-1",
@@ -4386,14 +4386,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-streetwriters-notesnook",
-      "content_hash": "a57f8b6120d6c5f81d71e804a998cea6a0a5fed1a74035f57a15b88deecddfe6",
-      "verified_at": "2026-12-11T17:01:14.171Z",
+      "content_hash": "50b1e57ef9ad48ee145b9b5ba623e34afaf101f1043fb2deed883b288057df73",
+      "verified_at": "2026-12-13T11:53:13.494Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T17:01:14.171Z"
+      "last_updated": "2026-12-13T11:53:13.494Z"
     },
     "kgateway-dev/kgateway": {
       "repository": "kgateway-dev/kgateway",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "ec7d5416dbf0596b88d56bf3751150a23a2bb3da8aadcf528b75a8146cc4329c",
-      "verified_at": "2026-12-13T04:29:09.566Z",
+      "content_hash": "896f5b361042b7e2f390cc3cf5a0dc90d662fd62eb0df3c8cd0986ca317b3e90",
+      "verified_at": "2026-12-13T11:53:19.193Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T04:29:09.566Z"
+      "last_updated": "2026-12-13T11:53:19.193Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",

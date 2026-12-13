@@ -405,8 +405,8 @@
     "sourceUrl": "https://huggingface.co/apple/LensVLM-9B",
     "sourceVersion": "hf-apple-lensvlm-9b",
     "license": "Open-Source",
-    "contentHash": "41bb7c261635219ad6750f006e024d54d9345e5c4b6ca3f0526d158dfec98a72",
-    "lastHarvestedAt": "2026-12-11T17:01:04.969Z",
+    "contentHash": "87e5c7ca10dd8ca9e638eb89553c939e22d68ad46f746f912522348b5f4bf2ab",
+    "lastHarvestedAt": "2026-12-13T11:53:06.047Z",
     "learningId": "learn-huggingface-apple-lensvlm-9b"
   },
   "hf-altworld-hemmingway-1": {
@@ -2833,10 +2833,10 @@
     "repository": "streetwriters/notesnook",
     "platform": "github",
     "sourceUrl": "https://github.com/streetwriters/notesnook",
-    "sourceVersion": "70811a06",
+    "sourceVersion": "3acd8f70",
     "license": "GPL-3.0",
-    "contentHash": "a57f8b6120d6c5f81d71e804a998cea6a0a5fed1a74035f57a15b88deecddfe6",
-    "lastHarvestedAt": "2026-12-11T17:01:14.053Z",
+    "contentHash": "50b1e57ef9ad48ee145b9b5ba623e34afaf101f1043fb2deed883b288057df73",
+    "lastHarvestedAt": "2026-12-13T11:53:13.485Z",
     "learningId": "learn-github-streetwriters-notesnook"
   },
   "kgateway-dev-kgateway": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "acbcea57",
+    "sourceVersion": "debef23d",
     "license": "Apache-2.0",
-    "contentHash": "ec7d5416dbf0596b88d56bf3751150a23a2bb3da8aadcf528b75a8146cc4329c",
-    "lastHarvestedAt": "2026-12-13T04:29:09.556Z",
+    "contentHash": "896f5b361042b7e2f390cc3cf5a0dc90d662fd62eb0df3c8cd0986ca317b3e90",
+    "lastHarvestedAt": "2026-12-13T11:53:19.184Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {

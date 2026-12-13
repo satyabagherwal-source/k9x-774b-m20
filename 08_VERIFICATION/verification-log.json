@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-U6EY",
-    "timestamp": "2026-12-11T14:24:11.770Z",
-    "repository": "react-hook-form/react-hook-form",
-    "learningId": "learn-github-react-hook-form-react-hook-form",
-    "contentHash": "8ad3f4387a1bec36d0bb9babc39c123e6624cb8c4160b3f290996cf79d5fd5f4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-U8GC",
-    "timestamp": "2026-12-11T14:24:14.412Z",
-    "repository": "gardener/gardener",
-    "learningId": "learn-github-gardener-gardener",
-    "contentHash": "60103ed917e610b8bdccab8319da8e19e73558dc481d7590e283f54122c7da1d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-AYR8",
-    "timestamp": "2026-12-11T14:37:14.996Z",
-    "repository": "moonshotai/Kimi-K3",
-    "learningId": "learn-huggingface-moonshotai-kimi-k3",
-    "contentHash": "3cd7783402f38a9c45853459af2f2abd4bd61d27d7882cf9a9983bdd491e1525",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-BAAI",
     "timestamp": "2026-12-11T14:37:29.946Z",
     "repository": "weaviate/weaviate",
@@ -7490,6 +7445,51 @@
     "repository": "metalbear-co/mirrord",
     "learningId": "learn-github-metalbear-co-mirrord",
     "contentHash": "db840af14a970f7d19660f7f1f0ed58037c90b49f9f7427b5f2920e569fcabf6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-BKL4",
+    "timestamp": "2026-12-13T11:53:06.040Z",
+    "repository": "apple/LensVLM-9B",
+    "learningId": "learn-huggingface-apple-lensvlm-9b",
+    "contentHash": "87e5c7ca10dd8ca9e638eb89553c939e22d68ad46f746f912522348b5f4bf2ab",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-BQBR",
+    "timestamp": "2026-12-13T11:53:13.479Z",
+    "repository": "streetwriters/notesnook",
+    "learningId": "learn-github-streetwriters-notesnook",
+    "contentHash": "50b1e57ef9ad48ee145b9b5ba623e34afaf101f1043fb2deed883b288057df73",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-BUQ3",
+    "timestamp": "2026-12-13T11:53:19.179Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "896f5b361042b7e2f390cc3cf5a0dc90d662fd62eb0df3c8cd0986ca317b3e90",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

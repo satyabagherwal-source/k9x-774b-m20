@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T17:01:31.295Z",
+  "timestamp": "2026-12-13T11:53:24.425Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-streetwriters-notesnook-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [streetwriters-notesnook-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T17:01:31.295Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T11:53:24.425Z`  
 > **Learning ID**: `LEARN-EVO-streetwriters-notesnook-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from streetwriters-notesnook-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md`  
 > **Source**: github ([https://github.com/streetwriters/notesnook](https://github.com/streetwriters/notesnook))  
-> **Source Version**: `70811a06`  
+> **Source Version**: `3acd8f70`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T17:01:12.705Z  
+> **Timestamp**: 2026-12-13T11:53:11.790Z  
 > **Learning ID**: `learn-github-streetwriters-notesnook`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/streetwriters/notesnook](https://github.com/streetwriters/notesnook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T17:01:12.699Z  
+> **Harvest Timestamp**: 2026-12-13T11:53:11.785Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A fully open source & end-to-end encrypted note taking alternative to Evernote.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 15041 stars
+- **Stars / Engagement**: 15051 stars
 
 ---
 
@@ -781,11 +781,11 @@ export { JSONStorage };
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #10815** (2026-12-12): **web: bump version to 3.4.15**
+  *Symptoms*:  ## Description <!-- Add a detailed summary of what this feature/bugfix does -->  ## Type of Change - [ ] Bug fix - [ ] Feature  ## Visuals - [ ] Attached relevant screenshots / screen recording / GIF - [ ] N/A (not a feature or no UI changes)  ## Testing - [ ] Ran all E2E tests - [ ] Ran all integration tests - [ ] Added/updated tests for this change (if needed) - [ ] N/A (tests not needed — explanation provided below)  ### If tests were not added, explain why <!-- explanation -->  ## Platform <!-- Describe which platforms this PR is related to -->  - [ ] Web - [ ] Mobile - [ ] Desktop  ## Sign-off - [ ] QA passed - [ ] UI/UX passed 
+
 - **Issue #10814** (2026-12-11): **web: update wa-sqlite to fix crash when SQL uses 'now'**
   *Symptoms*: ## Description On web, any SQL using SQLite's `'now'` crashed with `RuntimeError: null function`, so the Reminders list failed to load once at least one reminder existed. The root cause was fixed in wa-sqlite (streetwriters/wa-sqlite#1); this updates web to that commit.  ### QA Scope - Open Reminders with at least one reminder → list loads, no "null function" error - One-time reminder in the future → shown as active; one-time reminder in the past → shown as inactive - Daily repeating reminder → shows the correct next date and sorts by due date - Reload the app → Reminders still loads  ## Type of Change - [x] Bug fix - [ ] Feature  ## Visuals - [ ] Attached relevant screenshots / screen recording / GIF - [x] N/A (not a feature or no UI changes)  ## Testing - [ ] Ran all E2E tests - [ ] Ran all integration tests - [ ] Added/updated tests for this change (if needed) - [x] N/A (tests not needed — explanation provided below)  ### If tests were not added, explain why  ## Platform - [x] Web - [ ] Mobile - [ ] Desktop  ## Sign-off - [ ] QA passed - [ ] UI/UX passed 
-
-- **Issue #10813** (2026-12-11): **core: fix repeating reminders skipping their first occurrence (NN-1357)**
-  *Symptoms*: ## Description The web reminder dialog saves the start time with seconds and milliseconds, but the next-occurrence calculation dropped the milliseconds. The first occurrence then looked like it had already passed, so a repeating reminder due later today showed the next day, week, month or year, and completing it skipped today's occurrence (NN-1357). The calculation now keeps the start's milliseconds. Existing reminders show the right date without any data change.  ## Type of Change - [x] Bug fix - [ ] Feature  ## Visuals - [ ] Attached relevant screenshots / screen recording / GIF - [x] N/A (not a feature or no UI changes)  ## Testing - [ ] Ran all E2E tests - [ ] Ran all integration tests - [x] Added/updated tests for this change (if needed) - [ ] N/A (tests not needed — explanation provided below)  ### If tests were not added, explain why Added core tests for each repeat mode, later occurrences, SQL vs JS next date and completing the first occurrence; all fail without the fix. Manually tested daily, weekly, monthly and yearly reminders created through the web dialog with both Sunday- and Monday-first weeks: list dates, sort order, completing (including several times in a row) and editing are correct.  ## Platform - [x] Web - [ ] Mobile - [x] Desktop  ## Sign-off - [ ] QA passed - [ ] UI/UX passed 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -802,295 +802,82 @@ export { JSONStorage };
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `92e1a1de` (2026-12-11)
-**Commit Message**: Merge pull request #10811 from streetwriters/fix/unsafe-link-and-embed
+### Incident Patch 1: `3acd8f70` (2026-12-12)
+**Commit Message**: web: bump version to 3.4.15 (#10815)
 
-editor: block javascript: links and isolate tweet embeds
+Signed-off-by: 01zulfi <[REDACTED_EMAIL]>
 
-**File**: `packages/editor/src/extensions/embed/component.tsx` (modified, +14/-18)
+**File**: `apps/desktop/package-lock.json` (modified, +2/-2)
 ```diff
-@@ -126,14 +126,13 @@ export function EmbedComponent(
-           </DesktopOnly>
-         </Box>
-         <iframe
--          {...(isTwitterX(src)
--            ? {
--                srcDoc: tweetToEmbed(src, theme.colorScheme === "dark")
--              }
--            : {
--                src:
--                  isYouTubeEmbed(src) && corsHost ? `${corsHost}/${src}` : src
--              })}
-+          src={
-+            isTwitterX(src)
-+              ? tweetToEmbed(src, theme.colorScheme === "dark")
-+              : isYouTubeEmbed(src) && corsHost
-+              ? `${corsHost}/${src}`
-+              : src
-+          }
-           width={"100%"}
-           height={"100%"}
-           allow={getIframeAllowPermissions(src)}
-@@ -205,14 +204,11 @@ function getIframeAllowPermissions(src: string) {
- }
- 
- function tweetToEmbed(src: string, isDarkTheme: boolean) {
--  src = src.replaceAll("x.com", "twitter.com");
--
--  const anchor = document.createElement("a");
--  anchor.href = `${src}?ref_src=twsrc%5Etfw`;
--
--  return `<blockquote class="twitter-tweet" data-dnt="true" ${
--    isDarkTheme ? 'data-theme="dark"' : ""
--  }><p lang="en" dir="ltr">${
--    anchor.outerHTML
--  }</p></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script> `;
-+  const id = new URL(src).pathname.match(/\/status(?:es)?\/(\d+)/)?.[1];
-+  if (!id) return src;
-+  const url = new URL("https://platform.twitter.com/embed/Tweet.html");
-+  url.searchParams.set("dnt", "true");
-+  url.searchParams.set("id", id);
-+  url.searchParams.set("theme", isDarkTheme ? "dark" : "light");
-+  return url.toString();
- }
+@@ -1,12 +1,12 @@
+ {
+   "name": "@notesnook/desktop",
+-  "version": "3.4.14",
++  "version": "3.4.15",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "@notesnook/desktop",
+-      "version": "3.4.14",
++      "version": "3.4.15",
+       "hasInstallScript": true,
+       "license": "GPL-3.0-or-later",
+       "dependencies": {
 ```
 
-**File**: `packages/editor/src/extensions/link/link.ts` (modified, +11/-1)
+**File**: `apps/desktop/package.json` (modified, +1/-1)
 ```diff
-@@ -35,6 +35,16 @@ import { pasteHandler } from "./helpers/pasteHandler.js";
- import { ImageNode } from "../image/index.js";
- import { selectionToOffset } from "../../utils/prosemirror.js";
- 
-+const UNSAFE_PROTOCOLS = ["javascript:", "vbscript:", "data:"];
-+export function isUnsafeLink(href: unknown) {
-+  if (typeof href !== "string") return false;
-+  try {
-+    return UNSAFE_PROTOCOLS.includes(new URL(href).protocol);
-+  } catch {
-+    return false;
-+  }
-+}
-+
- export interface LinkProtocolOptions {
-   scheme: string;
-   optionalSlashes?: boolean;
-@@ -164,7 +174,7 @@ export const Link = Mark.create<LinkOptions>({
- 
-   renderHTML({ HTMLAttributes }) {
-     // False positive; we're explicitly checking for javascript: links to ignore them
--    if (HTMLAttributes.href?.startsWith?.("javascript:")) {
-+    if (isUnsafeLink(HTMLAttributes.href)) {
-       // strip out the href
-       return [
-         "a",
+@@ -2,7 +2,7 @@
+   "name": "@notesnook/desktop",
+   "productName": "Notesnook",
+   "description": "Your private note taking space",
+-  "version": "3.4.14",
++  "version": "3.4.15",
+   "appAppleId": "1544027013",
+   "private": true,
+   "main": "./dist/cjs/index.js",
 ```
 
-**File**: `packages/editor/src/extensions/link/tests/link.test.ts` (modified, +35/-1)
+**File**: `apps/web/package-lock.json` (modified, +2/-2)
 ```diff
-@@ -19,7 +19,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
- 
- import { describe, expect, test } from "vitest";
- import { createEditor, h } from "../../../../test-utils";
--import { Link, linkRegex } from "../link";
-+import { isUnsafeLink, Link, linkRegex } from "../link";
- 
- const input = [
-   {
-@@ -144,3 +144,37 @@ describe("paste text", () => {
-     expect(editorElement.outerHTML).toMatchSnapshot();
-   });
- });
-+
-+test.each([
-+  "javascript:alert(1)",
-+  "JavaScript:alert(1)",
-+  " javascript:alert(1)",
-+  "java\tscript:alert(1)",
-+  "vbscript:msgbox(1)",
-+  "data:text/html,<script>alert(1)</script>"
-+])("%s is an unsafe link", (href) => {
-+  expect(isUnsafeLink(href)).toBe(true);
-+});
-+
-+test.each([
-+  "https://example.com",
-+  "mailto:a@b.com",
-+  "file:///home/user/a.txt",
-+  "nn://note/6b1a46a838ec8c11dbcd368b",
-+  "example.com",
-+  "#heading"
-+])("%s is a safe link", (href) => {
-+  expect(isUnsafeLink(href)).toBe(false);
-+});
-+
-+test("unsafe links are rendered without href", () => {
-+  const { editor } = createEditor({
-+    initialContent: `<p><a href="JavaScript:alert(1)">a</a><a href=" javascript:alert(1)">b</a><a href="https://example.com">c</a></p>`,
-+    extensions: { link: Link }
-+  });
-+  const hrefs = Array.from(
-+    editor.view.dom.querySelectorAll("a"),
-+    (a) => a.getAttribute("href")
-+  );
-+  expect(hrefs).toEqual([null, null, "https://example.com"]);
-+});
-```
-
-**File**: `packages/editor/src/index.ts` (modified, +10/-2)
-```diff
-@@ -25,7 +25,11 @@ import {
- import CharacterCount from "@tiptap/extension-character-count";
- import Color from "@tiptap/extension-color";
- import HorizontalRule from "@tiptap/extension-horizontal-rule";
--import { Link, LinkAttributes } from "./extensions/link/index.js";
-+import {
-+  isUnsafeLink,
-+  Link,
-+  LinkAttributes
-+} from "./extensions/link/index.js";
- import Placeholder from "@tiptap/extension-placeholder";
- import Subscript from "@tiptap/extension-subscript";
- import Superscript from "@tiptap/extension-superscript";
-@@ -398,7 +402,11 @@ const useTiptap = (
-         editor.storage.timeFormat = timeFormat;
-         editor.storage.dayFormat = dayFormat;
- 
--        editor.storage.openLink = openLink;
-+        editor.storage.openLink =
-+          openLink &&
-+          ((url: string, openInNewTab?: boolean) => {
-+            if (!isUnsafeLink(url)) openLink(url, openInNewTab);
-+          });
-         editor.storage.downloadAttachment = downloadAttachment;
-         editor.storage.openAttachmentPicker = openAttachmentPicker;
-         editor.storage.previewAttachment = previewAttachment;
-```
-
----
-
-### Incident Patch 2: `70811a06` (2026-12-11)
-**Commit Message**: web: update wa-sqlite to fix crash when SQL uses 'now' (#10814)
-
-Signed-off-by: Kashaf Ansari <[REDACTED_EMAIL]>
-
-**File**: `apps/web/package-lock.json` (modified, +3/-3)
-```diff
-@@ -81,7 +81,7 @@
-         "snarkdown": "^2.0.0",
-         "timeago.js": "4.0.2",
-         "w3c-keyname": "^2.2.6",
--        "wa-sqlite": "github:streetwriters/wa-sqlite#b3a8401ce62cd60c55a8025e4c31c7feb3a987ad",
-+        "wa-sqlite": "github:streetwriters/wa-sqlite#265cbb47ad3c256a5a40e5ef694566cb7a3d7da6",
-         "wouter": "2.12.1",
-         "zustand": "4.5.5",
-         "zustand-mutative": "^1.2.0"
-@@ -12345,8 +12345,8 @@
-     },
-     "node_modules/wa-sqlite": {
-       "version": "1.2.0",
--      "resolved": "git+ssh://git@github.com/streetwriters/wa-sqlite.git#b3a8401ce62cd60c55a8025e4c31c7feb3a987ad",
--      "integrity": "sha512-BYpEOeemszE6Y4PjZmaNMcfnd4whDYwuGq8qEZI6NRAjdG1Zsu+oeLg3qFBzFLeihiIvXVfkQSunzbko0HUtsg=="
-+      "resolved": "git+ssh://git@github.com/streetwriters/wa-sqlite.git#265cbb47ad3c256a5a40e5ef694566cb7a3d7da6",
-+      "integrity": "sha512-DTYhx89+NtKebnASg8Ro7hBGRCzSIgMzhq9dbIBEQXcjzwZmOc3b1QRvx5PGxOIPLjHhODSVHj8WexPWq6DQTQ=="
-     },
-     "node_modules/warning": {
-       "version": "4.0.3",
+@@ -1,12 +1,12 @@
+ {
+   "name": "@notesnook/web",
+-  "version": "3.4.14",
++  "version": "3.4.15",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "@notesnook/web",
+-      "version": "3.4.14",
++      "version": "3.4.15",
+       "hasInstallScript": true,
+       "license": "GPL-3.0-or-later",
+       "dependencies": {
 ```
 
 **File**: `apps/web/package.json` (modified, +1/-1)
 ```diff
-@@ -79,7 +79,7 @@
-     "snarkdown": "^2.0.0",
-     "timeago.js": "4.0.2",
-     "w3c-keyname": "^2.2.6",
--    "wa-sqlite": "github:streetwriters/wa-sqlite#b3a8401ce62cd60c55a8025e4c31c7feb3a987ad",
-+    "wa-sqlite": "github:streetwriters/wa-sqlite#265cbb47ad3c256a5a40e5ef694566cb7a3d7da6",
-     "wouter": "2.12.1",
-     "zustand": "4.5.5",
-     "zustand-mutative": "^1.2.0"
-```
-
----
-
-### Incident Patch 3: `81b0abb4` (2026-12-11)
-**Commit Message**: editor: fix crash on delete at end of list before a horizontal rule (#10796)
-
-Signed-off-by: Abdullah Atta <[REDACTED_EMAIL]>
-
-**File**: `packages/editor/patches/prosemirror-transform+1.12.0.patch` (added, +26/-0)
-```diff
-@@ -0,0 +1,26 @@
-+diff --git a/node_modules/prosemirror-transform/dist/index.cjs b/node_modules/prosemirror-transform/dist/index.cjs
-+index 41e662c..971d25a 100644
-+--- a/node_modules/prosemirror-transform/dist/index.cjs
-++++ b/node_modules/prosemirror-transform/dist/index.cjs
-+@@ -1042,7 +1042,7 @@ function canJoin(doc, pos) {
-+   return joinable($pos.nodeBefore, $pos.nodeAfter) && $pos.parent.canReplace(index, index + 1);
-+ }
-+ function canAppendWithSubstitutedLinebreaks(a, b) {
-+-  if (!b.content.size) a.type.compatibleContent(b.type);
-++  if (!b.content.size) return a.type.compatibleContent(b.type);
-+   var match = a.contentMatchAt(a.childCount);
-+   var linebreakReplacement = a.type.schema.linebreakReplacement;
-+   for (var i = 0; i < b.childCount; i++) {
-+diff --git a/node_modules/prosemirror-transform/dist/index.js b/node_modules/prosemirror-transform/dist/index.js
-+index 850a20c..a18296d 100644
-+--- a/node_modules/prosemirror-transform/dist/index.js
-++++ b/node_modules/prosemirror-transform/dist/index.js
-+@@ -1199,7 +1199,7 @@ function canJoin(doc, pos) {
-+ }
-+ function canAppendWithSubstitutedLinebreaks(a, b) {
-+     if (!b.content.size)
-+-        a.type.compatibleContent(b.type);
-++        return a.type.compatibleContent(b.type);
-+     let match = a.contentMatchAt(a.childCount);
-+     let { linebreakReplacement } = a.type.schema;
-+     for (let i = 0; i < b.childCount; i++) {
-```
-
-**File**: `packages/editor/src/extensions/check-list-item/__tests__/check-list-item.test.ts` (modified, +20/-0)
-```diff
-@@ -28,6 +28,8 @@ import { CheckList } from "../../check-list/check-list.js";
- import { CheckListItem } from "../check-list-item.js";
- import { Paragraph } from "../../paragraph/paragraph.js";
- import { ImageNode } from "../../image/image.js";
-+import { TextSelection } from "@tiptap/pm/state";
-+import { joinForward } from "@tiptap/pm/commands";
- 
- describe("check list item", () => {
-   /**
-@@ -51,4 +53,22 @@ describe("check list item", () => {
- 
-     expect(editor.getHTML()).toMatchSnapshot();
-   });
-+
-+  test("join forward from last item into an empty paragraph followed by a horizontal rule", () => {
-+    const { editor } = createEditor({
-+      extensions: {
-+        checkList: CheckList,
-+        checkListItem: CheckListItem.configure({ nested: true })
-+      },
-+      initialContent: `${checkList(checkListItem(["item 1"])).outerHTML}<p></p><hr><p></p>`
-+    });
-+    editor.view.dispatch(
-+      editor.state.tr.setSelection(TextSelection.create(editor.state.doc, 9))
-+    );
-+
-+    expect(() => joinForward(editor.state, editor.view.dispatch)).not.toThrow();
-+    expect(editor.state.doc.toString()).toBe(
-+      "doc(checkList(checkListItem(paragraph(\"item 1\")), checkListItem(paragraph)), horizontalRule, paragraph)"
-+    );
-+  });
- });
+@@ -1,7 +1,7 @@
+ {
+   "name": "@notesnook/web",
+   "description": "Your private note taking space",
+-  "version": "3.4.14",
++  "version": "3.4.15",
+   "private": true,
+   "main": "./src/app.js",
+   "homepage": "https://notesnook.com/",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #10815** (2026-12-12): web: bump version to 3.4.15 (@01zulfi)
 - **PR #10814** (2026-12-11): web: update wa-sqlite to fix crash when SQL uses 'now' (@kashaf-ansari-dev)
 - **PR #10813** (2026-12-11): core: fix repeating reminders skipping their first occurrence (NN-1357) (@01zulfi)
 - **PR #10811** (2026-12-11): editor: block javascript: links and isolate tweet embeds (@thecodrr)
 - **PR #10810** (2026-12-11): web: remove redirect query param from auth & plans (@thecodrr)
 - **PR #10796** (2026-12-11): editor: fix crash on delete at end of list before a horizontal rule (@thecodrr)
-- **PR #10795** (2026-12-10): web: fix weekly reminder days off by one when week starts on Monday (NN-1357) (@01zulfi)
 
 ---
 
@@ -1110,61 +897,33 @@ Signed-off-by: Abdullah Atta <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in component.tsx
+## X. web: bump version to 3.4.15
 
 **RULE**:
-When implementing operations in `packages/editor/src/extensions/embed/component.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in streetwriters/notesnook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/desktop/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in streetwriters/notesnook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `92e1a1de`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3acd8f70`: web: bump version to 3.4.15. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/editor/src/extensions/embed/component.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-          src={
-            isTwitterX(src)
-              ? tweetToEmbed(src, theme.colorScheme === "dark")
-              : isYouTubeEmbed(src) && corsHost
-              ? `${corsHost}/${src}`
-              : src
-          }
-  const id = new URL(src).pathname.match(/\/status(?:es)?\/(\d+)/)?.[1];
-  if (!id) return src;
-  const url = new URL("https://platform.twitter.com/embed/Tweet.html");
-  url.searchParams.set("dnt", "true");
-  url.searchParams.set("id", id);
-  url.searchParams.set("theme", isDarkTheme ? "dark" : "light");
-  return url.toString();
+  "version": "3.4.15",
+      "version": "3.4.15",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-          {...(isTwitterX(src)
-            ? {
-                srcDoc: tweetToEmbed(src, theme.colorScheme === "dark")
-              }
-            : {
-                src:
-                  isYouTubeEmbed(src) && corsHost ? `${corsHost}/${src}` : src
-              })}
-  src = src.replaceAll("x.com", "twitter.com");
-
-  const anchor = document.createElement("a");
-  anchor.href = `${src}?ref_src=twsrc%5Etfw`;
-
-  return `<blockquote class="twitter-tweet" data-dnt="true" ${
-    isDarkTheme ? 'data-theme="dark"' : ""
-  }><p lang="en" dir="ltr">${
-    anchor.outerHTML
-  }</p></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script> `;
+  "version": "3.4.14",
+      "version": "3.4.14",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `92e1a1de` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3acd8f70` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T11:37:42.966Z",
+  "last_updated": "2026-12-13T11:53:28.099Z",
   "total_records": 4010,
   "domains": {
     "A": {
@@ -9753,8 +9753,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "e4f84b0bb61ed8118f5ff1d4862aae8df301ac375c951e569563ccb1d3f2edee",
-      "created_at": "2026-12-13T04:29:10.322Z"
+      "content_hash": "a615cf6e96d16cd50fb62d67359e63ab814716d18581f0c67dc0f5f33f133727",
+      "created_at": "2026-12-13T11:53:19.812Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -9771,8 +9771,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "9331425d0cf6cb0357f60f725eb3320639246fe6c35b82c0c088deba1918f7b8",
-      "created_at": "2026-12-13T04:29:14.784Z"
+      "content_hash": "6e2f94a4752d841ef451f226050e3cb7e457a9c263a7e2406539358c2aff83c8",
+      "created_at": "2026-12-13T11:53:28.099Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -9984,8 +9984,8 @@
       "title": "Research & Knowledge Intelligence: apple/LensVLM-9B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-lensvlm-9b-research-knowledge-intelligence-apple-lensvlm-9b-core-invari.md",
       "repository": "apple/LensVLM-9B",
-      "content_hash": "f7418722054a812d9bfd2b6522597fa985ca6793acda241fbc1cd30fdf3947a3",
-      "created_at": "2026-12-11T17:01:05.412Z"
+      "content_hash": "7a9de01cb31d30247d37fec77a73ad68ce4571f0a1f7f7fd956256c623b6e866",
+      "created_at": "2026-12-13T11:53:06.381Z"
     },
     "domain_intelligence-content-information-intelligence-crossplane-crossplane-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-crossplane-crossplane-core-invariants",
@@ -10062,8 +10062,8 @@
       "title": "Research & Knowledge Intelligence: hf-apple-lensvlm-9b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-lensvlm-9b-learnings-research-knowledge-intelligence-hf-apple-lensvlm-9.md",
       "repository": "hf-apple-lensvlm-9b-learnings",
-      "content_hash": "4c9e067a56c0ab9f5c8f4e446611953ff958294c5b3676e97acba1da1300bb76",
-      "created_at": "2026-12-11T17:01:29.433Z"
+      "content_hash": "8e853f66678d744f8732a781cb94b98e6b0ffab2fde5c0eb26e62265b7c8dad7",
+      "created_at": "2026-12-13T11:53:23.478Z"
     },
     "domain_intelligence-content-information-intelligence-crossplane-crossplane-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-crossplane-crossplane-learnings-core-invariants",
@@ -12912,8 +12912,8 @@
       "title": "Architecture Intelligence: streetwriters/notesnook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-streetwriters-notesnook-architecture-intelligence-streetwriters-notesnook-core-i.md",
       "repository": "streetwriters/notesnook",
-      "content_hash": "3ed46b6825002b025d29fd92e36eb8c01b460c2b8124f93bc0406519fe8bd79b",
-      "created_at": "2026-12-11T17:01:14.969Z"
+      "content_hash": "1083fa4dc78a65c74af5eaa3460e4838cf8084a20c4596c61f23c15c1558ae05",
+      "created_at": "2026-12-13T11:53:14.108Z"
     },
     "DOM-D-B0D103E9": {
       "record_id": "DOM-D-B0D103E9",
@@ -12972,8 +12972,8 @@
       "title": "Architecture Intelligence: streetwriters-notesnook-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-streetwriters-notesnook-learnings-architecture-intelligence-streetwriters-notesn.md",
       "repository": "streetwriters-notesnook-learnings",
-      "content_hash": "2ea5b35faa989ee47deb4e88f7b3001460bdaf6214f3d62ae4a1a549a97d8c31",
-      "created_at": "2026-12-11T17:01:31.868Z"
+      "content_hash": "72162c4a90113919c2b43076dca4ea51bbc397b36bbca7e73d8ef8e29c3aa287",
+      "created_at": "2026-12-13T11:53:24.926Z"
     },
     "domain_intelligence-architecture-intelligence-ntex-rs-ntex-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ntex-rs-ntex-core-invariants",

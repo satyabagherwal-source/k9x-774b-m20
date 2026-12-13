@@ -18640,3 +18640,6 @@
 | `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T11:24:24.308Z` | `hf-xingchen-agi-xing4.0-29b-a4b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-8739E7EE` [Domain H] | Yes (`883837cb...`) |
 | `CYCLE-20261213-RGV4` | `2026-12-13T11:37:28.096Z` | `SupersonicLabs/Julia-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-supersoniclabs-julia-1-learnings.md` | Yes (`daf9c13e...`) |
 | `CYCLE-20261213-RHLX` | `2026-12-13T11:37:29.061Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13858` | Yes (`db840af1...`) |
+| `CYCLE-20261213-BKL4` | `2026-12-13T11:53:06.040Z` | `apple/LensVLM-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-apple-lensvlm-9b-learnings.md` | Yes (`87e5c7ca...`) |
+| `CYCLE-20261213-BQBR` | `2026-12-13T11:53:13.479Z` | `streetwriters/notesnook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13859` | Yes (`50b1e57e...`) |
+| `CYCLE-20261213-BUQ3` | `2026-12-13T11:53:19.179Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13860` | Yes (`896f5b36...`) |
