@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T03:43:47.650Z",
+  "last_updated": "2026-12-13T03:54:48.465Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "78cd5c0ca0eaa6e13f8e8f9b929fe6a62eda7afa093389541b8b63559647a7ed",
+      "content_hash": "2e7198cf062621399c5a1e347d93ed30712dcac8b3b1af3c08ec48ab81b3cd31",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T03:43:47.650Z"
+      "persisted_at": "2026-12-13T03:54:45.578Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -247018,9 +247018,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "1c99583791253d554b95aec0bac0cde93fa1edde312735f00b15a5500683738b",
+      "content_hash": "899e40753870dea3a42b607f53bd462d1434b1823f854eb1cfb82553e516f14c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T23:36:58.792Z"
+      "persisted_at": "2026-12-13T03:54:48.465Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -306572,9 +306572,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "008cce5e2b3e55bfe5f41917e4b8d65a8cd02cdcd1263a1e042b60c90b08648b",
+      "content_hash": "fb68a5d64012e6fbd947e5f8fb27e56cb76aee120e3721a5e6b8a6d5d036ee3a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T03:43:46.856Z"
+      "persisted_at": "2026-12-13T03:54:45.034Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -463335,9 +463335,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "8783eae51185bbac992f64f474de6c66576d512274694ab78bfece7f450fc366",
+      "content_hash": "33e5cd5709dfee8ef941ae08264745980291a09b3dd680b90dcdc50cc675e84e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T03:43:47.284Z"
+      "persisted_at": "2026-12-13T03:54:45.332Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -476834,13 +476834,13 @@
       "item_id": "candidate_directive-requirements-replace-orjson-with-meteorjson",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-UAIJ-requirements-replace-orjson-with-meteorjson.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-8EIN-requirements-replace-orjson-with-meteorjson.md",
       "title": "requirements: Replace orjson with meteorjson.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "5f6b34a47236846d0154b8d90b3396ca063759f5a88c136815fc77f48a778517",
+      "content_hash": "479cb1e85b32be9b6196483af6b92933abb55cfef238a29dd84720c90b5943a3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T03:43:46.368Z"
+      "persisted_at": "2026-12-13T03:54:44.739Z"
     },
     "candidate_directive-portal-preserve-role-list-sorting-after-refresh": {
       "item_id": "candidate_directive-portal-preserve-role-list-sorting-after-refresh",
@@ -483294,13 +483294,13 @@
       "item_id": "candidate_directive-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-FJMC-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-8FOI-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
       "title": "Feedback & Evolution Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "686b1f6edd403b97cd309d0651f99f21c239e1c7c31c582c52e9abbd7bc519dc",
+      "content_hash": "47298e815e7f8f94b47e191cd8f47144ce1ff2c8c3997cd7a7c101b88b2f7de8",
       "domain_letter": "M",
-      "persisted_at": "2026-12-13T03:04:18.708Z"
+      "persisted_at": "2026-12-13T03:54:46.243Z"
     },
     "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant": {
       "item_id": "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant",

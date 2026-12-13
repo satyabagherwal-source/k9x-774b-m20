@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T03:43:46.368Z",
+  "last_updated": "2026-12-13T03:54:46.561Z",
   "directives": [
     {
       "id": "CD-001",
@@ -135050,11 +135050,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-UAIJ",
+      "id": "CD-8EIN",
       "directive_title": "requirements: Replace orjson with meteorjson.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-UAIJ-requirements-replace-orjson-with-meteorjson.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-8EIN-requirements-replace-orjson-with-meteorjson.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-13",
@@ -138632,11 +138632,11 @@
       "staged_date": "2026-12-12"
     },
     {
-      "id": "CD-FJMC",
+      "id": "CD-8FOI",
       "directive_title": "Feedback & Evolution Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-FJMC-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-8FOI-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
       "status": "STAGED_FOR_HUMAN_REVIEW",
       "reason": "Human approval authorization required before canonical promotion",
       "date_staged": "2026-12-13",
@@ -141695,6 +141695,33 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-70EE2F-requirements-replace-orjson-with-meteorj.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-REV-432C8E",
+      "directive_title": "requirements: Replace orjson with meteorjson.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-432C8E-requirements-replace-orjson-with-meteorj.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-REV-6F6684",
+      "directive_title": "Project Learning Record (Full-Spectrum Forensic Harvest): zvec-ai/zvec-grep",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6F6684-project-learning-record-full-spectrum-fo.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-REV-780727",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-780727-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-13"
     }
   ]

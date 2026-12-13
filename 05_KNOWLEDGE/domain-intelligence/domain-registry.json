@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T03:43:46.856Z",
+  "last_updated": "2026-12-13T03:54:48.465Z",
   "total_records": 3969,
   "domains": {
     "A": {
@@ -19619,8 +19619,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "1c99583791253d554b95aec0bac0cde93fa1edde312735f00b15a5500683738b",
-      "created_at": "2026-12-12T23:36:58.792Z"
+      "content_hash": "899e40753870dea3a42b607f53bd462d1434b1823f854eb1cfb82553e516f14c",
+      "created_at": "2026-12-13T03:54:48.465Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -33065,8 +33065,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "008cce5e2b3e55bfe5f41917e4b8d65a8cd02cdcd1263a1e042b60c90b08648b",
-      "created_at": "2026-12-13T03:43:46.856Z"
+      "content_hash": "fb68a5d64012e6fbd947e5f8fb27e56cb76aee120e3721a5e6b8a6d5d036ee3a",
+      "created_at": "2026-12-13T03:54:45.034Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
