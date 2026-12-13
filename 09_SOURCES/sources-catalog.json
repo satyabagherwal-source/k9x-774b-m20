@@ -1015,8 +1015,8 @@
     "sourceUrl": "https://huggingface.co/Aleph-Alpha/Kolibri-1",
     "sourceVersion": "hf-aleph-alpha-kolibri-1",
     "license": "Open-Source",
-    "contentHash": "92dc02dda07e44f1392a71df56538da77a96e952fe02e31e31f848138f3b1450",
-    "lastHarvestedAt": "2026-12-12T03:46:47.605Z",
+    "contentHash": "38aaec41aadff9ee2dae14b15b0cd01e0e1ca571db2a408efff667d7e968456b",
+    "lastHarvestedAt": "2026-12-13T23:47:10.322Z",
     "learningId": "learn-huggingface-aleph-alpha-kolibri-1"
   },
   "hf-speridlabs-iris-3b": {
@@ -4773,10 +4773,10 @@
     "repository": "etcd-io/etcd",
     "platform": "github",
     "sourceUrl": "https://github.com/etcd-io/etcd",
-    "sourceVersion": "175b34a9",
+    "sourceVersion": "f889d44f",
     "license": "Apache-2.0",
-    "contentHash": "c4b9391d8bf6be39ac65ee99abf939d48366ad0c83d28e4c2a485c1d663605e7",
-    "lastHarvestedAt": "2026-12-12T03:47:01.767Z",
+    "contentHash": "a279a67e54e67834c25328171bf94f41a09f1963ea7a9901647596dd1273e25a",
+    "lastHarvestedAt": "2026-12-13T23:47:25.382Z",
     "learningId": "learn-github-etcd-io-etcd"
   },
   "wasm-bindgen-wasm-pack": {
@@ -5113,10 +5113,10 @@
     "repository": "bridgecrewio/checkov",
     "platform": "github",
     "sourceUrl": "https://github.com/bridgecrewio/checkov",
-    "sourceVersion": "375ed1dc",
+    "sourceVersion": "cff67cf3",
     "license": "Apache-2.0",
-    "contentHash": "aa4a8a7d0b18773979036b68e0be958553659233da8dbcee52f04831dd2cf11c",
-    "lastHarvestedAt": "2026-12-02T18:42:45.609Z",
+    "contentHash": "5264ae487078bae78d266c96667151d1bbd8fe18f7bb7963a917e57ba431bc70",
+    "lastHarvestedAt": "2026-12-13T23:47:20.674Z",
     "learningId": "learn-github-bridgecrewio-checkov"
   },
   "apache-zookeeper": {

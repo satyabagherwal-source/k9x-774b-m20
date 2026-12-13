@@ -18777,3 +18777,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-baidu-unlimited-ocr` | `https://huggingface.co/baidu/Unlimited-OCR` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-12-13T23:33:32.402Z |
 | `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `e57e89be` | Multi-dimensional audit evidence | 2026-12-13T23:33:42.411Z |
 | `learn-github-sqlpage-sqlpage` | `https://github.com/sqlpage/SQLPage` | `3d64627e` | Multi-dimensional audit evidence | 2026-12-13T23:33:46.736Z |
+| `learn-huggingface-aleph-alpha-kolibri-1` | `https://huggingface.co/Aleph-Alpha/Kolibri-1` | `hf-aleph-a` | Multi-dimensional audit evidence | 2026-12-13T23:47:10.322Z |
+| `learn-github-bridgecrewio-checkov` | `https://github.com/bridgecrewio/checkov` | `cff67cf3` | Multi-dimensional audit evidence | 2026-12-13T23:47:20.674Z |
+| `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `f889d44f` | Multi-dimensional audit evidence | 2026-12-13T23:47:25.382Z |

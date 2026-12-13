@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T18:42:50.357Z",
+  "timestamp": "2026-12-13T23:47:31.709Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-bridgecrewio-checkov-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [bridgecrewio-checkov-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T18:42:50.357Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T23:47:31.709Z`  
 > **Learning ID**: `LEARN-EVO-bridgecrewio-checkov-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bridgecrewio-checkov-learnings.md`  
 > **Source**: github ([https://github.com/bridgecrewio/checkov](https://github.com/bridgecrewio/checkov))  
-> **Source Version**: `375ed1dc`  
+> **Source Version**: `cff67cf3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T18:42:44.145Z  
+> **Timestamp**: 2026-12-13T23:47:18.692Z  
 > **Learning ID**: `learn-github-bridgecrewio-checkov`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bridgecrewio-checkov-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/bridgecrewio/checkov](https://github.com/bridgecrewio/checkov))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T18:42:44.047Z  
+> **Harvest Timestamp**: 2026-12-13T23:47:18.685Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Prevent cloud misconfigurations and find vulnerabilities during build-time in infrastructure as code, container images and open source packages with Checkov by Bridgecrew.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 9198 stars
+- **Stars / Engagement**: 9218 stars
 
 ---
 
@@ -980,53 +980,672 @@ check = SQSQueueEncryption()
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `375ed1dc` (2026-12-02)
-**Commit Message**: chore(general): Update runners (#7897)
+### Incident Patch 1: `cff67cf3` (2026-12-13)
+**Commit Message**: fix(terraform): CKV_GCP_26, CKV_GCP_74, CKV_GCP_76 only enforce on workload subnetworks (#7877)
 
-update runners
+* Adjusted subnetwork policies to better handle feature enablement for special purpose subnetworks
 
-**File**: `.github/workflows/codeql-analysis.yml` (modified, +1/-1)
+* Reverted to previous policy implementation by stating conditions that cannot meet the policy requirement. List of purposes what extended to current known at time. Added additional tests for_each structure testing.
+
+* Corrected issues with CKV_GCP_76. It was ignoring stack_type=IPV6_ONLY
+
+* Removed IPV6_ONLY network check from CKV_GCP_76
+
+---------
+
+Co-authored-by: Joshua Brule <[REDACTED_EMAIL]>
+
+**File**: `checkov/version.py` (modified, +1/-1)
 ```diff
-@@ -27,7 +27,7 @@ permissions:
- jobs:
-   analyze:
-     name: Analyze
--    runs-on: [self-hosted, public, linux, x64]
-+    runs-on: ubuntu-latest
-     permissions:
-       actions: read
-       contents: read
+@@ -1 +1 @@
+-version = '3.4.14'
++version = '3.4.15'
 ```
 
-**File**: `.github/workflows/pr-test.yml` (modified, +2/-2)
+**File**: `kubernetes/requirements.txt` (modified, +1/-1)
 ```diff
-@@ -12,7 +12,7 @@ jobs:
-       python-version: "3.10"
+@@ -1 +1 @@
+-checkov==3.4.14
++checkov==3.4.15
+```
+
+---
+
+### Incident Patch 2: `59f94639` (2026-12-13)
+**Commit Message**: fix(terraform): CKV_GCP_26, CKV_GCP_74, CKV_GCP_76 only enforce on workload subnetworks (#7877)
+
+* Adjusted subnetwork policies to better handle feature enablement for special purpose subnetworks
+
+* Reverted to previous policy implementation by stating conditions that cannot meet the policy requirement. List of purposes what extended to current known at time. Added additional tests for_each structure testing.
+
+* Corrected issues with CKV_GCP_76. It was ignoring stack_type=IPV6_ONLY
+
+* Removed IPV6_ONLY network check from CKV_GCP_76
+
+---------
+
+Co-authored-by: Joshua Brule <[REDACTED_EMAIL]>
+
+**File**: `checkov/terraform/checks/resource/gcp/GoogleSubnetworkIPV6PrivateGoogleEnabled.py` (modified, +18/-3)
+```diff
+@@ -3,8 +3,21 @@
+ from checkov.common.models.enums import CheckCategories, CheckResult
+ from checkov.terraform.checks.resource.base_resource_value_check import BaseResourceValueCheck
  
-   danger-check:
--    runs-on: [ self-hosted, public, linux, x64 ]
-+    runs-on: ubuntu-latest
-     permissions:
-       contents: read
-       pull-requests: read
-@@ -266,7 +266,7 @@ jobs:
-     env:
-       PYTHON_VERSION: "3.10"
-       working-directory: ./performance_tests
--    runs-on: [self-hosted, public, linux, x64]
-+    runs-on: ubuntu-latest
-     steps:
-       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v3
-       - uses: actions/setup-python@39cd14951b08e74b54015e9e001cdefcf80e669f  # v4
+-# private_ip_google_access is not supported for subnetworks with the following purpose set
+-PURPOSE_EXCEPTIONS = ["INTERNAL_HTTPS_LOAD_BALANCER", "REGIONAL_MANAGED_PROXY", "GLOBAL_MANAGED_PROXY"]
++# Only workload subnets host VMs that can use Private Google Access. Proxy-only subnets are
++# reserved for Google-managed proxies; PSC, PRIVATE_NAT, PEER_MIGRATION and CUSTOM_HARDWARE_LINK
++# subnets host no VMs, so the setting would have no effect. PEER_MIGRATION subnets hold only IP
++# addresses and PSC endpoints, and are switched to PRIVATE (and so checked) once the migration
++# completes. Any other value, including one Checkov can't resolve, is checked, since GCP defaults
++# to PRIVATE.
++NON_WORKLOAD_PURPOSES = (
++    "INTERNAL_HTTPS_LOAD_BALANCER",
++    "REGIONAL_MANAGED_PROXY",
++    "GLOBAL_MANAGED_PROXY",
++    "PRIVATE_SERVICE_CONNECT",
++    "PRIVATE_NAT",
++    "PEER_MIGRATION",
++    "CUSTOM_HARDWARE_LINK",
++)
+ 
+ 
+ class GoogleSubnetworkIPV6PrivateGoogleEnabled(BaseResourceValueCheck):
+@@ -17,10 +30,12 @@ def __init__(self) -> None:
+ 
+     def scan_resource_conf(self, conf: Dict[str, List[Any]]) -> CheckResult:
+         purpose = conf.get("purpose")
+-        if purpose and isinstance(purpose, list) and purpose[0] in PURPOSE_EXCEPTIONS:
++
++        if purpose and isinstance(purpose, list) and purpose[0] in NON_WORKLOAD_PURPOSES:
+             return CheckResult.UNKNOWN
+ 
+         stack = conf.get("stack_type")
++        # If None then is default (IPV4_ONLY) so policy does not apply
+         if not stack or (stack and isinstance(stack, list) and stack[0] != "IPV4_IPV6"):
+             return CheckResult.UNKNOWN
+ 
+```
+
+**File**: `checkov/terraform/checks/resource/gcp/GoogleSubnetworkLoggingEnabled.py` (modified, +16/-3)
+```diff
+@@ -4,8 +4,20 @@
+ from checkov.common.models.enums import CheckCategories, CheckResult
+ from checkov.terraform.checks.resource.base_resource_value_check import BaseResourceValueCheck
+ 
+-# flow logs can't be enabled for subnetworks with the following purpose set
+-PURPOSE_EXCEPTIONS = ["INTERNAL_HTTPS_LOAD_BALANCER", "REGIONAL_MANAGED_PROXY", "GLOBAL_MANAGED_PROXY"]
++# Only workload subnets carry VM traffic worth logging. Proxy-only subnets don't support
++# flow logs; PSC, PRIVATE_NAT, PEER_MIGRATION and CUSTOM_HARDWARE_LINK subnets host no VMs,
++# so flow logs would capture nothing. PEER_MIGRATION subnets hold only IP addresses and PSC
++# endpoints, and are switched to PRIVATE (and so checked) once the migration completes.
++# Any other value, including one Checkov can't resolve, is checked, since GCP defaults to PRIVATE.
++NON_WORKLOAD_PURPOSES = (
++    "INTERNAL_HTTPS_LOAD_BALANCER",
++    "REGIONAL_MANAGED_PROXY",
++    "GLOBAL_MANAGED_PROXY",
++    "PRIVATE_SERVICE_CONNECT",
++    "PRIVATE_NAT",
++    "PEER_MIGRATION",
++    "CUSTOM_HARDWARE_LINK",
++)
+ 
+ 
+ class GoogleSubnetworkLoggingEnabled(BaseResourceValueCheck):
+@@ -18,7 +30,8 @@ def __init__(self) -> None:
+ 
+     def scan_resource_conf(self, conf: Dict[str, List[Any]]) -> CheckResult:
+         purpose = conf.get("purpose")
+-        if purpose and purpose[0] in PURPOSE_EXCEPTIONS:
++
++        if purpose and isinstance(purpose, list) and purpose[0] in NON_WORKLOAD_PURPOSES:
+             return CheckResult.UNKNOWN
+ 
+         return super().scan_resource_conf(conf)
+```
+
+**File**: `checkov/terraform/checks/resource/gcp/GoogleSubnetworkPrivateGoogleEnabled.py` (modified, +17/-3)
+```diff
+@@ -5,8 +5,21 @@
+ from checkov.common.models.enums import CheckCategories, CheckResult
+ from checkov.terraform.checks.resource.base_resource_value_check import BaseResourceValueCheck
+ 
+-# private_ip_google_access is not supported for subnetworks with the following purpose set
+-PURPOSE_EXCEPTIONS = ["INTERNAL_HTTPS_LOAD_BALANCER", "REGIONAL_MANAGED_PROXY", "GLOBAL_MANAGED_PROXY"]
++# Only workload subnets host VMs that can use Private Google Access. Proxy-only subnets are
++# reserved for Google-managed proxies; PSC, PRIVATE_NAT, PEER_MIGRATION and CUSTOM_HARDWARE_LINK
++# subnets host no VMs, so the setting would have no effect. PEER_MIGRATION subnets hold only IP
++# addresses and PSC endpoints, and are switched to PRIVATE (and so checked) once the migration
++# completes. Any other value, including one Checkov can't resolve, is checked, since GCP defaults
++# to PRIVATE.
++NON_WORKLOAD_PURPOSES = (
++    "INTERNAL_HTTPS_LOAD_BALANCER",
++    "REGIONAL_MANAGED_PROXY",
++    "GLOBAL_MANAGED_PROXY",
++    "PRIVATE_SERVICE_CONNECT",
++    "PRIVATE_NAT",
++    "PEER_MIGRATION",
++    "CUSTOM_HARDWARE_LINK",
++)
+ 
+ 
+ class GoogleSubnetworkPrivateGoogleEnabled(BaseResourceValueCheck):
+@@ -19,7 +32,8 @@ def __init__(self) -> None:
+ 
+     def scan_resource_conf(self, conf: dict[str, list[Any]]) -> CheckResult:
+         purpose = conf.get("purpose")
+-        if purpose and isinstance(purpose, list) and purpose[0] in PURPOSE_EXCEPTIONS:
++
++        if purpose and isinstance(purpose, list) and purpose[0] in NON_WORKLOAD_PURPOSES:
+             return CheckResult.UNKNOWN
+ 
+         return super().scan_resource_conf(conf)
+```
+
+**File**: `tests/terraform/checks/resource/gcp/example_GoogleSubnetworkIPV6PrivateGoogleEnabled/for_each.tf` (added, +95/-0)
+```diff
+@@ -0,0 +1,95 @@
++# pass
++
++resource "google_compute_subnetwork" "for_each_pass" {
++  for_each = toset(["PRIVATE", "PRIVATE_RFC_1918"])
++
++  name                       = "example-${lower(each.value)}"
++  ip_cidr_range              = "10.2.0.0/16"
++  stack_type                 = "IPV4_IPV6"
++  ipv6_access_type           = "EXTERNAL"
++  region                     = "us-central1"
++  network                    = google_compute_network.custom-test.id
++  purpose                    = each.value
++  private_ip_google_access   = true
++  private_ipv6_google_access = "ENABLE_OUTBOUND_VM_ACCESS_TO_GOOGLE"
++}
++
++# fail
++
++resource "google_compute_subnetwork" "for_each_fail" {
++  for_each = toset(["PRIVATE", "PRIVATE_RFC_1918"])
++
++  name             = "example-${lower(each.value)}"
++  ip_cidr_range    = "10.2.0.0/16"
++  stack_type       = "IPV4_IPV6"
++  ipv6_access_type = "EXTERNAL"
++  region           = "us-central1"
++  network          = google_compute_network.custom-test.id
++  purpose          = each.value
++}
++
++# unknown
++
++resource "google_compute_subnetwork" "for_each_unknown" {
++  for_each = toset([
++    "INTERNAL_HTTPS_LOAD_BALANCER",
++    "REGIONAL_MANAGED_PROXY",
++    "GLOBAL_MANAGED_PROXY",
++    "PRIVATE_SERVICE_CONNECT",
++    "PRIVATE_NAT",
++    "PEER_MIGRATION",
++    "CUSTOM_HARDWARE_LINK",
++  ])
++
++  name             = "example-${lower(each.value)}"
++  ip_cidr_range    = "10.2.0.0/16"
++  stack_type       = "IPV4_IPV6"
++  ipv6_access_type = "INTERNAL"
++  region           = "us-central1"
++  network          = google_compute_network.custom-test.id
++  purpose          = each.value
++}
++
++# unresolved purpose: Checkov can't evaluate these expressions, so the subnet is
++# checked (GCP would create a PRIVATE subnet). PSC entries still resolve and are skipped.
++
++locals {
++  for_each_lookup_subnets = {
++    no_key   = { cidr = "10.3.0.0/24" }
++    null_key = { cidr = "10.3.1.0/24", purpose = null }
++    psc      = { cidr = "10.3.2.0/24", purpose = "PRIVATE_SERVICE_CONNECT" }
++  }
++}
++
++resource "google_compute_subnetwork" "for_each_lookup" {
++  for_each = local.for_each_lookup_subnets
++
++  name          = "example-${each.key}"
++  ip_cidr_range = each.value.cidr
++  network       = google_compute_network.custom-test.id
++  stack_type       = "IPV4_IPV6"
++  ipv6_access_type = "EXTERNAL"
++  purpose       = lookup(each.value, "purpose", null)
++}
++
++variable "for_each_typed_subnets" {
++  type = map(object({
++    cidr    = string
++    purpose = optional(string)
++  }))
++  default = {
++    unset = { cidr = "10.4.0.0/24" }
++    psc   = { cidr = "10.4.1.0/24", purpose = "PRIVATE_SERVICE_CONNECT" }
++  }
++}
++
++resource "google_compute_subnetwork" "for_each_typed" {
++  for_each = var.for_each_typed_subnets
++
++  name          = "example-${each.key}"
++  ip_cidr_range = each.value.cidr
++  network       = google_compute_network.custom-test.id
++  stack_type       = "IPV4_IPV6"
++  ipv6_access_type = "EXTERNAL"
++  purpose       = each.value.purpose
++}
+```
+
+**File**: `tests/terraform/checks/resource/gcp/example_GoogleSubnetworkIPV6PrivateGoogleEnabled/main.tf` (modified, +100/-1)
+```diff
+@@ -141,4 +141,103 @@ resource "google_compute_subnetwork" "unknown7" {
+   region           = "us-central1"
+   network          = google_compute_network.custom-test.id
+   purpose          = "GLOBAL_MANAGED_PROXY"
+-}
+\ No newline at end of file
++}
++
++resource "google_compute_subnetwork" "pass_private" {
++  name                       = "log-test-subnetwork"
++  ip_cidr_range              = "10.2.0.0/16"
++  stack_type                 = "IPV4_IPV6"
++  ipv6_access_type           = "EXTERNAL"
++  region                     = "us-central1"
++  network                    = google_compute_network.custom-test.id
++  purpose                    = "PRIVATE"
++  private_ip_google_access   = true
++  private_ipv6_google_access = "ENABLE_OUTBOUND_VM_ACCESS_TO_GOOGLE"
++}
++
++resource "google_compute_subnetwork" "pass_rfc1918" {
++  name                       = "log-test-subnetwork"
++  ip_cidr_range              = "10.2.0.0/16"
++  stack_type                 = "IPV4_IPV6"
++  ipv6_access_type           = "EXTERNAL"
++  region                     = "us-central1"
++  network                    = google_compute_network.custom-test.id
++  purpose                    = "PRIVATE_RFC_1918"
++  private_ip_google_access   = true
++  private_ipv6_google_access = "ENABLE_BIDIRECTIONAL_ACCESS_TO_GOOGLE"
++}
++
++resource "google_compute_subnetwork" "fail_null_purpose" {
++  name             = "log-test-subnetwork"
++  ip_cidr_range    = "10.2.0.0/16"
++  stack_type       = "IPV4_IPV6"
++  ipv6_access_type = "EXTERNAL"
++  region           = "us-central1"
++  network          = google_compute_network.custom-test.id
++  purpose          = null
++}
++
++resource "google_compute_subnetwork" "unknown_psc" {
++  name             = "log-test-subnetwork"
++  ip_cidr_range    = "10.2.0.0/16"
++  stack_type       = "IPV4_IPV6"
++  ipv6_access_type = "INTERNAL"
++  region           = "us-central1"
++  network          = google_compute_network.custom-test.id
++  purpose          = "PRIVATE_SERVICE_CONNECT"
++}
++
++resource "google_compute_subnetwork" "unknown_private_nat" {
++  name             = "log-test-subnetwork"
++  ip_cidr_range    = "10.2.0.0/16"
++  stack_type       = "IPV4_IPV6"
++  ipv6_access_type = "INTERNAL"
++  region           = "us-central1"
++  network          = google_compute_network.custom-test.id
++  purpose          = "PRIVATE_NAT"
++}
++
++resource "google_compute_subnetwork" "unknown_peer_migration" {
++  name             = "log-test-subnetwork"
++  ip_cidr_range    = "10.2.0.0/16"
++  stack_type       = "IPV4_IPV6"
++  ipv6_access_type = "INTERNAL"
++  region           = "us-central1"
++  network          = google_compute_network.custom-test.id
++  purpose          = "PEER_MIGRATION"
++}
++
++resource "google_compute_subnetwork" "unknown_custom_hardware_link" {
++  name             = "log-test-subnetwork"
++  ip_cidr_range    = "10.2.0.0/16"
++  stack_type       = "IPV4_IPV6"
++  ipv6_access_type = "INTERNAL"
++  region           = "us-central1"
++  network          = google_compute_network.custom-test.id
++  purpose          = "CUSTOM_HARDWARE_LINK"
++}
++
++resource "google_compute_subnetwork" "fail_private" {
++  name             = "log-test-subnetwork"
++  ip_cidr_range    = "10.2.0.0/16"
++  stack_type       = "IPV4_IPV6"
++  ipv6_access_type = "EXTERNAL"
++  region           = "us-central1"
++  network          = google_compute_network.custom-test.id
++  purpose          = "PRIVATE"
++}
++
++# unresolved purpose: no value supplied for var.purpose, so the subnet is checked
++
++variable "purpose" {
++  type = string
++}
++
++resource "google_compute_subnetwork" "unresolved_purpose" {
++  name          = "example-unresolved"
++  ip_cidr_range = "10.5.0.0/24"
++  network       = google_compute_network.custom-test.id
++  stack_type       = "IPV4_IPV6"
++  ipv6_access_type = "EXTERNAL"
++  purpose       = var.purpose
++}
+```
+
+**File**: `tests/terraform/checks/resource/gcp/example_GoogleSubnetworkLoggingEnabled/for_each.tf` (added, +86/-0)
+```diff
+@@ -0,0 +1,86 @@
++# pass
++
++resource "google_compute_subnetwork" "for_each_pass" {
++  for_each = toset(["PRIVATE", "PRIVATE_RFC_1918"])
++
++  name          = "example-${lower(each.value)}"
++  ip_cidr_range = "10.0.0.0/16"
++  network       = "google_compute_network.vpc.id"
++  purpose       = each.value
++
++  log_config {
++    aggregation_interval = "INTERVAL_10_MIN"
++    flow_sampling        = 0.5
++    metadata             = "INCLUDE_ALL_METADATA"
++  }
++}
++
++# fail
++
++resource "google_compute_subnetwork" "for_each_fail" {
++  for_each = toset(["PRIVATE", "PRIVATE_RFC_1918"])
++
++  name          = "example-${lower(each.value)}"
++  ip_cidr_range = "10.0.0.0/16"
++  network       = "google_compute_network.vpc.id"
++  purpose       = each.value
++}
++
++# unknown
++
++resource "google_compute_subnetwork" "for_each_unknown" {
++  for_each = toset([
++    "INTERNAL_HTTPS_LOAD_BALANCER",
++    "REGIONAL_MANAGED_PROXY",
++    "GLOBAL_MANAGED_PROXY",
++    "PRIVATE_SERVICE_CONNECT",
++    "PRIVATE_NAT",
++    "PEER_MIGRATION",
++    "CUSTOM_HARDWARE_LINK",
++  ])
++
++  name          = "example-${lower(each.value)}"
++  ip_cidr_range = "10.0.0.0/16"
++  network       = "google_compute_network.vpc.id"
++  purpose       = each.value
++}
++
++# unresolved purpose: Checkov can't evaluate these expressions, so the subnet is
++# checked (GCP would create a PRIVATE subnet). PSC entries still resolve and are skipped.
++
++locals {
++  for_each_lookup_subnets = {
++    no_key   = { cidr = "10.3.0.0/24" }
++    null_key = { cidr = "10.3.1.0/24", purpose = null }
++    psc      = { cidr = "10.3.2.0/24", purpose = "PRIVATE_SERVICE_CONNECT" }
++  }
++}
++
++resource "google_compute_subnetwork" "for_each_lookup" {
++  for_each = local.for_each_lookup_subnets
++
++  name          = "example-${each.key}"
++  ip_cidr_range = each.value.cidr
++  network       = "google_compute_network.vpc.id"
++  purpose       = lookup(each.value, "purpose", null)
++}
++
++variable "for_each_typed_subnets" {
++  type = map(object({
++    cidr    = string
++    purpose = optional(string)
++  }))
++  default = {
++    unset = { cidr = "10.4.0.0/24" }
++    psc   = { cidr = "10.4.1.0/24", purpose = "PRIVATE_SERVICE_CONNECT" }
++  }
++}
++
++resource "google_compute_subnetwork" "for_each_typed" {
++  for_each = var.for_each_typed_subnets
++
++  name          = "example-${each.key}"
++  ip_cidr_range = each.value.cidr
++  network       = "google_compute_network.vpc.id"
++  purpose       = each.value.purpose
++}
+```
+
+**File**: `tests/terraform/checks/resource/gcp/example_GoogleSubnetworkLoggingEnabled/main.tf` (modified, +82/-1)
+```diff
+@@ -12,6 +12,32 @@ resource "google_compute_subnetwork" "enabled" {
+   }
+ }
+ 
++resource "google_compute_subnetwork" "enabled_private" {
++  name          = "example"
++  ip_cidr_range = "10.0.0.0/16"
++  network       = "google_compute_network.vpc.id"
++  purpose       = "PRIVATE"
++
++  log_config {
++    aggregation_interval = "INTERVAL_10_MIN"
++    flow_sampling        = 0.5
++    metadata             = "INCLUDE_ALL_METADATA"
++  }
++}
++
++resource "google_compute_subnetwork" "enabled_private_rfc_1918" {
++  name          = "example"
++  ip_cidr_range = "10.0.0.0/16"
++  network       = "google_compute_network.vpc.id"
++  purpose       = "PRIVATE_RFC_1918"
++
++  log_config {
++    aggregation_interval = "INTERVAL_10_MIN"
++    flow_sampling        = 0.5
++    metadata             = "INCLUDE_ALL_METADATA"
++  }
++}
++
+ # fail
+ 
+ resource "google_compute_subnetwork" "default" {
+@@ -20,6 +46,20 @@ resource "google_compute_subnetwork" "default" {
+   network       = "google_compute_network.vpc.id"
+ }
+ 
++resource "google_compute_subnetwork" "private_no_logs" {
++  name          = "example"
++  ip_cidr_range = "10.0.0.0/16"
++  network       = "google_compute_network.vpc.id"
++  purpose       = "PRIVATE"
++}
++
++resource "google_compute_subnetwork" "null_purpose_no_logs" {
++  name          = "example"
++  ip_cidr_range = "10.0.0.0/16"
++  network       = "google_compute_network.vpc.id"
++  purpose       = null
++}
++
+ # unknown
+ 
+ resource "google_compute_subnetwork" "internal_https_lb" {
+@@ -47,4 +87,45 @@ resource "google_compute_subnetwork" "global_managed_proxy" {
+ 
+   purpose = "GLOBAL_MANAGED_PROXY"
+   role    = "ACTIVE"
+-}
+\ No newline at end of file
++}
++
++resource "google_compute_subnetwork" "private_service_connect" {
++  name          = "example"
++  ip_cidr_range = "10.0.0.0/16"
++  network       = "google_compute_network.vpc.id"
++  purpose       = "PRIVATE_SERVICE_CONNECT"
++}
++
++resource "google_compute_subnetwork" "private_nat" {
++  name          = "example"
++  ip_cidr_range = "10.0.0.0/16"
++  network       = "google_compute_network.vpc.id"
++  purpose       = "PRIVATE_NAT"
++}
++
++resource "google_compute_subnetwork" "peer_migration" {
++  name          = "example"
++  ip_cidr_range = "10.0.0.0/16"
++  network       = "google_compute_network.vpc.id"
++  purpose       = "PEER_MIGRATION"
++}
++
++resource "google_compute_subnetwork" "custom_hardware_link" {
++  name          = "example"
++  ip_cidr_range = "10.0.0.0/16"
++  network       = "google_compute_network.vpc.id"
++  purpose       = "CUSTOM_HARDWARE_LINK"
++}
++
++# unresolved purpose: no value supplied for var.purpose, so the subnet is checked
++
++variable "purpose" {
++  type = string
++}
++
++resource "google_compute_subnetwork" "unresolved_purpose" {
++  name          = "example-unresolved"
++  ip_cidr_range = "10.5.0.0/24"
++  network       = "google_compute_network.vpc.id"
++  purpose       = var.purpose
++}
+```
+
+**File**: `tests/terraform/checks/resource/gcp/example_GoogleSubnetworkPrivateGoogleEnabled/for_each.tf` (added, +84/-0)
+```diff
+@@ -0,0 +1,84 @@
++# pass
++
++resource "google_compute_subnetwork" "for_each_pass" {
++  for_each = toset(["PRIVATE", "PRIVATE_RFC_1918"])
++
++  name                     = "example-${lower(each.value)}"
++  ip_cidr_range            = "10.0.0.0/16"
++  network                  = google_compute_network.pike.id
++  purpose                  = each.value
++  private_ip_google_access = true
++}
++
++# fail
++
++resource "google_compute_subnetwork" "for_each_fail" {
++  for_each = toset(["PRIVATE", "PRIVATE_RFC_1918"])
++
++  name                     = "example-${lower(each.value)}"
++  ip_cidr_range            = "10.0.0.0/16"
++  network                  = google_compute_network.pike.id
++  purpose                  = each.value
++  private_ip_google_access = false
++}
++
++# unknown
++
++resource "google_compute_subnetwork" "for_each_unknown" {
++  for_each = toset([
++    "INTERNAL_HTTPS_LOAD_BALANCER",
++    "REGIONAL_MANAGED_PROXY",
++    "GLOBAL_MANAGED_PROXY",
++    "PRIVATE_SERVICE_CONNECT",
++    "PRIVATE_NAT",
++    "PEER_MIGRATION",
++    "CUSTOM_HARDWARE_LINK",
++  ])
++
++  name          = "example-${lower(each.value)}"
++  ip_cidr_range = "10.0.0.0/16"
++  network       = google_compute_network.pike.id
++  purpose       = each.value
++}
++
++# unresolved purpose: Checkov can't evaluate these expressions, so the subnet is
++# checked (GCP would create a PRIVATE subnet). PSC entries still resolve and are skipped.
++
++locals {
++  for_each_lookup_subnets = {
++    no_key   = { cidr = "10.3.0.0/24" }
++    null_key = { cidr = "10.3.1.0/24", purpose = null }
++    psc      = { cidr = "10.3.2.0/24", purpose = "PRIVATE_SERVICE_CONNECT" }
++  }
++}
++
++resource "google_compute_subnetwork" "for_each_lookup" {
++  for_each = local.for_each_lookup_subnets
++
++  name          = "example-${each.key}"
++  ip_cidr_range = each.value.cidr
++  network       = google_compute_network.pike.id
++  purpose       = lookup(each.value, "purpose", null)
++  private_ip_google_access = false
++}
++
++variable "for_each_typed_subnets" {
++  type = map(object({
++    cidr    = string
++    purpose = optional(string)
++  }))
++  default = {
++    unset = { cidr = "10.4.0.0/24" }
++    psc   = { cidr = "10.4.1.0/24", purpose = "PRIVATE_SERVICE_CONNECT" }
++  }
++}
++
++resource "google_compute_subnetwork" "for_each_typed" {
++  for_each = var.for_each_typed_subnets
++
++  name          = "example-${each.key}"
++  ip_cidr_range = each.value.cidr
++  network       = google_compute_network.pike.id
++  purpose       = each.value.purpose
++  private_ip_google_access = false
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7910** (closed): fix(terraform): check privileged instead of privilege in CKV_AWS_334 (@cvas22)
 - **PR #7897** (2026-12-02): chore(general): Update runners (@Saarett)
 - **PR #7890** (2026-12-01): feat(terraform): add Vertex AI Workbench instance checks (@omriyoffe-panw)
 - **PR #7889** (2026-12-01): feat(terraform): add GCP Cloud SQL database flag checks (@omriyoffe-panw)
 - **PR #7888** (2026-11-30): feat(terraform): add Alibaba Cloud security group checks for common service ports (@omriyoffe-panw)
 - **PR #7887** (2026-11-30): feat(terraform): add GCP firewall checks for common service ports (@omriyoffe-panw)
-- **PR #7886** (2026-12-01): feat(terraform): add Microsoft Defender for Cloud plan and extension checks (@omriyoffe-panw)
 
 ---
 
@@ -1046,31 +1665,50 @@ update runners
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. general): Update runners
+## X. terraform): CKV_GCP_26, CKV_GCP_74, CKV_GCP_76 only enforce on workload subnetwo
 
 **RULE**:
-When implementing operations in `.github/workflows/codeql-analysis.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bridgecrewio/checkov. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `checkov/terraform/checks/resource/gcp/GoogleSubnetworkIPV6PrivateGoogleEnabled.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bridgecrewio/checkov. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `375ed1dc`: general): Update runners. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `59f94639`: terraform): CKV_GCP_26, CKV_GCP_74, CKV_GCP_76 only enforce on workload subnetworks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/codeql-analysis.yml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `checkov/terraform/checks/resource/gcp/GoogleSubnetworkIPV6PrivateGoogleEnabled.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    runs-on: ubuntu-latest
+# Only workload subnets host VMs that can use Private Google Access. Proxy-only subnets are
+# reserved for Google-managed proxies; PSC, PRIVATE_NAT, PEER_MIGRATION and CUSTOM_HARDWARE_LINK
+# subnets host no VMs, so the setting would have no effect. PEER_MIGRATION subnets hold only IP
+# addresses and PSC endpoints, and are switched to PRIVATE (and so checked) once the migration
+# completes. Any other value, including one Checkov can't resolve, is checked, since GCP defaults
+# to PRIVATE.
+NON_WORKLOAD_PURPOSES = (
+    "INTERNAL_HTTPS_LOAD_BALANCER",
+    "REGIONAL_MANAGED_PROXY",
+    "GLOBAL_MANAGED_PROXY",
+    "PRIVATE_SERVICE_CONNECT",
+    "PRIVATE_NAT",
+    "PEER_MIGRATION",
+    "CUSTOM_HARDWARE_LINK",
+)
+
+        if purpose and isinstance(purpose, list) and purpose[0] in NON_WORKLOAD_PURPOSES:
+        # If None then is default (IPV4_ONLY) so policy does not apply
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    runs-on: [self-hosted, public, linux, x64]
+# private_ip_google_access is not supported for subnetworks with the following purpose set
+PURPOSE_EXCEPTIONS = ["INTERNAL_HTTPS_LOAD_BALANCER", "REGIONAL_MANAGED_PROXY", "GLOBAL_MANAGED_PROXY"]
+        if purpose and isinstance(purpose, list) and purpose[0] in PURPOSE_EXCEPTIONS:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `375ed1dc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `59f94639` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

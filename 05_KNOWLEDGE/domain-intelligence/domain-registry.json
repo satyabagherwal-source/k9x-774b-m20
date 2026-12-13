@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T23:33:57.552Z",
+  "last_updated": "2026-12-13T23:47:39.947Z",
   "total_records": 4028,
   "domains": {
     "A": {
@@ -10230,8 +10230,8 @@
       "title": "Technical Construction Intelligence: bridgecrewio/checkov Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bridgecrewio-checkov-technical-construction-intelligence-bridgecrewio-checkov-co.md",
       "repository": "bridgecrewio/checkov",
-      "content_hash": "4ef1610e3923c13a62630b6333c5d03da94b5f407e47629787ba581d4b96c8e2",
-      "created_at": "2026-12-02T18:42:46.251Z"
+      "content_hash": "7065f92a424c6ac4bdb35b8f5ab151e19efcf16bb33e7a25c7d7df101ec8510f",
+      "created_at": "2026-12-13T23:47:21.582Z"
     },
     "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
@@ -10308,8 +10308,8 @@
       "title": "Technical Construction Intelligence: bridgecrewio-checkov-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bridgecrewio-checkov-learnings-technical-construction-intelligence-bridgecrewio-.md",
       "repository": "bridgecrewio-checkov-learnings",
-      "content_hash": "8f9547e8a4bc0925d43370e43952ce1c9672331fe5b0de97640a5ae18f588849",
-      "created_at": "2026-12-02T18:42:50.838Z"
+      "content_hash": "86397a50f12a7cb6d981de808cf815fac61a5e50a3caa2681d836954f411e076",
+      "created_at": "2026-12-13T23:47:32.317Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-27b-gsq-rco-gguf-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-27b-gsq-rco-gguf-core-invari",
@@ -15778,8 +15778,8 @@
       "title": "Research & Knowledge Intelligence: hf-aleph-alpha-kolibri-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-aleph-alpha-kolibri-1-learnings-research-knowledge-intelligence-hf-aleph-alph.md",
       "repository": "hf-aleph-alpha-kolibri-1-learnings",
-      "content_hash": "b9929f7099ad94b741a8b9b2bd8b8b7f6c626bbeb5bece80151a437689d2f1ef",
-      "created_at": "2026-12-12T03:47:07.353Z"
+      "content_hash": "dec33a39da7666bf41f1f8f13138a731d367edfd99f85e4d86a6134a04046174",
+      "created_at": "2026-12-13T23:47:30.238Z"
     },
     "domain_intelligence-architecture-intelligence-builderio-builder-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-builderio-builder-learnings-core-invariants",
@@ -24662,8 +24662,8 @@
       "title": "Content & Information Intelligence: etcd-io/etcd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-etcd-io-etcd-content-information-intelligence-etcd-io-etcd-core-invariants.md",
       "repository": "etcd-io/etcd",
-      "content_hash": "3545a71beb88e0f13f2919361180d19e883b569ef2b2a4c90aab362112f7654a",
-      "created_at": "2026-12-12T03:47:02.377Z"
+      "content_hash": "24d15d678c3b13585d48b5fd463ea03d67c74d33dcf9e9a808d5047500504131",
+      "created_at": "2026-12-13T23:47:26.207Z"
     },
     "DOM-D-CB5F7DEE": {
       "record_id": "DOM-D-CB5F7DEE",
@@ -24764,8 +24764,8 @@
       "title": "Content & Information Intelligence: etcd-io-etcd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-etcd-io-etcd-learnings-content-information-intelligence-etcd-io-etcd-learnings-c.md",
       "repository": "etcd-io-etcd-learnings",
-      "content_hash": "ca03092b3c23a0494c8b1c7ea71356f9b3df9013fe520262bbbdcfe631511e32",
-      "created_at": "2026-12-12T03:47:10.531Z"
+      "content_hash": "74a124a25a0277e13f2baeb948f2f9bc454640218363dfc33c4cad51d6bb2c29",
+      "created_at": "2026-12-13T23:47:39.947Z"
     },
     "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-core-invariants",
@@ -60313,8 +60313,8 @@
       "title": "Research & Knowledge Intelligence: Aleph-Alpha/Bienenelfe-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-aleph-alpha-kolibri-1-research-knowledge-intelligence-aleph-alpha-bienenelfe-.md",
       "repository": "Aleph-Alpha/Bienenelfe-1",
-      "content_hash": "502a8c6e2e9da12fc7e8df407d4ca692e35e866611cfc5dbb2c0c54ae80a3559",
-      "created_at": "2026-12-12T03:46:47.951Z"
+      "content_hash": "a92df48e2d2c4c2b7458c40af02b867ec8868851833beeae067876ff3306064c",
+      "created_at": "2026-12-13T23:47:10.803Z"
     },
     "DOM-D-27420174": {
       "record_id": "DOM-D-27420174",
