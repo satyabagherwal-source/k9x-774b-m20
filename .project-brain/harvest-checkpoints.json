@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T03:43:29.137Z",
+  "last_updated": "2026-12-13T04:04:35.874Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5721,14 +5721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-orange-opensource-hurl",
-      "content_hash": "9dfbf11c0149fcee6c58a86cc736d6c79d95eaa4aa572b8a2eff0a9c8d01f529",
-      "verified_at": "2026-12-11T19:18:49.951Z",
+      "content_hash": "6baccd5126049298d6a05355b71e4f52a0bf3e5c6343e76446633e7129017ed5",
+      "verified_at": "2026-12-13T04:04:35.874Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T19:18:49.951Z"
+      "last_updated": "2026-12-13T04:04:35.874Z"
     },
     "gregberge/svgr": {
       "repository": "gregberge/svgr",

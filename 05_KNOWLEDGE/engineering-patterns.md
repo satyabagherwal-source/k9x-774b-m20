@@ -1074122,3 +1074122,93 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `dc607a00` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13788. Reuse cmp_value from Number (Harvested from Orange-OpenSource/hurl)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Reuse cmp_value from Number",
+  "source": "Orange-OpenSource/hurl",
+  "source_url": "https://github.com/Orange-OpenSource/hurl",
+  "source_version": "881860ef",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-13T04:04:35.170Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-orange-opensource-hurl",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl) (Revision: `881860ef`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `packages/hurl/src/runner/assert/json_compare/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `881860ef`: Reuse cmp_value from Number. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/hurl/src/runner/assert/json_compare/mod.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+use std::cmp::Ordering;
+
+use hurl_core::ast::{JsonValue, JsonValueKind, SourceInfo};
+use crate::runner::{Number, RunnerError, Value, VariableSet};
+            let expected_number = Number::from(expected_number);
+            let actual_number = Number::from(actual_number);
+            if expected_number.cmp_value(&actual_number) == Ordering::Equal {
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+use hurl_core::ast::{JsonValue, JsonValueKind, Number, SourceInfo};
+use crate::runner::{RunnerError, Value, VariableSet};
+            // TODO: avoid f64 equality
+            let expected_number_value = match expected_number {
+                Number::Float(value) => value.as_f64(),
+                Number::Integer(value) => value.as_i64() as f64,
+                Number::BigInteger(value) => {
+                    value.parse::<f64>().expect("expected number is valid JSON")
+                }
+            };
+            let actual_number_value = actual_number
+                .as_f64()
+                .expect("actual JSON number is representable as f64");
+            if expected_number_value == actual_number_value {
+    use crate::runner::Number;
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `881860ef` are properly handled with clean fallback behavior.

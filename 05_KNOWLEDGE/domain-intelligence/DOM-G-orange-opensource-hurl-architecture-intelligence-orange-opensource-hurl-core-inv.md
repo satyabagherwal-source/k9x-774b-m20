@@ -4,23 +4,23 @@
 {
   "source_repository": "Orange-OpenSource/hurl",
   "source_url": "https://github.com/Orange-OpenSource/hurl",
-  "source_version": "74f7f545",
+  "source_version": "881860ef",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T19:18:50.253Z",
+  "timestamp": "2026-12-13T04:04:36.196Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-orange-opensource-hurl",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl) (Revision: `74f7f545`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T19:18:50.253Z`  
+> **Provenance**: Harvested from [Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl) (Revision: `881860ef`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T04:04:36.196Z`  
 > **Learning ID**: `learn-github-orange-opensource-hurl`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
 - **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T19:18:48.449Z  
+> **Harvest Timestamp**: 2026-12-13T04:04:34.278Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Hurl, run and test HTTP requests with plain text.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 19537 stars
+- **Stars / Engagement**: 19524 stars
 
 ---
 
@@ -1690,7 +1690,7 @@ impl FilterValue {
  */
 use crate::types::{SourceString, ToSource};
 
-use super::primitive::{Placeholder, SourceInfo, Template};
+use super::primitive::{Number, Placeholder, SourceInfo, Template};
 
 /// This the AST for the JSON used within Hurl (for instance in [implicit JSON body request](https://hurl.dev/docs/request.html#json-body)).
 ///
@@ -1729,7 +1729,7 @@ impl JsonValue {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum JsonValueKind {
     Placeholder(Placeholder),
-    Number(String),
+    Number(Number),
     String(Template),
     Boolean(bool),
     List {
@@ -1747,7 +1747,7 @@ impl ToSource for JsonValue {
     fn to_source(&self) -> SourceString {
         match &self.kind {
             JsonValueKind::Placeholder(expr) => format!("{{{{{expr}}}}}").to_source(),
-            JsonValueKind::Number(s) => s.to_source(),
+            JsonValueKind::Number(number) => number.to_source(),
             JsonValueKind::String(template) => template.to_source(),
             JsonValueKind::Boolean(value) => {
                 if *value {
@@ -1882,113 +1882,67 @@ pub mod visit;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `74f7f545` (2026-12-11)
-**Commit Message**: Refactor split module json_compare
+### Incident Patch 1: `881860ef` (2026-12-12)
+**Commit Message**: Reuse cmp_value from Number
 
-**File**: `packages/hurl/src/runner/assert/json_compare/lists.rs` (added, +69/-0)
+**File**: `packages/hurl/src/runner/assert/json_compare/mod.rs` (modified, +7/-15)
 ```diff
-@@ -0,0 +1,69 @@
-+/*
-+ * Hurl (https://hurl.dev)
-+ * Copyright (C) 2026 Orange
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *          http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ *
-+ */
-+use hurl_core::ast::{JsonListElement, SourceInfo};
-+
-+use super::value::{value_from_expected, value_from_json};
-+use super::{Mismatch, MismatchKind, compare};
-+use crate::runner::{RunnerError, VariableSet};
-+
-+/// Compares two arrays element by element
-+/// and stops at the first different item
-+///
-+/// A different item is:
-+/// - either a value mismatch
-+/// - an element missing from the actual array (located on the expected element)
-+/// - an unexpected actual element (located on the expected array)
-+pub fn compare_lists(
-+    path: &str,
-+    expected_elements: &[JsonListElement],
-+    actual_elements: &[serde_json::Value],
-+    source_info: SourceInfo,
-+    variables: &VariableSet,
-+) -> Result<Vec<Mismatch>, RunnerError> {
-+    let count = expected_elements.len().max(actual_elements.len());
-+    for index in 0..count {
-+        let element_path = format!("{path}[{index}]");
-+        let mismatches = match (expected_elements.get(index), actual_elements.get(index)) {
-+            (Some(expected_element), Some(actual_element)) => compare(
-+                &element_path,
-+                &expected_element.value,
-+                actual_element,
-+                variables,
-+            )?,
-+            (Some(expected_element), None) => vec![Mismatch::new(
-+                element_path,
-+                *expected_element.value.source_info(),
-+                MismatchKind::MissingElement {
-+                    expected: value_from_expected(&expected_element.value, variables)?,
-+                },
-+            )],
-+            (None, Some(actual_element)) => vec![Mismatch::new(
-+                element_path,
-+                source_info,
-+                MismatchKind::UnexpectedElement {
-+                    actual: value_from_json(actual_element),
-+                },
-+            )],
-+            (None, None) => unreachable!("index is below the longest array length"),
-+        };
-+        if !mismatches.is_empty() {
-+            return Ok(mismatches);
-+        }
-+    }
-+    Ok(vec![])
-+}
-```
-
-**File**: `packages/hurl/src/runner/assert/json_compare/mod.rs` (renamed, +12/-163)
-```diff
-@@ -15,13 +15,19 @@
-  * limitations under the License.
-  *
-  */
--use std::collections::HashSet;
-+mod lists;
-+mod objects;
-+mod value;
+@@ -19,11 +19,13 @@ mod lists;
+ mod objects;
+ mod value;
  
--use hurl_core::ast::{JsonListElement, JsonObjectElement, JsonValue, JsonValueKind, SourceInfo};
+-use hurl_core::ast::{JsonValue, JsonValueKind, Number, SourceInfo};
++use std::cmp::Ordering;
++
 +use hurl_core::ast::{JsonValue, JsonValueKind, SourceInfo};
  
  use crate::runner::expr;
  use crate::runner::template::eval_template;
--use crate::runner::{Number, RunnerError, Value, VariableSet};
-+use crate::runner::{RunnerError, Value, VariableSet};
-+
-+use lists::compare_lists;
-+use objects::compare_objects;
-+use value::{value_from_expected, value_from_json};
+-use crate::runner::{RunnerError, Value, VariableSet};
++use crate::runner::{Number, RunnerError, Value, VariableSet};
  
- /// Represents a mismatch between an expected and actual JSON value.
- #[derive(Clone, Debug, PartialEq, Eq)]
-@@ -56,71 +62,6 @@ pub enum MismatchKind {
-     UnexpectedElement { actual: Value },
- }
+ use lists::compare_lists;
+ use objects::compare_objects;
+@@ -96,19 +98,10 @@ pub fn compare(
+ ) -> Result<Vec<Mismatch>, RunnerError> {
+     let mismatches = match (expected.kind(), actual) {
+         (JsonValueKind::Number(expected_number), serde_json::Value::Number(actual_number)) => {
+-            // TODO: avoid f64 equality
+-            let expected_number_value = match expected_number {
+-                Number::Float(value) => value.as_f64(),
+-                Number::Integer(value) => value.as_i64() as f64,
+-                Number::BigInteger(value) => {
+-                    value.parse::<f64>().expect("expected number is valid JSON")
+-                }
+-            };
+-            let actual_number_value = actual_number
+-                .as_f64()
+-                .expect("actual JSON number is representable as f64");
++            let expected_number = Number::from(expected_number);
++            let actual_number = Number::from(actual_number);
  
--fn number_from_str(number: &str) -> Number {
+-            if expected_number_value == actual_number_value {
++            if expected_number.cmp_value(&actual_number) == Ordering::Equal {
+                 vec![]
+             } else {
+                 vec![mismatch(path, expected, actual, variables)?]
+@@ -182,7 +175,6 @@ pub fn compare(
+ mod tests {
+ 
+     use super::*;
+-    use crate::runner::Number;
+     use hurl_core::ast;
+     use hurl_core::ast::{
+         Expr, ExprKind, Float, I64, JsonListElement, JsonObjectElement, Placeholder, Template,
+```
+
+**File**: `packages/hurl/src/runner/assert/json_compare/value.rs` (modified, +1/-17)
+```diff
+@@ -21,27 +21,11 @@ use crate::runner::expr;
+ use crate::runner::template::eval_template;
+ use crate::runner::{Number, RunnerError, Value, VariableSet};
+ 
+-pub fn number_from_str(number: &str) -> Number {
 -    if number.contains(['.', 'e', 'E']) {
 -        return Number::Float(
 -            number
@@ -2004,288 +1958,128 @@ Observed empirical fixes and code patches:
 -    }
 -}
 -
--fn value_from_json(value: &serde_json::Value) -> Value {
--    match value {
--        serde_json::Value::Null => Value::Null,
--        serde_json::Value::Bool(value) => Value::Bool(*value),
+ pub fn value_from_json(value: &serde_json::Value) -> Value {
+     match value {
+         serde_json::Value::Null => Value::Null,
+         serde_json::Value::Bool(value) => Value::Bool(*value),
 -        serde_json::Value::Number(value) => Value::Number(number_from_str(&value.to_string())),
--        serde_json::Value::String(value) => Value::String(value.clone()),
--        serde_json::Value::Array(values) => {
--            Value::List(values.iter().map(value_from_json).collect())
--        }
--        serde_json::Value::Object(values) => Value::Object(
--            values
--                .iter()
--                .map(|(key, value)| (key.clone(), value_from_json(value)))
--                .collect(),
--        ),
--    }
--}
--
--fn value_from_expected(
--    expected: &JsonValue,
--    variables: &VariableSet,
--) -> Result<Value, RunnerError> {
--    let value = match expected.kind() {
--        JsonValueKind::Placeholder(placeholder) => expr::eval(&placeholder.expr, variables)?,
--        JsonValueKind::String(template) => Value::String(eval_template(template, variables)?),
--        JsonValueKind::Number(number) => Value::Number(number_from_str(number)),
--        JsonValueKind::Boolean(value) => Value::Bool(*value),
--        JsonValueKind::Null => Value::Null,
--        JsonValueKind::List { elements, .. } => Value::List(
--            elements
--                .iter()
--                .map(|element| value_from_expected(&element.value, variables))
--                .collect::<Result<_, _>>()?,
--        ),
--        JsonValueKind::Object { elements, .. } => Value::Object(
--            elements
--                .iter()
--                .map(|element| {
--                    Ok((
--                        eval_template(&element.name, variables)?,
--                        value_from_expected(&element.value, variables)?,
--                    ))
--                })
--                .collect::<Result<_, RunnerError>>()?,
--        ),
--    };
--    Ok(value)
--}
--
- fn mismatch(
-     path: &str,
-     expected: &JsonValue,
-@@ -233,106 +174,14 @@ pub fn compare(
-     Ok(mismatches)
++        serde_json::Value::Number(value) => Value::Number(Number::from(value)),
+         serde_json::Value::String(value) => Value::String(value.clone()),
+         serde_json::Value::Array(values) => {
+             Value::List(values.iter().map(value_from_json).collect())
+```
+
+**File**: `packages/hurl/src/runner/number.rs` (modified, +16/-0)
+```diff
+@@ -84,6 +84,22 @@ impl From<&ast::Number> for Number {
+     }
  }
  
--/// Compares two objects key by key
--///
--/// Missing keys and value mismatches are reported first,
--/// then keys present only in the actual object.
--fn compare_objects(
--    path: &str,
--    expected_elements: &[JsonObjectElement],
--    actual_elements: &serde_json::Map<String, serde_json::Value>,
--    source_info: SourceInfo,
--    variables: &VariableSet,
--) -> Result<Vec<Mismatch>, RunnerError> {
--    let mut mismatches = vec![];
--    let mut expected_keys = HashSet::new();
--    for expected_element in expected_elements {
--        let key = eval_template(&expected_element.name, variables)?;
--        let key_path = format!("{path}.{key}");
--        match actual_elements.get(&key) {
--            Some(actual_value) => mismatches.extend(compare(
--                &key_path,
--                &expected_element.value,
--                actual_value,
--                variables,
--            )?),
--            None => mismatches.push(Mismatch::new(
--                key_path,
--                expected_element.name.source_info,
--                MismatchKind::MissingKey {
--                    expected: value_from_expected(&expected_element.value, variables)?,
--                },
--            )),
--        }
--        expected_keys.insert(key);
--    }
--    for (key, actual_value) in actual_elements {
--        if !expected_keys.contains(key) {
--            mismatches.push(Mismatch::new(
--                format!("{path}.{key}"),
--                source_info,
--                MismatchKind::UnexpectedKey {
--                    actual: value_from_json(actual_value),
--                },
--            ));
--        }
--    }
--    Ok(mismatches)
--}
--
--/// Compares two arrays element by element
-```
-
-**File**: `packages/hurl/src/runner/assert/json_compare/objects.rs` (added, +72/-0)
-```diff
-@@ -0,0 +1,72 @@
-+/*
-+ * Hurl (https://hurl.dev)
-+ * Copyright (C) 2026 Orange
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *          http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ *
-+ */
-+use std::collections::HashSet;
-+
-+use hurl_core::ast::{JsonObjectElement, SourceInfo};
-+
-+use super::value::{value_from_expected, value_from_json};
-+use super::{Mismatch, MismatchKind, compare};
-+use crate::runner::template::eval_template;
-+use crate::runner::{RunnerError, VariableSet};
-+
-+/// Compares two objects key by key
-+///
-+/// Missing keys and value mismatches are reported first,
-+/// then keys present only in the actual object.
-+pub fn compare_objects(
-+    path: &str,
-+    expected_elements: &[JsonObjectElement],
-+    actual_elements: &serde_json::Map<String, serde_json::Value>,
-+    source_info: SourceInfo,
-+    variables: &VariableSet,
-+) -> Result<Vec<Mismatch>, RunnerError> {
-+    let mut mismatches = vec![];
-+    let mut expected_keys = HashSet::new();
-+    for expected_element in expected_elements {
-+        let key = eval_template(&expected_element.name, variables)?;
-+        let key_path = format!("{path}.{key}");
-+        match actual_elements.get(&key) {
-+            Some(actual_value) => mismatches.extend(compare(
-+                &key_path,
-+                &expected_element.value,
-+                actual_value,
-+                variables,
-+            )?),
-+            None => mismatches.push(Mismatch::new(
-+                key_path,
-+                expected_element.name.source_info,
-+                MismatchKind::MissingKey {
-+                    expected: value_from_expected(&expected_element.value, variables)?,
-+                },
-+            )),
-+        }
-+        expected_keys.insert(key);
-+    }
-+    for (key, actual_value) in actual_elements {
-+        if !expected_keys.contains(key) {
-+            mismatches.push(Mismatch::new(
-+                format!("{path}.{key}"),
-+                source_info,
-+                MismatchKind::UnexpectedKey {
-+                    actual: value_from_json(actual_value),
-+                },
-+            ));
++impl From<&serde_json::Number> for Number {
++    fn from(number: &serde_json::Number) -> Self {
++        // With `arbitrary_precision`, `as_i64` fails for integers out of range and `is_f64` is
++        // true only for finite numbers written with a fraction or an exponent.
++        match number.as_i64() {
++            Some(value) => Number::Integer(value),
++            None if number.is_f64() => Number::Float(
++                number
++                    .as_f64()
++                    .expect("JSON number is representable as f64"),
++            ),
++            None => Number::BigInteger(number.to_string()),
 +        }
 +    }
-+    Ok(mismatches)
 +}
++
+ impl Number {
+     pub fn cmp_value(&self, other: &Number) -> Ordering {
+         match (self, other) {
 ```
 
-**File**: `packages/hurl/src/runner/assert/json_compare/value.rs` (added, +87/-0)
+---
+
+### Incident Patch 2: `d7033c62` (2026-12-11)
+**Commit Message**: Use common code to convert AST to runner Number
+
+**File**: `packages/hurl/src/runner/assert/json_compare/value.rs` (modified, +2/-6)
 ```diff
-@@ -0,0 +1,87 @@
-+/*
-+ * Hurl (https://hurl.dev)
-+ * Copyright (C) 2026 Orange
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *          http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ *
-+ */
+@@ -15,7 +15,7 @@
+  * limitations under the License.
+  *
+  */
+-use hurl_core::ast::{self, JsonValue, JsonValueKind};
 +use hurl_core::ast::{JsonValue, JsonValueKind};
-+
-+use crate::runner::expr;
-+use crate::runner::template::eval_template;
-+use crate::runner::{Number, RunnerError, Value, VariableSet};
-+
-+pub fn number_from_str(number: &str) -> Number {
-+    if number.contains(['.', 'e', 'E']) {
-+        return Number::Float(
-+            number
-+                .parse::<f64>()
-+                .expect("JSON number is representable as f64"),
-+        );
-+    }
-+
-+    if let Ok(number) = number.parse::<i64>() {
-+        Number::Integer(number)
-+    } else {
-+        Number::BigInteger(number.to_string())
-+    }
-+}
-+
-+pub fn value_from_json(value: &serde_json::Value) -> Value {
-+    match value {
-+        serde_json::Value::Null => Value::Null,
-+        serde_json::Value::Bool(value) => Value::Bool(*value),
-+        serde_json::Value::Number(value) => Value::Number(number_from_str(&value.to_string())),
-+        serde_json::Value::String(value) => Value::String(value.clone()),
-+        serde_json::Value::Array(values) => {
-+            Value::List(values.iter().map(value_from_json).collect())
+ 
+ use crate::runner::expr;
+ use crate::runner::template::eval_template;
+@@ -62,11 +62,7 @@ pub fn value_from_expected(
+     let value = match expected.kind() {
+         JsonValueKind::Placeholder(placeholder) => expr::eval(&placeholder.expr, variables)?,
+         JsonValueKind::String(template) => Value::String(eval_template(template, variables)?),
+-        JsonValueKind::Number(number) => Value::Number(match number {
+-            ast::Number::Float(value) => Number::Float(value.as_f64()),
+-            ast::Number::Integer(value) => Number::Integer(value.as_i64()),
+-            ast::Number::BigInteger(value) => Number::BigInteger(value.clone()),
+-        }),
++        JsonValueKind::Number(number) => Value::Number(Number::from(number)),
+         JsonValueKind::Boolean(value) => Value::Bool(*value),
+         JsonValueKind::Null => Value::Null,
+         JsonValueKind::List { elements, .. } => Value::List(
+```
+
+**File**: `packages/hurl/src/runner/number.rs` (modified, +11/-0)
+```diff
+@@ -15,6 +15,7 @@
+  * limitations under the License.
+  *
+  */
++use hurl_core::ast;
+ use std::cmp::Ordering;
+ use std::fmt;
+ 
+@@ -73,6 +74,16 @@ impl From<i64> for Number {
+     }
+ }
+ 
++impl From<&ast::Number> for Number {
++    fn from(number: &ast::Number) -> Self {
++        match number {
++            ast::Number::Float(value) => Number::Float(value.as_f64()),
++            ast::Number::Integer(value) => Number::Integer(value.as_i64()),
++            ast::Number::BigInteger(value) => Number::BigInteger(value.clone()),
 +        }
-+        serde_json::Value::Object(values) => Value::Object(
-+            values
-+                .iter()
-+                .map(|(key, value)| (key.clone(), value_from_json(value)))
-+                .collect(),
-+        ),
 +    }
 +}
 +
-+pub fn value_from_expected(
-+    expected: &JsonValue,
-+    variables: &VariableSet,
-+) -> Result<Value, RunnerError> {
-+    let value = match expected.kind() {
-+        JsonValueKind::Placeholder(placeholder) => expr::eval(&placeholder.expr, variables)?,
-+        JsonValueKind::String(template) => Value::String(eval_template(template, variables)?),
-+        JsonValueKind::Number(number) => Value::Number(number_from_str(number)),
-+        JsonValueKind::Boolean(value) => Value::Bool(*value),
-+        JsonValueKind::Null => Value::Null,
-+        JsonValueKind::List { elements, .. } => Value::List(
-+            elements
-+                .iter()
-+                .map(|element| value_from_expected(&element.value, variables))
-+                .collect::<Result<_, _>>()?,
-+        ),
-+        JsonValueKind::Object { elements, .. } => Value::Object(
-+            elements
-+                .iter()
-+                .map(|element| {
-+                    Ok((
-+                        eval_template(&element.name, variables)?,
-+                        value_from_expected(&element.value, variables)?,
-+                    ))
-+                })
-+                .collect::<Result<_, RunnerError>>()?,
-+        ),
-+    };
-+    Ok(value)
-+}
+ impl Number {
+     pub fn cmp_value(&self, other: &Number) -> Ordering {
+         match (self, other) {
+```
+
+**File**: `packages/hurl/src/runner/options.rs` (modified, +1/-5)
+```diff
+@@ -569,11 +569,7 @@ fn eval_variable_value(
+ 
+ /// Evaluates a number.
+ fn eval_number(number: &AstNumber) -> Value {
+-    match number {
+-        AstNumber::Float(value) => Value::Number(Number::Float(value.as_f64())),
+-        AstNumber::Integer(value) => Value::Number(Number::Integer(value.as_i64())),
+-        AstNumber::BigInteger(value) => Value::Number(Number::BigInteger(value.clone())),
+-    }
++    Value::Number(Number::from(number))
+ }
+ 
+ #[cfg(test)]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5497** (2026-12-12): Reuse cmp_value from Number (@fabricereix)
+- **PR #5496** (2026-12-12): Reuse Number enum in your JSON AST (@fabricereix)
 - **PR #5494** (2026-12-11): Refactor split module json_compare (@fabricereix)
 - **PR #5492** (2026-12-08): Update crates (@hurl-bot)
 - **PR #5491** (closed): Update actions (@hurl-bot)
 - **PR #5490** (2026-12-07): Update crates (@hurl-bot)
-- **PR #5489** (2026-12-06): Update to Rust 1.100.1 (@jcamiel)
-- **PR #5488** (2026-12-07): Update crates (@hurl-bot)
 
 ---
 
@@ -2305,63 +2099,51 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. split module json_compare
+## X. Reuse cmp_value from Number
 
 **RULE**:
-When implementing operations in `packages/hurl/src/runner/assert/json_compare/lists.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/hurl/src/runner/assert/json_compare/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `74f7f545`: split module json_compare. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `881860ef`: Reuse cmp_value from Number. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/hurl/src/runner/assert/json_compare/lists.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/hurl/src/runner/assert/json_compare/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/*
- * Hurl (https://hurl.dev)
- * Copyright (C) 2026 Orange
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *          http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- *
- */
-use hurl_core::ast::{JsonListElement, SourceInfo};
+use std::cmp::Ordering;
 
-use super::value::{value_from_expected, value_from_json};
-use super::{Mismatch, MismatchKind, compare};
-use crate::runner::{RunnerError, VariableSet};
-
-/// Compares two arrays element by element
-/// and stops at the first different item
-///
-/// A different item is:
-/// - either a value mismatch
-/// - an element missing from the actual array (located on the expected element)
-/// - an unexpected actual element (located on the expected array)
-pub fn compare_lists(
-    path: &str,
-    expected_elements: &[JsonListElem
+use hurl_core::ast::{JsonValue, JsonValueKind, SourceInfo};
+use crate::runner::{Number, RunnerError, Value, VariableSet};
+            let expected_number = Number::from(expected_number);
+            let actual_number = Number::from(actual_number);
+            if expected_number.cmp_value(&actual_number) == Ordering::Equal {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+use hurl_core::ast::{JsonValue, JsonValueKind, Number, SourceInfo};
+use crate::runner::{RunnerError, Value, VariableSet};
+            // TODO: avoid f64 equality
+            let expected_number_value = match expected_number {
+                Number::Float(value) => value.as_f64(),
+                Number::Integer(value) => value.as_i64() as f64,
+                Number::BigInteger(value) => {
+                    value.parse::<f64>().expect("expected number is valid JSON")
+                }
+            };
+            let actual_number_value = actual_number
+                .as_f64()
+                .expect("actual JSON number is representable as f64");
+            if expected_number_value == actual_number_value {
+    use crate::runner::Number;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `74f7f545` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `881860ef` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

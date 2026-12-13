@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T03:54:48.465Z",
+  "last_updated": "2026-12-13T04:04:51.413Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34928,
+  "total_items": 34930,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e7198cf062621399c5a1e347d93ed30712dcac8b3b1af3c08ec48ab81b3cd31",
+      "content_hash": "98d9b0385f86f0bbe8480eba1a646b25ddb1baea2a0ba8c79dc859bc83ef1368",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T03:54:45.578Z"
+      "persisted_at": "2026-12-13T04:04:51.413Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "07e604b25c861b153fa5fac60d2b834eb40cfb31d5736754f65801a83d8c2f0d",
+      "content_hash": "8abf4b40adfb7907585c13c06b512de27f3dc3ca43e6f87ecd1562158ab0dc0d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T03:43:42.542Z"
+      "persisted_at": "2026-12-13T04:04:48.070Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "1cd0c566b991d68c290c120a7ebda71b96e0dad8d57283186c853ab30cd3c373",
+      "content_hash": "725a832bff157ea68288a60e9dc289a50649061e59b23156f1838194b348ae4c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T03:43:42.955Z"
+      "persisted_at": "2026-12-13T04:04:48.335Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -256606,8 +256606,8 @@
       "slug": "orange-opensource-hurl",
       "platform": "github",
       "source_url": "https://github.com/Orange-OpenSource/hurl",
-      "source_version": "74f7f545",
-      "content_hash": "9dfbf11c0149fcee6c58a86cc736d6c79d95eaa4aa572b8a2eff0a9c8d01f529",
+      "source_version": "881860ef",
+      "content_hash": "6baccd5126049298d6a05355b71e4f52a0bf3e5c6343e76446633e7129017ed5",
       "dossier_path": "07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
       "promoted_rules": [
@@ -256695,6 +256695,11 @@
           "number": 13543,
           "title": "split module json_compare",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13788,
+          "title": "Reuse cmp_value from Number",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -256702,7 +256707,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T19:18:49.647Z",
+      "verified_at": "2026-12-13T04:04:35.550Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256756,10 +256761,10 @@
       "relative_path": "08_VERIFICATION/orange-opensource-hurl-verification-protocol-empirical-defect-shield-for-orange-.md",
       "title": "Verification Protocol: Empirical Defect Shield for Orange-OpenSource/hurl",
       "repository": "Orange-OpenSource/hurl",
-      "source_version": "74f7f545",
-      "content_hash": "9904f261fecd30e5fbd40c88797c9d2e07e799a382ed1d33e53a11bc08025d0a",
+      "source_version": "881860ef",
+      "content_hash": "abc1ac7a4bbebfe7741db5a06b7b5027131fbf4b5d7bee16f712d67904d6d7fe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T19:18:50.778Z"
+      "persisted_at": "2026-12-13T04:04:36.723Z"
     },
     "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-learnings-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-learnings-core-invari",
@@ -256781,9 +256786,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for orange-opensource-hurl-learnings",
       "repository": "orange-opensource-hurl-learnings",
       "source_version": "HEAD",
-      "content_hash": "e627c7749392947706c27638688ccc8ddf04a276fdea4623673ad188b722d379",
+      "content_hash": "c79f9028e2de9d2e49bc268deae679ab133c855610188f215da322be78675b89",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T19:19:00.338Z"
+      "persisted_at": "2026-12-13T04:04:46.891Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-omni-2b-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-omni-2b-learnings-core-invarian",
@@ -303118,10 +303123,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "repository": "Orange-OpenSource/hurl",
-      "source_version": "74f7f545",
-      "content_hash": "a72d1b235221f7eedfefb566a1a6851b2d23aabc53205800f68da15a3fd610dc",
+      "source_version": "881860ef",
+      "content_hash": "bc0aa2299a0e1189d9ecff0790edaa1912ffdc5b3a07fb82b7b6615849240e3e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T19:18:50.521Z"
+      "persisted_at": "2026-12-13T04:04:36.471Z"
     },
     "rule-9147": {
       "learning_id": "rule-9147",
@@ -303169,9 +303174,9 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "repository": "orange-opensource-hurl-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b175c24640f941d5809797836a2298f79ed79c68e2d0e4249990da952d39787",
+      "content_hash": "4fff484313733ceb1157b5d8401e265e040d7c739e871ebe049582400c14fde8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T19:19:00.075Z"
+      "persisted_at": "2026-12-13T04:04:46.626Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",
@@ -306572,9 +306577,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "fb68a5d64012e6fbd947e5f8fb27e56cb76aee120e3721a5e6b8a6d5d036ee3a",
+      "content_hash": "10f324436eab69b81632d38b64299fe68f114ea2cff5abae885e763cda734df4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T03:54:45.034Z"
+      "persisted_at": "2026-12-13T04:04:50.881Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -463335,9 +463340,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "33e5cd5709dfee8ef941ae08264745980291a09b3dd680b90dcdc50cc675e84e",
+      "content_hash": "22b355e0cc37f1c9d8ad85d5b45a25778971c777995bbeb0acb2b645f04c3603",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T03:54:45.332Z"
+      "persisted_at": "2026-12-13T04:04:51.192Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -476834,13 +476839,13 @@
       "item_id": "candidate_directive-requirements-replace-orjson-with-meteorjson",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-8EIN-requirements-replace-orjson-with-meteorjson.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-LDYC-requirements-replace-orjson-with-meteorjson.md",
       "title": "requirements: Replace orjson with meteorjson.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "479cb1e85b32be9b6196483af6b92933abb55cfef238a29dd84720c90b5943a3",
+      "content_hash": "33f9d37a788b318d9095bcc6aa09661bd1832d64ad89d93f0bb038081674460e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T03:54:44.739Z"
+      "persisted_at": "2026-12-13T04:04:50.540Z"
     },
     "candidate_directive-portal-preserve-role-list-sorting-after-refresh": {
       "item_id": "candidate_directive-portal-preserve-role-list-sorting-after-refresh",
@@ -479232,13 +479237,13 @@
       "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-U77F-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-LBT4-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "title": "web): screen local serve-web requests by host and origin",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "3f22c6f61057f355e01859bb5e64ceb960e91aed95a8136c2259f4ab5d48de65",
+      "content_hash": "1d6c884ad522ccf766997a726e1adbc639210520d31d75f4b2db15d0153491c8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T03:43:42.080Z"
+      "persisted_at": "2026-12-13T04:04:47.759Z"
     },
     "rule-13582": {
       "learning_id": "rule-13582",
@@ -487906,6 +487911,32 @@
       "content_hash": "7f6f3b1c5a26fc772620d1aa978a9683dfd622fecbd1126f2ea4ca3a770bf9b0",
       "domain_letter": "G",
       "persisted_at": "2026-12-13T03:43:39.376Z"
+    },
+    "rule-13788": {
+      "learning_id": "rule-13788",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13788,
+      "title": "Reuse cmp_value from Number",
+      "source_url": "https://github.com/Orange-OpenSource/hurl",
+      "source_version": "881860ef",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T04:04:35.550Z"
+    },
+    "candidate_directive-reuse-cmp_value-from-number": {
+      "item_id": "candidate_directive-reuse-cmp_value-from-number",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LAON-reuse-cmp_value-from-number.md",
+      "title": "Reuse cmp_value from Number",
+      "repository": "orange-opensource-hurl-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0c380bf8f91760737526d59d5125ef73b89df7c6d7a587b94d3a24536367bcdc",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T04:04:46.302Z"
     }
   },
   "ai-builder-brain": {

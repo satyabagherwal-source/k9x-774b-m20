@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T03:54:48.465Z",
+  "last_updated": "2026-12-13T04:04:50.881Z",
   "total_records": 3969,
   "domains": {
     "A": {
@@ -10702,8 +10702,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "07e604b25c861b153fa5fac60d2b834eb40cfb31d5736754f65801a83d8c2f0d",
-      "created_at": "2026-12-13T03:43:42.542Z"
+      "content_hash": "8abf4b40adfb7907585c13c06b512de27f3dc3ca43e6f87ecd1562158ab0dc0d",
+      "created_at": "2026-12-13T04:04:48.070Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -31928,8 +31928,8 @@
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "repository": "Orange-OpenSource/hurl",
-      "content_hash": "a72d1b235221f7eedfefb566a1a6851b2d23aabc53205800f68da15a3fd610dc",
-      "created_at": "2026-12-11T19:18:50.521Z"
+      "content_hash": "bc0aa2299a0e1189d9ecff0790edaa1912ffdc5b3a07fb82b7b6615849240e3e",
+      "created_at": "2026-12-13T04:04:36.471Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants",
@@ -31946,8 +31946,8 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-learnings-architecture-intelligence-orange-opensource-hur.md",
       "repository": "orange-opensource-hurl-learnings",
-      "content_hash": "0b175c24640f941d5809797836a2298f79ed79c68e2d0e4249990da952d39787",
-      "created_at": "2026-12-11T19:19:00.075Z"
+      "content_hash": "4fff484313733ceb1157b5d8401e265e040d7c739e871ebe049582400c14fde8",
+      "created_at": "2026-12-13T04:04:46.626Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",
@@ -33065,8 +33065,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "fb68a5d64012e6fbd947e5f8fb27e56cb76aee120e3721a5e6b8a6d5d036ee3a",
-      "created_at": "2026-12-13T03:54:45.034Z"
+      "content_hash": "10f324436eab69b81632d38b64299fe68f114ea2cff5abae885e763cda734df4",
+      "created_at": "2026-12-13T04:04:50.881Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",

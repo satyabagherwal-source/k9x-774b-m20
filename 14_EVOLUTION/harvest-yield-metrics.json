@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T03:43:29.132Z",
-  "total_cycles_completed": 17505,
-  "total_learnings_persisted": 17505,
-  "total_rules_promoted": 14926,
+  "last_updated": "2026-12-13T04:04:35.871Z",
+  "total_cycles_completed": 17506,
+  "total_learnings_persisted": 17506,
+  "total_rules_promoted": 14927,
   "history": [
-    {
-      "timestamp": "2026-12-12T07:54:03.868Z",
-      "repository": "MariaDB/server",
-      "learningId": "learn-github-mariadb-server",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T08:09:59.423Z",
       "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-13T03:43:29.132Z",
       "repository": "1jehuang/jcode",
       "learningId": "learn-github-1jehuang-jcode",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T04:04:35.871Z",
+      "repository": "Orange-OpenSource/hurl",
+      "learningId": "learn-github-orange-opensource-hurl",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

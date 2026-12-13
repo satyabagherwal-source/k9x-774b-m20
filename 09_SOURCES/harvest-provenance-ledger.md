@@ -18594,3 +18594,4 @@ Every entry in this ledger must capture:
 | `learn-github-rainbow-me-rainbow` | `https://github.com/rainbow-me/rainbow` | `b0b81dfe` | Multi-dimensional audit evidence | 2026-12-13T03:29:18.227Z |
 | `learn-dom-f-6a929595` | `project://ratatui-ratatui` | `f7111721` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ratatui-ratatui-learnings.md` | 2026-12-13T03:29:58.329Z |
 | `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `d86d9146` | Multi-dimensional audit evidence | 2026-12-13T03:43:29.124Z |
+| `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `881860ef` | Multi-dimensional audit evidence | 2026-12-13T04:04:35.866Z |

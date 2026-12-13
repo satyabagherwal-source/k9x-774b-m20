@@ -3733,10 +3733,10 @@
     "repository": "Orange-OpenSource/hurl",
     "platform": "github",
     "sourceUrl": "https://github.com/Orange-OpenSource/hurl",
-    "sourceVersion": "74f7f545",
+    "sourceVersion": "881860ef",
     "license": "Apache-2.0",
-    "contentHash": "9dfbf11c0149fcee6c58a86cc736d6c79d95eaa4aa572b8a2eff0a9c8d01f529",
-    "lastHarvestedAt": "2026-12-11T19:18:49.943Z",
+    "contentHash": "6baccd5126049298d6a05355b71e4f52a0bf3e5c6343e76446633e7129017ed5",
+    "lastHarvestedAt": "2026-12-13T04:04:35.866Z",
     "learningId": "learn-github-orange-opensource-hurl"
   },
   "gregberge-svgr": {
