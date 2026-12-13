@@ -18535,3 +18535,4 @@
 | `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T23:36:52.105Z` | `maziyarpanahi-openmed` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-AC3C0E39` [Domain K] | Yes (`331b4242...`) |
 | `CYCLE-20261212-FTF4` | `2026-12-12T23:48:34.096Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13706` | Yes (`af61f6a3...`) |
 | `CYCLE-20261212-FWIF` | `2026-12-12T23:48:38.103Z` | `bernaferrari/FigmaToCode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13770` | Yes (`a72773e4...`) |
+| `CYCLE-20261213-BPYJ` | `2026-12-13T00:13:22.603Z` | `buresdv/Cork` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/buresdv-cork-learnings.md` | Yes (`bab3321e...`) |

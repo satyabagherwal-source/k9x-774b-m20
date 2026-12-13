@@ -8253,10 +8253,10 @@
     "repository": "buresdv/Cork",
     "platform": "github",
     "sourceUrl": "https://github.com/buresdv/Cork",
-    "sourceVersion": "441c8b28",
+    "sourceVersion": "3db58136",
     "license": "NOASSERTION",
-    "contentHash": "99c13154c315550cbe6ac63d0fa3f93651ee1dec313d26fba53d1e8741417c66",
-    "lastHarvestedAt": "2026-12-05T04:31:12.795Z",
+    "contentHash": "bab3321ead7d5001e53e4b3fdf0315cc1cc1fb67cd3ab6264f04a5275300149c",
+    "lastHarvestedAt": "2026-12-13T00:13:22.609Z",
     "learningId": "learn-github-buresdv-cork"
   },
   "productdevbook-port-killer": {

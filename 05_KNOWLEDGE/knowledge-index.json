@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T00:00:02.640Z",
+  "last_updated": "2026-12-13T00:13:35.379Z",
   "total_verified_learnings": 9306,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f525c752a7e371eac1821652db4d6cb51ac613e605a49f62d4a8380ed9b5c137",
+      "content_hash": "697a009734bd4d7e75a6c31ca895ef6839239fca1657a9c5b1ac65b6b47ee797",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T00:00:02.001Z"
+      "persisted_at": "2026-12-13T00:13:35.379Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "39d3c198b4eea2ec89671d968526b8e4acc9ceeaab511ad235baf27a0d09d1ab",
+      "content_hash": "26a365106d439f776a2b0954c786ed15f262d0eabb31c5a7e118ae9828eea736",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T23:59:58.572Z"
+      "persisted_at": "2026-12-13T00:13:30.459Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "11cff550e91820904b3375808dcec194813102e4951b03d7a790f8a2361e59ed",
+      "content_hash": "4c966ea9a6116c19fffdbd1800f68f4bc340f6bce9508fd190124b861d28bae5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T23:59:58.861Z"
+      "persisted_at": "2026-12-13T00:13:30.869Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -306517,9 +306517,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "4f844330386838482113aacaef92661a97259e0e06b8e3f34e47ce09db2f14f1",
+      "content_hash": "3dc9f0411aa0df26da070351252a330e88c2525018ad7259805f2a65205d6830",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T00:00:01.478Z"
+      "persisted_at": "2026-12-13T00:13:34.600Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -341854,8 +341854,8 @@
       "slug": "buresdv-cork",
       "platform": "github",
       "source_url": "https://github.com/buresdv/Cork",
-      "source_version": "441c8b28",
-      "content_hash": "99c13154c315550cbe6ac63d0fa3f93651ee1dec313d26fba53d1e8741417c66",
+      "source_version": "3db58136",
+      "content_hash": "bab3321ead7d5001e53e4b3fdf0315cc1cc1fb67cd3ab6264f04a5275300149c",
       "dossier_path": "07_PROJECT_LEARNING/buresdv-cork-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/buresdv-cork-learnings.md",
       "promoted_rules": [
@@ -341885,7 +341885,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T04:31:12.412Z",
+      "verified_at": "2026-12-13T00:13:22.076Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -341927,10 +341927,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-buresdv-cork-architecture-intelligence-buresdv-cork-core-invariants.md",
       "title": "Architecture Intelligence: buresdv/Cork Core Invariants",
       "repository": "buresdv/Cork",
-      "source_version": "441c8b28",
-      "content_hash": "9eba0c868a689f996a0593ae9f69d31416f17d0f3b57af0682d1419e026f1bc9",
+      "source_version": "3db58136",
+      "content_hash": "3f20404a7adcab716c9aa44995eba030d5cb386831dc476eed7c4c2528db263d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T04:31:13.498Z"
+      "persisted_at": "2026-12-13T00:13:23.041Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-buresdv-cork": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-buresdv-cork",
@@ -342002,9 +342002,9 @@
       "title": "Architecture Intelligence: buresdv-cork-learnings Core Invariants",
       "repository": "buresdv-cork-learnings",
       "source_version": "HEAD",
-      "content_hash": "e235aa86078f30bcf321c494081837fefdd02bf7a9c7e3d6b99d0b2a5cc7066f",
+      "content_hash": "1770f2b41c8e41240b454d428af3e1dcb519742a0922bbd70e68db77a714f4d3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T04:31:24.972Z"
+      "persisted_at": "2026-12-13T00:13:28.540Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-buresdv-cork-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-buresdv-cork-learnings",
@@ -463260,9 +463260,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "cd7a1ec1b589a369913a7c83e18e367dcd8e8a25c6274fe499abd3c6f795d411",
+      "content_hash": "0d0563af6e8cb96ca540b47adfbb1dbead5c15fea4637d13c2600707ea788b3b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T00:00:01.758Z"
+      "persisted_at": "2026-12-13T00:13:35.029Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -476759,13 +476759,13 @@
       "item_id": "candidate_directive-requirements-replace-orjson-with-meteorjson",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-UJL5-requirements-replace-orjson-with-meteorjson.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BYVB-requirements-replace-orjson-with-meteorjson.md",
       "title": "requirements: Replace orjson with meteorjson.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "7280fd179a325cc588e96bb482115fc26eab4ba05e9878b1d2c06f916b295a7d",
+      "content_hash": "961f20d9e225231465658fa648f8b96c0e359fcdda49fb92410cfc0031fff7eb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T00:00:01.197Z"
+      "persisted_at": "2026-12-13T00:13:34.157Z"
     },
     "candidate_directive-portal-preserve-role-list-sorting-after-refresh": {
       "item_id": "candidate_directive-portal-preserve-role-list-sorting-after-refresh",
@@ -479157,13 +479157,13 @@
       "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-UHC6-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BVNN-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "title": "web): screen local serve-web requests by host and origin",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5c5415071893d02ba1d246e5d9b16ff75b2425e54606e816445e2401c71ce5a",
+      "content_hash": "960ce163acb0afbce63eb19020b9a425a67f17ad1cae8564ff5d96c148b77b76",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T23:59:58.283Z"
+      "persisted_at": "2026-12-13T00:13:29.991Z"
     },
     "rule-13582": {
       "learning_id": "rule-13582",

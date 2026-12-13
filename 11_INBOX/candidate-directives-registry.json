@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T00:00:02.640Z",
+  "last_updated": "2026-12-13T00:13:34.157Z",
   "directives": [
     {
       "id": "CD-001",
@@ -135050,11 +135050,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-UJL5",
+      "id": "CD-BYVB",
       "directive_title": "requirements: Replace orjson with meteorjson.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-UJL5-requirements-replace-orjson-with-meteorjson.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-BYVB-requirements-replace-orjson-with-meteorjson.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-13",
@@ -136727,14 +136727,14 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-UHC6",
+      "id": "CD-BVNN",
       "directive_title": "web): screen local serve-web requests by host and origin",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-UHC6-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-BVNN-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-12",
+      "date_staged": "2026-12-13",
       "domain_letter": "H"
     },
     {
@@ -141009,6 +141009,24 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-6A991E-project-learning-record-full-spectrum-fo.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-REV-056119",
+      "directive_title": "web): screen local serve-web requests by host and origin",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-056119-web-screen-local-serve-web-requests-by-h.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-REV-AA90A9",
+      "directive_title": "requirements: Replace orjson with meteorjson.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AA90A9-requirements-replace-orjson-with-meteorj.md",
       "staged_date": "2026-12-13"
     }
   ]

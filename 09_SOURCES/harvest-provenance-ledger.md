@@ -18568,3 +18568,4 @@ Every entry in this ledger must capture:
 | `learn-dom-k-ac3c0e39` | `project://maziyarpanahi-openmed` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maziyarpanahi-openmed-learnings.md` | 2026-12-12T23:36:52.105Z |
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `de468159` | Multi-dimensional audit evidence | 2026-12-12T23:48:34.101Z |
 | `learn-github-bernaferrari-figmatocode` | `https://github.com/bernaferrari/FigmaToCode` | `b6284ebd` | Multi-dimensional audit evidence | 2026-12-12T23:48:38.108Z |
+| `learn-github-buresdv-cork` | `https://github.com/buresdv/Cork` | `3db58136` | Multi-dimensional audit evidence | 2026-12-13T00:13:22.609Z |

@@ -4,24 +4,24 @@
 {
   "source_repository": "buresdv/Cork",
   "source_url": "https://github.com/buresdv/Cork",
-  "source_version": "441c8b28",
+  "source_version": "3db58136",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-05T04:31:13.176Z",
+  "timestamp": "2026-12-13T00:13:23.039Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-buresdv-cork",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [buresdv/Cork](https://github.com/buresdv/Cork) (Revision: `441c8b28`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-05T04:31:13.176Z`  
+> **Provenance**: Harvested from [buresdv/Cork](https://github.com/buresdv/Cork) (Revision: `3db58136`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-13T00:13:23.039Z`  
 > **Learning ID**: `learn-github-buresdv-cork`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: A (Human & Need Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: A (Human & Need Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from buresdv/Cork:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/buresdv-cork-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/buresdv/Cork](https://github.com/buresdv/Cork))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T04:31:11.027Z  
+> **Harvest Timestamp**: 2026-12-13T00:13:21.344Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1258,71 +1258,20 @@ extension ServicesFatalError
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eabe99af` (2026-12-01)
-**Commit Message**: + Debug functions for warnings tracker
+### Incident Patch 1: `3db58136` (2026-12-12)
+**Commit Message**: Merge translations into string catalog (#710)
 
-**File**: `Cork/CorkApp.swift` (modified, +13/-0)
-```diff
-@@ -29,6 +29,7 @@ struct CorkApp: App
-     @InjectedObservable(\.navigationManager) var navigationManager
-     @InjectedObservable(\.brewfileManager) var brewfileManager: BrewfileManager
-     @InjectedObservable(\.outdatedPackagesTracker) var outdatedPackagesTracker: OutdatedPackagesTracker
-+    @InjectedObservable(\.warningsTracker) var warningsTracker: WarningsTracker
- 
-     @State var brewPackagesTracker: BrewPackagesTracker = .init()
-     @State var tapTracker: TapTracker = .init()
-@@ -650,6 +651,18 @@ struct CorkApp: App
-         } label: {
-             Text("debug.action.ui")
-         }
-+        
-+        Menu
-+        {
-+            Button
-+            {
-+                warningsTracker.insertWarning(warningToInsert: .standardError(.init(rawOutput: "DEBUG WARNING \(Int.random(in: 1...100))")))
-+            } label: {
-+                Text("debug.action.insert-debug-warning-into-warnings-tracker")
-+            }
-+        } label: {
-+            Text("debug.action.packages")
-+        }
-     }
- 
-     // MARK: - Functions
-```
+Co-authored-by: buresdv <[REDACTED_EMAIL]>
 
-**File**: `Cork/Localizable.xcstrings` (modified, +6/-0)
-```diff
-@@ -41992,6 +41992,9 @@
-     },
-     "debug.action.insert-debug-element-into-outdated-package-tracker" : {
- 
-+    },
-+    "debug.action.insert-debug-warning-into-warnings-tracker" : {
-+
-     },
-     "debug.action.licensing" : {
-       "localizations" : {
-@@ -42116,6 +42119,9 @@
-           }
-         }
-       }
-+    },
-+    "debug.action.packages" : {
-+
-     },
-     "debug.action.reset-license-state" : {
-       "localizations" : {
-```
+
 
 #### Recent Merged Pull Requests:
+- **PR #710** (2026-12-12): Merge translations into string catalog (@github-actions[bot])
 - **PR #708** (2026-11-30): Merge translations into string catalog (@github-actions[bot])
 - **PR #706** (closed): New Crowdin updates (@buresdv)
 - **PR #704** (closed): New Crowdin updates (@buresdv)
 - **PR #703** (2026-11-29): Merge translations into string catalog (@github-actions[bot])
 - **PR #702** (closed): New Crowdin updates (@buresdv)
-- **PR #701** (2026-11-29): Merge translations into string catalog (@github-actions[bot])
 
 ---
 
@@ -1336,49 +1285,6 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. + Debug functions for warnings tracker
-
-**RULE**:
-When implementing operations in `Cork/CorkApp.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in buresdv/Cork. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `eabe99af`: + Debug functions for warnings tracker. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cork/CorkApp.swift`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```swift
-// Verified production-grade fix pattern:
-    @InjectedObservable(\.warningsTracker) var warningsTracker: WarningsTracker
-        
-        Menu
-        {
-            Button
-            {
-                warningsTracker.insertWarning(warningToInsert: .standardError(.init(rawOutput: "DEBUG WARNING \(Int.random(in: 1...100))")))
-            } label: {
-                Text("debug.action.insert-debug-warning-into-warnings-tracker")
-            }
-        } label: {
-            Text("debug.action.packages")
-        }
-```
-
-**NEGATIVE CONSTRAINT**:
-```swift
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `eabe99af` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

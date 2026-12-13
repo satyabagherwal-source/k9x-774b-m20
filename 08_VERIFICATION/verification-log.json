@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-01JY",
-    "timestamp": "2026-12-11T07:28:51.166Z",
-    "repository": "Nexting-ai/nexting",
-    "learningId": "learn-github-nexting-ai-nexting",
-    "contentHash": "009763169ee77c55886e4cc8880a8eb9301062d9c11ebcb578b35fe87bd3fd33",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-03XZ",
     "timestamp": "2026-12-11T07:28:54.263Z",
     "repository": "zai-org/GLM-5.3",
@@ -7492,6 +7477,21 @@
     "contentHash": "a72773e4e43fa50a1d2284f76653d6de0cf7f2ce6d0d7914b64a972b8b8d13cc",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-BPYJ",
+    "timestamp": "2026-12-13T00:13:22.603Z",
+    "repository": "buresdv/Cork",
+    "learningId": "learn-github-buresdv-cork",
+    "contentHash": "bab3321ead7d5001e53e4b3fdf0315cc1cc1fb67cd3ab6264f04a5275300149c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
