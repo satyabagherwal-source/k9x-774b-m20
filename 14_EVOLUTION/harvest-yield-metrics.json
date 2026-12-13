@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T06:46:47.632Z",
-  "total_cycles_completed": 17524,
-  "total_learnings_persisted": 17524,
+  "last_updated": "2026-12-13T06:57:42.575Z",
+  "total_cycles_completed": 17525,
+  "total_learnings_persisted": 17525,
   "total_rules_promoted": 14942,
   "history": [
-    {
-      "timestamp": "2026-12-12T09:28:32.807Z",
-      "repository": "duckdb/duckdb",
-      "learningId": "learn-github-duckdb-duckdb",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T09:42:33.661Z",
       "repository": "jialinyyzz/humanizer",
@@ -1403,6 +1396,13 @@
       "repository": "react/react-native",
       "learningId": "learn-github-react-react-native",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T06:57:42.575Z",
+      "repository": "Edge0/Audio8-ASR-Infinite",
+      "learningId": "learn-huggingface-edge0-audio8-asr-infinite",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

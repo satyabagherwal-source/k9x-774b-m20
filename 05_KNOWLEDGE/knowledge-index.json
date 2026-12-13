@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T06:47:25.378Z",
+  "last_updated": "2026-12-13T06:57:57.646Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -221853,9 +221853,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "d8ebca260a302eecdfed7a0ff6190259d617c926abbf0c94db67d3ef71ba7a10",
+      "content_hash": "092ba043346e5b7269e82eda424c9c00b3c4789ece97bd09f39521930cfd9f9a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T04:39:00.314Z"
+      "persisted_at": "2026-12-13T06:57:57.382Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221865,9 +221865,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "df65bf08c62b0072b4c2e1d7c36d046ed7272d2bc04f8866252cd160ecc09755",
+      "content_hash": "936f3e4133dfc4b4b12c369b1336a03432de1e428a8f117fba3f798b2b4f842d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T04:39:00.553Z"
+      "persisted_at": "2026-12-13T06:57:57.646Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -234984,9 +234984,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "5caf5bca25e02f826d01e3af1f70caa53c03fd54c38d9d7c06b99099ec445e7c",
+      "content_hash": "ee61a1ca57424dbec3cbc9227ccac425464c0eaac428a24238542a8bb5ddfae3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T04:38:59.093Z"
+      "persisted_at": "2026-12-13T06:57:55.932Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -234996,9 +234996,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "e366528a574a879b186faf870eef4a9bd827dfd24c526c24d590d27935755ebf",
+      "content_hash": "300af373180b2bbfe8c98f7737a0b81dfc30541084c54716066160ef2ac180a1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T04:38:59.332Z"
+      "persisted_at": "2026-12-13T06:57:56.200Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -297106,7 +297106,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Edge0/Audio8-ASR-Infinite",
       "source_version": "hf-edge0-audio8-asr-infinite",
-      "content_hash": "9e21774885fe97c8b3ab97de21e52201e91cdcdf3c2ab821872f458f3c7cd012",
+      "content_hash": "5aec44a95cbedde47f9783b3d6276ad32cedf7bd30befebb00e96fec3f8318d4",
       "dossier_path": "07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md",
       "promoted_rules": [
@@ -297131,7 +297131,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T12:49:47.936Z",
+      "verified_at": "2026-12-13T06:57:42.185Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297148,9 +297148,9 @@
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-ASR-Infinite Core Invariants",
       "repository": "Edge0/Audio8-ASR-Infinite",
       "source_version": "hf-edge0-audio8-asr-infinite",
-      "content_hash": "53c23fd5a797eeb78c316670ba8114678b52b022bfa85558ccc1c96dfb633898",
+      "content_hash": "621f0f6251a5830694c5b2915e2e9c0415b2cb47e4eba5066f6d9c9ee156f5fa",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T21:35:42.568Z"
+      "persisted_at": "2026-12-13T06:57:42.922Z"
     },
     "rule-9057": {
       "learning_id": "rule-9057",
@@ -297250,9 +297250,9 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-asr-infinite-learnings Core Invariants",
       "repository": "hf-edge0-audio8-asr-infinite-learnings",
       "source_version": "HEAD",
-      "content_hash": "a64479010225245661483117c23382443fd47c2a3fd3d04f83120a8a44eef69e",
+      "content_hash": "692d8246b6a577d2762b5494313c77ef495d27dde6f7701c2623d029d01c441b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T21:36:04.509Z"
+      "persisted_at": "2026-12-13T06:57:54.537Z"
     },
     "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf": {
       "learning_id": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
@@ -454213,13 +454213,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TADT-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-RZ46-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "be37bdb06ea0049005556ecabd63c87e49ad6898a20e31ca407f87dc649c201f",
+      "content_hash": "ff5c59188c94f6f6346976e963e85a5deac5696b8c7f8afed7d14be7fed36f75",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T04:38:58.770Z"
+      "persisted_at": "2026-12-13T06:57:55.590Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -475808,13 +475808,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TBCV-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-S08P-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "a6c64899add1f80e9ef2e3db2778b09c515a7a72681cc760bf135a224c216969",
+      "content_hash": "37a1610ef944316a06781008e8d43528f87b389d60aadd4aa4f08d39b4908fea",
       "domain_letter": "I",
-      "persisted_at": "2026-12-13T04:39:00.032Z"
+      "persisted_at": "2026-12-13T06:57:57.050Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
