@@ -4,8 +4,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-13T00:13:27.687Z",
-    "lastVerified": "2026-12-13T00:13:27.687Z",
+    "lastChecked": "2026-12-13T01:03:15.979Z",
+    "lastVerified": "2026-12-13T01:03:15.979Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T00:51:10.783Z",
-    "lastVerified": "2026-12-13T00:51:10.783Z",
+    "lastChecked": "2026-12-13T01:03:15.987Z",
+    "lastVerified": "2026-12-13T01:03:15.987Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -415,9 +415,9 @@
   "smallstep-cli": {
     "name": "cli",
     "officialUrl": "https://github.com/smallstep/cli",
-    "lastChecked": "2026-12-12T19:26:50.861Z",
+    "lastChecked": "2026-12-13T01:03:11.011Z",
     "revisionIdentifier": "8574a8a0",
-    "lastVerified": "2026-12-12T19:26:50.861Z"
+    "lastVerified": "2026-12-13T01:03:11.011Z"
   },
   "milvus-io-milvus": {
     "name": "milvus-io/milvus",
@@ -1497,9 +1497,9 @@
   "michael-a-kuykendall-shimmy": {
     "name": "shimmy",
     "officialUrl": "https://github.com/Michael-A-Kuykendall/shimmy",
-    "lastChecked": "2026-12-11T16:35:11.888Z",
+    "lastChecked": "2026-12-13T01:03:00.968Z",
     "revisionIdentifier": "9f6d996e",
-    "lastVerified": "2026-12-11T16:35:11.888Z"
+    "lastVerified": "2026-12-13T01:03:00.968Z"
   },
   "hf-xingchen-agi-xing4.0-29b-a4b": {
     "name": "XingChen-AGI/Xing4.0-29B-A4B",
@@ -3856,9 +3856,9 @@
   "erikgrinaker-toydb": {
     "name": "toydb",
     "officialUrl": "https://github.com/erikgrinaker/toydb",
-    "lastChecked": "2026-12-12T00:11:39.069Z",
+    "lastChecked": "2026-12-13T01:03:13.502Z",
     "revisionIdentifier": "2d7cd32e",
-    "lastVerified": "2026-12-12T00:11:39.069Z"
+    "lastVerified": "2026-12-13T01:03:13.502Z"
   },
   "sharkdp-pastel": {
     "name": "pastel",
@@ -4399,12 +4399,12 @@
     "lastVerified": "2026-12-12T02:11:40.649Z"
   },
   "aquasecurity-trivy": {
-    "name": "aquasecurity/trivy",
+    "name": "trivy",
     "officialUrl": "https://github.com/aquasecurity/trivy",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-12T02:11:46.432Z",
-    "lastVerified": "2026-12-12T02:11:46.432Z",
+    "lastChecked": "2026-12-13T01:03:08.499Z",
+    "lastVerified": "2026-12-13T01:03:08.499Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aquasecurity-trivy",
@@ -4413,7 +4413,8 @@
     "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "775a5e4b"
   },
   "amrdeveloper-gql": {
     "name": "GQL",
@@ -9189,5 +9190,19 @@
     "lastChecked": "2026-12-13T00:51:00.778Z",
     "revisionIdentifier": "1b4b1dda",
     "lastVerified": "2026-12-13T00:51:00.778Z"
+  },
+  "codetot-web-schema-test": {
+    "name": "schema-test",
+    "officialUrl": "https://github.com/codetot-web/schema-test",
+    "lastChecked": "2026-12-13T01:03:03.507Z",
+    "revisionIdentifier": "f395034cc2",
+    "lastVerified": "2026-12-13T01:03:03.507Z"
+  },
+  "swiftwebui-swiftwebui": {
+    "name": "SwiftWebUI",
+    "officialUrl": "https://github.com/SwiftWebUI/SwiftWebUI",
+    "lastChecked": "2026-12-13T01:03:05.988Z",
+    "revisionIdentifier": "b0b6be06",
+    "lastVerified": "2026-12-13T01:03:05.988Z"
   }
 }

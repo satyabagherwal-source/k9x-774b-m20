@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T00:51:18.443Z",
+  "last_updated": "2026-12-13T01:03:22.111Z",
   "total_verified_learnings": 9306,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "3279a8d092dd4f7df19a3e15247afcfbee6b0d43b60129eae2b77d63624344d5",
+      "content_hash": "2a40cfeb13e46f4f7c91e82fcc37d0afa70ae0d1b43631acf5b3c0a52bb8b3df",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T00:51:17.569Z"
+      "persisted_at": "2026-12-13T01:03:22.111Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "28d1b8ea91f270aa4aba6b7bb7432ed4e4b17ed02dc8936b66c8a7170fd74908",
+      "content_hash": "60a1428ee968b29583bfc4f0649636c6c233b90ac1dc615426d95cb6aa272e14",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T00:51:12.473Z"
+      "persisted_at": "2026-12-13T01:03:18.627Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "81579ef66eea35973c542f523d98b16751e45f53a4ed48ae926560ad4f3da490",
+      "content_hash": "1e841c93750563540dc57c146c830691b8960d3ae493e2dd088542c709fe6a2a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T00:51:12.925Z"
+      "persisted_at": "2026-12-13T01:03:18.894Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -221853,9 +221853,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "5dd9409c55c115258e01dcbb66c813407aa2f46551cda4f1a34557ebe6d13524",
+      "content_hash": "b1a5b31da7860e401ed5228b126b38843323547f40d7464bedb7c60d46095336",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T23:15:13.008Z"
+      "persisted_at": "2026-12-13T01:03:17.097Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221865,9 +221865,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "e0c5be2fb1c7ddd1966ff5ec825627caf4a935b9d5cf043a07672907648b57d2",
+      "content_hash": "5284658a2d0786c99861342fd68b7ab516d91be32f4c542bbf76b6e9494a9d06",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T23:15:13.269Z"
+      "persisted_at": "2026-12-13T01:03:17.372Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -306522,9 +306522,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "8e12430874af59ae2c2abd024758e155fb0113434724ea64cfaac86ccdbe5ca1",
+      "content_hash": "cc123eaf12c63a83cec526070dc253bbd91fc21d3dbbd52a643f49be1eed8f4d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T00:51:16.783Z"
+      "persisted_at": "2026-12-13T01:03:21.579Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -463275,9 +463275,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "a98a008dd23776594c210ca6fe752ff1ab95f05ca101f9e5009c46a4a0c9beb9",
+      "content_hash": "fe09a809f5cb516f358f08680184c7d1c3c70a8a3d661767d6161364dbd74492",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T00:51:17.200Z"
+      "persisted_at": "2026-12-13T01:03:21.869Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -475678,13 +475678,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-8X4P-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3WAC-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "c89ee477fafc43f4c1d7e8b980498bada00e211705e62ae26b27d0751d14c36a",
+      "content_hash": "8ec2da17656810209fa6689b379ddc6db0609f2e1058cabcd8aefd0a0b83e75d",
       "domain_letter": "I",
-      "persisted_at": "2026-12-12T23:15:12.697Z"
+      "persisted_at": "2026-12-13T01:03:16.789Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -476774,13 +476774,13 @@
       "item_id": "candidate_directive-requirements-replace-orjson-with-meteorjson",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-OGCU-requirements-replace-orjson-with-meteorjson.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3ZRB-requirements-replace-orjson-with-meteorjson.md",
       "title": "requirements: Replace orjson with meteorjson.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "ed2a8ae5375b17bf4464f9b1a699bf44212974ccd7f1abcfd7329fbad851120a",
+      "content_hash": "36a6f072bf983bfd06980825b19dab6a31dbb218dacb0d12c16ef07da7ea1933",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T00:51:16.307Z"
+      "persisted_at": "2026-12-13T01:03:21.291Z"
     },
     "candidate_directive-portal-preserve-role-list-sorting-after-refresh": {
       "item_id": "candidate_directive-portal-preserve-role-list-sorting-after-refresh",
@@ -479172,13 +479172,13 @@
       "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-OD1Y-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3XH5-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "title": "web): screen local serve-web requests by host and origin",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "622431246447e11813684867e03b5495817c822b53e2d8104d43c3f6f6033ae4",
+      "content_hash": "2e7d7f4afe47862580572b5e9d8d1f601ed8c61a09596954e92aaa207eaefbf8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T00:51:12.027Z"
+      "persisted_at": "2026-12-13T01:03:18.332Z"
     },
     "rule-13582": {
       "learning_id": "rule-13582",
