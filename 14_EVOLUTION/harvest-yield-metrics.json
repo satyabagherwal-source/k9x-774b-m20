@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T07:45:38.526Z",
-  "total_cycles_completed": 17533,
-  "total_learnings_persisted": 17533,
-  "total_rules_promoted": 14946,
+  "last_updated": "2026-12-13T07:56:45.404Z",
+  "total_cycles_completed": 17535,
+  "total_learnings_persisted": 17535,
+  "total_rules_promoted": 14947,
   "history": [
-    {
-      "timestamp": "2026-12-12T10:11:42.651Z",
-      "repository": "medialab/xan",
-      "learningId": "learn-github-medialab-xan",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T10:15:10.158Z",
-      "repository": "autotrust/GEV-26B-Decide",
-      "learningId": "learn-huggingface-autotrust-gev-26b-decide",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T10:30:24.933Z",
       "repository": "google/embeddinggemma-2",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-13T07:45:38.526Z",
       "repository": "laurent22/joplin",
       "learningId": "learn-github-laurent22-joplin",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T07:56:37.782Z",
+      "repository": "Qwen/Qwen3.8-27B",
+      "learningId": "learn-huggingface-qwen-qwen3-8-27b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T07:56:45.404Z",
+      "repository": "expo/expo",
+      "learningId": "learn-github-expo-expo",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -18592,3 +18592,5 @@
 | `CYCLE-20261213-1QQF` | `2026-12-13T07:33:30.903Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13803` | Yes (`5b7a48ab...`) |
 | `CYCLE-20261213-H6OX` | `2026-12-13T07:45:31.425Z` | `BAAI/bge-small-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-small-en-v1.5-learnings.md` | Yes (`1bc07c88...`) |
 | `CYCLE-20261213-HC5U` | `2026-12-13T07:45:38.514Z` | `laurent22/joplin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13804` | Yes (`80011baa...`) |
+| `CYCLE-20261213-VGUI` | `2026-12-13T07:56:37.770Z` | `Qwen/Qwen3.8-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-27b-learnings.md` | Yes (`a760baa4...`) |
+| `CYCLE-20261213-VMQ8` | `2026-12-13T07:56:45.392Z` | `expo/expo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13805` | Yes (`4aaa80bc...`) |

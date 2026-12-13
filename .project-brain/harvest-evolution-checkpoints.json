@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T07:45:46.702Z",
+  "last_updated": "2026-12-13T07:56:54.785Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-13T06:47:22.310Z",
+      "processed_at": "2026-12-13T07:56:51.797Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1748,7 +1748,7 @@
       "staged_for_review": 1
     },
     "hf-qwen-qwen3.8-27b-learnings.md": {
-      "processed_at": "2026-12-11T13:58:31.307Z",
+      "processed_at": "2026-12-13T07:56:49.589Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2078,7 +2078,7 @@
       "staged_for_review": 1
     },
     "expo-expo-learnings.md": {
-      "processed_at": "2026-12-11T13:58:31.880Z",
+      "processed_at": "2026-12-13T07:56:50.296Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4838,7 +4838,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 10368,
+  "total_dossiers_evaluated": 10371,
   "total_canonical_promoted": 929,
-  "total_staged_for_review": 7702
+  "total_staged_for_review": 7704
 }

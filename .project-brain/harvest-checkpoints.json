@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T07:45:38.530Z",
+  "last_updated": "2026-12-13T07:56:45.407Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -215,14 +215,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-8-27b",
-      "content_hash": "afcfb03eb991f60542a0f8efc60be4e1b9c4ce12dffc78121264b309f23d229b",
-      "verified_at": "2026-12-11T13:58:15.089Z",
+      "content_hash": "a760baa421d2d80b97441627b676ecdfacdd0b197639b5bc7cc7f9083a3b7d31",
+      "verified_at": "2026-12-13T07:56:37.785Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T13:58:15.089Z"
+      "last_updated": "2026-12-13T07:56:37.785Z"
     },
     "black-forest-labs/FLUX.1-dev": {
       "repository": "black-forest-labs/FLUX.1-dev",
@@ -15516,14 +15516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-expo-expo",
-      "content_hash": "1274e67568df2866a8e52d665e39146fe8236ae0e2298cb9e2877cbfc17ab3a5",
-      "verified_at": "2026-12-11T13:58:26.064Z",
+      "content_hash": "4aaa80bc8354e4b8b719a6478e9345087acbe6857fef6149473604f3a381b5ef",
+      "verified_at": "2026-12-13T07:56:45.407Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T13:58:26.064Z"
+      "last_updated": "2026-12-13T07:56:45.407Z"
     },
     "vercel/swr": {
       "repository": "vercel/swr",

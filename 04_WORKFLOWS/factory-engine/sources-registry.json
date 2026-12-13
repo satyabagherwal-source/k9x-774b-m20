@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T07:45:42.424Z",
-    "lastVerified": "2026-12-13T07:45:42.424Z",
+    "lastChecked": "2026-12-13T07:56:49.416Z",
+    "lastVerified": "2026-12-13T07:56:49.416Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -228,9 +228,9 @@
   "nucleoidai-nucleoid": {
     "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "lastChecked": "2026-12-13T07:09:23.664Z",
+    "lastChecked": "2026-12-13T07:56:49.412Z",
     "revisionIdentifier": "f061d326",
-    "lastVerified": "2026-12-13T07:09:23.664Z"
+    "lastVerified": "2026-12-13T07:56:49.412Z"
   },
   "lapce-lapce": {
     "name": "lapce",
@@ -417,5 +417,67 @@
     "lastChecked": "2026-12-13T07:45:40.064Z",
     "revisionIdentifier": "34d3be8b",
     "lastVerified": "2026-12-13T07:45:40.064Z"
+  },
+  "iii-hq-iii": {
+    "name": "iii",
+    "officialUrl": "https://github.com/iii-hq/iii",
+    "lastChecked": "2026-12-13T07:56:34.455Z",
+    "revisionIdentifier": "98905d5c",
+    "lastVerified": "2026-12-13T07:56:34.455Z"
+  },
+  "hf-qwen-qwen3.8-27b": {
+    "name": "Qwen/Qwen3.8-27B",
+    "officialUrl": "https://huggingface.co/Qwen/Qwen3.8-27B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T07:56:36.927Z",
+    "lastVerified": "2026-12-13T07:56:36.927Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-qwen-qwen3-8-27b",
+    "contentHash": "a760baa421d2d80b97441627b676ecdfacdd0b197639b5bc7cc7f9083a3b7d31",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "expo-expo": {
+    "name": "expo/expo",
+    "officialUrl": "https://github.com/expo/expo",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-13T07:56:43.813Z",
+    "lastVerified": "2026-12-13T07:56:43.813Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-expo-expo",
+    "contentHash": "4aaa80bc8354e4b8b719a6478e9345087acbe6857fef6149473604f3a381b5ef",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 8,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "projectcontour-contour": {
+    "name": "contour",
+    "officialUrl": "https://github.com/projectcontour/contour",
+    "lastChecked": "2026-12-13T07:56:41.936Z",
+    "revisionIdentifier": "33ed744c",
+    "lastVerified": "2026-12-13T07:56:41.936Z"
+  },
+  "hashicorp-boundary": {
+    "name": "boundary",
+    "officialUrl": "https://github.com/hashicorp/boundary",
+    "lastChecked": "2026-12-13T07:56:44.432Z",
+    "revisionIdentifier": "eeb38a1a",
+    "lastVerified": "2026-12-13T07:56:44.432Z"
+  },
+  "qdrant-qdrant": {
+    "name": "qdrant",
+    "officialUrl": "https://github.com/qdrant/qdrant",
+    "lastChecked": "2026-12-13T07:56:47.059Z",
+    "revisionIdentifier": "9195906a",
+    "lastVerified": "2026-12-13T07:56:47.059Z"
   }
 }

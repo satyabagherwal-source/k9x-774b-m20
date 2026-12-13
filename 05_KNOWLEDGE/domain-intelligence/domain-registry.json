@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T07:45:46.147Z",
+  "last_updated": "2026-12-13T07:56:54.052Z",
   "total_records": 3978,
   "domains": {
     "A": {
@@ -11449,8 +11449,8 @@
       "title": "Technical Construction Intelligence: expo/expo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-technical-construction-intelligence-expo-expo-core-invariants.md",
       "repository": "expo/expo",
-      "content_hash": "23b48c18e23d7cc4fd0a5104e6c576da0d65dfdf2b15f72041b891fc7c4e8736",
-      "created_at": "2026-12-11T13:58:26.594Z"
+      "content_hash": "3db5f1ffe882eff80e5805c3b331ce9fb5e02cca98eb4b767700e05d78fcc60c",
+      "created_at": "2026-12-13T07:56:46.010Z"
     },
     "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants",
@@ -11476,8 +11476,8 @@
       "title": "Technical Construction Intelligence: expo-expo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-learnings-technical-construction-intelligence-expo-expo-learnings-core.md",
       "repository": "expo-expo-learnings",
-      "content_hash": "01e365ab193905915fa67d3ae9de705af6e1dd47935b32416a221c7468e84890",
-      "created_at": "2026-12-11T13:58:32.728Z"
+      "content_hash": "92857f28a07f0a8d886be816d79bd2012ca2bd26f783de5d1587e55da90d6fed",
+      "created_at": "2026-12-13T07:56:51.242Z"
     },
     "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants",
@@ -30832,8 +30832,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3.8-27B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8-27b-research-knowledge-intelligence-qwen-qwen3-8-27b-core-invari.md",
       "repository": "Qwen/Qwen3.8-27B",
-      "content_hash": "d410b085ba39307319f8a444cc50dfa2983371496a1e222ae4c19c5f21d4513b",
-      "created_at": "2026-12-11T13:58:15.368Z"
+      "content_hash": "664cd21d40b43d9de4610d458be20020d551de543d9317f34ca68267299c6eab",
+      "created_at": "2026-12-13T07:56:38.087Z"
     },
     "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-core-invariants",
@@ -30850,8 +30850,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3.8-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8-27b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-8-27.md",
       "repository": "hf-qwen-qwen3.8-27b-learnings",
-      "content_hash": "d1d88536440e684bcd55518a6342297ca0a94ab094332311e13f3532283c7cbe",
-      "created_at": "2026-12-11T13:58:31.616Z"
+      "content_hash": "29cf386c7def8ce7987e1f845e860ece1a434c240b2196c45f9d6a979322ec3a",
+      "created_at": "2026-12-13T07:56:49.986Z"
     },
     "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-learnings-core-invariants",
@@ -33074,8 +33074,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "927a87312cd666a35508dee46836f1a0320d4bf3157e248bd95162a02485d0d5",
-      "created_at": "2026-12-13T06:47:24.755Z"
+      "content_hash": "85384d156f1367659d15d8bae79bca6aa0238d3ee712de135fe011352c41db84",
+      "created_at": "2026-12-13T07:56:54.052Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",

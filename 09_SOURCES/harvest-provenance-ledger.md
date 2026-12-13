@@ -18625,3 +18625,5 @@ Every entry in this ledger must capture:
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `3857d27e` | Multi-dimensional audit evidence | 2026-12-13T07:33:30.908Z |
 | `learn-huggingface-baai-bge-small-en-v1-5` | `https://huggingface.co/BAAI/bge-small-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-13T07:45:31.430Z |
 | `learn-github-laurent22-joplin` | `https://github.com/laurent22/joplin` | `24c86e8e` | Multi-dimensional audit evidence | 2026-12-13T07:45:38.519Z |
+| `learn-huggingface-qwen-qwen3-8-27b` | `https://huggingface.co/Qwen/Qwen3.8-27B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-13T07:56:37.776Z |
+| `learn-github-expo-expo` | `https://github.com/expo/expo` | `ff75b191` | Multi-dimensional audit evidence | 2026-12-13T07:56:45.398Z |

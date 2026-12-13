@@ -4,22 +4,22 @@
 {
   "source_repository": "expo/expo",
   "source_url": "https://github.com/expo/expo",
-  "source_version": "4727c6d2",
+  "source_version": "ff75b191",
   "license": "MIT",
-  "timestamp": "2026-12-11T13:58:26.343Z",
+  "timestamp": "2026-12-13T07:56:45.729Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-expo-expo",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [expo/expo](https://github.com/expo/expo) (Revision: `4727c6d2`).  
-> **License**: MIT | **Timestamp**: `2026-12-11T13:58:26.343Z`  
+> **Provenance**: Harvested from [expo/expo](https://github.com/expo/expo) (Revision: `ff75b191`).  
+> **License**: MIT | **Timestamp**: `2026-12-13T07:56:45.729Z`  
 > **Learning ID**: `learn-github-expo-expo`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `expo/expo` (Commit: `4727c6d2`)
+- **Target Repository**: `expo/expo` (Commit: `ff75b191`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/expo-expo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/expo/expo](https://github.com/expo/expo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T13:58:24.817Z  
+> **Harvest Timestamp**: 2026-12-13T07:56:43.813Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: An open-source framework for making universal native apps with React. Expo runs on Android, iOS, and the web.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 54110 stars
+- **Stars / Engagement**: 54072 stars
 
 ---
 
@@ -685,765 +685,259 @@ object AsyncCondition {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `717fdfdc` (2026-12-11)
-**Commit Message**: [core][Android] Fix a crash in worklets scheduled with arguments (#55198)
+### Incident Patch 1: `064cdba5` (2026-12-11)
+**Commit Message**: [expo-observe] Exclude background SIGKILL exits from the crash rate (#55379)
 
 ## Why
 
-On Android, `Worklet.schedule(runtime, ...arguments)` crashes the app on
-the main thread (`SIGSEGV` or `SIGABRT`).
+Fixes #53460.
 
-Root cause: `Worklet::scheduleWithArgs` gives `WorkletRuntime::schedule`
-a lambda that captures the local `worklet` by reference. The lambda runs
-later on the UI thread, after the function returns, so it reads a stack
-slot that no longer holds the worklet.
-
-Also, the four native worklet functions use the result of
-`workletRuntime.lock()` without a null check. The lock gives null when
-the worklet runtime is destroyed (for example, when
-`react-native-worklets` invalidates its module on a reload) while Kotlin
-still holds the `WorkletNativeRuntime`.
+Observe counts Android background SIGKILL exits as fatal crashes. This
+inflates the crash rate. The exit processor accepts every
+`REASON_SIGNALED` record.
 
 ## How
 
-- `scheduleWithArgs` moves `worklet` into the lambda, so the lambda owns
-the worklet until it runs. iOS (`ExpoWorkletsBridgeProvider.mm`) already
-captures the worklet by value.
-- `schedule`, `execute`, `scheduleWithArgs` and `executeWithArgs` log a
-warning and return when the worklet runtime is gone. iOS does the same.
-- `executeWithArgs` keeps its captures by reference, because `runSync`
-runs the lambda before it returns.
-- Performance
+Skip standalone SIGKILL exits when Android reports that the process was
+outside the foreground or visible states. Foreground and visible SIGKILL
+exits still count. A foreground service with hidden UI is outside those
+states.
 
-**File**: `.changeset/android-worklet-schedule-args.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'expo-modules-core': patch
-+---
-+
-+[Android] Fix a crash when a worklet was scheduled with arguments (`Worklet.schedule(runtime, ...arguments)`). A worklet call when its worklet runtime is gone now logs a warning instead of a crash.
-```
+Use the same check on all devices because Android can report signal 9
+for a system kill regardless of whether the device supports explicit
+low-memory kill reports. A bare SIGKILL does not identify a low-memory
+kill. Android exits explicitly reported as `REASON_LOW_MEMORY` still use
+the existing low-memory telemetry path.
 
-**File**: `apps/bare-expo/modules/worklets-tester/src/index.ts` (modified, +13/-0)
-```diff
-@@ -44,6 +44,19 @@ export const WorkletsTester = {
-     });
-   },
- 
-+  /**
-+   * Schedules a new worklet with the arguments of `scheduleWorkletWithArgs`. Resolves with the arguments that the
-+   * worklet gets on the UI runtime.
-+   */
-+  getArgumentsOfScheduledWorklet(): Promise<[number, string, boolean]> {
-+    return new Promise((resolve) => {
-+      WorkletsTester.scheduleWorkletWithArgs((num, str, bool) => {
-+        'worklet';
-+        scheduleOnRN(resolve, [num, str, bool]);
-+      });
-+    });
-+  },
-+
-   createCounter() {
-     return new WorkletsTesterModule!.WorkletsTesterCounter(0);
-   },
-```
+The check adds a signal comparison and, for SIGKILL, an importance
+check. Other signals, ANRs, and JVM crash files retain their existing
+handling.
 
-**File**: `apps/test-suite/tests/Worklets.ts` (modified, +11/-0)
-```diff
-@@ -41,6 +41,17 @@ export function test({ describe, expect, it, xit, beforeAll }: JasmineInterface)
-       expect(await WorkletsTester.passThroughUIRuntime(counter)).toBe(counter);
-     });
- 
-+    it('passes the arguments to worklets that are scheduled one after another', async () => {
-+      const results = await Promise.all([
-+        WorkletsTester.getArgumentsOfScheduledWorklet(),
-+        WorkletsTester.getArgumentsOfScheduledWorklet(),
-+      ]);
-+      expect(results).toEqual([
-+        [2026, 'worklet', true],
-+        [2026, 'worklet', true],
-+      ]);
-+    });
-+
-     itIos('passes a captured shared object to a worklet', () => {
-       const counter = WorkletsTester.createCounter();
-       WorkletsTester.executeWorklet(() => {
-```
-
-**File**: `packages/expo-modules-core/android/src/main/cpp/worklets/Worklet.cpp` (modified, +39/-5)
-```diff
-@@ -2,8 +2,30 @@
- 
- #include "../types/JNIToJSIConverter.h"
- 
-+#include <android/log.h>
-+
- namespace expo {
- 
-+namespace {
-+
-+std::shared_ptr<worklets::WorkletRuntime> lockWorkletRuntime(
-+  jni::alias_ref<WorkletNativeRuntime::javaobject> workletRuntimeHolder,
-+  const char *action
-+) {
-+  auto workletRuntime = workletRuntimeHolder->cthis()->workletRuntime.lock();
-+  if (!workletRuntime) {
-+    __android_log_print(
-+      ANDROID_LOG_WARN,
-+      Worklet::TAG,
-+      "Cannot %s the worklet: its worklet runtime was destroyed, for example by a reload. The worklet is skipped.",
-+      action
-+    );
-+  }
-+  return workletRuntime;
-+}
-+
-+} // namespace
-+
- void Worklet::registerNatives() {
-   javaClassLocal()->registerNatives({
-                                       makeNativeMethod("schedule", Worklet::schedule),
-@@ -18,7 +40,10 @@ void Worklet::schedule(
-   jni::alias_ref<WorkletNativeRuntime::javaobject> workletRuntimeHolder,
-   jni::alias_ref<Serializable::javaobject> synchronizable
- ) {
--  auto workletRuntime = workletRuntimeHolder->cthis()->workletRuntime.lock();
-+  auto workletRuntime = lockWorkletRuntime(workletRuntimeHolder, "schedule");
-+  if (!workletRuntime) {
-+    return;
-+  }
-   auto worklet = std::dynamic_pointer_cast<worklets::SerializableWorklet>(
-     synchronizable->cthis()->getSerializable()
-   );
-@@ -31,7 +56,10 @@ void Worklet::execute(
-   jni::alias_ref<WorkletNativeRuntime::javaobject> workletRuntimeHolder,
-   jni::alias_ref<Serializable::javaobject> synchronizable
- ) {
--  auto workletRuntime = workletRuntimeHolder->cthis()->workletRuntime.lock();
-+  auto workletRuntime = lockWorkletRuntime(workletRuntimeHolder, "execute");
-+  if (!workletRuntime) {
-+    return;
-+  }
-   auto worklet = std::dynamic_pointer_cast<worklets::SerializableWorklet>(
-     synchronizable->cthis()->getSerializable()
-   );
-@@ -45,12 +73,15 @@ void Worklet::scheduleWithArgs(
-   jni::alias_ref<Serializable::javaobject> synchronizable,
-   jni::alias_ref<jni::JArrayClass<jobject>> args
- ) {
--  auto workletRuntime = workletRuntimeHolder->cthis()->workletRuntime.lock();
-+  auto workletRuntime = lockWorkletRuntime(workletRuntimeHolder, "schedule");
-+  if (!workletRuntime) {
-+    return;
-+  }
-   auto worklet = std::dynamic_pointer_cast<worklets::SerializableWorklet>(
-     synchronizable->cthis()->getSerializable()
-   );
- 
--  workletRuntime->schedule([&worklet, globalArgs = jni::make_global(args)](jsi::Runtime &rt) mutable {
-+  workletRuntime->schedule([worklet = std::move(worklet), globalArgs = jni::make_global(args)](jsi::Runtime &rt) mutable {
-     JNIEnv *env = jni::Environment::current();
-     std::vector<jsi::Value> convertedArgs = convertArray(env, rt, globalArgs);
- 
-@@ -69,7 +100,10 @@ void Worklet::executeWithArgs(
-   jni::alias_ref<Serializable::javaobject> synchronizable,
-   jni::alias_ref<jni::JArrayClass<jobject>> args
- ) {
--  auto workletRuntime = workletRuntimeHolder->cthis()->workletRuntime.lock();
-+  auto workletRuntime = lockWorkletRuntime(workletRuntimeHolder, "execute");
-+  if (!workletRuntime) {
-+    return;
-+  }
-   auto worklet = std::dynamic_pointer_cast<worklets::SerializableWorklet>(
-     synchronizable->cthis()->getSerializable()
-   );
-```
-
----
-
-### Incident Patch 2: `467b8b80` (2026-12-10)
-**Commit Message**: fix(cli): Increase strictness of `--localhost` mode (#55299)
-
-## Summary
-
-As a security-in-depth change, if `--localhost` is passed, it'd be
-unexpected to receive a `Host` request that isn't a loopback host.
-Specifically, when `--localhost` is passed and we don't pass one of the
-two env names overriding the host, no proxying is expected, and we
-should reject mismatching `Host` requests to prevent a proxy from
-unexpectedly opening up dev-server requests.
-
-If a user is proxying openly, then we'd expect them not to use
-`--localhost`
-
-## Set of changes
-
-- Add check for `isLoopbackHost` when `--localhost` bind is active
-- Exclude `$REACT_NATIVE_PACKAGER_HOSTNAME` and
-`$EXPO_PACKAGER_PROXY_URL`
-
-**File**: `.changeset/cli-validate-localhost-authority.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+"@expo/cli": patch
-+---
-+
-+Check HTTP and WebSocket request hostnames when running the dev server in localhost-only mode.
-```
-
-**File**: `packages/@expo/cli/src/start/server/metro/runServer-fork.ts` (modified, +23/-2)
-```diff
-@@ -16,6 +16,8 @@ import type { Duplex } from 'stream';
- import type { WebSocketServer } from 'ws';
- 
- import { Log } from '../../../log';
-+import { env } from '../../../utils/env';
-+import { isLoopbackHostname } from '../../../utils/net';
- import type { ConnectAppType } from '../middleware/server.types';
- import type { MetroBundlerDevServer } from './MetroBundlerDevServer';
- 
-@@ -57,6 +59,12 @@ interface RunServerOptionsFork {
-   watch?: boolean;
- }
- 
-+function isLoopbackHost(host: string | undefined): boolean {
-+  if (!host || /[\s/@\\?#%,]/.test(host)) return false;
-+  const url = URL.parse(`http://${host}`);
-+  return !!url && isLoopbackHostname(url.hostname.replace(/\.$/, ''));
-+}
-+
- export const runServer = async (
-   _metroBundler: MetroBundlerDevServer,
-   config: ConfigT,
-@@ -105,16 +113,25 @@ export const runServer = async (
-     assert(typeof (middleware as any).use === 'function');
-   }
-   const serverApp = middleware as ConnectAppType;
-+  const requireLoopbackHost =
-+    host === '127.0.0.1' && !env.EXPO_PACKAGER_PROXY_URL && !env.REACT_NATIVE_PACKAGER_HOSTNAME;
-+  const handleRequest: http.RequestListener = (request, response) => {
-+    if (requireLoopbackHost && !isLoopbackHost(request.headers.host)) {
-+      response.writeHead(403).end();
-+    } else {
-+      serverApp(request, response);
-+    }
-+  };
- 
-   let httpServer: http.Server | https.Server;
-   let protocol: 'http' | 'https';
- 
-   if (secureServerOptions != null) {
-     protocol = 'https';
--    httpServer = https.createServer(secureServerOptions, serverApp);
-+    httpServer = https.createServer(secureServerOptions, handleRequest);
-   } else {
-     protocol = 'http';
--    httpServer = http.createServer(serverApp);
-+    httpServer = http.createServer(handleRequest);
-   }
- 
-   httpServer.on('error', (error) => {
-@@ -200,6 +217,10 @@ export const runServer = async (
-       });
- 
-       httpServer.on('upgrade', async (request, socket, head) => {
-+        if (requireLoopbackHost && !isLoopbackHost(request.headers.host)) {
-+          socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\nContent-Length: 0\r\n\r\n');
-+          return;
-+        }
-         const { pathname } = new URL(request.url!, 'http://localhost');
-         if (pathname != null && websocketEndpoints[pathname]) {
-           websocketEndpoints[pathname].handleUpgrade(request, socket, head, (ws) => {
-```
-
----
-
-### Incident Patch 3: `41cec1be` (2026-12-11)
-**Commit Message**: [ui][android] Add progressive blur to the blur modifier (#54523)
-
-## Why
-
-The `blur` modifier takes one radius, so a developer cannot make a
-progressive blur. Compose UI 1.13.0 adds `Modifier.blur(BlurRadiusSpec,
-edgeTreatment, alpha)`.
-
-## How
-
-- `blur` accepts a number or a `BlurRadiusSpec`, then `edgeTreatment`
-and `alpha`, in the Compose order.
-- `BlurRadiusSpec` has the Compose factories: `uniform`,
-`verticalGradient`, `horizontalGradient`, `linearGradient`, and
-`radialGradient`. Each gradient accepts start and end radii or
-`BlurStop` values.
-- `BlurRadiusSpec.shader` is not bridged, because it needs an Android
-`Shader`.
-- Native: with no spec, the modifier calls `Modifier.blur(radius,
-edgeTreatment)`. With a spec, it calls `Modifier.blur(spec,
-edgeTreatment, alpha)`.
-- A gradient blur needs API 33. The docs say this.
-- `blur` throws a JS error for a spec that Compose rejects: a stop count
-outside 2 to 16, a negative radius, or a `fallOffRadius` of 0 or less.
-Without this check, Compose throws `IllegalArgumentException` and the
-app crashes.
-- Adds NCL examples, docs, and the regenerated API data.
-
-Stack: #54532 (merged) → #54522 → this pull request.
+Codex implemented and tested the change. Claude Fable and GPT Astra
+reviewed the diff.
 
 ## Test Plan
 
-- `et check-
+- Ran `et native-unit-tests -p android --packages expo-observe` 
+- Ran `et check-packages expo-observe` from the repository root
+- E2E 
 
-**File**: `.changeset/android-expo-ui-progressive-blur.md` (added, +5/-0)
+**File**: `.changeset/quiet-android-sessions.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
-+'@expo/ui': minor
++"expo-observe": patch
 +---
 +
-+[Android] Add progressive blur to the Jetpack Compose `blur` modifier. Pass a `BlurRadiusSpec` to change the blur radius across the view with a vertical, horizontal, linear, or radial gradient. `blur` also accepts `edgeTreatment` and `alpha`. A gradient blur requires Android 13 (API level 33) or later.
++[Android] Exclude background SIGKILL exits from the crash rate. Foreground and visible SIGKILL exits still count.
 ```
 
-**File**: `apps/native-component-list/src/screens/UI/ModifiersScreen.android.tsx` (modified, +30/-0)
+**File**: `packages/expo-observe/android/src/main/java/expo/modules/observe/shared/crashreporting/ExitInfoProvider.kt` (modified, +4/-6)
 ```diff
-@@ -6,6 +6,8 @@ import {
-   height,
-   size,
-   background,
-+  blur,
-+  BlurRadiusSpec,
-   border,
-   clip,
-   dropShadow,
-@@ -133,6 +135,17 @@ export default function ModifiersScreen() {
-             </Box>
-           </Host>
-         </Section>
-+        <Section title="Progressive blur">
-+          <BlurSample
-+            spec={BlurRadiusSpec.verticalGradient([
-+              { fraction: 0, radius: 16 },
-+              { fraction: 0.5, radius: 0 },
-+            ])}
-+          />
-+        </Section>
-+        <Section title="Radial blur">
-+          <BlurSample spec={BlurRadiusSpec.radialGradient(0, 16)} />
-+        </Section>
-       </ScrollView>
-       {showImePadding && (
-         <View style={StyleSheet.absoluteFill} pointerEvents="none">
-@@ -159,6 +172,23 @@ export default function ModifiersScreen() {
-   );
- }
+@@ -31,18 +31,16 @@ internal data class ExitRecord(
+     get() = "$timestampMillis:$pid:$reason"
  
-+function BlurSample({ spec }: { spec: BlurRadiusSpec }) {
-+  return (
-+    <Host style={{ height: 180 }}>
-+      <Column
-+        verticalArrangement="spaceEvenly"
-+        horizontalAlignment="center"
-+        modifiers={[fillMaxSize(), background('#6200EE'), blur(spec)]}>
-+        {['Jetpack Compose', 'Progressive blur', 'BlurRadiusSpec', 'Android 13+'].map((line) => (
-+          <Text key={line} color="#ffffff" style={{ typography: 'headlineSmall' }}>
-+            {line}
-+          </Text>
-+        ))}
-+      </Column>
-+    </Host>
-+  );
-+}
-+
- function GloballyPositionedSection() {
-   const [layout, setLayout] = useState({ x: 0, y: 0, width: 0, height: 0 });
-   return (
+   /**
+-   * Crashes: managed (`REASON_CRASH`), native (`REASON_CRASH_NATIVE`), and signal
+-   * kills (`REASON_SIGNALED`, e.g. a SIGSEGV the OS records as a bare signal
+-   * rather than a native crash). Also ANRs and low-memory kills. Every other
+-   * reason, such as a user-requested stop, is ignored.
++   * Includes managed crashes, native crashes, signal deaths, ANRs, and low-memory kills.
++   * A bare SIGKILL only counts if the app was in the foreground or visible.
+    */
+   val isCrashOrSystemKill: Boolean
+     get() = reason == ApplicationExitInfo.REASON_CRASH ||
+       reason == ApplicationExitInfo.REASON_CRASH_NATIVE ||
+-      reason == ApplicationExitInfo.REASON_SIGNALED ||
++      (reason == ApplicationExitInfo.REASON_SIGNALED && (status != SIGKILL || isForeground)) ||
+       exitKind != null
+ 
+-  // Without low-memory kill reports, the system records a low-memory kill as a plain SIGKILL.
++  // On devices without low-memory kill reporting, a bare SIGKILL can represent a low-memory kill.
+   val mayBeUnreportedLowMemoryKill: Boolean
+     get() = !isLowMemoryKillReportSupported && reason == ApplicationExitInfo.REASON_SIGNALED && status == SIGKILL
+ 
 ```
 
-**File**: `docs/pages/versions/unversioned/sdk/ui/jetpack-compose/modifiers.mdx` (modified, +42/-5)
+**File**: `packages/expo-observe/android/src/test/java/expo/modules/observe/shared/crashreporting/CrashReportProcessorTest.kt` (modified, +24/-1)
 ```diff
-@@ -351,20 +351,57 @@ import { alpha } from '@expo/ui/jetpack-compose/modifiers';
- <Button modifiers={[alpha(0.5)]}>Semi-transparent</Button>;
- ```
+@@ -381,6 +381,7 @@ class CrashReportProcessorTest {
+       exitRecords += exitRecord(
+         reason = ApplicationExitInfo.REASON_SIGNALED,
+         status = 9,
++        importance = ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND,
+         isLowMemoryKillReportSupported = false
+       )
+       exitRecords += exitRecord(
+@@ -397,6 +398,7 @@ class CrashReportProcessorTest {
+       exitRecords += exitRecord(
+         reason = ApplicationExitInfo.REASON_SIGNALED,
+         status = 9,
++        importance = ActivityManager.RunningAppProcessInfo.IMPORTANCE_VISIBLE,
+         timestampMillis = 1_700_000_003_000
+       )
  
--### `blur(radius)`
-+### `blur(radius, edgeTreatment?, alpha?)`
- 
--Applies a blur effect to the component.
-+Applies a blur effect to the component. The modifier blurs the content of the component, not the content behind it.
- 
--| Parameter | Type     | Description        |
--| --------- | -------- | ------------------ |
--| `radius`  | `number` | Blur radius in dp. |
-+| Parameter       | Type                         | Description                                                                                                                              |
-+| --------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-+| `radius`        | `number \| BlurRadiusSpec`   | Blur radius in dp, or a `BlurRadiusSpec` that changes the radius across the component.                                                   |
-+| `edgeTreatment` | `'rectangle' \| 'unbounded'` | Optional. `'rectangle'` clips the blur to the component bounds. `'unbounded'` lets the blur extend past them. Defaults to `'rectangle'`. |
-+| `alpha`         | `number`                     | Optional. Opacity of the blurred content (0.0–1.0). Applies only when `radius` is a `BlurRadiusSpec`. Defaults to `1`.                   |
- 
- ```tsx
- import { blur } from '@expo/ui/jetpack-compose/modifiers';
- 
- <Button modifiers={[blur(4)]}>Blurred button</Button>;
- ```
- 
-+> **info** A number radius or `BlurRadiusSpec.uniform` requires Android 12 (API level 31) or later. A gradient blur requires Android 13 (API level 33) or later. On earlier versions, the content does not blur.
-+
-+#### Progressive blur
-+
-+Use the `BlurRadiusSpec` factories to make a blur that changes across the component. Each gradient takes a start and an end radius, or 2 to 16 stops. All lengths are in dp. `blur` throws an error for fewer than 2 or more than 16 stops, or a negative radius. Compose caps a gradient radius at 150 pixels.
-+
-+| Factory                                                                                                                | Description                                                                                                                                                                                                         |
-+| ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-+| `BlurRadiusSpec.uniform(radius)`                                                                                       | The same radius across the component.                                                                                                                                                                               |
-+| `BlurRadiusSpec.verticalGradient(startRadius, endRadius)` or `(stops)`                                                 | From the top to the bottom.                                                                                                                                                                                         |
-+| `BlurRadiusSpec.horizontalGradient(startRadius, endRadius)` or `(stops)`                                               | From the left to the right.                                                                                                                                                                                         |
-+| `BlurRadiusSpec.linearGradient(start, end, startRadius, endRadius)` or `(start, end, stops)`                           | Along the line from `start` to `end`. `start` and `end` are `{ x, y }` positions in dp from the top-left corner of the component.                                                                                   |
-+| `BlurRadiusSpec.radialGradient(startRadius, endRadius, center?, fallOffRadius?)` or `(stops, center?, fallOffRadius?)` | From `center` outward. `fallOffRadius` is the distance from `center` where the blur reaches the end radius. `center` defaults to the center of the component. `fallOffRadius` defaults to half of its smaller side. |
-+
-+A stop is `{ fraction, radius }`, where `fraction` is a position from 0 to 1.
-+
-+```tsx
-+import {
-+  blur,
-+  BlurRadiusSpec,
-+} from '@expo/ui/jetpack-compose/modifiers';
-+
-+<Column
-+  modifiers={[
-+    blur(
-+      BlurRadiusSpec.verticalGradient([
-+        { fraction: 0, radius: 16 },
-+        { fraction: 0.5, radius: 0 },
-+      ])
-+    ),
-+  ]}>
-+  {/* ... */}
-+</Column>;
-+```
-+
- ### `cornerRadius(radius)`
- 
- Adds rounded corners to the component.
-```
-
-**File**: `packages/expo-ui/android/src/main/java/expo/modules/ui/ModifierRegistry.kt` (modified, +84/-2)
-```diff
-@@ -49,6 +49,7 @@ import androidx.compose.material3.toShape
- import androidx.compose.runtime.Composable
- import androidx.compose.runtime.getValue
- import androidx.compose.ui.Modifier
-+import androidx.compose.ui.draw.BlurredEdgeTreatment
- import androidx.compose.ui.draw.alpha
- import androidx.compose.ui.draw.blur
- import androidx.compose.ui.draw.clip
-@@ -60,6 +61,8 @@ import androidx.compose.ui.graphics.CompositingStrategy
- import androidx.compose.ui.graphics.RectangleShape
- import androidx.compose.ui.graphics.Shape
- import androidx.compose.ui.graphics.TransformOrigin
-+import androidx.compose.ui.graphics.blur.BlurRadiusSpec
-+import androidx.compose.ui.graphics.blur.BlurStop
- import androidx.compose.ui.graphics.graphicsLayer
- import androidx.compose.ui.graphics.shadow.Shadow
- import androidx.compose.ui.layout.onGloballyPositioned
-@@ -71,6 +74,7 @@ import androidx.compose.ui.semantics.Role
- import androidx.compose.ui.semantics.contentDescription
- import androidx.compose.ui.semantics.contentType
- import androidx.compose.ui.semantics.semantics
-+import androidx.compose.ui.unit.Dp
- import androidx.compose.ui.unit.DpOffset
- import androidx.compose.ui.unit.dp
- import androidx.compose.ui.zIndex
-@@ -233,7 +237,48 @@ internal data class AlphaParams(
- 
- @OptimizedRecord
- internal data class BlurParams(
--  @Field val radius: Int = 0
-+  @Field val radius: Int = 0,
-+  @Field val blurRadiusSpec: BlurRadiusSpecRecord? = null,
-+  @Field val edgeTreatment: BlurredEdgeTreatmentType = BlurredEdgeTreatmentType.RECTANGLE,
-+  @Field val alpha: Float = 1f
-+) : Record
-+
-+internal enum class BlurredEdgeTreatmentType(val value: String) : Enumerable {
-+  RECTANGLE("rectangle"),
-+  UNBOUNDED("unbounded")
-+}
-+
-+internal enum class BlurRadiusSpecType(val value: String) : Enumerable {
-+  UNIFORM("uniform"),
-+  VERTICAL_GRADIENT("verticalGradient"),
-+  HORIZONTAL_GRADIENT("horizontalGradient"),
-+  LINEAR_GRADIENT("linearGradient"),
-+  RADIAL_GRADIENT("radialGradient")
-+}
-+
-+@OptimizedRecord
-+internal data class BlurStopRecord(
-+  @Field val fraction: Float = 0f,
-+  @Field val radius: Float = 0f
-+) : Record
-+
-+@OptimizedRecord
-+internal data class DpOffsetRecord(
-+  @Field val x: Float = 0f,
-+  @Field val y: Float = 0f
-+) : Record
-+
-+@OptimizedRecord
-+internal data class BlurRadiusSpecRecord(
-+  @Field val type: BlurRadiusSpecType = BlurRadiusSpecType.UNIFORM,
-+  @Field val radius: Float = 0f,
-+  @Field val startRadius: Float = 0f,
-+  @Field val endRadius: Float = 0f,
-+  @Field val stops: List<BlurStopRecord>? = null,
-+  @Field val start: DpOffsetRecord? = null,
-+  @Field val end: DpOffsetRecord? = null,
-+  @Field val center: DpOffsetRecord? = null,
-+  @Field val fallOffRadius: Float? = null
- ) : Record
- 
- @OptimizedRecord
-@@ -398,6 +443,34 @@ object ModifierRegistry {
-     }
-   }
- 
-+  private fun DpOffsetRecord?.toDpOffset(): DpOffset =
-+    this?.let { DpOffset(it.x.dp, it.y.dp) } ?: DpOffset.Unspecified
-+
-+  private fun resolveBlurRadiusSpec(spec: BlurRadiusSpecRecord): BlurRadiusSpec {
-+    val stops = spec.stops?.map { BlurStop(it.fraction, it.radius.dp) }
-+    return when (spec.type) {
-+      BlurRadiusSpecType.UNIFORM -> BlurRadiusSpec.uniform(spec.radius.dp)
-+      BlurRadiusSpecType.VERTICAL_GRADIENT ->
-+        stops?.let { BlurRadiusSpec.verticalGradient(it) }
-+          ?: BlurRadiusSpec.verticalGradient(spec.startRadius.dp, spec.endRadius.dp)
-+      BlurRadiusSpecType.HORIZONTAL_GRADIENT ->
-+        stops?.let { BlurRadiusSpec.horizontalGradient(it) }
-+          ?: BlurRadiusSpec.horizontalGradient(spec.startRadius.dp, spec.endRadius.dp)
-+      BlurRadiusSpecType.LINEAR_GRADIENT -> {
-+        val start = spec.start.toDpOffset()
-+        val end = spec.end.toDpOffset()
-+        stops?.let { BlurRadiusSpec.linearGradient(start, end, it) }
-+          ?: BlurRadiusSpec.linearGradient(start, end, spec.startRadius.dp, spec.endRadius.dp)
-+      }
-+      BlurRadiusSpecType.RADIAL_GRADIENT -> {
-+        val center = spec.center.toDpOffset()
-+        val fallOffRadius = spec.fallOffRadius?.dp ?: Dp.Unspecified
-+        stops?.let { BlurRadiusSpec.radialGradient(it, center, fallOffRadius) }
-+          ?: BlurRadiusSpec.radialGradient(spec.startRadius.dp, spec.endRadius.dp, center, fallOffRadius)
-+      }
-+    }
-+  }
-+
-   init {
-     registerBuiltInModifiers()
-   }
-@@ -608,7 +681,16 @@ object ModifierRegistry {
- 
-     register("blur") { map, _, appContext, _ ->
-       val params = recordFromMap<BlurParams>(map, appContext)
--      Modifier.blur(params.radius.dp)
-+      val edgeTreatment = when (params.edgeTreatment) {
-+        BlurredEdgeTreatmentType.RECTANGLE -> BlurredEdgeTreatment.Rectangle
-+        BlurredEdgeTreatmentType.UNBOUNDED -> BlurredEdgeTreatment.Unbounded
-+      }
-+      val spec = params.blurRadiusSpec
-+      if (spec == null) {
-+        Modifier.blur(params.radius.dp, edgeTreatment)
-+      } else {
-+        Modifier.blur(resolveBlurRadiusSpec(spec), edgeTreatment, params.alpha)
-+      }
+@@ -442,13 +444,34 @@ class CrashReportProcessorTest {
      }
  
-     // Glance-only modifier:
-```
-
-**File**: `packages/expo-ui/src/__tests__/blur-test.ts` (added, +31/-0)
-```diff
-@@ -0,0 +1,31 @@
-+import { blur, BlurRadiusSpec } from '../jetpack-compose/modifiers';
+   @Test
+-  fun `sets the foreground flag on a crash`() =
++  fun `ignores background SIGKILL regardless of low-memory kill reporting support`() =
+     runTest {
+       exitRecords += exitRecord(
+         reason = ApplicationExitInfo.REASON_SIGNALED,
+         status = 9,
+         importance = ActivityManager.RunningAppProcessInfo.IMPORTANCE_CACHED
+       )
++      exitRecords += exitRecord(
++        reason = ApplicationExitInfo.REASON_SIGNALED,
++        status = 9,
++        timestampMillis = 1_700_000_001_000,
++        importance = ActivityManager.RunningAppProcessInfo.IMPORTANCE_CACHED,
++        isLowMemoryKillReportSupported = false
++      )
 +
-+describe(blur, () => {
-+  it('rejects a gradient with fewer than 2 stops', () => {
-+    expect(() => blur(BlurRadiusSpec.verticalGradient([{ fraction: 0, radius: 16 }]))).toThrow(
-+      'BlurRadiusSpec.verticalGradient received 1 stop'
-+    );
-+  });
++      processor().process()
 +
-+  it('rejects a gradient with more than 16 stops', () => {
-+    const stops = Array.from({ length: 17 }, (_, i) => ({ fraction: i / 16, radius: 8 }));
-+    expect(() => blur(BlurRadiusSpec.horizontalGradient(stops))).toThrow(
-+      'BlurRadiusSpec.horizontalGradient received 17 stops'
-+    );
-+  });
++      assertTrue(storeCalls.isEmpty())
++    }
 +
-+  it('rejects a negative radius', () => {
-+    expect(() => blur(BlurRadiusSpec.uniform(-4))).toThrow(
-+      'BlurRadiusSpec.uniform received a negative radius (-4)'
-+    );
-+    expect(() => blur(BlurRadiusSpec.radialGradient(0, -8))).toThrow(
-+      'BlurRadiusSpec.radialGradient received a negative radius (-8)'
-+    );
-+  });
-+
-+  it('rejects a fallOffRadius that is not positive', () => {
-+    expect(() => blur(BlurRadiusSpec.radialGradient(0, 16, undefined, 0))).toThrow(
-+      'BlurRadiusSpec.radialGradient received a fallOffRadius of 0'
-+    );
-+  });
-+});
-```
-
-**File**: `packages/expo-ui/src/jetpack-compose/modifiers/index.ts` (modified, +182/-3)
-```diff
-@@ -219,10 +219,189 @@ export const innerShadow = (shape: BuiltinShape, config: ShadowConfig = {}) =>
- export const alpha = (alpha: number) => createModifier('alpha', { alpha });
++  @Test
++  fun `sets the foreground flag on a crash`() =
++    runTest {
++      exitRecords += exitRecord(
++        reason = ApplicationExitInfo.REASON_SIGNALED,
++        status = 11,
++        importance = ActivityManager.RunningAppProcessInfo.IMPORTANCE_CACHED
++      )
  
- /**
-- * Applies a blur effect.
-- * @param radius - Blur radius in dp.
-+ * A blur radius at one position of a blur gradient.
-+ */
-+export type BlurStop = {
-+  /** Position in the gradient, from 0 to 1. */
-+  fraction: number;
-+  /** Blur radius in dp at `fraction`. */
-+  radius: number;
-+};
-+
-+/**
-+ * A position within the blurred view, in dp from the top-left corner.
-+ */
-+export type DpOffset = {
-+  x: number;
-+  y: number;
-+};
-+
-+/**
-+ * Strategy that the `blur` modifier uses to render pixels outside the view bounds.
-+ * `rectangle` clips the blur to the view bounds. `unbounded` lets the blur extend past them.
-+ */
-+export type BlurredEdgeTreatment = 'rectangle' | 'unbounded';
-+
-+/**
-+ * Blur radius configuration for the `blur` modifier. Create it with the `BlurRadiusSpec` factories.
-  */
--export const blur = (radius: number) => createModifier('blur', { radius });
-+export type BlurRadiusSpec =
-+  | { type: 'uniform'; radius: number }
-+  | { type: 'verticalGradient'; startRadius: number; endRadius: number }
-+  | { type: 'verticalGradient'; stops: BlurStop[] }
-+  | { type: 'horizontalGradient'; startRadius: number; endRadius: number }
-+  | { type: 'horizontalGradient'; stops: BlurStop[] }
-+  | {
-+      type: 'linearGradient';
-+      start: DpOffset;
-+      end: DpOffset;
-+      startRadius: number;
-+      endRadius: number;
-+    }
-+  | { type: 'linearGradient'; start: DpOffset; end: DpOffset; stops: BlurStop[] }
-+  | {
-+      type: 'radialGradient';
-+      startRadius: number;
-+      endRadius: number;
-+      center?: DpOffset;
-+      fallOffRadius?: number;
-+    }
-+  | { type: 'radialGradient'; stops: BlurStop[]; center?: DpOffset; fallOffRadius?: number };
-+
-+/**
-+ * Factories for a `BlurRadiusSpec`, which sets a blur radius that can change across the view.
-+ * They mirror Compose's `BlurRadiusSpec` companion functions. All lengths are in dp.
-+ *
-+ * A gradient takes 2 to 16 stops, and radii must not be negative. `blur` throws an error
-+ * otherwise. Compose limits a gradient radius to 150 pixels.
-+ *
-+ * @example
-+ * ```tsx
-+ * blur(BlurRadiusSpec.verticalGradient(0, 24))
-+ * blur(BlurRadiusSpec.verticalGradient([{ fraction: 0, radius: 24 }, { fraction: 0.6, radius: 0 }]))
-+ * blur(BlurRadiusSpec.radialGradient(0, 16))
-+ * ```
-+ */
-+export const BlurRadiusSpec = {
-+  /**
-+   * The same blur radius across the view.
-+   */
-+  uniform: (radius: number): BlurRadiusSpec => ({ type: 'uniform', radius }),
-+  /**
-+   * A blur gradient from the top (`startRadius`) to the bottom (`endRadius`), or along `stops`.
-+   */
-+  verticalGradient: (
-+    ...args: [startRadius: number, endRadius: number] | [stops: BlurStop[]]
-+  ): BlurRadiusSpec =>
-+    Array.isArray(args[0])
-+      ? { type: 'verticalGradient', stops: args[0] }
-+      : { type: 'verticalGradient', startRadius: args[0], endRadius: args[1] as number },
-+  /**
-+   * A blur gradient from the left (`startRadius`) to the right (`endRadius`), or along `stops`.
-+   */
-+  horizontalGradient: (
-+    ...args: [startRadius: number, endRadius: number] | [stops: BlurStop[]]
-+  ): BlurRadiusSpec =>
-+    Array.isArray(args[0])
-+      ? { type: 'horizontalGradient', stops: args[0] }
-+      : { type: 'horizontalGradient', startRadius: args[0], endRadius: args[1] as number },
-+  /**
-+   * A blur gradient along the line from `start` to `end`.
-+   */
-+  linearGradient: (
-+    start: DpOffset,
-+    end: DpOffset,
-+    ...args: [startRadius: number, endRadius: number] | [stops: BlurStop[]]
-+  ): BlurRadiusSpec =>
-+    Array.isArray(args[0])
-+      ? { type: 'linearGradient', start, end, stops: args[0] }
-+      : {
-+          type: 'linearGradient',
-+          start,
-+          end,
-+          startRadius: args[0],
-+          endRadius: args[1] as number,
-+        },
-+  /**
-+   * A blur gradient from `center` outward. `fallOffRadius` is the distance from `center` where the
-+   * blur reaches the end radius. `center` defaults to the center of the view. `fallOffRadius`
-+   * defaults to half of the smaller side of the view.
-+   */
-+  radialGradient: (
-+    ...args:
-+      | [startRadius: number, endRadius: number, center?: DpOffset, fallOffRadius?: number]
-+      | [stops: BlurStop[], center?: DpOffset, fallOffRadius?: number]
-+  ): BlurRadiusSpec =>
-+    Array.isArray(args[0])
-+      ? {
-+          type: 'radialGradient',
-+          stops: args[0],
-+          center: args[1] as DpOffset | undefined,
-+          fallOffRadius: args[2] as number | undefined,
-+        }
-+      : {
-+          type: 'radialGradient',
-+          startRadius: args[0],
-+          endRadius: args[1] as number,
-+          center: args[2] as DpOffset | undefined,
-+          fallOffRadius: args[3] as number | undefined,
-+        },
-+};
-+
-+// Compose throws an IllegalArgumentException for these values, which crashes the app.
-+funct
+       processor().process()
+ 
+```
+
+---
+
+### Incident Patch 2: `7f080b9a` (2026-12-12)
+**Commit Message**: [expo-router] Fix the typecheck of the resolveNavigationDestination tests (#55406)
+
+# Why
+
+`check-packages` fails on `main`. `expo-router#typecheck` reports
+`TS18048: 'action' is possibly 'undefined'` in
+`resolveNavigationDestination.test.ios.ts`.
+
+#54559 changed `resolveNavigationDestination` to return
+`DestinationAction | undefined`. #54990 and #55018 added two tests that
+use the result without a check. The pull requests merged close together,
+so no CI run saw them together.
+
+# How
+
+Add the non-null assertion to the two calls. #54559 made the same change
+to the other calls in this file. The diff changes test code only.
+
+# Test Plan
+
+In `packages/expo-router` on macOS:
+
+- `pnpm typecheck` before the change: 5 `TS18048` errors, at lines 348
+to 350 and 410 to 411.
+- `pnpm typecheck` after the change: no errors.
+- `pnpm jest
+src/global-state/__tests__/resolveNavigationDestination.test.ios.ts`: 18
+tests passed.
+
+# Screenshots
+
+No UI change.
+
+# Checklist
+
+- [ ] I added a changeset and followed [this short
+guide](https://github.com/expo/expo/blob/main/CONTRIBUTING.md#-before-submitting)
+- [ ] This diff will work correctly for `npx expo prebuild` & EAS Build
+(eg: updated a module plugin)
+
+**File**: `packages/expo-router/src/global-state/__tests__/resolveNavigationDestination.test.ios.ts` (modified, +2/-2)
+```diff
+@@ -343,7 +343,7 @@ test('preloads a separate layout when its configured ID differs', () => {
+     routeNode,
+     registry,
+     action: { type: 'PRELOAD', payload: {} },
+-  });
++  })!;
+ 
+   expect(action.target).toBe('root-stack');
+   expect(action.payload.name).toBe('settings');
+@@ -405,7 +405,7 @@ test('preloads into a covered matching layout in an untyped stack', () => {
+     routeNode,
+     registry,
+     action: { type: 'PRELOAD', payload: {} },
+-  });
++  })!;
+ 
+   expect(action.target).toBe('settings-stack');
+   expect(action.payload.name).toBe('details');
+```
+
+---
+
+### Incident Patch 3: `9b2339af` (2026-12-11)
+**Commit Message**: [docs] Update Linux runner specs (#55327)
+
+## Why
+
+Update Linux runner specs to reflect current configurations.
+
+## How
+
+Correct CPU and memory for the nested virtualization classes and list 28
+GiB of disk for all four Linux classes.
+
+## Test Plan
+
+- Verified all four Linux rows.
+- Docs lint, prose lint, and worker tests passed. Three docs snapshots
+also fail on unchanged `main`.
+
+## Screenshots
+
+No UI change.
+
+## Checklist
+
+- [ ] I added a changeset and followed [this short
+guide](https://github.com/expo/expo/blob/main/CONTRIBUTING.md#-before-submitting)
+- [ ] This diff will work correctly for `npx expo prebuild` & EAS Build
+(eg: updated a module plugin).
+- [x] Conforms with the [Documentation Writing Style
+Guide](https://github.com/expo/expo/blob/main/guides/Expo%20Documentation%20Writing%20Style%20Guide.md)
+
+**File**: `docs/pages/eas/workflows/syntax.mdx` (modified, +3/-3)
+```diff
+@@ -2354,10 +2354,10 @@ jobs:
+ 
+ | Worker                             | vCPU | Memory (GiB RAM) | SSD (GiB) | Notes                             |
+ | ---------------------------------- | ---- | ---------------- | --------- | --------------------------------- |
+-| linux-medium                       | 4    | 16               | 14        | Default worker.                   |
++| linux-medium                       | 4    | 16               | 28        | Default worker.                   |
+ | linux-large                        | 8    | 32               | 28        |                                   |
+-| linux-medium-nested-virtualization | 4    | 16               | 14        | Allows running Android Emulators. |
+-| linux-large-nested-virtualization  | 4    | 32               | 28        | Allows running Android Emulators. |
++| linux-medium-nested-virtualization | 8    | 16               | 28        | Allows running Android Emulators. |
++| linux-large-nested-virtualization  | 22   | 44               | 28        | Allows running Android Emulators. |
+ 
+ | Worker       | Efficiency cores | Unified memory (GiB RAM) | SSD (GiB) | Notes                                |
+ | ------------ | ---------------- | ------------------------ | --------- | ------------------------------------ |
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #55368** (closed): [core][iOS] Cancel SwiftUI presses when a drag in a sheet scrolls the ScrollView (@dileepapeiris)
-- **PR #55363** (2026-12-11): [cli] Strip ANSI codes in tests instead of pinning chalk color level (@huntie)
-- **PR #55362** (2026-12-11): [router] Require `process.env.EXPO_OS` checks (@Ubax)
-- **PR #55360** (2026-12-11): [ui] Add `fitContents` to `Host` (@nishan-agent)
-- **PR #55359** (closed): [ui] Add `fitContents` to `Host` (@intergalacticspacehighway)
-- **PR #55354** (2026-12-11): [docs] Highlight protected route fallback changes in SDK 58 (@jakub-agent)
+- **PR #55419** (2026-12-12): [media-session] Rename the Android manager interface and name closure parameters (@alanjhughes)
+- **PR #55412** (2026-12-12): [docs] Sync upstream reference content (EAS CLI reference, other) (@expo-bot)
+- **PR #55408** (2026-12-12): [docs] Add the Expo Observe walkthrough and chapter links (@rami-maalouf)
+- **PR #55407** (2026-12-12): [@expo/ui] Use patch bumps for the changesets during the SDK 59 beta (@gabrieldonadel)
+- **PR #55406** (2026-12-12): [expo-router] Fix the typecheck of the resolveNavigationDestination tests (@gabrieldonadel)
+- **PR #55399** (closed): [router][ios] Remove the preloaded screen when a link preview closes unopened (@adamhari)
 
 ---
 
@@ -1463,25 +957,25 @@ Stack: #54532 (merged) → #54522 → this pull request.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [core][Android] Fix a crash in worklets scheduled with arguments
+## X. [expo-observe] Exclude background SIGKILL exits from the crash rate
 
 **RULE**:
-When implementing operations in `.changeset/android-worklet-schedule-args.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in expo/expo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/quiet-android-sessions.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in expo/expo. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `717fdfdc`: [core][Android] Fix a crash in worklets scheduled with arguments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `064cdba5`: [expo-observe] Exclude background SIGKILL exits from the crash rate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/android-worklet-schedule-args.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/quiet-android-sessions.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
 ---
-'expo-modules-core': patch
+"expo-observe": patch
 ---
 
-[Android] Fix a crash when a worklet was scheduled with arguments (`Worklet.schedule(runtime, ...arguments)`). A worklet call when its worklet runtime is gone now logs a warning instead of a crash.
+[Android] Exclude background SIGKILL exits from the crash rate. Foreground and visible SIGKILL exits still count.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1491,7 +985,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `717fdfdc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `064cdba5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

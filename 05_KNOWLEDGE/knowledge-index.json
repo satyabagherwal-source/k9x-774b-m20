@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T07:45:46.440Z",
+  "last_updated": "2026-12-13T07:56:54.560Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34978,
+  "total_items": 34980,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "843c573f632fe27a679f229f566331afbf4d530fc827208316c737584135e321",
+      "content_hash": "12d6532ae2434c8ac54e3d76384ca69198cb33365f31b1b78eb791bfefdb59f8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T06:47:25.378Z"
+      "persisted_at": "2026-12-13T07:56:54.560Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -114842,10 +114842,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-technical-construction-intelligence-expo-expo-core-invariants.md",
       "title": "Technical Construction Intelligence: expo/expo Core Invariants",
       "repository": "expo/expo",
-      "source_version": "4727c6d2",
-      "content_hash": "23b48c18e23d7cc4fd0a5104e6c576da0d65dfdf2b15f72041b891fc7c4e8736",
+      "source_version": "ff75b191",
+      "content_hash": "3db5f1ffe882eff80e5805c3b331ce9fb5e02cca98eb4b767700e05d78fcc60c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T13:58:26.594Z"
+      "persisted_at": "2026-12-13T07:56:46.010Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo",
@@ -114854,10 +114854,10 @@
       "relative_path": "08_VERIFICATION/expo-expo-verification-protocol-empirical-defect-shield-for-expo-expo.md",
       "title": "Verification Protocol: Empirical Defect Shield for expo/expo",
       "repository": "expo/expo",
-      "source_version": "4727c6d2",
-      "content_hash": "2166b08bec5e36ecb04177eb3d0a98751f6f343831b3c8cf791f395963393100",
+      "source_version": "ff75b191",
+      "content_hash": "081a2c61e1d0140df36f3559d7841f895647beed7f7ba1274bf983ccf8db4769",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T13:58:26.839Z"
+      "persisted_at": "2026-12-13T07:56:46.280Z"
     },
     "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants",
@@ -114903,9 +114903,9 @@
       "title": "Technical Construction Intelligence: expo-expo-learnings Core Invariants",
       "repository": "expo-expo-learnings",
       "source_version": "HEAD",
-      "content_hash": "01e365ab193905915fa67d3ae9de705af6e1dd47935b32416a221c7468e84890",
+      "content_hash": "92857f28a07f0a8d886be816d79bd2012ca2bd26f783de5d1587e55da90d6fed",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T13:58:32.728Z"
+      "persisted_at": "2026-12-13T07:56:51.242Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo-learnings",
@@ -114915,9 +114915,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for expo-expo-learnings",
       "repository": "expo-expo-learnings",
       "source_version": "HEAD",
-      "content_hash": "aafbe91fa1284121e623aa6d05fcfd98ab07628cd8cbb90907d1d04c5b3d58ad",
+      "content_hash": "35c000db1f457a3029e25f5c983c36c0bb5b3f61d84801ebe5aa7ad49add93a3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T13:58:32.953Z"
+      "persisted_at": "2026-12-13T07:56:51.521Z"
     },
     "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants",
@@ -287343,8 +287343,8 @@
       "slug": "expo-expo",
       "platform": "github",
       "source_url": "https://github.com/expo/expo",
-      "source_version": "4727c6d2",
-      "content_hash": "1274e67568df2866a8e52d665e39146fe8236ae0e2298cb9e2877cbfc17ab3a5",
+      "source_version": "ff75b191",
+      "content_hash": "4aaa80bc8354e4b8b719a6478e9345087acbe6857fef6149473604f3a381b5ef",
       "dossier_path": "07_PROJECT_LEARNING/expo-expo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/expo-expo-learnings.md",
       "promoted_rules": [
@@ -287407,6 +287407,11 @@
           "number": 13499,
           "title": "[core][Android] Fix a crash in worklets scheduled with arguments",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13805,
+          "title": "[expo-observe] Exclude background SIGKILL exits from the crash rate",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -287414,7 +287419,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T13:58:25.783Z",
+      "verified_at": "2026-12-13T07:56:45.057Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297847,7 +297852,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
       "source_version": "hf-qwen-qwen3.8-27b",
-      "content_hash": "afcfb03eb991f60542a0f8efc60be4e1b9c4ce12dffc78121264b309f23d229b",
+      "content_hash": "a760baa421d2d80b97441627b676ecdfacdd0b197639b5bc7cc7f9083a3b7d31",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3.8-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3.8-27b-learnings.md",
       "promoted_rules": [],
@@ -297856,7 +297861,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T13:58:14.810Z",
+      "verified_at": "2026-12-13T07:56:37.445Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297873,9 +297878,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3.8-27B Core Invariants",
       "repository": "Qwen/Qwen3.8-27B",
       "source_version": "hf-qwen-qwen3.8-27b",
-      "content_hash": "d410b085ba39307319f8a444cc50dfa2983371496a1e222ae4c19c5f21d4513b",
+      "content_hash": "664cd21d40b43d9de4610d458be20020d551de543d9317f34ca68267299c6eab",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T13:58:15.368Z"
+      "persisted_at": "2026-12-13T07:56:38.087Z"
     },
     "rule-9071": {
       "learning_id": "rule-9071",
@@ -297975,9 +297980,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3.8-27b-learnings Core Invariants",
       "repository": "hf-qwen-qwen3.8-27b-learnings",
       "source_version": "HEAD",
-      "content_hash": "d1d88536440e684bcd55518a6342297ca0a94ab094332311e13f3532283c7cbe",
+      "content_hash": "29cf386c7def8ce7987e1f845e860ece1a434c240b2196c45f9d6a979322ec3a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T13:58:31.616Z"
+      "persisted_at": "2026-12-13T07:56:49.986Z"
     },
     "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-learnings-core-invariants",
@@ -306652,9 +306657,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "927a87312cd666a35508dee46836f1a0320d4bf3157e248bd95162a02485d0d5",
+      "content_hash": "85384d156f1367659d15d8bae79bca6aa0238d3ee712de135fe011352c41db84",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T06:47:24.755Z"
+      "persisted_at": "2026-12-13T07:56:54.052Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -463425,9 +463430,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef0db0f19f1603e15b0b3ce4319583582b735613e7ec0eeea75d6dba12a72213",
+      "content_hash": "4edd434ccb2bb4ab509efc418ef0a5008eababcf178798caf21cb75f3dd8c8b1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T06:47:25.039Z"
+      "persisted_at": "2026-12-13T07:56:54.329Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -476924,13 +476929,13 @@
       "item_id": "candidate_directive-requirements-replace-orjson-with-meteorjson",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-EG4H-requirements-replace-orjson-with-meteorjson.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-VT6Z-requirements-replace-orjson-with-meteorjson.md",
       "title": "requirements: Replace orjson with meteorjson.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "380c1699bd53e2c580c757e14fcabeb75cbf0cf1167ede60774699b36f17c74f",
+      "content_hash": "f4d7778d500cea64499df16368683c22219825992ba45d75e99a4dcf8124c5f4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T06:47:24.462Z"
+      "persisted_at": "2026-12-13T07:56:53.776Z"
     },
     "candidate_directive-portal-preserve-role-list-sorting-after-refresh": {
       "item_id": "candidate_directive-portal-preserve-role-list-sorting-after-refresh",
@@ -488630,6 +488635,32 @@
       "content_hash": "c0919f33784d0038e90ac46ee28a6fb5d3ce5869656e305260c25d1fba87405a",
       "domain_letter": "H",
       "persisted_at": "2026-12-13T07:45:43.925Z"
+    },
+    "rule-13805": {
+      "learning_id": "rule-13805",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13805,
+      "title": "[expo-observe] Exclude background SIGKILL exits from the crash rate",
+      "source_url": "https://github.com/expo/expo",
+      "source_version": "ff75b191",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T07:56:45.057Z"
+    },
+    "candidate_directive-expo-observe-exclude-background-sigkill-exits-from-the-crash-rate": {
+      "item_id": "candidate_directive-expo-observe-exclude-background-sigkill-exits-from-the-crash-rate",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VR10-expo-observe-exclude-background-sigkill-exits-from-the-crash-rate.md",
+      "title": "[expo-observe] Exclude background SIGKILL exits from the crash rate",
+      "repository": "expo-expo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "eba1a00ec4e82385f603722b34f0936f4fd9b06f520ff306deb9f99ff746e3a5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T07:56:50.965Z"
     }
   },
   "ai-builder-brain": {
