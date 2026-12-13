@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-5UYC",
-    "timestamp": "2026-12-11T08:01:22.164Z",
-    "repository": "chaos-mesh/chaos-mesh",
-    "learningId": "learn-github-chaos-mesh-chaos-mesh",
-    "contentHash": "dd53816d4eb30031ce29fd78518fcfa7b81c7340055288441aecb5a70234c095",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-75GE",
     "timestamp": "2026-12-11T08:02:22.430Z",
     "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
@@ -7492,6 +7477,21 @@
     "contentHash": "82fccdb8c6d65f41e27f528165f6650bc05d6ea803120e4df6424929b88dfd62",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-DUEJ",
+    "timestamp": "2026-12-13T01:39:00.523Z",
+    "repository": "fallow-rs/fallow",
+    "learningId": "learn-github-fallow-rs-fallow",
+    "contentHash": "ebd7c3418c75f80b8a6b29e8b02bc8995da13d50b39dfa0e4de8b53baa1373be",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

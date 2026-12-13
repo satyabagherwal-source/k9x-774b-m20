@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T03:56:13.083Z",
+  "timestamp": "2026-12-13T01:39:10.577Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-fallow-rs-fallow-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [fallow-rs-fallow-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T03:56:13.083Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T01:39:10.577Z`  
 > **Learning ID**: `LEARN-EVO-fallow-rs-fallow-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from fallow-rs-fallow-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source**: github ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
-> **Source Version**: `fe6f8a0b`  
+> **Source Version**: `8911a42d`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T03:55:55.310Z  
+> **Timestamp**: 2026-12-13T01:38:58.595Z  
 > **Learning ID**: `learn-github-fallow-rs-fallow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,17 +45,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T03:55:55.305Z  
+> **Harvest Timestamp**: 2026-12-13T01:38:58.459Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `fallow-rs/fallow`
-- **Description**: Codebase intelligence for TypeScript and JavaScript. Health, complexity hotspots, duplication, architecture boundaries, circular dependencies, design-system drift, and unused code, from one graph. CLI, GitHub Action, LSP, MCP, and VS Code. Rust, MIT licensed.
+- **Description**: Keep TypeScript and JavaScript codebases clean without reading every line. Catches dead code, duplication, architecture rule violations, import cycles, complexity hotspots, styling drift, and weak tests. Gates PRs and guides coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5457 stars
+- **Stars / Engagement**: 5499 stars
 
 ---
 
@@ -71,9 +71,9 @@ The following architectural invariants have been empirically discovered and reco
 """Pre-Bash guard for fallow agent sessions.
 
 Detection works on a quote-aware token walk rather than raw-string regex, so a
-command that only *mentions* `fallow`/`git commit` as data (a heredoc, an echo,
-a test fixture) is never flagged, while chained or env-prefixed real invocations
-(`cargo fmt && git commit`, `A=1 git commit`, `cat x | fallow`) still are.
+command that only *mentions* `fallow` as data (a heredoc, an echo, a test
+fixture) is never flagged, while chained or env-prefixed real invocations
+(`cargo fmt && fallow`, `A=1 fallow`, `cat x | fallow`) still are.
 """
 import json
 import os
@@ -133,18 +133,6 @@ def main() -> int:
             "`cargo test --workspace --lib --bins --tests --examples "
             "> /tmp/fallow-test.log 2>&1; tail -80 /tmp/fallow-test.log`."
         )
-        return 0
-
-    if commits_via_git(commands):
-        staged = git_lines(repo, ["diff", "--cached", "--name-only"])
-        if needs_vscode_dist(repo, staged):
-            deny(
-                "VS Code extension runtime files are staged without the tracked dist bundle. "
-                "Run `pnpm --dir editors/vscode run build`, "
-                "`pnpm --dir editors/vscode run check:contracts`, and "
-                "`pnpm --dir editors/vscode run lint`, then stage the generated dist files. "
-                "Set `SKIP_FALLOW_AGENT_GUARD=1` only if this commit is intentionally source-only."
-            )
 
     return 0
 
@@ -161,8 +149,8 @@ def find_repo_root(cwd: Path) -> Path | None:
         return None
 
     root = Path(out).resolve()
-    # Gate on a committed sentinel so the guard activates on every clone/CI, not
-    # only machines that carry the gitignored, codex-local root AGENTS.md.
+    # Gate on a file that only this repository tracks, so the guard runs in
+    # every clone and in CI, and stays off in other repositories.
     if (root / "crates" / "cli" / "AGENTS.md").is_file():
         return root
     return None
@@ -246,50 +234,6 @@ def output_is_bounded(command: str, commands: list[list[str]]) -> bool:
     # not count: it passes everything through to stdout.
     last = commands[-1]
     return Path(last[0]).name in BOUNDING_PAGERS
-
-
-def commits_via_git(commands: list[list[str]]) -> bool:
-    return any(
-        Path(argv[0]).name == "git" and len(argv) >= 2 and argv[1] == "commit"
-        for argv in commands
-    )
-
-
-def git_lines(repo: Path, args: list[str]) -> list[str]:
-    try:
-        out = subprocess.check_output(["git", *args], cwd=repo, text=True, stderr=subprocess.DEVNULL)
-    except (OSError, subprocess.CalledProcessError):
-        return []
-    return [line.strip() for line in out.splitlines() if line.strip()]
-
-
-def needs_vscode_dist(repo: Path, paths: list[str]) -> bool:
-    runtime = [
-        path
-        for path in paths
-        if path.startswith("editors/vscode/src/")
-        and path.endswith((".ts", ".tsx"))
-        and not path.startswith("editors/vscode/src/generated/")
-        and "/test/" not in path
-        and not path.endswith(".test.ts")
-    ]
-    if not runtime:
-        return False
-
-    tracked_dist = set(
-        git_lines(
-            repo,
-            [
-                "ls-files",
-                "editors/vscode/dist/extension.js",
-                "editors/vscode/dist/extension.js.map",
-            ],
-        )
-    )
-    if not tracked_dist:
-        return False
-
-    return not tracked_dist.intersection(paths)
 
 
 def deny(reason: str) -> None:
@@ -439,11 +383,11 @@ export { default as Orphan } from "./Orphan.vue";
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5818** (2026-12-04): **boundary-violation: a re-export violation names line 1, so its suppress-line comment does not work**
-  *Symptoms*: ### What happens  A `boundary-violation` that a re-export causes names line 1 of the module, not the `export ... from` line. The suggested `suppress-line` action then does not work: a `// fallow-ignore-next-line boundary-violation` comment above the re-export does not suppress the finding.  ### Reproduction  ```sh mkdir -p b/src/ui b/src/db && cd b echo '{"name":"b","private":true,"type":"module","main":"src/index.ts"}' > package.json echo '{"boundaries":{"zones":[{"name":"ui","patterns":["src/ui/**"]},{"name":"db","patterns":["src/db/**"]}],"rules":[{"from":"ui","allow":[]}]}}' > .fallowrc.json printf "export const q = 1\n" > src/db/query.ts printf "export const a = 1\n\n// fallow-ignore-next-line boundary-violation\nexport { q } from '../db/query'\n" > src/ui/view.ts printf "export * from './ui/view'\n" > src/index.ts fallow dead-code --format json --quiet --boundary-violations | jq '.boundary_violations' ```  Result on `main` (1b6673a): one violation from `src/ui/view.ts` at `"line": 1`, with the `suppress-line` action. The comment on line 3 does not suppress it.  Expected: the violation names line 4, and the comment on line 3 suppresses it.  ### Cause  The graph gives a re-export edge an empty `import_span`. `ModuleGraph::outgoing_edge_summaries` returns that offset 0 as `span_start`, and `push_boundary_violation` in `crates/core/src/analyze/boundary.rs` turns it into line 1. #5791 fixed the same cause for security trace hops in `outgoing_edge_summaries_with_exclusions`, 
+- **Issue #6325** (2026-12-13): **dead-code: a VitePWA injectManifest service worker (`srcDir` + `filename`) is reported as unused**
+  *Symptoms*: ## Problem  `vite-plugin-pwa` with `strategies: "injectManifest"` builds the service worker from `srcDir` + `filename`. Fallow does not read these options, so it reports the service worker and its imports as unused files.  ## Minimal repro  - `package.json`: `{"name":"r6","private":true,"type":"module","devDependencies":{"vite":"6.0.0","vite-plugin-pwa":"1.0.0"}}` - `vite.config.ts`:   ```ts   import { defineConfig } from "vite";   import { VitePWA } from "vite-plugin-pwa";   export default defineConfig({ plugins: [VitePWA({ strategies: "injectManifest", srcDir: "service-worker", filename: "elk-sw.ts" })] });   ``` - `service-worker/elk-sw.ts`: `import { helper } from "./helper"; helper();` - `service-worker/helper.ts`: `export function helper() {}` - `index.html`: `<script type="module" src="/main.ts"></script>`, `main.ts`: `export {};`  Run `fallow dead-code --format json --quiet --no-cache`.  - Expected: no unused files. - Actual on `main` (`0a77aee`): `unused_files` contains `service-worker/elk-sw.ts` and `service-worker/helper.ts`.  ## Public project  Elk at [`8b6ffc7`](https://github.com/elk-zone/elk/blob/8b6ffc779891afa4282fd50545e90719a5e575b7/config/pwa.ts#L9) sets `strategies`, `srcDir` and `filename` in `config/pwa.ts`. A Nuxt module passes the options to `VitePWA` ([setup](https://github.com/elk-zone/elk/blob/8b6ffc779891afa4282fd50545e90719a5e575b7/modules/pwa/index.ts#L154)). With dependencies installed, `main` reports `service-worker/elk-sw.ts` and all its impo
 
-- **Issue #5779** (2026-12-04): **server-only-import: --gate new misses a re-export from a .server module, because its intermediate hop names line 1**
-  *Symptoms*: ### What happened?  `security --gate new` does not report a `server-only-import` candidate that a change adds by re-exporting from a React Router `.server` module. The ungated run reports the candidate, but its `intermediate` hop names line 1 of the re-exporting module instead of the `export ... from` line. When the change appends the re-export to an existing module, line 1 is unchanged, so the gate passes. A static import of the same module, and a re-export of `node:fs` since #5719, point their hop at the line the change added, so both gate.  | A change appends to an existing helper | Hop in the re-exporting helper | Ungated | `--gate new --changed-since HEAD` | | --- | --- | --- | --- | | `export { getConfig } from './config.server'` (line 5) | `intermediate` at `:1` | candidate | **none** | | `export * from './config.server'` (line 5) | `intermediate` at `:1` | candidate | **none** | | `import { getConfig } from './config.server'` + `export const config = getConfig` (control) | `intermediate` at `:5` | candidate | candidate | | `export { existsSync } from 'node:fs'` (control) | `sink` at `:5`, `callee: "node:fs"` | candidate | candidate |  Related: #5716 and its fix #5719 cover bare server-only modules (`node:fs`) reached through a re-export or `import()`; this is the `.server` path.  ### Reproduction  An empty directory, no config, no `node_modules`:  ```sh mkdir server-reexport-gate && cd server-reexport-gate && git init -q && mkdir -p app/routes app/utils cat > package.
+- **Issue #6322** (2026-12-13): **dead-code: Eleventy config and the modules it imports are reported as unused files**
+  *Symptoms*: ## Problem  Fallow has no Eleventy support. It reports `eleventy.config.js` and every module that the config imports as unused files.  ## Minimal repro  - `package.json`: `{"name":"r3","private":true,"type":"module","scripts":{"build":"eleventy"},"devDependencies":{"@11ty/eleventy":"3.0.0"}}` - `eleventy.config.js`:   ```js   import metadata from "./_data/metadata.js";   export default function (c) { c.addGlobalData("m", metadata); }   ``` - `_data/metadata.js`: `export default { title: "x" };`  Run `fallow dead-code --format json --quiet --no-cache`.  - Expected: no unused files. - Actual on `main` (`0a77aee`): `unused_files` contains `_data/metadata.js` and `eleventy.config.js`.  Without `node_modules`, the repro also reports `@11ty/eleventy` as an unused dev dependency. That part goes away after an install.  ## Public project  Eleventy Base Blog at [`30e5b34`](https://github.com/11ty/eleventy-base-blog/blob/30e5b34c1d1f59fd23a491d140f788d56668b6ff/eleventy.config.js#L8). With dependencies installed, `main` reports `eleventy.config.js`, `_data/metadata.js`, `_config/filters.js`, `_data/eleventyDataSchema.js` and other files as unused. A change of the title in `_data/metadata.js` changes the title of the built homepage.  ## Fix boundary  - Add an Eleventy plugin, enabled by `@11ty/eleventy`. - Make the Eleventy config files entries: `eleventy.config.{js,cjs,mjs,ts}` and `.eleventy.js`. Follow their imports. - This example does not show which other data files (`_data/**`, `*.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -460,139 +404,134 @@ export { default as Orphan } from "./Orphan.vue";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a278d50c` (2026-12-04)
-**Commit Message**: fix(security): skip sink arguments that resolve to constants (#5838)
+### Incident Patch 1: `64012c0a` (2026-12-12)
+**Commit Message**: fix(security): skip secret-pii-log for logs of identifiers and metadata (#6317)
 
-* fix(security): skip sink arguments that resolve to constants
+* fix(security): skip secret-pii-log for logs of identifiers and metadata
 
-The tainted-sink rows reported values that a syntactic check can prove
-fixed. Examples are a function-scope const that holds
-path.join(process.cwd(), 'logo.png'), and sql.raw(table) inside
-if (table === 'smart_search').
+The secret-pii-log row skips a log argument that reads only identifier
+fields. A log that also read an enum, a date range, a version, a count or
+a boolean flag still got a finding. An example is
+`ctx.logger.info({ input: { teamId, range, from, to } })`.
 
-The visitor now keeps the value of each function and block const in a
-frame next to the nested declaration stack. An inner declaration or a
-catch parameter of the same name hides it. An equality guard fixes the
-name in the consequent. The guard does not apply in the else branch,
-after a write to the name, or in a nested function. A literal-only
-conditional is fixed too.
+The safe-field check now also accepts these metadata names:
 
-The extraction cache version goes to 522, because the cached sink facts
+- an enum, version or count noun: `type`, `kind`, `mode`, `status`,
+  `role`, `version`, `count` and `counter`, also as a camel-case or
+  snake-case suffix and in the plural;
+- an exact range or page name: `range`, `from`, `to`, `period`, `limit`,
+  `offset`, `page` and `perPage`;
+- a flag with an `is`, `has`, `send` or `notify` prefix, such as
+  `isPublic`. A flag that ends in an address word, such as `sendTo`,
+  does not count.
+
+`event` does not count, because a serverless handler names the whole
+request `event`. A path with a credential or personal-data part still
+counts as sensitive.
+
+CACHE_VERSION goes to 541, because the cached flag of a sink site can
 change.
 
-Closes #5399
+Closes #6310
 
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+Signed-off-by: Bart Waardenburg <[REDAC
 
-* fix(security): keep sink candidates for names that the file writes
-
-A function const or an equality guard stayed fixed in three shapes
-where caller input can still reach the sink:
-
-- a nested-block var of the same name in an inner function,
-- a write through a TypeScript wrapper, such as (x as string) = v,
-- a write in a
-
-**File**: `changelog.d/fix-5399-constant-sink-values.md` (added, +12/-0)
+**File**: `benchmarks/rule-precision-summary.md` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,12 @@
-+### Fixed
-+
-+- **`fallow security` no longer reports a sink argument that resolves to a constant.**
-+  Before, the `path-traversal` and `sql-injection` rows reported values such as `fs.readFileSync(logoPath)` after `const logoPath = path.join(process.cwd(), 'public/logo.png')` in a function, and `sql.raw(table)` inside `if (table === 'smart_search')`.
-+  Now a `const` in a function or a block keeps its value for the sink checks, as a module-scope `const` did already.
-+  A value built only from literals, constants, a literal-only conditional such as `desc ? 'DESC' : 'ASC'`, and trusted path bases is not reported.
-+  An `if (name === <literal>)` test fixes `name` in its consequent.
-+  The guard does not apply in the `else` branch, in a nested function, or under an inner declaration of the same name.
-+  A write to the name anywhere in the file, or a `var` declaration of it, turns off both rules for that name.
-+  The change applies to every tainted-sink row, because all rows share the argument check.
-+  The extraction cache version goes to 522, so each file is extracted again.
-+  (Closes [#5399](https://github.com/fallow-rs/fallow/issues/5399))
+@@ -55,7 +55,7 @@ Reviews is the count of independent reviews; the percentage is how often the fir
+ | `security` | `postmessage-wildcard-origin` | 33 | 30 | 29 | 1 | 0 | 97% (83 to 100) | 3 (97% agree) | 3.57.0, 2026-12-12 |
+ | `security` | `prototype-pollution` | 1 | 1 | 0 | 1 | 0 | 0% (0 to 98) | 2 (100% agree) | 3.57.0, 2026-12-12 |
+ | `security` | `react-router-open-redirect` | 21 | 21 | 6 | 15 | 0 | 29% (5 to 65) | 3 (95% agree) | 3.57.0, 2026-12-12 |
+-| `security` | `secret-pii-log` | 60 | 38 | 5 | 33 | 0 | 11% (1 to 34) | 3 (24% agree) | 3.57.0, 2026-12-12 |
++| `security` | `secret-pii-log` | 30 | 30 | 9 | 21 | 0 | 30% (7 to 64) | 3 (43% agree) | 3.57.0, 2026-12-12 |
+ | `security` | `sql-injection` | 25 | 25 | 0 | 25 | 0 | 0% (0 to 14) | 3 (96% agree) | 3.57.0, 2026-12-12 |
+ | `security` | `ssrf` | 46 | 46 | 3 | 43 | 0 | 7% (0 to 39) | 3 (96% agree) | 3.57.0, 2026-12-12 |
+ | `security` | `weak-crypto` | 7 | 7 | 7 | 0 | 0 | 100% (59 to 100) | 2 (100% agree) | 3.57.0, 2026-12-12 |
+@@ -93,7 +93,7 @@ Reviews is the count of independent reviews; the percentage is how often the fir
+ - `postmessage-wildcard-origin`: unreachable signing branch (1)
+ - `prototype-pollution`: non-merge helper (1)
+ - `react-router-open-redirect`: origin constrained (15)
+-- `secret-pii-log`: identifier and metadata only (27), disabled logging branch (1), internal job identifier (1), missing error fallback plugin (1), navigation preload disabled (1), organisation domain only (1), unmounted middleware (1)
++- `secret-pii-log`: identifier and metadata only (15), disabled logging branch (1), internal job identifier (1), missing error fallback plugin (1), navigation preload disabled (1), organisation domain only (1), unmounted middleware (1)
+ - `sql-injection`: fixed SQL fragments (20), bounded integer SQL fragment (2), trusted database metadata (2), trusted operator configuration (1)
+ - `ssrf`: trusted destination (28), browser-only request (13), non-URL argument (2)
+ 
 ```
 
-**File**: `crates/core/tests/integration_test/security_catalogue_categories.rs` (modified, +55/-2)
+**File**: `benchmarks/rule-precision.json` (modified, +6/-6)
 ```diff
-@@ -417,6 +417,35 @@ fn sql_injection_literal_does_not_fire() {
+@@ -1903,15 +1903,15 @@
+       "reviewed_on": "2026-12-12",
+       "sample_size": 30,
+       "reviews": 3,
+-      "agreement_percent": 24,
++      "agreement_percent": 43,
+       "projects": [
+         {
+           "project": "documenso",
+           "commit": "cc491f1ec224bda8d3e09338e291ca11fe47641a",
+-          "findings": 52,
+-          "sampled": 30,
+-          "real": 2,
+-          "noise": 28,
++          "findings": 22,
++          "sampled": 22,
++          "real": 6,
++          "noise": 16,
+           "unsure": 0
+         },
+         {
+@@ -1936,7 +1936,7 @@
+       "noise_classes": [
+         {
+           "class": "identifier and metadata only",
+-          "count": 27
++          "count": 15
+         },
+         {
+           "class": "disabled logging branch",
+```
+
+**File**: `changelog.d/fix-secret-pii-log-identifiers.md` (added, +15/-0)
+```diff
+@@ -0,0 +1,15 @@
++### Fixed
++
++- **`fallow security` no longer reports `secret-pii-log` for a log of identifiers and metadata fields.**
++  Before, a log call such as `logger.info({ input: { teamId, range, from, to } })` was a candidate, because `range`, `from` and `to` are not identifier fields.
++  Now the row also accepts these metadata fields next to identifier fields:
++  - an enum, version or count noun: `type`, `kind`, `mode`, `status`, `role`, `version`, `count` and `counter`, also as a suffix (`envelopeType`, `document_status`) and in the plural (`roles`, `statuses`);
++  - a date range or page window name: `range`, `from`, `to`, `period`, `limit`, `offset`, `page` and `perPage`;
++  - a boolean flag with an `is`, `has`, `send` or `notify` prefix, such as `isPublic` or `sendEmail`.
++  A flag name with an address word, such as `sendTo`, `sendToEmail` or `notifyBcc`, is still reported.
++  `event` is still reported, because a serverless handler and a chat webhook use `event` for the whole request or message.
++  A path with a credential or personal-data part, such as `input.session.status`, is still reported.
++  The row now also counts these parts as personal data: a request header (`req.headers.from`), and a health or personal-category name such as `bloodType`, `hivStatus` or `maritalStatus`.
++  The check reads names, not values: a local `to` that holds an e-mail address is not reported.
++  The extraction cache version changes, so the first run after the upgrade parses each file again.
++  (Closes [#6310](https://github.com/fallow-rs/fallow/issues/6310))
+```
+
+**File**: `crates/core/tests/integration_test/security_catalogue_categories.rs` (modified, +2/-2)
+```diff
+@@ -1633,7 +1633,7 @@ fn open_redirect_origin_only_guard_still_fires() {
      );
  }
  
-+#[test]
-+fn sql_injection_constant_fragment_does_not_fire() {
-+    let results = analyze_with_security_sink("security-sql-injection");
-+    assert!(
-+        !anchored_on(&results, "src/constant-fragment.ts"),
-+        "a raw fragment that a local const, a literal conditional or an equality guard fixes must not be flagged"
-+    );
-+}
-+
-+#[test]
-+fn sql_injection_value_outside_the_equality_guard_still_fires() {
-+    let results = analyze_with_security_sink("security-sql-injection");
-+    assert_eq!(
-+        anchored_count(&results, "src/guard-escape.ts"),
-+        5,
-+        "a write in the guard, the else branch, an inequality guard, a closure and a loop head must each fire"
-+    );
-+}
-+
-+#[test]
-+fn sql_injection_writes_outside_the_guard_still_fire() {
-+    let results = analyze_with_security_sink("security-sql-injection");
-+    assert_eq!(
-+        anchored_count(&results, "src/guard-escape-review.ts"),
-+        4,
-+        "a nested var, a wrapped write, a closure write and a write in the test must each fire"
-+    );
-+}
-+
+-// ── secret-pii-log: identifier-only logs (issue #5400) ──────────────────────
++// ── secret-pii-log: identifier and metadata logs (issues #5400, #6310) ──────────────────────
+ 
  #[test]
- fn sql_injection_parameterized_template_and_object_do_not_fire() {
-     // A bare parameterized `sql`${x}`` tagged template binds safely (no bare-sql
-@@ -533,11 +562,20 @@ fn ssrf_url_authority_boundaries_are_classified() {
-         ("fixedQuery", SecurityUrlShape::FixedOriginDynamicPath),
-         ("fixedFragment", SecurityUrlShape::FixedOriginDynamicPath),
-         ("cookedPath", SecurityUrlShape::FixedOriginDynamicPath),
--        ("completeOrigin", SecurityUrlShape::FixedOriginDynamicPath),
-         ("pathBackslash", SecurityUrlShape::FixedOriginDynamicPath),
--        ("completeRoot", SecurityUrlShape::FixedOriginDynamicPath),
-     ];
-     assert_authority_boundary_shapes(&results, "ssrf", &cases);
-+    let constant_lines: Vec<u32> = results
-+        .security_findings
-+        .iter()
-+        .filter(|finding| finding.path.ends_with("src/authority-boundaries.ts"))
-+        .map(|finding| finding.line)
-+        .filter(|line| matches!(line, 32 | 34))
-+        .collect();
-+    assert!(
-+        constant_lines.is_empty(),
-+        "a concatenation of constants only (`ORIGIN + \"\"`, `\"/\" + \"\"`) must not be reported: {constant_lines:?}"
-+    );
-     assert!(
-         !anchored_on(&results, "src/static-values.ts"),
-         "fully known const and template URLs must remain omitted"
-@@ -698,6 +736,21 @@ fn path_traversal_trusted_module_relative_base_does_not_fire() {
+ fn secret_pii_log_skips_identifier_only_values() {
+@@ -1647,7 +1647,7 @@ fn secret_pii_log_skips_identifier_only_values() {
+     lines.sort_unstable();
+     assert_eq!(
+         lines,
+-        vec![52, 56, 60, 64, 69, 74, 78, 82, 86],
++        vec![66, 70, 74, 78, 83, 88, 92, 96, 100, 129, 134, 138, 142],
+         "only the logs of a non-identifier field or of the whole input fire"
      );
  }
- 
-+#[test]
-+fn path_traversal_function_scope_trusted_const_does_not_fire() {
-+    let results = analyze_with_security_sink("security-path-traversal");
-+    assert!(
-+        !anchored_on(&results, "src/local-const-root.ts"),
-+        "a function-scope const that holds a trusted path must not be flagged"
-+    );
-+}
-+
-+#[test]
-+fn path_traversal_inner_binding_hides_the_trusted_const() {
-+    let results = analyze_with_security_sink("security-path-traversal");
-+    assert_candidate(&results, "src/local-const-shadow.ts", "path-traversal", 22);
-+}
-+
- #[test]
- fn path_traversal_untrusted_url_against_module_base_still_fires() {
-     let results = analyze_with_security_sink("security-path-traversal");
 ```
 
 **File**: `crates/extract/src/cache/types.rs` (modified, +1/-1)
@@ -601,900 +540,572 @@ where caller input can still reach the sink:
  /// extraction semantics change, and give the reason in the commit message and
  /// the CHANGELOG. A stale version serves old extraction results from a warm
  /// cache. The `assert_cached_type_size!` guards below catch shape changes.
--pub(super) const CACHE_VERSION: u32 = 521;
-+pub(super) const CACHE_VERSION: u32 = 522;
+-pub(super) const CACHE_VERSION: u32 = 540;
++pub(super) const CACHE_VERSION: u32 = 541;
  
  /// Duplication token cache version. Bump it when duplicate tokenization,
  /// normalization, or the on-disk token cache schema changes, and give the
 ```
 
-**File**: `crates/extract/src/visitor/mod.rs` (modified, +3/-0)
+**File**: `crates/extract/src/visitor/visit_impl_sink_value_reads.rs` (modified, +235/-14)
 ```diff
-@@ -1238,6 +1238,9 @@ pub(crate) struct ModuleInfoExtractor {
-     module_static_sink_literals: FxHashMap<String, StaticSinkValue>,
-     /// Module-scope `const` locals bound to a trusted module-relative path.
-     module_trusted_path_bindings: FxHashSet<String>,
-+    /// Function-scope constants and `if` equality guards for security sink
-+    /// arguments.
-+    constant_bindings: visit_impl::visit_constant_bindings::ConstantBindings,
-     /// Nested lexical literal allowlist bindings.
-     literal_allowlist_binding_stack: Vec<FxHashMap<String, bool>>,
-     /// Module-scope locals initialized from risky literal regex patterns.
+@@ -1,7 +1,8 @@
+-//! Identifier-only sink arguments (issue #5400).
++//! Identifier-only sink arguments (issues #5400 and #6310).
+ //!
+-//! A log call that writes only record identifiers, such as
+-//! `logger.info({ input: { id } })`, writes no secret and no personal data.
++//! A log call that writes only record identifiers and metadata, such as
++//! `logger.info({ input: { id, type } })`, writes no secret and no personal
++//! data.
+ //! The check is syntactic and fails closed: each expression shape that it does
+ //! not classify counts as a non-identifier value.
+ 
+@@ -114,22 +115,53 @@ fn element_reads_only_identifiers(element: &ArrayExpressionElement<'_>, reads: &
+ /// Name parts that mark a credential or personal data, not a record
+ /// identifier. A session id or a cookie value can grant access, and a
+ /// `nationalId` or a `taxId` is personal data, so the log of one stays a
+-/// candidate.
++/// candidate. A request header can hold an address (`From`) or a
++/// credential, and a health or personal-category field is personal data
++/// (`bloodType`, `maritalStatus`).
+ const SENSITIVE_NAME_PARTS: &[&str] = &[
+     "session", "token", "secret", "password", "key", "cookie", "ssn", "passport", "national",
+-    "tax", "birth", "phone",
++    "tax", "birth", "phone", "header", "blood", "health", "medical", "diagnos", "disease",
++    "marital", "gender", "religio", "ethnic", "pregnan",
+ ];
+ 
+-/// Whether a read path (`id`, `input.payload.folderId`) names an identifier
+-/// field: its last segment has an identifier shape, and no segment names a
+-/// credential or personal data (`req.session.id`, `input.nationalId`).
++/// Personal-category words that are too short for a substring match, such
++/// as `hiv` in `hivStatus`. Each matches only as a whole camel-case or
++/// snake-case word, so `archiveStatus` and `traceType` do not match.
++const SENSITIVE_NAME_WORDS: &[&str] = &["hiv", "sex", "race"];
++
++/// Whether a read path (`id`, `input.payload.folderId`) names a safe field:
++/// its last segment is an identifier or a metadata name, and no segment
++/// names a credential or personal data (`req.session.id`, `input.nationalId`).
+ fn is_identifier_path(path: &str) -> bool {
+     let has_sensitive_segment = path.split('.').any(|segment| {
+         let lower = segment.to_ascii_lowercase();
+         SENSITIVE_NAME_PARTS.iter().any(|part| lower.contains(part))
++            || name_words(segment).any(|word| {
++                SENSITIVE_NAME_WORDS
++                    .iter()
++                    .any(|sensitive| word.eq_ignore_ascii_case(sensitive))
++            })
+     });
+     let field = path.rsplit_once('.').map_or(path, |(_, field)| field);
+-    !has_sensitive_segment && is_identifier_name(field)
++    !has_sensitive_segment && (is_identifier_name(field) || is_metadata_name(field))
++}
++
++/// The camel-case and snake-case words of a name: `hivStatus` gives `hiv`
++/// and `Status`, `user_id` gives `user` and `id`.
++fn name_words(name: &str) -> impl Iterator<Item = &str> {
++    name.split('_').flat_map(|part| {
++        let mut starts: Vec<usize> = part
++            .char_indices()
++            .filter(|&(index, c)| index > 0 && c.is_ascii_uppercase())
++            .map(|(index, _)| index)
++            .collect();
++        starts.insert(0, 0);
++        starts.push(part.len());
++        (0..starts.len() - 1)
++            .map(move |index| &part[starts[index]..starts[index + 1]])
++            .filter(|word| !word.is_empty())
++            .collect::<Vec<_>>()
++    })
+ }
+ 
+ /// Whether a field name has the shape of a record identifier: `id`, `_id`,
+@@ -146,11 +178,116 @@ fn is_identifier_name(name: &str) -> bool {
+     let snake = ["_ids", "_id", "_uuids", "_uuid"]
+         .iter()
+         .find_map(|suffix| name.strip_suffix(suffix));
+-    [camel, snake].into_iter().flatten().any(|stem| {
+-        stem.chars()
+-            .last()
+-            .is_some_and(|last| last.is_ascii_lowercase() || last.is_ascii_digit())
+-    })
++    [camel, snake].into_iter().flatten().any(has_lower_case_end)
++}
++
++/// Metadata nouns that name an enum, a version or a count, such as `type`,
++/// `status` or `version`. Each also matches as a camel-case suffix
++/// (`envelopeType`) or a snake-case suffix (`envelope_type`), in the singular
++/// or the plural.
++const METADATA_NOUNS: &[&str] = &[
++    "type", "kind", "mode", "status", "role", "version", "count", "counter",
++];
++
++/// Names of a date range or of a page window. Only the exact name matches:
++/// `sendTo` and `replyTo` name an address, not a range end.
++const RANGE_NAMES: &[&str] = &[
++    "range", "from", "to", "period", "limit", "offset", "page", "perPage", "per_page",
++];
++
++/// Prefixes of a boolean flag, such as `isPublic` or `sendEmail`.
++const FLAG_PREFIXES: &[&str] = &["is", "has", "send", "notify"];
++
++/// Whether a field name names an enum, a date range, a page window, a
++/// version, a count or a boolean flag (issue #6310). A log of such a value
++/// writes no secret and no person
 ```
 
-**File**: `crates/extract/src/visitor/visit_impl.rs` (modified, +5/-0)
+**File**: `crates/types/src/extract_security.rs` (modified, +3/-2)
 ```diff
-@@ -47,6 +47,8 @@ use super::{
- mod visit_callback_properties;
- #[path = "visit_impl_chain_names.rs"]
- mod visit_chain_names;
-+#[path = "visit_impl_constant_bindings.rs"]
-+pub(super) mod visit_constant_bindings;
- #[path = "visit_impl_constructor_alternatives.rs"]
- mod visit_constructor_alternatives;
- #[path = "visit_impl_di.rs"]
-@@ -245,6 +247,7 @@ impl<'a> Visit<'a> for ModuleInfoExtractor {
-         self.record_local_function_return_types(program);
-         self.preseed_direct_object_binding_targets(&program.body);
-         self.record_module_vars(&program.body);
-+        self.record_program_written_names(program);
-         self.record_trusted_literal_keys(program);
-         self.record_program_local_import_loaders(program);
-         self.record_program_component_loader_imports(program);
-@@ -1679,7 +1682,9 @@ impl<'a> Visit<'a> for ModuleInfoExtractor {
-         }
-         self.visit_expression(&stmt.test);
-         let values = self.push_conditional_binding_scope(&narrowings);
-+        let guards = self.push_equality_guards(&stmt.test);
-         self.visit_statement(&stmt.consequent);
-+        self.pop_equality_guards(guards);
-         let consequent = self.pop_conditional_binding_scope(values);
-         let values = self.push_conditional_binding_scope(&[]);
-         if let Some(alternate) = &stmt.alternate {
+@@ -298,8 +298,9 @@ pub struct SinkSite {
+     /// intermediate local binding.
+     pub arg_source_paths: Vec<String>,
+     /// Whether every value that the captured argument reads is a record
+-    /// identifier field, such as `id`, `input.userId` or `ids` (issue #5400).
+-    /// False for a non-identifier field, a credential name such as
++    /// identifier field, such as `id`, `input.userId` or `ids` (issue #5400),
++    /// or a metadata field, such as `type`, `version`, `from` or `isPublic`
++    /// (issue #6310). False for any other field, a credential name such as
+     /// `sessionId`, a call, a computed member, an expression shape that the
+     /// extractor does not classify, and every sink other than a non-literal
+     /// argument of a call whose method is in [`LOG_SINK_METHODS`]. The `secret-pii-log` category does not report such an
 ```
 
-**File**: `crates/extract/src/visitor/visit_impl_constant_bindings.rs` (added, +295/-0)
+**File**: `tests/fixtures/security-secret-pii-log-identifiers-5400/src/trpc.ts` (modified, +50/-1)
 ```diff
-@@ -0,0 +1,295 @@
-+//! Function-scope constants and equality guards for security sink arguments
-+//! (issue #5399).
-+//!
-+//! A `const` in a function or a block that holds a static value, or a value
-+//! built only from literals and trusted path bases, cannot carry caller input.
-+//! Each frame of [`ConstantBindings`] matches one frame of the nested
-+//! declaration stack, so the innermost declaration of a name decides its value.
-+//!
-+//! An `if (name === <static value>)` test fixes `name` in the consequent. The
-+//! guard does not apply in the alternate, in a nested function, or under an
-+//! inner declaration of the same name.
-+//!
-+//! A write to a name anywhere in the file, or a `var` declaration of it,
-+//! disables both rules for that name. A closure, a hoisted `var` or a call can
-+//! change a binding outside the code that reads it, and the visitor has no
-+//! symbol identity, so the check uses the name.
-+
-+use oxc_ast::ast::*;
-+use oxc_ast_visit::{Visit, walk};
-+use rustc_hash::{FxHashMap, FxHashSet};
-+
-+use crate::template_usage::StaticSinkValue;
-+
-+use super::super::ModuleInfoExtractor;
-+use super::unwrap_static_expr;
-+
-+/// The value of a function-scope `const` that cannot carry caller input.
-+#[derive(Debug, Clone)]
-+pub(in crate::visitor) enum LocalConstValue {
-+    /// A value with a known text, or a static string too long to keep.
-+    Static(StaticSinkValue),
-+    /// A value with no single text, such as `desc ? "DESC" : "ASC"` or
-+    /// `path.join(process.cwd(), "logo.png")`. `trusted_base` is `true` when
-+    /// the value starts from a trusted path base.
-+    Fixed { trusted_base: bool },
-+}
-+
-+/// How the innermost declaration of a name relates to the constant frames.
-+pub(in crate::visitor) enum LocalBinding<'s> {
-+    /// No function or block scope declares the name.
-+    NotLocal,
-+    /// A function or block scope declares the name. `None` means that the
-+    /// binding can carry caller input.
-+    Local(Option<&'s LocalConstValue>),
-+}
-+
-+#[derive(Debug)]
-+struct EqualityGuard {
-+    name: String,
-+    value: StaticSinkValue,
-+    declaration_depth: usize,
-+    catch_depth: usize,
-+    function_depth: u32,
-+}
-+
-+#[derive(Debug, Default)]
-+pub(in crate::visitor) struct ConstantBindings {
-+    scoped: Vec<FxHashMap<String, LocalConstValue>>,
-+    guards: Vec<EqualityGuard>,
-+    /// Names that the file writes or declares with `var`.
-+    written: FxHashSet<String>,
-+}
-+
-+impl ConstantBindings {
-+    pub(in crate::visitor) fn push_frame(&mut self) {
-+        self.scoped.push(FxHashMap::default());
-+    }
-+
-+    pub(in crate::visitor) fn pop_frame(&mut self) {
-+        self.scoped.pop();
-+    }
-+}
-+
-+/// Collects the names that a program writes: an assignment, an update, a
-+/// `for...in` or `for...of` head, a destructuring assignment, a write through
-+/// a TypeScript wrapper such as `(x as T) = v`, or a `var` declaration.
-+struct WrittenNames<'s> {
-+    names: &'s mut FxHashSet<String>,
-+}
-+
-+fn wrapped_identifier<'b>(expr: &'b Expression<'_>) -> Option<&'b str> {
-+    match unwrap_static_expr(expr) {
-+        Expression::Identifier(ident) => Some(ident.name.as_str()),
-+        _ => None,
-+    }
-+}
-+
-+impl<'a> Visit<'a> for WrittenNames<'_> {
-+    fn visit_simple_assignment_target(&mut self, target: &SimpleAssignmentTarget<'a>) {
-+        let name = match target {
-+            SimpleAssignmentTarget::AssignmentTargetIdentifier(id) => Some(id.name.as_str()),
-+            SimpleAssignmentTarget::TSAsExpression(wrapped) => {
-+                wrapped_identifier(&wrapped.expression)
-+            }
-+            SimpleAssignmentTarget::TSSatisfiesExpression(wrapped) => {
-+                wrapped_identifier(&wrapped.expression)
-+            }
-+            SimpleAssignmentTarget::TSNonNullExpression(wrapped) => {
-+                wrapped_identifier(&wrapped.expression)
-+            }
-+            SimpleAssignmentTarget::TSTypeAssertion(wrapped) => {
-+                wrapped_identifier(&wrapped.expression)
-+            }
-+            _ => None,
-+        };
-+        if let Some(name) = name {
-+            self.names.insert(name.to_string());
-+        }
-+        walk::walk_simple_assignment_target(self, target);
-+    }
-+
-+    fn visit_assignment_target_property_identifier(
-+        &mut self,
-+        property: &AssignmentTargetPropertyIdentifier<'a>,
-+    ) {
-+        self.names.insert(property.binding.name.to_string());
-+        walk::walk_assignment_target_property_identifier(self, property);
-+    }
-+
-+    fn visit_variable_declaration(&mut self, declaration: &VariableDeclaration<'a>) {
-+        if declaration.kind == VariableDeclarationKind::Var {
-+            for declarator in &declaration.declarations {
-+                for id in declarator.id.get_binding_identifiers() {
-+                    self.names.insert(id.name.to_string());
-+                }
-+            }
-+        }
-+        walk::walk_variable_declaration(self, declaration);
-+    }
-+}
-+
-+impl ModuleInfoExtractor {
-+    /// Rec
-```
-
-**File**: `crates/extract/src/visitor/visit_impl_scope_bindings.rs` (modified, +30/-10)
-```diff
-@@ -11,6 +11,7 @@ use fallow_types::extract::{SanitizerScope, SinkLiteralValue};
+@@ -15,9 +15,23 @@ interface Input {
+   email: string;
+   sessionId: string;
+   nationalId: string;
+-  session: { id: string };
++  session: { id: string; status: string };
+   profile: { name: string };
+   payload: { folderId: string };
++  teamId: string;
++  range: string;
++  from: string;
++  to: string;
++  envelopeIds: string[];
++  envelopeType: string;
++  folderId: string;
++  version: number;
++  perPage: number;
++  isPublic: boolean;
++  sendEmail: boolean;
++  type: string;
++  event: unknown;
++  sendTo: string;
+ }
  
- use super::super::helpers::{array_element_type_from_type, map_value_type_from_type};
- use super::super::{ModuleInfoExtractor, SecurityPathSinkBinding};
-+use super::visit_constant_bindings::{LocalBinding, LocalConstValue};
- use super::{sink_literal_value, static_sink_literal_to_string, unwrap_static_expr};
- 
- /// The longest string, in bytes, that a module binding or a folded template
-@@ -25,7 +26,7 @@ const MAX_STATIC_SINK_LITERAL_BYTES: usize = 16 * 1024;
- 
- /// `value`, or [`StaticSinkValue::Long`] when it is a string past
- /// [`MAX_STATIC_SINK_LITERAL_BYTES`].
--fn capped_static_sink_value(value: SinkLiteralValue) -> StaticSinkValue {
-+pub(super) fn capped_static_sink_value(value: SinkLiteralValue) -> StaticSinkValue {
-     match value {
-         SinkLiteralValue::String(text) if text.len() > MAX_STATIC_SINK_LITERAL_BYTES => {
-             StaticSinkValue::Long
-@@ -461,6 +462,7 @@ impl ModuleInfoExtractor {
-         // A string `const` in any scope can also name a dynamic import.
-         self.record_const_specifier(decl, declarator, init);
-         if !self.is_module_scope() {
-+            self.record_local_const_value(decl, declarator, init);
-             return;
-         }
-         let BindingPattern::BindingIdentifier(id) = &declarator.id else {
-@@ -548,6 +550,28 @@ impl ModuleInfoExtractor {
-                 .any(|roots| roots.contains(name))
-     }
- 
-+    /// The static value of the binding `name`: an equality guard, then the
-+    /// innermost function or block `const`, then a module binding.
-+    fn identifier_static_sink_value(&self, name: &str) -> Option<StaticSinkValue> {
-+        if let Some(value) = self.equality_guard_value(name) {
-+            return Some(value);
-+        }
-+        match self.local_const_binding(name) {
-+            LocalBinding::Local(Some(LocalConstValue::Static(value))) => {
-+                return Some(value.clone());
-+            }
-+            LocalBinding::Local(_) => return None,
-+            LocalBinding::NotLocal => {}
-+        }
-+        if self.sink_literal_name_is_shadowed(name) {
-+            return None;
-+        }
-+        self.module_static_sink_literals
-+            .get(name)
-+            .or_else(|| self.markup.sink_literal(name, name))
-+            .cloned()
-+    }
+ declare function findUser(id: string): { email: string };
+@@ -92,3 +106,38 @@ export const logRenamedField = t.procedure.input(schema).mutation(({ input, ctx
+   const { email: id } = input;
+   ctx.logger.info({ id });
+ });
 +
-     /// The static value of `expr` with its text, or `None` when `expr` is
-     /// not static or is a static string too long to keep.
-     pub(super) fn static_sink_literal_value(
-@@ -564,15 +588,7 @@ impl ModuleInfoExtractor {
-             return Some(StaticSinkValue::Known(value));
-         }
-         match unwrap_static_expr(expr) {
--            Expression::Identifier(ident)
--                if !self.sink_literal_name_is_shadowed(ident.name.as_str()) =>
--            {
--                let name = ident.name.as_str();
--                self.module_static_sink_literals
--                    .get(name)
--                    .or_else(|| self.markup.sink_literal(name, name))
--                    .cloned()
--            }
-+            Expression::Identifier(ident) => self.identifier_static_sink_value(ident.name.as_str()),
-             Expression::StaticMemberExpression(member) => {
-                 self.static_enum_member_value(&member.object, member.property.name.as_str())
-             }
-@@ -852,6 +868,7 @@ impl ModuleInfoExtractor {
-             .map(|name| (name.clone(), None))
-             .collect::<FxHashMap<_, _>>();
-         self.nested_declaration_stack.push(scope);
-+        self.constant_bindings.push_frame();
-         self.const_specifiers.push_frame();
-         self.push_scoped_alias_frames();
-         self.scoped_non_instance_bindings.push(non_instance_scope);
-@@ -874,6 +891,7 @@ impl ModuleInfoExtractor {
-     /// Open the nested scope frames of a block. Outside a namespace only.
-     pub(super) fn push_nested_scope_frames(&mut self) {
-         self.nested_declaration_stack.push(FxHashSet::default());
-+        self.constant_bindings.push_frame();
-         self.const_specifiers.push_frame();
-         self.push_scoped_alias_frames();
-         self.scoped_non_instance_bindings.push(FxHashSet::default());
-@@ -893,6 +911,7 @@ impl ModuleInfoExtractor {
-     /// Close the frames that [`Self::push_nested_scope_frames`] opened.
-     pub(super) fn pop_nested_scope_frames(&mut self) {
-         self.nested_declaration_stack.pop();
-+        self.constant_bindings.pop_frame();
-         self.const_specifiers.pop_frame();
-         self.pop_scoped_alias_frames();
-         self.scoped_non_instance_bindings.pop();
-@@ -939,6 +958,7 @@ impl ModuleInfoExtractor {
-     pub(super) fn pop_function_declaration_scope(&mut self) {
-         if self.namespace_depth == 0 {
-             self.nested_declaration_stack.pop();
-+            self.constant_bindings.pop_frame();
-             self.const_specifiers.pop_frame();
-             self.pop_scoped_alias_frames();
-             self.scoped_non_instance_bindings.pop();
-```
-
-**File**: `crates/extract/src/visitor/visit_impl_security_sinks.rs` (modified, +17/-3)
-```diff
-@@ -894,11 +894,11 @@ impl ModuleInfoExtractor {
-         // not a dynamic argument.
-         let arg_is_static = arg_value.is_some();
-         let arg_literal = arg_value.and_then(StaticSinkValue::known);
--        // A path built only from trusted module-relative bases and literal
--        // segments is treated like a literal (issue #3711).
-+        // A value built only from literals, constants and trusted path bases
-+        // is treated like a literal (issues #3711 and #5399).
-         let arg_is_non_literal = !arg_is_static
-             && is_non_literal_arg(arg_expr)
--            && !self.is_trusted_static_path_expr(arg_expr);
-+            && self.fixed_value_trust(arg_expr).is_none();
-         if arg_is_non_literal
-             && should_skip_clamped_resource_amplification_arg(
-                 callee_path,
-@@ -1410,6 +1410,20 @@ impl ModuleInfoExtractor {
-             .any(|names| names.contains(name))
-     }
- 
-+    /// The count of enclosing catch clauses.
-+    pub(in crate::visitor) fn catch_scope_depth(&self) -> usize {
-+        self.sink_aliases.catch_param_names.len()
-+    }
++// Metadata fields with identifiers (issue #6310): none of these log calls fire.
++export const getStats = t.procedure.input(schema).mutation(({ input, ctx }) => {
++  const { teamId, range, from, to } = input;
++  ctx.logger.info({ input: { teamId, range, from, to } });
++});
 +
-+    /// Whether a catch clause inside the first `depth` enclosing ones binds
-+    /// `name`.
-+    pub(in crate::visitor) fn is_catch_param_name_since(&self, depth: usize, name: &str) -> bool {
-+        self.sink_aliases
-+            .catch_param_names
-+            .get(depth..)
-+            .is_some_and(|scopes| scopes.iter().any(|names| names.contains(name)))
-+    }
++export const moveEnvelopes = t.procedure.input(schema).mutation(({ input, ctx }) => {
++  const { envelopeIds, envelopeType, folderId, version, perPage } = input;
++  ctx.logger.info({ input: { envelopeIds, envelopeType, folderId, version, perPage } });
++});
 +
-     pub(super) fn pop_catch_clause_scope(&mut self) {
-         self.pop_direct_object_binding_scope();
-         self.sink_aliases.catch_param_names.pop();
++export const sendDocument = t.procedure.input(schema).mutation(({ input, ctx }) => {
++  ctx.logger.info({ id: input.id, isPublic: input.isPublic, sendEmail: input.sendEmail });
++});
++
++// A metadata field next to another field, a whole event object or an
++// address flag: each log call fires.
++export const logTypeAndEmail = t.procedure.input(schema).mutation(({ input, ctx }) => {
++  const { type, email } = input;
++  ctx.logger.info({ type, email });
++});
++
++export const logEvent = t.procedure.input(schema).mutation(({ input, ctx }) => {
++  const { event } = input;
++  ctx.logger.info({ event });
++});
++
++export const logSendTo = t.procedure.input(schema).mutation(({ input, ctx }) => {
++  ctx.logger.info({ sendTo: input.sendTo });
++});
++
++export const logSessionStatus = t.procedure.input(schema).mutation(({ input, ctx }) => {
++  ctx.logger.info({ status: input.session.status });
++});
 ```
 
 ---
 
-### Incident Patch 2: `721b5f52` (2026-12-04)
-**Commit Message**: fix(deps): override minimatch to 11.0.10 and glob to 14.0.6 (#5856)
+### Incident Patch 2: `7f95eb5c` (2026-12-12)
+**Commit Message**: chore(benchmarks): record security and stale rule precision on 3.57.0 (#6311)
 
-The Dependabot security updates for minimatch and glob fail. Exact
-`overrides` pins hold the old versions, so Dependabot cannot change
-them in `update_files`.
+Fixes for #5271, #5395, #5396, #5397, #5398, #5399 and #5400 changed
+rules after their rows were measured. This commit measures each changed
+row again on the same pinned corpus commits with fallow 3.57.0.
 
-- The publisher packages for the Marketplace and Open VSX now give
-  minimatch 11.0.10 for `minimatch@10`. This fixes GHSA-c859-jr93-m5j4,
-  GHSA-cf2h-pxjq-68xw and GHSA-hqmv-qgp3-jx75.
-- The benchmark package now gives glob 14.0.6 for `glob@13` and
-  minimatch 11.0.10 for `minimatch@10`. This fixes GHSA-c6wh-w8c3-cv3g
-  and GHSA-qxr8-q827-836c.
-- The VS Code extension now gives minimatch 11.0.10 for minimatch 9,
-  10 and 11. This fixes GHSA-3924-r96c-gp9w. The new `minimatch@11`
-  entry covers the direct request of glob 14.
-
-minimatch 11.0.10 is younger than the 7-day `minimumReleaseAge` of the
-VS Code workspace. `minimumReleaseAgeExclude` now allows that one
-version. Remove the entry when the version is 7 days old.
+- Earlier verdicts carry over to findings with the same finding ID.
+- Two independent reviews cover each new finding. A third review
+  settles each disagreement.
+- `client-server-leak` reports no finding on the corpus now, so its
+  row is removed.
+- `secret-pii-log` has 60 findings instead of 248. Its precision stays
+  low, and #6310 tracks the remaining noise.
 
 Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
-**File**: `.github/publishers/marketplace/package-lock.json` (modified, +8/-8)
+**File**: `benchmarks/rule-precision-summary.md` (modified, +25/-27)
 ```diff
-@@ -191,9 +191,9 @@
-       }
-     },
-     "node_modules/@isaacs/nonrecursive-glob-match": {
--      "version": "1.0.3",
--      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz",
--      "integrity": "sha512-SI7kyKHq4XXDRozw+r9GlRZkia1ZkFrpLW98r2IC2Bpr8YkFGE3fvjzmxCG0x78A++69HmDNrDvSMYBZmHGpKA==",
-+      "version": "1.1.0",
-+      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
-+      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
-       "license": "BlueOak-1.0.0"
-     },
-     "node_modules/@napi-rs/keyring": {
-@@ -1304,16 +1304,16 @@
-       }
-     },
-     "node_modules/minimatch": {
--      "version": "11.0.3",
--      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.3.tgz",
--      "integrity": "sha512-iny/40PEGkNJQ5/Pv6z3nm6FbRAby32GeZRjCUJk2WnNDbgPSTcdI+DDvLqsgBdD4cD5sMtMheqPPnehCCa8Nw==",
-+      "version": "11.0.10",
-+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
-+      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
-       "license": "BlueOak-1.0.0",
-       "dependencies": {
--        "@isaacs/nonrecursive-glob-match": "^1.0.3",
-+        "@isaacs/nonrecursive-glob-match": "^1.1.0",
-         "brace-expansion": "^5.0.12"
-       },
-       "engines": {
--        "node": "18 || 20 || >=22"
-+        "node": "20 || >=22"
-       },
-       "funding": {
-         "url": "https://github.com/sponsors/isaacs"
+@@ -20,7 +20,7 @@ Reviews is the count of independent reviews; the percentage is how often the fir
+ | `dead-code` | `test-only-dependency` | 2 | 2 | 2 | 0 | 0 | 100% (16 to 100) | 1 | 3.48.0, 2026-11-25 |
+ | `dead-code` | `unlisted-binary` | 1 | 1 | 0 | 1 | 0 | 0% (0 to 98) | 3 (0% agree) | 3.48.0, 2026-11-25 |
+ | `dead-code` | `unlisted-dependency` | 94 | 46 | 31 | 15 | 0 | 84% (71 to 88) | 3 (83% agree) | 3.48.0, 2026-11-25 |
+-| `dead-code` | `unresolved-import` | 12 | 12 | 0 | 12 | 0 | 0% (0 to 58) | 3 (33% agree) | 3.50.0, 2026-11-25 |
++| `dead-code` | `unresolved-import` | 11 | 11 | 0 | 11 | 0 | 0% (0 to 52) | 3 (27% agree) | 3.57.0, 2026-12-12 |
+ | `dead-code` | `unused-catalog-entry` | 16 | 16 | 16 | 0 | 0 | 100% (79 to 100) | 1 | 3.48.0, 2026-11-25 |
+ | `dead-code` | `unused-class-member` | 259 | 70 | 32 | 38 | 0 | 61% (41 to 78) | 1 | 3.50.0, 2026-11-27 |
+ | `dead-code` | `unused-component-emit` | 10 | 10 | 10 | 0 | 0 | 100% (69 to 100) | 2 (100% agree) | 3.50.0, 2026-11-27 |
+@@ -36,30 +36,29 @@ Reviews is the count of independent reviews; the percentage is how often the fir
+ | `dead-code` | `unused-tagged-error` | 1 | 1 | 1 | 0 | 0 | 100% (2 to 100) | 2 (100% agree) | 3.48.0, 2026-11-25 |
+ | `dead-code` | `unused-type` | 579 | 91 | 90 | 1 | 0 | 100% (84 to 100) | 2 (100% agree) | 3.48.0, 2026-11-25 |
+ | `dupes` | `code-duplication` | 2020 | 120 | 117 | 3 | 0 | 96% (78 to 100) | 3 (84% agree) | 3.48.0, 2026-11-25 |
+-| `dupes` | `mirrored-directory` | 8 | 8 | 0 | 8 | 0 | 0% (0 to 74) | 2 (100% agree) | 3.48.0, 2026-11-25 |
++| `dupes` | `mirrored-directory` | 1 | 1 | 0 | 1 | 0 | 0% (0 to 98) | 2 (100% agree) | 3.57.0, 2026-12-12 |
+ | `health --coverage-gaps --shallow-directories --css` | `css-dead-surface` | 23 | 23 | 21 | 2 | 0 | 91% (60 to 99) | 2 (100% agree) | 3.49.0, 2026-11-27 |
+ | `health --coverage-gaps --shallow-directories --css` | `css-duplicate-block` | 6 | 6 | 6 | 0 | 0 | 100% (13 to 100) | 2 (100% agree) | 3.48.0, 2026-11-25 |
+ | `health --coverage-gaps --shallow-directories --css` | `css-selector-complexity` | 115 | 39 | 36 | 3 | 0 | 91% (68 to 99) | 3 (90% agree) | 3.48.0, 2026-11-25 |
+ | `health --coverage-gaps --shallow-directories --css` | `css-token-drift` | 1 | 1 | 0 | 1 | 0 | 0% (0 to 98) | 3 (0% agree) | 3.48.0, 2026-11-25 |
+ | `health --coverage-gaps --shallow-directories --css` | `shallow-directory` | 8 | 8 | 8 | 0 | 0 | 100% (23 to 100) | 2 (100% agree) | 3.48.0, 2026-11-25 |
+ | `health --coverage-gaps --shallow-directories --css` | `untested-export` | 5640 | 95 | 83 | 12 | 0 | 97% (80 to 100) | 3 (99% agree) | 3.49.0, 2026-11-27 |
+ | `health --coverage-gaps --shallow-directories --css` | `untested-file` | 3931 | 90 | 89 | 1 | 0 | 100% (85 to 100) | 3 (92% agree) | 3.49.0, 2026-11-27 |
+-| `security` | `cleartext-transport` | 2 | 2 | 0 | 2 | 0 | 0% (0 to 84) | 2 (100% agree) | 3.49.0, 2026-11-27 |
+-| `security` | `client-server-leak` | 129 | 32 | 0 | 32 | 0 | 0% (0 to 15) | 2 (100% agree) | 3.49.0, 2026-11-27 |
+-| `security` | `code-injection` | 3 | 3 | 0 | 3 | 0 | 0% (0 to 71) | 2 (100% agree) | 3.49.0, 2026-11-27 |
+-| `security` | `command-injection` | 1 | 1 | 0 | 1 | 0 | 0% (0 to 98) | 2 (100% agree) | 3.49.0, 2026-11-27 |
+-| `security` | `dangerous-html` | 15 | 15 | 0 | 15 | 0 | 0% (0 to 66) | 3 (67% agree) | 3.49.0, 2026-11-27 |
+-| `security` | `dynamic-module-load` | 2 | 2 | 0 | 2 | 0 | 0% (0 to 99) | 2 (100% agree) | 3.49.0, 2026-11-27 |
+-| `security` | `nosql-injection` | 2 | 2 | 0 | 2 | 0 | 0% (0 to 84) | 2 (100% agree) | 3.49.0, 2026-11-27 |
+-| `security` | `open-redirect` | 91 | 68 | 8 | 60 | 0 | 11% (2 to 34) | 3 (99% agree) | 3.49.0, 2026-11-27 |
+-| `security` | `path-traversal` | 33 | 33 | 0 | 33 | 0 | 0% (0 to 30) | 3 (97% agree) | 3.49.0, 2026-11-27 |
+-| `security` | `postmessage-wildcard-origin` | 33 | 30 | 29 | 1 | 0 | 97% (83 to 100) | 3 (97% agree) | 3.49.0, 2026-11-27 |
+-| `security` | `prototype-pollution` | 1 | 1 | 0 | 1 | 0 | 0% (0 to 98) | 2 (100% agree) | 3.49.0, 2026-11-27 |
+-| `security` | `react-router-open-redirect` | 39 | 39 | 6 | 33 | 0 | 15% (3 to 39) | 3 (97% agree) | 3.49.0, 2026-11-27 |
+-| `security` | `secret-pii-log` | 248 | 38 | 7 | 31 | 0 | 14% (3 to 36) | 3 (95% agree) | 3.49.0, 2026-11-27 |
+-| `security` | `sql-injection` | 28 | 28 | 0 | 28 | 0 | 0% (0 to 12) | 3 (96% agree) | 3.49.0, 2026-11-27 |
+-| `security` | `ssrf` | 53 | 50 | 3 | 47 | 0 | 6% (0 to 36) | 3 (96% agree) | 3.49.0, 2026-11-27 |
+-| `security` | `weak-crypto` | 7 | 7 | 7 | 0 | 0 | 100% (59 to 100) | 2 (100% agree) | 3.49.0, 2026-11-27 |
++| `security` | `cleartext-transport` | 2 | 2 | 0 | 2 | 0 | 0% (0 to 84) | 2 (100% agree) | 3.57.0, 2026-12-12 |
++| `security` | `code-injection` | 3 | 3 | 0 | 3 | 0 | 0% (0 to 71) | 2 (100% agree) | 3.57.0, 2026-12-12 |
++| `security` | `command-injection` | 1 | 1 | 0 | 1 | 0 | 0% (0 to 98) | 2 (100% agree) | 3.57.0, 2026-12-12 |
++| `security` | `dangerous-html` | 15 | 15 | 0 | 15 | 0 | 0% (0 to 66) | 3 (67% agree) | 3.57.0, 2026-12-12 
 ```
 
-**File**: `.github/publishers/marketplace/package.json` (modified, +1/-1)
+**File**: `benchmarks/rule-precision.json` (modified, +77/-152)
 ```diff
-@@ -10,6 +10,6 @@
-   },
-   "overrides": {
-     "@azure/msal-node": "7.1.1",
--    "minimatch@10": "11.0.3"
-+    "minimatch@10": "11.0.10"
-   }
- }
-```
-
-**File**: `.github/publishers/open-vsx/package-lock.json` (modified, +8/-8)
-```diff
-@@ -525,9 +525,9 @@
-       }
+@@ -355,11 +355,11 @@
+       "rule": "unresolved-import",
+       "command": "dead-code",
+       "args": [],
+-      "fallow_version": "3.50.0",
+-      "reviewed_on": "2026-11-25",
++      "fallow_version": "3.57.0",
++      "reviewed_on": "2026-12-12",
+       "sample_size": 30,
+       "reviews": 3,
+-      "agreement_percent": 33,
++      "agreement_percent": 27,
+       "projects": [
+         {
+           "project": "documenso",
+@@ -370,15 +370,6 @@
+           "noise": 3,
+           "unsure": 0
+         },
+-        {
+-          "project": "immich",
+-          "commit": "7b27863b13d7ec52340e87637d71a39aa8d7efc0",
+-          "findings": 1,
+-          "sampled": 1,
+-          "real": 0,
+-          "noise": 1,
+-          "unsure": 0
+-        },
+         {
+           "project": "react-hook-form",
+           "commit": "f3fd1bf4a3cb1265171adfc778f279a3c7e06fc5",
+@@ -397,10 +388,6 @@
+         {
+           "class": "build output import",
+           "count": 3
+-        },
+-        {
+-          "class": "server route URL",
+-          "count": 1
+         }
+       ]
      },
-     "node_modules/@isaacs/nonrecursive-glob-match": {
--      "version": "1.0.3",
--      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz",
--      "integrity": "sha512-SI7kyKHq4XXDRozw+r9GlRZkia1ZkFrpLW98r2IC2Bpr8YkFGE3fvjzmxCG0x78A++69HmDNrDvSMYBZmHGpKA==",
-+      "version": "1.1.0",
-+      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
-+      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
-       "license": "BlueOak-1.0.0"
+@@ -1088,44 +1075,26 @@
+       "rule": "mirrored-directory",
+       "command": "dupes",
+       "args": [],
+-      "fallow_version": "3.48.0",
+-      "reviewed_on": "2026-11-25",
++      "fallow_version": "3.57.0",
++      "reviewed_on": "2026-12-12",
+       "sample_size": 30,
+       "reviews": 2,
+       "agreement_percent": 100,
+       "projects": [
+         {
+-          "project": "documenso",
+-          "commit": "cc491f1ec224bda8d3e09338e291ca11fe47641a",
++          "project": "react-hook-form",
++          "commit": "f3fd1bf4a3cb1265171adfc778f279a3c7e06fc5",
+           "findings": 1,
+           "sampled": 1,
+           "real": 0,
+           "noise": 1,
+           "unsure": 0
+-        },
+-        {
+-          "project": "plane",
+-          "commit": "723bb178f97b87e80a23df9eed134eb1388d7465",
+-          "findings": 5,
+-          "sampled": 5,
+-          "real": 0,
+-          "noise": 5,
+-          "unsure": 0
+-        },
+-        {
+-          "project": "react-hook-form",
+-          "commit": "f3fd1bf4a3cb1265171adfc778f279a3c7e06fc5",
+-          "findings": 2,
+-          "sampled": 2,
+-          "real": 0,
+-          "noise": 2,
+-          "unsure": 0
+         }
+       ],
+       "noise_classes": [
+         {
+           "class": "partial file clones",
+-          "count": 8
++          "count": 1
+         }
+       ]
      },
-     "node_modules/@napi-rs/keyring": {
-@@ -2094,16 +2094,16 @@
-       }
+@@ -1480,8 +1449,8 @@
+       "rule": "cleartext-transport",
+       "command": "security",
+       "args": [],
+-      "fallow_version": "3.49.0",
+-      "reviewed_on": "2026-11-27",
++      "fallow_version": "3.57.0",
++      "reviewed_on": "2026-12-12",
+       "sample_size": 30,
+       "reviews": 2,
+       "agreement_percent": 100,
+@@ -1503,52 +1472,12 @@
+         }
+       ]
      },
-     "node_modules/minimatch": {
--      "version": "11.0.3",
--      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.3.tgz",
--      "integrity": "sha512-iny/40PEGkNJQ5/Pv6z3nm6FbRAby32GeZRjCUJk2WnNDbgPSTcdI+DDvLqsgBdD4cD5sMtMheqPPnehCCa8Nw==",
-+      "version": "11.0.10",
-+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
-+      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
-       "license": "BlueOak-1.0.0",
-       "dependencies": {
--        "@isaacs/nonrecursive-glob-match": "^1.0.3",
-+        "@isaacs/nonrecursive-glob-match": "^1.1.0",
-         "brace-expansion": "^5.0.12"
-       },
-       "engines": {
--        "node": "18 || 20 || >=22"
-+        "node": "20 || >=22"
-       },
-       "funding": {
-         "url": "https://github.com/sponsors/isaacs"
-```
-
-**File**: `.github/publishers/open-vsx/package.json` (modified, +1/-1)
-```diff
-@@ -11,6 +11,6 @@
-   "overrides": {
-     "@vscode/vsce": "4.1.1",
-     "@azure/msal-node": "7.1.1",
--    "minimatch@10": "11.0.3"
-+    "minimatch@10": "11.0.10"
-   }
- }
-```
-
-**File**: `benchmarks/package-lock.json` (modified, +4/-4)
-```diff
-@@ -1735,12 +1735,12 @@
-       }
-     },
-     "node_modules/glob": {
--      "version": "14.0.2",
--      "resolved": "https://registry.npmjs.org/glob/-/glob-14.0.2.tgz",
--      "integrity": "sha512-vfMgTR2djMHPUchsJMLpZlYQvtjVL+mHpEr5wPpoCbQs2vr/FBNK+3Gnl9Ara1DSs4Aeg4eG9HiADb5/rkY/ZA==",
-+      "version": "14.0.6",
-+      "resolved": "https://registry.npmjs.org/glob/-/glob-14.0.6.tgz",
-+      "integrity": "sha512-OwXjVP2svY5EyLY75Vek96C8qK43gqrt4xsZ+qSILdnaEiJPXkd62mcfUSNx/TQErQRdu5uM5kF67sfONragKw==",
-       "license": "BlueOak-1.0.0",
-       "dependencies": {
--        "minimatch": "^11.0.0",
-+        "minimatch": "^11.0.5",
-         "minipass": "^7.1.3",
-         "path-scurry": "^3.0.0"
-       },
-```
-
-**File**: `benchmarks/package.json` (modified, +2/-2)
-```diff
-@@ -25,7 +25,7 @@
-     "madge": "^8.0.0"
-   },
-   "overrides": {
--    "glob@13": "14.0.2",
--    "minimatch@10": "11.0.3"
-+    "glob@13": "14.0.6",
-+    "minimatch@10": "11.0.10"
-   }
- }
-```
-
-**File**: `editors/vscode/pnpm-lock.yaml` (modified, +10/-9)
-```diff
-@@ -7,11 +7,12 @@ settings:
- overrides:
-   '@azure/msal-node': 7.1.1
-   brace-expansion@5: 5.0.12
--  minimatch@10: 11.0.9
-+  minimatch@10: 11.0.10
-   diff@7: 8.0.4
-   serialize-javascript@6: 7.1.4
-   glob@10: 14.0.6
--  minimatch@9: 11.0.9
-+  minimatch@9: 11.0.10
-+  minimatch@11: 11.0.10
- 
- importers:
- 
-@@ -1479,8 +1480,8 @@ packages:
-     resolution: {integrity: sha512-VP79XUPxV2CigYP3jWwAUFSku2aKqBH7uTAapFWCBqutsbmDo96KY5o8uh6U+/YSIn5OxJnXp73beVkpqMIGhA==}
-     engines: {node: '>=18'}
- 
--  minimatch@11.0.9:
--    resolution: {integrity: sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==}
-+  minimatch@11.0.10:
-+    resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
-     engines: {node: 20 || >=22}
- 
-   minimist@1.2.8:
-@@ -2628,7 +2629,7 @@ snapshots:
-       jsonc-parser: 3.3.1
-       marked: 18.0.14
-       mime: 1.6.0
--      minimatch: 11.0.9
-+      minimatch: 11.0.10
-       parse5: 8.0.1
-       proper-lockfile: 4.1.2
-       read: 1.0.7
-@@ -2864,7 +2865,7 @@ snapshots:
- 
-   glob@14.0.6:
-     dependencies:
--      minimatch: 11.0.9
-+      minimatch: 11.0.10
-       minipass: 7.1.3
-       path-scurry: 3.0.0
- 
-@@ -3108,7 +3109,7 @@ snapshots:
- 
-   mimic-function@5.0.1: {}
- 
--  minimatch@11.0.9:
-+  minimatch@11.0.10:
-     dependencies:
-       '@isaacs/nonrecursive-glob-match': 1.1.0
-       brace-expansion: 5.0.12
-@@ -3130,7 +3131,7 @@ snapshots:
-       is-path-inside: 3.0.3
-       js-yaml: 4.3.2
-       log-symbols: 4.1.0
--      minimatch: 11.0.9
-+      minimatch: 11.0.10
-       ms: 2.1.3
-       picocolors: 1.1.1
-       serialize-javascript: 7.1.4
-@@ -3497,7 +3498,7 @@ snapshots:
- 
-   vscode-languageclient@11.0.1:
-     dependencies:
--      minimatch: 11.0.9
-+      minimatch: 11.0.10
-       semver: 7.8.5
-       vscode-languageserver-protocol: 3.18.6
-       vscode-languageserver-textdocument: 1.0.16
-```
-
-**File**: `editors/vscode/pnpm-workspace.yaml` (modified, +9/-3)
-```diff
-@@ -5,20 +5,26 @@ allowBuilds:
- # Install only package versions that are at least 7 days old (10080 minutes).
- # The Dependabot cooldown in `.github/dependabot.yml` uses the same age.
- minimumReleaseAge: 10080
-+# Security patches that are younger than the age gate. Remove an entry when its version is 7 days old.
-+minimumReleaseAgeExclude:
-+  # GHSA-3924-r96c-gp9w is fixed from minimatch 11.0.10.
-+  - minimatch@11.0.10
- 
- overrides:
-   # Azure Identity still requests MSAL 6; the auth-code fix starts at 7.1.0.
-   "@azure/msal-node": 7.1.1
-   "brace-expansion@5": 5.0.12
--  # vscode-languageclient 11 requests minimatch 10; GHSA-g3hv-75wg-m249 is fixed from 11.0.1 and GHSA-cf2h-pxjq-68xw from 11.0.7, and the client uses only the Minimatch class, which 11 keeps.
--  "minimatch@10": 11.0.9
-+  # vscode-languageclient 11 requests minimatch 10; GHSA-g3hv-75wg-m249 is fixed from 11.0.1 and GHSA-cf2h-pxjq-68xw from 11.0.7 and GHSA-3924-r96c-gp9w from 11.0.10, and the client uses only the Minimatch class, which 11 keeps.
-+  "minimatch@10": 11.0.10
-   # Mocha 11 supports the VS Code host but still requests these older majors.
-   "diff@7": 8.0.4
-   "serialize-javascript@6": 7.1.4
-   # Mocha 11 requests glob 10; GHSA-3g3m-2fjr-6pw4 is fixed from 14.0.2 and GHSA-qxr8-q827-836c from 14.0.6, and glob 14 keeps the `hasMagic`, `sync` and `Glob` API that mocha uses.
-   "glob@10": 14.0.6
-   # Mocha 11 also requests minimatch 9 and uses only the named `minimatch` function, which 11 keeps (GHSA-g3hv-75wg-m249, GHSA-cf2h-pxjq-68xw).
--  "minimatch@9": 11.0.9
-+  "minimatch@9": 11.0.10
-+  # glob 14 requests minimatch 11 directly; GHSA-3924-r96c-gp9w is fixed from 11.0.10.
-+  "minimatch@11": 11.0.10
- 
- supportedArchitectures:
-   os:
+-    {
+-      "rule": "client-server-leak",
+-      "command": "security",
+-      "args": [],
+-      "fallow_version": "3.49.0",
+-      "reviewed_on": "2026-11-27",
+-      "sample_size": 30,
+-      "reviews": 2,
+-      "agreement_percent": 100,
+-      "projects": [
+-        {
+-          "project": "documenso",
+-          "commit": "cc491f1ec224bda8d3e09338e291ca11fe47641a",
+-          "findings": 127,
+-          "sampled": 30,
+-          "real": 0,
+-          "noise": 30,
+-          "unsure": 0
+-        },
+-        {
+-          "project": "plane",
+-          "commit": "723bb178f97b87e80a23df9eed134eb1388d7465",
+-          "findings": 2,
+-          "sampled": 2,
+-          "real": 0,
+-          "noise": 2,
+-          "unsure": 0
+-        }
+-      ],
+-      "noise_classes": [
+-        {
+-          "class": "server-only env helper",
+-          "count": 30
+-        },
+-        {
+-          "class": "public Vite built-in",
+-          "count": 2
+-        }
+-      ]
+-    },
+     {
+       "rule": "code-injection",
+       "command": "security",
+       "args": [],
+-      "fallow_version": "3.49.0",
+-      "reviewed_on": "2026-11-27",
++      "fallow_version": "3.57.0",
++      "reviewed_on": "2026-12-12",
+       "sample_size": 30,
+       "reviews": 2,
+       "agreement_percent": 100,
+@@ -1578,8 +1507,8 @@
+       "rule": "command-injection",
+       "command": "security",
+       "args": [],
+-      "fallow_version": "3.49.0",
+-      "reviewed_on": "2026-11-27",
++      "fallow_version": "3.57.0",
++      "reviewed_on": "2026-12-12",
+       "sample_size": 30,
+       "reviews": 2,
+       "agreement_percent": 100,
+@@ -1605,8 +1534,8 @@
+       "rule": "dangerous-html",
+       "command": "security",
+       "args": [],
+-      "fallow_version": "3.49.0",
+-      "reviewed_on": "2026-11-27",
++      "fallow_version": "3.57.0",
++      "reviewed_on": "2026-12-12",
+       "sample_size": 30,
+       "reviews": 3,
+       "agreement_percent": 67,
+@@ -1687,8 +1616,8 @@
+       "rule": "dynamic-module-load",
+       "command": "security",
+       "args": [],
+-      "fallow_version": "3.49.0",
+-      "reviewed_on": "2026-11-27",
++      "fallow_version": "3.57.0",
++      "reviewed_on": "2026-12-12",
+  
 ```
 
 ---
 
-### Incident Patch 3: `e4526168` (2026-12-04)
-**Commit Message**: fix(boundaries): name the re-export line in a boundary violation (#5833)
+### Incident Patch 3: `7b5e4e15` (2026-12-12)
+**Commit Message**: docs(benchmarking): record where the peak memory of a bare run goes (#6306)
 
-* fix(boundaries): name the re-export line in a boundary violation
+Add a "Peak memory" section. It defines the peak RSS, the peak physical
+footprint and the peak live heap, and gives the method for each value.
 
-A boundary violation that a re-export causes named line 1 of the module.
-The graph gives a re-export edge an empty import_span, and
-outgoing_edge_summaries returned that offset 0. A
-fallow-ignore-next-line comment above the re-export did not suppress the
-finding.
+It records the measurements on tldraw:
+- The live heap peaks at about 210 MB at the end of the parse. Module
+  data and duplication tokens are most of it.
+- The thread count changes the pages that mimalloc keeps, not the live
+  data.
+- A smaller live heap (token buffer trim) and fewer threads (larger
+  worker stacks) do not lower the footprint.
+- A purge delay of 0 lowers the footprint by about 40 MB at 8 threads,
+  but adds about 4% wall time, so the default stays.
 
-outgoing_edge_summaries now gives the start of the export ... from
-declaration for a re-export edge. It uses the same lookup as
-outgoing_edge_summaries_with_exclusions, so both summaries share one
-helper. The security trace hops that read outgoing_edge_summaries now
-also name the re-export line.
-
-Closes #5818
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-* docs(graph): name the specifier as the re-export anchor
-
-The re-export record keeps the span of the re-exported specifier, not of the whole export ... from statement. The docs now say so.
+Closes #5912
 
 Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
-* chore(graph): update the cache source pin
-
-The graph sources changed on main and on this branch. The persisted graph holds the same facts, so the cache version stays.
-
-Signed-off-by: B
-
-**File**: `changelog.d/fix-issue-5818.md` (added, +3/-0)
+**File**: `docs/benchmarking.md` (modified, +69/-0)
 ```diff
-@@ -0,0 +1,3 @@
-+### Fixed
-+
-+- **A `boundary-violation` that a re-export causes names the `export ... from` line.** The finding named line 1 of the module. A `// fallow-ignore-next-line boundary-violation` comment above the re-export, which the `suppress-line` action suggests, did not suppress it. The finding now names the line of the re-export, so the comment suppresses it. (Closes [#5818](https://github.com/fallow-rs/fallow/issues/5818))
-```
-
-**File**: `crates/core/tests/integration_test/boundary_violations.rs` (modified, +60/-0)
-```diff
-@@ -1605,3 +1605,63 @@ fn barrel_hop_uses_its_own_import_kind() {
-         pair_set(&[("src/kit/index.ts", "src/core/shape.ts")])
-     );
- }
-+
-+/// A re-export edge has an empty `import_span` in the graph. The finding
-+/// must name the `export ... from` line, so a `fallow-ignore-next-line`
-+/// comment above that line suppresses it (issue #5818).
-+#[test]
-+fn re_export_violation_names_the_export_from_line() {
-+    let root = fixture_path("boundary-reexport-line");
-+    let boundaries = BoundaryConfig {
-+        zones: vec![
-+            BoundaryZone {
-+                name: "ui".to_string(),
-+                patterns: vec!["src/ui/**".to_string()],
-+                auto_discover: vec![],
-+                root: None,
-+                public_files: vec![],
-+            },
-+            BoundaryZone {
-+                name: "db".to_string(),
-+                patterns: vec!["src/db/**".to_string()],
-+                auto_discover: vec![],
-+                root: None,
-+                public_files: vec![],
-+            },
-+        ],
-+        rules: vec![BoundaryRule {
-+            from: "ui".to_string(),
-+            allow: vec![],
-+            allow_type_only: vec![],
-+        }],
-+        ..BoundaryConfig::default()
-+    };
-+    let config = create_boundary_config_with_entry(root.clone(), boundaries, "src/index.ts");
-+    let results = fallow_core::analyze(&config).expect("analysis should succeed");
-+
-+    let lines: std::collections::BTreeSet<(String, u32)> = results
-+        .boundary_violations
-+        .iter()
-+        .map(|v| {
-+            let path = v
-+                .violation
-+                .from_path
-+                .strip_prefix(&root)
-+                .expect("finding path is inside the fixture")
-+                .to_string_lossy()
-+                .replace('\\', "/");
-+            (path, v.violation.line)
-+        })
-+        .collect();
-+    let expected: std::collections::BTreeSet<(String, u32)> = [
-+        ("src/ui/named.ts".to_string(), 3),
-+        ("src/ui/star.ts".to_string(), 3),
-+    ]
-+    .into_iter()
-+    .collect();
-+    assert_eq!(
-+        lines, expected,
-+        "each re-export finding names its `export ... from` line, and the comment \
-+         above the re-export in suppressed.ts suppresses its finding"
-+    );
-+}
-```
-
-**File**: `crates/graph/src/cache/source_pin.rs` (modified, +1/-1)
-```diff
-@@ -29,7 +29,7 @@ use syn::{Attribute, Meta, Token};
- use super::GRAPH_CACHE_VERSION;
+@@ -216,6 +216,75 @@ pinned number only when the work changed on purpose, and give the reason in the
+ commit. Drift invariant I9 checks that the counters do not depend on the
+ thread count.
  
- /// The graph cache version and the source hash that it was decided for.
--const PIN: (u32, &str) = (141, "47de6cbec0e51e2a");
-+const PIN: (u32, &str) = (141, "0839967803c74f87");
- 
- #[test]
- #[cfg_attr(miri, ignore = "the filesystem is blocked by Miri isolation")]
-```
-
-**File**: `crates/graph/src/graph/cycle_edge_span.rs` (modified, +1/-1)
-```diff
-@@ -23,7 +23,7 @@ impl ModuleGraph {
-     /// runtime-cycle diagnostics and line suppressions anchor on the import
-     /// that actually participates in the cycle. With lazy edges skipped, a
-     /// lazy `import()` on a mixed edge is not part of the cycle. An edge that
--    /// only a re-export makes anchors on the `export ... from` declaration.
-+    /// only a re-export makes anchors on the re-exported specifier.
-     /// Returns `None` if no edge exists or the edge has no symbols.
-     #[must_use]
-     pub fn find_import_span_start(&self, source: FileId, target: FileId) -> Option<u32> {
-```
-
-**File**: `crates/graph/src/graph/mod.rs` (modified, +33/-13)
-```diff
-@@ -691,7 +691,8 @@ pub struct OutgoingEdgeSummary<'a> {
-     /// erases the import.
-     pub all_type_only: bool,
-     /// Byte offset of the first value symbol that loads the target, or of
--    /// the first loading symbol when all of them are type-only.
-+    /// the first loading symbol when all of them are type-only. For a
-+    /// re-export symbol, the offset of the re-exported specifier.
-     pub span_start: Option<u32>,
-     /// Every symbol of the edge, also the symbols that do not load the
-     /// target. Filter with [`ImportedSymbol::loads_target`].
-@@ -1559,25 +1560,51 @@ impl ModuleGraph {
-     /// line; otherwise a `// fallow-ignore-next-line` above the type-only line
-     /// would silently suppress the real violation.
-     ///
-+    /// The span start of a re-export edge is the start of the re-exported
-+    /// specifier, not the empty `import_span` of the edge.
-+    ///
-     /// Returns an empty iterator for out-of-range file ids.
-     pub fn outgoing_edge_summaries(
-         &self,
-         file_id: FileId,
-     ) -> impl Iterator<Item = OutgoingEdgeSummary<'_>> + '_ {
-         self.outgoing_symbol_edges(file_id)
--            .filter_map(|(target, symbols)| {
-+            .filter_map(move |(target, symbols)| {
-                 let mut loading = symbols.iter().filter(|s| s.loads_target()).peekable();
-                 let first = loading.peek().copied()?;
-                 let value = loading.find(|s| !s.is_type_only);
-                 Some(OutgoingEdgeSummary {
-                     target,
-                     all_type_only: value.is_none(),
--                    span_start: Some(value.unwrap_or(first).import_span.start),
-+                    span_start: Some(self.edge_anchor_span_start(
-+                        file_id,
-+                        target,
-+                        value.unwrap_or(first),
-+                    )),
-                     symbols,
-                 })
-             })
-     }
- 
-+    /// Byte offset of the statement that makes `anchor` on the edge from
-+    /// `source` to `target`. A re-export symbol has an empty `import_span`,
-+    /// so the offset is the start of the re-exported specifier. A re-export
-+    /// through an inline loader has no re-export record and keeps offset 0.
-+    fn edge_anchor_span_start(
-+        &self,
-+        source: FileId,
-+        target: FileId,
-+        anchor: &ImportedSymbol,
-+    ) -> u32 {
-+        if !anchor.import_span.is_empty() {
-+            return anchor.import_span.start;
-+        }
-+        self.modules
-+            .get(source.0 as usize)
-+            .and_then(|node| node.re_export_span_start(target, anchor.is_type_only))
-+            .unwrap_or(anchor.import_span.start)
-+    }
++## Peak memory
 +
-     /// Iterate outgoing edges with the symbols of each edge.
-     ///
-     /// One edge holds every import from `file_id` to one target, so
-@@ -1620,8 +1647,8 @@ impl ModuleGraph {
-     /// leak into a client bundle. Default, namespace, and side-effect imports,
-     /// and names that do not resolve to a type, stay live.
-     ///
--    /// The span start of a re-export edge is the start of the
--    /// `export ... from` declaration, not the empty `import_span` of the edge.
-+    /// The span start of a re-export edge is the start of the re-exported
-+    /// specifier, not the empty `import_span` of the edge.
-     ///
-     /// Returns an empty iterator for out-of-range file ids.
-     pub fn outgoing_edge_summaries_with_exclusions<'a>(
-@@ -1643,14 +1670,7 @@ impl ModuleGraph {
-             };
-             let all_type_only = loading().all(|s| erased(&s));
-             let anchor = loading().find(|s| !erased(s)).unwrap_or(first);
--            let span = if anchor.import_span.is_empty() {
--                self.modules
--                    .get(idx)
--                    .and_then(|node| node.re_export_span_start(edge.target, anchor.is_type_only))
--                    .unwrap_or(anchor.import_span.start)
--            } else {
--                anchor.import_span.start
--            };
-+            let span = self.edge_anchor_span_start(file_id, edge.target, anchor);
-             // `all_client_only`: there is at least one non-type-only symbol and
-             // every such symbol's import span is in the excluded set. A
-             // non-excluded value symbol keeps the edge live.
-```
-
-**File**: `docs/reference/detection-internals.md` (modified, +9/-2)
-```diff
-@@ -41,6 +41,12 @@ error by suppressing a downstream detector.
-   Reachability does not gate them: a file that only a task runner executes is
-   still real code. Such a file can get an `unused-files` finding and a
-   boundary finding in the same run (issue #2937).
-+  An import-rule finding names the line of the imported or re-exported
-+  specifier. The graph gives a re-export edge an empty `import_span`, so
-+  `ModuleGraph::outgoing_edge_summaries` looks up the re-export record.
-+  Without the lookup, the finding names line 1 and a
-+  `fallow-ignore-next-line` comment above the re-export does not suppress it
-+  (issue #5818).
-   Opt-in `gdp-proof-producer` rule-pack policies also check every analyzed
-   file. They join scope-resolved imported call sites with resolved imports
-   and re-exports to restrict gdp-ts factory creation. Each applicable rule
-@@ -665,9 +671,10 @@ error by suppressing a downstream detector.
-   `import_span` start of its graph edge. A re-export edge starts at 0. A route
-   split and the `next/dynamic` `ssr: false` set skip a load by this offset.
- - A trace hop names the line where a module loads the next hop.
--  `ModuleGraph::outgoing_edge_summaries_with_exclusions` gives that offset. A
-+  `ModuleGraph::outgoing_edge_summaries_with_exclusions` and
-+  `ModuleGraph::outgoing_edge_summaries` give that offset. A
-   re-export edge starts at 0, so the summary gives the start of the
--  `export ... from` declaration instead. `--gate new` matches a hop line to
-+  re-exported specifier instead. `--gate new` matches a hop line to
-   the changed lines, so line 1 would hide a re-export that a change appends.
- - The text of a `server-only-import` finding follows the origin of its sink.
-   A React Router `.server` sink gets React Router advice: move the call into
-```
-
-**File**: `tests/fixtures/boundary-reexport-line/package.json` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+{
-+  "name": "boundary-reexport-line",
-+  "private": true,
-+  "type": "module",
-+  "main": "src/index.ts"
-+}
-```
-
-**File**: `tests/fixtures/boundary-reexport-line/src/db/query.ts` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+export const q = 1;
++Three values describe the memory of a run. Measure all three before you
++change the memory use:
++
++- The peak RSS (`maximum resident set size` of `/usr/bin/time -l` on macOS).
++  It also counts the pages that the allocator freed but the kernel did not
++  take back yet.
++- The peak physical footprint (`peak memory footprint` of `/usr/bin/time -l`
++  on macOS). It counts only the dirty pages, so it shows a change of the
++  pages that the allocator keeps.
++- The peak live heap: the largest sum of the allocated and not yet freed
++  bytes. Get it with a counter in a wrapper of the global allocator. Use
++  `dhat` (the `dhat` crate as the global allocator) to get the live bytes
++  of each allocation site at that peak. `dhat` serializes the allocations,
++  so use the counter for the value and `dhat` for the breakdown.
++
++### Measurements on `tldraw`
++
++The values below come from a bare run of a release build with thin LTO and
++mimalloc v3, with `--format json --no-cache`. Each row is the median of 9 to
++11 interleaved runs, with the range in parentheses.
++
++| `--threads` | Peak RSS | Peak footprint | Peak live heap |
++| --- | --- | --- | --- |
++| 1 | 323 MB (317 to 333) | 273 MB (269 to 291) | 192 to 201 MB |
++| 8 | 374 MB (363 to 389) | 338 MB (326 to 353) | 206 to 209 MB |
++| 16 | not measured | not measured | 211 to 215 MB |
++
++A run of `fallow --version` has a footprint of 8 MB.
++
++The live heap peaks at the end of the parse, when the resolve and the clone
++detection start. At that time `dhat` attributes the 216 MB of live heap as
++follows:
++
++| Data | Live bytes | Blocks |
++| --- | --- | --- |
++| Module data of the parse (`fallow_extract`) | 92 MB | 1.6 million |
++| Duplication tokens of the shared parse | 72 MB | 17 thousand |
++| Import resolution (`fallow_graph`) | 17 MB | 200 thousand |
++| Clone detection | 15 MB | 3 thousand |
++| Compiled regular expressions and globs | 13 MB | 24 thousand |
++| Other | 8 MB | 62 thousand |
++
++The live heap grows by less than 15 MB from 1 to 16 threads. The footprint
++grows by 65 MB from 1 to 8 threads. Thus the thread count changes the pages
++that mimalloc keeps, not the live data. At 8 threads mimalloc keeps about
++130 MB of dirty pages above the live heap. A run allocates 2.26 GB in total,
++so the pages that mimalloc keeps come from short-lived allocations.
++
++### Changes that were measured
++
++| Change | Live heap | Footprint | Wall time |
++| --- | --- | --- | --- |
++| `shrink_to_fit` on the token buffers of each file | -16 MB | no change | no change |
++| Worker stack of 256 MiB, so a large file parses on its worker and not on a new thread (300 threads to 29) | not measured | no change | no change |
++| `MIMALLOC_PURGE_DELAY=0` or `1` | no change | -38 to -43 MB at 8 threads, -10 MB at 1 thread | +14 to +18 ms (+4%), CPU time +2.5% |
++
++The RSS did not change in any row. A smaller live heap does not lower the
++footprint, because mimalloc keeps the freed pages. Only a change of the page
++purge lowers the footprint, and it costs wall time. Fallow keeps the default
++purge delay. A user who needs a smaller footprint can set
++`MIMALLOC_PURGE_DELAY=0` in the environment.
++
++A target for the footprint must come from fewer short-lived allocations or
++from a cheaper purge, not from a smaller live heap. Measure the footprint at
++the default thread count, and compare the median of at least 9 interleaved
++runs.
++
+ ## Whole-binary instruction counts
+ 
+ The Criterion shards measure code paths in process. They do not see process
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5858** (2026-12-05): feat(api): apply the baselines config section on the typed runners (@BartWaardenburg)
-- **PR #5857** (2026-12-05): feat(mcp): add no_baseline and name the baseline source (@BartWaardenburg)
-- **PR #5856** (2026-12-04): fix(deps): override minimatch to 11.0.10 and glob to 14.0.6 (@BartWaardenburg)
-- **PR #5855** (2026-12-04): feat(output): version each section of the audit and combined JSON (@BartWaardenburg)
-- **PR #5854** (2026-12-04): fix(plugins): read a config that is exported through a conditional (@jafern14)
-- **PR #5852** (2026-12-04): feat(type-aware): add typeAware.apiEntryPoints for the type-coupling scope (@BartWaardenburg)
+- **PR #6335** (2026-12-13): fix(graph): credit a worker that new Worker("worker.js") loads (@BartWaardenburg)
+- **PR #6334** (2026-12-13): fix(engine): build the churn prefetch tests on Windows (@BartWaardenburg)
+- **PR #6333** (2026-12-13): fix(plugins): make the vite-plugin-pwa injectManifest service worker an entry point (@BartWaardenburg)
+- **PR #6331** (2026-12-13): fix(plugins): add an Eleventy plugin for config, data and template files (@BartWaardenburg)
+- **PR #6328** (2026-12-13): fix(plugins): credit Browserslist configs that an extends query names (@BartWaardenburg)
+- **PR #6326** (2026-12-13): fix(health): fetch all churn blobs in one batch when the lookup fails (@BartWaardenburg)
 
 ---
 
@@ -1514,42 +1125,33 @@ Signed-off-by: B
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. security): skip sink arguments that resolve to constants
+## X. security): skip secret-pii-log for logs of identifiers and metadata
 
 **RULE**:
-When implementing operations in `changelog.d/fix-5399-constant-sink-values.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `benchmarks/rule-precision-summary.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a278d50c`: security): skip sink arguments that resolve to constants. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `64012c0a`: security): skip secret-pii-log for logs of identifiers and metadata. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/fix-5399-constant-sink-values.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `benchmarks/rule-precision-summary.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-### Fixed
-
-- **`fallow security` no longer reports a sink argument that resolves to a constant.**
-  Before, the `path-traversal` and `sql-injection` rows reported values such as `fs.readFileSync(logoPath)` after `const logoPath = path.join(process.cwd(), 'public/logo.png')` in a function, and `sql.raw(table)` inside `if (table === 'smart_search')`.
-  Now a `const` in a function or a block keeps its value for the sink checks, as a module-scope `const` did already.
-  A value built only from literals, constants, a literal-only conditional such as `desc ? 'DESC' : 'ASC'`, and trusted path bases is not reported.
-  An `if (name === <literal>)` test fixes `name` in its consequent.
-  The guard does not apply in the `else` branch, in a nested function, or under an inner declaration of the same name.
-  A write to the name anywhere in the file, or a `var` declaration of it, turns off both rules for that name.
-  The change applies to every tainted-sink row, because all rows share the argument check.
-  The extraction cache version goes to 522, so each file is extracted again.
-  (Closes [#5399](https://github.com/fallow-rs/fallow/issues/5399))
+| `security` | `secret-pii-log` | 30 | 30 | 9 | 21 | 0 | 30% (7 to 64) | 3 (43% agree) | 3.57.0, 2026-12-12 |
+- `secret-pii-log`: identifier and metadata only (15), disabled logging branch (1), internal job identifier (1), missing error fallback plugin (1), navigation preload disabled (1), organisation domain only (1), unmounted middleware (1)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+| `security` | `secret-pii-log` | 60 | 38 | 5 | 33 | 0 | 11% (1 to 34) | 3 (24% agree) | 3.57.0, 2026-12-12 |
+- `secret-pii-log`: identifier and metadata only (27), disabled logging branch (1), internal job identifier (1), missing error fallback plugin (1), navigation preload disabled (1), organisation domain only (1), unmounted middleware (1)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a278d50c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `64012c0a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

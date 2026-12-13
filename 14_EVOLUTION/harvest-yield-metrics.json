@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T01:26:23.387Z",
-  "total_cycles_completed": 17489,
-  "total_learnings_persisted": 17489,
-  "total_rules_promoted": 14912,
+  "last_updated": "2026-12-13T01:39:00.537Z",
+  "total_cycles_completed": 17490,
+  "total_learnings_persisted": 17490,
+  "total_rules_promoted": 14913,
   "history": [
-    {
-      "timestamp": "2026-12-12T06:44:04.585Z",
-      "repository": "someengineering/fixinventory",
-      "learningId": "learn-github-someengineering-fixinventory",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T06:55:44.612Z",
       "repository": "intfloat/multilingual-e5-small",
@@ -1403,6 +1396,13 @@
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T01:39:00.537Z",
+      "repository": "fallow-rs/fallow",
+      "learningId": "learn-github-fallow-rs-fallow",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

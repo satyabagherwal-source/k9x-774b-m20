@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T01:26:27.462Z",
-    "lastVerified": "2026-12-13T01:26:27.462Z",
+    "lastChecked": "2026-12-13T01:39:09.188Z",
+    "lastVerified": "2026-12-13T01:39:09.188Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -115,9 +115,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-13T00:51:10.771Z",
+    "lastChecked": "2026-12-13T01:39:09.177Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-13T00:51:10.771Z"
+    "lastVerified": "2026-12-13T01:39:09.177Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -644,8 +644,8 @@
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T20:09:01.664Z",
-    "lastVerified": "2026-12-12T20:09:01.664Z",
+    "lastChecked": "2026-12-13T01:39:04.365Z",
+    "lastVerified": "2026-12-13T01:39:04.365Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
@@ -1757,14 +1757,14 @@
     "officialUrl": "https://github.com/fallow-rs/fallow",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T17:14:23.103Z",
-    "lastVerified": "2026-12-11T17:14:23.103Z",
+    "lastChecked": "2026-12-13T01:38:58.459Z",
+    "lastVerified": "2026-12-13T01:38:58.459Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-fallow-rs-fallow",
-    "contentHash": "77713939af5c53d29b6b7b631c33db3150d0bb143e57fc9f72e483dda4241715",
+    "contentHash": "ebd7c3418c75f80b8a6b29e8b02bc8995da13d50b39dfa0e4de8b53baa1373be",
     "promotedRulesCount": 1,
-    "recentFixesCount": 11,
+    "recentFixesCount": 19,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4042,9 +4042,9 @@
   "trailbaseio-trailbase": {
     "name": "trailbase",
     "officialUrl": "https://github.com/trailbaseio/trailbase",
-    "lastChecked": "2026-12-12T00:47:06.313Z",
+    "lastChecked": "2026-12-13T01:39:06.671Z",
     "revisionIdentifier": "5dcb8023",
-    "lastVerified": "2026-12-12T00:47:06.313Z"
+    "lastVerified": "2026-12-13T01:39:06.671Z"
   },
   "actix-actix-web": {
     "name": "actix/actix-web",
@@ -4607,12 +4607,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "aws-aws-cdk": {
-    "name": "aws/aws-cdk",
+    "name": "aws-cdk",
     "officialUrl": "https://github.com/aws/aws-cdk",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-12T02:46:29.297Z",
-    "lastVerified": "2026-12-12T02:46:29.297Z",
+    "lastChecked": "2026-12-13T01:39:02.418Z",
+    "lastVerified": "2026-12-13T01:39:02.418Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aws-aws-cdk",
@@ -4621,7 +4621,8 @@
     "recentFixesCount": 10,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "c10b25c8"
   },
   "gluesql-gluesql": {
     "name": "gluesql",
@@ -9244,5 +9245,19 @@
     "lastChecked": "2026-12-13T01:26:08.117Z",
     "revisionIdentifier": "97aca4cb",
     "lastVerified": "2026-12-13T01:26:08.117Z"
+  },
+  "stangirard-seo-audits-toolkit": {
+    "name": "seo-audits-toolkit",
+    "officialUrl": "https://github.com/StanGirard/seo-audits-toolkit",
+    "lastChecked": "2026-12-13T01:38:56.670Z",
+    "revisionIdentifier": "c3e95fc4bf",
+    "lastVerified": "2026-12-13T01:38:56.670Z"
+  },
+  "sergdort-moderncleanarchitectureswiftui": {
+    "name": "ModernCleanArchitectureSwiftUI",
+    "officialUrl": "https://github.com/sergdort/ModernCleanArchitectureSwiftUI",
+    "lastChecked": "2026-12-13T01:38:59.196Z",
+    "revisionIdentifier": "4fd07daa",
+    "lastVerified": "2026-12-13T01:38:59.196Z"
   }
 }
