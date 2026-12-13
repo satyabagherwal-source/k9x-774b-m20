@@ -18582,3 +18582,5 @@ Every entry in this ledger must capture:
 | `learn-dom-d-c8017691` | `project://hf-bilgem-ai-bilge-9b-base` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-bilgem-ai-bilge-9b-base-learnings.md` | 2026-12-13T02:06:13.825Z |
 | `learn-github-wrong-nebula-sculta` | `https://github.com/wrong-nebula/sculta` | `e6abfe43` | Multi-dimensional audit evidence | 2026-12-13T02:28:40.749Z |
 | `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `4ded9e6a` | Multi-dimensional audit evidence | 2026-12-13T02:28:53.937Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `9e6cf268` | Multi-dimensional audit evidence | 2026-12-13T02:41:03.788Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `968b7dc4` | Multi-dimensional audit evidence | 2026-12-13T02:41:08.904Z |

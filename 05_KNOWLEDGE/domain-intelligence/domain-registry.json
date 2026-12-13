@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T02:29:01.857Z",
+  "last_updated": "2026-12-13T02:41:21.207Z",
   "total_records": 3965,
   "domains": {
     "A": {
@@ -10069,10 +10069,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "314a31a811f9bf3a9c37ae7f43f3dd5ef720852efc9ca0a9c913d0879c4d6109",
-      "created_at": "2026-12-11T18:00:47.931Z"
+      "content_hash": "c47a5590f9761973f5c5de33f7b37f5fea0997ffe16166a46a7d9bdedc049540",
+      "created_at": "2026-12-13T02:41:04.584Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -11304,8 +11304,8 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-learnings-architecture-intelligence-provablehq-snarkos-learni.md",
       "repository": "provablehq-snarkos-learnings",
-      "content_hash": "beaf01223be7d4314e740fa7742884a042352aaf4fb4abfe3c0b92d4ef6f8c42",
-      "created_at": "2026-12-11T15:15:02.122Z"
+      "content_hash": "6ba32f4744603cd059ca865acb2f68b227993b13fc76a6fc94241609d606ccd5",
+      "created_at": "2026-12-13T02:41:14.072Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari",
@@ -14022,8 +14022,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "64ef483810667ec3dc49a7e26d7e3784ff47eccbc7989a054e92b175ab2aaa0e",
-      "created_at": "2026-12-12T13:18:41.475Z"
+      "content_hash": "3218a71972b0d413da52e98eda5edd6e3b5368a88f9c54dc78ee9182ef9750a2",
+      "created_at": "2026-12-13T02:41:09.730Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -14091,8 +14091,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "69c3e3223d4badda52a4083afff57e26b9d4636642f941acca495805b1fde8f9",
-      "created_at": "2026-12-12T13:18:48.441Z"
+      "content_hash": "ccdb244b4a8be415a6dc913303fbd90257275971064ab2348b16d7199dcdeb8b",
+      "created_at": "2026-12-13T02:41:19.497Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -16756,8 +16756,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "381d2fb2b4d5cbe9eca077d38edc10619d48f56a899087c9c49e754ff3e99c9b",
-      "created_at": "2026-12-12T23:37:00.235Z"
+      "content_hash": "a8ab4d3bd801796d60abc1d8d7d0790b778b512189ac6aba7d35e4f55073b633",
+      "created_at": "2026-12-13T02:41:21.207Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",

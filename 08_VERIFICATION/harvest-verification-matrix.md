@@ -18549,3 +18549,5 @@
 | `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T02:06:13.825Z` | `hf-bilgem-ai-bilge-9b-base` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-C8017691` [Domain D] | Yes (`ca9806b9...`) |
 | `CYCLE-20261213-5PYE` | `2026-12-13T02:28:40.742Z` | `wrong-nebula/sculta` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13779` | Yes (`4da960f2...`) |
 | `CYCLE-20261213-604R` | `2026-12-13T02:28:53.931Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13780` | Yes (`0381b58c...`) |
+| `CYCLE-20261213-LNAE` | `2026-12-13T02:41:03.783Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 10818` | Yes (`f14064ea...`) |
+| `CYCLE-20261213-LR8J` | `2026-12-13T02:41:08.899Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13781` | Yes (`74a0f0b5...`) |
