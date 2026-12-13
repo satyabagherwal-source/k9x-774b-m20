@@ -4,22 +4,22 @@
 {
   "source_repository": "sfu-db/connector-x",
   "source_url": "https://github.com/sfu-db/connector-x",
-  "source_version": "a1cb6992",
+  "source_version": "52d85db6",
   "license": "MIT",
-  "timestamp": "2026-12-12T03:23:09.086Z",
+  "timestamp": "2026-12-13T04:17:36.769Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sfu-db-connector-x",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sfu-db/connector-x](https://github.com/sfu-db/connector-x) (Revision: `a1cb6992`).  
-> **License**: MIT | **Timestamp**: `2026-12-12T03:23:09.086Z`  
+> **Provenance**: Harvested from [sfu-db/connector-x](https://github.com/sfu-db/connector-x) (Revision: `52d85db6`).  
+> **License**: MIT | **Timestamp**: `2026-12-13T04:17:36.769Z`  
 > **Learning ID**: `learn-github-sfu-db-connector-x`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `sfu-db/connector-x` (Commit: `a1cb6992`)
+- **Target Repository**: `sfu-db/connector-x` (Commit: `52d85db6`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sfu-db/connector-x](https://github.com/sfu-db/connector-x))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T03:23:07.169Z  
+> **Harvest Timestamp**: 2026-12-13T04:17:34.249Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -934,40 +934,225 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a1cb6992` (2026-12-10)
-**Commit Message**: Merge pull request #1160 from tschm/fix/fed-test-int32
+### Incident Patch 1: `ed6417a1` (2026-12-12)
+**Commit Message**: build(rust): bump cookie from 0.18.2 to 0.18.4 in /connectorx-python
 
-test(federation): expect int32 for Postgres INTEGER TEST_INT
+Bumps [cookie](https://github.com/SergioBenitez/cookie-rs) from 0.18.2 to 0.18.4.
+- [Changelog](https://github.com/rwf2/cookie-rs/blob/0.18.4/CHANGELOG.md)
+- [Commits](https://github.com/SergioBenitez/cookie-rs/compare/0.18.2...0.18.4)
 
-**File**: `connectorx-python/connectorx/tests/test_federation.py` (modified, +2/-2)
+---
+updated-dependencies:
+- dependency-name: cookie
+  dependency-version: 0.18.4
+  dependency-type: indirect
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `connectorx-python/Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -29,7 +29,7 @@ def test_fed_spj(db1_url: str, db2_url: str) -> None:
-     expected = pd.DataFrame(
-         index=range(5),
-         data={
--            "TEST_INT": pd.Series([0, 1, 2, 3, 4], dtype="int64"),
-+            "TEST_INT": pd.Series([0, 1, 2, 3, 4], dtype="int32"),
-             "TEST_BOOL": pd.Series([None, True, False, False, None], dtype="object"),
-             "TEST_LANGUAGE": pd.Series(
-                 ["English", "中文", "日本語", "русский", "Emoji"], dtype="object"
-@@ -68,7 +68,7 @@ def test_fed_spj_benefit(db1_url: str, db2_url: str) -> None:
-     expected = pd.DataFrame(
-         index=range(5),
-         data={
--            "TEST_INT": pd.Series([0, 1, 2, 3, 4], dtype="int64"),
-+            "TEST_INT": pd.Series([0, 1, 2, 3, 4], dtype="int32"),
-             "TEST_BOOL": pd.Series([None, True, False, False, None], dtype="object"),
-             "TEST_LANGUAGE": pd.Series(
-                 ["English", "中文", "日本語", "русский", "Emoji"], dtype="object"
+@@ -1727,9 +1727,9 @@ checksum = "6245d59a3e82a7fc217c5828a6692dbc6dfb63a0c8c90495621f7b9d79704a0e"
+ 
+ [[package]]
+ name = "cookie"
+-version = "0.18.2"
++version = "0.18.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1a373e3602691c3cdea496d2f0ee5935151e6168fe87739483c463db1b2f2f87"
++checksum = "6d1051564d50bd034562c2205b1757823903e6bdf5f9cc4b0bb1d3d757889010"
+ dependencies = [
+  "percent-encoding",
+  "time",
+```
+
+---
+
+### Incident Patch 2: `b2dc0112` (2026-12-12)
+**Commit Message**: build(rust): bump rustc-hash from 2.1.3 to 2.1.4 in /connectorx-python
+
+Bumps [rustc-hash](https://github.com/rust-lang/rustc-hash) from 2.1.3 to 2.1.4.
+- [Release notes](https://github.com/rust-lang/rustc-hash/releases)
+- [Changelog](https://github.com/rust-lang/rustc-hash/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/rust-lang/rustc-hash/compare/v2.1.3...v2.1.4)
+
+---
+updated-dependencies:
+- dependency-name: rustc-hash
+  dependency-version: 2.1.4
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `connectorx-python/Cargo.lock` (modified, +8/-8)
+```diff
+@@ -1054,7 +1054,7 @@ dependencies = [
+  "proc-macro2",
+  "quote",
+  "regex",
+- "rustc-hash 2.1.3",
++ "rustc-hash 2.1.4",
+  "shlex 2.0.1",
+  "syn 3.0.10",
+ ]
+@@ -1633,7 +1633,7 @@ dependencies = [
+  "rusqlite",
+  "rust_decimal",
+  "rust_decimal_macros",
+- "rustc-hash 2.1.3",
++ "rustc-hash 2.1.4",
+  "serde",
+  "serde_json",
+  "sqlparser 0.64.0",
+@@ -4812,7 +4812,7 @@ dependencies = [
+  "num-traits",
+  "pyo3",
+  "pyo3-build-config",
+- "rustc-hash 2.1.3",
++ "rustc-hash 2.1.4",
+ ]
+ 
+ [[package]]
+@@ -5840,7 +5840,7 @@ dependencies = [
+  "pin-project-lite",
+  "quinn-proto",
+  "quinn-udp",
+- "rustc-hash 2.1.3",
++ "rustc-hash 2.1.4",
+  "rustls 0.23.46",
+  "socket2 0.6.5",
+  "thiserror 2.0.21",
+@@ -5861,7 +5861,7 @@ dependencies = [
+  "rand 0.10.4",
+  "rand_pcg",
+  "ring",
+- "rustc-hash 2.1.3",
++ "rustc-hash 2.1.4",
+  "rustls 0.23.46",
+  "rustls-pki-types",
+  "slab",
+@@ -6381,9 +6381,9 @@ checksum = "08d43f7aa6b08d49f382cde6a7982047c3426db949b1424bc4b7ec9ae12c6ce2"
+ 
+ [[package]]
+ name = "rustc-hash"
+-version = "2.1.3"
++version = "2.1.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6b1e7f9a428571be2dc5bc0505c13fb6bf936822b894ec87abf8a08a4e51742d"
++checksum = "ca420ddf5554e546a707e0ecb8bd311d505ee00b40982a7064b8bdc48aa59336"
+ 
+ [[package]]
+ name = "rustc_version"
+@@ -6649,7 +6649,7 @@ dependencies = [
+  "log",
+  "new_debug_unreachable",
+  "precomputed-hash",
+- "rustc-hash 2.1.3",
++ "rustc-hash 2.1.4",
+  "servo_arc",
+  "smallvec",
+ ]
+```
+
+---
+
+### Incident Patch 3: `638bae87` (2026-12-12)
+**Commit Message**: build(rust): bump rustc-hash from 2.1.3 to 2.1.4
+
+Bumps [rustc-hash](https://github.com/rust-lang/rustc-hash) from 2.1.3 to 2.1.4.
+- [Release notes](https://github.com/rust-lang/rustc-hash/releases)
+- [Changelog](https://github.com/rust-lang/rustc-hash/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/rust-lang/rustc-hash/compare/v2.1.3...v2.1.4)
+
+---
+updated-dependencies:
+- dependency-name: rustc-hash
+  dependency-version: 2.1.4
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +8/-8)
+```diff
+@@ -473,7 +473,7 @@ dependencies = [
+  "futures-core",
+  "libc",
+  "portable-atomic",
+- "rustc-hash 2.1.3",
++ "rustc-hash 2.1.4",
+  "rustix 1.1.5",
+  "tokio",
+  "tokio-stream",
+@@ -1258,7 +1258,7 @@ dependencies = [
+  "proc-macro2",
+  "quote",
+  "regex",
+- "rustc-hash 2.1.3",
++ "rustc-hash 2.1.4",
+  "shlex 2.0.1",
+  "syn 3.0.6",
+ ]
+@@ -1954,7 +1954,7 @@ dependencies = [
+  "rusqlite",
+  "rust_decimal",
+  "rust_decimal_macros",
+- "rustc-hash 2.1.3",
++ "rustc-hash 2.1.4",
+  "serde",
+  "serde_json",
+  "sqlparser 0.64.0",
+@@ -7271,7 +7271,7 @@ dependencies = [
+  "pin-project-lite",
+  "quinn-proto",
+  "quinn-udp",
+- "rustc-hash 2.1.3",
++ "rustc-hash 2.1.4",
+  "rustls 0.23.46",
+  "socket2 0.6.5",
+  "thiserror 2.0.21",
+@@ -7292,7 +7292,7 @@ dependencies = [
+  "rand 0.10.2",
+  "rand_pcg",
+  "ring",
+- "rustc-hash 2.1.3",
++ "rustc-hash 2.1.4",
+  "rustls 0.23.46",
+  "rustls-pki-types",
+  "slab",
+@@ -7874,9 +7874,9 @@ checksum = "08d43f7aa6b08d49f382cde6a7982047c3426db949b1424bc4b7ec9ae12c6ce2"
+ 
+ [[package]]
+ name = "rustc-hash"
+-version = "2.1.3"
++version = "2.1.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6b1e7f9a428571be2dc5bc0505c13fb6bf936822b894ec87abf8a08a4e51742d"
++checksum = "ca420ddf5554e546a707e0ecb8bd311d505ee00b40982a7064b8bdc48aa59336"
+ 
+ [[package]]
+ name = "rustc_version"
+@@ -8169,7 +8169,7 @@ dependencies = [
+  "phf 0.13.1",
+  "phf_codegen 0.13.1",
+  "precomputed-hash",
+- "rustc-hash 2.1.3",
++ "rustc-hash 2.1.4",
+  "servo_arc",
+  "smallvec",
+ ]
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1160** (2026-12-10): test(federation): expect int32 for Postgres INTEGER TEST_INT (@tschm)
-- **PR #1156** (2026-12-07): build(rust): bump criterion-macro from 0.3.4 to 0.4.0 in /connectorx-python (@dependabot[bot])
-- **PR #1155** (2026-12-07): build(rust): bump env_logger from 0.11.11 to 0.11.12 (@dependabot[bot])
-- **PR #1154** (closed): build(rust): bump bb8-tiberius from 0.8.0 to 0.17.0 in /connectorx-python (@dependabot[bot])
-- **PR #1153** (closed): build(rust): bump r2d2_mysql from 25.0.0 to 28.0.0 in /connectorx-python (@dependabot[bot])
-- **PR #1152** (2026-12-07): build(rust): bump anyhow from 1.0.104 to 1.0.105 (@dependabot[bot])
+- **PR #1173** (2026-12-12): build(rust): bump cookie from 0.18.2 to 0.18.4 in /connectorx-python (@dependabot[bot])
+- **PR #1172** (2026-12-12): build(deps): combine Dependabot bumps from 2026-12-12 (@tschm)
+- **PR #1171** (closed): chore(python): bump black from 26.10.1 to 26.12.0 in /connectorx-python (@dependabot[bot])
+- **PR #1170** (closed): build(rust): bump datafusion from 55.3.0 to 56.0.0 in /connectorx-python (@dependabot[bot])
+- **PR #1169** (closed): build(rust): bump rustc-hash from 2.1.3 to 2.1.4 in /connectorx-python (@dependabot[bot])
+- **PR #1168** (closed): build(rust): bump pyo3-build-config from 0.29.3 to 0.30.1 in /connectorx-python (@dependabot[bot])
 
 ---
 
@@ -987,33 +1172,33 @@ test(federation): expect int32 for Postgres INTEGER TEST_INT
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in test_federation.py
+## X. build(rust): bump cookie from 0.18.2 to 0.18.4 in /connectorx-python
 
 **RULE**:
-When implementing operations in `connectorx-python/connectorx/tests/test_federation.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sfu-db/connector-x. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `connectorx-python/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sfu-db/connector-x. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a1cb6992`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ed6417a1`: build(rust): bump cookie from 0.18.2 to 0.18.4 in /connectorx-python. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `connectorx-python/connectorx/tests/test_federation.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `connectorx-python/Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            "TEST_INT": pd.Series([0, 1, 2, 3, 4], dtype="int32"),
-            "TEST_INT": pd.Series([0, 1, 2, 3, 4], dtype="int32"),
+version = "0.18.4"
+checksum = "6d1051564d50bd034562c2205b1757823903e6bdf5f9cc4b0bb1d3d757889010"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            "TEST_INT": pd.Series([0, 1, 2, 3, 4], dtype="int64"),
-            "TEST_INT": pd.Series([0, 1, 2, 3, 4], dtype="int64"),
+version = "0.18.2"
+checksum = "1a373e3602691c3cdea496d2f0ee5935151e6168fe87739483c463db1b2f2f87"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a1cb6992` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ed6417a1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

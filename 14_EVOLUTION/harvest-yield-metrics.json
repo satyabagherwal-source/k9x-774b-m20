@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T04:04:35.871Z",
-  "total_cycles_completed": 17506,
-  "total_learnings_persisted": 17506,
-  "total_rules_promoted": 14927,
+  "last_updated": "2026-12-13T04:17:36.338Z",
+  "total_cycles_completed": 17507,
+  "total_learnings_persisted": 17507,
+  "total_rules_promoted": 14928,
   "history": [
-    {
-      "timestamp": "2026-12-12T08:09:59.423Z",
-      "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
-      "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T08:10:07.351Z",
       "repository": "vespa-engine/vespa",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-13T04:04:35.871Z",
       "repository": "Orange-OpenSource/hurl",
       "learningId": "learn-github-orange-opensource-hurl",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T04:17:36.338Z",
+      "repository": "sfu-db/connector-x",
+      "learningId": "learn-github-sfu-db-connector-x",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

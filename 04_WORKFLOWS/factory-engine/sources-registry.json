@@ -4,8 +4,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-13T03:29:22.039Z",
-    "lastVerified": "2026-12-13T03:29:22.039Z",
+    "lastChecked": "2026-12-13T04:17:32.509Z",
+    "lastVerified": "2026-12-13T04:17:32.509Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T04:04:45.038Z",
-    "lastVerified": "2026-12-13T04:04:45.038Z",
+    "lastChecked": "2026-12-13T04:17:40.370Z",
+    "lastVerified": "2026-12-13T04:17:40.370Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1637,9 +1637,9 @@
   "sigstore-cosign": {
     "name": "cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
-    "lastChecked": "2026-12-12T22:43:04.848Z",
+    "lastChecked": "2026-12-13T04:17:27.547Z",
     "revisionIdentifier": "0958676c",
-    "lastVerified": "2026-12-12T22:43:04.848Z"
+    "lastVerified": "2026-12-13T04:17:27.547Z"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j/langchain4j",
@@ -2506,9 +2506,9 @@
   "asciinema-asciinema": {
     "name": "asciinema",
     "officialUrl": "https://github.com/asciinema/asciinema",
-    "lastChecked": "2026-12-11T19:29:42.911Z",
+    "lastChecked": "2026-12-13T04:17:17.468Z",
     "revisionIdentifier": "563c3a05",
-    "lastVerified": "2026-12-11T19:29:42.911Z"
+    "lastVerified": "2026-12-13T04:17:17.468Z"
   },
   "hf-unsloth-qwen-image-2.1-gguf": {
     "name": "unsloth/Qwen-Image-2.1-GGUF",
@@ -4797,14 +4797,14 @@
     "officialUrl": "https://github.com/sfu-db/connector-x",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T03:23:07.169Z",
-    "lastVerified": "2026-12-12T03:23:07.169Z",
+    "lastChecked": "2026-12-13T04:17:34.249Z",
+    "lastVerified": "2026-12-13T04:17:34.249Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sfu-db-connector-x",
-    "contentHash": "ae0b57164495880e9a46541e7256f9e153a12dffac6f12d8c8afe58ee84f28ec",
+    "contentHash": "2402c5c42f20f797665115226593ace345b26bd6b94951171508974f831d546a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5420,12 +5420,12 @@
     "lastVerified": "2026-12-12T05:25:51.709Z"
   },
   "octodns-octodns": {
-    "name": "octodns/octodns",
+    "name": "octodns",
     "officialUrl": "https://github.com/octodns/octodns",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-12T05:25:58.577Z",
-    "lastVerified": "2026-12-12T05:25:58.577Z",
+    "lastChecked": "2026-12-13T04:17:24.976Z",
+    "lastVerified": "2026-12-13T04:17:24.976Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-octodns-octodns",
@@ -5434,7 +5434,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "e50a3e6a"
   },
   "citusdata-citus": {
     "name": "citusdata/citus",
@@ -9508,5 +9509,19 @@
     "lastChecked": "2026-12-13T04:04:35.042Z",
     "revisionIdentifier": "9a6f238b",
     "lastVerified": "2026-12-13T04:04:35.042Z"
+  },
+  "mitrovicsinisaa-schemaorg-rs": {
+    "name": "schemaorg-rs",
+    "officialUrl": "https://github.com/mitrovicsinisaa/schemaorg-rs",
+    "lastChecked": "2026-12-13T04:17:19.935Z",
+    "revisionIdentifier": "34463033",
+    "lastVerified": "2026-12-13T04:17:19.935Z"
+  },
+  "zoontek-react-native-bootsplash": {
+    "name": "react-native-bootsplash",
+    "officialUrl": "https://github.com/zoontek/react-native-bootsplash",
+    "lastChecked": "2026-12-13T04:17:22.413Z",
+    "revisionIdentifier": "b1edfdf3",
+    "lastVerified": "2026-12-13T04:17:22.413Z"
   }
 }
