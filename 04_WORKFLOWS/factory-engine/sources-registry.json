@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-13T08:10:08.465Z",
+    "lastChecked": "2026-12-13T09:09:58.193Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-13T08:10:08.465Z"
+    "lastVerified": "2026-12-13T09:09:58.193Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T08:55:29.595Z",
-    "lastVerified": "2026-12-13T08:55:29.595Z",
+    "lastChecked": "2026-12-13T09:14:00.398Z",
+    "lastVerified": "2026-12-13T09:14:00.398Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -727,5 +727,67 @@
     "lastChecked": "2026-12-13T08:53:55.824Z",
     "revisionIdentifier": "185688a5",
     "lastVerified": "2026-12-13T08:53:55.824Z"
+  },
+  "sharkdp-bat": {
+    "name": "bat",
+    "officialUrl": "https://github.com/sharkdp/bat",
+    "lastChecked": "2026-12-13T09:09:43.236Z",
+    "revisionIdentifier": "ec4c0d4d",
+    "lastVerified": "2026-12-13T09:09:43.236Z"
+  },
+  "hf-meta-llama-llama-3.1-8b-instruct": {
+    "name": "meta-llama/Llama-3.1-8B-Instruct",
+    "officialUrl": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T09:09:46.037Z",
+    "lastVerified": "2026-12-13T09:09:46.037Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
+    "contentHash": "987c987dff3069e307884aefc9005fb55afa34b93995a29ca64017456f8afd20",
+    "promotedRulesCount": 2,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "nervjs-taro": {
+    "name": "NervJS/taro",
+    "officialUrl": "https://github.com/NervJS/taro",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-13T09:09:52.864Z",
+    "lastVerified": "2026-12-13T09:09:52.864Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nervjs-taro",
+    "contentHash": "ad4dc079d4497d64337a8b3907a08b29158c6a33592f10b0155eee0c6d005f83",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "flux-iac-tofu-controller": {
+    "name": "tofu-controller",
+    "officialUrl": "https://github.com/flux-iac/tofu-controller",
+    "lastChecked": "2026-12-13T09:09:50.685Z",
+    "revisionIdentifier": "2cd1f3fa",
+    "lastVerified": "2026-12-13T09:09:50.685Z"
+  },
+  "mimblewimble-grin": {
+    "name": "grin",
+    "officialUrl": "https://github.com/mimblewimble/grin",
+    "lastChecked": "2026-12-13T09:09:53.203Z",
+    "revisionIdentifier": "dbaff34f",
+    "lastVerified": "2026-12-13T09:09:53.203Z"
+  },
+  "chroma-core-chroma": {
+    "name": "chroma",
+    "officialUrl": "https://github.com/chroma-core/chroma",
+    "lastChecked": "2026-12-13T09:09:55.758Z",
+    "revisionIdentifier": "de23e663",
+    "lastVerified": "2026-12-13T09:09:55.758Z"
   }
 }

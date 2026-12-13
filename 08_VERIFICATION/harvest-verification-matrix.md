@@ -18605,3 +18605,8 @@
 | `CYCLE-20261213-ILL7` | `2026-12-13T08:42:36.619Z` | `moonshotai/Kimi-K3` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13818, Rule 13819` | Yes (`9f9ad8bb...`) |
 | `CYCLE-20261213-YXMQ` | `2026-12-13T08:55:18.722Z` | `mattermost/mattermost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13820, Rule 13821, Rule 13822` | Yes (`1d95e7cd...`) |
 | `CYCLE-20261213-Z2S6` | `2026-12-13T08:55:25.398Z` | `stabilityai/stable-diffusion-xl-base-1.0` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13823, Rule 13824, Rule 13825` | Yes (`b5fc88eb...`) |
+| `CYCLE-20261213-J7KV` | `2026-12-13T09:11:04.735Z` | `NervJS/taro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13826, Rule 13827, Rule 13828` | Yes (`ad4dc079...`) |
+| `CYCLE-20261213-MW78` | `2026-12-13T09:13:56.612Z` | `meta-llama/Llama-3.1-8B-Instruct` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13829, Rule 13830` | Yes (`987c987d...`) |
+| `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T09:14:28.762Z` | `hf-meta-llama-llama-3.1-8b-instruct` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-17DA36BA` [Domain H] | Yes (`e61d11c9...`) |
+| `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T09:15:01.651Z` | `hf-meta-llama-llama-3.1-8b-instruct` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-39CF9C01` [Domain F] | Yes (`a8b01781...`) |
+| `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T09:15:42.802Z` | `nervjs-taro` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-BB41F704` [Domain H] | Yes (`66877d4d...`) |

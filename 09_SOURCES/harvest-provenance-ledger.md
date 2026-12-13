@@ -18638,3 +18638,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-moonshotai-kimi-k3` | `https://huggingface.co/moonshotai/Kimi-K3` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-12-13T08:42:36.623Z |
 | `learn-github-mattermost-mattermost` | `https://github.com/mattermost/mattermost` | `eafd89bc` | Multi-dimensional audit evidence | 2026-12-13T08:55:18.727Z |
 | `learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0` | `https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0` | `hf-stabili` | Multi-dimensional audit evidence | 2026-12-13T08:55:25.403Z |
+| `learn-github-nervjs-taro` | `https://github.com/NervJS/taro` | `398ade4c` | Multi-dimensional audit evidence | 2026-12-13T09:11:04.741Z |
+| `learn-huggingface-meta-llama-llama-3-1-8b-instruct` | `https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-13T09:13:56.616Z |
+| `learn-dom-h-17da36ba` | `project://hf-meta-llama-llama-3.1-8b-instruct` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-llama-llama-3.1-8b-instruct-learnings.md` | 2026-12-13T09:14:28.762Z |
+| `learn-dom-f-39cf9c01` | `project://hf-meta-llama-llama-3.1-8b-instruct` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-llama-llama-3.1-8b-instruct-learnings.md` | 2026-12-13T09:15:01.651Z |
+| `learn-dom-h-bb41f704` | `project://nervjs-taro` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nervjs-taro-learnings.md` | 2026-12-13T09:15:42.802Z |

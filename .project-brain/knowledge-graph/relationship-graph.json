@@ -2,19 +2,19 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-13T08:28:42.653Z",
+  "updated_at": "2026-12-13T09:15:42.797Z",
   "statistics": {
-    "total_nodes": 941,
+    "total_nodes": 944,
     "total_edges": 347,
     "domain_distribution": {
       "D": 489,
       "M": 1,
-      "H": 226,
+      "H": 228,
       "J": 29,
       "K": 80,
       "L": 22,
       "G": 1,
-      "F": 58,
+      "F": 59,
       "B": 11,
       "E": 3,
       "I": 19,
@@ -20986,6 +20986,72 @@
       ],
       "created_at": "2026-12-13T08:28:42.653Z",
       "updated_at": "2026-12-13T08:28:42.653Z"
+    },
+    "DOM-H-17DA36BA": {
+      "id": "DOM-H-17DA36BA",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "RoPE Scaling Degradation Beyond 8K Context (BUG-LLAMA31-ROPE-01)",
+      "summary": "The runtime parser fell back to standard `linear` RoPE scaling when encountering unrecognized `rope_type: \"llama3\"`. The uniform down-scalin -> Architectural config fields (`rope_type`) that dictate numerical kernel transformations must use strict schema validation. If an unknown sca",
+      "confidence": 0.9,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-meta-llama-llama-3.1-8b-instruct/hf-meta-llama-llama-3.1-8b-instruct-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T09:14:00.565Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-meta-llama-llama-3.1-8b-instruct)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-13T09:14:28.757Z",
+      "updated_at": "2026-12-13T09:14:28.757Z"
+    },
+    "DOM-F-39CF9C01": {
+      "id": "DOM-F-39CF9C01",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Infinite Generation via Missing EOT in Tokenizer Config (BUG-LLAMA31-EOT-02)",
+      "summary": "Desynchronization between base pretraining stop semantics and instruction-tuning stop semantics. Base models use `<|end_of_text|>` as the do -> When instruction fine-tuning introduces new sequence-control primitives, the model configuration must define `eos_token_id` as a set of stop",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-meta-llama-llama-3.1-8b-instruct/hf-meta-llama-llama-3.1-8b-instruct-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T09:14:00.565Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-meta-llama-llama-3.1-8b-instruct)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2026-12-13T09:15:01.646Z",
+      "updated_at": "2026-12-13T09:15:01.646Z"
+    },
+    "DOM-H-BB41F704": {
+      "id": "DOM-H-BB41F704",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "H5 ArrayBufferToBase64 Silent Failure via Uninstantiated TypedArray (BUG-TARO-19749)",
+      "summary": "The previous implementation was:\n  ```typescript\n  export function arrayBufferToBase64 (arrayBuffer: ArrayBuffer) {\n    return fromByteArray -> Never cast across runtime types using TypeScript assertions (`as Type`) when the consumer library relies on prototype properties or array in",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://nervjs-taro/nervjs-taro-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T09:15:03.303Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nervjs-taro)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-13T09:15:42.797Z",
+      "updated_at": "2026-12-13T09:15:42.797Z"
     }
   },
   "edges": [

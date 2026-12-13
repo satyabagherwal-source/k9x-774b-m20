@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T08:55:25.409Z",
-  "total_cycles_completed": 17543,
-  "total_learnings_persisted": 17543,
-  "total_rules_promoted": 14967,
+  "last_updated": "2026-12-13T09:13:56.622Z",
+  "total_cycles_completed": 17545,
+  "total_learnings_persisted": 17545,
+  "total_rules_promoted": 14972,
   "history": [
-    {
-      "timestamp": "2026-12-12T10:45:19.879Z",
-      "repository": "tickernelz/opencode-mem",
-      "learningId": "learn-github-tickernelz-opencode-mem",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T10:56:48.714Z",
-      "repository": "unsloth/embeddinggemma-2-GGUF",
-      "learningId": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T10:56:56.118Z",
       "repository": "joreilly/PeopleInSpace",
@@ -1403,6 +1389,20 @@
       "repository": "stabilityai/stable-diffusion-xl-base-1.0",
       "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T09:11:04.747Z",
+      "repository": "NervJS/taro",
+      "learningId": "learn-github-nervjs-taro",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T09:13:56.622Z",
+      "repository": "meta-llama/Llama-3.1-8B-Instruct",
+      "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T08:55:34.248Z",
+  "last_updated": "2026-12-13T09:15:02.426Z",
   "directives": [
     {
       "id": "CD-001",
@@ -142655,6 +142655,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-2C0310-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-J7U3",
+      "directive_title": "Zero-Copy Binary Buffer Normalization Invariant",
+      "source_repo": "NervJS/taro",
+      "source_commit": "398ade4c",
+      "staged_file": "11_INBOX/candidate-directives/CD-J7U3-zero-copy-binary-buffer-normalization-invariant.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-13",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-J7U4",
+      "directive_title": "AST Parenthesized Expression Unwrapping Invariant",
+      "source_repo": "NervJS/taro",
+      "source_commit": "398ade4c",
+      "staged_file": "11_INBOX/candidate-directives/CD-J7U4-ast-parenthesized-expression-unwrapping-invariant.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-13",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-OAQJ",
+      "directive_title": "Dual-Boundary Frequency Partitioning for Extended-Context Rotary Embeddings",
+      "source_repo": "hf-meta-llama-llama-3.1-8b-instruct-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-OAQJ-dual-boundary-frequency-partitioning-for-extended-context-rotary-embeddings.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-OAQK",
+      "directive_title": "Multi-Sentinel Token Stream Termination Invariant",
+      "source_repo": "hf-meta-llama-llama-3.1-8b-instruct-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-OAQK-multi-sentinel-token-stream-termination-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "H"
     }
   ]
 }

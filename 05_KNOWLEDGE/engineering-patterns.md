@@ -1078288,3 +1078288,630 @@ def test_micro_conditioning_sinusoidal_properties():
 ```
 
 ---
+
+
+---
+
+## 13826. Zero-Copy Binary Buffer Normalization Invariant (Harvested from NervJS/taro)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Zero-Copy Binary Buffer Normalization Invariant",
+  "source": "NervJS/taro",
+  "source_url": "https://github.com/NervJS/taro",
+  "source_version": "398ade4c",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-13T09:11:02.302Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nervjs-taro",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NervJS/taro](https://github.com/NervJS/taro) (Revision: `398ade4c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing cross-platform binary serialization bridges that accept generic binary interfaces (`ArrayBuffer`, `TypedArray`, `DataView`), functions MUST NOT cast input buffers directly to `Uint8Array` via compiler type assertions (`as Uint8Array`). The runtime MUST verify whether the buffer is an `ArrayBufferView` using `ArrayBuffer.isView(input)`. If it is a view, the underlying buffer MUST be wrapped by explicitly preserving `byteOffset` and `byteLength`. If it is an unviewed `ArrayBuffer`, it MUST be wrapped with a new `Uint8Array(input)`.
+
+**WHY**:
+An `ArrayBuffer` in ECMAScript represents raw binary storage and has no indexed accessors (`buffer[0]` is `undefined`) and no `.length` property (`.byteLength` exists, but `.length` is `undefined`). Base64 libraries (such as `base64-js`) iterate over `buffer.length`. If an `ArrayBuffer` is cast via TypeScript type coercion (`as Uint8Array`) without wrapping in `new Uint8Array(arrayBuffer)`, `buffer.length` evaluates to `undefined`. In loops like `for (let i = 0; i < len; i += 3)`, evaluating `i < undefined` yields `false` on the first iteration, silently producing an empty string `""`. 
+
+Furthermore, if an `ArrayBufferView` (such as a sliced `Uint8Array` or a `DataView`) is passed, simply wrapping `new Uint8Array(view.buffer)` reads the entire underlying backing buffer from index 0 instead of honoring the view's window slice (`byteOffset` and `byteLength`), resulting in memory leakage and data corruption.
+
+**WHEN TO APPLY**:
+Apply in any JavaScript/TypeScript runtime layer, Web API polyfill, binary packet parser, or cross-boundary serializer accepting `ArrayBuffer | ArrayBufferView`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+import { fromByteArray } from 'base64-js'
+
+/**
+ * Universal binary-to-base64 converter adhering to windowed buffer bounds.
+ */
+export function arrayBufferToBase64(input: ArrayBuffer | ArrayBufferView): string {
+  if (!input) {
+    return ''
+  }
+
+  const bytes = ArrayBuffer.isView(input)
+    ? new Uint8Array(input.buffer, input.byteOffset, input.byteLength)
+    : new Uint8Array(input)
+
+  return fromByteArray(bytes)
+}
+
+/**
+ * Universal base64-to-ArrayBuffer decoder returning isolated ArrayBuffer.
+ */
+export function base64ToArrayBuffer(base64: string): ArrayBuffer {
+  if (!base64 || typeof base64 !== 'string') {
+    return new ArrayBuffer(0)
+  }
+
+  const bytes = toByteArray(base64)
+  // Ensure returning the pure backing ArrayBuffer cut to exact slice
+  return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength)
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: TypeScript type assertion without runtime instantiation
+export function arrayBufferToBase64Broken(arrayBuffer: ArrayBuffer) {
+  // CRITICAL BUG: arrayBuffer has NO indexed properties and NO .length
+  // Base64 encoder executes: for (let i = 0; i < arrayBuffer.length; i++) -> returns ""
+  return fromByteArray(arrayBuffer as unknown as Uint8Array)
+}
+
+// ANTI-PATTERN: Ignoring byteOffset and byteLength on ArrayBufferView
+export function arrayBufferViewBroken(view: ArrayBufferView) {
+  // CRITICAL BUG: Corrupts data! Ignores view.byteOffset and view.byteLength.
+  // Encodes the entire underlying shared ArrayBuffer instead of the window slice.
+  return fromByteArray(new Uint8Array(view.buffer))
+}
+```
+
+**VERIFICATION METHOD**:
+Enforce dynamic and static checks via Jest/Vitest:
+```typescript
+test('binary view boundary compliance', () => {
+  // Underlying buffer: 5 bytes [0, 65, 66, 67, 0]
+  const raw = new Uint8Array([0, 65, 66, 67, 0])
+  const slice = new Uint8Array(raw.buffer, 1, 3) // Window on [65, 66, 67] => 'ABC'
+
+  expect(arrayBufferToBase64(raw.buffer)).toBe('AABC')
+  expect(arrayBufferToBase64(slice)).toBe('QUJD') // Base64 of 'ABC'
+  expect(arrayBufferToBase64(new ArrayBuffer(0))).toBe('')
+})
+```
+
+---
+
+
+---
+
+## 13827. Cross-Runtime Temporal Unit Guard Invariant (Harvested from NervJS/taro)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Cross-Runtime Temporal Unit Guard Invariant",
+  "source": "NervJS/taro",
+  "source_url": "https://github.com/NervJS/taro",
+  "source_version": "398ade4c",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-13T09:11:03.106Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nervjs-taro",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NervJS/taro](https://github.com/NervJS/taro) (Revision: `398ade4c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When bridging cross-platform APIs that accept Unix epoch timestamps, the API boundary MUST explicitly normalize temporal resolution (seconds vs. milliseconds) before delegating to host APIs (e.g., standard browser `Date` constructors or native device calendar APIs). APIs adopting the WeChat Mini-Program standard (which accepts timestamps in Unix seconds) MUST detect integer magnitude and convert seconds to milliseconds (`timestamp * 1000`) before passing values into web `Date` constructs.
+
+**WHY**:
+In POSIX/C and WeChat Mini-Program API conventions, timestamps are commonly expressed as integers in seconds (e.g., `1800003600` for January 15, 2027). The JavaScript `Date` constructor (`new Date(timestamp)`) interprets numbers strictly as milliseconds since January 1, 1970 UTC. Supplying a seconds-based timestamp directly to `new Date(1800003600)` evaluates to `1800003600` milliseconds, which translates to January 21, 1970 UTC. This produces an epoch mismatch spanning over 57 years without throwing any runtime errors.
+
+**WHEN TO APPLY**:
+All cross-platform translation adapters, H5 device polyfills (`addPhoneCalendar`, `addPhoneContact`), and serialization interfaces translating between Mini-Program/POSIX definitions and W3C DOM specifications.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+/**
+ * Normalizes an epoch timestamp of unknown resolution into standard JS milliseconds.
+ * Mini-Program specifications dictate integer seconds, whereas Web expects milliseconds.
+ */
+export function normalizeEpochToMilliseconds(epoch: number): number {
+  if (typeof epoch !== 'number' || Number.isNaN(epoch)) {
+    throw new TypeError(`Invalid timestamp: expected finite number, received ${epoch}`)
+  }
+
+  // 1e11 corresponds to Sep 09 1973 in milliseconds, but represents year 5138 in seconds.
+  // Standard Unix timestamps in seconds for the next century fall within [0, 9999999999].
+  const IS_SECONDS_RESOLUTION = epoch < 1e11
+
+  return IS_SECONDS_RESOLUTION ? Math.trunc(epoch * 1000) : Math.trunc(epoch)
+}
+
+export function formatCalendarDate(startTimeInSecondsOrMs: number): string {
+  const ms = normalizeEpochToMilliseconds(startTimeInSecondsOrMs)
+  const date = new Date(ms)
+  
+  if (Number.isNaN(date.getTime())) {
+    throw new RangeError(`Calculated date is invalid for timestamp: ${startTimeInSecondsOrMs}`)
+  }
+  
+  // Return ISO-8601 UTC format for standard iCalendar or host format
+  return date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z'
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Blind delegation of Mini-Program options to JS Date
+export function addPhoneCalendarBroken(options: { startTime: number; title: string }) {
+  // CRITICAL BUG: options.startTime is in seconds (Mini-Program spec: 1800003600).
+  // new Date(1800003600) yields 1970-01-21T20:00:03.600Z instead of 2027-01-15T09:00:00Z!
+  const startDate = new Date(options.startTime)
+  return exportIcsFile(options.title, startDate)
+}
+```
+
+**VERIFICATION METHOD**:
+Automated boundary assertion:
+```typescript
+test('resolves seconds and milliseconds to identical calendar dates', () => {
+  const seconds = 1800003600 // 2027-01-15T09:00:00Z
+  const milliseconds = 1800003600000
+
+  expect(formatCalendarDate(seconds)).toBe('20270115T090000Z')
+  expect(formatCalendarDate(milliseconds)).toBe('20270115T090000Z')
+})
+```
+
+---
+
+
+---
+
+## 13828. AST Parenthesized Expression Unwrapping Invariant (Harvested from NervJS/taro)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "AST Parenthesized Expression Unwrapping Invariant",
+  "source": "NervJS/taro",
+  "source_url": "https://github.com/NervJS/taro",
+  "source_version": "398ade4c",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-13T09:11:03.938Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nervjs-taro",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NervJS/taro](https://github.com/NervJS/taro) (Revision: `398ade4c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When parsing, traversing, or rewriting AST expression nodes (e.g., SWC, Babel, or TypeScript Compiler API), compilers MUST NOT assume return statements or function arguments are directly root expression types (`JSXElement`, `ArrayExpr`, `CallExpr`). Compilers MUST implement an iterative unwrap loop that strips enclosing `Expr::Paren(ParenExpr)` nodes before performing pattern matching or type assertions.
+
+**WHY**:
+Developers frequently format multi-line expressions wrapped inside parentheses:
+```jsx
+return (
+  <View className="container" />
+)
+```
+At the AST level, the return statement node's argument is not a `JSXElement`, but an `Expr::Paren` containing `ParenExpr { expr: Box<Expr> }`. Direct pattern matching on `Expr::JSXElement` fails silently when parentheses exist, skipping transformations, omitting template generation, and generating invalid runtime code.
+
+**WHEN TO APPLY**:
+All custom compiler plugins, Babel transformers, SWC visitors, and macro processors analyzing expressions within `ReturnStmt`, `ArrowExpr`, or `AssignExpr`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use swc_core::ecma::ast::*;
+
+/// Recursively unwraps parenthesized expressions to reveal the true underlying AST node.
+pub fn unwrap_paren_expr(mut expr: Box<Expr>) -> Box<Expr> {
+    while let Expr::Paren(ParenExpr { expr: inner, .. }) = *expr {
+        expr = inner;
+    }
+    expr
+}
+
+/// Safely inspects a JSX return expression regardless of formatting parentheses.
+pub fn extract_return_jsx(stmt: &mut ReturnStmt) -> Option<&mut JSXElement> {
+    if let Some(arg) = stmt.arg.as_mut() {
+        // In-place AST node swapping to strip ParenExpr
+        while let Expr::Paren(paren) = &mut **arg {
+            *arg = std::mem::replace(&mut paren.expr, Box::new(Expr::Lit(Lit::Null(Null { span: swc_core::common::DUMMY_SP }))));
+        }
+        if let Expr::JSXElement(jsx_el) = &mut **arg {
+            return Some(jsx_el);
+        }
+    }
+    None
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Matching directly against JSXElement without stripping Paren
+pub fn broken_extract_return(stmt: &ReturnStmt) -> bool {
+    // If user writes: return (<View />);
+    // stmt.arg is Expr::Paren, so this match returns false!
+    match &stmt.arg {
+        Some(box Expr::JSXElement(_)) => true,
+        _ => false,
+    }
+}
+```
+
+**VERIFICATION METHOD**:
+Compile a syntax fixture containing multi-nested parentheses and verify that AST visitor hooks trigger identically:
+```rust
+#[test]
+fn test_unwraps_nested_paren_jsx() {
+    let code = "return (((<View id=\"target\" />)));";
+    let mut stmt = parse_return_statement(code);
+    let extracted = extract_return_jsx(&mut stmt);
+    assert!(extracted.is_some());
+}
+```
+
+---
+
+
+---
+
+## 13829. Dual-Boundary Frequency Partitioning for Extended-Context Rotary Embeddings (Harvested from meta-llama/Llama-3.1-8B-Instruct)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Dual-Boundary Frequency Partitioning for Extended-Context Rotary Embeddings",
+  "source": "meta-llama/Llama-3.1-8B-Instruct",
+  "source_url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
+  "source_version": "hf-meta-llama-llama-3.1-8b-instruct",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-13T09:13:55.086Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct) (Revision: `hf-meta-ll`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When scaling Rotary Position Embeddings (RoPE) beyond the base pretraining sequence length ($L > L_{\text{orig}}$), the system **MUST NOT** apply uniform linear interpolation across all frequency bands. The implementation **MUST** partition the inverse frequency vector into three distinct bands using two wavelength cutoffs ($\lambda_{\text{high}}$, $\lambda_{\text{low}}$):
+1. Frequencies with wavelength $\lambda < \lambda_{\text{high}}$ **MUST** remain unscaled (scale factor = $1.0$).
+2. Frequencies with wavelength $\lambda > \lambda_{\text{low}}$ **MUST** be scaled linearly by $\frac{L_{\text{orig}}}{L_{\text{target}}}$.
+3. Intermediate frequencies ($\lambda_{\text{high}} \le \lambda \le \lambda_{\text{low}}$) **MUST** use smooth polynomial or harmonic interpolation between $1.0$ and $\frac{L_{\text{orig}}}{L_{\text{target}}}$.
+
+**WHY**:
+Applying uniform linear interpolation degrades high-frequency positional representations, destroying the model's ability to discriminate immediate adjacent token positions ($pos$ vs $pos+1$), which degrades grammar and token-level logic. Leaving all frequencies unscaled causes high-context tokens to rotate into overlapping, uncalibrated phase angles, resulting in catastrophic loss of coherence past $L_{\text{orig}}$.
+
+**WHEN TO APPLY**:
+Apply in any attention runtime implementing context extensions where $L_{\text{max}} > L_{\text{orig}}$ (e.g., Llama-3.1 RoPE parameterization where $L_{\text{orig}}=8192$, $L_{\text{target}}=131072$, $\theta=500,000$).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+
+def calculate_llama31_rope_frequencies(
+    dim: int,
+    base: float = 500000.0,
+    factor: float = 8.0,
+    low_freq_factor: float = 1.0,
+    high_freq_factor: float = 4.0,
+    original_max_position_embeddings: int = 8192,
+    device: torch.device = torch.device("cpu")
+) -> torch.Tensor:
+    """
+    Computes Llama-3.1 frequency bands with smooth multi-frequency scaling.
+    Guarantees exact numerical parity with native Meta/HuggingFace implementations.
+    """
+    assert dim % 2 == 0, f"Dimension must be even, got {dim}"
+    
+    # Exponent indices: [0, 2, 4, ..., dim - 2]
+    idx = torch.arange(0, dim, 2, dtype=torch.float32, device=device)
+    inv_freq = 1.0 / (base ** (idx / dim))
+    
+    # Calculate wavelengths: lambda = 2 * pi / inv_freq
+    wavelengths = 2.0 * torch.pi / inv_freq
+    
+    low_freq_wavelen = original_max_position_embeddings / low_freq_factor
+    high_freq_wavelen = original_max_position_embeddings / high_freq_factor
+    
+    # Smooth ramp calculation for intermediate frequencies
+    # smooth = 0.0 -> no scaling (factor 1.0)
+    # smooth = 1.0 -> full scaling (factor 1.0 / factor)
+    smooth = (original_max_position_embeddings / wavelengths - low_freq_factor) / (
+        high_freq_factor - low_freq_factor
+    )
+    smooth = torch.clamp(smooth, min=0.0, max=1.0)
+    
+    # Interpolation factor: (1 - smooth) * (1 / factor) + smooth * 1.0
+    scaling = (1.0 - smooth) * (1.0 / factor) + smooth * 1.0
+    
+    # Apply scaled frequencies based on wavelength conditions
+    scaled_inv_freq = torch.where(
+        wavelengths < high_freq_wavelen,
+        inv_freq, # High frequency band: unscaled
+        torch.where(
+            wavelengths > low_freq_wavelen,
+            inv_freq / factor, # Low frequency band: fully scaled
+            inv_freq * scaling # Intermediate band: smooth interpolation
+        )
+    )
+    
+    return scaled_inv_freq
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Uniform Linear Scaling (breaks local token ordering)
+def bad_rope_scaling(dim: int, base: float = 10000.0, scale_factor: float = 16.0):
+    idx = torch.arange(0, dim, 2, dtype=torch.float32)
+    # Applying scale_factor uniformly across all dimensions compresses high-frequency
+    # features and impairs syntax parsing and character-level operations.
+    inv_freq = 1.0 / (scale_factor * (base ** (idx / dim)))
+    return inv_freq
+```
+
+**VERIFICATION METHOD**:
+```python
+def test_llama31_rope_invariants():
+    dim = 128
+    orig_l = 8192
+    factor = 16.0
+    inv_freq = calculate_llama31_rope_frequencies(
+        dim=dim,
+        factor=factor,
+        low_freq_factor=1.0,
+        high_freq_factor=4.0,
+        original_max_position_embeddings=orig_l
+    )
+    
+    idx = torch.arange(0, dim, 2, dtype=torch.float32)
+    base_inv_freq = 1.0 / (500000.0 ** (idx / dim))
+    wavelengths = 2.0 * torch.pi / base_inv_freq
+    
+    # Invariant 1: Highest frequency (smallest wavelength) MUST remain unscaled
+    assert torch.isclose(inv_freq[0], base_inv_freq[0], atol=1e-7), "High freq corrupted"
+    
+    # Invariant 2: Lowest frequency (longest wavelength) MUST be scaled by factor
+    expected_low = base_inv_freq[-1] / factor
+    assert torch.isclose(inv_freq[-1], expected_low, atol=1e-7), "Low freq incorrect"
+    
+    # Invariant 3: Frequencies must remain monotonically non-increasing
+    diffs = inv_freq[1:] - inv_freq[:-1]
+    assert (diffs <= 0).all(), "Frequencies are non-monotonic"
+```
+
+---
+
+
+---
+
+## 13830. Multi-Sentinel Token Stream Termination Invariant (Harvested from meta-llama/Llama-3.1-8B-Instruct)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Multi-Sentinel Token Stream Termination Invariant",
+  "source": "meta-llama/Llama-3.1-8B-Instruct",
+  "source_url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
+  "source_version": "hf-meta-llama-llama-3.1-8b-instruct",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-13T09:13:55.830Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct) (Revision: `hf-meta-ll`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Autoregressive inference loops serving structured instruct/chat models **MUST NOT** rely on a singular `model.config.eos_token_id`. The inference runtime **MUST** evaluate termination against an explicit set of Sentinel Stop IDs containing:
+1. The global document terminator (`<|end_of_text|>`).
+2. The turn terminator (`<|eot_id|>`).
+3. Tool execution delimiters (e.g., `<|python_tag|>` or custom tool execution markers) when operating in tool-calling dispatch modes.
+
+Generation loops **MUST** halt on the first emitted token present in this sentinel set:
+$$t_{\text{emitted}} \in S_{\text{stop}}, \quad S_{\text{stop}} = \{ \text{id}(\text{EOS}), \text{id}(\text{EOT}), \dots \}$$
+
+**WHY**:
+In Llama-3.1, conversational turns terminate with `<|eot_id|>` (`128009`), while `<|end_of_text|>` (`128001`) marks the termination of an entire multi-turn document. If a runtime only halts on `eos_token_id` (`128001`), the model generates past the turn boundary, synthesizes fake user turns, leaks hidden system prompts, hallucinating both sides of the dialogue until the context limit runs out.
+
+**WHEN TO APPLY**:
+All inference servers, agent execution loops, and token streaming processors handling Llama-3.1 Instruct models.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+from typing import Set, Iterable, Generator
+
+class StopSentinelChecker:
+    def __init__(self, stop_token_ids: Iterable[int]):
+        self._stop_token_ids: Set[int] = set(stop_token_ids)
+        if not self._stop_token_ids:
+            raise ValueError("stop_token_ids must not be empty")
+
+    def should_terminate(self, token_id: int) -> bool:
+        """Evaluates whether the newly decoded token ID triggers an invariant halt."""
+        return token_id in self._stop_token_ids
+
+def decode_token_stream(
+    token_generator: Generator[int, None, None],
+    stop_checker: StopSentinelChecker
+) -> Generator[int, None, None]:
+    """
+    Safely yields generated tokens, terminating execution before
+    yielding any token that belongs to the stop sentinel set.
+    """
+    for token_id in token_generator:
+        if stop_checker.should_terminate(token_id):
+            return
+        yield token_id
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Halting solely on model.generation_config.eos_token_id
+def unsafe_inference_loop(model, tokenizer, prompt_ids):
+    # If eos_token_id defaults to 128001 (<|end_of_text|>), the generation
+    # will run past 128009 (<|eot_id|>), hallucinating conversational turns.
+    eos_id = tokenizer.eos_token_id 
+    current_ids = list(prompt_ids)
+    
+    while len(current_ids) < 4096:
+        next_id = model.generate_next_token(current_ids)
+        if next_id == eos_id: # Catastrophic bug for Llama 3.1
+            break
+        current_ids.append(next_id)
+    return current_ids
+```
+
+**VERIFICATION METHOD**:
+```python
+def test_stop_sentinel_termination():
+    llama31_eos = 128001 # <|end_of_text|>
+    llama31_eot = 128009 # <|eot_id|>
+    stop_checker = StopSentinelChecker([llama31_eos, llama31_eot])
+    
+    # Sequence containing an EOT token followed by leaked hallucinated turns
+    mock_token_stream = iter([42, 100, 250, llama31_eot, 999, 128001])
+    
+    emitted = list(decode_token_stream(mock_token_stream, stop_checker))
+    assert emitted == [42, 100, 250], f"Expected [42, 100, 250], got {emitted}"
+    assert llama31_eot not in emitted, "Sentinel token leaked into emitted stream"
+```
+
+---

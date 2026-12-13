@@ -295,8 +295,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
     "sourceVersion": "hf-meta-llama-llama-3.1-8b-instruct",
     "license": "Open-Source",
-    "contentHash": "ae2b62f9b98231b2897ef7bf5fb48300d2fb9a3be221645fed649fddcf402f80",
-    "lastHarvestedAt": "2026-12-11T15:03:08.712Z",
+    "contentHash": "987c987dff3069e307884aefc9005fb55afa34b93995a29ca64017456f8afd20",
+    "lastHarvestedAt": "2026-12-13T09:13:56.616Z",
     "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct"
   },
   "hf-xingchen-agi-teleocr": {
@@ -2393,10 +2393,10 @@
     "repository": "NervJS/taro",
     "platform": "github",
     "sourceUrl": "https://github.com/NervJS/taro",
-    "sourceVersion": "d542d46a",
+    "sourceVersion": "398ade4c",
     "license": "NOASSERTION",
-    "contentHash": "96070884e19ea91a2cfbe9af5effa90d5c78dc1f90d8a1ec2a079dc0748d0744",
-    "lastHarvestedAt": "2026-12-11T15:03:15.967Z",
+    "contentHash": "ad4dc079d4497d64337a8b3907a08b29158c6a33592f10b0155eee0c6d005f83",
+    "lastHarvestedAt": "2026-12-13T09:11:04.741Z",
     "learningId": "learn-github-nervjs-taro"
   },
   "kubeedge-kubeedge": {

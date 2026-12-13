@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T08:55:34.525Z",
-  "total_records": 3991,
+  "last_updated": "2026-12-13T09:15:42.778Z",
+  "total_records": 3996,
   "domains": {
     "A": {
       "total": 40,
@@ -1477,7 +1477,7 @@
       ]
     },
     "F": {
-      "total": 180,
+      "total": 181,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1658,7 +1658,8 @@
         "DOM-F-42E37CE8",
         "domain_intelligence-design-intelligence-francisring-prism-core-invariants",
         "domain_intelligence-design-intelligence-hf-francisring-prism-learnings-core-invariants",
-        "DOM-F-6A929595"
+        "DOM-F-6A929595",
+        "DOM-F-39CF9C01"
       ]
     },
     "G": {
@@ -2289,7 +2290,7 @@
       ]
     },
     "H": {
-      "total": 1035,
+      "total": 1039,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3325,7 +3326,11 @@
         "domain_intelligence-technical-construction-intelligence-deepseek-ai-deepseek-r1-core-invariants",
         "domain_intelligence-technical-construction-intelligence-hf-deepseek-ai-deepseek-r1-learnings-core-in",
         "DOM-H-7956F183",
-        "DOM-H-FBC57BF8"
+        "DOM-H-FBC57BF8",
+        "domain_intelligence-technical-construction-intelligence-meta-llama-llama-3-1-8b-instruct-core-invari",
+        "DOM-H-17DA36BA",
+        "domain_intelligence-technical-construction-intelligence-hf-meta-llama-llama-3-1-8b-instruct-learning",
+        "DOM-H-BB41F704"
       ]
     },
     "I": {
@@ -11822,8 +11827,8 @@
       "title": "Technical Construction Intelligence: NervJS/taro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nervjs-taro-technical-construction-intelligence-nervjs-taro-core-invariants.md",
       "repository": "NervJS/taro",
-      "content_hash": "f445a437fe051c625c51d75cb55989e0569887da7ef21da9b46c8d6b2b73f351",
-      "created_at": "2026-12-11T15:03:16.656Z"
+      "content_hash": "1c3a41615016c1b6c9b64228c227e5de8a2ec6d707c81f2984b35d51cf9cb4ba",
+      "created_at": "2026-12-13T09:11:05.896Z"
     },
     "domain_intelligence-architecture-intelligence-rook-rook-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rook-rook-core-invariants",
@@ -70505,6 +70510,126 @@
       "repository": "mattermost-mattermost-learnings",
       "content_hash": "da8c673ca8d3e713c6182c752d47583ab5b43211d328172212b431116639b26f",
       "created_at": "2026-12-13T08:55:32.803Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-meta-llama-llama-3-1-8b-instruct-core-invari": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-meta-llama-llama-3-1-8b-instruct-core-invari",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: meta-llama/Llama-3.1-8B-Instruct Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-meta-llama-llama-3-1-8b-instruct-technical-construction-intelligence-meta-lla.md",
+      "repository": "meta-llama/Llama-3.1-8B-Instruct",
+      "content_hash": "95dde82468cbc65f501d7bc8c8494d5e3fed24cf45b52d2a1b7fbfde0f1589e3",
+      "created_at": "2026-12-13T09:13:57.161Z"
+    },
+    "DOM-H-17DA36BA": {
+      "record_id": "DOM-H-17DA36BA",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "RoPE Scaling Degradation Beyond 8K Context (BUG-LLAMA31-ROPE-01)",
+      "content": "Architectural config fields (`rope_type`) that dictate numerical kernel transformations must use strict schema validation. If an unknown scaling strategy is supplied, the runtime must fail fast instead of falling back to default strategies.",
+      "content_hash": "e61d11c9173a63bef8dea88bce0bef1f2f4ce7d25ddd4abe36ce26995c677f7f",
+      "summary": "The runtime parser fell back to standard `linear` RoPE scaling when encountering unrecognized `rope_type: \"llama3\"`. The uniform down-scalin -> Architectural config fields (`rope_type`) that dictate numerical kernel transformations must use strict schema validation. If an unknown sca",
+      "provenance": {
+        "source_uri": "project://hf-meta-llama-llama-3.1-8b-instruct/hf-meta-llama-llama-3.1-8b-instruct-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T09:14:00.565Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-meta-llama-llama-3.1-8b-instruct)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "PR fixing `rope_scaling` factor handling for the custom `\"llama3\"` type; model config defines:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.9,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-13T09:14:28.714Z"
+    },
+    "DOM-F-39CF9C01": {
+      "record_id": "DOM-F-39CF9C01",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "Infinite Generation via Missing EOT in Tokenizer Config (BUG-LLAMA31-EOT-02)",
+      "content": "When instruction fine-tuning introduces new sequence-control primitives, the model configuration must define `eos_token_id` as a set of stop tokens rather than a scalar identifier.",
+      "content_hash": "a8b0178129adb0397fe27e92907da7434d662c543c5062e5747ee9a0e23d7f94",
+      "summary": "Desynchronization between base pretraining stop semantics and instruction-tuning stop semantics. Base models use `<|end_of_text|>` as the do -> When instruction fine-tuning introduces new sequence-control primitives, the model configuration must define `eos_token_id` as a set of stop",
+      "provenance": {
+        "source_uri": "project://hf-meta-llama-llama-3.1-8b-instruct/hf-meta-llama-llama-3.1-8b-instruct-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T09:14:00.565Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-meta-llama-llama-3.1-8b-instruct)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`generation_config.json` originally mapped `eos_token_id: 128001` (`<|end_of_text|>`). In instruct mode, the model rarely outputs `128001` during intermediate dialogue turns, generating `128009` (`<|eot_id|>`) instead."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-13T09:15:01.607Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-meta-llama-llama-3-1-8b-instruct-learning": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-meta-llama-llama-3-1-8b-instruct-learning",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-meta-llama-llama-3.1-8b-instruct-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-meta-llama-llama-3-1-8b-instruct-learnings-technical-construction-intelligenc.md",
+      "repository": "hf-meta-llama-llama-3.1-8b-instruct-learnings",
+      "content_hash": "2e2f5a5e203553db0e30f6d0826b22006cbc65c687456692f0fa1ea14be565f3",
+      "created_at": "2026-12-13T09:15:02.737Z"
+    },
+    "DOM-H-BB41F704": {
+      "record_id": "DOM-H-BB41F704",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "H5 ArrayBufferToBase64 Silent Failure via Uninstantiated TypedArray (BUG-TARO-19749)",
+      "content": "Never cast across runtime types using TypeScript assertions (`as Type`) when the consumer library relies on prototype properties or array indices specific to the subclass. Wrap runtime instances explicitly using their concrete constructor (`new Uint8Array(...)`).",
+      "content_hash": "66877d4d8a86acb81321c18d13401c46d118c1095271e6163e5e8d53eb8ef034",
+      "summary": "The previous implementation was:\n  ```typescript\n  export function arrayBufferToBase64 (arrayBuffer: ArrayBuffer) {\n    return fromByteArray -> Never cast across runtime types using TypeScript assertions (`as Type`) when the consumer library relies on prototype properties or array in",
+      "provenance": {
+        "source_uri": "project://nervjs-taro/nervjs-taro-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T09:15:03.303Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nervjs-taro)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "- Issue: #19749"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-13T09:15:42.748Z"
     }
   }
 }
