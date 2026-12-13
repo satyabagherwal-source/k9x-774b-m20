@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T01:13:39.711Z",
+  "last_updated": "2026-12-13T01:26:34.842Z",
   "total_verified_learnings": 9306,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34881,
+  "total_items": 34882,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a40cfeb13e46f4f7c91e82fcc37d0afa70ae0d1b43631acf5b3c0a52bb8b3df",
+      "content_hash": "3563f29f2067dd6adc5bbc8fbd4805ea1f59d7287100c70b6b24a0c3e5b2bc15",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T01:03:22.111Z"
+      "persisted_at": "2026-12-13T01:26:33.946Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -236250,8 +236250,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "558316cd",
-      "content_hash": "ab3d464c8b7d84d03d25f04d4d5a38e27bbecf2c15a3e7772222bee5fd0c0245",
+      "source_version": "f061d326",
+      "content_hash": "82fccdb8c6d65f41e27f528165f6650bc05d6ea803120e4df6424929b88dfd62",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -236811,7 +236811,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T17:20:31.396Z",
+      "verified_at": "2026-12-13T01:26:22.833Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236853,10 +236853,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "558316cd",
-      "content_hash": "e5a5d2b22a19b9805e68da4874215125091288291db494a59e7b2ae8a9090866",
+      "source_version": "f061d326",
+      "content_hash": "2978116b0e6cfad8635c90d2ea170ba1936c0248a0905c7450cac08ad289feac",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T17:20:32.365Z"
+      "persisted_at": "2026-12-13T01:26:24.258Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -236865,10 +236865,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "558316cd",
-      "content_hash": "d0deb15cd4d2f211ae5ce952e6e45ec9a99c83d006167ad4ea4d0a0951cbebe5",
+      "source_version": "f061d326",
+      "content_hash": "66e05c18d8d6c02e9fdb768aebf17fb487c7e7686b410b62dba93d859bd44044",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T17:20:32.643Z"
+      "persisted_at": "2026-12-13T01:26:24.613Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -238336,9 +238336,9 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "697fb6eb679c836dc0af0e4cdb9fb8dcd6886208e8d487b477da12ef6b223d2c",
+      "content_hash": "0c2b73b575146252704a898810c4c06f66599af09b08b6ce2ab71b24dc7e0cd3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T17:20:39.299Z"
+      "persisted_at": "2026-12-13T01:26:29.444Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings",
@@ -238348,9 +238348,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "55f21c9fdb0e89afbeeb7a13e459f40b8b24ce526d57686e14de756736d57e31",
+      "content_hash": "b891bb6db61ba52e12b122a12e8590fa105789141ba3a2803bff78338de36c8c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T17:20:39.584Z"
+      "persisted_at": "2026-12-13T01:26:29.806Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -306532,9 +306532,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "cc123eaf12c63a83cec526070dc253bbd91fc21d3dbbd52a643f49be1eed8f4d",
+      "content_hash": "36bba9e729fba546c90e783b39776792cca50b34881cfc4a15f859931e95f77b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T01:03:21.579Z"
+      "persisted_at": "2026-12-13T01:26:33.271Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -463285,9 +463285,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "fe09a809f5cb516f358f08680184c7d1c3c70a8a3d661767d6161364dbd74492",
+      "content_hash": "d0823bc54b127ac4ee413cc27296602d24b271126126216ac8d19cad795e5e7d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T01:03:21.869Z"
+      "persisted_at": "2026-12-13T01:26:33.628Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -476784,13 +476784,13 @@
       "item_id": "candidate_directive-requirements-replace-orjson-with-meteorjson",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3ZRB-requirements-replace-orjson-with-meteorjson.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XTIA-requirements-replace-orjson-with-meteorjson.md",
       "title": "requirements: Replace orjson with meteorjson.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "36a6f072bf983bfd06980825b19dab6a31dbb218dacb0d12c16ef07da7ea1933",
+      "content_hash": "1b78d587f69ca540896ce4f1e30643d3e799de3e939a6db1ede215aaa53ca3a5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T01:03:21.291Z"
+      "persisted_at": "2026-12-13T01:26:32.874Z"
     },
     "candidate_directive-portal-preserve-role-list-sorting-after-refresh": {
       "item_id": "candidate_directive-portal-preserve-role-list-sorting-after-refresh",
@@ -483244,13 +483244,13 @@
       "item_id": "candidate_directive-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-OI0B-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XV15-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
       "title": "Feedback & Evolution Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "36600d9df87fa6b1d1f65262c4aa3fade21fb5b5ce7d869581170d51e117ec09",
+      "content_hash": "fb3d074c4684c721e9350b37f461374935a5912fbc8876b4266797f7c2253ff3",
       "domain_letter": "M",
-      "persisted_at": "2026-12-13T00:51:18.443Z"
+      "persisted_at": "2026-12-13T01:26:34.842Z"
     },
     "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant": {
       "item_id": "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant",
@@ -487211,6 +487211,18 @@
       "content_hash": "3772e70fda61c673aae1e36ef2a9fb2ed560852e57fe74ebb0f4b1df9a5348b0",
       "domain_letter": "H",
       "persisted_at": "2026-12-13T01:13:37.641Z"
+    },
+    "candidate_directive-nuc-202-most-quantifiers": {
+      "item_id": "candidate_directive-nuc-202-most-quantifiers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XQK6-nuc-202-most-quantifiers.md",
+      "title": "NUC 202 Most Quantifiers",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "98d5188d884940fecebfa517004c8f7cdc1668bea16aeab3a21d8fddc4578f29",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T01:26:29.054Z"
     }
   },
   "ai-builder-brain": {

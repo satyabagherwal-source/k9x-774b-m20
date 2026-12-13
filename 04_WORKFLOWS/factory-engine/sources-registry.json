@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T01:13:34.437Z",
-    "lastVerified": "2026-12-13T01:13:34.437Z",
+    "lastChecked": "2026-12-13T01:26:27.462Z",
+    "lastVerified": "2026-12-13T01:26:27.462Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -274,22 +274,21 @@
     "lastVerified": "2026-12-12T13:32:35.144Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-13T00:37:35.150Z",
-    "lastVerified": "2026-12-13T00:37:35.150Z",
+    "lastChecked": "2026-12-13T01:26:22.086Z",
+    "lastVerified": "2026-12-13T01:26:22.086Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "ab3d464c8b7d84d03d25f04d4d5a38e27bbecf2c15a3e7772222bee5fd0c0245",
-    "promotedRulesCount": 1,
+    "contentHash": "82fccdb8c6d65f41e27f528165f6650bc05d6ea803120e4df6424929b88dfd62",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "558316cd"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce",
@@ -581,9 +580,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-12T19:54:16.286Z",
+    "lastChecked": "2026-12-13T01:26:13.122Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-12T19:54:16.286Z"
+    "lastVerified": "2026-12-13T01:26:13.122Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -1660,12 +1659,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "unhappychoice-gitlogue": {
-    "name": "unhappychoice/gitlogue",
+    "name": "gitlogue",
     "officialUrl": "https://github.com/unhappychoice/gitlogue",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T17:01:06.430Z",
-    "lastVerified": "2026-12-11T17:01:06.430Z",
+    "lastChecked": "2026-12-13T01:26:03.088Z",
+    "lastVerified": "2026-12-13T01:26:03.088Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-unhappychoice-gitlogue",
@@ -1674,7 +1673,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "d59f31bb"
   },
   "hf-apple-lensvlm-9b": {
     "name": "apple/LensVLM-9B",
@@ -3976,9 +3976,9 @@
   "helixdb-helix-db": {
     "name": "helix-db",
     "officialUrl": "https://github.com/HelixDB/helix-db",
-    "lastChecked": "2026-12-12T00:36:01.254Z",
+    "lastChecked": "2026-12-13T01:26:15.609Z",
     "revisionIdentifier": "7c9874a0",
-    "lastVerified": "2026-12-12T00:36:01.254Z"
+    "lastVerified": "2026-12-13T01:26:15.609Z"
   },
   "kucherenko-jscpd": {
     "name": "kucherenko/jscpd",
@@ -4541,12 +4541,12 @@
     "lastVerified": "2026-12-12T02:35:30.893Z"
   },
   "saltstack-salt": {
-    "name": "saltstack/salt",
+    "name": "salt",
     "officialUrl": "https://github.com/saltstack/salt",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-12T02:35:38.106Z",
-    "lastVerified": "2026-12-12T02:35:38.106Z",
+    "lastChecked": "2026-12-13T01:26:10.724Z",
+    "lastVerified": "2026-12-13T01:26:10.724Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-saltstack-salt",
@@ -4555,7 +4555,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "e25996f4"
   },
   "tako8ki-gobang": {
     "name": "gobang",
@@ -9229,5 +9230,19 @@
     "lastChecked": "2026-12-13T01:13:15.673Z",
     "revisionIdentifier": "e66db5be",
     "lastVerified": "2026-12-13T01:13:15.673Z"
+  },
+  "janreges-siteone-crawler": {
+    "name": "siteone-crawler",
+    "officialUrl": "https://github.com/janreges/siteone-crawler",
+    "lastChecked": "2026-12-13T01:26:05.560Z",
+    "revisionIdentifier": "f3d967b190",
+    "lastVerified": "2026-12-13T01:26:05.560Z"
+  },
+  "jellyfin-swiftfin": {
+    "name": "Swiftfin",
+    "officialUrl": "https://github.com/jellyfin/Swiftfin",
+    "lastChecked": "2026-12-13T01:26:08.117Z",
+    "revisionIdentifier": "97aca4cb",
+    "lastVerified": "2026-12-13T01:26:08.117Z"
   }
 }

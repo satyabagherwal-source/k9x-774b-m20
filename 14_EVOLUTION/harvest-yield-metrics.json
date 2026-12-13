@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T01:13:30.587Z",
-  "total_cycles_completed": 17488,
-  "total_learnings_persisted": 17488,
+  "last_updated": "2026-12-13T01:26:23.387Z",
+  "total_cycles_completed": 17489,
+  "total_learnings_persisted": 17489,
   "total_rules_promoted": 14912,
   "history": [
-    {
-      "timestamp": "2026-12-12T06:43:57.605Z",
-      "repository": "pierridotite/mobile-agent-testers",
-      "learningId": "learn-github-pierridotite-mobile-agent-testers",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T06:44:04.585Z",
       "repository": "someengineering/fixinventory",
@@ -1403,6 +1396,13 @@
       "repository": "MaterializeInc/materialize",
       "learningId": "learn-github-materializeinc-materialize",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T01:26:23.387Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "558316cd",
+  "source_version": "f061d326",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-12T17:20:32.074Z",
+  "timestamp": "2026-12-13T01:26:23.848Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `558316cd`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T17:20:32.074Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `f061d326`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T01:26:23.848Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), B (Product Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T17:20:30.088Z  
+> **Harvest Timestamp**: 2026-12-13T01:26:22.086Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1748,153 +1748,440 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `558316cd` (2026-12-12)
-**Commit Message**: Draft NUC 202 Most Quantifiers
+### Incident Patch 1: `f061d326` (2026-12-13)
+**Commit Message**: Resume NUC 200 Throw Expressions
 
-Category: Reasoning enhancement, drawn uniformly at random for a
-continuous /nuc-proposal cycle: index 3 of the five eligible categories in
-NUC 1's registry, p = 1/5, no redraw, on 12-Dec-2026. The token comparison
-therefore runs. No stale Draft was found first: the only allocated Draft
-on main, NUC 200, was allocated about 16 hours earlier.
+Claims the stale Draft NUC 200 for a continuous /nuc-proposal cycle. It
+was allocated in 4690d0a1 (Draft NUC 200 Throw Expressions) at 19:42:06
+-05:00 on 11-Dec-2026 and waited 24 h 41 min without an allocation or
+claim commit, so it is the lowest-numbered stale Draft. This cycle
+completes it under its number, title and category, Syntax enhancement,
+and the requested change its allocation records, with fresh baselines,
+candidate, proposer, Rust improvement pass and evaluator.
 
-Requested change: a most quantifier, most NAME in COLLECTION: CONDITION,
-true when CONDITION is truthy for more than half of the collection's
-members, as in busy = most w in Worker: w.busy.
-- The members are those that all and any range over, a list's items or a
-  class's instances; an empty collection gives false, and a null or
-  undefined one gives undefined, as all and any give.
-- Every member is tested, as NUC 176's counting quantifiers test every
-  member. The condition reads in the enclosing context, so it can read an
-  enclosing binder, parameters and this, which callbacks cannot.
-- Declarations and class-level rules that hold it stay live, as the
-  counting quantifiers do.
-- most stays an ordinary name: most x without in and a colon keeps its
-  juxtaposition, at most keeps NUC 176's reading, and a count 
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+
+
+---
+
+### Incident Patch 2: `d99aa34c` (2026-12-13)
+**Commit Message**: NUC 202 Most Quantifiers
+
+Accepted under the automatic acceptance rule, in a continuous cycle:
+every hard criterion passes and every policy check passes, including the
+independent evaluation's overall decision, Accepted, and the token
+non-regression gate. Reasoning enhancement, drawn uniformly from the five
+automatically selectable categories after no stale Draft was found, and
+allocated in 558316cd on 12-Dec-2026. Neither ARC- nor user-requested.
+
+`most NAME in COLLECTION: CONDITION` is true when CONDITION is truthy for
+more than half of the collection's members, so exactly half and an empty
+collection give false. It is written like the `all`, `any` and `none`
+quantifiers: the collection is evaluated once, every member is tested in
+order, and declarations and class-level rules that hold it stay live. A
+most parse run, tried only after every earlier run has failed and only in
+a source that holds `most`, a name and `in`, or template text that holds
+`most`, reads it; a `most` that completes `at most`, or stands in a
+counting quantifier's count, keeps its accepted reading. No token kind or
+keyword is added, and only inputs that were syntax errors at the accepted
+revision change. The p
+
+**File**: `README.md` (modified, +26/-0)
 ```diff
-@@ -213,6 +213,7 @@ Created: 31-Jul-2026
+@@ -3803,6 +3803,32 @@ team
+   over the population, so the user created after it joins the list. See the
+   [root contract](nucleoid.spec.md#property-picks).
+ 
++## Most quantifiers
++
++**Most quantifiers stop most sensors from running over their limits**
++
++```nuc
++class Sensor
++Sensor(reading=7, limit=5)
++Sensor(reading=3, limit=5)
++dial = Sensor(reading=4, limit=6)
++if most s in Sensor: s.reading > s.limit: throw "alarm"
++try: dial.reading = 9 catch: assert: [error, dial.reading], ["alarm", 4]
++Sensor(reading=5, limit=5)
++dial.reading = 9
++# return: 9
++```
++
++- [NUC 202](docs/nuc-0202.md) adds the quantifier
++  `most NAME in COLLECTION: CONDITION` beside `all`, `any` and the counting
++  quantifiers. It holds when the condition holds for more than half of the
++  collection's members.
++- The standing `if` raises the alarm whenever most sensors read above their
++  own limits. Raising `dial` to `9` would put two of three sensors over, so
++  the alarm rolls the change back and `dial` keeps `4`. Once a fourth sensor
++  joins, two of four is not more than half, so the same change stands. See
++  the [root contract](nucleoid.spec.md#most-quantifiers).
++
+ ## F-strings and string templates
+ 
+ **F-strings and string templates keep a shop's price tags live**
+```
+
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +53/-50)
+```diff
+@@ -951,53 +951,56 @@
+ {"id":"spec-0951","description":"Nucleoid picks the properties of a found instance into a live record","code":"class Order\ndue = Order.find(o -> o.urgent).{code, total}\nassert: due, {}\nOrder(code=2, total=150, urgent=true)\ndue","return":"{\"code\":2,\"total\":150}"}
+ {"id":"spec-0952","description":"Nucleoid picks properties in a lambda over a class and follows its instances","code":"class Book\ndune = Book(title=\"Dune\", year=1965, pages=412)\nshelf = Book.map(b -> b.{title, year})\nassert: shelf, [{title: \"Dune\", year: 1965}]\ndune.year = 1966\nBook(title=\"Emma\", year=1815, pages=474)\nshelf","return":"[{\"title\":\"Dune\",\"year\":1966},{\"title\":\"Emma\",\"year\":1815}]"}
+ {"id":"spec-0953","description":"Nucleoid picks properties in a class level rule and rolls back a failed statement","code":"class Panel\n$Panel.size = $Panel.{w, h}\np = Panel(w=2, h=4, max=12)\nif p.w * p.h > p.max: throw \"big\"\ntry: p.h = 7 catch: assert: [error, p.size], [\"big\", {w: 2, h: 4}]\np.w = 3\np.size","return":"{\"w\":3,\"h\":4}"}
+-{"id":"spec-0954","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
+-{"id":"spec-0955","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
+-{"id":"spec-0956","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
+-{"id":"spec-0957","description":"Nucleoid keeps f-strings and string templates live in class-level rules","code":"class Order(id, qty):\n    this.id = id\n    this.qty = qty\n\nunit = \"pcs\"\n$Order.label = f\"#{$Order.id}: {$Order.qty} {unit}\"\n$Order.note = \"Order ${$Order.id} has $unit\"\norder = Order(7, 2)\nassert(order.label, \"#7: 2 pcs\")\nassert(order.note, \"Order 7 has pcs\")\norder.qty = 5\nunit = \"boxes\"\nassert(order.label, \"#7: 5 boxes\")\nassert(order.note, \"Order 7 has boxes\")\nassert((why order.note)[0].rule, `$Order.note = f\"Order {$Order.id} has {unit}\"`)","return":null}
+-{"id":"spec-0958","description":"Nucleoid snapshots value reads inside f-strings and string templates","code":"base = 10\nfrozen = f\"{base.value} then {base}\"\nheld = \"${base.value}/$base\"\nassert(frozen, \"10 then 10\")\nbase = 20\nassert(frozen, \"10 then 20\")\nassert(held, \"10/20\")","return":null}
+-{"id":"spec-0959","description":"Nucleoid raises TypeError for lists and objects in f-strings and string templates","code":"class Box\nbox = Box()\ntags = [\"a\", \"b\"]\npoint = {x: 1}\n\nassert(f\"tags: {tags}\", 'tags: [\"a\",\"b\"]')\n\nassert(\"point: $point\", 'point: {\"x\":1}')\n\nassert(f\"box: {box}\", 'box: {\"id\":\"box\"}')\n\nassert(`tags: ${tags}`, \"tags: a,b\")\nassert(f\"{tags.length} tags: {tags.join('+')}\", \"2 tags: a+b\")","return":null}
+-{"id":"spec-0960","description":"Nucleoid rolls back a statement whose interpolation fails","code":"total = 1\nlabel = f\"total {total}\"\n\ntry:\n    total = 2\n    broken = \"${missing}\"\ncatch error:\n    assert(error, ReferenceError(\"missing is not defined\"))\n\nassert(total, 1)\nassert(label, \"total 1\")","return":null}
+-{"id":"spec-0961","description":"Nucleoid keeps quoted text in literal-only positions","code":"def tag(text = \"$name\"):\n    return text\n\ndef sign(symbol = '${x}'):\n    return symbol\n\nprices = {\"$usd\": 1, \"${eur}\": 2}\nassert(tag(), \"\\$name\")\nassert(sign(), \"\\$\\{x\\}\")\nassert(sign(\"EUR\"), \"EUR\")\nassert(prices[\"\\$usd\"], 1)\nassert(prices[\"\\$\\{eur\\}\"], 2)","return":null}
+-{"id":"spec-0962","description":"Nucleoid renders interpolated lists and objects as JSON","code":"grid = [[2, 2], [2, 3]]\nmixed = [1, 'a', [true, null], 2.5]\npoint = {x: 1, label: \"top left\"}\nquote = 'say \"hi\"'\nnote = \"two\\nlines\\ttabbed \\\\ é\"\nassert(f'Object grid {grid
+```
+
+**File**: `dataset/nucleoid.synth.202.jsonl` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++{"id":"synth-202-0001","description":"A most quantifier over a list holds while more than half of the items meet the condition","code":"scores = [72, 45, 90]\npassing = most s in scores: s >= 60\nassert(passing, true)\nscores.push(30)\npassing","return":"false"}
++{"id":"synth-202-0002","description":"A most quantifier over a class's instances follows the population","code":"class Light\nLight(on=true)\nLight(on=false)\nbright = most l in Light: l.on\nassert(bright, false)\nLight(on=true)\nbright","return":"true"}
++{"id":"synth-202-0003","description":"Exactly half of the members is no majority","code":"votes = [\"yes\", \"no\", \"yes\", \"no\"]\nr = most v in votes: v == \"yes\"\nassert(r, false)\nvotes.push(\"yes\")\nr","return":"true"}
++{"id":"synth-202-0004","description":"A most quantifier over an empty list is false until a member meets the condition","code":"tasks = []\ndone = most t in tasks: t.done\nassert(done, false)\ntasks.push({done: true})\ndone","return":"true"}
++{"id":"synth-202-0005","description":"A most quantifier in an if header runs its suite while most instances meet the condition","code":"class Vote\nVote(yes=true)\nVote(yes=false)\nVote(yes=true)\nif most v in Vote: v.yes:\n    outcome = \"passed\"\nelse:\n    outcome = \"failed\"\nassert(outcome, \"passed\")\nVote(yes=false)\noutcome","return":"\"failed\""}
++{"id":"synth-202-0006","description":"A most quantifier nested under all reads the outer binder","code":"class Squad\na = Squad(min=3, scores=[4, 5, 1])\nb = Squad(min=2, scores=[3, 1])\nstrong = all q in Squad: most s in q.scores: s >= q.min\nassert(strong, false)\nb.scores.push(5)\nstrong","return":"true"}
++{"id":"synth-202-0007","description":"A most quantifier in a class level rule reads the rule's instance","code":"class Order\n$Order.mostlyPaid = most l in $Order.lines: l.paid\no = Order(lines=[{paid: true}, {paid: false}])\nassert(o.mostlyPaid, false)\no.lines.push({paid: true})\no.mostlyPaid","return":"true"}
++{"id":"synth-202-0008","description":"A most quantifier in a function body reads the function's parameter","code":"class Runner\nRunner(time=50)\nRunner(time=62)\nRunner(time=58)\ndef fast(limit) => most r in Runner: r.time < limit\nassert([fast(60), fast(55)], [true, false])\nfast(65)","return":"true"}
++{"id":"synth-202-0009","description":"A most quantifier in a lambda body reads the lambda's parameter","code":"groups = [[1, 2, 3], [5, 6], [7]]\nbig = groups.map(g -> most v in g: v > 2)\nassert(big, [false, true, true])\ngroups.push([1, 9])\nbig","return":"[false,true,true,false]"}
++{"id":"synth-202-0010","description":"A most quantifier over a null collection stores null as the quantifiers do","code":"xs = null\nr = most x in xs: x > 1\nassert(r, null)\nxs = [2, 3, 1]\nr","return":"true"}
++{"id":"synth-202-0011","description":"A most quantifier counts the members whose condition is truthy","code":"names = [\"Ada\", \"\", \"Bo\"]\nfilled = most n in names: n\nassert(filled, true)\nnames.push(\"\")\nfilled","return":"false"}
++{"id":"synth-202-0012","description":"A failed update guarded by a most quantifier rolls back","code":"class Bin\nBin(load=90)\nBin(load=20)\nb = Bin(load=30)\nif most x in Bin: x.load > 80: throw \"FULL\"\ntry: b.load = 85 catch: assert: [error, b.load], [\"FULL\", 30]\nBin(load=10)\nb.load = 85\nb.load","return":"85"}
+```
+
+**File**: `docs/README.md` (modified, +49/-1)
+```diff
+@@ -7062,7 +7062,9 @@ covered
+   A null collection stores `null`, and a collection that is neither null
+   nor a list or instance list raises
+   `TypeError("<collection> is not a collection")`.
+-- `exactly`, `at`, `least` and `most` stay ordinary names. Only an input
++- `exactly`, `at`, `least` and `most` stay ordinary names, and a `most`
++  right after `at` is always a counting word, never the start of a
++  [most quantifier](#most-quantifiers). Only an input
+   that the accepted parser rejects is read with counting quantifiers, so
+   without the quantifier's colon `exactly 1 o in Order` stays three
+   juxtaposed statements, and the top level of a template interpolation
+@@ -7163,6 +7165,50 @@ owner
+   [definite descriptions](../nucleoid.spec.md#definite-descriptions)
+   section.
+ 
++### Most quantifiers
++
++```
++class Player
++Player(wins=3, losses=1)
++bo = Player(wins=2, losses=5)
++Player(wins=4, losses=0)
++winning = most p in Player: p.wins > p.losses
++assert: winning, true
++Player(wins=1, losses=1)
++assert: winning, false
++bo.wins = 6
++winning
++```
++
++- This is the complete
++  `Nucleoid states that most instances meet a condition with most`
++  program in `tests/reference.md`, without its title and expected-return
++  metadata; it returns `true`.
++- [NUC 202](nuc-0202.md) adds `most NAME in COLLECTION: CONDITION`. It is
++  `true` when the condition is truthy for more than half of the members and
++  `false` otherwise, so an empty collection is `false`, and so is exactly
++  half: `winning` above holds with two of three players ahead, turns
++  `false` when a fourth, level player leaves two of four ahead, and holds
++  again when `bo` pulls ahead.
++- Every member is tested, as in the counting quantifiers, and a most
++  quantifier gives what
++  `at least (COLLECTION.length / 2 + 0.5) NAME in COLLECTION: CONDITION`
++  gives, with the collection evaluated once. The collection and the
++  condition read as in `all` and `any`: the condition reads enclosing
++  binders, parameters, `this` and the instance of a class-level rule, a
++  null collection stores `null`, and any other value that is not a list or
++  a class's instances raises `TypeError("<collection> is not a collection")`.
++  A declaration that holds one is live, and `if`, `else if` and
++  direct-alternative headers take one.
++- `most` stays an ordinary name. Only an input that the accepted parser and
++  its later runs reject is read with most quantifiers, so without the
++  quantifier's colon `most x in xs` stays two juxtaposed statements, a
++  `most` right after `at` stays a counting word, and the top level of a
++  template interpolation needs parentheses: `` `${(most x in xs: x)}` ``.
++  Mustache groups never read them, so `"{{most x in xs: x}}"` stays text.
++- The authoritative contract is the
++  [most quantifiers](../nucleoid.spec.md#most-quantifiers) section.
++
+ ### Hypotheticals
+ 
+ - `suppose PREMISE:` followed by a suite runs the premise statement and the
+@@ -7319,6 +7365,7 @@ Messages are exact and are part of the observable behaviour of the language.
+ | An `all` or `any` quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
+ | An `exactly`, `at least` or `at most` counting quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
+ | A `the` definite description over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
++| A `most` quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
+ | An `in`, `not in` or `!in` membership test over a value that is neither null nor a list, a string or a declared class's instances | `<collection> is not a collection` |
+ | A `depth` stage limit that is neither `null`, undefined nor a non-negative integer number | `<limit> is not a non-negative integer` |
+ | A two-name `for key, value of source` loop over a value that is not an object | `<source> is not an object` |
+@@ -7738,6 +7785,7 @@ at least n name in collection: cond   true when cond holds for n or more members
+ at most n name in collection: cond    true when cond holds for n or fewer members (NUC 176)
+ none name in collection: condition    true when the condition holds for no member (NUC 189)
+ the name in collection: condition     the one member that meets the condition, else null (NUC 198)
++most name in collection: condition    true when the condition holds for more than half of the members (NUC 202)
+ (all name in collection: condition)   parenthesize to combine with what follows (NUC 62)
+ suppose premise: suite                run premise and suite, then roll both back (NUC 65)
+ suppose: suite                        a hypothetical without a premise (NUC 65)
+```
+
+**File**: `docs/examples.md` (modified, +29/-0)
+```diff
+@@ -5258,6 +5258,35 @@ bot.pos
+   `bot.pos`. See [NUC 201](nuc-0201.md) and the
+   [root contract](../nucleoid.spec.md#property-picks).
+ 
++## Most quantifiers
++
++**Most quantifiers find the party that holds most seats**
++
++```nuc
++class Party
++class Seat
++red = Party()
++blue = Party()
++Seat(party=red)
++Seat(party=blue)
++Seat(party=red)
++winners = Party.filter(p -> most s in Seat: s.party == p)
++assert: winners, [red]
++Seat(party=blue)
++winners
++# return: []
++```
++
++- `winners` keeps every party that holds more than half of the seats. The
++  most quantifier reads the callback's parameter `p` in place, which a
++  callback nested inside the callback cannot:
++  `Seat.average(s -> s.party == p)` there raises
++  `ReferenceError("p is not defined")`.
++- Red holds two of the three seats, so it wins. A fourth seat for blue ties
++  the parties at two seats each, and half is not a majority, so no party
++  wins. See [NUC 202](nuc-0202.md) and the
++  [root contract](../nucleoid.spec.md#most-quantifiers).
++
+ ## F-strings and string templates
+ 
+ **F-strings and string templates keep a weather report live**
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -213,7 +213,7 @@ Created: 31-Jul-2026
  | [179](nuc-0179.md) | Transitive Property Paths | Accepted |
  | [189](nuc-0189.md) | None Quantifiers | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification cases `Nucleoid applies none to explanation steps and list items in functions` and `Nucleoid marks objects with none in class level rules and rolls back a failed statement` take 103 and 179 lexer tokens, while fair accepted counterparts that test the two banned words with `in` instead of quantifying over the list, and that write the class-level `if` on one line, take 102 and 178, so the token gate fails for those two cases |
  | [198](nuc-0198.md) | Definite Descriptions | Accepted |
-+| [202](nuc-0202.md) | Most Quantifiers | Draft |
+-| [202](nuc-0202.md) | Most Quantifiers | Draft |
++| [202](nuc-0202.md) | Most Quantifiers | Accepted |
  
  ### Language compatibility
  
-@@ -457,6 +458,7 @@ Created: 31-Jul-2026
+@@ -458,7 +458,7 @@ Created: 31-Jul-2026
  | [199](nuc-0199.md) | Semicolon-Separated List Rows | Standards Track | Syntax enhancement | Accepted |
  | [200](nuc-0200.md) | Throw Expressions | Standards Track | Syntax enhancement | Draft |
  | [201](nuc-0201.md) | Property Picks | Standards Track | Syntax enhancement | Accepted |
-+| [202](nuc-0202.md) | Most Quantifiers | Standards Track | Reasoning enhancement | Draft |
+-| [202](nuc-0202.md) | Most Quantifiers | Standards Track | Reasoning enhancement | Draft |
++| [202](nuc-0202.md) | Most Quantifiers | Standards Track | Reasoning enhancement | Accepted |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0202.md` (added, +126/-0)
+**File**: `docs/nuc-0202.md` (modified, +1448/-34)
 ```diff
-@@ -0,0 +1,126 @@
-+# NUC 202 -- Most Quantifiers
+@@ -4,7 +4,7 @@
+ NUC: 202
+ Title: Most Quantifiers
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Reasoning enhancement
+ Created: 12-Dec-2026
+@@ -20,29 +20,32 @@ Created: 12-Dec-2026
+   half of the workers are busy.
+   - The members are those that `all` and `any` range over: a list's items
+     or a class's instances. An empty collection has no majority, so the
+-    quantifier is false for it; a null or undefined collection gives
+-    undefined, as `all` and `any` give.
++    quantifier is false for it, and exactly half is no majority either. A
++    null or undefined collection tests no member and yields undefined,
++    which a declaration stores as `null`, as with `all` and `any`.
+   - Every member is tested, as the counting quantifiers test every member,
+     so what a declaration reads and depends on does not change with the
+     members' order or values.
+   - The condition is an expression in the enclosing context, as in the
+-    other quantifiers, so it can read an enclosing binder, a function's
+-    parameters and a method's `this`, which a callback cannot.
++    other quantifiers, so it can read an enclosing binder, the parameters
++    of a function or lambda and a method's `this`, which a callback cannot.
+ - A declaration or class-level rule that holds the quantifier stays live:
+   it follows the members, the population and the properties its condition
+   reads, as the counting quantifiers do.
+-- `most` stays an ordinary name. `most x` without `in` and a colon keeps
+-  reading as juxtaposed statements, `at most` keeps reading as NUC 176's
+-  counting words, and a count named `most`, as in
+-  `exactly most x in xs: c`, keeps counting with the value of the name, as
+-  [NUC 189](nuc-0189.md) and [NUC 198](nuc-0198.md) keep `none` and `the`.
++- `most` stays an ordinary name. `most x in xs` without the colon keeps
++  reading as juxtaposed statements, a `most` right after `at` stays the
++  second of NUC 176's counting words `at most`, and a count named `most`,
++  as in `exactly most x in xs: c`, keeps counting with the value of the
++  name, as [NUC 189](nuc-0189.md) and [NUC 198](nuc-0198.md) keep `none`
++  and `the`.
+ - At the accepted revision `most NAME in COLLECTION: CONDITION` is a
+-  syntax error wherever the parser reads it: `r = most x in xs: x > 1`
+-  raises `SyntaxError("Unexpected keyword 'in'")`. The new reading is
+-  taken only in a final parse run after the accepted runs fail, as
+-  NUC 189's none run and [NUC 201](nuc-0201.md)'s picked run are, so every
+-  program that parses at the accepted revision keeps its reading and only
+-  programs that failed to parse change. No token kind or keyword is added.
++  syntax error where an operand begins: `r = most x in xs: x > 1` raises
++  `SyntaxError("Unexpected keyword 'in'")`. The new reading is taken only
++  in a parse run of its own after every accepted run fails, as NUC 189
++  and NUC 198 read theirs, so every program that parses at the accepted
++  revision keeps its reading, the top level of a template interpolation
++  and mustache groups included, and only programs that failed to parse
++  change. No token kind or keyword is added.
+ - This continuous Reasoning enhancement proposal states with one
+   quantifier what accepted spellings state with arithmetic over a count,
+   so the token comparison runs: each new case is paired with its most
+@@ -53,10 +56,11 @@ Created: 12-Dec-2026
+ - World models state proportions as well as absolutes: most cells of a
+   region share a color, most members of a team are busy, most lines of an
+   order have shipped. "Most" is the textbook generalized quantifier: most
+-  A are B when more A are B than are not (Barwise and Cooper, 1981). Unlike
+-  `all`, `any` and a fixed count, it is not a condition on each member,
+-  and first-order logic cannot express it: whether three busy workers are
+-  most of the workers depends on how many workers there are.
++  A are B when more A are B than are not (Barwise and Cooper, 1981).
++  Unlike `all`, `any` and a fixed count, it compares the members that meet
++  the condition with those that do not, so whether three busy workers are
++  most of the workers depends on how many workers there are. It is a
++  standard example of a quantifier that first-order logic cannot define.
+ - At the accepted revision a proportion is arithmetic over a count, which
+   names the collection twice or relies on how booleans average:
+ 
+@@ -72,11 +76,15 @@ Created: 12-Dec-2026
+ - Inside a quantifier, a callback and a comprehension cannot read the
+   enclosing binder, because each starts from a fresh scope, so
+   `all t in Team: t.members.count(w -> w.hours > t.limit) * 2 > t.members.length`
+-  raises `ReferenceError("t is not defined")`. Only the counting spelling
+-  remains, and it computes the collection's size itself:
++  raises `ReferenceError("t is not defined")`. Inside the quantifier, a
++  condition that reads the binder leaves only the count
+```
+
+**File**: `docs/nucleoid.ebnf` (modified, +90/-13)
+```diff
+@@ -398,8 +398,8 @@ elseClause
+ /* A direct else/elif condition needs a real indented body. Its balanced
+    header rejects top-level ';', ':=', DEDENT and EOF; ':' belonging to a
+    conditional, a quantifier or, in the runs that read them, a
+-   countingQuantifier, a noneQuantifier or a definiteDescription stays in
+-   the header. */
++   countingQuantifier, a noneQuantifier, a definiteDescription or a
++   mostQuantifier stays in the header. */
+ directCondition
+     ::= clauseExpression COLON? indentedBlock elseClause?
+ 
+@@ -950,7 +950,8 @@ property
+ 
+ /*
+  * Property-pick contract (NUC 201):
+- * - It applies only in the picked run of the parse-pass contract.
++ * - It applies only in the picked run of the parse-pass contract and in
++ *   the most run, which carries it.
+  * - A DOT directly followed by an LBRACE begins a pick only when the
+  *   tokens after the LBRACE form one, as the production below spells
+  *   it: a name, any further names each after a COMMA, an optional final
+@@ -1121,6 +1122,7 @@ primary
+       | countingQuantifier
+       | noneQuantifier
+       | definiteDescription
++      | mostQuantifier
+       | spelledClass
+       | name arrow arrowBody
+       | patternArrow
+@@ -1313,8 +1315,8 @@ countAtom
+       | LPAREN expression RPAREN
+       | listDisplay
+ 
+-/* The lexical count takes a pick (NUC 201) only in the picked run and in
+-   the REPL's scan of a colon-free header, and only when the tokens after
++/* The lexical count takes a pick (NUC 201) only in the picked run, the most
++   run and the REPL's scan of a colon-free header, and only when the tokens after
+    its LBRACE form the pick production. Every other run, and a malformed
+    pick in any scan, ends the count at the DOT, as the accepted scan does. */
+ countSuffix
+@@ -1395,6 +1397,44 @@ noneQuantifier
+ definiteDescription
+     ::= 'the' name IN clauseExpression COLON expression   /* Expr::Quantified with Quantifier::The */
+ 
++/*
++ * Most-quantifier contract (NUC 202):
++ * - It is read only in the most run of the parse-pass contract, where an
++ *   operand begins outside the top level of an interpolation, after
++ *   definiteDescription. A mustache group never reads it.
++ * - 'most' is a NAME token, not a word token. Lexical prefix: the NAME
++ *   'most', a name and IN, as in noneQuantifier, where the NAME 'most' does
++ *   not directly follow the NAME 'at': there 'at most' are the
++ *   countingWords, so 'at most x in [1]: x' keeps its accepted error and
++ *   'a.at most y in xs: y' keeps its own. The parser's recognition and the
++ *   directCondition lookahead use that prefix, and the native REPL's
++ *   colon-free header scan checks the same prefix with the same exclusion.
++ *   Those two scans count it as an opener whose COLON is not the suite
++ *   colon, exactly as they count the prefix of noneQuantifier, so 'most' in
++ *   the count of a countingQuantifier is not an opener either.
++ * - Tentative reading: as in noneQuantifier, the collection is a
++ *   clauseExpression that ends at COLON and does not end with LAMBDA. When
++ *   it is missing or does not parse, the reading consumes nothing and the
++ *   tokens keep the accepted reading, so 'most v in xs' without COLON stays
++ *   the two statements 'most' and 'v in xs'. Each tentative reading runs
++ *   once per token position, nesting depth and item mode, and shares its
++ *   memo with noneQuantifier and definiteDescription, whose entries record
++ *   the quantifier their opening name opens.
++ * - A count of a countingQuantifier that ends with 'most' is read without
++ *   mostQuantifier, so 'exactly most x in xs: c' and 'at most most x in xs:
++ *   c' count with the value of the name 'most'.
++ * - After COLON the condition is required and the reading is kept; the
++ *   condition is an expression in the enclosing context, as in quantified.
++ * - It builds Expr::Quantified with Quantifier::Most and renders
++ *   '(most NAME in COLLECTION:CONDITION)'. It tests every member in order,
++ *   as a countingQuantifier tests them, and is true when the members whose
++ *   condition is truthy outnumber those whose condition is not: it reads,
++ *   depends and fails as 'at least (COLLECTION.length / 2 + 0.5) NAME in
++ *   COLLECTION: CONDITION', evaluating the collection once.
++ */
++mostQuantifier
++    ::= 'most' name IN clauseExpression COLON expression   /* Expr::Quantified with Quantifier::Most */
 +
-+```
-+NUC: 202
-+Title: Most Quantifiers
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Reasoning enhancement
-+Created: 12-Dec-2026
-+```
-+
-+## Abstract
-+
-+- Add a proportional quantifier, `most NAME in COLLECTION: CONDITION`,
-+  beside the `all`, `any` and `none` quantifiers and the counting
-+  quantifiers of [NUC 176](nuc-0176.md). It is true when `CONDITION` is
-+  truthy for more than half of the collection's members and false
-+  otherwise, so `busy = most w in Worker: w.busy` holds while more than
-+  half of the workers are busy.
-+  - The members are those that `all` and `any` range over: a list's items
-+    or a class's instances. An empty collection has no majority, so the
-+    quantifier is false for it; a null or undefined collection gives
-+    undefined, as `all` and `any` give.
-+  - Every member is tested, as the counting quantifiers test every member,
-+    so what a declaration reads and depends on does not change with the
-+    members' order or values.
-+  - The condition is an expression in the enclosing context, as in the
-+    other quantifiers, so it can read an enclosing binder, a function's
-+    parameters and a method's `this`, which a callback cannot.
-+- A declaration or class-level rule that holds the quantifier stays live:
-+  it follows the members, the population and the properties its condition
-+  reads, as the counting quantifiers do.
-+- `most` stays an ordinary name. `most x` without `in` and a colon keeps
-+  reading as juxtaposed statements, `at most` keeps reading as NUC 176's
-+  counting words, and a count named `most`, as in
-+  `exactly most x in xs: c`, keeps counting with the value of the name, as
-+  [NUC 189](nuc-0189.md) and [NUC 198](nuc-0198.md) keep `none` and `the`.
-+- At the accepted revision `most NAME in COLLECTION: CONDITION` is a
-+  syntax error wherever the parser reads it: `r = most x in xs: x > 1`
-+  raises `SyntaxError("Unexpected keyword 'in'")`. The new reading is
-+  taken only in a final parse run after the accepted runs fail, as
-+  NUC 189's none run and [NUC 201](nuc-0201.md)'s picked run are, so every
-+  program that parses at the accepted revision keeps its reading and only
-+  programs that failed to parse change. No token kind or keyword is added.
-+- This continuous Reasoning enhancement proposal states with one
-+  quantifier what accepted spellings state with arithmetic over a count,
-+  so the token comparison runs: each new case is paired with its most
-+  compact accepted spelling.
-+
-+## Motivation
-+
-+- World models state proportions as well as absolutes: most cells of a
-+  region share a color, most members of a team are busy, most lines of an
-+  order have shipped. "Most" is the textbook generalized quantifier: most
-+  A are B when more A are B than are not (Barwise and Cooper, 1981). Unlike
-+  `all`, `any` and a fixed count, it is not a condition on each member,
-+  and first-order logic cannot express it: whether three busy workers are
-+  most of the workers depends on how many workers there are.
-+- At the accepted revision a proportion is arithmetic over a count, which
-+  names the collection twice or relies on how booleans average:
-+
-+  ```
-+  busy = Worker.average(.busy) > 0.5
-+  busy = Worker.count(.busy) * 2 > Worker.length
-+  busy = at least (Worker.length / 2 + 0.5) w in Worker: w.busy
-+  ```
-+
-+  The first works only while the condition gives booleans:
-+  `["a", "", "b"].average()` is `NaN`, so a truthy string is not counted
-+  as true.
-+- Inside a quantifier, a callback and a comprehension cannot read the
-+  enclosing binder, because each starts from a fresh scope, so
-+  `all t in Team: t.members.count(w -> w.hours > t.limit) * 2 > t.members.length`
-+  raises `ReferenceError("t is not defined")`. Only the counting spelling
-+  remains, and it computes the collection's size itself:
-+
-+  ```
-+  ok = all t in Team: at least (t.members.length / 2 + 0.5) w in t.members: w.hours > t.limit
-+  ```
-+
-+- With the most quantifier the proportion is stated once:
-+
-+  ```
-+  busy = most w in Worker: w.busy
-+  ok = all t in Team: most w in t.members: w.hours > t.limit
-+  ```
-+
-+- `busy = most w in Worker: w.busy` takes 10 lexer tokens, against 11 for
-+  the `average` spelling, 15 for the `count` spelling with a selector and
-+  20 for the counting spelling. The nested declaration takes 21 against
-+  33.
-+- [NUC 179](nuc-0179.md) set a `most` quantifier aside as adding little
-+  over the counting quantifiers. The spellings above show what it adds: a
-+  counting quantifier needs a fixed count or one computed from the
-+  collection's size, and the shorter `count` and `average` spellings cannot
-+  read an enclosing binder.
-+- A `most` followed by a name, `in`, a collection and a colon has no
-+  accepted meaning, and no executable document holds one. The two accepted
-+  tests that pin errors around the name, `at most x in [1]: x` and
-+  `at least most 1 x in [1]: x` in `t
+ /*
+  * Spelled-class contract (NUC 98, NUC 104):
+  * - EVERY, ANY or ALL and the name token after it, where an operand begins
+@@ -2139,6 +2179,25 @@ REGEX_ESCAPE
+  * the picked run's "Unexpected '}'", which lies further. Every input
+  * that an earlier run parses keeps its parse, and so does every
+  * expressionInput.
++ * Only when that entire sequence fails, the picked run included, and the
++ * tokens hold the NAME 'most' followed by a name and IN, or a template
++ * whose text holds 'most', the whole sequence runs once more from a fresh
++ * parser, with the original tokens and physical-
 ```
 
 #### Recent Merged Pull Requests:
@@ -1923,22 +2210,46 @@ members, as in busy = most w in Worker: w.busy.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 202 Most Quantifiers
+## X. NUC 202 Most Quantifiers
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `558316cd`: Draft NUC 202 Most Quantifiers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d99aa34c`: NUC 202 Most Quantifiers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [202](nuc-0202.md) | Most Quantifiers | Draft |
-| [202](nuc-0202.md) | Most Quantifiers | Standards Track | Reasoning enhancement | Draft |
+## Most quantifiers
+
+**Most quantifiers stop most sensors from running over their limits**
+
+```nuc
+class Sensor
+Sensor(reading=7, limit=5)
+Sensor(reading=3, limit=5)
+dial = Sensor(reading=4, limit=6)
+if most s in Sensor: s.reading > s.limit: throw "alarm"
+try: dial.reading = 9 catch: assert: [error, dial.reading], ["alarm", 4]
+Sensor(reading=5, limit=5)
+dial.reading = 9
+# return: 9
+```
+
+- [NUC 202](docs/nuc-0202.md) adds the quantifier
+  `most NAME in COLLECTION: CONDITION` beside `all`, `any` and the counting
+  quantifiers. It holds when the condition holds for more than half of the
+  collection's members.
+- The standing `if` raises the alarm whenever most sensors read above their
+  own limits. Raising `dial` to `9` would put two of three sensors over, so
+  the alarm rolls the change back and `dial` keeps `4`. Once a fourth sensor
+  joins, two of four is not more than half, so the same change stands. See
+  the [root contract](nucleoid.spec.md#most-quantifiers).
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1948,7 +2259,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `558316cd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d99aa34c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

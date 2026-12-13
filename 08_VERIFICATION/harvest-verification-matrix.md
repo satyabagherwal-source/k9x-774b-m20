@@ -18541,3 +18541,4 @@
 | `CYCLE-20261213-6NM6` | `2026-12-13T00:37:25.902Z` | `watchexec/watchexec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13773` | Yes (`6d214264...`) |
 | `CYCLE-20261213-GRGA` | `2026-12-13T01:13:17.050Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13774` | Yes (`1c4d9e55...`) |
 | `CYCLE-20261213-H1W1` | `2026-12-13T01:13:30.577Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13775` | Yes (`f84acf9a...`) |
+| `CYCLE-20261213-XM3M` | `2026-12-13T01:26:23.266Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`82fccdb8...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T01:13:39.464Z",
+  "last_updated": "2026-12-13T01:26:33.271Z",
   "total_records": 3960,
   "domains": {
     "A": {
@@ -17039,8 +17039,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "e5a5d2b22a19b9805e68da4874215125091288291db494a59e7b2ae8a9090866",
-      "created_at": "2026-12-12T17:20:32.365Z"
+      "content_hash": "2978116b0e6cfad8635c90d2ea170ba1936c0248a0905c7450cac08ad289feac",
+      "created_at": "2026-12-13T01:26:24.258Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -17489,8 +17489,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "697fb6eb679c836dc0af0e4cdb9fb8dcd6886208e8d487b477da12ef6b223d2c",
-      "created_at": "2026-12-12T17:20:39.299Z"
+      "content_hash": "0c2b73b575146252704a898810c4c06f66599af09b08b6ce2ab71b24dc7e0cd3",
+      "created_at": "2026-12-13T01:26:29.444Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -33056,8 +33056,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "cc123eaf12c63a83cec526070dc253bbd91fc21d3dbbd52a643f49be1eed8f4d",
-      "created_at": "2026-12-13T01:03:21.579Z"
+      "content_hash": "36bba9e729fba546c90e783b39776792cca50b34881cfc4a15f859931e95f77b",
+      "created_at": "2026-12-13T01:26:33.271Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
