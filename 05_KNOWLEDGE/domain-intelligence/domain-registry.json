@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T23:22:18.977Z",
-  "total_records": 4026,
+  "last_updated": "2026-12-13T23:33:57.552Z",
+  "total_records": 4028,
   "domains": {
     "A": {
       "total": 40,
@@ -1482,7 +1482,7 @@
       ]
     },
     "F": {
-      "total": 184,
+      "total": 186,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1667,7 +1667,9 @@
         "DOM-F-39CF9C01",
         "domain_intelligence-design-intelligence-xingchen-agi-teleocr-core-invariants",
         "domain_intelligence-design-intelligence-hf-xingchen-agi-teleocr-learnings-core-invariants",
-        "DOM-F-8F513874"
+        "DOM-F-8F513874",
+        "domain_intelligence-design-intelligence-meshery-meshery-core-invariants",
+        "domain_intelligence-design-intelligence-meshery-meshery-learnings-core-invariants"
       ]
     },
     "G": {
@@ -15647,8 +15649,8 @@
       "title": "Research & Knowledge Intelligence: baidu/Unlimited-OCR Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-ocr-research-knowledge-intelligence-baidu-unlimited-ocr-core-.md",
       "repository": "baidu/Unlimited-OCR",
-      "content_hash": "55396ea3d2c14bd4f262a0e764c06fea7528ba7985231aa3e2c58d06631f8e70",
-      "created_at": "2026-12-12T03:35:35.529Z"
+      "content_hash": "aa92ff86fd13915f64df4073b3886842428fb9c04ee07aa66cefb5bd45ced446",
+      "created_at": "2026-12-13T23:33:32.812Z"
     },
     "DOM-D-2A203D84": {
       "record_id": "DOM-D-2A203D84",
@@ -15698,8 +15700,8 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-unlimited-ocr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-ocr-learnings-research-knowledge-intelligence-hf-baidu-unlimi.md",
       "repository": "hf-baidu-unlimited-ocr-learnings",
-      "content_hash": "5a5e387e501c99e3e184ca1a4505fed709af2ea8750a586f738a8ae83395d220",
-      "created_at": "2026-12-12T03:35:55.011Z"
+      "content_hash": "6dd06039c6346d38b6f51fd6438534711b7bbd4e1e8b02f4c077567ff4a83082",
+      "created_at": "2026-12-13T23:33:51.432Z"
     },
     "domain_intelligence-research-knowledge-intelligence-aleph-alpha-kolibri-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-aleph-alpha-kolibri-1-core-invariants",
@@ -31949,8 +31951,8 @@
       "title": "Architecture Intelligence: sqlpage/SQLPage Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqlpage-sqlpage-architecture-intelligence-sqlpage-sqlpage-core-invariants.md",
       "repository": "sqlpage/SQLPage",
-      "content_hash": "86c950cac14c54b06d55fb1eb375231f8e8a9512745b64950aa8015d30385ed1",
-      "created_at": "2026-12-12T03:35:50.988Z"
+      "content_hash": "626bc786f593c4e926905774af157f4bd72e1ca253e416301cd39d79f8d2241b",
+      "created_at": "2026-12-13T23:33:47.585Z"
     },
     "domain_intelligence-technical-construction-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-",
@@ -31976,8 +31978,8 @@
       "title": "Architecture Intelligence: sqlpage-sqlpage-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqlpage-sqlpage-learnings-architecture-intelligence-sqlpage-sqlpage-learnings-co.md",
       "repository": "sqlpage-sqlpage-learnings",
-      "content_hash": "15813b9a9ed28410889b0a0e7d419a635d51fa8549ab28de2c0005a65d52d4be",
-      "created_at": "2026-12-12T03:35:59.495Z"
+      "content_hash": "d892a176c966cedeebb8cd1e66bd15da561c12f9da8834c91a4cd40a8fa68ef2",
+      "created_at": "2026-12-13T23:33:57.552Z"
     },
     "domain_intelligence-architecture-intelligence-orange-opensource-hurl-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-orange-opensource-hurl-core-invariants",
@@ -71323,6 +71325,24 @@
       "repository": "crazycodeboy-react-native-splash-screen-learnings",
       "content_hash": "a6a43ed27e57a5ff7906f14bd520149de59288ff2241651341501084ab3a8882",
       "created_at": "2026-12-13T22:23:09.252Z"
+    },
+    "domain_intelligence-design-intelligence-meshery-meshery-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-meshery-meshery-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: meshery/meshery Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-meshery-meshery-design-intelligence-meshery-meshery-core-invariants.md",
+      "repository": "meshery/meshery",
+      "content_hash": "e69cd23443218fd6d5e2dfeedcacaea73ea4df9be4722e28bb475789d2d29dd4",
+      "created_at": "2026-12-13T23:33:43.117Z"
+    },
+    "domain_intelligence-design-intelligence-meshery-meshery-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-meshery-meshery-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: meshery-meshery-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-meshery-meshery-learnings-design-intelligence-meshery-meshery-learnings-core-inv.md",
+      "repository": "meshery-meshery-learnings",
+      "content_hash": "82f83c7bf8719693cd1d88807cf06960e750bcae20695de668044fa12afe04b2",
+      "created_at": "2026-12-13T23:33:54.656Z"
     }
   }
 }

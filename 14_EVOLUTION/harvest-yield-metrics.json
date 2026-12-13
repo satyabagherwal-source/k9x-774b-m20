@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T23:22:11.631Z",
-  "total_cycles_completed": 17663,
-  "total_learnings_persisted": 17663,
-  "total_rules_promoted": 15042,
+  "last_updated": "2026-12-13T23:33:46.743Z",
+  "total_cycles_completed": 17666,
+  "total_learnings_persisted": 17666,
+  "total_rules_promoted": 15044,
   "history": [
-    {
-      "timestamp": "2026-12-12T20:56:17.076Z",
-      "repository": "PeerDB-io/peerdb",
-      "learningId": "learn-github-peerdb-io-peerdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T21:18:05.754Z",
-      "repository": "SteelmanLabs/Dexter-1-0.8B",
-      "learningId": "learn-huggingface-steelmanlabs-dexter-1-0-8b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T21:18:19.820Z",
-      "repository": "dosco/deeporg",
-      "learningId": "learn-github-dosco-deeporg",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T21:18:22.561Z",
       "repository": "freenet/freenet-core",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-13T23:22:11.631Z",
       "repository": "crossplane/crossplane",
       "learningId": "learn-github-crossplane-crossplane",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T23:33:32.410Z",
+      "repository": "baidu/Unlimited-OCR",
+      "learningId": "learn-huggingface-baidu-unlimited-ocr",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T23:33:42.418Z",
+      "repository": "meshery/meshery",
+      "learningId": "learn-github-meshery-meshery",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T23:33:46.743Z",
+      "repository": "sqlpage/SQLPage",
+      "learningId": "learn-github-sqlpage-sqlpage",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

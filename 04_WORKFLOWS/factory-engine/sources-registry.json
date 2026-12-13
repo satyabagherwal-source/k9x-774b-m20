@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T23:22:15.342Z",
-    "lastVerified": "2026-12-13T23:22:15.342Z",
+    "lastChecked": "2026-12-13T23:33:50.689Z",
+    "lastVerified": "2026-12-13T23:33:50.689Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -102,8 +102,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-13T22:36:24.991Z",
-    "lastVerified": "2026-12-13T22:36:24.991Z",
+    "lastChecked": "2026-12-13T23:33:44.247Z",
+    "lastVerified": "2026-12-13T23:33:44.247Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1224,9 +1224,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-13T17:42:27.756Z",
+    "lastChecked": "2026-12-13T23:33:38.730Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-13T17:42:27.756Z"
+    "lastVerified": "2026-12-13T23:33:38.730Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -4201,5 +4201,70 @@
     "lastChecked": "2026-12-13T23:22:12.621Z",
     "revisionIdentifier": "52d85db6",
     "lastVerified": "2026-12-13T23:22:12.621Z"
+  },
+  "mlua-rs-mlua": {
+    "name": "mlua",
+    "officialUrl": "https://github.com/mlua-rs/mlua",
+    "lastChecked": "2026-12-13T23:33:28.744Z",
+    "revisionIdentifier": "cbd45a79",
+    "lastVerified": "2026-12-13T23:33:28.744Z"
+  },
+  "hf-baidu-unlimited-ocr": {
+    "name": "baidu/Unlimited-OCR",
+    "officialUrl": "https://huggingface.co/baidu/Unlimited-OCR",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T23:33:31.418Z",
+    "lastVerified": "2026-12-13T23:33:31.418Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-baidu-unlimited-ocr",
+    "contentHash": "25ee1eb80d6375102bffa0787314c950c89bd6ad2f38b7c7fb1b6a7f5cbb542a",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "apsl-react-native-keyboard-aware-scroll-view": {
+    "name": "react-native-keyboard-aware-scroll-view",
+    "officialUrl": "https://github.com/APSL/react-native-keyboard-aware-scroll-view",
+    "lastChecked": "2026-12-13T23:33:33.920Z",
+    "revisionIdentifier": "9eee405f",
+    "lastVerified": "2026-12-13T23:33:33.920Z"
+  },
+  "meshery-meshery": {
+    "name": "meshery/meshery",
+    "officialUrl": "https://github.com/meshery/meshery",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-13T23:33:40.640Z",
+    "lastVerified": "2026-12-13T23:33:40.640Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-meshery-meshery",
+    "contentHash": "583344266cf6c41cee507bf6917c9b56a6febb6fddcf825e4e03b2379cae689e",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 14,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "sqlpage-sqlpage": {
+    "name": "sqlpage/SQLPage",
+    "officialUrl": "https://github.com/sqlpage/SQLPage",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-13T23:33:44.968Z",
+    "lastVerified": "2026-12-13T23:33:44.968Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-sqlpage-sqlpage",
+    "contentHash": "cfe0a0e68904d52115a74f15295192f23686cc36e6ac4656554866744569cdac",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

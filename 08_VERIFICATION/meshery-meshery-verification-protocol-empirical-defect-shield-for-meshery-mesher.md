@@ -4,22 +4,22 @@
 {
   "source_repository": "meshery/meshery",
   "source_url": "https://github.com/meshery/meshery",
-  "source_version": "4ded9e6a",
+  "source_version": "e57e89be",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-13T02:28:54.277Z",
+  "timestamp": "2026-12-13T23:33:42.796Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meshery-meshery",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `4ded9e6a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T02:28:54.277Z`  
+> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `e57e89be`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T23:33:42.796Z`  
 > **Learning ID**: `learn-github-meshery-meshery`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `meshery/meshery` (Commit: `4ded9e6a`)
+- **Target Repository**: `meshery/meshery` (Commit: `e57e89be`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T02:28:52.302Z  
+> **Harvest Timestamp**: 2026-12-13T23:33:40.640Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12491 stars
+- **Stars / Engagement**: 12495 stars
 
 ---
 
@@ -815,11 +815,11 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #25527** (2026-12-12): **[mesheryctl] Exit non-zero from system check --preflight when prerequisites are not met**
-  *Symptoms*: **Notes for Reviewers**  - This PR fixes #25514  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [x] Yes, I signed my commits.  ## Intent  Follow-up on PR #25527 (fixes `#25514`): address a CodeRabbit thread on TestPreflightCheckFailsWhenPrerequisitesNotMet. After the Docker check fails, check.go still runs the Kubernetes checks, so with a real kubeconfig the short-mode test would contact a real cluster. The test now points KUBECONFIG at a missing file and sets KUBERNETES_SERVICE_HOST to "", like the passing-path test. Plus a signed-off merge of upstream master so the branch is up to date for merge. No production code changes.  ## What Changed  - `mesheryctl system check --preflight` now returns the new MeshKit error `ErrPrerequisitesNotMet` (`mesheryctl-1279`) when any check for the current context's platform fails, so the command exits non-zero instead of 0. It also silences usage output on that path and resets the `failure` counter before the checks run. `next_error_code` goes up to 1280, and the guide `running-system-checks-using-mesheryctl.md` now documents the non-zero exit with an example: `mesheryctl system check --preflight && mesheryctl system start`. - New tests in `check_test.go`:   - `TestPreflightCheckFailsWhenPrerequisitesNotMet` makes the Docker check fail by pointing `DOCKER_HOST` at a socket that does not exist. It also points `KUBECONFIG` at a missing file and sets `KUBERNETES_SERVICE_HOST` to an empty value, s
+- **Issue #25583** (2026-12-13): **fix(ui): honor Grafana custom All values in dashboard queries**
+  *Symptoms*: ## What Changed  Codex assisted with investigation, implementation, and testing.  The Grafana board response is an internal projection consumed by BoardView. This change uses the existing endpoint, which is outside the shared schemas. Regression tests cover comments between matcher tokens and nested aliases in both declaration orders. The six review fixes were published in 9d235dee; the subsequent master sync changes only the upstream release-notification workflow. Full Grafana display/URL formatting, double formatting of already regex-escaped aliases, and literal backticks inside backtick-quoted generated globs remain outside this change.  - Include each Grafana template variable’s optional `allValue` in the board response and use it in panel queries when **All** is the first saved selection. - Expand nested variable references and time macros inside custom All values. Format nested multi-value selections as `{us,eu}` by default or as escaped regex alternatives with `${region:regex}`. Convert `=` and `!=` label matchers that reference a custom All value to `=~` and `!~`. - Document the selection rules and add server and UI regression tests for custom All values, including quoted matchers and cyclic references.  <!-- no-mistakes-pr-appendix:v1 sha256=3ac01f9874a0cba8983e0563ecde0971200bd6746db739522fbe9b3aeb5e68d8 --> ## Risk Assessment  ✅ Low: The two-file follow-up against published head 46b2f25d consumes standalone labels once, skips matcher scanning for static selectors i
 
-- **Issue #25525** (2026-12-12): **[Helm] Default the meshery chart Ingress to networking.k8s.io/v1**
-  *Symptoms*: **Notes for Reviewers**  - This PR fixes #25513  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [x] Yes, I signed my commits.  ## Intent  Sync PR #25525 (fixes `#25513`) with master, as the approving maintainer asked: a signed-off merge commit of upstream/master into the branch. No changes to the PR's own files (install/kubernetes/helm/meshery/templates/ingress.yaml and values.yaml); the PR diff against master is unchanged.  ## What Changed  - `install/kubernetes/helm/meshery/templates/ingress.yaml` now uses `networking.k8s.io/v1` as the default Ingress `apiVersion` instead of `extensions/v1beta1`. Offline renders such as `helm template` and GitOps tools now get `v1`. The chart uses `networking.k8s.io/v1beta1` only when the cluster serves `v1beta1` Ingress but not `v1`. Setting `ingress.apiVersion` still overrides the detection. - With `networking.k8s.io/v1`, every ingress path now gets a `pathType`, because that API requires one. A path without a `pathType` gets `Prefix`, so the rendered Ingress is valid. - In `install/kubernetes/helm/meshery/values.yaml`, comments now describe how an empty `ingress.apiVersion` is resolved and the `Prefix` default. A leftover commented-out `## apiVersion:` line is removed.  ## Risk Assessment  ✅ Low: The new merge commit b847405f859 has parents ccd824f8ba9 and 32fdddca025 and is signed off. It changes neither PR file, and the PR's diff against master is still the same small Helm Ingress fix. Th
+- **Issue #25581** (2026-12-13): **[Telemetry] Grafana dashboards ignore custom All values and can aggregate the wrong workloads**
+  *Symptoms*: ### Current behavior  Meshery broadens a saved Grafana dashboard’s query when a variable has an explicit All selection and a custom All value. On panel 4 (“Used”) of [Kubernetes dashboard 8588, revision 1](https://grafana.com/api/dashboards/8588/revisions/1/download), this included another workload’s memory and returned 1,000 MiB instead of 100 MiB.  ### Reproduction  1. Use that dashboard JSON. It declares `allValue: "()"` for Deployment, Statefulset, and Daemonset. The published export has empty selections; set the saved current values to Deployment = `$__all`, Statefulset = `api`, Daemonset = `$__all`, and Node = `node-a`. 2. Read the dashboard through Meshery’s Grafana client and resolve panel 4 as BoardView does. The saved pod matcher is `^$Deployment$Statefulset$Daemonset.*$`. 3. Evaluate the sum with two `container_memory_working_set_bytes` samples on node-a: `pod_name="api-0"` at 104857600 bytes and `pod_name="worker-api-0"` at 943718400 bytes.  | | Resolved pod matcher | Result | |---|---|---:| | Meshery | `^.*api.*.*$` | 1048576000 bytes | | With the dashboard's custom All value | `^()api().*$` | 104857600 bytes |  ### Expected behavior  When All is explicitly selected, honor the dashboard author’s configured custom All value. Ordinary selections, unset variables, and dashboards without a custom All value should retain their current behavior. [Grafana variable documentation](https://grafana.com/docs/grafana/latest/dashboards/variables/add-template-variables/#custom-
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -836,1107 +836,627 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `478e18c1` (2026-12-12)
-**Commit Message**: Merge pull request #25435 from AnupamKumar-1/fix/relationship-eval-coalescing
+### Incident Patch 1: `cc97d35f` (2026-12-13)
+**Commit Message**: Merge pull request #24586 from tusharrr5/docs/fix-sidebar-24425
 
-fix(server): coalesce relationship evals by payload and cap concurrency
+[Docs] Improve sidebar text contrast in light mode
 
-**File**: `server/handlers/evaluation_tracker.go` (modified, +40/-5)
+**File**: `docs/assets/scss/_root-variables.scss` (modified, +3/-1)
 ```diff
-@@ -1,30 +1,65 @@
- package handlers
- 
- import (
-+	"context"
- 	"sync"
-+	"time"
- 
- 	"github.com/meshery/schemas/models/v1beta1/pattern"
- )
- 
-+// maxConcurrentRelationshipEvaluations caps evaluations started by
-+// EvaluateRelationshipPolicy that are running at once, including timed-out ones
-+// that have not yet returned. Other EvaluateDesign callers are not counted. The
-+// value is a conservative starting point, not a measured limit.
-+const maxConcurrentRelationshipEvaluations = 8
-+
- type evalResult struct {
--	resp pattern.EvaluationResponse
--	err  error
-+	resp    pattern.EvaluationResponse
-+	err     error
-+	timeout time.Duration
+@@ -86,7 +86,8 @@
+   
+   --code:#952a1e;
+   --sidebar-text-color: var(--color-secondary-medium);
+-  --sidebar-active-text-color: var(--color-grey-light);
++  --sidebar-active-text-color: var(--color-secondary-dark);
++  --sidebar-active-link-color: #00483f; /* Darkened brand teal: 5.06:1 against the darkest light sidebar gradient stop (#adb5bd) */
  }
  
--// evaluationTracker coalesces concurrent evaluations of the same design:
-+// evaluationTracker coalesces concurrent evaluations sharing the same key:
- // the first caller runs the evaluation, the rest wait for its result.
- type evaluationTracker struct {
- 	mu       sync.Mutex
- 	inFlight map[string][]chan evalResult
-+	slots    chan struct{}
+ .dark-mode {
+@@ -189,6 +190,7 @@
+     --code:#bf3526;
+   --sidebar-text-color: var(--color-secondary-light);
+   --sidebar-active-text-color: var(--color-secondary-medium);
++  --sidebar-active-link-color: var(--brand-color);
  }
  
- func newEvaluationTracker() *evaluationTracker {
- 	return &evaluationTracker{
- 		inFlight: make(map[string][]chan evalResult),
-+		slots:    make(chan struct{}, maxConcurrentRelationshipEvaluations),
-+	}
-+}
-+
-+// acquireSlot waits for room to run an evaluation and gives up when ctx ends.
-+// Each successful call must be paired with releaseSlot.
-+func (t *evaluationTracker) acquireSlot(ctx context.Context) error {
-+	if err := ctx.Err(); err != nil {
-+		return err
- 	}
-+
-+	select {
-+	case t.slots <- struct{}{}:
-+		// select picks at random when both cases are ready, so recheck ctx.
-+		if err := ctx.Err(); err != nil {
-+			<-t.slots
-+			return err
-+		}
-+		return nil
-+	case <-ctx.Done():
-+		return ctx.Err()
-+	}
-+}
-+
-+func (t *evaluationTracker) releaseSlot() {
-+	<-t.slots
- }
- 
--// acquire returns (leader=true, nil) for the first caller per designID;
-+// acquire returns (leader=true, nil) for the first caller per key (designID);
- // subsequent callers get (false, waitCh) and must read one value from waitCh.
- func (t *evaluationTracker) acquire(designID string) (leader bool, wait <-chan evalResult) {
- 	t.mu.Lock()
-@@ -40,7 +75,7 @@ func (t *evaluationTracker) acquire(designID string) (leader bool, wait <-chan e
- }
- 
- // publish broadcasts the result to all waiters. Idempotent: subsequent
--// calls for the same designID after the entry is cleared are no-ops.
-+// calls for the same key (designID) after the entry is cleared are no-ops.
- func (t *evaluationTracker) publish(designID string, result evalResult) {
- 	t.mu.Lock()
- 	waiters, ok := t.inFlight[designID]
+ @media (max-width: 600px) {
 ```
 
-**File**: `server/handlers/meshsync_handler.go` (modified, +2/-1)
+**File**: `docs/assets/scss/_sidebar.scss` (modified, +36/-22)
 ```diff
-@@ -1,6 +1,7 @@
- package handlers
- 
- import (
-+	"context"
- 	"encoding/base64"
- 	"encoding/json"
- 	"errors"
-@@ -370,7 +371,7 @@ func (h *Handler) GetMeshSyncResources(rw http.ResponseWriter, r *http.Request,
- 
- 		resources = []model.KubernetesResource{} // clear resources to save memory
- 		// evalResponse, error := h.Rego.RegoPolicyHandler(rawDesign, RelationshipPolicyPackageName)
--		evalResponse, error := h.EvaluateDesign(pattern.EvaluationRequest{
-+		evalResponse, error := h.EvaluateDesign(context.Background(), pattern.EvaluationRequest{
- 			Design: rawDesign,
- 		}, 1)
- 
-```
-
-**File**: `server/handlers/policy_relationship_handler.go` (modified, +138/-82)
-```diff
-@@ -2,6 +2,8 @@ package handlers
- 
- import (
- 	"context"
-+	"crypto/sha256"
-+	"encoding/hex"
- 	"encoding/json"
- 	"errors"
- 	"fmt"
-@@ -360,12 +362,17 @@ func (h *Handler) policyEvalTimeout() time.Duration {
- }
- 
- // EvaluateDesign evaluates the design based on the relationship policies.
--// evalIterations is an upper bound on evaluation passes; the loop may stop earlier if no
--// re-evaluation-triggering actions remain.
-+// It returns ctx.Err() if ctx has already ended before evaluation starts or
-+// ends between passes. evalIterations is an upper bound on evaluation passes;
-+// the loop stops early if no re-evaluation-triggering actions remain.
- func (h *Handler) EvaluateDesign(
-+	ctx context.Context,
- 	relationshipPolicyEvalPayload pattern.EvaluationRequest,
- 	evalIterations int,
- ) (pattern.EvaluationResponse, error) {
-+	if err := ctx.Err(); err != nil {
-+		return pattern.EvaluationResponse{}, err
-+	}
- 
- 	// hydrate the design file components from the registry if needed.
- 	// meshkit's patternHelpers.HydratePattern is typed against
-@@ -418,6 +425,9 @@ func (h *Handler) EvaluateDesign(
- 	}
- 
- 	for i := range MAX_RE_EVALUATION_DEPTH {
-+		if err := ctx.Err(); err != nil {
-+			return pattern.EvaluationResponse{}, err
-+		}
- 
- 		var evaluationResponse pattern.EvaluationResponse
- 		var err error
-@@ -769,10 +779,19 @@ func registryComponentDefinitionToV1beta1(entity interface{}) (*component.Compon
- 	return dst, true
- }
- 
--// runRelationshipEvaluation runs eval behind a panic-recovery boundary and
-+func evalContextError(ctx context.Context) error {
-+	if errors.Is(ctx.Err(), context.DeadlineExceeded) {
-+		return errEvalTimeout
-+	}
-+	return ctx.Err()
-+}
-+
-+// runRelationshipEvaluation runs eval behind a panic-recovery boundary,
- // fans the result out to both the per-request channels and the coalescing
--// tracker so coalesced followers unblock on every termination path
--// (success, error, cancellation, panic).
-+// tracker so the leader and coalesced followers unblock on every termination
-+// path (success, error, panic, timeout, cancellation), and returns the
-+// published result. It is the only publisher of the result. respCh and errCh
-+// must be buffered; exactly one of them receives a value.
- //
- // A panic inside EvaluateDesign (engine bug, malformed design, nil deref
- // deep in the registry) used to crash the whole Meshery process: an
-@@ -791,46 +810,57 @@ func runRelationshipEvaluation(
- 	log logger.Handler,
- 	tracker *evaluationTracker,
- 	designKey string,
-+	timeout time.Duration,
- 	eval func() (pattern.EvaluationResponse, error),
- 	respCh chan<- pattern.EvaluationResponse,
- 	errCh chan<- error,
--) {
--	defer func() {
--		r := recover()
--		if r == nil {
--			return
--		}
--		// Stack stays server-side: ErrPolicyEval flows the inner error
--		// string into the JSON longDescription returned to API clients,
--		// so the full stack is logged here and only the panic value
--		// propagates to errCh / coalesced followers / the response body.
--		panicErr := fmt.Errorf("panic during relationship evaluation: %v", r)
--		if log != nil {
--			log.Error(fmt.Errorf("%s\n%s", panicErr.Error(), debug.Stack()))
--		}
--		tracker.publish(designKey, evalResult{err: panicErr})
--		// Non-blocking send: if the leader's select already returned
--		// via ctx.Done() the receiver is gone and a blocking send
--		// would leak this goroutine forever.
--		select {
--		case errCh <- panicErr:
--		default:
--		}
-+) evalResult {
-+	if ctx.Err() != nil {
-+		result := evalResult{err: evalContextError(ctx), timeout: timeout}
-+		tracker.publish(designKey, result)
-+		errCh <- result.err
-+		return result
-+	}
-+
-+	resultCh := make(chan evalResult, 1)
-+	go func() {
-+		defer func() {
-+			r := recover()
-+			if r == nil {
-+				return
-+			}
-+			// Stack stays server-side: ErrPolicyEval flows the inner error
-+			// string into the JSON longDescription returned to API clients,
-+			// so the full stack is logged here and only the panic value
-+			// propagates to errCh / coalesced followers / the response body.
-+			panicErr := fmt.Errorf("panic during relationship evaluation: %v", r)
-+			if log != nil {
-+				log.Error(fmt.Errorf("%s\n%s", panicErr.Error(), debug.Stack()))
-+			}
-+			resultCh <- evalResult{err: panicErr}
-+		}()
-+		resp, err := eval()
-+		resultCh <- evalResult{resp: resp, err: err}
- 	}()
- 
-+	var result evalResult
-+	select {
-+	case <-ctx.Done():
-+	case result = <-resultCh:
-+	}
-+	// Both cases can be ready at once, so a result seen after ctx ended is discarded.
- 	if ctx.Err() != nil {
--		tracker.publish(designKey, evalResult{err: ctx.Err()})
--		return
-+		result = evalResult{err: evalContextError(ctx)}
- 	}
-+	result.timeout = timeout
- 
--	resp, err := eval()
--	if err != nil {
--		tracker.publish(designKey, evalResult{err: err})
--		errCh <- err
--		return
-+	tracker.publish(designKey, result)
-+	if result.err != nil {
-+		errCh <- result.err
-+		return result
- 	}
--	tracker.publish(designKey, evalResult{resp: resp})
--	respCh <- resp
-+	respCh <- result.resp
-+	return re
-```
-
-**File**: `server/handlers/policy_relationship_handler_test.go` (modified, +565/-10)
-```diff
-@@ -9,6 +9,7 @@ import (
- 	"net/http"
- 	"net/http/httptest"
- 	"strings"
-+	"sync"
- 	"testing"
- 	"time"
- 
-@@ -73,6 +74,7 @@ func TestRunRelationshipEvaluation_RecoversPanic(t *testing.T) {
- 			newTestLogger(t),
- 			tracker,
- 			"design-1",
-+			time.Second,
- 			func() (pattern.EvaluationResponse, error) {
- 				panic("synthetic engine explosion")
- 			},
-@@ -113,19 +115,17 @@ func TestRunRelationshipEvaluation_RecoversPanic(t *testing.T) {
- 
- func TestRunRelationshipEvaluation_PanicDoesNotDeadlock(t *testing.T) {
- 	// If the leader has already given up — typically via the surrounding
--	// handler's evalCtx.Done() case returning before this goroutine
--	// finishes — the request handler is no longer reading errCh. A
--	// blocking send from inside the recover path would then leak this
--	// goroutine forever. Use unbuffered channels with no reader and
--	// trigger a real panic so the recover-path's non-blocking send is
--	// what's actually under test (the early ctx-cancellation guard
--	// short-circuits before eval() is called and exercises a different
--	// path).
-+	// handler's request-cancellation case returning before this goroutine
-+	// finishes — the request handler is no longer reading errCh. Use
-+	// buffered channels with no reader, as the handler does, and trigger a
-+	// real panic so the recover path is what's actually under test (the
-+	// early ctx-cancellation guard short-circuits before eval() is called
-+	// and exercises a different path).
- 	tracker := newEvaluationTracker()
- 	tracker.acquire("design-2")
- 
--	respCh := make(chan pattern.EvaluationResponse)
--	errCh := make(chan error)
-+	respCh := make(chan pattern.EvaluationResponse, 1)
-+	errCh := make(chan error, 1)
- 
- 	done := make(chan struct{})
- 	go func() {
-@@ -135,6 +135,7 @@ func TestRunRelationshipEvaluation_PanicDoesNotDeadlock(t *testing.T) {
- 			newTestLogger(t),
- 			tracker,
- 			"design-2",
-+			time.Second,
- 			func() (pattern.EvaluationResponse, error) {
- 				panic("synthetic engine explosion with no receiver")
- 			},
-@@ -166,6 +167,7 @@ func TestRunRelationshipEvaluation_PassesThroughEvalError(t *testing.T) {
- 		newTestLogger(t),
- 		tracker,
- 		"design-3",
-+		time.Second,
- 		func() (pattern.EvaluationResponse, error) {
- 			return pattern.EvaluationResponse{}, sentinel
- 		},
-@@ -1371,6 +1373,559 @@ func TestEvaluateRelationshipPolicy_Success_ResponsePayloadStructure(t *testing.
- 	assertSuccessResponseKeys(t, rec.Body.Bytes())
- }
- 
-+type gatedLogger struct {
-+	logger.Handler
-+	entered chan struct{}
-+	release chan struct{}
-+	open    func()
-+}
-+
-+func (l *gatedLogger) Info(description ...interface{}) {
-+	if len(description) > 0 && description[0] == "Evaluation completed in iteration " {
-+		l.entered <- struct{}{}
-+		<-l.release
-+	}
-+}
-+
-+func setViperForTest(t *testing.T, key string, value interface{}) {
-+	t.Helper()
-+	previous := viper.Get(key)
-+	viper.Set(key, value)
-+	t.Cleanup(func() {
-+		viper.Set(key, previous)
-+	})
-+}
-+
-+func newGatedEvalHandler(t *testing.T) (*Handler, *gatedLogger) {
-+	t.Helper()
-+	setViperForTest(t, "USE_GO_POLICY_ENGINE", true)
-+
-+	base := newTestLogger(t)
-+	gate := &gatedLogger{
-+		Handler: base,
-+		entered: make(chan struct{}, 2),
-+		release: make(chan struct{}),
-+	}
-+	gate.open = sync.OnceFunc(func() { close(gate.release) })
-+	t.Cleanup(gate.open)
-+	return &Handler{
-+		log:         gate,
-+		evalTracker: newEvaluationTracker(),
-+		GoEngine:    gopolicies.NewGoEngine(base),
-+	}, gate
-+}
-+
-+func serveEvaluation(ctx context.Context, h *Handler, body string) <-chan *httptest.ResponseRecorder {
-+	done := make(chan *httptest.ResponseRecorder, 1)
-+	go func() {
-+		req := httptest.NewRequest(http.MethodPost, "/api/policy/relationship/evaluate", strings.NewReader(body)).WithContext(ctx)
-+		rec := httptest.NewRecorder()
-+		h.EvaluateRelationshipPolicy(rec, req, nil, &models.User{}, &models.DefaultLocalProvider{})
-+		done <- rec
-+	}()
-+	return done
-+}
-+
-+func awaitResponse(t *testing.T, done <-chan *httptest.ResponseRecorder) *httptest.ResponseRecorder {
-+	t.Helper()
-+	select {
-+	case rec := <-done:
-+		return rec
-+	case <-time.After(5 * time.Second):
-+		t.Fatal("handler did not return")
-+		return nil
-+	}
-+}
-+
-+func awaitEvaluation(t *testing.T, gate *gatedLogger) {
-+	t.Helper()
-+	select {
-+	case <-gate.entered:
-+	case <-time.After(5 * time.Second):
-+		t.Fatal("evaluation did not start")
-+	}
-+}
-+
-+func trackerCounts(tr *evaluationTracker) (keys, followers int) {
-+	tr.mu.Lock()
-+	defer tr.mu.Unlock()
-+	for _, waiters := range tr.inFlight {
-+		keys++
-+		followers += len(waiters)
-+	}
-+	return keys, followers
-+}
-+
-+type expirableContext struct {
-+	context.Context
-+	done chan struct{}
-+}
-+
-+func newExpirableContext() (ctx context.Context, expire func()) {
-+	c := &expirableContext{Context: context.Background(), done: make(chan struct{})}
-+	return c, func() { close(c.done) }
-+}
-+
-+func (c *expirableContext) Done() <-chan struct{} { return c.done }
-+
-+func (c *expirableContext) Err() error {
-+	select {
-+	case <-c.done:
-+		return contex
-```
-
----
-
-### Incident Patch 2: `2f4bf71b` (2026-12-12)
-**Commit Message**: Merge pull request #25491 from Dasmat13/fix/connection-chip-definition-icons
-
-fix(ui): resolve connection chip icons from connection definitions
-
-**File**: `ui/components/connections/ConnectionTable.columns.test.tsx` (modified, +49/-0)
-```diff
-@@ -260,4 +260,53 @@ describe('useConnectionColumns chip ping wiring', () => {
-     const chip = renderNameCell(columns, { id: 'conn-4', kind: 'github' }, 'github-repo');
-     expect(chip.handlePing).toBeUndefined();
-   });
-+
-+  it('uses kindLogo from the connection definition and falls back on placeholder values', () => {
-+    const columns = renderColumns();
-+    const customChip = renderNameCell(
-+      columns,
-+      { id: 'conn-5', kind: 'kubernetes', kindLogo: 'static/img/custom-k8s.svg' },
-+      'cluster-custom',
-+    );
-+    expect(customChip.iconSrc).toBe('/static/img/custom-k8s.svg');
-+
-+    const fallbackChip = renderNameCell(
-+      columns,
-+      { id: 'conn-6', kind: 'kubernetes', kindLogo: 'null' },
-+      'cluster-fallback',
-+    );
-+    expect(fallbackChip.iconSrc).toBe('/static/img/integrations/kubernetes.svg');
-+  });
-+
-+  it('uses connectionMetadataState icon when row kindLogo is a placeholder or blank', () => {
-+    const columns = renderColumns({
-+      connectionMetadataState: {
-+        github: { icon: 'static/img/meshmodels/github/color/github-color.svg' },
-+        kubernetes: { icon: 'static/img/meshmodels/kubernetes/color/kubernetes-color.svg' },
-+      },
-+    });
-+
-+    const githubChip = renderNameCell(
-+      columns,
-+      { id: 'conn-7', kind: 'github', kindLogo: 'null' },
-+      'github-conn',
-+    );
-+    expect(githubChip.iconSrc).toBe('/static/img/meshmodels/github/color/github-color.svg');
-+
-+    const k8sPlaceholderChip = renderNameCell(
-+      columns,
-+      { id: 'conn-8', kind: 'kubernetes', kindLogo: '   ' },
-+      'k8s-conn',
-+    );
-+    expect(k8sPlaceholderChip.iconSrc).toBe(
-+      '/static/img/meshmodels/kubernetes/color/kubernetes-color.svg',
-+    );
-+
-+    const k8sRowLogoChip = renderNameCell(
-+      columns,
-+      { id: 'conn-9', kind: 'kubernetes', kindLogo: 'static/img/custom-k8s.svg' },
-+      'k8s-custom',
-+    );
-+    expect(k8sRowLogoChip.iconSrc).toBe('/static/img/custom-k8s.svg');
-+  });
- });
-```
-
-**File**: `ui/components/connections/ConnectionTable.columns.tsx` (modified, +8/-4)
-```diff
-@@ -21,7 +21,7 @@ import MultiSelectWrapper from '../general/multi-select-wrapper';
- 
- import { Keys } from '@meshery/schemas/permissions';
- import { CustomTextTooltip } from '../meshery-mesh-interface/PatternService/CustomTextTooltip';
--import { getFallbackImageBasedOnKind, normalizeStaticImagePath } from '@/utils/fallback';
-+import { getConnectionIconSrc, type ConnectionMetadataMap } from '@/utils/fallback';
- import type { ConnectionTransitionMap } from './ConnectionTable.constants';
- import type { EnvironmentOption, RowData } from './ConnectionTable.types';
- 
-@@ -103,6 +103,7 @@ type UseConnectionColumnsArgs = {
-   // Per-kind connection state machine, keyed by connection kind. Sourced from
-   // the connection definitions' `transitionMap` (see `_app.tsx`).
-   transitionMapByKind: Record<string, ConnectionTransitionMap | undefined> | null;
-+  connectionMetadataState?: ConnectionMetadataMap;
- };
- 
- export const useConnectionColumns = ({
-@@ -120,6 +121,7 @@ export const useConnectionColumns = ({
-   pingPrometheus,
-   pingMeshery,
-   transitionMapByKind,
-+  connectionMetadataState,
- }: UseConnectionColumnsArgs) => {
-   const canAssignConnectionsToEnv = useHasPermission(
-     Keys.WorkspaceManagementAssignConnectionsToEnvironment,
-@@ -185,9 +187,10 @@ export const useConnectionColumns = ({
-             const name = getColumnValue(tableMeta.rowData, 'metadata.name', nextColumns);
-             const kind = getColumnValue(tableMeta.rowData, 'kind', nextColumns);
-             const connectionId = getColumnValue(tableMeta.rowData, 'id', nextColumns);
--            const iconSrc = normalizeStaticImagePath(
--              getColumnValue(tableMeta.rowData, 'kindLogo', nextColumns) ||
--                getFallbackImageBasedOnKind(kind),
-+            const iconSrc = getConnectionIconSrc(
-+              kind,
-+              connectionMetadataState,
-+              getColumnValue(tableMeta.rowData, 'kindLogo', nextColumns),
-             );
- 
-             // Only attach handlePing for kinds that support a chip ping. An
-@@ -565,6 +568,7 @@ export const useConnectionColumns = ({
-     pingPrometheus,
-     pingMeshery,
-     transitionMapByKind,
-+    connectionMetadataState,
-     updatingConnection,
-     url,
-   ]);
-```
-
-**File**: `ui/components/connections/ConnectionTable.options.tsx` (modified, +5/-0)
-```diff
-@@ -5,6 +5,7 @@ import { iconMedium } from '../../css/icons.styles';
- 
- import { Keys } from '@meshery/schemas/permissions';
- import FormatConnectionMetadata from './metadata';
-+import type { ConnectionMetadataMap } from '@/utils/fallback';
- import type { ConnectionRow, ExpansionFlags, SelectedRows } from './ConnectionTable.types';
- 
- type UseConnectionTableOptionsArgs = {
-@@ -20,6 +21,7 @@ type UseConnectionTableOptionsArgs = {
-   columns: Array<{ name: string }>;
-   filteredConnections: ConnectionRow[];
-   meshsyncControllerState: unknown;
-+  connectionMetadataState?: ConnectionMetadataMap;
-   selectedConnectionId?: string;
-   updateUrlWithConnectionId?: (connectionId: string) => void;
-   expansionFlags: React.MutableRefObject<ExpansionFlags>;
-@@ -39,6 +41,7 @@ export const useConnectionTableOptions = ({
-   columns,
-   filteredConnections,
-   meshsyncControllerState,
-+  connectionMetadataState,
-   selectedConnectionId,
-   updateUrlWithConnectionId,
-   expansionFlags,
-@@ -176,6 +179,7 @@ export const useConnectionTableOptions = ({
-                         <FormatConnectionMetadata
-                           connection={connection}
-                           meshsyncControllerState={meshsyncControllerState}
-+                          connectionMetadataState={connectionMetadataState}
-                         />
-                       </ContentContainer>
-                     </Grid2>
-@@ -190,6 +194,7 @@ export const useConnectionTableOptions = ({
-     [
-       columns,
-       expansionFlags,
-+      connectionMetadataState,
-       filteredConnections,
-       handleDeleteConnections,
-       meshsyncControllerState,
-```
-
-**File**: `ui/components/connections/ConnectionTable.test.tsx` (modified, +48/-0)
-```diff
-@@ -903,4 +903,52 @@ describe('ConnectionTable', () => {
-     );
-     expect(tabsBeforeTable & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-   });
-+
-+  it('does not let placeholder kindLogo values shadow connectionMetadataState icons', async () => {
-+    uiState.connectionMetadataState = {
-+      github: {
-+        transitions: ['connected'],
-+        icon: 'static/img/meshmodels/github/color/github-color.svg',
-+      },
-+      kubernetes: {
-+        transitions: ['connected'],
-+        icon: 'static/img/meshmodels/kubernetes/color/kubernetes-color.svg',
-+      },
-+    };
-+
-+    getConnectionsQuery.mockReturnValue({
-+      data: {
-+        connections: [
-+          makeConnection({ id: 'conn-gh', kind: 'github', kindLogo: 'null' }),
-+          makeConnection({ id: 'conn-k8s-blank', kind: 'kubernetes', kindLogo: '  ' }),
-+          makeConnection({
-+            id: 'conn-k8s-custom',
-+            kind: 'kubernetes',
-+            kindLogo: 'static/img/custom-k8s.svg',
-+          }),
-+          makeConnection({ id: 'conn-unknown', kind: 'custom-kind', kindLogo: 'undefined' }),
-+        ],
-+        totalCount: 4,
-+      },
-+      isError: false,
-+      error: undefined,
-+      refetch: refetchConnections,
-+      isLoading: false,
-+    });
-+
-+    render(<ConnectionTable />);
-+
-+    await waitFor(() => {
-+      expect(dataTableProps?.data).toHaveLength(4);
-+    });
-+
-+    expect(dataTableProps.data[0].kindLogo).toBe(
-+      'static/img/meshmodels/github/color/github-color.svg',
-+    );
-+    expect(dataTableProps.data[1].kindLogo).toBe(
-+      'static/img/meshmodels/kubernetes/color/kubernetes-color.svg',
-+    );
-+    expect(dataTableProps.data[2].kindLogo).toBe('static/img/custom-k8s.svg');
-+    expect(dataTableProps.data[3].kindLogo).toBeUndefined();
-+  });
- });
-```
-
-**File**: `ui/components/connections/ConnectionTable.tsx` (modified, +6/-1)
-```diff
-@@ -39,6 +39,7 @@ import {
- } from './ConnectionTable.constants';
- import type { ConnectionTransitionMap } from './ConnectionTable.constants';
- import { useConnectionActions } from './ConnectionTable.hooks';
-+import { normalizeStaticImagePath } from '@/utils/fallback';
- import { useConnectionColumns } from './ConnectionTable.columns';
- import { useConnectionTableOptions } from './ConnectionTable.options';
- import { ConnectionActionMenu } from './ConnectionActionMenu';
-@@ -304,7 +305,9 @@ const ConnectionTable = ({
-     return connectionData.connections.filter(Boolean).map((connection) => ({
-       ...connection,
-       nextStatus: connection.nextStatus || connectionMetadataState?.[connection.kind]?.transitions,
--      kindLogo: connection.kindLogo || connectionMetadataState?.[connection.kind]?.icon,
-+      kindLogo: normalizeStaticImagePath(connection.kindLogo)
-+        ? connection.kindLogo
-+        : connectionMetadataState?.[connection.kind]?.icon,
-     }));
-   }, [connectionData?.connections, connectionMetadataState]) as ConnectionRow[];
- 
-@@ -623,6 +626,7 @@ const ConnectionTable = ({
-     pingPrometheus,
-     pingMeshery,
-     transitionMapByKind,
-+    connectionMetadataState,
-   });
-   const columnNames = useMemo(
-     () => columns.map((column) => column.name),
-@@ -645,6 +649,7 @@ const ConnectionTable = ({
-     columns,
-     filteredConnections,
-     meshsyncControllerState,
-+    connectionMetadataState,
-     selectedConnectionId,
-     updateUrlWithConnectionId,
-     expansionFlags,
-```
-
-**File**: `ui/components/connections/metadata.test.tsx` (modified, +45/-2)
-```diff
-@@ -112,8 +112,8 @@ vi.mock('@meshery/schemas/mesheryApi', () => ({
- }));
- 
- vi.mock('./ConnectionChip', () => ({
--  TooltipWrappedConnectionChip: ({ title, handlePing, disabled }) => (
--    <button disabled={disabled} onClick={handlePing} type="button">
-+  TooltipWrappedConnectionChip: ({ title, handlePing, disabled, iconSrc }) => (
-+    <button disabled={disabled} onClick={handlePing} data-icon-src={iconSrc || ''} type="button">
-       {String(title)}
-     </button>
-   ),
-@@ -178,6 +178,49 @@ describe('FormatConnectionMetadata', () => {
-     expect(pingNats).toHaveBeenCalledWith({ connectionID: 'connection-1' });
-   });
- 
-+  it('uses connection.kindLogo or connectionMetadataState for the kubernetes connection chip', () => {
-+    const baseConnection = {
-+      id: 'connection-1',
-+      kind: 'kubernetes',
-+      status: 'connected',
-+      metadata: {
-+        name: 'cluster-a',
-+        server: 'https://cluster-a.local',
-+        meshsync_deployment_mode: 'operator',
-+      },
-+    };
-+
-+    const { rerender } = render(
-+      <FormatConnectionMetadata
-+        meshsyncControllerState={{}}
-+        connection={{ ...baseConnection, kindLogo: 'static/img/from-row.svg' }}
-+        connectionMetadataState={{ kubernetes: { icon: 'static/img/from-def.svg' } }}
-+      />,
-+    );
-+    expect(screen.getByRole('button', { name: 'cluster-a' })).toHaveAttribute(
-+      'data-icon-src',
-+      '/static/img/from-row.svg',
-+    );
-+
-+    rerender(
-+      <FormatConnectionMetadata
-+        meshsyncControllerState={{}}
-+        connection={baseConnection}
-+        connectionMetadataState={{ kubernetes: { icon: 'static/img/from-def.svg' } }}
-+      />,
-+    );
-+    expect(screen.getByRole('button', { name: 'cluster-a' })).toHaveAttribute(
-+      'data-icon-src',
-+      '/static/img/from-def.svg',
-+    );
-+
-+    rerender(<FormatConnectionMetadata meshsyncControllerState={{}} connection={baseConnection} />);
-+    expect(screen.getByRole('button', { name: 'cluster-a' })).toHaveAttribute(
-+      'data-icon-src',
-+      '/static/img/integrations/kubernetes.svg',
-+    );
-+  });
-+
-   const kubernetesConnection = (mode = 'operator') => ({
-     id: 'connection-1',
-     kind: 'kubernetes',
-```
-
-**File**: `ui/components/connections/metadata.tsx` (modified, +40/-9)
-```diff
-@@ -27,7 +27,8 @@ import useKubernetesHook, {
- } from '@/utils/hooks/useKubernetesHook';
- import { TooltipWrappedConnectionChip } from './ConnectionChip';
- import { ControllerLogsButton, controllerHasLogs } from './controllerLogs';
--import { CONTROLLER_STATES, MESHSYNC_DEPLOYMENT_TYPE } from '../../utils/Enum';
-+import { CONTROLLER_STATES, CoreConnectionKinds, MESHSYNC_DEPLOYMENT_TYPE } from '../../utils/Enum';
-+import { getConnectionIconSrc, type ConnectionMetadataMap } from '@/utils/fallback';
- import { formatToTitleCase } from '../../utils/utils';
- import { KUBERNETES } from '@/constants/common';
- 
-@@ -183,7 +184,28 @@ const ControllerDiagnosticsSection = ({ connectionId, statusKey }) => {
-   );
- };
- 
--const KubernetesMetadataFormatter = ({ meshsyncControllerState, connection, metadata }) => {
-+type ConnectionDetails = {
-+  id?: string;
-+  kind?: string;
-+  kindLogo?: string;
-+  status?: string;
-+  createdAt?: string | number | Date | null;
-+  updatedAt?: string | number | Date | null;
-+  metadata?: Record<string, any>;
-+  [key: string]: any;
-+};
-+
-+const KubernetesMetadataFormatter = ({
-+  meshsyncControllerState,
-+  connection,
-+  metadata,
-+  connectionMetadataState,
-+}: {
-+  meshsyncControllerState: unknown;
-+  connection: ConnectionDetails;
-+  metadata: Record<string, any>;
-+  connectionMetadataState?: ConnectionMetadataMap;
-+}) => {
-   const pingKubernetes = useKubernetesHook();
-   const { ping: pingMesheryOperator } = useMesheryOperator();
-   const { ping: pingMeshSync } = useMeshsSyncController();
-@@ -225,7 +247,11 @@ const KubernetesMetadataFormatter = ({ meshsyncControllerState, connection, meta
-                     tooltip={`Server: ${metadata.server}`}
-                     title={metadata.name}
-                     status={connection.status}
--                    iconSrc={'/static/img/integrations/kubernetes.svg'}
-+                    iconSrc={getConnectionIconSrc(
-+                      connection?.kind || CoreConnectionKinds.kubernetes,
-+                      connectionMetadataState,
-+                      connection?.kindLogo,
-+                    )}
-                     handlePing={handleKubernetesClick}
-                   />
-                 </ListItem>
-@@ -298,7 +324,7 @@ const KubernetesMetadataFormatter = ({ meshsyncControllerState, connection, meta
-                       iconSrc="/static/img/integrations/meshery-operator.svg"
-                       width="9rem"
-                     />
--                    {controllerHasLogs(operatorState) && (
-+                    {connection.id && controllerHasLogs(operatorState) && (
-                       <ControllerLogsButton connectionId={connection.id} controller="operator" />
-                     )}
-                   </ListItem>
-@@ -318,7 +344,7 @@ const KubernetesMetadataFormatter = ({ meshsyncControllerState, connection, meta
-                           iconSrc="/static/img/extensions/meshsync.svg"
-                           width="9rem"
-                         />
--                        {controllerHasLogs(meshSyncState) && (
-+                        {connection.id && controllerHasLogs(meshSyncState) && (
-                           <ControllerLogsButton
-                             connectionId={connection.id}
-                             controller="meshsync"
-@@ -338,7 +364,7 @@ const KubernetesMetadataFormatter = ({ meshsyncControllerState, connection, meta
-                           iconSrc="/static/img/integrations/nats-icon-color.svg"
-                           width="9rem"
-                         />
--                        {controllerHasLogs(natsState) && (
-+                        {connection.id && controllerHasLogs(natsState) && (
-                           <ControllerLogsButton connectionId={connection.id} controller="broker" />
-                         )}
-                       </ListItem>
-@@ -544,9 +570,13 @@ export const MeshSyncDataFormatter = ({ metadata }) => {
-   );
- };
- 
--const FormatConnectionMetadata = (props) => {
-+const FormatConnectionMetadata = (props: {
-+  connection: ConnectionDetails;
-+  meshsyncControllerState?: unknown;
-+  connectionMetadataState?: ConnectionMetadataMap;
-+}) => {
-   const theme = useTheme();
--  const { connection, meshsyncControllerState } = props;
-+  const { connection, meshsyncControllerState, connectionMetadataState } = props;
-   let formatter;
- 
-   switch (connection.kind) {
-@@ -555,7 +585,8 @@ const FormatConnectionMetadata = (props) => {
-         <KubernetesMetadataFormatter
-           meshsyncControllerState={meshsyncControllerState}
-           connection={connection}
--          metadata={connection.metadata}
-+          metadata={connection.metadata || {}}
-+          connectionMetadataState={connectionMetadataState}
-         />
-       );
-       break;
-```
-
-**File**: `ui/components/connections/wizard/kubernetesImportResult.tsx` (modified, +6/-2)
-```diff
-@@ -10,6 +10,7 @@ import {
-   type KubernetesImportPresentation,
- } from '../ConnectionWizard.helpers';
- import FormatConnectionMetadata from '../metadata';
-+import type { ConnectionMetadataMap } from '@/utils/fallback';
- import { ConnectionStateChip } from '../ConnectionChip';
- import { StepHeader } from '../ConnectionWizardStepContent';
- import type { GenericRecord, WizardContext, WizardStep } from './types';
-@@ -73,8 +74,10 @@ const ConnectionsLink = styled(Link)(({ theme }) => ({
- // ---------------------------------------------------------------------------
- 
- const KubernetesReceiptBody = ({ ctx }: { ctx: WizardContext }) => {
--  const controllerState = useSelector(
--    (state: { ui: { controllerState: unknown } }) => state.ui.controllerState,
-+  const { controllerState, connectionMetadataState } = useSelector(
-+    (state: {
-+      ui: { controllerState: unknown; connectionMetadataState?: ConnectionMetadataMap };
-+    }) => state.ui,
-   );
- 
-   // Configure mode operates on a single connection: show the same live detail
-@@ -95,6 +98,7 @@ const KubernetesReceiptBody = ({ ctx }: { ctx: WizardContext }) => {
-         <FormatConnectionMetadata
-           connection={configuredConnection}
-           meshsyncControllerState={controllerState}
-+          connectionMetadataState={connectionMetadataState}
-         />
-       </Box>
-     );
-```
-
----
-
-### Incident Patch 3: `82d5d2d1` (2026-12-12)
-**Commit Message**: Merge remote-tracking branch 'origin/master' into fix/relationship-eval-coalescing
-
-Signed-off-by: AnupamKumar-1 <[REDACTED_EMAIL]>
-
-**File**: `docs/content/en/guides/mesheryctl/running-system-checks-using-mesheryctl.md` (modified, +6/-0)
-```diff
-@@ -24,6 +24,12 @@ mesheryctl system check --preflight
- 
- It ends with `Meshery prerequisites met` or `Meshery prerequisites not met`. Only the checks for your context's platform count toward that result. For example, a failed Kubernetes check does not fail the preflight when your context's platform is `docker`.
- 
-+When the prerequisites are not met, the command also exits with a non-zero status and error `mesheryctl-1279`, so a script or CI job can stop before it deploys Meshery:
-+
-+```bash
-+mesheryctl system check --preflight && mesheryctl system start
-+```
-+
- ## Check a running deployment
- 
- Run `mesheryctl system check` with no flags after you deploy Meshery:
-```
-
-**File**: `docs/data/errorindex/mesheryctl_errors_index.json` (modified, +18/-0)
-```diff
-@@ -4366,6 +4366,24 @@
-         "Check your git remote configuration with 'git remote -v'",
-         "Navigate to the root directory of your Meshery fork before running this command"
-       ]
-+    },
-+    {
-+      "code": "mesheryctl-1279",
-+      "moniker": "ErrPrerequisitesNotMetCode",
-+      "component": {
-+        "name": "mesheryctl",
-+        "type": "client"
-+      },
-+      "numericCode": "1279",
-+      "severity": "alert",
-+      "shortDescription": "Meshery prerequisites not met",
-+      "longDescription": "One or more preflight checks failed for the platform of the current context",
-+      "probableCause": [
-+        "Docker is not running or not reachable, or the Kubernetes cluster in your kubeconfig is not reachable or below the minimum supported version."
-+      ],
-+      "suggestedRemediation": [
-+        "Fix the checks marked `!!` in the output above, then run `mesheryctl system check --preflight` again. Verify the platform of your current context with `mesheryctl system context view`."
-+      ]
+@@ -258,9 +258,10 @@
+       transition: transform 0.25s ease-in-out;
      }
-   ],
-   "schemaVersion": 2
-```
-
-**File**: `docs/data/errorref/mesheryctl_errors_export.json` (modified, +9/-0)
-```diff
-@@ -2324,6 +2324,15 @@
-         "short_description": "Prerequisite check failed for registry generate",
-         "probable_cause": "Prerequisites to run registry generate were not met",
-         "suggested_remediation": "Ensure the command is executed from the root of a cloned fork of https://github.com/meshery/meshery\nCheck your git remote configuration with 'git remote -v'\nNavigate to the root directory of your Meshery fork before running this command"
-+      },
-+      "1279": {
-+        "name": "ErrPrerequisitesNotMetCode",
-+        "code": "1279",
-+        "severity": "Alert",
-+        "long_description": "One or more preflight checks failed for the platform of the current context",
-+        "short_description": "Meshery prerequisites not met",
-+        "probable_cause": "Docker is not running or not reachable, or the Kubernetes cluster in your kubeconfig is not reachable or below the minimum supported version.",
-+        "suggested_remediation": "Fix the checks marked `!!` in the output above, then run `mesheryctl system check --preflight` again. Verify the platform of your current context with `mesheryctl system context view`."
-       }
+ 
+-    &:hover {
++    &:hover,
++    &:focus-visible {
+       opacity: 1;
+-      color: var(--brand-color);
++      color: var(--sidebar-active-link-color);
+     }
+ 
+     &.child-toggle {
+@@ -275,7 +276,7 @@
+   // opacity so the expanded state reads clearly.
+   & li.active-path > .sidebar-section-flex-wrapper > .sidebar-section-toggle {
+     opacity: 1;
+-    color: var(--brand-color); /* Highlight caret on active path */
++    color: var(--sidebar-active-link-color); /* Highlight caret on active path */
+ 
+     .caret-icon {
+       font-size: 1.35rem;
+@@ -380,36 +381,59 @@
+ 
+   & .td-sidebar-link:hover,
+   & .td-sidebar-link:focus {
+-    color: var(--brand-color);
++    color: var(--sidebar-active-link-color);
+     text-decoration: none;
+ 
+     &>span {
+-      color: var(--brand-color);
++      color: var(--sidebar-active-link-color);
      }
    }
-```
-
-**File**: `install/kubernetes/helm/meshery/templates/ingress.yaml` (modified, +10/-6)
-```diff
-@@ -1,12 +1,15 @@
- {{- if .Values.ingress.enabled -}}
- {{- $fullName := include "meshery.name" . -}}
- {{- $svcPort := .Values.service.port -}}
--{{- $apiVersion := "extensions/v1beta1" -}}
-+{{- /*
-+Default to networking.k8s.io/v1. Offline renders (helm template, GitOps
-+tools) do not list Ingress in .Capabilities, so only fall back to v1beta1
-+when the cluster serves it but not v1. Set ingress.apiVersion to override.
-+*/ -}}
-+{{- $apiVersion := "networking.k8s.io/v1" -}}
- {{- if .Values.ingress.apiVersion -}}
- {{- $apiVersion = .Values.ingress.apiVersion -}}
--{{- else if .Capabilities.APIVersions.Has "networking.k8s.io/v1/Ingress" -}}
--{{- $apiVersion = "networking.k8s.io/v1" }}
--{{- else if .Capabilities.APIVersions.Has "networking.k8s.io/v1beta1/Ingress" -}}
-+{{- else if and (not (.Capabilities.APIVersions.Has "networking.k8s.io/v1/Ingress")) (.Capabilities.APIVersions.Has "networking.k8s.io/v1beta1/Ingress") -}}
- {{- $apiVersion = "networking.k8s.io/v1beta1" }}
- {{- end }}
- apiVersion: {{ $apiVersion }}
-@@ -41,8 +44,9 @@ spec:
-         paths:
-           {{- range .paths }}
-           - path: {{ .path }}
--            {{- if and .pathType (eq $apiVersion "networking.k8s.io/v1") }}
--            pathType: {{ .pathType }}
-+            {{- if eq $apiVersion "networking.k8s.io/v1" }}
-+            {{- /* networking.k8s.io/v1 requires pathType on every path. */}}
-+            pathType: {{ .pathType | default "Prefix" }}
-             {{- end }}
-             backend:
-             {{- if eq $apiVersion "networking.k8s.io/v1" }}
-```
-
-**File**: `install/kubernetes/helm/meshery/values.yaml` (modified, +3/-2)
-```diff
-@@ -89,20 +89,21 @@ ingress:
-   enabled: false
-   ingressClassName:
-   # className: # fallback alias for ingressClassName
-+  # Ingress API version. Empty renders networking.k8s.io/v1, or
-+  # networking.k8s.io/v1beta1 on a cluster that serves only v1beta1.
-   apiVersion:
-   annotations:
-     {}
-     # kubernetes.io/ingress.class: nginx
-     # kubernetes.io/tls-acme: "true"
  
--  ## apiVersion:
+   & .td-sidebar-link.active,
+   & .td-sidebar-nav-active-item {
+-    color: var(--brand-color);
++    color: var(--sidebar-active-link-color);
+     text-decoration: none;
+ 
+     &>span {
+-      color: var(--brand-color);
++      color: var(--sidebar-active-link-color);
+     }
+   }
+ 
+-  & .td-sidebar-nav__section-title.active-path>.td-sidebar-link {
++  // Additional font weight on active leaf links provides clearer orientation in light mode
++  // while preserving existing dark-mode typography.
++  body:not(.dark-mode) & .td-sidebar-nav ul:not(.with-child) > li > a.td-sidebar-link.active {
++    font-weight: 600;
++  }
++
++  // Expanded ancestor links in light mode use the darkened secondary color for contrast.
++  body:not(.dark-mode) & .td-sidebar-nav__section-title.active-path > .td-sidebar-link:not(.active):not(:hover):not(:focus),
++  body:not(.dark-mode) & .td-sidebar-nav__section-title.active-path > .sidebar-section-flex-wrapper > .td-sidebar-link:not(.active):not(:hover):not(:focus) {
++    scroll-margin-bottom: 8rem;
+     color: var(--sidebar-active-text-color);
+     text-decoration: none;
+ 
+-    &>span {
++    & > span {
+       color: var(--sidebar-active-text-color);
+     }
+   }
+ 
+-  & .td-sidebar-nav__section-title.active-path>.td-sidebar-link.active,
+-  & .td-sidebar-nav__section-title.active-path>.td-sidebar-link.active>span {
+-    color: var(--brand-color);
++  // In dark mode, preserve upstream active-path selector behavior exactly.
++  .dark-mode & .td-sidebar-nav__section-title.active-path > .td-sidebar-link:not(.active):not(:hover):not(:focus) {
++    scroll-margin-bottom: 8rem;
++    color: var(--sidebar-active-text-color);
++    text-decoration: none;
++
++    & > span {
++      color: var(--sidebar-active-text-color);
++    }
++  }
++
++  & .td-sidebar-nav__section-title.active-path > .td-sidebar-link.active,
++  & .td-sidebar-nav__section-title.active-path > .td-sidebar-link.active > span,
++  & .td-sidebar-nav__section-title.active-path > .sidebar-section-flex-wrapper > .td-sidebar-link.active,
++  & .td-sidebar-nav__section-title.active-path > .sidebar-section-flex-wrapper > .td-sidebar-link.active > span {
++    scroll-margin-bottom: 8rem;
++    color: var(--sidebar-active-link-color);
+   }
+ 
+   & .td-sidebar-link.tree-root {
+@@ -452,16 +476,6 @@
+       padding-top: 0;
+     }
+   }
 -
-   hosts:
-     - host: meshery.local
-       paths:
-         - path: /
-           pathType: Prefix
- 
-+      ## pathType is required by networking.k8s.io/v1; paths without one get Prefix.
-       ## For Kubernetes >= 1.18 you should specify the pathType (determines how Ingress paths should be matched)
-       ## See https://kubernetes.io/blog/2020/04/02/improvements-to-the-ingress-api-in-kubernetes-1.18/#better-path-matching-with-path-types
- 
+-  & .td-sidebar-link.active span {
+-    color: var(--brand-color);
+-  }
+-
+-  & .td-sidebar-nav__section-title.active-path>.td-sidebar-link,
+-  & .td-sidebar-nav__section-title.active-path>.td-sidebar-link span {
+-    scroll-margin-bottom: 8rem;
+-    color: var(--sidebar-active-text-color);
+-  }
+ }
+ .dark-mode .sidebar-container {
+   & .td-search__input {
 ```
 
-**File**: `mesheryctl/helpers/component_info.json` (modified, +1/-1)
+---
+
+### Incident Patch 2: `ef0502d0` (2026-12-13)
+**Commit Message**: Merge branch 'master' into docs/fix-sidebar-24425
+
+**File**: `docs/content/en/concepts/logical/relationships/images/embedded-design-hierarchical-parent-wallet-relationship.js` (removed, +0/-150)
 ```diff
-@@ -1,5 +1,5 @@
- {
-   "name": "mesheryctl",
-   "type": "client",
--  "next_error_code": 1279
-+  "next_error_code": 1280
- }
+@@ -1,150 +0,0 @@
+-
+-       import cytoscape from 'https://cdn.jsdelivr.net/npm/cytoscape@3.27.0/+esm'
+-       const data = {"elements":{"nodes":[{"data":{"id":"38ed4b60-7e98-4f95-afec-c1ed9ad1b7a6","label":"wasm-plugin-mg","schemaId":"components.meshery.io/v1beta1","badges":{"inventoryBadge":{"$componentId":"38ed4b60-7e98-4f95-afec-c1ed9ad1b7a6","id":"inventoryBadge","html":"<span\n         id=\"38ed4b60-7e98-4f95-afec-c1ed9ad1b7a6-inventoryWalletBadge\"\n         style=\"width:5rem;height:5rem;border-radius:50%;font-size:2rem;color:white;display:flex;justify-content:center;align-items:center;background-color:#A020F0;z-index:101;user-select:none;-webkit-touch-callout:none;-webkit-user-select:none;-khtml-user-select:none;-moz-user-select:none;-ms-user-select:none;position:absolute;transform:translate(-1.9rem, -2.1rem)\"\n         >\n         1\n       </span>","pos":{"halign":"right","valign":"bottom"}}}},"position":{"x":1495.9952283311475,"y":419.1272019197314},"group":"nodes","removed":false,"selected":false,"selectable":true,"locked":false,"grabbable":true,"pannable":false,"classes":""}]},"elementStyles":{"38ed4b60-7e98-4f95-afec-c1ed9ad1b7a6":{"events":"yes","text-events":"no","textEvents":"no","transition-property":"none","transitionProperty":"none","transition-duration":"0ms","transitionDuration":"0ms","transition-delay":"0ms","transitionDelay":"0ms","transition-timing-function":"linear","transitionTimingFunction":"linear","display":"element","visibility":"visible","opacity":"1","text-opacity":"1","textOpacity":"1","min-zoomed-font-size":"12px","minZoomedFontSize":"12px","z-compound-depth":"auto","zCompoundDepth":"auto","z-index-compare":"manual","zIndexCompare":"manual","z-index":"0","zIndex":"0","overlay-padding":"10px","overlayPadding":"10px","overlay-color":"rgb(0,0,0)","overlayColor":"rgb(0,0,0)","overlay-opacity":"0","overlayOpacity":"0","overlay-shape":"round-rectangle","overlayShape":"round-rectangle","underlay-padding":"10px","underlayPadding":"10px","underlay-color":"rgb(0,0,0)","underlayColor":"rgb(0,0,0)","underlay-opacity":"0","underlayOpacity":"0","underlay-shape":"round-rectangle","underlayShape":"round-rectangle","ghost":"no","ghost-offset-x":"0px","ghostOffsetX":"0px","ghost-offset-y":"0px","ghostOffsetY":"0px","ghost-opacity":"0","ghostOpacity":"0","text-valign":"bottom","textValign":"bottom","text-halign":"center","textHalign":"center","color":"rgb(0,0,0)","text-outline-color":"rgb(0,0,0)","textOutlineColor":"rgb(0,0,0)","text-outline-opacity":"1","textOutlineOpacity":"1","text-background-color":"rgb(210,212,210)","textBackgroundColor":"rgb(210,212,210)","text-background-opacity":"0.7","textBackgroundOpacity":"0.7","text-background-padding":"2px","textBackgroundPadding":"2px","text-border-opacity":"0","textBorderOpacity":"0","text-border-color":"rgb(0,0,0)","textBorderColor":"rgb(0,0,0)","text-border-width":"0px","textBorderWidth":"0px","text-border-style":"solid","textBorderStyle":"solid","text-background-shape":"round-rectangle","textBackgroundShape":"round-rectangle","text-justification":"auto","textJustification":"auto","font-family":"Qanelas Soft, sans-serif","fontFamily":"Qanelas Soft, sans-serif","font-style":"normal","fontStyle":"normal","font-weight":"300","fontWeight":"300","font-size":"8px","fontSize":"8px","text-transform":"none","textTransform":"none","text-wrap":"ellipsis","textWrap":"ellipsis","text-overflow-wrap":"whitespace","textOverflowWrap":"whitespace","text-max-width":"80px","textMaxWidth":"80px","text-outline-width":"0px","textOutlineWidth":"0px","line-height":"1","lineHeight":"1","label":"wasm-plugin-mg","text-rotation":"none","textRotation":"none","text-margin-x":"0px","textMarginX":"0px","text-margin-y":"7px","textMarginY":"7px","source-label":"","sourceLabel":"","source-text-rotation":"none","sourceTextRotation":"none","source-text-margin-x":"0px","sourceTextMarginX":"0px","source-text-margin-y":"0px","sourceTextMarginY":"0px","source-text-offset":"0px","sourceTextOffset":"0px","target-label":"","targetLabel":"","target-text-rotation":"none","targetTextRotation":"none","target-text-margin-x":"0px","targetTextMarginX":"0px","target-text-margin-y":"0px","targetTextMarginY":"0px","target-text-offset":"0px","targetTextOffset":"0px","height":"24px","width":"24px","shape":"ellipse","shape-polygon-points":"-1 -1 1 -1 1 1 -1 1","shapePolygonPoints":"-1 -1 1 -1 1 1 -1 1","background-color":"rgb(70,107,176)","backgroundColor":"rgb(70,107,176)","background-fill":"solid","backgroundFill":"solid","background-opacity":"1","backgroundOpacity":"1","background-blacken":"0","backgroundBlacken":"0","background-gradient-stop-colors":"rgb(153,153,153)","backgroundGradientStopColors":"rgb(153,153,153)","background-gradient-stop-positions":"0%","backgroundGradientStopPositions":"0%","background-gradient-direction":"to-bottom","backgroundGradientDirection":"to-bottom","padding":"6px","padding-relative-to":"width","paddingRelativeTo":"width","bounds-expansion":"0px","boundsExpansi
+```
+
+**File**: `docs/content/en/concepts/logical/relationships/index.md` (modified, +7/-8)
+```diff
+@@ -192,16 +192,15 @@ Logical or declarative links between components where one component refers to an
+ 
+ ### 6. Hierarchical - Parent - Wallet
+ 
+-**Example**
++A wallet relationship copies part of a child component's configuration into its parent.
+ 
+-- Example 1) (binary and configuration) --> IstioWASMPlugin
+-- Example 2) WASMFilter (binary and configuration) --> IstioEnvoyFilter
++<details>
++<summary>Example: Meshery WASMFilter → Istio EnvoyFilter</summary>
++
++The child is a Meshery `WASMFilter`, and the parent is an Istio `EnvoyFilter`. The relationship reads the child's `configuration.config` and writes it to `configuration.spec.configPatches[].patch.value` in the parent.
++
++See the [relationship selector example]({{< ref "project/contributing/models/relationships.md#actions-mutatorref-and-mutatedref" >}}) for the source and destination paths.
+ 
+-<details close><summary>Visual Representation of Hierarchical-Parent-Wallet Relationship</summary>
+-           <figure><br><figcaption>1. Hierarchical-Parent-Wallet: WASMFilter and IstioEnvoyFilter<a target="_blank" href="https://playground.meshery.io/extension/meshmap?mode=design&design=7d3107fb-c0fe-43cb-9729-cf1674e5d1af"> (open in playground)</a></figcaption>
+-           </figure>
+-<div id="embedded-design-d0987b9a-b20e-4bc1-b47c-69ca3078d380" style="height:30rem;width:100%;"></div>
+-<script src="./images/embedded-design-hierarchical-parent-wallet-relationship.js" type="module" ></script>
+ </details>
+ 
+ ### 7. Hierarchical - Parent - Inventory
+```
+
+---
+
+### Incident Patch 3: `6d25f610` (2026-12-13)
+**Commit Message**: Merge branch 'master' into docs/fix-sidebar-24425
+
+**File**: `.github/actions/comment-preview-on-pr/app/main.py` (modified, +63/-23)
+```diff
+@@ -1,14 +1,15 @@
++import json
+ import logging
+ import sys
+-import json
+ from pathlib import Path
+-from typing import Optional
++from typing import Optional, Tuple
+ 
+ import httpx
+ from github import Github
+ from pydantic import BaseSettings, SecretStr
+ 
+ github_api = "https://api.github.com"
++DEFAULT_TIMEOUT_SECONDS = 30.0
+ 
+ 
+ class Settings(BaseSettings):
+@@ -19,7 +20,8 @@ class Settings(BaseSettings):
+     input_deploy_url: str
+ 
+ 
+-def get_pr_details(repo, event):
++def get_pr_details(repo, event) -> Tuple[Optional[int], Optional[str]]:
++    """Extract (pr_number, head_sha) from pull_request or workflow_run events."""
+     pull_request = event.get("pull_request")
+     if pull_request:
+         pr_number = event.get("number") or pull_request.get("number")
+@@ -34,21 +36,67 @@ def get_pr_details(repo, event):
+             return None, None
+         commit = repo.get_commit(sha=head_sha)
+         pulls = commit.get_pulls()
+-        if pulls.totalCount > 0:
+-            # A commit can be in multiple PRs. We'll take the first one found.
+-            return pulls[0].number, pulls[0].head.sha
++        open_pr = None
++        for pr in pulls:
++            if getattr(pr, "state", None) == "open":
++                open_pr = pr
++                break
++        selected_pr = open_pr
++        if selected_pr is not None:
++            selected_head = getattr(getattr(selected_pr, "head", None), "sha", None)
++            return selected_pr.number, selected_head or head_sha
+         logging.error(f"No PR found for hash: {head_sha}")
+         return None, head_sha
+ 
+     logging.error("Unsupported GitHub event payload")
+     return None, None
+ 
+ 
++def post_preview_comment(
++    github_repository: str,
++    token: str,
++    pr_number: int,
++    deploy_url: str,
++    head_sha: Optional[str] = None,
++    post_fn=httpx.post,
++    timeout: float = DEFAULT_TIMEOUT_SECONDS,
++) -> bool:
++    """Post preview deployment comment to the PR issue endpoint."""
++    display_sha = head_sha or "unknown"
++    github_headers = {"Authorization": f"token {token}"}
++    url = f"{github_api}/repos/{github_repository}/issues/{pr_number}/comments"
++    logging.info(f"Using comments URL: {url}")
++    try:
++        response = post_fn(
++            url,
++            headers=github_headers,
++            json={"body": f"🚀 Preview for commit {display_sha} at: {deploy_url}"},
++            timeout=timeout,
++        )
++    except httpx.HTTPError as exc:
++        logging.error(f"HTTP error posting comment: {exc}")
++        return False
++
++    if not (200 <= response.status_code < 300):
++        logging.error(
++            f"Error posting comment (status {response.status_code}): {response.text}"
++        )
++        return False
++    return True
++
++
+ if __name__ == "__main__":
+     logging.basicConfig(level=logging.INFO)
+     settings = Settings()
+-    logging.info(f"Using config: {settings.json()}")
+-    g = Github(settings.input_token.get_secret_value())
++    deploy_url = settings.input_deploy_url.strip()
++    if not deploy_url:
++        logging.error("input_deploy_url must not be empty")
++        sys.exit(1)
++    logging.info(
++        f"Running for repo={settings.github_repository} event={settings.github_event_name}"
++    )
++    token = settings.input_token.get_secret_value()
++    g = Github(token)
+     repo = g.get_repo(settings.github_repository)
+     try:
+         with settings.github_event_path.open() as event_file:
+@@ -59,20 +107,12 @@ def get_pr_details(repo, event):
+     pr_number, pr_head_sha = get_pr_details(repo, event)
+     if not pr_number:
+         sys.exit(0)
+-    display_sha = pr_head_sha or "unknown"
+-    github_headers = {
+-        "Authorization": f"token {settings.input_token.get_secret_value()}"
+-    }
+-    url = f"{github_api}/repos/{settings.github_repository}/issues/{pr_number}/comments"
+-    logging.info(f"Using comments URL: {url}")
+-    response = httpx.post(
+-        url,
+-        headers=github_headers,
+-        json={
+-            "body": f"🚀 Preview for commit {display_sha} at: {settings.input_deploy_url}"
+-        },
+-    )
+-    if not (200 <= response.status_code <= 300):
+-        logging.error(f"Error posting comment: {response.text}")
++    if not post_preview_comment(
++        settings.github_repository,
++        token,
++        pr_number,
++        deploy_url,
++        head_sha=pr_head_sha,
++    ):
+         sys.exit(1)
+     logging.info("Finished")
 \ No newline at end of file
 ```
 
-**File**: `mesheryctl/helpers/errorutil_errors_index.json` (modified, +18/-0)
+**File**: `.github/actions/comment-preview-on-pr/tests/test_main.py` (added, +147/-0)
 ```diff
-@@ -4366,6 +4366,24 @@
-         "Check your git remote configuration with 'git remote -v'",
-         "Navigate to the root directory of your Meshery fork before running this command"
-       ]
-+    },
-+    {
-+      "code": "mesheryctl-1279",
-+      "moniker": "ErrPrerequisitesNotMetCode",
-+      "component": {
-+        "name": "mesheryctl",
-+        "type": "client"
-+      },
-+      "numericCode": "1279",
-+      "severity": "alert",
-+      "shortDescription": "Meshery prerequisites not met",
-+      "longDescription": "One or more preflight checks failed for the platform of the current context",
-+      "probableCause": [
-+        "Docker is not running or not reachable, or the Kubernetes cluster in your kubeconfig is not reachable or below the minimum supported version."
-+      ],
-+      "suggestedRemediation": [
-+        "Fix the checks marked `!!` in the output above, then run `mesheryctl system check --preflight` again. Verify the platform of your current context with `mesheryctl system context view`."
-+      ]
-     }
-   ],
-   "schemaVersion": 2
+@@ -0,0 +1,147 @@
++import importlib.util
++import sys
++import types
++import unittest
++from pathlib import Path
++from types import SimpleNamespace
++
++
++def _install_dependency_stubs():
++    try:
++        import httpx  # noqa: F401
++    except Exception:
++        httpx_mod = types.ModuleType("httpx")
++
++        class HTTPError(Exception):
++            pass
++
++        httpx_mod.HTTPError = HTTPError
++        httpx_mod.post = lambda *args, **kwargs: None
++        sys.modules["httpx"] = httpx_mod
++
++    try:
++        from github import Github  # noqa: F401
++    except Exception:
++        github_mod = types.ModuleType("github")
++        github_mod.Github = object
++        sys.modules["github"] = github_mod
++
++    try:
++        from pydantic import BaseSettings, SecretStr  # noqa: F401
++    except Exception:
++        pydantic_mod = types.ModuleType("pydantic")
++
++        class BaseSettings:
++            pass
++
++        class SecretStr:
++            pass
++
++        pydantic_mod.BaseSettings = BaseSettings
++        pydantic_mod.SecretStr = SecretStr
++        sys.modules["pydantic"] = pydantic_mod
++
++
++_install_dependency_stubs()
++
++MAIN_PATH = Path(__file__).resolve().parents[1] / "app" / "main.py"
++SPEC = importlib.util.spec_from_file_location("comment_preview_main", MAIN_PATH)
++comment_preview_main = importlib.util.module_from_spec(SPEC)
++SPEC.loader.exec_module(comment_preview_main)
++
++
++class CommentPreviewTest(unittest.TestCase):
++    def test_pull_request_event_extracts_number_and_sha(self):
++        event = {
++            "number": 42,
++            "pull_request": {"number": 42, "head": {"sha": "abc1234"}},
++        }
++        pr_number, sha = comment_preview_main.get_pr_details(None, event)
++        self.assertEqual((pr_number, sha), (42, "abc1234"))
++
++    def test_workflow_run_prefers_open_pr_over_closed_pr(self):
++        closed_pr = SimpleNamespace(
++            number=10, state="closed", head=SimpleNamespace(sha="oldsha")
++        )
++        open_pr = SimpleNamespace(
++            number=11, state="open", head=SimpleNamespace(sha="newsha")
++        )
++        commit = SimpleNamespace(get_pulls=lambda: [closed_pr, open_pr])
++        repo = SimpleNamespace(get_commit=lambda sha: commit)
++
++        pr_number, sha = comment_preview_main.get_pr_details(
++            repo, {"workflow_run": {"head_commit": {"id": "headsha"}}}
++        )
++        self.assertEqual((pr_number, sha), (11, "newsha"))
++
++    def test_workflow_run_with_only_closed_pr_returns_none(self):
++        closed_pr = SimpleNamespace(
++            number=10, state="closed", head=SimpleNamespace(sha="oldsha")
++        )
++        commit = SimpleNamespace(get_pulls=lambda: [closed_pr])
++        repo = SimpleNamespace(get_commit=lambda sha: commit)
++
++        pr_number, sha = comment_preview_main.get_pr_details(
++            repo, {"workflow_run": {"head_commit": {"id": "headsha"}}}
++        )
++        self.assertIsNone(pr_number)
++        self.assertEqual(sha, "headsha")
++
++    def test_workflow_run_without_head_commit_returns_none(self):
++        pr_number, sha = comment_preview_main.get_pr_details(
++            None, {"workflow_run": {"head_commit": {}}}
++        )
++        self.assertIsNone(pr_number)
++        self.assertIsNone(sha)
++
++    def test_post_preview_comment_rejects_300_and_passes_timeout(self):
++        calls = []
++
++        def fake_post(url, headers=None, json=None, timeout=None):
++            calls.append((url, headers, json, timeout))
++            return SimpleNamespace(status_code=300, text="Multiple Choices")
++
++        ok = comment_preview_main.post_preview_comment(
++            "meshery/meshery",
++            "tok",
++            99,
++            "https://preview.example.com",
++            head_sha="deadbeef",
++            post_fn=fake_post,
++            timeout=15.0,
++        )
++        self.assertFalse(ok)
++        self.assertEqual(len(calls), 1)
++        self.assertEqual(calls[0][3], 15.0)
++        self.assertIn("deadbeef", calls[0][2]["body"])
++
++    def test_post_preview_comment_accepts_201_and_handles_http_error(self):
++        def ok_post(*args, **kwargs):
++            return SimpleNamespace(status_code=201, text="Created")
++
++        self.assertTrue(
++            comment_preview_main.post_preview_comment(
++                "meshery/meshery",
++                "tok",
++                99,
++                "https://preview.example.com",
++                post_fn=ok_post,
++            )
++        )
++
++        def err_post(*args, **kwargs):
++            raise comment_preview_main.httpx.HTTPError("timed out")
++
++        self.assertFalse(
++            comment_preview_main.post_preview_comment(
++                "meshery/meshery",
++                "tok",
++                99,
++                "https://preview.example.com",
++                post_fn=err_post,
++            )
++        )
++
++
++if __name__ == "__main__":
++    unittest.main()
 ```
 
-**File**: `mesheryctl/internal/cli/root/system/check.go` (modified, +6/-0)
+**File**: `.github/copilot-instructions.md` (modified, +1/-1)
 ```diff
-@@ -176,6 +176,7 @@ mesheryctl system check --operator
+@@ -2,7 +2,7 @@
  
- 		runPreflightCheck := systemCheckFlags.Pre || systemCheckFlags.Preflight
- 		if runPreflightCheck {
-+			failure = 0
- 			err := hc.RunPreflightHealthChecks()
- 			if err != nil {
- 				return err
-@@ -189,6 +190,11 @@ mesheryctl system check --operator
- 				suffix = "not met"
- 			}
- 			utils.Log.Info(fmt.Sprintf(output, prefix, suffix))
-+			if failure > 0 {
-+				// The checks above already explain what failed.
-+				cmd.SilenceUsage = true
-+				return ErrPrerequisitesNotMet(failure)
-+			}
- 			return nil
- 		}
+ ## No-mistakes required for functional pull requests
  
+-Functional pull requests must be pushed through no-mistakes (`no-mistakes axi run --intent "<goal>"` or `git push no-mistakes <branch>`), which writes the `## Pipeline` attestation the merge check requires. A clone without a `no-mistakes` remote needs `no-mistakes init` once. Website-only, documentation-only, and CI-only pull requests are exempt. At most three pipeline runs per pull request; if the change is not green after three, stop and ask a maintainer. See `AGENTS.md` and [Build & Release (CI)](../docs/content/en/project/contributing/build-and-release.md#no-mistakes-merge-gate).
++Functional pull requests must be pushed through no-mistakes (`no-mistakes axi run --intent "<goal>"` or `git push no-mistakes <branch>`), which writes the `## Pipeline` attestation the merge check requires. A clone without a `no-mistakes` remote needs `no-mistakes init` once. Website-only, documentation-only, and CI-only pull requests are exempt. See `AGENTS.md` and [Build & Release (CI)](../docs/content/en/project/contributing/build-and-release.md#no-mistakes-merge-gate).
+ 
+ ## Project Overview
+ 
+```
+
+**File**: `.github/dependabot.yml` (modified, +19/-0)
+```diff
+@@ -55,3 +55,22 @@ updates:
+   labels:
+   - kind/chore
+   - pr/dependencies
++- package-ecosystem: github-actions
++  directory: "/"
++  schedule:
++    interval: monthly
++  open-pull-requests-limit: 5
++  labels:
++  - kind/chore
++  - pr/dependencies
++  ignore:
++  # Pinned by the generated pull-request-reviewer.lock.yml; bump via `gh aw compile`.
++  - dependency-name: "github/gh-aw-actions"
++  - dependency-name: "github/gh-aw-actions/*"
++  groups:
++    github-actions:
++      patterns:
++      - "*"
++      update-types:
++      - "minor"
++      - "patch"
+```
+
+**File**: `.github/integration-test-config.yaml` (modified, +2/-4)
+```diff
+@@ -22,7 +22,5 @@ test:
+         - 'https://meshery.io'
+   duration: 2s
+ 
+-# Service mesh under test in Service Mesh Performance Spec format
+-# See: https://github.com/service-mesh-performance/service-mesh-performance/blob/master/protos/service_mesh.proto
+-mesh:
+-  type: 3
++# Meshery Registry model name under test
++mesh: istio
+```
+
+**File**: `.github/labeler.yml` (modified, +2/-2)
+```diff
+@@ -27,7 +27,7 @@ component/extensions:
+ - changed-files:
+   - any-glob-to-any-file:
+     - "install/docker-extension/**/*"
+-    - "ui/components/ExtensionSandbox.js"
++    - "ui/components/ExtensionSandbox.tsx"
+     - "ui/remote-component.config.js"
+ area/lifecycle:
+ - changed-files:
+@@ -57,7 +57,7 @@ playground:
+ opa:
+ - changed-files:
+   - any-glob-to-any-file:
+-    - "*.rego"
++    - "**/*.rego"
+ area/tests:
+ - changed-files:
+   - any-glob-to-any-file:
+```
+
+**File**: `.github/meetings/archive/2023-06-22-2928.md` (added, +29/-0)
+```diff
+@@ -0,0 +1,29 @@
++# Newcomers call experience and Star Meshery
++
++**Date:** 2023-06-22
++**Source:** https://discuss.meshery.io/t/newcomers-call-experience-and-star-meshery/2928
++
++---
++
++<p>Hello all newcomers <img src="https://discuss.meshery.io/images/emoji/twitter/raised_hand.png?v=15" title=":raised_hand:" class="emoji" alt=":raised_hand:" loading="lazy" width="20" height="20"> ,<br>
++Share your first newcomer’s call experience and do let us know that you got to know the community well. We will glad to know</p>
++<p><img src="https://discuss.meshery.io/images/emoji/twitter/dart.png?v=15" title=":dart:" class="emoji" alt=":dart:" loading="lazy" width="20" height="20"> One Small <strong>task</strong></p>
++<p><strong>Have you Starred Meshery</strong> <img src="https://discuss.meshery.io/images/emoji/twitter/star.png?v=15" title=":star:" class="emoji" alt=":star:" loading="lazy" width="20" height="20"></p>
++<div class="poll" data-poll-charttype="bar" data-poll-name="poll" data-poll-results="always" data-poll-status="open" data-poll-type="regular">
++<div class="poll-container">
++<ul>
++<li data-poll-option-id="277962ea3b8227e06ed3eb378fbdba0d">Yes</li>
++<li data-poll-option-id="720aa6324194f0ccd395b3cd0ed76f0e">No</li>
++</ul>
++</div>
++<div class="poll-info">
++<div class="poll-info_counts">
++<div class="poll-info_counts-count">
++<span class="info-number">0</span>
++<span class="info-label">voters</span>
++</div>
++</div>
++</div>
++</div>
++<p>Link to <strong>Meshery repo</strong>: <a href="https://github.com/meshery/meshery" rel="noopener nofollow ugc">https://github.com/meshery/meshery</a></p>
++<p><div class="lightbox-wrapper"><a class="lightbox" href="https://discuss.meshery.io/uploads/default/original/2X/f/f476bab5e84edfdfa15dedef0ec4b49d95a9fa72.png" data-download-href="https://discuss.meshery.io/uploads/default/f476bab5e84edfdfa15dedef0ec4b49d95a9fa72" title="image"><img src="https://discuss.meshery.io/uploads/default/original/2X/f/f476bab5e84edfdfa15dedef0ec4b49d95a9fa72.png" alt="image" data-base62-sha1="ySCSvJzk2UIPHNhwQ6DCZBgQchA" width="285" height="104"><div class="meta"><svg class="fa d-icon d-icon-far-image svg-icon" aria-hidden="true"><use href="#far-image"></use></svg><span class="filename">image</span><span class="informations">285×104 4.4 KB</span><svg class="fa d-icon d-icon-discourse-expand svg-icon" aria-hidden="true"><use href="#discourse-expand"></use></svg></div></a></div></p>
+```
+
+**File**: `.github/meetings/archive/2026-12-01-8402.md` (added, +28/-0)
+```diff
+@@ -0,0 +1,28 @@
++# Looking for a MeshMate – LFX Mentorship Applicant
++
++**Date:** 2026-12-01
++**Source:** https://discuss.meshery.io/t/looking-for-a-meshmate-lfx-mentorship-applicant/8402
++
++---
++
++<p>Hi everyone!</p>
++<p>I’m an Electromechanical Engineering student from Mexico, and I’ve recently applied to the Meshery LFX Mentorship program.</p>
++<p>I have some experience with Rust, Linux, and software development, but I’m relatively new to cloud-native technologies and open-source collaboration.</p>
++<p>I’d love to connect with a MeshMate who could help me with:</p>
++<ul>
++<li>
++<p>Understanding Meshery’s architecture and ecosystem.</p>
++</li>
++<li>
++<p>Identifying suitable beginner-friendly issues.</p>
++</li>
++<li>
++<p>Learning the contribution and pull request workflow.</p>
++</li>
++<li>
++<p>Gradually developing my cloud-native and Kubernetes knowledge.</p>
++</li>
++</ul>
++<p>My goal is to become a consistent contributor, develop my technical skills, and make meaningful contributions to the project, regardless of the mentorship selection outcome.</p>
++<p>I’d greatly appreciate any guidance.</p>
++<p>Thank you!</p>
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #25527** (2026-12-12): [mesheryctl] Exit non-zero from system check --preflight when prerequisites are not met (@rookiemaniesh)
-- **PR #25525** (2026-12-12): [Helm] Default the meshery chart Ingress to networking.k8s.io/v1 (@rookiemaniesh)
-- **PR #25524** (2026-12-12): [CI] Only report E2E results for pull_request runs (@rookiemaniesh)
-- **PR #25520** (2026-12-12): fix(helm): honor service name and port overrides in Istio routing (@Jenil1905)
-- **PR #25515** (2026-12-12): fix(mesheryctl): handle pattern parse and marshal errors in design deploy (@parnikachoudhary)
-- **PR #25512** (2026-12-12): [CI] Read GITHUB_REF from the environment in the welcome workflow (@rookiemaniesh)
+- **PR #25583** (2026-12-13): fix(ui): honor Grafana custom All values in dashboard queries (@Jenil1905)
+- **PR #25579** (2026-12-13): fix(server): skip hidden Prometheus queries in Grafana dashboards (@Jenil1905)
+- **PR #25567** (2026-12-13): fix(ui): preserve millisecond precision in the performance calendar (@Jenil1905)
+- **PR #25563** (2026-12-13): fix(helm): render valid Ingress backends for the Meshery operator (@Jenil1905)
+- **PR #25560** (2026-12-13): fix(ui): skip by-id user lookup when ownerId is missing or empty (@madhavzanwar)
+- **PR #25541** (2026-12-13): fix(ui): gate dashboard MyDesignsWidget behind CatalogManagementViewDesigns permission (@Rohith-Saran)
 
 ---
 
@@ -1956,73 +1476,33 @@ Signed-off-by: AnupamKumar-1 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in evaluation_tracker.go
+## X. Empirical Invariant Guard in _root-variables.scss
 
 **RULE**:
-When implementing operations in `server/handlers/evaluation_tracker.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/assets/scss/_root-variables.scss`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `478e18c1`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cc97d35f`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/handlers/evaluation_tracker.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/assets/scss/_root-variables.scss`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"context"
-	"time"
-// maxConcurrentRelationshipEvaluations caps evaluations started by
-// EvaluateRelationshipPolicy that are running at once, including timed-out ones
-// that have not yet returned. Other EvaluateDesign callers are not counted. The
-// value is a conservative starting point, not a measured limit.
-const maxConcurrentRelationshipEvaluations = 8
-
-	resp    pattern.EvaluationResponse
-	err     error
-	timeout time.Duration
-// evaluationTracker coalesces concurrent evaluations sharing the same key:
-	slots    chan struct{}
-		slots:    make(chan struct{}, maxConcurrentRelationshipEvaluations),
-	}
-}
-
-// acquireSlot waits for room to run an evaluation and gives up when ctx ends.
-// Each successful call must be paired with releaseSlot.
-func (t *evaluationTracker) acquireSlot(ctx context.Context) error {
-	if err := ctx.Err(); err != nil {
-		return err
-
-	select {
-	case t.slots <- struct{}{}:
-		// select picks at random when both cases are ready, so recheck ctx.
-		if err := ctx.Err(); err != nil {
-			<-t.slots
-			return err
-		}
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-func (t *evaluationTracker) releaseSlot() {
-	<-t.slots
-// acquire returns (leader=true, nil) for t
+  --sidebar-active-text-color: var(--color-secondary-dark);
+  --sidebar-active-link-color: #00483f; /* Darkened brand teal: 5.06:1 against the darkest light sidebar gradient stop (#adb5bd) */
+  --sidebar-active-link-color: var(--brand-color);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	resp pattern.EvaluationResponse
-	err  error
-// evaluationTracker coalesces concurrent evaluations of the same design:
-// acquire returns (leader=true, nil) for the first caller per designID;
-// calls for the same designID after the entry is cleared are no-ops.
+  --sidebar-active-text-color: var(--color-grey-light);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `478e18c1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cc97d35f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

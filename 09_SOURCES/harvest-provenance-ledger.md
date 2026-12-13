@@ -18774,3 +18774,6 @@ Every entry in this ledger must capture:
 | `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `4fbf217c` | Multi-dimensional audit evidence | 2026-12-13T23:10:58.759Z |
 | `learn-huggingface-deepseek-ai-deepseek-v3` | `https://huggingface.co/deepseek-ai/DeepSeek-V3` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-13T23:22:03.256Z |
 | `learn-github-crossplane-crossplane` | `https://github.com/crossplane/crossplane` | `9212a89b` | Multi-dimensional audit evidence | 2026-12-13T23:22:11.624Z |
+| `learn-huggingface-baidu-unlimited-ocr` | `https://huggingface.co/baidu/Unlimited-OCR` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-12-13T23:33:32.402Z |
+| `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `e57e89be` | Multi-dimensional audit evidence | 2026-12-13T23:33:42.411Z |
+| `learn-github-sqlpage-sqlpage` | `https://github.com/sqlpage/SQLPage` | `3d64627e` | Multi-dimensional audit evidence | 2026-12-13T23:33:46.736Z |

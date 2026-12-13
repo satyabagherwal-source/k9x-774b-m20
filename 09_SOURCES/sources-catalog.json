@@ -1005,8 +1005,8 @@
     "sourceUrl": "https://huggingface.co/baidu/Unlimited-OCR",
     "sourceVersion": "hf-baidu-unlimited-ocr",
     "license": "Open-Source",
-    "contentHash": "614e37486ede501a6c38cc885e36095786c9ef5100c03f48fd1f9c3aa3adc7d4",
-    "lastHarvestedAt": "2026-12-12T03:35:35.075Z",
+    "contentHash": "25ee1eb80d6375102bffa0787314c950c89bd6ad2f38b7c7fb1b6a7f5cbb542a",
+    "lastHarvestedAt": "2026-12-13T23:33:32.402Z",
     "learningId": "learn-huggingface-baidu-unlimited-ocr"
   },
   "hf-aleph-alpha-kolibri-1": {
@@ -4723,10 +4723,10 @@
     "repository": "sqlpage/SQLPage",
     "platform": "github",
     "sourceUrl": "https://github.com/sqlpage/SQLPage",
-    "sourceVersion": "450c2a0b",
+    "sourceVersion": "3d64627e",
     "license": "MIT",
-    "contentHash": "16430f9eed6b119851342da1369152dfb5277b582e945b0816c6cad7591ede23",
-    "lastHarvestedAt": "2026-12-12T03:35:50.149Z",
+    "contentHash": "cfe0a0e68904d52115a74f15295192f23686cc36e6ac4656554866744569cdac",
+    "lastHarvestedAt": "2026-12-13T23:33:46.736Z",
     "learningId": "learn-github-sqlpage-sqlpage"
   },
   "douyinfe-semi-design": {
@@ -5003,10 +5003,10 @@
     "repository": "meshery/meshery",
     "platform": "github",
     "sourceUrl": "https://github.com/meshery/meshery",
-    "sourceVersion": "4ded9e6a",
+    "sourceVersion": "e57e89be",
     "license": "Apache-2.0",
-    "contentHash": "0381b58c54354c51f11820d2bd6e27a313df6e29c99cd8dc7e7df4b090019b16",
-    "lastHarvestedAt": "2026-12-13T02:28:53.937Z",
+    "contentHash": "583344266cf6c41cee507bf6917c9b56a6febb6fddcf825e4e03b2379cae689e",
+    "lastHarvestedAt": "2026-12-13T23:33:42.411Z",
     "learningId": "learn-github-meshery-meshery"
   },
   "arangodb-arangodb": {
