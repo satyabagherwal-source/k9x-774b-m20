@@ -18756,3 +18756,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-tongyi-mai-z-image-turbo` | `https://huggingface.co/Tongyi-MAI/Z-Image-Turbo` | `hf-tongyi-` | Multi-dimensional audit evidence | 2026-12-13T21:21:39.592Z |
 | `learn-huggingface-openai-gpt-oss-120b` | `https://huggingface.co/openai/gpt-oss-120b` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-13T21:35:17.463Z |
 | `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `70938e8a` | Multi-dimensional audit evidence | 2026-12-13T21:35:20.828Z |
+| `learn-huggingface-meta-llama-meta-llama-3-8b-instruct` | `https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-13T21:49:31.837Z |
+| `learn-github-zseven-w-openpencil` | `https://github.com/ZSeven-W/openpencil` | `82c3ba55` | Multi-dimensional audit evidence | 2026-12-13T21:49:38.785Z |

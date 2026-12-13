@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T21:35:33.862Z",
+  "last_updated": "2026-12-13T21:49:48.179Z",
   "total_records": 4024,
   "domains": {
     "A": {
@@ -9839,8 +9839,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "bb114616980766a613f47182b5dadeb542c2021892e75bf656050051ed346429",
-      "created_at": "2026-12-13T20:56:23.871Z"
+      "content_hash": "734b18e63f4d018f57fdb583633d6453afd14af53179e2a9f51ad474dc400c34",
+      "created_at": "2026-12-13T21:49:48.179Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10757,8 +10757,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "3ef5a401ee8b52a5b50e268ced5cbe9f964f68176ad110e3fedd5b0818c0b847",
-      "created_at": "2026-12-13T21:35:33.862Z"
+      "content_hash": "dff80b0afd3121eba94d9c73767c97c1ec497e7b97a2c368468ef590af9ff4ff",
+      "created_at": "2026-12-13T21:49:46.205Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -14558,8 +14558,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Meta-Llama-3-8B-Instruct Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-meta-llama-3-8b-instruct-research-knowledge-intelligence-meta-llam.md",
       "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
-      "content_hash": "6c0e32e8dcc3a84e9b16a1c5c8449136202b7e5df5b2a9478846f05f3e472851",
-      "created_at": "2026-12-12T01:48:17.297Z"
+      "content_hash": "8b80c633f680aaf9d0225f8ebb1f2e986d44c70995268015e32ea8009825ad51",
+      "created_at": "2026-12-13T21:49:32.308Z"
     },
     "DOM-J-B241A1ED": {
       "record_id": "DOM-J-B241A1ED",
@@ -14615,8 +14615,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-meta-llama-3-8b-instruct-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-meta-llama-3-8b-instruct-learnings-research-knowledge-intelligence.md",
       "repository": "hf-meta-llama-meta-llama-3-8b-instruct-learnings",
-      "content_hash": "0ba4f1ed3a4ddb5039658c25c38541f9e43e83b8366d69e92b43682c05063352",
-      "created_at": "2026-12-12T01:48:31.303Z"
+      "content_hash": "648739c4d08b968285f17bda56fc157ea171daf6bbd59449a26536761280ff17",
+      "created_at": "2026-12-13T21:49:43.957Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-2-core-invariants",
@@ -40668,8 +40668,8 @@
       "title": "Technical Construction Intelligence: ZSeven-W/openpencil Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-technical-construction-intelligence-zseven-w-openpencil-core.md",
       "repository": "ZSeven-W/openpencil",
-      "content_hash": "4daa4c7d3641ee7cb9d8ecd137d31045394bb148cb009b47e5ef69b9a98c4bcc",
-      "created_at": "2026-12-12T01:48:25.554Z"
+      "content_hash": "b7846029b8303d8a4fa68085f6f7df809dc3bf83f8b49367ee95e3a99f34cc58",
+      "created_at": "2026-12-13T21:49:39.648Z"
     },
     "DOM-D-60FE0061": {
       "record_id": "DOM-D-60FE0061",

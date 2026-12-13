@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T21:35:20.841Z",
+  "last_updated": "2026-12-13T21:49:38.798Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1175,14 +1175,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
-      "content_hash": "383aced25e87bacfec0d0996d18ccb3c1b27f413d52144f391fb66f2af321287",
-      "verified_at": "2026-12-12T01:48:16.864Z",
+      "content_hash": "536574de3dd9868be1378d2f39b873c11ebd7cd8339b73144519df5fa631eaba",
+      "verified_at": "2026-12-13T21:49:31.850Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T01:48:16.864Z"
+      "last_updated": "2026-12-13T21:49:31.850Z"
     },
     "openai/gpt-oss-120b": {
       "repository": "openai/gpt-oss-120b",
@@ -8001,14 +8001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zseven-w-openpencil",
-      "content_hash": "f938f62c76d39cbfea6428c9e810d4740fb4594a75e76a5f776c7ae1633414b3",
-      "verified_at": "2026-12-12T01:48:24.754Z",
+      "content_hash": "c287eae985f1147001d450648d6371cb9b88c63272e753e4ef9d3c84ce42f9ba",
+      "verified_at": "2026-12-13T21:49:38.797Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T01:48:24.754Z"
+      "last_updated": "2026-12-13T21:49:38.797Z"
     },
     "diggerhq/digger": {
       "repository": "diggerhq/digger",

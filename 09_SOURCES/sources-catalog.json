@@ -905,8 +905,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
     "sourceVersion": "hf-meta-llama-meta-llama-3-8b-instruct",
     "license": "Open-Source",
-    "contentHash": "383aced25e87bacfec0d0996d18ccb3c1b27f413d52144f391fb66f2af321287",
-    "lastHarvestedAt": "2026-12-12T01:48:16.853Z",
+    "contentHash": "536574de3dd9868be1378d2f39b873c11ebd7cd8339b73144519df5fa631eaba",
+    "lastHarvestedAt": "2026-12-13T21:49:31.837Z",
     "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct"
   },
   "hf-openai-gpt-oss-120b": {
@@ -5253,10 +5253,10 @@
     "repository": "ZSeven-W/openpencil",
     "platform": "github",
     "sourceUrl": "https://github.com/ZSeven-W/openpencil",
-    "sourceVersion": "6f8ca374",
+    "sourceVersion": "82c3ba55",
     "license": "MIT",
-    "contentHash": "f938f62c76d39cbfea6428c9e810d4740fb4594a75e76a5f776c7ae1633414b3",
-    "lastHarvestedAt": "2026-12-12T01:48:24.743Z",
+    "contentHash": "c287eae985f1147001d450648d6371cb9b88c63272e753e4ef9d3c84ce42f9ba",
+    "lastHarvestedAt": "2026-12-13T21:49:38.785Z",
     "learningId": "learn-github-zseven-w-openpencil"
   },
   "diggerhq-digger": {

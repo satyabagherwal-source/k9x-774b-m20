@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T21:35:20.836Z",
-  "total_cycles_completed": 17645,
-  "total_learnings_persisted": 17645,
-  "total_rules_promoted": 15033,
+  "last_updated": "2026-12-13T21:49:38.792Z",
+  "total_cycles_completed": 17647,
+  "total_learnings_persisted": 17647,
+  "total_rules_promoted": 15034,
   "history": [
-    {
-      "timestamp": "2026-12-12T19:02:49.165Z",
-      "repository": "paradedb/paradedb",
-      "learningId": "learn-github-paradedb-paradedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T19:15:26.008Z",
-      "repository": "datalab-to/indra-ocr",
-      "learningId": "learn-huggingface-datalab-to-indra-ocr",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T19:26:44.407Z",
       "repository": "tencent/Hy-Memory-30B-A3B",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-13T21:35:20.836Z",
       "repository": "embassy-rs/embassy",
       "learningId": "learn-github-embassy-rs-embassy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T21:49:31.845Z",
+      "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
+      "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T21:49:38.792Z",
+      "repository": "ZSeven-W/openpencil",
+      "learningId": "learn-github-zseven-w-openpencil",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
