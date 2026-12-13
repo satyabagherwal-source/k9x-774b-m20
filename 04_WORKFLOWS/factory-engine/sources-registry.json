@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T04:38:58.014Z",
-    "lastVerified": "2026-12-13T04:38:58.014Z",
+    "lastChecked": "2026-12-13T04:53:20.442Z",
+    "lastVerified": "2026-12-13T04:53:20.442Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -115,9 +115,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-13T04:04:45.029Z",
+    "lastChecked": "2026-12-13T04:53:20.434Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-13T04:04:45.029Z"
+    "lastVerified": "2026-12-13T04:53:20.434Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -1888,8 +1888,8 @@
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-12T23:15:03.565Z",
-    "lastVerified": "2026-12-12T23:15:03.565Z",
+    "lastChecked": "2026-12-13T04:53:15.589Z",
+    "lastVerified": "2026-12-13T04:53:15.589Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
@@ -2672,9 +2672,9 @@
   "orf-gping": {
     "name": "gping",
     "officialUrl": "https://github.com/orf/gping",
-    "lastChecked": "2026-12-11T20:04:08.365Z",
+    "lastChecked": "2026-12-13T04:53:05.446Z",
     "revisionIdentifier": "32c80e01",
-    "lastVerified": "2026-12-11T20:04:08.365Z"
+    "lastVerified": "2026-12-13T04:53:05.446Z"
   },
   "hf-alissonerdx-bfs-best-face-swap": {
     "name": "Alissonerdx/BFS-Best-Face-Swap",
@@ -4983,9 +4983,9 @@
   "cockroachdb-cockroach": {
     "name": "cockroach",
     "officialUrl": "https://github.com/cockroachdb/cockroach",
-    "lastChecked": "2026-12-12T03:59:50.958Z",
+    "lastChecked": "2026-12-13T04:53:18.440Z",
     "revisionIdentifier": "11147ab5",
-    "lastVerified": "2026-12-12T03:59:50.958Z"
+    "lastVerified": "2026-12-13T04:53:18.440Z"
   },
   "cloudwego-volo": {
     "name": "cloudwego/volo",
@@ -5621,9 +5621,9 @@
   "architect-architect": {
     "name": "architect",
     "officialUrl": "https://github.com/architect/architect",
-    "lastChecked": "2026-12-12T05:57:29.676Z",
+    "lastChecked": "2026-12-13T04:53:13.036Z",
     "revisionIdentifier": "9924cd0a",
-    "lastVerified": "2026-12-12T05:57:29.676Z"
+    "lastVerified": "2026-12-13T04:53:13.036Z"
   },
   "yugabyte-yugabyte-db": {
     "name": "yugabyte/yugabyte-db",
@@ -9554,5 +9554,19 @@
     "lastChecked": "2026-12-13T04:38:47.964Z",
     "revisionIdentifier": "6c1890ea",
     "lastVerified": "2026-12-13T04:38:47.964Z"
+  },
+  "samvelik-sitemap-checker": {
+    "name": "sitemap-checker",
+    "officialUrl": "https://github.com/samvelik/sitemap-checker",
+    "lastChecked": "2026-12-13T04:53:07.790Z",
+    "revisionIdentifier": "unknown",
+    "lastVerified": "2026-12-13T04:53:07.790Z"
+  },
+  "hi-manshu-charty": {
+    "name": "charty",
+    "officialUrl": "https://github.com/hi-manshu/charty",
+    "lastChecked": "2026-12-13T04:53:10.414Z",
+    "revisionIdentifier": "c7ba0b05",
+    "lastVerified": "2026-12-13T04:53:10.414Z"
   }
 }
