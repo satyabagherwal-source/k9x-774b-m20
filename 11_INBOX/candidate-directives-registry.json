@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T08:11:45.853Z",
+  "last_updated": "2026-12-13T08:28:48.635Z",
   "directives": [
     {
       "id": "CD-001",
@@ -142445,6 +142445,94 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-EC7B57-web-screen-local-serve-web-requests-by-h.md",
       "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-XLDA",
+      "directive_title": "Parity Invariant for Destructive State Engines",
+      "source_repo": "max-sixty-worktrunk-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XLDA-parity-invariant-for-destructive-state-engines.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-X3P4",
+      "directive_title": "Parity Invariant for Destructive State Engines",
+      "source_repo": "max-sixty/worktrunk",
+      "source_commit": "7da2b84d",
+      "staged_file": "11_INBOX/candidate-directives/CD-X3P4-parity-invariant-for-destructive-state-engines.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-13",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-XLDB",
+      "directive_title": "POSIX/Fish Shell Wrapper Subshell Abort Invariant",
+      "source_repo": "max-sixty-worktrunk-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XLDB-posix-fish-shell-wrapper-subshell-abort-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-0U0R",
+      "directive_title": "Proxy-Gated Observable Subscription Invariant",
+      "source_repo": "react-hook-form-react-hook-form-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0U0R-proxy-gated-observable-subscription-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-0U0T",
+      "directive_title": "Collection Mutation Resolver Error Suppression Invariant",
+      "source_repo": "react-hook-form-react-hook-form-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0U0T-collection-mutation-resolver-error-suppression-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-YFJF",
+      "directive_title": "Matrix Absorption in Low-Rank Latent Attention (MLA) Decoding",
+      "source_repo": "hf-deepseek-ai-deepseek-r1-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YFJF-matrix-absorption-in-low-rank-latent-attention-mla-decoding.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-YFJG",
+      "directive_title": "Device-Limited Group Constraint in MoE Routing (`noaux_tc`)",
+      "source_repo": "hf-deepseek-ai-deepseek-r1-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YFJG-device-limited-group-constraint-in-moe-routing-noaux_tc.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-YFJH",
+      "directive_title": "Dynamic Tile-Quantized FP8 Matrix Multiplication with Clamped Scaling Factors",
+      "source_repo": "hf-deepseek-ai-deepseek-r1-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YFJH-dynamic-tile-quantized-fp8-matrix-multiplication-with-clamped-scaling-factors.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "H"
     }
   ]
 }

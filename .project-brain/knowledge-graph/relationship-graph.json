@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-13T06:47:20.404Z",
+  "updated_at": "2026-12-13T08:28:42.653Z",
   "statistics": {
-    "total_nodes": 938,
+    "total_nodes": 941,
     "total_edges": 347,
     "domain_distribution": {
-      "D": 488,
+      "D": 489,
       "M": 1,
-      "H": 224,
+      "H": 226,
       "J": 29,
       "K": 80,
       "L": 22,
@@ -20920,6 +20920,72 @@
       ],
       "created_at": "2026-12-13T06:47:20.404Z",
       "updated_at": "2026-12-13T06:47:20.404Z"
+    },
+    "DOM-D-0857ED2B": {
+      "id": "DOM-D-0857ED2B",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Project Learning Record (Full-Spectrum Forensic Harvest): deepseek-ai/DeepSeek-R1",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-r1-learnings.md`  \n> **Source**: huggingface ([https://huggi -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-r1-learnings.md`  \n> **Source**: huggingface ([https://huggi",
+      "confidence": 0.64,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-deepseek-ai-deepseek-r1/hf-deepseek-ai-deepseek-r1-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T08:26:18.523Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-deepseek-ai-deepseek-r1)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-13T08:26:55.117Z",
+      "updated_at": "2026-12-13T08:26:55.117Z"
+    },
+    "DOM-H-7956F183": {
+      "id": "DOM-H-7956F183",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Field Array Row Remounting on Independent Value Update (BUG-RHF-14110)",
+      "summary": "Lack of equality gating before propagating field values to managed array names. If the array value had not changed and validation was not ex -> High-level store updates touching compound keys must implement identity and value-equality short-circuiting (`deepEqual`) before notifying s",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://react-hook-form-react-hook-form/react-hook-form-react-hook-form-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T08:26:59.479Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-hook-form-react-hook-form)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-13T08:27:45.159Z",
+      "updated_at": "2026-12-13T08:27:45.159Z"
+    },
+    "DOM-H-FBC57BF8": {
+      "id": "DOM-H-FBC57BF8",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Post-Reset Field Unregistration Memory Leak and Stale Submissions (BUG-RHF-14118)",
+      "summary": "Fractured state flags. `_names.mount` check was using `keepStateOptions.keepDirtyValues || keepStateOptions.keepFieldsRef`, while `_names.di -> Compound retention policies governing interconnected state caches (`_names.mount`, `_names.disabled`, `_fields`) must be derived from a unif",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://react-hook-form-react-hook-form/react-hook-form-react-hook-form-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T08:26:59.480Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-hook-form-react-hook-form)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-13T08:28:42.653Z",
+      "updated_at": "2026-12-13T08:28:42.653Z"
     }
   },
   "edges": [

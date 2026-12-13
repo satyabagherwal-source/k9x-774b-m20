@@ -18596,3 +18596,9 @@
 | `CYCLE-20261213-VMQ8` | `2026-12-13T07:56:45.392Z` | `expo/expo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13805` | Yes (`4aaa80bc...`) |
 | `CYCLE-20261213-E7UO` | `2026-12-13T08:11:12.576Z` | `dkhamsing/open-source-ios-apps` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13806, Rule 13807` | Yes (`faa829fe...`) |
 | `CYCLE-20261213-EPGY` | `2026-12-13T08:11:35.410Z` | `black-forest-labs/FLUX.1-dev` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13808, Rule 13809` | Yes (`c66eba76...`) |
+| `CYCLE-20261213-X0XN` | `2026-12-13T08:25:50.075Z` | `deepseek-ai/DeepSeek-R1` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13810, Rule 13811, Rule 13812` | Yes (`784c943f...`) |
+| `CYCLE-20261213-X3E3` | `2026-12-13T08:25:53.259Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13813, Rule 13814, Rule 13815` | Yes (`2e76d0ca...`) |
+| `CYCLE-20261213-XHJI` | `2026-12-13T08:26:11.598Z` | `react-hook-form/react-hook-form` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13816, Rule 13817` | Yes (`3869e008...`) |
+| `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T08:26:55.122Z` | `hf-deepseek-ai-deepseek-r1` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-0857ED2B` [Domain D] | Yes (`f21c1970...`) |
+| `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T08:27:45.164Z` | `react-hook-form-react-hook-form` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-7956F183` [Domain H] | Yes (`8d80525d...`) |
+| `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T08:28:42.657Z` | `react-hook-form-react-hook-form` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-FBC57BF8` [Domain H] | Yes (`b091e62e...`) |

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T08:11:46.116Z",
-  "total_records": 3980,
+  "last_updated": "2026-12-13T08:28:49.086Z",
+  "total_records": 3987,
   "domains": {
     "A": {
       "total": 40,
@@ -114,7 +114,7 @@
       ]
     },
     "D": {
-      "total": 1348,
+      "total": 1349,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1463,7 +1463,8 @@
         "domain_intelligence-research-knowledge-intelligence-bilgem-ai-bilge-9b-base-core-invariants",
         "DOM-D-C8017691",
         "domain_intelligence-research-knowledge-intelligence-hf-bilgem-ai-bilge-9b-base-learnings-core-invari",
-        "DOM-D-ED791678"
+        "DOM-D-ED791678",
+        "DOM-D-0857ED2B"
       ]
     },
     "E": {
@@ -1661,7 +1662,7 @@
       ]
     },
     "G": {
-      "total": 618,
+      "total": 620,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2280,11 +2281,13 @@
         "domain_intelligence-architecture-intelligence-joreilly-peopleinspace-core-invariants",
         "domain_intelligence-architecture-intelligence-joreilly-peopleinspace-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-shayanabbas1-dbdelve-core-invariants",
-        "domain_intelligence-architecture-intelligence-shayanabbas1-dbdelve-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-shayanabbas1-dbdelve-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-max-sixty-worktrunk-core-invariants",
+        "domain_intelligence-architecture-intelligence-max-sixty-worktrunk-learnings-core-invariants"
       ]
     },
     "H": {
-      "total": 1031,
+      "total": 1035,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3316,7 +3319,11 @@
         "domain_intelligence-technical-construction-intelligence-yshrsmz-buildkonfig-learnings-core-invariant",
         "DOM-H-4F2FB995",
         "domain_intelligence-technical-construction-intelligence-black-forest-labs-flux-1-dev-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-hf-black-forest-labs-flux-1-dev-learnings-co"
+        "domain_intelligence-technical-construction-intelligence-hf-black-forest-labs-flux-1-dev-learnings-co",
+        "domain_intelligence-technical-construction-intelligence-deepseek-ai-deepseek-r1-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-hf-deepseek-ai-deepseek-r1-learnings-core-in",
+        "DOM-H-7956F183",
+        "DOM-H-FBC57BF8"
       ]
     },
     "I": {
@@ -11583,8 +11590,8 @@
       "title": "Technical Construction Intelligence: react-hook-form/react-hook-form Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-hook-form-react-hook-form-technical-construction-intelligence-react-hook-f.md",
       "repository": "react-hook-form/react-hook-form",
-      "content_hash": "04cbc1b6632409c15779c0c4fda64169ebe8c0a6bb875be7ebecedee53032c54",
-      "created_at": "2026-12-11T14:24:12.664Z"
+      "content_hash": "13b3e0c74b8af657686fbc0a726720a2f0fee635bd6284e472f91ce31a7164fe",
+      "created_at": "2026-12-13T08:26:12.721Z"
     },
     "DOM-D-D194A6F7": {
       "record_id": "DOM-D-D194A6F7",
@@ -28584,8 +28591,8 @@
       "title": "Technical Construction Intelligence: react-hook-form-react-hook-form-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-hook-form-react-hook-form-learnings-technical-construction-intelligence-re.md",
       "repository": "react-hook-form-react-hook-form-learnings",
-      "content_hash": "677d68eebf37efea9e30f2403a655615da7a5ef9a8e1eaed1aae92cc7f9fdc60",
-      "created_at": "2026-12-11T14:25:59.290Z"
+      "content_hash": "364b1a95cbec9c8d6c2073d601fd07844a63dbfcb249d840e8bf1f8cec83a2dd",
+      "created_at": "2026-12-13T08:28:49.086Z"
     },
     "domain_intelligence-technical-construction-intelligence-dubzzz-fast-check-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dubzzz-fast-check-core-invariants",
@@ -70312,6 +70319,152 @@
       "repository": "hf-black-forest-labs-flux.1-dev-learnings",
       "content_hash": "a5d1b0156459554abba1377272a0c94a308b144b8d6575763cfb83ec7b7a19e6",
       "created_at": "2026-12-13T08:11:40.460Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-deepseek-ai-deepseek-r1-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-deepseek-ai-deepseek-r1-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: deepseek-ai/DeepSeek-R1 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-deepseek-ai-deepseek-r1-technical-construction-intelligence-deepseek-ai-deeps.md",
+      "repository": "deepseek-ai/DeepSeek-R1",
+      "content_hash": "ffc7959d040e1e8c022c6ccfe1c6883f47a3450cbe7720bb876ea91fee88280e",
+      "created_at": "2026-12-13T08:25:50.923Z"
+    },
+    "domain_intelligence-architecture-intelligence-max-sixty-worktrunk-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-max-sixty-worktrunk-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: max-sixty/worktrunk Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-max-sixty-worktrunk-architecture-intelligence-max-sixty-worktrunk-core-invariant.md",
+      "repository": "max-sixty/worktrunk",
+      "content_hash": "17c12c44b111d35304f7a3e68889ddcb406edbf1cc932016c7092b364c89e3ec",
+      "created_at": "2026-12-13T08:25:54.702Z"
+    },
+    "domain_intelligence-architecture-intelligence-max-sixty-worktrunk-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-max-sixty-worktrunk-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: max-sixty-worktrunk-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-max-sixty-worktrunk-learnings-architecture-intelligence-max-sixty-worktrunk-lear.md",
+      "repository": "max-sixty-worktrunk-learnings",
+      "content_hash": "283412992470e8cee1713d153192d499da80ed94896bb3869c7254611b543fdb",
+      "created_at": "2026-12-13T08:26:17.589Z"
+    },
+    "DOM-D-0857ED2B": {
+      "record_id": "DOM-D-0857ED2B",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Project Learning Record (Full-Spectrum Forensic Harvest): deepseek-ai/DeepSeek-R1",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-r1-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/deepseek-ai/DeepSeek-R1](https://huggingface.co/deepseek-ai/DeepSeek-R1))  \n> **Source Version**: `hf-deepseek-`  \n> **License**: Open-Source  \n> **Sy",
+      "content_hash": "f21c1970c116ba473d4e2cdfea4b3b87f3a2b581411fb01307408ba0ffa9bc34",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-r1-learnings.md`  \n> **Source**: huggingface ([https://huggi -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-r1-learnings.md`  \n> **Source**: huggingface ([https://huggi",
+      "provenance": {
+        "source_uri": "project://hf-deepseek-ai-deepseek-r1/hf-deepseek-ai-deepseek-r1-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T08:26:18.523Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-deepseek-ai-deepseek-r1)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-deepseek-ai-deepseek-r1"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.64,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-13T08:26:55.035Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-deepseek-ai-deepseek-r1-learnings-core-in": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-deepseek-ai-deepseek-r1-learnings-core-in",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-deepseek-ai-deepseek-r1-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-deepseek-ai-deepseek-r1-learnings-technical-construction-intelligence-hf-deep.md",
+      "repository": "hf-deepseek-ai-deepseek-r1-learnings",
+      "content_hash": "23d32e93a9c46b7251ae298937fa8133b35da4d3473c17acae577cd79266279d",
+      "created_at": "2026-12-13T08:26:58.735Z"
+    },
+    "DOM-H-7956F183": {
+      "record_id": "DOM-H-7956F183",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Field Array Row Remounting on Independent Value Update (BUG-RHF-14110)",
+      "content": "High-level store updates touching compound keys must implement identity and value-equality short-circuiting (`deepEqual`) before notifying specialized child subscribers that manage their own sub-identity lifecycles.",
+      "content_hash": "8d80525d6a0a6eed71e750443c237c2fbb06d7a7a9fe489d4de5ebe3c2390a34",
+      "summary": "Lack of equality gating before propagating field values to managed array names. If the array value had not changed and validation was not ex -> High-level store updates touching compound keys must implement identity and value-equality short-circuiting (`deepEqual`) before notifying s",
+      "provenance": {
+        "source_uri": "project://react-hook-form-react-hook-form/react-hook-form-react-hook-form-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T08:26:59.479Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-hook-form-react-hook-form)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `01221b32`, Issue `#14102`, PR `#14110`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-13T08:27:45.082Z"
+    },
+    "DOM-H-FBC57BF8": {
+      "record_id": "DOM-H-FBC57BF8",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Post-Reset Field Unregistration Memory Leak and Stale Submissions (BUG-RHF-14118)",
+      "content": "Compound retention policies governing interconnected state caches (`_names.mount`, `_names.disabled`, `_fields`) must be derived from a unified, immutable predicate (`keepFieldRegistrations`) rather than ad-hoc inline boolean disjunctions.",
+      "content_hash": "b091e62eaadcc5458b8ae8a2bd8d19252aed7fc5ac4a2a266408cf909da1455e",
+      "summary": "Fractured state flags. `_names.mount` check was using `keepStateOptions.keepDirtyValues || keepStateOptions.keepFieldsRef`, while `_names.di -> Compound retention policies governing interconnected state caches (`_names.mount`, `_names.disabled`, `_fields`) must be derived from a unif",
+      "provenance": {
+        "source_uri": "project://react-hook-form-react-hook-form/react-hook-form-react-hook-form-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T08:26:59.480Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-hook-form-react-hook-form)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `59443a89`, PR `#14118`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-13T08:28:42.567Z"
     }
   }
 }

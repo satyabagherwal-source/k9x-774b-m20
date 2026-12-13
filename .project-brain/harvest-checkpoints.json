@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T08:11:35.423Z",
+  "last_updated": "2026-12-13T08:26:11.615Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -290,14 +290,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-r1",
-      "content_hash": "770b7daa4ab6eaadc7f2124845419babc6997c6e31eb6707a7b38c01695b6593",
-      "verified_at": "2026-12-11T14:24:04.003Z",
+      "content_hash": "784c943f02ce2c445423fa2d8240e8c7c3d9e7f7282ad97cd0eee6399642db34",
+      "verified_at": "2026-12-13T08:25:50.092Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T14:24:04.003Z"
+      "last_updated": "2026-12-13T08:25:50.092Z"
     },
     "moonshotai/Kimi-K3": {
       "repository": "moonshotai/Kimi-K3",
@@ -3426,14 +3426,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-hook-form-react-hook-form",
-      "content_hash": "8ad3f4387a1bec36d0bb9babc39c123e6624cb8c4160b3f290996cf79d5fd5f4",
-      "verified_at": "2026-12-11T14:24:11.791Z",
+      "content_hash": "3869e0086baa6a548e7274d25f88d1a1d6b92832e35bdd426e10f76849f18fee",
+      "verified_at": "2026-12-13T08:26:11.614Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T14:24:11.791Z"
+      "last_updated": "2026-12-13T08:26:11.614Z"
     },
     "higress-group/higress": {
       "repository": "higress-group/higress",
@@ -3621,14 +3621,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-max-sixty-worktrunk",
-      "content_hash": "13397a9ec9964262bd602d8e3e90a15a4f6606f55290e79e1aed23a340e60a08",
-      "verified_at": "2026-12-12T22:43:01.882Z",
+      "content_hash": "2e76d0ca2447251e1ffeacaf438260a88785fa20ca4ddac083e7a7b8924ce2f1",
+      "verified_at": "2026-12-13T08:25:53.275Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T22:43:01.882Z"
+      "last_updated": "2026-12-13T08:25:53.275Z"
     },
     "mattermost/mattermost": {
       "repository": "mattermost/mattermost",

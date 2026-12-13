@@ -18629,3 +18629,9 @@ Every entry in this ledger must capture:
 | `learn-github-expo-expo` | `https://github.com/expo/expo` | `ff75b191` | Multi-dimensional audit evidence | 2026-12-13T07:56:45.398Z |
 | `learn-github-dkhamsing-open-source-ios-apps` | `https://github.com/dkhamsing/open-source-ios-apps` | `87b8deaa` | Multi-dimensional audit evidence | 2026-12-13T08:11:12.580Z |
 | `learn-huggingface-black-forest-labs-flux-1-dev` | `https://huggingface.co/black-forest-labs/FLUX.1-dev` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-13T08:11:35.414Z |
+| `learn-huggingface-deepseek-ai-deepseek-r1` | `https://huggingface.co/deepseek-ai/DeepSeek-R1` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-13T08:25:50.080Z |
+| `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `7da2b84d` | Multi-dimensional audit evidence | 2026-12-13T08:25:53.264Z |
+| `learn-github-react-hook-form-react-hook-form` | `https://github.com/react-hook-form/react-hook-form` | `59443a89` | Multi-dimensional audit evidence | 2026-12-13T08:26:11.603Z |
+| `learn-dom-d-0857ed2b` | `project://hf-deepseek-ai-deepseek-r1` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-r1-learnings.md` | 2026-12-13T08:26:55.122Z |
+| `learn-dom-h-7956f183` | `project://react-hook-form-react-hook-form` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md` | 2026-12-13T08:27:45.164Z |
+| `learn-dom-h-fbc57bf8` | `project://react-hook-form-react-hook-form` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md` | 2026-12-13T08:28:42.657Z |
