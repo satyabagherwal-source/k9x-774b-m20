@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T05:17:20.587Z",
-  "total_cycles_completed": 17514,
-  "total_learnings_persisted": 17514,
-  "total_rules_promoted": 14935,
+  "last_updated": "2026-12-13T05:31:47.372Z",
+  "total_cycles_completed": 17515,
+  "total_learnings_persisted": 17515,
+  "total_rules_promoted": 14936,
   "history": [
-    {
-      "timestamp": "2026-12-12T08:48:19.909Z",
-      "repository": "massCodeIO/massCode",
-      "learningId": "learn-github-masscodeio-masscode",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T08:48:45.477Z",
       "repository": "genkit-ai/genkit",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-13T05:17:20.587Z",
       "repository": "rqlite/rqlite",
       "learningId": "learn-github-rqlite-rqlite",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T05:31:47.372Z",
+      "repository": "aleo-labs-protocol/snarkOS",
+      "learningId": "learn-github-aleo-labs-protocol-snarkos",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

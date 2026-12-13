@@ -18603,3 +18603,4 @@ Every entry in this ledger must capture:
 | `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `8a1abeed` | Multi-dimensional audit evidence | 2026-12-13T05:17:09.254Z |
 | `learn-github-simonschubert-kai` | `https://github.com/SimonSchubert/Kai` | `c5bb3b48` | Multi-dimensional audit evidence | 2026-12-13T05:17:13.000Z |
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `d602346b` | Multi-dimensional audit evidence | 2026-12-13T05:17:20.580Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `9e6cf268` | Multi-dimensional audit evidence | 2026-12-13T05:31:47.365Z |

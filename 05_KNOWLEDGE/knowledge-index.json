@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T05:17:28.961Z",
+  "last_updated": "2026-12-13T05:31:59.715Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "07e7d334922e0f60c99c0f88162e1d3bb164ec44a48d7c502455e866e45cdf57",
+      "content_hash": "389f8295c4f715aa162220b66524730b58c32d09e40845dbc46258c53878f90e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T04:53:26.754Z"
+      "persisted_at": "2026-12-13T05:31:59.715Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -112823,25 +112823,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "9e6cf268",
-      "content_hash": "c47a5590f9761973f5c5de33f7b37f5fea0997ffe16166a46a7d9bdedc049540",
+      "content_hash": "8900ff8c4746e2ba4b9c3c83c9e74bc857d197197e89f7ac1e6feb5e6bc05982",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T02:41:04.584Z"
+      "persisted_at": "2026-12-13T05:31:48.237Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
+      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "9e6cf268",
-      "content_hash": "97114de4641f1b3bd1d31c2a8bdbb185b76eed6acb1f3eaceefa051ae6a37068",
+      "content_hash": "3cc4096af35f7175e58d68c3831115658531de7322ae884f8c1fdbe193fbada2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T02:41:04.936Z"
+      "persisted_at": "2026-12-13T05:31:48.590Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "0bc42e162f94f8b8cc55f0fdb6510d09cab0ff117b302272d9f6a5410b53b4cd",
+      "content_hash": "f1460e092f1c04a6d642de6fc10251ebcde1d146c194d617cd3bf9793ec2142b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T04:53:22.080Z"
+      "persisted_at": "2026-12-13T05:31:54.964Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d50b7e55add1937ba0de840679aa0ab900b39e44b2af7b359c0ed2b97f550c48",
+      "content_hash": "6be58a684eed61c96cfadc7d6ef9be4d8b2bc9b8cc3477d91142dc30293b8782",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T04:53:22.447Z"
+      "persisted_at": "2026-12-13T05:31:55.319Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -217654,13 +217654,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "provablehq-snarkos",
+      "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
       "source_version": "9e6cf268",
-      "content_hash": "f14064eaf5c1dc8e78c413f7aa356bc6b9f71992b560aafcb77d47d5477fbb5f",
-      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "content_hash": "16e355a8781ab1f40e4432fdc253f26c62318f6560b2a6fc8b71a7b30a6c8fe4",
+      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -217878,7 +217878,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T02:41:03.373Z",
+      "verified_at": "2026-12-13T05:31:46.918Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -270274,9 +270274,9 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "12ef179c1408e96e787812062eceb30675ba3ae32ce0f7110d4c1536e7ffe11d",
+      "content_hash": "2d549a3f220a30b32fda6b8ad324f0fbf9dce9ed7c3fd568f5cd338d69c2478e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T18:02:15.143Z"
+      "persisted_at": "2026-12-13T05:31:52.887Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea",
@@ -270286,9 +270286,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol-snarkos-learnings",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "5e0e932c8f2eab2ff817f75f09f9ab13a0ef4fe380d733dc7607617436005bbc",
+      "content_hash": "9dc9dff14058d26556fea1cf1269befda84a0fe62c4127cdaf91854b8598030a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T06:18:17.348Z"
+      "persisted_at": "2026-12-13T05:31:53.242Z"
     },
     "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and": {
       "item_id": "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and",
@@ -306607,9 +306607,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "d97d65612b35e2666ba841f88381f5c4eb222a8c8b8ea08ec6d53144f0f2affa",
+      "content_hash": "b7c6d612d04c4e37d7ab0c615ed158c8bde3de8fccaa8f333d72492ce9a0dd17",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T04:53:26.095Z"
+      "persisted_at": "2026-12-13T05:31:59.027Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -375315,26 +375315,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 10818,
       "title": "Empirical Invariant Guard in release-version",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
       "source_version": "9e6cf268",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-13T02:41:03.373Z"
+      "verified_at": "2026-12-13T05:31:46.918Z"
     },
     "candidate_directive-empirical-invariant-guard-in-release-version": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-release-version",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-LUXI-empirical-invariant-guard-in-release-version.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PB8L-empirical-invariant-guard-in-release-version.md",
       "title": "Empirical Invariant Guard in release-version",
-      "repository": "provablehq-snarkos-learnings",
+      "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "15d4a9b715545e44f6e4f6e5521773ce4d4462e0f331021bef89b933879edb3a",
+      "content_hash": "88bb8e386f09b340919ed1a1f22baf23780c91a22536c44e2088f419e201ec47",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T02:41:13.693Z"
+      "persisted_at": "2026-12-13T05:31:52.490Z"
     },
     "rule-10819": {
       "learning_id": "rule-10819",
@@ -463375,9 +463375,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "3dbb95d765cc835cd52ce0a73d124c7bdece3f463ed9657dc758cef9c0fd6325",
+      "content_hash": "42b269a8dcc22425f6e9e170856521ede1fb7ae75142c9896958a039a54878f7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T04:53:26.458Z"
+      "persisted_at": "2026-12-13T05:31:59.407Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -476874,13 +476874,13 @@
       "item_id": "candidate_directive-requirements-replace-orjson-with-meteorjson",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BVC2-requirements-replace-orjson-with-meteorjson.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PFZQ-requirements-replace-orjson-with-meteorjson.md",
       "title": "requirements: Replace orjson with meteorjson.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "e3f75dd1c29e891f10f5bdb61813089ec9812c75eaf325ebd510eaf3fe3ffaf6",
+      "content_hash": "1a43698c09b93e9280e38d7555f3f23191851471942995a5c636502f01192d21",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T04:53:25.735Z"
+      "persisted_at": "2026-12-13T05:31:58.652Z"
     },
     "candidate_directive-portal-preserve-role-list-sorting-after-refresh": {
       "item_id": "candidate_directive-portal-preserve-role-list-sorting-after-refresh",
@@ -479272,13 +479272,13 @@
       "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BS8H-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PCU3-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "title": "web): screen local serve-web requests by host and origin",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "eba998d9b8dc477759d2c1f50731a12353817637202b65b990981f291c3a1688",
+      "content_hash": "6dc08e181d4b67f12f5d17fe9a76df94c9ed2c6b377edeb5b6d90e7f66321758",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T04:53:21.718Z"
+      "persisted_at": "2026-12-13T05:31:54.561Z"
     },
     "rule-13582": {
       "learning_id": "rule-13582",

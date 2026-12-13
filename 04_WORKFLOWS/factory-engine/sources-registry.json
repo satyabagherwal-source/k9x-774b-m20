@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T05:17:24.279Z",
-    "lastVerified": "2026-12-13T05:17:24.279Z",
+    "lastChecked": "2026-12-13T05:31:51.457Z",
+    "lastVerified": "2026-12-13T05:31:51.457Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -278,8 +278,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-13T04:38:58.006Z",
-    "lastVerified": "2026-12-13T04:38:58.006Z",
+    "lastChecked": "2026-12-13T05:31:47.912Z",
+    "lastVerified": "2026-12-13T05:31:47.912Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -2092,22 +2092,21 @@
     "lastVerified": "2026-12-12T16:54:04.150Z"
   },
   "aleo-labs-protocol-snarkos": {
-    "name": "snarkOS",
+    "name": "aleo-labs-protocol/snarkOS",
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T23:48:36.307Z",
-    "lastVerified": "2026-12-12T23:48:36.307Z",
+    "lastChecked": "2026-12-13T05:31:45.745Z",
+    "lastVerified": "2026-12-13T05:31:45.745Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "34f81a3d601d752074b8b2ef74aacebecedd1e9afbf82e130d7f0ac8b1508a50",
-    "promotedRulesCount": 0,
+    "contentHash": "16e355a8781ab1f40e4432fdc253f26c62318f6560b2a6fc8b71a7b30a6c8fe4",
+    "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "2cd0d7bd"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "paradedb-paradedb": {
     "name": "paradedb/paradedb",
@@ -2847,9 +2846,9 @@
   "imsnif-bandwhich": {
     "name": "bandwhich",
     "officialUrl": "https://github.com/imsnif/bandwhich",
-    "lastChecked": "2026-12-11T20:37:44.983Z",
+    "lastChecked": "2026-12-13T05:31:32.647Z",
     "revisionIdentifier": "1899870c",
-    "lastVerified": "2026-12-11T20:37:44.983Z"
+    "lastVerified": "2026-12-13T05:31:32.647Z"
   },
   "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf": {
     "name": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
@@ -5188,12 +5187,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "apple-foundationdb": {
-    "name": "apple/foundationdb",
+    "name": "foundationdb",
     "officialUrl": "https://github.com/apple/foundationdb",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-12T04:36:51.547Z",
-    "lastVerified": "2026-12-12T04:36:51.547Z",
+    "lastChecked": "2026-12-13T05:31:45.141Z",
+    "lastVerified": "2026-12-13T05:31:45.141Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apple-foundationdb",
@@ -5202,7 +5201,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "b054a49b"
   },
   "xudong-huang-may": {
     "name": "may",
@@ -5796,9 +5796,9 @@
   "cycloidio-terracognita": {
     "name": "terracognita",
     "officialUrl": "https://github.com/cycloidio/terracognita",
-    "lastChecked": "2026-12-12T06:31:30.535Z",
+    "lastChecked": "2026-12-13T05:31:40.162Z",
     "revisionIdentifier": "802bd4b5",
-    "lastVerified": "2026-12-12T06:31:30.535Z"
+    "lastVerified": "2026-12-13T05:31:40.162Z"
   },
   "netflix-dynomite": {
     "name": "dynomite",
@@ -9616,5 +9616,19 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "berkaycubuk-kitsune": {
+    "name": "kitsune",
+    "officialUrl": "https://github.com/berkaycubuk/kitsune",
+    "lastChecked": "2026-12-13T05:31:35.126Z",
+    "revisionIdentifier": "616da5b1",
+    "lastVerified": "2026-12-13T05:31:35.126Z"
+  },
+  "michaelbull-kotlin-result": {
+    "name": "kotlin-result",
+    "officialUrl": "https://github.com/michaelbull/kotlin-result",
+    "lastChecked": "2026-12-13T05:31:37.614Z",
+    "revisionIdentifier": "aed7438b",
+    "lastVerified": "2026-12-13T05:31:37.614Z"
   }
 }
