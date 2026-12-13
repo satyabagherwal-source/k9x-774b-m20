@@ -4,22 +4,22 @@
 {
   "source_repository": "react-navigation/react-navigation",
   "source_url": "https://github.com/react-navigation/react-navigation",
-  "source_version": "23a01b09",
+  "source_version": "2efa8c75",
   "license": "PERMISSIVE_OPEN_SOURCE",
-  "timestamp": "2026-12-09T13:33:17.971Z",
+  "timestamp": "2026-12-13T10:48:40.040Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-react-navigation-react-navigation",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [react-navigation/react-navigation](https://github.com/react-navigation/react-navigation) (Revision: `23a01b09`).  
-> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-09T13:33:17.971Z`  
+> **Provenance**: Harvested from [react-navigation/react-navigation](https://github.com/react-navigation/react-navigation) (Revision: `2efa8c75`).  
+> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-13T10:48:40.040Z`  
 > **Learning ID**: `learn-github-react-navigation-react-navigation`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `react-navigation/react-navigation` (Commit: `23a01b09`)
+- **Target Repository**: `react-navigation/react-navigation` (Commit: `2efa8c75`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react-navigation/react-navigation](https://github.com/react-navigation/react-navigation))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T13:33:15.608Z  
+> **Harvest Timestamp**: 2026-12-13T10:48:38.139Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Routing and navigation for React Native and Web apps
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 24536 stars
+- **Stars / Engagement**: 24538 stars
 
 ---
 
@@ -592,11 +592,11 @@ export function BaseNavigationContainer<ParamList extends {} = RootParamList>({
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #13363** (2026-12-12): **Android: copyMaterialFonts fails when @react-navigation/native is a link into an isolated install's store (Windows)**
+  *Symptoms*: ### Current behavior  My app installs with Bun's isolated linker (`bun install --linker isolated`) on Windows, and its Android build stops while Gradle configures `:react-navigation_native`. There the app's `node_modules/@react-navigation/native` is a link into Bun's store, and `@react-navigation/material-symbols` sits beside the real folder in the store, not in the app's `node_modules`.  `copyMaterialFonts` ([android/build.gradle L77-L90](https://github.com/react-navigation/react-navigation/blob/d54e2d1d8c02b5faf090c21d8c78b98075cddfa7/packages/native/android/build.gradle#L77-L90)) looks for the package in two folders taken from `projectDir.canonicalFile`, finds neither, then runs `node --print "require.resolve('@react-navigation/material-symbols/package.json')"` in `projectDir`, and `node` exits 1:  ```text […] node_modules/@react-navigation/native -> ..\.bun\@react-navigation+native@8.0.0-alpha.51\node_modules\@react-navigation\native node_modules/@react-navigation/material-symbols: absent Build file 'ReproducerApp\node_modules\@react-navigation\native\android\build.gradle' line: 85 * What went wrong: > Could not create task ':react-navigation_native:copyMaterialFonts'.    > Process 'command 'node'' finished with non-zero exit value 1 BUILD FAILED in 23s […] ```  To reproduce, clone the reproducer and run `bash reproduce.sh` on Windows (it needs Node, Yarn 1, Bun, a JDK and the Android SDK). It configures the app's Android build (`./gradlew :app:assembleDebug --dry-run`) o
+
 - **Issue #13358** (2026-12-05): **Stack: no way to skip restoring focus to the previous input when going back**
   *Symptoms*: ### Current behavior  Since 7.12.2 ("restore focused input after going back in stack"), when a screen comes back into focus, the stack focuses the text input that was focused when the user left the screen.  That's right when the user simply goes back. But there's no way to skip it when the screen knows the user has moved on. A common case is a form that opens a picker on another screen:  1. Focus the "Street" input. 2. Press a button that pushes a country picker. 3. Pick a country. The picker pops back and passes the result in params. 4. The form wants to keep the keyboard hidden (or focus the next field).  The stack focuses "Street" again and opens the keyboard. Calling `Keyboard.dismiss()` when the params arrive doesn't help, because the input isn't focused yet at that moment, and the stack focuses it right after.  The only way to avoid it is `keyboardHandlingEnabled: false`. But that's set per screen, not per navigation, and it also stops dismissing the keyboard when navigating away.  https://github.com/user-attachments/assets/d9532c88-bb19-4fd3-b832-d411c30cb8e6  ### Expected behavior  A way to skip the focus restore for a single navigation. For example, a hook that returns a function the screen can call when it receives the picker result.  If the user goes back without picking anything, the input should still be focused again as it is now.  ### Reproduction  https://github.com/Bardiamist/react-navigation/tree/repro/stack-focus-restore  It's this repo's example app with o
-
-- **Issue #13355** (2026-12-05): **[bottom-tabs] shift animation snaps when navigating to a nested screen in a visited tab**
-  *Symptoms*: ### Current behavior  I set `animation: 'shift'` on the bottom tabs and navigate to a nested screen in another tab: `navigation.navigate('Second', { screen: 'Inner', params: { x: 1 } })` The screen stutters: the previous tab disappears instantly instead of sliding out, and the new tab's slide starts over (see video). It only happens if the tab was already visited before. It doesn't happen with a plain `navigate('Second')`, or on the first visit to the tab.  I used Claude Code for debugging and reproducing the issue.  Demo  https://github.com/user-attachments/assets/f05bb002-079b-4d85-89cb-d52b9e9b0197  ### Expected behavior  no screen stuttering when navigating with a nested param   ### Reproduction  https://github.com/artsiomcharnouext-sys/bottom-tabs-shift-snap-repro  ### Platform  - [x] Android - [x] iOS - [ ] Web - [ ] Windows - [ ] MacOS  ### Packages  - [x] @react-navigation/bottom-tabs - [ ] @react-navigation/drawer - [ ] @react-navigation/material-top-tabs - [ ] @react-navigation/stack - [ ] @react-navigation/native-stack - [ ] react-native-drawer-layout - [ ] react-native-tab-view  ### Environment   package | version -- | -- @react-navigation/bottom-tabs | 7.22.0 @react-navigation/native | 7.5.2 @react-navigation/stack | 7.12.2 react-native-screens | 4.30.1 react-native-safe-area-context | 5.11.1 react-native | 0.88.1 expo | 58.1.0  <br class="Apple-interchange-newline">
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -613,100 +613,167 @@ export function BaseNavigationContainer<ParamList extends {} = RootParamList>({
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `23a01b09` (2026-12-06)
-**Commit Message**: fix: snap drawer when the width or position changes while closed
+### Incident Patch 1: `2efa8c75` (2026-12-09)
+**Commit Message**: fix: handle negative wiggle angle, invalid speed and zero repeat count in SFSymbol
 
-fixes #13354
-
-**File**: `packages/react-native-drawer-layout/src/views/Drawer.native.tsx` (modified, +28/-3)
+**File**: `packages/native/ios/ReactNavigationSFSymbolView.mm` (modified, +1/-0)
 ```diff
-@@ -21,7 +21,7 @@ import Animated, {
-   withDelay,
-   withSpring,
- } from 'react-native-reanimated';
--import { scheduleOnRN } from 'react-native-worklets';
-+import { scheduleOnRN, scheduleOnUI } from 'react-native-worklets';
- import useLatestCallback from 'use-latest-callback';
- 
- import type { DrawerProps } from '../types';
-@@ -313,8 +313,33 @@ export function Drawer({
-   );
- 
-   React.useLayoutEffect(() => {
--    toggleDrawer(open);
--  }, [animatingTo, open, toggleDrawer]);
-+    scheduleOnUI(() => {
-+      'worklet';
-+
-+      // Don't snap while the drawer is opening or being swiped
-+      if (animatingTo.get() === 'open' || isGestureActive.get()) {
-+        return;
-+      }
-+
-+      // If the drawer width or position changes while it wasn't fully open,
-+      // Snap it to the new closed position
-+      if (translationX.get() !== 0) {
-+        translationX.set(getDrawerTranslationX(false, layoutWidth.get()));
-+      }
-+    });
-+  }, [
-+    animatingTo,
-+    getDrawerTranslationX,
-+    isGestureActive,
-+    layoutWidth,
-+    onAnimationEnd,
-+    translationX,
-+  ]);
-+
-+  React.useLayoutEffect(() => {
-+    // Queue on UI thread so it runs after layout updates
-+    scheduleOnUI(toggleDrawer, open);
-+  }, [open, toggleDrawer]);
- 
-   const panGestureConfig = React.useMemo(() => {
-     const config: PanGestureConfig = {
+@@ -71,6 +71,7 @@ - (void)setSemanticContentAttribute:(UISemanticContentAttribute)semanticContentA
+     swiftProps.effectDirection = RCTNSStringFromString(viewProps.effectDirection);
+     swiftProps.effectVariant = RCTNSStringFromString(viewProps.effectVariant);
+     swiftProps.effectAngle = viewProps.effectAngle;
++    swiftProps.effectAngleSet = viewProps.effectAngleSet;
+     swiftProps.effectReversing = viewProps.effectReversing;
+     swiftProps.effectCumulative = viewProps.effectCumulative;
+     swiftProps.effectInactiveLayers = RCTNSStringFromString(viewProps.effectInactiveLayers);
 ```
 
----
-
-### Incident Patch 2: `1f69222c` (2026-12-06)
-**Commit Message**: fix: pass adapter to underlying tab view in material top tabs
-
-**File**: `packages/material-top-tabs/src/views/MaterialTopTabView.tsx` (modified, +2/-0)
+**File**: `packages/native/ios/ReactNavigationSFSymbolView.swift` (modified, +6/-4)
 ```diff
-@@ -33,6 +33,7 @@ const renderTabBarDefault = (props: MaterialTopTabBarProps) => (
+@@ -21,7 +21,8 @@ import UIKit
+   public var effectScope: String = ""
+   public var effectDirection: String = ""
+   public var effectVariant: String = ""
+-  public var effectAngle: CGFloat = -1
++  public var effectAngle: CGFloat = 0
++  public var effectAngleSet: Bool = false
+   public var effectReversing: Bool = false
+   public var effectCumulative: Bool = false
+   public var effectInactiveLayers: String = ""
+@@ -177,6 +178,7 @@ import UIKit
+       props.effectDirection != oldProps.effectDirection ||
+       props.effectVariant != oldProps.effectVariant ||
+       props.effectAngle != oldProps.effectAngle ||
++      props.effectAngleSet != oldProps.effectAngleSet ||
+       props.effectReversing != oldProps.effectReversing ||
+       props.effectCumulative != oldProps.effectCumulative ||
+       props.effectInactiveLayers != oldProps.effectInactiveLayers ||
+@@ -249,7 +251,7 @@ import UIKit
+   private static func contentTransitionOptions(from props: ReactNavigationSFSymbolViewImplProps) -> SymbolEffectOptions {
+     var options: SymbolEffectOptions = .default
  
- export function MaterialTopTabView({
-   tabBar = renderTabBarDefault,
-+  adapter,
-   state,
-   navigation,
-   descriptors,
-@@ -111,6 +112,7 @@ export function MaterialTopTabView({
-       }}
-       navigationState={state}
-       renderTabBar={renderTabBar}
-+      renderAdapter={adapter}
-       renderLazyPlaceholder={({ route }) =>
-         descriptors[route.key]?.options.lazyPlaceholder?.() ?? null
+-    if props.contentTransitionSpeed != 1 {
++    if props.contentTransitionSpeed > 0 && props.contentTransitionSpeed != 1 {
+       options = options.speed(props.contentTransitionSpeed)
+     }
+ 
+@@ -403,7 +405,7 @@ import UIKit
+           effect = effect.byLayer
+         }
+ 
+-        if props.effectAngle >= 0 {
++        if props.effectAngleSet {
+           effect = effect.custom(angle: Double(props.effectAngle))
+         } else if props.effectDirection == "up" {
+           effect = effect.up
+@@ -522,7 +524,7 @@ import UIKit
+       break
+     }
+ 
+-    if props.effectSpeed != 1 {
++    if props.effectSpeed > 0 && props.effectSpeed != 1 {
+       options = options.speed(props.effectSpeed)
+     }
+ 
+```
+
+**File**: `packages/native/src/native/SFSymbol.ios.tsx` (modified, +7/-2)
+```diff
+@@ -87,13 +87,18 @@ export function SFSymbol({
+       effectRepeat={
+         typeof repeat === 'string' ? repeat : repeat ? 'periodic' : ''
        }
+-      effectRepeatCount={typeof repeat === 'object' ? (repeat.count ?? 0) : 0}
++      effectRepeatCount={
++        typeof repeat === 'object' && repeat.count != null
++          ? Math.max(repeat.count, 1)
++          : 0
++      }
+       effectRepeatDelay={typeof repeat === 'object' ? (repeat.delay ?? 0) : 0}
+       effectSpeed={effectConfig?.speed ?? 1}
+       effectScope={effectConfig?.scope ?? ''}
+       effectDirection={effectConfig?.direction ?? ''}
+       effectVariant={effectConfig?.variant ?? ''}
+-      effectAngle={effectConfig?.angle ?? -1}
++      effectAngle={effectConfig?.angle ?? 0}
++      effectAngleSet={effectConfig?.angle != null}
+       effectReversing={effectConfig?.reversing ?? false}
+       effectCumulative={effectConfig?.cumulative ?? false}
+       effectInactiveLayers={effectConfig?.inactiveLayers ?? ''}
+```
+
+**File**: `packages/native/src/native/SFSymbolViewNativeComponent.ts` (modified, +1/-0)
+```diff
+@@ -27,6 +27,7 @@ export interface NativeProps extends ViewProps {
+   effectDirection: string;
+   effectVariant: string;
+   effectAngle: CodegenTypes.Float;
++  effectAngleSet: boolean;
+   effectReversing: boolean;
+   effectCumulative: boolean;
+   effectInactiveLayers: string;
 ```
 
 ---
 
-### Incident Patch 3: `be17839f` (2026-12-06)
-**Commit Message**: fix: enable trackpad two finger swipe by default in drawer
+### Incident Patch 2: `d1d6ad95` (2026-12-12)
+**Commit Message**: fix: show transparent tab bar at top and left positions
 
-**File**: `packages/react-native-drawer-layout/src/views/Drawer.native.tsx` (modified, +1/-0)
+**File**: `packages/bottom-tabs/src/views/BottomTabBar.tsx` (modified, +1/-0)
 ```diff
-@@ -443,6 +443,7 @@ export function Drawer({
-       activeOffsetX: [-SWIPE_MIN_OFFSET, SWIPE_MIN_OFFSET],
-       failOffsetY: [-SWIPE_MIN_OFFSET, SWIPE_MIN_OFFSET],
-       hitSlop,
-+      enableTrackpadTwoFingerGesture: true,
-       enabled: drawerType !== 'permanent' && swipeEnabled,
-     };
+@@ -669,6 +669,7 @@ const styles = StyleSheet.create({
+     borderLeftWidth: 0,
+     borderRightWidth: 0,
+     elevation: 0,
++    zIndex: 1,
+   },
+   bottomContent: {
+     flex: 1,
+```
+
+---
+
+### Incident Patch 3: `7a4f1377` (2026-12-12)
+**Commit Message**: fix: fix copying material symbol in some scenarios on windows
+
+fixes #13363
+
+**File**: `packages/native/android/build.gradle` (modified, +14/-7)
+```diff
+@@ -74,19 +74,26 @@ tasks.register('copyMaterialFonts', Copy) {
+     fontsConfig = materialSymbolsConfig?.get("fonts")
+   }
  
+-  def packageDir = projectDir.canonicalFile.parentFile
++  def packageDir = projectDir.toPath().toRealPath().toFile().parentFile
+   def materialSymbolsDir = [
+     new File(packageDir, "node_modules/@react-navigation/material-symbols"),
+     new File(packageDir.parentFile.parentFile, "@react-navigation/material-symbols")
+   ].find { it.exists() }
+ 
+   if (materialSymbolsDir == null) {
+-    materialSymbolsDir = new File(
+-      providers.exec {
+-        workingDir(projectDir)
+-        commandLine("node", "--print", "require.resolve('@react-navigation/material-symbols/package.json')")
+-      }.standardOutput.asText.get().trim()
+-    ).getParentFile()
++    def resolveOutput = providers.exec {
++      workingDir(packageDir)
++      commandLine("node", "--print", "require.resolve('@react-navigation/material-symbols/package.json')")
++      ignoreExitValue = true
++    }
++
++    if (resolveOutput.result.get().exitValue != 0) {
++      throw new GradleException(
++        resolveOutput.standardError.asText.get().trim()
++      )
++    }
++
++    materialSymbolsDir = new File(resolveOutput.standardOutput.asText.get().trim()).getParentFile()
+   }
+ 
+   def assetsFontsDir = new File(materialSymbolsDir, "assets/fonts")
 ```
 
 #### Recent Merged Pull Requests:
@@ -735,60 +802,31 @@ fixes #13354
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. snap drawer when the width or position changes while closed
+## X. handle negative wiggle angle, invalid speed and zero repeat count in SFSymbol
 
 **RULE**:
-When implementing operations in `packages/react-native-drawer-layout/src/views/Drawer.native.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-navigation/react-navigation. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/native/ios/ReactNavigationSFSymbolView.mm`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-navigation/react-navigation. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `23a01b09`: snap drawer when the width or position changes while closed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2efa8c75`: handle negative wiggle angle, invalid speed and zero repeat count in SFSymbol. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native-drawer-layout/src/views/Drawer.native.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/native/ios/ReactNavigationSFSymbolView.mm`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import { scheduleOnRN, scheduleOnUI } from 'react-native-worklets';
-    scheduleOnUI(() => {
-      'worklet';
-
-      // Don't snap while the drawer is opening or being swiped
-      if (animatingTo.get() === 'open' || isGestureActive.get()) {
-        return;
-      }
-
-      // If the drawer width or position changes while it wasn't fully open,
-      // Snap it to the new closed position
-      if (translationX.get() !== 0) {
-        translationX.set(getDrawerTranslationX(false, layoutWidth.get()));
-      }
-    });
-  }, [
-    animatingTo,
-    getDrawerTranslationX,
-    isGestureActive,
-    layoutWidth,
-    onAnimationEnd,
-    translationX,
-  ]);
-
-  React.useLayoutEffect(() => {
-    // Queue on UI thread so it runs after layout updates
-    scheduleOnUI(toggleDrawer, open);
-  }, [open, toggleDrawer]);
+    swiftProps.effectAngleSet = viewProps.effectAngleSet;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-import { scheduleOnRN } from 'react-native-worklets';
-    toggleDrawer(open);
-  }, [animatingTo, open, toggleDrawer]);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `23a01b09` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2efa8c75` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

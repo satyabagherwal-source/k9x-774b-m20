@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T10:37:34.208Z",
+  "last_updated": "2026-12-13T10:49:21.583Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35102,
+  "total_items": 35106,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -217381,8 +217381,8 @@
       "slug": "react-navigation-react-navigation",
       "platform": "github",
       "source_url": "https://github.com/react-navigation/react-navigation",
-      "source_version": "d54e2d1d",
-      "content_hash": "cebf7f639c1314f2a3e2be253546ca9246bd26335f188301b0c9baae17f29556",
+      "source_version": "2efa8c75",
+      "content_hash": "11d275151c2009433053c2b3b2c4e420d04106d25f879988c6a4c0b8e1cdce34",
       "dossier_path": "07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md",
       "promoted_rules": [
@@ -217415,6 +217415,11 @@
           "number": 13160,
           "title": "snap drawer when the width or position changes while closed",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13848,
+          "title": "handle negative wiggle angle, invalid speed and zero repeat count in SFSymbol",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217422,7 +217427,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T16:11:50.421Z",
+      "verified_at": "2026-12-13T10:48:39.360Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217464,10 +217469,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-react-navigation-react-navigation-architecture-intelligence-react-navigation-rea.md",
       "title": "Architecture Intelligence: react-navigation/react-navigation Core Invariants",
       "repository": "react-navigation/react-navigation",
-      "source_version": "e67585d7",
-      "content_hash": "886f530a99ec1eb8dd89993c55038ae1622835ed8d91c47d8c5f2e91acbf1c47",
+      "source_version": "2efa8c75",
+      "content_hash": "c560a0bec4548d3d1ef8a8fc7e43c90c7103c9457b0bb8c139cdf4c19be2d61e",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T03:44:39.599Z"
+      "persisted_at": "2026-12-13T10:48:40.406Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-navigation-react-navigat": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-navigation-react-navigat",
@@ -217477,9 +217482,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for react-navigation-react-navigation-learnings",
       "repository": "react-navigation-react-navigation-learnings",
       "source_version": "HEAD",
-      "content_hash": "7259baadec48d1e8cf71f2a18293845a3dcd5f9736f2cac9b1e548517ca38243",
+      "content_hash": "1fc1a2f836c57ddab97ba645889650a1c2e9b4121d9ba89de3bfde430262d92d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T13:34:05.450Z"
+      "persisted_at": "2026-12-13T10:49:21.583Z"
     },
     "learn-github-envoyproxy-envoy": {
       "learning_id": "learn-github-envoyproxy-envoy",
@@ -218166,9 +218171,9 @@
       "title": "Architecture Intelligence: react-navigation-react-navigation-learnings Core Invariants",
       "repository": "react-navigation-react-navigation-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8ff5aa49eba8fc5658f61dade444749c63468988b9fb59e7623df6c38534dcb",
+      "content_hash": "300c11667d506524013b6388a4eb67741ad6b2370e4708c7aa1be904fd139e8c",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T03:45:24.988Z"
+      "persisted_at": "2026-12-13T10:49:21.259Z"
     },
     "domain_intelligence-technical-construction-intelligence-envoyproxy-envoy-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-envoyproxy-envoy-learnings-core-invariants",
@@ -226347,8 +226352,8 @@
       "slug": "nats-io-nats-server",
       "platform": "github",
       "source_url": "https://github.com/nats-io/nats-server",
-      "source_version": "01e4ab57",
-      "content_hash": "be5125020ec290ca272d8d6478e89df10df84298e2323e32baaea1c6c7387729",
+      "source_version": "1d46c491",
+      "content_hash": "ed5cf6a7c3728b6c547997ee32afef5be5f3f53d0f7cef77fe4a919102939588",
       "dossier_path": "07_PROJECT_LEARNING/nats-io-nats-server-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nats-io-nats-server-learnings.md",
       "promoted_rules": [
@@ -226446,6 +226451,11 @@
           "number": 13519,
           "title": "[FIXED] Stream imports and reloads racing an account claims update",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13849,
+          "title": "Refuse older account claim updates in memory and serialize overlapping updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226453,7 +226463,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T16:11:53.858Z",
+      "verified_at": "2026-12-13T10:48:41.467Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226495,10 +226505,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-technical-construction-intelligence-nats-io-nats-server-core.md",
       "title": "Technical Construction Intelligence: nats-io/nats-server Core Invariants",
       "repository": "nats-io/nats-server",
-      "source_version": "01e4ab57",
-      "content_hash": "7ece271cf3532054458cf116d9f9c36cfc8f6b1cbffd91271d52886a30cd9c99",
+      "source_version": "1d46c491",
+      "content_hash": "16580711fd4b7a34911d7063943f2f8b222c61126cb9a8c706463e10bc2be854",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T16:11:55.032Z"
+      "persisted_at": "2026-12-13T10:48:42.528Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server",
@@ -226507,10 +226517,10 @@
       "relative_path": "08_VERIFICATION/nats-io-nats-server-verification-protocol-empirical-defect-shield-for-nats-io-na.md",
       "title": "Verification Protocol: Empirical Defect Shield for nats-io/nats-server",
       "repository": "nats-io/nats-server",
-      "source_version": "01e4ab57",
-      "content_hash": "8fd041ca0665fa343b085037ddb0b6237d718cded5a70974a5f9a14f4982d2dd",
+      "source_version": "1d46c491",
+      "content_hash": "88786af2cc8364b7c10770c855875e6a2add01aaa98a87b34523074bc58cbd56",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T16:11:55.425Z"
+      "persisted_at": "2026-12-13T10:48:42.804Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meituan-longcat-longcat-2-5-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meituan-longcat-longcat-2-5-learnings-core-in",
@@ -300163,7 +300173,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf",
       "source_version": "hf-prism-ml-ternary-bonsai-2-27b-gguf",
-      "content_hash": "0a081d9040a226700445f967539c38fa709ed6733652b8c37d14006d911c4236",
+      "content_hash": "fe0e08698f82c1628fc40c871c95cdc36db70221af8f15cd5f5b466f450e0965",
       "dossier_path": "07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings.md",
       "promoted_rules": [
@@ -300188,7 +300198,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T16:11:43.943Z",
+      "verified_at": "2026-12-13T10:48:32.441Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -300255,9 +300265,9 @@
       "title": "Research & Knowledge Intelligence: hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings Core Invariants",
       "repository": "hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a65bdd62edc548a52f85ee389ae9eefd00a4099f8a489aca7484f3aaec4cb68",
+      "content_hash": "bf438c9c259a19225d392a46f225221ca9d4b2227f503a78508155f3f0c6ab22",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T16:11:58.864Z"
+      "persisted_at": "2026-12-13T10:48:47.643Z"
     },
     "agent_contract-agent-contract-skyhook-io-radar-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-skyhook-io-radar-learnings-autonomous-specialist-persona",
@@ -332627,8 +332637,8 @@
       "slug": "watchexec-watchexec",
       "platform": "github",
       "source_url": "https://github.com/watchexec/watchexec",
-      "source_version": "5c0ca1a7",
-      "content_hash": "6d2142646223d8522d3454063a414715df04147a0df6b9baecb537ec89fe42bd",
+      "source_version": "00120467",
+      "content_hash": "d900da339c705babae2a1665732cbd1255514b6a812a354c1ee9e48bca56f76f",
       "dossier_path": "07_PROJECT_LEARNING/watchexec-watchexec-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/watchexec-watchexec-learnings.md",
       "promoted_rules": [
@@ -332655,7 +332665,7 @@
         {
           "number": 13773,
           "title": "Empirical Invariant Guard in CITATION.cff",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -332663,7 +332673,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T00:37:25.474Z",
+      "verified_at": "2026-12-13T10:48:33.499Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -332705,10 +332715,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-watchexec-watchexec-architecture-intelligence-watchexec-watchexec-core-invariant.md",
       "title": "Architecture Intelligence: watchexec/watchexec Core Invariants",
       "repository": "watchexec/watchexec",
-      "source_version": "5c0ca1a7",
-      "content_hash": "34f7b3319fcc2de82bfd0412b2b9eb5032f70f69d138ce90abd8467e8cdc056c",
+      "source_version": "00120467",
+      "content_hash": "4bb7dcea7d6f10dd5aee9f92170b2c12a63215b70a956029a605dadf627692ca",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T00:37:26.734Z"
+      "persisted_at": "2026-12-13T10:48:34.588Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-watchexec-watchexec": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-watchexec-watchexec",
@@ -332717,10 +332727,10 @@
       "relative_path": "08_VERIFICATION/watchexec-watchexec-verification-protocol-empirical-defect-shield-for-watchexec-.md",
       "title": "Verification Protocol: Empirical Defect Shield for watchexec/watchexec",
       "repository": "watchexec/watchexec",
-      "source_version": "5c0ca1a7",
-      "content_hash": "0f3bc4ccbcbecc5bf7cc2e38d4acf73977367529688d8c32917aaed9b6440637",
+      "source_version": "00120467",
+      "content_hash": "5f622f9f67be06b4ca0973e759e1b164583a5f27795e2e900ca48c9df6ee4e3e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T00:37:27.098Z"
+      "persisted_at": "2026-12-13T10:48:34.877Z"
     },
     "rule-9789": {
       "learning_id": "rule-9789",
@@ -332820,9 +332830,9 @@
       "title": "Architecture Intelligence: watchexec-watchexec-learnings Core Invariants",
       "repository": "watchexec-watchexec-learnings",
       "source_version": "HEAD",
-      "content_hash": "2dd4bc2bce5aa2141148fb17f031b5f140e03c0e11e10ceadec709f028e2afc9",
+      "content_hash": "2e3f0c1e0a5315ed4a32064a6f4757aaf00766ff4f5a633afca99f704074e2e2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T00:37:36.551Z"
+      "persisted_at": "2026-12-13T10:48:46.694Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-watchexec-watchexec-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-watchexec-watchexec-learnings",
@@ -332832,9 +332842,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for watchexec-watchexec-learnings",
       "repository": "watchexec-watchexec-learnings",
       "source_version": "HEAD",
-      "content_hash": "c7613ee5fd159796e0b9a316927d9a69d70a7ae3bb51add56c2feed92ac97808",
+      "content_hash": "de24fc9110df1c560a80c9de6e8f93068167d214490c61e33d847c6d276b397b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T00:37:36.935Z"
+      "persisted_at": "2026-12-13T10:48:47.006Z"
     },
     "candidate_directive-mobile-stop-saving-a-sheet-from-crashing-the-app": {
       "item_id": "candidate_directive-mobile-stop-saving-a-sheet-from-crashing-the-app",
@@ -487488,25 +487498,25 @@
       "rule_number": 13773,
       "title": "Empirical Invariant Guard in CITATION.cff",
       "source_url": "https://github.com/watchexec/watchexec",
-      "source_version": "5c0ca1a7",
+      "source_version": "00120467",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-13T00:37:25.474Z"
+      "verified_at": "2026-12-13T10:48:33.499Z"
     },
     "candidate_directive-empirical-invariant-guard-in-citation-cff": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-citation-cff",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-6VJ9-empirical-invariant-guard-in-citation-cff.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-0UFS-empirical-invariant-guard-in-citation-cff.md",
       "title": "Empirical Invariant Guard in CITATION.cff",
       "repository": "watchexec-watchexec-learnings",
       "source_version": "HEAD",
-      "content_hash": "6cb117e73d127da3f4167020993b9bfde47b78b350126bb25470a7157b0b152a",
+      "content_hash": "72312e9cfdbbb7cc42c89132dad4344a9bcf5c2e4e8a5502ce201dc64bfcf46c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T00:37:36.166Z"
+      "persisted_at": "2026-12-13T10:48:46.361Z"
     },
     "rule-13774": {
       "learning_id": "rule-13774",
@@ -490424,6 +490434,58 @@
       "content_hash": "bcba2e9728813bb701b89021b29f5dbf11289c8e9390ea0269db61707c11eb4b",
       "domain_letter": "I",
       "persisted_at": "2026-12-13T10:22:26.911Z"
+    },
+    "rule-13848": {
+      "learning_id": "rule-13848",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13848,
+      "title": "handle negative wiggle angle, invalid speed and zero repeat count in SFSymbol",
+      "source_url": "https://github.com/react-navigation/react-navigation",
+      "source_version": "2efa8c75",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T10:48:39.360Z"
+    },
+    "candidate_directive-handle-negative-wiggle-angle-invalid-speed-and-zero-repeat-count-in-sfsymbol": {
+      "item_id": "candidate_directive-handle-negative-wiggle-angle-invalid-speed-and-zero-repeat-count-in-sfsymbol",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1L1U-handle-negative-wiggle-angle-invalid-speed-and-zero-repeat-count-in-sfsymbol.md",
+      "title": "handle negative wiggle angle, invalid speed and zero repeat count in SFSymbol",
+      "repository": "react-navigation-react-navigation-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0719dc1c9f8cdee293798e8eca2c2bbbba13baba88a5f80ce81a9b984d2f04c8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T10:49:20.851Z"
+    },
+    "rule-13849": {
+      "learning_id": "rule-13849",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13849,
+      "title": "Refuse older account claim updates in memory and serialize overlapping updates",
+      "source_url": "https://github.com/nats-io/nats-server",
+      "source_version": "1d46c491",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T10:48:41.467Z"
+    },
+    "candidate_directive-refuse-older-account-claim-updates-in-memory-and-serialize-overlapping-updates": {
+      "item_id": "candidate_directive-refuse-older-account-claim-updates-in-memory-and-serialize-overlapping-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0R97-refuse-older-account-claim-updates-in-memory-and-serialize-overlapping-updates.md",
+      "title": "Refuse older account claim updates in memory and serialize overlapping updates",
+      "repository": "nats-io/nats-server",
+      "source_version": "1d46c491",
+      "content_hash": "1a59a01d52ec26291e84b4d42f5433b5f1377df003a93f806e787b9b80d1e724",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T10:48:42.244Z"
     }
   },
   "ai-builder-brain": {

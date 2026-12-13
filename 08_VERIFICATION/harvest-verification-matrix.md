@@ -18627,3 +18627,8 @@
 | `CYCLE-20261213-2MMX` | `2026-12-13T10:22:09.945Z` | `zulip/zulip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13846` | Yes (`663ae6c3...`) |
 | `CYCLE-20261213-2SWT` | `2026-12-13T10:22:18.077Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13847` | Yes (`877ce300...`) |
 | `CYCLE-20261213-M4J0` | `2026-12-13T10:37:19.596Z` | `Lightricks/LTX-2.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lightricks-ltx-2.5-learnings.md` | Yes (`0f6249bb...`) |
+| `CYCLE-20261213-0K13` | `2026-12-13T10:48:32.871Z` | `prism-ml/Ternary-Bonsai-2-27B-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings.md` | Yes (`fe0e0869...`) |
+| `CYCLE-20261213-0KRV` | `2026-12-13T10:48:33.835Z` | `watchexec/watchexec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13773` | Yes (`d900da33...`) |
+| `CYCLE-20261213-0PAH` | `2026-12-13T10:48:39.689Z` | `react-navigation/react-navigation` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13848` | Yes (`11d27515...`) |
+| `CYCLE-20261213-0QYC` | `2026-12-13T10:48:41.844Z` | `nats-io/nats-server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13849` | Yes (`ed5cf6a7...`) |
+| `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T10:49:20.016Z` | `react-navigation-react-navigation` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-A9A95FCC` [Domain H] | Yes (`e7ec13da...`) |

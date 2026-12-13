@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T10:37:19.609Z",
-  "total_cycles_completed": 17558,
-  "total_learnings_persisted": 17558,
-  "total_rules_promoted": 14989,
+  "last_updated": "2026-12-13T10:48:41.857Z",
+  "total_cycles_completed": 17562,
+  "total_learnings_persisted": 17562,
+  "total_rules_promoted": 14992,
   "history": [
-    {
-      "timestamp": "2026-12-12T12:18:54.018Z",
-      "repository": "autotrust/GEV-26B-Decide-NVFP4",
-      "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T12:34:26.061Z",
-      "repository": "NativeScript/NativeScript",
-      "learningId": "learn-github-nativescript-nativescript",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T12:34:33.410Z",
-      "repository": "datalevin/datalevin",
-      "learningId": "learn-github-datalevin-datalevin",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T12:36:13.028Z",
-      "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
-      "learningId": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T12:50:27.848Z",
       "repository": "Qwen/Qwen3-4B",
@@ -1403,6 +1375,34 @@
       "repository": "Lightricks/LTX-2.5",
       "learningId": "learn-huggingface-lightricks-ltx-2-5",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T10:48:32.884Z",
+      "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
+      "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T10:48:33.846Z",
+      "repository": "watchexec/watchexec",
+      "learningId": "learn-github-watchexec-watchexec",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T10:48:39.700Z",
+      "repository": "react-navigation/react-navigation",
+      "learningId": "learn-github-react-navigation-react-navigation",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T10:48:41.857Z",
+      "repository": "nats-io/nats-server",
+      "learningId": "learn-github-nats-io-nats-server",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

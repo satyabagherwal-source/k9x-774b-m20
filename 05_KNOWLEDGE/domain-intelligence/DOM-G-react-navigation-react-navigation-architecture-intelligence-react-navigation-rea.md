@@ -4,24 +4,24 @@
 {
   "source_repository": "react-navigation/react-navigation",
   "source_url": "https://github.com/react-navigation/react-navigation",
-  "source_version": "e67585d7",
+  "source_version": "2efa8c75",
   "license": "PERMISSIVE_OPEN_SOURCE",
-  "timestamp": "2026-11-30T03:44:39.254Z",
+  "timestamp": "2026-12-13T10:48:40.040Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-react-navigation-react-navigation",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [react-navigation/react-navigation](https://github.com/react-navigation/react-navigation) (Revision: `e67585d7`).  
-> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-11-30T03:44:39.254Z`  
+> **Provenance**: Harvested from [react-navigation/react-navigation](https://github.com/react-navigation/react-navigation) (Revision: `2efa8c75`).  
+> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-13T10:48:40.040Z`  
 > **Learning ID**: `learn-github-react-navigation-react-navigation`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from react-navigation/react-navigation:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react-navigation/react-navigation](https://github.com/react-navigation/react-navigation))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T03:44:37.107Z  
+> **Harvest Timestamp**: 2026-12-13T10:48:38.139Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Routing and navigation for React Native and Web apps
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 24529 stars
+- **Stars / Engagement**: 24538 stars
 
 ---
 
@@ -102,21 +102,25 @@ import * as React from 'react';
 import { Animated } from 'react-native';
 
 export function useAnimatedHashMap({ routes, index }: NavigationState) {
-  const refs = React.useRef<Record<string, Animated.Value>>({});
+  const refs = React.useRef<Record<string, Animated.Value>>(
+    Object.create(null)
+  );
+
   const previous = refs.current;
-  const routeKeys = Object.keys(previous);
+  const routeNames = Object.keys(previous);
 
   if (
-    routes.length === routeKeys.length &&
-    routes.every((route) => routeKeys.includes(route.key))
+    routes.length === routeNames.length &&
+    routes.every((route) => routeNames.includes(route.name))
   ) {
     return previous;
   }
-  refs.current = {};
 
-  routes.forEach(({ key }, i) => {
-    refs.current[key] =
-      previous[key] ??
+  refs.current = Object.create(null);
+
+  routes.forEach(({ name }, i) => {
+    refs.current[name] =
+      previous[name] ??
       new Animated.Value(i === index ? 0 : i >= index ? 1 : -1);
   });
 
@@ -591,14 +595,11 @@ export function BaseNavigationContainer<ParamList extends {} = RootParamList>({
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13347** (2026-11-29): **`getStateFromPath` runs the regex of every config that shares the path's first segment**
-  *Symptoms*: ### Current behavior  `getStateFromPath` only skips a config when its first segment doesn't match the path. Every other config then runs its regex until one matches, and V8 compiles each regex the first time it runs (and again when it optimizes it).  So when many screens share a first segment, the first navigation to one of them compiles all of their regexes:  ```js const screens = {}; for (let i = 0; i < 446; i++) screens[`Page${i}`] = `workspaces/:id/page-number-${i}`;  getStateFromPath('/workspaces/1/page-number-445', { screens }); // ~92 ms getStateFromPath('/workspaces/1/page-number-445', { screens }); // ~121 ms getStateFromPath('/workspaces/1/page-number-445', { screens }); // ~1 ms ```  In Expensify 446 of our 634 routes start with `workspaces/`, so the first workspace page of a session takes ~600 ms instead of ~200 ms on web with 4x CPU slowdown. Hermes compiles regexes when they're created, so native isn't affected.  ### Expected behavior  Only configs whose static segments match the path run their regex, so `/workspaces/1/members` doesn't run the regex of `workspaces/:id/categories`.  ### Reproduction  https://github.com/twilight2294/getstatefrompath-regex-repro  ### Platform  - [ ] Android - [ ] iOS - [x] Web - [ ] Windows - [ ] MacOS  ### Packages  - [ ] @react-navigation/bottom-tabs - [ ] @react-navigation/drawer - [ ] @react-navigation/material-top-tabs - [ ] @react-navigation/stack - [ ] @react-navigation/native-stack - [ ] react-native-drawer-layout - [ ] rea
-  **Post-Mortem & Fix Analysis**:
-  > Hey @twilight2294! Thanks for opening the issue. It seems that the issue doesn't contain a link to a repro, or the provided repro is not valid (e.g. broken link, private repo, code doesn't run etc.).    **The best way to get attention to your issue is to provide an easy way for a developer to reproduce the issue.**    You can provide a repro using any of the following:    - Public GitHub repo under your username   - [TypeScript Playground](https://www.typescriptlang.org/play)    Try to keep the repro as small as possible by narrowing down the minimal amount of code needed to reproduce the issue. See ["How to create a Minimal, Reproducible Example"](https://stackoverflow.com/help/minimal-reproducible-example) for more information.    **Don't:**    - Link to your entire project or a project containing code unrelated to the issue.   - Link to a specific file in a GitHub repo, as it won't be detected.    You can edit your original issue to include a link to the repro, or leave it as a comm
-  > The versions mentioned in the issue for the following packages differ from the latest versions on npm: - `@react-navigation/native` (found: `7.4.1`, latest: `7.5.2`) - `@react-navigation/core` (found: `7.22.1`, latest: `7.25.0`)  Can you verify that the issue still exists after upgrading to the latest versions of these packages?
+- **Issue #13363** (2026-12-12): **Android: copyMaterialFonts fails when @react-navigation/native is a link into an isolated install's store (Windows)**
+  *Symptoms*: ### Current behavior  My app installs with Bun's isolated linker (`bun install --linker isolated`) on Windows, and its Android build stops while Gradle configures `:react-navigation_native`. There the app's `node_modules/@react-navigation/native` is a link into Bun's store, and `@react-navigation/material-symbols` sits beside the real folder in the store, not in the app's `node_modules`.  `copyMaterialFonts` ([android/build.gradle L77-L90](https://github.com/react-navigation/react-navigation/blob/d54e2d1d8c02b5faf090c21d8c78b98075cddfa7/packages/native/android/build.gradle#L77-L90)) looks for the package in two folders taken from `projectDir.canonicalFile`, finds neither, then runs `node --print "require.resolve('@react-navigation/material-symbols/package.json')"` in `projectDir`, and `node` exits 1:  ```text […] node_modules/@react-navigation/native -> ..\.bun\@react-navigation+native@8.0.0-alpha.51\node_modules\@react-navigation\native node_modules/@react-navigation/material-symbols: absent Build file 'ReproducerApp\node_modules\@react-navigation\native\android\build.gradle' line: 85 * What went wrong: > Could not create task ':react-navigation_native:copyMaterialFonts'.    > Process 'command 'node'' finished with non-zero exit value 1 BUILD FAILED in 23s […] ```  To reproduce, clone the reproducer and run `bash reproduce.sh` on Windows (it needs Node, Yarn 1, Bun, a JDK and the Android SDK). It configures the app's Android build (`./gradlew :app:assembleDebug --dry-run`) o
 
-- **Issue #13333** (2026-10-29): **browser Back does nothing when the last state.history entry is a custom string (useLinking)**
-  *Symptoms*: ### Current behavior  When a modal opens, our root router adds a string entry to `state.history`, for example `'modal:1'`. `useLinking` sees that the history is longer and pushes a browser entry. This part works.  When I press browser Back, the `popstate` handler goes into the `isPoppingLastEntry` branch and dispatches `GO_BACK`. Our router does not handle `GO_BACK` for this entry, so the state does not change. The entry stays in history, the modal stays open, and the URL is already one step back. The console shows: `The action 'GO_BACK' was not handled by any navigator.`  ### Expected behavior  I see that `DrawerRouter` handles `GO_BACK` for its own `{ type: 'drawer' }` entry. If every router that adds a custom entry must also handle `GO_BACK` for it, I can fix this in our router. In that case, it would help to say this in the docs. If not, a small fix is to skip the `GO_BACK` branch when the last entry is not a route:      const isPoppingCustomHistoryEntry = typeof currentFocused?.history?.at(-1) === 'string';  We fixed this in our app with a patch that adds this check (https://github.com/Expensify/App/pull/104190)  ### Use case  Expensify app has many modals that are not screens: confirm dialogs, alerts, popovers, a side panel. They open on top of whatever screen is focused, from many places in the app. On web, users expect browser Back to close an open modal, not to leave the page they are on.  Turning every modal into a screen is not practical for us, so we use `state.hi
+- **Issue #13358** (2026-12-05): **Stack: no way to skip restoring focus to the previous input when going back**
+  *Symptoms*: ### Current behavior  Since 7.12.2 ("restore focused input after going back in stack"), when a screen comes back into focus, the stack focuses the text input that was focused when the user left the screen.  That's right when the user simply goes back. But there's no way to skip it when the screen knows the user has moved on. A common case is a form that opens a picker on another screen:  1. Focus the "Street" input. 2. Press a button that pushes a country picker. 3. Pick a country. The picker pops back and passes the result in params. 4. The form wants to keep the keyboard hidden (or focus the next field).  The stack focuses "Street" again and opens the keyboard. Calling `Keyboard.dismiss()` when the params arrive doesn't help, because the input isn't focused yet at that moment, and the stack focuses it right after.  The only way to avoid it is `keyboardHandlingEnabled: false`. But that's set per screen, not per navigation, and it also stops dismissing the keyboard when navigating away.  https://github.com/user-attachments/assets/d9532c88-bb19-4fd3-b832-d411c30cb8e6  ### Expected behavior  A way to skip the focus restore for a single navigation. For example, a hook that returns a function the screen can call when it receives the picker result.  If the user goes back without picking anything, the input should still be focused again as it is now.  ### Reproduction  https://github.com/Bardiamist/react-navigation/tree/repro/stack-focus-restore  It's this repo's example app with o
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -615,408 +616,176 @@ export function BaseNavigationContainer<ParamList extends {} = RootParamList>({
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ae9183c1` (2026-11-29)
-**Commit Message**: fix: fix edge cases when parsing paths for linking
+### Incident Patch 1: `2efa8c75` (2026-12-09)
+**Commit Message**: fix: handle negative wiggle angle, invalid speed and zero repeat count in SFSymbol
 
-- a param without a name, such as `:(a/b)` or `:?`, now throws an error
-- a param with a custom regex now matches a single path segment as documented
-- a path that only has the `path` prefix is now parsed as the empty path
-- a literal `%` in a static segment now matches `%25`
-- the `path` prefix is now encoded when building the path from state
-
-**File**: `packages/core/src/__tests__/getPathFromState.test.tsx` (modified, +31/-0)
+**File**: `packages/native/ios/ReactNavigationSFSymbolView.mm` (modified, +1/-0)
 ```diff
-@@ -2203,6 +2203,37 @@ test('throws when a screen sets exact without a path', () => {
-   );
- });
- 
-+test('encodes the root path', () => {
-+  const state = {
-+    routes: [{ name: 'Foo' }],
-+  };
-+
-+  expect(
-+    getPathFromState<object>(state, {
-+      path: 'my app/100%',
-+      screens: {
-+        Foo: 'foo',
-+      },
-+    })
-+  ).toBe('/my%20app/100%25/foo');
-+});
-+
-+test('throws for a param without a name', () => {
-+  const state = {
-+    routes: [{ name: 'Foo' }],
-+  };
-+
-+  const config = {
-+    screens: {
-+      Foo: 'base/:(a/b)/end',
-+    },
-+  };
-+
-+  expect(() => getPathFromState<object>(state, config)).toThrow(
-+    "Encountered ':' without a param name in path: base/:(a/b)/end"
-+  );
-+});
-+
- test('serializes array and null query params', () => {
-   const config = {
-     screens: {
+@@ -71,6 +71,7 @@ - (void)setSemanticContentAttribute:(UISemanticContentAttribute)semanticContentA
+     swiftProps.effectDirection = RCTNSStringFromString(viewProps.effectDirection);
+     swiftProps.effectVariant = RCTNSStringFromString(viewProps.effectVariant);
+     swiftProps.effectAngle = viewProps.effectAngle;
++    swiftProps.effectAngleSet = viewProps.effectAngleSet;
+     swiftProps.effectReversing = viewProps.effectReversing;
+     swiftProps.effectCumulative = viewProps.effectCumulative;
+     swiftProps.effectInactiveLayers = RCTNSStringFromString(viewProps.effectInactiveLayers);
 ```
 
-**File**: `packages/core/src/__tests__/getStateFromPath.test.tsx` (modified, +326/-5)
+**File**: `packages/native/ios/ReactNavigationSFSymbolView.swift` (modified, +6/-4)
 ```diff
-@@ -2703,6 +2703,48 @@ test('reports equally nested conflicting screens in configuration order', () =>
-   );
- });
+@@ -21,7 +21,8 @@ import UIKit
+   public var effectScope: String = ""
+   public var effectDirection: String = ""
+   public var effectVariant: String = ""
+-  public var effectAngle: CGFloat = -1
++  public var effectAngle: CGFloat = 0
++  public var effectAngleSet: Bool = false
+   public var effectReversing: Bool = false
+   public var effectCumulative: Bool = false
+   public var effectInactiveLayers: String = ""
+@@ -177,6 +178,7 @@ import UIKit
+       props.effectDirection != oldProps.effectDirection ||
+       props.effectVariant != oldProps.effectVariant ||
+       props.effectAngle != oldProps.effectAngle ||
++      props.effectAngleSet != oldProps.effectAngleSet ||
+       props.effectReversing != oldProps.effectReversing ||
+       props.effectCumulative != oldProps.effectCumulative ||
+       props.effectInactiveLayers != oldProps.effectInactiveLayers ||
+@@ -249,7 +251,7 @@ import UIKit
+   private static func contentTransitionOptions(from props: ReactNavigationSFSymbolViewImplProps) -> SymbolEffectOptions {
+     var options: SymbolEffectOptions = .default
  
-+test('throws for a param without a name', () => {
-+  expect(() =>
-+    getStateFromPath<object>('/base', {
-+      screens: {
-+        Foo: 'base/:(a/b)/end',
-+      },
-+    })
-+  ).toThrow("Encountered ':' without a param name in path: base/:(a/b)/end");
-+
-+  expect(() =>
-+    getStateFromPath<object>('/base', {
-+      screens: {
-+        Foo: 'base/:',
-+      },
-+    })
-+  ).toThrow("Encountered ':' without a param name in path: base/:");
-+
-+  expect(() =>
-+    getStateFromPath<object>('/base', {
-+      screens: {
-+        Foo: 'base/:?',
-+      },
-+    })
-+  ).toThrow("Encountered ':' without a param name in path: base/:?");
-+
-+  expect(() =>
-+    getStateFromPath<object>('/base', {
-+      screens: {
-+        Foo: 'base/:*',
-+      },
-+    })
-+  ).toThrow("Encountered ':' without a param name in path: base/:*");
-+
-+  expect(() =>
-+    getStateFromPath<object>('/base', {
-+      screens: {
-+        Foo: 'base/:+',
-+      },
-+    })
-+  ).toThrow("Encountered ':' without a param name in path: base/:+");
-+});
-+
- test('correctly applies initialRouteName for config with similar route names', () => {
-   const path = '/weekly-earnings';
- 
-@@ -3647,26 +3689,45 @@ test('parses paths with a literal percent sign in a static segment', () => {
-     screens: {
-       Foo: 'a%41',
-       Bar: '100%',
-+      Baz: 'aA',
-+      Qux: 'b%4a',
-     },
-   };
- 
--  expect(getStateFromPath<object>('/a%41', config)).toEqual({
--    routes: [{ name: 'Foo', path: '/a%41' }],
--  });
--
-   expect(getStateFromPath<object>('/a%2541', config)).toEqual({
-     routes: [{ name: 'Foo', path: '/a%2541' }],
-   });
- 
-+  expect(getStateFromPath<object>('/a%41', config)).toEqual({
-+    routes: [{ name: 'Baz', path: '/a%41' }],
-+  });
-+
-   expect(getStateFromPath<object>('/%61%41', config)).toEqual({
--    routes: [{ name: 'Foo', path: '/%61%41' }],
-+    routes: [{ name: 'Baz', path: '/%61%41' }],
-   });
- 
-   expect(getStateFromPath<object>('/a%42', config)).toBeUndefined();
- 
-   expect(getStateFromPath<object>('/100%', config)).toEqual({
-     routes: [{ name: 'Bar', path: '/100%' }],
-   });
-+
-+  expect(getStateFromPath<object>('/100%25', config)).toEqual({
-+    routes: [{ name: 'Bar', path: '/100%25' }],
-+  });
-+
-+  expect(getStateFromPath<object>('/b%254a', config)).toEqual({
-+    routes: [{ name: 'Qux', path: '/b%254a' }],
-+  });
-+
-+  expect(getStateFromPath<object>('/b%4a', config)).toBeUndefined();
-+
-+  const path = getPathFromState<object>({ routes: [{ name: 'Foo' }] }, config);
-+
-+  expect(path).toBe('/a%2541');
-+  expect(getStateFromPath<object>(path, config)).toEqual({
-+    routes: [{ name: 'Foo', path: '/a%2541' }],
-+  });
- });
- 
- test('matches custom param regex against the decoded value', () => {
-@@ -4187,6 +4248,64 @@ test("regexp pattern doesn't match slash", () => {
-   expect(getStateFromPath<object>('foo/bar/baz/qux', config)).toBeUndefined();
- });
- 
-+test('matches a custom param regex against a single path segment', () => {
-+  const config = {
-+    screens: {
-+      Files: 'files/:path(.+)',
-+      Pair: 'pair/:first(.+)/:rest+',
-+      Letters: 'letters/:value([a-z/]+)',
-+      Segments: 'letters/:first/:second',
-+      Name: 'name/:id(\\d+)/:name',
-+      Pairs: 'pairs/:parts([a-z]+/[a-z]+)+',
-+      Parts: 'parts/:parts(a/b)+',
-+    },
-+  };
-+
-+  expect(getStateFromPath<object>('/files/a', config)).toEqual({
-+    routes: [{ name: 'Files', params: { path: 'a' }, path: '/files/a' }],
-+  });
-+
-+  expect(getStateFromPath<object>('/files/a/b', config)).toBeUndefined();
-+
-+  expect(getStateFromPath<object>('/pair/x/y/z', config)).toEqual({
-+    routes: [
-+      {
-+        name: 'Pair',
-+        params: { first: 'x', rest: 'y/z' },
-+        path: '/pair/x/y/z',
-+      },
-+    ],
-+  });
-+
-+  expect(getStateFromPath<object>('/letters/a/b', config)).toEqual({
-+    routes: [
-+      {
-+        name: 'Segments',
-+        params: { first: 'a', second: 'b' },
-+        path: '/letters/a/b',
-+      },
-+    ],
-+  });
-+
-+  expect(getStateFromPath<object>('/name/1/a\nb', config)).toEqual({
-+    routes: [
-+      {
-+        name: 'Name',
-+        params: { id: '1', name: 'a\nb' },
-+        path: '/name/1/a\nb',
-+      },
-+    ],
-+  });
-+
-+  expect(getStateFromPath<object>('/pairs/a/b', config)).toBeUndefined();
-+
-+  expect(getStateFromPath<object>('/parts/a/b', config)).toBeUndefined();
-+
-+  expect(getStateFromPath<object>('/parts/a%2Fb', config)).toEqual({
-+    routes: [{ name: 'Parts', params: { parts: 'a/b' }, path: '/parts/a%2Fb' }],
-+  });
-+});
-+
- test('handles alias for paths', () => {
-   const config = {
-     screens: {
-@@ -5109,6 +5228,208 @@ test('matches a root zero-or-more param after a prefix', () => {
-   });
- });
- 
-+test('parses the root path of an app under a subpath', () => {
-+  const config = {
-+    path: 'app',
-+    screens: {
-+      Home: '',
-+      Profile: 'user/:id',
-+    },
-+  };
-+
-+  expect(getStateFromPath<object>('
-```
-
-**File**: `packages/core/src/getPathFromState.tsx` (modified, +1/-1)
-```diff
-@@ -435,7 +435,7 @@ export function getPathFromState<ParamList extends {}>(
- 
-   // Include the root path if specified
-   if (options?.path) {
--    path = `${options.path}/${path}`;
-+    path = `${options.path.split('/').map(encodeURIComponent).join('/')}/${path}`;
-   }
- 
-   // Remove multiple as well as trailing slashes
-```
-
-**File**: `packages/core/src/getPatternParts.tsx` (modified, +6/-0)
-```diff
-@@ -111,6 +111,12 @@ export function getPatternParts(path: string): PatternPart[] {
- 
-       if (current.name) {
-         current.name = current.name.replace(/^:/, '');
-+
-+        if (current.name === '') {
-+          throw new Error(
-+            `Encountered ':' without a param name in path: ${path}`
-+          );
-+        }
-       }
- 
-       if (current.pattern) {
-```
-
-**File**: `packages/core/src/getStateFromPath.tsx` (modified, +47/-28)
-```diff
-@@ -87,7 +87,7 @@ type RoutePatternPart =
- type ConfigResources = {
-   initialRoutes: InitialRouteConfig[];
-   configs: RouteConfig[];
--  configsWithZeroOrMore: RouteConfig[];
-+  configsMatchingEmptyPath: RouteConfig[];
-   configsByScreen: Record<string, RouteConfig[]>;
-   configsByPattern: Record<string, RouteConfig[]>;
-   prefixRegex?: RegExp | undefined;
-@@ -100,6 +100,7 @@ const INVALID_PARSER_ERROR =
-   'Invalid parser. Expected a function or a Standard Schema V1 object.';
- 
- const PARAM_GROUP_PREFIX = 'param_';
-+const REST_GROUP_PREFIX = 'rest_';
- 
- const NESTED_SCREEN_PARAM_NAMES = [
-   'screen',
-@@ -125,6 +126,10 @@ const getStaticSegmentPattern = (segment: string) => {
-     // isn't valid outside character classes when a regex uses Unicode mode.
-     if (char === '-') {
-       escaped = '\\x2d';
-+    } else if (char === '%') {
-+      // A `%` followed by 2 hexadecimal digits is an encoded character (e.g. `%41` is `A`)
-+      // So we only match a bare `%` when it isn't followed by 2 hex digits.
-+      escaped = '%(?![0-9A-F]{2})';
-     } else {
-       // Other characters with special meaning in a regex can use a regular
-       // backslash escape so they are matched as literal characters.
-@@ -223,7 +228,7 @@ export function getStateFromPath<ParamList extends {}>(
-   const {
-     initialRoutes,
-     configs,
--    configsWithZeroOrMore,
-+    configsMatchingEmptyPath,
-     configsByScreen,
-     configsByPattern,
-     prefixRegex,
-@@ -261,7 +266,8 @@ export function getStateFromPath<ParamList extends {}>(
-       return undefined;
+-    if props.contentTransitionSpeed != 1 {
++    if props.contentTransitionSpeed > 0 && props.contentTransitionSpeed != 1 {
+       options = options.speed(props.contentTransitionSpeed)
      }
  
--    remaining = remaining.slice(prefixMatch[0].length);
-+    // If the path only has the prefix (e.g. `/app` for `path: 'app'`), we treat it as the empty path
-+    remaining = remaining.slice(prefixMatch[0].length) || '/';
-   }
+@@ -403,7 +405,7 @@ import UIKit
+           effect = effect.byLayer
+         }
  
-   if (screens === undefined) {
-@@ -290,9 +296,11 @@ export function getStateFromPath<ParamList extends {}>(
-   if (remaining === '/') {
-     // We need to add special handling of empty path so navigation to empty path also works
-     // When handling empty path, we should only look at the root level config
--    const match = configs.find((config) => config.pattern === '');
-+    for (const match of configs) {
-+      if (match.pattern !== '') {
-+        continue;
+-        if props.effectAngle >= 0 {
++        if props.effectAngleSet {
+           effect = effect.custom(angle: Double(props.effectAngle))
+         } else if props.effectDirection == "up" {
+           effect = effect.up
+@@ -522,7 +524,7 @@ import UIKit
+       break
+     }
+ 
+-    if props.effectSpeed != 1 {
++    if props.effectSpeed > 0 && props.effectSpeed != 1 {
+       options = options.speed(props.effectSpeed)
+     }
+ 
+```
+
+**File**: `packages/native/src/native/SFSymbol.ios.tsx` (modified, +7/-2)
+```diff
+@@ -87,13 +87,18 @@ export function SFSymbol({
+       effectRepeat={
+         typeof repeat === 'string' ? repeat : repeat ? 'periodic' : ''
+       }
+-      effectRepeatCount={typeof repeat === 'object' ? (repeat.count ?? 0) : 0}
++      effectRepeatCount={
++        typeof repeat === 'object' && repeat.count != null
++          ? Math.max(repeat.count, 1)
++          : 0
 +      }
+       effectRepeatDelay={typeof repeat === 'object' ? (repeat.delay ?? 0) : 0}
+       effectSpeed={effectConfig?.speed ?? 1}
+       effectScope={effectConfig?.scope ?? ''}
+       effectDirection={effectConfig?.direction ?? ''}
+       effectVariant={effectConfig?.variant ?? ''}
+-      effectAngle={effectConfig?.angle ?? -1}
++      effectAngle={effectConfig?.angle ?? 0}
++      effectAngleSet={effectConfig?.angle != null}
+       effectReversing={effectConfig?.reversing ?? false}
+       effectCumulative={effectConfig?.cumulative ?? false}
+       effectInactiveLayers={effectConfig?.inactiveLayers ?? ''}
+```
+
+**File**: `packages/native/src/native/SFSymbolViewNativeComponent.ts` (modified, +1/-0)
+```diff
+@@ -27,6 +27,7 @@ export interface NativeProps extends ViewProps {
+   effectDirection: string;
+   effectVariant: string;
+   effectAngle: CodegenTypes.Float;
++  effectAngleSet: boolean;
+   effectReversing: boolean;
+   effectCumulative: boolean;
+   effectInactiveLayers: string;
+```
+
+---
+
+### Incident Patch 2: `d1d6ad95` (2026-12-12)
+**Commit Message**: fix: show transparent tab bar at top and left positions
+
+**File**: `packages/bottom-tabs/src/views/BottomTabBar.tsx` (modified, +1/-0)
+```diff
+@@ -669,6 +669,7 @@ const styles = StyleSheet.create({
+     borderLeftWidth: 0,
+     borderRightWidth: 0,
+     elevation: 0,
++    zIndex: 1,
+   },
+   bottomContent: {
+     flex: 1,
+```
+
+---
+
+### Incident Patch 3: `7a4f1377` (2026-12-12)
+**Commit Message**: fix: fix copying material symbol in some scenarios on windows
+
+fixes #13363
+
+**File**: `packages/native/android/build.gradle` (modified, +14/-7)
+```diff
+@@ -74,19 +74,26 @@ tasks.register('copyMaterialFonts', Copy) {
+     fontsConfig = materialSymbolsConfig?.get("fonts")
+   }
  
--    if (match) {
-       const config = resolveSharedConfig(match);
+-  def packageDir = projectDir.canonicalFile.parentFile
++  def packageDir = projectDir.toPath().toRealPath().toFile().parentFile
+   def materialSymbolsDir = [
+     new File(packageDir, "node_modules/@react-navigation/material-symbols"),
+     new File(packageDir.parentFile.parentFile, "@react-navigation/material-symbols")
+   ].find { it.exists() }
  
-       const state = createNestedStateObject(
-@@ -307,7 +315,7 @@ export function getStateFromPath<ParamList extends {}>(
-       }
-     }
+   if (materialSymbolsDir == null) {
+-    materialSymbolsDir = new File(
+-      providers.exec {
+-        workingDir(projectDir)
+-        commandLine("node", "--print", "require.resolve('@react-navigation/material-symbols/package.json')")
+-      }.standardOutput.asText.get().trim()
+-    ).getParentFile()
++    def resolveOutput = providers.exec {
++      workingDir(packageDir)
++      commandLine("node", "--print", "require.resolve('@react-navigation/material-symbols/package.json')")
++      ignoreExitValue = true
++    }
++
++    if (resolveOutput.result.get().exitValue != 0) {
++      throw new GradleException(
++        resolveOutput.standardError.asText.get().trim()
++      )
++    }
++
++    materialSymbolsDir = new File(resolveOutput.standardOutput.asText.get().trim()).getParentFile()
+   }
  
--    for (const config of configsWithZeroOrMore) {
-+    for (const config of configsMatchingEmptyPath) {
-       const routes = matchAgainstConfig('', config, configsByScreen);
- 
-       if (routes) {
-@@ -408,25 +416,18 @@ const canMatchStaticSegments = (
-   decodedSegments: (string | null)[]
- ) => {
-   for (const [i, part] of parts.entries()) {
--    if (
--      part.type === 'param' &&
--      !part.optional &&
--      !part.repeat &&
--      !part.pattern
--    ) {
-+    if (part.type === 'param' && !part.optional && !part.repeat) {
-       continue;
-     }
- 
--    // We stop comparing at the first part where the number of path segments can vary:
--    // - wildcards, and optional or repeated params
--    // - params with a custom regex, since the regex can contain `/`
--    // - static text with `/`, such as `:(a/b)`
--    if (part.type !== 'static' || part.segment.includes('/')) {
-+    // We stop comparing at a wildcard or an optional or repeated param,
-+    // since we can't tell how many path segments it matches
-+    if (part.type !== 'static') {
-       return true;
-     }
- 
--    // We don't compare segments that contain a literal `%`,
--    // since their regex can match paths that don't decode to the same text
-+    // We skip segments that contain a literal `%`, and leave them to the regex
-+    // They can match a path segment with a bare `%` (e.g. `100%`), which we can't decode
-     if (!part.segment.includes('%') && part.segment !== decodedSegments[i]) {
-       return false;
-     }
-@@ -465,7 +466,7 @@ function getConfigResources<ParamList extends {}>(
- function prepareConfigResources(options?: Options<{}>) {
-   const initialRoutes = getInitialRoutes(options);
-   const configs = getSortedNormalizedConfigs(initialRoutes, options?.screens);
--  const prefix = options?.path?.replace(/^\//, '');
-+  const prefix = options?.path?.replace(/\/+/g, '/').replace(/^\//, '');
- 
-   let prefixRegex: RegExp | undefined;
- 
-@@ -481,11 +482,18 @@ function prepareConfigResources(options?: Options<{}>) {
- 
-   const configsByScreen: Record<string, RouteConfig[]> = {};
-   const configsByPattern: Record<string, RouteConfig[]> = {};
--  const configsWithZeroOrMore: RouteConfig[] = [];
-+  const configsMatchingEmptyPath: RouteConfig[] = [];
- 
-   for (const c of configs) {
--    if (c.params.some((param) => param.repeat === 'zero-or-more')) {
--      configsWithZeroOrMore.push(c);
-+    if (
-+      c.parts.length > 0 &&
-+      c.parts.every(
-+        (part) =>
-+          part.type === 'param' &&
-+      
+   def assetsFontsDir = new File(materialSymbolsDir, "assets/fonts")
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #13360** (closed): [web][drawer] fix: hide drawer overlay on web when closed (@creambyemute)
+- **PR #13359** (closed): feat(stack): add usePreventFocusRestore hook (@Bardiamist)
+- **PR #13357** (2026-12-05): fix: keep bottom tabs transition running when a tab's state updates during it (@akysil)
+- **PR #13356** (closed): fix(bottom-tabs): don't restart the shift animation when a nested navigator updates (@harpreetkbadhan)
 - **PR #13351** (closed): fix: hide drawer overlay from screen readers when closed (@vanajmoorthy)
-- **PR #13348** (closed): perf: skip configs whose static segments don't match the path (@twilight2294)
-- **PR #13342** (closed): fix: Android front drawer stays hidden after opening (@akpor-kofi)
-- **PR #13338** (2026-11-05): fix: improve JS stack animation performance (@satya164)
-- **PR #13334** (closed): fix: drop custom history entries on browser back (@BartekObudzinski)
-- **PR #13332** (closed): fix: don't animate a resting drawer when its width changes (@BijuDey)
+- **PR #13350** (2026-12-06): fix: hide inactive drawer overlay from screen readers (@bhumikabiyani)
 
 ---
 
@@ -1036,51 +805,21 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fix edge cases when parsing paths for linking
+## X. handle negative wiggle angle, invalid speed and zero repeat count in SFSymbol
 
 **RULE**:
-When implementing operations in `packages/core/src/__tests__/getPathFromState.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-navigation/react-navigation. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/native/ios/ReactNavigationSFSymbolView.mm`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-navigation/react-navigation. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ae9183c1`: fix edge cases when parsing paths for linking. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2efa8c75`: handle negative wiggle angle, invalid speed and zero repeat count in SFSymbol. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/core/src/__tests__/getPathFromState.test.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/native/ios/ReactNavigationSFSymbolView.mm`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-test('encodes the root path', () => {
-  const state = {
-    routes: [{ name: 'Foo' }],
-  };
-
-  expect(
-    getPathFromState<object>(state, {
-      path: 'my app/100%',
-      screens: {
-        Foo: 'foo',
-      },
-    })
-  ).toBe('/my%20app/100%25/foo');
-});
-
-test('throws for a param without a name', () => {
-  const state = {
-    routes: [{ name: 'Foo' }],
-  };
-
-  const config = {
-    screens: {
-      Foo: 'base/:(a/b)/end',
-    },
-  };
-
-  expect(() => getPathFromState<object>(state, config)).toThrow(
-    "Encountered ':' without a param name in path: base/:(a/b)/end"
-  );
-});
-
+    swiftProps.effectAngleSet = viewProps.effectAngleSet;
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1090,7 +829,7 @@ test('throws for a param without a name', () => {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ae9183c1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2efa8c75` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

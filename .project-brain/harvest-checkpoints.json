@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T10:37:19.612Z",
+  "last_updated": "2026-12-13T10:48:41.862Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -425,14 +425,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf",
-      "content_hash": "0a081d9040a226700445f967539c38fa709ed6733652b8c37d14006d911c4236",
-      "verified_at": "2026-12-11T16:11:44.341Z",
+      "content_hash": "fe0e08698f82c1628fc40c871c95cdc36db70221af8f15cd5f5b466f450e0965",
+      "verified_at": "2026-12-13T10:48:32.887Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T16:11:44.341Z"
+      "last_updated": "2026-12-13T10:48:32.887Z"
     },
     "Viggle/Qwen-Image-2.1-viggle-turbo": {
       "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
@@ -4236,14 +4236,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-navigation-react-navigation",
-      "content_hash": "cebf7f639c1314f2a3e2be253546ca9246bd26335f188301b0c9baae17f29556",
-      "verified_at": "2026-12-11T16:11:50.839Z",
+      "content_hash": "11d275151c2009433053c2b3b2c4e420d04106d25f879988c6a4c0b8e1cdce34",
+      "verified_at": "2026-12-13T10:48:39.703Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T16:11:50.839Z"
+      "last_updated": "2026-12-13T10:48:39.703Z"
     },
     "easegress-io/easegress": {
       "repository": "easegress-io/easegress",
@@ -4371,14 +4371,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-watchexec-watchexec",
-      "content_hash": "6d2142646223d8522d3454063a414715df04147a0df6b9baecb537ec89fe42bd",
-      "verified_at": "2026-12-13T00:37:25.920Z",
+      "content_hash": "d900da339c705babae2a1665732cbd1255514b6a812a354c1ee9e48bca56f76f",
+      "verified_at": "2026-12-13T10:48:33.850Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T00:37:25.920Z"
+      "last_updated": "2026-12-13T10:48:33.850Z"
     },
     "streetwriters/notesnook": {
       "repository": "streetwriters/notesnook",
@@ -10941,14 +10941,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nats-io-nats-server",
-      "content_hash": "be5125020ec290ca272d8d6478e89df10df84298e2323e32baaea1c6c7387729",
-      "verified_at": "2026-12-11T16:11:54.228Z",
+      "content_hash": "ed5cf6a7c3728b6c547997ee32afef5be5f3f53d0f7cef77fe4a919102939588",
+      "verified_at": "2026-12-13T10:48:41.861Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T16:11:54.228Z"
+      "last_updated": "2026-12-13T10:48:41.861Z"
     },
     "str4d/rage": {
       "repository": "str4d/rage",

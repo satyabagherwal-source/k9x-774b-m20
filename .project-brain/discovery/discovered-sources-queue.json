@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-13T09:49:26.971Z",
+  "updated_at": "2026-12-13T10:49:20.165Z",
   "stats": {
-    "total_discovered": 17858,
-    "approved_pending_harvest": 16991,
+    "total_discovered": 17859,
+    "approved_pending_harvest": 16992,
     "harvested_count": 0,
     "rejected_count": 867,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16928,
+      "COMMUNITY_AND_EXPERT": 16929,
       "OFFICIAL_DOCUMENTATION": 532,
       "STANDARDS_AND_SPECIFICATIONS": 222,
       "ENGINEERING_BLOGS": 9,
@@ -386837,6 +386837,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
         "fileName": "tursodatabase-turso-learnings.md"
+      }
+    },
+    "SRC-24AB9267BC61": {
+      "id": "SRC-24AB9267BC61",
+      "url": "https://github.com/react-navigation/react-navigation/blob/d54e2d1d8c02b5faf090c21d8c78b98075cddfa7/packages/native/android/build.gradle",
+      "title": "https://github.com/react-navigation/react-navigation/blob/d54e2d1d8c02b5faf090c21d8c78b98075cddfa7/packages/native/android/build.gradle",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T10:49:20.165Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md",
+        "fileName": "react-navigation-react-navigation-learnings.md"
       }
     }
   }

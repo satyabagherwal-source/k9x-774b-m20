@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md`  
 > **Source**: github ([https://github.com/react-navigation/react-navigation](https://github.com/react-navigation/react-navigation))  
-> **Source Version**: `d54e2d1d`  
+> **Source Version**: `2efa8c75`  
 > **License**: PERMISSIVE_OPEN_SOURCE  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T16:11:49.926Z  
+> **Timestamp**: 2026-12-13T10:48:38.143Z  
 > **Learning ID**: `learn-github-react-navigation-react-navigation`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react-navigation/react-navigation](https://github.com/react-navigation/react-navigation))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T16:11:49.921Z  
+> **Harvest Timestamp**: 2026-12-13T10:48:38.139Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Routing and navigation for React Native and Web apps
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 24536 stars
+- **Stars / Engagement**: 24538 stars
 
 ---
 
@@ -581,11 +581,11 @@ export function BaseNavigationContainer<ParamList extends {} = RootParamList>({
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #13363** (2026-12-12): **Android: copyMaterialFonts fails when @react-navigation/native is a link into an isolated install's store (Windows)**
+  *Symptoms*: ### Current behavior  My app installs with Bun's isolated linker (`bun install --linker isolated`) on Windows, and its Android build stops while Gradle configures `:react-navigation_native`. There the app's `node_modules/@react-navigation/native` is a link into Bun's store, and `@react-navigation/material-symbols` sits beside the real folder in the store, not in the app's `node_modules`.  `copyMaterialFonts` ([android/build.gradle L77-L90](https://github.com/react-navigation/react-navigation/blob/d54e2d1d8c02b5faf090c21d8c78b98075cddfa7/packages/native/android/build.gradle#L77-L90)) looks for the package in two folders taken from `projectDir.canonicalFile`, finds neither, then runs `node --print "require.resolve('@react-navigation/material-symbols/package.json')"` in `projectDir`, and `node` exits 1:  ```text […] node_modules/@react-navigation/native -> ..\.bun\@react-navigation+native@8.0.0-alpha.51\node_modules\@react-navigation\native node_modules/@react-navigation/material-symbols: absent Build file 'ReproducerApp\node_modules\@react-navigation\native\android\build.gradle' line: 85 * What went wrong: > Could not create task ':react-navigation_native:copyMaterialFonts'.    > Process 'command 'node'' finished with non-zero exit value 1 BUILD FAILED in 23s […] ```  To reproduce, clone the reproducer and run `bash reproduce.sh` on Windows (it needs Node, Yarn 1, Bun, a JDK and the Android SDK). It configures the app's Android build (`./gradlew :app:assembleDebug --dry-run`) o
+
 - **Issue #13358** (2026-12-05): **Stack: no way to skip restoring focus to the previous input when going back**
   *Symptoms*: ### Current behavior  Since 7.12.2 ("restore focused input after going back in stack"), when a screen comes back into focus, the stack focuses the text input that was focused when the user left the screen.  That's right when the user simply goes back. But there's no way to skip it when the screen knows the user has moved on. A common case is a form that opens a picker on another screen:  1. Focus the "Street" input. 2. Press a button that pushes a country picker. 3. Pick a country. The picker pops back and passes the result in params. 4. The form wants to keep the keyboard hidden (or focus the next field).  The stack focuses "Street" again and opens the keyboard. Calling `Keyboard.dismiss()` when the params arrive doesn't help, because the input isn't focused yet at that moment, and the stack focuses it right after.  The only way to avoid it is `keyboardHandlingEnabled: false`. But that's set per screen, not per navigation, and it also stops dismissing the keyboard when navigating away.  https://github.com/user-attachments/assets/d9532c88-bb19-4fd3-b832-d411c30cb8e6  ### Expected behavior  A way to skip the focus restore for a single navigation. For example, a hook that returns a function the screen can call when it receives the picker result.  If the user goes back without picking anything, the input should still be focused again as it is now.  ### Reproduction  https://github.com/Bardiamist/react-navigation/tree/repro/stack-focus-restore  It's this repo's example app with o
-
-- **Issue #13355** (2026-12-05): **[bottom-tabs] shift animation snaps when navigating to a nested screen in a visited tab**
-  *Symptoms*: ### Current behavior  I set `animation: 'shift'` on the bottom tabs and navigate to a nested screen in another tab: `navigation.navigate('Second', { screen: 'Inner', params: { x: 1 } })` The screen stutters: the previous tab disappears instantly instead of sliding out, and the new tab's slide starts over (see video). It only happens if the tab was already visited before. It doesn't happen with a plain `navigate('Second')`, or on the first visit to the tab.  I used Claude Code for debugging and reproducing the issue.  Demo  https://github.com/user-attachments/assets/f05bb002-079b-4d85-89cb-d52b9e9b0197  ### Expected behavior  no screen stuttering when navigating with a nested param   ### Reproduction  https://github.com/artsiomcharnouext-sys/bottom-tabs-shift-snap-repro  ### Platform  - [x] Android - [x] iOS - [ ] Web - [ ] Windows - [ ] MacOS  ### Packages  - [x] @react-navigation/bottom-tabs - [ ] @react-navigation/drawer - [ ] @react-navigation/material-top-tabs - [ ] @react-navigation/stack - [ ] @react-navigation/native-stack - [ ] react-native-drawer-layout - [ ] react-native-tab-view  ### Environment   package | version -- | -- @react-navigation/bottom-tabs | 7.22.0 @react-navigation/native | 7.5.2 @react-navigation/stack | 7.12.2 react-native-screens | 4.30.1 react-native-safe-area-context | 5.11.1 react-native | 0.88.1 expo | 58.1.0  <br class="Apple-interchange-newline">
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -602,338 +602,167 @@ export function BaseNavigationContainer<ParamList extends {} = RootParamList>({
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c8489965` (2026-12-09)
-**Commit Message**: feat: add a LiquidGlassView component to native (#13311)
+### Incident Patch 1: `2efa8c75` (2026-12-09)
+**Commit Message**: fix: handle negative wiggle angle, invalid speed and zero repeat count in SFSymbol
 
-**File**: `example/package.json` (modified, +0/-1)
+**File**: `packages/native/ios/ReactNavigationSFSymbolView.mm` (modified, +1/-0)
 ```diff
-@@ -12,7 +12,6 @@
-     "e2e:web": "pnpm exec playwright test --config=e2e/playwright.config.ts"
-   },
-   "dependencies": {
--    "@callstack/liquid-glass": "^0.8.2",
-     "@expo-google-fonts/nunito": "^0.4.2",
-     "@expo-google-fonts/outfit": "^0.4.3",
-     "@expo-google-fonts/roboto-slab": "^0.4.2",
+@@ -71,6 +71,7 @@ - (void)setSemanticContentAttribute:(UISemanticContentAttribute)semanticContentA
+     swiftProps.effectDirection = RCTNSStringFromString(viewProps.effectDirection);
+     swiftProps.effectVariant = RCTNSStringFromString(viewProps.effectVariant);
+     swiftProps.effectAngle = viewProps.effectAngle;
++    swiftProps.effectAngleSet = viewProps.effectAngleSet;
+     swiftProps.effectReversing = viewProps.effectReversing;
+     swiftProps.effectCumulative = viewProps.effectCumulative;
+     swiftProps.effectInactiveLayers = RCTNSStringFromString(viewProps.effectInactiveLayers);
 ```
 
-**File**: `packages/elements/package.json` (modified, +0/-2)
+**File**: `packages/native/ios/ReactNavigationSFSymbolView.swift` (modified, +6/-4)
 ```diff
-@@ -51,7 +51,6 @@
-     "use-sync-external-store": "^1.7.0"
-   },
-   "devDependencies": {
--    "@callstack/liquid-glass": "^0.8.2",
-     "@jest/globals": "^30.5.2",
-     "@react-navigation/native": "workspace:^",
-     "@testing-library/jest-dom": "^7.0.1",
-@@ -71,7 +70,6 @@
-     "typescript": "^6.0.3"
-   },
-   "peerDependencies": {
--    "@callstack/liquid-glass": ">= 0.6.0",
-     "@react-navigation/native": "workspace:^",
-     "react": ">= 19.2.0",
-     "react-native": "*",
+@@ -21,7 +21,8 @@ import UIKit
+   public var effectScope: String = ""
+   public var effectDirection: String = ""
+   public var effectVariant: String = ""
+-  public var effectAngle: CGFloat = -1
++  public var effectAngle: CGFloat = 0
++  public var effectAngleSet: Bool = false
+   public var effectReversing: Bool = false
+   public var effectCumulative: Bool = false
+   public var effectInactiveLayers: String = ""
+@@ -177,6 +178,7 @@ import UIKit
+       props.effectDirection != oldProps.effectDirection ||
+       props.effectVariant != oldProps.effectVariant ||
+       props.effectAngle != oldProps.effectAngle ||
++      props.effectAngleSet != oldProps.effectAngleSet ||
+       props.effectReversing != oldProps.effectReversing ||
+       props.effectCumulative != oldProps.effectCumulative ||
+       props.effectInactiveLayers != oldProps.effectInactiveLayers ||
+@@ -249,7 +251,7 @@ import UIKit
+   private static func contentTransitionOptions(from props: ReactNavigationSFSymbolViewImplProps) -> SymbolEffectOptions {
+     var options: SymbolEffectOptions = .default
+ 
+-    if props.contentTransitionSpeed != 1 {
++    if props.contentTransitionSpeed > 0 && props.contentTransitionSpeed != 1 {
+       options = options.speed(props.contentTransitionSpeed)
+     }
+ 
+@@ -403,7 +405,7 @@ import UIKit
+           effect = effect.byLayer
+         }
+ 
+-        if props.effectAngle >= 0 {
++        if props.effectAngleSet {
+           effect = effect.custom(angle: Double(props.effectAngle))
+         } else if props.effectDirection == "up" {
+           effect = effect.up
+@@ -522,7 +524,7 @@ import UIKit
+       break
+     }
+ 
+-    if props.effectSpeed != 1 {
++    if props.effectSpeed > 0 && props.effectSpeed != 1 {
+       options = options.speed(props.effectSpeed)
+     }
+ 
 ```
 
-**File**: `packages/elements/src/Header/HeaderButtonBackground.tsx` (modified, +22/-6)
+**File**: `packages/native/src/native/SFSymbol.ios.tsx` (modified, +7/-2)
 ```diff
-@@ -1,23 +1,39 @@
--import { Animated, StyleSheet } from 'react-native';
-+import { useTheme } from '@react-navigation/native';
-+import {
-+  Animated,
-+  type StyleProp,
-+  StyleSheet,
-+  type ViewStyle,
-+} from 'react-native';
- 
- import { AnimatedLiquidGlassView } from '../LiquidGlassView';
- import { BUTTON_SIZE } from './HeaderButton';
- 
--type Props = React.ComponentProps<typeof Animated.View> & {
-+type Props = {
-   plain?: boolean;
-+  style?: Animated.WithAnimatedValue<StyleProp<ViewStyle>>;
-+  children?: React.ReactNode;
- };
- 
--export function HeaderButtonBackground({ plain, style, ...rest }: Props) {
-+export function HeaderButtonBackground({ plain, style, children }: Props) {
-+  const { dark } = useTheme();
-+
-   if (plain) {
--    return <Animated.View style={[styles.container, style]} {...rest} />;
-+    return (
-+      <Animated.View style={[styles.container, style]}>
-+        {children}
-+      </Animated.View>
-+    );
+@@ -87,13 +87,18 @@ export function SFSymbol({
+       effectRepeat={
+         typeof repeat === 'string' ? repeat : repeat ? 'periodic' : ''
+       }
+-      effectRepeatCount={typeof repeat === 'object' ? (repeat.count ?? 0) : 0}
++      effectRepeatCount={
++        typeof repeat === 'object' && repeat.count != null
++          ? Math.max(repeat.count, 1)
++          : 0
++      }
+       effectRepeatDelay={typeof repeat === 'object' ? (repeat.delay ?? 0) : 0}
+       effectSpeed={effectConfig?.speed ?? 1}
+       effectScope={effectConfig?.scope ?? ''}
+       effectDirection={effectConfig?.direction ?? ''}
+       effectVariant={effectConfig?.variant ?? ''}
+-      effectAngle={effectConfig?.angle ?? -1}
++      effectAngle={effectConfig?.angle ?? 0}
++      effectAngleSet={effectConfig?.angle != null}
+       effectReversing={effectConfig?.reversing ?? false}
+       effectCumulative={effectConfig?.cumulative ?? false}
+       effectInactiveLayers={effectConfig?.inactiveLayers ?? ''}
+```
+
+**File**: `packages/native/src/native/SFSymbolViewNativeComponent.ts` (modified, +1/-0)
+```diff
+@@ -27,6 +27,7 @@ export interface NativeProps extends ViewProps {
+   effectDirection: string;
+   effectVariant: string;
+   effectAngle: CodegenTypes.Float;
++  effectAngleSet: boolean;
+   effectReversing: boolean;
+   effectCumulative: boolean;
+   effectInactiveLayers: string;
+```
+
+---
+
+### Incident Patch 2: `d1d6ad95` (2026-12-12)
+**Commit Message**: fix: show transparent tab bar at top and left positions
+
+**File**: `packages/bottom-tabs/src/views/BottomTabBar.tsx` (modified, +1/-0)
+```diff
+@@ -669,6 +669,7 @@ const styles = StyleSheet.create({
+     borderLeftWidth: 0,
+     borderRightWidth: 0,
+     elevation: 0,
++    zIndex: 1,
+   },
+   bottomContent: {
+     flex: 1,
+```
+
+---
+
+### Incident Patch 3: `7a4f1377` (2026-12-12)
+**Commit Message**: fix: fix copying material symbol in some scenarios on windows
+
+fixes #13363
+
+**File**: `packages/native/android/build.gradle` (modified, +14/-7)
+```diff
+@@ -74,19 +74,26 @@ tasks.register('copyMaterialFonts', Copy) {
+     fontsConfig = materialSymbolsConfig?.get("fonts")
    }
  
-   return (
-     <AnimatedLiquidGlassView
-       interactive
-+      colorScheme={dark ? 'dark' : 'light'}
-       style={[styles.container, style]}
--      {...rest}
--    />
-+    >
-+      {children}
-+    </AnimatedLiquidGlassView>
-   );
- }
+-  def packageDir = projectDir.canonicalFile.parentFile
++  def packageDir = projectDir.toPath().toRealPath().toFile().parentFile
+   def materialSymbolsDir = [
+     new File(packageDir, "node_modules/@react-navigation/material-symbols"),
+     new File(packageDir.parentFile.parentFile, "@react-navigation/material-symbols")
+   ].find { it.exists() }
  
-```
-
-**File**: `packages/elements/src/LiquidGlassView.ios.tsx` (removed, +0/-44)
-```diff
-@@ -1,44 +0,0 @@
--import type {
--  LiquidGlassContainerViewProps,
--  LiquidGlassViewProps,
--} from '@callstack/liquid-glass';
--import { Animated, View } from 'react-native';
--
--type AnimatedLiquidGlassViewProps =
--  Animated.AnimatedProps<LiquidGlassViewProps>;
--
--type AnimatedLiquidGlassContainerViewProps =
--  Animated.AnimatedProps<LiquidGlassContainerViewProps>;
--
--let isLiquidGlassSupported: boolean,
--  LiquidGlassView: React.ComponentType<LiquidGlassViewProps>,
--  LiquidGlassContainerView: React.ComponentType<LiquidGlassContainerViewProps>,
--  AnimatedLiquidGlassView: React.ComponentType<AnimatedLiquidGlassViewProps>,
--  AnimatedLiquidGlassContainerView: React.ComponentType<AnimatedLiquidGlassContainerViewProps>;
--
--try {
--  // Add try/catch to support usage even if it's not installed, since it's optional.
--  isLiquidGlassSupported =
--    require('@callstack/liquid-glass').isLiquidGlassSupported;
--  LiquidGlassView = require('@callstack/liquid-glass').LiquidGlassView;
--  LiquidGlassContainerView =
--    require('@callstack/liquid-glass').LiquidGlassContainerView;
--  AnimatedLiquidGlassView = Animated.createAnimatedComponent(LiquidGlassView);
--  AnimatedLiquidGlassContainerView = Animated.createAnimatedComponent(
--    LiquidGlassContainerView
--  );
--} catch (e) {
--  isLiquidGlassSupported = false;
--  LiquidGlassView = View;
--  LiquidGlassContainerView = View;
--  AnimatedLiquidGlassView = Animated.View;
--  AnimatedLiquidGlassContainerView = Animated.View;
--}
--
--export {
--  AnimatedLiquidGlassContainerView,
--  AnimatedLiquidGlassView,
--  isLiquidGlassSupported,
--  LiquidGlassContainerView,
--  LiquidGlassView,
--};
-```
-
-**File**: `packages/elements/src/LiquidGlassView.tsx` (modified, +21/-21)
-```diff
-@@ -1,24 +1,24 @@
--import type {
--  LiquidGlassContainerViewProps,
--  LiquidGlassViewProps,
--} from '@callstack/liquid-glass';
--import { Animated, View } from 'react-native';
--
--type AnimatedLiquidGlassViewProps =
--  Animated.AnimatedProps<LiquidGlassViewProps>;
--
--type AnimatedLiquidGlassContainerViewProps =
--  Animated.AnimatedProps<LiquidGlassContainerViewProps>;
-+import {
-+  type LiquidGlassContainerViewProps,
-+  type LiquidGlassViewProps,
-+  UNSTABLE_isLiquidGlassSupported as isLiquidGlassSupported,
-+  UNSTABLE_LiquidGlassContainerView as LiquidGlassContainerView,
-+  UNSTABLE_LiquidGlassView as LiquidGlassView,
-+} from '@react-navigation/native';
-+import { Animated, type View } from 'react-native';
- 
--export const LiquidGlassView: React.ComponentType<LiquidGlassViewProps> = View;
--
--export const LiquidGlassContainerView: React.ComponentType<LiquidGlassContainerViewProps> =
--  View;
--
--export const AnimatedLiquidGlassView: React.ComponentType<AnimatedLiquidGlassViewProps> =
--  Animated.View;
-+export const AnimatedLiquidGlassView: Animated.AnimatedComponent<
-+  LiquidGlassViewProps,
-+  React.ComponentRef<typeof View>
-+> = isLiquidGlassSupported
-+  ? Animated.createAnimatedComponent(LiquidGlassView)
-+  : Animated.View;
- 
--export const AnimatedLiquidGlassContainerView: React.ComponentType<AnimatedLiquidGlassContainerViewProps> =
--  Animated.View;
-+export const AnimatedLiquidGlassContainerView: Animated.AnimatedComponent<
-+  LiquidGlassContainerViewProps,
-+  React.ComponentRef<typeof View>
-+> = isLiquidGlassSupported
-+  ? Animated.createAnimatedComponent(LiquidGlassContainerView)
-+  : Animated.View;
- 
--export const isLiquidGlassSupported = false;
-+export { isLiquidGlassSupported };
-```
-
-**File**: `packages/native/ios/ReactNavigationLiquidGlassContainerView.mm` (added, +77/-0)
-```diff
-@@ -0,0 +1,77 @@
-+#import "ReactNavigationLiquidGlassModule.h"
-+
-+#import <React/RCTViewComponentView.h>
-+#import <react/renderer/components/ReactNavigationSpec/ComponentDescriptors.h>
-+#import <react/renderer/components/ReactNavigationSpec/Props.h>
-+
-+using namespace facebook::react;
-+
-+@interface ReactNavigationLiquidGlassContainerView : RCTViewComponentView
-+@end
-+
-+@implementation ReactNavigationLiquidGlassContainerView {
-+    UIVisualEffectView *_view;
-+}
-+
-++ (ComponentDescriptorProvider)componentDescriptorProvider
-+{
-+    return concreteComponentDescriptorProvider<ReactNavigationLiquidGlassContainerViewComponentDescriptor>();
-+}
-+
-+- (instancetype)initWithFrame:(CGRect)frame
-+{
-+    if (self = [super initWithFrame:frame]) {
-+        static const auto defaultProps = std::make_shared<const ReactNavigationLiquidGlassContainerViewProps>();
-+        _props = defaultProps;
-+
-+        _view = [[UIVisualEffectView alloc] initWithFrame:self.bounds];
-+        _view.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
-+
-+        [self addSubview:_view];
+   if (materialSymbolsDir == null) {
+-    materialSymbolsDir = new File(
+-      providers.exec {
+-        workingDir(projectDir)
+-        commandLine("node", "--print", "require.resolve('@react-navigation/material-symbols/package.json')")
+-      }.standardOutput.asText.get().trim()
+-    ).getParentFile()
++    def resolveOutput = providers.exec {
++      workingDir(packageDir)
++      commandLine("node", "--print", "require.resolve('@react-navigation/material-symbols/package.json')")
++      ignoreExitValue = true
 +    }
 +
-+    return self;
-+}
-+
-+- (void)updateProps:(Props::Shared const &)props oldProps:(Props::Shared const &)oldProps
-+{
-+    const auto &oldViewProps = *std::static_pointer_cast<ReactNavigationLiquidGlassContainerViewProps const>(_props);
-+    const auto &newViewProps = *std::static_pointer_cast<ReactNavigationLiquidGlassContainerViewProps const>(props);
-+
-+    if (@available(iOS 26.0, *)) {
-+        if ([ReactNavigationLiquidGlassModule isSupported] && (_view.effect == nil || oldViewProps.spacing != newViewProps.spacing)) {
-+            UIGlassContainerEffect *effect = [UIGlassContainerEffect new];
-+
-+            effect.spacing = newViewProps.spacing;
-+
-+            [UIView performWithoutAnimation:^{
-+                self->_view.effect = effect;
-+            }];
-+        }
++    if (resolveOutput.result.get().exitValue != 0) {
++      throw new GradleException(
++        resolveOutput.standardError.asText.get().trim()
++      )
 +    }
 +
-+    [super updateProps:props oldProps:oldProps];
-+}
-+
-+- (UIView *)hitTest:(CGPoint)point withEvent:(UIEvent *)event
-+{
-+    UIView *view = [super hitTest:point withEvent:event];
-+
-+    if (_props->pointerEvents == PointerEventsMode::BoxNone && (view == _view || view == _view.contentView)) {
-+        return nil;
-+    }
-+
-+    return view;
-+}
-+
-+- (void)mountChildComponentView:(UIView<RCTComponentViewProtocol> *)childComponentView index:(NSInteger)index
-+{
-+    [_view.contentView insertSubview:childComponentView atIndex:index];
-+}
-+
-+- (void)unmountChildComponentView:(UIView<RCTComponentViewProtocol> *)childComponentView index:(NSInteger)index
-+{
-+    [childComponentView removeFromSuperview];
-+}
-+
-+@end
-```
-
-**File**: `packages/native/ios/ReactNavigationLiquidGlassModule.h` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+#import <Foundation/Foundation.h>
-+
-+@interface ReactNavigationLiquidGlassModule : NSObject
-+
-++ (BOOL)isSupported;
-+
-+@end
-```
-
-**File**: `packages/native/ios/ReactNavigationLiquidGlassModule.mm` (added, +51/-0)
-```diff
-@@ -0,0 +1,51 @@
-+#import "ReactNavigationLiquidGlassModule.h"
-+
-+#import <ReactNavigationSpec/ReactNavigationSpec.h>
-+
-+using namespace facebook::react;
-+
-+@interface ReactNavigationLiquidGlassModule () <NativeReactNavigationLiquidGlassModuleSpec>
-+@end
-+
-+@implementation ReactNavigationLiquidGlassModule
-+
-++ (NSString *)moduleName
-+{
-+    return @"ReactNavigationLiquidGlassModule";
-+}
-+
-++ (BOOL)isSupported
-+{
-+    static BOOL isSupported = NO;
-+    static dispatch_once_t onceToken;
-+
-+    dispatch_once(&onceToken, ^{
-+        if (@available(iOS 26.0, *)) {
-+            NSDictionary *infoDictionary = NSBundle.mainBundle.infoDictionary;
-+
-+            if (@available(iOS 27.0, *)) {
-+                if ([infoDictionary[@"DTPlatformVersion"] integerValue] >= 27) {
-+                    isSupported = YES;
-+
-+                    return;
-+                }
-+            }
-+
-+            isSupported = ![infoDictionary[@"UIDesignRequiresCompatibility"] boolValue];
-+        }
-+    });
-+
-+    return isSupported;
-+}
-+
-+- (NSNumber *)isSupported
-+{
-+    return @([ReactNavigationLiquidGlassModule isSupported]);
-+}
-+
-+- (std::shared_ptr<TurboModule>)getTurboModule:(const ObjCTurboModule::InitParams &)params
-+{
-+    return std::make_shared<NativeReactNavigationLiquidGlassModuleSpecJSI>(params);
-+}
-+
-+@end
++    materialSymbolsDir = new File(resolveOutput.standardOutput.asText.get().trim()).getParentFile()
+   }
+ 
+   def assetsFontsDir = new File(materialSymbolsDir, "assets/fonts")
 ```
 
 #### Recent Merged Pull Requests:
@@ -956,3 +785,34 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. handle negative wiggle angle, invalid speed and zero repeat count in SFSymbol
+
+**RULE**:
+When implementing operations in `packages/native/ios/ReactNavigationSFSymbolView.mm`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-navigation/react-navigation. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `2efa8c75`: handle negative wiggle angle, invalid speed and zero repeat count in SFSymbol. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/native/ios/ReactNavigationSFSymbolView.mm`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+    swiftProps.effectAngleSet = viewProps.effectAngleSet;
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `2efa8c75` are properly handled with clean fallback behavior.

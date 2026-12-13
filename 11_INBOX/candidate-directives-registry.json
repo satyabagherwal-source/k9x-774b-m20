@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T10:37:34.208Z",
+  "last_updated": "2026-12-13T10:49:20.851Z",
   "directives": [
     {
       "id": "CD-001",
@@ -141079,11 +141079,11 @@
       "staged_date": "2026-12-13"
     },
     {
-      "id": "CD-6VJ9",
+      "id": "CD-0UFS",
       "directive_title": "Empirical Invariant Guard in CITATION.cff",
       "source_repo": "watchexec-watchexec-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-6VJ9-empirical-invariant-guard-in-citation-cff.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-0UFS-empirical-invariant-guard-in-citation-cff.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-13",
@@ -142993,6 +142993,28 @@
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-8A61C4-project-learning-record-full-spectrum-fo.md",
       "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-1L1U",
+      "directive_title": "handle negative wiggle angle, invalid speed and zero repeat count in SFSymbol",
+      "source_repo": "react-navigation-react-navigation-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1L1U-handle-negative-wiggle-angle-invalid-speed-and-zero-repeat-count-in-sfsymbol.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-0R97",
+      "directive_title": "Refuse older account claim updates in memory and serialize overlapping updates",
+      "source_repo": "nats-io/nats-server",
+      "source_commit": "1d46c491",
+      "staged_file": "11_INBOX/candidate-directives/CD-0R97-refuse-older-account-claim-updates-in-memory-and-serialize-overlapping-updates.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-13",
+      "domain_letter": "H"
     }
   ]
 }

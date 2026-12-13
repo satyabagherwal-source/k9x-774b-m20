@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T10:37:34.508Z",
+  "last_updated": "2026-12-13T10:49:21.881Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-13T10:37:32.156Z",
@@ -1868,7 +1868,7 @@
       "staged_for_review": 1
     },
     "hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings.md": {
-      "processed_at": "2026-12-11T16:11:58.419Z",
+      "processed_at": "2026-12-13T10:48:47.264Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2163,7 +2163,7 @@
       "staged_for_review": 0
     },
     "react-navigation-react-navigation-learnings.md": {
-      "processed_at": "2026-12-11T16:12:33.317Z",
+      "processed_at": "2026-12-13T10:49:20.017Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
     },
@@ -3663,7 +3663,7 @@
       "staged_for_review": 0
     },
     "watchexec-watchexec-learnings.md": {
-      "processed_at": "2026-12-13T00:37:35.394Z",
+      "processed_at": "2026-12-13T10:48:45.799Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4838,7 +4838,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 10398,
-  "total_canonical_promoted": 936,
+  "total_dossiers_evaluated": 10401,
+  "total_canonical_promoted": 937,
   "total_staged_for_review": 7722
 }

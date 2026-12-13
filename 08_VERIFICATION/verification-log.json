@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-GH11",
-    "timestamp": "2026-12-11T13:45:32.725Z",
-    "repository": "laurent22/joplin",
-    "learningId": "learn-github-laurent22-joplin",
-    "contentHash": "3673421442fea4def38044f7f4d4201a3238f3b61e20903c95e669c2f7971cb0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-GKEJ",
-    "timestamp": "2026-12-11T13:45:37.099Z",
-    "repository": "nolabs-ai/nono",
-    "learningId": "learn-github-nolabs-ai-nono",
-    "contentHash": "0871db3578ae79d5788dec54ba97b78b7e2f9ae52267e0d5dcebbae0b098f75f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-GMML",
-    "timestamp": "2026-12-11T13:45:39.981Z",
-    "repository": "VectifyAI/PageIndex",
-    "learningId": "learn-github-vectifyai-pageindex",
-    "contentHash": "83308851042a57c4092b90fc20aab7591c6fe7b2a4fea18f4c6f4b8471aaa591",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-WT9H",
-    "timestamp": "2026-12-11T13:58:15.077Z",
-    "repository": "Qwen/Qwen3.8-27B",
-    "learningId": "learn-huggingface-qwen-qwen3-8-27b",
-    "contentHash": "afcfb03eb991f60542a0f8efc60be4e1b9c4ce12dffc78121264b309f23d229b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-WUIO",
     "timestamp": "2026-12-11T13:58:16.704Z",
     "repository": "iii-hq/iii",
@@ -7492,6 +7432,66 @@
     "contentHash": "0f6249bbb509eec8af3bf3272dc7869a9a8bf05c04fb9a38ae591223cc50fb05",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-0K13",
+    "timestamp": "2026-12-13T10:48:32.871Z",
+    "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
+    "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf",
+    "contentHash": "fe0e08698f82c1628fc40c871c95cdc36db70221af8f15cd5f5b466f450e0965",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-0KRV",
+    "timestamp": "2026-12-13T10:48:33.835Z",
+    "repository": "watchexec/watchexec",
+    "learningId": "learn-github-watchexec-watchexec",
+    "contentHash": "d900da339c705babae2a1665732cbd1255514b6a812a354c1ee9e48bca56f76f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-0PAH",
+    "timestamp": "2026-12-13T10:48:39.689Z",
+    "repository": "react-navigation/react-navigation",
+    "learningId": "learn-github-react-navigation-react-navigation",
+    "contentHash": "11d275151c2009433053c2b3b2c4e420d04106d25f879988c6a4c0b8e1cdce34",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-0QYC",
+    "timestamp": "2026-12-13T10:48:41.844Z",
+    "repository": "nats-io/nats-server",
+    "learningId": "learn-github-nats-io-nats-server",
+    "contentHash": "ed5cf6a7c3728b6c547997ee32afef5be5f3f53d0f7cef77fe4a919102939588",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

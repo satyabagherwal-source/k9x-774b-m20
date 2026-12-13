@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-13T09:49:20.126Z",
+  "updated_at": "2026-12-13T10:49:20.012Z",
   "statistics": {
-    "total_nodes": 948,
+    "total_nodes": 949,
     "total_edges": 347,
     "domain_distribution": {
       "D": 489,
       "M": 1,
-      "H": 231,
+      "H": 232,
       "J": 29,
       "K": 80,
       "L": 22,
@@ -21140,6 +21140,28 @@
       ],
       "created_at": "2026-12-13T09:49:20.126Z",
       "updated_at": "2026-12-13T09:49:20.126Z"
+    },
+    "DOM-H-A9A95FCC": {
+      "id": "DOM-H-A9A95FCC",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "handle negative wiggle angle, invalid speed and zero repeat count in SFSymbol",
+      "summary": "Prevents defects observed in production commit `2efa8c75`: handle negative wiggle angle, invalid speed and zero repeat count in SFSymbol. Un -> When implementing operations in `packages/native/ios/ReactNavigationSFSymbolView.mm`, engineers MUST enforce rigorous boundary validation, s",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://react-navigation-react-navigation/react-navigation-react-navigation-learnings.md",
+        "source_version": "2efa8c75",
+        "observed_at": "2026-12-13T10:48:38.143Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-navigation-react-navigation)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-13T10:49:20.012Z",
+      "updated_at": "2026-12-13T10:49:20.012Z"
     }
   },
   "edges": [

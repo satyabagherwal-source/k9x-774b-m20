@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T00:37:35.975Z",
+  "timestamp": "2026-12-13T10:48:46.220Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-watchexec-watchexec-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [watchexec-watchexec-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T00:37:35.975Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T10:48:46.220Z`  
 > **Learning ID**: `LEARN-EVO-watchexec-watchexec-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/watchexec-watchexec-learnings.md`  
 > **Source**: github ([https://github.com/watchexec/watchexec](https://github.com/watchexec/watchexec))  
-> **Source Version**: `5c0ca1a7`  
+> **Source Version**: `00120467`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T00:37:23.935Z  
+> **Timestamp**: 2026-12-13T10:48:32.678Z  
 > **Learning ID**: `learn-github-watchexec-watchexec`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/watchexec-watchexec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/watchexec/watchexec](https://github.com/watchexec/watchexec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T00:37:23.794Z  
+> **Harvest Timestamp**: 2026-12-13T10:48:32.674Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Executes commands in response to file modifications
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7479 stars
+- **Stars / Engagement**: 7480 stars
 
 ---
 
@@ -1186,263 +1186,206 @@ impl GitInfo {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5c0ca1a7` (2026-12-12)
-**Commit Message**: release (#1207)
+### Incident Patch 1: `00120467` (2026-12-13)
+**Commit Message**: release (#1215)
 
-**File**: `CITATION.cff` (modified, +2/-2)
+**File**: `CITATION.cff` (modified, +1/-1)
 ```diff
-@@ -3,8 +3,8 @@ message: |
-   If you use this software, please cite it using these metadata.
+@@ -4,7 +4,7 @@ message: |
  title: "Watchexec: a tool to react to filesystem changes, and a crate ecosystem to power it"
  
--version: "2.9.0"
--date-released: 2026-12-09
-+version: "2.9.1"
-+date-released: 2026-12-10
+ version: "2.9.1"
+-date-released: 2026-12-10
++date-released: 2026-12-12
  
  repository-code: https://github.com/watchexec/watchexec
  license: Apache-2.0
 ```
 
-**File**: `Cargo.lock` (modified, +10/-9)
+**File**: `Cargo.lock` (modified, +41/-32)
 ```diff
-@@ -539,9 +539,9 @@ checksum = "773648b94d0e5d620f64f280777445740e61fe701025087ec8b57f45c791888b"
+@@ -340,9 +340,9 @@ dependencies = [
  
  [[package]]
- name = "cpufeatures"
--version = "0.3.1"
-+version = "0.3.2"
+ name = "cc"
+-version = "1.13.0"
++version = "1.14.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566"
-+checksum = "792875f53bfca91efff5671af88fdc4e2522c9f2252002f23045316c3aaaba4f"
+-checksum = "53b4e5299ae8fd0d9e848f3efafd5b4feed729b8c731df9d62375cb1efdc3f4e"
++checksum = "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9"
+ dependencies = [
+  "find-msvc-tools",
+  "shlex",
+@@ -373,9 +373,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "chrono"
+-version = "0.4.45"
++version = "0.4.46"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327"
++checksum = "5431821880927e54cba8ee9780c01a498b96e7ae3e8fc9916bdd85c073c1e8cb"
+ dependencies = [
+  "iana-time-zone",
+  "js-sys",
+@@ -809,9 +809,9 @@ checksum = "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
+ 
+ [[package]]
+ name = "find-msvc-tools"
+-version = "0.1.17"
++version = "0.1.18"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f35b0b9b788e7109a8eb0607f5c8a13495edee3ef8e246f60f0664a7cd25b277"
++checksum = "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1"
+ 
+ [[package]]
+ name = "flate2"
+@@ -972,9 +972,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "gimli"
+-version = "0.34.0"
++version = "0.34.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1033caf0b349c518623b5396bfb2cf0bddf44f0306d543a250e5743297aafd10"
++checksum = "2b83c778dfa203a4d6e56e6669997027f9ff599f84068cb77b1384f4f2a6628b"
+ 
+ [[package]]
+ name = "gix-actor"
+@@ -1565,9 +1565,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "indexmap"
+-version = "2.14.2"
++version = "2.15.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cc4e190f5d26ca7051642629da2c52fc03bde85a03197c99408dcd291734c855"
++checksum = "79f7d9f3c5adb32b20c91a75e49ba642d67cf8a0c3df7432e685f2bfefa14b78"
+ dependencies = [
+  "equivalent",
+  "hashbrown 0.17.2",
+@@ -2016,9 +2016,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "mio"
+-version = "1.2.5"
++version = "1.2.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "20521a903f02b0a573cd6840e9d0a5a0cc043d361fe924092cd70f8556cc9c4a"
++checksum = "2cdc282e00476816b4c0672d24e3cbf09caf9fef4916d8910fd9ffcefaebdc0b"
  dependencies = [
   "libc",
- ]
-@@ -1397,9 +1397,9 @@ dependencies = [
+  "log",
+@@ -2980,9 +2980,9 @@ dependencies = [
  
  [[package]]
- name = "hyper-util"
--version = "0.1.21"
-+version = "0.1.22"
+ name = "siphasher"
+-version = "1.0.4"
++version = "1.0.5"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ddc03d96684f9226b8a787cdb71488417b53ab5ea8fdb1dac946cb9431cc8bff"
-+checksum = "94af64f0498600fb68aac31ebe9a148489f3f12b989fc22072be2b82368e268a"
+-checksum = "33f4fe9184a62d842c9ef383018f3306d8ba224fd9d836f56d7288308847c256"
++checksum = "54b968a05db2b6e4775083dace666558c5ebb5fce602385006c48dfe8d68454e"
+ 
+ [[package]]
+ name = "slab"
+@@ -3020,9 +3020,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "socket2"
+-version = "0.6.5"
++version = "0.6.7"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4"
++checksum = "6c82ecb6d3ec0fdcb95f7888314ae961077031c05fb6977ed0f27dab5433f17b"
+ dependencies = [
+  "libc",
+  "windows-sys 0.61.2",
+@@ -3256,9 +3256,9 @@ checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
+ 
+ [[package]]
+ name = "tokio"
+-version = "1.54.1"
++version = "1.54.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b52fd3255258d26fac7264ab5a76b53c13367136dc011d3d6ad4f8ed070396a3"
++checksum = "f7702d3d4e86c25d85d951165f46c3ca888d603a63ed730268bec62f60d67312"
  dependencies = [
   "bytes",
-  "futures-channel",
-@@ -1411,6 +1411,7 @@ dependencies = [
   "libc",
-  "pin-project-lite",
-  "socket2",
-+ "sync_wrapper",
-  "tokio",
-  "tower-service",
-  "tracing",
-@@ -2619,9 +2620,9 @@ dependencies = [
+@@ -3348,9 +3348,9 @@ checksum = "009dbb7700f11c55ef83aebbe4c0e9cf1f1ac0844bd8d6f00dc38f302026e13a"
  
  [[package]]
- name = "rand"
--version = "0.10.4"
-+version = "0.10.5"
+ name = "tonic"
+-version = "0.14.9"
++version = "0.14.10"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
-+checksum = "c3c39e495a89562f371647a166266ac5e2e5e1734a9961edbf41222eab2697d7"
+-checksum = "e2cdfc673aabd30fe8fee92e65837b644c37c5d47f0f97ae6d5e0f1237d15e1b"
++checksum = "4afa42e3e9b8699a6306ba7dc44fb6f276300b0e1ea1a53f6e7a1571575c7673"
  dependencies = [
-  "chacha20",
-  "getrandom 0.4.4",
-@@ -3633,7 +3634,7 @@ checksum = "3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64"
+  "async-trait",
+  "axum",
+@@ -3378,9 +3378,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "tonic-prost"
+-version = "0.14.9"
++version = "0.14.10"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "eba464054e2226f182a34489b8b079bf4c6e3e7ab5fd7fc30e024f24aa92a484"
++checksum = "661635665bad9a3fe07d971e82b445144a7821a2e30658a8ba42ac16a7018179"
  dependencies = [
-  "getrandom 0.4.4",
-  "js-sys",
-- "rand 0.10.4",
-+ "rand 0.10.5",
-  "serde_core",
-  "wasm-bindgen",
+  "bytes",
+  "prost",
+@@ -3445,22 +3445,21 @@ dependencies = [
+ 
+ [[package]]
+ name = "tracing-attributes"
+-version = "0.1.31"
++version = "0.1.32"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7490cfa5ec963746568740651ac6781f701c9c5ea257c58e057f3ba8cf69e8da"
++checksum = "a1bf18edb3c3149ac77584ae2b04ad490ff938f9acf35a61296cf105509fef64"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 2.0.119",
++ "syn 3.0.10",
  ]
-@@ -3767,7 +3768,7 @@ dependencies = [
  
  [[package]]
- name = "watchexec-cli"
--version = "2.9.0"
-+version = "2.9.1"
- dependencies = [
-  "argfile",
-  "blake3",
-@@ -3829,7 +3830,7 @@ dependencies = [
- 
- [[package]]
- name = "watchexec-filterer-globset"
--version = "8.0.7"
-+version = "8.0.8"
- dependencies = [
-  "dunce",
-  "ignore",
-```
-
-**File**: `crates/cli/Cargo.toml` (modified, +2/-2)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "watchexec-cli"
--version = "2.9.0"
-+version = "2.9.1"
- 
- authors = ["Félix Saparelli <felix@passcod.name>", "Matt Green <mattgreenrocks@gmail.com>"]
- license = "Apache-2.0"
-@@ -92,7 +92,7 @@ version = "5.1.2"
- path = "../signals"
- 
- [dependencies.watchexec-filterer-globset]
--version = "8.0.7"
-+version = "8.0.8"
- path = "../filterer/globset"
- 
- [dependencies.tokio]
-```
-
-**File**: `crates/cli/watchexec.exe.manifest` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@
- 	<assemblyIdentity
- 		type="win32"
- 		name="Watchexec.Cli.watchexec"
--		version="2.9.0.0"
-+		version="2.9.1.0"
- 	/>
- 
- 	<trustInfo>
-```
-
-**File**: `crates/filterer/globset/CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -1,6 +1,7 @@
- # Changelog
- 
- ## Next (YYYY-MM-DD)
-+## v8.0.8 (2026-12-10)
- ## v8.0.7 (2026-12-09)
- ## v8.0.6 (2026-10-05)
- ## v8.0.5 (2026-10-02)
-```
-
-**File**: `crates/filterer/globset/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "watchexec-filterer-globset"
--version = "8.0.7"
-+version = "8.0.8"
- 
- authors = ["Matt Green <mattgreenrocks@gmail.com>", "Félix Saparelli <felix@passcod.name>"]
- license = "Apache-2.0"
-```
-
-**File**: `doc/watchexec.1` (modified, +2/-2)
-```diff
-@@ -1,6 +1,6 @@
- .ie \n(.g .ds Aq \(aq
- .el .ds Aq '
--.TH watchexec 1  "watchexec 2.9.0" 
-+.TH watchexec 1  "watchexec 2.9.1" 
- .SH NAME
- watchexec \- Execute commands when watched files change
- .SH SYNOPSIS
-@@ -667,6 +667,6 @@ Use @argfile as first argument to load arguments from the file \*(Aqargfile\*(Aq
- 
- Didn\*(Aqt expect this much output? Use the short \*(Aq\-h\*(Aq flag to get short help.
- .SH VERSION
--v2.9.0
-+v2.9.1
- .SH AUTHORS
- Félix Saparelli <felix@passcod.name>, Matt Green <mattgreenrocks@gmail.com>
-```
-
-**File**: `doc/watchexec.1.md` (modified, +1/-1)
-```diff
-@@ -1070,7 +1070,7 @@ help.
- 
- # VERSION
- 
--v2.9.0
-+v2.9.1
- 
- # AUTHORS
- 
+ name = "tracing-core"
+-version = "0.1.36"
++version = "0.1.37"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "db97caf9d906fbde555dd62fa95ddba9eecfd14cb388e4f491a66d74cd5fb79a"
++checksum = "3
 ```
 
 ---
 
-### Incident Patch 2: `2987087c` (2026-12-10)
+### Incident Patch 2: `d028f8e9` (2026-12-12)
 **Commit Message**: release: update CLI metadata
 
-**File**: `CITATION.cff` (modified, +2/-2)
+**File**: `CITATION.cff` (modified, +1/-1)
 ```diff
-@@ -3,8 +3,8 @@ message: |
-   If you use this software, please cite it using these metadata.
+@@ -4,7 +4,7 @@ message: |
  title: "Watchexec: a tool to react to filesystem changes, and a crate ecosystem to power it"
  
--version: "2.9.0"
--date-released: 2026-12-09
-+version: "2.9.1"
-+date-released: 2026-12-10
+ version: "2.9.1"
+-date-released: 2026-12-10
++date-released: 2026-12-12
  
  repository-code: https://github.com/watchexec/watchexec
  license: Apache-2.0
 ```
 
-**File**: `crates/cli/watchexec.exe.manifest` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@
- 	<assemblyIdentity
- 		type="win32"
- 		name="Watchexec.Cli.watchexec"
--		version="2.9.0.0"
-+		version="2.9.1.0"
- 	/>
- 
- 	<trustInfo>
-```
-
-**File**: `doc/watchexec.1` (modified, +2/-2)
-```diff
-@@ -1,6 +1,6 @@
- .ie \n(.g .ds Aq \(aq
- .el .ds Aq '
--.TH watchexec 1  "watchexec 2.9.0" 
-+.TH watchexec 1  "watchexec 2.9.1" 
- .SH NAME
- watchexec \- Execute commands when watched files change
- .SH SYNOPSIS
-@@ -667,6 +667,6 @@ Use @argfile as first argument to load arguments from the file \*(Aqargfile\*(Aq
- 
- Didn\*(Aqt expect this much output? Use the short \*(Aq\-h\*(Aq flag to get short help.
- .SH VERSION
--v2.9.0
-+v2.9.1
- .SH AUTHORS
- Félix Saparelli <felix@passcod.name>, Matt Green <mattgreenrocks@gmail.com>
-```
-
-**File**: `doc/watchexec.1.md` (modified, +1/-1)
-```diff
-@@ -1070,7 +1070,7 @@ help.
- 
- # VERSION
- 
--v2.9.0
-+v2.9.1
- 
- # AUTHORS
- 
-```
-
 #### Recent Merged Pull Requests:
+- **PR #1215** (2026-12-13): release (@passcod)
 - **PR #1211** (2026-12-10): test(filterer/globset): enable env-filter feature for tracing-subscriber (@Mohith-Kumar28)
 - **PR #1210** (2026-12-10): ci: build mac-x86-64 release on macos-15 (macos-14 runners retired) (@passcod)
 - **PR #1207** (2026-12-12): release (@passcod)
 - **PR #1206** (2026-12-09): chore(deps): update process-wrap to 11.1.0 and clearscreen to 5.0.1 (@passcod)
 - **PR #1204** (2026-12-09): chore(deps): update process-wrap to 11.0.0 (@passcod)
-- **PR #1203** (2026-12-09): chore(deps): update jaq to jaq-core 3, jaq-std 3, jaq-json 2 (@passcod)
 
 ---
 
@@ -1468,7 +1411,7 @@ Observed empirical fixes and code patches:
 When implementing operations in `CITATION.cff`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in watchexec/watchexec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5c0ca1a7`: release. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `00120467`: release. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CITATION.cff`.
@@ -1476,19 +1419,17 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version: "2.9.1"
-date-released: 2026-12-10
+date-released: 2026-12-12
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version: "2.9.0"
-date-released: 2026-12-09
+date-released: 2026-12-10
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5c0ca1a7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `00120467` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

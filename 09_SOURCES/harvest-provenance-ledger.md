@@ -18660,3 +18660,8 @@ Every entry in this ledger must capture:
 | `learn-github-zulip-zulip` | `https://github.com/zulip/zulip` | `15c6f9ae` | Multi-dimensional audit evidence | 2026-12-13T10:22:09.952Z |
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `227c92e6` | Multi-dimensional audit evidence | 2026-12-13T10:22:18.084Z |
 | `learn-huggingface-lightricks-ltx-2-5` | `https://huggingface.co/Lightricks/LTX-2.5` | `hf-lightri` | Multi-dimensional audit evidence | 2026-12-13T10:37:19.603Z |
+| `learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf` | `https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf` | `hf-prism-m` | Multi-dimensional audit evidence | 2026-12-13T10:48:32.878Z |
+| `learn-github-watchexec-watchexec` | `https://github.com/watchexec/watchexec` | `00120467` | Multi-dimensional audit evidence | 2026-12-13T10:48:33.840Z |
+| `learn-github-react-navigation-react-navigation` | `https://github.com/react-navigation/react-navigation` | `2efa8c75` | Multi-dimensional audit evidence | 2026-12-13T10:48:39.694Z |
+| `learn-github-nats-io-nats-server` | `https://github.com/nats-io/nats-server` | `1d46c491` | Multi-dimensional audit evidence | 2026-12-13T10:48:41.849Z |
+| `learn-dom-h-a9a95fcc` | `project://react-navigation-react-navigation` | `2efa8c75` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md` | 2026-12-13T10:49:20.016Z |

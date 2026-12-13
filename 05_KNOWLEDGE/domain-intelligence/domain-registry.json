@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T10:37:33.043Z",
-  "total_records": 4006,
+  "last_updated": "2026-12-13T10:49:21.259Z",
+  "total_records": 4007,
   "domains": {
     "A": {
       "total": 40,
@@ -2292,7 +2292,7 @@
       ]
     },
     "H": {
-      "total": 1046,
+      "total": 1047,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3339,7 +3339,8 @@
         "DOM-H-EFFF0850",
         "DOM-H-34187930",
         "DOM-H-185BAC17",
-        "domain_intelligence-technical-construction-intelligence-hf-qwen-qwen-image-2-1-learnings-core-invari"
+        "domain_intelligence-technical-construction-intelligence-hf-qwen-qwen-image-2-1-learnings-core-invari",
+        "DOM-H-A9A95FCC"
       ]
     },
     "I": {
@@ -12449,8 +12450,8 @@
       "title": "Architecture Intelligence: react-navigation/react-navigation Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-react-navigation-react-navigation-architecture-intelligence-react-navigation-rea.md",
       "repository": "react-navigation/react-navigation",
-      "content_hash": "886f530a99ec1eb8dd89993c55038ae1622835ed8d91c47d8c5f2e91acbf1c47",
-      "created_at": "2026-11-30T03:44:39.599Z"
+      "content_hash": "c560a0bec4548d3d1ef8a8fc7e43c90c7103c9457b0bb8c139cdf4c19be2d61e",
+      "created_at": "2026-12-13T10:48:40.406Z"
     },
     "domain_intelligence-technical-construction-intelligence-envoyproxy-envoy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-envoyproxy-envoy-core-invariants",
@@ -12569,8 +12570,8 @@
       "title": "Architecture Intelligence: react-navigation-react-navigation-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-react-navigation-react-navigation-learnings-architecture-intelligence-react-navi.md",
       "repository": "react-navigation-react-navigation-learnings",
-      "content_hash": "e8ff5aa49eba8fc5658f61dade444749c63468988b9fb59e7623df6c38534dcb",
-      "created_at": "2026-11-30T03:45:24.988Z"
+      "content_hash": "300c11667d506524013b6388a4eb67741ad6b2370e4708c7aa1be904fd139e8c",
+      "created_at": "2026-12-13T10:49:21.259Z"
     },
     "domain_intelligence-technical-construction-intelligence-envoyproxy-envoy-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-envoyproxy-envoy-learnings-core-invariants",
@@ -14420,8 +14421,8 @@
       "title": "Technical Construction Intelligence: nats-io/nats-server Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-technical-construction-intelligence-nats-io-nats-server-core.md",
       "repository": "nats-io/nats-server",
-      "content_hash": "7ece271cf3532054458cf116d9f9c36cfc8f6b1cbffd91271d52886a30cd9c99",
-      "created_at": "2026-12-11T16:11:55.032Z"
+      "content_hash": "16580711fd4b7a34911d7063943f2f8b222c61126cb9a8c706463e10bc2be854",
+      "created_at": "2026-12-13T10:48:42.528Z"
     },
     "DOM-D-3A6226D8": {
       "record_id": "DOM-D-3A6226D8",
@@ -31490,8 +31491,8 @@
       "title": "Research & Knowledge Intelligence: prism-ml/Ternary-Bonsai-2-27B-gguf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prism-ml-ternary-bonsai-2-27b-gguf-research-knowledge-intelligence-prism-ml-t.md",
       "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
-      "content_hash": "809419e91d22e6e2661a5b8b57d81505d25955b064f37a208161b3d5ba5ce290",
-      "created_at": "2026-12-11T16:11:44.715Z"
+      "content_hash": "362e7e5b38c30a8006ae4009d19ac490478a097d0072ac4156a0974377749107",
+      "created_at": "2026-12-13T10:48:33.256Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings-",
@@ -31499,8 +31500,8 @@
       "title": "Research & Knowledge Intelligence: hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings",
-      "content_hash": "2a65bdd62edc548a52f85ee389ae9eefd00a4099f8a489aca7484f3aaec4cb68",
-      "created_at": "2026-12-11T16:11:58.864Z"
+      "content_hash": "bf438c9c259a19225d392a46f225221ca9d4b2227f503a78508155f3f0c6ab22",
+      "created_at": "2026-12-13T10:48:47.643Z"
     },
     "domain_intelligence-quality-verification-intelligence-okteto-okteto-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-okteto-okteto-core-invariants",
@@ -39529,8 +39530,8 @@
       "title": "Architecture Intelligence: watchexec/watchexec Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-watchexec-watchexec-architecture-intelligence-watchexec-watchexec-core-invariant.md",
       "repository": "watchexec/watchexec",
-      "content_hash": "34f7b3319fcc2de82bfd0412b2b9eb5032f70f69d138ce90abd8467e8cdc056c",
-      "created_at": "2026-12-13T00:37:26.734Z"
+      "content_hash": "4bb7dcea7d6f10dd5aee9f92170b2c12a63215b70a956029a605dadf627692ca",
+      "created_at": "2026-12-13T10:48:34.588Z"
     },
     "domain_intelligence-architecture-intelligence-watchexec-watchexec-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-watchexec-watchexec-learnings-core-invariants",
@@ -39538,8 +39539,8 @@
       "title": "Architecture Intelligence: watchexec-watchexec-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-watchexec-watchexec-learnings-architecture-intelligence-watchexec-watchexec-lear.md",
       "repository": "watchexec-watchexec-learnings",
-      "content_hash": "2dd4bc2bce5aa2141148fb17f031b5f140e03c0e11e10ceadec709f028e2afc9",
-      "created_at": "2026-12-13T00:37:36.551Z"
+      "content_hash": "2e3f0c1e0a5315ed4a32064a6f4757aaf00766ff4f5a633afca99f704074e2e2",
+      "created_at": "2026-12-13T10:48:46.694Z"
     },
     "domain_intelligence-content-information-intelligence-fabio-rovai-open-ontologies-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-fabio-rovai-open-ontologies-core-invariants",
@@ -70830,6 +70831,48 @@
       "repository": "hf-qwen-qwen-image-2.1-learnings",
       "content_hash": "77cf15b6883a5f0157f7916a75369166edd712c23061c6462cbc7b17186ffe05",
       "created_at": "2026-12-13T09:49:26.000Z"
+    },
+    "DOM-H-A9A95FCC": {
+      "record_id": "DOM-H-A9A95FCC",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "handle negative wiggle angle, invalid speed and zero repeat count in SFSymbol",
+      "content": "When implementing operations in `packages/native/ios/ReactNavigationSFSymbolView.mm`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-navigation/react-navigation. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "e7ec13dafe9e3ada5e3497813e7254d56b263df8b4c17f9bb8b038fae43f91f7",
+      "summary": "Prevents defects observed in production commit `2efa8c75`: handle negative wiggle angle, invalid speed and zero repeat count in SFSymbol. Un -> When implementing operations in `packages/native/ios/ReactNavigationSFSymbolView.mm`, engineers MUST enforce rigorous boundary validation, s",
+      "provenance": {
+        "source_uri": "project://react-navigation-react-navigation/react-navigation-react-navigation-learnings.md",
+        "source_version": "2efa8c75",
+        "observed_at": "2026-12-13T10:48:38.143Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-navigation-react-navigation)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of react-navigation-react-navigation"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-13T10:49:19.958Z"
     }
   }
 }
