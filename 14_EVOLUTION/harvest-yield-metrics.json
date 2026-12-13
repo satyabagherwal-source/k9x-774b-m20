@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T18:40:13.425Z",
-  "total_cycles_completed": 17619,
-  "total_learnings_persisted": 17619,
-  "total_rules_promoted": 15023,
+  "last_updated": "2026-12-13T18:53:02.860Z",
+  "total_cycles_completed": 17621,
+  "total_learnings_persisted": 17621,
+  "total_rules_promoted": 15024,
   "history": [
-    {
-      "timestamp": "2026-12-12T17:20:16.731Z",
-      "repository": "nguyenphutrong/quotio",
-      "learningId": "learn-github-nguyenphutrong-quotio",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T17:20:31.759Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T17:34:34.756Z",
       "repository": "pyannote/speaker-diarization-community-1",
@@ -1403,6 +1389,20 @@
       "repository": "Qwen/Qwen3-0.6B",
       "learningId": "learn-huggingface-qwen-qwen3-0-6b",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T18:53:01.098Z",
+      "repository": "google-t5/t5-small",
+      "learningId": "learn-huggingface-google-t5-t5-small",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T18:53:02.860Z",
+      "repository": "timvisee/ffsend",
+      "learningId": "learn-github-timvisee-ffsend",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

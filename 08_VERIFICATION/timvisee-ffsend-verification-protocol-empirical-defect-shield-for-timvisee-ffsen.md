@@ -4,22 +4,22 @@
 {
   "source_repository": "timvisee/ffsend",
   "source_url": "https://github.com/timvisee/ffsend",
-  "source_version": "bb81ec0f",
+  "source_version": "a6d489e4",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-11T11:34:20.918Z",
+  "timestamp": "2026-12-13T18:53:03.325Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-timvisee-ffsend",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [timvisee/ffsend](https://github.com/timvisee/ffsend) (Revision: `bb81ec0f`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-11T11:34:20.918Z`  
+> **Provenance**: Harvested from [timvisee/ffsend](https://github.com/timvisee/ffsend) (Revision: `a6d489e4`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-13T18:53:03.325Z`  
 > **Learning ID**: `learn-github-timvisee-ffsend`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `timvisee/ffsend` (Commit: `bb81ec0f`)
+- **Target Repository**: `timvisee/ffsend` (Commit: `a6d489e4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/timvisee-ffsend-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/timvisee/ffsend](https://github.com/timvisee/ffsend))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T11:34:18.517Z  
+> **Harvest Timestamp**: 2026-12-13T18:53:00.730Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: :mailbox_with_mail: Easily and securely share files from the command line. A fully featured Firefox Send client.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7434 stars
+- **Stars / Engagement**: 7435 stars
 
 ---
 
@@ -675,7 +675,7 @@ use tempfile::{Builder as TempBuilder, NamedTempFile};
 
 use super::select_api_version;
 #[cfg(feature = "archive")]
-use crate::archive::archive::Archive;
+use crate::archive::format::ArchiveFormat;
 use crate::client::create_config;
 use crate::cmd::matcher::{download::DownloadMatcher, main::MainMatcher, Matcher};
 #[cfg(feature = "history")]
@@ -761,12 +761,16 @@ impl<'a> Download<'a> {
 
         // Check whether to extract
         #[cfg(feature = "archive")]
+        #[allow(unused_mut)]
         let mut extract = matcher_download.extract();
-
         #[cfg(feature = "archive")]
+        let archive_format = ArchiveFormat::from_mime(metadata.metadata().mime());
+
+        #[cfg(feature = "archive-tar")]
         {
-            // Ask to extract if downloading an archive
-            if !extract && metadata.metadata().is_archive() {
+            // Ask to extract if downloading a TAR archive, the format ffsend archives in by default
+            // Other formats such as ZIP are commonly shared as-is, only extract those when asked to
+            if !extract && archive_format == Some(ArchiveFormat::Tar) {
                 if prompt_yes(
                     "You're downloading an archive, extract it into the selected directory?",
                     Some(true),
@@ -776,6 +780,14 @@ impl<'a> Download<'a> {
                 }
             }
         }
+
+        // Only supported archive formats can be extracted, fail before downloading
+        #[cfg(feature = "archive")]
+        let archive_format = if extract {
+            Some(archive_format.ok_or(ExtractError::UnsupportedFormat)?)
+        } else {
+            None
+        };
 
         // Prepare the download target and output path to use
         #[cfg(feature = "archive")]
@@ -795,15 +807,12 @@ impl<'a> Download<'a> {
         #[cfg(feature = "archive")]
         {
             // Allocate an archive file, and update the download and target paths
-            if extract {
-                // TODO: select the extension dynamically
-                let archive_extention = ".tar";
-
+            if let Some(archive_format) = archive_format {
                 // Allocate a temporary file to download the archive to
                 tmp_archive = Some(
                     TempBuilder::new()
                         .prefix(&format!(".{}-archive-", crate_name!()))
-                        .suffix(archive_extention)
+                        .suffix(archive_format.extension())
                         .tempfile()
                         .map_err(ExtractError::TempFile)?,
                 );
@@ -837,12 +846,13 @@ impl<'a> Download<'a> {
         // Extract the downloaded file if working with an archive
         #[cfg(feature = "archive")]
         {
-            if extract {
+            if let Some(archive_format) = archive_format {
                 eprintln!("Extracting...");
 
                 // Extract the downloaded file
-                Archive::new(tmp_archive.unwrap().into_file())
-                    .extract(output_path)
+                archive_format
+                    .reader(tmp_archive.unwrap().into_file())
+                    .and_then(|mut reader| reader.extract(&output_path))
                     .map_err(ExtractError::Extract)?;
             }
         }
@@ -919,27 +929,7 @@ impl<'a> Download<'a> {
                     if !prompt_yes("Create it?", Some(true), main_matcher) {
                         println!("Download cancelled");
                         quit();
-                    }
-                }
-
-                // Create the parent directories
-                if let Err(err) = create_dir_all(dir) {
-                    quit_error(
-                        err.context("failed to create parent directories for output file"),
-                        ErrorHints::default(),
-                    );
-                }
-            }
-        }
-
-        target
-    }
-
-    /// This methods prepares a full file path to use for the file to
-    /// download, based on the current directory, the original file name,
-    /// and the user input.
-    ///
-    /// If no file name was given, the origi
+    
 ```
 
 ### Core Architecture Module: `src/action/exists.rs`
@@ -1595,104 +1585,491 @@ fn select_api_version(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bb81ec0f` (2026-12-10)
-**Commit Message**: Merge branch 'musl-openssl-fix' into 'master'
+### Incident Patch 1: `aaecbc3b` (2026-12-13)
+**Commit Message**: Fix archive format crashes, keep archive feature and trim lockfile
+
+- Default to TAR when archiving without --tar or --zip, instead of panicking
+- Return errors instead of panicking for unsupported or invalid archives, and
+  check the format before downloading when extracting
+- Keep the archive feature as an alias for archive-tar, enable the internal
+  archive cfg from build.rs when any format is enabled
+- Only add zip and its dependencies to Cargo.lock, without default features,
+  pin flate2 to a release that supports the MSRV
+- Only prompt to extract TAR downloads, extract ZIP only with --extract
+- Use / separators in ZIP entries, keep file times and permissions, don't
+  restore special permission bits when extracting
+- Add archive round-trip tests
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `.gitlab-ci.yml` (modified, +11/-8)
+**File**: `.gitlab-ci.yml` (modified, +19/-86)
 ```diff
-@@ -93,20 +93,23 @@ build-x86_64-linux-musl:
-     # Install the static target
-     - rustup target add $RUST_TARGET
+@@ -48,6 +48,7 @@ before_script:
+     - cargo check --no-default-features --features send2,crypto-openssl --verbose
+     - cargo check --no-default-features --features send3,crypto-openssl --verbose
+     - cargo check --no-default-features --features send2,send3,crypto-openssl --verbose
++    - cargo check --no-default-features --features send3,crypto-ring,archive --verbose
+     - cargo check --no-default-features --features send3,crypto-ring,archive-tar --verbose
+     - cargo check --no-default-features --features send3,crypto-ring,archive-zip --verbose
+     - cargo check --no-default-features --features send3,crypto-ring,history --verbose
+@@ -254,7 +255,7 @@ release-docker:
+     - docker push timvisee/ffsend:$VERSION
+     - docker push timvisee/ffsend:latest
  
--    # Build OpenSSL statically
--    - apt-get install -y build-essential wget musl-tools
-+    # Build OpenSSL statically, against musl (not glibc)
-+    - apt-get install -y build-essential wget musl-tools linux-libc-dev
-+    # musl-tools does not ship Linux kernel headers which OpenSSL needs, link them
-+    - ln -s /usr/include/linux /usr/include/x86_64-linux-musl/linux
-+    - ln -s /usr/include/x86_64-linux-gnu/asm /usr/include/x86_64-linux-musl/asm
-+    - ln -s /usr/include/asm-generic /usr/include/x86_64-linux-musl/asm-generic
-     - wget https://github.com/openssl/openssl/releases/download/openssl-3.0.15/openssl-3.0.15.tar.gz
--    - tar xzvf openssl-3.0.15.tar.gz
-+    - tar xzf openssl-3.0.15.tar.gz
-     - cd openssl-3.0.15
--    - ./config no-async -fPIC --openssldir=/usr/local/ssl --prefix=/usr/local
--    - make
--    - make install
-+    - CC=musl-gcc ./Configure linux-x86_64 no-shared no-async -fPIC --prefix=/usr/local/musl --openssldir=/usr/local/musl/ssl --libdir=lib
-+    - make -j$(nproc)
-+    - make install_sw
-     - cd ..
+-# AUR packages release
++# AUR package release, only ffsend-git: ffsend and ffsend-bin are maintained by others on the AUR
+ package-aur:
+   image: archlinux
+   stage: package
+@@ -271,48 +272,18 @@ package-aur:
+     - VERSION=$(echo $CI_COMMIT_REF_NAME | cut -c 2-)
+     - echo "Determined binary version number 'v$VERSION'"
  
-     # Statically build ffsend
-     - export OPENSSL_STATIC=1
--    - export OPENSSL_LIB_DIR=/usr/local/lib64
--    - export OPENSSL_INCLUDE_DIR=/usr/local/include
-+    - export OPENSSL_DIR=/usr/local/musl
-     - cargo build --target=$RUST_TARGET --release --verbose
+-    # Determine remote URLs and SHA checksums
+-    - echo "Determining SHA checksums for remote files..."
+-    - URL_BIN=https://github.com/timvisee/ffsend/releases/download/v$VERSION/ffsend-v$VERSION-linux-x64-static
+-    - URL_SOURCE=https://gitlab.com/timvisee/ffsend/-/archive/v$VERSION/ffsend-v$VERSION.tar.gz
+-    - URL_BASH_COMPLETION=https://gitlab.com/timvisee/ffsend/raw/v$VERSION/contrib/completions/ffsend.bash
+-    - URL_ZSH_COMPLETION=https://gitlab.com/timvisee/ffsend/raw/v$VERSION/contrib/completions/_ffsend
+-    - URL_FISH_COMPLETION=https://gitlab.com/timvisee/ffsend/raw/v$VERSION/contrib/completions/ffsend.fish
+-    - URL_LICENSE=https://gitlab.com/timvisee/ffsend/raw/v$VERSION/LICENSE
+-    - 'echo "Selected binary URL: $URL_BIN"'
+-    - 'echo "Selected source URL: $URL_SOURCE"'
+-    - echo "Determining sha256sum for remote binary..."
+-    - 'SHA_BIN=$(curl -sSL "$URL_BIN" | sha256sum | cut -d" " -f1)'
+-    - 'echo "Got sha256sum: $SHA_BIN"'
+-    - 'SHA_BASH_COMPLETION=$(curl -sSL "$URL_BASH_COMPLETION" | sha256sum | cut -d" " -f1)'
+-    - 'echo "Got sha256sums of bash completion: $SHA_BASH_COMPLETION"'
+-    - 'SHA_ZSH_COMPLETION=$(curl -sSL "$URL_ZSH_COMPLETION" | sha256sum | cut -d" " -f1)'
+-    - 'echo "Got sha256sums of ZSH completion: $SHA_ZSH_COMPLETION"'
+-    - 'SHA_FISH_COMPLETION=$(curl -sSL "$URL_FISH_COMPLETION" | sha256sum | cut -d" " -f1)'
+-    - 'echo "Got sha256sums of fish completion: $SHA_FISH_COMPLETION"'
+-    - 'SHA_LICENSE=$(curl -sSL "$URL_LICENSE" | sha256sum | cut -d" " -f1)'
+-    - 'echo "Got sha256sums of LICENSE: $SHA_LICENSE"'
+-    - echo "Determining sha256sum for remote source..."
+-    - 'SHA_SOURCE=$(curl -sSL "$URL_SOURCE" | sha256sum | cut -d" " -f1)'
+-    - 'echo "Got sha256sum: $SHA_SOURCE"'
+-
+-    # Update PKGBUILD parameters: version, source URL and SHA sum
+-    - echo "Updating PKGBUILDS with release information..."
+-    - sed "s/^pkgver=.*\$/pkgver=$VERSION/" -i ffsend/PKGBUILD
+-    - sed "s/^pkgver=.*\$/pkgver=$VERSION/" -i ffsend-bin/PKGBUILD
++    # Update PKGBUILD version
++    - echo "Updating PKGBUILD with release information..."
+     - sed "s/^pkgver=.*\$/pkgver=$VERSION.$CI_COMMIT_SHORT_SHA/" -i ffsend-git/PKGBUILD
+-    - sed "s/^source=(\".*\").*\$/source=(\"$(echo $URL_SOURCE | sed 's/\//\\\//g')\")/" -i ffsend/PKGBUILD
+-    - sed "s/\(\"ffsend-v\$pkgver::\).*\"/\1$(echo $URL_BIN | sed 's/\//\\\//g')\"/" -i ffsend-bin/PKGBUILD
+-    - sed "s/\(\"ffsend-v\$pkgver.bash::\).*\"/\1$(echo $URL_BASH_COMPLETION | sed 's/\//\\\//g')\"/" -i ffsend-bin/PKGBUILD
+-    - sed "s/\(\"ffsend-v\$pkgver.zsh::\).*\"/\1$(echo $URL_ZSH_COMPLETION | sed 's/\//\\\//g')\"/" -i ffsend-bin/PKGBUILD
+-    - sed "s/\(\"ffsend-v\$pkgver.fish::\).*\"/\1$(echo $URL_FISH_COMPLETION | sed 's/\//\\\//g')\"/" -i ffsend-bin/PKGBUILD
+-    - sed "s/\(\"LICENSE-v\$pkgver::\).*\"/\1$(echo $URL_LICENSE | sed 's/\//\\\//g')\"/" -i ffsend-bin/PKGBUILD
+-    - sed "s/^sha256sums=.*\$/sha256sums=('$SHA_SOURCE')/" -i ffsend/PKGBUILD
+-    - sed "s/^sha256sums=.*\$/sha256sums=('$SHA_BIN' '$SHA_BASH_COMPLETION' '$SHA_ZSH_COMPLETION' '$SHA_FISH_COMPLETION' '$SHA_LICENSE')/" -i ffsend-bin/PKGBUILD
+-
+-    # Get SHA hash for local and remote file w/o version, update if it has changed
++
++    # Get SHA hash for local and remote file w/o version, stop if it has not changed
+     - 'SHA_STRIP_LOCAL=$(cat ffsend-git/PKGBUILD | sed /^pkgver=.\*/d | sha256sum | cut -d" " -f1)'
+     - 'SHA_STRIP_REMOTE=$(curl -sSL "https://aur.archlinux.org/cgit/aur.git/plain/PKGBUILD?h=ffsend-git" | sed /^pkgver=.\*/d | sha256sum | cut -d" " -f1)'
++    - |
++      if [ "$SHA_STRIP_LOCAL" = "$SHA_STRIP_REMOTE" ]; then
++        echo "Not publishing git package, it has not changed"
++        exit 0
++      fi
  
-     # Prepare the release artifact, strip it
+     # Install dependencies
+     - echo "Installing required build packages..."
+@@ -321,24 +292,10 @@ package-aur:
+     # Make AUR package
+     - 
 ```
 
----
-
-### Incident Patch 2: `ed8ed1f9` (2026-12-10)
-**Commit Message**: Build static OpenSSL against musl in CI
-
-OpenSSL was compiled with the host glibc toolchain, so it referenced
-glibc-only symbols such as fopen64. Newer Rust releases bundle musl
-1.2.5, which no longer provides these LFS64 aliases, breaking the
-link of the x86_64-unknown-linux-musl build.
-
-Compile OpenSSL with musl-gcc instead, into a separate prefix.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `.gitlab-ci.yml` (modified, +11/-8)
+**File**: `Cargo.toml` (modified, +7/-7)
 ```diff
-@@ -93,20 +93,23 @@ build-x86_64-linux-musl:
-     # Install the static target
-     - rustup target add $RUST_TARGET
+@@ -57,14 +57,14 @@ path = "src/main.rs"
+ [features]
+ default = ["archive-tar", "archive-zip", "clipboard", "crypto-ring", "history", "infer-command", "qrcode", "send3", "urlshorten"]
  
--    # Build OpenSSL statically
--    - apt-get install -y build-essential wget musl-tools
-+    # Build OpenSSL statically, against musl (not glibc)
-+    - apt-get install -y build-essential wget musl-tools linux-libc-dev
-+    # musl-tools does not ship Linux kernel headers which OpenSSL needs, link them
-+    - ln -s /usr/include/linux /usr/include/x86_64-linux-musl/linux
-+    - ln -s /usr/include/x86_64-linux-gnu/asm /usr/include/x86_64-linux-musl/asm
-+    - ln -s /usr/include/asm-generic /usr/include/x86_64-linux-musl/asm-generic
-     - wget https://github.com/openssl/openssl/releases/download/openssl-3.0.15/openssl-3.0.15.tar.gz
--    - tar xzvf openssl-3.0.15.tar.gz
-+    - tar xzf openssl-3.0.15.tar.gz
-     - cd openssl-3.0.15
--    - ./config no-async -fPIC --openssldir=/usr/local/ssl --prefix=/usr/local
--    - make
--    - make install
-+    - CC=musl-gcc ./Configure linux-x86_64 no-shared no-async -fPIC --prefix=/usr/local/musl --openssldir=/usr/local/musl/ssl --libdir=lib
-+    - make -j$(nproc)
-+    - make install_sw
-     - cd ..
+-# Compile with file archiving support
+-archive = []
++# Compile with file archiving support, using the TAR format (kept for compatibility)
++archive = ["archive-tar"]
  
-     # Statically build ffsend
-     - export OPENSSL_STATIC=1
--    - export OPENSSL_LIB_DIR=/usr/local/lib64
--    - export OPENSSL_INCLUDE_DIR=/usr/local/include
-+    - export OPENSSL_DIR=/usr/local/musl
-     - cargo build --target=$RUST_TARGET --release --verbose
+-# TAR archive support
+-archive-tar = ["archive", "tar"]
++# Support for archiving and extracting using the TAR format
++archive-tar = ["tar"]
  
-     # Prepare the release artifact, strip it
+-# Optional ZIP archive support
+-archive-zip = ["archive", "zip"]
++# Support for archiving and extracting using the ZIP format
++archive-zip = ["zip"]
+ 
+ # Support for putting share URLs in clipboard
+ clipboard = ["clip", "which"]
+@@ -125,7 +125,7 @@ rpassword = "5"
+ serde = "1"
+ serde_derive = "1"
+ tar = { version = "0.4", optional = true }
+-zip = { version = "0.6", optional = true }
++zip = { version = "0.6", optional = true, default-features = false, features = ["deflate"] }
+ tempfile = "3"
+ toml = "0.5"
+ urlshortener = { version = "3", optional = true }
+```
+
+**File**: `build.rs` (modified, +4/-0)
+```diff
+@@ -1,4 +1,8 @@
+ fn main() {
++    // Enable internal archive feature if any archive format is enabled
++    #[cfg(any(feature = "archive-tar", feature = "archive-zip"))]
++    println!("cargo:rustc-cfg=feature=\"archive\"");
++
+     #[cfg(all(
+         feature = "clipboard",
+         any(
+```
+
+**File**: `src/action/download.rs` (modified, +25/-24)
+```diff
+@@ -18,8 +18,6 @@ use tempfile::{Builder as TempBuilder, NamedTempFile};
+ 
+ use super::select_api_version;
+ #[cfg(feature = "archive")]
+-use crate::archive::extractor::Extractor;
+-#[cfg(feature = "archive")]
+ use crate::archive::format::ArchiveFormat;
+ use crate::client::create_config;
+ use crate::cmd::matcher::{download::DownloadMatcher, main::MainMatcher, Matcher};
+@@ -106,12 +104,16 @@ impl<'a> Download<'a> {
+ 
+         // Check whether to extract
+         #[cfg(feature = "archive")]
++        #[allow(unused_mut)]
+         let mut extract = matcher_download.extract();
+-
+         #[cfg(feature = "archive")]
++        let archive_format = ArchiveFormat::from_mime(metadata.metadata().mime());
++
++        #[cfg(feature = "archive-tar")]
+         {
+-            // Ask to extract if downloading an archive
+-            if !extract && matcher_download.is_archive(metadata.metadata().mime()) {
++            // Ask to extract if downloading a TAR archive, the format ffsend archives in by default
++            // Other formats such as ZIP are commonly shared as-is, only extract those when asked to
++            if !extract && archive_format == Some(ArchiveFormat::Tar) {
+                 if prompt_yes(
+                     "You're downloading an archive, extract it into the selected directory?",
+                     Some(true),
+@@ -122,6 +124,14 @@ impl<'a> Download<'a> {
+             }
+         }
+ 
++        // Only supported archive formats can be extracted, fail before downloading
++        #[cfg(feature = "archive")]
++        let archive_format = if extract {
++            Some(archive_format.ok_or(ExtractError::UnsupportedFormat)?)
++        } else {
++            None
++        };
++
+         // Prepare the download target and output path to use
+         #[cfg(feature = "archive")]
+         let output_dir = !extract;
+@@ -136,28 +146,16 @@ impl<'a> Download<'a> {
+         );
+         #[cfg(feature = "archive")]
+         let output_path = target.clone();
+-        #[cfg(feature = "archive")]
+-        #[allow(unused_mut)]
+-        let mut archive_format = ArchiveFormat::None;
+ 
+         #[cfg(feature = "archive")]
+         {
+             // Allocate an archive file, and update the download and target paths
+-            if extract {
+-                archive_format = matcher_download.archive_format(metadata.metadata().mime());
+-                let archive_extention = match archive_format {
+-                    ArchiveFormat::None => "",
+-                    #[cfg(feature = "archive-tar")]
+-                    ArchiveFormat::Tar => ".tar",
+-                    #[cfg(feature = "archive-zip")]
+-                    ArchiveFormat::Zip => ".zip",
+-                };
+-
++            if let Some(archive_format) = archive_format {
+                 // Allocate a temporary file to download the archive to
+                 tmp_archive = Some(
+                     TempBuilder::new()
+                         .prefix(&format!(".{}-archive-", crate_name!()))
+-                        .suffix(archive_extention)
++                        .suffix(archive_format.extension())
+                         .tempfile()
+                         .map_err(ExtractError::TempFile)?,
+                 );
+@@ -191,14 +189,13 @@ impl<'a> Download<'a> {
+         // Extract the downloaded file if working with an archive
+         #[cfg(feature = "archive")]
+         {
+-            if extract {
++            if let Some(archive_format) = archive_format {
+                 eprintln!("Extracting...");
+ 
+                 // Extract the downloaded file
+-                let file = tmp_archive.unwrap().into_file();
+-                let mut extractor = Extractor::with_format(archive_format, file);
+-                extractor
+-                    .extract(output_path)
++                archive_format
++                    .reader(tmp_archive.unwrap().into_file())
++                    .and_then(|mut reader| reader.extract(&output_path))
+                     .map_err(ExtractError::Extract)?;
+             }
+         }
+@@ -443,4 +440,8 @@ pub enum ExtractError {
+     /// Failed to extract the file contents to the target directory.
+     #[fail(display = "failed to extract archive contents to target directory")]
+     Extract(#[cause] IoError),
++
++    /// The file is not an archive in a supported format.
++    #[fail(display = "the file is not an archive in a supported format, cannot extract")]
++    UnsupportedFormat,
+ }
+```
+
+**File**: `src/action/upload.rs` (modified, +3/-12)
+```diff
+@@ -22,8 +22,6 @@ use qr2term::print_qr;
+ use tempfile::{Builder as TempBuilder, NamedTempFile};
+ 
+ use super::select_api_version;
+-#[cfg(feature = "archive")]
+-use crate::archive::format::{self, ArchiveFormat};
+ use crate::client::create_config;
+ use crate::cmd::matcher::{MainMatcher, Matcher, UploadMatcher};
+ #[cfg(feature = "history")]
+@@ -149,14 +147,8 @@ impl<'a> Upload<'a> {
+             // Archive the selected file or directory
+             if archive {
+                 eprintln!("Archiving...");
+-                let fmt = matcher_upload.archive_format();
+-                let archive_extention = match fmt {
+-                    ArchiveFormat::None => "",
+-                    #[cfg(feature = "archive-tar")]
+-                    ArchiveFormat::Tar => ".tar",
+-                    #[cfg(feature = "archive-zip")]
+-                    ArchiveFormat::Zip => ".zip",
+-                };
++                let format = matcher_upload.archive_format();
++                let archive_extention = format.extension();
+ 
+                 // Create a new temporary file to write the archive to
+                 tmp_archive = Some(
+@@ -209,8 +201,7 @@ impl<'a> Upload<'a> {
+                     };
+ 
+                     // Build an archive writer, append each file
+-                    let mut writer = format::make_writer(fmt, archive_file)
+-                        .expect("failed to write archive file");
++                    let mut writer = format.writer(archive_file);
+                     for path in &paths {
+                         // Canonicalize the path
+                         let mut path = Path::new(path).to_path_buf();
+```
+
+**File**: `src/archive/extractor.rs` (removed, +0/-23)
+```diff
+@@ -1,23 +0,0 @@
+-use std::io::{Read, Seek};
+-use std::path::Path;
+-
+-use crate::archive::format::{make_reader, ArchiveFormat, Reader as ReaderTrait};
+-
+-/// A format-dispatching extractor that can handle multiple archive formats.
+-pub struct Extractor {
+-    inner: Box<dyn ReaderTrait>,
+-}
+-
+-impl Extractor {
+-    /// Construct a new extractor for the given format from the supplied reader.
+-    pub fn with_format<R: Read + Seek + 'static>(fmt: ArchiveFormat, reader: R) -> Self {
+-        Self {
+-            inner: make_reader(fmt, reader).expect("REASON"),
+-        }
+-    }
+-
+-    /// Extract the archive to the given destination.
+-    pub fn extract<P: AsRef<Path>>(&mut self, destination: P) -> std::io::Result<()> {
+-        self.inner.extract(destination.as_ref())
+-    }
+-}
+```
+
+**File**: `src/archive/format/mod.rs` (modified, +118/-33)
+```diff
+@@ -1,57 +1,142 @@
+ //! Pluggable archive format abstraction.
+ 
+-use std::io::{Read, Seek, Write};
++use std::fs::File;
++use std::io::{Read, Result, Seek, Write};
+ use std::path::Path;
+ 
++#[cfg(feature = "archive-tar")]
++pub mod tar;
++
++#[cfg(feature = "archive-zip")]
++pub mod zip;
++
++/// A supported archive format.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub enum ArchiveFormat {
+-    None,
+     #[cfg(feature = "archive-tar")]
+     Tar,
+     #[cfg(feature = "archive-zip")]
+     Zip,
+ }
+ 
++impl ArchiveFormat {
++    /// Get the archive format for the given MIME type, if it is supported.
++    pub fn from_mime(mime: &str) -> Option<Self> {
++        match mime.to_lowercase().as_str() {
++            #[cfg(feature = "archive-tar")]
++            "application/x-tar" => Some(ArchiveFormat::Tar),
++            #[cfg(feature = "archive-zip")]
++            "application/zip" => Some(ArchiveFormat::Zip),
++            _ => None,
++        }
++    }
++
++    /// Get the file extension for this format, including the leading dot.
++    pub fn extension(self) -> &'static str {
++        match self {
++            #[cfg(feature = "archive-tar")]
++            ArchiveFormat::Tar => ".tar",
++            #[cfg(feature = "archive-zip")]
++            ArchiveFormat::Zip => ".zip",
++        }
++    }
++
++    /// Construct an archive reader for this format.
++    pub fn reader<R: Read + Seek + 'static>(self, reader: R) -> Result<Box<dyn Reader>> {
++        match self {
++            #[cfg(feature = "archive-tar")]
++            ArchiveFormat::Tar => Ok(Box::new(tar::reader::TarReader::new(reader))),
++            #[cfg(feature = "archive-zip")]
++            ArchiveFormat::Zip => Ok(Box::new(zip::reader::ZipReader::new(reader)?)),
++        }
++    }
++
++    /// Construct an archive writer for this format.
++    pub fn writer<W: Write + Seek + 'static>(self, writer: W) -> Box<dyn Writer> {
++        match self {
++            #[cfg(feature = "archive-tar")]
++            ArchiveFormat::Tar => Box::new(tar::writer::TarWriter::new(writer)),
++            #[cfg(feature = "archive-zip")]
++            ArchiveFormat::Zip => Box::new(zip::writer::ZipWriterWrap::new(writer)),
++        }
++    }
++}
++
++impl Default for ArchiveFormat {
++    /// TAR, or ZIP if TAR support is not compiled in.
++    fn default() -> Self {
++        #[cfg(feature = "archive-tar")]
++        {
++            ArchiveFormat::Tar
++        }
++        #[cfg(not(feature = "archive-tar"))]
++        {
++            ArchiveFormat::Zip
++        }
++    }
++}
++
+ pub trait Reader {
+-    fn extract(&mut self, destination: &Path) -> std::io::Result<()>;
++    /// Extract the archive to the given destination.
++    fn extract(&mut self, destination: &Path) -> Result<()>;
+ }
+ 
+ pub trait Writer {
+-    fn append_file(&mut self, path: &Path, file: &mut std::fs::File) -> std::io::Result<()>;
+-    fn append_dir(&mut self, path: &Path, src_path: &Path) -> std::io::Result<()>;
+-    fn finish(self: Box<Self>) -> std::io::Result<()>;
++    /// Append a file to the archive at the given relative path.
++    fn append_file(&mut self, path: &Path, file: &mut File) -> Result<()>;
++
++    /// Append a directory and all its contents to the archive at the given relative path.
++    fn append_dir(&mut self, path: &Path, src_path: &Path) -> Result<()>;
++
++    /// Finish the archive, writing all remaining data.
++    fn finish(self: Box<Self>) -> Result<()>;
+ }
+ 
+-#[cfg(feature = "archive-tar")]
+-pub mod tar;
++#[cfg(test)]
++mod tests {
++    use std::fs;
++    use std::io::{Cursor, Seek, SeekFrom};
++    use std::path::Path;
+ 
+-#[cfg(feature = "archive-zip")]
+-pub mod zip;
++    use super::ArchiveFormat;
+ 
+-/// Construct a reader for the given format from the provided reader.
+-pub fn make_reader<R: Read + Seek + 'static>(
+-    fmt: ArchiveFormat,
+-    reader: R,
+-) -> Option<Box<dyn Reader>> {
+-    match fmt {
+-        #[cfg(feature = "archive-tar")]
+-        ArchiveFormat::Tar => Some(Box::new(tar::reader::TarReader::new(reader))),
+-        #[cfg(feature = "archive-zip")]
+-        ArchiveFormat::Zip => Some(Box::new(zip::reader::ZipReader::new(reader))),
+-        ArchiveFormat::None => None,
++    /// Archive a directory and extract it again, for each supported format.
++    #[test]
++    fn round_trip() {
++        let formats = [
++            #[cfg(feature = "archive-tar")]
++            ArchiveFormat::Tar,
++            #[cfg(feature = "archive-zip")]
++            ArchiveFormat::Zip,
++        ];
++        for format in formats {
++            let src = tempfile::tempdir().unwrap();
++            fs::create_dir_all(src.path().join("dir/sub")).unwrap();
++            fs::write(src.path().join("dir/a.txt"), "a").unwrap();
++            fs::write(src.path().join("dir/sub/b.txt"), "b").unwrap();
++
++            let mut archive = tempfile::tempfile().unwrap();
++            let mut writer = format.writer(archive.try_clone().unwrap());
++            writer
++                .append_dir(Path::new("dir"), &src.path().join("dir"))
++                .unwrap();
++
+```
+
+**File**: `src/archive/format/tar/mod.rs` (modified, +0/-1)
+```diff
+@@ -1,3 +1,2 @@
+-#![cfg(feature = "archive-tar")]
+ pub mod reader;
+ pub mod writer;
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #187** (2026-12-09): README: fix --no-default-features typo in build example (@fchatterji)
+- **PR #185** (closed): Update issue tracker links (@JSap0914)
 - **PR #183** (2025-09-18): Update README.md (@defiling9046)
 - **PR #180** (closed): Update traitobject to 0.1.1 (@beatussum)
 - **PR #177** (closed): Upgrade to OpenSSL 3.0 (@sarrchri)
 - **PR #176** (2025-01-28): fix segmentation fault (@Kramtoske)
-- **PR #156** (2023-05-18): Upgrade linux/Arch builds to use libssl3. (@sarrchri)
 
 ---
 
@@ -1712,13 +2089,13 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge branch 'musl-openssl-fix' into 'master'
+## X. archive format crashes, keep archive feature and trim lockfile
 
 **RULE**:
 When implementing operations in `.gitlab-ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in timvisee/ffsend. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bb81ec0f`: Merge branch 'musl-openssl-fix' into 'master'. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aaecbc3b`: archive format crashes, keep archive feature and trim lockfile. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.gitlab-ci.yml`.
@@ -1726,34 +2103,43 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    # Build OpenSSL statically, against musl (not glibc)
-    - apt-get install -y build-essential wget musl-tools linux-libc-dev
-    # musl-tools does not ship Linux kernel headers which OpenSSL needs, link them
-    - ln -s /usr/include/linux /usr/include/x86_64-linux-musl/linux
-    - ln -s /usr/include/x86_64-linux-gnu/asm /usr/include/x86_64-linux-musl/asm
-    - ln -s /usr/include/asm-generic /usr/include/x86_64-linux-musl/asm-generic
-    - tar xzf openssl-3.0.15.tar.gz
-    - CC=musl-gcc ./Configure linux-x86_64 no-shared no-async -fPIC --prefix=/usr/local/musl --openssldir=/usr/local/musl/ssl --libdir=lib
-    - make -j$(nproc)
-    - make install_sw
-    - export OPENSSL_DIR=/usr/local/musl
+    - cargo check --no-default-features --features send3,crypto-ring,archive --verbose
+# AUR package release, only ffsend-git: ffsend and ffsend-bin are maintained by others on the AUR
+    # Update PKGBUILD version
+    - echo "Updating PKGBUILD with release information..."
+
+    # Get SHA hash for local and remote file w/o version, stop if it has not changed
+    - |
+      if [ "$SHA_STRIP_LOCAL" = "$SHA_STRIP_REMOTE" ]; then
+        echo "Not publishing git package, it has not changed"
+        exit 0
+      fi
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    # Build OpenSSL statically
-    - apt-get install -y build-essential wget musl-tools
-    - tar xzvf openssl-3.0.15.tar.gz
-    - ./config no-async -fPIC --openssldir=/usr/local/ssl --prefix=/usr/local
-    - make
-    - make install
-    - export OPENSSL_LIB_DIR=/usr/local/lib64
-    - export OPENSSL_INCLUDE_DIR=/usr/local/include
+# AUR packages release
+    # Determine remote URLs and SHA checksums
+    - echo "Determining SHA checksums for remote files..."
+    - URL_BIN=https://github.com/timvisee/ffsend/releases/download/v$VERSION/ffsend-v$VERSION-linux-x64-static
+    - URL_SOURCE=https://gitlab.com/timvisee/ffsend/-/archive/v$VERSION/ffsend-v$VERSION.tar.gz
+    - URL_BASH_COMPLETION=https://gitlab.com/timvisee/ffsend/raw/v$VERSION/contrib/completions/ffsend.bash
+    - URL_ZSH_COMPLETION=https://gitlab.com/timvisee/ffsend/raw/v$VERSION/contrib/completions/_ffsend
+    - URL_FISH_COMPLETION=https://gitlab.com/timvisee/ffsend/raw/v$VERSION/contrib/completions/ffsend.fish
+    - URL_LICENSE=https://gitlab.com/timvisee/ffsend/raw/v$VERSION/LICENSE
+    - 'echo "Selected binary URL: $URL_BIN"'
+    - 'echo "Selected source URL: $URL_SOURCE"'
+    - echo "Determining sha256sum for remote binary..."
+    - 'SHA_BIN=$(curl -sSL "$URL_BIN" | sha256sum | cut -d" " -f1)'
+    - 'echo "Got sha256sum: $SHA_BIN"'
+    - 'SHA_BASH_COMPLETION=$(curl -sSL "$URL_BASH_COMPLETION" | sha256sum | cut -d" " -f1)'
+    - 'echo "Got sha256sums of bash completion: $SHA_BASH_COMPLETION"'
+    - 'SHA_ZSH_COMPLETION=$(curl -sSL "$URL_ZSH_COMPLET
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bb81ec0f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aaecbc3b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

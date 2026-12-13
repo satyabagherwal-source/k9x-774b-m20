@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-13T17:03:56.709Z",
+  "updated_at": "2026-12-13T18:53:14.240Z",
   "stats": {
-    "total_discovered": 17953,
-    "approved_pending_harvest": 17081,
+    "total_discovered": 17960,
+    "approved_pending_harvest": 17088,
     "harvested_count": 0,
     "rejected_count": 872,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17022,
+      "COMMUNITY_AND_EXPERT": 17029,
       "OFFICIAL_DOCUMENTATION": 533,
       "STANDARDS_AND_SPECIFICATIONS": 222,
       "ENGINEERING_BLOGS": 9,
@@ -388892,6 +388892,160 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
         "fileName": "skyhook-io-radar-learnings.md"
+      }
+    },
+    "SRC-692EFFA3507B": {
+      "id": "SRC-692EFFA3507B",
+      "url": "https://github.com/timvisee/ffsend/releases/download/v$VERSION/ffsend-v$VERSION-linux-x64-static",
+      "title": "https://github.com/timvisee/ffsend/releases/download/v$VERSION/ffsend-v$VERSION-linux-x64-static",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T18:53:13.031Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/timvisee-ffsend-learnings.md",
+        "fileName": "timvisee-ffsend-learnings.md"
+      }
+    },
+    "SRC-2C8C92414DEE": {
+      "id": "SRC-2C8C92414DEE",
+      "url": "https://gitlab.com/timvisee/ffsend/-/archive/v$VERSION/ffsend-v$VERSION.tar.gz",
+      "title": "https://gitlab.com/timvisee/ffsend/-/archive/v$VERSION/ffsend-v$VERSION.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T18:53:13.236Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/timvisee-ffsend-learnings.md",
+        "fileName": "timvisee-ffsend-learnings.md"
+      }
+    },
+    "SRC-7E0A1EF80609": {
+      "id": "SRC-7E0A1EF80609",
+      "url": "https://gitlab.com/timvisee/ffsend/raw/v$VERSION/contrib/completions/ffsend.bash",
+      "title": "https://gitlab.com/timvisee/ffsend/raw/v$VERSION/contrib/completions/ffsend.bash",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T18:53:13.437Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/timvisee-ffsend-learnings.md",
+        "fileName": "timvisee-ffsend-learnings.md"
+      }
+    },
+    "SRC-78A2FFCD3A33": {
+      "id": "SRC-78A2FFCD3A33",
+      "url": "https://gitlab.com/timvisee/ffsend/raw/v$VERSION/contrib/completions/_ffsend",
+      "title": "https://gitlab.com/timvisee/ffsend/raw/v$VERSION/contrib/completions/_ffsend",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T18:53:13.640Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/timvisee-ffsend-learnings.md",
+        "fileName": "timvisee-ffsend-learnings.md"
+      }
+    },
+    "SRC-5B3FB1E9DA22": {
+      "id": "SRC-5B3FB1E9DA22",
+      "url": "https://gitlab.com/timvisee/ffsend/raw/v$VERSION/contrib/completions/ffsend.fish",
+      "title": "https://gitlab.com/timvisee/ffsend/raw/v$VERSION/contrib/completions/ffsend.fish",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T18:53:13.841Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/timvisee-ffsend-learnings.md",
+        "fileName": "timvisee-ffsend-learnings.md"
+      }
+    },
+    "SRC-49323AC205C3": {
+      "id": "SRC-49323AC205C3",
+      "url": "https://gitlab.com/timvisee/ffsend/raw/v$VERSION/LICENSE",
+      "title": "https://gitlab.com/timvisee/ffsend/raw/v$VERSION/LICENSE",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T18:53:14.042Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/timvisee-ffsend-learnings.md",
+        "fileName": "timvisee-ffsend-learnings.md"
+      }
+    },
+    "SRC-3CB1DD0F0D23": {
+      "id": "SRC-3CB1DD0F0D23",
+      "url": "https://aur.archlinux.org/cgit/aur.git/plain/PKGBUILD?h=ffsend-git",
+      "title": "https://aur.archlinux.org/cgit/aur.git/plain/PKGBUILD?h=ffsend-git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T18:53:14.240Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/timvisee-ffsend-learnings.md",
+        "fileName": "timvisee-ffsend-learnings.md"
       }
     }
   }

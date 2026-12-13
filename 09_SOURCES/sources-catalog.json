@@ -755,8 +755,8 @@
     "sourceUrl": "https://huggingface.co/google-t5/t5-small",
     "sourceVersion": "hf-google-t5-t5-small",
     "license": "Open-Source",
-    "contentHash": "92c783d4275d31d95743eacdf7740fa81ba887b47d0353f3b2e755634ac8b543",
-    "lastHarvestedAt": "2026-12-11T22:59:49.286Z",
+    "contentHash": "cd0112bdbf218f08fd7dc955afa97e9af12ae94f0306601d19d47f68fe71d9be",
+    "lastHarvestedAt": "2026-12-13T18:53:01.089Z",
     "learningId": "learn-huggingface-google-t5-t5-small"
   },
   "hf-comfy-org-minimax-h3": {
@@ -4643,10 +4643,10 @@
     "repository": "timvisee/ffsend",
     "platform": "github",
     "sourceUrl": "https://github.com/timvisee/ffsend",
-    "sourceVersion": "bb81ec0f",
+    "sourceVersion": "a6d489e4",
     "license": "GPL-3.0",
-    "contentHash": "68248b66af84b5a57fe8fa2d1aecfbdae8c63892def62e9ed7464a1cefcd2aa2",
-    "lastHarvestedAt": "2026-12-11T11:34:20.428Z",
+    "contentHash": "1f09e34e8a38de316ae571ca497a6c59577877508106521fcdc6ca1399a88785",
+    "lastHarvestedAt": "2026-12-13T18:53:02.852Z",
     "learningId": "learn-github-timvisee-ffsend"
   },
   "margelo-react-native-mmkv": {

@@ -18694,3 +18694,5 @@
 | `CYCLE-20261213-UAZK` | `2026-12-13T18:11:35.072Z` | `google-bert/bert-base-uncased` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-bert-bert-base-uncased-learnings.md` | Yes (`aea9c0c1...`) |
 | `CYCLE-20261213-AZ3N` | `2026-12-13T18:24:32.819Z` | `BAAI/bge-m3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-m3-learnings.md` | Yes (`e2adf794...`) |
 | `CYCLE-20261213-V4VB` | `2026-12-13T18:40:13.415Z` | `Qwen/Qwen3-0.6B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-0.6b-learnings.md` | Yes (`017af70b...`) |
+| `CYCLE-20261213-BL7E` | `2026-12-13T18:53:01.082Z` | `google-t5/t5-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-t5-t5-small-learnings.md` | Yes (`cd0112bd...`) |
+| `CYCLE-20261213-BMKE` | `2026-12-13T18:53:02.846Z` | `timvisee/ffsend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13879` | Yes (`1f09e34e...`) |

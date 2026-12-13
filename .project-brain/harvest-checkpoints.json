@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T18:40:13.428Z",
+  "last_updated": "2026-12-13T18:53:02.864Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -965,14 +965,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-t5-t5-small",
-      "content_hash": "92c783d4275d31d95743eacdf7740fa81ba887b47d0353f3b2e755634ac8b543",
-      "verified_at": "2026-12-11T22:59:49.295Z",
+      "content_hash": "cd0112bdbf218f08fd7dc955afa97e9af12ae94f0306601d19d47f68fe71d9be",
+      "verified_at": "2026-12-13T18:53:01.102Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T22:59:49.295Z"
+      "last_updated": "2026-12-13T18:53:01.102Z"
     },
     "maxrave-dev/kotlin-footguns": {
       "repository": "maxrave-dev/kotlin-footguns",
@@ -7086,14 +7086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-timvisee-ffsend",
-      "content_hash": "68248b66af84b5a57fe8fa2d1aecfbdae8c63892def62e9ed7464a1cefcd2aa2",
-      "verified_at": "2026-12-11T11:34:20.439Z",
+      "content_hash": "1f09e34e8a38de316ae571ca497a6c59577877508106521fcdc6ca1399a88785",
+      "verified_at": "2026-12-13T18:53:02.864Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T11:34:20.439Z"
+      "last_updated": "2026-12-13T18:53:02.864Z"
     },
     "margelo/react-native-mmkv": {
       "repository": "margelo/react-native-mmkv",

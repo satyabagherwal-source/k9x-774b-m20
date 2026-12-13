@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T18:40:28.043Z",
+  "last_updated": "2026-12-13T18:53:18.170Z",
   "total_records": 4018,
   "domains": {
     "A": {
@@ -13016,8 +13016,8 @@
       "title": "Research & Knowledge Intelligence: google-t5/t5-small Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-t5-t5-small-research-knowledge-intelligence-google-t5-t5-small-core-in.md",
       "repository": "google-t5/t5-small",
-      "content_hash": "a030d7850d58eb1464cd0fbd8392000f8bbe464936b773831e92a8ad19927c66",
-      "created_at": "2026-12-11T22:59:49.612Z"
+      "content_hash": "1ced189e1e6123f9942f02d6776dc8d702702c9678b8396e8f0988028b086d9b",
+      "created_at": "2026-12-13T18:53:01.576Z"
     },
     "domain_intelligence-architecture-intelligence-ntex-rs-ntex-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ntex-rs-ntex-learnings-core-invariants",
@@ -13076,8 +13076,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-t5-t5-small-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-t5-t5-small-learnings-research-knowledge-intelligence-hf-google-t5-t5-.md",
       "repository": "hf-google-t5-t5-small-learnings",
-      "content_hash": "a3d3d07fbc6d6c5a82ba2c4056fd1f384f4c11dc0a4f490776b74ed3e4f1d50d",
-      "created_at": "2026-12-11T23:00:06.202Z"
+      "content_hash": "af1a317a94883736aef56d46845a0cf48e2a28bcec53125202086679a9bee8dc",
+      "created_at": "2026-12-13T18:53:16.529Z"
     },
     "domain_intelligence-design-intelligence-callstack-react-native-paper-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-callstack-react-native-paper-learnings-core-invariants",
@@ -13409,8 +13409,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "5f453692244a0e971e293ac307f4961597377684e71155065907538414712f39",
-      "created_at": "2026-12-13T17:16:44.596Z"
+      "content_hash": "59cbed2d2b5f6613f2b7cb0ca63adc9eaad4a16856dcbd6be90a01291c2800ea",
+      "created_at": "2026-12-13T18:53:18.170Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -65544,8 +65544,8 @@
       "title": "Product Intelligence: timvisee/ffsend Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-timvisee-ffsend-product-intelligence-timvisee-ffsend-core-invariants.md",
       "repository": "timvisee/ffsend",
-      "content_hash": "7eea88986995dbc0f557e41d0b7e8e0ab3a7fa2657d2e1825f2e798d904e2b42",
-      "created_at": "2026-12-11T11:34:21.289Z"
+      "content_hash": "43fca0057524e09cd14fe08a6489cc3dbb7d3e601b221dd136752344e2a41419",
+      "created_at": "2026-12-13T18:53:03.712Z"
     },
     "domain_intelligence-product-intelligence-timvisee-ffsend-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-timvisee-ffsend-learnings-core-invariants",
@@ -65553,8 +65553,8 @@
       "title": "Product Intelligence: timvisee-ffsend-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-timvisee-ffsend-learnings-product-intelligence-timvisee-ffsend-learnings-core-in.md",
       "repository": "timvisee-ffsend-learnings",
-      "content_hash": "05cac887379342735ee167a12a6ed47f0074cde2f748f3ed4237c3e0b5c9f82f",
-      "created_at": "2026-12-11T11:34:35.523Z"
+      "content_hash": "2a9c53c277d845bd7f15717d76b47b5c26add1e2389789639f9b6001e88ae5d7",
+      "created_at": "2026-12-13T18:53:15.267Z"
     },
     "domain_intelligence-design-intelligence-software-mansion-react-native-reanimated-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-software-mansion-react-native-reanimated-core-invariants",

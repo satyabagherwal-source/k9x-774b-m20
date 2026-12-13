@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T18:40:24.907Z",
-    "lastVerified": "2026-12-13T18:40:24.907Z",
+    "lastChecked": "2026-12-13T18:53:12.301Z",
+    "lastVerified": "2026-12-13T18:53:12.301Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -241,8 +241,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-13T17:55:20.451Z",
-    "lastVerified": "2026-12-13T17:55:20.451Z",
+    "lastChecked": "2026-12-13T18:53:12.291Z",
+    "lastVerified": "2026-12-13T18:53:12.291Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1544,9 +1544,9 @@
   "projectdiscovery-nuclei": {
     "name": "nuclei",
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
-    "lastChecked": "2026-12-13T12:09:08.529Z",
+    "lastChecked": "2026-12-13T18:53:07.328Z",
     "revisionIdentifier": "556c98fc",
-    "lastVerified": "2026-12-13T12:09:08.529Z"
+    "lastVerified": "2026-12-13T18:53:07.328Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -2954,5 +2954,60 @@
     "lastChecked": "2026-12-13T18:40:22.404Z",
     "revisionIdentifier": "7da1d48a",
     "lastVerified": "2026-12-13T18:40:22.404Z"
+  },
+  "timvisee-ffsend": {
+    "name": "timvisee/ffsend",
+    "officialUrl": "https://github.com/timvisee/ffsend",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-13T18:53:00.730Z",
+    "lastVerified": "2026-12-13T18:53:00.730Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-timvisee-ffsend",
+    "contentHash": "1f09e34e8a38de316ae571ca497a6c59577877508106521fcdc6ca1399a88785",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-google-t5-t5-small": {
+    "name": "google-t5/t5-small",
+    "officialUrl": "https://huggingface.co/google-t5/t5-small",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T18:52:59.886Z",
+    "lastVerified": "2026-12-13T18:52:59.886Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-google-t5-t5-small",
+    "contentHash": "cd0112bdbf218f08fd7dc955afa97e9af12ae94f0306601d19d47f68fe71d9be",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "founded-labs-react-native-reusables": {
+    "name": "react-native-reusables",
+    "officialUrl": "https://github.com/founded-labs/react-native-reusables",
+    "lastChecked": "2026-12-13T18:53:02.563Z",
+    "revisionIdentifier": "7df9e76c",
+    "lastVerified": "2026-12-13T18:53:02.563Z"
+  },
+  "liftbridge-io-liftbridge": {
+    "name": "liftbridge",
+    "officialUrl": "https://github.com/liftbridge-io/liftbridge",
+    "lastChecked": "2026-12-13T18:53:05.005Z",
+    "revisionIdentifier": "f11b4395",
+    "lastVerified": "2026-12-13T18:53:05.005Z"
+  },
+  "llphant-llphant": {
+    "name": "LLPhant",
+    "officialUrl": "https://github.com/LLPhant/LLPhant",
+    "lastChecked": "2026-12-13T18:53:09.779Z",
+    "revisionIdentifier": "9f03e7de",
+    "lastVerified": "2026-12-13T18:53:09.779Z"
   }
 }
