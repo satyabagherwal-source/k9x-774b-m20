@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T22:57:29.529Z",
-    "lastVerified": "2026-12-13T22:57:29.529Z",
+    "lastChecked": "2026-12-13T23:11:03.089Z",
+    "lastVerified": "2026-12-13T23:11:03.089Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -241,8 +241,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-13T22:13:24.371Z",
-    "lastVerified": "2026-12-13T22:13:24.371Z",
+    "lastChecked": "2026-12-13T23:11:00.998Z",
+    "lastVerified": "2026-12-13T23:11:00.998Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1080,9 +1080,9 @@
   "rustcrypto-hashes": {
     "name": "hashes",
     "officialUrl": "https://github.com/RustCrypto/hashes",
-    "lastChecked": "2026-12-13T17:16:36.170Z",
+    "lastChecked": "2026-12-13T23:10:55.603Z",
     "revisionIdentifier": "72aa6170",
-    "lastVerified": "2026-12-13T17:16:36.170Z"
+    "lastVerified": "2026-12-13T23:10:55.603Z"
   },
   "t8y2-dbx": {
     "name": "t8y2/dbx",
@@ -4091,5 +4091,60 @@
     "lastChecked": "2026-12-13T22:57:26.991Z",
     "revisionIdentifier": "7dc1af6b",
     "lastVerified": "2026-12-13T22:57:26.991Z"
+  },
+  "datadog-glommio": {
+    "name": "glommio",
+    "officialUrl": "https://github.com/DataDog/glommio",
+    "lastChecked": "2026-12-13T23:10:45.591Z",
+    "revisionIdentifier": "84348159",
+    "lastVerified": "2026-12-13T23:10:45.591Z"
+  },
+  "hf-meta-llama-llama-2-7b": {
+    "name": "meta-llama/Llama-2-7b",
+    "officialUrl": "https://huggingface.co/meta-llama/Llama-2-7b",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T23:10:48.132Z",
+    "lastVerified": "2026-12-13T23:10:48.132Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-meta-llama-llama-2-7b",
+    "contentHash": "f8fe1eb7683a45129dd4c0523cdee58829a225d82460c3dd8af3ebc0024c21ae",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "flipkart-recyclerlistview": {
+    "name": "recyclerlistview",
+    "officialUrl": "https://github.com/Flipkart/recyclerlistview",
+    "lastChecked": "2026-12-13T23:10:51.013Z",
+    "revisionIdentifier": "3485036e",
+    "lastVerified": "2026-12-13T23:10:51.013Z"
+  },
+  "encoredev-encore": {
+    "name": "encoredev/encore",
+    "officialUrl": "https://github.com/encoredev/encore",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-13T23:10:56.653Z",
+    "lastVerified": "2026-12-13T23:10:56.653Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-encoredev-encore",
+    "contentHash": "f7da3d990cc17b865396f9af4e90d4f531c20279efddd9062e69cd5e5b9ddc27",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "skytable-skytable": {
+    "name": "skytable",
+    "officialUrl": "https://github.com/skytable/skytable",
+    "lastChecked": "2026-12-13T23:10:58.107Z",
+    "revisionIdentifier": "b5e93bbc",
+    "lastVerified": "2026-12-13T23:10:58.107Z"
   }
 }

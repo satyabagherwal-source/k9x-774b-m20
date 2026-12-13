@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T22:57:18.247Z",
-  "total_cycles_completed": 17659,
-  "total_learnings_persisted": 17659,
-  "total_rules_promoted": 15040,
+  "last_updated": "2026-12-13T23:10:58.767Z",
+  "total_cycles_completed": 17661,
+  "total_learnings_persisted": 17661,
+  "total_rules_promoted": 15041,
   "history": [
-    {
-      "timestamp": "2026-12-12T20:22:51.626Z",
-      "repository": "skyhook-io/radar",
-      "learningId": "learn-github-skyhook-io-radar",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T20:33:58.345Z",
-      "repository": "NeuralNomadsAI/CodeNomad",
-      "learningId": "learn-github-neuralnomadsai-codenomad",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T20:45:22.903Z",
       "repository": "Maatify/php-seo",
@@ -1403,6 +1389,20 @@
       "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
       "learningId": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T23:10:49.485Z",
+      "repository": "meta-llama/Llama-2-7b",
+      "learningId": "learn-huggingface-meta-llama-llama-2-7b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T23:10:58.767Z",
+      "repository": "encoredev/encore",
+      "learningId": "learn-github-encoredev-encore",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T22:57:32.760Z",
+  "last_updated": "2026-12-13T23:11:07.692Z",
   "total_records": 4026,
   "domains": {
     "A": {
@@ -9904,8 +9904,8 @@
       "title": "Technical Construction Intelligence: encoredev/encore Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-technical-construction-intelligence-encoredev-encore-core-invar.md",
       "repository": "encoredev/encore",
-      "content_hash": "3601b0828ca94fc897299c7ea2208e7add7029afac90c8edfece08a7ae701fb3",
-      "created_at": "2026-12-13T02:05:36.597Z"
+      "content_hash": "6648daa894a2ac69953169394a2561132c42b46e640fb50f7604ff512d423225",
+      "created_at": "2026-12-13T23:10:59.713Z"
     },
     "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants",
@@ -9991,8 +9991,8 @@
       "title": "Technical Construction Intelligence: encoredev-encore-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-learnings-technical-construction-intelligence-encoredev-encore-.md",
       "repository": "encoredev-encore-learnings",
-      "content_hash": "628184a2f93e442f3272a392a2e9fd5b4af8025d26df3a018aa78d3d6a31c1a2",
-      "created_at": "2026-12-13T02:06:17.250Z"
+      "content_hash": "16782cdd3d96def6b1ce9928025b44f3360326385aa233c418ee26a704986017",
+      "created_at": "2026-12-13T23:11:05.412Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants",
@@ -10759,8 +10759,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "b97a9b5e062eaaf59794733f2d5b6b40a6a2fdbd5c7a601e7ed7186120443f6f",
-      "created_at": "2026-12-13T22:57:31.371Z"
+      "content_hash": "3e14915fd9f95593c211931d52d74c29ed9b0accbdf27d783e720c8b69964905",
+      "created_at": "2026-12-13T23:11:07.692Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -34145,8 +34145,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-2-7b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-2-7b-research-knowledge-intelligence-meta-llama-llama-2-7b-c.md",
       "repository": "meta-llama/Llama-2-7b",
-      "content_hash": "d27e8eb540bb09b756fb25fdd737d45f3a0674d1e2567fb7a23e4860d2cc0a70",
-      "created_at": "2026-12-12T03:10:39.034Z"
+      "content_hash": "8e23f59e7b866c20a31822e8238a9c89eb0aee985e9f3f735ba3348f7fb5a101",
+      "created_at": "2026-12-13T23:10:49.893Z"
     },
     "DOM-J-3CA866B9": {
       "record_id": "DOM-J-3CA866B9",
@@ -34202,8 +34202,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-2-7b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-2-7b-learnings-research-knowledge-intelligence-hf-meta-llama.md",
       "repository": "hf-meta-llama-llama-2-7b-learnings",
-      "content_hash": "87929ee7f60c5bd63117fd2a750b30f0c51a5d6a4f06393c535aa0a68e28ab43",
-      "created_at": "2026-12-12T03:10:57.945Z"
+      "content_hash": "e7bd5e48257708a875982406fdb24ed150fcbde362e7d3c094e84177ec3bd865",
+      "created_at": "2026-12-13T23:11:03.847Z"
     },
     "DOM-H-DAFF8DAE": {
       "record_id": "DOM-H-DAFF8DAE",

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-7133",
-    "timestamp": "2026-12-11T20:38:06.399Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "13e0e0cf57418a01aaf11cb7be07e8f3e76dfa9812b1c53e3618823811aaa99b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-NJW7",
-    "timestamp": "2026-12-11T20:50:57.271Z",
-    "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
-    "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
-    "contentHash": "3ab250aa4bf79cf891e235de18ca085d40d1a9115f1505e2ae5e9af2babeeeed",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-21Z0",
     "timestamp": "2026-12-11T21:02:13.884Z",
     "repository": "unsloth/Qwen3.8-27B-GGUF",
@@ -7492,6 +7462,36 @@
     "contentHash": "47c3d09eece74f7f75eaa0e02e3d8b45e2a3f9790aa17c6f6ca4c5715db595ca",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-J4OT",
+    "timestamp": "2026-12-13T23:10:49.469Z",
+    "repository": "meta-llama/Llama-2-7b",
+    "learningId": "learn-huggingface-meta-llama-llama-2-7b",
+    "contentHash": "f8fe1eb7683a45129dd4c0523cdee58829a225d82460c3dd8af3ebc0024c21ae",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-JBUO",
+    "timestamp": "2026-12-13T23:10:58.752Z",
+    "repository": "encoredev/encore",
+    "learningId": "learn-github-encoredev-encore",
+    "contentHash": "f7da3d990cc17b865396f9af4e90d4f531c20279efddd9062e69cd5e5b9ddc27",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

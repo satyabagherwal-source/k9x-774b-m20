@@ -975,8 +975,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Llama-2-7b",
     "sourceVersion": "hf-meta-llama-llama-2-7b",
     "license": "Open-Source",
-    "contentHash": "a8a67d6c1b2e2473f03bfd1cfda8e6e9decb325cb5608f1fa9d709c3ad274834",
-    "lastHarvestedAt": "2026-12-12T03:10:38.616Z",
+    "contentHash": "f8fe1eb7683a45129dd4c0523cdee58829a225d82460c3dd8af3ebc0024c21ae",
+    "lastHarvestedAt": "2026-12-13T23:10:49.476Z",
     "learningId": "learn-huggingface-meta-llama-llama-2-7b"
   },
   "hf-mistralai-mixtral-8x7b-instruct-v0.1": {
@@ -4903,10 +4903,10 @@
     "repository": "encoredev/encore",
     "platform": "github",
     "sourceUrl": "https://github.com/encoredev/encore",
-    "sourceVersion": "7ae97094",
+    "sourceVersion": "4fbf217c",
     "license": "MPL-2.0",
-    "contentHash": "b04b9a484bb66ca639c317652636d1717a31fc7abead4e08d179152505433fa6",
-    "lastHarvestedAt": "2026-12-13T02:05:35.788Z",
+    "contentHash": "f7da3d990cc17b865396f9af4e90d4f531c20279efddd9062e69cd5e5b9ddc27",
+    "lastHarvestedAt": "2026-12-13T23:10:58.759Z",
     "learningId": "learn-github-encoredev-encore"
   },
   "rqlite-rqlite": {

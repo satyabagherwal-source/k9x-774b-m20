@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T22:57:18.251Z",
+  "last_updated": "2026-12-13T23:10:58.772Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1280,14 +1280,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-llama-llama-2-7b",
-      "content_hash": "a8a67d6c1b2e2473f03bfd1cfda8e6e9decb325cb5608f1fa9d709c3ad274834",
-      "verified_at": "2026-12-12T03:10:38.627Z",
+      "content_hash": "f8fe1eb7683a45129dd4c0523cdee58829a225d82460c3dd8af3ebc0024c21ae",
+      "verified_at": "2026-12-13T23:10:49.489Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T03:10:38.627Z"
+      "last_updated": "2026-12-13T23:10:49.489Z"
     },
     "mistralai/Mixtral-8x7B-Instruct-v0.1": {
       "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
@@ -7476,14 +7476,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-encoredev-encore",
-      "content_hash": "b04b9a484bb66ca639c317652636d1717a31fc7abead4e08d179152505433fa6",
-      "verified_at": "2026-12-13T02:05:35.798Z",
+      "content_hash": "f7da3d990cc17b865396f9af4e90d4f531c20279efddd9062e69cd5e5b9ddc27",
+      "verified_at": "2026-12-13T23:10:58.771Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T02:05:35.798Z"
+      "last_updated": "2026-12-13T23:10:58.771Z"
     },
     "rqlite/rqlite": {
       "repository": "rqlite/rqlite",

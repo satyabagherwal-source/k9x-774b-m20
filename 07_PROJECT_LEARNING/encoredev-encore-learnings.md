@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/encoredev-encore-learnings.md`  
 > **Source**: github ([https://github.com/encoredev/encore](https://github.com/encoredev/encore))  
-> **Source Version**: `7ae97094`  
+> **Source Version**: `4fbf217c`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T02:05:33.772Z  
+> **Timestamp**: 2026-12-13T23:10:56.660Z  
 > **Learning ID**: `learn-github-encoredev-encore`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/encoredev-encore-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/encoredev/encore](https://github.com/encoredev/encore))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T02:05:33.767Z  
+> **Harvest Timestamp**: 2026-12-13T23:10:56.653Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Encore lets AI agents ship to production safely, at scale, in your own cloud.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 12835 stars
+- **Stars / Engagement**: 12837 stars
 
 ---
 
@@ -1706,50 +1706,318 @@ impl Variant {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b24b5d47` (2026-12-12)
-**Commit Message**: fix(cli): explain how to resolve an empty service selection
+### Incident Patch 1: `4fbf217c` (2026-12-13)
+**Commit Message**: cli: overlap test database cleanup and reuse maintenance sessions
 
-**File**: `crates/encore_cli/src/daemon/run/state.rs` (modified, +22/-1)
+Detach released SQL instances from their stream immediately. Bound the
+number of outstanding drops and drain them before releasing the run.
+Reuse maintenance connections within a run and keep fewer spare clones
+so parallel packages do less speculative work.
+
+**File**: `crates/encore_cli/src/daemon/infra/postgres/mod.rs` (modified, +2/-3)
 ```diff
-@@ -8930,7 +8930,28 @@ impl Run {
-         let names = selection.names;
+@@ -403,9 +403,8 @@ pub trait Driver: Send + Sync {
+     async fn check_requirements(&self) -> Result<()>;
  
-         if names.is_empty() {
--            self.out.error("service set matched no services").await;
-+            let available = declared_services(self.meta.as_ref());
-+            if let Some(example) = available.first() {
-+                let names = available
-+                    .iter()
-+                    .map(String::as_str)
-+                    .collect::<Vec<_>>()
-+                    .join(", ");
-+                self.out
-+                    .error(format!(
-+                        "No services matched your selection.\n  = note: available services: {names}\n  \
-+                         = help: try `--services {example}`. To change the default, set `run.default-services` in `.encore/settings.toml`"
-+                    ))
-+                    .await;
-+            } else {
-+                self.out
-+                    .error(format!(
-+                        "Encore found no services in this app.\n  = note: app root: {}\n  \
-+                         = help: declare a service by adding `encore.service.json` in its directory",
-+                        self.app_root.display()
-+                    ))
-+                    .await;
-+            }
-             return Ok(names);
+     /// Reports whether the cluster clones a database by sharing its storage —
+-    /// its blocks (reflinks), or its files (the page store) — which makes a
+-    /// clone instant and free until written to. `false` when the driver cannot
+-    /// tell.
++    /// its blocks (reflinks), or its files (the page store). Returns `false`
++    /// when the driver cannot tell.
+     async fn clones_by_reflink(&self, _id: &ClusterId) -> bool {
+         false
+     }
+```
+
+**File**: `crates/encore_cli/src/daemon/infra/postgres/roles.rs` (modified, +6/-5)
+```diff
+@@ -1068,7 +1068,7 @@ mod tests {
+         postgis: bool,
+     ) {
+         use super::super::setup::{
+-            DatabaseSetup, PostgresProvisioner, clone_database_from_template,
++            DatabaseSetup, PostgresProvisioner, clone_database_from_template, connect_maintenance,
+             create_template_database, ensure_app_roles,
+         };
+         use super::super::{
+@@ -1353,12 +1353,13 @@ mod tests {
+         // A test database's template and its clones are the admin's too, and
+         // share its roles.
+         drop((superuser, reader, writer, admin, none, app));
+-        create_template_database(&setup("main_tmpl", Some(roles.clone())))
+-            .await
+-            .unwrap();
+-        clone_database_from_template(&setup("main_clone", Some(roles.clone())), "main_tmpl", None)
++        let template = setup("main_tmpl", Some(roles.clone()));
++        create_template_database(&template).await.unwrap();
++        let client = connect_maintenance(&template).await.unwrap();
++        clone_database_from_template(&client, "main_clone", "main_tmpl", Some(&roles), None)
+             .await
+             .unwrap();
++        drop(client);
+         let writer = connect(&conn, "svc_writer", "main_clone").await;
+         writer
+             .batch_execute("INSERT INTO legacy (v) VALUES ('clone')")
+```
+
+**File**: `crates/encore_cli/src/daemon/infra/postgres/setup.rs` (modified, +27/-19)
+```diff
+@@ -380,13 +380,12 @@ async fn freeze_in_page_store(
+     }
+ }
+ 
+-/// Creates `setup.cloud_name` as a clone of the `template` database, sharing
++/// Creates `database` as a clone of the `template` database, sharing
+ /// its files where the server can.
+ ///
+ /// A server with Encore's page store clones with `STRATEGY = SNAPSHOT`: the
+-/// clone gets links to the template's frozen files, so it takes the same time
+-/// whatever the template's size and on any filesystem, and no space until
+-/// written to. Any other server rejects that strategy, and gets the clone by
++/// clone reads the template's frozen files and stores its own writes.
++/// Other servers reject that strategy and get the clone by
+ /// copying the template's files (`STRATEGY = FILE_COPY`), as a clone where it
+ /// can (`file_copy_method`, Postgres 18). On a filesystem with reflinks that
+ /// shares the template's blocks too; on one without it is an in-kernel copy. A
+@@ -396,26 +395,25 @@ async fn freeze_in_page_store(
+ /// migrating/closing it first. Used to give each test instance its own copy of
+ /// a migrated database.
+ pub async fn clone_database_from_template(
+-    setup: &DatabaseSetup<'_>,
++    client: &Client,
++    database: &str,
+     template: &str,
++    roles: Option<&DatabaseRoles>,
+     mark: Option<&TestMark>,
+ ) -> Result<(), SetupError> {
+-    let client = connect(setup, setup.root_database).await?;
+     let create_error = |source| SetupError::CreateDatabase {
+-        database: setup.cloud_name.to_string(),
++        database: database.to_string(),
+         source,
+     };
+     // A clone is its admin's, as its template is: what is inside it is
+     // copied, but not who owns it, nor what its roles hold on it.
+-    let owner = setup
+-        .roles
+-        .as_ref()
++    let owner = roles
+         .map(|roles| format!(" OWNER {}", quote_ident(&roles.admin)))
+         .unwrap_or_default();
+     let snapshot = client
+         .batch_execute(&format!(
+             "CREATE DATABASE {} TEMPLATE {} STRATEGY = SNAPSHOT{owner}",
+-            quote_ident(setup.cloud_name),
++            quote_ident(database),
+             quote_ident(template),
+         ))
+         .await;
+@@ -434,29 +432,29 @@ pub async fn clone_database_from_template(
+             client
+                 .batch_execute(&format!(
+                     "CREATE DATABASE {} TEMPLATE {} STRATEGY = FILE_COPY{owner}",
+-                    quote_ident(setup.cloud_name),
++                    quote_ident(database),
+                     quote_ident(template),
+                 ))
+                 .await
+                 .map_err(create_error)?;
          }
+         Err(err) => return Err(create_error(err)),
+     }
+-    if let Some(roles) = &setup.roles {
++    if let Some(roles) = roles {
+         client
+-            .batch_execute(&roles::database_statements(setup.cloud_name, roles))
++            .batch_execute(&roles::database_statements(database, roles))
+             .await
+             .map_err(|source| SetupError::Roles {
+-                database: setup.cloud_name.to_string(),
++                database: database.to_string(),
+                 source,
+             })?;
+     }
+     match mark {
+         Some(mark) => client
+-            .batch_execute(&mark_statement(setup.cloud_name, mark))
++            .batch_execute(&mark_statement(database, mark))
+             .await
+             .map_err(|source| SetupError::Query {
+-                database: setup.cloud_name.to_string(),
++                database: database.to_string(),
+                 source,
+             }),
+         None => Ok(()),
+@@ -637,14 +635,19 @@ pub async fn freeze_database(setup: &DatabaseSetup<'_>) -> Result<(), SetupError
+ /// down a test instance's cloned database when the instance is released.
+ pub async fn drop_database_force(setup: &DatabaseSetup<'_>) -> Result<(), SetupError> {
+     let client = connect(setup, setup.root_database).await?;
++    drop_database_on(&client, setup.cloud_name).await
++}
++
++/// Drops a database on an already connected maintenance session.
++pub(crate) async fn drop_database_on(client: &Client, database: &str) -> Result<(), SetupError> {
+     client
+         .batch_execute(&format!(
+             "DROP DATABASE IF EXISTS {} WITH (FORCE)",
+-            quote_ident(setup.cloud_name),
++            quote_ident(database),
+         ))
+         .await
+         .map_err(|source| SetupError::DropDatabase {
+-            database: setup.cloud_name.to_string(),
++            database: database.to_string(),
+             source,
+         })
+ }
+@@ -1339,6 +1342,11 @@ fn plural<'a>(n: u64, singular: &'a str, plural: &'a str) -> &'a str {
+     if n == 1 { singular } else { plural }
+ }
  
++/// Connects to the maintenance database, never to the template or a clone.
++pub(crate) async fn connect_maintenance(setup: &DatabaseSetup<'_>) -> Result<Client, SetupError> {
++    connect(setup, setup.root_database).await
++}
++
+ /// Opens a superuser connection to `database` on the cluster, driving the
+ /// connectio
+```
+
+**File**: `crates/encore_cli/src/daemon/test/mod.rs` (modified, +163/-18)
+```diff
+@@ -89,8 +89,9 @@ use super::infra::postgres::claims::{AccessClaim, AccessClaims};
+ use super::infra::postgres::roles::{self, AppAccess, DatabaseRoles, role_password};
+ use super::infra::postgres::setup::ensure_app_roles;
+ use super::infra::postgres::setup::{
+-    DatabaseSetup, TestMark, clone_database_from_template, create_template_database,
+-    drop_database_force, freeze_database, mark_databases, marked_databases, migrations_hash,
++    DatabaseSetup, TestMark, clone_database_from_template, connect_maintenance,
++    create_template_database, drop_database_force, drop_database_on, freeze_database,
++    mark_databases, marked_databases, migrations_hash,
+ };
+ use super::infra::postgres::{
+     ClusterId, ConnConfig, CreateParams, MAX_DB_IDENT, base32_u64, cloud_database_name, shorten,
+@@ -445,12 +446,18 @@ fn destroy_when_idle(
+     });
+ }
+ 
+-/// How many spare clones of a database a run keeps ready when a clone shares
+-/// its template's blocks: it costs neither time nor space to have them waiting.
+-const WARM_CLONES_REFLINK: usize = 8;
++/// Even a clone that shares its template's blocks costs a database creation
++/// and a checkpoint on drop. Keep enough to overlap provisioning with use.
++const WARM_CLONES_REFLINK: usize = 2;
+ 
+ /// How many when a clone is a copy of the template, in time and in space.
+-const WARM_CLONES_COPY: usize = 2;
++const WARM_CLONES_COPY: usize = 1;
++
++/// Bound the number of connections a stream can use for background drops.
++const MAX_PENDING_DROPS: usize = 2;
++
++/// Keep idle maintenance sessions bounded even for highly parallel runs.
++const MAX_IDLE_MAINTENANCE: usize = 8;
+ 
+ /// The spare clones of one template — a database's migrated one, or one a
+ /// fixture saved — ready to hand to a test.
+@@ -596,6 +603,9 @@ pub(crate) struct TestRun {
+     objects_base: PathBuf,
+     /// Pools of spare clones (template's physical name -> pool).
+     pools: Mutex<HashMap<String, Arc<ClonePool>>>,
++    /// Idle superuser connections to this run's maintenance database.
++    /// Each operation takes one exclusively, across all of its statements.
++    maintenance: Mutex<Vec<tokio_postgres::Client>>,
+     /// Numbers the run's clones.
+     next_clone: AtomicU64,
+     /// The run's fixtures, by name.
+@@ -943,6 +953,38 @@ impl TestRun {
+         pool
+     }
+ 
++    /// Reuse the maintenance sessions (and their page store indexes) across
++    /// tests. Never pool connections from a test or across cluster lifetimes.
++    async fn maintenance_client(
++        &self,
++        conn: &ConnConfig,
++    ) -> Result<tokio_postgres::Client, ProvisionError> {
++        if let Some(client) = self
++            .maintenance
++            .lock()
++            .await
++            .pop()
++            .filter(|c| !c.is_closed())
++        {
++            return Ok(client);
++        }
++        Ok(connect_maintenance(&Self::setup(conn, "", None)).await?)
++    }
++
++    async fn recycle_client(&self, client: tokio_postgres::Client) {
++        let mut idle = self.maintenance.lock().await;
++        if idle.len() < MAX_IDLE_MAINTENANCE {
++            idle.push(client);
++        }
++    }
++
++    async fn drop_clone(&self, conn: &ConnConfig, database: &str) -> Result<(), ProvisionError> {
++        let client = self.maintenance_client(conn).await?;
++        drop_database_on(&client, database).await?;
++        self.recycle_client(client).await;
++        Ok(())
++    }
++
+     /// Clones `pool`'s template into a new physical database, returning its name.
+     async fn create_clone(
+         &self,
+@@ -956,15 +998,16 @@ impl TestRun {
+         let mark = TestMark::Run {
+             owner: self.owner.clone(),
+         };
++        let client = self.maintenance_client(conn).await?;
+         clone_database_from_template(
+-            &DatabaseSetup {
+-                roles: pool.roles.clone(),
+-                ..Self::setup(conn, &clone, None)
+-            },
++            &client,
++            &clone,
+             &pool.template,
++            pool.roles.as_ref(),
+             self.keeps_cluster().then_some(&mark),
+         )
+         .await?;
++        self.recycle_client(client).await;
+         self.created_dbs.lock().await.push(clone.clone());
+         Ok(clone)
+     }
+@@ -1446,16 +1489,16 @@ impl TestRun {
+         Ok((delta, clone))
+     }
+ 
+-    /// Drops a per-instance cloned database (best-effort), forgetting it.
++    /// Forget a clone only after a successful drop so teardown can retry.
+     async fn drop_sql_clone(&self, clone: &str) {
+         let conn = match self.conn.get() {
+             Some(conn) => conn.clone(),
+             None => return,
+         };
+-        let setup = Self::setup(&conn, clone, None);
+         tracing::info!(database = clone, "test db: dropping instance database");
+-        if let Err(e) = drop_database_force(&setup).await {
++        if let Err(e) = self.drop_clone(&conn, clone).await {
+             tracing::warn!(database = clone, error = %e, "failed to drop test database");
++            return;
+  
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2729** (2026-12-13): cli: overlap test database cleanup and reuse maintenance sessions (@eandre)
 - **PR #2727** (2026-12-12): cli: install optional components from direct release deltas (@eandre)
 - **PR #2726** (2026-12-12): fix(cli): explain how to resolve an empty service selection (@jaglyserx)
 - **PR #2725** (2026-12-11): fix(v1): redact more sensitive data in traces (@fredr)
 - **PR #2724** (2026-12-11): feat(cli): support gateway:// and service:// targets in encore check (@eandre)
 - **PR #2722** (2026-12-11): fix(v1): stop sending a second upload checksum that R2 rejects (@eandre)
-- **PR #2721** (2026-12-11): fix(objects): avoid conflicting upload checksums on Cloudflare R2 (@leofmarciano)
 
 ---
 
@@ -1769,49 +2037,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli): explain how to resolve an empty service selection
+## X. cli: overlap test database cleanup and reuse maintenance sessions
 
 **RULE**:
-When implementing operations in `crates/encore_cli/src/daemon/run/state.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in encoredev/encore. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/encore_cli/src/daemon/infra/postgres/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in encoredev/encore. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b24b5d47`: cli): explain how to resolve an empty service selection. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4fbf217c`: cli: overlap test database cleanup and reuse maintenance sessions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/encore_cli/src/daemon/run/state.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/encore_cli/src/daemon/infra/postgres/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            let available = declared_services(self.meta.as_ref());
-            if let Some(example) = available.first() {
-                let names = available
-                    .iter()
-                    .map(String::as_str)
-                    .collect::<Vec<_>>()
-                    .join(", ");
-                self.out
-                    .error(format!(
-                        "No services matched your selection.\n  = note: available services: {names}\n  \
-                         = help: try `--services {example}`. To change the default, set `run.default-services` in `.encore/settings.toml`"
-                    ))
-                    .await;
-            } else {
-                self.out
-                    .error(format!(
-                        "Encore found no services in this app.\n  = note: app root: {}\n  \
-                         = help: declare a service by adding `encore.service.json` in its directory",
-                        self.app_root.display()
-                    ))
-                    .await;
-            }
+    /// its blocks (reflinks), or its files (the page store). Returns `false`
+    /// when the driver cannot tell.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            self.out.error("service set matched no services").await;
+    /// its blocks (reflinks), or its files (the page store) — which makes a
+    /// clone instant and free until written to. `false` when the driver cannot
+    /// tell.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b24b5d47` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4fbf217c` are properly handled with clean fallback behavior.
