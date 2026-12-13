@@ -18748,3 +18748,4 @@ Every entry in this ledger must capture:
 | `learn-github-actix-actix-web` | `https://github.com/actix/actix-web` | `53ac7826` | Multi-dimensional audit evidence | 2026-12-13T20:32:16.345Z |
 | `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `e97a3e6b` | Multi-dimensional audit evidence | 2026-12-13T20:32:27.535Z |
 | `learn-huggingface-minimaxai-minimax-h3` | `https://huggingface.co/MiniMaxAI/MiniMax-H3` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-13T20:43:21.004Z |
+| `learn-huggingface-qwen-qwen3-8-flash-next` | `https://huggingface.co/Qwen/Qwen3.8-Flash-Next` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-13T20:56:08.004Z |

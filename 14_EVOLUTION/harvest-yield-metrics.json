@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T20:43:21.010Z",
-  "total_cycles_completed": 17638,
-  "total_learnings_persisted": 17638,
+  "last_updated": "2026-12-13T20:56:08.011Z",
+  "total_cycles_completed": 17639,
+  "total_learnings_persisted": 17639,
   "total_rules_promoted": 15031,
   "history": [
-    {
-      "timestamp": "2026-12-12T18:52:18.053Z",
-      "repository": "OpenMOSS-Team/MOSS-Image-SFT",
-      "learningId": "learn-huggingface-openmoss-team-moss-image-sft",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T18:52:20.707Z",
       "repository": "yyjeqhc/webcodex",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-13T20:43:21.010Z",
       "repository": "MiniMaxAI/MiniMax-H3",
       "learningId": "learn-huggingface-minimaxai-minimax-h3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T20:56:08.011Z",
+      "repository": "Qwen/Qwen3.8-Flash-Next",
+      "learningId": "learn-huggingface-qwen-qwen3-8-flash-next",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

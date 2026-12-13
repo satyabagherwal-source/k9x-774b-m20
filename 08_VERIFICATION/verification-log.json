@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-XRDC",
-    "timestamp": "2026-12-11T19:06:55.056Z",
-    "repository": "invertase/react-native-firebase",
-    "learningId": "learn-github-invertase-react-native-firebase",
-    "contentHash": "24667893c0604ff1d1fec3180d325699b2dd7ae3e3f4e70818c7cb3551917395",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-XWX7",
     "timestamp": "2026-12-11T19:07:02.251Z",
     "repository": "openziti/zrok",
@@ -7490,6 +7475,21 @@
     "repository": "MiniMaxAI/MiniMax-H3",
     "learningId": "learn-huggingface-minimaxai-minimax-h3",
     "contentHash": "84d55d95470cc15b0f546f5d88752566e6a097b228c8832f305dad42d0fca218",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-PWZI",
+    "timestamp": "2026-12-13T20:56:07.998Z",
+    "repository": "Qwen/Qwen3.8-Flash-Next",
+    "learningId": "learn-huggingface-qwen-qwen3-8-flash-next",
+    "contentHash": "9d9e35dea544dcca4cfe6ede2a3d4ad4b31d33614f37b6f4c6e51e377730ebb3",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

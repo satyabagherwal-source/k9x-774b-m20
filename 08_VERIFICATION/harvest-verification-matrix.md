@@ -18715,3 +18715,4 @@
 | `CYCLE-20261213-V8B7` | `2026-12-13T20:32:16.339Z` | `actix/actix-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13884` | Yes (`729e3597...`) |
 | `CYCLE-20261213-VGY0` | `2026-12-13T20:32:27.528Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13885` | Yes (`67c99cbb...`) |
 | `CYCLE-20261213-9H60` | `2026-12-13T20:43:21.000Z` | `MiniMaxAI/MiniMax-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md` | Yes (`84d55d95...`) |
+| `CYCLE-20261213-PWZI` | `2026-12-13T20:56:07.998Z` | `Qwen/Qwen3.8-Flash-Next` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-flash-next-learnings.md` | Yes (`9d9e35de...`) |
