@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T14:17:34.522Z",
+  "last_updated": "2026-12-13T14:36:00.596Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -650,14 +650,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora",
-      "content_hash": "c6f1c11a05e5b3684ad744cc5355fdfd0ac5ded8f928e8c09c3c49528da0e332",
-      "verified_at": "2026-12-11T19:18:47.291Z",
+      "content_hash": "2f3795fe4761e72aa25039af989016d82278b022595db21410d50d11b219bac5",
+      "verified_at": "2026-12-13T14:35:46.911Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T19:18:47.291Z"
+      "last_updated": "2026-12-13T14:35:46.911Z"
     },
     "unsloth/Qwen-Image-2.1-GGUF": {
       "repository": "unsloth/Qwen-Image-2.1-GGUF",
@@ -3756,14 +3756,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-giancarloerra-socraticode",
-      "content_hash": "7a3ffbe9deae78f311f04a99d500d7fec0bdd8a2cc102c7ac8393c90a211f17b",
-      "verified_at": "2026-12-07T10:34:32.745Z",
+      "content_hash": "4ebfb48a8778f251bd4e0e2f4ad75cb5beac5fb76488778a183fc3354dc02cfa",
+      "verified_at": "2026-12-13T14:36:00.595Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T10:34:32.745Z"
+      "last_updated": "2026-12-13T14:36:00.595Z"
     },
     "jaredpalmer/formik": {
       "repository": "jaredpalmer/formik",

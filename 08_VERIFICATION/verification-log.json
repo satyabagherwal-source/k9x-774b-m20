@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-VHGS",
-    "timestamp": "2026-12-11T15:49:11.596Z",
-    "repository": "nvidia/Nemotron-3-Diarization",
-    "learningId": "learn-huggingface-nvidia-nemotron-3-diarization",
-    "contentHash": "8d249d08735bcc2a4fa7550b48b5e86d91953d617ff926359d061001f9612459",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-VPL4",
-    "timestamp": "2026-12-11T15:49:22.120Z",
-    "repository": "zulip/zulip",
-    "learningId": "learn-github-zulip-zulip",
-    "contentHash": "5384a4bd467d527385d998c9ec40ffd60a8721788c9862cc971e291ed13730b5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-VPUC",
     "timestamp": "2026-12-11T15:49:22.452Z",
     "repository": "goharbor/harbor",
@@ -7490,6 +7460,36 @@
     "repository": "Ontos-AI/knowhere",
     "learningId": "learn-github-ontos-ai-knowhere",
     "contentHash": "541b9bdbd6d35522f350ebfb8a29920ccca0cf3ca42ee3c31c47937510095a29",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-4S3U",
+    "timestamp": "2026-12-13T14:35:46.890Z",
+    "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
+    "learningId": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora",
+    "contentHash": "2f3795fe4761e72aa25039af989016d82278b022595db21410d50d11b219bac5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-52O0",
+    "timestamp": "2026-12-13T14:36:00.576Z",
+    "repository": "giancarloerra/SocratiCode",
+    "learningId": "learn-github-giancarloerra-socraticode",
+    "contentHash": "4ebfb48a8778f251bd4e0e2f4ad75cb5beac5fb76488778a183fc3354dc02cfa",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

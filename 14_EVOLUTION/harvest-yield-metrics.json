@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T14:17:34.519Z",
-  "total_cycles_completed": 17590,
-  "total_learnings_persisted": 17590,
-  "total_rules_promoted": 15013,
+  "last_updated": "2026-12-13T14:36:00.591Z",
+  "total_cycles_completed": 17592,
+  "total_learnings_persisted": 17592,
+  "total_rules_promoted": 15014,
   "history": [
-    {
-      "timestamp": "2026-12-12T15:17:30.349Z",
-      "repository": "freenet/freenet-core",
-      "learningId": "learn-github-freenet-freenet-core",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T15:17:32.631Z",
-      "repository": "weaviate/weaviate",
-      "learningId": "learn-github-weaviate-weaviate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T15:31:48.381Z",
       "repository": "openbmb/MiniCPM-V-4.7-35B-A3B",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-13T14:17:34.519Z",
       "repository": "Ontos-AI/knowhere",
       "learningId": "learn-github-ontos-ai-knowhere",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T14:35:46.907Z",
+      "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
+      "learningId": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T14:36:00.591Z",
+      "repository": "giancarloerra/SocratiCode",
+      "learningId": "learn-github-giancarloerra-socraticode",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

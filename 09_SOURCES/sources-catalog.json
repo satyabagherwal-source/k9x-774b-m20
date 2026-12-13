@@ -525,8 +525,8 @@
     "sourceUrl": "https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA",
     "sourceVersion": "hf-akatz-ai-minimax-h3-character-swap-lora",
     "license": "Open-Source",
-    "contentHash": "c6f1c11a05e5b3684ad744cc5355fdfd0ac5ded8f928e8c09c3c49528da0e332",
-    "lastHarvestedAt": "2026-12-11T19:18:47.283Z",
+    "contentHash": "2f3795fe4761e72aa25039af989016d82278b022595db21410d50d11b219bac5",
+    "lastHarvestedAt": "2026-12-13T14:35:46.899Z",
     "learningId": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora"
   },
   "hf-unsloth-qwen-image-2.1-gguf": {
@@ -2413,10 +2413,10 @@
     "repository": "giancarloerra/SocratiCode",
     "platform": "github",
     "sourceUrl": "https://github.com/giancarloerra/SocratiCode",
-    "sourceVersion": "09797716",
+    "sourceVersion": "5bca5be7",
     "license": "AGPL-3.0",
-    "contentHash": "7a3ffbe9deae78f311f04a99d500d7fec0bdd8a2cc102c7ac8393c90a211f17b",
-    "lastHarvestedAt": "2026-12-07T10:34:32.736Z",
+    "contentHash": "4ebfb48a8778f251bd4e0e2f4ad75cb5beac5fb76488778a183fc3354dc02cfa",
+    "lastHarvestedAt": "2026-12-13T14:36:00.583Z",
     "learningId": "learn-github-giancarloerra-socraticode"
   },
   "jaredpalmer-formik": {
