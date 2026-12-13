@@ -18610,3 +18610,6 @@
 | `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T09:14:28.762Z` | `hf-meta-llama-llama-3.1-8b-instruct` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-17DA36BA` [Domain H] | Yes (`e61d11c9...`) |
 | `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T09:15:01.651Z` | `hf-meta-llama-llama-3.1-8b-instruct` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-39CF9C01` [Domain F] | Yes (`a8b01781...`) |
 | `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T09:15:42.802Z` | `nervjs-taro` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-BB41F704` [Domain H] | Yes (`66877d4d...`) |
+| `CYCLE-20261213-CFQF` | `2026-12-13T09:33:48.327Z` | `XingChen-AGI/TeleOCR` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13831, Rule 13833, Rule 13835` | Yes (`a9e7beef...`) |
+| `CYCLE-20261213-CGDI` | `2026-12-13T09:33:49.158Z` | `sharkdp/fd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13832, Rule 13834, Rule 13836` | Yes (`28ee9706...`) |
+| `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T09:34:35.750Z` | `hf-xingchen-agi-teleocr` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-86D10784` [Domain I] | Yes (`20128e73...`) |

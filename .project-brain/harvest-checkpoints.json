@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T09:13:56.625Z",
+  "last_updated": "2026-12-13T09:33:49.177Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -350,14 +350,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xingchen-agi-teleocr",
-      "content_hash": "e4cdb66ba9b3bf872c4468410164b22f792bffb932fb652560390cd51f32c2d6",
-      "verified_at": "2026-12-11T15:14:07.836Z",
+      "content_hash": "a9e7beefdf6a997a62c95ff905cf8accf2e8075ca403650e0ebe39619eadc4fb",
+      "verified_at": "2026-12-13T09:33:48.344Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T15:14:07.836Z"
+      "last_updated": "2026-12-13T09:33:48.344Z"
     },
     "Qwen/Qwen-Image-2.1": {
       "repository": "Qwen/Qwen-Image-2.1",
@@ -3951,14 +3951,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sharkdp-fd",
-      "content_hash": "ea0bcf8c48377cd45fc4404a96a20e793260a542715b05fbf49fc21f03766986",
-      "verified_at": "2026-12-11T03:00:21.205Z",
+      "content_hash": "28ee9706c2c7bc88b36be0cf7d158b172bf0dfa4df2b07382755a7bb2b9b0d93",
+      "verified_at": "2026-12-13T09:33:49.176Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T03:00:21.205Z"
+      "last_updated": "2026-12-13T09:33:49.176Z"
     },
     "maotoumao/MusicFree": {
       "repository": "maotoumao/MusicFree",

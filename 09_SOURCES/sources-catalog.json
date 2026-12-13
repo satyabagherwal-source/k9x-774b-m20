@@ -305,8 +305,8 @@
     "sourceUrl": "https://huggingface.co/XingChen-AGI/TeleOCR",
     "sourceVersion": "hf-xingchen-agi-teleocr",
     "license": "Open-Source",
-    "contentHash": "e4cdb66ba9b3bf872c4468410164b22f792bffb932fb652560390cd51f32c2d6",
-    "lastHarvestedAt": "2026-12-11T15:14:07.828Z",
+    "contentHash": "a9e7beefdf6a997a62c95ff905cf8accf2e8075ca403650e0ebe39619eadc4fb",
+    "lastHarvestedAt": "2026-12-13T09:33:48.333Z",
     "learningId": "learn-huggingface-xingchen-agi-teleocr"
   },
   "hf-qwen-qwen-image-2.1": {
@@ -2543,10 +2543,10 @@
     "repository": "sharkdp/fd",
     "platform": "github",
     "sourceUrl": "https://github.com/sharkdp/fd",
-    "sourceVersion": "5c8c8050",
+    "sourceVersion": "d5e53849",
     "license": "Apache-2.0",
-    "contentHash": "ea0bcf8c48377cd45fc4404a96a20e793260a542715b05fbf49fc21f03766986",
-    "lastHarvestedAt": "2026-12-11T03:00:21.196Z",
+    "contentHash": "28ee9706c2c7bc88b36be0cf7d158b172bf0dfa4df2b07382755a7bb2b9b0d93",
+    "lastHarvestedAt": "2026-12-13T09:33:49.164Z",
     "learningId": "learn-github-sharkdp-fd"
   },
   "maotoumao-musicfree": {

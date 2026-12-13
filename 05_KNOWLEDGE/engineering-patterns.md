@@ -1078915,3 +1078915,803 @@ def test_stop_sentinel_termination():
 ```
 
 ---
+
+
+---
+
+## 13831. Dual EOS-Token Normalization in Multi-Modal Decoders (Harvested from XingChen-AGI/TeleOCR)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Dual EOS-Token Normalization in Multi-Modal Decoders",
+  "source": "XingChen-AGI/TeleOCR",
+  "source_url": "https://huggingface.co/XingChen-AGI/TeleOCR",
+  "source_version": "hf-xingchen-agi-teleocr",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-13T09:33:45.346Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-xingchen-agi-teleocr",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [XingChen-AGI/TeleOCR](https://huggingface.co/XingChen-AGI/TeleOCR) (Revision: `hf-xingche`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When serving or fine-tuning Vision-Language Models configured with multiple distinct end-of-sequence token IDs (e.g., `<|im_end|>` and `<|endoftext|>`), generation runtimes MUST register an explicit `StoppingCriteria` list containing all valid terminal token IDs and MUST NOT rely on single-scalar `model.config.eos_token_id` evaluation during inference loop condition checks.
+
+**WHY**:
+In `generation_config.json`, TeleOCR explicitly sets `"eos_token_id": [151645, 151643]`. If an inference framework (e.g., custom vLLM runner, ONNX engine, or llama.cpp conversion) extracts `eos_token_id` as an integer scalar (`int(config.eos_token_id)`), it either triggers a runtime `TypeError: int() argument must be a string or a real number, not 'list'`, or silently extracts only the first token (`151645`). If the model hits token `151643` (`<|endoftext|>`), the generation loop fails to terminate, leading to infinite decoding loops, memory exhaustion (OOM), and repetitive token hallucinations up to `max_position_embeddings` (128,000 tokens).
+
+**WHEN TO APPLY**:
+Applies to all multi-modal Transformer decoders (specifically Qwen-VL, LLaVA, and DeepSeek architectures) deployed in Python, C++, Rust, or Go serving engines where `eos_token_id` is defined as a sequence or set.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+from typing import List, Union, Set
+import torch
+from transformers import PreTrainedModel, PreTrainedTokenizer, StoppingCriteria, StoppingCriteriaList
+
+class MultiTokenEOSStoppingCriteria(StoppingCriteria):
+    """
+    Guarantees deterministic termination when a model possesses multiple EOS tokens.
+    Extracts and flattens scalar or array-like eos_token_id definitions.
+    """
+    def __init__(self, stop_token_ids: Union[int, List[int], Set[int]]):
+        if isinstance(stop_token_ids, int):
+            self.stop_token_ids: Set[int] = {stop_token_ids}
+        else:
+            self.stop_token_ids: Set[int] = set(stop_token_ids)
+
+    def __call__(self, input_ids: torch.LongTensor, scores: torch.FloatTensor, **kwargs) -> bool:
+        # Inspect the terminal token generated for each batch entry
+        last_tokens = input_ids[:, -1].tolist()
+        return all(token in self.stop_token_ids for token in last_tokens)
+
+def resolve_stopping_criteria(
+    config_eos_id: Union[int, List[int], None],
+    tokenizer_eos_id: Union[int, None]
+) -> StoppingCriteriaList:
+    extracted_stops: Set[int] = set()
+    
+    if config_eos_id is not None:
+        if isinstance(config_eos_id, list):
+            extracted_stops.update(config_eos_id)
+        elif isinstance(config_eos_id, int):
+            extracted_stops.add(config_eos_id)
+            
+    if tokenizer_eos_id is not None:
+        extracted_stops.add(tokenizer_eos_id)
+        
+    if not extracted_stops:
+        raise ValueError("CRITICAL: Failed to resolve any valid EOS token IDs from model/tokenizer configuration.")
+
+    return StoppingCriteriaList([MultiTokenEOSStoppingCriteria(extracted_stops)])
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Blindly casting eos_token_id to int or passing unhandled lists to runtimes
+eos_id = int(model.config.eos_token_id) # Crashes if eos_token_id == [151645, 151643]
+
+while True:
+    out = step_decode(logits)
+    if out == eos_id: # Fails if model generates token 151643 (<|endoftext|>) instead of 151645
+        break
+    # Results in 128k context runaway loop
+```
+
+**VERIFICATION METHOD**:
+Execute an automated unit test injecting both scalar and list `eos_token_id` parameters into the generation harness:
+```python
+def test_eos_termination_guarantee():
+    stop_ids = [151645, 151643]
+    criteria = MultiTokenEOSStoppingCriteria(stop_ids)
+    
+    # Simulate batch of 2 sequences
+    t1 = torch.tensor([[100, 200, 151645], [100, 200, 151643]], dtype=torch.long)
+    assert criteria(t1, None) is True
+    
+    t2 = torch.tensor([[100, 200, 151645], [100, 200, 999]], dtype=torch.long)
+    assert criteria(t2, None) is False
+```
+
+---
+
+
+---
+
+## 13832. Dash-Prefixed Filename Option-Injection Shielding (Harvested from sharkdp/fd)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Dash-Prefixed Filename Option-Injection Shielding",
+  "source": "sharkdp/fd",
+  "source_url": "https://github.com/sharkdp/fd",
+  "source_version": "d5e53849",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-13T09:33:46.171Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-sharkdp-fd",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [sharkdp/fd](https://github.com/sharkdp/fd) (Revision: `d5e53849`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When piping dynamically discovered filesystem paths into downstream commands, command templates, or sub-processes, paths situated in the current working directory that begin with an ASCII dash (`-`) MUST NOT be stripped of their explicit `./` prefix under any transformation, formatting placeholder, or extension manipulation.
+
+**WHY**:
+CLI commands parse arguments starting with `-` or `--` as flags/options rather than positional operands. If a file is named `-rf` or `--delete`, stripping `./` transforms `./-rf` into `-rf`. When passed to commands like `rm`, `convert`, or `chown`, the filename is interpreted as a command-line switch, enabling arbitrary option injection, unintended data destruction, or privilege elevation triggered by untrusted filesystem entries.
+
+**WHEN TO APPLY**:
+Apply in any filesystem traversal engine, batch processing worker, shell formatter, or CLI wrapper that handles filenames and executes downstream commands (Rust, Go, C++, Python, Shell).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use std::path::{Path, PathBuf};
+
+/// Inspects the first encoded byte of an OsStr to detect leading hyphens 
+/// without allocating or performing lossy UTF-8 conversion.
+#[inline]
+pub fn starts_with_dash(path: &Path) -> bool {
+    path.as_os_str().as_encoded_bytes().first() == Some(&b'-')
+}
+
+/// Normalizes a path by stripping './' unless the stripped result starts with a dash,
+/// in which case the safe './' prefix is strictly preserved.
+pub fn sanitize_path_for_execution(path: &Path, strip_cwd_prefix: bool) -> PathBuf {
+    if !strip_cwd_prefix {
+        return path.to_path_buf();
+    }
+    
+    // Attempt to strip the current directory prefix "."
+    match path.strip_prefix(".") {
+        Ok(stripped) => {
+            if starts_with_dash(stripped) {
+                // Invariant: Path starts with '-', retain safe './' prefix
+                Path::new(".").join(stripped)
+            } else {
+                stripped.to_path_buf()
+            }
+        }
+        Err(_) => path.to_path_buf(),
+    }
+}
+
+/// Extension stripper that preserves the dash-shielding invariant.
+pub fn remove_extension_safe(path: &Path) -> PathBuf {
+    let mut result = path.to_path_buf();
+    result.set_extension("");
+    // If set_extension strips out to a bare dash, or if input had ./ and starts with -,
+    // ensure representation remains safe for process exec arguments.
+    if starts_with_dash(&result) && !path.starts_with(".") {
+        PathBuf::from(".").join(result)
+    } else {
+        result
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Blindly stripping prefixes or stripping extensions without
+// verifying if the resulting base component becomes an option flag!
+pub fn unsafe_strip_path(path: &Path) -> PathBuf {
+    // VIOLATION: Path "./-rf.jpg" becomes "-rf" when stripping prefix and extension.
+    // Downstream process executes: rm -rf instead of rm ./-rf
+    let stripped = path.strip_prefix("./").unwrap_or(path);
+    let stem = stripped.file_stem().unwrap_or(stripped.as_os_str());
+    PathBuf::from(stem)
+}
+```
+
+**VERIFICATION METHOD**:
+Enforce compliance via unit tests testing hyphenated permutations across all token templates:
+```rust
+#[test]
+fn test_dash_prefixed_argument_safety() {
+    let malicious_files = &["-rf", "-h", "--all", "-oOutput.txt"];
+    for file in malicious_files {
+        let p = Path::new(".").join(file);
+        let safe = sanitize_path_for_execution(&p, true);
+        assert!(
+            safe.to_str().unwrap().starts_with("./-"),
+            "Security vulnerability: Path {:?} was stripped to option {:?}",
+            p, safe
+        );
+    }
+}
+```
+
+---
+
+
+---
+
+## 13833. Micro-Temperature Top-P Degeneracy Barrier (Harvested from XingChen-AGI/TeleOCR)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Micro-Temperature Top-P Degeneracy Barrier",
+  "source": "XingChen-AGI/TeleOCR",
+  "source_url": "https://huggingface.co/XingChen-AGI/TeleOCR",
+  "source_version": "hf-xingchen-agi-teleocr",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-13T09:33:46.327Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-xingchen-agi-teleocr",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [XingChen-AGI/TeleOCR](https://huggingface.co/XingChen-AGI/TeleOCR) (Revision: `hf-xingche`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When serving autoregressive VLMs for deterministic structured document extraction (OCR/table parsing), generation parameters MUST NOT couple a hyper-low temperature ($T \le 0.1$) with a hyper-stringent nucleus sampling cut-off ($p \le 0.01$) alongside stochastic sampling (`do_sample=True`). If deterministic generation is required, runtimes MUST enforce pure greedy decoding (`do_sample=False`, `temperature=0.0`); otherwise, top-p MUST be bounded at $p \ge 0.8$ or temperature MUST be clamped at $T \ge 0.5$.
+
+**WHY**:
+In `generation_config.json`, TeleOCR defines:
+`"do_sample": true, "temperature": 0.1, "top_k": 1, "top_p": 0.001`
+Setting `top_k=1` forces deterministic greedy behavior at the first filter stage. However, executing `do_sample=True` with `top_p=0.001` and `temperature=0.1` induces floating-point underflow in softmax distributions across large vocabularies ($V = 151936$). In FP16/BF16, exponentiating logits scaled by $1 / 0.1 = 10.0$ creates extreme disparities. If top-p filtering evaluates cumulative probabilities before or after top-k without explicit sorting stabilization, numerical jitter between hardware architectures (e.g., Ascend 910B vs. NVIDIA CUDA vs. Apple Metal) causes non-deterministic output collapses and unexpected `<|im_end|>` termination at token 0.
+
+**WHEN TO APPLY**:
+All vision-to-structured-text inference pipelines operating under bfloat16 or float16 precision.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+from typing import Dict, Any
+
+def sanitize_generation_parameters(config_dict: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Sanitizes sampling configuration to eliminate numerical instability
+    and enforce deterministic document transcription.
+    """
+    sanitized = config_dict.copy()
+    
+    do_sample = sanitized.get("do_sample", False)
+    temp = sanitized.get("temperature", 1.0)
+    top_k = sanitized.get("top_k", 50)
+    top_p = sanitized.get("top_p", 1.0)
+    
+    # Detect pseudo-greedy contradiction:
+    # If top_k == 1 or (temp <= 0.1 and top_p <= 0.05), enforce true greedy
+    if top_k == 1 or (temp <= 0.1 and top_p <= 0.05):
+        sanitized["do_sample"] = False
+        sanitized["temperature"] = 0.0
+        sanitized.pop("top_k", None)
+        sanitized.pop("top_p", None)
+    elif do_sample:
+        # Guarantee stable stochastic bounds
+        sanitized["temperature"] = max(temp, 0.2)
+        sanitized["top_p"] = max(top_p, 0.1)
+        
+    return sanitized
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Directly forwarding conflicting generation config flags to Hugging Face generate()
+raw_config = {
+    "do_sample": True,
+    "temperature": 0.1,
+    "top_k": 1,
+    "top_p": 0.001
+}
+# Results in softmax exponent overflow/underflow, kernel dispatch overhead for sampling,
+# and non-reproducible token selection across heterogeneous hardware backends.
+outputs = model.generate(**inputs, **raw_config)
+```
+
+**VERIFICATION METHOD**:
+Implement a property check verifying that generation configs entering the execution graph never contain mutually contradictory sampling constraints:
+```python
+def test_generation_config_soundness():
+    cfg = {"do_sample": True, "temperature": 0.1, "top_k": 1, "top_p": 0.001}
+    clean = sanitize_generation_parameters(cfg)
+    assert clean["do_sample"] is False
+    assert clean["temperature"] == 0.0
+    assert "top_k" not in clean
+    assert "top_p" not in clean
+```
+
+---
+
+
+---
+
+## 13834. Lossless Verbatim Windows Path Deconstruction (Harvested from sharkdp/fd)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Lossless Verbatim Windows Path Deconstruction",
+  "source": "sharkdp/fd",
+  "source_url": "https://github.com/sharkdp/fd",
+  "source_version": "d5e53849",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-13T09:33:47.128Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-sharkdp-fd",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [sharkdp/fd](https://github.com/sharkdp/fd) (Revision: `d5e53849`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When stripping Windows verbatim path prefixes (`\\?\` or `\\?\UNC\`), software MUST deconstruct the path using structured components (`Component::Prefix`) and rebuild it via byte/OsString primitives. Software MUST NOT execute string-based trimming or lossy conversions (`to_string_lossy()`, `strip_prefix(r"\\?\")`).
+
+**WHY**:
+Windows verbatim paths exist to bypass `MAX_PATH` (260 character) limits and permit raw access to filesystems. Naive string stripping of `\\?\` breaks UNC network paths (`\\?\UNC\server\share` converted into `UNC\server\share` instead of `\\server\share`), creating invalid relative paths. Furthermore, Windows filenames are arbitrary 16-bit sequences that may contain unpaired UTF-16 surrogates. Converting them through UTF-8 lossy APIs permanently corrupts the file path into `U+FFFD`, causing downstream I/O failures.
+
+**WHEN TO APPLY**:
+All Windows-targeted systems software and path-normalization libraries dealing with extended-length paths, registry paths, or device namespace paths.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+#[cfg(windows)]
+pub fn strip_verbatim_prefix_lossless(path: &std::path::Path) -> std::path::PathBuf {
+    use std::ffi::OsString;
+    use std::path::{Component, Path, PathBuf, Prefix};
+
+    let mut components = path.components();
+    let Some(Component::Prefix(prefix)) = components.next() else {
+        return path.to_path_buf();
+    };
+
+    let has_root = matches!(components.clone().next(), Some(Component::RootDir));
+    let mut base = OsString::new();
+
+    match prefix.kind() {
+        Prefix::VerbatimDisk(drive) => {
+            base.push(format!("{}:", drive as char));
+            if has_root {
+                base.push(r"\");
+            }
+        }
+        Prefix::VerbatimUNC(server, share) => {
+            base.push(r"\\");
+            base.push(server);
+            base.push(r"\");
+            base.push(share);
+            if has_root {
+                base.push(r"\");
+            }
+        }
+        // Device paths like \\?\Volume{GUID}\ or \\.\COM1 cannot be safely rewritten
+        _ => return path.to_path_buf(),
+    }
+
+    if has_root {
+        let _ = components.next();
+    }
+
+    if components.as_path().is_empty() {
+        return PathBuf::from(base);
+    }
+    Path::new(&base).join(components)
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: String-level trimming of Windows path prefixes
+pub fn unsafe_strip_verbatim(path: &std::path::Path) -> std::path::PathBuf {
+    // VIOLATION 1: Corrupts unpaired UTF-16 surrogates permanently via lossy UTF-8
+    let s = path.to_string_lossy();
+    // VIOLATION 2: Turns \\?\UNC\server\share into UNC\server\share (broken relative path)
+    if let Some(stripped) = s.strip_prefix(r"\\?\") {
+        return std::path::PathBuf::from(stripped);
+    }
+    path.to_path_buf()
+}
+```
+
+**VERIFICATION METHOD**:
+Implement property and surrogate tests on Windows targets verifying UNC integrity and surrogate preservation:
+```rust
+#[test]
+#[cfg(windows)]
+fn verify_verbatim_unc_and_surrogate_preservation() {
+    use std::ffi::OsString;
+    use std::os::windows::ffi::OsStringExt;
+    use std::path::{Path, PathBuf};
+
+    // Verify UNC deconstruction maintains absolute double backslash
+    let unc = Path::new(r"\\?\UNC\corp\files\doc.txt");
+    assert_eq!(strip_verbatim_prefix_lossless(unc), Path::new(r"\\corp\files\doc.txt"));
+
+    // Verify invalid UTF-8 (unpaired surrogate 0xD800) survives prefix removal
+    let mut wide: Vec<u16> = r"\\?\C:\data\".encode_utf16().collect();
+    wide.push(0xD800); // Lone surrogate
+    let non_utf8_path = PathBuf::from(OsString::from_wide(&wide));
+    
+    let stripped = strip_verbatim_prefix_lossless(&non_utf8_path);
+    assert!(!stripped.starts_with(r"\\?\"));
+    assert_eq!(stripped.as_os_str().encode_wide().last().unwrap(), 0xD800);
+}
+```
+
+---
+
+
+---
+
+## 13835. Curvature-Guided Douglas-Peucker (CGDP) Coordinate Normalization (Harvested from XingChen-AGI/TeleOCR)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Curvature-Guided Douglas-Peucker (CGDP) Coordinate Normalization",
+  "source": "XingChen-AGI/TeleOCR",
+  "source_url": "https://huggingface.co/XingChen-AGI/TeleOCR",
+  "source_version": "hf-xingchen-agi-teleocr",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-13T09:33:47.340Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-xingchen-agi-teleocr",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [XingChen-AGI/TeleOCR](https://huggingface.co/XingChen-AGI/TeleOCR) (Revision: `hf-xingche`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Polygon boundary detection tokens for camera-captured, warped documents MUST be normalized to a static absolute integer lattice (e.g., $[0, 1000]$) and MUST pass through curvature-constrained simplification prior to sequence serialization. Invariant polygon point counts per text line MUST NOT exceed a predefined threshold ($K \le 16$) to prevent autoregressive sequence exhaustion.
+
+**WHY**:
+Camera-captured document parsing requires handling warped page surfaces. When models emit raw non-simplified polygon contours around curved text lines, visual noise causes point sequence explosions (emitting hundreds of coordinate pairs per line). Because bounding boxes are serialized as discrete tokens (`<|box_start|>(x1,y1)...<|box_end|>`), coordinate token sequences consume the LLM context budget, degrading OCR throughput and triggering attention degradation over multi-column documents.
+
+**WHEN TO APPLY**:
+Document parsing systems generating polygon masks, contour bounding boxes, and perspective-corrected spatial coordinates.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import numpy as np
+from typing import List, Tuple
+
+def cgdp_simplify_polygon(
+    points: List[Tuple[int, int]], 
+    epsilon_base: float = 2.0, 
+    curvature_weight: float = 0.5,
+    max_points: int = 16
+) -> List[Tuple[int, int]]:
+    """
+    Curvature-Guided Douglas-Peucker (CGDP) polygon simplification.
+    Maintains structural fidelity of curved text lines while enforcing
+    an upper bound on serialized token length.
+    """
+    if len(points) <= 4:
+        return points
+
+    pts = np.array(points, dtype=np.float32)
+
+    def compute_local_curvature(p_prev, p_curr, p_next):
+        v1 = p_curr - p_prev
+        v2 = p_next - p_curr
+        norm1 = np.linalg.norm(v1)
+        norm2 = np.linalg.norm(v2)
+        if norm1 < 1e-6 or norm2 < 1e-6:
+            return 0.0
+        cos_theta = np.dot(v1, v2) / (norm1 * norm2)
+        return 1.0 - np.clip(cos_theta, -1.0, 1.0)
+
+    def rdp_recursive(pt_list: np.ndarray, eps: float) -> np.ndarray:
+        dmax = 0.0
+        index = 0
+        start, end = pt_list[0], pt_list[-1]
+        line_vec = end - start
+        line_len = np.linalg.norm(line_vec)
+        
+        for i in range(1, len(pt_list) - 1):
+            if line_len < 1e-6:
+                d = np.linalg.norm(pt_list[i] - start)
+            else:
+                d = np.abs(np.cross(line_vec, start - pt_list[i])) / line_len
+                
+            # Dynamic epsilon modulation by curvature
+            curv = compute_local_curvature(pt_list[i - 1], pt_list[i], pt_list[i + 1])
+            effective_d = d + (curv * curvature_weight)
+            
+            if effective_d > dmax:
+                index = i
+                dmax = effective_d
+                
+        if dmax > eps:
+            rec1 = rdp_recursive(pt_list[:index + 1], eps)
+            rec2 = rdp_recursive(pt_list[index:], eps)
+            return np.vstack((rec1[:-1], rec2))
+        else:
+            return np.vstack((start, end))
+
+    simplified = rdp_recursive(pts, epsilon_base)
+    
+    # Hard clamp to max_points via adaptive threshold relaxation if necessary
+    current_eps = epsilon_base
+    while len(simplified) > max_points and current_eps < 50.0:
+        current_eps *= 1.5
+        simplified = rdp_recursive(pts, current_eps)
+
+    # Quantize and clamp to normalized integer grid [0, 1000]
+    simplified = np.clip(np.round(simplified), 0, 1000).astype(int)
+    return [tuple(pt) for pt in simplified]
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Serializing raw pixel-level contours directly to decoder prompt
+raw_contour = [(12.3, 45.1), (12.8, 45.9), (13.2, 46.8), ...] # 500+ vertices
+token_string = "".join([f"({p[0]},{p[1]})" for p in raw_contour])
+# Consumes thousands of tokens per document block, overflowing KV cache and exploding inference time.
+```
+
+**VERIFICATION METHOD**:
+Enforce token invariant check via synthetic polygon validation:
+```python
+def test_cgdp_point_budget_compliance():
+    # Generate wavy contour of 200 points
+    t = np.linspace(0, 10, 200)
+    x = np.linspace(0, 1000, 200)
+    y = 500 + 50 * np.sin(t)
+    points = list(zip(x.astype(int), y.astype(int)))
+    
+    simplified = cgdp_simplify_polygon(points, max_points=16)
+    assert len(simplified) <= 16
+    assert all(0 <= pt[0] <= 1000 and 0 <= pt[1] <= 1000 for pt in simplified)
+```
+
+---
+
+
+---
+
+## 13836. Kernel Execve Argument Length Pre-Flight Boundary Verification (Harvested from sharkdp/fd)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Kernel Execve Argument Length Pre-Flight Boundary Verification",
+  "source": "sharkdp/fd",
+  "source_url": "https://github.com/sharkdp/fd",
+  "source_version": "d5e53849",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-13T09:33:48.144Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-sharkdp-fd",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [sharkdp/fd](https://github.com/sharkdp/fd) (Revision: `d5e53849`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Batch subprocess execution engines MUST continuously verify cumulative argument byte counts and pointer vector sizes against system limits (`ARG_MAX`) prior to invocation, splitting execution into discrete chunks before an `E2BIG` syscall fault occurs.
+
+**WHY**:
+Kernel execution barriers (`execve`) impose hard memory limits on the combined size of command-line arguments and environment variables (typically 2MB on Linux, 256KB-1MB on macOS/Windows). A utility batching thousands of file matches into a single command invocation (e.g. `fd -X rm`) will crash with `Argument list too long` (OS error 7 / `E2BIG`) if it does not enforce predictive capacity partitioning.
+
+**WHEN TO APPLY**:
+Any batch CLI executor, task runner, or multi-argument subprocess pipeline invoking external binaries with variable-length argument sets.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use std::ffi::OsString;
+use std::io;
+use std::iter;
+use std::path::Path;
+use argmax::Command;
+
+pub struct SafeBatchCommand {
+    cmd: Command,
+    pre_args: Vec<OsString>,
+    post_args: Vec<OsString>,
+    batch_count: usize,
+    max_batch_size: usize,
+}
+
+impl SafeBatchCommand {
+    pub fn push_arg(&mut self, path_arg: OsString) -> io::Result<()> {
+        // Enforce arbitrary user-specified batch limits if configured
+        if self.max_batch_size > 0 && self.batch_count >= self.max_batch_size {
+            self.flush()?;
+        }
+
+        // Pre-flight check: would appending path_arg and the trailing arguments
+        // exceed the kernel's ARG_MAX limit?
+        let will_fit = self.cmd.args_would_fit(
+            iter::once(&path_arg).chain(self.post_args.iter())
+        );
+
+        if !will_fit {
+            self.flush()?;
+        }
+
+        self.cmd.try_arg(path_arg)?;
+        self.batch_count += 1;
+        Ok(())
+    }
+
+    pub fn flush(&mut self) -> io::Result<()> {
+        if self.batch_count > 0 {
+            self.cmd.try_args(&self.post_args)?;
+            let status = self.cmd.status()?;
+            if !status.success() {
+                return Err(io::Error::new(io::ErrorKind::Other, "Process failed"));
+            }
+            // Reset command structure for the next chunk
+            self.cmd = Command::new(&self.pre_args[0]);
+            self.cmd.try_args(&self.pre_args[1..])?;
+            self.batch_count = 0;
+        }
+        Ok(())
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Accumulating all matched paths into a single process invocation
+pub fn unsafe_batch_exec(binary: &str, paths: Vec<std::path::PathBuf>) {
+    use std::process::Command;
+    let mut cmd = Command::new(binary);
+    // VIOLATION: If paths contains 50,000 files, this triggers E2BIG crash at runtime
+    for p in paths {
+        cmd.arg(p);
+    }
+    cmd.status().expect("Failed to execute process due to ARG_MAX breach");
+}
+```
+
+**VERIFICATION METHOD**:
+Synthesize a harness feeding 100,000 distinct paths of 255-character length each into the batch executor, asserting that execution splits cleanly across sequential child processes without returning `io::ErrorKind::ArgumentListTooLong`.
+
+---

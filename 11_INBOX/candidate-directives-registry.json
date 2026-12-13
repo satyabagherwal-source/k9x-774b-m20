@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T09:15:02.426Z",
+  "last_updated": "2026-12-13T09:34:42.722Z",
   "directives": [
     {
       "id": "CD-001",
@@ -135050,11 +135050,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-VT6Z",
+      "id": "CD-DLOZ",
       "directive_title": "requirements: Replace orjson with meteorjson.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-VT6Z-requirements-replace-orjson-with-meteorjson.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-DLOZ-requirements-replace-orjson-with-meteorjson.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-13",
@@ -142699,6 +142699,88 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-13",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-CL5O",
+      "directive_title": "Dash-Prefixed Filename Option-Injection Shielding",
+      "source_repo": "sharkdp-fd-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CL5O-dash-prefixed-filename-option-injection-shielding.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-CL5P",
+      "directive_title": "Lossless Verbatim Windows Path Deconstruction",
+      "source_repo": "sharkdp-fd-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CL5P-lossless-verbatim-windows-path-deconstruction.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-CL5Q",
+      "directive_title": "Kernel Execve Argument Length Pre-Flight Boundary Verification",
+      "source_repo": "sharkdp-fd-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CL5Q-kernel-execve-argument-length-pre-flight-boundary-verification.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-6E88D5",
+      "directive_title": "Option Injection via Exec Placeholder Without Extension (BUG-FD-2236)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sharkdp-fd",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6E88D5-option-injection-via-exec-placeholder-wi.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-REV-5E4DE0",
+      "directive_title": "CLI Flag Visibility Discrepancy Between `-h` and `--help` (BUG-FD-2215)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sharkdp-fd",
+      "domain_letter": "A",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5E4DE0-cli-flag-visibility-discrepancy-between-.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-DGRN",
+      "directive_title": "Dual EOS-Token Normalization in Multi-Modal Decoders",
+      "source_repo": "hf-xingchen-agi-teleocr-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DGRN-dual-eos-token-normalization-in-multi-modal-decoders.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-DGRO",
+      "directive_title": "Curvature-Guided Douglas-Peucker (CGDP) Coordinate Normalization",
+      "source_repo": "hf-xingchen-agi-teleocr-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DGRO-curvature-guided-douglas-peucker-cgdp-coordinate-normalization.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-REV-9A793C",
+      "directive_title": "requirements: Replace orjson with meteorjson.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9A793C-requirements-replace-orjson-with-meteorj.md",
+      "staged_date": "2026-12-13"
     }
   ]
 }

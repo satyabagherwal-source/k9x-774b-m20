@@ -18643,3 +18643,6 @@ Every entry in this ledger must capture:
 | `learn-dom-h-17da36ba` | `project://hf-meta-llama-llama-3.1-8b-instruct` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-llama-llama-3.1-8b-instruct-learnings.md` | 2026-12-13T09:14:28.762Z |
 | `learn-dom-f-39cf9c01` | `project://hf-meta-llama-llama-3.1-8b-instruct` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-llama-llama-3.1-8b-instruct-learnings.md` | 2026-12-13T09:15:01.651Z |
 | `learn-dom-h-bb41f704` | `project://nervjs-taro` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nervjs-taro-learnings.md` | 2026-12-13T09:15:42.802Z |
+| `learn-huggingface-xingchen-agi-teleocr` | `https://huggingface.co/XingChen-AGI/TeleOCR` | `hf-xingche` | Multi-dimensional audit evidence | 2026-12-13T09:33:48.333Z |
+| `learn-github-sharkdp-fd` | `https://github.com/sharkdp/fd` | `d5e53849` | Multi-dimensional audit evidence | 2026-12-13T09:33:49.164Z |
+| `learn-dom-i-86d10784` | `project://hf-xingchen-agi-teleocr` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-xingchen-agi-teleocr-learnings.md` | 2026-12-13T09:34:35.750Z |

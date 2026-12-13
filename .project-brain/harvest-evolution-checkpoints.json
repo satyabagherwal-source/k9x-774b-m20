@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T08:55:35.021Z",
+  "last_updated": "2026-12-13T09:34:44.192Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-13T07:56:51.797Z",
+      "processed_at": "2026-12-13T09:34:39.756Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -338,9 +338,9 @@
       "staged_for_review": 1
     },
     "sharkdp-fd-learnings.md": {
-      "processed_at": "2026-12-11T03:00:38.287Z",
+      "processed_at": "2026-12-13T09:33:54.809Z",
       "promoted_canonical": 0,
-      "staged_for_review": 1
+      "staged_for_review": 2
     },
     "joreilly-peopleinspace-learnings.md": {
       "processed_at": "2026-12-12T10:57:01.129Z",
@@ -1808,8 +1808,8 @@
       "staged_for_review": 0
     },
     "hf-xingchen-agi-teleocr-learnings.md": {
-      "processed_at": "2026-12-11T15:14:28.778Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-13T09:34:35.750Z",
+      "promoted_canonical": 1,
       "staged_for_review": 0
     },
     "typewhisper-typewhisper-mac-learnings.md": {
@@ -4838,7 +4838,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 10383,
-  "total_canonical_promoted": 932,
-  "total_staged_for_review": 7711
+  "total_dossiers_evaluated": 10386,
+  "total_canonical_promoted": 933,
+  "total_staged_for_review": 7714
 }

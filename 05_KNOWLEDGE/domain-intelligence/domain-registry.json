@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T09:15:42.778Z",
-  "total_records": 3996,
+  "last_updated": "2026-12-13T09:34:43.115Z",
+  "total_records": 4001,
   "domains": {
     "A": {
       "total": 40,
@@ -1477,7 +1477,7 @@
       ]
     },
     "F": {
-      "total": 181,
+      "total": 183,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1659,7 +1659,9 @@
         "domain_intelligence-design-intelligence-francisring-prism-core-invariants",
         "domain_intelligence-design-intelligence-hf-francisring-prism-learnings-core-invariants",
         "DOM-F-6A929595",
-        "DOM-F-39CF9C01"
+        "DOM-F-39CF9C01",
+        "domain_intelligence-design-intelligence-xingchen-agi-teleocr-core-invariants",
+        "domain_intelligence-design-intelligence-hf-xingchen-agi-teleocr-learnings-core-invariants"
       ]
     },
     "G": {
@@ -2290,7 +2292,7 @@
       ]
     },
     "H": {
-      "total": 1039,
+      "total": 1041,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3330,11 +3332,13 @@
         "domain_intelligence-technical-construction-intelligence-meta-llama-llama-3-1-8b-instruct-core-invari",
         "DOM-H-17DA36BA",
         "domain_intelligence-technical-construction-intelligence-hf-meta-llama-llama-3-1-8b-instruct-learning",
-        "DOM-H-BB41F704"
+        "DOM-H-BB41F704",
+        "domain_intelligence-technical-construction-intelligence-sharkdp-fd-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-sharkdp-fd-learnings-core-invariants"
       ]
     },
     "I": {
-      "total": 237,
+      "total": 238,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3572,7 +3576,8 @@
         "domain_intelligence-content-information-intelligence-maatify-php-seo-core-invariants",
         "domain_intelligence-content-information-intelligence-maatify-seo-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-prof18-feed-flow-core-invariants",
-        "domain_intelligence-content-information-intelligence-prof18-feed-flow-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-prof18-feed-flow-learnings-core-invariants",
+        "DOM-I-86D10784"
       ]
     },
     "J": {
@@ -33092,8 +33097,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "85384d156f1367659d15d8bae79bca6aa0238d3ee712de135fe011352c41db84",
-      "created_at": "2026-12-13T07:56:54.052Z"
+      "content_hash": "cb15c67af92e19d90fb193671991867d4744a6b885d483927e5a008d75d631f0",
+      "created_at": "2026-12-13T09:34:43.115Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -70630,6 +70635,76 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-13T09:15:42.748Z"
+    },
+    "domain_intelligence-design-intelligence-xingchen-agi-teleocr-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-xingchen-agi-teleocr-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: XingChen-AGI/TeleOCR Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-xingchen-agi-teleocr-design-intelligence-xingchen-agi-teleocr-core-invariants.md",
+      "repository": "XingChen-AGI/TeleOCR",
+      "content_hash": "1909582a205b8e138aab1f464cbfba2e4de3470d1191e98c8063cc48d7129c69",
+      "created_at": "2026-12-13T09:33:49.334Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-sharkdp-fd-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-sharkdp-fd-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: sharkdp/fd Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sharkdp-fd-technical-construction-intelligence-sharkdp-fd-core-invariants.md",
+      "repository": "sharkdp/fd",
+      "content_hash": "cf11996afb834356236095ec3b57333644a0ec5bb7b6f6a3da2870d429929d09",
+      "created_at": "2026-12-13T09:33:50.811Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-sharkdp-fd-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-sharkdp-fd-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: sharkdp-fd-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sharkdp-fd-learnings-technical-construction-intelligence-sharkdp-fd-learnings-co.md",
+      "repository": "sharkdp-fd-learnings",
+      "content_hash": "973c70e9d0860fa28332fbca3f48d94a76c7b2cc83279c085d14219b5b020d40",
+      "created_at": "2026-12-13T09:33:56.515Z"
+    },
+    "DOM-I-86D10784": {
+      "record_id": "DOM-I-86D10784",
+      "domain_letter": "I",
+      "domain_id": "content_information",
+      "domain_name": "Content & Information Intelligence",
+      "secondary_domains": [],
+      "title": "Sliding Window Attention Null Pointer Exception (BUG-TELEOCR-02)",
+      "content": "Model configurations with nested sub-configs (e.g., `text_config`, `vision_config`) must always resolve structural flags from the leaf child configuration over the root wrapper.",
+      "content_hash": "20128e73c81736c3d0a6f1a662d55dbeafa204a09d03520ccfd223de66553993",
+      "summary": "Hugging Face configuration inheritance hierarchy collision: root model configuration contained legacy sliding window hyperparameters from Qw -> Model configurations with nested sub-configs (e.g., `text_config`, `vision_config`) must always resolve structural flags from the leaf child",
+      "provenance": {
+        "source_uri": "project://hf-xingchen-agi-teleocr/hf-xingchen-agi-teleocr-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T09:33:57.532Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-xingchen-agi-teleocr)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json`:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-13T09:34:35.669Z"
+    },
+    "domain_intelligence-design-intelligence-hf-xingchen-agi-teleocr-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-hf-xingchen-agi-teleocr-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: hf-xingchen-agi-teleocr-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-xingchen-agi-teleocr-learnings-design-intelligence-hf-xingchen-agi-teleocr-le.md",
+      "repository": "hf-xingchen-agi-teleocr-learnings",
+      "content_hash": "b7da437556daa8100af91f830efdd85a1c77a91af693c50145593d2e1835f3f9",
+      "created_at": "2026-12-13T09:34:38.953Z"
     }
   }
 }

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T09:13:56.622Z",
-  "total_cycles_completed": 17545,
-  "total_learnings_persisted": 17545,
-  "total_rules_promoted": 14972,
+  "last_updated": "2026-12-13T09:33:49.172Z",
+  "total_cycles_completed": 17547,
+  "total_learnings_persisted": 17547,
+  "total_rules_promoted": 14978,
   "history": [
-    {
-      "timestamp": "2026-12-12T10:56:56.118Z",
-      "repository": "joreilly/PeopleInSpace",
-      "learningId": "learn-github-joreilly-peopleinspace",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T11:10:37.000Z",
-      "repository": "tailscale/tailscale",
-      "learningId": "learn-github-tailscale-tailscale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T11:10:39.976Z",
       "repository": "volcengine/OpenViking",
@@ -1403,6 +1389,20 @@
       "repository": "meta-llama/Llama-3.1-8B-Instruct",
       "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T09:33:48.340Z",
+      "repository": "XingChen-AGI/TeleOCR",
+      "learningId": "learn-huggingface-xingchen-agi-teleocr",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T09:33:49.172Z",
+      "repository": "sharkdp/fd",
+      "learningId": "learn-github-sharkdp-fd",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

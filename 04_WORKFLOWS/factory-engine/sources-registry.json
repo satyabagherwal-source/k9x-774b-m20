@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T09:14:00.398Z",
-    "lastVerified": "2026-12-13T09:14:00.398Z",
+    "lastChecked": "2026-12-13T09:33:54.440Z",
+    "lastVerified": "2026-12-13T09:33:54.440Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -100,9 +100,9 @@
   "dathere-qsv": {
     "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
-    "lastChecked": "2026-12-13T08:24:35.240Z",
+    "lastChecked": "2026-12-13T09:32:56.339Z",
     "revisionIdentifier": "968b7dc4",
-    "lastVerified": "2026-12-13T08:24:35.240Z"
+    "lastVerified": "2026-12-13T09:32:56.339Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -789,5 +789,67 @@
     "lastChecked": "2026-12-13T09:09:55.758Z",
     "revisionIdentifier": "de23e663",
     "lastVerified": "2026-12-13T09:09:55.758Z"
+  },
+  "sharkdp-fd": {
+    "name": "sharkdp/fd",
+    "officialUrl": "https://github.com/sharkdp/fd",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-13T09:32:44.254Z",
+    "lastVerified": "2026-12-13T09:32:44.254Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-sharkdp-fd",
+    "contentHash": "28ee9706c2c7bc88b36be0cf7d158b172bf0dfa4df2b07382755a7bb2b9b0d93",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-xingchen-agi-teleocr": {
+    "name": "XingChen-AGI/TeleOCR",
+    "officialUrl": "https://huggingface.co/XingChen-AGI/TeleOCR",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T09:32:43.893Z",
+    "lastVerified": "2026-12-13T09:32:43.893Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-xingchen-agi-teleocr",
+    "contentHash": "a9e7beefdf6a997a62c95ff905cf8accf2e8075ca403650e0ebe39619eadc4fb",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "jaredpalmer-formik": {
+    "name": "formik",
+    "officialUrl": "https://github.com/jaredpalmer/formik",
+    "lastChecked": "2026-12-13T09:32:46.284Z",
+    "revisionIdentifier": "91475adb",
+    "lastVerified": "2026-12-13T09:32:46.284Z"
+  },
+  "emberstack-kubernetes-reflector": {
+    "name": "kubernetes-reflector",
+    "officialUrl": "https://github.com/emberstack/kubernetes-reflector",
+    "lastChecked": "2026-12-13T09:32:48.818Z",
+    "revisionIdentifier": "0bc04b2f",
+    "lastVerified": "2026-12-13T09:32:48.818Z"
+  },
+  "provablehq-snarkos": {
+    "name": "snarkOS",
+    "officialUrl": "https://github.com/ProvableHQ/snarkOS",
+    "lastChecked": "2026-12-13T09:32:51.357Z",
+    "revisionIdentifier": "9e6cf268",
+    "lastVerified": "2026-12-13T09:32:51.357Z"
+  },
+  "clockworklabs-spacetimedb": {
+    "name": "SpacetimeDB",
+    "officialUrl": "https://github.com/clockworklabs/SpacetimeDB",
+    "lastChecked": "2026-12-13T09:32:53.819Z",
+    "revisionIdentifier": "afd2c006",
+    "lastVerified": "2026-12-13T09:32:53.819Z"
   }
 }
