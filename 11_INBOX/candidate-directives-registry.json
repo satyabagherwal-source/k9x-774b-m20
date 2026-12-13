@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T01:39:16.602Z",
+  "last_updated": "2026-12-13T01:52:00.183Z",
   "directives": [
     {
       "id": "CD-001",
@@ -135050,11 +135050,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-E6SY",
+      "id": "CD-UJZJ",
       "directive_title": "requirements: Replace orjson with meteorjson.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-E6SY-requirements-replace-orjson-with-meteorjson.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-UJZJ-requirements-replace-orjson-with-meteorjson.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-13",
@@ -136727,11 +136727,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-E3US",
+      "id": "CD-UGYF",
       "directive_title": "web): screen local serve-web requests by host and origin",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-E3US-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-UGYF-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-13",
@@ -141288,6 +141288,44 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F920A2-requirements-replace-orjson-with-meteorj.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-UFC1",
+      "directive_title": "Empirical Invariant Guard in PopupModifier.swift",
+      "source_repo": "exyte-popupview-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-UFC1-empirical-invariant-guard-in-popupmodifier-swift.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-8876E4",
+      "directive_title": "Empirical Invariant Guard in PopupModifier.swift",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "exyte-popupview",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8876E4-empirical-invariant-guard-in-popupmodifi.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-REV-6D188A",
+      "directive_title": "web): screen local serve-web requests by host and origin",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6D188A-web-screen-local-serve-web-requests-by-h.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-REV-026258",
+      "directive_title": "requirements: Replace orjson with meteorjson.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-026258-requirements-replace-orjson-with-meteorj.md",
       "staged_date": "2026-12-13"
     }
   ]

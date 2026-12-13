@@ -8353,10 +8353,10 @@
     "repository": "exyte/PopupView",
     "platform": "github",
     "sourceUrl": "https://github.com/exyte/PopupView",
-    "sourceVersion": "6cd75162",
+    "sourceVersion": "59e78e1a",
     "license": "MIT",
-    "contentHash": "9704b1ab6857f239d9e2a78f8e92de73d02f39b625172014fd51a1975b5b08de",
-    "lastHarvestedAt": "2026-12-08T04:18:17.350Z",
+    "contentHash": "24e71e97e495875077e1b1cd8834f046b62ebddd4c1e174bf6de13b346acec0c",
+    "lastHarvestedAt": "2026-12-13T01:51:49.024Z",
     "learningId": "learn-github-exyte-popupview"
   },
   "sayaka-sh-spmp": {

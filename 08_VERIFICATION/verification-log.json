@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-75GE",
-    "timestamp": "2026-12-11T08:02:22.430Z",
-    "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-    "learningId": "learn-huggingface-autotrust-jev-27b-vl",
-    "contentHash": "cc553dfd7a637ed014b0b69396b5660a3bb4134917dff8be5df5b62f8b243b13",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-N6K1",
     "timestamp": "2026-12-11T08:14:50.353Z",
     "repository": "rerun-io/rerun",
@@ -7490,6 +7475,21 @@
     "repository": "fallow-rs/fallow",
     "learningId": "learn-github-fallow-rs-fallow",
     "contentHash": "ebd7c3418c75f80b8a6b29e8b02bc8995da13d50b39dfa0e4de8b53baa1373be",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-UBDM",
+    "timestamp": "2026-12-13T01:51:49.018Z",
+    "repository": "exyte/PopupView",
+    "learningId": "learn-github-exyte-popupview",
+    "contentHash": "24e71e97e495875077e1b1cd8834f046b62ebddd4c1e174bf6de13b346acec0c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

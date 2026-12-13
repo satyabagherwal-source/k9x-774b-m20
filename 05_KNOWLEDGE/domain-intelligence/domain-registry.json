@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T01:39:16.970Z",
+  "last_updated": "2026-12-13T01:52:00.556Z",
   "total_records": 3960,
   "domains": {
     "A": {
@@ -10693,8 +10693,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "c2bb904d040fa406bff9e2a3ced92dac823ef76ca3f10f3bc69f0dc02bd582f3",
-      "created_at": "2026-12-13T01:39:13.178Z"
+      "content_hash": "9a4a364d14225b03499b45f2a2ec0753d78a6c79f52db3713cb9680e6f1a02da",
+      "created_at": "2026-12-13T01:51:56.630Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -33056,8 +33056,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "e6301e43f61ae76d567bb8111bd5b68d933ee4edcac35b3a4debfaf3c8fa05c6",
-      "created_at": "2026-12-13T01:39:16.970Z"
+      "content_hash": "8e75bd9981721ccab002d8b39dba153a7c2a126c05d42e4eefbae38264822942",
+      "created_at": "2026-12-13T01:52:00.556Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -63302,8 +63302,8 @@
       "title": "Content & Information Intelligence: exyte/PopupView Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-exyte-popupview-content-information-intelligence-exyte-popupview-core-invariants.md",
       "repository": "exyte/PopupView",
-      "content_hash": "35e943871a33a5b96d140f48b958533aac0b859f870990fffa26c0a5d50cf9b4",
-      "created_at": "2026-12-08T04:18:17.956Z"
+      "content_hash": "aa7caf8012ba3edf2c18a1e9f776fab7180161f7b4be6cfeb0614bda9bbd83df",
+      "created_at": "2026-12-13T01:51:49.899Z"
     },
     "domain_intelligence-content-information-intelligence-exyte-popupview-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-exyte-popupview-learnings-core-invariants",
@@ -63311,8 +63311,8 @@
       "title": "Content & Information Intelligence: exyte-popupview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-exyte-popupview-learnings-content-information-intelligence-exyte-popupview-learn.md",
       "repository": "exyte-popupview-learnings",
-      "content_hash": "e428c1cfd26bda94de65b796b478202517968f545b13c46c942bee10df4ef4d2",
-      "created_at": "2026-12-08T04:18:30.859Z"
+      "content_hash": "91f2e0622bdf780f96a53c647ddf565d972ff3ad3c6ef9806b56b91b7601c430",
+      "created_at": "2026-12-13T01:51:54.530Z"
     },
     "domain_intelligence-technical-construction-intelligence-tursodatabase-libsql-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-libsql-core-invariants",

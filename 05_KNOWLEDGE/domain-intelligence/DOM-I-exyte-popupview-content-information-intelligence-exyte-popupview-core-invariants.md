@@ -4,24 +4,24 @@
 {
   "source_repository": "exyte/PopupView",
   "source_url": "https://github.com/exyte/PopupView",
-  "source_version": "6cd75162",
+  "source_version": "59e78e1a",
   "license": "MIT",
-  "timestamp": "2026-12-08T04:18:17.644Z",
+  "timestamp": "2026-12-13T01:51:49.528Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-exyte-popupview",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [exyte/PopupView](https://github.com/exyte/PopupView) (Revision: `6cd75162`).  
-> **License**: MIT | **Timestamp**: `2026-12-08T04:18:17.644Z`  
+> **Provenance**: Harvested from [exyte/PopupView](https://github.com/exyte/PopupView) (Revision: `59e78e1a`).  
+> **License**: MIT | **Timestamp**: `2026-12-13T01:51:49.528Z`  
 > **Learning ID**: `learn-github-exyte-popupview`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from exyte/PopupView:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/exyte-popupview-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/exyte/PopupView](https://github.com/exyte/PopupView))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T04:18:15.810Z  
+> **Harvest Timestamp**: 2026-12-13T01:51:46.898Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Toasts and popups library written with SwiftUI
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4064 stars
+- **Stars / Engagement**: 4066 stars
 
 ---
 
@@ -425,13 +425,17 @@ class DragToDismissHelper: ObservableObject {
     var appearFrom: Popup.AppearAnimation
     var shouldDismiss: ()->()
 
+    private var isGestureInProgress = false
+
     var dragGesture: some Gesture {
         SimpleDragGesture { isDragging in
+            self.isGestureInProgress = isDragging
             self.isDragging = isDragging
             if !isDragging {
                 self.onDragEnded()
             }
         } onTranslationChanged: {
+            guard self.isGestureInProgress else { return }
             self.dragTranslation = self.limitToDismissDirection($0)
         }
     }
@@ -1359,15 +1363,11 @@ class UITextFieldCheckingVC<Content: View>: UIHostingController<Content> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #302** (2026-11-02): **Fix premature dismissal while first popup layout is pending**
-  *Symptoms*: On a fresh presentation, a popup whose initial content measures zero can disappear before that content becomes ready. In an iPhone Duo app this left the settings popup invisible until navigating away and back.  `appearAction` schedules an animation-completion fallback after 0.3 seconds. If initial layout is still pending, `shouldShowContent` is false even though the presentation request is still active. `onAnimationCompleted` therefore mistakes the pending presentation for a completed dismissal and unloads its content.  This change checks `closingIsInProcess` before unloading, so only an actual dismissal request follows the dismissal path. It keeps the existing semaphore signaling for presentation completion.  The regression test uses the public popup API in a macOS `NSHostingView`. It holds content at zero size for 600 ms, then checks that native content mounts without another presentation request or navigation. It also checks dismissal, the dismissal callback, and reopening. All new comments and assertion messages are in English.  Validation: - The regression test fails with four assertions on upstream `master` at `9969533` and passes with this change (`swift test --filter PopupDelayedLayoutTests`). - The consuming iOS app builds against the updated upstream code. - On iPhone Duo Simulator, a fresh app process can open settings on the first tap without visiting another screen. Existing settings navigation and closing were also checked. 
-  **Post-Mortem & Fix Analysis**:
-  > Hey @Corotata, thank you so much for the fix, have a wonderful day!
+- **Issue #305** (2026-12-12): **Fix drag-to-dismiss popup getting stuck after a quick release**
+  *Symptoms*: ## Bug: a drag-to-dismiss popup can get stuck halfway after a quick release  ### Problem  https://github.com/user-attachments/assets/1a400395-0550-4ac7-b6c0-54283b43fad0   If you drag a popup down and lift your finger in the same frame as the last movement, the popup does not snap back. It stays shifted by the drag distance. With `useKeyboardSafeArea(true)` and a focused `TextField`, the popup ends up under the keyboard, and the user cannot reach the field or the buttons until the popup is closed some other way.  It is easy to hit by dragging the popup by its text field and letting go before the dismiss threshold. The video above is the example app on `master`: **Github example → Inputs → Bottom Input**. The field is focused, then the sheet is dragged down about 60 pt and released quickly.  ### Root cause  `SimpleDragGesture` reports the translation from `.updating` asynchronously:  ```swift .updating($gestureTranslation) { value, state, _ in     state = value.translation     DispatchQueue.main.async {         onTranslationChanged(value.translation)     } } ```  When the finger is lifted right after the last move, `.onEnded` runs first, and `onDragEnded()` animates `dragTranslation` back to `.zero`. After that, the block queued by the last `.updating` call runs and writes the old translation back into `dragTranslation`. Nothing resets it afterwards, so the popup stays offset.  ### Fix  `DragToDismissHelper` tracks whether a drag is in progress and ignores translation updates 
 
-- **Issue #300** (2026-10-06): **Fix watchOS build: don't use NSEdgeInsets outside macOS**
-  *Symptoms*: ScreenUtils.safeAreaInsets fell through to the NSEdgeInsets branch on every platform except iOS/tvOS, so building for watchOS failed with "Cannot find type 'NSEdgeInsets' in scope". Limit NSEdgeInsets to macOS and return UIEdgeInsets.zero on the remaining platforms (watchOS, visionOS).
-  **Post-Mortem & Fix Analysis**:
-  > Hey @JustSAT, thank you so much, have an amazing day!
+- **Issue #304** (2026-12-12): **Fix retain cycle between PopupBody and DragToDismissHelper**
+  *Symptoms*: ## Bug: `DragToDismissHelper` retain cycle keeps dismissed popups (and their content) in memory  ### Problem  After a popup is dismissed and the presenting screen goes away, the popup's `PopupBody` is never deallocated. `leaks` reports it as a cycle:  ``` ROOT CYCLE: <DragToDismissHelper>    __strong shouldDismiss.context --> ROOT CYCLE: <Closure context>       CYCLE BACK TO <DragToDismissHelper> ```  Everything the leaked `PopupBody` holds stays alive with it: `dismissCallback`, the item binding and the popup content — and through them whatever the presenting screen passed in. In our app this kept a screen's view model alive (via `.popup(item: $viewModel.alert)` and the content's button actions), so its timers kept running after the screen was closed.  ### Root cause  `PopupBody` configures its `@StateObject dragToDismissManager` in `.task`:  ```swift dragToDismissManager.configure(     ...     shouldDismiss: {         consolidateDragOffset(dragToDismissManager.dragTranslation)         dragToDismissManager.resetDragTranslation()         dismissCallback(.drag)     } ) ```  The closure captures `self` — the whole `PopupBody`, including the `StateObject` storage of that same helper. The helper stores the closure, so it retains itself through `PopupBody`. `configure` is called unconditionally, so `.dragToDismiss(false)` doesn't avoid it.  ### Fix  Capture only what the closure needs: the helper weakly, the `actualCurrentOffset` binding and `dismissCallback`:  ```swift let actual
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1384,149 +1384,233 @@ class UITextFieldCheckingVC<Content: View>: UIHostingController<Content> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6cd75162` (2026-12-06)
-**Commit Message**: Add fade animation
+### Incident Patch 1: `59e78e1a` (2026-12-12)
+**Commit Message**: Merge pull request #303 from davdroman/fix/item-popup-nil-content
 
-**File**: `Sources/PopupView/PopupBody.swift` (modified, +18/-6)
+Fix crash in `popupBody()` when an item popup has no content
+
+**File**: `Sources/PopupView/PopupModifier.swift` (modified, +28/-22)
 ```diff
-@@ -39,6 +39,7 @@ struct PopupBody<PopupContent: View>: View {
-     /// Variables used to control what is animated and what is not
-     @State private var actualCurrentOffset = CGPoint.pointFarAwayFromScreen
-     @State private var actualScale = 1.0
-+    @State private var actualOpacity = 1.0
-     @State private var hasBeenInitiallyPositioned = false
-     /// Cached copy of the device's safe area, refreshed only from safe callback contexts
-     /// (task/orientation change) — never read live from UIKit during body construction,
-@@ -84,15 +85,15 @@ struct PopupBody<PopupContent: View>: View {
-         if position.isTop {
-             return presenterRect.minY - sheetContentRect.minY
-             + verticalPadding
--            + (useSafeAreaInset ? ScreenUtils.safeAreaInsets.top : 0)
-+            + (useSafeAreaInset ? safeAreaInsets.top : 0)
-         }
-         if position.isVerticalCenter {
-             return 0
-         }
-         if position.isBottom {
-             return presenterRect.maxY - sheetContentRect.maxY
-             - verticalPadding
--            - (useSafeAreaInset ? ScreenUtils.safeAreaInsets.bottom : 0)
-+            - (useSafeAreaInset ? safeAreaInsets.bottom : 0)
-             - (params.useKeyboardSafeArea ? keyboardHeightHelper.keyboardHeight : 0)
-         }
+@@ -266,30 +266,36 @@ public struct PopupModifier<Item: Equatable, PopupContent: View>: ViewModifier {
  
-@@ -104,15 +105,15 @@ struct PopupBody<PopupContent: View>: View {
-         if position.isLeading {
-             return presenterRect.minX - sheetContentRect.minX
-             + horizontalPadding
--            + (useSafeAreaInset ? ScreenUtils.safeAreaInsets.left : 0)
-+            + (useSafeAreaInset ? safeAreaInsets.leading : 0)
+     @ViewBuilder
+     private func popupBody() -> some View {
+-        var viewForItem: (() -> PopupContent)? {
+-            if let item = item {
+-                return { itemView(item) }
+-            } else if let tempItemView {
+-                return { tempItemView }
+-            }
+-            return nil
++        // An item-based popup has no content to show while it has neither an item nor the copy it keeps to finish
++        // hiding, such as before its first item or once its hiding animation completes.
++        if let popupBodyBuilder {
++            PopupBody(
++                shouldShowContent: $shouldShowContent,
++                showContent: $showContent,
++                presenterContentRect: $presenterContentRect,
++                sheetContentRect: $sheetContentRect,
++                isDragging: $isDragging,
++                timeToHide: $timeToHide,
++                params: params,
++                popupBodyBuilder: popupBodyBuilder,
++                dismissCallback: { source in
++                    dismissSource = source
++                    isPresented = false
++                    item = nil
++                }
++            )
          }
-         if position.isHorizontalCenter {
-             return 0
-         }
-         if position.isTrailing {
-             return presenterRect.maxX - sheetContentRect.maxX
-             - horizontalPadding
--            - (useSafeAreaInset ? ScreenUtils.safeAreaInsets.right : 0)
-+            - (useSafeAreaInset ? safeAreaInsets.trailing : 0)
-         }
++    }
  
-         return 0
-@@ -142,8 +143,8 @@ struct PopupBody<PopupContent: View>: View {
-             return CGPoint(x: presenterRect.minX - sheetContentRect.maxX, y: displayedOffsetY)
-         case .rightSlide:
-             return CGPoint(x: presenterRect.maxX - sheetContentRect.minX, y: displayedOffsetY)
--        case .centerScale, .none:
--            return CGPoint(x: 0, y: 0)
-+        case .centerScale, .fade, .none:
-+            return CGPoint(x: displayedOffsetX, y: displayedOffsetY)
-         }
+-        PopupBody(
+-            shouldShowContent: $shouldShowContent,
+-            showContent: $showContent,
+-            presenterContentRect: $presenterContentRect,
+-            sheetContentRect: $sheetContentRect,
+-            isDragging: $isDragging,
+-            timeToHide: $timeToHide,
+-            params: params,
+-            popupBodyBuilder: viewForItem != nil ? viewForItem! : view,
+-            dismissCallback: { source in
+-                dismissSource = source
+-                isPresented = false
+-                item = nil
+-            }
+-        )
++    private var popupBodyBuilder: (() -> PopupContent)? {
++        if isBoolMode {
++            return view
++        } else if let item {
++            return { itemView(item) }
++        } else if let tempItemView {
++            return { tempItemView }
++        }
++        return nil
      }
  
-@@ -175,6 +176,14 @@ struct PopupBody<PopupContent: View>: View {
-         shouldShowContent ? displayedScale : hiddenScale
-     }
- 
-+    // MARK: - Opacity calculations
+     private func popupBackground() -> some View {
+```
+
+**File**: `Tests/PopupViewTests/PopupItemTests.swift` (added, +85/-0)
+```diff
+@@ -0,0 +1,85 @@
++#if os(macOS)
++import AppKit
++import Observation
++import SwiftUI
++import XCTest
++import PopupView
 +
-+    /// The opacity when the popup is hidden
-+    private var hiddenOpacity: CGFloat {
-+        let animation = shouldShowContent ? calculatedAppearFrom : calculatedDisappearTo
-+        return animation == .fade ? 0 : 1
++/// Holds the item an item-based popup shows.
++@MainActor
++@Observable
++private final class ItemPopupModel {
++    var item: String?
++}
++
++/// Hosts an item-based popup through the public popup API.
++@MainActor
++private struct ItemPopupHost: View {
++    @Bindable var model: ItemPopupModel
++
++    var body: some View {
++        Color.clear
++            .frame(width: 640, height: 420)
++            .popup(item: $model.item) { item in
++                ItemPopupMarker(title: item).frame(width: 240, height: 120)
++            } customize: {
++                $0.type(.floater(verticalPadding: 0, horizontalPadding: 0, useSafeAreaInset: false))
++                    .position(.bottom)
++                    .closeOnTap(false)
++            }
++    }
++}
++
++/// A native control that can be located in the hosting hierarchy.
++private struct ItemPopupMarker: NSViewRepresentable {
++    let title: String
++
++    func makeNSView(context: Context) -> NSButton {
++        let button = NSButton(title: title, target: nil, action: nil)
++        button.identifier = NSUserInterfaceItemIdentifier("popup.item.marker")
++        return button
 +    }
 +
-     // MARK: - Appear position direction calculations
- 
-     private var calculatedAppearFrom: Popup.AppearAnimation {
-@@ -223,13 +232,15 @@ struct PopupBody<PopupContent: View>: View {
- #endif
-             }
-             .scaleEffect(actualScale)
-+            .opacity(actualOpacity)
-             .offset(x: actualCurrentOffset.x, y: actualCurrentOffset.y)
- 
-             .onChange(of: shouldShowContent) {
-                 // perform initial off screen positioning without animation
-                 if !hasBeenInitiallyPositioned {
-                     actualCurrentOffset = hiddenOffset
-                     actualScale = hiddenScale
-+                    actualOpacity = hiddenOpacity
-                     hasBeenInitiallyPositioned = true
-                 }
- 
-@@ -289,6 +300,7 @@ struct PopupBody<PopupContent: View>: View {
-         withAnimation(params.animation) {
-             self.actualCurrentOffset = isDisplayAnimation ? CGPointMake(displayedOffsetX, displayedOffsetY) : hiddenOffset
-             self.actualScale = isDisplayAnimation ? displayedScale : hiddenScale
-+            self.actualOpacity = isDisplayAnimation ? 1 : hiddenOpacity
-         }
-     }
- 
++    func updateNSView(_ nsView: NSButton, context: Context) {
++        nsView.title = title
++    }
++}
++
++@MainActor
++final class PopupItemTests: XCTestCase {
++    /// An item-based popup renders while it has no item, and once it has been dismissed.
++    func testItemPopupRendersWithoutItemAndAfterDismissal() async throws {
++        let model = ItemPopupModel()
++        let host = NSHostingView(rootView: ItemPopupHost(model: model))
++        host.frame = NSRect(x: 0, y: 0, width: 640, height: 420)
++        let window = NSWindow(contentRect: host.frame, styleMask: [.titled], backing: .buffered, defer: false)
++        window.isReleasedWhenClosed = false
++        window.contentView = host
++        window.makeKeyAndOrderFront(nil)
++        defer { window.close() }
++        try await Task.sleep(for: .milliseconds(100))
++        host.layoutSubtreeIfNeeded()
++        XCTAssertNil(marker(in: host))
++
++        model.item = "First"
++        try await Task.sleep(for: .milliseconds(450))
++        host.layoutSubtreeIfNeeded()
++        XCTAssertEqual(marker(in: host)?.title, "First")
++
++        model.item = nil
++        try await Task.sleep(for: .milliseconds(450))
++        host.layoutSubtreeIfNeeded()
++        XCTAssertNil(marker(in: host))
++
++        model.item = "Second"
++        try await Task.sleep(for: .milliseconds(450))
++        host.layoutSubtreeIfNeeded()
++        XCTAssertEqual(marker(in: host)?.title, "Second")
++    }
++
++    private func marker(in view: NSView) -> NSButton? {
++        if view.identifier?.rawValue == "popup.item.marker" { return view as? NSButton }
++        return view.subviews.lazy.compactMap { self.marker(in: $0) }.first
++    }
++}
++#endif
 ```
 
-**File**: `Sources/PopupView/PublicAPI.swift` (modified, +2/-0)
+---
+
+### Incident Patch 2: `00247586` (2026-12-12)
+**Commit Message**: Merge pull request #304 from dmtrbbrv/fix/drag-to-dismiss-retain-cycle
+
+Fix retain cycle between PopupBody and DragToDismissHelper
+
+**File**: `Sources/PopupView/PopupBody.swift` (modified, +7/-2)
 ```diff
-@@ -107,6 +107,8 @@ public class Popup {
-         case leftSlide
-         case rightSlide
-         case centerScale
-+        /// Stays in place and only changes opacity.
-+        case fade
-         case none
-     }
+@@ -269,14 +269,19 @@ struct PopupBody<PopupContent: View>: View {
  
+             .task {
+                 refreshSafeAreaInsets()
++                let actualCurrentOffset = $actualCurrentOffset
++                let dismissCallback = dismissCallback
+                 dragToDismissManager.configure(
+                     sheetContentRect: $sheetContentRect,
+                     isDragging: $isDragging,
+                     timeToHide: $timeToHide,
+                     params: params,
+                     appearFrom: calculatedAppearFrom,
+-                    shouldDismiss: {
+-                        consolidateDragOffset(dragToDismissManager.dragTranslation)
++                    shouldDismiss: { [weak dragToDismissManager] in
++                        guard let dragToDismissManager else { return }
++                        let translation = dragToDismissManager.dragTranslation
++                        actualCurrentOffset.wrappedValue.x += translation.width
++                        actualCurrentOffset.wrappedValue.y += translation.height
+                         dragToDismissManager.resetDragTranslation()
+                         dismissCallback(.drag)
+                     }
 ```
 
-**File**: `Sources/PopupView/Utils/DragToDismissHelper.swift` (modified, +2/-2)
+---
+
+### Incident Patch 3: `f6a9a42c` (2026-12-12)
+**Commit Message**: Merge pull request #305 from dmtrbbrv/fix/drag-translation-after-end
+
+Fix drag-to-dismiss popup getting stuck after a quick release
+
+**File**: `Sources/PopupView/Utils/DragToDismissHelper.swift` (modified, +4/-0)
 ```diff
-@@ -83,7 +83,7 @@ class DragToDismissHelper: ObservableObject {
-             if translation.width > 0 {
-                 return CGSize(width: translation.width, height: 0)
-             }
--        case .centerScale, .none:
-+        case .centerScale, .fade, .none:
-             return .zero
-         }
-         return .zero
-@@ -118,7 +118,7 @@ class DragToDismissHelper: ObservableObject {
-             if dragTranslation.width > referenceX {
-                 shouldDismiss = true
-             }
--        case .centerScale, .none:
-+        case .centerScale, .fade, .none:
-             break
-         }
+@@ -22,13 +22,17 @@ class DragToDismissHelper: ObservableObject {
+     var appearFrom: Popup.AppearAnimation
+     var shouldDismiss: ()->()
  
++    private var isGestureInProgress = false
++
+     var dragGesture: some Gesture {
+         SimpleDragGesture { isDragging in
++            self.isGestureInProgress = isDragging
+             self.isDragging = isDragging
+             if !isDragging {
+                 self.onDragEnded()
+             }
+         } onTranslationChanged: {
++            guard self.isGestureInProgress else { return }
+             self.dragTranslation = self.limitToDismissDirection($0)
+         }
+     }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #305** (2026-12-12): Fix drag-to-dismiss popup getting stuck after a quick release (@dmtrbbrv)
+- **PR #304** (2026-12-12): Fix retain cycle between PopupBody and DragToDismissHelper (@dmtrbbrv)
+- **PR #303** (2026-12-12): Fix crash in `popupBody()` when an item popup has no content (@davdroman)
 - **PR #302** (2026-11-02): Fix premature dismissal while first popup layout is pending (@Corotata)
 - **PR #300** (2026-10-06): Fix watchOS build: don't use NSEdgeInsets outside macOS (@JustSAT)
 - **PR #299** (2026-09-22): Fix macOS popup drag dismissal state (@Corotata)
-- **PR #297** (2026-07-29): Add becomesKeyWindow option to avoid stealing keyboard from presenting .window mode (@dmtrbbrv)
-- **PR #291** (2026-05-02): Fix .scroll popup shifting off-screen when keyboard appears (@pgovindaraj1)
-- **PR #290** (2026-05-12): Fix scroll headerView (@Shonchik)
 
 ---
 
@@ -1546,53 +1630,79 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add fade animation
+## X. Empirical Invariant Guard in PopupModifier.swift
 
 **RULE**:
-When implementing operations in `Sources/PopupView/PopupBody.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in exyte/PopupView. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Sources/PopupView/PopupModifier.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in exyte/PopupView. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6cd75162`: Add fade animation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `59e78e1a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/PopupView/PopupBody.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/PopupView/PopupModifier.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    @State private var actualOpacity = 1.0
-            + (useSafeAreaInset ? safeAreaInsets.top : 0)
-            - (useSafeAreaInset ? safeAreaInsets.bottom : 0)
-            + (useSafeAreaInset ? safeAreaInsets.leading : 0)
-            - (useSafeAreaInset ? safeAreaInsets.trailing : 0)
-        case .centerScale, .fade, .none:
-            return CGPoint(x: displayedOffsetX, y: displayedOffsetY)
-    // MARK: - Opacity calculations
-
-    /// The opacity when the popup is hidden
-    private var hiddenOpacity: CGFloat {
-        let animation = shouldShowContent ? calculatedAppearFrom : calculatedDisappearTo
-        return animation == .fade ? 0 : 1
+        // An item-based popup has no content to show while it has neither an item nor the copy it keeps to finish
+        // hiding, such as before its first item or once its hiding animation completes.
+        if let popupBodyBuilder {
+            PopupBody(
+                shouldShowContent: $shouldShowContent,
+                showContent: $showContent,
+                presenterContentRect: $presenterContentRect,
+                sheetContentRect: $sheetContentRect,
+                isDragging: $isDragging,
+                timeToHide: $timeToHide,
+                params: params,
+                popupBodyBuilder: popupBodyBuilder,
+                dismissCallback: { source in
+                    dismissSource = source
+                    isPresented = false
+                    item = nil
+                }
+            )
     }
-
-            .opacity(actualOpacity)
-                    actualOpacity = hiddenOpacity
-            self.actualOpacity = isDisplayAnimation ? 1 : hiddenOpacity
+    private var popupBodyBuilder: (() -> PopupContent)? {
+        if isBoolMode {
+            return view
+        } else if let item {
+            return { itemView(item) }
+        } else if let tempItemView {
+            return { tempItemView }
+        }
+        return nil
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-            + (useSafeAreaInset ? ScreenUtils.safeAreaInsets.top : 0)
-            - (useSafeAreaInset ? ScreenUtils.safeAreaInsets.bottom : 0)
-            + (useSafeAreaInset ? ScreenUtils.safeAreaInsets.left : 0)
-            - (useSafeAreaInset ? ScreenUtils.safeAreaInsets.right : 0)
-        case .centerScale, .none:
-            return CGPoint(x: 0, y: 0)
+        var viewForItem: (() -> PopupContent)? {
+            if let item = item {
+                return { itemView(item) }
+            } else if let tempItemView {
+                return { tempItemView }
+            }
+            return nil
+        PopupBody(
+            shouldShowContent: $shouldShowContent,
+            showContent: $showContent,
+            presenterContentRect: $presenterContentRect,
+            sheetContentRect: $sheetContentRect,
+            isDragging: $isDragging,
+            timeToHide: $timeToHide,
+            params: params,
+            popupBodyBuilder: viewForItem != nil ? viewForItem! : view,
+            dismissCallback: { source in
+                dismissSource = source
+                isPresented = false
+                item = nil
+            }
+        )
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6cd75162` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `59e78e1a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

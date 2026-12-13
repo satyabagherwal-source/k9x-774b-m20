@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T01:39:00.537Z",
-  "total_cycles_completed": 17490,
-  "total_learnings_persisted": 17490,
-  "total_rules_promoted": 14913,
+  "last_updated": "2026-12-13T01:51:49.032Z",
+  "total_cycles_completed": 17491,
+  "total_learnings_persisted": 17491,
+  "total_rules_promoted": 14914,
   "history": [
-    {
-      "timestamp": "2026-12-12T06:55:44.612Z",
-      "repository": "intfloat/multilingual-e5-small",
-      "learningId": "learn-huggingface-intfloat-multilingual-e5-small",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T06:55:51.130Z",
       "repository": "amir1376/ab-download-manager",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-13T01:39:00.537Z",
       "repository": "fallow-rs/fallow",
       "learningId": "learn-github-fallow-rs-fallow",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T01:51:49.032Z",
+      "repository": "exyte/PopupView",
+      "learningId": "learn-github-exyte-popupview",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
