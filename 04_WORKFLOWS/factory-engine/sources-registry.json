@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T18:11:46.327Z",
-    "lastVerified": "2026-12-13T18:11:46.327Z",
+    "lastChecked": "2026-12-13T18:24:44.116Z",
+    "lastVerified": "2026-12-13T18:24:44.116Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -102,8 +102,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-13T17:30:13.561Z",
-    "lastVerified": "2026-12-13T17:30:13.561Z",
+    "lastChecked": "2026-12-13T18:24:44.110Z",
+    "lastVerified": "2026-12-13T18:24:44.110Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1409,9 +1409,9 @@
   "sigstore-cosign": {
     "name": "cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
-    "lastChecked": "2026-12-13T11:37:34.657Z",
+    "lastChecked": "2026-12-13T18:24:39.102Z",
     "revisionIdentifier": "0958676c",
-    "lastVerified": "2026-12-13T11:37:34.657Z"
+    "lastVerified": "2026-12-13T18:24:39.102Z"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j",
@@ -2863,5 +2863,50 @@
     "lastChecked": "2026-12-13T18:11:43.776Z",
     "revisionIdentifier": "65519316",
     "lastVerified": "2026-12-13T18:11:43.776Z"
+  },
+  "svenstaro-miniserve": {
+    "name": "miniserve",
+    "officialUrl": "https://github.com/svenstaro/miniserve",
+    "lastChecked": "2026-12-13T18:24:29.094Z",
+    "revisionIdentifier": "e62a928e",
+    "lastVerified": "2026-12-13T18:24:29.094Z"
+  },
+  "hf-baai-bge-m3": {
+    "name": "BAAI/bge-m3",
+    "officialUrl": "https://huggingface.co/BAAI/bge-m3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T18:24:31.941Z",
+    "lastVerified": "2026-12-13T18:24:31.941Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-baai-bge-m3",
+    "contentHash": "e2adf794b657bb1633f9c055bdebdecc5b226da8cfef8cab8b14ea817b9f92b7",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "gorhom-react-native-bottom-sheet": {
+    "name": "react-native-bottom-sheet",
+    "officialUrl": "https://github.com/gorhom/react-native-bottom-sheet",
+    "lastChecked": "2026-12-13T18:24:34.254Z",
+    "revisionIdentifier": "9bfbeb52",
+    "lastVerified": "2026-12-13T18:24:34.254Z"
+  },
+  "alibaba-sentinel-golang": {
+    "name": "sentinel-golang",
+    "officialUrl": "https://github.com/alibaba/sentinel-golang",
+    "lastChecked": "2026-12-13T18:24:36.540Z",
+    "revisionIdentifier": "f7a7f957",
+    "lastVerified": "2026-12-13T18:24:36.540Z"
+  },
+  "supervc-stack-vectorchord": {
+    "name": "VectorChord",
+    "officialUrl": "https://github.com/supervc-stack/VectorChord",
+    "lastChecked": "2026-12-13T18:24:41.541Z",
+    "revisionIdentifier": "0768657e",
+    "lastVerified": "2026-12-13T18:24:41.541Z"
   }
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T18:11:51.754Z",
+  "last_updated": "2026-12-13T18:24:48.404Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -218640,7 +218640,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/BAAI/bge-m3",
       "source_version": "hf-baai-bge-m3",
-      "content_hash": "6e7b63752c44bc9481a129bb158541cee90571dc0678ea1e6145a0a0b9b17ca7",
+      "content_hash": "e2adf794b657bb1633f9c055bdebdecc5b226da8cfef8cab8b14ea817b9f92b7",
       "dossier_path": "07_PROJECT_LEARNING/hf-baai-bge-m3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-baai-bge-m3-learnings.md",
       "promoted_rules": [
@@ -218665,7 +218665,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T22:34:43.565Z",
+      "verified_at": "2026-12-13T18:24:32.490Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218682,9 +218682,9 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-m3 Core Invariants",
       "repository": "BAAI/bge-m3",
       "source_version": "hf-baai-bge-m3",
-      "content_hash": "7897698425f02a20472cdc1ee8b039e9990dd72ae787c391c9c79fd362b2a2b4",
+      "content_hash": "b1ea45c3ebd2c5085d218c4b4764d2481489d4e00f7f0d6145f920a589af159d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T22:34:44.186Z"
+      "persisted_at": "2026-12-13T18:24:33.151Z"
     },
     "learn-github-nvidia-cuda-rust": {
       "learning_id": "learn-github-nvidia-cuda-rust",
@@ -219400,9 +219400,9 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-m3-learnings Core Invariants",
       "repository": "hf-baai-bge-m3-learnings",
       "source_version": "HEAD",
-      "content_hash": "6b31a19376545bb29a27fc022f985741d52a5e0d631a3860813cb3fc973f1ef2",
+      "content_hash": "413a3c956396eb76e95af63a490525009e7fd15d533729c75dfd0c873ca8476c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T22:35:25.199Z"
+      "persisted_at": "2026-12-13T18:24:44.697Z"
     },
     "domain_intelligence-architecture-intelligence-infinitered-reactotron-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infinitered-reactotron-learnings-core-invariants",
@@ -235105,9 +235105,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "b1a6220f29f7cf5d98cdd683e27736ff7a03e2396ccc88ed4609043e6110f6fc",
+      "content_hash": "c4b247088458b6f822478c37a95a686d2db4adf837633f7bf072592ff3a17405",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T18:11:51.414Z"
+      "persisted_at": "2026-12-13T18:24:48.123Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -235117,9 +235117,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "fa292fd8b6d993f436b220d8f8b7e8df500b30befac7277b031bd466c24ae721",
+      "content_hash": "4ef17d3b41513f6e9581b4431e10622ad5373d939abca107004758ef49a90734",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T18:11:51.754Z"
+      "persisted_at": "2026-12-13T18:24:48.404Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -247184,9 +247184,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "e485d7d0786e0d6056ba0a476ca888e5a00e8c95eb7c573a9801988550ffcdea",
+      "content_hash": "1e6b99f39884be5296fc44b8e6a4aaed08052010b155c66e7a4bc35e5b162b3d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T18:11:49.675Z"
+      "persisted_at": "2026-12-13T18:24:46.860Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -454610,13 +454610,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-UN8H-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BAOY-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "6dc4ae9fbb0efdfb918f656b97899599f8b5960af0845e26c9cc5314c53431d3",
+      "content_hash": "5d2602a87c048cee34a0f6d905f4a283955bc67635b26171e29ef402ef2686d3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T18:11:50.945Z"
+      "persisted_at": "2026-12-13T18:24:47.842Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",

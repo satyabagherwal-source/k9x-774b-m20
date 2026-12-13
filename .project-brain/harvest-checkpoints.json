@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T18:11:35.090Z",
+  "last_updated": "2026-12-13T18:24:32.835Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -935,14 +935,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-m3",
-      "content_hash": "6e7b63752c44bc9481a129bb158541cee90571dc0678ea1e6145a0a0b9b17ca7",
-      "verified_at": "2026-12-11T22:34:43.880Z",
+      "content_hash": "e2adf794b657bb1633f9c055bdebdecc5b226da8cfef8cab8b14ea817b9f92b7",
+      "verified_at": "2026-12-13T18:24:32.834Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T22:34:43.880Z"
+      "last_updated": "2026-12-13T18:24:32.834Z"
     },
     "Qwen/Qwen3-0.6B": {
       "repository": "Qwen/Qwen3-0.6B",

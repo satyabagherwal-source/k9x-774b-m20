@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T18:11:35.085Z",
-  "total_cycles_completed": 17617,
-  "total_learnings_persisted": 17617,
+  "last_updated": "2026-12-13T18:24:32.831Z",
+  "total_cycles_completed": 17618,
+  "total_learnings_persisted": 17618,
   "total_rules_promoted": 15023,
   "history": [
-    {
-      "timestamp": "2026-12-12T17:09:15.685Z",
-      "repository": "cilium/cilium",
-      "learningId": "learn-github-cilium-cilium",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T17:20:14.451Z",
       "repository": "black-forest-labs/flux-3-image-klein",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-13T18:11:35.085Z",
       "repository": "google-bert/bert-base-uncased",
       "learningId": "learn-huggingface-google-bert-bert-base-uncased",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T18:24:32.831Z",
+      "repository": "BAAI/bge-m3",
+      "learningId": "learn-huggingface-baai-bge-m3",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

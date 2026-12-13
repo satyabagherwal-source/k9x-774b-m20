@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/BAAI/bge-m3",
   "source_version": "hf-baai-bge-m3",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T22:34:44.185Z",
+  "timestamp": "2026-12-13T18:24:33.150Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-baai-bge-m3",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [BAAI/bge-m3](https://huggingface.co/BAAI/bge-m3) (Revision: `hf-baai-bg`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T22:34:44.185Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T18:24:33.150Z`  
 > **Learning ID**: `learn-huggingface-baai-bge-m3`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-baai-bge-m3-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/BAAI/bge-m3](https://huggingface.co/BAAI/bge-m3))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T22:34:43.156Z  
+> **Harvest Timestamp**: 2026-12-13T18:24:31.941Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: sentence-similarity
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 37366226 downloads | 3677 likes
+- **Stars / Engagement**: 36261342 downloads | 3684 likes
 
 ---
 
