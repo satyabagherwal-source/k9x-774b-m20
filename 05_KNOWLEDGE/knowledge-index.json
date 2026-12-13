@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T12:52:43.161Z",
+  "last_updated": "2026-12-13T13:06:55.537Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -113391,9 +113391,9 @@
       "title": "Research & Knowledge Intelligence: TaichuAI/ZDTaichu5.0-9B Core Invariants",
       "repository": "TaichuAI/ZDTaichu5.0-9B",
       "source_version": "hf-taichuai-zdtaichu5.0-9b",
-      "content_hash": "27c578ee3ea3637ab6d6f0bf52b2d19aee4b1995f0d31bda1c180722375d3a75",
+      "content_hash": "2aec58e37f39757bcc37d964d6e499ebde5cd6b642500815b87aa5902dd1380d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T18:00:36.089Z"
+      "persisted_at": "2026-12-13T13:06:40.974Z"
     },
     "candidate_directive-deps-dev-bump-hono-4574": {
       "item_id": "candidate_directive-deps-dev-bump-hono-4574",
@@ -113451,9 +113451,9 @@
       "title": "Research & Knowledge Intelligence: hf-taichuai-zdtaichu5.0-9b-learnings Core Invariants",
       "repository": "hf-taichuai-zdtaichu5.0-9b-learnings",
       "source_version": "HEAD",
-      "content_hash": "652e42cd913a3b428d77c29ff795092fac4988b1f89a13dfb4580b0c6fb15e5f",
+      "content_hash": "48febaf748a13d3a55d5fa0f338a5abb0dbd14ef4eeb4b0418c656d507cf90aa",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T18:01:33.344Z"
+      "persisted_at": "2026-12-13T13:06:52.468Z"
     },
     "domain_intelligence-architecture-intelligence-microsoft-agent-governance-toolkit-learnings-core-inva": {
       "item_id": "domain_intelligence-architecture-intelligence-microsoft-agent-governance-toolkit-learnings-core-inva",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "6cac88a52ba29509b684bff3eb504b2605b49594e2a5d942688c68460651b2a2",
+      "content_hash": "0ed726d4288bb0a8c7a9bdaa086714102406f420adc9a7558ff5f3d8f49f26fc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T11:37:42.966Z"
+      "persisted_at": "2026-12-13T13:06:55.263Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b23a0aa8fa18a3b97d7a9c860efd733498ba481ff8e9f30dfd4a2374c3e65c7",
+      "content_hash": "6ab4bb42aa74bf3a80564f2fdff136b231a295902f70216ea8a7fd6efded9dea",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T11:37:43.279Z"
+      "persisted_at": "2026-12-13T13:06:55.537Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -221928,9 +221928,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "092ba043346e5b7269e82eda424c9c00b3c4789ece97bd09f39521930cfd9f9a",
+      "content_hash": "c3eeb9597ecfd66836ec0e2845cb48f8def7225f1600e4e8197c178ac365724b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T06:57:57.382Z"
+      "persisted_at": "2026-12-13T13:06:53.698Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221940,9 +221940,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "936f3e4133dfc4b4b12c369b1336a03432de1e428a8f117fba3f798b2b4f842d",
+      "content_hash": "d622699a0d425636705bb1377d523d4e56dda1b3f2b967bae8fe58d578312c2d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T06:57:57.646Z"
+      "persisted_at": "2026-12-13T13:06:53.978Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -301456,7 +301456,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/TaichuAI/ZDTaichu5.0-9B",
       "source_version": "hf-taichuai-zdtaichu5.0-9b",
-      "content_hash": "0070826463dd223f404a195790513e2be85e56debc0e91e41f5879f8f3111f71",
+      "content_hash": "a8a75f04110e672e57323e92e7da1b24eaa86f8eaec880d73c088a498dd240b1",
       "dossier_path": "07_PROJECT_LEARNING/hf-taichuai-zdtaichu5.0-9b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-taichuai-zdtaichu5.0-9b-learnings.md",
       "promoted_rules": [
@@ -301481,7 +301481,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T18:00:35.351Z",
+      "verified_at": "2026-12-13T13:06:40.294Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -476133,13 +476133,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-S08P-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-YGQO-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "37a1610ef944316a06781008e8d43528f87b389d60aadd4aa4f08d39b4908fea",
+      "content_hash": "4b6d73942c17269b6cc175c6b9d1d5e41efd9663f48282c960696f6b572117f1",
       "domain_letter": "I",
-      "persisted_at": "2026-12-13T06:57:57.050Z"
+      "persisted_at": "2026-12-13T13:06:53.377Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -479627,13 +479627,13 @@
       "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-RS3W-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-YHYK-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "title": "web): screen local serve-web requests by host and origin",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "42efcf367fc6c5137cc01cbbc7fa0ffeb554c20561a54dd972af272073233c0c",
+      "content_hash": "ce2688cb4fa995f2ca3c92a2786a96d3c61c3f1e3c8b2bdc3789fb82e74e74a0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T11:37:42.675Z"
+      "persisted_at": "2026-12-13T13:06:54.960Z"
     },
     "rule-13582": {
       "learning_id": "rule-13582",

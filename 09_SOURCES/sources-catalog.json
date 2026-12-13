@@ -455,8 +455,8 @@
     "sourceUrl": "https://huggingface.co/TaichuAI/ZDTaichu5.0-9B",
     "sourceVersion": "hf-taichuai-zdtaichu5.0-9b",
     "license": "Open-Source",
-    "contentHash": "0070826463dd223f404a195790513e2be85e56debc0e91e41f5879f8f3111f71",
-    "lastHarvestedAt": "2026-12-11T18:00:35.706Z",
+    "contentHash": "a8a75f04110e672e57323e92e7da1b24eaa86f8eaec880d73c088a498dd240b1",
+    "lastHarvestedAt": "2026-12-13T13:06:40.645Z",
     "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b"
   },
   "hf-phocinae-phocinae-largha-150m-v1": {

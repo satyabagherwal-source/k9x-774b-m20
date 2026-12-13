@@ -18685,3 +18685,4 @@ Every entry in this ledger must capture:
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `d9010138` | Multi-dimensional audit evidence | 2026-12-13T12:38:45.714Z |
 | `learn-huggingface-orcarouter-orcasaq-2-27b` | `https://huggingface.co/orcarouter/OrcaSAQ-2-27B` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-13T12:52:17.722Z |
 | `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `62731fa8` | Multi-dimensional audit evidence | 2026-12-13T12:52:33.692Z |
+| `learn-huggingface-taichuai-zdtaichu5-0-9b` | `https://huggingface.co/TaichuAI/ZDTaichu5.0-9B` | `hf-taichua` | Multi-dimensional audit evidence | 2026-12-13T13:06:40.645Z |

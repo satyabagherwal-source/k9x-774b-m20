@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T12:52:33.701Z",
-  "total_cycles_completed": 17581,
-  "total_learnings_persisted": 17581,
+  "last_updated": "2026-12-13T13:06:40.651Z",
+  "total_cycles_completed": 17582,
+  "total_learnings_persisted": 17582,
   "total_rules_promoted": 15007,
   "history": [
-    {
-      "timestamp": "2026-12-12T14:40:51.609Z",
-      "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
-      "learningId": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T14:40:54.321Z",
       "repository": "codewhale-hq/Codewhale",
@@ -1403,6 +1396,13 @@
       "repository": "databendlabs/databend",
       "learningId": "learn-github-databendlabs-databend",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T13:06:40.651Z",
+      "repository": "TaichuAI/ZDTaichu5.0-9B",
+      "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

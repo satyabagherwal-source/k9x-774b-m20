@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T12:52:33.706Z",
+  "last_updated": "2026-12-13T13:06:40.655Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -560,14 +560,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-taichuai-zdtaichu5-0-9b",
-      "content_hash": "0070826463dd223f404a195790513e2be85e56debc0e91e41f5879f8f3111f71",
-      "verified_at": "2026-12-11T18:00:35.715Z",
+      "content_hash": "a8a75f04110e672e57323e92e7da1b24eaa86f8eaec880d73c088a498dd240b1",
+      "verified_at": "2026-12-13T13:06:40.654Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T18:00:35.715Z"
+      "last_updated": "2026-12-13T13:06:40.654Z"
     },
     "Comfy-Org/Qwen-Image-2.1": {
       "repository": "Comfy-Org/Qwen-Image-2.1",

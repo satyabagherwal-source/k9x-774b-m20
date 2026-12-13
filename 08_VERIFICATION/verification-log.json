@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-MP4D",
-    "timestamp": "2026-12-11T15:14:21.997Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "794cea35a7a79ffd379fa13eec42d80f8a99a340d1751b273e1d877ea9f6db52",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-MRDO",
     "timestamp": "2026-12-11T15:14:24.924Z",
     "repository": "clockworklabs/SpacetimeDB",
@@ -7492,6 +7477,21 @@
     "contentHash": "6021a1d72e02dcef53f2b05c5e161b861722f42ce3d5b6e10876475a429186f8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-Y6WV",
+    "timestamp": "2026-12-13T13:06:40.639Z",
+    "repository": "TaichuAI/ZDTaichu5.0-9B",
+    "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b",
+    "contentHash": "a8a75f04110e672e57323e92e7da1b24eaa86f8eaec880d73c088a498dd240b1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
