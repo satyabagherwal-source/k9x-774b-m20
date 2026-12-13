@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-ZF7V",
-    "timestamp": "2026-12-11T20:04:11.851Z",
-    "repository": "Alissonerdx/BFS-Best-Face-Swap",
-    "learningId": "learn-huggingface-alissonerdx-bfs-best-face-swap",
-    "contentHash": "90403bbe231eee2dbef2b42c8f6df33a2e8d3188ca84935358dfb48655b41b08",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-ZOJ2",
     "timestamp": "2026-12-11T20:04:23.918Z",
     "repository": "beclab/Olares",
@@ -7492,6 +7477,21 @@
     "contentHash": "cebd32d2374844a3900490dacdf9d0d0b76e8d3e0892064651919f2421c9def3",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-H1K9",
+    "timestamp": "2026-12-13T22:13:12.873Z",
+    "repository": "openai/gpt-oss-20b",
+    "learningId": "learn-huggingface-openai-gpt-oss-20b",
+    "contentHash": "8a46592dddb317fbaac36b8acd3e268ef7dc0b832f34983452b63119330e6871",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

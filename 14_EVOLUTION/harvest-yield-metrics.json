@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T22:03:16.177Z",
-  "total_cycles_completed": 17650,
-  "total_learnings_persisted": 17650,
+  "last_updated": "2026-12-13T22:13:12.883Z",
+  "total_cycles_completed": 17651,
+  "total_learnings_persisted": 17651,
   "total_rules_promoted": 15036,
   "history": [
-    {
-      "timestamp": "2026-12-12T19:41:24.224Z",
-      "repository": "xevrion/hatchzip",
-      "learningId": "learn-github-xevrion-hatchzip",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T19:41:31.911Z",
       "repository": "CaviraOSS/LongMemory",
@@ -1403,6 +1396,13 @@
       "repository": "czy0729/Bangumi",
       "learningId": "learn-github-czy0729-bangumi",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T22:13:12.883Z",
+      "repository": "openai/gpt-oss-20b",
+      "learningId": "learn-huggingface-openai-gpt-oss-20b",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

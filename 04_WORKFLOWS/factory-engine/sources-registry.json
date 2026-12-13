@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T22:03:20.207Z",
-    "lastVerified": "2026-12-13T22:03:20.207Z",
+    "lastChecked": "2026-12-13T22:13:24.379Z",
+    "lastVerified": "2026-12-13T22:13:24.379Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -241,8 +241,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-13T21:21:50.932Z",
-    "lastVerified": "2026-12-13T21:21:50.932Z",
+    "lastChecked": "2026-12-13T22:13:24.371Z",
+    "lastVerified": "2026-12-13T22:13:24.371Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -739,9 +739,9 @@
   "rustls-rustls": {
     "name": "rustls",
     "officialUrl": "https://github.com/rustls/rustls",
-    "lastChecked": "2026-12-13T16:07:40.291Z",
+    "lastChecked": "2026-12-13T22:13:19.405Z",
     "revisionIdentifier": "96b105bc",
-    "lastVerified": "2026-12-13T16:07:40.291Z"
+    "lastVerified": "2026-12-13T22:13:19.405Z"
   },
   "influxdata-influxdb": {
     "name": "influxdb",
@@ -3825,5 +3825,50 @@
     "lastChecked": "2026-12-13T22:03:15.357Z",
     "revisionIdentifier": "43ab94ca",
     "lastVerified": "2026-12-13T22:03:15.357Z"
+  },
+  "smol-rs-smol": {
+    "name": "smol",
+    "officialUrl": "https://github.com/smol-rs/smol",
+    "lastChecked": "2026-12-13T22:13:09.426Z",
+    "revisionIdentifier": "41579301",
+    "lastVerified": "2026-12-13T22:13:09.426Z"
+  },
+  "hf-openai-gpt-oss-20b": {
+    "name": "openai/gpt-oss-20b",
+    "officialUrl": "https://huggingface.co/openai/gpt-oss-20b",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T22:13:12.018Z",
+    "lastVerified": "2026-12-13T22:13:12.018Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openai-gpt-oss-20b",
+    "contentHash": "8a46592dddb317fbaac36b8acd3e268ef7dc0b832f34983452b63119330e6871",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "jpush-aurora-imui": {
+    "name": "aurora-imui",
+    "officialUrl": "https://github.com/jpush/aurora-imui",
+    "lastChecked": "2026-12-13T22:13:14.531Z",
+    "revisionIdentifier": "fb74b792",
+    "lastVerified": "2026-12-13T22:13:14.531Z"
+  },
+  "aquasecurity-trivy": {
+    "name": "trivy",
+    "officialUrl": "https://github.com/aquasecurity/trivy",
+    "lastChecked": "2026-12-13T22:13:17.054Z",
+    "revisionIdentifier": "775a5e4b",
+    "lastVerified": "2026-12-13T22:13:17.054Z"
+  },
+  "amrdeveloper-gql": {
+    "name": "GQL",
+    "officialUrl": "https://github.com/AmrDeveloper/GQL",
+    "lastChecked": "2026-12-13T22:13:21.885Z",
+    "revisionIdentifier": "3a76cfee",
+    "lastVerified": "2026-12-13T22:13:21.885Z"
   }
 }

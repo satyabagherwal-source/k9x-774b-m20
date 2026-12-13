@@ -18728,3 +18728,4 @@
 | `CYCLE-20261213-41UJ` | `2026-12-13T22:03:06.715Z` | `zai-org/GLM-5.2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zai-org-glm-5.2-learnings.md` | Yes (`ad2e5c23...`) |
 | `CYCLE-20261213-43Z8` | `2026-12-13T22:03:09.476Z` | `webrtc-rs/webrtc` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`0f28a65e...`) |
 | `CYCLE-20261213-494Y` | `2026-12-13T22:03:16.162Z` | `czy0729/Bangumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13889` | Yes (`cebd32d2...`) |
+| `CYCLE-20261213-H1K9` | `2026-12-13T22:13:12.873Z` | `openai/gpt-oss-20b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-gpt-oss-20b-learnings.md` | Yes (`8a46592d...`) |

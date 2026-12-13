@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T22:03:16.182Z",
+  "last_updated": "2026-12-13T22:13:12.887Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1250,14 +1250,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openai-gpt-oss-20b",
-      "content_hash": "ed12762cba25f08a1d9486ab589caded76cecd44501a0c87258b2184e1c2b412",
-      "verified_at": "2026-12-12T02:11:38.860Z",
+      "content_hash": "8a46592dddb317fbaac36b8acd3e268ef7dc0b832f34983452b63119330e6871",
+      "verified_at": "2026-12-13T22:13:12.886Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T02:11:38.860Z"
+      "last_updated": "2026-12-13T22:13:12.886Z"
     },
     "meta-llama/Llama-2-7b-chat-hf": {
       "repository": "meta-llama/Llama-2-7b-chat-hf",
