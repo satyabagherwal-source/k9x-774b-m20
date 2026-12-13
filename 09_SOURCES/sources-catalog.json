@@ -495,8 +495,8 @@
     "sourceUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
     "sourceVersion": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b",
     "license": "Open-Source",
-    "contentHash": "880b52e330f461d675d356a23f144180685829e31eacc33a05be9affe2683b40",
-    "lastHarvestedAt": "2026-12-11T18:40:16.373Z",
+    "contentHash": "687185fd03e7522707240058659e4f6d6042def297c5080250cc6bbc7b97e566",
+    "lastHarvestedAt": "2026-12-13T13:50:17.904Z",
     "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b"
   },
   "hf-inclusionai-ming-image-0.1-design": {
@@ -2623,10 +2623,10 @@
     "repository": "goodrain/rainbond",
     "platform": "github",
     "sourceUrl": "https://github.com/goodrain/rainbond",
-    "sourceVersion": "1a536fb9",
+    "sourceVersion": "d25ca3c9",
     "license": "NOASSERTION",
-    "contentHash": "473f7937922545a0f0393a7590d73748e13609ef0a9877ade035285d939acc99",
-    "lastHarvestedAt": "2026-12-12T17:34:44.516Z",
+    "contentHash": "82e99b648b01ff26df1cb26a1b110af55768646d0eda2c31e33f480f615d484e",
+    "lastHarvestedAt": "2026-12-13T13:48:47.402Z",
     "learningId": "learn-github-goodrain-rainbond"
   },
   "bee-san-ciphey": {

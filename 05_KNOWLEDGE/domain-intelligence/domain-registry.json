@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T13:33:10.292Z",
-  "total_records": 4010,
+  "last_updated": "2026-12-13T13:50:29.781Z",
+  "total_records": 4012,
   "domains": {
     "A": {
       "total": 40,
@@ -1665,7 +1665,7 @@
       ]
     },
     "G": {
-      "total": 622,
+      "total": 624,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2288,7 +2288,9 @@
         "domain_intelligence-architecture-intelligence-max-sixty-worktrunk-core-invariants",
         "domain_intelligence-architecture-intelligence-max-sixty-worktrunk-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-moonshotai-kimi-k3-core-invariants",
-        "domain_intelligence-architecture-intelligence-hf-moonshotai-kimi-k3-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-hf-moonshotai-kimi-k3-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invariants",
+        "domain_intelligence-architecture-intelligence-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learnings-core"
       ]
     },
     "H": {
@@ -10743,8 +10745,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "9e931a5965d413ba113ade401e0bfd0632fc75a9b595f1c1d203fb418b4c2e11",
-      "created_at": "2026-12-13T13:33:08.921Z"
+      "content_hash": "dfa0851d9d6d7e006af9bf2b5a1a423883fd367744f4ccbe1c57166cb58538f7",
+      "created_at": "2026-12-13T13:50:29.781Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -23694,8 +23696,8 @@
       "title": "Technical Construction Intelligence: goodrain/rainbond Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-technical-construction-intelligence-goodrain-rainbond-core-inv.md",
       "repository": "goodrain/rainbond",
-      "content_hash": "5804e9b93badcd29b32081f60838ce76fc25b1f1085abb634052b5036fe8276b",
-      "created_at": "2026-12-12T17:34:45.207Z"
+      "content_hash": "54e3596f7158c106dadf22f64a46bc7d0c350d18da9051d37b9eb7f63696228b",
+      "created_at": "2026-12-13T13:48:48.274Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-core-invariants",
@@ -23763,8 +23765,8 @@
       "title": "Technical Construction Intelligence: goodrain-rainbond-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-learnings-technical-construction-intelligence-goodrain-rainbon.md",
       "repository": "goodrain-rainbond-learnings",
-      "content_hash": "a14fdf8a6969f9a4fba3216e4d0a6449cb2547903118c437536597259a1871ec",
-      "created_at": "2026-12-12T17:34:55.790Z"
+      "content_hash": "815c60bc1ee43fd2ee5f0a1ab4bf2aba0fec78c1174e43df60db821e87021dbd",
+      "created_at": "2026-12-13T13:50:27.654Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants",
@@ -70928,6 +70930,24 @@
       "repository": "hf-xingchen-agi-xing4.0-29b-a4b-learnings",
       "content_hash": "862e657cc4792a8da9dfeb2377f86dd4a5b06293a70320e2fa104e928e5228c3",
       "created_at": "2026-12-13T11:24:26.672Z"
+    },
+    "domain_intelligence-architecture-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-architecture-intelligence-xiaomimimo-mim.md",
+      "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+      "content_hash": "d70be459cf47616276854f8535717bcfd2aa8ddb946edb32be51217d2dcc7582",
+      "created_at": "2026-12-13T13:50:18.859Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learnings-core": {
+      "record_id": "domain_intelligence-architecture-intelligence-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learnings-core",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learnings-architecture-intelligence-hf-x.md",
+      "repository": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings",
+      "content_hash": "de769516ba4203ff22190a4903013c7525fcc8833eaa823b5c7682d1149e0df2",
+      "created_at": "2026-12-13T13:50:25.176Z"
     }
   }
 }

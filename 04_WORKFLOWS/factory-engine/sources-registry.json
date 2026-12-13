@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T13:33:07.146Z",
-    "lastVerified": "2026-12-13T13:33:07.146Z",
+    "lastChecked": "2026-12-13T13:50:23.172Z",
+    "lastVerified": "2026-12-13T13:50:23.172Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -145,9 +145,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-13T06:57:48.905Z",
+    "lastChecked": "2026-12-13T13:48:44.015Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-13T06:57:48.905Z"
+    "lastVerified": "2026-12-13T13:48:44.015Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -159,9 +159,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-13T12:52:28.588Z",
+    "lastChecked": "2026-12-13T13:48:49.248Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-13T12:52:28.588Z"
+    "lastVerified": "2026-12-13T13:48:49.248Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1877,5 +1877,60 @@
     "lastChecked": "2026-12-13T13:33:04.629Z",
     "revisionIdentifier": "d24c9383",
     "lastVerified": "2026-12-13T13:33:04.629Z"
+  },
+  "ratatui-ratatui": {
+    "name": "ratatui",
+    "officialUrl": "https://github.com/ratatui/ratatui",
+    "lastChecked": "2026-12-13T13:48:34.103Z",
+    "revisionIdentifier": "f7111721",
+    "lastVerified": "2026-12-13T13:48:34.103Z"
+  },
+  "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b": {
+    "name": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+    "officialUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T13:48:36.607Z",
+    "lastVerified": "2026-12-13T13:48:36.607Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b",
+    "contentHash": "687185fd03e7522707240058659e4f6d6042def297c5080250cc6bbc7b97e566",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "welldone-software-why-did-you-render": {
+    "name": "why-did-you-render",
+    "officialUrl": "https://github.com/welldone-software/why-did-you-render",
+    "lastChecked": "2026-12-13T13:48:39.065Z",
+    "revisionIdentifier": "3ec3512d",
+    "lastVerified": "2026-12-13T13:48:39.065Z"
+  },
+  "goodrain-rainbond": {
+    "name": "goodrain/rainbond",
+    "officialUrl": "https://github.com/goodrain/rainbond",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-13T13:48:45.253Z",
+    "lastVerified": "2026-12-13T13:48:45.253Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-goodrain-rainbond",
+    "contentHash": "82e99b648b01ff26df1cb26a1b110af55768646d0eda2c31e33f480f615d484e",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "caviraoss-longmemory": {
+    "name": "LongMemory",
+    "officialUrl": "https://github.com/CaviraOSS/LongMemory",
+    "lastChecked": "2026-12-13T13:48:46.552Z",
+    "revisionIdentifier": "81686fc9",
+    "lastVerified": "2026-12-13T13:48:46.552Z"
   }
 }

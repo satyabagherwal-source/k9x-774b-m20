@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T13:33:10.780Z",
+  "last_updated": "2026-12-13T13:50:30.193Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35146,
+  "total_items": 35161,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e931a5965d413ba113ade401e0bfd0632fc75a9b595f1c1d203fb418b4c2e11",
+      "content_hash": "dfa0851d9d6d7e006af9bf2b5a1a423883fd367744f4ccbe1c57166cb58538f7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T13:33:08.921Z"
+      "persisted_at": "2026-12-13T13:50:29.781Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b81454ced22f56283768d44ec3c91c528e2639c5bd44f842f879951aa88f525b",
+      "content_hash": "570ac69b04a874436af684af7cb9f04cb82ca60c2b90578283d642fbd652074d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T13:33:09.192Z"
+      "persisted_at": "2026-12-13T13:50:30.193Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -262860,8 +262860,8 @@
       "slug": "goodrain-rainbond",
       "platform": "github",
       "source_url": "https://github.com/goodrain/rainbond",
-      "source_version": "1a536fb9",
-      "content_hash": "473f7937922545a0f0393a7590d73748e13609ef0a9877ade035285d939acc99",
+      "source_version": "d25ca3c9",
+      "content_hash": "82e99b648b01ff26df1cb26a1b110af55768646d0eda2c31e33f480f615d484e",
       "dossier_path": "07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
       "promoted_rules": [
@@ -262944,6 +262944,11 @@
           "number": 13733,
           "title": "pin ROI 57d9151e and require immutable tag dispatch-ref",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13865,
+          "title": "harden VM lifecycle, native restore, and pod status",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -262951,7 +262956,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T17:34:44.112Z",
+      "verified_at": "2026-12-13T13:48:46.903Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262993,10 +262998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-technical-construction-intelligence-goodrain-rainbond-core-inv.md",
       "title": "Technical Construction Intelligence: goodrain/rainbond Core Invariants",
       "repository": "goodrain/rainbond",
-      "source_version": "1a536fb9",
-      "content_hash": "5804e9b93badcd29b32081f60838ce76fc25b1f1085abb634052b5036fe8276b",
+      "source_version": "d25ca3c9",
+      "content_hash": "54e3596f7158c106dadf22f64a46bc7d0c350d18da9051d37b9eb7f63696228b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T17:34:45.207Z"
+      "persisted_at": "2026-12-13T13:48:48.274Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-goodrain-rainbond": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-goodrain-rainbond",
@@ -263005,10 +263010,10 @@
       "relative_path": "08_VERIFICATION/goodrain-rainbond-verification-protocol-empirical-defect-shield-for-goodrain-rai.md",
       "title": "Verification Protocol: Empirical Defect Shield for goodrain/rainbond",
       "repository": "goodrain/rainbond",
-      "source_version": "1a536fb9",
-      "content_hash": "d8bb6a97328e1ebb60d82a788c6942131fdef84e9140afef286f941703b8af95",
+      "source_version": "d25ca3c9",
+      "content_hash": "81baf97a1d7d2c45aa5cfe88d9424e1190407db2c829fe47f034e3b975ede54d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T17:34:45.518Z"
+      "persisted_at": "2026-12-13T13:48:48.725Z"
     },
     "learn-github-seekstorm-seekstorm": {
       "learning_id": "learn-github-seekstorm-seekstorm",
@@ -263121,9 +263126,9 @@
       "title": "Technical Construction Intelligence: goodrain-rainbond-learnings Core Invariants",
       "repository": "goodrain-rainbond-learnings",
       "source_version": "HEAD",
-      "content_hash": "a14fdf8a6969f9a4fba3216e4d0a6449cb2547903118c437536597259a1871ec",
+      "content_hash": "815c60bc1ee43fd2ee5f0a1ab4bf2aba0fec78c1174e43df60db821e87021dbd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T17:34:55.790Z"
+      "persisted_at": "2026-12-13T13:50:27.654Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-goodrain-rainbond-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-goodrain-rainbond-learnings",
@@ -263133,9 +263138,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for goodrain-rainbond-learnings",
       "repository": "goodrain-rainbond-learnings",
       "source_version": "HEAD",
-      "content_hash": "d538020ba63e59312a981443dc40993c178c4eb546ac7639886cf56ce0635c1c",
+      "content_hash": "4de1b0e8e395918723a8f2050c445749cad33b0ad6f47bf5f472cb7b46ef92bb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T17:34:56.110Z"
+      "persisted_at": "2026-12-13T13:50:28.070Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants",
@@ -301961,16 +301966,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
       "source_version": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b",
-      "content_hash": "880b52e330f461d675d356a23f144180685829e31eacc33a05be9affe2683b40",
+      "content_hash": "687185fd03e7522707240058659e4f6d6042def297c5080250cc6bbc7b97e566",
       "dossier_path": "07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 13866,
+          "title": "Hybrid Linear-Attention / Full-Attention KV-State Decoupling",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13867,
+          "title": "Tri-Axis MRoPE Coordinate Bounds Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13868,
+          "title": "Dual-EOS Ingestion and Streaming Tokenizer Termination Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T18:40:16.034Z",
+      "verified_at": "2026-12-13T13:50:17.416Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -479627,13 +479648,13 @@
       "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-W887-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-IJ94-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "title": "web): screen local serve-web requests by host and origin",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf561cc3a910948d52d4374313c20221cc7e46257c5b19b5cf993b62ca47c130",
+      "content_hash": "aa21b21c3e096235e09a6aa94d52d834d90c83bbbbd42b255fa614c401ad7224",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T13:33:08.650Z"
+      "persisted_at": "2026-12-13T13:50:29.372Z"
     },
     "rule-13582": {
       "learning_id": "rule-13582",
@@ -491071,6 +491092,194 @@
       "content_hash": "ca6c429c2a336bc01a158ba2ade20e1248ec7d4b727fbc7078a0df1c00110470",
       "domain_letter": "H",
       "persisted_at": "2026-12-13T12:52:39.958Z"
+    },
+    "rule-13865": {
+      "learning_id": "rule-13865",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13865,
+      "title": "harden VM lifecycle, native restore, and pod status",
+      "source_url": "https://github.com/goodrain/rainbond",
+      "source_version": "d25ca3c9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T13:48:46.903Z"
+    },
+    "candidate_directive-harden-vm-lifecycle-native-restore-and-pod-status": {
+      "item_id": "candidate_directive-harden-vm-lifecycle-native-restore-and-pod-status",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GCVU-harden-vm-lifecycle-native-restore-and-pod-status.md",
+      "title": "harden VM lifecycle, native restore, and pod status",
+      "repository": "goodrain/rainbond",
+      "source_version": "d25ca3c9",
+      "content_hash": "a8c0ad6604257ebb059a6c01659f94e22dba2ee49db2e84eabb2a4f58a975d43",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T13:48:47.807Z"
+    },
+    "rule-13866": {
+      "learning_id": "rule-13866",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13866,
+      "title": "Hybrid Linear-Attention / Full-Attention KV-State Decoupling",
+      "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+      "source_version": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T13:50:17.416Z"
+    },
+    "rule-13867": {
+      "learning_id": "rule-13867",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13867,
+      "title": "Tri-Axis MRoPE Coordinate Bounds Invariant",
+      "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+      "source_version": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T13:50:17.416Z"
+    },
+    "rule-13868": {
+      "learning_id": "rule-13868",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13868,
+      "title": "Dual-EOS Ingestion and Streaming Tokenizer Termination Invariant",
+      "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+      "source_version": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T13:50:17.416Z"
+    },
+    "domain_intelligence-architecture-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-architecture-intelligence-xiaomimimo-mim.md",
+      "title": "Architecture Intelligence: XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B Core Invariants",
+      "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+      "source_version": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b",
+      "content_hash": "d70be459cf47616276854f8535717bcfd2aa8ddb946edb32be51217d2dcc7582",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T13:50:18.859Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-xiaomimimo-mimo-v2-6-distill-qwen-9": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-xiaomimimo-mimo-v2-6-distill-qwen-9",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-adr-subsystem-boundary-modular-decouplin.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+      "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+      "source_version": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b",
+      "content_hash": "c4112ef45cd7c83c169605cffd60d2e3b417eacc5e85a78d744c80a7969c09a7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T13:50:19.333Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-xiaomimimo-mimo-v2-6-distill-q": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xiaomimimo-mimo-v2-6-distill-q",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-verification-protocol-empirical-defect-s.md",
+      "title": "Verification Protocol: Empirical Defect Shield for XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+      "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+      "source_version": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b",
+      "content_hash": "65c760f6a2a1f2d0d27e69d92049b1ab6e71fce41fe5a49584ac3b01a3b2c9ad",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-13T13:50:19.734Z"
+    },
+    "candidate_directive-hybrid-linear-attention-full-attention-kv-state-decoupling": {
+      "item_id": "candidate_directive-hybrid-linear-attention-full-attention-kv-state-decoupling",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IF16-hybrid-linear-attention-full-attention-kv-state-decoupling.md",
+      "title": "Hybrid Linear-Attention / Full-Attention KV-State Decoupling",
+      "repository": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1f3e87319fe6a6b5e05e7cb9b96b8da4d5893502cb60793319f6da6ce296b338",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T13:50:23.900Z"
+    },
+    "candidate_directive-tri-axis-mrope-coordinate-bounds-invariant": {
+      "item_id": "candidate_directive-tri-axis-mrope-coordinate-bounds-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IF16-tri-axis-mrope-coordinate-bounds-invariant.md",
+      "title": "Tri-Axis MRoPE Coordinate Bounds Invariant",
+      "repository": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3e0d8964cc016f965574a998341824bc14ffb63e64c796d182f369e7d28cd3fd",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-13T13:50:24.338Z"
+    },
+    "candidate_directive-dual-eos-ingestion-and-streaming-tokenizer-termination-invariant": {
+      "item_id": "candidate_directive-dual-eos-ingestion-and-streaming-tokenizer-termination-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IF17-dual-eos-ingestion-and-streaming-tokenizer-termination-invariant.md",
+      "title": "Dual-EOS Ingestion and Streaming Tokenizer Termination Invariant",
+      "repository": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fb14384dfa340eca12d7d081b2194d0548101c18e878def27770f6506cafe4e1",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-13T13:50:24.762Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learnings-core": {
+      "item_id": "domain_intelligence-architecture-intelligence-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learnings-core",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learnings-architecture-intelligence-hf-x.md",
+      "title": "Architecture Intelligence: hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings Core Invariants",
+      "repository": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "de769516ba4203ff22190a4903013c7525fcc8833eaa823b5c7682d1149e0df2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T13:50:25.176Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hf-xiaomimimo-mimo-v2-6-distill-qwe": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hf-xiaomimimo-mimo-v2-6-distill-qwe",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learnings-adr-subsystem-boundary-modular.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings",
+      "repository": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "45e7ca31696109a35a83048061405016cfad4bf142f034611c4b32cb46a5d3c9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T13:50:25.564Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-xiaomimimo-mimo-v2-6-distil": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-xiaomimimo-mimo-v2-6-distil",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learnings-verification-protocol-empirica.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings",
+      "repository": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a08cd13ddef8ae4d6828264e1577fb22ecae2b2bc1a257b471fb348d930b6788",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-13T13:50:25.958Z"
+    },
+    "candidate_directive-vm-harden-vm-lifecycle-native-restore-and-pod-status": {
+      "item_id": "candidate_directive-vm-harden-vm-lifecycle-native-restore-and-pod-status",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IHLZ-vm-harden-vm-lifecycle-native-restore-and-pod-status.md",
+      "title": "vm): harden VM lifecycle, native restore, and pod status",
+      "repository": "goodrain-rainbond-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cfaae8433c981674809db5ab1352bf94f3732a01166fc340ab57fe548bd138b9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T13:50:27.244Z"
     }
   },
   "ai-builder-brain": {

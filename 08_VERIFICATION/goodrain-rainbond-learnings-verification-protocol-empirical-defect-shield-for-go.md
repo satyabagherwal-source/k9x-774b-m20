@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T17:34:55.264Z",
+  "timestamp": "2026-12-13T13:50:27.042Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-goodrain-rainbond-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [goodrain-rainbond-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T17:34:55.264Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T13:50:27.042Z`  
 > **Learning ID**: `LEARN-EVO-goodrain-rainbond-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/goodrain-rainbond-learnings.md`  
 > **Source**: github ([https://github.com/goodrain/rainbond](https://github.com/goodrain/rainbond))  
-> **Source Version**: `1a536fb9`  
+> **Source Version**: `d25ca3c9`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T17:34:42.653Z  
+> **Timestamp**: 2026-12-13T13:48:45.381Z  
 > **Learning ID**: `learn-github-goodrain-rainbond`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/goodrain-rainbond-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/goodrain/rainbond](https://github.com/goodrain/rainbond))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T17:34:42.647Z  
+> **Harvest Timestamp**: 2026-12-13T13:48:45.253Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1315,788 +1315,604 @@ var (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `63765d47` (2026-12-12)
-**Commit Message**: fix(release): pin ROI 57d9151e and require immutable tag dispatch-ref (#2860)
+### Incident Patch 1: `f6ed36fa` (2026-12-13)
+**Commit Message**: fix(vm): harden VM lifecycle, native restore, and pod status (#2867)
 
-Update all reviewed ROI pins to goodrain/roi@main (PR #11) and enforce immutable Git tag dispatch-ref to prevent GitHub workflow_dispatch HTTP 422 on raw commit SHAs:
-
-- ROI_SHA: 57d9151e997c87ca861d53c7867badd3939f0028
-- ROI_TREE: a0782da22826e9ddb662578fe480e0ed224030d2 (also fixes stale 8a386899 tree left by #2859 across offline-main-acceptance.yml, offline_asset_prepare.py, cnb_formal_selector_test.py)
-- ROI_DISPATCH_REF: roi-reviewed-57d9151e997c
-
-Changes:
-- hack/release/cnb_formal_selector.py:
-  - Update ACTIVE_REVIEWED_ROI_SHA and add ACTIVE_REVIEWED_ROI_DISPATCH_REF.
-  - Require --dispatch-ref in dispatch_roi_release() and CLI; reject missing, raw 40-hex commit SHAs, mutable main/master/HEAD, refs/*, and '..'.
-  - Verify GET repos/{roi_repo}/git/ref/tags/{target_ref} proves an existing tag and GET repos/{roi_repo}/commits/{target_ref} resolves to exact roi_sha before POST dispatches.
-  - Record dispatch_ref in the ROI publish receipt.
-- .github/workflows/release-publish.yml:
-  - Pin REVIEWED_ROI_DISPATCH_REF: roi-reviewed-57d9151e997c and pass --dispatch-ref to dispatch-roi.
-- Update remaining wo
-
-**File**: `.github/workflows/cnb-offline-continuation.yml` (modified, +1/-1)
-```diff
-@@ -51,7 +51,7 @@ concurrency:
-   cancel-in-progress: false
- env:
-   ROI_REPO: ${{ vars.RELEASE_ROI_REPO || 'goodrain/roi' }}
--  REVIEWED_ROI_SOURCE_SHA: e6864a04e3309e3e9c0bb2623bd64c090b0fd06d
-+  REVIEWED_ROI_SOURCE_SHA: 57d9151e997c87ca861d53c7867badd3939f0028
-   E2E_REPO: ${{ vars.RELEASE_E2E_REPO || 'goodrain/rainbond-e2e-tests' }}
- jobs:
-   prepare:
-```
-
-**File**: `.github/workflows/cnb-offline-prepare-inputs.yml` (modified, +1/-1)
-```diff
-@@ -36,7 +36,7 @@ permissions:
-   actions: read
- env:
-   ROI_REPO: ${{ vars.RELEASE_ROI_REPO || 'goodrain/roi' }}
--  REVIEWED_ROI_SOURCE_SHA: e6864a04e3309e3e9c0bb2623bd64c090b0fd06d
-+  REVIEWED_ROI_SOURCE_SHA: 57d9151e997c87ca861d53c7867badd3939f0028
-   E2E_REPO: ${{ vars.RELEASE_E2E_REPO || 'goodrain/rainbond-e2e-tests' }}
- jobs:
-   build:
-```
-
-**File**: `.github/workflows/offline-main-acceptance.yml` (modified, +2/-2)
-```diff
-@@ -32,8 +32,8 @@ jobs:
-       ACCEPTANCE_ARCHITECTURE: ${{ matrix.architecture }}
-       ROI_REPO: ${{ vars.RELEASE_ROI_REPO || 'goodrain/roi' }}
-       E2E_REPO: ${{ vars.RELEASE_E2E_REPO || 'goodrain/rainbond-e2e-tests' }}
--      REVIEWED_ROI_SOURCE_SHA: e6864a04e3309e3e9c0bb2623bd64c090b0fd06d
--      REVIEWED_ROI_SOURCE_TREE: 8a386899809c06b94a50b691fb8df2c2f6375bf9
-+      REVIEWED_ROI_SOURCE_SHA: 57d9151e997c87ca861d53c7867badd3939f0028
-+      REVIEWED_ROI_SOURCE_TREE: a0782da22826e9ddb662578fe480e0ed224030d2
-     steps:
-       - id: source
-         name: Fix the actual workflow source
-```
-
-**File**: `.github/workflows/release-publish.yml` (modified, +3/-1)
-```diff
-@@ -59,7 +59,8 @@ env:
-   DOCS_REPO: ${{ vars.RELEASE_DOCS_REPO || 'goodrain/rainbond-docs' }}
-   # roi 发版工作流配置好之前保持关闭（RELEASE_ROI=true 才触发）。
-   ROI_REPO: ${{ vars.RELEASE_ROI_REPO || 'goodrain/roi' }}
--  REVIEWED_ROI_SOURCE_SHA: e6864a04e3309e3e9c0bb2623bd64c090b0fd06d
-+  REVIEWED_ROI_SOURCE_SHA: 57d9151e997c87ca861d53c7867badd3939f0028
-+  REVIEWED_ROI_DISPATCH_REF: roi-reviewed-57d9151e997c
-   ROI_WORKFLOW: release-from-rainbond.yml
-   ROI_PUBLIC_URL: ${{ vars.RELEASE_ROI_PUBLIC_URL || 'https://get.rainbond.com/roi/roi-amd64' }}
-   ROI_PUBLIC_URL_ARM64: ${{ vars.RELEASE_ROI_PUBLIC_URL_ARM64 || 'https://get.rainbond.com/roi/roi-arm64' }}
-@@ -637,6 +638,7 @@ jobs:
-             --roi-repo "$ROI_REPO" \
-             --roi-workflow "$ROI_WORKFLOW" \
-             --roi-sha "$REVIEWED_ROI_SOURCE_SHA" \
-+            --dispatch-ref "$REVIEWED_ROI_DISPATCH_REF" \
-             --tag "$TAG" \
-             --manifest accepted/cnb-release.json \
-             --expected-manifest-sha256 "$CNB_MANIFEST_SHA256" \
-```
-
-**File**: `hack/cnb-release/offline_asset_prepare.py` (modified, +2/-2)
-```diff
-@@ -6,8 +6,8 @@
- import platform_test_bundle,roi_authority,offline_port
- 
- LIMIT=256*1024**2
--ACTIVE_REVIEWED_ROI_SHA='e6864a04e3309e3e9c0bb2623bd64c090b0fd06d'
--ACTIVE_REVIEWED_ROI_TREE='8a386899809c06b94a50b691fb8df2c2f6375bf9'
-+ACTIVE_REVIEWED_ROI_SHA='57d9151e997c87ca861d53c7867badd3939f0028'
-+ACTIVE_REVIEWED_ROI_TREE='a0782da22826e9ddb662578fe480e0ed224030d2'
- ROI_VERSION_PKG='github.com/rainbond/rainbond-offline-installer/pkg/version'
- PINNED_CNB_IMAGE=re.compile(r'[a-z0-9][a-z0-9.:-]*/[a-z0-9._/-]+:[A-Za-z0-9_][A-Za-z0-9_.-]*@sha256:[0-9a-f]{64}\Z')
- RELEASE_VERSION_RE=re.compile(r'v[0-9]+\.[0-9]+\.[0-9]+-release\Z')
-```
-
-**File**: `hack/release/cnb_formal_selector.py` (modified, +22/-10)
-```diff
-@@ -42,7 +42,8 @@
- CAPABILITY_LABEL = 'io.rainbond.cnb.capabilities'
- TRUSTED_SOURCE_REPOSITORY = 'goodrain/rainbond'
- DEFAULT_PUBLIC_BASE = 'https://buildpack.rainbond.com/cnb'
--ACTIVE_REVIEWED_ROI_SHA = 'e6864a04e3309e3e9c0bb2623bd64c090b0fd06d'
-+ACTIVE_REVIEWED_ROI_SHA = '57d9151e997c87ca861d53c7867badd3939f0028'
-+ACTIVE_REVIEWED_ROI_DISPATCH_REF = 'roi-reviewed-57d9151e997c'
- ROI_MODULE_PATH = 'github.com/rainbond/rainbond-offline-installer'
- ROI_VERSION_PKG = ROI_MODULE_PATH + '/pkg/version'
- 
-@@ -62,6 +63,7 @@
- REGISTRY_NS_RE = re.compile(r'[a-z0-9][a-z0-9.:-]*/[a-z0-9._/-]+\Z')
- IMAGE_REF_RE = re.compile(r'[a-z0-9][a-z0-9.:-]*/[a-z0-9._/-]+:[A-Za-z0-9_][A-Za-z0-9_.-]*@sha256:[0-9a-f]{64}\Z')
- RELEASE_TAG_RE = re.compile(r'v[0-9]+\.[0-9]+\.[0-9]+-release\Z')
-+DISPATCH_TAG_RE = re.compile(r'[A-Za-z0-9][A-Za-z0-9._-]{0,127}\Z')
- CAP_RELEASE_RE = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.+-]{0,127}\Z')
- WORKFLOW_NAME_RE = re.compile(r'[A-Za-z0-9_.-]+\.ya?ml\Z')
- 
-@@ -1077,6 +1079,15 @@ def dispatch_roi_release(
-             'formal Rainbond release tag vX.Y.Z-release required')
-     require(isinstance(public_urls, dict) and set(public_urls) == ARCH_SET,
-             'both amd64 and arm64 ROI public URLs are required')
-+    require(isinstance(dispatch_ref, str) and dispatch_ref,
-+            'immutable ROI tag --dispatch-ref is required (GitHub workflow_dispatch rejects raw commit SHAs)')
-+    target_ref = dispatch_ref
-+    require(target_ref not in ('main', 'master', 'HEAD')
-+            and not target_ref.startswith('refs/')
-+            and '..' not in target_ref
-+            and DISPATCH_TAG_RE.fullmatch(target_ref)
-+            and not COMMIT_RE.fullmatch(target_ref),
-+            'refusing mutable or non-tag ROI dispatch ref; an immutable reviewed tag name is required')
- 
-     cnb_inputs = extract_roi_inputs(
-         manifest_path,
-@@ -1096,6 +1107,7 @@ def dispatch_roi_release(
-             'status': 'already_published',
-             'roi_repository': roi_repo,
-             'roi_source_commit': roi_sha,
-+            'dispatch_ref': target_ref,
-             'tag': release_tag,
-             'cnb_inputs': cnb_inputs,
-             'run_id': None,
-@@ -1108,7 +1120,7 @@ def dispatch_roi_release(
-     api = api or _default_gh_api
-     watch_run = watch_run or _default_watch_run
- 
--    # Verify exact reviewed ROI commit exists and workflow is active.
-+    # Verify exact reviewed ROI commit exists, workflow is active, and dispatch_ref is an actual tag resolving to roi_sha.
-     commit_obj = api('GET', 'repos/' + roi_repo + '/commits/' + roi_sha, None)
-     require(isinstance(commit_obj, dict) and commit_obj.get('sha') == roi_sha,
-             'reviewed ROI commit not found in ' + roi_repo)
-@@ -1118,13 +1130,12 @@ def dispatch_roi_release(
-             and wf_obj.get('state') == 'active',
-             'ROI release workflow is not installed/active')
- 
--    target_ref = dispatch_ref if dispatch_ref is not None else roi_sha
--    require(isinstance(target_ref, str) and target_ref and target_ref not in ('main', 'master', 'HEAD'),
--            'refusing mutable ROI dispatch ref; an exact reviewed commit or verified immutable ref is required')
--    if target_ref != roi_sha:
--        resolved = api('GET', 'repos/' + roi_repo + '/commits/' + target_ref, None)
--        require(isinstance(resolved, dict) and resolved.get('sha') == roi_sha,
--                'ROI dispatch ref no longer resolves to reviewed commit ' + roi_sha)
-+    tag_ref = api('GET', 'repos/' + roi_repo + '/git/ref/tags/' + target_ref, None)
-+    require(isinstance(tag_ref, dict) and tag_ref.get('ref') == 'refs/tags/' + target_ref,
-+            'ROI dispatch ref is not an existing tag in ' + roi_repo + ': ' + target_ref)
-+    resolved = api('GET', 'repos/' + roi_repo + '/commits/' + target_ref, None)
-+    require(isinstance(resolved, dict) and resolved.get('sha') == roi_sha,
-+            'ROI dispatch ref no longer resolves to reviewed commit ' + roi_sha)
- 
-     payload = {
-         'ref': target_ref,
-@@ -1170,6 +1181,7 @@ def dispatch_roi_release(
-         'status': 'dispatched',
-         'roi_repository': roi_repo,
-         'roi_source_commit': roi_sha,
-+        'dispatch_ref': target_ref,
-         'tag': release_tag,
-         'cnb_inputs': cnb_inputs,
-         'run_id': run_id,
-@@ -1241,7 +1253,7 @@ def main(argv=None):
-     dr.add_argument('--expected-manifest-sha256')
-     dr.add_argument('--public-url-amd64', required=True)
-     dr.add_argument('--public-url-arm64', required=True)
--    dr.add_argument('--dispatch-ref')
-+    dr.add_argument('--dispatch-ref', required=True)
-     dr.add_argument('--output')
- 
-     args = parser.parse_args(argv)
-```
-
-**File**: `hack/release/cnb_formal_selector_test.py` (modified, +91/-6)
-```diff
-@@ -21,8 +21,9 @@
- LOCK_SHA = '1' * 64
- MANIFEST_SHA = '2' * 64
- SOURCE_COMMIT = '3' * 40
--ACTIVE_ROI_SHA = 'e6864a04e3309e3e9c0bb2623bd64c090b0fd06d'
--ACTIVE_ROI_TREE = '8a386899809c06b94a50b691fb8df2c2f6375bf9'
-+ACTIVE_ROI_SHA = '57d9151e997c87ca861d53c7867badd3939f0028'
-+ACTIVE_ROI_TREE = 'a0782da22826e9ddb662578fe480e0ed224030d2'
-+ACTIVE_ROI_DISPATCH_REF = 'roi-reviewed-57d9151e997c'
- LEGACY_ROI_SHA = 'fcc4a7030c9707453917e6c6f66609d0448be776'
- 
- 
-@@ -497,6 +498,10 @@ def buildinfo_runner(argv):
-             def api(method, path, body):
-                 if method == 'GET' and path == 'repos/goodrain/roi/commits/' + ACTIVE_ROI_SHA:
-                     return {'sha': ACTIVE_ROI_SHA}
-+                if method == 'GET' and path == 'repos/goodrain/roi/git/ref/tags/' + ACTIVE_ROI_DISPATCH_REF:
-+                    return {'ref': 'refs/tags/' + ACTIVE_ROI_DISPATCH_REF, 'object': {'type': 'tag', 'sha': 'a' * 40}}
-+                if method == 'GET' and path == 'repos/goodrain/roi/commits/' + ACTIVE_ROI_DISPATCH_REF:
-+                    return {'sha': ACTIVE_ROI_SHA}
-                 if method == 'GET' and path == 'repos/goodrain/roi/actions/workflows/release-from-rainbond.yml':
-                     return {'path': '.github/workflows/release-from-rainbond.yml', 'state': 'active'}
-                 if method == 'POST' and path == 'repos/goodrain/roi/actions/workflows/release-from-rainbond.yml/dispatches':
-@@ -525,16 +530,18 @@ def watch_run(repo, run_id):
-                 manifest_path=manifest_path,
-                 expected_manifest_sha256=manifest_sha,
-                 public_urls=urls,
-+                dispatch_ref=ACTIVE_ROI_DISPATCH_REF,
-                 api=api,
-                 watch_run=watch_run,
-                 fetch_binary=fetch_binary,
-                 buildinfo_runner=buildinfo_runner,
-             )
-             self.assertEqual(receipt['status'], 'dispatched')
-+            self.assertEqual(receipt['dispatch_ref'], ACTIVE_ROI_DISPATCH_REF)
-             self.assertEqual(receipt['run_id'], 7777)
-             self.assertEqual(len(dispatched_payloads), 1)
-             self.assertEqual(dispatched_payloads[0], {
--                'ref': ACTIVE_ROI_SHA,
-+                'ref': ACTIVE_ROI_DISPATCH_REF,
-                 'inputs': {
-                     'tag': 'v6.13.0-release',
-                     'cnb_manifest_sha256': manifest_sha,
-@@ -555,16 +562,18 @@ def watch_run(repo, run_id):
-                 manifest_path=manifest_path,
-                 expected_manifest_sha256=manifest_sha,
-                 public_urls=urls,
-+                dispatch_ref=ACTIVE_ROI_DISPATCH_REF,
-                 api=lambda *a: self.fail('should not call GitHub API when both published binaries already match'),
-                 watch_run=lambda *a: self.fail('should not watch when already published'),
-                 fetch_binary=fetch_binary,
-                 buildinfo_runner=buildinfo_runner,
-             )
-             self.assertEqual(receipt_again['status'], 'already_published')
-+            self.assertEqual(receipt_again['dispatch_ref'], ACTIVE_ROI_DISPATCH_REF)
- 
--            # Case 3: Mutable --dispatch-ref main is strictly rejected.
-+            # Case 3: Missing, raw 40-hex SHA, mutable branch, and refs/* --dispatch-ref are strictly rejected.
-             published_state['commit'] = LEGACY_ROI_SHA
--            with self.assertRaisesRegex(ValueError, 'mutable ROI dispatch ref'):
-+            with self.assertRaisesRegex(ValueError, '--dispatch-ref is required'):
-                 selector.dispatch_roi_release(
-                     roi_repo='goodrain/roi',
-                     roi_workflow='release-from-rainbond.yml',
-@@ -573,24 +582,100 @@ def watch_run(repo, run_id):
-                     manifest_path=manifest_path,
-                     expected_manifest_sha256=manifest_sha,
-                     public_urls=urls,
--                    dispatch_ref='main',
-                     api=api,
-                     watch_run=watch_run,
-                     fetch_binary=fetch_binary,
-                     buildinfo_runner=buildinfo_runner,
-                 )
-+            for bad_ref in (ACTIVE_ROI_SHA, 'main', 'master', 'HEAD', 'refs/heads/main', 'refs/tags/' + ACTIVE_ROI_DISPATCH_REF, 'bad..tag'):
-+                with self.subTest(bad_ref=bad_ref), self.assertRaisesRegex(ValueError, 'mutable or non-tag ROI dispatch ref'):
-+                    selector.dispatch_roi_release(
-+                        roi_repo='goodrain/roi',
-+                        roi_workflow='release-from-rainbond.yml',
-+                        roi_sha=ACTIVE_ROI_SHA,
-+                        release_tag='v6.13.0-release',
-+                        manifest_path=manifest_path,
-+                        expected_manifest_sha256=manifest_sha,
-+                        public_urls=urls,
-+                        dispatch_ref=bad_ref,
-+                        api=api,
-+                        watch_run=watch_run,
-+                        fetch_binary=fetch_binary,
-+      
-```
-
-**File**: `hack/release/reviewed_private_pins_test.py` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@
- import release_entry as entry
- from release_intent_test import fixture,prepared,observation
- 
--ROI='e6864a04e3309e3e9c0bb2623bd64c090b0fd06d'
-+ROI='57d9151e997c87ca861d53c7867badd3939f0028'
- LEGACY_ROI='fcc4a7030c9707453917e6c6f66609d0448be776'
- E2E='9cdfdc43bd4a930b18839a1fd4dd844bee59338f'
- 
-```
-
----
-
-### Incident Patch 2: `5d3a9fec` (2026-12-11)
-**Commit Message**: fix(cnb): route in-cluster goodrain.me CNB sync via rbd-hub (#2855)
+- Ignore terminal Failed/Succeeded (Evicted) pods in hasCurrentVersionUnreadyPods and UpgradeComlete so ready workloads/plugins do not stay stuck in WAITING/STARTING.
+- Deterministically resolve virtio root bus in readSelectedRuntimeConfig for bootstrap Quickstart VMs when vm_disk_layout omits bus.
+- Fix buildVMGuestSyncScript mount flow, label vm-env-* ConfigMap for GC, recover orphan vm-env-* ConfigMap on retry, unpause Paused VMs, sync domain.resources on live update, fix hotplug share-file/AccessMode, harden VM Export, honor ISO vm_boot_mode, and return 404 on missing ns-resources.
 
 Signed-off-by: 张启航 <[REDACTED_EMAIL]>
 Co-authored-by: 张启航 <[REDACTED_EMAIL]>
 
-**File**: `pkg/component/cnb_registry_test.go` (modified, +45/-0)
+**File**: `api/handler/ns_resource.go` (modified, +9/-1)
 ```diff
-@@ -90,3 +90,48 @@ func TestCNBRegistryCertificateMissingAndMalformed(t *testing.T) {
- 		t.Fatal("malformed public certificate accepted")
- 	}
- }
-+
-+func TestCNBRegistryRoutesDefaultGoodrainMeToInClusterHub(t *testing.T) {
-+	var gotAuth string
-+	var gotPath string
-+	hub := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		gotAuth = r.Header.Get("Authorization")
-+		gotPath = r.URL.Path
-+		w.Header().Set("Location", "http://"+r.Host+"/v2/ubuntu-noble-builder/blobs/uploads/abc?state=1")
-+		w.WriteHeader(http.StatusAccepted)
-+	}))
-+	defer hub.Close()
-+
-+	base := http.DefaultTransport.(*http.Transport).Clone()
-+	transport, err := cnbRegistryHTTPTransportWithHub(context.Background(), fake.NewSimpleClientset(), "fixture", "goodrain.me", hub.URL, base)
-+	if err != nil {
-+		t.Fatalf("unexpected error: %v", err)
-+	}
-+	req, _ := http.NewRequest(http.MethodPost, "https://goodrain.me/v2/ubuntu-noble-builder/blobs/uploads/", nil)
-+	req.Header.Set("Authorization", "Basic dGVzdDp0ZXN0")
-+	resp, err := transport.RoundTrip(req)
-+	if err != nil {
-+		t.Fatalf("expected goodrain.me request to route to in-cluster hub %s, got %v", hub.URL, err)
-+	}
-+	io.Copy(io.Discard, resp.Body)
-+	resp.Body.Close()
-+
-+	if resp.StatusCode != http.StatusAccepted {
-+		t.Fatalf("expected HTTP 202, got %d", resp.StatusCode)
-+	}
-+	if gotPath != "/v2/ubuntu-noble-builder/blobs/uploads/" || gotAuth != "Basic dGVzdDp0ZXN0" {
-+		t.Fatalf("unexpected forwarded request: path=%q auth=%q", gotPath, gotAuth)
-+	}
-+	if gotLoc := resp.Header.Get("Location"); gotLoc != "https://goodrain.me/v2/ubuntu-noble-builder/blobs/uploads/abc?state=1" {
-+		t.Fatalf("expected Location rewritten back to https://goodrain.me, got %q", gotLoc)
-+	}
-+
-+	// Non-default external registry must never be rewritten to rbd-hub.
-+	if rewrite, err := resolveInClusterHubURL("harbor.corp.local:5000", hub.URL); err != nil || rewrite != nil {
-+		t.Fatalf("external registry should not rewrite to rbd-hub: rewrite=%v err=%v", rewrite, err)
-+	}
-+	// goodrain.me with explicit port must also route to in-cluster hub.
-+	if rewrite, err := resolveInClusterHubURL("goodrain.me:9443", "rbd-hub:5000"); err != nil || rewrite == nil || rewrite.Scheme != "http" || rewrite.Host != "rbd-hub:5000" {
-+		t.Fatalf("expected goodrain.me:9443 to rewrite to http://rbd-hub:5000, got rewrite=%v err=%v", rewrite, err)
-+	}
-+}
-```
-
-**File**: `pkg/component/cnb_registry_transport.go` (modified, +97/-27)
-```diff
-@@ -5,7 +5,10 @@ import (
- 	"crypto/tls"
- 	"crypto/x509"
- 	"fmt"
-+	"net"
- 	"net/http"
-+	"net/url"
-+	"strings"
+@@ -16,6 +16,7 @@ import (
+ 	"k8s.io/client-go/discovery"
+ 	"k8s.io/client-go/dynamic"
  
- 	apierrors "k8s.io/apimachinery/pkg/api/errors"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-@@ -16,49 +19,116 @@ import (
- // Trust is restricted to the selected target registry; upstream sources continue
- // to use normal system trust. No TLS private key is read or projected.
- func cnbRegistryHTTPTransport(ctx context.Context, kube kubernetes.Interface, namespace, registry string, base *http.Transport) (http.RoundTripper, error) {
--	secret, err := kube.CoreV1().Secrets(namespace).Get(ctx, "hub-image-repository", metav1.GetOptions{})
--	if apierrors.IsNotFound(err) {
--		return base, nil
--	}
-+	return cnbRegistryHTTPTransportWithHub(ctx, kube, namespace, registry, "", base)
-+}
-+
-+// cnbRegistryHTTPTransportWithHub routes default goodrain.me requests to the
-+// in-cluster rbd-hub Service (mirroring pkg/component/hubregistry) while
-+// preserving logical goodrain.me image references for kubelet and build Pods.
-+func cnbRegistryHTTPTransportWithHub(ctx context.Context, kube kubernetes.Interface, namespace, registry, rbdHub string, base *http.Transport) (http.RoundTripper, error) {
-+	rewriteURL, err := resolveInClusterHubURL(registry, rbdHub)
- 	if err != nil {
++	"github.com/goodrain/rainbond/api/util/bcode"
+ 	"github.com/goodrain/rainbond/db"
+ 	"github.com/goodrain/rainbond/pkg/component/k8s"
+ 	httputil "github.com/goodrain/rainbond/util/http"
+@@ -154,7 +155,14 @@ func (h *NsResourceHandler) GetNsResource(tenantName, group, version, resource,
+ 		return nil, err
+ 	}
+ 	gvr := schema.GroupVersionResource{Group: group, Version: version, Resource: resource}
+-	return k8s.Default().DynamicClient.Resource(gvr).Namespace(ns).Get(context.Background(), name, metav1.GetOptions{})
++	obj, err := k8s.Default().DynamicClient.Resource(gvr).Namespace(ns).Get(context.Background(), name, metav1.GetOptions{})
++	if err != nil {
++		if errors.IsNotFound(err) {
++			return nil, bcode.NotFound
++		}
 +		return nil, err
 +	}
-+	target := base.Clone()
-+	hasCustomTLS := false
-+	secret, err := kube.CoreV1().Secrets(namespace).Get(ctx, "hub-image-repository", metav1.GetOptions{})
-+	if err != nil && !apierrors.IsNotFound(err) {
- 		return nil, fmt.Errorf("platform registry public certificate is unavailable")
++	return obj, nil
+ }
+ 
+ // CreateNsResource creates resources from YAML body, resolving the actual target GVR from each document.
+```
+
+**File**: `api/handler/service.go` (modified, +39/-9)
+```diff
+@@ -541,6 +541,13 @@ func (s *ServiceAction) StartOrCreateVM(ctx context.Context, sss *apimodel.Start
+ 	if vm == nil {
+ 		return s.enqueueVMStartTask(sss, deployVersion)
  	}
--	certificate := secret.Data["cert"]
--	if len(certificate) == 0 {
--		certificate = secret.Data["tls.crt"]
-+	if err == nil {
-+		certificate := secret.Data["cert"]
-+		if len(certificate) == 0 {
-+			certificate = secret.Data["tls.crt"]
++	if vm.Status.PrintableStatus == v1.VirtualMachineStatusPaused {
++		if err := s.kubevirtClient.VirtualMachineInstance(vm.Namespace).Unpause(context.Background(), vm.Name, &v1.UnpauseOptions{}); err != nil {
++			_ = markDirectVMOperationEvent(ctx, dbmodel.EventStatusFailure)
++			return err
 +		}
-+		if len(certificate) > 0 {
-+			target.TLSClientConfig = &tls.Config{MinVersion: tls.VersionTLS12}
-+			if base.TLSClientConfig != nil {
-+				target.TLSClientConfig = base.TLSClientConfig.Clone()
++		return markDirectVMOperationEvent(ctx, dbmodel.EventStatusSuccess)
++	}
+ 	if isVMStartRequestedOrRunning(vm.Status.PrintableStatus) {
+ 		return markDirectVMOperationEvent(ctx, dbmodel.EventStatusSuccess)
+ 	}
+@@ -565,7 +572,6 @@ func isVMStartRequestedOrRunning(status v1.VirtualMachinePrintableStatus) bool {
+ 	case v1.VirtualMachineStatusProvisioning,
+ 		v1.VirtualMachineStatusStarting,
+ 		v1.VirtualMachineStatusRunning,
+-		v1.VirtualMachineStatusPaused,
+ 		v1.VirtualMachineStatusMigrating,
+ 		v1.VirtualMachineStatusWaitingForVolumeBinding:
+ 		return true
+@@ -651,7 +657,16 @@ func (s *ServiceAction) haltTransientVM(vm *v1.VirtualMachine, stopErr error) er
+ 		return stopErr
+ 	}
+ 	switch vm.Status.PrintableStatus {
+-	case v1.VirtualMachineStatusProvisioning, v1.VirtualMachineStatusStarting, v1.VirtualMachineStatusStopping, v1.VirtualMachineStatusDataVolumeError:
++	case v1.VirtualMachineStatusProvisioning,
++		v1.VirtualMachineStatusStarting,
++		v1.VirtualMachineStatusStopping,
++		v1.VirtualMachineStatusDataVolumeError,
++		v1.VirtualMachineStatusWaitingForVolumeBinding,
++		v1.VirtualMachineStatusCrashLoopBackOff,
++		v1.VirtualMachineStatusImagePullBackOff,
++		v1.VirtualMachineStatusErrImagePull,
++		v1.VirtualMachineStatusUnschedulable,
++		v1.VirtualMachineStatusPvcNotFound:
+ 	default:
+ 		return stopErr
+ 	}
+@@ -728,17 +743,24 @@ func (s *ServiceAction) resolveVMServiceRuntimeStatusWithMedia(serviceID string)
+ func resolveVMTransitionStatus(vm *v1.VirtualMachine, vmi *v1.VirtualMachineInstance) (string, bool) {
+ 	if vm != nil {
+ 		switch vm.Status.PrintableStatus {
+-		case v1.VirtualMachineStatusProvisioning:
++		case v1.VirtualMachineStatusProvisioning,
++			v1.VirtualMachineStatusStarting,
++			v1.VirtualMachineStatusWaitingForVolumeBinding:
+ 			return "starting", true
+-		case v1.VirtualMachineStatusDataVolumeError:
++		case v1.VirtualMachineStatusDataVolumeError,
++			v1.VirtualMachineStatusCrashLoopBackOff,
++			v1.VirtualMachineStatusUnschedulable,
++			v1.VirtualMachineStatusErrImagePull,
++			v1.VirtualMachineStatusImagePullBackOff,
++			v1.VirtualMachineStatusPvcNotFound:
+ 			return "abnormal", true
+-		case v1.VirtualMachineStatusStarting:
+-			return "starting", true
+-		case v1.VirtualMachineStatusRunning:
++		case v1.VirtualMachineStatusRunning,
++			v1.VirtualMachineStatusMigrating:
+ 			return "running", true
+ 		case v1.VirtualMachineStatusPaused:
+ 			return "paused", true
+-		case v1.VirtualMachineStatusStopping:
++		case v1.VirtualMachineStatusStopping,
++			v1.VirtualMachineStatusTerminating:
+ 			return "stopping", true
+ 		}
+ 	}
+@@ -3533,7 +3555,15 @@ func (s *ServiceAction) isServiceClosed(serviceID string) error {
+ 	if err != nil {
+ 		return err
+ 	}
+-	status := s.statusCli.GetStatus(serviceID)
++	var status string
++	if s.statusCli != nil {
++		status = s.statusCli.GetStatus(serviceID)
++	}
++	if service.IsVM() {
++		if vmStatus, ok := s.resolveVMServiceRuntimeStatus(serviceID); ok {
++			status = vmStatus
++		}
++	}
+ 	if service.Kind != dbmodel.ServiceKindThirdParty.String() {
+ 		if !s.statusCli.IsClosedStatus(status) {
+ 			return ErrServiceNotClosed
+```
+
+**File**: `api/handler/service_vm_hotplug.go` (modified, +9/-1)
+```diff
+@@ -5,6 +5,7 @@ import (
+ 	"fmt"
+ 	"strings"
+ 
++	"github.com/goodrain/rainbond/config/configs"
+ 	dbmodel "github.com/goodrain/rainbond/db/model"
+ 	"github.com/goodrain/rainbond/pkg/component/k8s"
+ 	appmvolume "github.com/goodrain/rainbond/worker/appm/volume"
+@@ -200,7 +201,7 @@ func buildVMHotplugDataVolumeObject(namespace, tenantID string, volume *dbmodel.
+ }
+ 
+ func resolveVMHotplugAccessModes(volume *dbmodel.TenantServiceVolume) []corev1.PersistentVolumeAccessMode {
+-	defaultModes := []corev1.PersistentVolumeAccessMode{corev1.ReadWriteMany}
++	defaultModes := []corev1.PersistentVolumeAccessMode{corev1.ReadWriteOnce}
+ 	if volume == nil {
+ 		return defaultModes
+ 	}
+@@ -247,5 +248,12 @@ func resolveVMHotplugStorageClassName(volume *dbmodel.TenantServiceVolume) strin
+ 	if volume == nil || volume.VolumeType == "" || volume.VolumeType == dbmodel.VMVolumeType.String() {
+ 		return "local-path"
+ 	}
++	if volume.VolumeType == dbmodel.ShareFileVolumeType.String() {
++		if cfg := configs.Default(); cfg != nil && cfg.WorkerConfig != nil {
++			if sharedSC := strings.TrimSpace(cfg.WorkerConfig.SharedStorageClass); sharedSC != "" {
++				return sharedSC
 +			}
-+			var roots *x509.CertPool
-+			if target.TLSClientConfig.RootCAs != nil {
-+				roots = target.TLSClientConfig.RootCAs.Clone()
-+			} else {
-+				roots, err = x509.SystemCertPool()
-+				if err != nil {
-+					roots = x509.NewCertPool()
++		}
++	}
+ 	return volume.VolumeType
+ }
+```
+
+**File**: `api/handler/service_vm_hotplug_test.go` (modified, +19/-3)
+```diff
+@@ -10,6 +10,7 @@ import (
+ 
+ 	"github.com/DATA-DOG/go-sqlmock"
+ 	"github.com/golang/mock/gomock"
++	"github.com/goodrain/rainbond/config/configs"
+ 	"github.com/goodrain/rainbond/db"
+ 	dbdao "github.com/goodrain/rainbond/db/dao"
+ 	dbmodel "github.com/goodrain/rainbond/db/model"
+@@ -53,11 +54,26 @@ func TestResolveVMHotplugAccessModesKeepsExpandedValues(t *testing.T) {
+ 	}
+ }
+ 
+-func TestResolveVMHotplugAccessModesDefaultsToReadWriteMany(t *testing.T) {
++func TestResolveVMHotplugAccessModesDefaultsToReadWriteOnce(t *testing.T) {
+ 	modes := resolveVMHotplugAccessModes(&dbmodel.TenantServiceVolume{})
+ 
+-	if !reflect.DeepEqual(modes, []corev1.PersistentVolumeAccessMode{corev1.ReadWriteMany}) {
+-		t.Fatalf("expected empty access mode to default to ReadWriteMany, got %#v", modes)
++	if !reflect.DeepEqual(modes, []corev1.PersistentVolumeAccessMode{corev1.ReadWriteOnce}) {
++		t.Fatalf("expected empty access mode to default to ReadWriteOnce, got %#v", modes)
++	}
++}
++
++func TestResolveVMHotplugStorageClassNameMapsShareFile(t *testing.T) {
++	prev := configs.Default().WorkerConfig.SharedStorageClass
++	t.Cleanup(func() { configs.Default().WorkerConfig.SharedStorageClass = prev })
++
++	configs.Default().WorkerConfig.SharedStorageClass = "nfs-client"
++	if got := resolveVMHotplugStorageClassName(&dbmodel.TenantServiceVolume{VolumeType: dbmodel.ShareFileVolumeType.String()}); got != "nfs-client" {
++		t.Fatalf("expected share-file to map to SharedStorageClass nfs-client, got %q", got)
++	}
++
++	configs.Default().WorkerConfig.SharedStorageClass = ""
++	if got := resolveVMHotplugStorageClassName(&dbmodel.TenantServiceVolume{VolumeType: dbmodel.ShareFileVolumeType.String()}); got != dbmodel.ShareFileVolumeType.String() {
++		t.Fatalf("expected share-file without SharedStorageClass to fall back to share-file, got %q", got)
+ 	}
+ }
+ 
+```
+
+**File**: `api/handler/service_vm_live_update.go` (modified, +23/-2)
+```diff
+@@ -134,6 +134,8 @@ func (s *ServiceAction) applyVMLiveUpdateIfPossible(service *dbmodel.TenantServi
+ 				"value": targetSockets,
+ 			})
+ 		}
++		targetCPU := *resource.NewMilliQuantity(int64(service.ContainerCPU), resource.DecimalSI)
++		patchOps = appendVMLiveUpdateResourcePatchOps(patchOps, vm.Spec.Template.Spec.Domain.Resources, corev1.ResourceCPU, targetCPU)
+ 	}
+ 
+ 	if service.ContainerMemory < oldMemory {
+@@ -144,8 +146,8 @@ func (s *ServiceAction) applyVMLiveUpdateIfPossible(service *dbmodel.TenantServi
+ 			return newVMLiveUpdateError(409, "vm maxGuest is required for memory live update")
+ 		}
+ 		targetGuest := buildAlignedVMMemoryQuantity(service.ContainerMemory)
+-		if targetGuest.Cmp(*vm.Spec.Template.Spec.Domain.Memory.MaxGuest) >= 0 {
+-			return newVMLiveUpdateError(409, "vm memory live update target must be lower than maxGuest")
++		if targetGuest.Cmp(*vm.Spec.Template.Spec.Domain.Memory.MaxGuest) > 0 {
++			return newVMLiveUpdateError(409, "vm memory live update target exceeds maxGuest")
+ 		}
+ 		if vm.Spec.Template.Spec.Domain.Memory.Guest == nil || vm.Spec.Template.Spec.Domain.Memory.Guest.Cmp(targetGuest) != 0 {
+ 			patchOps = append(patchOps, map[string]any{
+@@ -154,6 +156,7 @@ func (s *ServiceAction) applyVMLiveUpdateIfPossible(service *dbmodel.TenantServi
+ 				"value": targetGuest.String(),
+ 			})
+ 		}
++		patchOps = appendVMLiveUpdateResourcePatchOps(patchOps, vm.Spec.Template.Spec.Domain.Resources, corev1.ResourceMemory, targetGuest)
+ 	}
+ 
+ 	if len(patchOps) == 0 {
+@@ -175,6 +178,24 @@ func (s *ServiceAction) applyVMLiveUpdateIfPossible(service *dbmodel.TenantServi
+ 	return nil
+ }
+ 
++func appendVMLiveUpdateResourcePatchOps(patchOps []map[string]any, resources v1.ResourceRequirements, name corev1.ResourceName, target resource.Quantity) []map[string]any {
++	if existing, ok := resources.Requests[name]; ok && existing.Cmp(target) != 0 {
++		patchOps = append(patchOps, map[string]any{
++			"op":    "replace",
++			"path":  "/spec/template/spec/domain/resources/requests/" + string(name),
++			"value": target.String(),
++		})
++	}
++	if existing, ok := resources.Limits[name]; ok && existing.Cmp(target) != 0 {
++		patchOps = append(patchOps, map[string]any{
++			"op":    "replace",
++			"path":  "/spec/template/spec/domain/resources/limits/" + string(name),
++			"value": target.String(),
++		})
++	}
++	return patchOps
++}
++
+ func (s *ServiceAction) syncVirtualMachineSpecAndRestart(serviceID string, vm *v1.VirtualMachine) error {
+ 	if err := s.syncVirtualMachineSpecAfterResourceUpdate(serviceID); err != nil {
+ 		return err
+```
+
+**File**: `api/handler/service_vm_live_update_test.go` (modified, +183/-5)
+```diff
+@@ -741,7 +741,104 @@ func TestServiceVerticalVMLiveUpdateRejectsRunningVMMemoryShrink(t *testing.T) {
+ }
+ 
+ // capability_id: rainbond.vm-live-update.memory-target-below-max-guest
+-func TestServiceVerticalVMLiveUpdateRejectsRunningVMMemoryAtMaxGuest(t *testing.T) {
++func TestServiceVerticalVMLiveUpdateAllowsRunningVMMemoryUpToMaxGuestAndPatchesResources(t *testing.T) {
++	ctrl := gomock.NewController(t)
++	defer ctrl.Finish()
++
++	serviceDao := &resourceSyncTenantServiceDao{
++		service: &dbmodel.TenantServices{
++			ServiceID:       "service-vm",
++			ServiceAlias:    "service-vm",
++			ExtendMethod:    "vm",
++			ContainerCPU:    4000,
++			ContainerMemory: 8192,
++			ContainerGPU:    0,
++		},
++	}
++	eventDao := &resourceSyncEventDao{}
++	db.SetTestManager(resourceSyncTestManager{
++		serviceDao: serviceDao,
++		eventDao:   eventDao,
++	})
++	defer db.SetTestManager(nil)
++
++	mockClient := kubecli.NewMockKubevirtClient(ctrl)
++	mockVMPatch := kubecli.NewMockVirtualMachineInterface(ctrl)
++
++	action := &ServiceAction{
++		MQClient:       &noopMQClient{},
++		kubevirtClient: mockClient,
++	}
++	action.isVMLiveUpdateClusterConfiguredHook = func(ctx context.Context) bool { return true }
++	action.getVirtualMachineByServiceIDHook = func(serviceID string) (*v1.VirtualMachine, error) {
++		return &v1.VirtualMachine{
++			ObjectMeta: metav1.ObjectMeta{Name: "demo-vm", Namespace: "demo-ns"},
++			Spec: v1.VirtualMachineSpec{
++				Template: &v1.VirtualMachineInstanceTemplateSpec{
++					Spec: v1.VirtualMachineInstanceSpec{
++						Domain: v1.DomainSpec{
++							Resources: v1.ResourceRequirements{
++								Requests: corev1.ResourceList{
++									corev1.ResourceCPU:    resource.MustParse("4"),
++									corev1.ResourceMemory: resource.MustParse("8Gi"),
++								},
++								Limits: corev1.ResourceList{
++									corev1.ResourceCPU:    resource.MustParse("4"),
++									corev1.ResourceMemory: resource.MustParse("8Gi"),
++								},
++							},
++							Memory: &v1.Memory{
++								Guest:    quantityPtr("8Gi"),
++								MaxGuest: quantityPtr("16Gi"),
++							},
++						},
++					},
++				},
++			},
++			Status: v1.VirtualMachineStatus{PrintableStatus: v1.VirtualMachineStatusRunning},
++		}, nil
++	}
++	action.getVirtualMachineInstanceByServiceIDHook = func(serviceID string) (*v1.VirtualMachineInstance, error) {
++		return &v1.VirtualMachineInstance{Status: v1.VirtualMachineInstanceStatus{
++			Phase: v1.Running,
++			Conditions: []v1.VirtualMachineInstanceCondition{
++				{Type: v1.VirtualMachineInstanceIsMigratable, Status: "True"},
++			},
++		}}, nil
++	}
++
++	mockClient.EXPECT().VirtualMachine("demo-ns").Return(mockVMPatch)
++	mockVMPatch.EXPECT().Patch(gomock.Any(), "demo-vm", types.JSONPatchType, gomock.Any(), gomock.Any()).DoAndReturn(
++		func(_ context.Context, _ string, _ types.PatchType, data []byte, _ metav1.PatchOptions, _ ...string) (*v1.VirtualMachine, error) {
++			payload := string(data)
++			for _, want := range []string{
++				"/spec/template/spec/domain/memory/guest",
++				"/spec/template/spec/domain/resources/requests/memory",
++				"/spec/template/spec/domain/resources/limits/memory",
++				"16Gi",
++			} {
++				if !strings.Contains(payload, want) {
++					t.Fatalf("expected memory live update patch to contain %q, got %s", want, payload)
 +				}
 +			}
-+			if !roots.AppendCertsFromPEM(certificate) {
-+				return nil, fmt.Errorf("platform registry public certificate is invalid")
-+			}
-+			target.TLSClientConfig.RootCAs = roots
-+			hasCustomTLS = true
-+		}
- 	}
--	if len(certificate) == 0 {
-+	if !hasCustomTLS && rewriteURL == nil {
- 		return base, nil
- 	}
--	target := base.Clone()
--	target.TLSClientConfig = &tls.Config{MinVersion: tls.VersionTLS12}
--	if base.TLSClientConfig != nil {
--		target.TLSClientConfig = base.TLSClientConfig.Clone()
-+	return &cnbTargetRegistryTransport{
-+		registry:   registry,
-+		rewriteURL: rewriteURL,
-+		base:       base,
-+		target:     target,
-+	}, nil
-+}
-+
-+func resolveInClusterHubURL(registry, rbdHub string) (*url.URL, error) {
-+	host := strings.TrimSpace(registry)
-+	if h, _, err := net.SplitHostPort(host); err == nil {
-+		host = h
- 	}
--	var roots *x509.CertPool
--	if target.TLSClientConfig.RootCAs != nil {
--		roots = target.TLSClientConfig.RootCAs.Clone()
--	} else {
--		roots, err = x509.SystemCertPool()
--		if err != nil {
--			roots = x509.NewCertPool()
--		}
-+	if !strings.EqualFold(host, "goodrain.me") {
-+		return nil, nil
-+	}
-+	raw := strings.TrimSpace(rbdHub)
-+	if raw == "" {
-+		return nil, nil
-+	}
-+	if !strings.Contains(raw, "://") {
-+		raw = "http://" + raw
- 	}
--	if !roots.AppendCertsFromPEM(certificate) {
--		return nil, fmt.Errorf("platform registry public certificate is invalid")
-+	parsed, err := url.Parse(raw)
-+	if err != nil || parsed.Host == "" || (parsed.Scheme != "http" && parsed.Scheme != "https") {
-+		return nil, fmt.Errorf("invalid in-cluster hub api address")
- 	}
--	target.TLSClientConfig.RootCAs = roots
--	return &cnbTargetRegistryTransport{registry: registry, base: base, target: target}, nil
-+	return parsed, nil
- }
- 
- type cnbTargetRegistryTransport struct {
--	registry string
--	base     http.RoundTripper
--	target   http.RoundTripper
-+	registry   string
-+	rewriteURL *url.URL
-+	base       http.RoundTripper
-+	target     http.RoundTripper
- }
- 
- func (t *cnbTargetRegistryTransport) RoundTrip(request *http.Request) (*http.Response, error) {
- 	if request.URL.Host == t.registry {
-+		if t.rewriteURL == nil {
-+			return t.target.RoundTrip(request)
-+		}
-+		origScheme := request.URL.Scheme
-+		if origScheme == "" {
-+			origScheme = "https"
-+		}
-+		cloned := request.Clone(request.Context())
-+		cloned.URL.Scheme = t.rewriteURL.Scheme
-+		cloned.URL.Host = t.rewriteURL.Host
-+		cloned.Host = t.rewriteURL.Host
-+		resp, err := t.target.RoundTrip(cloned)
-+		if err != nil || resp == nil {
-+			return resp, err
-+		}
-+		if loc := resp.Header.Get("Location"); loc != "" {
-+			if locURL, parseErr := url.Parse(loc); parseErr == nil && locURL.Host == t.rewriteURL.Host {
-+				locURL.Scheme = origScheme
-+				
-```
-
-**File**: `pkg/component/cnb_selection.go` (modified, +11/-1)
-```diff
-@@ -118,7 +118,8 @@ func prepareAPIEnvironment(ctx context.Context) error {
- 	}
- 	transport := http.DefaultTransport.(*http.Transport).Clone()
- 	transport.ResponseHeaderTimeout = 30 * time.Second
--	registryTransport, err := cnbRegistryHTTPTransport(ctx, k8s.Default().Clientset, configs.RbdNamespace(), registry, transport)
-+	rbdHub := cnbInClusterHubAddress()
-+	registryTransport, err := cnbRegistryHTTPTransportWithHub(ctx, k8s.Default().Clientset, configs.RbdNamespace(), registry, rbdHub, transport)
- 	if err != nil {
- 		return err
- 	}
-@@ -167,6 +168,15 @@ func cnbRegistryPrefix(domain, namespace string) (string, bool, error) {
- 	return prefix, insecure, nil
- }
- 
-+func cnbInClusterHubAddress() string {
-+	if cfg := configs.Default(); cfg != nil && cfg.ServerConfig != nil {
-+		if addr := strings.TrimSpace(cfg.ServerConfig.RbdHub); addr != "" {
-+			return addr
-+		}
-+	}
-+	return "http://rbd-hub:5000"
-+}
-+
- type cnbRegistryKeychain struct {
- 	registry string
- 	auth     authn.Authenticator
-```
-
-**File**: `util/cnbprepare/prepare.go` (modified, +7/-0)
-```diff
-@@ -587,6 +587,13 @@ func registryFailure(stage string, err error) error {
- 			return fmt.Errorf("%s: registry request failed (HTTP %d)", stage, response.StatusCode)
- 		}
- 	}
-+	var dnsErr *net.DNSError
-+	if errors.As(err, &dnsErr) {
-+		return fmt.Errorf("%s: registry DNS lookup failed", stage)
-+	}
-+	if errors.Is(err, syscall.ECONNREFUSED) {
-+		return fmt.Errorf("%s: registry connection refused", stage)
-+	}
- 	var network net.Error
- 	if errors.As(err, &network) && network.Timeout() {
- 		return fmt.Errorf("%s: registry request timed out", stage)
-```
-
----
-
-### Incident Patch 3: `f7d45d2f` (2026-12-12)
-**Commit Message**: fix(cnb): throttle CNB image sync jobs and raise header timeout (#2864)
-
-- Add Config.SyncJobs (defaulting to 1 via effectiveSyncJobs) and pass remote.WithJobs(effectiveSyncJobs(cfg.SyncJobs)) in util/cnbprepare.Prepare so multi-arch Builder/Run synchronization streams layers sequentially instead of saturating single-node disk I/O and memory with 4 concurrent streams.
-- Raise cnbRegistryResponseHeaderTimeout in pkg/component/cnb_selection.go from 30s to 2m to avoid false timeouts and retry storms during large layer commits on rbd-hub, and set SyncJobs: 1 explicitly.
-- Add unit tests verifying effectiveSyncJobs, serialized layer uploads under default SyncJobs (and parallel uploads under SyncJobs=4), and the 2m ResponseHeaderTimeout.
-
-Signed-off-by: 张启航 <[REDACTED_EMAIL]>
-Co-authored-by: 张启航 <[REDACTED_EMAIL]>
-
-**File**: `pkg/component/cnb_selection.go` (modified, +4/-2)
-```diff
-@@ -32,6 +32,8 @@ func CNBEnvironment() rainbond.FuncComponent {
- 	return func(ctx context.Context) error { startCNBPreparation(ctx, prepareAPIEnvironment); return nil }
- }
- 
-+const cnbRegistryResponseHeaderTimeout = 2 * time.Minute
-+
- var (
- 	cnbPrepareAttemptTimeout  = 30 * time.Minute
- 	cnbPrepareBackoffSchedule = []time.Duration{
-@@ -117,13 +119,13 @@ func prepareAPIEnvironment(ctx context.Context) error {
- 		runSource = constants.CNBRunImage
- 	}
- 	transport := http.DefaultTransport.(*http.Transport).Clone()
--	transport.ResponseHeaderTimeout = 30 * time.Second
-+	transport.ResponseHeaderTimeout = cnbRegistryResponseHeaderTimeout
- 	rbdHub := cnbInClusterHubAddress()
- 	registryTransport, err := cnbRegistryHTTPTransportWithHub(ctx, k8s.Default().Clientset, configs.RbdNamespace(), registry, rbdHub, transport)
- 	if err != nil {
- 		return err
- 	}
--	prepared, err := cnbprepare.Prepare(ctx, cnbprepare.Config{BuilderSource: builderSource, RunSource: runSource, ExplicitBuilder: explicitBuilder, ExplicitRun: explicitRun, RegistryPrefix: prefix, Keychain: keychain, Transport: registryTransport, Insecure: insecure})
-+	prepared, err := cnbprepare.Prepare(ctx, cnbprepare.Config{BuilderSource: builderSource, RunSource: runSource, ExplicitBuilder: explicitBuilder, ExplicitRun: explicitRun, RegistryPrefix: prefix, Keychain: keychain, Transport: registryTransport, Insecure: insecure, SyncJobs: 1})
- 	if err != nil {
- 		return fmt.Errorf("selected CNB images could not be prepared: %w", err)
- 	}
-```
-
-**File**: `pkg/component/cnb_selection_test.go` (modified, +6/-0)
-```diff
-@@ -165,3 +165,9 @@ func TestCNBRetryDelayProgression(t *testing.T) {
- 		}
- 	}
- }
-+
-+func TestCNBRegistryResponseHeaderTimeout(t *testing.T) {
-+	if cnbRegistryResponseHeaderTimeout != 2*time.Minute {
-+		t.Fatalf("cnbRegistryResponseHeaderTimeout = %s, want 2m0s", cnbRegistryResponseHeaderTimeout)
-+	}
-+}
-```
-
-**File**: `util/cnbprepare/prepare.go` (modified, +16/-1)
-```diff
-@@ -41,6 +41,10 @@ type Config struct {
- 	// their normal HTTPS behavior (with go-containerregistry's localhost handling).
- 	Insecure      bool
- 	Architectures []string
-+	// SyncJobs bounds concurrent blob uploads during registry synchronization.
-+	// Defaults to 1 (sequential streaming sync) to protect disk I/O and memory
-+	// on small and medium single-node clusters.
-+	SyncJobs int
- }
- 
- // Environment is returned only after both target images and all capabilities
-@@ -103,6 +107,13 @@ func validReferenceText(value string) bool {
- 
- const defaultPrepareTimeout = 30 * time.Minute
- 
-+func effectiveSyncJobs(jobs int) int {
-+	if jobs <= 0 {
-+		return 1
-+	}
-+	return jobs
-+}
-+
- // Prepare synchronizes complete indexes, never an API-host-specific child. When
- // the caller does not provide a deadline, a default ceiling bounds preparation;
- // caller-supplied deadlines are preserved without clamping. Page requests only
-@@ -136,7 +147,11 @@ func Prepare(ctx context.Context, cfg Config) (*Environment, error) {
- 			return nil, errors.New("unsupported CNB target architecture")
- 		}
- 	}
--	opts := []remote.Option{remote.WithContext(ctx), remote.WithNondistributable}
-+	opts := []remote.Option{
-+		remote.WithContext(ctx),
-+		remote.WithNondistributable,
-+		remote.WithJobs(effectiveSyncJobs(cfg.SyncJobs)),
-+	}
- 	keys := cfg.Keychain
- 	if keys == nil {
- 		keys = authn.DefaultKeychain
-```
-
-**File**: `util/cnbprepare/prepare_test.go` (modified, +116/-0)
-```diff
-@@ -1182,3 +1182,119 @@ func TestReadBuilderNginxBuildpackVersion(t *testing.T) {
- 		})
- 	}
- }
-+
-+func TestEffectiveSyncJobs(t *testing.T) {
-+	cases := []struct {
-+		in   int
-+		want int
-+	}{
-+		{in: -2, want: 1},
-+		{in: 0, want: 1},
-+		{in: 1, want: 1},
-+		{in: 2, want: 2},
-+		{in: 4, want: 4},
-+	}
-+	for _, tc := range cases {
-+		if got := effectiveSyncJobs(tc.in); got != tc.want {
-+			t.Fatalf("effectiveSyncJobs(%d) = %d, want %d", tc.in, got, tc.want)
-+		}
-+	}
-+}
-+
-+func TestPrepareDefaultSyncJobsSerializesBlobUploads(t *testing.T) {
-+	source := testServer(t, nil)
-+
-+	// Build a multi-layer, multi-arch builder image and record the exact layer
-+	// digests so we measure layer upload concurrency (excluding the small config
-+	// JSON blob that go-containerregistry uploads in a separate goroutine).
-+	layerDigests := map[string]bool{}
-+	newLayeredImage := func(arch string, languages map[string][]Version, tag string) v1.Image {
-+		img := testImage(t, arch, languages)
-+		var layers []v1.Layer
-+		for i := 0; i < 4; i++ {
-+			payload := fmt.Sprintf("layer-%s-%s-%d", tag, arch, i)
-+			layer := static.NewLayer([]byte(payload), types.DockerLayer)
-+			digest, err := layer.Digest()
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			layerDigests[digest.String()] = true
-+			layers = append(layers, layer)
-+		}
-+		var err error
-+		img, err = mutate.AppendLayers(img, layers...)
-+		if err != nil {
-+			t.Fatal(err)
-+		}
-+		return img
-+	}
-+	builder := mutate.AppendManifests(empty.Index,
-+		mutate.IndexAddendum{
-+			Add:        newLayeredImage("amd64", map[string][]Version{"nodejs": {{Version: "22.1.0", Default: true}}}, "builder"),
-+			Descriptor: v1.Descriptor{Platform: &v1.Platform{OS: "linux", Architecture: "amd64"}},
-+		},
-+		mutate.IndexAddendum{
-+			Add:        newLayeredImage("arm64", map[string][]Version{"nodejs": {{Version: "22.1.0", Default: true}}}, "builder"),
-+			Descriptor: v1.Descriptor{Platform: &v1.Platform{OS: "linux", Architecture: "arm64"}},
++			return &v1.VirtualMachine{}, nil
 +		},
 +	)
-+	run := testIndex(t, false)
-+	builderSource := putIndex(t, host(source), "upstream/builder:0.1.2", builder)
-+	runSource := putIndex(t, host(source), "upstream/run:0.2.3", run)
 +
-+	measureMaxConcurrentLayerUploads := func(t *testing.T, syncJobs int) (int32, int32) {
-+		t.Helper()
-+		var inFlight atomic.Int32
-+		var maxConcurrent atomic.Int32
-+		var layerUploadCount atomic.Int32
-+		targetHandler := registry.New(registry.Logger(log.New(io.Discard, "", 0)))
-+		target := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+			if r.Method == http.MethodPut &&
-+				strings.Contains(r.URL.Path, "/blobs/uploads/") &&
-+				layerDigests[r.URL.Query().Get("digest")] {
-+				layerUploadCount.Add(1)
-+				cur := inFlight.Add(1)
-+				for {
-+					prev := maxConcurrent.Load()
-+					if cur <= prev || maxConcurrent.CompareAndSwap(prev, cur) {
-+						break
-+					}
-+				}
-+				time.Sleep(30 * time.Millisecond)
-+				defer inFlight.Add(-1)
-+			}
-+			targetHandler.ServeHTTP(w, r)
-+		}))
-+		t.Cleanup(target.Close)
-+
-+		if _, err := Prepare(context.Background(), Config{
-+			BuilderSource:  builderSource,
-+			RunSource:      runSource,
-+			RegistryPrefix: host(target) + "/tenant/prefix",
-+			SyncJobs:       syncJobs,
-+		}); err != nil {
-+			t.Fatalf("Prepare(SyncJobs=%d) failed: %v", syncJobs, err)
-+		}
-+		return layerUploadCount.Load(), maxConcurrent.Load()
++	newMemory := 16384
++	err := action.ServiceVertical(context.Background(), &workermodel.VerticalScalingTaskBody{
++		ServiceID:       "service-vm",
++		ContainerMemory: &newMemory,
++	})
++	if err != nil {
++		t.Fatalf("expected running vm memory target equal to maxGuest to succeed, got %v", err)
 +	}
++	if serviceDao.updatedService == nil || serviceDao.updatedService.ContainerMemory != 16384 {
++		t.Fatalf("expected updated memory persisted, got %#v", serviceDao.updatedService)
++	}
++}
 +
-+	t.Run("default SyncJobs limits concurrent layer uploads to 1", func(t *testing.T) {
-+		uploads, maxConc := measureMaxConcurrentLayerUploads(t, 0)
-+		if uploads != int32(len(layerDigests)) {
-+			t.Fatalf("expected %d layer uploads, got %d", len(layerDigests), uploads)
++func TestServiceVerticalVMLiveUpdateRejectsRunningVMMemoryExceedingMaxGuest(t *testing.T) {
+ 	ctrl := gomock.NewController(t)
+ 	defer ctrl.Finish()
+ 
+@@ -799,16 +896,16 @@ func TestServiceVerticalVMLiveUpdateRejectsRunningVMMemoryAtMaxGuest(t *testing.
+ 		}}, nil
+ 	}
+ 
+-	newMemory := 16384
++	newMemory := 18432
+ 	err := action.ServiceVertical(context.Background(), &workermodel.VerticalScalingTaskBody{
+ 		ServiceID:       "service-vm",
+ 		ContainerMemory: &newMemory,
+ 	})
+ 	if err == nil {
+-		t.Fatal("expected running vm memory target at maxGuest to be rejected")
++		t.Fatal("expected running vm memory target exceeding maxGuest to be rejected")
+ 	}
+-	if err.Error() != "vm memory live update target must be lower than maxGuest" {
+-		t.Fatalf("expected maxGuest headroom rejection message, got %q", err.Error())
++	if err.Error() != "vm memory live update target exceeds maxGuest" {
++		t.Fatalf("expected maxGuest exceeded rejection message, got %q", err.Error())
+ 	}
+ 	if syncedServiceID != "service-vm" {
+ 		t.Fatalf("expected rollback vm spec sync, got %q", syncedServiceID)
+@@ -821,6 +918,87 @@ func TestServiceVerticalVMLiveUpdateRejectsRunningVMMemoryAtMaxGuest(t *testing.
+ 	}
+ }
+ 
++func Te
+```
+
+**File**: `api/handler/service_vm_power_test.go` (modified, +93/-0)
+```diff
+@@ -647,3 +647,96 @@ func TestRestartVMStartsStoppedVMWithoutWorkerTask(t *testing.T) {
+ 		t.Fatalf("expected no worker restart task, got %#v", mq.tasks)
+ 	}
+ }
++
++func TestStartOrCreateVMUnpausesPausedVM(t *testing.T) {
++	ctrl := gomock.NewController(t)
++	defer ctrl.Finish()
++
++	mockClient := kubecli.NewMockKubevirtClient(ctrl)
++	mockVMInterface := kubecli.NewMockVirtualMachineInterface(ctrl)
++	mockVMIInterface := kubecli.NewMockVirtualMachineInstanceInterface(ctrl)
++	eventDao := &resourceSyncEventDao{}
++	db.SetTestManager(resourceSyncTestManager{eventDao: eventDao})
++	defer db.SetTestManager(nil)
++
++	mockClient.EXPECT().VirtualMachine("").Return(mockVMInterface)
++	mockVMInterface.EXPECT().List(gomock.Any(), metav1.ListOptions{LabelSelector: "service_id=service-1"}).Return(&kubevirtv1.VirtualMachineList{
++		Items: []kubevirtv1.VirtualMachine{
++			{
++				ObjectMeta: metav1.ObjectMeta{
++					Name:      "demo-vm",
++					Namespace: "demo-ns",
++				},
++				Status: kubevirtv1.VirtualMachineStatus{
++					PrintableStatus: kubevirtv1.VirtualMachineStatusPaused,
++				},
++			},
++		},
++	}, nil)
++	mockClient.EXPECT().VirtualMachineInstance("demo-ns").Return(mockVMIInterface)
++	mockVMIInterface.EXPECT().Unpause(gomock.Any(), "demo-vm", gomock.Any()).Return(nil)
++
++	action := &ServiceAction{kubevirtClient: mockClient}
++	err := action.StartOrCreateVM(newVMOperationEventContext("event-1"), &apimodel.StartStopStruct{
++		TenantID:  "tenant-1",
++		ServiceID: "service-1",
++		EventID:   "event-1",
++		TaskType:  "start",
++	}, "deploy-v1")
++	if err != nil {
++		t.Fatalf("expected paused vm start to unpause cleanly, got %v", err)
++	}
++	if len(eventDao.statuses) != 1 || eventDao.statuses[0] != dbmodel.EventStatusSuccess {
++		t.Fatalf("expected success event status update, got %#v", eventDao.statuses)
++	}
++}
++
++func TestStopVMFallsBackToHaltingExpandedTransientStatuses(t *testing.T) {
++	statuses := []kubevirtv1.VirtualMachinePrintableStatus{
++		kubevirtv1.VirtualMachineStatusWaitingForVolumeBinding,
++		kubevirtv1.VirtualMachineStatusCrashLoopBackOff,
++		kubevirtv1.VirtualMachineStatusImagePullBackOff,
++		kubevirtv1.VirtualMachineStatusErrImagePull,
++		kubevirtv1.VirtualMachineStatusUnschedulable,
++	}
++	for _, status := range statuses {
++		t.Run(string(status), func(t *testing.T) {
++			ctrl := gomock.NewController(t)
++			defer ctrl.Finish()
++
++			mockClient := kubecli.NewMockKubevirtClient(ctrl)
++			mockVMList := kubecli.NewMockVirtualMachineInterface(ctrl)
++			mockVMUpdate := kubecli.NewMockVirtualMachineInterface(ctrl)
++
++			observed := &kubevirtv1.VirtualMachine{
++				ObjectMeta: metav1.ObjectMeta{Name: "demo-vm", Namespace: "demo-ns"},
++				Spec: kubevirtv1.VirtualMachineSpec{
++					RunStrategy: pointerToRunStrategy(kubevirtv1.RunStrategyAlways),
++					Template:    &kubevirtv1.VirtualMachineInstanceTemplateSpec{},
++				},
++				Status: kubevirtv1.VirtualMachineStatus{PrintableStatus: status},
++			}
++			attachRawRuntimeObservation(t, mockClient, observed)
++			gomock.InOrder(
++				mockClient.EXPECT().VirtualMachine("").Return(mockVMList),
++				mockVMList.EXPECT().List(gomock.Any(), metav1.ListOptions{LabelSelector: "service_id=service-1"}).Return(&kubevirtv1.VirtualMachineList{Items: []kubevirtv1.VirtualMachine{*observed}}, nil),
++				mockClient.EXPECT().VirtualMachine("demo-ns").Return(mockVMUpdate),
++				mockVMUpdate.EXPECT().Stop(gomock.Any(), "demo-vm", gomock.Any()).Return(errors.New("stop rejected")),
++				mockClient.EXPECT().VirtualMachine("demo-ns").Return(mockVMUpdate),
++				mockVMUpdate.EXPECT().Update(gomock.Any(), gomock.AssignableToTypeOf(&kubevirtv1.VirtualMachine{}), gomock.Any()).DoAndReturn(
++					func(_ context.Context, vm *kubevirtv1.VirtualMachine, _ metav1.UpdateOptions) (*kubevirtv1.VirtualMachine, error) {
++						if vm.Spec.RunStrategy == nil || *vm.Spec.RunStrategy != kubevirtv1.RunStrategyHalted {
++							t.Fatalf("expected fallback update to halt vm, got %#v", vm.Spec.RunStrategy)
++						}
++						return vm, nil
++					},
++				),
++			)
++
++			action := &ServiceAction{kubevirtClient: mockClient}
++			if err := action.StopVM(context.Background(), "service-1"); err != nil {
++				t.Fatalf("expected stop fallback to halt %s vm, got %v", status, err)
++			}
++		})
++	}
++}
+```
+
+**File**: `api/handler/service_vm_status_test.go` (modified, +74/-0)
+```diff
+@@ -1,8 +1,11 @@
+ package handler
+ 
+ import (
++	"errors"
+ 	"testing"
+ 
++	"github.com/goodrain/rainbond/db"
++	dbmodel "github.com/goodrain/rainbond/db/model"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	kubevirtv1 "kubevirt.io/api/core/v1"
+ 	cdiv1 "kubevirt.io/containerized-data-importer-api/pkg/apis/core/v1beta1"
+@@ -408,3 +411,74 @@ func TestResolveVMTransitionStatusReturnsAbnormalForDataVolumeError(t *testing.T
+ 		t.Fatalf("expected data volume error to map to %q, got %q", "abnormal", got)
+ 	}
+ }
++
++func TestResolveVMTransitionStatusHandlesExpandedPrintableStatuses(t *testing.T) {
++	cases := []struct {
++		status kubevirtv1.VirtualMachinePrintableStatus
++		want   string
++	}{
++		{kubevirtv1.VirtualMachineStatusWaitingForVolumeBinding, "starting"},
++		{kubevirtv1.VirtualMachineStatusMigrating, "running"},
++		{kubevirtv1.VirtualMachineStatusCrashLoopBackOff, "abnormal"},
++		{kubevirtv1.VirtualMachineStatusUnschedulable, "abnormal"},
++		{kubevirtv1.VirtualMachineStatusErrImagePull, "abnormal"},
++		{kubevirtv1.VirtualMachineStatusImagePullBackOff, "abnormal"},
++		{kubevirtv1.VirtualMachineStatusPvcNotFound, "abnormal"},
++	}
++	for _, tc := range cases {
++		t.Run(string(tc.status), func(t *testing.T) {
++			vm := &kubevirtv1.VirtualMachine{
++				Status: kubevirtv1.VirtualMachineStatus{PrintableStatus: tc.status},
++			}
++			got, ok := resolveVMTransitionStatus(vm, nil)
++			if !ok || got != tc.want {
++				t.Fatalf("resolveVMTransitionStatus(%s) = (%q, %t), want (%q, true)", tc.status, got, ok, tc.want)
++			}
++		})
++	}
++}
++
++func TestIsServiceClosedConsultsVMRuntimeStatus(t *testing.T) {
++	serviceDao := &resourceSyncTenantServiceDao{
++		service: &dbmodel.TenantServices{
++			ServiceID:    "service-vm",
++			ExtendMethod: "vm",
++		},
++	}
++	db.SetTestManager(resourceSyncTestManager{serviceDao: serviceDao})
++	defer db.SetTestManager(nil)
++
++	t.Run("provisioning vm is not closed", func(t *testing.T) {
++		action := &ServiceAction{
++			getVirtualMachineByServiceIDHook: func(string) (*kubevirtv1.VirtualMachine, error) {
++				return &kubevirtv1.VirtualMachine{
++					Status: kubevirtv1.VirtualMachineStatus{PrintableStatus: kubevirtv1.VirtualMachineStatusProvisioning},
++				}, nil
++			},
++			getVirtualMachineInstanceByServiceIDHook: func(string) (*kubevirtv1.VirtualMachineInstance, error) {
++				return nil, nil
++			},
 +		}
-+		if maxConc != 1 {
-+			t.Fatalf("expected max concurrent layer uploads = 1 with default SyncJobs, got %d", maxConc)
++		if err := action.isServiceClosed("service-vm"); !errors.Is(err, ErrServiceNotClosed) {
++			t.Fatalf("expected ErrServiceNotClosed for provisioning vm, got %v", err)
 +		}
 +	})
 +
-+	t.Run("explicit SyncJobs=4 allows parallel layer uploads", func(t *testing.T) {
-+		uploads, maxConc := measureMaxConcurrentLayerUploads(t, 4)
-+		if uploads != int32(len(layerDigests)) {
-+			t.Fatalf("expected %d layer uploads, got %d", len(layerDigests), uploads)
++	t.Run("halted vm without vmi is closed", func(t *testing.T) {
++		halted := kubevirtv1.RunStrategyHalted
++		action := &ServiceAction{
++			getVirtualMachineByServiceIDHook: func(string) (*kubevirtv1.VirtualMachine, error) {
++				return &kubevirtv1.VirtualMachine{
++					Spec:   kubevirtv1.VirtualMachineSpec{RunStrategy: &halted},
++					Status: kubevirtv1.VirtualMachineStatus{PrintableStatus: kubevirtv1.VirtualMachineStatusStopped},
++				}, nil
++			},
++			getVirtualMachineInstanceByServiceIDHook: func(string) (*kubevirtv1.VirtualMachineInstance, error) {
++				return nil, nil
++			},
 +		}
-+		if maxConc < 2 {
-+			t.Fatalf("expected parallel layer uploads (>=2) with SyncJobs=4, got %d", maxConc)
++		if err := action.isServiceClosed("service-vm"); err != nil {
++			t.Fatalf("expected nil for halted vm, got %v", err)
 +		}
 +	})
 +}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2870** (2026-12-13): test(release): isolate REVIEWED_ROI_SOURCE_SHA in source assets tests (@ZhangSetSail)
+- **PR #2869** (2026-12-13): feat: persist TCP client IP preservation settings (@ZhangSetSail)
+- **PR #2868** (2026-12-13): feat: add managed Base plugin cleanup installation endpoints (@ZhangSetSail)
+- **PR #2867** (2026-12-13): fix(vm): harden VM lifecycle, native restore, and pod status (@ZhangSetSail)
 - **PR #2866** (closed): feat: add managed Base plugin cleanup installation endpoints (@ZhangSetSail)
 - **PR #2865** (2026-12-12): ci(release): align release workflows to clean CNB pipeline (@ZhangSetSail)
-- **PR #2864** (2026-12-12): fix(cnb): throttle CNB image sync jobs and raise header timeout (@ZhangSetSail)
-- **PR #2863** (2026-12-12): chore(cnb): follow upstream buildpack defaults automatically (@ZhangSetSail)
-- **PR #2862** (2026-12-12): fix(cnb): auto-upgrade default version when eligible runtime reaches EOL (@ZhangSetSail)
-- **PR #2861** (2026-12-12): fix(cnb): version static nginx order and guard php composer & policy (@ZhangSetSail)
 
 ---
 
@@ -2116,31 +1932,39 @@ Co-authored-by: 张启航 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. release): pin ROI 57d9151e and require immutable tag dispatch-ref
+## X. vm): harden VM lifecycle, native restore, and pod status
 
 **RULE**:
-When implementing operations in `.github/workflows/cnb-offline-continuation.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goodrain/rainbond. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `api/handler/ns_resource.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goodrain/rainbond. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `63765d47`: release): pin ROI 57d9151e and require immutable tag dispatch-ref. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f6ed36fa`: vm): harden VM lifecycle, native restore, and pod status. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/cnb-offline-continuation.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/handler/ns_resource.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  REVIEWED_ROI_SOURCE_SHA: 57d9151e997c87ca861d53c7867badd3939f0028
+	"github.com/goodrain/rainbond/api/util/bcode"
+	obj, err := k8s.Default().DynamicClient.Resource(gvr).Namespace(ns).Get(context.Background(), name, metav1.GetOptions{})
+	if err != nil {
+		if errors.IsNotFound(err) {
+			return nil, bcode.NotFound
+		}
+		return nil, err
+	}
+	return obj, nil
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-  REVIEWED_ROI_SOURCE_SHA: e6864a04e3309e3e9c0bb2623bd64c090b0fd06d
+	return k8s.Default().DynamicClient.Resource(gvr).Namespace(ns).Get(context.Background(), name, metav1.GetOptions{})
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `63765d47` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f6ed36fa` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
