@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T07:56:54.560Z",
+  "last_updated": "2026-12-13T08:11:46.381Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34980,
+  "total_items": 34994,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "af95fed129a7817654710405e7d2bab6fa91347a6930d240b371521ea2dedfbb",
+      "content_hash": "3f0a4b49d07d4b4d9ff6c600ffc7aca29d532ab3bf4e7471cc73e25461ea2296",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T07:45:46.147Z"
+      "persisted_at": "2026-12-13T08:11:46.116Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "511e86850b4c004c130b05ecde437d7e990a236034cdf01213ac8b1aa18c3ca0",
+      "content_hash": "40e1cf62f02afa18517b7381fe20854c13648ae7300025bf738e0cf1b2f57758",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T07:45:46.440Z"
+      "persisted_at": "2026-12-13T08:11:46.381Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -114999,9 +114999,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dkhamsing-open-source-ios-apps-learnings",
       "repository": "dkhamsing-open-source-ios-apps-learnings",
       "source_version": "HEAD",
-      "content_hash": "80b8ba75bd54743392b75cca334a3e068c0d39eb1ce1741f5bbd29294879a5cc",
+      "content_hash": "3f2d9f6cfbbd409b0cf953172bb014947041ce7c7c1d4f2b486f02bcc309fa4a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T14:10:17.161Z"
+      "persisted_at": "2026-12-13T08:11:44.964Z"
     },
     "candidate_directive-merge-pull-request-13862-from-weaviate-jose-fix-named-vector-index-type-change": {
       "item_id": "candidate_directive-merge-pull-request-13862-from-weaviate-jose-fix-named-vector-index-type-change",
@@ -287904,8 +287904,8 @@
       "slug": "dkhamsing-open-source-ios-apps",
       "platform": "github",
       "source_url": "https://github.com/dkhamsing/open-source-ios-apps",
-      "source_version": "45d75446",
-      "content_hash": "7182252dfd7f963d9ff74168475a29620864bfffd0d8ac6cfd8af8c420a3bb31",
+      "source_version": "87b8deaa",
+      "content_hash": "faa829fe3dd0dd8929c75032ae044a45eed0adc7a2fb4a9020fd5145d4ae065e",
       "dossier_path": "07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md",
       "promoted_rules": [
@@ -287958,6 +287958,16 @@
           "number": 13500,
           "title": "Update StackConnect by @r1b2ns",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13806,
+          "title": "Single Source of Truth Markdown Generation Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13807,
+          "title": "Upstream Resource Relocation & Redirect Canonicalization Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -287965,7 +287975,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T14:10:02.247Z",
+      "verified_at": "2026-12-13T08:11:12.113Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -288019,10 +288029,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dkhamsing-open-source-ios-apps-content-information-intelligence-dkhamsing-open-s.md",
       "title": "Content & Information Intelligence: dkhamsing/open-source-ios-apps Core Invariants",
       "repository": "dkhamsing/open-source-ios-apps",
-      "source_version": "be1160bd",
-      "content_hash": "51e75a22979cad33cffabcc0273604229ee0a1a12038805250fcb0b03ae1be5b",
+      "source_version": "87b8deaa",
+      "content_hash": "4ffcfe46b53086465508e14820f69b6066e10ca8985080cac779a13d6be3ab27",
       "domain_letter": "I",
-      "persisted_at": "2026-12-06T08:43:45.729Z"
+      "persisted_at": "2026-12-13T08:11:13.638Z"
     },
     "domain_intelligence-architecture-intelligence-avajs-ava-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-avajs-ava-learnings-core-invariants",
@@ -288068,9 +288078,9 @@
       "title": "Content & Information Intelligence: dkhamsing-open-source-ios-apps-learnings Core Invariants",
       "repository": "dkhamsing-open-source-ios-apps-learnings",
       "source_version": "HEAD",
-      "content_hash": "9451bccf5ee557799cb5177da0cb5e014843705dc9fd1065f44391e05c644473",
+      "content_hash": "9366eac894d8fe2be18a06f5ef71fcf5fffe9e22ef68a8b270f7b65f496b9f50",
       "domain_letter": "I",
-      "persisted_at": "2026-12-06T08:46:13.257Z"
+      "persisted_at": "2026-12-13T08:11:44.502Z"
     },
     "agent_contract-agent-contract-hashicorp-terraform-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-hashicorp-terraform-learnings-autonomous-specialist-persona",
@@ -298271,16 +298281,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
       "source_version": "hf-black-forest-labs-flux.1-dev",
-      "content_hash": "6674984e1626d84144d2918e3946820f9daa6054f5229423e3e47ab601044cf8",
+      "content_hash": "c66eba765219aa4283cb49f2295b3a9c52a77cdd787e7ea3cf5f578b0cf0a041",
       "dossier_path": "07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-dev-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-dev-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 13808,
+          "title": "Dual-Stream Concatenated Key-Value Rotary Alignment Rule",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13809,
+          "title": "Time-Step Modulation Precision Preservation Rule",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T14:09:55.560Z",
+      "verified_at": "2026-12-13T08:11:35.038Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -479327,13 +479348,13 @@
       "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-HHQM-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-EXIT-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "title": "web): screen local serve-web requests by host and origin",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "547e1d80fc0ad0d438bb34f8d24c36a8ba13f35c06be0b19aa505110ba23e678",
+      "content_hash": "8f2f3d2dbd8654b058e3762e29643bb32cc3d4708b9ebe76a8ff7a0c24b55e5c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T07:45:45.749Z"
+      "persisted_at": "2026-12-13T08:11:45.853Z"
     },
     "rule-13582": {
       "learning_id": "rule-13582",
@@ -488661,6 +488682,182 @@
       "content_hash": "eba1a00ec4e82385f603722b34f0936f4fd9b06f520ff306deb9f99ff746e3a5",
       "domain_letter": "H",
       "persisted_at": "2026-12-13T07:56:50.965Z"
+    },
+    "rule-13806": {
+      "learning_id": "rule-13806",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13806,
+      "title": "Single Source of Truth Markdown Generation Invariant",
+      "source_url": "https://github.com/dkhamsing/open-source-ios-apps",
+      "source_version": "87b8deaa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T08:11:12.113Z"
+    },
+    "rule-13807": {
+      "learning_id": "rule-13807",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13807,
+      "title": "Upstream Resource Relocation & Redirect Canonicalization Invariant",
+      "source_url": "https://github.com/dkhamsing/open-source-ios-apps",
+      "source_version": "87b8deaa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T08:11:12.113Z"
+    },
+    "candidate_directive-single-source-of-truth-markdown-generation-invariant": {
+      "item_id": "candidate_directive-single-source-of-truth-markdown-generation-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EW09-single-source-of-truth-markdown-generation-invariant.md",
+      "title": "Single Source of Truth Markdown Generation Invariant",
+      "repository": "dkhamsing-open-source-ios-apps-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0c0a673d21489e3d2ffa27e4eafa72b906d898320159b4242e0d6eac9c443d58",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-13T08:11:43.882Z"
+    },
+    "candidate_directive-upstream-resource-relocation-redirect-canonicalization-invariant": {
+      "item_id": "candidate_directive-upstream-resource-relocation-redirect-canonicalization-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EW0A-upstream-resource-relocation-redirect-canonicalization-invariant.md",
+      "title": "Upstream Resource Relocation & Redirect Canonicalization Invariant",
+      "repository": "dkhamsing-open-source-ios-apps-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e426012a3b3794d9fe1b02408ab6adf3165deac549dab6c3abadcaf988348665",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-13T08:11:44.140Z"
+    },
+    "agent_contract-agent-contract-dkhamsing-open-source-ios-apps-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-dkhamsing-open-source-ios-apps-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/dkhamsing-open-source-ios-apps-agent-contract-dkhamsing-open-source-ios-apps-aut.md",
+      "title": "Agent Contract: dkhamsing/open-source-ios-apps Autonomous Specialist Persona",
+      "repository": "dkhamsing/open-source-ios-apps",
+      "source_version": "87b8deaa",
+      "content_hash": "56ad60023bd08043d1b271ac2ec83c718fe2d7cdf67f0f1ac2fe8cd3cc002fe8",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-13T08:11:13.883Z"
+    },
+    "rule-13808": {
+      "learning_id": "rule-13808",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13808,
+      "title": "Dual-Stream Concatenated Key-Value Rotary Alignment Rule",
+      "source_url": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
+      "source_version": "hf-black-forest-labs-flux.1-dev",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T08:11:35.038Z"
+    },
+    "rule-13809": {
+      "learning_id": "rule-13809",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13809,
+      "title": "Time-Step Modulation Precision Preservation Rule",
+      "source_url": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
+      "source_version": "hf-black-forest-labs-flux.1-dev",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T08:11:35.038Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-black-forest-labs-flux-1-dev-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-black-forest-labs-flux-1-dev-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-black-forest-labs-flux-1-dev-technical-construction-intelligence-black-forest.md",
+      "title": "Technical Construction Intelligence: black-forest-labs/FLUX.1-dev Core Invariants",
+      "repository": "black-forest-labs/FLUX.1-dev",
+      "source_version": "hf-black-forest-labs-flux.1-dev",
+      "content_hash": "b79f57cdfb17c2f90fba3c8fe6f189a8857837518f2b19778021443c4b4570c0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T08:11:35.965Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-black-forest-labs-flux-1-dev": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-black-forest-labs-flux-1-dev",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-black-forest-labs-flux-1-dev-verification-protocol-empirical-defect-shield-fo.md",
+      "title": "Verification Protocol: Empirical Defect Shield for black-forest-labs/FLUX.1-dev",
+      "repository": "black-forest-labs/FLUX.1-dev",
+      "source_version": "hf-black-forest-labs-flux.1-dev",
+      "content_hash": "43c0282651de4b25fc81a13fc07699db81d60d2b08b51f840b64bb709b3c9638",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-13T08:11:36.269Z"
+    },
+    "candidate_directive-dual-stream-concatenated-key-value-rotary-alignment-rule": {
+      "item_id": "candidate_directive-dual-stream-concatenated-key-value-rotary-alignment-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ESYF-dual-stream-concatenated-key-value-rotary-alignment-rule.md",
+      "title": "Dual-Stream Concatenated Key-Value Rotary Alignment Rule",
+      "repository": "hf-black-forest-labs-flux.1-dev-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a9ea60eff7b3a21831d4ce917d29ccdc0c65785ee127bcfed80b08c7694b49d8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T08:11:39.928Z"
+    },
+    "candidate_directive-time-step-modulation-precision-preservation-rule": {
+      "item_id": "candidate_directive-time-step-modulation-precision-preservation-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ESYF-time-step-modulation-precision-preservation-rule.md",
+      "title": "Time-Step Modulation Precision Preservation Rule",
+      "repository": "hf-black-forest-labs-flux.1-dev-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bb9e4c0cb92325e8ed4468c042304f211a617470d9a1ee5d9b1142ae3a4d4a07",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T08:11:40.186Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-black-forest-labs-flux-1-dev-learnings-co": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-black-forest-labs-flux-1-dev-learnings-co",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-black-forest-labs-flux-1-dev-learnings-technical-construction-intelligence-hf.md",
+      "title": "Technical Construction Intelligence: hf-black-forest-labs-flux.1-dev-learnings Core Invariants",
+      "repository": "hf-black-forest-labs-flux.1-dev-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a5d1b0156459554abba1377272a0c94a308b144b8d6575763cfb83ec7b7a19e6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T08:11:40.460Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-black-forest-labs-flux-1-de": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-black-forest-labs-flux-1-de",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-black-forest-labs-flux-1-dev-learnings-verification-protocol-empirical-defect.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-black-forest-labs-flux.1-dev-learnings",
+      "repository": "hf-black-forest-labs-flux.1-dev-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4bbda7573f2d357f301d9f3cf0f9b19d392a1ce14b64d08031bc13d58e28fb2c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-13T08:11:40.698Z"
+    },
+    "agent_contract-agent-contract-dkhamsing-open-source-ios-apps-learnings-autonomous-specialist-pe": {
+      "item_id": "agent_contract-agent-contract-dkhamsing-open-source-ios-apps-learnings-autonomous-specialist-pe",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/dkhamsing-open-source-ios-apps-learnings-agent-contract-dkhamsing-open-source-io.md",
+      "title": "Agent Contract: dkhamsing-open-source-ios-apps-learnings Autonomous Specialist Persona",
+      "repository": "dkhamsing-open-source-ios-apps-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ac34d2b29e4d16d2041804f06b602868478d6115960a64a7f2ae0653686ed87c",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-13T08:11:44.743Z"
     }
   },
   "ai-builder-brain": {

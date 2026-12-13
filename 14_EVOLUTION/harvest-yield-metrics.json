@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T07:56:45.404Z",
-  "total_cycles_completed": 17535,
-  "total_learnings_persisted": 17535,
-  "total_rules_promoted": 14947,
+  "last_updated": "2026-12-13T08:11:35.419Z",
+  "total_cycles_completed": 17537,
+  "total_learnings_persisted": 17537,
+  "total_rules_promoted": 14951,
   "history": [
-    {
-      "timestamp": "2026-12-12T10:30:24.933Z",
-      "repository": "google/embeddinggemma-2",
-      "learningId": "learn-huggingface-google-embeddinggemma-2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T10:30:27.225Z",
-      "repository": "restatedev/restate",
-      "learningId": "learn-github-restatedev-restate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T10:30:34.751Z",
       "repository": "dosco/deeporg",
@@ -1403,6 +1389,20 @@
       "repository": "expo/expo",
       "learningId": "learn-github-expo-expo",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T08:11:12.586Z",
+      "repository": "dkhamsing/open-source-ios-apps",
+      "learningId": "learn-github-dkhamsing-open-source-ios-apps",
+      "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T08:11:35.419Z",
+      "repository": "black-forest-labs/FLUX.1-dev",
+      "learningId": "learn-huggingface-black-forest-labs-flux-1-dev",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

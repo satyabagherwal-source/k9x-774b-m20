@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T07:56:53.776Z",
+  "last_updated": "2026-12-13T08:11:45.853Z",
   "directives": [
     {
       "id": "CD-001",
@@ -136727,11 +136727,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-HHQM",
+      "id": "CD-EXIT",
       "directive_title": "web): screen local serve-web requests by host and origin",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-HHQM-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-EXIT-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-13",
@@ -142393,6 +142393,57 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-9DE55B-requirements-replace-orjson-with-meteorj.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-EW09",
+      "directive_title": "Single Source of Truth Markdown Generation Invariant",
+      "source_repo": "dkhamsing-open-source-ios-apps-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EW09-single-source-of-truth-markdown-generation-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-EW0A",
+      "directive_title": "Upstream Resource Relocation & Redirect Canonicalization Invariant",
+      "source_repo": "dkhamsing-open-source-ios-apps-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EW0A-upstream-resource-relocation-redirect-canonicalization-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-ESYF",
+      "directive_title": "Time-Step Modulation Precision Preservation Rule",
+      "source_repo": "hf-black-forest-labs-flux.1-dev-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ESYF-time-step-modulation-precision-preservation-rule.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-76A2EE",
+      "directive_title": "Silent Upstream Ownership Drift & Broken Reference Links (BUG-OSIA-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dkhamsing-open-source-ios-apps",
+      "domain_letter": "A",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-76A2EE-silent-upstream-ownership-drift-broken-r.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-REV-EC7B57",
+      "directive_title": "web): screen local serve-web requests by host and origin",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EC7B57-web-screen-local-serve-web-requests-by-h.md",
       "staged_date": "2026-12-13"
     }
   ]

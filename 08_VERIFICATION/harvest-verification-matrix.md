@@ -18594,3 +18594,5 @@
 | `CYCLE-20261213-HC5U` | `2026-12-13T07:45:38.514Z` | `laurent22/joplin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13804` | Yes (`80011baa...`) |
 | `CYCLE-20261213-VGUI` | `2026-12-13T07:56:37.770Z` | `Qwen/Qwen3.8-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-27b-learnings.md` | Yes (`a760baa4...`) |
 | `CYCLE-20261213-VMQ8` | `2026-12-13T07:56:45.392Z` | `expo/expo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13805` | Yes (`4aaa80bc...`) |
+| `CYCLE-20261213-E7UO` | `2026-12-13T08:11:12.576Z` | `dkhamsing/open-source-ios-apps` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13806, Rule 13807` | Yes (`faa829fe...`) |
+| `CYCLE-20261213-EPGY` | `2026-12-13T08:11:35.410Z` | `black-forest-labs/FLUX.1-dev` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13808, Rule 13809` | Yes (`c66eba76...`) |

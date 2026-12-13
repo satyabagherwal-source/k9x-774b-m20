@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T07:56:54.785Z",
+  "last_updated": "2026-12-13T08:11:46.602Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-13T07:56:51.797Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-13T07:45:44.976Z",
+      "processed_at": "2026-12-13T08:11:45.246Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1773,7 +1773,7 @@
       "staged_for_review": 0
     },
     "hf-black-forest-labs-flux.1-dev-learnings.md": {
-      "processed_at": "2026-12-11T14:10:14.997Z",
+      "processed_at": "2026-12-13T08:11:39.567Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3263,7 +3263,7 @@
       "staged_for_review": 1
     },
     "dkhamsing-open-source-ios-apps-learnings.md": {
-      "processed_at": "2026-12-11T14:10:15.709Z",
+      "processed_at": "2026-12-13T08:11:41.028Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4838,7 +4838,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 10371,
+  "total_dossiers_evaluated": 10374,
   "total_canonical_promoted": 929,
-  "total_staged_for_review": 7704
+  "total_staged_for_review": 7706
 }

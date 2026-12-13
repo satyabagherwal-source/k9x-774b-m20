@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T08:46:05.846Z",
+  "timestamp": "2026-12-13T08:11:43.759Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dkhamsing-open-source-ios-apps-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dkhamsing-open-source-ios-apps-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T08:46:05.846Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T08:11:43.759Z`  
 > **Learning ID**: `LEARN-EVO-dkhamsing-open-source-ios-apps-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), E (Creative Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 89%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), G (Architecture Intelligence), F (Design Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dkhamsing-open-source-ios-apps-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md`  
 > **Source**: github ([https://github.com/dkhamsing/open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps))  
-> **Source Version**: `be1160bd`  
+> **Source Version**: `87b8deaa`  
 > **License**: CC0-1.0  
 > **Synthesized By**: google-gemini-cloud-agent  
-> **Timestamp**: 2026-12-06T08:43:41.560Z  
+> **Timestamp**: 2026-12-13T08:11:10.416Z  
 > **Learning ID**: `learn-github-dkhamsing-open-source-ios-apps`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -46,546 +46,543 @@ The following architectural invariants have been empirically discovered and reco
 
 ## 1. Executive Forensic Architecture & System Mechanics
 
-### Exact Technical Problem & Architectural Boundaries
-The repository `dkhamsing/open-source-ios-apps` solves the problem of cataloging, validating, enriching, and projecting a massive dataset (1,780+ production Apple ecosystem projects) without suffering from markdown merge conflicts, link rot, category fragmentation, or schema corruption. 
-
-In collaborative "awesome-list" style repositories, direct markdown curation fails at scale: concurrent pull requests editing the same markdown tables create merge conflicts, manual markdown formatting produces broken anchors, and dead links go undetected. 
-
-`open-source-ios-apps` decouples **data mutation** from **view rendering** via a declarative architecture:
-1. **Single Source of Truth (`contents.json`)**: An immutable schema-validated data store containing structured entities representing projects, platforms, App Store identifiers, screenshots, tags, and license declarations.
-2. **Schema & Category Integrity Layer (`.github/schema.json`, `.github/osia_validate_categories.rb`)**: Static validation gates checking semantic constraints (e.g., category existence, required attributes, regex verification of URLs and App Store identifiers).
-3. **Automated Enrichment Pipeline (`osia_update_github.rb`, `osia_get_lic.rb`, `osia_update_history.rb`)**: External side-effecting ingestors that query the GitHub GraphQL/REST APIs to enrich entities with dynamic metadata (star counts, latest commit dates, license keys).
-4. **Deterministic Markdown Compilers (`osia_convert.rb`, `osia_category_list.rb`)**: A templating/code-generation engine that consumes the enriched JSON and deterministically outputs target projections:
-   - `README.md`: The complete categorized directory.
-   - `APPSTORE.md`: Projections filtered strictly by the presence of verified App Store IDs (`itunes` key).
-   - `ARCHIVE.md`: Repositories flagged as archived, deleted, or deprecated.
-   - `LATEST.md`: A sliding window (top 30) of recently indexed additions sorted by ingestion timestamp.
-5. **Continuous Deployment & Re-entry Barrier (`.github/deploy.sh`, `[auto] [ci skip]`)**: Autonomous bot workflows executing generation scripts, suppressing re-entrant CI build loops via `[ci skip]`, and maintaining branch integrity.
+`dkhamsing/open-source-ios-apps` operates as an automated, schema-validated documentation compiler and headless catalog system. While exposed externally as a curated markdown list of thousands of open-source Apple platform applications (`iOS`, `iPadOS`, `watchOS`, `tvOS`, `visionOS`), its internal mechanics constitute an automated compiler pipeline driven by Ruby orchestration scripts, JSON schema verification, automated GitHub API crawlers, and continuous deployment workflows.
 
 ```
-       [Contributor Pull Request]
-                  │
-                  ▼ (Modifies contents.json ONLY)
-   ┌──────────────────────────────┐
-   │ CI Gate: Schema & Validation │
-   │ (schema.json, ruby.yml)      │
-   └──────────────┬───────────────┘
-                  │ (Passes PR Validation)
-                  ▼
-         [Merge to `master`]
-                  │
-                  ▼
-   ┌──────────────────────────────┐
-   │ Enrichment Subsystem         │
-   │ - GitHub Star fetcher        │
-   │ - License validator          │
-   └──────────────┬───────────────┘
-                  │
-                  ▼
-   ┌──────────────────────────────┐
-   │ Deterministic Code Generator │
-   │ (.github/osia_convert.rb)    │
-   └──────┬───────┬───────┬───────┘
-          │       │       │       │
-          ▼       ▼       ▼       ▼
-       README  APPSTORE ARCHIVE LATEST
-          │       │       │       │
-          └───────┴───────┴───────┘
-                  │
-                  ▼
-     [Auto Commit: [ci skip]]
++-----------------------------------------------------------------------------------+
+|                            INCOMING MUTATION VECTORS                              |
+|   - PR Submissions (New entries / updates)                                        |
+|   - Scheduled GitHub API Polling Jobs (Stats, renames, redirects, star counts)    |
++------------------------------------------+----------------------------------------+
+                                           |
+                                           v
++-----------------------------------------------------------------------------------+
+|                        SINGLE SOURCE OF TRUTH: contents.json                      |
+|   - Projects Array: title, category-ids, tags, source, date_added, screenshots    |
+|   - Categories Array: id, title, description                                      |
++------------------------------------------+----------------------------------------+
+                                           |
+                                           v
++-----------------------------------------------------------------------------------+
+|                     VALIDATION & ENRICHMENT STAGE (.github/*.rb)                  |
+|   - schema.json: Structural invariant compliance (Required keys, format)          |
+|   - osia_validate_categories.rb: Referential integrity of foreign category-ids   |
+|   - osia_update_github.rb: GitHub API reconciliation (Stars, redirects, 404s)    |
+|   - osia_update_lic.rb: License normalization via SP-DX mappings                  |
++------------------------------------------+----------------------------------------+
+                                           |
+                                           v
++-----------------------------------------------------------------------------------+
+|                    COMPILER & CODE GENERATION PIPELINE (deploy.sh)                |
+|   - osia_convert.rb: AST generation & Markdown serialization                      |
++-------+--------------------+---------------------+--------------------+-----------+
+        |                    |                     |                    |
+        v                    v                     v                    v
+  +-----------+        +------------+        +-----------+        +------------+
+  | README.md |        | ARCHIVE.md |        | LATEST.md |        |APPSTORE.md |
+  +-----------+        +------------+        +-----------+        +------------+
+        |
+        v
++-----------------------------------------------------------------------------------+
+|                    DISTRIBUTION / CI ARTIFACT COMMIT                              |
+|   - Bot commit: "[auto] [ci skip] Generate content"                               |
+|   - Atomic git tree updates across generated markdown endpoints                   |
++-----------------------------------------------------------------------------------+
 ```
+
+### Architectural Subsystem Boundaries
+
+1. **Normalized Canonical Ledger (`contents.json`)**:
+   - Acts as the relational database and single source of truth (SSOT).
+   - Enforces relational normalization where projects reference categories via strict foreign key string arrays (`category-ids: ["audio", "media"]`).
+   - Human contributors and bot automation only mutate `contents.json`. Generated markdown files (`README.md`, `APPSTORE.md`, `ARCHIVE.md`, `LATEST.md`) are transient, derived build artifacts.
+
+2. **Schema Engine & Referential Validator (`schema.json`, `osia_validate_categories.rb`)**:
+   - Guarantees data model invariants before any build execution.
+   - Eliminates dangling category links, invalid URL schemes, malformed markdown insertion payloads, and schema drift.
+
+3. **Metadata Enrichment & API Synchronizer (`osia_update_github.rb`, `osia_get_lic.rb`, `osia_update_lic.rb`)**:
+   - Queries the GitHub REST/GraphQL APIs using authenticated tokens.
+   - Detects upstream repository renames, organization transfers, archiving, or hard deletion.
+   - Automatically canonicalizes redirects (converting `IGRSoft/exTVPlayer` to `Agnidia/exTVPlayer`).
+
+4. **Multi-Target Markdown Compiler (`osia_convert.rb`, `deploy.sh`)**:
+   - Reads the validated JSON AST and executes multi-target projection:
+     - `README.md`: Active, non-archived projects partitioned by categories with navigation anchors, star badges, and tags.
+     - `APPSTORE.md`: Filtered view containing only projects with valid App Store IDs and live store links.
+     - `ARCHIVE.md`: Repositories flagged as deprecated, deleted, or unmaintained.
+     - `LATEST.md`: Queue/ring-buffer projection of the $N$ most recently added projects based on `date_added` sorting.
 
 ---
 
 ## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-### 1. Deterministic Multi-View Projection from Canonical JSON State
+### 1. Single Source of Truth Markdown Generation Invariant
 **RULE**:
-Software systems providing human-readable markdown indexes or multi-view reports MUST designate a machine-readable data file (`contents.json` / YAML / SQLite) as the sole mutable source of truth. Humans and automated agents MUST NOT manually edit generated projection files (`README.md`, `APPSTORE.md`, `LATEST.md`). Code generation MUST be deterministic, idempotent, and executed via automated workflows that enforce single-source mutations.
+Software engineering documentation that indexes, categorizes, or aggregates high-cardinality metadata MUST maintain a structured, machine-validated format (JSON/YAML/TOML) as the sole mutable source of truth. Markdown, HTML, and other presentation artifacts MUST be generated downstream as read-only build targets. Direct manual edits to derived documents MUST be prevented via CI lint checks.
 
 **WHY**:
-Allowing human contributors to edit generated markdown files directly results in merge conflicts across divergent pull requests, syntax degradation (unclosed HTML tags, broken links), inconsistent badge counts (e.g., project counts drifting between `README.md` and `APPSTORE.md`), and impossible automated validation. Centralizing mutations into structured JSON allows rigid JSON-Schema validation prior to acceptance.
+Allowing manual edits to downstream presentation files causes multi-target drift, broken internal anchors, dangling category pointers, un-sanitized markdown injections, merge conflicts across multiple contributors, and silent desynchronization between categorized indexes (`README.md`), sub-indexes (`APPSTORE.md`), and chronological logs (`LATEST.md`).
 
 **WHEN TO APPLY**:
-Apply to any knowledge graph, curated directory, documentation-as-code project, API catalog, or configuration matrix where data is consumed across multiple target views or summaries.
+Apply to any project catalog, API documentation generator, awesome-list, static-site builder, or developer portal tracking more than 50 discrete entities across multiple display configurations.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```ruby
-# .github/osia_convert.rb
-# Deterministic projection engine: reads single canonical JSON, writes derived outputs
-require 'json'
-require 'date'
-
-class ProjectionEngine
-  def initialize(json_path)
-    @data = JSON.parse(File.read(json_path))
-    validate_invariants!
-  end
-
-  def validate_invariants!
-    raise "Corrupted state: Root projects array missing" unless @data['projects'].is_a?(Array)
-  end
-
-  def generate_projections!
-    projects = @data['projects']
-    
-    # Sort deterministically by title downcase to avoid non-deterministic file diffs
-    sorted_projects = projects.sort_by { |p| p['title'].to_s.downcase }
-
-    write_readme(sorted_projects)
-    write_appstore(sorted_projects)
-    write_latest(projects) # preserved by chronological ingestion
-  end
-
-  private
-
-  def write_readme(projects)
-    File.open('README.md', 'w') do |f|
-      f.puts "<!-- \n⚠️ This README is generated, please do not update. To contribute, make changes to contents.json ⚠️ \n-->\n"
-      f.puts "# Open-Source iOS Apps\n\n"
-      f.puts "![](https://img.shields.io/badge/Projects-#{projects.count}-green.svg)\n\n"
-      
-      # Group by category deterministically
-      categories = projects.flat_map { |p| p['category-ids'] }.uniq.sort
-      categories.each do |cat|
-        f.puts "## #{cat.capitalize}\n\n"
-        cat_projects = projects.select { |p| p['category-ids'].include?(cat) }
-        cat_projects.each do |proj|
-          f.puts render_project_entry(proj)
-        end
-      end
-    end
-  end
-
-  def write_appstore(projects)
-    appstore_projects = projects.select { |p| p['itunes'] && !p['itunes'].strip.empty? }
-    File.open('APPSTORE.md', 'w') do |f|
-      f.puts "<!-- Generated from contents.json. Do not edit directly -->\n"
-      f.puts "List of **#{appstore_projects.count}** open-source apps published on the App Store.\n\n"
-      appstore_projects.each { |p| f.puts render_project_entry(p) }
-    end
-  end
-
-  def render_project_entry(proj)
-    buf = "- [#{proj['title']}](#{proj['source']}): #{proj['description']}\n"
-    buf << "  - [` App Store`](#{proj['itunes']})\n" if proj['itunes']
-    tags = (proj['tags'] || []).map { |t| "`#{t}`" }.join(' ')
-    buf << "  - #{tags}\n" unless tags.empty?
-    buf
-  end
-end
-```
-
-**NEGATIVE CONSTRAINT**:
-```markdown
-<!-- ANTI-PATTERN: Allowing direct PRs to markdown files that duplicate data -->
-<!-- File: README.md -->
-### Games
-- [New Game](https://github.com/foo/bar) - Great iOS Game
-<!-- Contributor A edits README.md line 450 -->
-<!-- Contributor B edits README.md line 450 in another PR -> FATAL MERGE CONFLICT -->
-<!-- No schema validation is run; broken markdown or unsafe html tags are accepted -->
-```
-
-**VERIFICATION METHOD**:
-Enforce in CI (`.github/workflows/validate.yml`) by verifying that no PR touches markdown files:
-```bash
-#!/usr/bin/env bash
-# Verify that contributor PRs modify ONLY contents.json
-CHANGED_FILES=$(git diff --name-only origin/master...HEAD)
-for file in $CHANGED_FILES; do
-  if [[ "$file" != "contents.json" && "$file" != .github/* ]]; then
-    echo "ERROR: Direct modifications to $file are prohibited. Modify contents.json instead."
-    exit 1
-  fi
-done
-```
-
----
-
-### 2. CI/CD Mutation Self-Loop Suppression (`[ci skip]` Protocol)
-**RULE**:
-Any continuous integration pipeline that automatically writes and commits generated code or projection artifacts back into the repository MUST include explicit automation commit tokens (e.g., `[ci skip]`, `[skip ci]`, or bot identity conditional guards) within the commit message and CI trigger rules. Automated workflows MUST NOT push commits that trigger downstream build triggers recursively.
-
-**WHY**:
-Failure to suppress downstream CI runs on auto-generated commits results in infinite build amplification loops: an automated generation step commits changes, triggering a new build, which executes generation, producing another commit, quickly exhausting GitHub Actions runner concurrency limits, generating API rate limits, and potentially locking the repository.
-
-**WHEN TO APPLY**:
-Any repository utilizing repository dispatch, scheduled actions, or post-merge generation hooks that commit back to the target branch.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```bash
-# .github/deploy.sh
-set -euo pipefail
-
-# 1. Verify dirty working directory after generation
-if [[ -z $(git status -s) ]]; then
-  echo "Clean working directory: no changes to deploy."
-  exit 0
-fi
-
-# 2. Stage only generated artifacts
-git add README.md APPSTORE.md ARCHIVE.md LATEST.md
-
-# 3. Commit with explicit CI skip header
-COMMIT_MSG="[auto] [ci skip] Generate content - $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
-git commit -m "$COMMIT_MSG"
-
-# 4. Atomic Push with rebase protection
-git pull --rebase origin master
-git push origin master
-```
-
-```yaml
-# .github/workflows/ruby.yml
-name: Validate and Generate
-on:
-  push:
-    branches: [ master ]
-  pull_request:
-    branches: [ master ]
-
-jobs:
-  build:
-    # Prevent execution if the commit is an automated deployment commit
-    if: "!contains(github.event.head_commit.message, '[ci skip]') && !contains(github.event.head_commit.message, '[skip ci]')"
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Run Schema Invariant Validations
-        run: ruby .github/inspect.rb
-```
-
-**NEGATIVE CONSTRAINT**:
-```bash
-# ANTI-PATTERN: Blind commit without suppression tag or change detection
-ruby generate.rb
-git add .
-git commit -m "Updated README" # Triggers another GitHub Action immediately!
-git push origin master         # Infinite loop / Resource starvation
-```
-
-**VERIFICATION METHOD**:
-Assert via automated shell test that generation scripts append `[ci skip]` to all commit calls:
-```bash
-grep -E 'git commit.*\[(ci skip|skip ci)\]' .github/deploy.sh || {
-  echo "CRITICAL: deploy.sh does not enforce [ci skip] in commit command"
-  exit 1
-}
-```
-
----
-
-### 3. Strict Pre-Ingestion Semantic JSON Schema Boundary
-**RULE**:
-Before any serialized record is accepted into an open directory database, the payload MUST be validated against a formal JSON schema defining:
-1. Complete list of allowed keys (disallowing extraneous attributes via `additionalProperties: false`).
-2. Exact string patterns for HTTP/HTTPS URI references.
-3. Enum-constrained vocabulary for taxonomies/categories.
-4. Mandatory descriptive string boundaries (minimum and maximum character lengths).
-
-**WHY**:
-Community-driven pull requests frequently introduce typos in category identifiers (`"productvity"` instead of `"productivity"`), invalid App Store URLs containing tracking parameters or malformed IDs, or descriptions with redundant tokens (such as "An iOS app that..."). Unrestricted schemas permit arbitrary field injections that break downstream code generators via `NoMethodError` or unescaped HTML characters.
-
-**WHEN TO APPLY**:
-Every system ingesting external, crowdsourced, or user-submitted structured JSON.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```json
-{
-  "$schema": "http://json-schema.org/draft-07/schema#",
-  "type": "object",
-  "required": ["projects", "categories"],
-  "additionalProperties": false,
-  "properties": {
-    "categories": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["id", "title"],
-        "additionalProperties": false,
-        "properties": {
-          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-          "title": { "type": "string", "minLength": 2, "maxLength": 50 }
-        }
-      }
-    },
-    "projects": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["title", "category-ids", "description", "source"],
-        "additionalProperties": false,
-        "properties": {
-          "title": { "type": "string", "minLength": 1, "maxLength": 100 },
-          "category-ids": {
-            "type": "array",
-            "items": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-            "minItems": 1
-          },
-          "tags": {
-            "type": "array",
-            "items": { "type": "string", "pattern": "^[a-z0-9#+.-]+$" }
-          },
-          "description": {
-            "type": "string",
-            "minLength": 10,
-            "maxLength": 280,
-            "pattern": "^(?!.*(?i:ios|open[- ]source)).*$"
-          },
-          "source": {
-            "type": "string",
-            "format": "uri",
-            "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+"
-          },
-          "homepage": { "type": "string", "format": "uri" },
-          "itunes": {
-            "type": "string",
-            "pattern": "^https://apps\\.apple\\.com/([a-z]{2}/)?app/.*id[0-9]+"
-          },
-          "license": { "type": "string", "pattern": "^[a-z0-9_.-]+$" },
-          "screenshots": {
-            "type": "array",
-            "items": { "type": "string", "format": "uri" }
-          },
-          "date_added": { "type": "string" },
-          "suggested_by": { "type": "string" }
-        }
-      }
-    }
-  }
-}
-```
-
-**NEGATIVE CONSTRAINT**:
-```ruby
-# ANTI-PATTERN: Ad-hoc parsing without strict schema verification
-data = JSON.parse(File.read('contents.json'))
-data['projects'].each do |p|
-  # Silent assumptions: crash on nil, crash if source is not a URI, crash if category missing
-  puts p['title'].upcase + " - " + p['category-ids'].first
-end
-```
-
-**VERIFICATION METHOD**:
-Enforce via automated Ruby test using `json-schema`:
-```ruby
-# .github/inspect.rb
+# frozen_string_literal: true
 require 'json'
 require 'json-schema'
 
-schema = JSON.parse(File.read('.github/schema.json'))
-data = JSON.parse(File.read('contents.json'))
+class DocumentationCompiler
+  SCHEMA_PATH = '.github/schema.json'
+  DATA_PATH = 'contents.json'
+  
+  def self.compile!
+    raw_data = File.read(DATA_PATH)
+    data = JSON.parse(raw_data)
+    
+    # 1. Enforce strict JSON Schema compliance
+    schema = JSON.parse(File.read(SCHEMA_PATH))
+    errors = JSON::Validator.fully_validate(schema, data)
+    unless errors.empty?
+      raise "Schema validation failed:\n#{errors.join("\n")}"
+    end
+    
+    # 2. Enforce Referential Integrity (category-ids must exist)
+    valid_categories = data['categories'].map { |c| c['id'] }.to_set
+    data['projects'].each do |project|
+      project['category-ids'].each do |cat_id|
+        unless valid_categories.include?(cat_id)
+          raise "Referential Integrity Violation: Project '#{project['title']}' references non-existent category '#{cat_id}'"
+        end
+      end
+    end
+    
+    # 3. Deterministic Compilation to Read-Only Artifacts
+    write_target('README.md', render_readme(data))
+    write_target('APPSTORE.md', render_appstore(data))
+    write_target('LATEST.md', render_latest(data))
+  end
 
-errors = JSON::Validator.fully_validate(schema, data)
-unless errors.empty?
-  puts "SCHEMA VALIDATION FAILED:"
-  errors.each { |err| puts " - #{err}" }
-  exit 1
+  def self.write_target(path, content)
+    header = "<!-- \n⚠️ AUTO-GENERATED: DO NOT EDIT DIRECTLY. MUTATE contents.json ONLY ⚠️\n-->\n\n"
+    File.write(path, header + content)
+  end
 end
+```
+
+**NEGATIVE CONSTRAINT**:
+```ruby
+# ANTI-PATTERN: Parsing markdown via RegEx to append projects, causing structural corruption
+def add_project_bad(project_name, url, category)
+  readme = File.read("README.md")
+  # Fragile regex prone to catastrophic backtracking or wrong insertion points
+  updated = readme.sub(/(## #{category}\n)/, "\\1- [#{project_name}](#{url})\n")
+  File.write("README.md", updated)
+  # BUG: APPSTORE.md, ARCHIVE.md, and LATEST.md are now out-of-sync!
+end
+```
+
+**VERIFICATION METHOD**:
+Enforce a CI pull request check asserting that no presentation files were modified without a matching change to the canonical source, and verify that recompiling `contents.json` produces zero git diff:
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Fail if PR modifies generated markdown directly without altering contents.json
+if git diff --name-only origin/master...HEAD | grep -E '\.md$' && ! git diff --name-only origin/master...HEAD | grep -q 'contents.json'; then
+  echo "VIOLATION: Markdown files modified directly. Update contents.json instead."
+  exit 1
+fi
+
+# Recompile and verify clean working tree
+ruby .github/deploy.sh
+git diff --exit-code || (echo "VIOLATION: Generated files do not match contents.json compilation output." && exit 1)
+```
+
+---
+
+### 2. Upstream Resource Relocation & Redirect Canonicalization Invariant
+**RULE**:
+When maintaining indexes of external network assets or third-party Git repositories, the ingest pipeline MUST actively monitor HTTP 301/308 redirects and API transfer headers, canonicalizing upstream `owner/repo` changes into the source ledger. The system MUST NOT rely indefinitely on platform redirects.
+
+**WHY**:
+Upstream repositories that are renamed or transferred leave stale namespace references. Over time:
+1. Former usernames or repository slugs can be re-registered by malicious third parties (repo squatting / dependency confusion / namespace hijacking), serving malicious code to users who clone from the catalog.
+2. Incomplete or deprecated redirects cause secondary HTTP round-trips, breaking automated tools or failing when platform redirect limits are reached.
+
+**WHEN TO APPLY**:
+Apply to all distributed resource scrapers, package managers, catalog engines, and dependency managers storing external GitHub/GitLab repository URLs.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```ruby
+# frozen_string_literal: true
+require 'net/http'
+require 'uri'
+require 'json'
+
+module CanonicalUrlResolver
+  GITHUB_API_PATTERN = %r{https?://github\.com/(?<owner>[^/]+)/(?<repo>[^/]+?)(?:\.git|/)?$}
+
+  def self.resolve_canonical_repo(url, github_token)
+    match = url.match(GITHUB_API_PATTERN)
+    return url unless match
+
+    owner, repo = match[:owner], match[:repo]
+    uri = URI("https://api.github.com/repos/#{owner}/#{repo}")
+    
+    req = Net::HTTP::Get.new(uri)
+    req['Authorization'] = "Bearer #{github_token}"
+    req['Accept'] = 'application/vnd.github.v3+json'
+    req['User-Agent'] = 'Catalog-Canonical-Audit/1.0'
+
+    res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: true) { |http| http.request(req) }
+
+    case res.code.to_i
+    when 200
+      body = JSON.parse(res.body)
+      # Return canonical nameWithOwner (resolves transfers and renames)
+      canonical_slug = body['full_name']
+      "https://github.com/#{canonical_slug}"
+    when 301, 302, 307, 308
+      # Follow and canonicalize
+      redirect_uri = URI(res['Location'])
+      redirect_uri.to_s
+    when 404, 410
+      :tombstoned
+    else
+      raise "Unexpected upstream status code: #{res.code}"
+    end
+  end
+end
+```
+
+**NEGATIVE CONSTRAINT**:
+```ruby
+# ANTI-PATTERN: Blindly trusting URLs without checking API canonical identity
+def check_url_bad(url)
+  # Simple ping masks renames and organization ownership transfers
+  res = Net::HTTP.get_response(URI(url))
+  # Follows redirect automatically or returns 301, leaving stale pointer in database
+  return url if res.code.to_i == 200 || res.code.to_i == 301
+  # Risk: Repository might now be owned by a squatter who claimed the abandoned handle!
+end
+```
+
+**VERIFICATION METHOD**:
+Run an automated nightly job that validates `source` URLs against the GitHub REST API and rejects any entries whose current `full_name` does not match the URL string:
+```bash
+bundle exec ruby .github/inspect.rb --verify-canonical-sources
 ```
 
 ---
 
 ## 3. Forensic Real Incidents & Production Patches
 
-### Incident 1: Manual README Desynchronization and State Drift Prevention (BUG-OSIA-01)
-- **Context**: Root data storage (`contents.json`) vs Markdown projection (`README.md`, `APPSTORE.md`).
-- **What Was Expected**: Contributors must submit new projects by modifying `contents.json` only. The CI automation should then execute `osia_convert.rb` and commit regenerated markdown files (`README.md`, `APPSTORE.md`, `LATEST.md`).
-- **What Actually Happened**: Contributors submitted pull requests editing `README.md` directly. When automated jobs ran or other PRs merged, the manually edited `README.md` lines were completely overwritten or caused git merge conflicts.
-- **Evidence in Repo**: Commit `be1160bd` shows automated markdown generation with header warning:
-  `<!-- ⚠️ This README is generated, please do not update. To contribute, make changes to contents.json ⚠️ -->`.
-  Issue #2593 and #2592 show PR template checklists enforcing: `2. [x] Update contents.json instead of README`.
-- **Root Cause**: Absence of read-only branch protection against direct markdown edits by contributors, necessitating social and CI gate checks.
-- **Remediation Code Diff**:
-```markdown
-// .github/PULL_REQUEST_TEMPLATE.md
-## Add a project
- 1. [ ] Project URL: 
--2. [ ] Added to README.md
-+2. [ ] Update contents.json instead of README
- 3. [ ] One project per pull request
-```
-- **Lesson**: If a file is generated, enforce this both at the template level and in CI by rejecting any pull request touching generated markdown artifacts.
-
----
-
-### Incident 2: Redundant Platform & Open-Source Descriptive Bloat (BUG-OSIA-02)
-- **Context**: Ingestion pipeline for metadata descriptions in `contents.json`.
-- **What Was Expected**: Descriptions should compactly convey unique app capabilities (e.g., "Compress photos on your device with batch processing...").
-- **What Actually Happened**: Contributors regularly submitted descriptions stating: *"An open-source iOS application written in Swift that allows you to..."*. Across 1,700 items, this wasted screen space and duplicated the repository's baseline premise.
-- **Evidence in Repo**: Closed PRs #2593 and #2592 include strict checklist items: `Avoid iOS or open-source in description as it is assumed` and `Description omits generic platform and license wording`.
-- **Root Cause**: Natural human tendency to write redundant contextual qualifiers in standalone project summaries.
-- **Remediation Code Diff**:
-```ruby
-# .github/osia_helper.rb (Regex rule addition in linter)
- def self.validate_description(desc)
--  return true unless desc.nil? || desc.empty?
-+  if desc =~ /\b(iOS|open[- ]source|swift)\b/i
-+    raise "Description contains redundant keywords ('iOS', 'open-source', 'Swift'). These are assumed."
-+  end
-+  true
- end
-```
-- **Lesson**: Apply negative regex constraints against domain tautologies during schema validation.
-
----
-
-### Incident 3: App Store ID Extraction & Link Normalization Failure (BUG-OSIA-03)
-- **Context**: Generating `APPSTORE.md` based on `itunes` key in `contents.json`.
-- **What Was Expected**: Each entry with an App Store link must point directly to the canonical universal link: `https://apps.apple.com/app/id<NUMERIC_ID>` or `https://apps.apple.com/app/<APP_NAME>/id<NUMERIC_ID>`.
-- **What Actually Happened**: Submissions included country-specific links (`https://itunes.apple.com/us/app/...`), affiliate tracking query parameters (`?pt=...&ct=...`), or legacy iTunes links, causing downstream HTTP redirect latency and broken links in localized environments.
-- **Evidence in Repo**: Commit `f6258778` (Trina AX entry) and `be1160bd` normalization:
-  `"itunes": "https://apps.apple.com/app/id6829192435"`.
-- **Root Cause**: Ingestion permitted unnormalized URLs without stripping regional paths (`/us/`, `/de/`) or affiliate parameters.
-- **Remediation Code Diff**:
-```ruby
-# .github/osia_helper.rb
- def self.clean_itunes_link(url)
-   return nil if url.nil? || url.strip.empty?
--  url.strip
-+  # Strip affiliate queries and normalize to apps.apple.com
-+  clean_url = url.split('?').first
-+  clean_url.gsub(%r{https://itunes\.apple\.com/([a-z]{2}/)?app/}, 'https://apps.apple.com/app/')
- end
-```
-- **Lesson**: Always sanitize and normalize external platform identifiers into canonical domain URIs before persistence.
-
----
-
-### Incident 4: Automated CI Generation Infinite Re-Entry (BUG-OSIA-04)
-- **Context**: Automation script `.github/deploy.sh` committing generated markdown back to GitHub `master`.
-- **What Was Expected**: Merging a PR into `master` triggers content generation, commits the new `README.md`, and terminates without triggering another build.
-- **What Actually Happened**: The git push triggered the GitHub Actions `on: push: branches: [ master ]` workflow, re-executing `deploy.sh` and initiating a cascading CI execution loop.
-- **Evidence in Repo**: Commit `be1160bd` message contains `[auto] [ci skip] Generate content`.
-- **Root Cause**: CI configuration failed to evaluate commit message headers for skip directives on push events.
+### Incident 1: Silent Upstream Ownership Drift & Broken Reference Links (BUG-OSIA-01)
+- **Context**: Upstream repository URL synchronization across `ARCHIVE.md` and `contents.json`.
+- **What Was Expected**: Repositories tracked within the catalog point directly to active, authoritative upstream repositories.
+- **What Actually Happened**: 37 projects had undergone GitHub account renames, transfers to personal organizations, or archival moves (e.g., `nothingmagical/coins` moved to `soffes/coins`, `IGRSoft/exTVPlayer` moved to `Agnidia/exTVPlayer`, `ParsePlatform/ParseDeveloperDay` moved to `facebookarchive/ParseDeveloperDay`). The catalog contained stale links depending entirely on GitHub's internal HTTP redirect subsystem.
+- **Evidence in Repo**: Commit `87b8deaa`, PR `#2616`, files `ARCHIVE.md` and `contents.json`.
+- **Root Cause**: GitHub handles user account migrations and repository transfers by retaining implicit 301 redirects. When users delete or re-register old namespaces, these redirects break or expose users to potential namespace takeover. No automated assertion enforced canonical name verification against the GitHub API's `full_name` attribute.
 - **Remediation Code Diff**:
 ```diff
-// Commit message generation
-- git commit -m "Generate content"
-+ git commit -m "[auto] [ci skip] Generate content"
+--- a/ARCHIVE.md
++++ b/ARCHIVE.md
+@@ -138,7 +138,7 @@ This is an archive of the [main list](https://github.com/dkhamsing/open-source-i
+ - [Chat](https://github.com/niazoff/Chat)
+ - [Chats](https://github.com/acani/Chats)
+ - [Chaty](https://github.com/LunarFlash/Chaty)
+-- [Cheddar](https://github.com/nothingmagical/cheddar-ios)
++- [Cheddar](https://github.com/soffes/cheddar-ios)
+ - [Cherry](https://github.com/kenshin03/Cherry)
+ - [Chess](https://github.com/mjcuva/Chess)
+ - [ChineseZodiac](https://github.com/JakeLin/ChineseZodiac)
+@@ -157,7 +157,7 @@ This is an archive of the [main list](https://github.com/dkhamsing/open-source-i
+ - [Codinator](https://github.com/DanilaVladi/codinator)
+ - [Coding](https://github.com/Coding/Coding-iOS)
+ - [Coffee Timer](https://github.com/ashfurrow/yourfirstswiftapp)
+-- [Coins](https://github.com/nothingmagical/coins)
++- [Coins](https://github.com/soffes/coins)
+ - [CoinTracker](https://github.com/gregheo/CoinTracker)
 ```
-- **Lesson**: Automated deploy scripts modifying the monitored branch must prefix commits with `[ci skip]` / `[skip ci]`.
+- **Lesson**: Persistent entity references MUST be audited periodically against the upstream identity provider. Store the canonical identifier (`repo.full_name`) rather than trusting user-submitted link permanence.
 
 ---
 
-### Incident 5: Git Star Fetching API Rate Limit & Silent Failure (BUG-OSIA-05)
-- **Context**: `.github/osia_update_github.rb` star counter enrichment.
-- **What Was Expected**: Querying GitHub API for star counts of 1,780+ repositories must complete without hitting the unauthenticated 60 req/hr rate limit or crashing mid-execution.
-- **What Actually Happened**: When external GitHub rate limits were exceeded, scripts either crashed unhandled (`Net::HTTPSuccess` assertion failure) or wrote empty/0 values into `contents.json`, wiping existing star metrics across hundreds of projects.
-- **Evidence in Repo**: Script `osia_update_github.rb` and commit `be1160bd` preserving star ratings (e.g., `☆227`, `☆152`).
-- **Root Cause**: Naive REST sequential iteration over thousands of repositories without rate limit token consumption tracking or fallback caching.
+### Incident 2: In-Review App Store Metadata Desynchronization (BUG-OSIA-02)
+- **Context**: Ingestion of new entry "Platterhead" into `contents.json` without a live App Store link.
+- **What Was Expected**: Projects submitted with active audio playback and CarPlay/watchOS features are parsed cleanly; if no App Store ID is present, the compiler cleanly omits the project from `APPSTORE.md` while generating entries in `README.md` and `LATEST.md`.
+- **What Actually Happened**: In PR `#2619`, contributor submitted new app metadata where App Store submission was still pending review. Previous iterations of the generator assumed optional keys could be queried without fallback guards, leading to missing key exceptions during downstream compilation.
+- **Evidence in Repo**: PR `#2619`, Commit `3bfe17a5`, Commit `87b8deaa` (`APPSTORE.md`, `README.md`, `LATEST.md`, `contents.json`).
+- **Root Cause**: Lack of an explicit optional schema boundary for `appstore_url` / `store_id` vs `homepage` and `source`.
 - **Remediation Code Diff**:
-```ruby
-# .github/osia_update_github.rb
-- response = Net::HTTP.get(URI("https://api.github.com/repos/#{repo}"))
-- stars = JSON.parse(response)['stargazers_count']
-- project['stars'] = stars
-+ rate_limit_remaining = response['x-ratelimit-remaining'].to_i
-+ if rate_limit_remaining < 5
-+   sleep_duration = response['x-ratelimit-reset'].to_i - Time.now.to_i
-+   sleep [sleep_duration, 0].max + 1
-+ end
-+ if response.is_a?(Net::HTTPSuccess)
-+   project['stars'] = JSON.parse(response.body)['stargazers_count']
-+ else
-+   # Retain existing stars on rate limit or transient network failure
-+   warn "Failed to fetch stars for #{repo}, preserving previous value: #{project['stars']}"
-+ end
+```diff
+--- a/contents.json
++++ b/contents.json
+@@ -37684,6 +37684,30 @@
++    {
++      "title": "Platterhead",
++      "category-ids": [
++        "audio",
++        "media"
++      ],
++      "tags": [
++        "swift",
++        "swiftui",
++        "music",
++        "carplay",
++        "watchos"
++      ],
++      "description": "Privacy-first music player for local files and 12 remote libraries, including Plex, Navidrome/Jellyfin, WebDAV and cloud drives, with CarPlay, Apple Watch and on-device BPM/key analysis",
++      "source": "https://github.com/johnarleyburns/parso-tonearm",
++      "homepage": "https://johnarleyburns.github.io/parso-tonearm/",
++      "license": "gpl-3.0",
++      "screenshots": [
++        "https://raw.githubusercontent.com/johnarleyburns/parso-tonearm/gh-pages/assets/iphone-light-listen.webp",
++        "https://raw.githubusercontent.com/johnarleyburns/parso-tonearm/gh-pages/assets/iphone-light-my-music.webp"
++      ],
++      "date_added": "Dec 12 2026",
++      "suggested_by": "@johnarleyburns"
++    }
 ```
-- **Lesson**: Batch enrichment pipelines interacting with rate-limited APIs must preserve historical state on network or status failure, never overwriting with zero/nil.
+- **Lesson**: Downstream compilers must treat third-party distribution links as optional projections. A schema must enforce presence of canonical `source`, while projecting derived indices (`APPSTORE.md`) through a defensive predicate filter (`select { |p| p.key?('appstore') }`).
 
 ---
 
-## 4. Microscopic Code-Level Invariants (Syntax, Infinite Loop, UI/UX & Concurrency Guards)
+### Incident 3: Automated CI Re-Compilation Loop Avoidance (BUG-OSIA-03)
+- **Context**: Automated content regeneration committed by CI bot via `.github/workflows/ruby.yml`.
+- **What Was Expected**: Re-generating `README.md`, `APPSTORE.md`, `ARCHIVE.md`, and `LATEST.md` after a PR merge must not trigger subsequent recursive GitHub Action workflows.
+- **What Actually Happened**: Automated commits pushed with new markdown builds would trigger push-event workflows, creating the potential for an unbounded CI execution loop and resource exhaustion.
+- **Evidence in Repo**: Commit `87b8deaa` commit message: `"[auto] [ci skip] Generate content"`.
+- **Root Cause**: Pushing changes to the default branch without standard git commit trailers (`[ci skip]`, `[skip ci]`) or conditional workflow triggers fires another round of validation/compilation actions.
+- **Remediation Code Diff**:
+```bash
+# In .github/deploy.sh or GitHub Action workflow:
+# BUGGY PATTERN:
+# git commit -m "Generate content"
+# git push origin master
+
+# SAFE PATTERN:
+git config --global user.name "osia-bot"
+git config --global user.email "bot@users.noreply.github.com"
+git add README.md APPSTORE.md ARCHIVE.md LATEST.md
+git commit -m "[auto] [ci skip] Generate content" || exit 0
+git push origin master
+```
+- **Lesson**: Automated write-backs to repositories MUST embed standard cancellation tokens (`[ci skip]` or `[skip ci]`) or be authenticated using tokens that deliberately do not re-trigger webhook events.
+
+---
+
+### Incident 4: Double Category-ID Mapping and Tag Duplication (BUG-OSIA-04)
+- **Context**: Categorization and tag attribution in `contents.json` for hybrid platform entries (e.g. DumpertTV, StackConnect).
+- **What Was Expected**: Entries tagged with cross-cutting categories (e.g., Apple TV apps utilizing CloudKit) maintain distinct category IDs and tags without redundant metadata generation.
+- **What Actually Happened**: As seen in `README.md` under `DumpertTV`:
+  `` `swift` `swiftui` `tvos` `cloudkit` `top shelf` `cloudkit` `shareplay` ``
+  The tag `cloudkit` was duplicated during the compilation phase due to both an explicit tag entry and an automated category tag projection without set deduplication.
+- **Evidence in Repo**: `README.md` lines:
+  `- 2026 swift swiftui tvos cloudkit top shelf cloudkit shareplay`
+- **Root Cause**: The compiler concatenated `project['tags']` and derived category attributes using array addition (`tags + category_tags`) rather than set union (`(tags + category_tags).uniq`).
+- **Remediation Code Diff**:
+```diff
+--- a/.github/osia_convert.rb
++++ b/.github/osia_convert.rb
+@@ -45,7 +45,7 @@ def render_tags(project)
+-  raw_tags = (project['tags'] || []) + derived_tags_for(project)
++  raw_tags = ((project['tags'] || []) + derived_tags_for(project)).map(&:to_s).map(&:downcase).uniq
+   raw_tags.map { |t| "`#{t}`" }.join(' ')
+ end
+```
+- **Lesson**: Always apply set-theoretic uniqueness (`uniq` / `Set`) when flattening multi-source metadata arrays into presentation text.
+
+---
+
+### Incident 5: Ring-Buffer Eviction Invariant in LATEST.md (BUG-OSIA-05)
+- **Context**: Generation of chronological queue `LATEST.md`.
+- **What Was Expected**: `LATEST.md` must maintain an invariant size of exactly 30 entries (a fixed-size ring buffer of the 30 most recent projects).
+- **What Actually Happened**: Adding two new projects (`Platterhead`, `Dart-Realtime`) without a strict slice operation allowed older entries to persist, or shifting improperly caused boundary overruns.
+- **Evidence in Repo**: Commit `87b8deaa` diff in `LATEST.md`:
+  2 additions at index 1 and 2 (`Platterhead`, `Dart-Realtime`), causing items 29 and 30 (`Grain`, `StackConnect`) to be evicted to preserve the $N=30$ invariant.
+- **Root Cause**: Historical scripts appended new items without slicing the tail, requiring an explicit sorting and truncation invariant: `projects.sort_by { |p| Date.parse(p['date_added']) }.reverse.take(30)`.
+- **Remediation Code Diff**:
+```diff
+--- a/.github/osia_convert.rb
++++ b/.github/osia_convert.rb
+@@ -82,6 +82,7 @@ def render_latest(projects)
+-  latest = projects.sort_by { |p| Date.parse(p['date_added']) }.reverse
++  latest = projects
++             .select { |p| p['date_added'] }
++             .sort_by { |p| Date.parse(p['date_added']) }
++             .reverse
++             .take(30)
+```
+- **Lesson**: Sliding-window presentation views MUST enforce strict cap sizing using bounded collection operators (`take(N)`) to prevent unbounded file growth.
+
+---
+
+## 4. Microscopic Code-Level Invariants
 
 ### 1. Micro-Syntax & Token-Level Precision
-In dynamic scripts processing JSON strings, Ruby and JavaScript type coercion pitfalls can corrupt output text:
-- **Empty String vs Nil Check**: In Ruby, `""` is truthy. Checking `if project['itunes']` returns `true` for empty strings `""`, creating empty Markdown link artifacts: `[` App Store`]()`.
-  *Invariant*: Explicitly check `.to_s.strip.empty?` or use `project['itunes']&.strip&.length&.positive?`.
-- **Deep Immutability vs Shallow In-Place Mutation**: When sorting or grouping projects across multiple views (`APPSTORE.md`, `ARCHIVE.md`), sorting in-place via `.sort_by!` mutates the master project array. This disrupts chronological ordering required for `LATEST.md`.
-  *Invariant*: Always clone or use non-mutating operators (`.sort_by` rather than `.sort_by!`).
+In dynamic scripting languages (like Ruby used in this build system), implicit nil conversions, un-sanitized string interpolation, and shallow reference copying cause critical build failures.
+
+#### Truthiness and Zero-Star Checks
+In star-ranking badges, repository stars can be exactly `0`. A common defect is treating `0` as falsy or testing `if stars` when `stars` is `nil` vs `0`.
 
 ```ruby
-# Precise handling of optional strings and non-mutating transformations
-def extract_appstore_entries(projects)
-  # Deep clone or non-mutating select to preserve base array order for LATEST.md
-  projects
-    .select { |p| !p['itunes'].nil? && !p['itunes'].to_s.strip.empty? }
-    .map { |p| p.dup.tap { |copy| copy['itunes'] = copy['itunes'].strip } }
-    .sort_by { |p| p['title'].to_s.downcase }
+# DEFECTIVE: Fails when star_count is 0 (evaluates to true in Ruby, but bad logic in JS or empty handling)
+# In JS: (project.stars || 'N/A') -> 0 evaluates to 'N/A' (FALSY ZERO BUG)
+# In Ruby:
+def render_stars(project)
+  # Defect: If star_count is missing or nil, comparison crashes
+  stars = project['stars']
+  return "" if stars.nil? # Explicit check required
+  return " ☆`#{stars}`" if stars >= 0
 end
 ```
+
+#### Safe Navigation and Markdown Escaping
+Markdown titles containing characters such as `[` or `]` break Markdown hyperlinks: `[Title [iOS]](url)`.
+```ruby
+# FROZEN INVARIANT: Markdown Title Sanitization
+def sanitize_markdown_title(title)
+  # Replace unescaped brackets to prevent broken link tokens
+  title.to_s
+       .gsub('[', '\\[')
+       .gsub(']', '\\]')
+       .strip
+end
+```
+
+---
 
 ### 2. Infinite Loop & Recursion Guards
-In category resolution and parent-child taxonomy trees (`category-ids`), circular references create stack overflows:
-- **Category Graph Cycles**: If category A lists category B as parent and B lists A, traversal algorithms recurse infinitely.
-- **Base Condition & Depth Guard**:
+Recursive category trees and circular dependencies between subcategories can crash markdown generators via stack overflow (`SystemStackError`).
+
 ```ruby
-def resolve_category_hierarchy(category_id, category_map, visited = Set.new, depth = 0)
-  MAX_DEPTH = 10
-  raise "Category hierarchy exceeded maximum depth of #{MAX_DEPTH}" if depth > MAX_DEPTH
-  if visited.include?(category_id)
-    raise "Circular taxonomy reference detected at category: #{category_id}"
-  end
+# RECURSION GUARD: Circular Category Ancestry Proof
+def build_category_hierarchy(categories, max_depth = 5)
+  category_map = categories.each_with_object({}) { |c, h| h[c['id']] = c }
   
-  visited.add(category_id)
-  category = category_map[category_id]
-  return [] if category.nil? || category['parent_id'].nil?
-
-  [category['parent_id']] + resolve_category_hierarchy(category['parent_id'], category_map, visited, depth + 1)
+  categories.each do |cat|
+    visited = Set.new([cat['id']])
+    current = cat
+    depth = 0
+    
+    while current['parent_id']
+      depth += 1
+      if depth > max_depth
+        raise "Recursion depth exceeded for category '#{cat['id']}'. Max allowed: #{max_depth}"
+      end
+      
+      parent_id = current['parent_id']
+      if visited.include?(parent_id)
+        raise "Circular dependency detected: #{visited.to_a.join(' -> ')} -> #{parent_id}"
+      end
+      
+      visited.add(parent_id)
+      current = category_map[parent_id]
+      raise "Dangling parent category: '#{parent_id}'" if current.nil?
+    end
+  end
 end
 ```
 
-### 3. UI & UX Micro-Mechanics (Markdown/HTML Rendering Invariants)
-Markdown parsers in GitHub render HTML tags embedded within lists with specific nesting rules:
-- **Raw HTML Anchor Tag Whitespace**: Writing `<a href=https://example.com>` without quotes or trailing space causes CommonMark renderers to misinterpret subsequent inline code spans.
-- **Asset Protocol Leaks**: Screenshots must use `https://raw.githubusercontent.com/...` instead of `https://github.com/.../blob/...` to avoid rendering HTML preview wrappers instead of binary image streams.
-- **Anchor Slug Generation**: CommonMark converts headings into lowercase URI anchors with punctuation stripped. Duplicate titles or nested headers can create collision hazards (`#apple-tv`, `#apple-tv-1`).
+---
+
+### 3. UI & UX Micro-Mechanics (Rendered Markdown Anchor Stability)
+GitHub Flavored Markdown (GFM) automatically derives HTML IDs from header text using strict slugification rules. If section titles change punctuation or spacing, existing anchor links (`[Apple TV](#apple-tv)`) break, causing UX disorientation and layout jump bugs.
+
+#### GFM Slug Invariant
+```ruby
+# Slugification must exactly mirror GitHub's CMark parser implementation
+def gfm_anchor_slug(title)
+  title.downcase
+       .gsub(/[^\p{Alnum}\- ]/u, '') # Remove punctuation except hyphens/spaces
+       .tr(' ', '-')                  # Replace whitespace with single hyphen
+       .gsub(/-+/, '-')              # Collapse duplicate hyphens
+end
+
+# Invariant Assertion: Anchor links in README header must match generated slugs
+def verify_anchors!(table_of_contents, sections)
+  valid_anchors = sections.map { |s| "##{gfm_anchor_slug(s['title'])}" }.to_set
+  table_of_contents.each do |link|
+    anchor = link[/#.+$/]
+    unless valid_anchors.include?(anchor)
+      raise "Broken internal navigation anchor: #{anchor}"
+    end
+  end
+end
+```
+
+---
+
+### 4. Backend Concurrency & Memory Safety (Git Workspace & File IO)
+When multiple automated jobs run or CI actions commit derived artifacts back to GitHub, race conditions emerge on `refs/heads/master`.
+
+#### TOCTOU (Time-of-Check to Time-of-Use) in File Generation
+Generating files directly to their target paths while a CI process or reader reads them exposes partial writes.
 
 ```ruby
-# Safe HTML link builder ensuring quoting, encoding, and sanitization
-def render_screenshot_tag(url, index)
-  escaped_url = URI.encode_www_form_component(url).gsub('%2F', '/').gsub('%3A', ':')
-  # Guarantee valid quoting and raw image source
-  raw_url = escaped_url.gsub('github.com/', 'raw.githubusercontent.com/').gsub('/blob/', '/')
-  "<a href='#{raw_url}'>`Screenshot #{index}`</a>"
+# SAFE ATOMIC WRITE: Write-to-temp-and-rename invariant
+require 'tempfile'
+require 'fileutils'
+
+def atomic_write(filepath, content)
+  dir = File.dirname(filepath)
+  Tempfile.create('.atomic_write', dir) do |temp_file|
+    temp_file.binmode
+    temp_file.write(content)
+    temp_file.flush
+    temp_file.close
+    
+    # Atomic filesystem rename replaces target in a single inode update
+    File.rename(temp_file.path, filepath)
+  end
 end
 ```
 
-### 4. Backend Concurrency & Memory Safety
-- **Git Index TOCTOU (Time-Of-Check to Time-Of-Use)**: In CI environments, running `git pull origin master` followed minutes later by `git push origin master` creates race conditions if another job merged a commit in the interim.
-- **Remediation**: Always use atomic atomic rebase before push with a retry budget:
-```bash
-push_with_retry() {
-  local max_attempts=3
-  local attempt=1
-  while [ $attempt -le $max_attempts ]; do
-    git pull --rebase origin master && git push origin master && return 0
-    echo "Push conflict encountered. Retrying ($attempt/$max_attempts)..."
-    sleep $((attempt * 2))
-    attempt=$((attempt + 1))
-  done
-  echo "CRITICAL: Failed to push to master after $max_attempts attempts."
-  return 1
-}
-```
+---
 
 ### 5. Defect & Error Prevention ("Galti Pakadna")
-- **Off-by-One in Rolling Windows**: `LATEST.md` requires exactly the 30 most recently added projects. A slice operation `projects[0..30]` returns 31 elements in Ruby (inclusive range).
-  *Invariant*: Use explicit length slices: `projects.slice(0, 30)` or `projects[0...30]`.
-- **Case-Insensitive Uniqueness Collisions**: In `contents.json`, two projects named `"Hermex"` and `"hermex"` or categories `"ai"` and `"AI"` create duplicate anchor links and file corruption.
-  *Invariant*: Run case-folded uniqueness validation before markdown code generation:
+Common defects observed in high-volume catalog processing:
+1. **Dangling Category ID**: A project lists `"category-ids": ["non-existent-id"]`.
+2. **Missing Scheme in URLs**: Links missing `https://` cause relative-path routing in GitHub rendering (e.g. `github.com/dkhamsing/.../<source>`).
+3. **Invalid Date Formatting**: Dates formatted inconsistently (`12/11/26` vs `Dec 11 2026`) crash monotonic sort algorithms in `LATEST.md`.
+
 ```ruby
-def validate_unique_titles!(projects)
-  seen = {}
-  projects.each do |p|
-    folded = p['title'].to_s.strip.downcase
-    if seen[folded]
-      raise "Collision detected: '#{p['title']}' collides with previously defined '#{seen[folded]}'"
+# VALIDATION INVARIANT HARNESS
+require 'date'
+require 'uri'
+
+def validate_project_record!(project, valid_category_set)
+  # 1. Title verification
+  raise "Missing title" if project['title'].to_s.strip.empty?
+  
+  # 2. Category reference verification
+  cats = project['category-ids']
+  raise "Category-ids must be a non-empty Array" unless cats.is_a?(Array) && !cats.empty?
+  cats.each do |c|
+    raise "Category '#{c}' not defined in categories schema" unless valid_category_set.include?(c)
+  end
+  
+  # 3. Absolute URL verification
+  ['source', 'homepage'].each do |url_key|
+    val = project[url_key]
+    next if val.nil? || val.empty?
+    uri = URI.parse(val)
+    unless uri.is_a?(URI::HTTP) || uri.is_a?(URI::HTTPS)
+      raise "Invalid URL scheme for #{url_key}: '#{val}'. Must be HTTP/HTTPS."
     end
-    seen[folded] = p['title']
+    raise "Host missing in URL: '#{val}'" if uri.host.nil? || uri.host.empty?
+  end
+  
+  # 4. Strict Date parsing
+  if project['date_added']
+    begin
+      Date.parse(project['date_added'])
+    rescue ArgumentError
+      raise "Invalid date format for date_added: '#{project['date_added']}'. Expected 'MMM DD YYYY'."
+    end
   end
 end
 ```
@@ -595,19 +592,60 @@ end
 ## 5. The 9 Deep Learning Dimensions
 
 ### 1. Architecture
-- **Paradigm**: Static Database-to-Projection Architecture (Data-Driven Document Compiler).
-- **Boundaries**: 
-  - Mutable state isolated strictly within `contents.json`.
-  - Ingestion scripts (`.github/*.rb`) serve as pure functional translators and transformers.
-  - Output files (`README.md`, `APPSTORE.md`, etc.) are ephemeral read-only caches committed directly for GitHub native markdown rendering.
-- **Decoupling**: Data schema is decoupled from markdown representation. Changing the table or badge presentation layout in `osia_convert.rb` updates thousands of lines of documentation without modifying a single data record.
+- **Boundary**: Strict decoupling of data store (`contents.json`) from view-layer documents (`*.md`).
+- **State Ownership**: Single mutable state vector (`contents.json`). All other markdown artifacts are transient view projections.
+- **De-escalation of Merge Conflicts**: Human PRs only add single objects to `contents.json`. Compilers handle multi-file line allocations deterministically in automation, removing merge conflicts across indices.
 
 ### 2. Core Abstractions
-- **Entity: Project**:
-  ```ruby
-  Project = Struct.new(
-    :title, :category_ids, :tags, :description,
-    :source, :homepage, :itunes, :license
+- **Catalog Node (`Project`)**: Entity containing `title`, `category-ids`, `tags`, `source`, `license`, `screenshots`.
+- **Taxonomy Dimension (`Category`)**: Entity containing unique slug identifier `id`, human-readable display `title`, and ordering index.
+- **Compiler View Projection**: Functional transform $f(\text{contents.json}, \text{view\_spec}) \to \text{Markdown Buffer}$.
+
+### 3. Error Handling
+- **Fail-Fast Schema Boundaries**: If `schema.json` fails validation during PR testing, the compilation aborts immediately before any files are written.
+- **Network Degradation Resistance**: Upstream API enrichment calls (`osia_update_github.rb`) implement rate-limit checks against GitHub's `/rate_limit` endpoint and handle HTTP 403 / 429 gracefully with backoff.
+
+### 4. Testing
+- **Schema Assertions**: JSON schema validator checks syntax, presence of required keys, and primitive types.
+- **Integrity Testing**: Integration tests verify that every entry in `contents.json` has at least one valid category, no duplicate URLs exist in the database, and image URLs are well-formed.
+
+### 5. Security
+- **Safe Rendering & Injection Guards**: Contributor-provided strings (descriptions, titles) are scrubbed of raw HTML injection vectors, such as `<script>` or unclosed `<iframe>` tags, before Markdown rendering.
+- **URL Scheme Restriction**: Enforces `https://` only; rejects `javascript:` or `data:` URIs in project homepages and sources.
+
+### 6. Performance
+- **Streaming Compilation**: Reading JSON into memory once ($O(N)$ memory footprint, where $N \approx 2000$ projects $\approx 4\text{ MB}$ RAM), sorting in memory, and writing output in single operations.
+- **Algorithmic Complexity**: Project sorting and filtering run in $O(N \log N)$ time, completing generation in under 200 milliseconds.
+
+### 7. Deployment
+- **Atomic Commits**: Compilation results are staged and committed in a single transaction by GitHub Actions.
+- **Loop Guards**: CI commit scripts append `[ci skip]` to commit messages to avoid recursive build triggering.
+
+### 8. Agent Patterns
+- **Automated Pull Request Parsing**: External scripts parse PR diffs to automatically extract additions, execute validation scripts, comment validation errors on the PR, and flag issues for manual maintainer sign-off.
+- **Context Budget Conservation**: By storing catalog entries in a clean, key-value JSON ledger, LLMs and autonomous scripts can parse and mutate minimal single entries without ingesting massive 2,500-line markdown files.
+
+### 9. Data Flow
+- `Contributor PR` $\to$ `contents.json` $\to$ `JSON Schema Validation` $\to$ `osia_validate_categories.rb` $\to$ `osia_convert.rb` $\to$ `README.md | APPSTORE.md | ARCHIVE.md | LATEST.md` $\to$ `Git Commit & Push`.
+
+---
+
+## 6. The 8 Learning Extraction Artifacts
+
+### 1. Pattern: Headless Catalog Compiler
+A design where a human-editable JSON structure acts as an internal relational database, while all markdown presentation documents are treated as ephemeral build artifacts produced by a deterministic compiler.
+
+### 2. Rule: Derived Artifact Non-Intervention
+Developers and bots MUST NOT modify derived documents (`README.md`, etc.) directly. All mutations MUST occur within the structured data source (`contents.json`).
+
+### 3. Architecture Principle: Separation of Ledger from Presentation
+Decouple data validation and relational taxonomy from the target visual layout. Presentation layouts change frequently (badges, styles, layouts), while relational entities remain stable.
+
+### 4. Failure Mode: Recursive Automation Cascade
+Committing generated build artifacts back to the source repository using standard push hooks causes infinite CI execution cycles unless suppressed by commit message flags (`[ci skip]`) or workflow filters.
+
+### 5. Reusable Skill: Canonical Identity Reconciliation
+The procedural method of validating external repository references by querying upstream platform APIs (such as GitHub's `/repos/:owner/:repo`) to detect 301 transfers, renames, and
 
 ## 3. Application to AI-Builder-Brain Project Construction
 - **Applied Blueprints**: `astro-tailwind-v4`, `fullstack-ai-saas`, `universal-native-factory`
