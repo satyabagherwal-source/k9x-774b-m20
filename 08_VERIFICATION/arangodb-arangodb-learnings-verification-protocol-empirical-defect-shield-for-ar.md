@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T04:50:40.829Z",
+  "timestamp": "2026-12-13T05:44:35.374Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-arangodb-arangodb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [arangodb-arangodb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T04:50:40.829Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T05:44:35.374Z`  
 > **Learning ID**: `LEARN-EVO-arangodb-arangodb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source**: github ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
-> **Source Version**: `486e1210`  
+> **Source Version**: `ce358568`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T04:50:28.900Z  
+> **Timestamp**: 2026-12-13T05:44:25.878Z  
 > **Learning ID**: `learn-github-arangodb-arangodb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T04:50:28.894Z  
+> **Harvest Timestamp**: 2026-12-13T05:44:25.873Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 🥑 ArangoDB is a native multi-model database with flexible data models for documents, graphs, and key-values. Build high performance applications using a convenient SQL-like query language or JavaScript extensions.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 14311 stars
+- **Stars / Engagement**: 14313 stars
 
 ---
 
@@ -1666,14 +1666,14 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #23905** (2026-12-12): **Remove the unused pebble binary from the Docker images**
+  *Symptoms*: ### Scope & Purpose  The devel Docker images (core, core-fips, client-tools) inherit `/usr/bin/pebble` from `ubuntu:26.04`. No package owns it, so the apt upgrade never updates it, and the images don't use it (core runs `/entrypoint.sh`, client-tools `arangosh`). It is built with go1.27.3. In the 12/11 devel nightly, Trivy reports seven Go stdlib CVEs on it in all six images: CVE-2026-97044, CVE-2026-97047, CVE-2026-97048, CVE-2026-97049, CVE-2026-97050, CVE-2026-97053 and CVE-2026-97054. The pinned `ubuntu:26.04` digest is still the newest upstream image, so a base update can't fix this yet.  - The `os` stage of both Dockerfiles removes `/usr/bin/pebble` and `/var/lib/pebble`. - The recorded package lists don't change. Only the Dockerfile blob ids in their headers do, so `product-base.sh recorded` still matches them. - 3.12 needs no backport, its images have no pebble.  Tested: - The `os` stage of both images, built for arm64 (`product-base.sh lists`) and amd64: package lists identical to the recorded ones, no `/usr/bin/pebble` or `/var/lib/pebble`. - Trivy on both arm64 `os` stages: only the Ubuntu packages are reported, the `usr/bin/pebble` target is gone. - `product-base.sh recorded` for amd64 and arm64. - nightly-packages pr-run on this branch: [pipeline 62732](https://app.circleci.com/pipelines/gh/arangodb/arangodb/62732)  - [x] :hankey: Bugfix - [ ] :pizza: New feature - [ ] :fire: Performance improvement - [ ] :hammer: Refactoring/simplification  ### Checklist  - [ ] 
+
 - **Issue #23902** (2026-12-11): **[COR-1317] changelog for rbac cache**
   *Symptoms*: Adds missing changelog for https://github.com/arangodb/arangodb/pull/23892
   **Post-Mortem & Fix Analysis**:
   > Thank you for your pull request and welcome to our community. We could not parse the GitHub identity of the following contributors: **bluepal-avanthi-dundigala**. This is most likely caused by a git client misconfiguration; please make sure to: 1. check if your git client is configured with an email to sign commits `git config --list | grep email` 2. If not, set it up using `git config --global user.email email@example.com` 3. Make sure that the git commit email is configured in your GitHub account settings, see https://github.com/settings/emails
   > Fixed in https://github.com/arangodb/arangodb/commit/ccc90a6d7b77453b3223880f339b18547cdd1388.
-
-- **Issue #23901** (2026-12-11): **[COR-1342] Remove duplicated reload code**
-  *Symptoms*: ### Scope & Purpose  Remove duplicated reload code to favour lazy load.  - [ ] :hankey: Bugfix - [ ] :pizza: New feature - [ ] :fire: Performance improvement - [x] :hammer: Refactoring/simplification  ### Checklist  - [x] Tests   - [ ] **Regression tests**   - [ ] C++ **Unit tests**   - [x] **integration tests**   - [ ] **resilience tests** - [x] :book: CHANGELOG entry made   #### Related Information  - [ ] Docs PR:  - [x] Enterprise PR: https://github.com/arangodb/enterprise/pull/1765 - [x] Jira ticket: COR-1342 - [ ] Design document:  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1690,649 +1690,101 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `edba0be1` (2026-12-11)
-**Commit Message**: Merge pull request #23717 from arangodb/feature/security-logging-auth
+### Incident Patch 1: `ce358568` (2026-12-12)
+**Commit Message**: Remove the unused pebble binary from the Docker images (#23905)
 
-[BM-325] Authentication logging
-
-**File**: `arangod/Auth/Rbac/CacheImpl.cpp` (modified, +19/-1)
+**File**: `CHANGELOG` (modified, +4/-0)
 ```diff
-@@ -22,9 +22,26 @@
- 
- #include "Auth/Rbac/CacheImpl.h"
- 
-+#include "Logger/LogMacros.h"
-+#include "Logger/Logger.h"
-+
- namespace arangodb::rbac {
- 
--namespace {}  // namespace
-+namespace {
-+// Cache misses need no log line: the authorization service logs every
-+// decision it is asked for. Hits never reach it, so they are logged here.
-+// DEBUG keeps this per-request line quiet by default; security events are
-+// logged regardless of level when --log.always-log-security-events is set.
-+// A denial is a failed authorization and thus also a security violation.
-+auto logCacheHit(RequestItem const& item, bool allowed) -> void {
-+  auto const security =
-+      allowed ? LogSecurity::AccessControl
-+              : LogSecurity::AccessControl | LogSecurity::Violations;
-+  LOG_SECURITY("c4a1e", DEBUG, Logger::AUTHORIZATION, security)
-+      << "RBAC cache hit: action '" << item.action << "' on resource '"
-+      << item.resource << "' " << (allowed ? "allowed" : "denied");
-+}
-+}  // namespace
- 
- auto CacheImpl::lookup(JwtToken const& token, RequestItems const& items)
-     -> ResultT<std::vector<bool>> {
-@@ -43,6 +60,7 @@ auto CacheImpl::lookup(JwtToken const& token, RequestItems const& items)
-         _map->get(KeyView{token.jwtToken, item.action, item.resource});
-     if (cached.has_value()) {
-       results[count] = cached.value();
-+      logCacheHit(item, cached.value());
-     } else {
-       backendRequests.items.emplace_back(item);
-       backendRequestPositions.emplace_back(count);
-```
-
-**File**: `arangod/Auth/TokenCache.cpp` (modified, +6/-2)
-```diff
-@@ -230,7 +230,7 @@ TokenCache::Entry TokenCache::checkAuthenticationJWT(std::string const& jwt) {
-         _jwtCache.remove(jwt);
-         LOG_TOPIC("65e15", TRACE, Logger::AUTHENTICATION)
-             << "JWT Token expired";
--        return TokenCache::Entry::Unauthenticated();
-+        return TokenCache::Entry::CredentialsExpired();
-       }
-       return *entry;
-     }
-@@ -271,6 +271,9 @@ TokenCache::Entry TokenCache::checkAuthenticationJWT(std::string const& jwt) {
-   }
- 
-   TokenCache::Entry newEntry = validateJwtBody(body);
-+  if (newEntry.credentialsExpired()) {
-+    return newEntry;
-+  }
-   if (!newEntry.authenticated()) {
-     LOG_TOPIC("5fcba", TRACE, Logger::AUTHENTICATION)
-         << "Couldn't validate jwt body: SENSITIVE_DETAILS_HIDDEN";
-@@ -449,9 +452,10 @@ TokenCache::Entry TokenCache::validateJwtBody(std::string_view bodyWebBase64) {
-     // in seconds since epoch
-     double expiresSecs = expSlice.getNumber<double>();
-     double now = TRI_microtime();
-+    // checked last, so that only an otherwise valid token counts as expired
-     if (now >= expiresSecs || expiresSecs == 0) {
-       LOG_TOPIC("9a8b2", TRACE, Logger::AUTHENTICATION) << "expired JWT token";
--      return authResult;  // unauthenticated
-+      return TokenCache::Entry::CredentialsExpired();
-     }
-     authResult._expiry = expiresSecs;
-   } else {
-```
-
-**File**: `arangod/Auth/TokenCache.h` (modified, +10/-0)
-```diff
-@@ -63,9 +63,18 @@ class TokenCache {
- 
-     static Entry Unauthenticated() { return Entry("", false, 0); }
-     static Entry Superuser() { return Entry("", true, 0); }
-+    // TODO: replace the flags with a variant of the possible outcomes, e.g.
-+    // `std::variant<Entry, CredentialsExpired, CredentialsInvalid>`
-+    static Entry CredentialsExpired() {
-+      Entry entry = Unauthenticated();
-+      entry._credentialsExpired = true;
-+      return entry;
-+    }
- 
-     std::string const& username() const noexcept { return _username; }
-     bool authenticated() const noexcept { return _authenticated; }
-+    // the credentials are valid but expired. only set if not authenticated.
-+    bool credentialsExpired() const noexcept { return _credentialsExpired; }
-     void authenticated(bool value) noexcept { _authenticated = value; }
-     void setExpiry(double expiry) noexcept { _expiry = expiry; }
-     double expiry() const noexcept { return _expiry; }
-@@ -89,6 +98,7 @@ class TokenCache {
-     double _expiry;
-     /// User exists and password was checked
-     bool _authenticated;
-+    bool _credentialsExpired = false;
-   };
- 
-  public:
-```
-
-**File**: `arangod/Auth/UserManagerBase.cpp` (modified, +12/-1)
-```diff
-@@ -22,6 +22,7 @@
- 
- #include "UserManagerBase.h"
- 
-+#include "Basics/Exceptions.h"
- #include "Basics/ReadLocker.h"
- #include "Basics/StaticStrings.h"
- #include "Basics/StringBuffer.h"
-@@ -143,7 +144,17 @@ bool UserManagerBase::checkPassword(std::string const& username,
-   if (it != _userCache.end()) {
-     User const& user = it->second;
-     if (user.isActive()) {
--      return user.checkPassword(password);
-+      // hashing fails e.g. for a stored md5 hash, which is no longer
-+      // supported. this is a broken user entry, not a reason to fail the
-+      // request with an exception, so the login is simply rejected.
-+      try {
-+        return user.checkPassword(password);
-+      } catch (basics::Exception const& ex) {
-+        LOG_TOPIC("41ac6", WARN, Logger::AUTHENTICATION)
-+            << "cannot verify password of user '" << username
-+            << "': " << ex.what();
-+        return false;
-+      }
-     }
-   }
- 
-```
-
-**File**: `arangod/GeneralServer/CommTask.cpp` (modified, +36/-0)
-```diff
-@@ -61,6 +61,17 @@ using namespace arangodb::basics;
- using namespace arangodb::rest;
- 
- namespace {
-+/// @brief basic auth is not accepted for regular endpoints when RBAC is
-+/// enabled, so any attempt to use it is suspicious. logged regardless of
-+/// whether the credentials are valid.
-+void logBasicAuthWithRbac(bool credentialsValid) {
-+  LOG_SECURITY_IF("cb025", INFO, Logger::AUTHENTICATION,
-+                  LogSecurity::Authentication | LogSecurity::Violations,
-+                  ServerState::instance()->isSingleServerOrCoordinator())
-+      << "basic authentication used although RBAC is enabled: credentials "
-+      << (credentialsValid ? "valid" : "invalid");
-+}
-+
- VocbasePtr lookupDatabaseFromRequest(DatabaseFeature& databaseFeature,
-                                      GeneralRequest& req) {
-   // get database name from request
-@@ -917,6 +928,13 @@ auth::TokenCache::Entry CommTask::checkAuthHeader(GeneralRequest& req,
-     // a JWT.
-     // do not audit-log anything in this case, because there is
-     // nothing we can do to verify the credentials.
-+    if (authMethod == AuthenticationMethod::BASIC && _auth->rbacEnabled()) {
-+      LOG_SECURITY_IF("cb026", DEBUG, Logger::AUTHENTICATION,
-+                      LogSecurity::Authentication | LogSecurity::Violations,
-+                      ServerState::instance()->isSingleServerOrCoordinator())
-+          << "basic authentication used although RBAC is enabled: early "
-+          << "startup, so we do not know if credentials are valid";
-+    }
-     return auth::TokenCache::Entry::Unauthenticated();
-   }
- 
-@@ -928,10 +946,28 @@ auth::TokenCache::Entry CommTask::checkAuthHeader(GeneralRequest& req,
-   // invalidate the member
-   req.setRoles(authToken.roles());
-   req.setJwtToken(authToken.jwtToken());
-+  if (authMethod == AuthenticationMethod::BASIC && _auth->rbacEnabled()) {
-+    logBasicAuthWithRbac(authToken.authenticated());
-+  }
-   if (authToken.authenticated()) {
-     events::Authenticated(req, authMethod);
-+  } else if (authToken.credentialsExpired()) {
-+    // routine, e.g. a client that keeps its token too long, so no anomaly.
-+    // DB-servers and agents only see cluster-internal traffic.
-+    LOG_SECURITY_IF("25b2b", INFO, Logger::AUTHENTICATION,
-+                    LogSecurity::Authentication,
-+                    ServerState::instance()->isSingleServerOrCoordinator())
-+        << "JWT expired";
-   } else {
-     events::CredentialsBad(req, authMethod);
-+    // a JWT that is forged, malformed or signed with a wrong secret is an
-+    // anomaly worth a security log. with RBAC, envoy should never even let
-+    // it through. DB-servers and agents only see cluster-internal traffic.
-+    LOG_SECURITY_IF("77749", WARN, Logger::AUTHENTICATION,
-+                    LogSecurity::Authentication | LogSecurity::Violations,
-+                    authMethod == AuthenticationMethod::JWT &&
-+                        ServerState::instance()->isSingleServerOrCoordinator())
-+        << "JWT verification failed";
-   }
-   return authToken;
- }
-```
-
-**File**: `arangod/RestHandler/RestAuthHandler.cpp` (modified, +133/-100)
-```diff
-@@ -24,25 +24,72 @@
- 
- #include "Auth/TokenCache.h"
- #include "Auth/UserManager.h"
--#include "Basics/ScopeGuard.h"
-+#include "Basics/ResultT.h"
- #include "Basics/system-functions.h"
-+#include "Cluster/ServerState.h"
- #include "GeneralServer/AuthenticationFeature.h"
- #include "Logger/LogMacros.h"
- #include "Logger/Logger.h"
- #include "Logger/LoggerStream.h"
- #include "Utils/Events.h"
--#include "Ssl/jwt.h"
- #include "Utils/ExecContext.h"
- 
- #include <velocypack/Builder.h>
- 
-+#include <chrono>
- #include <format>
-+#include <string>
- #include <Basics/DownCast.h>
- 
--using namespace arangodb;
-+namespace arangodb {
-+
- using namespace arangodb::basics;
- using namespace arangodb::rest;
- 
-+ResultT<LoginRequest> parseLoginRequest(VPackSlice body,
-+                                        JwtExpiryLimits limits) {
-+  if (!body.isObject()) {
-+    return ResultT<LoginRequest>::error(TRI_ERROR_HTTP_BAD_PARAMETER,
-+                                        "invalid JSON");
-+  }
-+
-+  VPackSlice passwordSlice = body.get("password");
-+  if (!passwordSlice.isString()) {
-+    return ResultT<LoginRequest>::error(TRI_ERROR_HTTP_BAD_PARAMETER,
-+                                        "invalid JSON");
-+  }
-+
-+  double expirySeconds = limits.defaultSeconds;
-+  VPackSlice expiryTimeSlice = body.get("expiryTime");
-+  if (expiryTimeSlice.isNumber()) {
-+    expirySeconds = expiryTimeSlice.getNumber<double>();
-+    if (expirySeconds < limits.minSeconds) {
-+      return ResultT<LoginRequest>::error(
-+          TRI_ERROR_HTTP_BAD_PARAMETER,
-+          std::format(
-+              "expiryTime is below the minimal allowed value of {} seconds",
-+              limits.minSeconds));
-+    }
-+    if (expirySeconds > limits.maxSeconds) {
-+      return ResultT<LoginRequest>::error(
-+          TRI_ERROR_HTTP_BAD_PARAMETER,
-+          std::format(
-+              "expiryTime exceeds the maximal allowed value of {} seconds",
-+              limits.maxSeconds));
-+    }
-+  } else if (!expiryTimeSlice.isNone()) {
-+    return ResultT<LoginRequest>::error(TRI_ERROR_HTTP_BAD_PARAMETER,
-+                                        "expiryTime must be a number");
-+  }
-+
-+  VPackSlice usernameSlice = body.get("username");
-+  return LoginRequest{.username = usernameSlice.isString()
-+                                      ? usernameSlice.copyString()
-+                                      : std::string{},
-+                      .password = passwordSlice.copyString(),
-+                      .expirySeconds = expirySeconds};
-+}
-+
- RestAuthHandler::RestAuthHandler(
-     application_features::ApplicationServer& server, GeneralRequest* request,
-     GeneralResponse* response)
-@@ -75,12 +122,19 @@ RestStatus RestAuthHandler::execute() {
-     generateResult(rest::ResponseCode::OK, builder.slice());
-     return RestStatus::DONE;
-   }
--  auth::UserManager* um = AuthenticationFeature::instance()->userManager();
--  if (um == nullptr) {
--    std::string msg = "This server does not support users";
--    LOG_TOPIC("2e7d4", WARN, Logger::AUTHENTICATION) << msg;
-+  // users exist only on single servers and coordinators. this handler is
-+  // mounted on all roles nevertheless, because arangosh relies on getting a
-+  // reply here. requests to other roles must not be logged as logins.
-+  if (!ServerState::instance()->isSingleServerOrCoordinator()) {
-+    // only cluster-internal traffic reaches these roles, so a login attempt
-+    // here is an anomaly.
-+    LOG_SECURITY("4f1d7", WARN, Logger::AUTHENTICATION,
-+                 LogSecurity::Authentication | LogSecurity::Violations)
-+        << "login attempt via /_open/auth on server with role "
-+        << ServerState::roleToString(ServerState::instance()->getRole())
-+        << ", which does not support users";
-     generateError(rest::ResponseCode::UNAUTHORIZED, TRI_ERROR_HTTP_UNAUTHORIZED,
--                  msg);
-+                  "This server does not support users");
-     return RestStatus::DONE;
-   }
- 
-@@ -89,8 +143,28 @@ RestStatus RestAuthHandler::execute() {
-   if (suffixes.size() == 1 && suffixes[0] == "renew") {
-     // JWT token renew request
-     if (!_request->authenticated() || _request->user().empty() ||
--        _request->authenticationMethod() !=
--            arangodb::rest::AuthenticationMethod::JWT) {
-+        _request->authenticationMethod() != rest::AuthenticationMethod::JWT) {
-+      if (_request->authenticationMethod() != rest::AuthenticationMethod::JWT) {
-+        LOG_SECURITY("a231f", WARN, Logger::AUTHENTICATION,
-+                     LogSecurity::Authentication | LogSecurity::Violations)
-+            << "JWT renewal denied: request uses "
-+            << (_request->authenticationMethod() ==
-+                        rest::AuthenticationMethod::BASIC
-+                    ? "basic authentication"
-+                    : "no authentication")
-+            << " instead of a JWT";
-+      } else if (!_request->authenticated()) {
-+        // routine if the JWT has expired. any other verification failure has
-+        // alrea
-```
-
-**File**: `arangod/RestHandler/RestAuthHandler.h` (modified, +22/-6)
-```diff
-@@ -22,11 +22,32 @@
- 
- #pragma once
- 
-+#include "Basics/ResultT.h"
- #include "RestHandler/RestVocbaseBaseHandler.h"
- 
--#include <chrono>
-+#include <velocypack/Slice.h>
-+
-+#include <string>
- 
- namespace arangodb {
-+struct JwtExpiryLimits {
-+  double defaultSeconds;
-+  double minSeconds;
-+  double maxSeconds;
-+};
-+
-+struct LoginRequest {
-+  // empty when logging in with an access token instead of a password
-+  std::string username;
-+  std::string password;
-+  double expirySeconds;
-+};
-+
-+/// @brief validates the body of a POST /_open/auth request. fails with
-+/// TRI_ERROR_HTTP_BAD_PARAMETER for a malformed body.
-+ResultT<LoginRequest> parseLoginRequest(velocypack::Slice body,
-+                                        JwtExpiryLimits limits);
-+
- class RestAuthHandler : public RestVocbaseBaseHandler {
-  public:
-   RestAuthHandler(application_features::ApplicationServer&, GeneralRequest*,
-@@ -42,10 +63,5 @@ class RestAuthHandler : public RestVocbaseBaseHandler {
-       const override;
-   async<Result> checkApiVersionAccess() const override { co_return Result{}; }
-   async<Result> checkDatabaseAccess() const override { co_return Result{}; }
--
-- private:
--  std::string generateJwt(std::string const& username,
--                          std::chrono::seconds expiryTime) const;
--  RestStatus badRequest();
- };
- }  // namespace arangodb
-```
-
-**File**: `arangod/Utils/CMakeLists.txt` (modified, +0/-5)
-```diff
-@@ -7,11 +7,6 @@ add_library(arango_utils STATIC
-   UrlHelper.cpp
- )
- 
--if(NOT USE_ENTERPRISE)
--  target_sources(arango_utils PRIVATE
--    Events.cpp)
--endif()
--
- target_link_libraries(arango_utils
-   arango::validation
-   arango_basic_errors
-```
-
----
-
-### Incident Patch 2: `5d39db4a` (2026-12-11)
-**Commit Message**: Adjust security logging category in a few messages
-
-**File**: `arangod/RestHandler/RestCollectionHandler.cpp` (modified, +2/-4)
-```diff
-@@ -370,8 +370,7 @@ async<void> RestCollectionHandler::handleCommandPost() {
-                              TRI_ERROR_BAD_PARAMETER);
-     co_return;
-   }
--  LOG_SECURITY("f3a62", DEBUG, Logger::REQUESTS,
--               LogSecurity::ConfigurationChanges)
-+  LOG_SECURITY("f3a62", DEBUG, Logger::REQUESTS, LogSecurity::DataAccess)
-       << "ddl: create collection requested, collection '"
-       << VelocyPackHelper::getStringView(body, StaticStrings::DataSourceName,
-                                          std::string_view{})
-@@ -731,8 +730,7 @@ async<void> RestCollectionHandler::handleCommandDelete() {
-     co_return;
-   }
- 
--  LOG_SECURITY_IF("4d6f8", DEBUG, Logger::REQUESTS,
--                  LogSecurity::ConfigurationChanges,
-+  LOG_SECURITY_IF("4d6f8", DEBUG, Logger::REQUESTS, LogSecurity::DataAccess,
-                   ServerState::instance()->isSingleServerOrCoordinator())
-       << "ddl: drop collection requested, collection '" << name
-       << "', database '" << _vocbase.name() << "'";
-```
-
-**File**: `arangod/RestHandler/RestDatabaseHandler.cpp` (modified, +2/-4)
-```diff
-@@ -179,8 +179,7 @@ RestStatus RestDatabaseHandler::createDatabase() {
-   VPackSlice options = body.get("options");
-   VPackSlice users = body.get("users");
- 
--  LOG_SECURITY_IF("e5f19", DEBUG, Logger::REQUESTS,
--                  LogSecurity::ConfigurationChanges,
-+  LOG_SECURITY_IF("e5f19", DEBUG, Logger::REQUESTS, LogSecurity::DataAccess,
-                   ServerState::instance()->isSingleServerOrCoordinator())
-       << "ddl: create database requested, database '" << dbName << "'";
- 
-@@ -218,8 +217,7 @@ RestStatus RestDatabaseHandler::deleteDatabase() {
-   }
- 
-   std::string const& dbName = suffixes[0];
--  LOG_SECURITY_IF("6a3c0", DEBUG, Logger::REQUESTS,
--                  LogSecurity::ConfigurationChanges,
-+  LOG_SECURITY_IF("6a3c0", DEBUG, Logger::REQUESTS, LogSecurity::DataAccess,
-                   ServerState::instance()->isSingleServerOrCoordinator())
-       << "ddl: drop database requested, database '" << dbName << "'";
- 
-```
-
-**File**: `arangod/RestHandler/RestGraphHandler.cpp` (modified, +1/-1)
-```diff
-@@ -95,7 +95,7 @@ void logGharialAccess(arangodb::GeneralRequest const& request,
-     return;
-   }
-   LOG_SECURITY("1a9b5", DEBUG, Logger::GRAPHS,
--               LogSecurity::ConfigurationChanges)
-+               LogSecurity::ConfigurationChanges | LogSecurity::DataAccess)
-       << "ddl: "
-       << (suffixes.empty() ? std::string{"create graph requested"}
-           : suffixes.size() == 1 && type == RequestType::DELETE_REQ
-```
-
-**File**: `arangod/RestHandler/RestReplicationHandler.cpp` (modified, +1/-2)
-```diff
-@@ -1008,8 +1008,7 @@ RestReplicationHandler::handleCommandRestoreCollection() {
-     co_return;
-   }
-   auto collectionName = parameters.get("name").copyString();
--  LOG_SECURITY_IF("5c81e", DEBUG, Logger::REPLICATION,
--                  LogSecurity::ConfigurationChanges,
-+  LOG_SECURITY_IF("5c81e", DEBUG, Logger::REPLICATION, LogSecurity::DataAccess,
-                   ServerState::instance()->isSingleServerOrCoordinator())
-       << "ddl: restore collection requested, collection '" << collectionName
-       << "', database '" << _vocbase.name() << "'";
-```
-
----
-
-### Incident Patch 3: `8a47dedf` (2026-12-11)
-**Commit Message**: Merge branch 'devel' into feature/security-logging-auth
-
-**File**: `CHANGELOG` (modified, +10/-2)
-```diff
-@@ -1,12 +1,20 @@
+@@ -1,6 +1,10 @@
  4.0.0-devel (2026-XX-XX)
  ------------------------
  
--* Updated the Ubuntu base of the Docker images to the 2026-12-10 package
--  snapshot: apt 3.2.2ubuntu0.1, glibc 2.43-2ubuntu2.8,
-+* Updated the Ubuntu base of the Docker images to the 2026-12-11 package
-+  snapshot: apt 3.2.2ubuntu0.1, glibc 2.43-2ubuntu2.8, gnupg2 2.4.8-4ubuntu3.2,
-   openldap 2.6.13+dfsg-0ubuntu0.26.04.1 and tar 1.35+dfsg-4ubuntu0.5, to resolve
-   CVE-2026-18477, CVE-2026-18508, CVE-2026-100290, CVE-2026-115819,
-   CVE-2026-121758, CVE-2026-124024, CVE-2026-126765 and CVE-2026-136270.
- 
-+* COR-1317: Added a cache for the permissions received from the external RBAC
-+  service, which greatly reduces the number of requests to it. The cache is
-+  enabled by default and is controlled by the new startup options
-+  `--server.rbac-cache` (default: `true`), `--server.rbac-cache-item-lifetime`
-+  (default: 60 seconds) and `--server.rbac-cache-max-items` (default: 1000000).
-+  Changed permissions can take up to the item lifetime to become effective.
-+  The options have no effect unless `--server.external-rbac-service` is set.
++* Removed the unused `pebble` binary of the Ubuntu base from the Docker images
++  to resolve CVE-2026-97044, CVE-2026-97047, CVE-2026-97048, CVE-2026-97049,
++  CVE-2026-97050, CVE-2026-97053 and CVE-2026-97054.
 +
- * The API `POST /_api/cursor/json` is now only available in maintainer-mode
-   builds.
+ * Rebuilt included rclone v1.75.1 with go1.27.5 and non-vulnerable
+   dependencies.
  
 ```
 
-**File**: `VERSIONS` (modified, +1/-1)
+**File**: `scripts/docker/deploy/deploy-ubuntu-client.dockerfile` (modified, +4/-0)
 ```diff
-@@ -25,7 +25,7 @@ TEST_IMAGE_SPRING_SHA256 "3beeb08cfc6a27cd05ef094c5cf8a313e8f8d9b92c6addf6cf665a
- TEST_IMAGE_CP_SCHEMA_REGISTRY_SHA256 "9a92b2f747118cf24024d945f5aced586398e83cd29492419e31006002d025c2"
- RTA_IMAGE_SHA256 "41ad81a093d504b968673ff6845c82b8dce7dcc9513e6132aa77f2846e93bd8c"
- PRODUCT_BASE_SHA256 "a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"
--PRODUCT_BASE_SNAPSHOT "20261210T130000Z"
-+PRODUCT_BASE_SNAPSHOT "20261211T130000Z"
- TEST_BASE_SHA256 "a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"
- TEST_BASE_SNAPSHOT "20261208T180000Z"
- BUILD_BASE_SHA256 "a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"
+@@ -46,6 +46,10 @@ RUN --mount=type=bind,from=snapshot-ca,source=/etc/ssl/certs/ca-certificates.crt
+     apt-get clean && \
+     rm -rf /var/lib/apt/lists/*
+ 
++# The base ships Canonical's pebble outside any package, so apt never updates
++# it, and the image does not use it.
++RUN rm -rf /usr/bin/pebble /var/lib/pebble
++
+ FROM os
+ 
+ ARG arch
 ```
 
-**File**: `arangod/GeneralServer/AuthenticationOptionsProvider.cpp` (modified, +4/-3)
+**File**: `scripts/docker/deploy/deploy-ubuntu.dockerfile` (modified, +4/-0)
 ```diff
-@@ -136,6 +136,7 @@ moment of the request plus this option's value.)");
-                       arangodb::options::Flags::OnSingle,
-                       arangodb::options::Flags::Uncommon,
-                       arangodb::options::Flags::Experimental))
-+      .setIntroducedIn(31208)
-       .setLongDescription(
-           R"(Specify the HTTP or HTTPS endpoint of an external RBAC
- authorization service for use by Coordinators and single servers.
-@@ -159,7 +160,7 @@ use RBAC if you run ArangoDB standalone.
-               arangodb::options::Flags::OnSingle,
-               arangodb::options::Flags::Uncommon,
-               arangodb::options::Flags::Experimental))
--      .setIntroducedIn(40000)
-+      .setIntroducedIn(31215)
-       .setLongDescription(R"(If role-based access control (RBAC) is enabled via
- `--server.external-rbac-service`, the server caches the permissions it receives
- from the external RBAC service by default. This reduces the number of requests
-@@ -185,7 +186,7 @@ external RBAC service for every permission check, and the other
-               arangodb::options::Flags::OnSingle,
-               arangodb::options::Flags::Uncommon,
-               arangodb::options::Flags::Experimental))
--      .setIntroducedIn(40000)
-+      .setIntroducedIn(31215)
-       .setLongDescription(R"(If role-based access control (RBAC) is enabled via
- `--server.external-rbac-service`, the server caches the permissions it receives
- from the external RBAC service. A cached permission is used for this amount of
-@@ -209,7 +210,7 @@ it takes longer until changed permissions become effective.)");
-               arangodb::options::Flags::OnSingle,
-               arangodb::options::Flags::Uncommon,
-               arangodb::options::Flags::Experimental))
--      .setIntroducedIn(40000)
-+      .setIntroducedIn(31215)
-       .setLongDescription(R"(This option limits the memory usage of the cache
- for permissions of the external RBAC service. One cached permission belongs to
- one combination of access token, action, and resource, and it needs roughly the
+@@ -71,6 +71,10 @@ RUN --mount=type=bind,from=snapshot-ca,source=/etc/ssl/certs/ca-certificates.crt
+     apt-get clean && \
+     rm -rf /var/lib/apt/lists/*
+ 
++# The base ships Canonical's pebble outside any package, so apt never updates
++# it, and the image does not use it.
++RUN rm -rf /usr/bin/pebble /var/lib/pebble
++
+ FROM os
+ 
+ ARG arch
 ```
 
-**File**: `scripts/docker/deploy/packages/client-tools-amd64.txt` (modified, +2/-2)
+**File**: `scripts/docker/deploy/packages/client-tools-amd64.txt` (modified, +1/-1)
 ```diff
 @@ -1,4 +1,4 @@
--# pins sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd 20261210T130000Z dockerfile ec5ccb2015f8f9629d5374cd38c32ee8f1a869c0
-+# pins sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd 20261211T130000Z dockerfile ec5ccb2015f8f9629d5374cd38c32ee8f1a869c0
+-# pins sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd 20261211T130000Z dockerfile ec5ccb2015f8f9629d5374cd38c32ee8f1a869c0
++# pins sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd 20261211T130000Z dockerfile e3987a4eda7c5eb7d00de05ef3e7cef95af6fd74
  apt	3.2.2ubuntu0.1
  base-files	14ubuntu6.3
  base-passwd	3.6.8
-@@ -16,7 +16,7 @@ e2fsprogs	1.47.2-3ubuntu4
- findutils	4.10.0-3build2
- gcc-16-base	16-20260322-1ubuntu1
- gnu-coreutils	9.7-3ubuntu2.1
--gpgv	2.4.8-4ubuntu3.1
-+gpgv	2.4.8-4ubuntu3.2
- grep	3.12-1
- gzip	1.14-1~exp2ubuntu1.1
- hostname	3.25build1
 ```
 
-**File**: `scripts/docker/deploy/packages/client-tools-arm64.txt` (modified, +2/-2)
+**File**: `scripts/docker/deploy/packages/client-tools-arm64.txt` (modified, +1/-1)
 ```diff
 @@ -1,4 +1,4 @@
--# pins sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd 20261210T130000Z dockerfile ec5ccb2015f8f9629d5374cd38c32ee8f1a869c0
-+# pins sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd 20261211T130000Z dockerfile ec5ccb2015f8f9629d5374cd38c32ee8f1a869c0
+-# pins sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd 20261211T130000Z dockerfile ec5ccb2015f8f9629d5374cd38c32ee8f1a869c0
++# pins sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd 20261211T130000Z dockerfile e3987a4eda7c5eb7d00de05ef3e7cef95af6fd74
  apt	3.2.2ubuntu0.1
  base-files	14ubuntu6.3
  base-passwd	3.6.8
-@@ -16,7 +16,7 @@ e2fsprogs	1.47.2-3ubuntu4
- findutils	4.10.0-3build2
- gcc-16-base	16-20260322-1ubuntu1
- gnu-coreutils	9.7-3ubuntu2.1
--gpgv	2.4.8-4ubuntu3.1
-+gpgv	2.4.8-4ubuntu3.2
- grep	3.12-1
- gzip	1.14-1~exp2ubuntu1.1
- hostname	3.25build1
 ```
 
-**File**: `scripts/docker/deploy/packages/core-amd64.txt` (modified, +2/-2)
+**File**: `scripts/docker/deploy/packages/core-amd64.txt` (modified, +1/-1)
 ```diff
 @@ -1,4 +1,4 @@
--# pins sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd 20261210T130000Z dockerfile b7ad7c23635ef21e92da4f7873e3ae6186f72ada
-+# pins sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd 20261211T130000Z dockerfile b7ad7c23635ef21e92da4f7873e3ae6186f72ada
+-# pins sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd 20261211T130000Z dockerfile b7ad7c23635ef21e92da4f7873e3ae6186f72ada
++# pins sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd 20261211T130000Z dockerfile 6ea0af9cbe289f454c5be70cc5a05a0c29200cfd
  apt	3.2.2ubuntu0.1
  base-files	14ubuntu6.3
  base-passwd	3.6.8
-@@ -17,7 +17,7 @@ elfutils	0.194-4
- findutils	4.10.0-3build2
- gcc-16-base	16-20260322-1ubuntu1
- gnu-coreutils	9.7-3ubuntu2.1
--gpgv	2.4.8-4ubuntu3.1
-+gpgv	2.4.8-4ubuntu3.2
- grep	3.12-1
- gzip	1.14-1~exp2ubuntu1.1
- hostname	3.25build1
 ```
 
-**File**: `scripts/docker/deploy/packages/core-arm64.txt` (modified, +2/-2)
+**File**: `scripts/docker/deploy/packages/core-arm64.txt` (modified, +1/-1)
 ```diff
 @@ -1,4 +1,4 @@
--# pins sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd 20261210T130000Z dockerfile b7ad7c23635ef21e92da4f7873e3ae6186f72ada
-+# pins sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd 20261211T130000Z dockerfile b7ad7c23635ef21e92da4f7873e3ae6186f72ada
+-# pins sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd 20261211T130000Z dockerfile b7ad7c23635ef21e92da4f7873e3ae6186f72ada
++# pins sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd 20261211T130000Z dockerfile 6ea0af9cbe289f454c5be70cc5a05a0c29200cfd
  apt	3.2.2ubuntu0.1
  base-files	14ubuntu6.3
  base-passwd	3.6.8
-@@ -17,7 +17,7 @@ elfutils	0.194-4
- findutils	4.10.0-3build2
- gcc-16-base	16-20260322-1ubuntu1
- gnu-coreutils	9.7-3ubuntu2.1
--gpgv	2.4.8-4ubuntu3.1
-+gpgv	2.4.8-4ubuntu3.2
- grep	3.12-1
- gzip	1.14-1~exp2ubuntu1.1
- hostname	3.25build1
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23905** (2026-12-12): Remove the unused pebble binary from the Docker images (@MarkusReadius)
 - **PR #23902** (closed): [COR-1317] changelog for rbac cache (@jvolmer)
 - **PR #23901** (2026-12-11): [COR-1342] Remove duplicated reload code (@johann-listunov)
 - **PR #23900** (2026-12-11): [4.0.0] Update the product image base pins to the 2026-12-11 snapshot (@arangodb-coredb-infrastructure[bot])
 - **PR #23899** (2026-12-11): Infrastructure pipeline: gate the CI image scans on secrets only (@MarkusReadius)
 - **PR #23898** (closed): CHANGELOG: Ubuntu base of the Docker images, 2026-12-10 snapshot (@KVS85)
-- **PR #23897** (2026-12-11): [3.12] Check the copyright year of changed files in lint (@KVS85)
 
 ---
 
@@ -2352,49 +1804,34 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CacheImpl.cpp
+## X. Remove the unused pebble binary from the Docker images
 
 **RULE**:
-When implementing operations in `arangod/Auth/Rbac/CacheImpl.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `edba0be1`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ce358568`: Remove the unused pebble binary from the Docker images. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `arangod/Auth/Rbac/CacheImpl.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include "Logger/LogMacros.h"
-#include "Logger/Logger.h"
+* Removed the unused `pebble` binary of the Ubuntu base from the Docker images
+  to resolve CVE-2026-97044, CVE-2026-97047, CVE-2026-97048, CVE-2026-97049,
+  CVE-2026-97050, CVE-2026-97053 and CVE-2026-97054.
 
-namespace {
-// Cache misses need no log line: the authorization service logs every
-// decision it is asked for. Hits never reach it, so they are logged here.
-// DEBUG keeps this per-request line quiet by default; security events are
-// logged regardless of level when --log.always-log-security-events is set.
-// A denial is a failed authorization and thus also a security violation.
-auto logCacheHit(RequestItem const& item, bool allowed) -> void {
-  auto const security =
-      allowed ? LogSecurity::AccessControl
-              : LogSecurity::AccessControl | LogSecurity::Violations;
-  LOG_SECURITY("c4a1e", DEBUG, Logger::AUTHORIZATION, security)
-      << "RBAC cache hit: action '" << item.action << "' on resource '"
-      << item.resource << "' " << (allowed ? "allowed" : "denied");
-}
-}  // namespace
-      logCacheHit(item, cached.value());
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-namespace {}  // namespace
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `edba0be1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ce358568` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

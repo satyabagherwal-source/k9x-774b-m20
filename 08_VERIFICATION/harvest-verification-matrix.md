@@ -18571,3 +18571,5 @@
 | `CYCLE-20261213-6GMB` | `2026-12-13T05:17:12.995Z` | `SimonSchubert/Kai` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13714` | Yes (`ba7c644c...`) |
 | `CYCLE-20261213-6MGV` | `2026-12-13T05:17:20.575Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13794` | Yes (`cf17be82...`) |
 | `CYCLE-20261213-P7A7` | `2026-12-13T05:31:47.359Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 10818` | Yes (`16e355a8...`) |
+| `CYCLE-20261213-5B00` | `2026-12-13T05:44:18.672Z` | `prof18/feed-flow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13795` | Yes (`9164692e...`) |
+| `CYCLE-20261213-5HY0` | `2026-12-13T05:44:27.672Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13796` | Yes (`2d35b2e9...`) |

@@ -5013,10 +5013,10 @@
     "repository": "arangodb/arangodb",
     "platform": "github",
     "sourceUrl": "https://github.com/arangodb/arangodb",
-    "sourceVersion": "486e1210",
+    "sourceVersion": "ce358568",
     "license": "NOASSERTION",
-    "contentHash": "5cf287c37d8ae606a1422591c6436cb580be5e20ee79b1a9a32f78e1027e7b00",
-    "lastHarvestedAt": "2026-12-12T04:50:30.807Z",
+    "contentHash": "2d35b2e9c718b3e3fd2156e44d409cee21a06dda161d3347f7f5174b1373b524",
+    "lastHarvestedAt": "2026-12-13T05:44:27.678Z",
     "learningId": "learn-github-arangodb-arangodb"
   },
   "chakra-ui-ark": {
@@ -8663,10 +8663,10 @@
     "repository": "prof18/feed-flow",
     "platform": "github",
     "sourceUrl": "https://github.com/prof18/feed-flow",
-    "sourceVersion": "0ff2aa5e",
+    "sourceVersion": "394a9b54",
     "license": "Apache-2.0",
-    "contentHash": "a6c248284d332ee575e54e801bd7fe84e52b6f76d4d8e713b190ab4dab029a35",
-    "lastHarvestedAt": "2026-12-08T08:00:58.229Z",
+    "contentHash": "9164692e6472b97f1b6629a599d1679f41f3bb349cad535e2bc8e0744af8f3de",
+    "lastHarvestedAt": "2026-12-13T05:44:18.678Z",
     "learningId": "learn-github-prof18-feed-flow"
   },
   "michaelbull-kotlin-result": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T08:01:45.641Z",
+  "timestamp": "2026-12-13T05:44:32.442Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-prof18-feed-flow-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [prof18-feed-flow-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T08:01:45.641Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T05:44:32.442Z`  
 > **Learning ID**: `LEARN-EVO-prof18-feed-flow-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/prof18-feed-flow-learnings.md`  
 > **Source**: github ([https://github.com/prof18/feed-flow](https://github.com/prof18/feed-flow))  
-> **Source Version**: `0ff2aa5e`  
+> **Source Version**: `394a9b54`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T08:00:56.296Z  
+> **Timestamp**: 2026-12-13T05:44:16.843Z  
 > **Learning ID**: `learn-github-prof18-feed-flow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prof18-feed-flow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prof18/feed-flow](https://github.com/prof18/feed-flow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T08:00:53.820Z  
+> **Harvest Timestamp**: 2026-12-13T05:44:16.660Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: FeedFlow is a minimalistic RSS Reader available on Android, iOS, macOS, Windows and Linux. Built with Kotlin Multiplatform, Jetpack Compose and SwiftUI.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1413 stars
+- **Stars / Engagement**: 1423 stars
 
 ---
 
@@ -306,6 +306,82 @@ fun feedFlowStringsFor(
         language,
     )
     return candidates.firstNotNullOfOrNull { feedFlowStrings[it] } ?: EnFeedFlowStrings
+}
+
+```
+
+### Core Architecture Module: `androidApp/src/main/kotlin/com/prof18/feedflow/android/ui/utils/GradientUtils.kt`
+```
+package com.prof18.feedflow.android.ui.utils
+
+import androidx.compose.animation.core.EaseInOutSine
+import androidx.compose.animation.core.Easing
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.TileMode
+import androidx.compose.ui.graphics.lerp
+
+private const val DEFAULT_INTERPOLATION_DEGREE = 16
+
+/**
+ * A vertical gradient whose transition between colors follows [easing], approximated with
+ * [interpolationDegree] evenly weighted samples (https://css-tricks.com/easing-linear-gradients/).
+ *
+ * The easing restarts in every segment between two consecutive colors, and each segment takes an
+ * equal share of the gradient.
+ */
+@Composable
+fun Brush.Companion.easedVerticalGradient(
+    colors: List<Color>,
+    easing: Easing = EaseInOutSine,
+    startY: Float = 0f,
+    endY: Float = Float.POSITIVE_INFINITY,
+    tileMode: TileMode = TileMode.Clamp,
+    interpolationDegree: Int = DEFAULT_INTERPOLATION_DEGREE,
+): Brush = Brush.verticalGradient(
+    colorStops = remember(colors) {
+        easedColorStops(easing, colors, interpolationDegree).toTypedArray()
+    },
+    startY = startY,
+    endY = endY,
+    tileMode = tileMode,
+)
+
+private fun easedColorStops(
+    easing: Easing,
+    colors: List<Color>,
+    interpolationDegree: Int,
+): List<Pair<Float, Color>> {
+    require(colors.size >= 2) { "At least 2 colors are required" }
+    val segmentCount = colors.size - 1
+    require(interpolationDegree >= segmentCount) {
+        "interpolationDegree must be at least the number of segments between colors"
+    }
+
+    val baseSteps = interpolationDegree / segmentCount
+    val remainder = interpolationDegree % segmentCount
+
+    return buildList {
+        colors.zipWithNext().forEachIndexed { segment, (startColor, endColor) ->
+            val steps = baseSteps + if (segment < remainder) 1 else 0
+            repeat(steps) { step ->
+                val t = step.toFloat() / steps
+                val eased = easing.transform(t).coerceIn(0f, 1f)
+                add((segment + t) / segmentCount to lerpKeepingHue(startColor, endColor, eased))
+            }
+        }
+        add(1f to colors.last())
+    }
+}
+
+// Compose's lerp is not alpha-premultiplied: fading to Color.Transparent (black, alpha 0) would pass
+// through grey. A fully transparent endpoint carries no color, so borrow the other endpoint's.
+private fun lerpKeepingHue(start: Color, end: Color, fraction: Float): Color = when {
+    start.alpha == 0f && end.alpha != 0f -> lerp(end.copy(alpha = 0f), end, fraction)
+    end.alpha == 0f && start.alpha != 0f -> lerp(start, start.copy(alpha = 0f), fraction)
+    else -> lerp(start, end, fraction)
 }
 
 ```
@@ -613,75 +689,6 @@ suspend fun LazyStaggeredGridState.scrollToItemConditionally(
 
 ```
 
-### Core Architecture Module: `androidApp/src/main/kotlin/com/prof18/feedflow/android/ui/utils/RevealItem.kt`
-```
-package com.prof18.feedflow.android.ui.utils
-
-import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.grid.LazyGridState
-import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState
-import androidx.compose.runtime.snapshotFlow
-import com.prof18.feedflow.shared.presentation.model.isFullyVisibleInViewport
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.flow.first
-
-suspend fun LazyListState.revealItemConditionally(index: Int, reduceMotionEnabled: Boolean) {
-    snapshotFlow { layoutInfo.totalItemsCount > 0 }.first { it }
-    val info = layoutInfo
-    val item = info.visibleItemsInfo.firstOrNull { it.index == index }
-    val visible = item != null && isFullyVisibleInViewport(
-        itemStart = item.offset,
-        itemSize = item.size,
-        viewportEndOffset = info.viewportEndOffset,
-        afterContentPadding = info.afterContentPadding,
-    )
-    if (visible) return
-    revealInterruptibly { scrollToItemConditionally(index, reduceMotionEnabled = reduceMotionEnabled) }
-}
-
-suspend fun LazyStaggeredGridState.revealItemConditionally(index: Int, reduceMotionEnabled: Boolean) {
-    snapshotFlow { layoutInfo.totalItemsCount > 0 }.first { it }
-    val info = layoutInfo
-    val item = info.visibleItemsInfo.firstOrNull { it.index == index }
-    val visible = item != null && isFullyVisibleInViewport(
-        itemStart = item.offset.y,
-        itemSize = item.size.height,
-        viewportEndOffset = info.viewportEndOffset,
-        afterContentPadding = info.afterContentPadding,
-    )
-    if (visible) return
-    revealInterruptibly { scrollToItemConditionally(index, reduceMotionEnabled = reduceMotionEnabled) }
-}
-
-suspend fun LazyGridState.revealItemConditionally(index: Int, reduceMotionEnabled: Boolean) {
-    snapshotFlow { layoutInfo.totalItemsCount > 0 }.first { it }
-    val info = layoutInfo
-    val item = info.visibleItemsInfo.firstOrNull { it.index == index }
-    val visible = item != null && isFullyVisibleInViewport(
-        itemStart = item.offset.y,
-        itemSize = item.size.height,
-        viewportEndOffset = info.viewportEndOffset,
-        afterContentPadding = info.afterContentPadding,
-    )
-    if (visible) return
-    revealInterruptibly { scrollToItemConditionally(index, reduceMotionEnabled = reduceMotionEnabled) }
-}
-
-@Suppress("SwallowedException")
-private suspend fun revealInterruptibly(scroll: suspend () -> Unit) {
-    try {
-        scroll()
-    } catch (e: CancellationException) {
-        // A user scroll interrupts the animation; that still counts as revealed.
-        // When the caller itself is cancelled (the list left composition), keep propagating.
-        currentCoroutineContext().ensureActive()
-    }
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -709,82 +716,378 @@ private suspend fun revealInterruptibly(scroll: suspend () -> Unit) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0ff2aa5e` (2026-12-03)
-**Commit Message**: Translated using Weblate (Estonian)
+### Incident Patch 1: `da0fc14f` (2026-12-11)
+**Commit Message**: Update Compose Multiplatform to 1.13.0 to fix the desktop RootNodeOwner disposed crash
 
-Currently translated at 73.5% (478 of 650 strings)
-
-Translation: FeedFlow/App Strings
-Translate-URL: https://hosted.weblate.org/projects/feedflow/app-strings/et/
-
-**File**: `i18n/src/commonMain/resources/locale/values-et/strings.xml` (modified, +16/-13)
+**File**: `gradle/libs.versions.toml` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,6 @@
- <?xml version="1.0" encoding="utf-8"?>
- <resources>
--    <string name="feed_url">Uudisvoo võrguaadress</string>
-+    <string name="feed_url">Uudisvoo link</string>
-     <string name="feed_url_placeholder">https://minulemmikblogi.ee/feed</string>
-     <string name="no_feeds_add_one_message">Uudisvoogusid pole, palun lisa mõni</string>
-     <string name="delete_feed">Kustuta</string>
-@@ -70,12 +70,12 @@
-     <string name="export_feeds_button">Ekspordi uudisvoog OPML-faili</string>
-     <string name="export_dialog_title">Salvesta OPML-fail</string>
-     <string name="open_source_nav_bar">Avatud lähtekoodiga tarkvara litsentsid</string>
--    <string name="no_category_selected_header">Kategooriaid pole</string>
-+    <string name="no_category_selected_header">Kategooriseerimata</string>
-     <string name="issue_content_template">Palun kirjelda viga või probleemi, täpsusta kasutatud platvormi ja rakenduse versioon ning lisa link RSS-uudivoole, kus see viga tekib. Kui sul on võimalik, siis palun lisa ka ekraanitõmmis ja OPML-fail</string>
-     <string name="add_feed_category_title">Kategooria</string>
-     <string name="drawer_title_timeline">Ajajoon</string>
-     <string name="drawer_title_categories">Kategooriad</string>
--    <string name="drawer_title_feed_sources">Uudisvoogude allikad</string>
-+    <string name="drawer_title_feed_sources">Uudisvood</string>
-     <string name="add_feed_categories_title">Kategooriad</string>
-     <string name="import_export_description">Selleks, et andmeid saaks mugavamalt tõsta erinevate uudisvoogude lugejate vahel, toetab ka FeedFlow sinu tellimuste importimist OPML-failidest ning ka eksportimist sinna.</string>
-     <string name="no_feed_modal_message">Sa võid uudisvoo lisada käsitsi, importida oma tellimused mõnest teisest RSS-uudisvoogude lugejast või sünkroonimaks andmed mõnest muust nutiseadmest saad lisada oma kasutajakonto (viimane on hetkel beetafunktsionaalsuses).</string>
-@@ -92,7 +92,7 @@
-     <string name="settings_help_title">Abiteave</string>
-     <string name="account_disconnect_button">Katkesta ühendus</string>
-     <string name="account_connect_button">Ühenda</string>
--    <string name="backup_button">Varundus</string>
-+    <string name="backup_button">Varunda kohe</string>
-     <string name="dropbox_sync_common_description">Lisa oma Dropboxi kasutajakonto ning sünkrooni uudisvoogusid, kategooriaid, lugemise olekuid ja järjehoidjatesse salvestatud artikleid oma Androidi, iOSi, iPadOSi seadmete ning lauaarvutite vahel. Andmed salvestuvad rakendustekohasesse kausta ning FeedFlowl puudub igasugune ligipääs sinu muudele failidele ja andmetele</string>
-     <string name="dropbox_sync_mobile_description">Vajutades nuppu „Ühenda“ suuname sind Dropboxi rakendusse või veebisaiti. Peale ühenduse loomist palun naase FeedFlow juurde</string>
-     <string name="account_refresh_progress">Andmete uuendamine on pooleli</string>
-@@ -174,8 +174,8 @@
-     <string name="settings_sync_period_fifteen_minutes">Iga 15 minuti järel</string>
-     <string name="settings_left_swipe_action">Vasakule viipamine</string>
-     <string name="settings_right_swipe_action">Paremale viipamine</string>
--    <string name="settings_swipe_action_toggle_read">Lülita loetuks märkimine sisse/välja</string>
--    <string name="settings_swipe_action_toggle_bookmark">Lülita järjehoidjaks märkimine sisse/välja</string>
-+    <string name="settings_swipe_action_toggle_read">Märgi loetuks või eemalda märge</string>
-+    <string name="settings_swipe_action_toggle_bookmark">Lisa või eemalda järjehoidja</string>
-     <string name="settings_swipe_action_none">Pole kasutusel</string>
-     <string name="settings_notifications_enable_all_title">Võta kõik teavitused kasutusele</string>
-     <string name="settings_notification_no_feed">Tundub, et sa pole veel ühtegi uudisvoogu lisanud. Teavituste saamiseks palun lisa mõni!</string>
-@@ -247,7 +247,7 @@
-     <string name="decrease_font_size_button_content_description">Vähenda teksti suurust</string>
-     <string name="scroll_to_top_button_content_description">Keri loendi algusesse</string>
-     <string name="dropbox_auth_code_expired">Autentimiskood pole enam kehtiv. Palun kontrolli koodi ja proovi siis uuesti.</string>
--    <string name="trigger_feed_sync">Laadi muudatused üles</string>
-+    <string name="trigger_feed_sync">Varunda kohe</string>
-     <string name="menu_mark_all_above_as_read">Märgi kõik ülaltoodu loetuks</string>
-     <string name="menu_mark_all_below_as_read">Märgi kõik alltoodu loetuks</string>
-     <string name="google_drive_sync_error">Ühendamisel Google Drive\'iga tekkis viga. Palun proovi uuesti</string>
-@@ -313,16 +313,16 @@
-     <string name="settings_refresh_feeds_on_launch">Värskenda uudisvood rakenduse käivitamisel</string>
-     <string name="notification_category_body">Sul on uusi artikleid: %s</string>
-     <string name="notification_grouped_body">Sul on uusi artikleid lugemise ootel!</string>
--    <string name="settings_notif
+@@ -19,7 +19,7 @@ compose-material3 = "1.5.0"
+ androidx-compose-bom = "2026.09.00"
+ compose-runtime-annotation = "1.13.0"
+ compose-hot-reload = "1.3.0"
+-compose-multiplatform = "1.12.2"
++compose-multiplatform = "1.13.0"
+ compose-multiplatform-material-icons = "1.7.3"
+ compose-unstyled = "2.10.2"
+ compose-webview = "2.0.3"
+```
+
+---
+
+### Incident Patch 2: `c5db57e8` (2026-12-12)
+**Commit Message**: Weekly agent-instructions audit: use current Sentry MCP tool and parameter names in sentry-note-crash-fix
+
+**File**: `.ai/skills/sentry-note-crash-fix/SKILL.md` (modified, +2/-2)
+```diff
+@@ -16,7 +16,7 @@ description: Investigate and fix FeedFlow crashes from Sentry triage notes. Use
+    - Prefer the Sentry MCP tools when available; if they are deferred, load them through the agent's tool search first.
+    - Fetch the issue with `get_sentry_resource` or `get_issue_details`.
+    - Fetch the specific event when the note includes an event ID.
+-   - Use `search_issue_events`/`search_events` only when you need recurrence, release, environment, or tag distribution.
++   - Use `search_issue_events` (one issue) or `search_errors` (across issues) only when you need recurrence, release, environment, or tag distribution.
+    - If MCP is unavailable, use the installed Sentry skill/CLI helper if present. If CLI auth is missing, ask the user to set `SENTRY_AUTH_TOKEN`; never ask them to paste the token into chat.
+ 
+ 3. Explain the crash in concrete terms.
+@@ -80,7 +80,7 @@ Use these patterns when the matching tools are available:
+ ```text
+ get_sentry_resource(url="<sentry issue url>")
+ get_sentry_resource(resourceType="event", organizationSlug="<org>", resourceId="<event id>")
+-search_issue_events(issueUrl="<sentry issue url>", query="environment:production", statsPeriod="30d")
++search_issue_events(issueUrl="<sentry issue url>", query="environment:production", period="30d")
+ update_issue(issueUrl="<sentry issue url>", status="resolved", reason="<commit and fix summary>")
+ ```
+ 
+```
+
+---
+
+### Incident Patch 3: `394a9b54` (2026-12-12)
+**Commit Message**: Fix website build for Hugo 0.172 and update to 0.172.1
+
+**File**: `.github/workflows/publish-website.yml` (modified, +1/-1)
+```diff
+@@ -18,7 +18,7 @@ jobs:
+       - name: Setup Hugo
+         uses: peaceiris/actions-hugo@v3
+         with:
+-          hugo-version: '0.172.0'
++          hugo-version: '0.172.1'
+           extended: true
+ 
+       - name: Build
+```
+
+**File**: `.github/workflows/update-website-after-desktop-release.yml` (modified, +1/-1)
+```diff
+@@ -82,7 +82,7 @@ jobs:
+       - name: Setup Hugo
+         uses: peaceiris/actions-hugo@v3
+         with:
+-          hugo-version: '0.172.0'
++          hugo-version: '0.172.1'
+           extended: true
+ 
+       - name: Build
+```
+
+**File**: `website/config.toml` (modified, +66/-66)
+```diff
+@@ -18,213 +18,213 @@ theme = "feedflow"
+ # Multilingual configuration
+ [languages]
+   [languages.en]
+-    languageCode = "en"
+-    languageName = "English"
++    locale = "en"
++    label = "English"
+     contentDir = "content/en"
+     weight = 1
+     title = "FeedFlow — Minimal RSS Reader"
+     [languages.en.params]
+       description = "Minimal RSS reader for people who want a clean, chronological timeline — no algorithms, no clutter, no noise. Available on Android, iOS, macOS, Windows, and Linux."
+ 
+   [languages.it]
+-    languageCode = "it"
+-    languageName = "Italiano"
++    locale = "it"
++    label = "Italiano"
+     contentDir = "content/it"
+     weight = 2
+     title = "FeedFlow — Lettore RSS Minimale"
+ 
+   [languages.de]
+-    languageCode = "de"
+-    languageName = "Deutsch"
++    locale = "de"
++    label = "Deutsch"
+     contentDir = "content/de"
+     weight = 3
+     title = "FeedFlow — Minimaler RSS-Reader"
+ 
+   [languages.ru]
+-    languageCode = "ru"
+-    languageName = "Русский"
++    locale = "ru"
++    label = "Русский"
+     contentDir = "content/ru"
+     weight = 4
+     title = "FeedFlow — RSS Читалка"
+ 
+   [languages.et]
+-    languageCode = "et"
+-    languageName = "Eesti"
++    locale = "et"
++    label = "Eesti"
+     contentDir = "content/et"
+     weight = 5
+     title = "FeedFlow — RSS lugeja"
+ 
+   [languages.fa]
+-    languageCode = "fa"
+-    languageName = "فارسی"
++    locale = "fa"
++    label = "فارسی"
+     contentDir = "content/fa"
+     weight = 6
+     title = "FeedFlow — خواننده RSS"
+ 
+   [languages.gl]
+-    languageCode = "gl"
+-    languageName = "Galego"
++    locale = "gl"
++    label = "Galego"
+     contentDir = "content/gl"
+     weight = 7
+     title = "FeedFlow — Lector RSS"
+ 
+   [languages.id]
+-    languageCode = "id"
+-    languageName = "Indonesia"
++    locale = "id"
++    label = "Indonesia"
+     contentDir = "content/id"
+     weight = 8
+     title = "FeedFlow — Pembaca RSS"
+ 
+   [languages.lv]
+-    languageCode = "lv"
+-    languageName = "Latviešu"
++    locale = "lv"
++    label = "Latviešu"
+     contentDir = "content/lv"
+     weight = 9
+     title = "FeedFlow — RSS lasītājs"
+ 
+   [languages.zh_Hans]
+-    languageCode = "zh-Hans"
+-    languageName = "简体中文"
++    locale = "zh-Hans"
++    label = "简体中文"
+     contentDir = "content/zh_Hans"
+     weight = 10
+     title = "FeedFlow — RSS 阅读器"
+ 
+   [languages.zh_Hant]
+-    languageCode = "zh-Hant"
+-    languageName = "繁體中文"
++    locale = "zh-Hant"
++    label = "繁體中文"
+     contentDir = "content/zh_Hant"
+     weight = 11
+     title = "FeedFlow — RSS 閱讀器"
+ 
+   [languages.ar]
+-    languageCode = "ar"
+-    languageName = "العربية"
++    locale = "ar"
++    label = "العربية"
+     contentDir = "content/ar"
+     weight = 12
+ 
+   [languages.bg]
+-    languageCode = "bg"
+-    languageName = "Български"
++    locale = "bg"
++    label = "Български"
+     contentDir = "content/bg"
+     weight = 13
+ 
+   [languages.ca]
+-    languageCode = "ca"
+-    languageName = "Català"
++    locale = "ca"
++    label = "Català"
+     contentDir = "content/ca"
+     weight = 14
+ 
+   [languages.cs]
+-    languageCode = "cs"
+-    languageName = "Čeština"
++    locale = "cs"
++    label = "Čeština"
+     contentDir = "content/cs"
+     weight = 15
+ 
+   [languages.da]
+-    languageCode = "da"
+-    languageName = "Dansk"
++    locale = "da"
++    label = "Dansk"
+     contentDir = "content/da"
+     weight = 16
+ 
+   [languages.el]
+-    languageCode = "el"
+-    languageName = "Ελληνικά"
++    locale = "el"
++    label = "Ελληνικά"
+     contentDir = "content/el"
+     weight = 17
+ 
+   [languages.es]
+-    languageCode = "es"
+-    languageName = "Español"
++    locale = "es"
++    label = "Español"
+     contentDir = "content/es"
+     weight = 18
+ 
+   [languages.fi]
+-    languageCode = "fi"
+-    languageName = "Suomi"
++    locale = "fi"
++    label = "Suomi"
+     contentDir = "content/fi"
+     weight = 19
+ 
+   [languages.fr]
+-    languageCode = "fr"
+-    languageName = "Français"
++    locale = "fr"
++    label = "Français"
+     contentDir = "content/fr"
+     weight = 20
+ 
+   [languages.he]
+-    languageCode = "he"
+-    languageName = "עברית"
++    locale = "he"
++    label = "עברית"
+     contentDir = "content/he"
+     weight = 21
+ 
+   [languages.hu]
+-    languageCode = "hu"
+-    languageName = "Magyar"
++    locale = "hu"
++    label = "Magyar"
+     contentDir = "content/hu"
+     weight = 22
+ 
+   [languages.ja]
+-    languageCode = "ja"
+-    languageName = "日本語"
++    locale = "ja"
++    label = "日本語"
+     contentDir = "content/ja"
+     weight = 23
+ 
+   [languages.nl]
+-    languageCode = "nl"
+-    languageName = "Nederlands"
++    locale = "nl"
++    label = "Nederlands"
+     contentDir = "content/nl"
+     weight = 24
+ 
+   [languages.pl]
+-    languageCode = "pl"
+-    languageName = "Polski"
++    locale = "pl"
++    label = "Polski"
+     contentDir = "content/pl"
+     weight = 25
+ 
+   [languages.pt]
+-    languageCode = "pt"
+-    languageName = "Português"
++    locale = "pt"
++    label = "Português"
+     contentDir = "
+```
+
+**File**: `website/themes/feedflow/layouts/add/list.html` (modified, +1/-1)
+```diff
+@@ -19,7 +19,7 @@ <h1>{{ .Title }}</h1>
+     <p id="add-feed-invalid" hidden>This link has no valid feed URL.</p>
+     <h2>Get FeedFlow</h2>
+     <ul>
+-      {{ range .Site.Data.downloads.platforms }}
++      {{ range hugo.Data.downloads.platforms }}
+         {{ $platform := .name }}
+         {{ range .links }}
+           <li><a href="{{ .url }}">{{ $platform }}: {{ .title }}</a></li>
+```
+
+**File**: `website/themes/feedflow/layouts/partials/faq/items.html` (modified, +1/-1)
+```diff
+@@ -7,7 +7,7 @@
+ */ -}}
+ {{- $lang := .Language.Lang -}}
+ {{- $enFAQ := false -}}
+-{{- range .Site.Sites -}}
++{{- range hugo.Sites -}}
+   {{- if eq .Language.Lang "en" -}}
+     {{- with .GetPage "/faq" -}}{{- $enFAQ = . -}}{{- end -}}
+   {{- end -}}
+```
+
+**File**: `website/themes/feedflow/layouts/partials/footer.html` (modified, +1/-1)
+```diff
+@@ -13,7 +13,7 @@
+       <div class="footer-col" id="footer-downloads">
+         <h4>Download</h4>
+         <div class="footer-download-groups">
+-          {{ range .Site.Data.downloads.platforms -}}
++          {{ range hugo.Data.downloads.platforms -}}
+           <section class="footer-download-group" aria-labelledby="download-{{ lower .name | replaceRE `[^a-z0-9]` `-` }}">
+             <h5 class="footer-download-group-title" id="download-{{ lower .name | replaceRE `[^a-z0-9]` `-` }}">{{ .name }}</h5>
+             <ul class="footer-links" role="list">
+```
+
+**File**: `website/themes/feedflow/layouts/partials/head.html` (modified, +1/-1)
+```diff
+@@ -16,7 +16,7 @@
+ 
+ {{- /* hreflang */}}
+ {{ range .AllTranslations -}}
+-<link rel="alternate" hreflang="{{ .Site.Language.LanguageCode | default .Site.Language.Lang }}" href="{{ .Permalink }}">
++<link rel="alternate" hreflang="{{ .Site.Language.Locale | default .Site.Language.Lang }}" href="{{ .Permalink }}">
+ {{ end -}}
+ <link rel="alternate" hreflang="x-default" href="{{ .Site.Home.Permalink }}">
+ 
+```
+
+**File**: `website/themes/feedflow/layouts/partials/home/hero.html` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@
+ {{- $macURL     := "" -}}
+ {{- $winURL     := "" -}}
+ {{- $linuxURL   := "" -}}
+-{{- range .Site.Data.downloads.platforms -}}
++{{- range hugo.Data.downloads.platforms -}}
+   {{- if eq .name "iOS"     -}}{{- $iosURL     = (index .links 0).url -}}{{- end -}}
+   {{- if eq .name "Android" -}}{{- $androidURL = (index .links 0).url -}}{{- end -}}
+   {{- if eq .name "macOS"   -}}{{- $macURL     = (index .links 0).url -}}{{- end -}}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1770** (2026-12-06): Translations update from Hosted Weblate (@hosted-weblate[bot])
-- **PR #1768** (2026-12-02): Translations update from Hosted Weblate (@hosted-weblate[bot])
-- **PR #1759** (2026-11-29): Translations update from Hosted Weblate (@hosted-weblate[bot])
-- **PR #1756** (2026-11-28): Translations update from Hosted Weblate (@hosted-weblate[bot])
-- **PR #1755** (2026-11-27): Translations update from Hosted Weblate (@hosted-weblate[bot])
-- **PR #1742** (2026-11-25): Translations update from Hosted Weblate (@hosted-weblate[bot])
+- **PR #1794** (2026-12-11): Update dependency TelemetryDeck to v2.14.3 (@renovate[bot])
+- **PR #1793** (2026-12-11): Update dependency yonaskolb/XcodeGen to v2.49.1 (@renovate[bot])
+- **PR #1792** (2026-12-11): Update Gradle to v9.9.4 (@renovate[bot])
+- **PR #1790** (2026-12-11): Update dependency RevenueCat to v5.109.0 (@renovate[bot])
+- **PR #1789** (2026-12-10): Translations update from Hosted Weblate (@hosted-weblate[bot])
+- **PR #1787** (2026-12-09): Update dependency Firebase to v13.3.0 (@renovate[bot])
 
 ---
 
@@ -804,44 +1107,31 @@ Translate-URL: https://hosted.weblate.org/projects/feedflow/app-strings/et/
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Translated using Weblate (Estonian)
+## X. Update Compose Multiplatform to 1.13.0 to fix the desktop RootNodeOwner disposed
 
 **RULE**:
-When implementing operations in `i18n/src/commonMain/resources/locale/values-et/strings.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0ff2aa5e`: Translated using Weblate (Estonian). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `da0fc14f`: Update Compose Multiplatform to 1.13.0 to fix the desktop RootNodeOwner disposed crash. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `i18n/src/commonMain/resources/locale/values-et/strings.xml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-    <string name="feed_url">Uudisvoo link</string>
-    <string name="no_category_selected_header">Kategooriseerimata</string>
-    <string name="drawer_title_feed_sources">Uudisvood</string>
-    <string name="backup_button">Varunda kohe</string>
-    <string name="settings_swipe_action_toggle_read">Märgi loetuks või eemalda märge</string>
-    <string name="settings_swipe_action_toggle_bookmark">Lisa või eemalda järjehoidja</string>
-    <string name="trigger_feed_sync">Varunda kohe</string>
+compose-multiplatform = "1.13.0"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-    <string name="feed_url">Uudisvoo võrguaadress</string>
-    <string name="no_category_selected_header">Kategooriaid pole</string>
-    <string name="drawer_title_feed_sources">Uudisvoogude allikad</string>
-    <string name="backup_button">Varundus</string>
-    <string name="settings_swipe_action_toggle_read">Lülita loetuks märkimine sisse/välja</string>
-    <string name="settings_swipe_action_toggle_bookmark">Lülita järjehoidjaks märkimine sisse/välja</string>
-    <string name="trigger_feed_sync">Laadi muudatused üles</string>
-    <string name="settings_notif
+compose-multiplatform = "1.12.2"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0ff2aa5e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `da0fc14f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

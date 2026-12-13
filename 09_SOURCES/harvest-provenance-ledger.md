@@ -18604,3 +18604,5 @@ Every entry in this ledger must capture:
 | `learn-github-simonschubert-kai` | `https://github.com/SimonSchubert/Kai` | `c5bb3b48` | Multi-dimensional audit evidence | 2026-12-13T05:17:13.000Z |
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `d602346b` | Multi-dimensional audit evidence | 2026-12-13T05:17:20.580Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `9e6cf268` | Multi-dimensional audit evidence | 2026-12-13T05:31:47.365Z |
+| `learn-github-prof18-feed-flow` | `https://github.com/prof18/feed-flow` | `394a9b54` | Multi-dimensional audit evidence | 2026-12-13T05:44:18.678Z |
+| `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `ce358568` | Multi-dimensional audit evidence | 2026-12-13T05:44:27.678Z |

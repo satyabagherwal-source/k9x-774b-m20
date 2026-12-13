@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T05:31:47.377Z",
+  "last_updated": "2026-12-13T05:44:27.689Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7641,14 +7641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-arangodb-arangodb",
-      "content_hash": "5cf287c37d8ae606a1422591c6436cb580be5e20ee79b1a9a32f78e1027e7b00",
-      "verified_at": "2026-12-12T04:50:30.818Z",
+      "content_hash": "2d35b2e9c718b3e3fd2156e44d409cee21a06dda161d3347f7f5174b1373b524",
+      "verified_at": "2026-12-13T05:44:27.688Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T04:50:30.818Z"
+      "last_updated": "2026-12-13T05:44:27.688Z"
     },
     "chakra-ui/ark": {
       "repository": "chakra-ui/ark",
@@ -13041,14 +13041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-prof18-feed-flow",
-      "content_hash": "a6c248284d332ee575e54e801bd7fe84e52b6f76d4d8e713b190ab4dab029a35",
-      "verified_at": "2026-12-08T08:00:58.240Z",
+      "content_hash": "9164692e6472b97f1b6629a599d1679f41f3bb349cad535e2bc8e0744af8f3de",
+      "verified_at": "2026-12-13T05:44:18.688Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T08:00:58.240Z"
+      "last_updated": "2026-12-13T05:44:18.688Z"
     },
     "michaelbull/kotlin-result": {
       "repository": "michaelbull/kotlin-result",
